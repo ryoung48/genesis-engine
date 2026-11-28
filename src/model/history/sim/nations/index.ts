@@ -1,3 +1,5 @@
+import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
+import { DISTRIBUTION_PROJECTION } from "@/model/history/distribution/targets/projection"
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { COLORING } from "@/model/history/sim/nations/coloring"
@@ -91,6 +93,33 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		nationPercentages: params.nationPercentages,
 		nationBuckets: params.nationBuckets,
 	})
+	let targetAreasKm2: number[] | undefined
+	if (params.calibrationYear !== undefined && provinces.areaKm2) {
+		let activeArea = 0
+		for (let p = 0; p < provinceCount; p++)
+			if (active[p]) activeArea += provinces.areaKm2[p]
+		const capacity = Math.round(activeArea / 10000)
+		if (capacity > 0) {
+			const profile = DISTRIBUTION_TARGETS.profile({
+				year: params.calibrationYear,
+			})
+			const projected = DISTRIBUTION_PROJECTION.projectComponent({
+				capacity,
+				profile,
+			})
+			targetAreasKm2 = projected.sizes
+				.sort((a, b) => b - a)
+				.map((size) => size * 10000)
+			const meanArea = activeArea / activeCount
+			plan.targets = targetAreasKm2.map((area) =>
+				Math.max(1, Math.round(area / meanArea)),
+			)
+			plan.targetProvinceMass = projected.territoryShares
+				.slice()
+				.reverse()
+				.map((share) => (share * activeArea) / 10000)
+		}
+	}
 	const governmentWave =
 		params.migrationWave &&
 		MATH.maskedRanks({ values: params.migrationWave, mask: active })
@@ -105,9 +134,28 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		seed: params.seed,
 		maxSpreadRad,
 		targets: plan.targets,
+		targetAreasKm2,
 		policy: { kind: "simulation", titles, titleMembers },
 		agrarian: params.agrarian,
 	})
+	if (
+		(globalThis as { process?: { env: Record<string, string | undefined> } })
+			.process?.env.REALM_EXP !== "base"
+	)
+		PLACEMENT.partitionRealms({
+			provinces,
+			titles,
+			assignment,
+			seeds,
+			sizes,
+			budgets: plan.targetProvinceMass,
+			buckets: params.nationBuckets ?? ERAS.nationBuckets,
+			areaWeighted: targetAreasKm2 !== undefined,
+			maxNations: targetAreasKm2?.length,
+			habitability,
+			coastal,
+			agrarian: params.agrarian,
+		})
 
 	let organizationPlan: ReturnType<
 		typeof IMPERIAL_PATCHWORK.buildImperialPatchwork

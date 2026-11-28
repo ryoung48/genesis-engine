@@ -1,5 +1,5 @@
 import type { GenesisViewMode } from "@/ui/genesis/renderer"
-import type { ColorMode } from "@/ui/genesis/shared/colors"
+import type { ClimateLayerMode, ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import type {
@@ -20,7 +20,12 @@ export type DangerSubMode =
 	| "tornado"
 	| "tidal"
 export type VegetationSubMode = "base" | "maps" | "satellite"
-export type ClimateSubMode = "basic" | "pasta" | "koppen" | "eu5"
+export type ClimateSubMode =
+	| "basic"
+	| "pasta"
+	| "koppen"
+	| "eu5"
+	| ClimateLayerMode
 export type TopographySubMode =
 	| "classification"
 	| "slope"
@@ -94,14 +99,6 @@ export interface OverlayControlsProps {
 	setDepositsView: (v: DepositsView) => void
 	tradeGoodsView: TradeGoodsView
 	setTradeGoodsView: (v: TradeGoodsView) => void
-	showGdd: boolean
-	setShowGdd: (v: boolean) => void
-	showGint: boolean
-	setShowGint: (v: boolean) => void
-	showPet: boolean
-	setShowPet: (v: boolean) => void
-	showAet: boolean
-	setShowAet: (v: boolean) => void
 	showOceanCurrents: boolean
 	setShowOceanCurrents: (v: boolean) => void
 	showGrid: boolean

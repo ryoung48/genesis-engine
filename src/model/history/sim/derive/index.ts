@@ -10,6 +10,7 @@ import { HERITAGE } from "@/model/history/sim/heritage"
 import { NATIONS } from "@/model/history/sim/nations"
 import { RELIGION } from "@/model/history/sim/religion"
 import { RELIGION_GENDER } from "@/model/history/sim/religion/gender"
+import { MATH } from "@/model/shared/math/core"
 import { TIMING } from "@/model/shared/timing"
 import { ERAS } from "@/model/society/eras"
 import { TECH_LEVEL } from "@/model/society/tech-level"
@@ -96,6 +97,26 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 							habitability: population.habitability,
 							r_xyz: params.r_xyz,
 							seed: params.seed,
+							calibrationYear: Math.round(
+								MATH.piecewise({
+									domain: [
+										0,
+										0.5,
+										1,
+										1.8,
+										2.1,
+										2.35,
+										2.45,
+										3.5,
+										5.1,
+										TECH_LEVEL.averageLevel({ target: 7.8 }),
+									],
+									range: [
+										-10000, -3000, -1000, 2, 476, 867, 1066, 1701, 1914, 2025,
+									],
+									x: params.techLevel,
+								}),
+							),
 							planetRadiusKm: params.planetRadiusKm,
 							eraActiveMask: eraStatehoodMask,
 							agrarian: params.agrarianShare ?? null,

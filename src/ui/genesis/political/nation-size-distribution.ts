@@ -28,18 +28,6 @@ export function sizeBucketColor(bucket: number): string {
 	]
 }
 
-const MAX_OVERLORD_DEPTH = 8
-
-function realmRoot(frame: WorldFrame, nation: number): number {
-	let current = nation
-	for (let depth = 0; depth < MAX_OVERLORD_DEPTH; depth++) {
-		const overlord = frame.nations.get(current)?.relations.overlord ?? -1
-		if (overlord < 0) return current
-		current = overlord
-	}
-	return current
-}
-
 export function buildNationSizeDistribution(
 	frame: WorldFrame,
 ): DistributionBucket[] {
@@ -54,8 +42,7 @@ export function buildNationSizeDistribution(
 			status === PROVINCE_STATUS.code.stateless
 		)
 			continue
-		const root = frame.provinceStatus ? realmRoot(frame, nation) : nation
-		owned.set(root, (owned.get(root) ?? 0) + 1)
+		owned.set(nation, (owned.get(nation) ?? 0) + 1)
 	}
 	const nationsBySize = new Array<number>(TARGET_PROFILE.bucketCount).fill(0)
 	for (const size of owned.values())

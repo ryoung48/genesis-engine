@@ -4,6 +4,38 @@ A log of what has been measured, tried and ruled out while trying to raise Clima
 
 All numbers are on the imported Earth (`CLIMATE_EARTH.importWorld()`, seed 14963991, 204k points), land cells with observed climate. Run reports land in `stats/climate/<timestamp>-<title>/results.json`, which is gitignored and stays local.
 
+## Frozen observed PASTA ruleset (2026-11-28)
+
+The observed labels come from the PASTA classifier run on observed climate, so a threshold shared with the model changes the correct answers along with the model's. The observed path now uses `FROZEN_OBSERVED_THRESHOLDS` and the model path `MODEL_THRESHOLDS` (`classification/pasta/index.ts`). Tune only the model set. `pastaGintThreshold` and the growing-degree-day formula constants are still shared.
+
+Freezing the observed set, with its desert aridity cutoff at 0.06 and the model's still at 0.12, relabels 3.8% of scored land from observed desert to semidesert, leaves every model label unchanged, and moves PASTA exact match from 43.9% to 44.3%. The PASTA numbers in the sections below used the shared ruleset (desert cutoff 0.12 on both sides) and don't compare directly. The swap diagnostics classify model inputs with the observed ruleset, so "model through the observed path" now includes the ruleset difference.
+
+Thresholds tuned against labels that move with them are not usable: tuning both sides together reached 68.2% by relabelling 58.9% of observed land, and the score also rose on held-out longitude blocks.
+
+With the frozen set and the model thresholds as they were then, changing only the model's desert cutoff gave:
+
+| Model desert cutoff | 0.06 | 0.08 | 0.10 | 0.12 | 0.16 | 0.20 (no semidesert) |
+|---|---|---|---|---|---|---|
+| PASTA exact (%) | 43.98 | 44.52 | 44.49 | 44.31 | 43.85 | 43.32 |
+
+Exact match has no term for class totals. Removing a model class raises it whenever the cells given that label are observed as the replacement class more often than as the removed one, so it does not guard against a class disappearing.
+
+### Model retune with per-class limits (2026-11-28)
+
+A greedy search over the model thresholds (the best single change of at least 0.05 points, then coupled pairs when no single change qualified) maximised exact match under two limits per class: the gap between model and observed share may not grow by more than 0.5 points over its starting value, and the model share must stay at least half of the smaller of its starting and observed shares. The result is in `MODEL_THRESHOLDS`.
+
+| Measure | Before | Retuned | Same search without limits (not applied) |
+|---|---|---|---|
+| PASTA exact (%) | 44.3 | 47.9 | 50.7 |
+| Macro-F1, classes at least 0.5% of observed land (%) | 34.5 | 37.4 | 35.9 |
+| Total class share mismatch (% of land) | 14.3 | 9.3 | 19.4 |
+
+- Fitting on alternate 30° longitude blocks and scoring the others gave 43.4 → 46.4 and 45.3 → 46.3, so expect 1–3 points on unseen regions rather than 3.6. Several values differ between the two fits, among them the semidesert, desert, rainforest and boreal cutoffs.
+- The unlimited search removed tropical and subtropical moist savanna (`TUs`, `CTs`).
+- The share-gap limit compares the size of the gap, not its sign. Warm semidesert went from 3.1 points under its observed share to 3.2 over.
+- Some classes match less often than before, among them warm desert (3.2 → 2.55 points of land correct) and cool dry savanna (1.59 → 0.85). Koppen exact is unchanged.
+- 21.2% of Earth land and 1.25% of ocean changed model label, the ocean almost all cool to tropical. The bench does not score ocean. On the default generated planet, 21.5% of land changed and no class disappeared; there is no reference to say whether that is more accurate.
+
 ## Where the PASTA points go
 
 PASTA exact match is 43.98%. Swapping one model input at a time into the observed classifier path (`climatev2-pasta-misses` diagnostic) shows what each input's errors cost on their own:

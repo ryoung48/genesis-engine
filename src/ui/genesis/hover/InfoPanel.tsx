@@ -152,10 +152,6 @@ interface InfoPanelProps {
 	hoverWindMonthly: Array<{ speedMs: number; dir: string }> | null
 	showWindArrows?: boolean
 	showRivers?: boolean
-	showGdd?: boolean
-	showGint?: boolean
-	showPet?: boolean
-	showAet?: boolean
 	showOceanCurrentOverlay?: boolean
 	colorMode: ColorMode
 	dangerSubMode: "earthquake" | "volcanic" | "cyclone" | "tornado" | "tidal"
@@ -249,10 +245,6 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	hoverWindMonthly,
 	showWindArrows = false,
 	showRivers = false,
-	showGdd = false,
-	showGint = false,
-	showPet = false,
-	showAet = false,
 	showOceanCurrentOverlay = false,
 	colorMode,
 	dangerSubMode,
@@ -700,6 +692,30 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 						{colorMode === "pastaClimate" && hoverIceSummary && (
 							<Row label="Ice" value={hoverIceSummary} />
 						)}
+						{colorMode === "ar" &&
+							hoverRegion !== null &&
+							chartData?.isLand && (
+								<Row
+									label="AR"
+									value={(activePastaDebug?.ar[hoverRegion] ?? 0).toFixed(2)}
+								/>
+							)}
+						{colorMode === "grs" &&
+							hoverRegion !== null &&
+							chartData?.isLand && (
+								<Row
+									label="GrS"
+									value={(activePastaDebug?.grs[hoverRegion] ?? 0).toFixed(2)}
+								/>
+							)}
+						{colorMode === "gar" &&
+							hoverRegion !== null &&
+							chartData?.isLand && (
+								<Row
+									label="GAR"
+									value={(activePastaDebug?.gar[hoverRegion] ?? 0).toFixed(2)}
+								/>
+							)}
 						{colorMode === "terrainFeatures" &&
 							terrainFeatureSwatches.length > 0 && (
 								<MultiSwatchRow
@@ -1309,7 +1325,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 								/>
 							)
 						)}
-						{showPet && !!chartData?.isLand && (
+						{colorMode === "pet" && !!chartData?.isLand && (
 							<SeriesBars
 								values={chartData.pet}
 								labels={MONTH_SHORT}
@@ -1336,7 +1352,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 								showValues
 							/>
 						)}
-						{showAet &&
+						{colorMode === "aet" &&
 							!!chartData?.isLand &&
 							chartData.aet.some((v) => v > 0) && (
 								<SeriesBars
@@ -1365,7 +1381,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									showValues
 								/>
 							)}
-						{showGdd &&
+						{colorMode === "gdd" &&
 							pastaMonthlyData &&
 							!!chartData?.isLand &&
 							(() => {
@@ -1393,31 +1409,27 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									/>
 								)
 							})()}
-						{showGint && pastaMonthlyData && !!chartData?.isLand && (
-							<SeriesBars
-								values={pastaMonthlyData.gint}
-								labels={MONTH_SHORT}
-								label="GInt"
-								colorForValue={(value) => gintColor(value)}
-								activeIndex={activeBarIndex}
-								summary={buildSummary(
-									activePastaDebug?.gint[hoverRegion] !== undefined
-										? activePastaDebug.gint[hoverRegion] >= 99999
-											? 12
-											: activePastaDebug.gint[hoverRegion]
-										: undefined,
-									{
+						{colorMode === "gint" &&
+							pastaMonthlyData &&
+							!!chartData?.isLand && (
+								<SeriesBars
+									values={pastaMonthlyData.gint}
+									labels={MONTH_SHORT}
+									label="GInt"
+									colorForValue={(value) => gintColor(value)}
+									activeIndex={activeBarIndex}
+									summary={buildSummary(activePastaDebug?.gint[hoverRegion], {
 										prefix: "ANN",
-										formatValue: (value) => value.toFixed(0),
-									},
-								)}
-								formatValue={(value) => value.toFixed(0)}
-								tooltipLabel={({ index, value }) =>
-									`${monthLabels[index + 1]}: ${value.toFixed(0)}`
-								}
-								showValues
-							/>
-						)}
+										formatValue: (value) =>
+											value >= 99999 ? "∞" : `${value.toFixed(0)} °C·d`,
+									})}
+									formatValue={(value) => value.toFixed(0)}
+									tooltipLabel={({ index, value }) =>
+										`${monthLabels[index + 1]}: ${value.toFixed(0)}`
+									}
+									showValues
+								/>
+							)}
 						{(colorMode === "oceanCurrents" || showOceanCurrentOverlay) &&
 							hasCurrentImpact &&
 							hoverOceanCurrents !== null && (

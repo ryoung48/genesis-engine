@@ -26,7 +26,7 @@ export type LandmarkType =
 	| "lake"
 
 export interface ComputeLandmarksParams {
-	mesh: SphereMesh
+	mesh: Pick<SphereMesh, "numRegions" | "adjOffset" | "adjList" | "regionArea">
 	isLand: Uint8Array
 }
 

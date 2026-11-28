@@ -12,6 +12,8 @@ export interface PlaceCountriesParams {
 	seed: number
 	maxSpreadRad: number
 	targets: number[]
+	// [JUSTIFICATION] Only simulation placement supplies physical-area targets.
+	targetAreasKm2?: number[]
 	policy: PlacementPolicy
 	// [JUSTIFICATION] null where any province may hold a capital, unweighted (fast history).
 	agrarian: Float32Array | null

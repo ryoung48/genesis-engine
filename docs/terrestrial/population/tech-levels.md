@@ -154,19 +154,20 @@ The final city sizes use each realm's population-weighted TL (`TECH_LEVEL.realmL
 
 ## State-held land and realm sizes
 
-The start's state-held share of settled land (`TECH_LEVEL.stateHeld`) and its realm-size distribution (`TECH_LEVEL.sizePlan`) are interpolated by T̄.
+The start's state-held share of settled land (`TECH_LEVEL.stateHeld`) is interpolated by T̄. Procedural nation placement uses the country-count shares and conditional area means from [distribution history](../politics/distribution-history.md#measured-targets). It maps T̄ to the corresponding reference year and projects the historical distribution onto the state-held area in units of 10,000 km². Thus a larger state-held area produces more target nations at the same reference profile. Placement grows each nation by the physical area of its provinces; indivisible provinces, available capitals and geography can prevent an exact match. `TECH_LEVEL.sizePlan` supplies the fallback province-count profile for callers without physical areas.
 
 **State-held share:**
 
-| T̄ | 0 | 0.19 | 1.8 | 2.1 | 2.35 | 2.45 | 3.5 | 5.1 | 7.8 |
-|---|---|---|---|---|---|---|---|---|---|
-| Share | 0 | 0.08 | 0.3285 | 0.3669 | 0.4635 | 0.4682 | 0.7191 | 1 | 1 |
+| T̄ | 0 | 0.19 | 0.5 | 0.56 | 0.8 | 1 | 1.8 | 2.1 | 2.35 | 2.45 | 3.5 | 5.1 | 7.8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Share | 0 | 0 | 0.002 | 0.005 | 0.02 | 0.05 | 0.3285 | 0.3669 | 0.4635 | 0.4682 | 0.7191 | 1 | 1 |
 
 - Measured from EU4 extended-timeline owned area over 113.80 M km² of habitable land, at 2, 476, 867, 1066 and 1701.
 - 1914 and 2025 exceed the habitable area, because EU4 owns land the model counts as desolate, so they are capped at 1.
-- Neolithic is the old era value.
+- **Early states.** The 0.19 anchor has no state-held land. The 0.5 anchor (leader TL 1.4, associated with 3000 BCE in the population table) holds 0.2% of settled land; 0.56 holds 0.5%, 0.8 holds 2%, and 1 holds 5%. These are design estimates rather than measured global shares. [Spencer (2010)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2867764/) places early state formation at Uruk around 3500 BCE and Egypt's unification around 3100 BCE; [Heldring (2025, revised 2026)](https://www.nber.org/system/files/working_papers/w34370/w34370.pdf) lists Uruk at 200–2,100 km² and early Egypt at 50,000–110,000 km². The 0.2% anchor represents roughly 200,000 km² on a world with 100 million km² of settled land, allowing several early states at the model's coarse province resolution. Intermediates provide a gradual transition to the existing 2 CE anchor; neither the exact percentages nor a worldwide count are archaeological measurements. Settled stateless communities still exist without a nation.
+- The procedural historical-profile clock maps T̄ 0 to 10000 BCE, 0.5 to 3000 BCE and 1 to 1000 BCE, consistent with the population anchors above. These dates select reference profiles; the planet's own start year remains independently computed.
 
-**Realm-size shares** (% of state-held land; buckets in provinces of about 10,000 km²):
+**Fallback realm-size shares** (% of state-held land; buckets in provinces of about 10,000 km²):
 
 | T̄ | Anchor | 1 | 2–4 | 5–9 | 10–24 | 25–49 | 50–100 | 101+ | 101+ upper bound |
 |---|---|---|---|---|---|---|---|---|---|
@@ -178,11 +179,11 @@ The start's state-held share of settled land (`TECH_LEVEL.stateHeld`) and its re
 | 2.45 | EU4 1066 | 2.63 | 9.44 | 12.83 | 24.79 | 15.13 | 10.93 | 24.25 | 224 |
 | 3.5 | EU4 1701 | 1.34 | 3.97 | 6.62 | 11.60 | 7.64 | 8.85 | 59.98 | 794 |
 | 5.1 | EU4 1914 | 0.17 | 0.72 | 0.69 | 3.04 | 2.34 | 5.39 | 87.64 | 788 |
-| 7.8 | EU4 2025 | 0.21 | 0.60 | 1.19 | 3.97 | 6.95 | 14.35 | 72.73 | 599 |
+| 6.866666667 | EU4 2025 (leader TL 7.8) | 0.21 | 0.60 | 1.19 | 3.97 | 6.95 | 14.35 | 72.73 | 599 |
 
 - **EU4 rows** are country count × conditional mean size from [distribution history](../politics/distribution-history.md), renormalised to land.
 - **Neolithic and Bronze rows** are the old era weights and have no recorded source. The old Iron Age weights were dropped.
-- **Above 7.8** the 2025 shape is held flat.
+- **Above leader TL 7.8** the 2025 shape is held flat. The 1914 row remains at average TL 5.1 (leader TL 6.19); the profile interpolates between it and the 2025 row.
 - **101+ upper bound.** `NATIONS` spreads a bucket's realms evenly between its bounds, so the bound is 2 × EU4's mean 101+ size − 101.
 - **Default start.** At the default 2.35, both curves equal the old 867 start exactly. The history run's year-keyed target profile is unchanged.
 

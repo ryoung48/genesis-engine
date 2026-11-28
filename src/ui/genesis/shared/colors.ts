@@ -77,6 +77,30 @@ export type ColorMode =
 	| "eu5Topography"
 	| "eu5Vegetation"
 	| "eu5Climate"
+	| ClimateLayerMode
+
+export type ClimateLayerMode =
+	| "gdd"
+	| "gint"
+	| "pet"
+	| "aet"
+	| "ar"
+	| "gar"
+	| "grs"
+
+export const CLIMATE_LAYER_MODES: readonly ClimateLayerMode[] = [
+	"gdd",
+	"gint",
+	"pet",
+	"aet",
+	"ar",
+	"gar",
+	"grs",
+]
+
+export function isClimateLayerMode(value: string): value is ClimateLayerMode {
+	return (CLIMATE_LAYER_MODES as readonly string[]).includes(value)
+}
 
 /**
  * EU5 (Project Caesar) location category labels, in the fixed alphabetical
@@ -343,6 +367,57 @@ export function earthquakeLandColor(score: number): [number, number, number] {
 export function volcanicLandColor(score: number): [number, number, number] {
 	const t = Math.max(0, Math.min(1, score))
 	return [1 - 0.3 * t, 1 - 0.9 * t, 1 - t]
+}
+
+const CLIMATE_LAYER_RAMPS: Record<ClimateLayerMode, RgbColor[]> = {
+	gdd: ["#ffffff", "#bbf7d0", "#4ade80", "#16a34a", "#14532d"].map(
+		COLOR_INTERPOLATION.cssColorToRgb,
+	),
+	gint: ["#f97316", "#fbbf24", "#67e8f9", "#f1f5f9"].map(
+		COLOR_INTERPOLATION.cssColorToRgb,
+	),
+	pet: ["#e0f2fe", "#38bdf8", "#fbbf24", "#f97316", "#b91c1c"].map(
+		COLOR_INTERPOLATION.cssColorToRgb,
+	),
+	aet: ["#fef3c7", "#65a30d", "#059669", "#0891b2", "#1d4ed8"].map(
+		COLOR_INTERPOLATION.cssColorToRgb,
+	),
+	ar: ["#a16207", "#fde68a", "#65a30d", "#0891b2", "#1d4ed8"].map(
+		COLOR_INTERPOLATION.cssColorToRgb,
+	),
+	grs: ["#a16207", "#fde68a", "#65a30d", "#0891b2", "#1d4ed8"].map(
+		COLOR_INTERPOLATION.cssColorToRgb,
+	),
+	gar: ["#a16207", "#fde68a", "#65a30d", "#0891b2", "#1d4ed8"].map(
+		COLOR_INTERPOLATION.cssColorToRgb,
+	),
+}
+
+const CLIMATE_LAYER_MAX: Record<ClimateLayerMode, number> = {
+	gdd: 4000,
+	gint: 5475,
+	pet: 1600,
+	aet: 1600,
+	ar: 1,
+	gar: 1,
+	grs: 2,
+}
+
+export type ClimateLayerColorInput = {
+	layer: ClimateLayerMode
+	value: number
+}
+
+export function climateLayerColor({
+	layer,
+	value,
+}: ClimateLayerColorInput): [number, number, number] {
+	return COLOR_INTERPOLATION.quantizeRgb(
+		COLOR_INTERPOLATION.sampleBasisColorStops({
+			stops: CLIMATE_LAYER_RAMPS[layer],
+			t: Math.max(0, Math.min(1, value / CLIMATE_LAYER_MAX[layer])),
+		}),
+	)
 }
 
 export function populationColor(

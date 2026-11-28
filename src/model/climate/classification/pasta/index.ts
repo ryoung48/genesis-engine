@@ -10,6 +10,7 @@ import type {
 	GddTotalParams,
 	GdmParams,
 	PastaDebug,
+	PastaThresholds,
 	PastaZoneCellsParams,
 } from "@/model/climate/classification/pasta/types"
 import { CALENDAR } from "@/model/climate/shared/calendar"
@@ -232,22 +233,50 @@ const PASTA_NAMES: Record<(typeof pastaLabels)[number], string> = {
 	Ahe: "Hyperseasonal Desert",
 }
 
-const TH_COOL = 10
+const MODEL_THRESHOLDS: PastaThresholds = {
+	cool: 10,
+	cold: -10,
+	frigid: -35,
+	hot: 50,
+	torrid: 70,
+	boil: 100,
+	iceThickness: 100,
+	iceWarmest: 0,
+	barrenGddz: 50,
+	semidesertAr: 0.2,
+	desertAr: 0.12,
+	tundraGdd: 350,
+	drySavannaGar: 0.5,
+	lowGrs: 0.9,
+	rainforestAr: 0.9,
+	rainforestGsPrecipToPet: 1.1,
+	hyperpluvialEvr: 0.4,
+	forestAr: 0.75,
+	borealGdd: 1300,
+	pluvialGsPrecipToPet: 2.5,
+}
 
-const TH_COLD = -10
-
-const TH_FRIGID = -35
-
-const TH_HOT = 50
-
-const TH_TORRID = 70
-
-const TH_BOIL = 100
-
-const OCEAN = {
-	torrid: TH_TORRID,
-	hot: TH_HOT,
-	cold: TH_COOL,
+const FROZEN_OBSERVED_THRESHOLDS: PastaThresholds = {
+	cool: 10,
+	cold: -10,
+	frigid: -35,
+	hot: 50,
+	torrid: 70,
+	boil: 100,
+	iceThickness: 100,
+	iceWarmest: 0,
+	barrenGddz: 50,
+	semidesertAr: 0.2,
+	desertAr: 0.06,
+	tundraGdd: 350,
+	drySavannaGar: 0.5,
+	lowGrs: 0.9,
+	rainforestAr: 0.9,
+	rainforestGsPrecipToPet: 1.1,
+	hyperpluvialEvr: 0.4,
+	forestAr: 0.75,
+	borealGdd: 1300,
+	pluvialGsPrecipToPet: 2.5,
 }
 
 const Z = Object.fromEntries(
@@ -365,6 +394,7 @@ function classifyOcean({
 	dpm,
 	warmest,
 	coldest,
+	thresholds,
 }: ClassifyOceanParams): { zone: number } {
 	// Only need gddz for ocean classification
 	for (let m = 0; m < 12; m++) {
@@ -392,17 +422,17 @@ function classifyOcean({
 
 	let zone: number
 	if (seaIceMonths === 12) zone = Z.Ofi
-	else if (seaIceMonths > 0) zone = gddz >= 50 ? Z.Ofd : Z.Ofg
-	else if (gddz < 50) zone = Z.Og
-	else if (warmest > OCEAN.torrid) zone = Z.Or
-	else if (coldest > OCEAN.cold) zone = warmest > OCEAN.hot ? Z.Oh : Z.Ot
-	else if (warmest > OCEAN.hot) zone = Z.Oe
+	else if (seaIceMonths > 0)
+		zone = gddz >= thresholds.barrenGddz ? Z.Ofd : Z.Ofg
+	else if (gddz < thresholds.barrenGddz) zone = Z.Og
+	else if (warmest > thresholds.torrid) zone = Z.Or
+	else if (coldest > thresholds.cool)
+		zone = warmest > thresholds.hot ? Z.Oh : Z.Ot
+	else if (warmest > thresholds.hot) zone = Z.Oe
 	else zone = Z.Oc
 
 	return { zone }
 }
-
-const ICE_THRESHOLD = 100
 
 function classifyLand({
 	temps,
@@ -420,11 +450,13 @@ function classifyLand({
 	gintThreshold,
 	warmest,
 	coldest,
+	thresholds,
 }: ClassifyLandParams): {
 	zone: number
 	ar: number
 	gdd: number
 	gar: number
+	grs: number
 	gint: number
 } {
 	let annualPrecip = 0
@@ -495,38 +527,38 @@ function classifyLand({
 	const grs = aetAvg > 0 ? gpr / aetAvg : 1
 	const evr = annualPrecip > 0 ? aetSum / annualPrecip : 1
 	const gsPrecipToPet = petGdd > 0 ? precGdd / petGdd : 1
-	const cool = coldest > TH_COLD && coldest <= TH_COOL
-	const cold = coldest > TH_FRIGID && coldest <= TH_COLD
-	const hot = warmest >= TH_HOT && warmest < TH_TORRID
-	const torrid = warmest >= TH_TORRID && warmest < TH_BOIL
-	const lowGrS = grs < 0.9
-	const pluvial = gsPrecipToPet > 2.5
-	const groupT = warmest < TH_HOT && coldest > TH_COOL
-	const groupC = warmest < TH_HOT && coldest <= TH_COOL
-	const groupH = warmest >= TH_HOT && coldest > TH_COOL
+	const cool = coldest > thresholds.cold && coldest <= thresholds.cool
+	const cold = coldest > thresholds.frigid && coldest <= thresholds.cold
+	const hot = warmest >= thresholds.hot && warmest < thresholds.torrid
+	const torrid = warmest >= thresholds.torrid && warmest < thresholds.boil
+	const lowGrS = grs < thresholds.lowGrs
+	const pluvial = gsPrecipToPet > thresholds.pluvialGsPrecipToPet
+	const groupT = warmest < thresholds.hot && coldest > thresholds.cool
+	const groupC = warmest < thresholds.hot && coldest <= thresholds.cool
+	const groupH = warmest >= thresholds.hot && coldest > thresholds.cool
 
 	// Ice classification per Pasta spec:
 	// CI if MinIce > 10cm, BUT persistent ice removed if absolute max temp > 0°C
 	let zone: number
-	if (iceVal > ICE_THRESHOLD && warmest <= 0) {
+	if (iceVal > thresholds.iceThickness && warmest <= thresholds.iceWarmest) {
 		zone = Z.CI
-	} else if (gddz < 50) {
+	} else if (gddz < thresholds.barrenGddz) {
 		if (groupT) zone = Z.TG
 		else if (groupC) zone = Z.CG
 		else if (groupH) zone = Z.HG
 		else zone = Z.EG
-	} else if (ar < 0.2) {
-		if (ar < 0.12) {
-			// should be 0.06
-			if (warmest < TH_TORRID && coldest > TH_COLD) zone = Z.Aha
-			else if (warmest < TH_TORRID) zone = Z.Ahc
-			else if (coldest > TH_COLD) zone = Z.Ahh
+	} else if (ar < thresholds.semidesertAr) {
+		if (ar < thresholds.desertAr) {
+			if (warmest < thresholds.torrid && coldest > thresholds.cold) zone = Z.Aha
+			else if (warmest < thresholds.torrid) zone = Z.Ahc
+			else if (coldest > thresholds.cold) zone = Z.Ahh
 			else zone = Z.Ahe
-		} else if (warmest < TH_TORRID && coldest > TH_COLD) zone = Z.Ada
-		else if (warmest < TH_TORRID) zone = Z.Adc
-		else if (coldest > TH_COLD) zone = Z.Adh
+		} else if (warmest < thresholds.torrid && coldest > thresholds.cold)
+			zone = Z.Ada
+		else if (warmest < thresholds.torrid) zone = Z.Adc
+		else if (coldest > thresholds.cold) zone = Z.Adh
 		else zone = Z.Ade
-	} else if (gdd < 350) {
+	} else if (gdd < thresholds.tundraGdd) {
 		if (groupT) zone = Z.TF
 		else if (groupC) zone = cool ? Z.CFa : Z.CFb
 		else if (groupH) {
@@ -537,23 +569,41 @@ function classifyLand({
 		else zone = Z.EFb
 	} else if (groupT) {
 		const eu = gint < gintThreshold
-		if (gar < 0.5) {
+		if (gar < thresholds.drySavannaGar) {
 			zone = eu ? (pluvial ? Z.TUAp : Z.TUA) : pluvial ? Z.TQAp : Z.TQA
 		} else if (eu) {
-			if (ar > 0.9 && gsPrecipToPet > 1.1) zone = evr < 0.4 ? Z.TUrp : Z.TUr
-			else if (ar > 0.75) zone = pluvial ? Z.TUfp : Z.TUf
+			if (
+				ar > thresholds.rainforestAr &&
+				gsPrecipToPet > thresholds.rainforestGsPrecipToPet
+			)
+				zone = evr < thresholds.hyperpluvialEvr ? Z.TUrp : Z.TUr
+			else if (ar > thresholds.forestAr) zone = pluvial ? Z.TUfp : Z.TUf
 			else zone = pluvial ? Z.TUsp : Z.TUs
 		} else {
-			zone = ar > 0.75 ? (pluvial ? Z.TQfp : Z.TQf) : pluvial ? Z.TQsp : Z.TQs
+			zone =
+				ar > thresholds.forestAr
+					? pluvial
+						? Z.TQfp
+						: Z.TQf
+					: pluvial
+						? Z.TQsp
+						: Z.TQs
 		}
 	} else if (groupC) {
-		if (gar < 0.5) {
+		if (gar < thresholds.drySavannaGar) {
 			if (lowGrS) zone = cool ? Z.CAMa : Z.CAMb
 			else zone = cool ? (pluvial ? Z.CAap : Z.CAa) : pluvial ? Z.CAbp : Z.CAb
 		} else if (lowGrS) zone = cool ? Z.CMa : Z.CMb
 		else if (gint < gintThreshold && cool) {
-			zone = ar > 0.75 ? (pluvial ? Z.CTfp : Z.CTf) : pluvial ? Z.CTsp : Z.CTs
-		} else if (gdd < 1300) {
+			zone =
+				ar > thresholds.forestAr
+					? pluvial
+						? Z.CTfp
+						: Z.CTf
+					: pluvial
+						? Z.CTsp
+						: Z.CTs
+		} else if (gdd < thresholds.borealGdd) {
 			if (cool) zone = pluvial ? Z.CEap : Z.CEa
 			else if (cold) zone = pluvial ? Z.CEbp : Z.CEb
 			else zone = pluvial ? Z.CEcp : Z.CEc
@@ -561,7 +611,7 @@ function classifyLand({
 			zone = cool ? (pluvial ? Z.CDap : Z.CDa) : pluvial ? Z.CDbp : Z.CDb
 		}
 	} else if (groupH) {
-		if (gar < 0.5) {
+		if (gar < thresholds.drySavannaGar) {
 			if (lowGrS) {
 				if (hot) zone = Z.HAMa
 				else if (torrid) zone = Z.HAMb
@@ -574,18 +624,32 @@ function classifyLand({
 			else if (torrid) zone = Z.HMb
 			else zone = Z.HMc
 		} else if (gint < gintThreshold && hot) {
-			zone = ar > 0.75 ? (pluvial ? Z.HTfp : Z.HTf) : pluvial ? Z.HTsp : Z.HTs
+			zone =
+				ar > thresholds.forestAr
+					? pluvial
+						? Z.HTfp
+						: Z.HTf
+					: pluvial
+						? Z.HTsp
+						: Z.HTs
 		} else if (hot) zone = pluvial ? Z.HDap : Z.HDa
 		else if (torrid) zone = pluvial ? Z.HDbp : Z.HDb
 		else zone = pluvial ? Z.HDcp : Z.HDc
 	} else {
 		const ss = hot && cool
-		if (gar < 0.5) {
+		if (gar < thresholds.drySavannaGar) {
 			if (lowGrS) zone = ss ? Z.EAMa : Z.EAMb
 			else zone = ss ? (pluvial ? Z.EAap : Z.EAa) : pluvial ? Z.EAbp : Z.EAb
 		} else if (lowGrS) zone = ss ? Z.EMa : Z.EMb
 		else if (gint < gintThreshold && ss) {
-			zone = ar > 0.75 ? (pluvial ? Z.ETfp : Z.ETf) : pluvial ? Z.ETsp : Z.ETs
+			zone =
+				ar > thresholds.forestAr
+					? pluvial
+						? Z.ETfp
+						: Z.ETf
+					: pluvial
+						? Z.ETsp
+						: Z.ETs
 		} else {
 			zone = ss ? (pluvial ? Z.EDap : Z.EDa) : pluvial ? Z.EDbp : Z.EDb
 		}
@@ -596,6 +660,7 @@ function classifyLand({
 		ar,
 		gdd,
 		gar,
+		grs,
 		gint,
 	}
 }
@@ -613,6 +678,7 @@ function computePastaZones({
 	params,
 	iceThickness,
 	seaIceMonths,
+	thresholds,
 }: ComputePastaZonesParams): { zones: Uint8Array; debug: PastaDebug } {
 	const N = mesh.numRegions
 	const cls = STAR.isValidSpectralClass(params.spectralClass)
@@ -625,6 +691,7 @@ function computePastaZones({
 		ar: PARALLEL.shared(new Float32Array(N)),
 		gdd: PARALLEL.shared(new Float32Array(N)),
 		gar: PARALLEL.shared(new Float32Array(N)),
+		grs: PARALLEL.shared(new Float32Array(N)),
 		gint: PARALLEL.shared(new Float32Array(N)),
 		gdd_monthly: PARALLEL.shared(new Float32Array(12 * N)),
 		gint_monthly: PARALLEL.shared(new Float32Array(12 * N)),
@@ -649,6 +716,7 @@ function computePastaZones({
 			dpm: CALENDAR.earthDaysPerMonth(params),
 			parFactor: STAR.getStarPARFactor({ cls, subtype: params.starSubtype }),
 			gintThreshold: params.pastaGintThreshold,
+			thresholds,
 			zones,
 			...fields,
 		},
@@ -659,6 +727,7 @@ function computePastaZones({
 			ar: PARALLEL.local(fields.ar),
 			gdd: PARALLEL.local(fields.gdd),
 			gar: PARALLEL.local(fields.gar),
+			grs: PARALLEL.local(fields.grs),
 			gint: PARALLEL.local(fields.gint),
 			gdd_monthly: PARALLEL.local(fields.gdd_monthly),
 			gint_monthly: PARALLEL.local(fields.gint_monthly),
@@ -684,10 +753,12 @@ function pastaZoneCells({
 	dpm,
 	parFactor,
 	gintThreshold,
+	thresholds,
 	zones,
 	ar,
 	gdd,
 	gar,
+	grs,
 	gint,
 	gdd_monthly,
 	gint_monthly,
@@ -729,6 +800,7 @@ function pastaZoneCells({
 				dpm,
 				warmest,
 				coldest,
+				thresholds,
 			})
 			zones[r] = result.zone
 		} else {
@@ -754,11 +826,13 @@ function pastaZoneCells({
 				gintThreshold: gintThreshold,
 				warmest,
 				coldest,
+				thresholds,
 			})
 			zones[r] = result.zone
 			ar[r] = result.ar
 			gdd[r] = result.gdd
 			gar[r] = result.gar
+			grs[r] = result.grs
 			gint[r] = result.gint === Infinity ? 99999 : result.gint
 			for (let m = 0; m < 12; m++) {
 				gdd_monthly[m * N + r] = mGDD[m]
@@ -790,6 +864,7 @@ function assignPastaClimate({
 		params,
 		iceThickness,
 		seaIceMonths: climate.sea_ice_months,
+		thresholds: MODEL_THRESHOLDS,
 	})
 }
 
@@ -855,6 +930,7 @@ function assignEarthPastaClimate({
 		params,
 		iceThickness,
 		seaIceMonths: climate.sea_ice_months,
+		thresholds: FROZEN_OBSERVED_THRESHOLDS,
 	})
 }
 

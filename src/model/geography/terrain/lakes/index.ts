@@ -1,5 +1,6 @@
 import { ENDORHEIC } from "@/model/geography/terrain/endorheic"
 import { GROUNDWATER_CONFIG } from "@/model/geography/terrain/groundwater-config"
+import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import type {
 	ComputeLakeSurfaceParams,
 	ComputeLakesParams,
@@ -9,6 +10,7 @@ import type {
 	SelectCompactLakeFallbackParams,
 	SelectConnectedLakeCellsParams,
 	TrimLakeCorridorsParams,
+	TypeEnclosedWaterParams,
 } from "@/model/geography/terrain/lakes/types"
 import { MinHeap } from "@/model/shared/min-heap"
 
@@ -389,6 +391,11 @@ function computeLakes({
 	const areaM2 = new Float64Array(N)
 	const r2 = planetRadiusKm * planetRadiusKm * 1e6
 	for (let r = 0; r < N; r++) areaM2[r] = mesh.regionArea[r] * r2
+	const deficitMm = ENDORHEIC.evaporationDeficit({
+		petMonthly,
+		rainfallAnnual: rainfall.annual,
+		numRegions: N,
+	})
 	const sill = new Float32Array(nextBasin)
 	for (let bid = 0; bid < nextBasin; bid++)
 		sill[bid] = waterLevel[layout.lowest[bid]]
@@ -399,11 +406,7 @@ function computeLakes({
 		terminal: basinTerminal,
 		inflowM3s: basinInflow,
 		sill,
-		deficitMm: ENDORHEIC.evaporationDeficit({
-			petMonthly,
-			rainfallAnnual: rainfall.annual,
-			numRegions: N,
-		}),
+		deficitMm,
 		areaM2,
 		secondsPerYear,
 		floorFraction: GROUNDWATER_CONFIG.panFloorFraction,
@@ -411,7 +414,6 @@ function computeLakes({
 
 	const EVAP_RATE = 1200 // mm/cell/yr — hot open-water evaporation
 	const DESERT_THRESHOLD = 250 // mm/yr — below this, too arid for lakes
-
 	for (let bid = 0; bid < nextBasin; bid++) {
 		const allCells = basinCells[bid]
 		if (basinTerminal[bid]) {
@@ -484,6 +486,61 @@ function computeLakes({
 			continue
 		isLand[r] = 0
 		lakeKind[r] = waterKind[r]
+	}
+	typeEnclosedWater({
+		mesh,
+		isLand,
+		lakeKind,
+		basinId,
+		basinInflow,
+		basinEvaporation,
+	})
+}
+
+function dominantBasin(cells: number[], basinId: Int32Array): number {
+	const counts = new Map<number, number>()
+	for (const r of cells) {
+		if (basinId[r] < 0) continue
+		counts.set(basinId[r], (counts.get(basinId[r]) ?? 0) + 1)
+	}
+	let best = -1
+	let bestCount = 0
+	for (const [bid, count] of counts) {
+		if (count > bestCount) {
+			best = bid
+			bestCount = count
+		}
+	}
+	return best
+}
+
+function typeEnclosedWater({
+	mesh,
+	isLand,
+	lakeKind,
+	basinId,
+	basinInflow,
+	basinEvaporation,
+}: TypeEnclosedWaterParams): void {
+	const landmarks = LANDMARKS.computeLandmarks({ mesh, isLand })
+	const pockets: number[][] = Array.from(
+		{ length: landmarks.count },
+		(): number[] => [],
+	)
+	for (let r = 0; r < mesh.numRegions; r++) {
+		if (isLand[r] || lakeKind[r] !== lakeKindCode.none) continue
+		const id = landmarks.regionLandmark[r]
+		if (id < 0 || landmarks.type[id] !== LANDMARKS.landmarkTypeLake) continue
+		pockets[id].push(r)
+	}
+	for (const cells of pockets) {
+		const bid = dominantBasin(cells, basinId)
+		if (bid < 0) continue
+		const kind = ENDORHEIC.openLakeKind({
+			inflowM3s: basinInflow[bid],
+			evaporationM3s: basinEvaporation[bid],
+		})
+		for (const r of cells) lakeKind[r] = lakeKindCode[kind]
 	}
 }
 

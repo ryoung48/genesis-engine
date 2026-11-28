@@ -142,7 +142,10 @@ export interface SerializedGenesisWorld {
 	realClimateZones?: Uint8Array
 	pastaClimate: Uint8Array
 	pastaDebug?: {
+		ar: Float32Array
 		gdd: Float32Array
+		gar: Float32Array
+		grs: Float32Array
 		gint: Float32Array
 		gdd_monthly: Float32Array
 		gint_monthly: Float32Array
@@ -159,7 +162,10 @@ export interface SerializedGenesisWorld {
 	realKoppenClimate?: Uint8Array
 	realPastaClimate?: Uint8Array
 	realPastaDebug?: {
+		ar: Float32Array
 		gdd: Float32Array
+		gar: Float32Array
+		grs: Float32Array
 		gint: Float32Array
 		gdd_monthly: Float32Array
 		gint_monthly: Float32Array

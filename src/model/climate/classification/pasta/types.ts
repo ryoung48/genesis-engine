@@ -29,11 +29,35 @@ export type GddTotalParams = {
 	gintInterruptionThreshold: number | null
 }
 
+export type PastaThresholds = {
+	cool: number
+	cold: number
+	frigid: number
+	hot: number
+	torrid: number
+	boil: number
+	iceThickness: number
+	iceWarmest: number
+	barrenGddz: number
+	semidesertAr: number
+	desertAr: number
+	tundraGdd: number
+	drySavannaGar: number
+	lowGrs: number
+	rainforestAr: number
+	rainforestGsPrecipToPet: number
+	hyperpluvialEvr: number
+	forestAr: number
+	borealGdd: number
+	pluvialGsPrecipToPet: number
+}
+
 export type ClassifyOceanParams = PastaClassificationBuffers & {
 	seaIceMonths: number
 	dpm: number
 	warmest: number
 	coldest: number
+	thresholds: PastaThresholds
 }
 
 export type ClassifyLandParams = PastaClassificationBuffers & {
@@ -46,6 +70,7 @@ export type ClassifyLandParams = PastaClassificationBuffers & {
 	gintThreshold: number
 	warmest: number
 	coldest: number
+	thresholds: PastaThresholds
 }
 
 export type ComputePastaZonesParams = {
@@ -60,6 +85,7 @@ export type ComputePastaZonesParams = {
 	aetMonthly: Float32Array
 	params: GenesisParams
 	seaIceMonths: Uint8Array
+	thresholds: PastaThresholds
 	/** Omitted when no ice model has been computed. */
 	iceThickness?: Float32Array
 }
@@ -76,6 +102,7 @@ export type PastaDebug = {
 	ar: Float32Array
 	gdd: Float32Array
 	gar: Float32Array
+	grs: Float32Array
 	gint: Float32Array
 	gdd_monthly: Float32Array
 	gint_monthly: Float32Array
@@ -117,10 +144,12 @@ export interface PastaZoneCellsParams extends CellRange {
 	dpm: number
 	parFactor: number
 	gintThreshold: GenesisParams["pastaGintThreshold"]
+	thresholds: PastaThresholds
 	zones: Uint8Array
 	ar: Float32Array
 	gdd: Float32Array
 	gar: Float32Array
+	grs: Float32Array
 	gint: Float32Array
 	gdd_monthly: Float32Array
 	gint_monthly: Float32Array

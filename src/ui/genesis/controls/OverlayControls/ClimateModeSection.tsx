@@ -1,8 +1,11 @@
 import React from "react"
 import { CollapsibleSectionHeader } from "@/ui/components/composites/CollapsibleSectionHeader"
 import { RadioGroup } from "@/ui/components/primitives/RadioGroup"
-import { ToggleRow } from "@/ui/components/primitives/ToggleRow"
-import type { ColorMode } from "@/ui/genesis/shared/colors"
+import {
+	CLIMATE_LAYER_MODES,
+	type ColorMode,
+	isClimateLayerMode,
+} from "@/ui/genesis/shared/colors"
 import type { ClimateSubMode } from "./types"
 
 export interface ClimateModeSectionProps {
@@ -12,19 +15,24 @@ export interface ClimateModeSectionProps {
 	setClimateExpanded: (v: boolean | ((prev: boolean) => boolean)) => void
 	climateSubMode: ClimateSubMode
 	setClimateSubMode: (v: ClimateSubMode) => void
-	showGdd: boolean
-	setShowGdd: (v: boolean) => void
-	showGint: boolean
-	setShowGint: (v: boolean) => void
-	showPet: boolean
-	setShowPet: (v: boolean) => void
-	showAet: boolean
-	setShowAet: (v: boolean) => void
 }
 
-/** "Climate" colorMode block (basic/pasta/koppen submodes + GDD/GInt/PET/AET
- * overlay toggles). Distinct from ClimateToggleSection, which handles the
- * separate temperature/rainfall/wind colorMode header block. */
+const CLIMATE_LAYER_LABELS: Record<
+	(typeof CLIMATE_LAYER_MODES)[number],
+	string
+> = {
+	gdd: "GDD",
+	gint: "GInt",
+	pet: "PET",
+	aet: "AET",
+	ar: "AR",
+	gar: "GAR",
+	grs: "GrS",
+}
+
+/** "Climate" colorMode block: basic/pasta/koppen classifications and the
+ * GDD/GInt/PET/AET/AR map layers. Distinct from ClimateToggleSection, which
+ * handles the separate temperature/rainfall/wind colorMode header block. */
 export const ClimateModeSection: React.FC<ClimateModeSectionProps> = ({
 	colorMode,
 	setColorMode,
@@ -32,14 +40,6 @@ export const ClimateModeSection: React.FC<ClimateModeSectionProps> = ({
 	setClimateExpanded,
 	climateSubMode,
 	setClimateSubMode,
-	showGdd,
-	setShowGdd,
-	showGint,
-	setShowGint,
-	showPet,
-	setShowPet,
-	showAet,
-	setShowAet,
 }) => {
 	if (
 		colorMode !== "climate" &&
@@ -48,7 +48,8 @@ export const ClimateModeSection: React.FC<ClimateModeSectionProps> = ({
 		colorMode !== "koppenClimate" &&
 		colorMode !== "realPastaClimate" &&
 		colorMode !== "realKoppenClimate" &&
-		colorMode !== "eu5Climate"
+		colorMode !== "eu5Climate" &&
+		!isClimateLayerMode(colorMode)
 	) {
 		return null
 	}
@@ -68,10 +69,18 @@ export const ClimateModeSection: React.FC<ClimateModeSectionProps> = ({
 							{ value: "basic" as const, label: "Basic" },
 							{ value: "pasta" as const, label: "Pasta" },
 							{ value: "koppen" as const, label: "Koppen" },
+							...CLIMATE_LAYER_MODES.map((layer) => ({
+								value: layer,
+								label: CLIMATE_LAYER_LABELS[layer],
+							})),
 						]}
 						value={climateSubMode}
 						onChange={(v) => {
 							setClimateSubMode(v)
+							if (isClimateLayerMode(v)) {
+								setColorMode(v)
+								return
+							}
 							const observed =
 								colorMode === "realClimate" ||
 								colorMode === "realPastaClimate" ||
@@ -91,11 +100,6 @@ export const ClimateModeSection: React.FC<ClimateModeSectionProps> = ({
 							)
 						}}
 					/>
-					<div className="border-t border-white/10" />
-					<ToggleRow label="GDD" checked={showGdd} onChange={setShowGdd} />
-					<ToggleRow label="GInt" checked={showGint} onChange={setShowGint} />
-					<ToggleRow label="PET" checked={showPet} onChange={setShowPet} />
-					<ToggleRow label="AET" checked={showAet} onChange={setShowAet} />
 				</div>
 			)}
 		</div>

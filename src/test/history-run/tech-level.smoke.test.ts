@@ -401,6 +401,14 @@ describe("tech level", () => {
 		expect(TECH_LEVEL.stateHeld({ techLevel: 9 })).toBe(1)
 	})
 
+	it("grows early state-held land from rare first states", () => {
+		expect(TECH_LEVEL.stateHeld({ techLevel: 0.19 })).toBe(0)
+		expect(TECH_LEVEL.stateHeld({ techLevel: 0.5 })).toBeCloseTo(0.002, 10)
+		expect(TECH_LEVEL.stateHeld({ techLevel: 0.56 })).toBeCloseTo(0.005, 10)
+		expect(TECH_LEVEL.stateHeld({ techLevel: 1 })).toBeCloseTo(0.05, 10)
+		expect(TECH_LEVEL.stateHeld({ techLevel: 1.8 })).toBeCloseTo(0.3285, 10)
+	})
+
 	it("sums every realm-size row to one", () => {
 		for (const techLevel of [0, 0.19, 0.56, 1.8, 2.35, 3, 5.1, 7.8, 12]) {
 			const plan = TECH_LEVEL.sizePlan({ techLevel })
@@ -412,6 +420,19 @@ describe("tech level", () => {
 		expect(TECH_LEVEL.sizePlan({ techLevel: 3.5 }).buckets[0]).toEqual([
 			101, 794,
 		])
+	})
+
+	it("uses the modern realm-size profile at leader TL 7.8", () => {
+		const modern = TECH_LEVEL.averageLevel({ target: 7.8 })
+		const plan = TECH_LEVEL.sizePlan({ techLevel: modern })
+		expect(plan.percentages[0]).toBeCloseTo(0.7273, 4)
+		expect(plan.buckets[0]).toEqual([101, 599])
+		expect(TECH_LEVEL.sizePlan({ techLevel: 5.1 }).percentages[0]).toBeCloseTo(
+			87.64 / 99.99,
+			8,
+		)
+		const between = TECH_LEVEL.sizePlan({ techLevel: (5.1 + modern) / 2 })
+		expect(between.percentages[0]).toBeCloseTo((87.64 + 72.73) / 199.99, 8)
 	})
 
 	it("dates the start year from the farming state before the crop exchange and the modern ramps", () => {

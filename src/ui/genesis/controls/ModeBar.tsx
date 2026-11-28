@@ -5,7 +5,7 @@ import type {
 	ModeBarProps,
 	ResolveSubModeParams,
 } from "@/ui/genesis/controls/types"
-import type { ColorMode } from "@/ui/genesis/shared/colors"
+import { type ColorMode, isClimateLayerMode } from "@/ui/genesis/shared/colors"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 import type {
 	MapModePrimary,
@@ -38,6 +38,7 @@ function resolveSubMode({
 		return "vegetation"
 	}
 	if (baseMode === "climate") {
+		if (isClimateLayerMode(climateSubMode)) return climateSubMode
 		if (climateSubMode === "pasta") return "pastaClimate"
 		if (climateSubMode === "koppen") return "koppenClimate"
 		return "climate"

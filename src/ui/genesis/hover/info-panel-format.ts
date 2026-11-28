@@ -1,4 +1,5 @@
 import {
+	climateLayerColor,
 	dtrColor,
 	humidityColor,
 	miseryColor,
@@ -52,18 +53,14 @@ export function aetColor(v: number): string {
 }
 
 export function gddColor(v: number): string {
-	if (v < 50) return "#64748b"
-	if (v < 150) return "#84cc16"
-	if (v < 300) return "#22c55e"
-	if (v < 500) return "#f59e0b"
-	return "#ef4444"
+	return rgbToCss(climateLayerColor({ layer: "gdd", value: v }))
 }
 
 export function gintColor(v: number): string {
-	if (v < 5) return "#64748b"
-	if (v < 10) return "#67e8f9"
-	if (v < 15) return "#fbbf24"
-	return "#f97316"
+	if (v < 50) return "#f97316"
+	if (v < 150) return "#fbbf24"
+	if (v < 300) return "#67e8f9"
+	return "#64748b"
 }
 
 export function dtrChartColor(v: number): string {

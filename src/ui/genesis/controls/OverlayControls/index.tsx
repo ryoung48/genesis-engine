@@ -84,14 +84,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setDepositsView,
 	tradeGoodsView,
 	setTradeGoodsView,
-	showGdd,
-	setShowGdd,
-	showGint,
-	setShowGint,
-	showPet,
-	setShowPet,
-	showAet,
-	setShowAet,
 	showOceanCurrents,
 	setShowOceanCurrents,
 	showGrid,
@@ -519,14 +511,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 									setClimateExpanded={setClimateExpanded}
 									climateSubMode={climateSubMode}
 									setClimateSubMode={setClimateSubMode}
-									showGdd={showGdd}
-									setShowGdd={setShowGdd}
-									showGint={showGint}
-									setShowGint={setShowGint}
-									showPet={showPet}
-									setShowPet={setShowPet}
-									showAet={showAet}
-									setShowAet={setShowAet}
 								/>
 
 								<ViewExportSection

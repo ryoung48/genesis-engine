@@ -8,7 +8,7 @@ import type {
 } from "@/ui/genesis/controls/OverlayControls"
 import type { GenesisViewMode } from "@/ui/genesis/renderer"
 import { CLOCK_DIAL_HOURS } from "@/ui/genesis/shared/clock"
-import type { ColorMode } from "@/ui/genesis/shared/colors"
+import { type ColorMode, isClimateLayerMode } from "@/ui/genesis/shared/colors"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import {
@@ -65,10 +65,6 @@ export interface StoredViewPrefs {
 	showCaves: boolean
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
-	showGdd: boolean
-	showGint: boolean
-	showPet: boolean
-	showAet: boolean
 	showOceanCurrents: boolean
 	showRivers: boolean
 	showInfrastructure: boolean
@@ -156,6 +152,13 @@ const COLOR_MODES = new Set<ColorMode>([
 	"realClimate",
 	"pastaClimate",
 	"koppenClimate",
+	"gdd",
+	"gint",
+	"pet",
+	"aet",
+	"ar",
+	"gar",
+	"grs",
 	"oceanCurrents",
 	"dangerZones",
 	"nations",
@@ -253,10 +256,6 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showCaves: true,
 	depositsView: DEPOSITS_VIEW.defaultView,
 	tradeGoodsView: TRADE_GOODS_VIEW.defaultView,
-	showGdd: false,
-	showGint: false,
-	showPet: false,
-	showAet: false,
 	showOceanCurrents: false,
 	showRivers: false,
 	showInfrastructure: false,
@@ -463,10 +462,6 @@ export function parseStoredViewPrefs(
 			tradeGoodsView: TRADE_GOODS_VIEW.isView(parsed.tradeGoodsView)
 				? parsed.tradeGoodsView
 				: DEFAULT_VIEW_PREFS.tradeGoodsView,
-			showGdd: readBoolean(parsed.showGdd, DEFAULT_VIEW_PREFS.showGdd),
-			showGint: readBoolean(parsed.showGint, DEFAULT_VIEW_PREFS.showGint),
-			showPet: readBoolean(parsed.showPet, DEFAULT_VIEW_PREFS.showPet),
-			showAet: readBoolean(parsed.showAet, DEFAULT_VIEW_PREFS.showAet),
 			showOceanCurrents: readBoolean(
 				parsed.showOceanCurrents,
 				DEFAULT_VIEW_PREFS.showOceanCurrents,
@@ -554,7 +549,9 @@ export function parseStoredViewPrefs(
 				parsed.climateSubMode === "basic" ||
 				parsed.climateSubMode === "pasta" ||
 				parsed.climateSubMode === "koppen" ||
-				parsed.climateSubMode === "eu5"
+				parsed.climateSubMode === "eu5" ||
+				(typeof parsed.climateSubMode === "string" &&
+					isClimateLayerMode(parsed.climateSubMode))
 					? parsed.climateSubMode
 					: DEFAULT_VIEW_PREFS.climateSubMode,
 			elevationSubMode:

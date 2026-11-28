@@ -47,6 +47,15 @@ export interface ComputeLakesParams {
 	elevationKm?: Float32Array
 }
 
+export interface TypeEnclosedWaterParams {
+	mesh: Pick<SphereMesh, "numRegions" | "adjOffset" | "adjList" | "regionArea">
+	isLand: Uint8Array
+	lakeKind: Uint8Array
+	basinId: Int32Array
+	basinInflow: Float32Array
+	basinEvaporation: Float32Array
+}
+
 export interface ComputeSubgraphNeighborCountParams {
 	numRegions: number
 	adjOffset: Int32Array

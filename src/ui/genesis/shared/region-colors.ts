@@ -25,6 +25,7 @@ import {
 	darkenVegetationAtElevation,
 } from "@/ui/genesis/shared/color-helpers"
 import {
+	climateLayerColor,
 	cloudCoverColor,
 	cycloneLandColor,
 	developmentColor,
@@ -37,6 +38,7 @@ import {
 	getColor,
 	humidityColor,
 	humidityDifferenceColor,
+	isClimateLayerMode,
 	knowledgeColor,
 	migrationColor,
 	OCEAN_LIGHT_BLUE,
@@ -163,7 +165,10 @@ export function computeRegionColors({
 	}
 	const isOceanRegion = (region: number) => !isLandRegion(region)
 	const oceanRgb = (r: number): [number, number, number] =>
-		darkenVegetationAtElevation(OCEAN_LIGHT_BLUE, world.elevation_km[r])
+		darkenVegetationAtElevation(
+			OCEAN_LIGHT_BLUE,
+			isLakeRegion(r) ? 0 : world.elevation_km[r],
+		)
 
 	if (colorMode === "timezone") {
 		const provinces = world.provinces
@@ -662,6 +667,38 @@ export function computeRegionColors({
 			rgb[3 * r] = cr * factor
 			rgb[3 * r + 1] = cg * factor
 			rgb[3 * r + 2] = cb * factor
+		}
+		return rgb
+	}
+
+	if (isClimateLayerMode(colorMode)) {
+		const annualSum = (monthly: Float32Array, r: number) => {
+			let sum = 0
+			for (let m = 0; m < 12; m++) sum += monthly[m * N + r]
+			return sum
+		}
+		for (let r = 0; r < N; r++) {
+			if (isOceanRegion(r)) {
+				const [cr, cg, cb] = oceanRgb(r)
+				rgb[3 * r] = cr
+				rgb[3 * r + 1] = cg
+				rgb[3 * r + 2] = cb
+				continue
+			}
+			let value: number
+			if (colorMode === "gdd") value = world.pastaDebug?.gdd[r] ?? 0
+			else if (colorMode === "gint") value = world.pastaDebug?.gint[r] ?? 0
+			else if (colorMode === "pet")
+				value = annualSum(world.climate.pet_monthly, r)
+			else if (colorMode === "aet")
+				value = annualSum(world.hydrology.aet_monthly, r)
+			else if (colorMode === "ar") value = world.pastaDebug?.ar[r] ?? 0
+			else if (colorMode === "gar") value = world.pastaDebug?.gar[r] ?? 0
+			else value = world.pastaDebug?.grs[r] ?? 0
+			const [cr, cg, cb] = climateLayerColor({ layer: colorMode, value })
+			rgb[3 * r] = cr
+			rgb[3 * r + 1] = cg
+			rgb[3 * r + 2] = cb
 		}
 		return rgb
 	}

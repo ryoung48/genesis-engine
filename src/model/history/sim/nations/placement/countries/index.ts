@@ -25,6 +25,7 @@ function placeCountries({
 	seed,
 	maxSpreadRad,
 	targets,
+	targetAreasKm2,
 	policy,
 	agrarian,
 }: PlaceCountriesParams): PlacedCountries {
@@ -42,6 +43,7 @@ function placeCountries({
 	const blocked = new Uint8Array(provinceCount)
 	const seeds: number[] = []
 	const sizes: number[] = []
+	const claimedArea: number[] = []
 	let assigned = 0
 	const quotas: number[] = []
 
@@ -104,11 +106,13 @@ function placeCountries({
 			: seedProvince
 		seeds.push(root)
 		sizes.push(0)
+		claimedArea.push(0)
 		quotas.push(target)
 
 		const frontier = new Set<number>()
 		const claimUnit = (unit: number[]) => {
 			for (const province of unit) {
+				claimedArea[nation] += provinces.areaKm2?.[province] ?? 0
 				PLACEMENT_FRONTIER.claimProvinceDynamic({
 					nation,
 					province,
@@ -124,7 +128,11 @@ function placeCountries({
 		}
 		claimUnit(seedUnit.provinces)
 
-		while (sizes[nation] < target) {
+		while (
+			targetAreasKm2 && provinces.areaKm2
+				? claimedArea[nation] < targetAreasKm2[targetIdx]
+				: sizes[nation] < target
+		) {
 			const claim = PLACEMENT_FRONTIER.bestClaim({
 				target,
 				nation,
@@ -154,7 +162,7 @@ function placeCountries({
 							provinceCount,
 							assignment,
 							province: claim,
-							remaining: target - sizes[nation],
+							remaining: Math.max(1, target - sizes[nation]),
 						}).provinces
 					: [claim],
 			)
@@ -188,6 +196,20 @@ function placeCountries({
 		for (let cid = 0; cid < componentMembers.length; cid++) {
 			const members = componentMembers[cid]
 			if (members.length === 0) continue
+			const memberArea = members.reduce(
+				(sum, p) => sum + (provinces.areaKm2?.[p] ?? 0),
+				0,
+			)
+			const sizeFor = (nation: number) =>
+				targetAreasKm2 && provinces.areaKm2
+					? [
+							Math.max(1, Math.round(claimedArea[nation] / 10000)),
+							Math.max(
+								1,
+								Math.round((claimedArea[nation] + memberArea) / 10000),
+							),
+						]
+					: [sizes[nation], sizes[nation] + members.length]
 
 			let bestNation = -1
 			let bestScore = -Infinity
@@ -213,8 +235,8 @@ function placeCountries({
 							target: members.length,
 						}) -
 						sizes[nation] * 0.02 -
-						(TARGET_PROFILE.bucketOf({ size: sizes[nation] }) ===
-						TARGET_PROFILE.bucketOf({ size: sizes[nation] + members.length })
+						(TARGET_PROFILE.bucketOf({ size: sizeFor(nation)[0] }) ===
+						TARGET_PROFILE.bucketOf({ size: sizeFor(nation)[1] })
 							? 0
 							: BUCKET_CROSSING_PENALTY)
 					if (score > bestScore) {
@@ -256,12 +278,14 @@ function placeCountries({
 					assignment[members[i]] = recipient
 				}
 				sizes[recipient] += members.length
+				claimedArea[recipient] += memberArea
 				assigned += members.length
 				continue
 			}
 			if (seedProvince < 0) continue
 			seeds.push(seedProvince)
 			sizes.push(members.length)
+			claimedArea.push(memberArea)
 			for (let i = 0; i < members.length; i++) {
 				assignment[members[i]] = nation
 			}

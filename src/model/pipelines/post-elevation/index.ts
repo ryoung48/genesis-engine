@@ -1154,6 +1154,19 @@ function runPostElevationPipeline(
 				? wayOfLife.farm[province] + wayOfLife.herd[province]
 				: 0,
 		)
+		const farmingGate = (
+			globalThis as { process?: { env: Record<string, string | undefined> } }
+		).process?.env.STATE_GATE?.includes("G")
+		const stateLand = Uint8Array.from(settledAtStart, (settled, p) =>
+			settled &&
+			(!farmingGate ||
+				startYear -
+					Math.min(farming.adoptionYear[p], farming.herdAdoptionYear[p]) >=
+					4000)
+				? 1
+				: 0,
+		)
+		const stateLandCount = stateLand.reduce((sum, value) => sum + value, 0)
 		if (eraConfig.hasNations && provinces.count > 0)
 			eraStatehoodMask = MIGRATION.heldCore({
 				provinces,
@@ -1161,20 +1174,20 @@ function runPostElevationPipeline(
 					migration.suitability,
 					(value, p) => value * agrarianPreference(agrarianShare?.[p] ?? 0),
 				),
-				settled: settledAtStart,
+				settled: stateLand,
 				siteScore: Float32Array.from(
 					siteScore,
 					(value, p) => value * agrarianPreference(agrarianShare?.[p] ?? 0),
 				),
 				heldWeight: Float32Array.from(migration.contactYear, (year, p) =>
-					settledAtStart[p]
+					stateLand[p]
 						? TARGET_PROFILE.contactShare({ years: startYear - year }) *
 							agrarianPreference(agrarianShare?.[p] ?? 0)
 						: 0,
 				),
 				activeCradles: MIGRATION.activeCradles({ cradles, year: startYear }),
 				fallbackSource: migration.origin,
-				count: Math.round(stateHeld * settledCount),
+				count: Math.min(stateLandCount, Math.round(stateHeld * settledCount)),
 				r_xyz: mesh.r_xyz,
 				planetRadiusKm,
 			})

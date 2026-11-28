@@ -223,14 +223,11 @@ export const GenesisView: React.FC<{
 		setPathfindingSea,
 		setSocietyMode,
 		setReligionMode,
-		setShowAet,
 		setShowContours,
 		setShowCoastlines,
 		setShowWaves,
 		setShowDaylight,
 		setShowElevation,
-		setShowGdd,
-		setShowGint,
 		setShowGrid,
 		setShowCoordinateTicks,
 		setShowInfrastructure,
@@ -239,7 +236,6 @@ export const GenesisView: React.FC<{
 		setShowDistrictBorders,
 		setTitleBorderTiers,
 		setShowOceanCurrents,
-		setShowPet,
 		setShowRivers,
 		setShowSolarSystemAxialTilt,
 		setShowSolarSystemBodyNames,
@@ -261,14 +257,11 @@ export const GenesisView: React.FC<{
 		setUnitSystem,
 		setVegetationSubMode,
 		setViewMode,
-		showAet,
 		showContours,
 		showCoastlines,
 		showWaves,
 		showDaylight,
 		showElevation,
-		showGdd,
-		showGint,
 		showGrid,
 		showCoordinateTicks,
 		showInfrastructure,
@@ -277,7 +270,6 @@ export const GenesisView: React.FC<{
 		showDistrictBorders,
 		titleBorderTiers,
 		showOceanCurrents,
-		showPet,
 		showRivers,
 		showSolarSystemAxialTilt,
 		showSolarSystemBodyNames,
@@ -2344,10 +2336,6 @@ export const GenesisView: React.FC<{
 								hoverWindMonthly={hoverWindMonthly}
 								showWindArrows={showWindArrows}
 								showRivers={showRivers}
-								showGdd={showGdd}
-								showGint={showGint}
-								showPet={showPet}
-								showAet={showAet}
 								showOceanCurrentOverlay={showOceanCurrents}
 								colorMode={colorMode}
 								dangerSubMode={dangerSubMode}
@@ -2467,14 +2455,6 @@ export const GenesisView: React.FC<{
 								setDepositsView={setDepositsView}
 								tradeGoodsView={tradeGoodsView}
 								setTradeGoodsView={setTradeGoodsView}
-								showGdd={showGdd}
-								setShowGdd={setShowGdd}
-								showGint={showGint}
-								setShowGint={setShowGint}
-								showPet={showPet}
-								setShowPet={setShowPet}
-								showAet={showAet}
-								setShowAet={setShowAet}
 								showOceanCurrents={showOceanCurrents}
 								setShowOceanCurrents={setShowOceanCurrents}
 								showGrid={showGrid}

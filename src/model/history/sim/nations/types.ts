@@ -30,6 +30,8 @@ export interface ComputeNationsParams {
 	habitability: Float32Array
 	r_xyz: Float32Array
 	seed: number
+	// [JUSTIFICATION] Only procedural generation provides a historical calibration year.
+	calibrationYear?: number
 	/** [JUSTIFICATION] defaults to UNITS.defaultPlanetRadiusKm when the caller doesn't model a custom planet size */
 	planetRadiusKm?: number
 	/** [JUSTIFICATION] when provided, only provinces where eraActiveMask[p] === 1 are eligible for nations; omitted entirely outside era-gated pipelines */

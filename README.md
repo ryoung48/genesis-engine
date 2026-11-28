@@ -114,6 +114,11 @@ In the Genesis map controls, open **Export**, select **Terran**, and choose **Ex
 
 Work this project draws on directly. Add an entry here whenever a committed change is built on a clear outside source.
 
+- **Bennett et al. (2025), Cliopatria**, [global historical polity boundaries](https://github.com/Seshat-Global-History-Databank/cliopatria), [Scientific Data paper](https://doi.org/10.1038/s41597-025-04516-9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A Bronze Age attribute extract excludes geometry; see the source and metadata in `stats/`.
+
+- **Spencer (2010), "Territorial expansion and primary state formation"** ([PNAS](https://pmc.ncbi.nlm.nih.gov/articles/PMC2867764/)) and **Heldring (2025, revised 2026), "Historical Government: Origins, Evolution and Varieties"** ([NBER working paper](https://www.nber.org/system/files/working_papers/w34370/w34370.pdf)). Evidence on early state formation and territorial scale informs the pre-Bronze state-held and size assumptions; see [tech levels](docs/terrestrial/population/tech-levels.md#state-held-land-and-realm-sizes).
+- **Seshat: Global History Databank**, [polity territory estimates](https://www.seshat-db.com/sc/polity_territorys_all/?orderby=year_from&polity_id_x=32). Bronze Age Mesopotamian and Egyptian territorial estimates inform the early-state size profile; see [distribution history](docs/terrestrial/politics/distribution-history.md#measured-targets).
+
 - **NSIDC Sea Ice Index**. The observed 1981–2010 monthly sea-ice extent climatology for Climate v2's Earth comparison. [Tables 5 and 11](https://nsidc.org/sites/default/files/nsidc-special-report-19.pdf).
 - **DavidRMilos, EU5 Georeferenced Map Dataset (EU5toGIS)**, built from *Europa Universalis V* map data. Location climate, vegetation, topography and raw material (`locations.gpkg`) and ports (`ports.gpkg`) give the trade goods table and its farmland shares; see [trade goods](docs/terrestrial/trade-goods.md).
 - **Lujala, Rød & Thieme (2007), "Fighting over Oil: Introducing a New Dataset"**, *Conflict Management and Peace Science* 24(3); [PRIO PETRODATA v1.2](https://www.prio.org/data/11). Onshore oil and gas field polygons give the oil and gas weights of the trade goods table; see [trade goods](docs/terrestrial/trade-goods.md).

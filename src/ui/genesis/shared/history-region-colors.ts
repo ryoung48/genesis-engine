@@ -163,8 +163,7 @@ export function computeHistoryRegionColors(params: {
 
 	const N = regionProvince.length
 	const rgb = new Float32Array(N * 3)
-	const oceanRgb = (r: number): [number, number, number] =>
-		darkenVegetationAtElevation(OCEAN_LIGHT_BLUE, elevationKm[r] ?? 0)
+	const oceanRgb = darkenVegetationAtElevation(OCEAN_LIGHT_BLUE, 0)
 	const write = (r: number, color: [number, number, number]) => {
 		rgb[3 * r] = color[0]
 		rgb[3 * r + 1] = color[1]
@@ -189,7 +188,7 @@ export function computeHistoryRegionColors(params: {
 	for (let r = 0; r < N; r++) {
 		const p = regionProvince[r]
 		if (p < 0) {
-			write(r, oceanRgb(r))
+			write(r, oceanRgb)
 			continue
 		}
 		const owner = frame.provinceNation[p]

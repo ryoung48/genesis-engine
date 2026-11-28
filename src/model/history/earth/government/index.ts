@@ -33,6 +33,10 @@ const earthHistoryGovernmentFamilyColors: Record<
 
 const earthHistoryNoGovernmentColor: [number, number, number] = [0.2, 0.2, 0.22]
 
+const WHITE_RGB: [number, number, number] = [1, 1, 1]
+const BLACK_RGB: [number, number, number] = [0, 0, 0]
+const LIGHTNESS_SHIFT = 0.35
+
 const FAMILY_TYPES: Record<
 	EarthHistoryGovernmentFamily,
 	readonly GovernmentType[]
@@ -114,8 +118,8 @@ function formatHistoryGovernmentLabel({
 		? ERAS.governmentTypeLabels[governmentType as GovernmentType]
 		: undefined
 	return (
-		proceduralLabel ??
-		formatEarthHistoryGovernmentReformLabel({ governmentReform })
+		formatEarthHistoryGovernmentReformLabel({ governmentReform }) ??
+		proceduralLabel
 	)
 }
 
@@ -162,16 +166,21 @@ function getEarthHistoryGovernmentColor(params: {
 			? `${family}|${significantReforms.join("|")}`
 			: family
 	const hash = hashUint(seedKey)
-
-	const firstIndex = hash % types.length
-	const first = GOVERNMENT_COLORS_BY_TYPE[types[firstIndex]]
-	if (types.length === 1) return [...first] as [number, number, number]
-
-	const secondIndex =
-		(firstIndex + 1 + ((hash >>> 8) % (types.length - 1))) % types.length
-	const second = GOVERNMENT_COLORS_BY_TYPE[types[secondIndex]]
-	const t = ((hash >>> 16) & 0xff) / 255
-	return blendRgb({ a: first, b: second, t: 0.2 + t * 0.6 })
+	const position = (hash % 65536) / 65535
+	const segmentCount = types.length - 1
+	const segment = Math.min(Math.floor(position * segmentCount), segmentCount - 1)
+	const t = position * segmentCount - segment
+	const tone = blendRgb({
+		a: GOVERNMENT_COLORS_BY_TYPE[types[segment]],
+		b: GOVERNMENT_COLORS_BY_TYPE[types[segment + 1]],
+		t,
+	})
+	const lightness = (hashUint(`${seedKey}|lightness`) / 4294967295) * 2 - 1
+	return blendRgb({
+		a: tone,
+		b: lightness >= 0 ? WHITE_RGB : BLACK_RGB,
+		t: Math.abs(lightness) * LIGHTNESS_SHIFT,
+	})
 }
 
 function formatEarthHistoryGovernmentLabel(params: {
