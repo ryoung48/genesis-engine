@@ -1,6 +1,6 @@
 import { PLACEMENT_COUNTRIES } from "@/model/history/sim/nations/placement/countries"
-import { PLACEMENT_PARTITION } from "@/model/history/sim/nations/placement/partition"
 import { PLACEMENT_FRONTIER } from "@/model/history/sim/nations/placement/frontier"
+import { PLACEMENT_PARTITION } from "@/model/history/sim/nations/placement/partition"
 export const PLACEMENT = {
 	placeCountries: PLACEMENT_COUNTRIES.place,
 	partitionRealms: PLACEMENT_PARTITION.partitionRealms,

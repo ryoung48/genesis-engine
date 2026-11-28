@@ -168,7 +168,10 @@ function getEarthHistoryGovernmentColor(params: {
 	const hash = hashUint(seedKey)
 	const position = (hash % 65536) / 65535
 	const segmentCount = types.length - 1
-	const segment = Math.min(Math.floor(position * segmentCount), segmentCount - 1)
+	const segment = Math.min(
+		Math.floor(position * segmentCount),
+		segmentCount - 1,
+	)
 	const t = position * segmentCount - segment
 	const tone = blendRgb({
 		a: GOVERNMENT_COLORS_BY_TYPE[types[segment]],

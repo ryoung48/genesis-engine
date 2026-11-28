@@ -1,7 +1,7 @@
 const tradeGoodLabels: readonly string[] = [
 	"none",
 	"alum",
-	"beeswax",
+	"honey",
 	"clay",
 	"coal",
 	"cocoa",

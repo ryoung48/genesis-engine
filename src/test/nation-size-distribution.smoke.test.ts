@@ -17,6 +17,8 @@ it("counts a vassal and its overlord separately by their own land", () => {
 			[2, { relations: { overlord: 1 } }],
 		]),
 	} as unknown as WorldFrame
-	const counts = buildNationSizeDistribution(frame).map((bucket) => bucket.count)
+	const counts = buildNationSizeDistribution(frame).map(
+		(bucket) => bucket.count,
+	)
 	expect(counts).toEqual([1, 1, 0, 0, 0, 0, 0])
 })

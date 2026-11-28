@@ -1,6 +1,5 @@
 import { ENDORHEIC } from "@/model/geography/terrain/endorheic"
 import { GROUNDWATER_CONFIG } from "@/model/geography/terrain/groundwater-config"
-import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import type {
 	ComputeLakeSurfaceParams,
 	ComputeLakesParams,
@@ -12,6 +11,7 @@ import type {
 	TrimLakeCorridorsParams,
 	TypeEnclosedWaterParams,
 } from "@/model/geography/terrain/lakes/types"
+import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { MinHeap } from "@/model/shared/min-heap"
 
 function computeSubgraphNeighborCount({

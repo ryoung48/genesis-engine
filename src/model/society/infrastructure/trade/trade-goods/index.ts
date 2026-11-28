@@ -465,7 +465,7 @@ function tradeGoodColor(materialIndex: number): [number, number, number] {
 
 const TRADE_GOOD_COLORS: Readonly<Record<string, [number, number, number]>> = {
 	alum: [0.31, 0.525, 0.659], // #4F86A8
-	beeswax: [0.769, 0.573, 0.165], // #C4922A
+	honey: [0.769, 0.573, 0.165], // #C4922A
 	clay: [0.651, 0.369, 0.306], // #A65E4E
 	coal: [0.133, 0.137, 0.165], // #22232A
 	cocoa: [0.431, 0.255, 0.157], // #6E4128

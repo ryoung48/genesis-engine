@@ -25,7 +25,7 @@ OUT_PATH = (
 )
 
 LABELS = [
-    "none", "alum", "beeswax", "clay", "coal", "cocoa", "coffee",
+    "none", "alum", "honey", "clay", "coal", "cocoa", "coffee",
     "copper", "cotton", "dyes", "fiber_crops", "fish", "fruit",
     "fur", "gems", "goods_gold", "grain", "horses", "incense", "iron", "ivory",
     "lead", "legumes", "livestock", "lumber", "marble", "medicaments",
@@ -52,6 +52,7 @@ MERGED = {
     "saffron": "spices",
     "chili": "spices",
     "amber": "gems",
+    "beeswax": "honey",
 }
 
 CLIMATES = {

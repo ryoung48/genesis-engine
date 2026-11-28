@@ -10,7 +10,8 @@ import { TECH_LEVEL } from "@/model/society/tech-level"
 const ROOT =
 	"C:/Users/rayou/AppData/Local/Temp/claude/8715bf318cd00fbe/78124f03-29c3-4986-b0fd-cbe13f489bce/scratchpad"
 const IN = `${ROOT}/realm-inputs`
-const OUT = "C:/Users/rayou/AppData/Local/Temp/claude/e6762a12008c06db/f8567d4c-0313-4314-83e3-4fc510d5dee7/scratchpad/realm-part"
+const OUT =
+	"C:/Users/rayou/AppData/Local/Temp/claude/e6762a12008c06db/f8567d4c-0313-4314-83e3-4fc510d5dee7/scratchpad/realm-part"
 const VARIANTS = (process.env.MERGE_VARIANTS ?? "base,P").split(",")
 const B = TARGET_PROFILE.bucketCount
 const bucket = (size: number) => TARGET_PROFILE.bucketOf({ size })
@@ -102,8 +103,12 @@ function pixelProvinces(params: ComputeNationsParams, w: number, h: number) {
 it("split variants", () => {
 	mkdirSync(OUT, { recursive: true })
 	const results: Record<string, unknown>[] = []
-	for (const file of readdirSync(IN).filter((f) => f.endsWith(".bin")).sort()) {
-		const { seed, techLevel, params } = deserialize(readFileSync(`${IN}/${file}`)) as {
+	for (const file of readdirSync(IN)
+		.filter((f) => f.endsWith(".bin"))
+		.sort()) {
+		const { seed, techLevel, params } = deserialize(
+			readFileSync(`${IN}/${file}`),
+		) as {
 			seed: number
 			techLevel: number
 			params: ComputeNationsParams
@@ -111,7 +116,8 @@ it("split variants", () => {
 		const n = params.provinces.count
 		const { adjOffset, adjList } = params.provinces
 		const active = Uint8Array.from({ length: n }, (_, p) =>
-			!params.provinces.desolate[p] && (!params.eraActiveMask || params.eraActiveMask[p])
+			!params.provinces.desolate[p] &&
+			(!params.eraActiveMask || params.eraActiveMask[p])
 				? 1
 				: 0,
 		)
@@ -212,11 +218,16 @@ it("split variants", () => {
 				ms: Math.round(ms),
 				statelessHeld: pct(held - assigned, held),
 				wrongBucket:
-					Math.round(500 * land.reduce((s, x, b) => s + Math.abs(x / held - plan[b]), 0)) /
-					10,
+					Math.round(
+						500 * land.reduce((s, x, b) => s + Math.abs(x / held - plan[b]), 0),
+					) / 10,
 				wrongRealm:
 					Math.round(
-						500 * land.reduce((s, x, b) => s + Math.abs(x / Math.max(1, assigned) - plan[b]), 0),
+						500 *
+							land.reduce(
+								(s, x, b) => s + Math.abs(x / Math.max(1, assigned) - plan[b]),
+								0,
+							),
 					) / 10,
 				realmShares: land.map((x) => pct(x, Math.max(1, assigned))),
 				plan: plan.map((x) => Math.round(1000 * x) / 10),
@@ -237,7 +248,8 @@ it("split variants", () => {
 			const W = 3000
 			const H = 1500
 			const rgb = new Uint8Array(W * H * 3)
-			const realmAt = (i: number) => (pixels[i] >= 0 ? nations.assignment[pixels[i]] : -3)
+			const realmAt = (i: number) =>
+				pixels[i] >= 0 ? nations.assignment[pixels[i]] : -3
 			for (let i = 0; i < W * H; i++) {
 				const p = pixels[i]
 				let c: number[]
@@ -245,7 +257,8 @@ it("split variants", () => {
 				else if (params.provinces.desolate[p]) c = [45, 45, 45]
 				else if (nations.assignment[p] >= 0) {
 					const h =
-						(Math.imul(nations.seeds[nations.assignment[p]] + 7, 2654435761) >>> 0) /
+						(Math.imul(nations.seeds[nations.assignment[p]] + 7, 2654435761) >>>
+							0) /
 						4294967296
 					const hue = h * 6
 					const f = hue - Math.floor(hue)
@@ -265,7 +278,8 @@ it("split variants", () => {
 				const here = realmAt(i)
 				if (
 					here >= 0 &&
-					((x + 1 < W && realmAt(i + 1) !== here) || (y + 1 < H && realmAt(i + W) !== here))
+					((x + 1 < W && realmAt(i + 1) !== here) ||
+						(y + 1 < H && realmAt(i + W) !== here))
 				)
 					c = [0, 0, 0]
 				rgb.set(c, i * 3)
@@ -281,7 +295,12 @@ it("split variants", () => {
 							),
 							y * (W / 2) * 3,
 						)
-					png(`${OUT}/map-${seed}-${techLevel}-${variant}-${ty}${tx}.png`, W / 2, H / 2, tile)
+					png(
+						`${OUT}/map-${seed}-${techLevel}-${variant}-${ty}${tx}.png`,
+						W / 2,
+						H / 2,
+						tile,
+					)
 				}
 		}
 		writeFileSync(`${OUT}/results.json`, JSON.stringify(results, null, 1))
