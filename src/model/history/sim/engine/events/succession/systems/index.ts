@@ -7,7 +7,7 @@ import type {
 } from "@/model/history/sim/engine/events/succession/systems/types"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 
 const ELECTED_CLAIM = 2
 // Elected rulers keep the late ruler's house in 1,546 of 2,724 elections.
@@ -45,7 +45,7 @@ function singleHeir({
 		claim: outcome.claim,
 		age: outcome.house === "new" ? "fresh" : "inherited",
 		primary: outcome.son ? plan.primary : null,
-		juniors: GOVERNMENT_AXES.partitions(state.governmentType[realm])
+		juniors: GOVERNMENT_CATALOG.partitionsOfIndex(state.governmentType[realm])
 			? plan.juniors
 			: [],
 		interregnum:
@@ -86,7 +86,7 @@ function appointment({ state, realm, rng }: ChooseParams): SuccessionChoice {
 }
 
 function choose(params: ChooseParams): SuccessionChoice {
-	const system = GOVERNMENT_AXES.system(
+	const system = GOVERNMENT_CATALOG.systemOfIndex(
 		params.state.governmentType[params.realm],
 	)
 	if (system === "appointment") return appointment(params)
@@ -105,7 +105,7 @@ function pretender({
 	const none = { chance: 0, supporters: 0 }
 	if (
 		system === "appointment" ||
-		GOVERNMENT_AXES.form(state.governmentType[realm]) === "republic"
+		GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[realm]) === "republic"
 	)
 		return none
 	if (system === "election")

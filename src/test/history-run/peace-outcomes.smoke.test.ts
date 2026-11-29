@@ -16,7 +16,7 @@ import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 
 afterEach(() => vi.restoreAllMocks())
@@ -172,7 +172,7 @@ it("joins supporting districts and recalculates both armies independently", () =
 			state.provinceWars[p].length > 0 ||
 			!STATE_RULERS.has({ state, p }) ||
 			STATE.isUnionJunior({ state, p }) ||
-			GOVERNMENT_AXES.form(state.governmentType[p]) === "republic"
+			GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[p]) === "republic"
 		)
 			continue
 		const districts = SUCCESSION_SYSTEMS.districts({ state, realm: p })

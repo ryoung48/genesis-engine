@@ -84,8 +84,8 @@ export type OrganizationTitle =
 	 * princely lord's domain (e.g. poleis, HRE free imperial cities). */
 	| "freeCity"
 	/** Size-1..2 republic-family member specifically assigned the
-	 * peasant_republic government type -- a lord-less free-peasant commune
-	 * (e.g. Dithmarschen, Frisia), distinct from an urban free city. */
+	 * lord-less free-peasant commune (e.g. Dithmarschen, Frisia), distinct
+	 * from an urban free city. */
 	| "peasantRepublic"
 	| "imperialPrince"
 	/** Flat membership tier for non-hierarchical orgs (e.g. a Trade League --
@@ -163,6 +163,43 @@ export type SocietyEra =
 	| "earlyModern"
 	| "industrial"
 	| "information"
+
+export type GovernmentType =
+	// tribal
+	| "chiefdom" // small hereditary chief — default tribal
+	| "tribal_monarchy" // medium organised tribal kingdom
+	| "tribal_federation" // medium+ multi-tribe council
+	| "native_council" // small frontier indigenous council
+	// monarchy
+	| "feudal_monarchy" // decentralised lords-and-vassals — ancient/medieval
+	| "elective_monarchy" // elected king — medium+
+	| "absolute_monarchy" // centralised crown, patrimonial administration — large, earlyModern+
+	| "constitutional_monarchy" // limited monarchy — earlyModern+
+	| "dynastic_signoria" // republic fallen under one dynastic lord — small, earlyModern (Medici, Visconti)
+	// republic
+	| "oligarchic_republic" // aristocratic senate — medium ancient core
+	| "presidential_republic" // elected executive — industrial+
+	| "parliamentary_republic" // legislature-led — industrial+
+	// theocracy
+	| "theocracy" // religious government — medium+, default
+	| "monastic_state" // military-religious order — small coastal
+	| "imperial_cult" // state religion as imperial authority — large
+	// republic extensions
+	| "one_party_state" // one party rules, no competitive elections — industrial+
+	| "military_junta" // authoritarian military regime — industrial+
+	// colonial  — assigned by post-pass, not the normal gov mix
+	| "trading_company" // chartered company rule — earlyModern+, coastal
+	| "settler_colony"
+	| "semi_constitutional_monarchy"
+	| "semi_presidential_republic"
+	| "crown_colony"
+
+export type GovernmentFamily =
+	| "tribal"
+	| "monarchy"
+	| "republic"
+	| "theocracy"
+	| "colonial"
 
 // 0 = patriarchal, 1 = equal, 2 = matriarchal (see GENDER_SYSTEM.cultureGenderSystem)
 export type CultureGenderSystem = 0 | 1 | 2

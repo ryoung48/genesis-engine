@@ -11,9 +11,8 @@ import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
-import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 
 let state: HistoryState
 let nations: number[]
@@ -392,9 +391,11 @@ describe("recruitment and integrated military expense", () => {
 		expect(tribal.campaign).toEqual(settled.campaign)
 		expect(tribal.home.regular).toBeGreaterThan(tribal.home.levy)
 		expect(tribal.campaign.regular).toBeGreaterThan(tribal.campaign.levy)
-		expect(GOVERNMENT_AXES.form(GOVERNMENT_FIXTURES.tribalConfederate)).toBe(
-			"tribal",
-		)
+		expect(
+			GOVERNMENT_CATALOG.familyOfIndex(
+				GOVERNMENT_CATALOG.indexOf("tribal_federation"),
+			),
+		).toBe("tribal")
 	})
 })
 
@@ -600,7 +601,7 @@ describe("military transitions and conservation", () => {
 		FIELDS.prov.government.set({
 			state,
 			p: nation,
-			value: GOVERNMENT_FIXTURES.tribalAutocratic,
+			value: GOVERNMENT_CATALOG.indexOf("chiefdom"),
 		})
 		expect(counts()[0]).toBe(before[0])
 		expect(counts()[1]).toBeLessThanOrEqual(before[1])
@@ -891,11 +892,11 @@ describe("military transitions and conservation", () => {
 		const revenue: number[] = []
 		const asks: number[] = []
 		for (const government of [
-			GOVERNMENT_FIXTURES.monarchySingleHeir,
-			GOVERNMENT_FIXTURES.tribalAutocratic,
-			GOVERNMENT_FIXTURES.tribalConfederate,
-			GOVERNMENT_FIXTURES.republicElected,
-			GOVERNMENT_FIXTURES.theocracyAppointment,
+			GOVERNMENT_CATALOG.indexOf("feudal_monarchy"),
+			GOVERNMENT_CATALOG.indexOf("chiefdom"),
+			GOVERNMENT_CATALOG.indexOf("tribal_federation"),
+			GOVERNMENT_CATALOG.indexOf("oligarchic_republic"),
+			GOVERNMENT_CATALOG.indexOf("theocracy"),
 		]) {
 			state.governmentType[nation] = government
 			state.realmCache.clear()
@@ -940,11 +941,11 @@ describe("military transitions and conservation", () => {
 		try {
 			const asks: number[] = []
 			for (const government of [
-				GOVERNMENT_FIXTURES.monarchySingleHeir,
-				GOVERNMENT_FIXTURES.tribalAutocratic,
-				GOVERNMENT_FIXTURES.tribalConfederate,
-				GOVERNMENT_FIXTURES.republicElected,
-				GOVERNMENT_FIXTURES.theocracyAppointment,
+				GOVERNMENT_CATALOG.indexOf("feudal_monarchy"),
+				GOVERNMENT_CATALOG.indexOf("chiefdom"),
+				GOVERNMENT_CATALOG.indexOf("tribal_federation"),
+				GOVERNMENT_CATALOG.indexOf("oligarchic_republic"),
+				GOVERNMENT_CATALOG.indexOf("theocracy"),
 			]) {
 				state.governmentType[nations[1]] = government
 				state.realmCache.clear()
@@ -966,11 +967,11 @@ describe("military transitions and conservation", () => {
 
 	it("allows chiefdom and steppe raids while blocking every nontribal family", () => {
 		for (const government of [
-			GOVERNMENT_FIXTURES.monarchySingleHeir,
-			GOVERNMENT_FIXTURES.tribalAutocratic,
-			GOVERNMENT_FIXTURES.tribalConfederate,
-			GOVERNMENT_FIXTURES.republicElected,
-			GOVERNMENT_FIXTURES.theocracyAppointment,
+			GOVERNMENT_CATALOG.indexOf("feudal_monarchy"),
+			GOVERNMENT_CATALOG.indexOf("chiefdom"),
+			GOVERNMENT_CATALOG.indexOf("tribal_federation"),
+			GOVERNMENT_CATALOG.indexOf("oligarchic_republic"),
+			GOVERNMENT_CATALOG.indexOf("theocracy"),
 		]) {
 			reset()
 			state.truces.clear()
@@ -984,7 +985,7 @@ describe("military transitions and conservation", () => {
 			const rng = HISTORY_RNG.createHistoryRng(13)
 			rng.random = () => 0
 			RAID.runRaid({ state, nation, rng })
-			const tribal = GOVERNMENT_AXES.form(government) === "tribal"
+			const tribal = GOVERNMENT_CATALOG.familyOfIndex(government) === "tribal"
 			expect(
 				state.events.filter((note) => note.tag === "raid").length - raids,
 			).toBe(tribal ? 1 : 0)

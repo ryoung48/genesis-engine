@@ -9,12 +9,12 @@ import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { GOVERNMENT } from "@/model/history/earth/government"
 import { RELIGION } from "@/model/history/sim/religion"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { DistributionBucket } from "@/ui/genesis/details/shared"
-import { GOVERNMENT_COLORS } from "@/ui/genesis/political/government-colors"
+import { GOVERNMENT_COLORS_CSS } from "@/ui/genesis/political/government-colors"
 import { buildNationSizeDistribution } from "@/ui/genesis/political/nation-size-distribution"
 import { techLevelColor } from "@/ui/genesis/shared/colors/tech-level"
 import { vegetationColor } from "@/ui/genesis/shared/colors/vegetation"
@@ -121,27 +121,25 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 		if (history.query) {
 			const { nations } = history.query.frame
 			for (const nationId of nations.keys()) {
-				const axes = GOVERNMENT_AXES.parse(
-					nations.get(nationId)?.government ?? null,
+				const government = nations.get(nationId)?.government
+				const index = GOVERNMENT_CATALOG.types.findIndex(
+					(type) => type === government,
 				)
-				if (!axes) {
+				if (index < 0) {
 					unknownCount++
 					continue
 				}
-				const code = GOVERNMENT_AXES.encode(axes)
-				counts.set(code, (counts.get(code) ?? 0) + 1)
+				counts.set(index, (counts.get(index) ?? 0) + 1)
 			}
 		}
-		const buckets = GOVERNMENT_AXES.governments.flatMap((axes) => {
-			const code = GOVERNMENT_AXES.encode(axes)
-			const count = counts.get(code)
-			const color = GOVERNMENT_COLORS.get(code)
-			return count && color
+		const buckets = GOVERNMENT_CATALOG.types.flatMap((type, index) => {
+			const count = counts.get(index)
+			return count
 				? [
 						{
-							label: GOVERNMENT_AXES.label(axes),
+							label: GOVERNMENT_CATALOG.entries[type].label,
 							count,
-							color: rgbToCss(color),
+							color: GOVERNMENT_COLORS_CSS[index] ?? "rgb(148, 163, 184)",
 						},
 					]
 				: []

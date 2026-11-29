@@ -1,10 +1,7 @@
 import { MATH } from "@/model/shared/math/core"
 import { DEJURE } from "@/model/society/dejure"
-import { GOVERNMENT_AXES } from "@/model/society/government"
-import type {
-	GovernmentAuthority,
-	GovernmentForm,
-} from "@/model/society/government/types"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import type { NationProfile } from "@/model/society/government/types"
 import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
@@ -22,45 +19,11 @@ import type {
 	UrbanKnowledge,
 } from "@/model/society/urbanization/types"
 
-const profiles: Record<
-	GovernmentForm,
-	Partial<Record<GovernmentAuthority, { U: number; q: number }>>
-> = {
-	tribal: {
-		autocratic: { U: 0.015, q: 0.9 },
-		assembly: { U: 0.015, q: 0.8 },
-		oligarchic: { U: 0.015, q: 0.8 },
-		confederate: { U: 0.03, q: 0.75 },
-	},
-	monarchy: {
-		autocratic: { U: 0.12, q: 1.2 },
-		assembly: { U: 0.25, q: 1 },
-		oligarchic: { U: 0.05, q: 0.85 },
-		confederate: { U: 0.07, q: 0.8 },
-	},
-	republic: {
-		autocratic: { U: 0.3, q: 1.3 },
-		assembly: { U: 0.4, q: 0.9 },
-		oligarchic: { U: 0.2, q: 1.1 },
-		confederate: { U: 0.2, q: 1.1 },
-	},
-	theocracy: {
-		autocratic: { U: 0.1, q: 1.3 },
-		assembly: { U: 0.08, q: 1.2 },
-		oligarchic: { U: 0.08, q: 1.2 },
-		confederate: { U: 0.06, q: 1.3 },
-	},
-	colonial: {
-		autocratic: { U: 0.3, q: 1.3 },
-		assembly: { U: 0.15, q: 1 },
-		oligarchic: { U: 0.3, q: 1.3 },
-		confederate: { U: 0.15, q: 1 },
-	},
-}
-
-function nationProfile(governmentTypeIndex: number) {
-	const axes = GOVERNMENT_AXES.decode(governmentTypeIndex)
-	return (axes && profiles[axes.form][axes.authority]) ?? { U: 0.05, q: 0.85 }
+function nationProfile(governmentTypeIndex: number): NationProfile {
+	return (
+		GOVERNMENT_CATALOG.entries[GOVERNMENT_CATALOG.types[governmentTypeIndex]]
+			?.profile ?? GOVERNMENT_CATALOG.entries.feudal_monarchy.profile
+	)
 }
 
 const TAU = 5_000

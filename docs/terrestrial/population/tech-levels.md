@@ -87,7 +87,7 @@ Generation runs in this order:
 
    The 15% loss is a design value.
 4. **Province TL** from that state development, through the steps below.
-5. **Capital tech adjustment.** [Colonial relationships and government axes](../politics/government-types.md#capital-tech-adjustment) are repaired using capital TL. Exchange or replace whole government codes while keeping the assigned province TL.
+5. **Capital tech adjustment.** Colonies are chosen and [government types](../politics/government-types.md#capital-tech-adjustment) are exchanged or replaced to meet capital TL bounds.
 6. **Final cities.** Cities are resized using the adjusted government and the existing province TL.
 
 **Steps inside `TECH_LEVEL.assign`:**

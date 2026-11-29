@@ -19,7 +19,7 @@ import type {
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
 import { MATH } from "@/model/shared/math/core"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 
 const FUNDING = { domain: [0.42, 1, 1.44, 2.38], range: [0.1, 0.25, 0.55, 0.9] }
 
@@ -115,7 +115,9 @@ function realmTargets({ state, nation }: NationParams): RecruitmentTargets {
 	const inputs: TargetParams = {
 		manpower: realm.manpower,
 		coastalManpower: realm.coastalManpower,
-		tribal: GOVERNMENT_AXES.form(state.governmentType[nation]) === "tribal",
+		tribal:
+			GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[nation]) ===
+			"tribal",
 		knowledge: realm.knowledge,
 		surplus: realm.revenue - realm.stateMaintenance,
 		outputPerHead: realm.outputPerHead,
@@ -147,7 +149,9 @@ function territoryTargets({
 	return targets({
 		manpower: economy.manpower,
 		coastalManpower: economy.coastalManpower,
-		tribal: GOVERNMENT_AXES.form(state.governmentType[nation]) === "tribal",
+		tribal:
+			GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[nation]) ===
+			"tribal",
 		knowledge: economy.knowledge,
 		surplus: economy.revenue - economy.stateMaintenance,
 		outputPerHead: economy.outputPerHead,

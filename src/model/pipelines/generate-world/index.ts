@@ -814,6 +814,8 @@ function generateGenesisWorld({
 				techLevel: population.techLevel,
 				leadingTechLevel: params.targetTechLevel,
 				seed: params.seed,
+				habitability: population.habitability,
+				waterAccess,
 			})
 			return URBANIZATION.computeUrbanization({
 				era,

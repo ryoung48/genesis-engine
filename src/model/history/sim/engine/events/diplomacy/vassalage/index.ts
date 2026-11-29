@@ -9,7 +9,7 @@ import type {
 	VassalPairParams,
 } from "@/model/history/sim/engine/events/diplomacy/vassalage/types"
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 
 function pair({ state, a, b }: VassalPairParams): VassalPair | null {
 	const aR = ECONOMY.revenue({ state, p: a })
@@ -20,7 +20,9 @@ function pair({ state, a, b }: VassalPairParams): VassalPair | null {
 }
 
 function isTribal({ state, nation }: TribalParams): boolean {
-	return GOVERNMENT_AXES.form(state.governmentType[nation]) === "tribal"
+	return (
+		GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[nation]) === "tribal"
+	)
 }
 
 function tributary({ state, vassal, overlord }: VassalLinkParams): boolean {

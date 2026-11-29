@@ -17,8 +17,7 @@ import {
 	type DistributionChartDef,
 	DRILLDOWN_FAMILIES,
 	familyLabel,
-	GOVERNMENT_SUCCESSION_CHART,
-	governmentAuthorityDef,
+	governmentSubtypeDef,
 	NAVY_BOX_CHART,
 	SIZE_CHART,
 	TIES_CHART,
@@ -190,7 +189,7 @@ const GovernmentCard: React.FC<{
 }> = ({ current, baseline, family, onFamily }) => {
 	const specs = family
 		? distributionSpecs({
-				def: governmentAuthorityDef(family),
+				def: governmentSubtypeDef(family),
 				current,
 				baseline,
 			})
@@ -200,8 +199,8 @@ const GovernmentCard: React.FC<{
 			<div className="flex items-center justify-between gap-2">
 				<div className={cx(uiTokens.type.control, uiTokens.text.muted)}>
 					{family
-						? `Sovereigns by authority: ${familyLabel(family)}`
-						: "Sovereigns by form (click a band for authority)"}
+						? `Sovereigns by government: ${familyLabel(family)}`
+						: "Sovereigns by government (click a band for subtypes)"}
 				</div>
 				{family && (
 					<button
@@ -500,11 +499,6 @@ export const BenchDashboard: React.FC = () => {
 								baseline={baseline}
 								family={governmentFamily}
 								onFamily={setGovernmentFamily}
-							/>
-							<DistributionCard
-								def={GOVERNMENT_SUCCESSION_CHART}
-								current={current}
-								baseline={baseline}
 							/>
 							<DistributionCard
 								def={TIES_CHART}

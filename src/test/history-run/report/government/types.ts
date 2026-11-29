@@ -1,8 +1,5 @@
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
-import type {
-	GovernmentForm,
-	GovernmentSuccession,
-} from "@/model/society/government/types"
+import type { GovernmentFamily, GovernmentType } from "@/model/society/types"
 
 export interface GovernmentReportParams {
 	engine: HistoryState
@@ -15,7 +12,6 @@ export interface GovernmentCounts {
 }
 
 export interface GovernmentReport {
-	formAuthority: Record<string, GovernmentCounts>
-	forms: Partial<Record<GovernmentForm, number>>
-	successions: Partial<Record<GovernmentSuccession, number>>
+	types: Partial<Record<GovernmentType, GovernmentCounts>>
+	families: Partial<Record<GovernmentFamily, number>>
 }

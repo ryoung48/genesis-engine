@@ -8,7 +8,7 @@ import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
 import { TERRAIN } from "@/model/history/sim/engine/terrain"
 import type { SharedRng } from "@/model/shared/random/rng"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 
 let engine: HistoryState
@@ -20,7 +20,7 @@ function isolated(p: number): boolean {
 	return (
 		!engine.desolate[p] &&
 		STATE.isSovereign({ state: engine, p }) &&
-		GOVERNMENT_AXES.form(engine.governmentType[p]) !== "tribal" &&
+		GOVERNMENT_CATALOG.familyOfIndex(engine.governmentType[p]) !== "tribal" &&
 		MILITARY.armySize({ state: engine, nation: p }) > 0
 	)
 }

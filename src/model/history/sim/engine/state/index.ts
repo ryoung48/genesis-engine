@@ -84,7 +84,7 @@ import { TERRAIN } from "@/model/history/sim/engine/terrain"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
 import { UNITS } from "@/model/shared/units"
 import { DEJURE } from "@/model/society/dejure"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { MIGRATION } from "@/model/society/migration"
 
 const {
@@ -261,16 +261,16 @@ function releaseFactions({ state, seats, rng }: ReleaseFactionsParams): void {
 			})
 	for (const nation of formerRealms) RECRUITMENT.reconstitute({ state, nation })
 	for (const { p, government, ruler } of releases) {
-		const from = GOVERNMENT_AXES.key(state.governmentType[p])
+		const from = GOVERNMENT_CATALOG.types[state.governmentType[p]]
 		FIELDS.prov.government.set({ state, p, value: government })
-		if (from !== GOVERNMENT_AXES.key(government))
+		if (from !== GOVERNMENT_CATALOG.types[government])
 			state.events.push({
 				tag: "government change",
 				time: state.time,
 				data: {
 					nation: p,
 					from,
-					to: GOVERNMENT_AXES.key(government),
+					to: GOVERNMENT_CATALOG.types[government],
 					cause: "inherited",
 				},
 			})
@@ -1198,14 +1198,14 @@ function reconcileGovernment({
 	rng,
 }: ReconcileGovernmentParams): void {
 	const government = state.governmentType[realm]
-	if (GOVERNMENT_AXES.system(government) !== "single_heir") {
+	if (GOVERNMENT_CATALOG.systemOfIndex(government) !== "single_heir") {
 		const senior = seniorOf({ state, p: realm })
 		if (senior >= 0) detachJunior({ state, junior: realm, senior, rng })
 		else
 			for (const junior of juniorsOf({ state, p: realm }))
 				detachJunior({ state, junior, senior: realm, rng })
 	}
-	if (!GOVERNMENT_AXES.marriageAlliances(government))
+	if (!GOVERNMENT_CATALOG.marriageAlliancesOfIndex(government))
 		endMarriageTies({ state, realm })
 }
 
@@ -1250,8 +1250,10 @@ function isUnionJunior({ state, p }: UnionRealmParams): boolean {
 
 function unionAllowed({ state, a, b }: RealmPairParams): boolean {
 	return (
-		GOVERNMENT_AXES.system(state.governmentType[a]) === "single_heir" &&
-		GOVERNMENT_AXES.system(state.governmentType[b]) === "single_heir" &&
+		GOVERNMENT_CATALOG.systemOfIndex(state.governmentType[a]) ===
+			"single_heir" &&
+		GOVERNMENT_CATALOG.systemOfIndex(state.governmentType[b]) ===
+			"single_heir" &&
 		!isUnionJunior({ state, p: a }) &&
 		!isUnionJunior({ state, p: b }) &&
 		!(mustLead({ state, p: a }) && mustLead({ state, p: b }))

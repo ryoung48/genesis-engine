@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest"
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 
 it("starts with marriage ties and unions retaining each senior's ruler", () => {
@@ -35,12 +35,12 @@ it("starts with marriage ties and unions retaining each senior's ruler", () => {
 		expect(engine.leaderRuntime.rulerId[senior]).toBe(note.data.ruler)
 		expect(note.data.ruler).toBe(startingRulers[senior])
 		expect(engine.leaderRuntime.rulerId[junior]).toBe(note.data.ruler)
-		expect(GOVERNMENT_AXES.system(engine.governmentType[senior])).toBe(
-			"single_heir",
-		)
-		expect(GOVERNMENT_AXES.system(engine.governmentType[junior])).toBe(
-			"single_heir",
-		)
+		expect(
+			GOVERNMENT_CATALOG.systemOfIndex(engine.governmentType[senior]),
+		).toBe("single_heir")
+		expect(
+			GOVERNMENT_CATALOG.systemOfIndex(engine.governmentType[junior]),
+		).toBe("single_heir")
 		expect(
 			STATE.getNationProvinces({ state: engine, root: senior }).length,
 		).toBeGreaterThanOrEqual(

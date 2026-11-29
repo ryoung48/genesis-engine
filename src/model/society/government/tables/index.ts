@@ -1,142 +1,148 @@
 import { MATH } from "@/model/shared/math/core"
-import { GOVERNMENT_AXES } from "@/model/society/government"
 import type {
-	AuthoritySharesParams,
-	AuthorityTables,
+	FamilyTypeSharesParams,
 	LeadingTechParams,
 	ShareLookupParams,
 	ShareTable,
-	SovereignForm,
-	SuccessionSharesParams,
-	SuccessionTable,
+	SovereignFamily,
+	TypeTables,
 } from "@/model/society/government/tables/types"
-import type { GovernmentSuccession } from "@/model/society/government/types"
 
-const forms: ShareTable<SovereignForm> = {
+// Percentages keyed by leading tech level; every row sums to 100. Sources are
+// in docs/terrestrial/politics/government-types.md.
+const families: ShareTable<SovereignFamily> = {
 	columns: ["tribal", "monarchy", "republic", "theocracy"],
-	anchors: [1.33, 1.4, 2, 2.25, 2.5, 2.85, 3.15, 3.3, 4.66, 6.2, 7.8],
+	anchors: [
+		1.33, 1.4, 2, 2.25, 2.5, 2.85, 3.15, 3.3, 4.21, 4.66, 5.64, 6.2, 7.08, 7.8,
+	],
 	rows: [
 		[100, 0, 0, 0],
-		[80, 15, 0, 5],
-		[65, 28, 4, 3],
-		[60, 22, 16, 2],
-		[72, 24, 3, 1],
-		[67, 31, 1, 1],
-		[58, 40, 1, 1],
-		[48, 46, 2, 4],
-		[51, 40, 6, 3],
-		[5, 52, 42, 1],
-		[0, 20, 79, 1],
+		[85, 12, 0, 3],
+		[72, 24, 2, 2],
+		[68, 19, 11, 2],
+		[73, 24, 2, 1],
+		[66, 32, 1, 1],
+		[60, 38, 1, 1],
+		[51, 43, 2, 4],
+		[53, 39, 5, 3],
+		[55, 36, 6, 3],
+		[42, 46, 11, 1],
+		[8, 58, 32, 2],
+		[0, 21, 78, 1],
+		[0, 21, 77, 2],
 	],
 }
 
+// Share of state-held provinces held as colonies.
 const colonial: ShareTable<"colonial"> = {
 	columns: ["colonial"],
-	anchors: [4.3, 4.66, 5.9, 6.2, 7.8],
-	rows: [[0], [10], [18], [43], [0.5]],
+	anchors: [4.21, 4.66, 5.93, 6.2, 6.56, 7.08, 7.8],
+	rows: [[0], [10], [17], [43], [35], [1], [0.5]],
 }
 
-const authorities: AuthorityTables = {
+const types: TypeTables = {
 	tribal: {
-		columns: GOVERNMENT_AXES.authorities,
-		anchors: [0],
-		rows: [[15, 60, 5, 20]],
+		columns: [
+			"chiefdom",
+			"tribal_monarchy",
+			"tribal_federation",
+			"native_council",
+		],
+		anchors: [2.5, 3.15, 4.21, 4.66, 5.64],
+		rows: [
+			[39, 23, 3, 35],
+			[28, 31, 2, 39],
+			[24, 33, 4, 39],
+			[24, 34, 4, 38],
+			[36, 37, 1, 26],
+		],
 	},
 	monarchy: {
-		columns: GOVERNMENT_AXES.authorities,
-		anchors: [1.4, 2, 2.25, 2.5, 2.85, 3.15, 3.3, 4.66, 6.2, 7.8],
+		columns: [
+			"feudal_monarchy",
+			"elective_monarchy",
+			"absolute_monarchy",
+			"constitutional_monarchy",
+			"semi_constitutional_monarchy",
+		],
+		anchors: [1.4, 2, 2.5, 2.85, 3.15, 3.3, 4.21, 4.66, 5.64, 6.2, 7.08, 7.8],
 		rows: [
-			[60, 0, 35, 5],
-			[45, 0, 50, 5],
-			[55, 2, 38, 5],
-			[65, 0, 32, 3],
-			[45, 0, 50, 5],
-			[30, 0, 65, 5],
-			[25, 1, 69, 5],
-			[60, 8, 27, 5],
-			[35, 45, 18, 2],
-			[18, 72, 5, 5],
+			[5, 35, 60, 0, 0],
+			[5, 25, 70, 0, 0],
+			[34, 5, 61, 0, 0],
+			[60, 8, 32, 0, 0],
+			[72, 10, 18, 0, 0],
+			[74, 12, 14, 0, 0],
+			[66, 10, 24, 0, 0],
+			[48, 5, 45, 2, 0],
+			[38, 2, 45, 7, 8],
+			[17, 1, 27, 30, 25],
+			[6, 3, 27, 48, 16],
+			[0, 0, 9, 68, 23],
 		],
 	},
 	republic: {
-		columns: GOVERNMENT_AXES.authorities,
-		anchors: [2, 2.25, 2.5, 2.85, 3.15, 3.3, 4.66, 6.2, 7.8],
+		columns: [
+			"oligarchic_republic",
+			"dynastic_signoria",
+			"presidential_republic",
+			"parliamentary_republic",
+			"semi_presidential_republic",
+			"military_junta",
+			"one_party_state",
+		],
+		anchors: [2, 2.25, 2.5, 2.85, 3.3, 4.21, 4.66, 5.64, 6.2, 6.56, 7.08, 7.8],
 		rows: [
-			[5, 35, 55, 5],
-			[5, 30, 60, 5],
-			[5, 30, 60, 5],
-			[5, 10, 80, 5],
-			[5, 10, 80, 5],
-			[5, 10, 80, 5],
-			[5, 10, 80, 5],
-			[20, 45, 32, 3],
-			[20, 45, 34, 1],
+			[100, 0, 0, 0, 0, 0, 0],
+			[100, 0, 0, 0, 0, 0, 0],
+			[100, 0, 0, 0, 0, 0, 0],
+			[100, 0, 0, 0, 0, 0, 0],
+			[95, 5, 0, 0, 0, 0, 0],
+			[91, 9, 0, 0, 0, 0, 0],
+			[95, 5, 0, 0, 0, 0, 0],
+			[15, 0, 69, 6, 0, 10, 0],
+			[0, 0, 73, 13, 0, 14, 0],
+			[0, 0, 46, 22, 2, 15, 15],
+			[0, 0, 41, 15, 3, 25, 16],
+			[0, 0, 32, 35, 13, 16, 4],
 		],
 	},
 	theocracy: {
-		columns: GOVERNMENT_AXES.authorities,
-		anchors: [0],
-		rows: [[55, 5, 37, 3]],
+		columns: ["theocracy", "imperial_cult", "monastic_state"],
+		anchors: [2.5, 3.3, 4.66, 6.2],
+		rows: [
+			[55, 45, 0],
+			[87, 0, 13],
+			[90, 0, 10],
+			[100, 0, 0],
+		],
 	},
 	colonial: {
-		columns: GOVERNMENT_AXES.authorities,
-		anchors: [4.66, 5.9, 6.2, 7.8],
+		columns: ["trading_company", "crown_colony", "settler_colony"],
+		anchors: [4.21, 4.66, 5.64, 6.2, 7.8],
 		rows: [
-			[40, 20, 35, 5],
-			[40, 15, 40, 5],
-			[40, 15, 40, 5],
-			[20, 70, 5, 5],
+			[0, 100, 0],
+			[30, 50, 20],
+			[15, 60, 25],
+			[3, 85, 12],
+			[0, 60, 40],
 		],
 	},
 }
 
-const succession: SuccessionTable = {
-	tribal: {
-		autocratic: [90, 0, 10, 0],
-		assembly: [40, 0, 60, 0],
-		oligarchic: [2875 / 45, 0, 1625 / 45, 0],
-		confederate: [0, 0, 100, 0],
-	},
-	monarchy: {
-		autocratic: [0, 95, 0, 5],
-		assembly: [0, 95, 5, 0],
-		confederate: [0, 30, 70, 0],
-	},
-	republic: {
-		autocratic: [0, 10, 0, 90],
-		assembly: [0, 0, 100, 0],
-		oligarchic: [0, 0, 100, 0],
-		confederate: [0, 0, 100, 0],
-	},
-	theocracy: {
-		autocratic: [0, 15, 0, 85],
-		assembly: [0, 0, 0, 100],
-		oligarchic: [0, 0, 0, 100],
-		confederate: [0, 10, 0, 90],
-	},
-	colonial: {
-		autocratic: [0, 0, 0, 100],
-		assembly: [0, 0, 0, 100],
-		oligarchic: [0, 0, 0, 100],
-		confederate: [0, 0, 0, 100],
-	},
-}
-
-const oligarchicMonarchy: ShareTable<GovernmentSuccession> = {
-	columns: GOVERNMENT_AXES.successions,
-	anchors: authorities.monarchy.anchors,
-	rows: [69, 77, 74, 78, 82, 85, 86, 78, 70, 50].map((heir) => [
-		0,
-		heir,
-		100 - heir,
-		0,
-	]),
-}
+const minimumCapitalTechLevel = Object.fromEntries(
+	Object.values(types).flatMap(({ anchors, columns, rows }) =>
+		columns.map((type, column) => {
+			const introduction = rows.findIndex((row) => row[column] > 0)
+			return [type, introduction === 0 ? 0 : anchors[introduction]] as const
+		}),
+	),
+)
 
 function lookup<Column extends string>({
 	table,
 	leadingTechLevel,
-}: ShareLookupParams<Column>) {
+}: ShareLookupParams<Column>): { column: Column; share: number }[] {
 	return table.columns.map((column, index) => ({
 		column,
 		share: MATH.piecewise({
@@ -147,37 +153,24 @@ function lookup<Column extends string>({
 	}))
 }
 
-function formShares({ leadingTechLevel }: LeadingTechParams) {
-	return lookup({ table: forms, leadingTechLevel })
+function familyShares({ leadingTechLevel }: LeadingTechParams) {
+	return lookup({ table: families, leadingTechLevel })
 }
 
 function colonialFraction({ leadingTechLevel }: LeadingTechParams): number {
 	return lookup({ table: colonial, leadingTechLevel })[0].share / 100
 }
 
-function authorityShares({ form, leadingTechLevel }: AuthoritySharesParams) {
-	return lookup({ table: authorities[form], leadingTechLevel })
-}
-
-function successionShares({
-	form,
-	authority,
-	leadingTechLevel,
-}: SuccessionSharesParams) {
-	if (form === "monarchy" && authority === "oligarchic")
-		return lookup({ table: oligarchicMonarchy, leadingTechLevel })
-	const weights = succession[form][authority]
-	if (!weights)
-		throw new RangeError(`No succession weights for ${form}/${authority}`)
-	return GOVERNMENT_AXES.successions.map((column, index) => ({
-		column,
-		share: weights[index],
-	}))
+function typeShares({ family, leadingTechLevel }: FamilyTypeSharesParams) {
+	return lookup({ table: types[family], leadingTechLevel })
 }
 
 export const GOVERNMENT_TABLES = {
-	formShares,
+	families,
+	colonial,
+	types,
+	minimumCapitalTechLevel,
+	familyShares,
 	colonialFraction,
-	authorityShares,
-	successionShares,
+	typeShares,
 }

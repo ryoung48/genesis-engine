@@ -227,6 +227,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		seeds,
 		size,
 		leadingTechLevel,
+		habitability,
 		waterAccess,
 		migrationWave: params.migrationWave,
 		seed: params.seed,

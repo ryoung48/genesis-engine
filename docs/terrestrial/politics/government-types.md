@@ -1,109 +1,184 @@
-# Government axes and assignment
+# Government types
 
-Each procedural realm has a form, an authority and a succession value. The three values are packed into a byte in the province column and recorded as a `form/authority/succession` key. For succession and government inheritance during history, see [government and succession](government-and-succession.md).
+Each procedural realm has one government type. The catalog defines its family, succession, description and city profile. The government map uses a separate color for each type. Hover and the nation wiki show the type and its description. Earth imports use their four EU4 families and reform colors.
 
-| Axis | Values |
-|---|---|
-| Form | Tribal, Monarchy, Republic, Theocracy, Colonial |
-| Authority | Autocratic, Assembly, Oligarchic, Confederate |
-| Succession | Partition, Single heir, Elected, Appointment |
+Code lives in `src/model/society/government` and `src/model/history/sim/nations/government`. For the rules after generation, see [government and succession](government-and-succession.md).
 
-Confederate authority requires at least two provinces.
+## Catalog
 
-Hover and the nation wiki show one government line, for example `Monarchy (Oligarchic, Single heir)`. On the government map, tribal, monarchy, republic, theocracy and colonial use orange, blue, green, purple and red respectively. Authority controls lightness and succession controls saturation. Earth imports retain their four EU4 families and reform labels with palettes drawn from the corresponding form hues.
+"Heir" below means `single_heir`.
 
-## City profiles
+| Type | Family | System | Line |
+|---|---|---|---|
+| chiefdom | tribal | heir, partitions | One chief rules; the realm is divided among the chief's children. |
+| tribal_monarchy | tribal | heir, partitions | One house rules the tribes; the realm is divided among the ruler's children. |
+| tribal_federation | tribal | election | Allied tribes share power and elect their leader. |
+| native_council | tribal | election | A council leads and elects the next leader. |
+| feudal_monarchy | monarchy | heir | Hereditary lords serve a crown that passes to a single heir. |
+| elective_monarchy | monarchy | election | Great lords share power and elect the monarch. |
+| absolute_monarchy | monarchy | heir | A monarch holds supreme authority and passes the crown to a single heir. |
+| constitutional_monarchy | monarchy | heir | Law and parliament govern; the crown passes to a single heir. |
+| semi_constitutional_monarchy | monarchy | heir | The monarch keeps real power under a constitution; the crown passes to a single heir. |
+| oligarchic_republic | republic | election | Leading houses rule and elect the head of state. |
+| dynastic_signoria | republic | heir | One house dominates a former republic; power passes to a single heir. |
+| presidential_republic | republic | election | An elected president governs. |
+| parliamentary_republic | republic | election | Parliament governs through a leader it elects. |
+| semi_presidential_republic | republic | election | An elected president shares power with a prime minister. |
+| military_junta | republic | appointment | Officers rule and appoint the next leader. |
+| one_party_state | republic | appointment | One party rules and appoints the leader. |
+| theocracy | theocracy | appointment | Clergy rule and appoint the next head. |
+| imperial_cult | theocracy | heir | A sacred ruler reigns; the throne passes to a single heir. |
+| monastic_state | theocracy | appointment | A religious order rules and appoints its master. |
+| trading_company | colonial | appointment | A chartered company rules and appoints the governor. |
+| crown_colony | colonial | appointment | The home state rules directly and appoints the governor. |
+| settler_colony | colonial | appointment | Settlers run local affairs under an appointed governor. |
 
-Each form and authority combination supplies an urban share `U` and a rank exponent `q`. Succession has no effect on the profile.
+Each city profile has an urban share `U` and a rank exponent `q`. The three added types use values adapted from the closest existing profile.
 
-| Form | Autocratic | Assembly | Oligarchic | Confederate |
-|---|---|---|---|---|
-| Tribal | .015/.9 | .015/.8 | .015/.8 | .03/.75 |
-| Monarchy | .12/1.2 | .25/1 | .05/.85 | .07/.8 |
-| Republic | .3/1.3 | .4/.9 | .2/1.1 | .2/1.1 |
-| Theocracy | .1/1.3 | .08/1.2 | .08/1.2 | .06/1.3 |
-| Colonial | .3/1.3 | .15/1 | .3/1.3 | .15/1 |
+| New type | U | q | Taken from | Colour (RGB 0–1) |
+|---|---:|---:|---|---|
+| semi_constitutional_monarchy | 0.25 | 1.0 | constitutional_monarchy | 0.30, 0.55, 0.80 |
+| semi_presidential_republic | 0.40 | 1.0 | presidential_republic | 0.16, 0.76, 0.60 |
+| crown_colony | 0.30 | 1.3 | trading company with one dominant port | 0.75, 0.24, 0.16 |
+
+Each new color uses the hue of its family.
 
 ## Shares by leading tech level
 
-Tables use the leading tech level shown on the generator slider. Interpolate each column linearly between anchors and use the nearest endpoint outside the range.
+The tables use the generated world's leading tech level, the slider value. Each share is linearly interpolated between anchors and held flat outside the range. The family and type rows each sum to 100%.
 
-**Form, % of non-colonial realms**
+The Earth import measurement uses `public/earth-history` as of 2026-11-28. At each year-end, it counts the government and reforms of every nation that owns a province, excluding rebels and nations with an active vassal or dependency tie to an existing overlord. The `native` category counts as tribal.
 
-| Leading TL | Year | Tribal | Monarchy | Republic | Theocracy |
-|---|---|---:|---:|---:|---:|
-| 1.33 | pre-Bronze | 100 | 0 | 0 | 0 |
-| 1.4 | 3000 BCE | 80 | 15 | 0 | 5 |
-| 2.0 | 1000 BCE | 65 | 28 | 4 | 3 |
-| 2.25 | 500 BCE | 60 | 22 | 16 | 2 |
-| 2.5 | 2 | 72 | 24 | 3 | 1 |
-| 2.85 | 476 | 67 | 32 | 0.5 | 0.5 |
-| 3.15 | 867 | 58 | 41 | 0.5 | 0.5 |
-| 3.3 | 1066 | 48 | 46 | 2 | 4 |
-| 4.66 | 1701 | 51 | 40 | 6 | 3 |
-| 6.2 | 1914 | 5 | 52 | 42 | 1 |
-| 7.8 | 2025 | 0 | 20 | 79 | 1 |
+**Leading TL per year.** Years on the historical clock of [tech levels](../population/tech-levels.md#state-held-land-and-realm-sizes) use `TECH_LEVEL.leaderLevel` of that clock value. 1492, 1836, 1939 and 1975 are interpolated by year between their neighbours.
 
-- **2 to 1701, and 2025:** realm-count shares measured on the Earth import (`public/earth-history`, 2026-11-28), rounded. Measured tribal+native/monarchy/republic/theocracy: 2: 72.7/27/0/0.3; 476: 67.3/32.6/0/0; 867: 58.3/41/0.2/0.4; 1066: 47.9/46.5/1.8/3.8; 1701: 51.2/40/5.5/3.3; 2025: 0/20.3/78.6/1. The 2 CE row adds 3% republic and 1% theocracy for gana-sanghas and temple states the import codes as tribal.
-- **3000 to 500 BCE:** judgment. The import has 1–50 polities there and omits most tribes. 500 BCE keeps its measured republic-to-monarchy ratio.
-- **1914:** judgment. The import's 66% monarchy counts Indian princely states, which are colonial here.
-- **Leading TL per year:** for the years in the historical-profile clock of [tech levels](../docs/terrestrial/population/tech-levels.md#state-held-land-and-realm-sizes), `TECH_LEVEL.leaderLevel` of that year's clock value; other years (1492, 1776, 1876, 1975) are interpolated linearly by year between their neighbours.
+### Family shares
 
-**Colonial, % of state-held provinces, chosen after province tech**
+Percent of non-colonial realms
 
-| Leading TL | 4.3 | 4.66 | 5.9 | 6.2 | 7.8 |
-|---|---:|---:|---:|---:|---:|
-| Colonial | 0 | 10 | 18 | 43 | 0.5 |
+| Leading TL | Year | Tribal | Monarchy | Republic | Theocracy | Basis |
+|---:|---|---:|---:|---:|---:|---|
+| 1.33 | pre-Bronze | 100 | 0 | 0 | 0 | owner rule |
+| 1.4 | 3000 BCE | 85 | 12 | 0 | 3 | judgment |
+| 2.0 | 1000 BCE | 72 | 24 | 2 | 2 | judgment |
+| 2.25 | 500 BCE | 68 | 19 | 11 | 2 | judgment, measured monarchy:republic ratio (62:36) |
+| 2.5 | 2 | 73 | 24 | 2 | 1 | measured 75.8/24.2/0/0 of 368, plus missing gana-sanghas and temple states |
+| 2.85 | 476 | 66 | 33 | 0.5 | 0.5 | measured 66.8/32.9/0/0.3 of 383 |
+| 3.15 | 867 | 60 | 39 | 0.5 | 0.5 | measured 60.0/39.1/0.2/0.4 of 448 |
+| 3.3 | 1066 | 51 | 43 | 2 | 4 | measured 51.1/43.2/1.6/3.9 of 511 |
+| 4.21 | 1492 | 53 | 39 | 5 | 3 | measured 53.2/38.1/5.2/3.2 of 554 |
+| 4.66 | 1701 | 55 | 36 | 6 | 3 | measured 55.5/35.5/5.6/3.2 of 375 |
+| 5.64 | 1836 | 42 | 46 | 11 | 1 | measured 42.1/45.9/10.3/1.2 of 242 |
+| 6.2 | 1914 | 8 | 58 | 32 | 2 | measured 8.4/57.8/31.3/2.4 of 83 |
+| 7.08 | 1975 | 0 | 21 | 78 | 1 | measured 0/20.8/79.2/0 of 154, plus the Vatican |
+| 7.8 | 2025 | 0 | 21 | 77 | 2 | counted from the modern list, below |
 
-5.9 (1876) and 6.2 (1914) come from Supan and Hübner as tabulated in [Lenin, *Imperialism*, ch. 6](https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch06.htm): colonial area over world area 133.9 M km², excluding Russia's contiguous holdings (23.4 and 57.5 M km²). The rest are judgment; 4.3 is the 1492 level, before ocean empires.
+The import omits most tribes before 2 CE (3–50 nations), hence judgment there.
 
-**Authority, % within form** (autocratic/assembly/oligarchic/confederate)
+**The modern list** is Wikipedia's [countries by system of government](https://en.wikipedia.org/wiki/List_of_countries_by_system_of_government) (read 2026-11-28), 205 entries: 30 constitutional and 10 semi-constitutional monarchies, 4 absolute monarchies (the Vatican counted as theocracy), 3 theocracies (Vatican, Iran, Afghanistan) and 158 republics. Republics: 49 parliamentary plus 4 assembly-independent, 54 presidential, 31 semi-presidential, 7 one-party, 6 juntas, 1 directorial (as oligarchic), 6 provisional (2 each to parliamentary, presidential and semi-presidential).
 
-| Leading TL | Monarchy | Republic |
-|---|---|---|
-| 1.4 | 60/0/35/5 | — |
-| 2.0 | 45/0/50/5 | 5/35/55/5 |
-| 2.25 | 55/2/38/5 | 15/40/40/5 |
-| 2.5 | 65/0/32/3 | 5/30/60/5 |
-| 2.85 | 45/0/50/5 | 10/20/65/5 |
-| 3.15 | 30/0/65/5 | 10/20/65/5 |
-| 3.3 | 25/1/69/5 | 10/20/65/5 |
-| 4.66 | 60/8/27/5 | 5/10/80/5 |
-| 6.2 | 35/45/18/2 | 30/45/22/3 |
-| 7.8 | 18/72/5/5 | 44/45/10/1 |
+### Colonial land
 
-| Form | Leading TL | Mix |
-|---|---|---|
-| tribal | all | 20/20/15/45 |
-| theocracy | all | 55/5/37/3 |
-| colonial | ≤ 4.66 | 40/20/35/5 |
-| colonial | 5.9–6.2 | 40/15/40/5 |
-| colonial | 7.8 | 20/75/0/5 |
+Percent of state-held provinces
 
-Confederate republics are capped at 5% at every tech anchor. Any excess from the earlier table goes to oligarchic republics. Tribal confederate and oligarchic authority use 45% and 15%, respectively. Theocratic assembly and colonial confederate each use 5% as a small share at all tech levels. Theocrats draw that share from oligarchic authority. Colonies draw it from the largest authority in each row.
+| Leading TL | 4.21 | 4.66 | 5.93 | 6.2 | 6.56 | 7.08 | 7.8 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Colonial | 0 | 10 | 17 | 43 | 35 | 1 | 0.5 |
 
-Below 2.0 the republic column uses the 2.0 row. Judgment, following the dominant political organisation of each date (bureaucratic empires at 2, feudal rule through great lords 476–1066, absolutism at 1701, constitutional monarchy from 1914, indirect colonial rule 1876–1914). Tribal councils are common, following Ahmed and Stasavage, [*Origins of Early Democracy*](https://doi.org/10.1017/S0003055419000741). Check: at 7.8 the assembly share of all realms is about 50%, against 87 democracies of 179 states in the [V-Dem Democracy Report 2026](https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf).
+5.93 (1876) and 6.2 (1914) are colonial area over 133.9 M km² from Supan and Hübner as tabulated in [Lenin, *Imperialism*, ch. 6](https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch06.htm) (23.4 and 57.5 M km²). The rest are judgment.
 
-**Succession, % within each form and authority** (partition / single heir / elected / appointment)
+### Tribal types
 
-| Form | autocratic | assembly | oligarchic | confederate |
-|---|---|---|---|---|
-| tribal | 90/0/0/10 | 40/0/60/0 | (2875/45)/0/(1625/45)/0 | 30/0/70/0 |
-| monarchy | 0/95/0/5 | 0/95/5/0 | by TL | 0/30/70/0 |
-| republic | 0/10/0/90 | 0/0/100/0 | 0/0/100/0 | 0/0/100/0 |
-| theocracy | 0/15/0/85 | 0/0/0/100 | 0/0/0/100 | 0/10/0/90 |
-| colonial | 0/0/0/100 | 0/0/0/100 | 0/0/0/100 | 0/0/0/100 |
+Percent within each family
 
-| Oligarchic monarchy, leading TL | 1.4 | 2.0 | 2.25 | 2.5 | 2.85 | 3.15 | 3.3 | 4.66 | 6.2 | 7.8 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Single heir % | 69 | 77 | 74 | 78 | 82 | 85 | 86 | 78 | 70 | 50 |
-| Elected % | 31 | 23 | 26 | 22 | 18 | 15 | 14 | 22 | 30 | 50 |
+| Leading TL | chiefdom | tribal_monarchy | tribal_federation | native_council |
+|---:|---:|---:|---:|---:|
+| 2.5 | 39 | 23 | 3 | 35 |
+| 3.15 | 28 | 31 | 2 | 39 |
+| 4.21 | 24 | 33 | 4 | 39 |
+| 4.66 | 24 | 34 | 4 | 38 |
+| 5.64 | 36 | 37 | 1 | 26 |
 
-These succession weights carry forward the earlier choices within each authority. The tribal oligarchic row blends the former 20% oligarchic group (50% partition) and 25% fragmented group (75% partition). The current authority mix implies about 49% tribal partition succession. The [Ethnographic Atlas, EA072](https://d-place.org/parameters/EA072) provides inheritance context (509 of 828 societies with hereditary succession), a broader category than partition. Colonial appointment matches the current catalog. The by-TL monarchy row keeps the earlier blend of elected-council and formerly fragmented shares. Other weights carry forward the previous proposal's judgment for each form and authority.
+Measured from tribal reforms: despotism, barbarian, Siberian, Polynesian tribe and chiefdom as chiefdom; tribal and Polynesian kingdoms, Gond and steppe horde as tribal_monarchy; federations; clan councils, settling tribes and stateless societies as native_council. Rare other reforms are spread to make 100.
+
+### Monarchy types
+
+Percent within each family
+
+| Leading TL | feudal | elective | absolute | constitutional | semi_constitutional |
+|---:|---:|---:|---:|---:|---:|
+| 1.4 | 5 | 35 | 60 | 0 | 0 |
+| 2.0 | 5 | 25 | 70 | 0 | 0 |
+| 2.5 | 34 | 5 | 61 | 0 | 0 |
+| 2.85 | 60 | 8 | 32 | 0 | 0 |
+| 3.15 | 72 | 10 | 18 | 0 | 0 |
+| 3.3 | 74 | 12 | 14 | 0 | 0 |
+| 4.21 | 66 | 10 | 24 | 0 | 0 |
+| 4.66 | 48 | 5 | 45 | 2 | 0 |
+| 5.64 | 38 | 2 | 45 | 7 | 8 |
+| 6.2 | 17 | 1 | 27 | 30 | 25 |
+| 7.08 | 6 | 3 | 27 | 48 | 16 |
+| 7.8 | 0 | 0 | 9 | 68 | 23 |
+
+- 7.8: the modern list (30, 10 and 4 of 44).
+- 2.5–4.66: the feudal column and absolute follow the measured split between feudal-like reforms (feudalism, iqta, mandala, nayankara, salic, rajput, principalities, margraviates, marches, daimyo, sultanates) and autocracy: 31:66 at 2, 60:37 at 476, 74:21 at 867, 75:19 at 1066, 65:23 at 1492, 50:35 at 1701. The elective share is judgment. Absolute includes bureaucratic empires. The feudal column takes the former warlord share (3–6% in every row before 7.8), since a strongman ruling by force is a lord-led realm rather than a personal autocracy.
+- Other rows: judgment.
+
+### Republic types
+
+Percent within each family
+
+| Leading TL | oligarchic | signoria | presidential | parliamentary | semi_presidential | junta | one_party |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.0 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.25 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.5 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.85 | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3.3 | 95 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 4.21 | 91 | 9 | 0 | 0 | 0 | 0 | 0 |
+| 4.66 | 95 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 5.64 | 15 | 0 | 69 | 6 | 0 | 10 | 0 |
+| 6.2 | 0 | 0 | 73 | 13 | 0 | 14 | 0 |
+| 6.56 | 0 | 0 | 46 | 22 | 2 | 15 | 15 |
+| 7.08 | 0 | 0 | 41 | 15 | 3 | 25 | 16 |
+| 7.8 | 0 | 0 | 32 | 35 | 13 | 16 | 4 |
+
+- 7.8: the modern list, which records constitutions. Personal rule is taken out of the presidential and semi-presidential counts: personalist regimes were 40% of dictatorships ([Kendall-Taylor and co-authors](https://cnas.org/publications/commentary/how-personalist-politics-is-changing-democracies), data to 2010), applied to 91 autocracies in the [V-Dem Democracy Report 2025](https://www.v-dem.net/documents/60/V-dem-dr__2025_lowres.pdf), giving 36 states. Judgment: all 36 are republics, taken from the two rows in proportion.
+- Earlier rows: judgment. The import's reforms guide the medieval and early modern mix of city oligarchies, cantons and signorie. One-party states, the [one-party state](https://en.wikipedia.org/wiki/One-party_state) type, appear from the interwar years, and the 1919–1945 fascist regimes are part of this share. The oligarchic column also takes the former peasant, pirate, democratic city-state and confederal shares, the nearest remaining republic type for each. The junta column also takes the former dictatorial shares, the nearest authoritarian type. The one-party column merges the former socialist and fascist shares.
+
+### Theocracy and colonial types
+
+Percent within each family
+
+| Leading TL | theocracy | imperial_cult | monastic_state |
+|---:|---:|---:|---:|
+| 2.5 | 55 | 45 | 0 |
+| 3.3 | 87 | 0 | 13 |
+| 4.66 | 90 | 0 | 10 |
+| 6.2 | 100 | 0 | 0 |
+
+| Leading TL | trading_company | crown_colony | settler_colony |
+|---:|---:|---:|---:|
+| 4.21 | 0 | 100 | 0 |
+| 4.66 | 30 | 50 | 20 |
+| 5.64 | 15 | 60 | 25 |
+| 6.2 | 3 | 85 | 12 |
+| 7.8 | 0 | 60 | 40 |
+
+Judgment: Iberian viceroyalties first, then chartered companies, then direct rule.
 
 ## Eligibility limits
 
-In worlds below leading TL 5.0, a theocracy or a republic with assembly or oligarchic authority can hold at most 40 provinces. The repair uses the capital's TL for this check. Confederate governments require at least two provinces.
+| Limit | Value | Source |
+|---|---|---|
+| monastic_state | at most 9 provinces | today, 10 or more is a plain theocracy |
+| chiefdom | at most 4 provinces | small realms are chiefdoms |
+| native_council | at most 9 provinces | small frontier councils; the previous size bands |
+| military_junta | at most 99 provinces | juntas are not the largest realms |
+| absolute_monarchy | at least 20 provinces | the previous `ABSOLUTE_MIN_PROVINCES`; smaller realms fall back to elective or feudal |
+| tribal_monarchy | at least 5 provinces | the previous hereditary tribal size band |
+| tribal_federation | at least 10 provinces | the previous federation size band |
+| premodern republic and theocracy | at most 40 provinces | the previous `maxRepublicSize` and `maxTheocracySize` |
+| premodern | TL below 5.0, using leading TL in the first pass and capital TL in the second | Industrial Revolution on the [descriptor scale](../population/tech-levels.md) |
 
 ## Assignment
 
@@ -113,24 +188,21 @@ Seed placement uses a reproducible weighted draw over active, unclaimed province
 
 ### First pass
 
-No colonies exist yet; they are chosen in the second pass.
+No colonies exist yet; they are chosen after province tech.
 
-1. Apportion the non-colonial form shares over every realm, since none is a colony yet. Draw the tribal quota by seeded weighted sampling without replacement. Assign eligible theocracies in seeded shuffle order and republics by capital water access. Monarchies take the remaining realms.
+1. Apportion non-colonial family shares to whole realms. Draw the tribal quota by seeded weighted sampling without replacement. Assign eligible theocracies in seed-shuffled order and eligible republics by capital water access. Monarchies take the remaining realms.
 
-   A realm's tribal weight is `0.198 + 0.55 × prior + 0.8 w² − 0.35 (1 − w)²`, at least 0.01. `w` is the rank of its capital's settlement wave among the candidates, from 0 (earliest) to 1 (latest); without settlement data the two `w` terms are dropped. The prior by province count is 0.72 for 1, 0.55 for 2–4, 0.28 for 5–9, 0.10 for 10–24, 0.03 for 25–49, 0.01 for 50–99 and 0 beyond. These are the tribal terms of the earlier late medieval size prior and settlement modifiers, so small and frontier realms are likelier to be tribal without a hard line between core and frontier. The weights decide who receives the quota, not how large it is. The earlier ranking by settlement wave alone put every tribe on the frontier side of one cut.
-2. Apportion each form's authority shares. In seeded shuffle order, assign each realm the largest eligible remaining authority quota. If every eligible quota is filled, use the largest eligible share.
-3. Apportion succession within each form and authority.
+   A realm's tribal weight is `0.198 + 0.55 × prior + 0.8 w² − 0.35 (1 − w)²`, at least 0.01. `w` is the rank of its capital's settlement wave among the candidates, from 0 (earliest) to 1 (latest); without settlement data the two `w` terms are dropped. The prior by province count is 0.72 for 1, 0.55 for 2–4, 0.28 for 5–9, 0.10 for 10–24, 0.03 for 25–49, 0.01 for 50–99 and 0 beyond. These are the tribal terms of the earlier late medieval size prior and settlement modifiers, so small and frontier realms are likelier to be tribal without a hard line between core and frontier. The weights decide who receives the quota, not how large it is.
+2. Apportion the types within each family. Fill the eligible monastic quota first. Each remaining realm takes the eligible type with the largest unfilled quota, or the largest eligible table share after those quotas run out. The seed plus 7919 determines shuffle order.
 
 ### Colonies
 
-The relative city pass ignores government when it establishes province development (see [tech levels](../population/tech-levels.md#province-tech-level)). Colonies are chosen once, after province tech is assigned. The budget is the colonial share of state-held provinces. A potential colonizer has an ocean-coastal capital and at least eight provinces. A target owns ocean coast and falls outside the candidate group. It goes to the closest candidate that has a strictly higher capital tech and a capital at least 1.5 times the realm spread radius away, and that shares no land border with it. Land borders are read from adjacent land cells, so a narrow sea crossing is not one. A target with no such candidate is skipped and the next one is tried. Colonies are assigned whole, so the budget can be exceeded by the last colony. Colonies then draw colonial authority and succession from the tables by the same quota rules.
-
-Relative size does not matter: a colony may be larger than its overlord. The tech rule applies at selection, so no colony is released afterwards. An earlier version chose colonies before province tech existed and released those whose overlord was not ahead; a few very large colonies made up most of the share, so releasing them left 7% of provinces colonial against a 43% target at leading tech 6.2.
+The relative city pass ignores government when it establishes province development (see [tech levels](../population/tech-levels.md#province-tech-level)). Colonies are chosen once, after province tech is assigned. The budget is the colonial share of state-held provinces. A potential colonizer has an ocean-coastal capital and at least eight provinces. A target owns ocean coast and falls outside the candidate group. It goes to the closest candidate that has a strictly higher capital tech, a capital at least 1.5 times the realm spread radius away, and no shared land border with it. Land borders are read from adjacent land cells, so a narrow sea crossing is not one. Relative size does not matter. A target with no such candidate is skipped. Colonies are assigned whole, so the budget can be exceeded by the last one. They then draw colonial types by the same quota rules, preferring capitals with habitability at least 0.5 for settler quotas.
 
 ### Capital tech adjustment
 
-After colonies are chosen, an independent realm below capital tech 1.33 becomes tribal unless it holds colonies. Tribal realms at capital tech 4.0 or above become non-tribal, and so do tribal colonizers. The limits correspond to the Bronze Age and Renaissance on the [tech level scale](../population/tech-levels.md).
+After colonies are chosen, non-colonial, non-colonizer realms below capital tech 1.33 become tribal. Tribal realms at capital tech 4.0 or above become non-tribal, as do tribal colonizers. These thresholds are the Bronze Age and Renaissance on the [tech level scale](../population/tech-levels.md).
 
-The repair first exchanges entire government codes between compatible realms. Low-tech violations are processed from lowest tech upward and high-tech violations from highest tech downward. If no opposite violation can trade, the repair seeks a compatible realm between the two tribal thresholds. If a swap cannot repair the assignment, reroll, keeping the form where possible. Rerolls use the leading-tech weights, then capital-tech weights if the eligible leading-tech shares are zero. The premodern size limit uses capital tech in this pass.
+A type introduced after its family's opening row requires at least the capital TL of its first positive share anchor. For example, constitutional monarchy requires 4.66, parliamentary republic requires 5.64, and one-party state requires 6.56. Types already present in the opening row have no additional type minimum. Colonial and colonizing realms also undergo the type check. Colonies skip the capital tech minimum, so their types follow the leading-TL colonial table, though size and family limits still apply.
 
-The final city pass uses the repaired government and the same province tech. Heightmap imports with procedural realms use the first pass only, so they have no colonies.
+Match the lowest-tech tribal-bound violations with the highest-tech violations first. Where an opposite violation cannot trade types, use the highest-tech eligible tribal or lowest-tech eligible non-tribal partner in the middle tech range. Both types must fit the receiving capital and realm. Reroll any assignment still outside its limits. The family is drawn by weight from the capital-TL family shares among families the capital can hold, so a low-tech capital is not kept in its old family. Only families and types with a positive leading-TL share are eligible, so a type with zero weight at the leading TL, such as oligarchic republic at TL 6.2, is never a fallback. Within the drawn family the type is drawn by the leading-TL shares among eligible types. Final cities use the adjusted government and the same province tech. Heightmap imports that generate procedural realms use the first pass only, so they have no colonies.

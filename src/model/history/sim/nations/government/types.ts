@@ -1,27 +1,29 @@
 import type { SharedRng } from "@/model/shared/random/rng"
 import type {
-	GovernmentAuthority,
-	GovernmentAxes,
-	GovernmentForm,
-} from "@/model/society/government/types"
-import type { GenesisNationHierarchy } from "@/model/society/types"
+	GenesisNationHierarchy,
+	GovernmentFamily,
+	GovernmentType,
+} from "@/model/society/types"
 
 export interface GovernmentRealm {
 	nation: number
 	capital: number
 	size: number
+	waterAccess: number
+	habitability: number
 }
 
 export interface GovernmentInputs {
 	seed: number
 	seeds: ArrayLike<number>
 	size: Int32Array
+	habitability: Float32Array
+	waterAccess: Uint8Array
 }
 
 export interface AssignGovernmentParams extends GovernmentInputs {
 	leadingTechLevel: number
 	migrationWave: Float32Array | undefined
-	waterAccess: Uint8Array
 }
 
 export interface TribalWeightParams {
@@ -44,20 +46,25 @@ export interface FixGovernmentParams {
 	techLevel: Float32Array
 	leadingTechLevel: number
 	seed: number
+	habitability: Float32Array
+	waterAccess: Uint8Array
 }
 
-export interface AssignAxesParams {
+export interface AssignTypesParams {
 	realms: GovernmentRealm[]
-	form: GovernmentForm
+	family: GovernmentFamily
 	leadingTechLevel: number
 	result: Uint8Array
 }
 
-export interface EligibilityParams {
-	size: number
-	form: GovernmentForm
-	authority: GovernmentAuthority
+export interface TypeEligibilityParams {
+	realm: GovernmentRealm
+	type: GovernmentType
 	techLevel: number
+}
+
+export interface SeatEligibilityParams extends TypeEligibilityParams {
+	colony: boolean
 }
 
 export interface GovernmentSwapParams {
@@ -74,19 +81,17 @@ export interface ProvinceGovernmentsParams {
 	governmentType: Uint8Array
 }
 
+export interface FamilyEligibilityParams {
+	realm: GovernmentRealm
+	family: GovernmentFamily
+	techLevel: number
+}
+
 export interface RerollGovernmentParams {
 	realm: GovernmentRealm
-	current: GovernmentAxes
 	capitalTechLevel: number
 	leadingTechLevel: number
 	colony: boolean
 	colonizer: boolean
-	rng: SharedRng
-}
-
-export interface WeightedChoiceParams<Value> {
-	values: Value[]
-	leading: number[]
-	local: number[]
 	rng: SharedRng
 }

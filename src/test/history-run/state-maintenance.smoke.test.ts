@@ -8,7 +8,7 @@ import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { UNITS } from "@/model/shared/units"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 
 let engine: HistoryState
@@ -48,7 +48,8 @@ function twoPointState(days: number): HistoryState {
 
 function withOutputPerHead(grams: number): number {
 	const nation = sovereigns().find(
-		(p) => GOVERNMENT_AXES.form(engine.governmentType[p]) !== "tribal",
+		(p) =>
+			GOVERNMENT_CATALOG.familyOfIndex(engine.governmentType[p]) !== "tribal",
 	)
 	if (nation === undefined) throw new Error("no settled realm")
 	ECONOMY.revenue({ state: engine, p: nation })
@@ -182,7 +183,8 @@ describe("treasury leakage", () => {
 	it("matches the leakage examples and never leaks below safe or in debt", () => {
 		const nation = sovereigns().find(
 			(p) =>
-				GOVERNMENT_AXES.form(engine.governmentType[p]) !== "tribal" &&
+				GOVERNMENT_CATALOG.familyOfIndex(engine.governmentType[p]) !==
+					"tribal" &&
 				STATE.diplomaticOverlord({ state: engine, nation: p }) < 0 &&
 				ECONOMY.treasurySafe({ state: engine, p }) > 0,
 		)
@@ -219,7 +221,10 @@ describe("treasury leakage", () => {
 
 	it("charges tribal and steppe realms the full expense and permits debt", () => {
 		for (const nation of sovereigns()) {
-			if (GOVERNMENT_AXES.form(engine.governmentType[nation]) !== "tribal")
+			if (
+				GOVERNMENT_CATALOG.familyOfIndex(engine.governmentType[nation]) !==
+				"tribal"
+			)
 				continue
 			engine.treasuryCurrent[nation] = -1000000
 			const interval = engine.militaryIntervals.get(nation)!

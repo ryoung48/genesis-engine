@@ -15,7 +15,8 @@ export interface BuildNationWikiStatsParams {
 	provinceCount: number
 	// [JUSTIFICATION] A nation can have no recorded ruler at the selected date.
 	rulerLabel?: string | null
-	governmentLabel: string | null
+	governmentSubtype: string | null
+	governmentLine: string | null
 	governmentColor: string | null
 	economy: NationEconomy | null
 	yearLabel: string

@@ -4,8 +4,8 @@ import { VASSALAGE } from "@/model/history/sim/engine/events/diplomacy/vassalage
 import { TAX } from "@/model/history/sim/engine/events/tax"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { STATE } from "@/model/history/sim/engine/state"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
-import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 
 function isolated(): {
 	engine: ReturnType<typeof HISTORY_RUN.createEngine>["engine"]
@@ -45,12 +45,12 @@ function govern({
 }: {
 	engine: ReturnType<typeof isolated>["engine"]
 	nation: number
-	type: number
+	type: "tribal_monarchy" | "feudal_monarchy"
 }): void {
 	FIELDS.prov.government.set({
 		state: engine,
 		p: nation,
-		value: type,
+		value: GOVERNMENT_CATALOG.indexOf(type),
 	})
 }
 
@@ -58,7 +58,7 @@ it("binds a tribal realm's subject as a tributary and anyone else's as a vassal"
 	const { engine, nations } = isolated()
 	const [overlord, subject, other] = nations
 	for (const nation of nations)
-		govern({ engine, nation, type: GOVERNMENT_FIXTURES.monarchySingleHeir })
+		govern({ engine, nation, type: "feudal_monarchy" })
 	VASSALAGE.bind({
 		state: engine,
 		vassal: subject,
@@ -78,11 +78,7 @@ it("binds a tribal realm's subject as a tributary and anyone else's as a vassal"
 		cause: "diplomacy",
 	})
 
-	govern({
-		engine,
-		nation: overlord,
-		type: GOVERNMENT_FIXTURES.tribalOligarchic,
-	})
+	govern({ engine, nation: overlord, type: "tribal_monarchy" })
 	VASSALAGE.bind({
 		state: engine,
 		vassal: subject,
@@ -108,12 +104,8 @@ it("binds a tribal realm's subject as a tributary and anyone else's as a vassal"
 		STATE.rel.NONE,
 	)
 
-	govern({
-		engine,
-		nation: overlord,
-		type: GOVERNMENT_FIXTURES.monarchySingleHeir,
-	})
-	govern({ engine, nation: other, type: GOVERNMENT_FIXTURES.tribalOligarchic })
+	govern({ engine, nation: overlord, type: "feudal_monarchy" })
+	govern({ engine, nation: other, type: "tribal_monarchy" })
 	VASSALAGE.bind({ state: engine, vassal: other, overlord, cause: "diplomacy" })
 	expect(STATE.getRelation({ state: engine, a: overlord, b: other })).toBe(
 		STATE.rel.TRIBUTARY,
@@ -123,11 +115,7 @@ it("binds a tribal realm's subject as a tributary and anyone else's as a vassal"
 it("pays tribute like a vassal and withholds it from a rival", () => {
 	const { engine, nations } = isolated()
 	const [overlord, subject] = nations
-	govern({
-		engine,
-		nation: overlord,
-		type: GOVERNMENT_FIXTURES.tribalOligarchic,
-	})
+	govern({ engine, nation: overlord, type: "tribal_monarchy" })
 	STATE.setRelation({
 		state: engine,
 		a: subject,

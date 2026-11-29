@@ -5,15 +5,11 @@ import type {
 	BenchUnit,
 	BenchWindow,
 } from "@/bench/types"
-import { COLOR } from "@/model/history/earth/color"
-import { GOVERNMENT_AXES } from "@/model/society/government"
-import type {
-	GovernmentAuthority,
-	GovernmentSuccession,
-} from "@/model/society/government/types"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import type { GovernmentType } from "@/model/society/types"
 import type { DrilldownFamily } from "@/ui/bench/types"
 import { uiChartPalette } from "@/ui/components/tokens"
-import { aggregateGovernmentColor } from "@/ui/genesis/political/government-colors"
+import { GOVERNMENT_COLORS_BY_TYPE } from "@/ui/genesis/political/government-colors"
 import {
 	SIZE_BUCKET_LABELS,
 	sizeBucketColor,
@@ -53,10 +49,17 @@ export interface DistributionChartDef {
 	color: (params: { key: string; index: number }) => string
 }
 
+const GOVERNMENT_ORDER = GOVERNMENT_CATALOG.types
 const CATEGORIES = uiChartPalette.bench.categories
 
 function categoryColor({ index }: { index: number }): string {
 	return CATEGORIES[index % CATEGORIES.length]
+}
+
+function governmentColor({ key }: { key: string }): string {
+	const rgb = GOVERNMENT_COLORS_BY_TYPE[key as GovernmentType]
+	if (!rgb) return uiChartPalette.bench.baseline
+	return `rgb(${rgb.map((channel) => Math.round(channel * 255)).join(", ")})`
 }
 
 export const COMBO_CHARTS: ComboChartDef[] = [
@@ -138,16 +141,36 @@ export const SIZE_CHART: DistributionChartDef = {
 	color: ({ key }) => sizeBucketColor(Number(key)),
 }
 
-export const DRILLDOWN_FAMILIES: DrilldownFamily[] = [...GOVERNMENT_AXES.forms]
+export const DRILLDOWN_FAMILIES: DrilldownFamily[] = [
+	"tribal",
+	"monarchy",
+	"republic",
+	"theocracy",
+	"colonial",
+]
 
-export function familyLabel(family: DrilldownFamily): string {
-	return GOVERNMENT_AXES.formLabels[family]
+const FAMILY_LABELS: Record<DrilldownFamily, string> = {
+	tribal: "Tribal",
+	monarchy: "Monarchy",
+	republic: "Republic",
+	theocracy: "Theocracy",
+	colonial: "Colonial",
 }
 
-export function familyColor(form: DrilldownFamily): string {
-	return COLOR.rgb01ToCss(
-		aggregateGovernmentColor({ form, authority: "oligarchic" }),
-	)
+const FAMILY_REPRESENTATIVE: Record<DrilldownFamily, GovernmentType> = {
+	tribal: "tribal_monarchy",
+	monarchy: "feudal_monarchy",
+	republic: "oligarchic_republic",
+	theocracy: "theocracy",
+	colonial: "crown_colony",
+}
+
+export function familyLabel(family: DrilldownFamily): string {
+	return FAMILY_LABELS[family]
+}
+
+export function familyColor(family: DrilldownFamily): string {
+	return governmentColor({ key: FAMILY_REPRESENTATIVE[family] })
 }
 
 export function familySum(params: {
@@ -156,50 +179,32 @@ export function familySum(params: {
 }): number {
 	return Object.entries(params.distribution).reduce(
 		(sum, [type, count]) =>
-			type.startsWith(formPrefix(params.family)) ? sum + count : sum,
+			GOVERNMENT_CATALOG.entries[type as GovernmentType]?.family ===
+			params.family
+				? sum + count
+				: sum,
 		0,
 	)
 }
 
-function formPrefix(form: DrilldownFamily): string {
-	return form + "/"
-}
-
-export function governmentAuthorityDef(
-	form: DrilldownFamily,
+export function governmentSubtypeDef(
+	family: DrilldownFamily,
 ): DistributionChartDef {
-	const prefix = formPrefix(form)
-	const order = GOVERNMENT_AXES.authorities.map(
-		(authority) => prefix + authority,
-	)
 	return {
-		title: "Sovereigns by authority: " + familyLabel(form),
+		title: `Sovereigns by government: ${FAMILY_LABELS[family]}`,
 		pick: (w) =>
 			Object.fromEntries(
-				Object.entries(w.governments).filter(([key]) => key.startsWith(prefix)),
+				Object.entries(w.governments).filter(
+					([type]) =>
+						GOVERNMENT_CATALOG.entries[type as GovernmentType]?.family ===
+						family,
+				),
 			),
-		order,
+		order: GOVERNMENT_ORDER,
 		label: ({ key }) =>
-			GOVERNMENT_AXES.authorityLabels[
-				key.slice(prefix.length) as GovernmentAuthority
-			],
-		color: ({ key }) =>
-			COLOR.rgb01ToCss(
-				aggregateGovernmentColor({
-					form,
-					authority: key.slice(prefix.length) as GovernmentAuthority,
-				}),
-			),
+			GOVERNMENT_CATALOG.entries[key as GovernmentType]?.label ?? key,
+		color: governmentColor,
 	}
-}
-
-export const GOVERNMENT_SUCCESSION_CHART: DistributionChartDef = {
-	title: "Sovereigns by succession",
-	pick: (w) => w.governmentSuccessions,
-	order: [...GOVERNMENT_AXES.successions],
-	label: ({ key }) =>
-		GOVERNMENT_AXES.successionLabels[key as GovernmentSuccession],
-	color: categoryColor,
 }
 
 export const ARMY_BOX_CHART: BoxChartDef = {

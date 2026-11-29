@@ -18,9 +18,10 @@ import { RNG, type SharedRng } from "@/model/shared/random/rng"
 import { FOUNDING } from "@/model/society/dejure/founding"
 import type { DuchyGroupsParams } from "@/model/society/dejure/founding/types"
 import type { DejureTitles } from "@/model/society/dejure/types"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import type { GovernmentType } from "@/model/society/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_RUN } from "@/test/history-run"
-import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 
 interface Fixture {
 	state: HistoryState
@@ -49,7 +50,7 @@ function fixture({
 	government,
 }: {
 	districts: number
-	government: number
+	government: GovernmentType
 }): Fixture {
 	const { engine: state, generated } = HISTORY_RUN.createEngine({
 		seed: 14963993,
@@ -71,7 +72,7 @@ function fixture({
 		}
 	}
 	if (realm < 0) throw new Error("no realm fits the case")
-	state.governmentType[realm] = government
+	state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf(government)
 	state.cultureGenderSystems[state.culture[realm]] =
 		GENDER_SYSTEM.cultureGenderSystem.PATRIARCHAL
 	STATE.foundRuler({
@@ -148,10 +149,7 @@ function topTierTitles({
 }
 
 it("fires only for a heirless hereditary realm with a district", () => {
-	const fx = fixture({
-		districts: 2,
-		government: GOVERNMENT_FIXTURES.monarchySingleHeir,
-	})
+	const fx = fixture({ districts: 2, government: "feudal_monarchy" })
 	const { state, realm } = fx
 	const heirless = {
 		chance: 0.01,
@@ -192,12 +190,9 @@ it("fires only for a heirless hereditary realm with a district", () => {
 		claim: 3,
 		interregnum: false,
 	})
-	for (const government of [
-		GOVERNMENT_FIXTURES.monarchyElected,
-		GOVERNMENT_FIXTURES.theocracyAppointment,
-	] as const) {
+	for (const government of ["elective_monarchy", "theocracy"] as const) {
 		const original = state.governmentType[realm]
-		state.governmentType[realm] = government
+		state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf(government)
 		expect(roll(heirless, [0.1, 0.1]).interregnum).toBe(false)
 		state.governmentType[realm] = original
 	}
@@ -211,10 +206,7 @@ it("fires only for a heirless hereditary realm with a district", () => {
 }, 120000)
 
 it("frees every district at the moment of death and keeps the crown land", () => {
-	const fx = fixture({
-		districts: 3,
-		government: GOVERNMENT_FIXTURES.monarchySingleHeir,
-	})
+	const fx = fixture({ districts: 3, government: "feudal_monarchy" })
 	const { state, realm } = fx
 	const dying = state.leaderRuntime.rulerId[realm]
 	const house = state.leaderDynCurrent[realm]
@@ -242,8 +234,8 @@ it("frees every district at the moment of death and keeps the crown land", () =>
 		expect(
 			[
 				state.governmentType[realm],
-				GOVERNMENT_FIXTURES.republicElected,
-				GOVERNMENT_FIXTURES.theocracyAppointment,
+				GOVERNMENT_CATALOG.indexOf("oligarchic_republic"),
+				GOVERNMENT_CATALOG.indexOf("theocracy"),
 			].includes(state.governmentType[entry.seat]),
 		).toBe(true)
 		expect(state.leaderClaimCurrent[entry.seat]).toBe(3)
@@ -279,10 +271,7 @@ it("frees every district at the moment of death and keeps the crown land", () =>
 }, 120000)
 
 it("records the break-up with the rulers of the crown and the freed realms", () => {
-	const fx = fixture({
-		districts: 2,
-		government: GOVERNMENT_FIXTURES.monarchySingleHeir,
-	})
+	const fx = fixture({ districts: 2, government: "feudal_monarchy" })
 	const { state, world, realm } = fx
 	const record = SIM_RECORD.buildProceduralState({
 		world,
@@ -419,10 +408,7 @@ it("trims a large group from the best seat outward and never crosses a higher re
 })
 
 it("refounds a destroyed duchy over its provinces and replays it", () => {
-	const fx = fixture({
-		districts: 0,
-		government: GOVERNMENT_FIXTURES.monarchySingleHeir,
-	})
+	const fx = fixture({ districts: 0, government: "feudal_monarchy" })
 	const { state, world } = fx
 	let title = -1
 	let owner = -1

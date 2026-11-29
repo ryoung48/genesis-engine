@@ -5,7 +5,7 @@ import { TAX } from "@/model/history/sim/engine/events/tax"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 
 it("transfers vassal tribute and keeps subject alliances inside the ruler's bloc", () => {
@@ -18,7 +18,7 @@ it("transfers vassal tribute and keeps subject alliances inside the ruler's bloc
 		(p) =>
 			!engine.desolate[p] &&
 			STATE.isSovereign({ state: engine, p }) &&
-			GOVERNMENT_AXES.marriageAlliances(engine.governmentType[p]) &&
+			GOVERNMENT_CATALOG.marriageAlliancesOfIndex(engine.governmentType[p]) &&
 			engine.leaderRuntime.rulerId[p] >= 0,
 	)
 	const [r, s, x, y, sibling] = sovereigns.slice(0, 5)

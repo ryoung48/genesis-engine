@@ -13,7 +13,7 @@ import type {
 	Disposition,
 	Relation,
 } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 
 const MARRIAGE_CHANCE = DIPLOMATIC_FORMATION.allianceChance({ base: 0.055 })
 // Each tie a realm already holds halves its chance of another, and a partner's
@@ -51,7 +51,7 @@ function pairKey({ state, a, b }: PairParams): number {
 function marries({ state, realm }: RealmParams): boolean {
 	return (
 		STATE.isSovereign({ state, p: realm }) &&
-		GOVERNMENT_AXES.marriageAlliances(state.governmentType[realm])
+		GOVERNMENT_CATALOG.marriageAlliancesOfIndex(state.governmentType[realm])
 	)
 }
 

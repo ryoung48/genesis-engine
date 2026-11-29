@@ -5,7 +5,7 @@ import type {
 	UnseatedReason,
 } from "@/model/history/sim/engine/events/succession/partition/types"
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT_AXES } from "@/model/society/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { TITLES } from "@/model/society/titles"
 import type {
 	EndTagParams,
@@ -46,7 +46,7 @@ function state({ engine }: PartitionStateParams): PartitionStateReport {
 		if (
 			realm < 0 ||
 			engine.stateless[seat] ||
-			!GOVERNMENT_AXES.partitions(engine.governmentType[realm])
+			!GOVERNMENT_CATALOG.partitionsOfIndex(engine.governmentType[realm])
 		)
 			continue
 		allPartitioning[tier]++
@@ -58,8 +58,14 @@ function state({ engine }: PartitionStateParams): PartitionStateReport {
 				.map((name, tier) => [name, count[tier] / Math.max(1, total[tier])])
 				.slice(1),
 		)
-	const provinces: number[] = []
-	const population: number[] = []
+	const provinces: Record<string, number[]> = {
+		tribal_monarchy: [],
+		chiefdom: [],
+	}
+	const population: Record<string, number[]> = {
+		tribal_monarchy: [],
+		chiefdom: [],
+	}
 	for (let p = 0; p < engine.P; p++) {
 		if (
 			engine.desolate[p] ||
@@ -67,19 +73,23 @@ function state({ engine }: PartitionStateParams): PartitionStateReport {
 			engine.parentCurrent[p] >= 0
 		)
 			continue
-		if (!GOVERNMENT_AXES.partitions(engine.governmentType[p])) continue
-		provinces.push(STATE.getNationProvinces({ state: engine, root: p }).length)
-		population.push(STATE.getNationPopulation({ state: engine, root: p }))
+		const type = GOVERNMENT_CATALOG.types[engine.governmentType[p]]
+		if (!(type in provinces)) continue
+		provinces[type].push(
+			STATE.getNationProvinces({ state: engine, root: p }).length,
+		)
+		population[type].push(STATE.getNationPopulation({ state: engine, root: p }))
 	}
-	const partitioningRealms: TribalRealms = {
-		count: provinces.length,
-		medianProvinces: median(provinces),
-		medianPopulation: median(population),
-	}
+	const realms = (type: string): TribalRealms => ({
+		count: provinces[type].length,
+		medianProvinces: median(provinces[type]),
+		medianPopulation: median(population[type]),
+	})
 	return {
 		heldTitleShare: share(held, all),
 		heldTitleSharePartitioning: share(heldPartitioning, allPartitioning),
-		partitioningRealms,
+		tribalMonarchies: realms("tribal_monarchy"),
+		chiefdoms: realms("chiefdom"),
 	}
 }
 
