@@ -44,7 +44,7 @@ import type {
 	ScanOwnerNotesParams,
 	UpdateTiesParams,
 } from "@/model/history/sim/record/translator/types"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_AXES } from "@/model/society/government"
 import { NAMES } from "@/model/society/language/names"
 
 const YEAR_MS = 365 * 86_400_000
@@ -273,9 +273,9 @@ function identityForRoot({
 		base: {
 			reforms: [],
 			capitalProvinceId: root,
-			initialGovernment:
-				GOVERNMENT_CATALOG.types[world.nations?.governmentType?.[root] ?? 0] ??
-				"",
+			initialGovernment: GOVERNMENT_AXES.key(
+				world.nations?.governmentType?.[root] ?? 0,
+			),
 		},
 		events: [],
 	}

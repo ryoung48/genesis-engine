@@ -10,10 +10,10 @@ import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import { HEIR_PLAN } from "@/model/history/sim/engine/state/rulers/heirs"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { RNG, type SharedRng } from "@/model/shared/random/rng"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_RUN } from "@/test/history-run"
 import { DISTRICT_FIXTURE } from "@/test/history-run/fixtures/district-tiers"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 import { HISTORY_VALIDATION } from "@/test/history-run/report/validation"
 
 function constant(value: number): SharedRng {
@@ -32,7 +32,7 @@ function fixture() {
 	const p = [...state.rulerRealmCounts.keys()]
 		.map((id) => state.leaderRuntime.rulerId.indexOf(id))
 		.find((realm) => !STATE.isUnionJunior({ state, p: realm }))!
-	state.governmentType[p] = GOVERNMENT_CATALOG.indexOf("feudal_monarchy")
+	state.governmentType[p] = GOVERNMENT_FIXTURES.monarchySingleHeir
 	const rng = constant(0.4)
 	const ruler = {
 		...STATE_RULERS.draw({ state, p, dynasty: -1, age: "fresh", rng }),
@@ -255,12 +255,12 @@ it("fulfills a natural inheritance with the promised identity and preserves its 
 })
 
 it.each([
-	"elective_monarchy",
-	"theocracy",
+	GOVERNMENT_FIXTURES.monarchyElected,
+	GOVERNMENT_FIXTURES.theocracyAppointment,
 ] as const)("cancels an unused outgoing promise under %s", (government) => {
 	const { state, p, ruler } = fixture()
 	const plan = state.heirPlans.get(ruler.rulerId)!
-	state.governmentType[p] = GOVERNMENT_CATALOG.indexOf(government)
+	state.governmentType[p] = government
 	state.time = ruler.deathMs
 	SUCCESSION.runSuccession({
 		state,

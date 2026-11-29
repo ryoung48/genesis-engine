@@ -35,7 +35,11 @@ function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
 	return [h / 6, s, l]
 }
 
-function hslToRgb(h: number, s: number, l: number): [number, number, number] {
+export function hslToRgb([h, s, l]: readonly [number, number, number]): [
+	number,
+	number,
+	number,
+] {
 	if (s === 0) return [l, l, l]
 	const q = l < 0.5 ? l * (1 + s) : l + s - l * s
 	const p = 2 * l - q
@@ -58,9 +62,9 @@ export function tintNationColor({
 	const [h, s, l] = rgbToHsl(base[0], base[1], base[2])
 	const hueOffset = ((index * 0.6180339887) % 1) - 0.5
 	const lightnessOffset = ((index % 3) - 1) * 0.11
-	return hslToRgb(
+	return hslToRgb([
 		(h + hueOffset * 0.14 + 1) % 1,
 		Math.min(1, s * 1.05),
 		Math.max(0.2, Math.min(0.8, l + lightnessOffset)),
-	)
+	])
 }

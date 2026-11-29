@@ -116,6 +116,9 @@ Work this project draws on directly. Add an entry here whenever a committed chan
 
 - **Wikipedia, List of countries by system of government** ([country list](https://en.wikipedia.org/wiki/List_of_countries_by_system_of_government)). Basis for the government mix at leading TL 7.8.
 - **Supan and Hübner, colonial area estimates**, as tabulated in [Lenin, Imperialism, chapter 6](https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch06.htm). Basis for the 1876 and 1914 colonial land shares.
+- **Ahmed and Stasavage, Origins of Early Democracy** ([paper](https://doi.org/10.1017/S0003055419000741)). Context for the tribal authority mix.
+- **Ethnographic Atlas EA072** ([dataset](https://d-place.org/parameters/EA072)). Inheritance prevalence used to calibrate tribal partition weights.
+- **V-Dem Democracy Report 2026** ([report](https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf)). Comparison for modern assembly shares.
 - **Kendall-Taylor and co-authors, personalist regimes** ([CNAS](https://cnas.org/publications/commentary/how-personalist-politics-is-changing-democracies)) and **V-Dem Democracy Report 2025** ([report](https://www.v-dem.net/documents/60/V-dem-dr__2025_lowres.pdf)). Basis for estimating the share of personalist regimes in the modern republic mix.
 
 - **Bennett et al. (2025), Cliopatria**, [global historical polity boundaries](https://github.com/Seshat-Global-History-Databank/cliopatria), [Scientific Data paper](https://doi.org/10.1038/s41597-025-04516-9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A Bronze Age attribute extract excludes geometry; see the source and metadata in `stats/`.

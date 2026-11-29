@@ -19,11 +19,10 @@ import { SIM_RECORD } from "@/model/history/sim/record"
 import type { SharedRng } from "@/model/shared/random/rng"
 import { DEJURE } from "@/model/society/dejure"
 import { HOLDING } from "@/model/society/dejure/holding"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
-import type { GovernmentType } from "@/model/society/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_RUN } from "@/test/history-run"
 import { DISTRICT_FIXTURE } from "@/test/history-run/fixtures/district-tiers"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 import { REALMS_FIXTURE } from "@/test/history-run/fixtures/realms"
 import { PARTITION_REPORT } from "@/test/history-run/report/partition"
 
@@ -116,7 +115,7 @@ function fixture({
 	accept,
 }: {
 	districts: number
-	government: GovernmentType
+	government: number
 	// [JUSTIFICATION] Most cases take the first realm that has enough seats.
 	accept?: (candidate: { state: HistoryState; realm: number }) => boolean
 }): Fixture {
@@ -178,7 +177,7 @@ function fixture({
 	for (const other of [...state.relationColumns[realm]])
 		STATE.setRelation({ state, a: realm, b: other, rel: STATE.rel.NONE })
 	state.unionGenerations.delete(realm)
-	state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf(government)
+	state.governmentType[realm] = government
 	state.cultureGenderSystems[state.culture[realm]] =
 		GENDER_SYSTEM.cultureGenderSystem.PATRIARCHAL
 	STATE.foundRuler({
@@ -289,7 +288,10 @@ function invariants({ state, provinces }: Fixture): void {
 }
 
 it("leaves a monarchy whole", () => {
-	const fx = fixture({ districts: 2, government: "feudal_monarchy" })
+	const fx = fixture({
+		districts: 2,
+		government: GOVERNMENT_FIXTURES.monarchySingleHeir,
+	})
 	succeed({ fx: fx, choice: { juniors: 2 } })
 	expect(
 		fx.state.events.some(
@@ -299,16 +301,22 @@ it("leaves a monarchy whole", () => {
 }, 120000)
 
 it("skips a partitioning realm whose heir has no brothers", () => {
-	const fx = fixture({ districts: 2, government: "tribal_monarchy" })
+	const fx = fixture({
+		districts: 2,
+		government: GOVERNMENT_FIXTURES.tribalOligarchic,
+	})
 	succeed({ fx: fx, choice: { juniors: 0 } })
 	expect(skipReason(fx)).toBe("no junior heir")
 }, 120000)
 
 it("gives the best district to the younger son and keeps the rest", () => {
-	const fx = fixture({ districts: 2, government: "tribal_monarchy" })
+	const fx = fixture({
+		districts: 2,
+		government: GOVERNMENT_FIXTURES.tribalOligarchic,
+	})
 	const { state, realm, seats } = fx
 	FIELDS.prov.treasury.set({ state, p: realm, value: 1000 })
-	state.governmentType[seats[0]] = GOVERNMENT_CATALOG.indexOf("feudal_monarchy")
+	state.governmentType[seats[0]] = GOVERNMENT_FIXTURES.monarchySingleHeir
 	const house = state.leaderDynCurrent[realm]
 	succeed({ fx: fx, choice: { juniors: 1 } })
 	expect(STATE.isSovereign({ state, p: seats[0] })).toBe(true)
@@ -319,7 +327,7 @@ it("gives the best district to the younger son and keeps the rest", () => {
 	)
 	expect(state.sovereignCurrent[seats[1]]).toBe(realm)
 	expect(state.governmentType[seats[0]]).toBe(
-		GOVERNMENT_CATALOG.indexOf("tribal_monarchy"),
+		GOVERNMENT_FIXTURES.tribalOligarchic,
 	)
 	expect(
 		FIELDS.prov.treasury.get({ state, p: realm }) +
@@ -341,7 +349,10 @@ it("gives the best district to the younger son and keeps the rest", () => {
 }, 120000)
 
 it("seats a junior who is still a child under a regency", () => {
-	const fx = fixture({ districts: 2, government: "tribal_monarchy" })
+	const fx = fixture({
+		districts: 2,
+		government: GOVERNMENT_FIXTURES.tribalOligarchic,
+	})
 	const { state, seats } = fx
 	succeed({ fx: fx, choice: { juniors: 1 } })
 	expect(STATE.isSovereign({ state, p: seats[0] })).toBe(true)
@@ -353,7 +364,7 @@ it("seats a junior who is still a child under a regency", () => {
 it("has nothing to hand out without a free district", () => {
 	const small = fixture({
 		districts: 0,
-		government: "tribal_monarchy",
+		government: GOVERNMENT_FIXTURES.tribalOligarchic,
 		accept: ({ state, realm }) =>
 			districtSeats({ state, realm }).length === 0 &&
 			STATE.getNationProvinces({ state, root: realm }).length <= 4,
@@ -361,7 +372,10 @@ it("has nothing to hand out without a free district", () => {
 	succeed({ fx: small, choice: { juniors: 2 } })
 	expect(skipReason(small)).toBe("no free seat")
 
-	const fx = fixture({ districts: 2, government: "tribal_monarchy" })
+	const fx = fixture({
+		districts: 2,
+		government: GOVERNMENT_FIXTURES.tribalOligarchic,
+	})
 	const { state, seats } = fx
 	state.occupationCurrent[seats[0]] = 0
 	succeed({ fx: fx, choice: { juniors: 1 } })
@@ -370,7 +384,10 @@ it("has nothing to hand out without a free district", () => {
 }, 240000)
 
 it("starts no succession revolt in a divided realm", () => {
-	const divided = fixture({ districts: 2, government: "tribal_monarchy" })
+	const divided = fixture({
+		districts: 2,
+		government: GOVERNMENT_FIXTURES.tribalOligarchic,
+	})
 	const wars = divided.state.wars.length
 	const rebellions = () =>
 		divided.state.events.filter((note) => note.tag === "rebellion").length
@@ -384,7 +401,7 @@ it("starts no succession revolt in a divided realm", () => {
 it("drops a share that an earlier release made invalid", () => {
 	const fx = fixture({
 		districts: 3,
-		government: "tribal_monarchy",
+		government: GOVERNMENT_FIXTURES.tribalOligarchic,
 		accept: ({ state, realm }) => {
 			const seats = districtSeats({ state, realm })
 			return (
@@ -413,7 +430,7 @@ it("drops a share that an earlier release made invalid", () => {
 it("records a partition as a split and a timeline row naming its rulers", () => {
 	const fx = fixture({
 		districts: 2,
-		government: "tribal_monarchy",
+		government: GOVERNMENT_FIXTURES.tribalOligarchic,
 		accept: ({ state, realm }) => {
 			const seats = districtSeats({ state, realm })
 			return (

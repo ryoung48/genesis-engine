@@ -22,8 +22,7 @@ export interface PartitionStateReport {
 	heldTitleShare: Record<string, number>
 	// The same for titles whose seat lies in a realm that partitions.
 	heldTitleSharePartitioning: Record<string, number>
-	tribalMonarchies: TribalRealms
-	chiefdoms: TribalRealms
+	partitioningRealms: TribalRealms
 }
 
 export type PartitionTagKind = "primary" | "heir"

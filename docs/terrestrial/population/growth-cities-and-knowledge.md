@@ -45,7 +45,7 @@ Values outside the table use the nearest endpoint rate. For a one-year census, e
 
 ## Urbanization and city sizes
 
-A realm's urban target follows its [government profile](../politics/government-types.md#catalog). A released realm uses the profile it inherits from its former sovereign.
+A realm's urban target follows the [city profile](../politics/government-types.md#city-profiles) for its government form and authority. A released realm uses the profile it inherits from its former sovereign.
 
 Each sovereign realm has a government profile with an urban share `U` and a city-rank exponent `q`. For example, `U` is 1.5% for a chiefdom, 5% for a feudal monarchy, 12% for an absolute monarchy, and 20% for an oligarchic republic. At censuses the realm's target urban share is `min(85%, U × urbanFactor(realm knowledge) / urbanFactor(era baseline))`; world generation uses the tech-level share instead. The urban factor is 0.7 at knowledge 0, 1 at 1, 1.1 at 2, 1.6 at 3, and 4 at 4. Realm knowledge is the population-weighted mean of its provinces' knowledge.
 

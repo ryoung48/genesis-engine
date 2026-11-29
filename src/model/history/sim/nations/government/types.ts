@@ -1,30 +1,39 @@
 import type { SharedRng } from "@/model/shared/random/rng"
 import type {
-	GenesisNationHierarchy,
-	GovernmentFamily,
-	GovernmentType,
-} from "@/model/society/types"
+	GovernmentAuthority,
+	GovernmentAxes,
+	GovernmentForm,
+} from "@/model/society/government/types"
+import type { GenesisNationHierarchy } from "@/model/society/types"
 
 export interface GovernmentRealm {
 	nation: number
 	capital: number
 	size: number
-	waterAccess: number
-	habitability: number
 }
 
 export interface GovernmentInputs {
 	seed: number
 	seeds: ArrayLike<number>
 	size: Int32Array
-	habitability: Float32Array
-	waterAccess: Uint8Array
 }
 
 export interface AssignGovernmentParams extends GovernmentInputs {
 	leadingTechLevel: number
-	nationColonizer: Int32Array
 	migrationWave: Float32Array | undefined
+	waterAccess: Uint8Array
+}
+
+export interface TribalWeightParams {
+	size: number
+	wave: number
+}
+
+export interface TribalDrawParams {
+	realms: GovernmentRealm[]
+	count: number
+	migrationWave: Float32Array | undefined
+	seed: number
 }
 
 export interface FixGovernmentParams {
@@ -35,20 +44,19 @@ export interface FixGovernmentParams {
 	techLevel: Float32Array
 	leadingTechLevel: number
 	seed: number
-	habitability: Float32Array
-	waterAccess: Uint8Array
 }
 
-export interface AssignTypesParams {
+export interface AssignAxesParams {
 	realms: GovernmentRealm[]
-	family: GovernmentFamily
+	form: GovernmentForm
 	leadingTechLevel: number
 	result: Uint8Array
 }
 
-export interface TypeEligibilityParams {
-	realm: GovernmentRealm
-	type: GovernmentType
+export interface EligibilityParams {
+	size: number
+	form: GovernmentForm
+	authority: GovernmentAuthority
 	techLevel: number
 }
 
@@ -66,18 +74,19 @@ export interface ProvinceGovernmentsParams {
 	governmentType: Uint8Array
 }
 
-export interface FamilyEligibilityParams {
-	realm: GovernmentRealm
-	family: GovernmentFamily
-	techLevel: number
-}
-
 export interface RerollGovernmentParams {
 	realm: GovernmentRealm
-	current: GovernmentType
+	current: GovernmentAxes
 	capitalTechLevel: number
 	leadingTechLevel: number
 	colony: boolean
 	colonizer: boolean
+	rng: SharedRng
+}
+
+export interface WeightedChoiceParams<Value> {
+	values: Value[]
+	leading: number[]
+	local: number[]
 	rng: SharedRng
 }

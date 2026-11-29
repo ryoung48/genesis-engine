@@ -241,13 +241,25 @@ describe("tech level", () => {
 			sovereign,
 			development: cities,
 			urbanPopulation: Float32Array.of(0, 0, 0, 0, 0),
+			migrationWave: undefined,
 		})
 		const town = URBANIZATION.stateDevelopment({
 			provinces,
 			sovereign,
 			development: cities,
 			urbanPopulation: Float32Array.of(0, 0, 1000, 0, 0),
+			migrationWave: undefined,
 		})
+		const remote = URBANIZATION.stateDevelopment({
+			provinces,
+			sovereign,
+			development: cities,
+			urbanPopulation: Float32Array.of(0, 0, 1000, 0, 0),
+			migrationWave: Float32Array.of(0, 0.5, 1, 1, 1),
+		})
+		expect(remote[0]).toBeCloseTo(0.4, 6)
+		expect(remote[1]).toBeCloseTo(0.3 * 0.75, 6)
+		expect(remote[2]).toBeCloseTo(0.2 * 0.5, 6)
 		expect(rural[0]).toBeCloseTo(0.4, 6)
 		expect(rural[1]).toBeCloseTo(0.3, 6)
 		expect(rural[2]).toBeCloseTo(0.2 * 0.85, 6)

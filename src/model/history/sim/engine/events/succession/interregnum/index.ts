@@ -14,7 +14,7 @@ import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_AXES } from "@/model/society/government"
 
 const NO_SUPPORTERS: number[] = []
 
@@ -127,7 +127,7 @@ function finish({ run, ruler }: FinishParams): void {
 	const wars = declareWars({ run })
 	const data: InterregnumNoteData = {
 		nation: run.realm,
-		government: GOVERNMENT_CATALOG.types[state.governmentType[run.realm]],
+		government: GOVERNMENT_AXES.key(state.governmentType[run.realm]),
 		freed: run.freed.map(({ seat }) => seat),
 		skipped: run.skipped.map(({ seat }) => seat),
 		skippedReasons: run.skipped.map(({ reason }) => reason),

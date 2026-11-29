@@ -40,14 +40,12 @@ export const DistributionChart: React.FC<DistributionChartProps> = ({
 
 	const visibleBuckets = buckets.filter((bucket) => bucket.count > 0)
 	const hovered = hoveredIndex !== null ? visibleBuckets[hoveredIndex] : null
-	// Segment midpoints for tooltip anchoring, clamped so the tooltip stays
-	// inside the chart near the bar's ends.
 	let cumulativeShare = 0
 	const midpoints = visibleBuckets.map((bucket) => {
 		const share = (bucket.count / totalCount) * 100
 		const midpoint = cumulativeShare + share / 2
 		cumulativeShare += share
-		return Math.min(85, Math.max(15, midpoint))
+		return midpoint
 	})
 
 	if (variant === "compact") {
@@ -93,8 +91,11 @@ export const DistributionChart: React.FC<DistributionChartProps> = ({
 					</div>
 					{hovered && hoveredIndex !== null ? (
 						<div
-							className="pointer-events-none absolute top-full z-10 mt-1 -translate-x-1/2 whitespace-nowrap rounded-sm bg-slate-900/95 px-1.5 py-0.5 font-mono text-[9px] text-white shadow-sm"
-							style={{ left: `${midpoints[hoveredIndex]}%` }}
+							className="pointer-events-none absolute top-full z-10 mt-1 w-max max-w-full rounded-sm bg-slate-900/95 px-1.5 py-0.5 font-mono text-[9px] text-white shadow-sm"
+							style={{
+								left: `${midpoints[hoveredIndex]}%`,
+								transform: `translateX(-${midpoints[hoveredIndex]}%)`,
+							}}
 						>
 							<span className="font-semibold">
 								{valueDisplay === "count"

@@ -1,6 +1,5 @@
 import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
 import { DISTRIBUTION_PROJECTION } from "@/model/history/distribution/targets/projection"
-import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { COLORING } from "@/model/history/sim/nations/coloring"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
@@ -15,7 +14,6 @@ import { IDENTITY_SEEDS } from "@/model/shared/random/identity-seeds"
 import { DEJURE } from "@/model/society/dejure"
 import { HOLDING } from "@/model/society/dejure/holding"
 import { ERAS } from "@/model/society/eras"
-import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { HIERARCHY } from "@/model/society/hierarchy"
 import type { GenesisNationHierarchy } from "@/model/society/types"
 import { WATER_ACCESS } from "@/model/society/water-access"
@@ -225,23 +223,10 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 	const governmentType = new Uint8Array(provinceCount)
 	const nationColonizer = new Int32Array(nationCount).fill(-1)
 	const { leadingTechLevel } = params
-	COLONIAL.assignColonialRelations({
-		nationColonizer,
-		assignment,
-		seeds,
-		size,
-		colonialFraction: GOVERNMENT_TABLES.colonialFraction({ leadingTechLevel }),
-		waterAccess,
-		provinceSeeds: provinces.seeds,
-		r_xyz,
-		maxSpreadRad,
-	})
 	const nationTypes = GOVERNMENT.assign({
 		seeds,
 		size,
-		nationColonizer,
 		leadingTechLevel,
-		habitability,
 		waterAccess,
 		migrationWave: params.migrationWave,
 		seed: params.seed,

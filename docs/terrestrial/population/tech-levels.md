@@ -77,16 +77,17 @@ So leaders at TL 7.8 mean today's 8.1 billion, and the default request (leaders 
 `TECH_LEVEL.assign` gives every settled province a TL; unsettled provinces have none. TL is relative: development decides who is ahead, and the final pass decides how far.
 
 Generation runs in this order:
-1. **Relative cities.** Cities are sized with every realm at the world average level and use the first-pass government profile.
+1. **Relative cities.** Cities are sized with every realm at the world average level and one neutral city profile (urban share 0.05, rank exponent 0.85). Government plays no part, so it cannot affect development or TL; it shapes only the final cities.
 2. **Development.** `URBANIZATION.spreadDevelopment` radiates it from every city, hop by hop. It decays faster across borders, and carries on through stateless land at the foreign rate.
 3. **State development** (`URBANIZATION.stateDevelopment`). This is the development TL actually uses:
    - **No capital core.** State provinces keep their city development as is. An earlier capital core (every capital seeding a 20,000-person town, 0.25, spreading at 75% per hop inside its realm) was dropped because TL then read development the map never showed: provinces displaying the 0.05 floor read 0.15–0.25 and got TL about 2.2.
-   - **Frontier loss.** A state province with no urban population loses 15% for each stateless neighbour, so rural frontier marches sit below the interior. Provinces with a town or city keep their development.
+   - **Distance from the migration source.** Every state province, towns included, loses `0.5 × rank` of its development, where `rank` orders state provinces by migration arrival from 0 (nearest the source) to 1 (the latest frontier). Ranking keeps the full range whatever the world's settlement dates. One halving of development is about one TL gap in the stretch below, but the stretch floors development at 0.05, so provinces already near the floor barely move. On seed 14963991 at target 3.15 the mean TL of the latest-settled fifth fell from 1.37 to 1.28. The 0.5 is a design value. The displayed development map comes from the final city pass and shows this only through TL.
+   - **Frontier loss.** A state province with no urban population loses 15% for each stateless neighbour, so rural frontier marches sit below the interior. Provinces with a town or city are exempt.
    - **Stateless land** keeps none of the development that leaked into it. It rises only by being pulled from more advanced neighbours, so it stays behind the states it borders.
 
    The 15% loss is a design value.
 4. **Province TL** from that state development, through the steps below.
-5. **Capital tech adjustment.** [Government types](../politics/government-types.md#capital-tech-adjustment) are exchanged or replaced to meet capital TL bounds.
+5. **Capital tech adjustment.** [Colonial relationships and government axes](../politics/government-types.md#capital-tech-adjustment) are repaired using capital TL. Exchange or replace whole government codes while keeping the assigned province TL.
 6. **Final cities.** Cities are resized using the adjusted government and the existing province TL.
 
 **Steps inside `TECH_LEVEL.assign`:**

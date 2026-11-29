@@ -8,7 +8,7 @@ import type {
 } from "@/model/history/sim/engine/state/rulers/heirs/types"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { RNG, type SharedRng } from "@/model/shared/random/rng"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 import { REALMS_FIXTURE } from "@/test/history-run/fixtures/realms"
 
 function sequence(values: number[]): SharedRng {
@@ -101,14 +101,14 @@ it("gives junior heirs only to a partitioning realm whose heir is a son", () => 
 			rng: sequence([0.99]),
 		})
 	expect(choose(OUTCOMES[0]).juniors).toHaveLength(0)
-	state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf("tribal_monarchy")
+	state.governmentType[realm] = GOVERNMENT_FIXTURES.tribalOligarchic
 	expect(choose(OUTCOMES[0]).juniors).toHaveLength(2)
 	expect(choose(OUTCOMES[1]).juniors).toHaveLength(0)
 })
 
 it("elects the late ruler's house or a new one at the elected age", () => {
 	const { state, realm } = setup()
-	state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf("elective_monarchy")
+	state.governmentType[realm] = GOVERNMENT_FIXTURES.monarchyElected
 	expect(
 		SUCCESSION_SYSTEMS.choose({
 			state,
@@ -136,7 +136,7 @@ it("elects the late ruler's house or a new one at the elected age", () => {
 
 it("appoints a new house, a notable only where a district can supply one", () => {
 	const { state, realm } = setup()
-	state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf("theocracy")
+	state.governmentType[realm] = GOVERNMENT_FIXTURES.theocracyAppointment
 	const districts = SUCCESSION_SYSTEMS.districts({ state, realm })
 	const choice = SUCCESSION_SYSTEMS.choose({
 		state,
@@ -170,8 +170,6 @@ it("raises a pretender only against a disputed inheritance or an election", () =
 	expect(odds("single_heir", true).chance).toBeGreaterThan(0)
 	expect(odds("election", false).chance).toBeGreaterThan(0)
 	expect(odds("appointment", true).chance).toBe(0)
-	state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf(
-		"oligarchic_republic",
-	)
+	state.governmentType[realm] = GOVERNMENT_FIXTURES.republicElected
 	expect(odds("election", true).chance).toBe(0)
 })

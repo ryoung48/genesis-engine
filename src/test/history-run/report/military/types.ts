@@ -5,7 +5,7 @@ import type {
 	HistoryState,
 	WarGoal,
 } from "@/model/history/sim/engine/state/types"
-import type { GovernmentFamily } from "@/model/society/types"
+import type { GovernmentForm } from "@/model/society/government/types"
 import type { DiplomaticTieCapture } from "@/test/history-run/report/diplomatic-ties/types"
 
 export type DistanceBand = "near" | "mid" | "far"
@@ -24,7 +24,7 @@ export interface FiscalProbe {
 
 export interface CompletedWar {
 	years: number
-	government: GovernmentFamily
+	government: GovernmentForm
 	attackerWon: boolean
 	ending: WarEnding
 	outcome: PeaceOutcome
@@ -83,7 +83,7 @@ export interface TreasuryTotals {
 }
 
 export interface WarStartTreasury {
-	government: GovernmentFamily
+	government: GovernmentForm
 	band: DistanceBand
 	inSurplus: number
 	inSafe: number
@@ -99,17 +99,17 @@ export interface RaidTotals {
 export interface MilitaryWindow {
 	siegeStarts: number
 	siegeEndings: { outcome: string; phases: number }[]
-	sovereignYears: Record<GovernmentFamily, number>
-	atWarYears: Record<GovernmentFamily, number>
-	armyShare: Record<GovernmentFamily, number[]>
-	armySize: Record<GovernmentFamily, number[]>
-	deployed: Record<GovernmentFamily, number[]>
-	strengthAfterWar: Record<GovernmentFamily, number[]>
-	warStarts: Record<GovernmentFamily, number>
-	rebellions: Record<GovernmentFamily, number>
+	sovereignYears: Record<GovernmentForm, number>
+	atWarYears: Record<GovernmentForm, number>
+	armyShare: Record<GovernmentForm, number[]>
+	armySize: Record<GovernmentForm, number[]>
+	deployed: Record<GovernmentForm, number[]>
+	strengthAfterWar: Record<GovernmentForm, number[]>
+	warStarts: Record<GovernmentForm, number>
+	rebellions: Record<GovernmentForm, number>
 	rebellionsByGoal: Record<
 		"independence" | "throne",
-		Record<GovernmentFamily, number>
+		Record<GovernmentForm, number>
 	>
 	backingRepaid: Record<
 		"vassal" | "alliance" | "trusted" | "disposition",
@@ -152,9 +152,9 @@ export interface MilitaryWindow {
 	completed: CompletedWar[]
 	battles: BattleSample[]
 	repeatStrength: number[]
-	raids: Record<GovernmentFamily, RaidTotals>
-	fiscal: Record<GovernmentFamily, FiscalTotals>
-	treasury: Record<GovernmentFamily, TreasuryTotals>
+	raids: Record<GovernmentForm, RaidTotals>
+	fiscal: Record<GovernmentForm, FiscalTotals>
+	treasury: Record<GovernmentForm, TreasuryTotals>
 	treasuryByRole: Record<TreasuryRole, TreasuryTotals>
 	treasuryByBand: Record<DistanceBand, number[]>
 	warStartTreasury: WarStartTreasury[]
@@ -169,7 +169,7 @@ export interface MilitaryWindow {
 
 export interface MilitaryTracker {
 	probe: FiscalProbe
-	warGovernment: Map<number, GovernmentFamily>
+	warGovernment: Map<number, GovernmentForm>
 	warInVassal: Map<number, boolean>
 	warBattles: Map<number, number>
 	lastStrength: Map<number, number>

@@ -54,6 +54,7 @@ export interface BenchWindow {
 	rebelWarYearsP90: number | null
 	sovereignSizes: BenchDistribution
 	governments: BenchDistribution
+	governmentSuccessions: BenchDistribution
 	ties: BenchDistribution
 	peacefulAnnexations: number | null
 	development: BenchDistribution

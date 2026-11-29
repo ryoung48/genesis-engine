@@ -12,16 +12,15 @@ import type {
 	SocietyMapOption,
 } from "@/ui/genesis/shared/map-modes"
 import {
-	DEFAULT_TITLES_MODE,
 	ELEVATION_SUB_MODE_COLOR_MODE,
 	getMapModePrimary,
 	getVisibleGeographyModeOptions,
 	getVisibleSocietyModeOptions,
 	isEconomyMapMode,
 	isGeologyColorMode,
+	isPoliticalChildNationMode,
 	isPopulationSocietyMode,
 	isTemperatureColorMode,
-	isTitlesNationMode,
 	isWeatherColorMode,
 	PRIMARY_MAP_MODE_OPTIONS,
 } from "@/ui/genesis/shared/map-modes"
@@ -108,6 +107,7 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 					"culture",
 					"heritage",
 					"religion",
+					"subjects",
 					"timezone",
 				].includes(mode)),
 	)
@@ -151,11 +151,9 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 								: societyMode
 							: colorMode === "timezone"
 								? "timezone"
-								: isTitlesNationMode(nationMode)
-									? "titles"
-									: nationMode === "borderShadow"
-										? "borders"
-										: nationMode
+								: isPoliticalChildNationMode(nationMode)
+									? "borders"
+									: nationMode
 				}
 				onChange={(mode) => {
 					if (mode === "timezone") {
@@ -180,16 +178,13 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 						mode === "religion"
 					) {
 						setColorMode("population")
-						setSocietyMode(mode)
+						if (mode !== "density" || !isPopulationSocietyMode(societyMode))
+								setSocietyMode(mode)
 						return
 					}
 					setColorMode("nations")
-					if (mode === "titles") {
-						setNationMode(
-							isTitlesNationMode(nationMode) ? nationMode : DEFAULT_TITLES_MODE,
-						)
+					if (mode === "borders" && isPoliticalChildNationMode(nationMode))
 						return
-					}
 					setNationMode(mode)
 				}}
 				buttonClassName="px-1.5"

@@ -8,7 +8,7 @@ import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { RNG, type SharedRng } from "@/model/shared/random/rng"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 import { HEAP_FIXTURE } from "@/test/history-run/fixtures/heap"
 import { REALMS_FIXTURE } from "@/test/history-run/fixtures/realms"
 import { HISTORY_VALIDATION } from "@/test/history-run/report/validation"
@@ -79,12 +79,12 @@ describe("new union links", () => {
 		const { state, realms } = scenario()
 		const [a, b] = realms
 		expect(STATE.canUnite({ state, a, b })).toBe(true)
-		state.governmentType[b] = GOVERNMENT_CATALOG.indexOf("elective_monarchy")
+		state.governmentType[b] = GOVERNMENT_FIXTURES.monarchyElected
 		expect(STATE.canUnite({ state, a, b })).toBe(false)
 		expect(STATE.canUniteAfterWar({ state, a, b })).toBe(false)
-		state.governmentType[b] = GOVERNMENT_CATALOG.indexOf("feudal_monarchy")
+		state.governmentType[b] = GOVERNMENT_FIXTURES.monarchySingleHeir
 		STATE.setRelation({ state, a: b, b: a, rel: STATE.rel.PU_JUNIOR })
-		state.governmentType[b] = GOVERNMENT_CATALOG.indexOf("elective_monarchy")
+		state.governmentType[b] = GOVERNMENT_FIXTURES.monarchyElected
 		expect(STATE.canUnite({ state, a, b })).toBe(true)
 	}, 120000)
 })

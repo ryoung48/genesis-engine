@@ -8,8 +8,8 @@ import { MILITARY } from "@/model/history/sim/engine/military"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { EngineNote } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
-import type { GovernmentFamily } from "@/model/society/types"
+import { GOVERNMENT_AXES } from "@/model/society/government"
+import type { GovernmentForm } from "@/model/society/government/types"
 import type {
 	AttachedTracker,
 	AttachParams,
@@ -31,8 +31,8 @@ import type {
 	WarEndingParams,
 } from "@/test/history-run/report/military/types"
 
-function family({ state, p }: EconomyLookupParams): GovernmentFamily {
-	return GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[p])
+function family({ state, p }: EconomyLookupParams): GovernmentForm {
+	return GOVERNMENT_AXES.form(state.governmentType[p])
 }
 
 function targetStrength({ state, p }: EconomyLookupParams): number {
@@ -40,7 +40,7 @@ function targetStrength({ state, p }: EconomyLookupParams): number {
 	return target.levy + target.regular
 }
 
-const FAMILIES: GovernmentFamily[] = [
+const FAMILIES: GovernmentForm[] = [
 	"monarchy",
 	"tribal",
 	"republic",
@@ -65,7 +65,7 @@ const FISCAL_PROBE: FiscalProbe = {
 	leakage: ({ state, p }) => -TREASURY_BUDGET.get({ state, p }).treasuryLeakage,
 }
 
-function byFamily<T>(make: () => T): Record<GovernmentFamily, T> {
+function byFamily<T>(make: () => T): Record<GovernmentForm, T> {
 	return {
 		monarchy: make(),
 		tribal: make(),

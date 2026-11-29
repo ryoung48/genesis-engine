@@ -164,50 +164,6 @@ export type SocietyEra =
 	| "industrial"
 	| "information"
 
-export type GovernmentType =
-	// tribal
-	| "chiefdom" // small hereditary chief — default tribal
-	| "tribal_monarchy" // medium organised tribal kingdom
-	| "tribal_federation" // medium+ multi-tribe council
-	| "native_council" // small frontier indigenous council
-	// monarchy
-	| "feudal_monarchy" // decentralised lords-and-vassals — ancient/medieval
-	| "elective_monarchy" // elected king — medium+
-	| "absolute_monarchy" // centralised crown, patrimonial administration — large, earlyModern+
-	| "constitutional_monarchy" // limited monarchy — earlyModern+
-	| "dynastic_signoria" // republic fallen under one dynastic lord — small, earlyModern (Medici, Visconti)
-	| "warlord_state" // fragmented post-imperial military rule — no legitimate succession
-	// republic
-	| "oligarchic_republic" // aristocratic senate — medium ancient core
-	| "peasant_republic" // lord-less free-peasant commune — small coastal/marsh (Dithmarschen, Frisia)
-	| "presidential_republic" // elected executive — industrial+
-	| "parliamentary_republic" // legislature-led — industrial+
-	| "pirate_republic" // small outlaw haven — coastal, earlyModern
-	// theocracy
-	| "theocracy" // religious government — medium+, default
-	| "monastic_state" // military-religious order — small coastal
-	| "imperial_cult" // state religion as imperial authority — large
-	// republic extensions
-	| "socialist_state" // one-party socialist republic — industrial+
-	| "military_junta" // authoritarian military regime — industrial+
-	| "fascist_state" // totalitarian nationalist mass-party regime — industrial (WWII-era)
-	| "dictatorial_rule" // personalist authoritarian rule, no military/party institution — industrial+
-	// colonial  — assigned by post-pass, not the normal gov mix
-	| "trading_company" // chartered company rule — earlyModern+, coastal
-	| "settler_colony"
-	| "semi_constitutional_monarchy"
-	| "democratic_city_state"
-	| "semi_presidential_republic"
-	| "confederal_republic"
-	| "crown_colony"
-
-export type GovernmentFamily =
-	| "tribal"
-	| "monarchy"
-	| "republic"
-	| "theocracy"
-	| "colonial"
-
 // 0 = patriarchal, 1 = equal, 2 = matriarchal (see GENDER_SYSTEM.cultureGenderSystem)
 export type CultureGenderSystem = 0 | 1 | 2
 

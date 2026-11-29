@@ -186,6 +186,7 @@ const NATION_MAP_MODES = new Set<NationMapMode>([
 	"earthProvinces",
 	"dynasty",
 	"government",
+	"subjects",
 	"titlesBarony",
 	"titlesCounty",
 	"titlesDuchy",

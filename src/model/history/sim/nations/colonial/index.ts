@@ -1,42 +1,57 @@
 import type {
 	AssignColonialRelationsParams,
 	ClosestColonizerParams,
-	ColonizerCandidatesParams,
-	FixColonialRelationsParams,
+	LandBordersParams,
 } from "@/model/history/sim/nations/colonial/types"
 import { PLACEMENT_FRONTIER } from "@/model/history/sim/nations/placement/frontier"
 
 const MIN_COLONIZER_PROVINCES = 8
 const COLONIAL_SPREAD_MULTIPLIER = 1.5
 
-function colonizerCandidates({
+function landBordersBetween({
 	seeds,
-	size,
-	waterAccess,
-	nationColonizer,
-}: ColonizerCandidatesParams): number[] {
-	return Array.from(seeds).flatMap((capital, nation) =>
-		nationColonizer[nation] < 0 &&
-		waterAccess[capital] >= 2 &&
-		size[nation] >= MIN_COLONIZER_PROVINCES
-			? [nation]
-			: [],
-	)
+	assignment,
+	regionProvince,
+	regionAdjOffset,
+	regionAdjList,
+}: LandBordersParams): Set<number> {
+	const borders = new Set<number>()
+	for (let region = 0; region < regionProvince.length; region++) {
+		const province = regionProvince[region]
+		const nation = province < 0 ? -1 : assignment[province]
+		if (nation < 0) continue
+		for (
+			let i = regionAdjOffset[region];
+			i < regionAdjOffset[region + 1];
+			i++
+		) {
+			const neighbor = regionProvince[regionAdjList[i]]
+			const other = neighbor < 0 ? -1 : assignment[neighbor]
+			if (other >= 0 && other !== nation)
+				borders.add(nation * seeds.length + other)
+		}
+	}
+	return borders
 }
 
 function closestColonizer({
-	capital,
+	target,
 	colonizers,
 	geography,
-	techLevel,
+	landBorders,
 }: ClosestColonizerParams): number {
-	const { seeds, provinceSeeds, r_xyz, maxSpreadRad } = geography
+	const { seeds, techLevel, provinceSeeds, r_xyz, maxSpreadRad } = geography
+	const capital = seeds[target]
 	const minColonialDistRad = maxSpreadRad * COLONIAL_SPREAD_MULTIPLIER
 	let bestColonizer = -1
 	let bestDist = Infinity
 	for (const nation of colonizers) {
 		const seat = seeds[nation]
-		if (techLevel && !(techLevel[seat] > techLevel[capital])) continue
+		if (
+			!(techLevel[seat] > techLevel[capital]) ||
+			landBorders.has(target * seeds.length + nation)
+		)
+			continue
 		const distance = PLACEMENT_FRONTIER.provinceSeedDistance({
 			aProvince: seat,
 			bProvince: capital,
@@ -73,7 +88,11 @@ function assignColonialRelations(params: AssignColonialRelationsParams): void {
 		if (n >= 0 && waterAccess[p] >= 2) nationHasOceanCoastal[n] = true
 	}
 
-	const colonizers = colonizerCandidates(params)
+	const colonizers = Array.from(seeds).flatMap((capital, nation) =>
+		waterAccess[capital] >= 2 && size[nation] >= MIN_COLONIZER_PROVINCES
+			? [nation]
+			: [],
+	)
 	if (colonizers.length === 0) return
 
 	const candidateSet = new Set(colonizers)
@@ -91,13 +110,14 @@ function assignColonialRelations(params: AssignColonialRelationsParams): void {
 		;[targets[i], targets[j]] = [targets[j], targets[i]]
 	}
 
+	const landBorders = landBordersBetween(params)
 	for (const target of targets) {
 		if (budgetRemaining <= 0) break
 		const bestColonizer = closestColonizer({
-			capital: target.capital,
+			target: target.nation,
 			colonizers,
 			geography: params,
-			techLevel: null,
+			landBorders,
 		})
 		if (bestColonizer < 0) continue
 
@@ -106,21 +126,4 @@ function assignColonialRelations(params: AssignColonialRelationsParams): void {
 	}
 }
 
-function fixColonialRelations(params: FixColonialRelationsParams): void {
-	const { seeds, nationColonizer, techLevel } = params
-	if (!nationColonizer.some((overlord) => overlord >= 0)) return
-	const colonizers = colonizerCandidates(params)
-	for (const [nation, overlord] of nationColonizer.entries()) {
-		if (overlord < 0) continue
-		const capital = seeds[nation]
-		if (techLevel[seeds[overlord]] > techLevel[capital]) continue
-		nationColonizer[nation] = closestColonizer({
-			capital,
-			colonizers,
-			geography: params,
-			techLevel,
-		})
-	}
-}
-
-export const COLONIAL = { assignColonialRelations, fixColonialRelations }
+export const COLONIAL = { assignColonialRelations }

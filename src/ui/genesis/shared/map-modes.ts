@@ -60,9 +60,7 @@ export type NationMapMode =
 	| "earthProvinces"
 	| "dynasty"
 	| "government"
-	/** Not in DEFAULT_POLITICAL_MODE_OPTIONS (no ModeBar tray button) --
-	 * reachable only via NationsModeSection's Normal/Organizations toggle in
-	 * OverlayControls, which appears while "borders" or this mode is active. */
+	| "subjects"
 	| "organizations"
 	| TitlesNationMode
 
@@ -71,7 +69,6 @@ export type SocietyMapOption =
 	| SocietyMapMode
 	| "economy"
 	| "timezone"
-	| "titles"
 
 export type MapModePrimary = "geography" | "society"
 
@@ -227,10 +224,7 @@ export function isPopulationSocietyMode(
 const DEFAULT_POLITICAL_MODE_OPTIONS: ReadonlyArray<
 	readonly [SocietyMapOption, string]
 > = [
-	["borders", "Nations"],
-	["government", "Government"],
-	["dynasty", "Dynasty"],
-	["titles", "Titles"],
+	["borders", "Political"],
 ]
 
 const DEBUG_POLITICAL_MODE_OPTIONS: ReadonlyArray<
@@ -284,6 +278,22 @@ export function isTitlesNationMode(
 	nationMode: NationMapMode,
 ): nationMode is TitlesNationMode {
 	return (TITLES_NATION_MODES as readonly string[]).includes(nationMode)
+}
+
+const POLITICAL_CHILD_NATION_MODES: ReadonlySet<NationMapMode> =
+	new Set<NationMapMode>([
+		"borders",
+		"borderShadow",
+		"government",
+		"dynasty",
+		"subjects",
+	])
+
+export function isPoliticalChildNationMode(nationMode: NationMapMode): boolean {
+	return (
+		POLITICAL_CHILD_NATION_MODES.has(nationMode) ||
+		isTitlesNationMode(nationMode)
+	)
 }
 
 export function isDebugNationMode(nationMode: NationMapMode): boolean {
@@ -355,12 +365,6 @@ export function getVisibleSocietyModeOptions(
 	const politicalOptions = debugEnabled
 		? [...DEFAULT_POLITICAL_MODE_OPTIONS, ...DEBUG_POLITICAL_MODE_OPTIONS]
 		: [...DEFAULT_POLITICAL_MODE_OPTIONS]
-	if (isEarthImport) {
-		const titlesIndex = politicalOptions.findIndex(
-			([mode]) => mode === "titles",
-		)
-		if (titlesIndex >= 0) politicalOptions.splice(titlesIndex, 1)
-	}
 	if (debugEnabled && isEarthImport) {
 		politicalOptions.push(...EARTH_IMPORT_POLITICAL_MODE_OPTIONS)
 	}

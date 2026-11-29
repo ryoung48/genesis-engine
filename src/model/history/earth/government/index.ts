@@ -4,9 +4,12 @@ import type {
 	GovernmentReformLabelParams,
 	HistoryGovernmentLabelParams,
 } from "@/model/history/earth/government/types"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
-import type { GovernmentType } from "@/model/society/types"
-import { GOVERNMENT_COLORS_BY_TYPE } from "@/ui/genesis/political/government-colors"
+import { GOVERNMENT_AXES } from "@/model/society/government"
+
+import {
+	aggregateGovernmentColor,
+	GOVERNMENT_COLORS,
+} from "@/ui/genesis/political/government-colors"
 
 const earthHistoryGovernmentFamilies: readonly EarthHistoryGovernmentFamily[] =
 	["tribal", "monarchy", "republic", "theocracy"]
@@ -21,49 +24,18 @@ const earthHistoryGovernmentFamilyLabels: Record<
 	theocracy: "Theocracy",
 }
 
-const earthHistoryGovernmentFamilyColors: Record<
-	EarthHistoryGovernmentFamily,
-	[number, number, number]
-> = {
-	tribal: GOVERNMENT_COLORS_BY_TYPE.tribal_monarchy,
-	monarchy: GOVERNMENT_COLORS_BY_TYPE.absolute_monarchy,
-	republic: GOVERNMENT_COLORS_BY_TYPE.presidential_republic,
-	theocracy: GOVERNMENT_COLORS_BY_TYPE.theocracy,
-}
+const earthHistoryGovernmentFamilyColors = Object.fromEntries(
+	earthHistoryGovernmentFamilies.map((form) => [
+		form,
+		aggregateGovernmentColor({ form, authority: "oligarchic" }),
+	]),
+) as Record<EarthHistoryGovernmentFamily, [number, number, number]>
 
 const earthHistoryNoGovernmentColor: [number, number, number] = [0.2, 0.2, 0.22]
 
 const WHITE_RGB: [number, number, number] = [1, 1, 1]
 const BLACK_RGB: [number, number, number] = [0, 0, 0]
 const LIGHTNESS_SHIFT = 0.35
-
-const FAMILY_TYPES: Record<
-	EarthHistoryGovernmentFamily,
-	readonly GovernmentType[]
-> = {
-	tribal: [
-		"chiefdom",
-		"tribal_monarchy",
-		"tribal_federation",
-		"native_council",
-	],
-	monarchy: [
-		"feudal_monarchy",
-		"elective_monarchy",
-		"absolute_monarchy",
-		"constitutional_monarchy",
-		"warlord_state",
-	],
-	republic: [
-		"oligarchic_republic",
-		"dynastic_signoria",
-		"peasant_republic",
-		"presidential_republic",
-		"parliamentary_republic",
-		"pirate_republic",
-	],
-	theocracy: ["theocracy", "monastic_state", "imperial_cult"],
-}
 
 function hashUint(key: string): number {
 	let h = 0
@@ -114,13 +86,11 @@ function formatHistoryGovernmentLabel({
 	governmentType,
 	governmentReform,
 }: HistoryGovernmentLabelParams): string | null {
-	const proceduralLabel = governmentType
-		? GOVERNMENT_CATALOG.entries[governmentType as GovernmentType]?.label
-		: undefined
-	return (
-		formatEarthHistoryGovernmentReformLabel({ governmentReform }) ??
-		proceduralLabel
-	)
+	const axes = GOVERNMENT_AXES.parse(governmentType)
+	return axes
+		? GOVERNMENT_AXES.label(axes)
+		: (formatEarthHistoryGovernmentReformLabel({ governmentReform }) ??
+				formatEarthHistoryGovernmentLabel({ governmentType, governmentReform }))
 }
 
 function getEarthHistoryGovernmentFamily(
@@ -146,18 +116,13 @@ function getEarthHistoryGovernmentColor(params: {
 	governmentType: string | null
 	governmentReform?: string | null
 }): [number, number, number] | null {
-	// Procedural histories pass a concrete GovernmentType string (e.g.
-	// "feudal_monarchy") rather than an EU4 family base -- colour it directly
-	// from the shared palette so one call site serves both modes.
-	const direct = params.governmentType
-		? GOVERNMENT_COLORS_BY_TYPE[params.governmentType as GovernmentType]
-		: undefined
-	if (direct) return [...direct] as [number, number, number]
+	const axes = GOVERNMENT_AXES.parse(params.governmentType)
+	if (axes) return GOVERNMENT_COLORS.get(GOVERNMENT_AXES.encode(axes)) ?? null
 
 	const family = getEarthHistoryGovernmentFamily(params.governmentType)
 	if (!family) return null
 
-	const types = FAMILY_TYPES[family]
+	const authorities = GOVERNMENT_AXES.authorities
 	const significantReforms = significantEarthHistoryReforms(
 		params.governmentReform ? [params.governmentReform] : null,
 	)
@@ -167,15 +132,21 @@ function getEarthHistoryGovernmentColor(params: {
 			: family
 	const hash = hashUint(seedKey)
 	const position = (hash % 65536) / 65535
-	const segmentCount = types.length - 1
+	const segmentCount = authorities.length - 1
 	const segment = Math.min(
 		Math.floor(position * segmentCount),
 		segmentCount - 1,
 	)
 	const t = position * segmentCount - segment
 	const tone = blendRgb({
-		a: GOVERNMENT_COLORS_BY_TYPE[types[segment]],
-		b: GOVERNMENT_COLORS_BY_TYPE[types[segment + 1]],
+		a: aggregateGovernmentColor({
+			form: family,
+			authority: authorities[segment],
+		}),
+		b: aggregateGovernmentColor({
+			form: family,
+			authority: authorities[segment + 1],
+		}),
 		t,
 	})
 	const lightness = (hashUint(`${seedKey}|lightness`) / 4294967295) * 2 - 1

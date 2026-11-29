@@ -196,13 +196,11 @@ function metricFor(params: {
 	}
 }
 
-function governmentTypes(row: JsonObject): JsonObject {
-	return object(object(row.government).types)
-}
-
 function governmentCounts(row: JsonObject): Record<string, number> {
 	const counts: Record<string, number> = {}
-	for (const [type, entry] of Object.entries(governmentTypes(row)))
+	for (const [type, entry] of Object.entries(
+		object(object(row.government).formAuthority),
+	))
 		counts[type] = number(object(entry).realms) ?? 0
 	return counts
 }
@@ -335,6 +333,15 @@ function windowsFor(params: {
 			rebelWarYearsP90: military("rebelWars.years.p90"),
 			sovereignSizes: distribution({ rows, counts: sizeBucketCounts }),
 			governments: distribution({ rows, counts: governmentCounts }),
+			governmentSuccessions: distribution({
+				rows,
+				counts: (row) =>
+					Object.fromEntries(
+						Object.entries(object(object(row.government).successions)).map(
+							([key, value]) => [key, number(value) ?? 0],
+						),
+					),
+			}),
 			ties: distribution({ rows, counts: tieRealmCounts }),
 			development: levelBuckets({ rows, key: "development", count: 5 }),
 			knowledge: levelBuckets({ rows, key: "knowledge", count: 7 }),

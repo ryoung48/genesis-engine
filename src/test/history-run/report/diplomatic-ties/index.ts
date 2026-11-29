@@ -1,5 +1,5 @@
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_AXES } from "@/model/society/government"
 import type {
 	CaptureParams,
 	CreateTrackerParams,
@@ -95,7 +95,7 @@ function capture({ engine }: CaptureParams): DiplomaticTieCapture {
 				if (
 					[a, b].some(
 						(p) =>
-							GOVERNMENT_CATALOG.systemOfIndex(engine.governmentType[p]) !==
+							GOVERNMENT_AXES.system(engine.governmentType[p]) !==
 							"single_heir",
 					)
 				)

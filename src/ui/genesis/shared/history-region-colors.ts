@@ -107,6 +107,7 @@ export function computeHistoryRegionColors(params: {
 		(nationMode === "borders" ||
 			nationMode === "borderShadow" ||
 			nationMode === "government" ||
+			nationMode === "subjects" ||
 			nationMode === "dynasty" ||
 			nationMode === "organizations" ||
 			isTitlesNationMode(nationMode))
@@ -184,6 +185,35 @@ export function computeHistoryRegionColors(params: {
 		}
 		return c
 	}
+	const subjectTypeByNation = new Map<number, string>()
+	for (const nation of frame.nations.values()) {
+		if (nation.relations.unionJuniorPartner >= 0) {
+			subjectTypeByNation.set(nation.id, "personal_union")
+			continue
+		}
+		const overlord = frame.nations.get(nation.relations.overlord)
+		if (!overlord) continue
+		const subjectType = overlord.relations.vassalSubjectTypes.find(
+			(entry) => entry.nationId === nation.id,
+		)?.subjectType
+		subjectTypeByNation.set(nation.id, subjectType?.trim() || "subject")
+	}
+	const subjectTypeColor = (subjectType: string): [number, number, number] => {
+		switch (subjectType.toLowerCase()) {
+			case "vassal":
+				return [0.2, 0.45, 0.9]
+			case "tributary":
+				return [0.16, 0.68, 0.38]
+			case "colony":
+				return [0.86, 0.2, 0.2]
+			case "personal_union":
+			case "personal union":
+			case "pu":
+				return [...ORGANIZATION_COLORS.imperialPatchwork]
+			default:
+				return colorFor(`subject-type:${subjectType}`)
+		}
+	}
 
 	for (let r = 0; r < N; r++) {
 		const p = regionProvince[r]
@@ -192,6 +222,19 @@ export function computeHistoryRegionColors(params: {
 			continue
 		}
 		const owner = frame.provinceNation[p]
+		if (isPolitical && nationMode === "subjects") {
+			const subjectType = owner >= 0 ? subjectTypeByNation.get(owner) : null
+			write(
+				r,
+				subjectType
+					? darkenPoliticalAtElevation(
+							subjectTypeColor(subjectType),
+							elevationKm[r] ?? 0,
+						)
+					: STATELESS_WHITE,
+			)
+			continue
+		}
 
 		// "Desolate" (this app's own procedural habitability model) only
 		// suppresses political/population coloring, never isDemographic's

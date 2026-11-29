@@ -1,5 +1,5 @@
 import type { BenchRunDetail } from "@/bench/types"
-import type { GovernmentFamily } from "@/model/society/types"
+import type { GovernmentForm } from "@/model/society/government/types"
 
 export interface ChartSeries {
 	label: string
@@ -17,4 +17,4 @@ export interface SeriesSpec {
 	values: (run: BenchRunDetail) => (number | null)[]
 }
 
-export type DrilldownFamily = GovernmentFamily
+export type DrilldownFamily = GovernmentForm

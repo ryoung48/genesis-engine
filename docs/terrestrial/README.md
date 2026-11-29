@@ -15,7 +15,7 @@ The three history producers are [stored Earth, detailed simulation and default f
 
 ## Politics
 
-- [Government types and assignment](politics/government-types.md)
+- [Government axes and assignment](politics/government-types.md)
 - [Rulers and dynasties](politics/rulers-and-dynasties.md)
 - [Government, rulers and succession](politics/government-and-succession.md) ([interregnum](politics/government-and-succession.md#interregnum))
 - [Royal marriages](politics/royal-marriages.md)

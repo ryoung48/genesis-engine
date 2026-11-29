@@ -4,19 +4,19 @@ Scope: `:history`.
 
 Government determines how rulers are chosen and titles pass between [rulers](rulers-and-dynasties.md). Each sovereign realm has one ruler; early plans reserve surviving direct children. [Title hierarchy](title-hierarchy.md) defines the ranks and territorial title structure.
 
-Code lives in `src/model/history/sim/engine/events/succession` and `src/model/history/sim/engine/state/rulers`. The [government catalog](government-types.md) defines each type's succession system, partition flag and generation rules.
+Code lives in `src/model/history/sim/engine/events/succession` and `src/model/history/sim/engine/state/rulers`. The [government axes](government-types.md) define form, authority and succession and how they are assigned.
 
 ## Government during history
 
-A realm reads its government from its root province and keeps the same type during a run. A released realm inherits the type of its former sovereign. When inheritance replaces the type stamped on the release seat, the engine records a `government change` note with cause `inherited`.
+A realm reads its government from its root province and keeps its government during a run. A released realm inherits all three values from its former sovereign. When inheritance changes the release seat's government, the engine records the new key in a `government change` note with cause `inherited`.
 
-Government writes clear the realm economy cache and run military mutation hooks. Once the released ruler is in place, reconciliation detaches personal unions that lack single-heir succession and clears marriage ties for ineligible governments. Royal marriage alliances require single-heir succession or an election outside the republic family. See [personal unions](personal-unions.md) and [royal marriages](royal-marriages.md).
+Government writes clear the realm economy cache and run military mutation hooks. Once the released ruler is in place, reconciliation detaches personal unions that lack single-heir succession and clears marriage ties for ineligible governments. Royal marriage alliances require single-heir succession or an election outside the republic form. See [personal unions](personal-unions.md) and [royal marriages](royal-marriages.md).
 
 ## Succession
 
-The government at death picks the system (`GOVERNMENT_CATALOG.systemOfIndex`). `SUCCESSION_SYSTEMS.choose` uses the late person's early plan for single-heir succession; elections and appointments roll at death. All rolls use the history RNG. See [rulers and dynasties](rulers-and-dynasties.md) for the ruler record, age tables, early plans and unions.
+The succession value at death picks the system via GOVERNMENT_AXES.system. Partition and Single heir both use the single-heir system. Partition also enables the existing division rules. Elected uses the election system, and Appointment uses the appointment system. `SUCCESSION_SYSTEMS.choose` uses the late person's early plan for single-heir succession; elections and appointments roll at death. All rolls use the history RNG. See [rulers and dynasties](rulers-and-dynasties.md) for the ruler record, age tables, early plans and unions.
 
-**Single heir** (feudal, absolute, constitutional and semi-constitutional monarchy, dynastic signoria, imperial cult, and the partitioning chiefdom and tribal monarchy). One early roll picks the promised outcome:
+**Single heir.** One early roll picks the promised outcome:
 
 | Outcome | Chance | House | Claim |
 |---|---:|---|---:|
@@ -42,7 +42,7 @@ A succession is **disputed** when the heir is under 16 or the crown passes to a 
 - 1: distant kin, an appointed notable, a usurping kinsman;
 - 0: a new house, a lord protector, or the crown-land ruler after an interregnum.
 
-**Order within one succession.** Seating previously ensured plans for the ruler and their primary child. At death, the deceased ruler, their plan, dynasty and eligible tied partners are snapshotted. Government selects the system; single-heir succession consumes the plan and preserves a direct child's identity, while other successors are selected at this point. An interregnum, if rolled, frees its districts; the successor is installed with union and tie consequences and their two levels of plans are ensured; then partition runs, then revolts if the realm was not divided, then government review and coronation. Transaction reconciliation prunes unused plans before the journal flush. Heap events scheduled by the new rulers belong to the final arrangement of any union.
+**Order within one succession.** Seating previously ensured plans for the ruler and their primary child. At death, the deceased ruler, their plan, dynasty and eligible tied partners are snapshotted. Government selects the system; single-heir succession consumes the plan and preserves a direct child's identity, while other successors are selected at this point. An interregnum, if rolled, frees its districts; the successor is installed with union and tie consequences and their two levels of plans are ensured; then partition runs, then revolts if the realm was not divided, then coronation. Transaction reconciliation prunes unused plans before the journal flush. Heap events scheduled by the new rulers belong to the final arrangement of any union.
 
 **Pretender revolts.** Rolled for a disputed inheritance or any election, in a realm with at least one district seat, never in a republic and never when the succession divided the realm or broke it up. An adult heir of the house faces none.
 
@@ -59,7 +59,7 @@ A tied partner may also press the claim of a minor's crown by war; see [foreign 
 
 ## Partition
 
-Chiefdoms and tribal monarchies treat the realm as the dynasty's patrimony, as in the Frankish divisions of 511 and 843, Kievan Rus' after 1054 and Poland's testament of 1138. Early planning rolls junior existence with chance 0.54 and a count of 1–5 with weights 594, 275, 96, 27 and 8, under every government. These retain the Poisson(ln 4) male-line calibration (2, 3, 4, 5 and 6+ sons conditional on two or more), now applied to direct children of either sex. Fertility and strict younger-sibling conditioning can reject draws, so the unconditioned mean of 1.6 juniors is not a forecast. At death, only a partitioning government and direct-child succession use the planned juniors. `PARTITION.divide` receives their identities, oldest first, after the primary holds the throne.
+Realms with partition succession treat the realm as the dynasty's patrimony, as in the Frankish divisions of 511 and 843, Kievan Rus' after 1054 and Poland's testament of 1138. Early planning rolls junior existence with chance 0.54 and a count of 1–5 with weights 594, 275, 96, 27 and 8, under every government. These retain the Poisson(ln 4) male-line calibration (2, 3, 4, 5 and 6+ sons conditional on two or more), now applied to direct children of either sex. Fertility and strict younger-sibling conditioning can reject draws, so the unconditioned mean of 1.6 juniors is not a forecast. At death, only a partitioning government and direct-child succession use the planned juniors. `PARTITION.divide` receives their identities, oldest first, after the primary holds the throne.
 
 **Shares.** Junior heirs first take surplus top-tier titles, ordered by owned population in the title region and then seat id. The primary keeps the title containing the capital, or the first title if none contains it. A title share carries its crown land and every district seated inside its region, each district whole. Attached land outside that region leaves with an inside district; inside land attached to an outside district stays with that district. Crown land inside the title always leaves.
 
@@ -110,7 +110,7 @@ Code: `src/model/history/sim/engine/events/succession/coronation` (`CORONATION.h
 
 A coronation is the ceremony, regalia and recognition of a ruler. The realm's own treasury pays. There are two kinds.
 
-**Accession coronation.** Held when a new ruler takes the throne of a realm that already exists and is still sovereign afterwards: by succession, usurpation or regime change, under every government type. It is held once the throne is settled, after any partition, revolt and government review. Lapsed founded titles dissolve at this point, and the realm may found one title (including a recovered duchy) [at or below its own rank](title-hierarchy.md#founding-and-dissolving-founding-coronationelevate); a title above it waits for an elevation.
+**Accession coronation.** Held when a new ruler takes the throne of a realm that already exists and is still sovereign afterwards: by succession, usurpation or regime change, under every government type. It is held once the throne is settled, after any partition and revolt. Lapsed founded titles dissolve at this point, and the realm may found one title (including a recovered duchy) [at or below its own rank](title-hierarchy.md#founding-and-dissolving-founding-coronationelevate); a title above it waits for an elevation.
 
 Not crowned: rulers of realms created at that moment (partition heirs, breakaway and pretender realms, released provinces), the first rulers at world start, and a union junior that merges into its senior.
 

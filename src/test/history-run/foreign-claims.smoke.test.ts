@@ -9,8 +9,8 @@ import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 import { HISTORY_VALIDATION } from "@/test/history-run/report/validation"
 
 let state: HistoryState
@@ -69,7 +69,7 @@ beforeAll(() => {
 	if (!pair) throw new Error("no neighbouring pair")
 	;[attacker, defender] = pair
 	for (const p of pair)
-		state.governmentType[p] = GOVERNMENT_CATALOG.indexOf("feudal_monarchy")
+		state.governmentType[p] = GOVERNMENT_FIXTURES.monarchySingleHeir
 }, 120000)
 
 afterEach(() => {
@@ -77,7 +77,7 @@ afterEach(() => {
 	endWars()
 	STATE.setRelation({ state, a: attacker, b: defender, rel: STATE.rel.NONE })
 	state.truces.clear()
-	state.governmentType[defender] = GOVERNMENT_CATALOG.indexOf("feudal_monarchy")
+	state.governmentType[defender] = GOVERNMENT_FIXTURES.monarchySingleHeir
 })
 
 describe("claim wars", () => {
@@ -186,8 +186,7 @@ describe("the end of a claim war", () => {
 	it("lapses when the claim stops standing, leaving rulers and land alone", () => {
 		const war = declare()
 		occupyCapital(war)
-		state.governmentType[defender] =
-			GOVERNMENT_CATALOG.indexOf("elective_monarchy")
+		state.governmentType[defender] = GOVERNMENT_FIXTURES.monarchyElected
 		const rulers = [
 			state.leaderRuntime.rulerId[attacker],
 			state.leaderRuntime.rulerId[defender],

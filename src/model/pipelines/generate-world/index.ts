@@ -39,8 +39,10 @@ import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
 import { ERAS } from "@/model/society/eras"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
+import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
 import { TECH_LEVEL } from "@/model/society/tech-level"
+import type { GenesisNationHierarchy } from "@/model/society/types"
 import { URBANIZATION } from "@/model/society/urbanization"
 
 function applyPeakCompression({ elev, N }: ApplyPeakCompressionParams): void {
@@ -755,12 +757,19 @@ function generateGenesisWorld({
 				...population,
 				techLevel: new Float32Array(provinces.count).fill(techLevel),
 			}
+			const ungoverned: GenesisNationHierarchy = {
+				...nations,
+				governmentType: undefined,
+			}
 			const relative = URBANIZATION.computeUrbanization({
 				era,
 				provinces,
-				nations,
+				nations: ungoverned,
 				population: even,
-				knowledge: URBANIZATION.techKnowledge({ nations, population: even }),
+				knowledge: URBANIZATION.techKnowledge({
+					nations: ungoverned,
+					population: even,
+				}),
 				foraging,
 			})
 			population.techLevel.set(
@@ -772,6 +781,7 @@ function generateGenesisWorld({
 						sovereign: nations.sovereign,
 						development: relative.development,
 						urbanPopulation: relative.urbanPopulation,
+						migrationWave: population.migrationWave,
 					}),
 					urbanPopulation: relative.urbanPopulation,
 					sovereign: nations.sovereign,
@@ -782,9 +792,16 @@ function generateGenesisWorld({
 			)
 			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
 			if (nations.nationColonizer)
-				COLONIAL.fixColonialRelations({
+				COLONIAL.assignColonialRelations({
 					seeds: nations.seeds,
 					size: nations.size,
+					assignment: nations.assignment,
+					regionProvince: provinces.regionProvince,
+					regionAdjOffset: mesh.adjOffset,
+					regionAdjList: mesh.adjList,
+					colonialFraction: GOVERNMENT_TABLES.colonialFraction({
+						leadingTechLevel: params.targetTechLevel,
+					}),
 					nationColonizer: nations.nationColonizer,
 					techLevel: population.techLevel,
 					waterAccess,
@@ -797,8 +814,6 @@ function generateGenesisWorld({
 				techLevel: population.techLevel,
 				leadingTechLevel: params.targetTechLevel,
 				seed: params.seed,
-				habitability: population.habitability,
-				waterAccess,
 			})
 			return URBANIZATION.computeUrbanization({
 				era,

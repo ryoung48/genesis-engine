@@ -7,7 +7,7 @@ import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { RNG, type SharedRng } from "@/model/shared/random/rng"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 import { REALMS_FIXTURE } from "@/test/history-run/fixtures/realms"
 
 function constant(value: number): SharedRng {
@@ -28,7 +28,7 @@ function isolate({
 }): void {
 	for (let p = 0; p < state.P; p++)
 		if (!realms.includes(p) && STATE.isSovereign({ state, p }))
-			state.governmentType[p] = GOVERNMENT_CATALOG.indexOf("theocracy")
+			state.governmentType[p] = GOVERNMENT_FIXTURES.theocracyAppointment
 }
 
 function tie({
@@ -114,7 +114,7 @@ it("ends a tie when its pair stops being eligible", () => {
 	tie({ state, a: a, b: b })
 	ROYAL_MARRIAGE.review({ state })
 	expect(state.marriageTies.size).toBe(1)
-	state.governmentType[b] = GOVERNMENT_CATALOG.indexOf("theocracy")
+	state.governmentType[b] = GOVERNMENT_FIXTURES.theocracyAppointment
 	ROYAL_MARRIAGE.review({ state })
 	expect(state.marriageTies.size).toBe(0)
 }, 120000)

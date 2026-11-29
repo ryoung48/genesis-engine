@@ -30,7 +30,6 @@ import { NationsModeSection } from "./NationsModeSection"
 import { PopulationModeSection } from "./PopulationModeSection"
 import { ReligionModeSection } from "./ReligionModeSection"
 import { SocietySection } from "./SocietySection"
-import { TitlesModeSection } from "./TitlesModeSection"
 import { TopographyModeSection } from "./TopographyModeSection"
 import type { OverlayControlsProps } from "./types"
 import { VegetationModeSection } from "./VegetationModeSection"
@@ -407,15 +406,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 									setNationMode={setNationMode}
 									nationsExpanded={nationsExpanded}
 									setNationsExpanded={setNationsExpanded}
-								/>
-								<TitlesModeSection
 									titleBorderTiers={titleBorderTiers}
 									setTitleBorderTiers={setTitleBorderTiers}
-									colorMode={colorMode}
-									nationMode={nationMode}
-									setNationMode={setNationMode}
-									nationsExpanded={nationsExpanded}
-									setNationsExpanded={setNationsExpanded}
 								/>
 								<PopulationModeSection
 									colorMode={colorMode}

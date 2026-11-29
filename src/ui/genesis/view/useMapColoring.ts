@@ -12,7 +12,7 @@ import { RELIGION } from "@/model/history/sim/religion"
 import { FRAME } from "@/model/history/world-frame"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import { DEJURE } from "@/model/society/dejure"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_AXES } from "@/model/society/government"
 import { TITLES } from "@/model/society/titles"
 import type { TitleTier } from "@/model/society/titles/types"
 import { uiWindMap } from "@/ui/components/tokens"
@@ -521,11 +521,17 @@ export function useMapColoring(input: MapColoringInput) {
 			: null
 
 		const nationState = nation
-		const governmentLabel = nationState
-			? GOVERNMENT.formatHistoryGovernmentLabel({
-					governmentType: nationState.government,
-					governmentReform: nationState.governmentReform,
-				})
+		const governmentAxes = GOVERNMENT_AXES.parse(nationState?.government ?? null)
+		const governmentLabel = governmentAxes
+			? `${GOVERNMENT_AXES.formLabels[governmentAxes.form]} (${GOVERNMENT_AXES.authorityLabels[governmentAxes.authority]})`
+			: nationState
+				? GOVERNMENT.formatHistoryGovernmentLabel({
+						governmentType: nationState.government,
+						governmentReform: nationState.governmentReform,
+					})
+				: null
+		const governmentSuccessionLabel = governmentAxes
+			? GOVERNMENT_AXES.successionLabels[governmentAxes.succession]
 			: null
 		const governmentColorRgb = GOVERNMENT.getEarthHistoryGovernmentColor({
 			governmentType: nationState?.government ?? null,
@@ -633,7 +639,7 @@ export function useMapColoring(input: MapColoringInput) {
 			nationName,
 			nationColor,
 			governmentLabel,
-			governmentLine: GOVERNMENT_CATALOG.line(nationState?.government ?? null),
+			governmentSuccessionLabel,
 			governmentColor,
 			cultureName,
 			cultureColor,

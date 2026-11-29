@@ -5,7 +5,6 @@ import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
 import { DEJURE } from "@/model/society/dejure"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 import type {
 	DistrictFixture,
@@ -13,6 +12,7 @@ import type {
 	FixtureRulerParams,
 	FixtureTitlesParams,
 } from "@/test/history-run/fixtures/district-tiers/types"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 
 function titles({ fixture, titles }: FixtureTitlesParams): void {
 	const { state, root, members } = fixture
@@ -70,7 +70,7 @@ function create({
 		state.stateless[p] = 0
 		state.popRuralCurrent[p] = 100 + p
 		state.popUrbanCurrent[p] = 0
-		state.governmentType[p] = GOVERNMENT_CATALOG.indexOf("tribal_monarchy")
+		state.governmentType[p] = GOVERNMENT_FIXTURES.tribalOligarchic
 		state.cultureGenderSystems[state.culture[p]] = 0
 	}
 	const neighbors = Array.from({ length: state.P }, () => [] as number[])

@@ -1,117 +1,133 @@
 import type {
+	AssignAxesParams,
 	AssignGovernmentParams,
-	AssignTypesParams,
-	FamilyEligibilityParams,
+	EligibilityParams,
 	FixGovernmentParams,
 	GovernmentInputs,
+	GovernmentRealm,
 	GovernmentSwapParams,
 	ProvinceGovernmentsParams,
 	RerollGovernmentParams,
-	TypeEligibilityParams,
+	TribalDrawParams,
+	TribalWeightParams,
+	WeightedChoiceParams,
 } from "@/model/history/sim/nations/government/types"
 import { MATH } from "@/model/shared/math/core"
 import { RNG } from "@/model/shared/random/rng"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_AXES } from "@/model/society/government"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
-import type { GovernmentFamily, GovernmentType } from "@/model/society/types"
+import type {
+	GovernmentAuthority,
+	GovernmentForm,
+} from "@/model/society/government/types"
 
-const TRIBAL_FLOOR = 1.33
+const TRIBAL_FLOOR = Math.fround(1.33)
 const TRIBAL_CEILING = 4
 const PREMODERN_TECH = 5
 const PREMODERN_MAX_PROVINCES = 40
 const GOVERNMENT_SEED_OFFSET = 7919
-const QUOTA_PRIORITY: GovernmentType[] = [
-	"pirate_republic",
-	"monastic_state",
-	"peasant_republic",
-	"democratic_city_state",
-	"settler_colony",
+const TRIBAL_DRAW_SEED_OFFSET = 31337
+const TRIBAL_SIZE_PRIORS = [
+	[1, 0.72],
+	[4, 0.55],
+	[9, 0.28],
+	[24, 0.1],
+	[49, 0.03],
+	[99, 0.01],
 ]
+const TRIBAL_BASE_WEIGHT = 0.44 * 0.45
+const TRIBAL_SIZE_WEIGHT = 0.55
+const TRIBAL_FRONTIER_WEIGHT = 0.8
+const TRIBAL_CORE_PENALTY = 0.35
+const TRIBAL_MIN_WEIGHT = 0.01
 
-function allowsFamily({
-	realm,
-	family,
-	techLevel,
-}: FamilyEligibilityParams): boolean {
-	return (
-		techLevel >= PREMODERN_TECH ||
-		realm.size <= PREMODERN_MAX_PROVINCES ||
-		(family !== "republic" && family !== "theocracy")
+function tribalWeight({ size, wave }: TribalWeightParams): number {
+	const prior =
+		TRIBAL_SIZE_PRIORS.find(([maxSize]) => size <= maxSize)?.[1] ?? 0
+	const settlement =
+		wave < 0
+			? 0
+			: TRIBAL_FRONTIER_WEIGHT * wave ** 2 -
+				TRIBAL_CORE_PENALTY * (1 - wave) ** 2
+	return Math.max(
+		TRIBAL_MIN_WEIGHT,
+		TRIBAL_BASE_WEIGHT + TRIBAL_SIZE_WEIGHT * prior + settlement,
 	)
 }
 
-function allowsType({
-	realm,
-	type,
-	techLevel,
-}: TypeEligibilityParams): boolean {
-	const entry = GOVERNMENT_CATALOG.entries[type]
-	return (
-		realm.size >= entry.minProvinces &&
-		realm.size <= entry.maxProvinces &&
-		realm.waterAccess >= entry.minWaterAccess &&
-		realm.habitability >= entry.minHabitability &&
-		allowsFamily({ realm, family: entry.family, techLevel })
-	)
-}
-
-function allowsCapitalType({
-	realm,
-	type,
-	techLevel,
-}: TypeEligibilityParams): boolean {
-	return (
-		techLevel >= Math.fround(GOVERNMENT_TABLES.minimumCapitalTechLevel[type]) &&
-		allowsType({ realm, type, techLevel })
-	)
-}
-
-function shuffledRealms({
-	seeds,
-	size,
-	habitability,
-	waterAccess,
+function drawTribal({
+	realms,
+	count,
+	migrationWave,
 	seed,
-}: GovernmentInputs) {
+}: TribalDrawParams): GovernmentRealm[] {
+	let ranks: Float32Array | null = null
+	if (migrationWave) {
+		const capitals = new Uint8Array(migrationWave.length)
+		for (const { capital } of realms) capitals[capital] = 1
+		ranks = MATH.maskedRanks({ values: migrationWave, mask: capitals })
+	}
+	return RNG.createRng({ seed: seed + TRIBAL_DRAW_SEED_OFFSET }).weightedSample(
+		realms.map((realm) => ({
+			v: realm,
+			w: tribalWeight({
+				size: realm.size,
+				wave: ranks?.[realm.capital] ?? -1,
+			}),
+		})),
+		count,
+	)
+}
+
+function allows({
+	size,
+	form,
+	authority,
+	techLevel,
+}: EligibilityParams): boolean {
+	if (size < 2 && authority === "confederate") return false
+	if (techLevel >= PREMODERN_TECH || size <= PREMODERN_MAX_PROVINCES)
+		return true
+	return (
+		form !== "theocracy" &&
+		(form !== "republic" ||
+			(authority !== "assembly" && authority !== "oligarchic"))
+	)
+}
+
+function shuffledRealms({ seeds, size, seed }: GovernmentInputs) {
 	return RNG.createRng({ seed: seed + GOVERNMENT_SEED_OFFSET }).shuffle(
 		Array.from(seeds, (capital, nation) => ({
 			nation,
 			capital,
 			size: size[nation],
-			waterAccess: waterAccess[capital],
-			habitability: habitability[capital],
 		})),
 	)
 }
 
-function assignTypes({
+function assignAxes({
 	realms,
-	family,
+	form,
 	leadingTechLevel,
 	result,
-}: AssignTypesParams): void {
-	const shares = GOVERNMENT_TABLES.typeShares({ family, leadingTechLevel })
+}: AssignAxesParams): void {
+	const shares = GOVERNMENT_TABLES.authorityShares({ form, leadingTechLevel })
 	const quotas = MATH.apportion({
 		shares: shares.map(({ share }) => share),
 		total: realms.length,
 	})
-	const remaining = new Set(realms)
-	for (const type of QUOTA_PRIORITY) {
-		const i = shares.findIndex(({ column }) => column === type)
-		if (i < 0) continue
-		for (const realm of remaining) {
-			if (quotas[i] <= 0) break
-			if (type === "settler_colony" && realm.habitability < 0.5) continue
-			if (!allowsType({ realm, type, techLevel: leadingTechLevel })) continue
-			result[realm.nation] = GOVERNMENT_CATALOG.indexOf(type)
-			quotas[i]--
-			remaining.delete(realm)
-		}
-	}
-	for (const realm of remaining) {
+	const groups = new Map<GovernmentAuthority, typeof realms>()
+	for (const realm of realms) {
 		let best = -1
-		for (const [i, { column }] of shares.entries()) {
-			if (!allowsType({ realm, type: column, techLevel: leadingTechLevel }))
+		for (const [i, { column: authority }] of shares.entries()) {
+			if (
+				!allows({
+					size: realm.size,
+					form,
+					authority,
+					techLevel: leadingTechLevel,
+				})
+			)
 				continue
 			if (
 				best < 0 ||
@@ -122,63 +138,80 @@ function assignTypes({
 			)
 				best = i
 		}
-		result[realm.nation] = GOVERNMENT_CATALOG.indexOf(shares[best].column)
+		const authority = shares[best].column
+		const group = groups.get(authority) ?? []
+		group.push(realm)
+		groups.set(authority, group)
 		quotas[best] = Math.max(0, quotas[best] - 1)
+	}
+	for (const [authority, group] of groups) {
+		const shares = GOVERNMENT_TABLES.successionShares({
+			form,
+			authority,
+			leadingTechLevel,
+		})
+		const quotas = MATH.apportion({
+			shares: shares.map(({ share }) => share),
+			total: group.length,
+		})
+		let cursor = 0
+		for (const [i, { column: succession }] of shares.entries()) {
+			const code = GOVERNMENT_AXES.encode({ form, authority, succession })
+			for (let j = 0; j < quotas[i]; j++) result[group[cursor++].nation] = code
+		}
 	}
 }
 
 function assign(params: AssignGovernmentParams): Uint8Array {
-	const { leadingTechLevel, migrationWave, nationColonizer } = params
+	const { leadingTechLevel, migrationWave, waterAccess } = params
 	const realms = shuffledRealms(params)
-	const colonies = realms.filter(({ nation }) => nationColonizer[nation] >= 0)
-	const colonizers = new Set(
-		colonies.map(({ nation }) => nationColonizer[nation]),
-	)
-	const remaining = new Set(
-		realms.filter(({ nation }) => nationColonizer[nation] < 0),
-	)
-	const shares = GOVERNMENT_TABLES.familyShares({ leadingTechLevel })
+	const remaining = new Set(realms)
+	const shares = GOVERNMENT_TABLES.formShares({ leadingTechLevel })
 	const quotas = MATH.apportion({
 		shares: shares.map(({ share }) => share),
 		total: remaining.size,
 	})
 	const result = new Uint8Array(realms.length)
-	const order: GovernmentFamily[] = [
+	const order: GovernmentForm[] = [
 		"tribal",
 		"theocracy",
 		"republic",
 		"monarchy",
 	]
-	for (const family of order) {
-		const quota = quotas[shares.findIndex(({ column }) => column === family)]
+	for (const form of order) {
+		const quota = quotas[shares.findIndex(({ column }) => column === form)]
 		const eligible = Array.from(remaining).filter(
 			(realm) =>
-				(family !== "tribal" || !colonizers.has(realm.nation)) &&
-				allowsFamily({ realm, family, techLevel: leadingTechLevel }),
+				form !== "theocracy" ||
+				allows({
+					size: realm.size,
+					form,
+					authority: "autocratic",
+					techLevel: leadingTechLevel,
+				}),
 		)
-		if (family === "tribal" && migrationWave)
-			eligible.sort(
-				(a, b) => migrationWave[b.capital] - migrationWave[a.capital],
-			)
-		if (family === "republic")
-			eligible.sort((a, b) => b.waterAccess - a.waterAccess)
+		if (form === "republic")
+			eligible.sort((a, b) => waterAccess[b.capital] - waterAccess[a.capital])
 		const group = new Set(
-			family === "monarchy" ? eligible : eligible.slice(0, quota),
+			form === "tribal"
+				? drawTribal({
+						realms: eligible,
+						count: quota,
+						migrationWave,
+						seed: params.seed,
+					})
+				: form === "monarchy"
+					? eligible
+					: eligible.slice(0, quota),
 		)
-		assignTypes({
+		assignAxes({
 			realms: realms.filter((realm) => group.has(realm)),
-			family,
+			form,
 			leadingTechLevel,
 			result,
 		})
 		for (const realm of group) remaining.delete(realm)
 	}
-	assignTypes({
-		realms: colonies,
-		family: "colonial",
-		leadingTechLevel,
-		result,
-	})
 	return result
 }
 
@@ -188,31 +221,44 @@ function swap({
 	tribalPartner,
 	types,
 	techLevel,
-}: GovernmentSwapParams): boolean {
-	const type = GOVERNMENT_CATALOG.types[types[realm.nation]]
+}: GovernmentSwapParams): void {
+	const current = GOVERNMENT_AXES.decode(types[realm.nation])
+	if (!current) return
 	const partner = partners.find((candidate) => {
-		const index = types[candidate.nation]
+		const other = GOVERNMENT_AXES.decode(types[candidate.nation])
 		return (
-			(GOVERNMENT_CATALOG.familyOfIndex(index) === "tribal") ===
-				tribalPartner &&
-			allowsCapitalType({
-				realm: candidate,
-				type,
+			other &&
+			(other.form === "tribal") === tribalPartner &&
+			allows({
+				...current,
+				size: candidate.size,
 				techLevel: techLevel[candidate.capital],
 			}) &&
-			allowsCapitalType({
-				realm,
-				type: GOVERNMENT_CATALOG.types[index],
+			allows({
+				...other,
+				size: realm.size,
 				techLevel: techLevel[realm.capital],
 			})
 		)
 	})
-	if (!partner) return false
+	if (!partner) return
 	;[types[realm.nation], types[partner.nation]] = [
 		types[partner.nation],
 		types[realm.nation],
 	]
-	return true
+}
+
+function choose<Value>({
+	values,
+	leading,
+	local,
+	rng,
+}: WeightedChoiceParams<Value>): Value {
+	return (
+		rng.weightedChoice(values.map((v, i) => ({ v, w: leading[i] }))) ??
+		rng.weightedChoice(values.map((v, i) => ({ v, w: local[i] }))) ??
+		values[0]
+	)
 }
 
 function reroll({
@@ -223,54 +269,78 @@ function reroll({
 	colony,
 	colonizer,
 	rng,
-}: RerollGovernmentParams): GovernmentType {
-	const currentFamily = GOVERNMENT_CATALOG.entries[current].family
-	const families = colony
-		? [{ column: "colonial" as const, share: 1 }]
-		: GOVERNMENT_TABLES.familyShares({ leadingTechLevel }).filter(
-				({ column }) =>
-					column === "tribal"
-						? !colonizer && capitalTechLevel < TRIBAL_CEILING
-						: colonizer || capitalTechLevel >= TRIBAL_FLOOR,
+}: RerollGovernmentParams): number {
+	const forms: GovernmentForm[] = colony
+		? ["colonial"]
+		: GOVERNMENT_AXES.forms.filter((form) =>
+				form === "tribal"
+					? !colonizer && capitalTechLevel < TRIBAL_CEILING
+					: form !== "colonial" &&
+						(colonizer || capitalTechLevel >= TRIBAL_FLOOR),
 			)
-	const eligible = families
-		.map(({ column: family, share }) => ({
-			family,
-			share,
-			options: GOVERNMENT_TABLES.typeShares({
-				family,
+	const options = forms
+		.map((form) => ({
+			form,
+			authorities: GOVERNMENT_TABLES.authorityShares({
+				form,
 				leadingTechLevel,
 			}).filter(({ column }) =>
-				allowsCapitalType({ realm, type: column, techLevel: capitalTechLevel }),
+				allows({
+					size: realm.size,
+					form,
+					authority: column,
+					techLevel: capitalTechLevel,
+				}),
 			),
 		}))
-		.filter(({ options }) => options.length > 0)
-	const group =
-		eligible.find(({ family }) => family === currentFamily) ??
-		rng.weightedChoice(
-			eligible.map((option) => ({ v: option, w: option.share })),
-		) ??
-		eligible.find(({ family }) => family === "monarchy") ??
-		eligible[0]
-	const drawn = rng.weightedChoice(
-		group.options.map(({ column, share }) => ({ v: column, w: share })),
-	)
-	if (drawn) return drawn
-
-	const localShares = new Map(
-		GOVERNMENT_TABLES.typeShares({
-			family: group.family,
+		.filter(({ authorities }) => authorities.length > 0)
+	const leadingForms = GOVERNMENT_TABLES.formShares({ leadingTechLevel })
+	const localForms = GOVERNMENT_TABLES.formShares({
+		leadingTechLevel: capitalTechLevel,
+	})
+	const { form, authorities } =
+		options.find(({ form }) => form === current.form) ??
+		choose({
+			values: options,
+			leading: options.map(
+				({ form }) =>
+					leadingForms.find(({ column }) => column === form)?.share ?? 0,
+			),
+			local: options.map(
+				({ form }) =>
+					localForms.find(({ column }) => column === form)?.share ?? 0,
+			),
+			rng,
+		})
+	const localAuthorities = GOVERNMENT_TABLES.authorityShares({
+		form,
+		leadingTechLevel: capitalTechLevel,
+	})
+	const authority = choose({
+		values: authorities.map(({ column }) => column),
+		leading: authorities.map(({ share }) => share),
+		local: authorities.map(
+			({ column }) =>
+				localAuthorities.find((local) => local.column === column)?.share ?? 0,
+		),
+		rng,
+	})
+	const successions = GOVERNMENT_TABLES.successionShares({
+		form,
+		authority,
+		leadingTechLevel,
+	})
+	const succession = choose({
+		values: successions.map(({ column }) => column),
+		leading: successions.map(({ share }) => share),
+		local: GOVERNMENT_TABLES.successionShares({
+			form,
+			authority,
 			leadingTechLevel: capitalTechLevel,
-		}).map(({ column, share }) => [column, share]),
-	)
-	return (
-		rng.weightedChoice(
-			group.options.map(({ column }) => ({
-				v: column,
-				w: localShares.get(column) ?? 0,
-			})),
-		) ?? group.options[0].column
-	)
+		}).map(({ share }) => share),
+		rng,
+	})
+	return GOVERNMENT_AXES.encode({ form, authority, succession })
 }
 
 function fix({
@@ -278,27 +348,31 @@ function fix({
 	techLevel,
 	leadingTechLevel,
 	seed,
-	habitability,
-	waterAccess,
 }: FixGovernmentParams): void {
 	const { seeds, size, nationColonizer, governmentType, assignment } = nations
 	const types = Uint8Array.from(seeds, (capital) => governmentType[capital])
+	assignAxes({
+		realms: shuffledRealms({ seeds, size, seed }).filter(
+			({ nation }) =>
+				nationColonizer[nation] >= 0 &&
+				GOVERNMENT_AXES.form(types[nation]) !== "colonial",
+		),
+		form: "colonial",
+		leadingTechLevel,
+		result: types,
+	})
 	const colonizers = new Set(nationColonizer)
-	const realms = shuffledRealms({
-		seeds,
-		size,
-		habitability,
-		waterAccess,
-		seed,
-	}).sort((a, b) => techLevel[a.capital] - techLevel[b.capital])
+	const realms = shuffledRealms({ seeds, size, seed }).sort(
+		(a, b) => techLevel[a.capital] - techLevel[b.capital],
+	)
 	const local = realms.filter(
 		({ nation }) =>
 			nationColonizer[nation] < 0 &&
 			!colonizers.has(nation) &&
-			GOVERNMENT_CATALOG.familyOfIndex(types[nation]) !== "colonial",
+			GOVERNMENT_AXES.form(types[nation]) !== "colonial",
 	)
 	const isTribal = (nation: number) =>
-		GOVERNMENT_CATALOG.familyOfIndex(types[nation]) === "tribal"
+		GOVERNMENT_AXES.form(types[nation]) === "tribal"
 	const low = local.filter(
 		({ capital, nation }) =>
 			techLevel[capital] < TRIBAL_FLOOR && !isTribal(nation),
@@ -332,31 +406,31 @@ function fix({
 	const rng = RNG.createRng({ seed: seed + GOVERNMENT_SEED_OFFSET })
 	for (const realm of realms) {
 		const { capital, nation } = realm
-		const current = GOVERNMENT_CATALOG.types[types[nation]]
+		const current = GOVERNMENT_AXES.decode(types[nation])
+		if (!current)
+			throw new RangeError(`Invalid government at province ${capital}`)
 		const colony = nationColonizer[nation] >= 0
 		const colonizer = colonizers.has(nation)
 		const capitalTechLevel = techLevel[capital]
-		const outsideTribalBounds = isTribal(nation)
-			? colonizer || capitalTechLevel >= TRIBAL_CEILING
-			: !colony && !colonizer && capitalTechLevel < TRIBAL_FLOOR
+		const outsideTribalBounds =
+			current.form === "tribal"
+				? colonizer || capitalTechLevel >= TRIBAL_CEILING
+				: !colony && !colonizer && capitalTechLevel < TRIBAL_FLOOR
 		if (
-			(GOVERNMENT_CATALOG.familyOfIndex(types[nation]) === "colonial") ===
-				colony &&
+			(current.form === "colonial") === colony &&
 			!outsideTribalBounds &&
-			allowsCapitalType({ realm, type: current, techLevel: capitalTechLevel })
+			allows({ ...current, size: realm.size, techLevel: capitalTechLevel })
 		)
 			continue
-		types[nation] = GOVERNMENT_CATALOG.indexOf(
-			reroll({
-				realm,
-				current,
-				capitalTechLevel,
-				leadingTechLevel,
-				colony,
-				colonizer,
-				rng,
-			}),
-		)
+		types[nation] = reroll({
+			realm,
+			current,
+			capitalTechLevel,
+			leadingTechLevel,
+			colony,
+			colonizer,
+			rng,
+		})
 	}
 	writeProvinceTypes({ assignment, nationTypes: types, governmentType })
 }

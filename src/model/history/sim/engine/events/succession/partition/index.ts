@@ -17,7 +17,7 @@ import { SUCCESSION_SYSTEMS } from "@/model/history/sim/engine/events/succession
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_AXES } from "@/model/society/government"
 
 const HEIR_CLAIM = 3
 
@@ -178,7 +178,7 @@ function skip({ state, realm, late, primary, reason }: SkipParams): number {
 		time: state.time,
 		data: {
 			nation: realm,
-			government: GOVERNMENT_CATALOG.types[state.governmentType[realm]],
+			government: GOVERNMENT_AXES.key(state.governmentType[realm]),
 			reason,
 			...STATE_RULERS.noteFields({ prefix: "late", ref: late }),
 			...STATE_RULERS.noteFields({ prefix: "primary", ref: primary }),
@@ -215,7 +215,7 @@ function note({ run, primary }: NoteParams): void {
 			titlesLost.push(title)
 	const data: PartitionNoteData = {
 		nation: realm,
-		government: GOVERNMENT_CATALOG.types[state.governmentType[realm]],
+		government: GOVERNMENT_AXES.key(state.governmentType[realm]),
 		primaryRankBefore: before.topTier,
 		populationBefore: before.population,
 		provincesBefore: before.provinces.length,
@@ -252,7 +252,7 @@ function divide({
 	rng,
 }: DivideParams): number {
 	if (
-		!GOVERNMENT_CATALOG.partitionsOfIndex(state.governmentType[realm]) ||
+		!GOVERNMENT_AXES.partitions(state.governmentType[realm]) ||
 		!STATE.isSovereign({ state, p: realm })
 	)
 		return 0

@@ -4,7 +4,7 @@ import type {
 	HistoryState,
 	Relation,
 } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 import { DIPLOMATIC_TIES_REPORT } from "@/test/history-run/report/diplomatic-ties"
 
 afterEach(() => vi.restoreAllMocks())
@@ -37,7 +37,7 @@ function fixture(): HistoryState {
 		desolate: Uint8Array.from([0, 0, 0, 0, 0, 0, 0, 0, 0, 1]),
 		stateless: Uint8Array.from([0, 0, 0, 0, 0, 0, 0, 0, 1, 0]),
 		governmentType: new Uint8Array(10).fill(
-			GOVERNMENT_CATALOG.indexOf("feudal_monarchy"),
+			GOVERNMENT_FIXTURES.monarchySingleHeir,
 		),
 		relationColumns: [
 			new Set([1, 2, 3, 4, 7]),

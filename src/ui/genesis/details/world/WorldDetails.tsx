@@ -289,6 +289,7 @@ export const WorldDetails: React.FC<WorldDetailsProps> = ({
 						/>
 						<DistributionChart
 							title="Government"
+							valueDisplay="count"
 							buckets={governmentDistribution}
 							variant="compact"
 							showTotal={false}

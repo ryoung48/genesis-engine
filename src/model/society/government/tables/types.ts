@@ -1,11 +1,14 @@
-import type { GovernmentFamily, GovernmentType } from "@/model/society/types"
+import type {
+	GovernmentAuthority,
+	GovernmentForm,
+} from "@/model/society/government/types"
 
-export type SovereignFamily = Exclude<GovernmentFamily, "colonial">
+export type SovereignForm = Exclude<GovernmentForm, "colonial">
 
 export interface ShareTable<Column extends string> {
-	columns: Column[]
+	columns: readonly Column[]
 	anchors: number[]
-	rows: number[][]
+	rows: readonly (readonly number[])[]
 }
 
 export interface ShareLookupParams<Column extends string> {
@@ -13,13 +16,24 @@ export interface ShareLookupParams<Column extends string> {
 	leadingTechLevel: number
 }
 
-export interface FamilyTypeSharesParams {
-	family: GovernmentFamily
-	leadingTechLevel: number
+export interface AuthoritySharesParams extends LeadingTechParams {
+	form: GovernmentForm
+}
+
+export interface SuccessionSharesParams extends AuthoritySharesParams {
+	authority: GovernmentAuthority
 }
 
 export interface LeadingTechParams {
 	leadingTechLevel: number
 }
 
-export type TypeTables = Record<GovernmentFamily, ShareTable<GovernmentType>>
+export type AuthorityTables = Record<
+	GovernmentForm,
+	ShareTable<GovernmentAuthority>
+>
+export type SuccessionWeights = readonly [number, number, number, number]
+export type SuccessionTable = Record<
+	GovernmentForm,
+	Partial<Record<GovernmentAuthority, SuccessionWeights>>
+>

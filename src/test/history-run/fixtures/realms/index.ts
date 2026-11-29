@@ -1,8 +1,8 @@
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
+import { GOVERNMENT_FIXTURES } from "@/test/history-run/fixtures/government"
 import type {
 	RealmsFixture,
 	RealmsFixtureParams,
@@ -55,7 +55,7 @@ function neighbours({ neighbours: count }: RealmsFixtureParams): RealmsFixture {
 	}
 	if (realms.length === 0) throw new Error("no hub with enough neighbours")
 	for (const p of realms) {
-		state.governmentType[p] = GOVERNMENT_CATALOG.indexOf("feudal_monarchy")
+		state.governmentType[p] = GOVERNMENT_FIXTURES.monarchySingleHeir
 		STATE.foundRuler({
 			state,
 			p,

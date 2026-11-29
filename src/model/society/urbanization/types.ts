@@ -23,6 +23,7 @@ export interface StateDevelopmentParams {
 	sovereign: Int32Array
 	development: Float32Array
 	urbanPopulation: Float32Array
+	migrationWave: Float32Array | undefined
 }
 
 export interface TechKnowledgeParams {

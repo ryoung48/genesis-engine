@@ -9,12 +9,12 @@ import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { GOVERNMENT } from "@/model/history/earth/government"
 import { RELIGION } from "@/model/history/sim/religion"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_AXES } from "@/model/society/government"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { DistributionBucket } from "@/ui/genesis/details/shared"
-import { GOVERNMENT_COLORS_CSS } from "@/ui/genesis/political/government-colors"
+import { GOVERNMENT_COLORS } from "@/ui/genesis/political/government-colors"
 import { buildNationSizeDistribution } from "@/ui/genesis/political/nation-size-distribution"
 import { techLevelColor } from "@/ui/genesis/shared/colors/tech-level"
 import { vegetationColor } from "@/ui/genesis/shared/colors/vegetation"
@@ -35,6 +35,20 @@ import {
 import { rgbToCss } from "@/ui/genesis/shared/ui-format"
 import type { WorldDistributionsInput } from "@/ui/genesis/view/types"
 import { buildDistribution } from "@/ui/wiki/stats/nation/nation-distributions"
+
+const UNKNOWN_GOVERNMENT_COLOR: [number, number, number] = [107, 114, 128]
+
+function unknownGovernmentBucket(count: number): DistributionBucket[] {
+	return count > 0
+		? [
+				{
+					label: "Unknown",
+					count,
+					color: rgbToCss(UNKNOWN_GOVERNMENT_COLOR),
+				},
+			]
+		: []
+}
 
 export function useWorldDistributions(input: WorldDistributionsInput) {
 	const { world, worldForDisplay, history, dataVariant, climateSubMode } = input
@@ -66,16 +80,6 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 		}))
 	}, [worldForDisplay])
 
-	const nationProvinceCounts = useMemo(() => {
-		const counts = new Map<number, number>()
-		if (!history.query) return counts
-		for (const nationId of history.query.frame.provinceNation) {
-			if (nationId < 0) continue
-			counts.set(nationId, (counts.get(nationId) ?? 0) + 1)
-		}
-		return counts
-	}, [history.query])
-
 	const earthGovernmentDistribution = useMemo(() => {
 		if (!world?.isEarthImport || !history.query) return null
 		const { nations } = history.query.frame
@@ -83,18 +87,26 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 			(typeof GOVERNMENT.earthHistoryGovernmentFamilies)[number],
 			number
 		>()
-		for (const nationId of nationProvinceCounts.keys()) {
-			const governmentType = nations.get(nationId)?.government ?? null
-			const family = GOVERNMENT.getEarthHistoryGovernmentFamily(governmentType)
-			if (!family) continue
+		let unknownCount = 0
+		for (const nation of nations.values()) {
+			const family = GOVERNMENT.getEarthHistoryGovernmentFamily(
+				nation.government ?? null,
+			)
+			if (!family) {
+				unknownCount++
+				continue
+			}
 			counts.set(family, (counts.get(family) ?? 0) + 1)
 		}
-		return GOVERNMENT.earthHistoryGovernmentFamilies.map((family) => ({
-			label: GOVERNMENT.earthHistoryGovernmentFamilyLabels[family],
-			count: counts.get(family) ?? 0,
-			color: rgbToCss(GOVERNMENT.earthHistoryGovernmentFamilyColors[family]),
-		}))
-	}, [world?.isEarthImport, history.query, nationProvinceCounts])
+		return [
+			...GOVERNMENT.earthHistoryGovernmentFamilies.map((family) => ({
+				label: GOVERNMENT.earthHistoryGovernmentFamilyLabels[family],
+				count: counts.get(family) ?? 0,
+				color: rgbToCss(GOVERNMENT.earthHistoryGovernmentFamilyColors[family]),
+			})),
+			...unknownGovernmentBucket(unknownCount),
+		]
+	}, [world?.isEarthImport, history.query])
 
 	const nationSizeDistribution = useMemo(
 		() =>
@@ -104,23 +116,38 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 
 	const governmentDistribution = useMemo(() => {
 		if (earthGovernmentDistribution) return earthGovernmentDistribution
-		const counts = new Array(GOVERNMENT_CATALOG.types.length).fill(0)
+		const counts = new Map<number, number>()
+		let unknownCount = 0
 		if (history.query) {
 			const { nations } = history.query.frame
-			for (const nationId of nationProvinceCounts.keys()) {
-				const government = nations.get(nationId)?.government
-				const index = GOVERNMENT_CATALOG.types.findIndex(
-					(key) => key === government,
+			for (const nationId of nations.keys()) {
+				const axes = GOVERNMENT_AXES.parse(
+					nations.get(nationId)?.government ?? null,
 				)
-				if (index >= 0) counts[index]++
+				if (!axes) {
+					unknownCount++
+					continue
+				}
+				const code = GOVERNMENT_AXES.encode(axes)
+				counts.set(code, (counts.get(code) ?? 0) + 1)
 			}
 		}
-		return GOVERNMENT_CATALOG.types.map((key, i) => ({
-			label: GOVERNMENT_CATALOG.entries[key].label,
-			count: counts[i] ?? 0,
-			color: GOVERNMENT_COLORS_CSS[i] ?? "rgb(148, 163, 184)",
-		}))
-	}, [earthGovernmentDistribution, history.query, nationProvinceCounts])
+		const buckets = GOVERNMENT_AXES.governments.flatMap((axes) => {
+			const code = GOVERNMENT_AXES.encode(axes)
+			const count = counts.get(code)
+			const color = GOVERNMENT_COLORS.get(code)
+			return count && color
+				? [
+						{
+							label: GOVERNMENT_AXES.label(axes),
+							count,
+							color: rgbToCss(color),
+						},
+					]
+				: []
+		})
+		return [...buckets, ...unknownGovernmentBucket(unknownCount)]
+	}, [earthGovernmentDistribution, history.query])
 
 	const religionTypeDistribution = useMemo(() => {
 		const relTypes = worldForDisplay?.religionTypes

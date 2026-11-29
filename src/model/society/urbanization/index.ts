@@ -1,7 +1,10 @@
 import { MATH } from "@/model/shared/math/core"
 import { DEJURE } from "@/model/society/dejure"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
-import type { NationProfile } from "@/model/society/government/types"
+import { GOVERNMENT_AXES } from "@/model/society/government"
+import type {
+	GovernmentAuthority,
+	GovernmentForm,
+} from "@/model/society/government/types"
 import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
@@ -19,11 +22,45 @@ import type {
 	UrbanKnowledge,
 } from "@/model/society/urbanization/types"
 
-function nationProfile(governmentTypeIndex: number): NationProfile {
-	return (
-		GOVERNMENT_CATALOG.entries[GOVERNMENT_CATALOG.types[governmentTypeIndex]]
-			?.profile ?? GOVERNMENT_CATALOG.entries.feudal_monarchy.profile
-	)
+const profiles: Record<
+	GovernmentForm,
+	Partial<Record<GovernmentAuthority, { U: number; q: number }>>
+> = {
+	tribal: {
+		autocratic: { U: 0.015, q: 0.9 },
+		assembly: { U: 0.015, q: 0.8 },
+		oligarchic: { U: 0.015, q: 0.8 },
+		confederate: { U: 0.03, q: 0.75 },
+	},
+	monarchy: {
+		autocratic: { U: 0.12, q: 1.2 },
+		assembly: { U: 0.25, q: 1 },
+		oligarchic: { U: 0.05, q: 0.85 },
+		confederate: { U: 0.07, q: 0.8 },
+	},
+	republic: {
+		autocratic: { U: 0.3, q: 1.3 },
+		assembly: { U: 0.4, q: 0.9 },
+		oligarchic: { U: 0.2, q: 1.1 },
+		confederate: { U: 0.2, q: 1.1 },
+	},
+	theocracy: {
+		autocratic: { U: 0.1, q: 1.3 },
+		assembly: { U: 0.08, q: 1.2 },
+		oligarchic: { U: 0.08, q: 1.2 },
+		confederate: { U: 0.06, q: 1.3 },
+	},
+	colonial: {
+		autocratic: { U: 0.3, q: 1.3 },
+		assembly: { U: 0.15, q: 1 },
+		oligarchic: { U: 0.3, q: 1.3 },
+		confederate: { U: 0.15, q: 1 },
+	},
+}
+
+function nationProfile(governmentTypeIndex: number) {
+	const axes = GOVERNMENT_AXES.decode(governmentTypeIndex)
+	return (axes && profiles[axes.form][axes.authority]) ?? { U: 0.05, q: 0.85 }
 }
 
 const TAU = 5_000
@@ -79,7 +116,7 @@ function techKnowledge({
 		const root = nations.sovereign[p]
 		if (root < 0) continue
 		const people = population.population[p]
-		mass += people * nationProfile(nations.governmentType?.[root] ?? 1).U
+		mass += people * nationProfile(nations.governmentType?.[root] ?? -1).U
 		weight += people
 	}
 	const meanShare = weight > 0 && mass > 0 ? mass / weight : 1
@@ -262,25 +299,36 @@ function spreadDevelopment({
 
 const FRONTIER_LOSS = 0.15
 
-// Development as states hold it: each state province keeps its city
-// development, frontier provinces without a town lose a share per stateless
-// neighbour, and stateless land keeps none of its own.
+const MIGRATION_LOSS = 0.5
+
+// Development as states hold it: each state province loses a share the later
+// it was settled from the migration source, frontier provinces without a town
+// lose a share per stateless neighbour, and stateless land keeps none.
 function stateDevelopment({
 	provinces,
 	sovereign,
 	development,
 	urbanPopulation,
+	migrationWave,
 }: StateDevelopmentParams): Float32Array {
 	const { count, desolate, adjOffset, adjList } = provinces
+	const distance =
+		migrationWave &&
+		MATH.maskedRanks({
+			values: migrationWave,
+			mask: Uint8Array.from(sovereign, (root) => (root >= 0 ? 1 : 0)),
+		})
 	return Float32Array.from({ length: count }, (_, p) => {
 		if (desolate[p] || sovereign[p] < 0) return 0
-		if (urbanPopulation[p] > 0) return development[p]
+		const reached =
+			development[p] * (1 - MIGRATION_LOSS * Math.max(0, distance?.[p] ?? 0))
+		if (urbanPopulation[p] > 0) return reached
 		let stateless = 0
 		for (let i = adjOffset[p]; i < adjOffset[p + 1]; i++) {
 			const nb = adjList[i]
 			if (!desolate[nb] && sovereign[nb] < 0) stateless++
 		}
-		return development[p] * (1 - FRONTIER_LOSS) ** stateless
+		return reached * (1 - FRONTIER_LOSS) ** stateless
 	})
 }
 
@@ -327,7 +375,7 @@ function computeUrbanPopulation(inputs: UrbanizationInputs): Float32Array {
 			habitability,
 		})
 		const sizes = rankSizesForNation({
-			governmentTypeIndex: governmentType?.[nation] ?? 1,
+			governmentTypeIndex: governmentType?.[nation] ?? -1,
 			totalPopulation: totalPop,
 			provinceCount: sorted.length,
 			urbanFactor: inputs.knowledge.urbanFactor(nation),

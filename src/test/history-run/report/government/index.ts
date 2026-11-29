@@ -1,12 +1,16 @@
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_AXES } from "@/model/society/government"
 import type {
 	GovernmentReport,
 	GovernmentReportParams,
 } from "@/test/history-run/report/government/types"
 
 function summarize({ engine }: GovernmentReportParams): GovernmentReport {
-	const report: GovernmentReport = { types: {}, families: {} }
+	const report: GovernmentReport = {
+		formAuthority: {},
+		forms: {},
+		successions: {},
+	}
 	let total = 0
 	for (let realm = 0; realm < engine.P; realm++) {
 		if (
@@ -15,10 +19,12 @@ function summarize({ engine }: GovernmentReportParams): GovernmentReport {
 			!STATE.isSovereign({ state: engine, p: realm })
 		)
 			continue
-		const type = GOVERNMENT_CATALOG.types[engine.governmentType[realm]]
-		const { family } = GOVERNMENT_CATALOG.entries[type]
-		report.families[family] = (report.families[family] ?? 0) + 1
-		const count = (report.types[type] ??= {
+		const axes = GOVERNMENT_AXES.decode(engine.governmentType[realm])
+		if (!axes) throw new RangeError("Invalid government in history report")
+		const { form, authority, succession } = axes
+		report.forms[form] = (report.forms[form] ?? 0) + 1
+		report.successions[succession] = (report.successions[succession] ?? 0) + 1
+		const count = (report.formAuthority[form + "/" + authority] ??= {
 			realms: 0,
 			populationShare: 0,
 			sizeBands: { "1": 0, "2–4": 0, "5–9": 0, "10–19": 0, "20+": 0 },
@@ -41,7 +47,7 @@ function summarize({ engine }: GovernmentReportParams): GovernmentReport {
 		count.populationShare += population
 		total += population
 	}
-	for (const count of Object.values(report.types))
+	for (const count of Object.values(report.formAuthority))
 		count.populationShare /= Math.max(1, total)
 	return report
 }
