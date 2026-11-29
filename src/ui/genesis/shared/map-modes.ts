@@ -223,9 +223,7 @@ export function isPopulationSocietyMode(
 
 const DEFAULT_POLITICAL_MODE_OPTIONS: ReadonlyArray<
 	readonly [SocietyMapOption, string]
-> = [
-	["borders", "Political"],
-]
+> = [["borders", "Political"]]
 
 const DEBUG_POLITICAL_MODE_OPTIONS: ReadonlyArray<
 	readonly [NationMapMode, string]

@@ -179,7 +179,7 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 					) {
 						setColorMode("population")
 						if (mode !== "density" || !isPopulationSocietyMode(societyMode))
-								setSocietyMode(mode)
+							setSocietyMode(mode)
 						return
 					}
 					setColorMode("nations")

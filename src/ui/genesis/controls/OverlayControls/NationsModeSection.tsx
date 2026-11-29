@@ -8,8 +8,8 @@ import {
 	isTitlesNationMode,
 	type NationMapMode,
 	TITLE_BORDER_TIERS,
-	type TitlesNationMode,
 	type TitleBorderTier,
+	type TitlesNationMode,
 } from "@/ui/genesis/shared/map-modes"
 import { SwatchDropdown } from "./SwatchDropdown"
 
@@ -89,9 +89,7 @@ export const NationsModeSection: React.FC<NationsModeSectionProps> = ({
 						orientation="horizontal"
 						options={POLITICAL_MODE_OPTIONS}
 						value={
-							isTitlesNationMode(nationMode)
-								? DEFAULT_TITLES_MODE
-								: nationMode
+							isTitlesNationMode(nationMode) ? DEFAULT_TITLES_MODE : nationMode
 						}
 						onChange={setNationMode}
 					/>

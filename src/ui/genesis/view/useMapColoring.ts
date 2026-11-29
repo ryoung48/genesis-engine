@@ -521,7 +521,9 @@ export function useMapColoring(input: MapColoringInput) {
 			: null
 
 		const nationState = nation
-		const governmentAxes = GOVERNMENT_AXES.parse(nationState?.government ?? null)
+		const governmentAxes = GOVERNMENT_AXES.parse(
+			nationState?.government ?? null,
+		)
 		const governmentLabel = governmentAxes
 			? `${GOVERNMENT_AXES.formLabels[governmentAxes.form]} (${GOVERNMENT_AXES.authorityLabels[governmentAxes.authority]})`
 			: nationState
