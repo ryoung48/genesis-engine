@@ -31,7 +31,7 @@ The GURPS ladder still sets the numbers (energy per person, urban share, city si
 
 ## Request and era
 
-`GenesisParams.targetTechLevel` replaces the old era setting. It is the **target**: the exact world maximum province TL, which is the number the generator slider shows (range 0.5 to 7.8, default 3.15 "Early Middle Ages", where the leading powers of an 867 start sit). The calibrated tables are keyed by the world average T̄, so the model converts at the point of use with `TECH_LEVEL.averageLevel({ target })`, the inverse of `TECH_LEVEL.leaderLevel` (the default target 3.15 gives T̄ 2.35). Era chips set the target to `leaderLevel` of the era anchor. Each era preset keeps a `techLevel` anchor: the T̄ whose world population equals the era's old population target, so choosing an era chip reproduces its old total. `ERAS.eraOf` returns the last era whose anchor is at or below T̄. The derived era still sets the settlement fraction, falloff, government mix and organizations.
+`GenesisParams.targetTechLevel` replaces the old era setting. It is the **target**: the exact world maximum province TL, which is the number the generator slider shows (range 0.5 to 7.8, default 3.15 "Early Middle Ages", where the leading powers of an 867 start sit). The calibrated tables are keyed by the world average T̄, so the model converts at the point of use with `TECH_LEVEL.averageLevel({ target })`, the inverse of `TECH_LEVEL.leaderLevel` (the default target 3.15 gives T̄ 2.35). Era chips set the target to `leaderLevel` of the era anchor. Each era preset keeps a `techLevel` anchor: the T̄ whose world population equals the era's old population target, so choosing an era chip reproduces its old total. `ERAS.eraOf` returns the last era whose anchor is at or below T̄. The derived era still sets migration falloff. The [government tables](../politics/government-types.md#shares-by-leading-tech-level) use the leading TL directly.
 
 | Era | paleolithic | neolithic | bronze | iron | lateMedieval | earlyModern | industrial | information |
 |---|---|---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ So leaders at TL 7.8 mean today's 8.1 billion, and the default request (leaders 
 `TECH_LEVEL.assign` gives every settled province a TL; unsettled provinces have none. TL is relative: development decides who is ahead, and the final pass decides how far.
 
 Generation runs in this order:
-1. **Relative cities.** Cities are sized with every realm at the requested level, so only government shapes them.
+1. **Relative cities.** Cities are sized with every realm at the world average level and use the first-pass government profile.
 2. **Development.** `URBANIZATION.spreadDevelopment` radiates it from every city, hop by hop. It decays faster across borders, and carries on through stateless land at the foreign rate.
 3. **State development** (`URBANIZATION.stateDevelopment`). This is the development TL actually uses:
    - **No capital core.** State provinces keep their city development as is. An earlier capital core (every capital seeding a 20,000-person town, 0.25, spreading at 75% per hop inside its realm) was dropped because TL then read development the map never showed: provinces displaying the 0.05 floor read 0.15–0.25 and got TL about 2.2.
@@ -86,7 +86,8 @@ Generation runs in this order:
 
    The 15% loss is a design value.
 4. **Province TL** from that state development, through the steps below.
-5. **Final cities.** Cities are re-sized from each realm's TL.
+5. **Capital tech adjustment.** [Government types](../politics/government-types.md#capital-tech-adjustment) are exchanged or replaced to meet capital TL bounds.
+6. **Final cities.** Cities are resized using the adjusted government and the existing province TL.
 
 **Steps inside `TECH_LEVEL.assign`:**
 

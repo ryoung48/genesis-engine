@@ -4,85 +4,19 @@ Scope: `:history`.
 
 Government determines how rulers are chosen and titles pass between [rulers](rulers-and-dynasties.md). Each sovereign realm has one ruler; early plans reserve surviving direct children. [Title hierarchy](title-hierarchy.md) defines the ranks and territorial title structure.
 
-Code: types, families and the era mix in `src/model/society/eras`; assignment, succession system and partition gate in `src/model/history/sim/nations/government`; succession in `src/model/history/sim/engine/events/succession` (`systems/`, `partition/`, `interregnum/`, `regency/`, `coronation/`); rulers in `src/model/history/sim/engine/state/rulers`.
+Code lives in `src/model/history/sim/engine/events/succession` and `src/model/history/sim/engine/state/rulers`. The [government catalog](government-types.md) defines each type's succession system, partition flag and generation rules.
 
-A realm's government decides how it passes on, whether it marries for alliance, and whether it is divided among heirs. It is read from the realm's root province.
+## Government during history
 
-## Government types
+A realm reads its government from its root province and keeps the same type during a run. A released realm inherits the type of its former sovereign. When inheritance replaces the type stamped on the release seat, the engine records a `government change` note with cause `inherited`.
 
-[Government changes](government-change.md) describes runtime review moments and transitions.
-
-| Family | Type | What it is | Succession | Partitions | Marries for alliance |
-|---|---|---|---|---|---|
-| Tribal | chiefdom | A small realm under one chief. | Partition | Yes | Yes |
-| | tribal monarchy | A tribal kingdom held by one house. | Partition | Yes | Yes |
-| | tribal federation | A league of tribes that chooses its leader. | Election | No | Yes |
-| | native council | A small council-led people. | Election | No | Yes |
-| Monarchy | feudal monarchy | A crown over hereditary lords. | Single heir | No | Yes |
-| | elective monarchy | A crown the great lords elect. | Election | No | Yes |
-| | absolute monarchy | A centralized crown. | Single heir | No | Yes |
-| | constitutional monarchy | A crown bound by law. | Single heir | No | Yes |
-| | warlord state | A realm held by a military strongman. | Appointment | No | No |
-| Republic | oligarchic republic | A city or league ruled by its leading houses. | Election | No | No |
-| | dynastic signoria | A former republic under a princely lord. | Single heir | No | Yes |
-| | peasant republic | A lord-less commune of free peasants. | Election | No | No |
-| | pirate republic | A small, remote coastal haven. | Election | No | No |
-| | presidential republic | A republic under an elected president. | Election | No | No |
-| | parliamentary republic | A republic led by its parliament. | Election | No | No |
-| | socialist state | A one-party state. | Appointment | No | No |
-| | military junta | Rule by officers. | Appointment | No | No |
-| | fascist state | A totalitarian nationalist regime. | Appointment | No | No |
-| | dictatorial rule | A personalist autocracy. | Appointment | No | No |
-| Theocracy | theocracy | Rule by the clergy. | Appointment | No | No |
-| | monastic state | A small state of a religious order. | Appointment | No | No |
-| | imperial cult | A large realm whose ruler is sacred. | Single heir | No | Yes |
-| Colonial | trading company | A chartered company's territory. | Appointment | No | No |
-| | settler colony | A colony of settlers. | Appointment | No | No |
-
-- **Succession** is Single heir, Partition, Election or Appointment by government.
-- **Partitions** is `GOVERNMENT.partitionsOfIndex`: `tribal_monarchy` and `chiefdom` only. Partition is single-heir succession plus a division: the heir roll is the single-heir one and junior heirs then take districts. In code their system (`GOVERNMENT.successionOfIndex`) is still `single_heir`.
-- **Marries for alliance** is `GOVERNMENT.marriageAlliancesOfIndex`: single-heir realms and elections outside the republic family.
-
-## Assignment
-
-Procedural nations are placed largest first and grow contiguously. When physical province areas are available, targets come from the historical country-count and area distributions scaled to state-held area, and growth stops when claimed physical area reaches the target. Province counts estimated from mean province area still guide seed selection and title-sized claims. Targets below 10 provinces receive the existing water-access preference for capital selection and frontier claims. Targets of 10 or more receive no water-access bonus in either step; they can still claim coastal land through habitability, available space and proximity. The cutoff reuses the placement algorithm's existing lower boundary for large-nation continent preference and the 10–24 province size bucket. Government assignment still uses water access for every eligible size.
-
-Seed placement uses a reproducible weighted draw over active, unclaimed provinces, preferring connected components that can accommodate the target size and falling back to smaller components only when none can. Placement scores determine selection probabilities rather than guaranteeing the highest-scoring location. Habitability's contribution to seed and frontier scores decreases linearly from full weight at 10 provinces to half weight at 50 provinces and above. The late-migration seed penalty follows the same size ramp, reaching a maximum of 17.5%. These reductions halve the previous large-nation biases so fertile, early-settled regions are less consistently consumed first. The continental preference is retained. Capitals must sit where at least half the people farm or herd at the start (`PLACEMENT_FRONTIER.capitalEligible`), and each candidate's score is multiplied by that farm-plus-herd share, so realms grow out of the most agrarian places. When a claimed title's seat is not eligible, the capital stays on the chosen seed province. Unclaimed pockets left after placement join a neighbouring realm only if that realm stays inside its realm-size bucket. When every neighbour would cross a bucket edge, the pocket founds its own realm if it has an eligible capital and otherwise joins the largest neighbouring realm, where a few extra provinces move the size profile least. Leftover land therefore rarely pushes small realms into the next bucket. Pockets with no eligible province and no neighbouring realm stay stateless. Realms may still hold foraging land. Imperial Patchwork and Trade League organizations are switched off: no era builds them.
-
-Each nation draws its type once, at world generation (`GOVERNMENT.assignGovernmentType`).
-
-1. **Family weights.** The era's government mix is blended with a prior by nation size. The era's `governmentSizeWeight` sets the blend: 1.0 in the earliest era (size alone), 0.55 in the late medieval era, 0.15 in the information age (the era mix alone).
-
-   | Provinces up to | Tribal | Monarchy | Republic | Theocracy |
-   |---|---:|---:|---:|---:|
-   | 1 | 0.72 | 0.12 | 0.12 | 0.04 |
-   | 4 | 0.55 | 0.26 | 0.12 | 0.07 |
-   | 9 | 0.28 | 0.52 | 0.10 | 0.10 |
-   | 24 | 0.10 | 0.64 | 0.10 | 0.16 |
-   | 49 | 0.03 | 0.72 | 0.08 | 0.17 |
-   | 99 | 0.01 | 0.77 | 0.07 | 0.15 |
-   | more | 0 | 0.82 | 0.08 | 0.10 |
-
-   The size prior's tribal share fades as stateless land disappears, over the last 30% of state coverage. Premodern eras keep part of it.
-2. **Modifiers**, each scaled by the size weight except the migration wave:
-   - *Water access* at the capital raises republic, at the cost of tribal and monarchy.
-   - *Habitability* below 0.35 raises tribal.
-   - *Migration wave.* The wave is each held province's rank by arrival year among held provinces (0 earliest, 1 latest), so it spans 0 to 1 whatever the world's absolute settlement dates. Realms near the settlement frontier lean tribal (boost 0.8 × wave² at full frontier scale); realms of long-settled cores lean monarchy, republic and theocracy.
-3. **Size caps.** A nation above the era's `maxRepublicSize` or `maxTheocracySize` (40 provinces each in the late medieval era) cannot draw that family.
-4. **Draw.** The weights are clamped at zero and normalized, and the family is drawn from a hash of the seed and the nation index. Trade-league cities never draw tribal.
-5. **Subtype**, from a second hash:
-   - *Tribal.* 10+: tribal federation 55%, tribal monarchy 45%. 5–9: tribal monarchy. Smaller: chiefdom or native council, with the council more likely on harsh or frontier land.
-   - *Monarchy,* by era. Ancient: feudal by default, elective for 5+ provinces 75% of the time, absolute for most realms of 20+. Late medieval: feudal by default, elective for mid-size realms, absolute only for a fifth of realms of 20+. Early modern: absolute and elective for 8+, feudal still common, a few constitutional. Industrial: constitutional and absolute, some warlord states. Information age: constitutional, with a few absolute holdouts.
-   - *Republic.* Before the industrial era: oligarchic by default, dynastic signoria for a quarter of long-settled cores, peasant republics among realms of 4 or fewer, a few pirate republics on small coasts. Later eras draw parliamentary, presidential, juntas, and (by era) fascist, socialist and dictatorial regimes.
-   - *Theocracy.* 20+ provinces before the industrial era: imperial cult 45% of the time. Small coastal realms: monastic state 55%. Otherwise theocracy.
-
-Government belongs to the realm and is read at its root province. New realms inherit their former sovereign's government, then undergo a [founding review](government-change.md).
+Government writes clear the realm economy cache and run military mutation hooks. Once the released ruler is in place, reconciliation detaches personal unions that lack single-heir succession and clears marriage ties for ineligible governments. Royal marriage alliances require single-heir succession or an election outside the republic family. See [personal unions](personal-unions.md) and [royal marriages](royal-marriages.md).
 
 ## Succession
 
-The government at death picks the system (`GOVERNMENT.successionOfIndex`). `SUCCESSION_SYSTEMS.choose` uses the late person's early plan for single-heir succession; elections and appointments roll at death. All rolls use the history RNG. See [rulers and dynasties](rulers-and-dynasties.md) for the ruler record, age tables, early plans and unions.
+The government at death picks the system (`GOVERNMENT_CATALOG.systemOfIndex`). `SUCCESSION_SYSTEMS.choose` uses the late person's early plan for single-heir succession; elections and appointments roll at death. All rolls use the history RNG. See [rulers and dynasties](rulers-and-dynasties.md) for the ruler record, age tables, early plans and unions.
 
-**Single heir** (feudal, absolute and constitutional monarchy, dynastic signoria, imperial cult, and the partitioning chiefdom and tribal monarchy). One early roll picks the promised outcome:
+**Single heir** (feudal, absolute, constitutional and semi-constitutional monarchy, dynastic signoria, imperial cult, and the partitioning chiefdom and tribal monarchy). One early roll picks the promised outcome:
 
 | Outcome | Chance | House | Claim |
 |---|---:|---|---:|
@@ -100,7 +34,7 @@ A succession is **disputed** when the heir is under 16 or the crown passes to a 
 
 **Election** (elective monarchy, tribal federation, native council, republics). With chance 0.568 (1,546 of 2,724 elected rulers on the person model) the late ruler's house keeps the crown, else a new dynasty. Claim 2 and an `ELECTED_AGE` draw either way. An election always elects.
 
-**Appointment** (theocracy, monastic state, warlord state, trading company, settler colony, modern regimes). A new dynasty at a uniform 20–50 age. In a realm with a district the ruler is a notable with chance 0.293 (22 of 75), claim 1; otherwise claim 0.
+**Appointment** (theocracy, monastic state, warlord state, trading company, crown colony, settler colony, modern regimes). A new dynasty at a uniform 20–50 age. In a realm with a district the ruler is a notable with chance 0.293 (22 of 75), claim 1; otherwise claim 0.
 
 **Claim**, by how the ruler took the throne, feeds title founding and weak-crown rebellions:
 - 3: a son, a daughter's line, a pretender, a founder and a junior heir who received a realm in a partition;

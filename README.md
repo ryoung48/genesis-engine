@@ -114,6 +114,10 @@ In the Genesis map controls, open **Export**, select **Terran**, and choose **Ex
 
 Work this project draws on directly. Add an entry here whenever a committed change is built on a clear outside source.
 
+- **Wikipedia, List of countries by system of government** ([country list](https://en.wikipedia.org/wiki/List_of_countries_by_system_of_government)). Basis for the government mix at leading TL 7.8.
+- **Supan and Hübner, colonial area estimates**, as tabulated in [Lenin, Imperialism, chapter 6](https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch06.htm). Basis for the 1876 and 1914 colonial land shares.
+- **Kendall-Taylor and co-authors, personalist regimes** ([CNAS](https://cnas.org/publications/commentary/how-personalist-politics-is-changing-democracies)) and **V-Dem Democracy Report 2025** ([report](https://www.v-dem.net/documents/60/V-dem-dr__2025_lowres.pdf)). Basis for estimating the share of personalist regimes in the modern republic mix.
+
 - **Bennett et al. (2025), Cliopatria**, [global historical polity boundaries](https://github.com/Seshat-Global-History-Databank/cliopatria), [Scientific Data paper](https://doi.org/10.1038/s41597-025-04516-9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A Bronze Age attribute extract excludes geometry; see the source and metadata in `stats/`.
 
 - **Spencer (2010), "Territorial expansion and primary state formation"** ([PNAS](https://pmc.ncbi.nlm.nih.gov/articles/PMC2867764/)) and **Heldring (2025, revised 2026), "Historical Government: Origins, Evolution and Varieties"** ([NBER working paper](https://www.nber.org/system/files/working_papers/w34370/w34370.pdf)). Evidence on early state formation and territorial scale informs the pre-Bronze state-held and size assumptions; see [tech levels](docs/terrestrial/population/tech-levels.md#state-held-land-and-realm-sizes).

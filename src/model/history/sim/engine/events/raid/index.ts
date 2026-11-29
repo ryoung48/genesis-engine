@@ -12,7 +12,7 @@ import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { Relation } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 
 const RAID_CHANCE = 0.3
 
@@ -78,7 +78,9 @@ function richestBorderProvince({
 function runRaid({ state, nation, rng }: RunRaidParams): void {
 	scheduleRaid({ state, nation, years: 1 })
 	if (!STATE.isSovereign({ state, p: nation })) return
-	if (GOVERNMENT.govFamilyOfIndex(state.governmentType[nation]) !== "tribal")
+	if (
+		GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[nation]) !== "tribal"
+	)
 		return
 	const chance =
 		RAID_CHANCE * (1 - 0.5 * ECONOMY.treasuryFill({ state, p: nation }))

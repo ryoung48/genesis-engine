@@ -23,7 +23,6 @@ import { DISTRICTS_REPORT } from "@/test/history-run/report/districts"
 import type { DistrictReport } from "@/test/history-run/report/districts/types"
 import { FARMING_REPORT } from "@/test/history-run/report/farming"
 import { GOVERNMENT_REPORT } from "@/test/history-run/report/government"
-import type { GovernmentReport } from "@/test/history-run/report/government/types"
 import { INTERREGNUM_REPORT } from "@/test/history-run/report/interregnum"
 import { KNOWLEDGE_REPORT } from "@/test/history-run/report/knowledge"
 import { LAND_REPORT } from "@/test/history-run/report/land"
@@ -302,7 +301,6 @@ function runSeed({
 		annualTicks: [] as number[],
 		annualEvents: [] as EventProfile[],
 		partitionTotal: null as PartitionReport | null,
-		governmentTotal: null as GovernmentReport | null,
 		districtsTotal: null as DistrictReport | null,
 		recordMs: 0,
 		simulateMs: 0,
@@ -536,7 +534,7 @@ function runSeed({
 					from,
 					to: year,
 				}),
-				government: GOVERNMENT_REPORT.summarize({ engine, from, to: year }),
+				government: GOVERNMENT_REPORT.summarize({ engine }),
 				partitionState: PARTITION_REPORT.state({ engine }),
 				partition: PARTITION_REPORT.summarize({
 					engine,
@@ -557,12 +555,6 @@ function runSeed({
 					landmass,
 				}),
 			})
-			if (year === start + options.years)
-				diagnostics.governmentTotal = GOVERNMENT_REPORT.summarize({
-					engine,
-					from: start,
-					to: year + 1,
-				})
 			roadCursor = engine.roads?.batch ?? 0
 			if (year === start + options.years)
 				diagnostics.partitionTotal = PARTITION_REPORT.summarize({

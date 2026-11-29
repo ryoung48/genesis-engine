@@ -8,7 +8,7 @@ import { MILITARY } from "@/model/history/sim/engine/military"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { EngineNote } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type { GovernmentFamily } from "@/model/society/types"
 import type {
 	AttachedTracker,
@@ -32,7 +32,7 @@ import type {
 } from "@/test/history-run/report/military/types"
 
 function family({ state, p }: EconomyLookupParams): GovernmentFamily {
-	return GOVERNMENT.govFamilyOfIndex(state.governmentType[p])
+	return GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[p])
 }
 
 function targetStrength({ state, p }: EconomyLookupParams): number {

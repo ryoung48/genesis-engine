@@ -79,11 +79,6 @@ export interface SpreadEntry {
 	stamp: number
 }
 
-export interface NationProfile {
-	U: number
-	q: number
-}
-
 export interface UrbanizationInputs {
 	era: SocietyEra
 	provinces: Pick<

@@ -1,36 +1,83 @@
-import { GovernmentMix } from "@/model/society/types"
+import type { SharedRng } from "@/model/shared/random/rng"
+import type {
+	GenesisNationHierarchy,
+	GovernmentFamily,
+	GovernmentType,
+} from "@/model/society/types"
 
-export interface AssignGovernmentTypeParams {
-	nationIndex: number
-	capitalProvince: number
-	nationSize: number
-	eraMix: GovernmentMix
-	sizeWeight: number
+export interface GovernmentRealm {
+	nation: number
+	capital: number
+	size: number
+	waterAccess: number
+	habitability: number
+}
+
+export interface GovernmentInputs {
+	seed: number
+	seeds: ArrayLike<number>
+	size: Int32Array
 	habitability: Float32Array
 	waterAccess: Uint8Array
+}
+
+export interface AssignGovernmentParams extends GovernmentInputs {
+	leadingTechLevel: number
+	nationColonizer: Int32Array
 	migrationWave: Float32Array | undefined
-	statehoodFraction: number
+}
+
+export interface FixGovernmentParams {
+	nations: Pick<
+		GenesisNationHierarchy,
+		"seeds" | "size" | "nationColonizer" | "governmentType" | "assignment"
+	>
+	techLevel: Float32Array
+	leadingTechLevel: number
 	seed: number
-	// [JUSTIFICATION] Only eras that cap republic size supply this.
-	maxRepublicSize?: number
-	// [JUSTIFICATION] Only eras that cap theocracy size supply this.
-	maxTheocracySize?: number
+	habitability: Float32Array
+	waterAccess: Uint8Array
 }
 
-export interface RefineGovernmentSubtypeParams {
-	mainType: number
-	size: number
-	wave: number
-	hab: number
-	water: number
-	sizeWeight: number
-	r: number
+export interface AssignTypesParams {
+	realms: GovernmentRealm[]
+	family: GovernmentFamily
+	leadingTechLevel: number
+	result: Uint8Array
 }
 
-export type SuccessionSystem = "single_heir" | "election" | "appointment"
+export interface TypeEligibilityParams {
+	realm: GovernmentRealm
+	type: GovernmentType
+	techLevel: number
+}
 
-export interface MonarchySubtypeParams {
-	size: number
-	sizeWeight: number
-	r: number
+export interface GovernmentSwapParams {
+	realm: GovernmentRealm
+	partners: GovernmentRealm[]
+	tribalPartner: boolean
+	types: Uint8Array
+	techLevel: Float32Array
+}
+
+export interface ProvinceGovernmentsParams {
+	assignment: Int32Array
+	nationTypes: Uint8Array
+	governmentType: Uint8Array
+}
+
+export interface FamilyEligibilityParams {
+	realm: GovernmentRealm
+	family: GovernmentFamily
+	techLevel: number
+}
+
+export interface RerollGovernmentParams {
+	realm: GovernmentRealm
+	current: GovernmentType
+	capitalTechLevel: number
+	leadingTechLevel: number
+	colony: boolean
+	colonizer: boolean
+	rng: SharedRng
 }

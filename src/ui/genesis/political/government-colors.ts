@@ -1,4 +1,4 @@
-﻿import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { GovernmentType } from "@/model/society/types"
 
 export const GOVERNMENT_COLORS_BY_TYPE: Record<
@@ -35,10 +35,15 @@ export const GOVERNMENT_COLORS_BY_TYPE: Record<
 	// colonial
 	trading_company: [0.902, 0.329, 0.239],
 	settler_colony: [0.961, 0.549, 0.502],
+	semi_constitutional_monarchy: [0.3, 0.55, 0.8],
+	democratic_city_state: [0.66, 0.9, 0.66],
+	semi_presidential_republic: [0.16, 0.76, 0.6],
+	confederal_republic: [0.06, 0.38, 0.3],
+	crown_colony: [0.75, 0.24, 0.16],
 }
 
 export const GOVERNMENT_COLORS_CSS: Record<number, string> = Object.fromEntries(
-	ERAS.governmentTypes.map((type, index) => {
+	GOVERNMENT_CATALOG.types.map((type, index) => {
 		const [r, g, b] = GOVERNMENT_COLORS_BY_TYPE[type]
 		return [
 			index,

@@ -1,6 +1,5 @@
 import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
 import { DISTRIBUTION_PROJECTION } from "@/model/history/distribution/targets/projection"
-import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { COLORING } from "@/model/history/sim/nations/coloring"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
@@ -11,39 +10,19 @@ import type {
 	IntegerMassParams,
 	SpreadBucketSizesParams,
 } from "@/model/history/sim/nations/types"
-import { IMPERIAL_PATCHWORK } from "@/model/history/sim/organizations/imperial-patchwork"
-import { TRADE_LEAGUE } from "@/model/history/sim/organizations/trade-league"
 import { MATH } from "@/model/shared/math/core"
 import { IDENTITY_SEEDS } from "@/model/shared/random/identity-seeds"
-import { RNG } from "@/model/shared/random/rng"
-import { UNITS } from "@/model/shared/units"
 import { DEJURE } from "@/model/society/dejure"
 import { HOLDING } from "@/model/society/dejure/holding"
 import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { HIERARCHY } from "@/model/society/hierarchy"
-import type {
-	GenesisNationHierarchy,
-	GenesisOrganization,
-	GenesisOrganizationMember,
-	GovernmentMix,
-	OrganizationTitle,
-} from "@/model/society/types"
+import type { GenesisNationHierarchy } from "@/model/society/types"
 import { WATER_ACCESS } from "@/model/society/water-access"
-
-const MAX_NATION_SPREAD_KM = 2000
 
 const NATION_PERCENTAGES = MATH.normalize([
 	0.0, 0.11, 0.144, 0.194, 0.165, 0.251, 0.137,
 ])
-
-const IMPERIAL_PATCHWORK_GOVERNMENT_MIX: GovernmentMix = {
-	tribal: 0,
-	monarchy: 0.68,
-	republic: 0.22,
-	theocracy: 0.1,
-}
-
-const TRADE_LEAGUE_COUNT = 3
 
 function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 	const {
@@ -55,9 +34,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		habitability,
 		r_xyz,
 	} = params
-	const maxSpreadRad =
-		MAX_NATION_SPREAD_KM /
-		(params.planetRadiusKm ?? UNITS.defaultPlanetRadiusKm)
+	const maxSpreadRad = PLACEMENT.maxSpreadRad(params.planetRadiusKm)
 	const provinceCount = provinces.count
 	if (provinceCount === 0) return emptyPartition(provinceCount)
 
@@ -120,9 +97,6 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 				.map((share) => (share * activeArea) / 10000)
 		}
 	}
-	const governmentWave =
-		params.migrationWave &&
-		MATH.maskedRanks({ values: params.migrationWave, mask: active })
 	const { assignment, seeds, sizes } = PLACEMENT.placeCountries({
 		provinces,
 		active,
@@ -157,103 +131,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 			agrarian: params.agrarian,
 		})
 
-	let organizationPlan: ReturnType<
-		typeof IMPERIAL_PATCHWORK.buildImperialPatchwork
-	> = null
-	if (params.buildImperialPatchwork && params.governmentMix) {
-		organizationPlan = IMPERIAL_PATCHWORK.buildImperialPatchwork({
-			provinces,
-			assignment,
-			seeds,
-			sizes,
-			habitability,
-			waterAccess,
-			r_xyz,
-			migrationWave: params.migrationWave,
-			provinceContinent,
-			maxSpreadRad,
-			seed: params.seed,
-			agrarian: params.agrarian,
-		})
-	}
-
-	const nationRemap = compactZeroSizeNations({ seeds, sizes, assignment })
-	if (organizationPlan) {
-		organizationPlan = {
-			...organizationPlan,
-			leadNationIndex: nationRemap[organizationPlan.leadNationIndex],
-			memberNationIndices: organizationPlan.memberNationIndices.map(
-				(i) => nationRemap[i],
-			),
-		}
-	}
-
-	// Runs after Imperial Patchwork (above). Placed up to TRADE_LEAGUE_COUNT
-	// times: each call only sees whatever nation is still standing after the
-	// previous one's compaction, so a fully consumed target (and its new
-	// members, all below the eligibility floor) can't be picked again --
-	// stops early once no further nation qualifies. excludeNations also keeps
-	// any Imperial Patchwork member, and every earlier Trade League's
-	// members, off-limits -- an org member can't be shattered into a second
-	// org even on the rare occasion it'd otherwise be large/coastal enough.
-	const tradeLeaguePlans: NonNullable<
-		ReturnType<typeof TRADE_LEAGUE.buildTradeLeague>
-	>[] = []
-	if (params.buildTradeLeague && params.governmentMix) {
-		for (let i = 0; i < TRADE_LEAGUE_COUNT; i++) {
-			// Nations already in the Imperial Patchwork or an earlier Trade
-			// League this loop placed are off-limits -- an org member can't be
-			// shattered into a second org.
-			const excludeNations = new Set<number>(
-				organizationPlan?.memberNationIndices ?? [],
-			)
-			for (const plan of tradeLeaguePlans) {
-				for (const idx of plan.memberNationIndices) excludeNations.add(idx)
-			}
-			const plan = TRADE_LEAGUE.buildTradeLeague({
-				provinces,
-				assignment,
-				seeds,
-				sizes,
-				habitability,
-				waterAccess,
-				r_xyz,
-				migrationWave: governmentWave,
-				provinceContinent,
-				maxSpreadRad,
-				seed: params.seed + i,
-				governmentMix: params.governmentMix,
-				governmentSizeWeight: params.governmentSizeWeight ?? 0.55,
-				statehoodFraction: params.statehoodFraction ?? 0.75,
-				maxRepublicSize: params.maxRepublicSize,
-				maxTheocracySize: params.maxTheocracySize,
-				excludeNations,
-				agrarian: params.agrarian,
-			})
-			if (!plan) break
-			tradeLeaguePlans.push(plan)
-
-			const remap = compactZeroSizeNations({ seeds, sizes, assignment })
-			if (organizationPlan) {
-				organizationPlan = {
-					...organizationPlan,
-					leadNationIndex: remap[organizationPlan.leadNationIndex],
-					memberNationIndices: organizationPlan.memberNationIndices.map(
-						(idx) => remap[idx],
-					),
-				}
-			}
-			for (let j = 0; j < tradeLeaguePlans.length; j++) {
-				tradeLeaguePlans[j] = {
-					...tradeLeaguePlans[j],
-					leadNationIndex: remap[tradeLeaguePlans[j].leadNationIndex],
-					memberNationIndices: tradeLeaguePlans[j].memberNationIndices.map(
-						(idx) => remap[idx],
-					),
-				}
-			}
-		}
-	}
+	compactZeroSizeNations({ seeds, sizes, assignment })
 
 	const nationCount = seeds.length
 	const size = Int32Array.from(sizes)
@@ -344,180 +222,31 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		provinceCount,
 	})
 
-	// Per-province government type — indexed by province like leaderDynasty.
-	// Assign one government per nation using size + spatial biases, then expand.
 	const governmentType = new Uint8Array(provinceCount)
 	const nationColonizer = new Int32Array(nationCount).fill(-1)
-	const organizations: GenesisOrganization[] = []
-	if (params.governmentMix && nationCount > 0) {
-		const sizeWeight = params.governmentSizeWeight ?? 0.55
-		const statehoodFraction = params.statehoodFraction ?? 0.75
-		const patchworkMemberSet = organizationPlan
-			? new Set(organizationPlan.memberNationIndices)
-			: null
-		const tradeLeagueMemberSet = new Set(
-			tradeLeaguePlans.flatMap((plan) => plan.memberNationIndices),
-		)
-		// Trade cities have no stateless frontier equivalent -- tribal
-		// government is forbidden outright, not just deprioritized, so tribal
-		// is zeroed here (GOVERNMENT.assignGovernmentType renormalizes across
-		// the remaining three) rather than reusing the era's own mix.
-		const tradeLeagueGovernmentMix: GovernmentMix | undefined =
-			params.governmentMix && { ...params.governmentMix, tribal: 0 }
-		const nationGovType = new Uint8Array(nationCount)
-		for (let i = 0; i < nationCount; i++) {
-			const eraMix = patchworkMemberSet?.has(i)
-				? IMPERIAL_PATCHWORK_GOVERNMENT_MIX
-				: tradeLeagueMemberSet.has(i)
-					? (tradeLeagueGovernmentMix ?? params.governmentMix)
-					: params.governmentMix
-			nationGovType[i] = GOVERNMENT.assignGovernmentType({
-				nationIndex: i,
-				capitalProvince: seeds[i],
-				nationSize: sizes[i],
-				eraMix,
-				sizeWeight,
-				habitability,
-				waterAccess,
-				migrationWave: governmentWave,
-				statehoodFraction,
-				seed: params.seed,
-				maxRepublicSize: params.maxRepublicSize,
-				maxTheocracySize: params.maxTheocracySize,
-			})
-			if (
-				tradeLeagueMemberSet.has(i) &&
-				GOVERNMENT.govFamilyOfIndex(nationGovType[i]) === "tribal"
-			) {
-				// Small nations carry a strong tribal prior from size alone
-				// (SIZE_GOV_PRIORS), independent of eraMix, so zeroing
-				// eraMix.tribal above doesn't fully guarantee no tribal draws --
-				// resolved with one direct weighted draw over monarchy/republic/
-				// theocracy (same tribal-zeroed mix), each mapped to a
-				// representative subtype.
-				const mix = tradeLeagueGovernmentMix ?? params.governmentMix
-				const family =
-					RNG.createRng({ seed: params.seed + i * 7919 }).weightedChoice([
-						{ v: "monarchy" as const, w: mix.monarchy },
-						{ v: "republic" as const, w: mix.republic },
-						{ v: "theocracy" as const, w: mix.theocracy },
-					]) ?? "republic"
-				nationGovType[i] =
-					family === "monarchy"
-						? GOVERNMENT.getGovIdx().feudal_monarchy
-						: family === "theocracy"
-							? GOVERNMENT.getGovIdx().theocracy
-							: GOVERNMENT.getGovIdx().oligarchic_republic
-			}
-			if (patchworkMemberSet?.has(i)) {
-				const govType = ERAS.governmentTypes[nationGovType[i]]
-				// imperial_cult ("state religion as imperial authority") doesn't
-				// fit a member -- that role is already the org's own Emperor
-				// title -- so it always falls back to plain theocracy.
-				if (govType === "imperial_cult") {
-					nationGovType[i] = GOVERNMENT.getGovIdx().theocracy
-				} else if (
-					// monastic_state should be rare among members (most theocratic
-					// members are prelates/bishoprics, not military-religious
-					// orders) -- demoted to plain theocracy 98% of the time, via a
-					// draw independent of the government subtype's own.
-					govType === "monastic_state" &&
-					RNG.createRng({ seed: params.seed + i * 4001 }).random() >= 0.02
-				) {
-					nationGovType[i] = GOVERNMENT.getGovIdx().theocracy
-				} else if (
-					govType === "absolute_monarchy" ||
-					govType === "elective_monarchy"
-				) {
-					// Neither absolutism nor an elected crown fits a shattered
-					// patchwork member -- forced to feudal_monarchy instead.
-					nationGovType[i] = GOVERNMENT.getGovIdx().feudal_monarchy
-				} else if (
-					// Oligarchic republic preferred over dynastic signoria among
-					// members -- demoted 90% of the time, via a draw independent of
-					// the government subtype's own.
-					govType === "dynastic_signoria" &&
-					RNG.createRng({ seed: params.seed + i * 5003 }).random() >= 0.1
-				) {
-					nationGovType[i] = GOVERNMENT.getGovIdx().oligarchic_republic
-				}
-			}
-		}
-		if ((params.governmentMix.colonial ?? 0) > 0) {
-			COLONIAL.assignColonialRelations({
-				nationCount,
-				nationGovType,
-				nationColonizer,
-				assignment,
-				seeds,
-				size,
-				colonialFraction: params.governmentMix.colonial!,
-				waterAccess,
-				habitability,
-				provinceSeeds: provinces.seeds,
-				r_xyz,
-				sizeWeight,
-				maxSpreadRad,
-			})
-		}
-		for (let p = 0; p < provinceCount; p++) {
-			const n = assignment[p]
-			if (n >= 0) governmentType[p] = nationGovType[n]
-		}
-		if (organizationPlan) {
-			const members = resolveOrganizationTitles({
-				leadNationIndex: organizationPlan.leadNationIndex,
-				memberNationIndices: organizationPlan.memberNationIndices,
-				nationGovType,
-				sizes,
-				seed: params.seed,
-			})
-			organizations.push({
-				id: `org-${params.seed}-imperialPatchwork`,
-				kind: "imperialPatchwork",
-				nameSeed: organizationPlan.nameSeed,
-				// Distinct from every member nation's own color (nation colors are
-				// picked via graph-coloring against neighbors -- an org's identity
-				// color is unrelated to that, hashed straight off its own name seed).
-				color: GRAPH_PARTITION.hslToRgb({
-					h: organizationPlan.nameSeed % 360,
-					s: 0.7,
-					l: 0.5,
-				}),
-				// Patched in by the pipeline once cultures are computed --
-				// culture assignment isn't available at nation-generation time.
-				cultureIdx: -1,
-				leadNationIndex: organizationPlan.leadNationIndex,
-				members,
-			})
-		}
-		if (tradeLeaguePlans.length > 0) {
-			for (let i = 0; i < tradeLeaguePlans.length; i++) {
-				const tradeLeaguePlan = tradeLeaguePlans[i]
-				// Flat membership, no hierarchy -- every member (including the
-				// naming-anchor lead) gets the same "member" title.
-				const members = tradeLeaguePlan.memberNationIndices.map(
-					(nationIndex) => ({
-						nationIndex,
-						title: "member" as OrganizationTitle,
-					}),
-				)
-				organizations.push({
-					id: `org-${params.seed}-tradeLeague-${i}`,
-					kind: "tradeLeague",
-					nameSeed: tradeLeaguePlan.nameSeed,
-					color: GRAPH_PARTITION.hslToRgb({
-						h: tradeLeaguePlan.nameSeed % 360,
-						s: 0.7,
-						l: 0.5,
-					}),
-					cultureIdx: -1,
-					leadNationIndex: tradeLeaguePlan.leadNationIndex,
-					members,
-				})
-			}
-		}
-	}
+	const { leadingTechLevel } = params
+	COLONIAL.assignColonialRelations({
+		nationColonizer,
+		assignment,
+		seeds,
+		size,
+		colonialFraction: GOVERNMENT_TABLES.colonialFraction({ leadingTechLevel }),
+		waterAccess,
+		provinceSeeds: provinces.seeds,
+		r_xyz,
+		maxSpreadRad,
+	})
+	const nationTypes = GOVERNMENT.assign({
+		seeds,
+		size,
+		nationColonizer,
+		leadingTechLevel,
+		habitability,
+		waterAccess,
+		migrationWave: params.migrationWave,
+		seed: params.seed,
+	})
+	GOVERNMENT.writeProvinceTypes({ assignment, nationTypes, governmentType })
 
 	return {
 		assignment,
@@ -547,7 +276,6 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		titles,
 		governmentType,
 		nationColonizer,
-		organizations,
 	}
 }
 
@@ -555,7 +283,7 @@ function compactZeroSizeNations(params: {
 	seeds: number[]
 	sizes: number[]
 	assignment: Int32Array
-}): Int32Array {
+}): void {
 	const { seeds, sizes, assignment } = params
 	const remap = new Int32Array(seeds.length).fill(-1)
 	const newSeeds: number[] = []
@@ -566,7 +294,7 @@ function compactZeroSizeNations(params: {
 		newSeeds.push(seeds[i])
 		newSizes.push(sizes[i])
 	}
-	if (newSeeds.length === seeds.length) return remap
+	if (newSeeds.length === seeds.length) return
 
 	for (let p = 0; p < assignment.length; p++) {
 		const n = assignment[p]
@@ -576,64 +304,6 @@ function compactZeroSizeNations(params: {
 	seeds.push(...newSeeds)
 	sizes.length = 0
 	sizes.push(...newSizes)
-	return remap
-}
-
-function resolveOrganizationTitles(params: {
-	leadNationIndex: number
-	memberNationIndices: number[]
-	nationGovType: Uint8Array
-	sizes: number[]
-	seed: number
-}): GenesisOrganizationMember[] {
-	const { leadNationIndex, memberNationIndices, nationGovType, sizes, seed } =
-		params
-	const familyOf = (nation: number) =>
-		GOVERNMENT.govFamilyOfIndex(nationGovType[nation])
-
-	const nonEmperor = memberNationIndices.filter((i) => i !== leadNationIndex)
-	const electorSet = new Set(
-		nonEmperor
-			.filter((i) => {
-				const family = familyOf(i)
-				return family === "monarchy" || family === "theocracy"
-			})
-			.sort((a, b) => sizes[b] - sizes[a])
-			.slice(0, 7),
-	)
-
-	return memberNationIndices.map((nation) => {
-		if (nation === leadNationIndex) {
-			return { nationIndex: nation, title: "emperor" as OrganizationTitle }
-		}
-		const family = familyOf(nation)
-		let title: OrganizationTitle
-		if (family === "theocracy") {
-			title = electorSet.has(nation) ? "archbishopElector" : "imperialPrelate"
-		} else if (family === "republic") {
-			const govType = ERAS.governmentTypes[nationGovType[nation]]
-			// peasant_republic's own government-assignment odds (~1 in 4 among
-			// small republics) make it far too common relative to Free City
-			// against a real HRE member-list reference (roughly 1 Peasant
-			// Republic per 6 Free Cities) -- demoted to Free City/Republic the
-			// rest of the time via a second, independent deterministic draw.
-			const isPeasantRepublic =
-				govType === "peasant_republic" &&
-				sizes[nation] === 1 &&
-				RNG.createRng({ seed: seed + nation * 6007 }).random() < 1 / 6
-			if (isPeasantRepublic) {
-				title = "peasantRepublic"
-			} else if (sizes[nation] === 1) {
-				title = "freeCity"
-			} else {
-				title = "republic"
-			}
-		} else {
-			// monarchy, plus tribal/colonial fallback
-			title = electorSet.has(nation) ? "princeElector" : "imperialPrince"
-		}
-		return { nationIndex: nation, title }
-	})
 }
 
 function integerMass({ total, weights }: IntegerMassParams): number[] {

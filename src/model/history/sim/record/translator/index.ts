@@ -44,7 +44,7 @@ import type {
 	ScanOwnerNotesParams,
 	UpdateTiesParams,
 } from "@/model/history/sim/record/translator/types"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { NAMES } from "@/model/society/language/names"
 
 const YEAR_MS = 365 * 86_400_000
@@ -274,7 +274,8 @@ function identityForRoot({
 			reforms: [],
 			capitalProvinceId: root,
 			initialGovernment:
-				ERAS.governmentTypes[world.nations?.governmentType?.[root] ?? 0] ?? "",
+				GOVERNMENT_CATALOG.types[world.nations?.governmentType?.[root] ?? 0] ??
+				"",
 		},
 		events: [],
 	}
@@ -919,22 +920,13 @@ function appendNote({
 	} else if (note.tag === "government change") {
 		const id = translator.identityByRoot.get(data.nation as number)
 		if (id === undefined) return
-		const government = data.to as string
-		const cause = data.cause as string
-		if (cause === "inherited")
-			inheritGovernment({ record, ids: [id], government, timeMs, cause })
-		else {
-			const log = record.events.nationEvents[id]
-			if (!log) return
-			if (log.events.length === 0)
-				log.base.initialGovernment = data.from as string
-			log.events.push({
-				timeMs,
-				kind: "governmentChange",
-				payload: { governmentType: government },
-				comment: cause,
-			})
-		}
+		inheritGovernment({
+			record,
+			ids: [id],
+			government: data.to as string,
+			timeMs,
+			cause: "inherited",
+		})
 	} else if (note.tag === "partition") {
 		const nationId = translator.identityByRoot.get(data.nation as number)
 		if (nationId === undefined) return

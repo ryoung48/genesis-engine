@@ -10,6 +10,7 @@ import type { RulerRef } from "@/model/history/record/rulers/types"
 import type { HistoryComment } from "@/model/history/record/types"
 import { FRAME } from "@/model/history/world-frame"
 import { PERSON_QUERY } from "@/model/people/query"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { InlineTextButton } from "@/ui/components/primitives/InlineTextButton"
 import { ShieldHalfFullIcon } from "@/ui/components/primitives/icons/ShieldHalfFullIcon"
@@ -394,6 +395,7 @@ export function useNationWikiData(
 			provinceCount: provinceIndexes.length,
 			rulerLabel,
 			governmentSubtype,
+			governmentLine: GOVERNMENT_CATALOG.line(nationState?.government ?? null),
 			governmentColor: governmentColor
 				? COLOR.rgb01ToCss(governmentColor)
 				: null,

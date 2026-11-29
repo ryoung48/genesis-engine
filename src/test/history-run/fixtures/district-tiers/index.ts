@@ -4,8 +4,8 @@ import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { DEJURE } from "@/model/society/dejure"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 import type {
 	DistrictFixture,
@@ -70,7 +70,7 @@ function create({
 		state.stateless[p] = 0
 		state.popRuralCurrent[p] = 100 + p
 		state.popUrbanCurrent[p] = 0
-		state.governmentType[p] = GOVERNMENT.getGovIdx().tribal_monarchy
+		state.governmentType[p] = GOVERNMENT_CATALOG.indexOf("tribal_monarchy")
 		state.cultureGenderSystems[state.culture[p]] = 0
 	}
 	const neighbors = Array.from({ length: state.P }, () => [] as number[])

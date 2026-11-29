@@ -1,7 +1,7 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type {
 	CohortParams,
 	RecruitmentCohort,
@@ -88,7 +88,9 @@ function snapshot({
 		}
 		realms.push({
 			nation,
-			government: GOVERNMENT.govFamilyOfIndex(engine.governmentType[nation]),
+			government: GOVERNMENT_CATALOG.familyOfIndex(
+				engine.governmentType[nation],
+			),
 			knowledge: ECONOMY.realmKnowledge({ state: engine, p: nation }),
 			population: ECONOMY.realmPopulation({ state: engine, p: nation }),
 			surplus: ECONOMY.surplus({ state: engine, p: nation }),

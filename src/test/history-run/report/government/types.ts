@@ -1,9 +1,8 @@
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
+import type { GovernmentFamily, GovernmentType } from "@/model/society/types"
 
 export interface GovernmentReportParams {
 	engine: HistoryState
-	from: number
-	to: number
 }
 
 export interface GovernmentCounts {
@@ -13,8 +12,6 @@ export interface GovernmentCounts {
 }
 
 export interface GovernmentReport {
-	types: Record<string, GovernmentCounts>
-	changes: Record<string, number>
-	inherited: number
-	transitions: number
+	types: Partial<Record<GovernmentType, GovernmentCounts>>
+	families: Partial<Record<GovernmentFamily, number>>
 }

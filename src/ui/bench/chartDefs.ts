@@ -5,7 +5,7 @@ import type {
 	BenchUnit,
 	BenchWindow,
 } from "@/bench/types"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type { GovernmentType } from "@/model/society/types"
 import type { DrilldownFamily } from "@/ui/bench/types"
 import { uiChartPalette } from "@/ui/components/tokens"
@@ -49,7 +49,7 @@ export interface DistributionChartDef {
 	color: (params: { key: string; index: number }) => string
 }
 
-const GOVERNMENT_ORDER = Object.keys(GOVERNMENT_COLORS_BY_TYPE)
+const GOVERNMENT_ORDER = GOVERNMENT_CATALOG.types
 const CATEGORIES = uiChartPalette.bench.categories
 
 function categoryColor({ index }: { index: number }): string {
@@ -146,6 +146,7 @@ export const DRILLDOWN_FAMILIES: DrilldownFamily[] = [
 	"monarchy",
 	"republic",
 	"theocracy",
+	"colonial",
 ]
 
 const FAMILY_LABELS: Record<DrilldownFamily, string> = {
@@ -153,6 +154,7 @@ const FAMILY_LABELS: Record<DrilldownFamily, string> = {
 	monarchy: "Monarchy",
 	republic: "Republic",
 	theocracy: "Theocracy",
+	colonial: "Colonial",
 }
 
 const FAMILY_REPRESENTATIVE: Record<DrilldownFamily, GovernmentType> = {
@@ -160,6 +162,7 @@ const FAMILY_REPRESENTATIVE: Record<DrilldownFamily, GovernmentType> = {
 	monarchy: "feudal_monarchy",
 	republic: "oligarchic_republic",
 	theocracy: "theocracy",
+	colonial: "crown_colony",
 }
 
 export function familyLabel(family: DrilldownFamily): string {
@@ -176,7 +179,8 @@ export function familySum(params: {
 }): number {
 	return Object.entries(params.distribution).reduce(
 		(sum, [type, count]) =>
-			ERAS.governmentTypeFamily[type as GovernmentType] === params.family
+			GOVERNMENT_CATALOG.entries[type as GovernmentType]?.family ===
+			params.family
 				? sum + count
 				: sum,
 		0,
@@ -192,11 +196,13 @@ export function governmentSubtypeDef(
 			Object.fromEntries(
 				Object.entries(w.governments).filter(
 					([type]) =>
-						ERAS.governmentTypeFamily[type as GovernmentType] === family,
+						GOVERNMENT_CATALOG.entries[type as GovernmentType]?.family ===
+						family,
 				),
 			),
 		order: GOVERNMENT_ORDER,
-		label: ({ key }) => ERAS.governmentTypeLabels[key as GovernmentType] ?? key,
+		label: ({ key }) =>
+			GOVERNMENT_CATALOG.entries[key as GovernmentType]?.label ?? key,
 		color: governmentColor,
 	}
 }

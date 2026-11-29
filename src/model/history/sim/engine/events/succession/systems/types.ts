@@ -5,8 +5,8 @@ import type {
 	Ruler,
 } from "@/model/history/sim/engine/state/rulers/types"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
-import type { SuccessionSystem } from "@/model/history/sim/nations/government/types"
 import type { SharedRng } from "@/model/shared/random/rng"
+import type { SuccessionSystem } from "@/model/society/government/types"
 
 export interface RealmParams {
 	state: HistoryState

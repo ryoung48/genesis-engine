@@ -1,6 +1,6 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { STATE } from "@/model/history/sim/engine/state"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type {
 	KnowledgeRealm,
 	KnowledgeSnapshot,
@@ -16,12 +16,12 @@ function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
 			engine.parentCurrent[nation] >= 0
 		)
 			continue
-		const type = ERAS.governmentTypes[engine.governmentType[nation]]
+		const type = GOVERNMENT_CATALOG.types[engine.governmentType[nation]]
 		realms.push({
 			nation,
 			population: STATE.getNationPopulation({ state: engine, root: nation }),
 			knowledge: ECONOMY.realmKnowledge({ state: engine, p: nation }),
-			government: ERAS.governmentTypeFamily[type],
+			government: GOVERNMENT_CATALOG.entries[type]?.family,
 			type,
 			surplus: ECONOMY.surplus({ state: engine, p: nation }),
 		})

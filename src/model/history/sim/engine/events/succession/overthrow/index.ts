@@ -1,6 +1,6 @@
 import { DISPOSITION } from "@/model/history/sim/engine/events/diplomacy/disposition"
 import { VASSALAGE } from "@/model/history/sim/engine/events/diplomacy/vassalage"
-import { ACCESSION } from "@/model/history/sim/engine/events/succession/accession"
+import { CORONATION } from "@/model/history/sim/engine/events/succession/coronation"
 import type {
 	EnthroneParams,
 	StandsParams,
@@ -34,13 +34,7 @@ function enthrone({
 	if (union)
 		STATE.unite({ state, a: realm, b: war.attacker, ruler, claim, rng })
 	else STATE.seatRuler({ state, p: realm, ruler, claim, natural: false, rng })
-	ACCESSION.settle({
-		state,
-		realm,
-		rng,
-		elected: false,
-		previousHouse: deposed?.dynasty ?? -1,
-	})
+	CORONATION.hold({ state, realm, rng })
 	const overlord = STATE.diplomaticOverlord({ state, nation: realm })
 	if (
 		overlord >= 0 &&

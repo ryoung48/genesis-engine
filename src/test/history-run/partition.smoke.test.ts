@@ -15,15 +15,16 @@ import type { Ruler } from "@/model/history/sim/engine/state/rulers/types"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { GENDER_SYSTEM } from "@/model/history/sim/gender-system"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import type { SharedRng } from "@/model/shared/random/rng"
 import { DEJURE } from "@/model/society/dejure"
 import { HOLDING } from "@/model/society/dejure/holding"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type { GovernmentType } from "@/model/society/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_RUN } from "@/test/history-run"
 import { DISTRICT_FIXTURE } from "@/test/history-run/fixtures/district-tiers"
+import { REALMS_FIXTURE } from "@/test/history-run/fixtures/realms"
 import { PARTITION_REPORT } from "@/test/history-run/report/partition"
 
 interface Fixture {
@@ -97,7 +98,6 @@ function quiet({ state, realm }: { state: HistoryState; realm: number }) {
 		!state.desolate[realm] &&
 		STATE.isSovereign({ state, p: realm }) &&
 		state.provinceWars[realm].length === 0 &&
-		!STATE.getRulerRelation({ state, nation: realm }) &&
 		STATE.getNationProvinces({ state, root: realm }).every(
 			(p) => state.occupationCurrent[p] < 0,
 		)
@@ -125,6 +125,7 @@ function fixture({
 		era: "lateMedieval",
 		numPoints: 30000,
 	})
+	REALMS_FIXTURE.endWars(state)
 	const rng = HISTORY_RNG.createHistoryRng(1729)
 	let realm = -1
 	for (let p = 0; p < state.P && realm < 0; p++) {
@@ -174,7 +175,10 @@ function fixture({
 		if (fits) realm = p
 	}
 	if (realm < 0) throw new Error("no realm fits the case")
-	state.governmentType[realm] = GOVERNMENT.getGovIdx()[government]
+	for (const other of [...state.relationColumns[realm]])
+		STATE.setRelation({ state, a: realm, b: other, rel: STATE.rel.NONE })
+	state.unionGenerations.delete(realm)
+	state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf(government)
 	state.cultureGenderSystems[state.culture[realm]] =
 		GENDER_SYSTEM.cultureGenderSystem.PATRIARCHAL
 	STATE.foundRuler({
@@ -304,7 +308,7 @@ it("gives the best district to the younger son and keeps the rest", () => {
 	const fx = fixture({ districts: 2, government: "tribal_monarchy" })
 	const { state, realm, seats } = fx
 	FIELDS.prov.treasury.set({ state, p: realm, value: 1000 })
-	state.governmentType[seats[0]] = GOVERNMENT.getGovIdx().feudal_monarchy
+	state.governmentType[seats[0]] = GOVERNMENT_CATALOG.indexOf("feudal_monarchy")
 	const house = state.leaderDynCurrent[realm]
 	succeed({ fx: fx, choice: { juniors: 1 } })
 	expect(STATE.isSovereign({ state, p: seats[0] })).toBe(true)
@@ -315,7 +319,7 @@ it("gives the best district to the younger son and keeps the rest", () => {
 	)
 	expect(state.sovereignCurrent[seats[1]]).toBe(realm)
 	expect(state.governmentType[seats[0]]).toBe(
-		GOVERNMENT.getGovIdx().tribal_monarchy,
+		GOVERNMENT_CATALOG.indexOf("tribal_monarchy"),
 	)
 	expect(
 		FIELDS.prov.treasury.get({ state, p: realm }) +

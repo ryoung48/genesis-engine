@@ -195,6 +195,11 @@ export type GovernmentType =
 	// colonial  — assigned by post-pass, not the normal gov mix
 	| "trading_company" // chartered company rule — earlyModern+, coastal
 	| "settler_colony"
+	| "semi_constitutional_monarchy"
+	| "democratic_city_state"
+	| "semi_presidential_republic"
+	| "confederal_republic"
+	| "crown_colony"
 
 export type GovernmentFamily =
 	| "tribal"
@@ -207,16 +212,3 @@ export type GovernmentFamily =
 export type CultureGenderSystem = 0 | 1 | 2
 
 export type LeaderGender = "male" | "female"
-
-export interface GovernmentMix {
-	tribal: number
-	monarchy: number
-	republic: number
-	theocracy: number
-	/**
-	 * Target fraction of total province mass to convert to colonial government
-	 * via the post-pass. Drawn from tribal nations on different landmasses.
-	 * Does not need to be included in the tribal/monarchy/republic/theocracy sum.
-	 */
-	colonial?: number
-}

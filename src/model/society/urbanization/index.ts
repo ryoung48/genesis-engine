@@ -1,13 +1,12 @@
 import { MATH } from "@/model/shared/math/core"
 import { DEJURE } from "@/model/society/dejure"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import type { NationProfile } from "@/model/society/government/types"
 import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
 import { TECH_LEVEL } from "@/model/society/tech-level"
-import type { GovernmentType } from "@/model/society/types"
 import type {
 	CityTargetsParams,
 	ComputeDevelopmentParams,
-	NationProfile,
 	RankSizeCitiesParams,
 	RankSizesForNationParams,
 	SortByRankParams,
@@ -20,49 +19,11 @@ import type {
 	UrbanKnowledge,
 } from "@/model/society/urbanization/types"
 
-const GOVERNMENT_PROFILES: Record<GovernmentType, NationProfile> = {
-	// tribal — negligible true urbanization, flat-to-moderate hierarchy
-	chiefdom: { U: 0.015, q: 0.9 }, // single hereditary seat, no real hierarchy
-	tribal_monarchy: { U: 0.025, q: 1.0 }, // one organised royal seat
-	tribal_federation: { U: 0.03, q: 0.75 }, // multi-tribe council, several similar centers
-	native_council: { U: 0.015, q: 0.8 }, // small frontier council, flat and sparse
-
-	// monarchy — decentralised feudal through centralised absolutist to modern constitutional
-	feudal_monarchy: { U: 0.05, q: 0.85 }, // many small towns, few large cities
-	elective_monarchy: { U: 0.07, q: 0.8 }, // elected king over autonomous nobility, flat
-	absolute_monarchy: { U: 0.12, q: 1.2 }, // centralised crown, dominant capital
-	constitutional_monarchy: { U: 0.25, q: 1.0 }, // modern urbanization, moderate primacy
-	dynastic_signoria: { U: 0.3, q: 1.3 }, // one dominant princely city (Florence, Milan)
-	warlord_state: { U: 0.1, q: 0.85 }, // fragmented garrison towns, weak primacy
-
-	// republic — coastal oligarchy through modern mass-urban democracy
-	oligarchic_republic: { U: 0.2, q: 1.1 }, // aristocratic senate, strong core city
-	peasant_republic: { U: 0.04, q: 0.65 }, // lord-less free-peasant commune, rural and flat
-	presidential_republic: { U: 0.4, q: 1.0 }, // industrial+ mass urbanization
-	parliamentary_republic: { U: 0.4, q: 0.9 }, // industrial+, slightly less primacy
-	pirate_republic: { U: 0.35, q: 1.0 }, // single small haven port
-
-	// theocracy — sacred-capital hierarchies
-	theocracy: { U: 0.08, q: 1.2 }, // one oversized holy city
-	monastic_state: { U: 0.06, q: 1.3 }, // small, centralized around the mother house
-	imperial_cult: { U: 0.1, q: 1.3 }, // large sacred-imperial capital, very steep
-
-	// republic extensions — modern authoritarian/centralized states
-	socialist_state: { U: 0.3, q: 1.15 }, // centrally planned, capital-heavy
-	military_junta: { U: 0.25, q: 1.2 }, // garrison-state, capital-dominant
-	fascist_state: { U: 0.32, q: 1.25 }, // mass-party propaganda capital, very centralized
-	dictatorial_rule: { U: 0.28, q: 1.15 }, // personalist autocracy, less institutionalized than junta
-
-	// colonial
-	trading_company: { U: 0.3, q: 1.3 }, // chartered company rule, single dominant port
-	settler_colony: { U: 0.15, q: 1.0 }, // sparse frontier settlement, moderate primacy
-}
-
 function nationProfile(governmentTypeIndex: number): NationProfile {
-	const label = ERAS.governmentTypes[governmentTypeIndex]
-	return label
-		? GOVERNMENT_PROFILES[label]
-		: GOVERNMENT_PROFILES.feudal_monarchy
+	return (
+		GOVERNMENT_CATALOG.entries[GOVERNMENT_CATALOG.types[governmentTypeIndex]]
+			?.profile ?? GOVERNMENT_CATALOG.entries.feudal_monarchy.profile
+	)
 }
 
 const TAU = 5_000

@@ -5,8 +5,7 @@ import type {
 	UnseatedReason,
 } from "@/model/history/sim/engine/events/succession/partition/types"
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { TITLES } from "@/model/society/titles"
 import type {
 	EndTagParams,
@@ -47,7 +46,7 @@ function state({ engine }: PartitionStateParams): PartitionStateReport {
 		if (
 			realm < 0 ||
 			engine.stateless[seat] ||
-			!GOVERNMENT.partitionsOfIndex(engine.governmentType[realm])
+			!GOVERNMENT_CATALOG.partitionsOfIndex(engine.governmentType[realm])
 		)
 			continue
 		allPartitioning[tier]++
@@ -74,7 +73,7 @@ function state({ engine }: PartitionStateParams): PartitionStateReport {
 			engine.parentCurrent[p] >= 0
 		)
 			continue
-		const type = ERAS.governmentTypes[engine.governmentType[p]]
+		const type = GOVERNMENT_CATALOG.types[engine.governmentType[p]]
 		if (!(type in provinces)) continue
 		provinces[type].push(
 			STATE.getNationProvinces({ state: engine, root: p }).length,

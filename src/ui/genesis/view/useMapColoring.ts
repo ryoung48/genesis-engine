@@ -12,6 +12,7 @@ import { RELIGION } from "@/model/history/sim/religion"
 import { FRAME } from "@/model/history/world-frame"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import { DEJURE } from "@/model/society/dejure"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { TITLES } from "@/model/society/titles"
 import type { TitleTier } from "@/model/society/titles/types"
 import { uiWindMap } from "@/ui/components/tokens"
@@ -632,6 +633,7 @@ export function useMapColoring(input: MapColoringInput) {
 			nationName,
 			nationColor,
 			governmentLabel,
+			governmentLine: GOVERNMENT_CATALOG.line(nationState?.government ?? null),
 			governmentColor,
 			cultureName,
 			cultureColor,

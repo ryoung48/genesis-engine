@@ -16,6 +16,9 @@ import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { EROSION } from "@/model/geography/terrain/erosion"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
+import { COLONIAL } from "@/model/history/sim/nations/colonial"
+import { GOVERNMENT } from "@/model/history/sim/nations/government"
+import { PLACEMENT } from "@/model/history/sim/nations/placement"
 import { MESH } from "@/model/mesh"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import type {
@@ -777,6 +780,26 @@ function generateGenesisWorld({
 					techLevel,
 				}),
 			)
+			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
+			if (nations.nationColonizer)
+				COLONIAL.fixColonialRelations({
+					seeds: nations.seeds,
+					size: nations.size,
+					nationColonizer: nations.nationColonizer,
+					techLevel: population.techLevel,
+					waterAccess,
+					provinceSeeds: provinces.seeds,
+					r_xyz: mesh.r_xyz,
+					maxSpreadRad: PLACEMENT.maxSpreadRad(params.planetRadiusKm),
+				})
+			GOVERNMENT.fix({
+				nations,
+				techLevel: population.techLevel,
+				leadingTechLevel: params.targetTechLevel,
+				seed: params.seed,
+				habitability: population.habitability,
+				waterAccess,
+			})
 			return URBANIZATION.computeUrbanization({
 				era,
 				provinces,

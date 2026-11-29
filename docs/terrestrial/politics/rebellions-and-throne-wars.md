@@ -55,7 +55,7 @@ Districts can follow a pretender, while foreign realms can fight beside the rebe
 
 ## Breakaway
 
-A released realm inherits its former sovereign�s government, then receives one [founding review](government-change.md) after its land is assembled.
+A released realm inherits its former sovereign’s [government](government-and-succession.md#government-during-history).
 
 - **Resources.** The rebel realm takes the crown's enrolled troops and positive treasury in proportion to its population, including every supporting district in a throne war.
 - **Ruler.** A new house rules the rebel realm with claim 3 (founder). In a pretender revolt the rebel ruler has the late ruler's dynasty after an inheritance and a new dynasty after an election, claim 3.

@@ -11,7 +11,6 @@ import { MILITARY } from "@/model/history/sim/engine/military"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
-import { STATE_GOVERNMENT } from "@/model/history/sim/engine/state/government"
 import {
 	getChildren,
 	getNationNeighbors,
@@ -82,11 +81,10 @@ import type {
 } from "@/model/history/sim/engine/state/types"
 import { WAR_GOAL } from "@/model/history/sim/engine/state/war-goal"
 import { TERRAIN } from "@/model/history/sim/engine/terrain"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
 import { UNITS } from "@/model/shared/units"
 import { DEJURE } from "@/model/society/dejure"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { MIGRATION } from "@/model/society/migration"
 
 const {
@@ -212,7 +210,7 @@ function releaseFactions({ state, seats, rng }: ReleaseFactionsParams): void {
 			supportingSeats,
 			supportingProvinces,
 			share,
-			government: STATE_GOVERNMENT.released({ state, formerSovereign, rng }),
+			government: state.governmentType[formerSovereign],
 			ruler,
 		}
 	})
@@ -263,25 +261,19 @@ function releaseFactions({ state, seats, rng }: ReleaseFactionsParams): void {
 			})
 	for (const nation of formerRealms) RECRUITMENT.reconstitute({ state, nation })
 	for (const { p, government, ruler } of releases) {
-		const from = ERAS.governmentTypes[state.governmentType[p]]
+		const from = GOVERNMENT_CATALOG.types[state.governmentType[p]]
 		FIELDS.prov.government.set({ state, p, value: government })
-		if (from !== ERAS.governmentTypes[government])
+		if (from !== GOVERNMENT_CATALOG.types[government])
 			state.events.push({
 				tag: "government change",
 				time: state.time,
 				data: {
 					nation: p,
 					from,
-					to: ERAS.governmentTypes[government],
+					to: GOVERNMENT_CATALOG.types[government],
 					cause: "inherited",
 				},
 			})
-		const transition = STATE_GOVERNMENT.found({
-			state,
-			realm: p,
-			provinces: getNationProvinces({ state, root: p }),
-			rng,
-		})
 		RECRUITMENT.reconstitute({ state, nation: p })
 		clearRealmDiplomacy({ state, nation: p })
 		if (ruler.kind === "draw") foundRuler({ state, p, ruler, rng })
@@ -294,7 +286,7 @@ function releaseFactions({ state, seats, rng }: ReleaseFactionsParams): void {
 				natural: false,
 				rng,
 			})
-		reconcileGovernment({ state, realm: p, transition, rng })
+		reconcileGovernment({ state, realm: p, rng })
 	}
 }
 
@@ -964,7 +956,6 @@ function createHistoryState({
 		knowledgeSpinUp: { origin: 0, years: 0 },
 		censusVersion: 0,
 		realmCache: new Map(),
-		electionStreaks: new Map(),
 		provinceEconomyCache: {
 			capital: new Int32Array(P).fill(-1),
 			distanceMultiplier: new Float64Array(P),
@@ -1207,14 +1198,14 @@ function reconcileGovernment({
 	rng,
 }: ReconcileGovernmentParams): void {
 	const government = state.governmentType[realm]
-	if (GOVERNMENT.successionOfIndex(government) !== "single_heir") {
+	if (GOVERNMENT_CATALOG.systemOfIndex(government) !== "single_heir") {
 		const senior = seniorOf({ state, p: realm })
 		if (senior >= 0) detachJunior({ state, junior: realm, senior, rng })
 		else
 			for (const junior of juniorsOf({ state, p: realm }))
 				detachJunior({ state, junior, senior: realm, rng })
 	}
-	if (!GOVERNMENT.marriageAlliancesOfIndex(government))
+	if (!GOVERNMENT_CATALOG.marriageAlliancesOfIndex(government))
 		endMarriageTies({ state, realm })
 }
 
@@ -1259,8 +1250,10 @@ function isUnionJunior({ state, p }: UnionRealmParams): boolean {
 
 function unionAllowed({ state, a, b }: RealmPairParams): boolean {
 	return (
-		GOVERNMENT.successionOfIndex(state.governmentType[a]) === "single_heir" &&
-		GOVERNMENT.successionOfIndex(state.governmentType[b]) === "single_heir" &&
+		GOVERNMENT_CATALOG.systemOfIndex(state.governmentType[a]) ===
+			"single_heir" &&
+		GOVERNMENT_CATALOG.systemOfIndex(state.governmentType[b]) ===
+			"single_heir" &&
 		!isUnionJunior({ state, p: a }) &&
 		!isUnionJunior({ state, p: b }) &&
 		!(mustLead({ state, p: a }) && mustLead({ state, p: b }))
@@ -1514,7 +1507,6 @@ function seedUnions({ state, rng }: SeedRulersParams): void {
 
 export const STATE = {
 	seedUnions,
-	reconcileGovernment,
 	endMarriageAlliance,
 	endMarriageTies,
 	rel,

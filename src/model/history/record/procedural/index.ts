@@ -19,7 +19,7 @@ import type {
 } from "@/model/history/record/types"
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import type { PartitionRow } from "@/model/history/world-frame/types"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { NAMES } from "@/model/society/language/names"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 
@@ -147,7 +147,7 @@ function buildProceduralRecord(
 					capitalProvinceId: capital,
 					initialGovernment:
 						params.pipeline === "simulation"
-							? (ERAS.governmentTypes[governmentType] ?? "")
+							? (GOVERNMENT_CATALOG.types[governmentType] ?? "")
 							: "",
 					reforms: [],
 				},

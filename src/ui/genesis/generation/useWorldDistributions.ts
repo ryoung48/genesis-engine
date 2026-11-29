@@ -9,7 +9,7 @@ import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { GOVERNMENT } from "@/model/history/earth/government"
 import { RELIGION } from "@/model/history/sim/religion"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 import { TECH_LEVEL } from "@/model/society/tech-level"
@@ -104,19 +104,19 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 
 	const governmentDistribution = useMemo(() => {
 		if (earthGovernmentDistribution) return earthGovernmentDistribution
-		const counts = new Array(ERAS.governmentTypes.length).fill(0)
+		const counts = new Array(GOVERNMENT_CATALOG.types.length).fill(0)
 		if (history.query) {
 			const { nations } = history.query.frame
 			for (const nationId of nationProvinceCounts.keys()) {
 				const government = nations.get(nationId)?.government
-				const index = ERAS.governmentTypes.findIndex(
+				const index = GOVERNMENT_CATALOG.types.findIndex(
 					(key) => key === government,
 				)
 				if (index >= 0) counts[index]++
 			}
 		}
-		return ERAS.governmentTypes.map((key, i) => ({
-			label: ERAS.governmentTypeLabels[key],
+		return GOVERNMENT_CATALOG.types.map((key, i) => ({
+			label: GOVERNMENT_CATALOG.entries[key].label,
 			count: counts[i] ?? 0,
 			color: GOVERNMENT_COLORS_CSS[i] ?? "rgb(148, 163, 184)",
 		}))

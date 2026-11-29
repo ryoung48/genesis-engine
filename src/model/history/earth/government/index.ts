@@ -4,7 +4,7 @@ import type {
 	GovernmentReformLabelParams,
 	HistoryGovernmentLabelParams,
 } from "@/model/history/earth/government/types"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type { GovernmentType } from "@/model/society/types"
 import { GOVERNMENT_COLORS_BY_TYPE } from "@/ui/genesis/political/government-colors"
 
@@ -115,7 +115,7 @@ function formatHistoryGovernmentLabel({
 	governmentReform,
 }: HistoryGovernmentLabelParams): string | null {
 	const proceduralLabel = governmentType
-		? ERAS.governmentTypeLabels[governmentType as GovernmentType]
+		? GOVERNMENT_CATALOG.entries[governmentType as GovernmentType]?.label
 		: undefined
 	return (
 		formatEarthHistoryGovernmentReformLabel({ governmentReform }) ??

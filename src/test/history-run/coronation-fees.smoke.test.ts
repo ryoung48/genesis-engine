@@ -24,11 +24,11 @@ import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import type { SharedRng } from "@/model/shared/random/rng"
 import { DEJURE } from "@/model/society/dejure"
 import { FOUNDING } from "@/model/society/dejure/founding"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_RUN } from "@/test/history-run"
 import { DISTRICT_FIXTURE } from "@/test/history-run/fixtures/district-tiers"
@@ -1042,7 +1042,7 @@ it("crowns at succession and at enthronement without founding", () => {
 	// Whether the realm is partitioned or a district revolts at this succession
 	// depends on the roll; the coronation does not.
 	succession.state.governmentType[succession.nation] =
-		GOVERNMENT.getGovIdx().feudal_monarchy
+		GOVERNMENT_CATALOG.indexOf("feudal_monarchy")
 	FIELDS.prov.treasury.set({
 		state: succession.state,
 		p: succession.nation,

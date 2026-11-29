@@ -13,12 +13,12 @@ import type { HeirOutcome } from "@/model/history/sim/engine/state/rulers/heirs/
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { GENDER_SYSTEM } from "@/model/history/sim/gender-system"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { RNG, type SharedRng } from "@/model/shared/random/rng"
 import { FOUNDING } from "@/model/society/dejure/founding"
 import type { DuchyGroupsParams } from "@/model/society/dejure/founding/types"
 import type { DejureTitles } from "@/model/society/dejure/types"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type { GovernmentType } from "@/model/society/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_RUN } from "@/test/history-run"
@@ -72,7 +72,7 @@ function fixture({
 		}
 	}
 	if (realm < 0) throw new Error("no realm fits the case")
-	state.governmentType[realm] = GOVERNMENT.getGovIdx()[government]
+	state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf(government)
 	state.cultureGenderSystems[state.culture[realm]] =
 		GENDER_SYSTEM.cultureGenderSystem.PATRIARCHAL
 	STATE.foundRuler({
@@ -192,7 +192,7 @@ it("fires only for a heirless hereditary realm with a district", () => {
 	})
 	for (const government of ["elective_monarchy", "theocracy"] as const) {
 		const original = state.governmentType[realm]
-		state.governmentType[realm] = GOVERNMENT.getGovIdx()[government]
+		state.governmentType[realm] = GOVERNMENT_CATALOG.indexOf(government)
 		expect(roll(heirless, [0.1, 0.1]).interregnum).toBe(false)
 		state.governmentType[realm] = original
 	}
@@ -234,8 +234,8 @@ it("frees every district at the moment of death and keeps the crown land", () =>
 		expect(
 			[
 				state.governmentType[realm],
-				GOVERNMENT.getGovIdx().oligarchic_republic,
-				GOVERNMENT.getGovIdx().theocracy,
+				GOVERNMENT_CATALOG.indexOf("oligarchic_republic"),
+				GOVERNMENT_CATALOG.indexOf("theocracy"),
 			].includes(state.governmentType[entry.seat]),
 		).toBe(true)
 		expect(state.leaderClaimCurrent[entry.seat]).toBe(3)

@@ -185,6 +185,7 @@ interface InfoPanelProps {
 		nationName: string | null
 		nationColor: string | null
 		governmentLabel: string | null
+		governmentLine: string | null
 		governmentColor: string | null
 		cultureName: string | null
 		cultureColor: string | null
@@ -941,7 +942,16 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 						{historyHoverOverride?.governmentLabel && (
 							<SwatchRow
 								label="Government"
-								value={historyHoverOverride.governmentLabel}
+								value={
+									<>
+										{historyHoverOverride.governmentLabel}
+										{historyHoverOverride.governmentLine && (
+											<span className="block">
+												{historyHoverOverride.governmentLine}
+											</span>
+										)}
+									</>
+								}
 								color={historyHoverOverride.governmentColor}
 							/>
 						)}

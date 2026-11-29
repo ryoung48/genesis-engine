@@ -1,5 +1,4 @@
 import { ROYAL_MARRIAGE } from "@/model/history/sim/engine/events/diplomacy/marriage"
-import { ACCESSION } from "@/model/history/sim/engine/events/succession/accession"
 import { CORONATION } from "@/model/history/sim/engine/events/succession/coronation"
 import { INTERREGNUM } from "@/model/history/sim/engine/events/succession/interregnum"
 import { PARTITION } from "@/model/history/sim/engine/events/succession/partition"
@@ -18,10 +17,8 @@ import type {
 import { WAR } from "@/model/history/sim/engine/events/war"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
-import { STATE_GOVERNMENT } from "@/model/history/sim/engine/state/government"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import { HEIR_PLAN } from "@/model/history/sim/engine/state/rulers/heirs"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
 
 const MAX_CLAIM = 3
 const WEAK_CLAIM_LAXITY = 0.05
@@ -270,13 +267,7 @@ function runSuccession({
 		if (minor && partners.length > 0)
 			pressForeignClaim({ state, realm, claimant: rng.choice(partners), rng })
 	}
-	ACCESSION.settle({
-		state,
-		realm,
-		rng,
-		elected: choice.system === "election",
-		previousHouse: late.dynasty,
-	})
+	CORONATION.hold({ state, realm, rng })
 }
 
 // The regency council's protector takes the throne. A kinsman of the ward keeps
@@ -316,13 +307,7 @@ function usurp({ state, realm, rng }: RealmRngParams): void {
 		rng,
 	})
 	if (!kinsman) weakCrownRevolt({ state, realm, claim, rng })
-	ACCESSION.settle({
-		state,
-		realm,
-		rng,
-		elected: false,
-		previousHouse: ward.dynasty,
-	})
+	CORONATION.hold({ state, realm, rng })
 }
 
 function runYear({ state, rng }: RunYearParams): void {
@@ -333,31 +318,6 @@ function runYear({ state, rng }: RunYearParams): void {
 			rng.random() < USURP_CHANCE
 		)
 			usurp({ state, realm, rng })
-	for (const realm of state.electionStreaks.keys()) {
-		if (!STATE.isSovereign({ state, p: realm }))
-			state.electionStreaks.delete(realm)
-	}
-	for (let realm = 0; realm < state.P; realm++) {
-		if (
-			state.desolate[realm] ||
-			state.stateless[realm] ||
-			!STATE.isSovereign({ state, p: realm })
-		)
-			continue
-		const government = state.governmentType[realm]
-		if (
-			government !== GOVERNMENT.getGovIdx().feudal_monarchy &&
-			government !== GOVERNMENT.getGovIdx().elective_monarchy
-		)
-			continue
-		const transition = STATE_GOVERNMENT.yearly({
-			state,
-			realm,
-			provinces: STATE.getNationProvinces({ state, root: realm }),
-			rng,
-		})
-		if (transition) STATE.reconcileGovernment({ state, realm, transition, rng })
-	}
 	CORONATION.elevate({ state, rng })
 }
 

@@ -1,21 +1,12 @@
 import { STATE } from "@/model/history/sim/engine/state"
-import { ERAS } from "@/model/society/eras"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type {
 	GovernmentReport,
 	GovernmentReportParams,
 } from "@/test/history-run/report/government/types"
 
-function summarize({
-	engine,
-	from,
-	to,
-}: GovernmentReportParams): GovernmentReport {
-	const report: GovernmentReport = {
-		types: {},
-		changes: {},
-		inherited: 0,
-		transitions: 0,
-	}
+function summarize({ engine }: GovernmentReportParams): GovernmentReport {
+	const report: GovernmentReport = { types: {}, families: {} }
 	let total = 0
 	for (let realm = 0; realm < engine.P; realm++) {
 		if (
@@ -24,7 +15,9 @@ function summarize({
 			!STATE.isSovereign({ state: engine, p: realm })
 		)
 			continue
-		const type = ERAS.governmentTypes[engine.governmentType[realm]]
+		const type = GOVERNMENT_CATALOG.types[engine.governmentType[realm]]
+		const { family } = GOVERNMENT_CATALOG.entries[type]
+		report.families[family] = (report.families[family] ?? 0) + 1
 		const count = (report.types[type] ??= {
 			realms: 0,
 			populationShare: 0,
@@ -50,18 +43,6 @@ function summarize({
 	}
 	for (const count of Object.values(report.types))
 		count.populationShare /= Math.max(1, total)
-	for (const note of engine.events) {
-		if (
-			note.tag !== "government change" ||
-			note.time < from * STATE.yearMs ||
-			note.time >= to * STATE.yearMs
-		)
-			continue
-		const key = `${note.data.from} → ${note.data.to} (${note.data.cause})`
-		report.changes[key] = (report.changes[key] ?? 0) + 1
-		if (note.data.cause === "inherited") report.inherited++
-		else report.transitions++
-	}
 	return report
 }
 

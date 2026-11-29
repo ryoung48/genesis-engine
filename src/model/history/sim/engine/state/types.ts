@@ -21,10 +21,6 @@ import type {
 	Troops,
 } from "@/model/history/sim/engine/military/recruitment/types"
 import type {
-	ElectionStreak,
-	GovernmentTransition,
-} from "@/model/history/sim/engine/state/government/types"
-import type {
 	HeirPlan,
 	HeirPlanStats,
 } from "@/model/history/sim/engine/state/rulers/heirs/types"
@@ -215,7 +211,6 @@ export interface LandRuntime {
 }
 
 export interface HistoryState {
-	electionStreaks: Map<number, ElectionStreak>
 	marriageTies: Map<number, MarriageTie>
 	unionGenerations: Map<number, number>
 	dynastyOrigin: Map<number, number>
@@ -704,7 +699,6 @@ export interface ReleaseFactionsParams {
 export interface ReconcileGovernmentParams {
 	state: HistoryState
 	realm: number
-	transition: GovernmentTransition | null
 	rng: SharedRng
 }
 

@@ -1,4 +1,4 @@
-import { Fragment } from "react"
+import { Fragment, type ReactNode } from "react"
 import { LabeledValueRow } from "@/ui/components/primitives/LabeledValueRow"
 import { Swatch } from "@/ui/components/primitives/Swatch"
 
@@ -14,7 +14,7 @@ export function SwatchRow({
 	stripeBackground = "rgba(15, 23, 42, 0.85)",
 }: {
 	label: string
-	value: string
+	value: ReactNode
 	color: string | null
 	striped?: boolean
 	stripeBackground?: string

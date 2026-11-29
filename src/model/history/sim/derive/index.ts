@@ -20,22 +20,6 @@ import { TECH_LEVEL } from "@/model/society/tech-level"
 // Runs inside the genesis build pipeline (see derive-province-society) so the
 // assignments ship with the generated world; the genesis worker then wraps them
 // in a procedural HistoryRecord / HistoryState (see sim/record).
-function statehoodShare(params: DeriveSocietyParams): number {
-	const fallback = TECH_LEVEL.stateHeld({ techLevel: params.techLevel })
-	const { eraStatehoodMask: held, population, provinces } = params
-	if (!held || !population?.migrationWave || !provinces) return fallback
-	const settlementWave = population.settlementWave ?? 1
-	let heldCount = 0
-	let settledCount = 0
-	for (let p = 0; p < provinces.count; p++) {
-		if (provinces.desolate[p]) continue
-		const wave = population.migrationWave[p]
-		if (wave >= 0 && wave <= settlementWave) settledCount++
-		if (held[p]) heldCount++
-	}
-	return settledCount > 0 ? heldCount / settledCount : fallback
-}
-
 function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 	const { timings } = params
 	let cultures: DerivedSociety["cultures"]
@@ -122,12 +106,10 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 							agrarian: params.agrarianShare ?? null,
 							nationPercentages: sizePlan.percentages,
 							nationBuckets: sizePlan.buckets,
-							governmentMix: eraConfig.governmentMix,
-							governmentSizeWeight: eraConfig.governmentSizeWeight,
-							maxRepublicSize: eraConfig.maxRepublicSize,
-							maxTheocracySize: eraConfig.maxTheocracySize,
+							leadingTechLevel: TECH_LEVEL.leaderLevel({
+								techLevel: params.techLevel,
+							}),
 							migrationWave: population.migrationWave,
-							statehoodFraction: statehoodShare(params),
 						}),
 				})
 			}

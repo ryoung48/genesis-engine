@@ -1,16 +1,33 @@
-export interface AssignColonialRelationsParams {
-	nationCount: number
-	nationGovType: Uint8Array
-	nationColonizer: Int32Array
-	assignment: Int32Array
-	seeds: number[]
+export interface ColonialGeography {
+	seeds: ArrayLike<number>
 	size: Int32Array
-	colonialFraction: number
 	waterAccess: Uint8Array
-	habitability: Float32Array
 	provinceSeeds: Int32Array
 	r_xyz: Float32Array
-	sizeWeight: number
-	/** Already-scaled nation spread limit (rad) — used as minimum colonial distance */
 	maxSpreadRad: number
+}
+
+export interface AssignColonialRelationsParams extends ColonialGeography {
+	nationColonizer: Int32Array
+	assignment: Int32Array
+	colonialFraction: number
+}
+
+export interface FixColonialRelationsParams extends ColonialGeography {
+	nationColonizer: Int32Array
+	techLevel: Float32Array
+}
+
+export interface ColonizerCandidatesParams {
+	seeds: ArrayLike<number>
+	size: Int32Array
+	waterAccess: Uint8Array
+	nationColonizer: Int32Array
+}
+
+export interface ClosestColonizerParams {
+	capital: number
+	colonizers: number[]
+	geography: ColonialGeography
+	techLevel: Float32Array | null
 }

@@ -4,7 +4,7 @@ import { VASSALAGE } from "@/model/history/sim/engine/events/diplomacy/vassalage
 import { TAX } from "@/model/history/sim/engine/events/tax"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { STATE } from "@/model/history/sim/engine/state"
-import { GOVERNMENT } from "@/model/history/sim/nations/government"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 
 function isolated(): {
@@ -50,7 +50,7 @@ function govern({
 	FIELDS.prov.government.set({
 		state: engine,
 		p: nation,
-		value: GOVERNMENT.getGovIdx()[type],
+		value: GOVERNMENT_CATALOG.indexOf(type),
 	})
 }
 

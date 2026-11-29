@@ -110,6 +110,7 @@ export function buildNationWikiStats(
 		provinceCount,
 		rulerLabel,
 		governmentSubtype,
+		governmentLine,
 		governmentColor,
 		economy,
 		yearLabel,
@@ -133,7 +134,7 @@ export function buildNationWikiStats(
 			: []),
 		...(params.showGovernment?[{
 			label: "Government",
-			value: governmentSubtype ?? "Unknown",
+			value: [governmentSubtype ?? "Unknown", governmentLine].filter(Boolean).join(" · "),
 			swatchColor: governmentColor,
 		}]:[]),
 		...(economy

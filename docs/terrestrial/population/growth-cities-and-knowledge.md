@@ -45,9 +45,17 @@ Values outside the table use the nearest endpoint rate. For a one-year census, e
 
 ## Urbanization and city sizes
 
-A realm's urban target follows its current government, including [runtime changes](../politics/government-change.md).
+A realm's urban target follows its [government profile](../politics/government-types.md#catalog). A released realm uses the profile it inherits from its former sovereign.
 
 Each sovereign realm has a government profile with an urban share `U` and a city-rank exponent `q`. For example, `U` is 1.5% for a chiefdom, 5% for a feudal monarchy, 12% for an absolute monarchy, and 20% for an oligarchic republic. At censuses the realm's target urban share is `min(85%, U × urbanFactor(realm knowledge) / urbanFactor(era baseline))`; world generation uses the tech-level share instead. The urban factor is 0.7 at knowledge 0, 1 at 1, 1.1 at 2, 1.6 at 3, and 4 at 4. Realm knowledge is the population-weighted mean of its provinces' knowledge.
+
+| Government | Urban share `U` | City-rank exponent `q` |
+|---|---:|---:|
+| Semi-constitutional monarchy | 25% | 1.0 |
+| Democratic city-state | 20% | 1.1 |
+| Semi-presidential republic | 40% | 1.0 |
+| Confederal republic | 20% | 0.75 |
+| Crown colony | 30% | 1.3 |
 
 The model distributes the target urban population among ranked cities. Rank one is the sovereign seat; other titled seats follow, then provinces are ordered by habitability. `q` controls how strongly the population concentrates in the highest ranks. Candidate cities below 5,000 people are dropped, and the list cannot exceed the realm's province count. Each city's size is limited by knowledge, total realm population, and rank. The city-size base rises from 350,000 at knowledge 1 to 5 million at knowledge 4; small realms receive a lower cap. Population that exceeds these caps may be redistributed into towns below 25,000 people.
 
