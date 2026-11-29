@@ -9,6 +9,7 @@ import type {
 	OrgForeignHoldersParams,
 	OrgMemberProvincesParams,
 	ToRenderInputsParams,
+	WorldFrame,
 } from "@/model/history/world-frame/types"
 import { DEJURE } from "@/model/society/dejure"
 
@@ -186,7 +187,17 @@ function toRenderInputs({ frame }: ToRenderInputsParams) {
 	}
 }
 
+function marketCount(frame: WorldFrame): number | null {
+	const { markets } = frame
+	if (!markets) return null
+	let count = 0
+	for (let province = 0; province < markets.length; province++)
+		if (markets[province] === province) count++
+	return count
+}
+
 export const FRAME = {
+	marketCount,
 	nationEconomy,
 	emptyRelations,
 	isOccupied,

@@ -9,6 +9,7 @@ export interface DetailsDrawerBaseProps {
 	planetStats: PlanetStat[]
 	worldPopulation: number | null
 	activeWarCount: number | null
+	marketCount: number | null
 	cultureCount: number | null
 	religionCount: number | null
 	nationSizeDistribution: DistributionBucket[]

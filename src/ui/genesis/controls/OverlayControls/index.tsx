@@ -21,6 +21,7 @@ import { ClimateModeSection } from "./ClimateModeSection"
 import { ClimateToggleSection } from "./ClimateToggleSection"
 import { ClockSection } from "./ClockSection"
 import { DangerSection } from "./DangerSection"
+import { EconomyModeSection } from "./EconomyModeSection"
 import { ElevationModeSection } from "./ElevationModeSection"
 import { GeographySection } from "./GeographySection"
 import { GeologyModeSection } from "./GeologyModeSection"
@@ -31,7 +32,6 @@ import { ReligionModeSection } from "./ReligionModeSection"
 import { SocietySection } from "./SocietySection"
 import { TitlesModeSection } from "./TitlesModeSection"
 import { TopographyModeSection } from "./TopographyModeSection"
-import { TradeGoodsModeSection } from "./TradeGoodsModeSection"
 import type { OverlayControlsProps } from "./types"
 import { VegetationModeSection } from "./VegetationModeSection"
 import { ViewExportSection } from "./ViewExportSection"
@@ -171,6 +171,7 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	exportExpanded: controlledExportExpanded,
 	setExportExpanded: controlledSetExportExpanded,
 	isEarthImport = false,
+	hasMarkets,
 }) => {
 	const [mapExpanded, setMapExpanded] = React.useState(false)
 	const [societyExpanded, setSocietyExpanded] = React.useState(false)
@@ -184,7 +185,7 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	const [topographyExpanded, setTopographyExpanded] = React.useState(false)
 	const [nationsExpanded, setNationsExpanded] = React.useState(false)
 	const [religionExpanded, setReligionExpanded] = React.useState(false)
-	const [tradeGoodsExpanded, setTradeGoodsExpanded] = React.useState(false)
+	const [economyExpanded, setEconomyExpanded] = React.useState(false)
 	const [localExportExpanded, setLocalExportExpanded] = React.useState(false)
 	const exportExpanded =
 		controlledExportExpanded !== undefined
@@ -454,10 +455,15 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 									setDepositsView={setDepositsView}
 								/>
 
-								<TradeGoodsModeSection
+								<EconomyModeSection
 									colorMode={colorMode}
-									tradeGoodsExpanded={tradeGoodsExpanded}
-									setTradeGoodsExpanded={setTradeGoodsExpanded}
+									populationMode={populationMode}
+									setPopulationMode={setPopulationMode}
+									setColorMode={setColorMode}
+									economyExpanded={economyExpanded}
+									setEconomyExpanded={setEconomyExpanded}
+									hasMarkets={hasMarkets}
+									isEarthImport={isEarthImport}
 									tradeGoodsView={tradeGoodsView}
 									setTradeGoodsView={setTradeGoodsView}
 								/>

@@ -2,6 +2,12 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { HoverInfo } from "@/ui/genesis/hover/hover"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 
+export interface MarketHoverParams {
+	world: SerializedGenesisWorld | null
+	hoverProvince: number | null
+	getProvinceName: (province: number) => string
+}
+
 export interface GetHoverRainfallSeriesFromArraysParams {
 	hoverInfo: HoverInfo | null
 	world: SerializedGenesisWorld | null

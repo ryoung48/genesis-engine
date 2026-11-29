@@ -13,6 +13,7 @@ import type { Eu4ProvinceFillGeometry } from "@/model/history/earth/data-source/
 import { DATE } from "@/model/history/earth/date"
 import type { HistoryPipeline } from "@/model/history/record/procedural/types"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
+import { FRAME } from "@/model/history/world-frame"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
@@ -87,7 +88,10 @@ import {
 } from "@/ui/genesis/shared/map-modes"
 import { canHandlePlanetClick } from "@/ui/genesis/shared/measurement-click"
 import { computePlanetStats } from "@/ui/genesis/shared/planet-stats"
-import { getAvailablePopulationModes } from "@/ui/genesis/shared/population-mode-availability"
+import {
+	getAvailablePopulationModes,
+	hasMarketData,
+} from "@/ui/genesis/shared/population-mode-availability"
 import { PROVINCE_SELECTION } from "@/ui/genesis/shared/province-selection"
 import { formatDistance } from "@/ui/genesis/shared/ui-format"
 import {
@@ -189,6 +193,7 @@ export const GenesisView: React.FC<{
 		exportCenterLongitude,
 		geographyMode,
 		lastSocietyColorMode,
+		lastEconomyMode,
 		handleSetDataVariant,
 		labelMode,
 		mapProjectionLatitude,
@@ -750,6 +755,7 @@ export const GenesisView: React.FC<{
 					visible: showInfrastructure,
 				}),
 				urbanPopulation: frame.provincePopulationUrban,
+				...(frame.markets ? { markets: frame.markets } : {}),
 				development: frame.provinceDevelopment,
 				knowledge: frame.provinceKnowledge,
 			}
@@ -936,6 +942,7 @@ export const GenesisView: React.FC<{
 			cultureCount: frame.cultures.length,
 			religionCount: frame.religions.length,
 			activeWarCount: frame.wars.length,
+			marketCount: FRAME.marketCount(frame),
 		}
 	}, [history.query])
 
@@ -1643,6 +1650,9 @@ export const GenesisView: React.FC<{
 	)
 
 	useGenesisSceneSync({
+		getProvinceName,
+		showMarkets:
+			getBaseMapMode(colorMode) === "population" && societyMode === "markets",
 		sceneRef,
 		worldForDisplay: sceneWorld,
 		history,
@@ -2232,6 +2242,7 @@ export const GenesisView: React.FC<{
 							worldPopulation: drawerWorldPopulation,
 							techLevelDistribution,
 							activeWarCount: historySocialCounts?.activeWarCount ?? null,
+							marketCount: historySocialCounts?.marketCount ?? null,
 							cultureCount:
 								historySocialCounts?.cultureCount ??
 								worldForDisplay?.cultures?.count ??
@@ -2417,6 +2428,7 @@ export const GenesisView: React.FC<{
 						) : (
 							<OverlayControls
 								isEarthImport={worldForDisplay?.isEarthImport ?? false}
+								hasMarkets={hasMarketData(worldForDisplay)}
 								onEnterSolarSystem={handleEnterSolarSystem}
 								overlaysExpanded={overlaysExpanded}
 								setOverlaysExpanded={setOverlaysExpanded}
@@ -2660,10 +2672,12 @@ export const GenesisView: React.FC<{
 										geographyMode={geographyMode}
 										setGeographyMode={setGeographyMode}
 										lastSocietyColorMode={lastSocietyColorMode}
+										lastEconomyMode={lastEconomyMode}
 										nationMode={nationMode}
 										setNationMode={setNationMode}
 										societyMode={societyMode}
 										setSocietyMode={setSocietyMode}
+										hasMarkets={hasMarketData(worldForDisplay)}
 										debugMapModes={debugMapModes}
 										vegetationSubMode={vegetationSubMode}
 										climateSubMode={climateSubMode}

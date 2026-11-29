@@ -333,6 +333,8 @@ export type PathfindingResult = {
 }
 
 export type GenesisSceneSyncInput = {
+	showMarkets: boolean
+	getProvinceName: (province: number) => string
 	sceneRef: SceneRef
 	worldForDisplay: SerializedGenesisWorld | null
 	history: HistoryTimeline

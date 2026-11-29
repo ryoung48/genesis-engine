@@ -23,6 +23,7 @@ import type {
 	WarRecord,
 } from "@/model/history/record/types"
 import { FRAME } from "@/model/history/world-frame"
+import { MARKETS } from "@/model/history/world-frame/markets"
 import type {
 	NationFrame,
 	OrganizationFrame,
@@ -286,6 +287,7 @@ function buildEarthRecord(params: BuildEarthRecordParams): HistoryRecord {
 		religions,
 		events,
 		titles: null,
+		marketGraph: null,
 	}
 }
 
@@ -747,6 +749,14 @@ function buildFrame({ state, timeMs }: FrameAtParams): WorldFrame {
 		timeMs,
 		provinceCount: count,
 		routes: RECORD_ROUTES.at({ log: record.events.roads, timeMs }),
+		markets:
+			record.marketGraph && census
+				? MARKETS.assign({
+						graph: record.marketGraph,
+						urbanPopulation: provincePopulationUrban,
+						provinceNation,
+					})
+				: null,
 		provinceNation,
 		provinceParent,
 		provinceController,

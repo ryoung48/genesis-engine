@@ -5,6 +5,8 @@ import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import {
 	GLOBE_BASE_POSITION,
 	GLOBE_CAMERA_UP,
+	LABEL_FONT_SIZE_GLOBE,
+	LABEL_FONT_SIZE_MAP,
 	type LabelPool,
 	type NationLabelPools,
 	TERRAIN_ELEVATION_SCALE,
@@ -24,6 +26,7 @@ import {
 	prepareLabelGroup,
 } from "@/ui/genesis/renderer/nation-label-overlay/pool"
 import {
+	computeLabelScale,
 	labelPositionMap,
 	orientGlobeLabel,
 } from "@/ui/genesis/renderer/nation-label-overlay/positioning"
@@ -36,7 +39,10 @@ import {
 	SETTLEMENT_LIFT,
 	settlementId,
 } from "@/ui/genesis/renderer/settlement-overlay"
-import type { SettlementLabelViewportParams } from "@/ui/genesis/renderer/types"
+import type {
+	SettlementLabelData,
+	SettlementLabelViewportParams,
+} from "@/ui/genesis/renderer/types"
 
 export const SETTLEMENT_LABEL_FONT_SIZE_GLOBE = 0.00145
 export const SETTLEMENT_LABEL_FONT_SIZE_MAP = 0.0018
@@ -62,10 +68,6 @@ function labelSettlementId(
 		return ghslSettlementId(sourceIndex)
 	}
 	return settlementId(p)
-}
-
-function settlementFontScale(_pop: number): number {
-	return 1
 }
 
 /** lonLatOverride lets a settlement place at its exact real coordinate
@@ -200,7 +202,7 @@ export function createSettlementLabelPools(): NationLabelPools {
 
 export function buildGlobeSettlementLabels(
 	world: SerializedGenesisWorld,
-	settlementNames: string[],
+	{ names, provinceCounts }: SettlementLabelData,
 	camera: THREE.PerspectiveCamera,
 	pool: LabelPool,
 	cullingEnabled = false,
@@ -212,7 +214,7 @@ export function buildGlobeSettlementLabels(
 
 	const { r_xyz } = world.mesh
 	const elevation = world.elevation
-	const provinceCount = world.provinces.count ?? settlementNames.length
+	const provinceCount = world.provinces.count
 
 	const initialCameraUp = GLOBE_CAMERA_UP.set(0, 1, 0).applyQuaternion(
 		camera.quaternion,
@@ -222,7 +224,7 @@ export function buildGlobeSettlementLabels(
 	const realLats = world.realSettlement?.lats
 	let activeCount = 0
 	for (let p = 0; p < provinceCount; p++) {
-		const name = settlementNames[p]
+		const name = names[p]
 		if (!name) continue
 		const hasRealCoord = world.realSettlement?.names[p] != null
 		const region = world.settlementRegions[p] ?? -1
@@ -230,8 +232,9 @@ export function buildGlobeSettlementLabels(
 		const pop = hasRealCoord
 			? (world.realSettlement?.population[p] ?? 0)
 			: (world.urbanPopulation?.[p] ?? 0)
-		const scale = settlementFontScale(pop)
-		const fontSize = SETTLEMENT_LABEL_FONT_SIZE_GLOBE * scale
+		const fontSize = provinceCounts
+			? LABEL_FONT_SIZE_GLOBE * computeLabelScale(provinceCounts[p], name)
+			: SETTLEMENT_LABEL_FONT_SIZE_GLOBE
 		const markerScale = globeScaleForPop()
 		const globePlacement = settlementLabelPositionGlobe(
 			r_xyz,
@@ -276,7 +279,7 @@ export function buildGlobeSettlementLabels(
 
 export function buildMapSettlementLabels(
 	world: SerializedGenesisWorld,
-	settlementNames: string[],
+	{ names, provinceCounts }: SettlementLabelData,
 	centerLongitudeDeg: number,
 	projectionLatitudeDeg: number,
 	pool: LabelPool,
@@ -292,7 +295,7 @@ export function buildMapSettlementLabels(
 	)
 	const { r_xyz } = world.mesh
 	const elevation = world.elevation
-	const provinceCount = world.provinces.count ?? settlementNames.length
+	const provinceCount = world.provinces.count
 	const wrapOffsets = cullingEnabled
 		? [-projection.repeatWidth, 0, projection.repeatWidth]
 		: [0]
@@ -301,7 +304,7 @@ export function buildMapSettlementLabels(
 	const realLats = world.realSettlement?.lats
 	let activeCount = 0
 	for (let p = 0; p < provinceCount; p++) {
-		const name = settlementNames[p]
+		const name = names[p]
 		if (!name) continue
 		const hasRealCoord = world.realSettlement?.names[p] != null
 		const region = world.settlementRegions[p] ?? -1
@@ -309,8 +312,9 @@ export function buildMapSettlementLabels(
 		const pop = hasRealCoord
 			? (world.realSettlement?.population[p] ?? 0)
 			: (world.urbanPopulation?.[p] ?? 0)
-		const scale = settlementFontScale(pop)
-		const fontSize = SETTLEMENT_LABEL_FONT_SIZE_MAP * scale
+		const fontSize = provinceCounts
+			? LABEL_FONT_SIZE_MAP * computeLabelScale(provinceCounts[p], name)
+			: SETTLEMENT_LABEL_FONT_SIZE_MAP
 		const markerRadius = mapRadiusForPop()
 		const [px, py, pz] = hasRealCoord
 			? settlementLabelPositionMapOverride(

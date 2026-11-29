@@ -190,7 +190,7 @@ export function createGenesisScene(
 		setCultureNames,
 		setHeritageNames,
 		setReligionNames,
-		setSettlementNames,
+		setSettlementLabels,
 		setEarthHistoryLabelPartitions,
 	} = labelsController
 
@@ -511,7 +511,7 @@ export function createGenesisScene(
 		setHeritageNames,
 		setReligionNames,
 		setEarthHistoryLabelPartitions,
-		setSettlementNames,
+		setSettlementLabels,
 		setElevationVisible,
 		setSunPosition,
 		setSunDirection,

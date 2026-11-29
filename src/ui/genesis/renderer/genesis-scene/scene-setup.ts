@@ -315,7 +315,7 @@ export function buildGenesisSceneSetup(
 		pendingSettlementScriptTextureQueue: null,
 		nationNames: null,
 		dynastyNames: null,
-		settlementLabelNames: null,
+		settlementLabels: null,
 		cultureNames: null,
 		heritageNames: null,
 		religionNames: null,

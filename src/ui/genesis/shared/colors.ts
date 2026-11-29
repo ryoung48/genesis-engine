@@ -69,7 +69,7 @@ export type ColorMode =
 	| "humidity"
 	| "realHumidity"
 	| "humidityDiff"
-	| "trade_goods"
+	| "rawMaterials"
 	| "timezone"
 	| "wind"
 	| "misery"

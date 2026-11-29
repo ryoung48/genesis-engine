@@ -5,7 +5,10 @@ import type {
 	VegetationSubMode,
 } from "@/ui/genesis/controls/OverlayControls"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
-import type { ElevationSubMode } from "@/ui/genesis/shared/map-modes"
+import type {
+	EconomyMapMode,
+	ElevationSubMode,
+} from "@/ui/genesis/shared/map-modes"
 
 export interface ResolveSubModeParams {
 	baseMode: ColorMode
@@ -25,10 +28,12 @@ export interface ModeBarProps {
 	geographyMode: ColorMode
 	setGeographyMode: (v: ColorMode) => void
 	lastSocietyColorMode: ColorMode
+	lastEconomyMode: EconomyMapMode
 	nationMode: NationMapMode
 	setNationMode: (v: NationMapMode) => void
 	societyMode: SocietyMapMode
 	setSocietyMode: (v: SocietyMapMode) => void
+	hasMarkets: boolean
 	debugMapModes: boolean
 	vegetationSubMode: VegetationSubMode
 	climateSubMode: ClimateSubMode

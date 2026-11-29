@@ -31,6 +31,7 @@ import type {
 	OrgHighlightSpec,
 	RealmBordersSpec,
 	RiverData,
+	SettlementLabelData,
 	WindArrowData,
 } from "@/ui/genesis/renderer/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
@@ -221,7 +222,7 @@ export interface GenesisContext {
 	pendingSettlementScriptTextureQueue: PendingNationScriptTextureQueue | null
 	nationNames: string[] | null
 	dynastyNames: string[] | null
-	settlementLabelNames: string[] | null
+	settlementLabels: SettlementLabelData | null
 	cultureNames: string[] | null
 	heritageNames: string[] | null
 	religionNames: string[] | null

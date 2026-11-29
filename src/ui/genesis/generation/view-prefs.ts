@@ -172,7 +172,7 @@ const COLOR_MODES = new Set<ColorMode>([
 	"humidity",
 	"realHumidity",
 	"humidityDiff",
-	"trade_goods",
+	"rawMaterials",
 	"timezone",
 	"wind",
 	"misery",
@@ -196,6 +196,7 @@ const NATION_MAP_MODES = new Set<NationMapMode>([
 ])
 
 const SOCIETY_MAP_MODES = new Set<SocietyMapMode>([
+	"markets",
 	"density",
 	"urban",
 	"development",

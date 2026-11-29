@@ -250,6 +250,14 @@ function buildProceduralRecord(
 			raids: [],
 		},
 		titles: baseTitles,
+		marketGraph:
+			params.pipeline === "simulation" && world.provinces
+				? {
+						adjOffset: world.provinces.adjOffset.slice(),
+						adjList: world.provinces.adjList.slice(),
+						desolate: world.provinces.desolate.slice(),
+					}
+				: null,
 	}
 	RULER_NAMES.initialize({
 		record,

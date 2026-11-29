@@ -119,7 +119,9 @@ function generate({ params }: CachedWorldParams): GenesisWorld {
 	let buffer = loaded.get(name)
 	if (buffer === undefined && existsSync(path)) buffer = readFileSync(path)
 	if (buffer === undefined) {
-		buffer = serialize(GENERATE_WORLD.generateGenesisWorld({ params }))
+		const world = GENERATE_WORLD.generateGenesisWorld({ params })
+		delete world.presentTectonics
+		buffer = serialize(world)
 		mkdirSync(dirname(path), { recursive: true })
 		for (const stale of readdirSync(dirname(path)))
 			if (

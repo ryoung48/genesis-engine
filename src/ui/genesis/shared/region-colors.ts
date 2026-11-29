@@ -75,10 +75,14 @@ import {
 	vegetationMapColor,
 	vegetationSatelliteColor,
 } from "@/ui/genesis/shared/colors/vegetation"
-import { getDataVariant } from "@/ui/genesis/shared/data-variant"
+import {
+	getBaseMapMode,
+	getDataVariant,
+} from "@/ui/genesis/shared/data-variant"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import { getFarming, getWayOfLife } from "@/ui/genesis/shared/farming-display"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
+import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
 import {
 	getArrivalRampYears,
 	getArrivalScale,
@@ -169,6 +173,23 @@ export function computeRegionColors({
 			OCEAN_LIGHT_BLUE,
 			isLakeRegion(r) ? 0 : world.elevation_km[r],
 		)
+
+	if (
+		populationMode === "markets" &&
+		getBaseMapMode(colorMode) === "population"
+	) {
+		const colors = MARKET_DISPLAY.colors(world)
+		for (let region = 0; region < N; region++) {
+			const province = world.provinces?.regionProvince[region] ?? -1
+			rgb.set(
+				isOceanRegion(region)
+					? oceanRgb(region)
+					: (colors[province] ?? UNOWNED_GRAY),
+				region * 3,
+			)
+		}
+		return rgb
+	}
 
 	if (colorMode === "timezone") {
 		const provinces = world.provinces
@@ -1357,7 +1378,7 @@ export function computeRegionColors({
 	}
 
 	// Terrain / heightmap modes
-	if (colorMode === "trade_goods" && world.tradeGoods && world.locations) {
+	if (colorMode === "rawMaterials" && world.tradeGoods && world.locations) {
 		const { regionLocation } = world.locations
 		const filter = TRADE_GOODS_VIEW.filterIndex(tradeGoodsView)
 		for (let r = 0; r < N; r++) {

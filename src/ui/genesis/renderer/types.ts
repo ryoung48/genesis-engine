@@ -373,7 +373,7 @@ export interface GenesisScene {
 			religion: { assignment: Int32Array; count: number; names: string[] }
 		} | null,
 	): void
-	setSettlementNames(names: string[] | null): void
+	setSettlementLabels(labels: SettlementLabelData | null): void
 	setElevationVisible(visible: boolean): void
 	setWindArrows(data: WindArrowData | null): void
 	setWaterSymbols(data: DotSymbolData | null): void
@@ -618,6 +618,12 @@ export interface SetSettlementsParams {
 	capitalProvinces: ReadonlySet<number>
 	urbanPop: Float32Array | null
 	routeEndpoints: ReadonlySet<number>
+}
+
+export interface SettlementLabelData {
+	names: string[]
+	locations: Int32Array | null
+	provinceCounts: Uint32Array | null
 }
 export interface BuildMapSettlementsParams {
 	capitalProvinces: ReadonlySet<number>

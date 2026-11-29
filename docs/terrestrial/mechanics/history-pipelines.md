@@ -1,5 +1,7 @@
 # History pipelines
 
+Only detailed simulation exposes [market regions](../population/market-regions.md). The Markets mode becomes available once the selected date has a census.
+
 Scope: `:history`.
 
 | Producer | Selection | Clock | Capabilities |

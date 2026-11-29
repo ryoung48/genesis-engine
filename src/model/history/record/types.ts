@@ -297,7 +297,14 @@ export type HistoryRecord = HistoryRecordCommon & {
 	events: HistoryEvents
 	// [JUSTIFICATION] Earth records have no de jure title layer.
 	titles: TitleBase | null
+	// [JUSTIFICATION] Only detailed simulation records have markets.
+	marketGraph: ProvinceGraph | null
 }
+
+export type ProvinceGraph = Pick<
+	GenesisProvinces,
+	"adjOffset" | "adjList" | "desolate"
+>
 
 export interface ProvinceMeta {
 	name: string | null

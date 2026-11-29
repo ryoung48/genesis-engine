@@ -391,6 +391,7 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 	const windActive =
 		showWindArrows ||
 		colorMode === "wind" ||
+		colorMode === "rawMaterials" ||
 		getMapModePrimary(colorMode) === "geography"
 	useEffect(() => {
 		if (!world?.climate || !windActive) {

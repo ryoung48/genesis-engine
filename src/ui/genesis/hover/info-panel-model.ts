@@ -26,6 +26,7 @@ import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { HoverInfo, HoverTerrainFeature } from "@/ui/genesis/hover/hover"
+import type { MarketHoverParams } from "@/ui/genesis/hover/types"
 import {
 	getReligionColorForProvince,
 	getReligionIndexForProvince,
@@ -431,6 +432,29 @@ export function buildFarmingDisplayData(params: {
 		{
 			label: "Way of life",
 			value: people || "Uninhabited",
+			color: null,
+		},
+	]
+}
+
+export function buildMarketDisplayData({
+	world,
+	hoverProvince,
+	getProvinceName,
+}: MarketHoverParams): HoverDemographicDisplayData[] {
+	if (
+		hoverProvince === null ||
+		hoverProvince < 0 ||
+		!world?.provinces ||
+		!world.markets ||
+		hoverProvince >= world.provinces.count
+	)
+		return []
+	const center = world.markets[hoverProvince] ?? -1
+	return [
+		{
+			label: "Market",
+			value: center < 0 ? "Unserved" : getProvinceName(center),
 			color: null,
 		},
 	]

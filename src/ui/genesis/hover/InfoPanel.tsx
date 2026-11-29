@@ -52,6 +52,7 @@ import {
 	buildHoverLakeKind,
 	buildHoverSeabed,
 	buildHoverShore,
+	buildMarketDisplayData,
 	buildPastaMonthlyData,
 	buildProvinceName,
 	buildTerrainFeatureSwatches,
@@ -77,6 +78,7 @@ import { daylightColor } from "@/ui/genesis/shared/colors/misc"
 import { monthLabels } from "@/ui/genesis/shared/constants"
 import {
 	type DataVariant,
+	getBaseMapMode,
 	getDataVariant,
 } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
@@ -270,8 +272,9 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	const activeBarIndex =
 		clockMonthMode === "monthly" ? clockMonth : displayMonth - 1
 	const activePrimary = getMapModePrimary(colorMode)
-	const showGeography = activePrimary === "geography"
-	const showSociety = activePrimary === "society"
+	const showRawMaterials = colorMode === "rawMaterials"
+	const showGeography = activePrimary === "geography" || showRawMaterials
+	const showSociety = activePrimary === "society" && !showRawMaterials
 	const hoverRegion = hoverInfo?.region ?? null
 	const chartData =
 		showGeography && hoverInfo
@@ -408,10 +411,9 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 		"religion",
 		...(populationMode === "migration" ? (["migration"] as const) : []),
 	]
-	const hoverTradeGood =
-		colorMode === "trade_goods" || showGeography
-			? getHoverTradeGood(hoverInfo, world)
-			: null
+	const hoverTradeGood = showGeography
+		? getHoverTradeGood(hoverInfo, world)
+		: null
 	const demographicDisplays = showSociety
 		? demographicModes.flatMap((mode) => {
 				const display = buildDemographicDisplayData({
@@ -532,6 +534,14 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 				demographicEntryMap.delete(label)
 	}
 	const orderedSocietyEntries = [
+		...(populationMode === "markets" &&
+		getBaseMapMode(colorMode) === "population"
+			? buildMarketDisplayData({
+					world,
+					hoverProvince,
+					getProvinceName: (id) => getProvinceName?.(id) ?? `Province ${id}`,
+				})
+			: []),
 		demographicEntryMap.get("Culture"),
 		demographicEntryMap.get("Religion"),
 		demographicEntryMap.get("Development"),

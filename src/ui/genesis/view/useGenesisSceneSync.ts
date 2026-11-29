@@ -1,10 +1,11 @@
-import { useEffect } from "react"
+import { useEffect, useMemo } from "react"
 import { DATE } from "@/model/history/earth/date"
 import { RECORD_ROUTES } from "@/model/history/record/routes"
 import {
 	buildGhslSettlementPopulationSlice,
 	topSettlementIndices,
 } from "@/ui/genesis/generation/earth-assets"
+import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
 import { getMigrationRoutes } from "@/ui/genesis/shared/migration-arrival"
 import {
 	buildDistrictBorderLayer,
@@ -13,6 +14,7 @@ import {
 import type { GenesisSceneSyncInput } from "@/ui/genesis/view/types"
 export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 	const {
+		getProvinceName,
 		sceneRef,
 		worldForDisplay,
 		history,
@@ -32,6 +34,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		showGrid,
 		showCoordinateTicks,
 		showInfrastructure,
+		showMarkets,
 		showMigrationRoutes,
 		showElevation,
 		eu4GhslSettlements,
@@ -117,6 +120,42 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 	// dots and trade-route "roads" entirely -- both share the Infrastructure
 	// toggle, but only one of the two marker sets is ever shown at once.
 	const isEarthImportDisplay = !!worldForDisplay?.isEarthImport
+	const markets = showMarkets ? worldForDisplay?.markets : undefined
+	const marketLabels = useMemo(
+		() =>
+			markets && worldForDisplay
+				? {
+						names: MARKET_DISPLAY.names({
+							world: worldForDisplay,
+							provinceName: getProvinceName,
+						}),
+						locations: MARKET_DISPLAY.locations(worldForDisplay),
+						provinceCounts: MARKET_DISPLAY.provinceCounts(markets),
+					}
+				: null,
+		[markets, worldForDisplay, getProvinceName],
+	)
+	const displayLabelMode = useMemo(
+		() =>
+			showMarkets
+				? {
+						...labelMode,
+						nations: false,
+						dynasty: false,
+						culture: false,
+						heritage: false,
+						religion: false,
+						settlements:
+							labelMode.nations ||
+							labelMode.dynasty ||
+							labelMode.culture ||
+							labelMode.heritage ||
+							labelMode.religion ||
+							labelMode.settlements,
+					}
+				: labelMode,
+		[labelMode, showMarkets],
+	)
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
 		sceneRef.current?.setSettlementsVisible(
@@ -238,8 +277,8 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 	// --- Labels ---
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
-		sceneRef.current?.setLabelMode(labelMode)
-	}, [labelMode])
+		sceneRef.current?.setLabelMode(displayLabelMode)
+	}, [displayLabelMode])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
 		sceneRef.current?.setNationNames(sampledNationLabelsArray)
@@ -250,8 +289,18 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 	}, [sampledDynastyLabelsArray])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
-		sceneRef.current?.setSettlementNames(sampledSettlementLabelsArray)
-	}, [sampledSettlementLabelsArray])
+		sceneRef.current?.setSettlementLabels(
+			showMarkets
+				? marketLabels
+				: sampledSettlementLabelsArray
+					? {
+							names: sampledSettlementLabelsArray,
+							locations: null,
+							provinceCounts: null,
+						}
+					: null,
+		)
+	}, [showMarkets, marketLabels, sampledSettlementLabelsArray])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
 		sceneRef.current?.setCultureNames(sampledCultureLabelsArray)

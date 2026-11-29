@@ -17,6 +17,7 @@ import {
 	getMapModePrimary,
 	getVisibleGeographyModeOptions,
 	getVisibleSocietyModeOptions,
+	isEconomyMapMode,
 	isGeologyColorMode,
 	isPopulationSocietyMode,
 	isTemperatureColorMode,
@@ -65,10 +66,12 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 	geographyMode,
 	setGeographyMode,
 	lastSocietyColorMode,
+	lastEconomyMode,
 	nationMode,
 	setNationMode,
 	societyMode,
 	setSocietyMode,
+	hasMarkets,
 	debugMapModes,
 	vegetationSubMode,
 	climateSubMode,
@@ -88,23 +91,25 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 			mode !== "precipitationDiff" &&
 			mode !== "cloudCover" &&
 			mode !== "realCloudCover" &&
-			(!isEarthImport ||
-				(mode !== "dangerZones" && mode !== "trade_goods" && mode !== "rock")),
+			(!isEarthImport || (mode !== "dangerZones" && mode !== "rock")),
 	)
+	const economyVisible = !politicalOnly && (hasMarkets || !isEarthImport)
+	const isEconomy = isEconomyMapMode({ colorMode, societyMode })
 	const societyOptions = getVisibleSocietyModeOptions(
 		debugMapModes,
 		isEarthImport,
 	).filter(
 		([mode]) =>
-			!politicalOnly ||
-			[
-				"borders",
-				"provinces",
-				"culture",
-				"heritage",
-				"religion",
-				"timezone",
-			].includes(mode),
+			(mode !== "economy" || economyVisible) &&
+			(!politicalOnly ||
+				[
+					"borders",
+					"provinces",
+					"culture",
+					"heritage",
+					"religion",
+					"timezone",
+				].includes(mode)),
 	)
 
 	const submodeControl =
@@ -138,26 +143,38 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 			<ModeButtonGroup<SocietyMapOption>
 				options={societyOptions}
 				value={
-					getBaseMapMode(colorMode) === "population"
-						? isPopulationSocietyMode(societyMode)
-							? "density"
-							: societyMode
-						: colorMode === "timezone"
-							? "timezone"
-							: isTitlesNationMode(nationMode)
-								? "titles"
-								: nationMode === "borderShadow"
-									? "borders"
-									: nationMode
+					isEconomy
+						? "economy"
+						: getBaseMapMode(colorMode) === "population"
+							? isPopulationSocietyMode(societyMode)
+								? "density"
+								: societyMode
+							: colorMode === "timezone"
+								? "timezone"
+								: isTitlesNationMode(nationMode)
+									? "titles"
+									: nationMode === "borderShadow"
+										? "borders"
+										: nationMode
 				}
 				onChange={(mode) => {
 					if (mode === "timezone") {
 						setColorMode("timezone")
 						return
 					}
+					if (mode === "economy") {
+						if (lastEconomyMode === "markets" && hasMarkets) {
+							setColorMode("population")
+							setSocietyMode("markets")
+						} else {
+							setColorMode("rawMaterials")
+						}
+						return
+					}
 					if (
 						isPopulationSocietyMode(mode) ||
 						mode === "urban" ||
+						mode === "markets" ||
 						mode === "culture" ||
 						mode === "heritage" ||
 						mode === "religion"

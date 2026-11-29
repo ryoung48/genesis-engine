@@ -5,6 +5,10 @@ import {
 } from "@/ui/genesis/shared/map-modes"
 import { getArrivalYears } from "@/ui/genesis/shared/migration-arrival"
 
+export function hasMarketData(world: SerializedGenesisWorld | null): boolean {
+	return world?.markets !== undefined
+}
+
 function hasPopulationModeData(params: {
 	world: SerializedGenesisWorld
 	mode: SocietyMapMode

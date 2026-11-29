@@ -96,6 +96,8 @@ type SerializedNationHierarchy = GenesisNationHierarchy
 
 export interface SerializedGenesisWorld {
 	routes: SerializedRoutes | null
+	// [JUSTIFICATION] Only the display world with a detailed history frame has market data.
+	markets?: Int32Array
 	network: SerializedNetwork | null
 	historyMigration: HistoryMigration
 	farming: FarmingResult | null

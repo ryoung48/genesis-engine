@@ -33,7 +33,10 @@ import {
 	disposeNationScriptPools,
 } from "@/ui/genesis/renderer/nation-script-overlay"
 import { SETTLEMENT_SCRIPT } from "@/ui/genesis/renderer/settlement-script-overlay"
-import type { EarthHistoryNationOverride } from "@/ui/genesis/renderer/types"
+import type {
+	EarthHistoryNationOverride,
+	SettlementLabelData,
+} from "@/ui/genesis/renderer/types"
 
 export function stringArraysEqual(
 	a: readonly string[] | null,
@@ -311,18 +314,18 @@ export function createLabelsController(
 	}
 
 	function rebuildSettlementLabels() {
-		if (
-			!ctx.currentWorld?.settlementRegions ||
-			!ctx.labelMode.settlements ||
-			!ctx.settlementLabelNames
-		) {
+		const currentWorld = ctx.currentWorld
+		const labels = ctx.settlementLabels
+		const locations = labels?.locations ?? currentWorld?.settlementRegions
+		if (!currentWorld || !locations || !ctx.labelMode.settlements || !labels) {
 			ctx.globeSettlementLabels?.clear()
 			ctx.mapSettlementLabels?.clear()
 			return
 		}
+		const world = { ...currentWorld, settlementRegions: locations }
 		ctx.globeSettlementLabels = buildGlobeSettlementLabels(
-			ctx.currentWorld,
-			ctx.settlementLabelNames,
+			world,
+			labels,
 			ctx.camera,
 			settlementLabelPools.globe,
 			labelCullingEnabled,
@@ -330,8 +333,8 @@ export function createLabelsController(
 			ctx.globeSettlementLabels ?? undefined,
 		)
 		ctx.mapSettlementLabels = buildMapSettlementLabels(
-			ctx.currentWorld,
-			ctx.settlementLabelNames,
+			world,
+			labels,
 			ctx.currentMapCenterLongitudeDeg,
 			ctx.currentMapProjectionLatitudeDeg,
 			settlementLabelPools.map,
@@ -348,7 +351,6 @@ export function createLabelsController(
 			if (ctx.mapSettlementLabels.parent !== ctx.scene)
 				ctx.scene.add(ctx.mapSettlementLabels)
 		}
-		const world = ctx.currentWorld
 		const settlementScriptsEnabled =
 			ctx.labelMode.script &&
 			!world.isEarthImport &&
@@ -358,7 +360,7 @@ export function createLabelsController(
 		SETTLEMENT_SCRIPT.update({
 			groups: [ctx.globeSettlementLabels, ctx.mapSettlementLabels],
 			world,
-			names: ctx.settlementLabelNames,
+			names: labels.names,
 			scripts: settlementScriptsEnabled
 				? getHeritageScripts(world)
 				: new Map<number, HeritageScript>(),
@@ -575,9 +577,21 @@ export function createLabelsController(
 		rebuildReligionLabels()
 	}
 
-	function setSettlementNames(names: string[] | null) {
-		if (stringArraysEqual(ctx.settlementLabelNames, names)) return
-		ctx.settlementLabelNames = names
+	function setSettlementLabels(labels: SettlementLabelData | null) {
+		const previous = ctx.settlementLabels
+		if (
+			stringArraysEqual(previous?.names ?? null, labels?.names ?? null) &&
+			numberArraysEqual(
+				previous?.locations ?? null,
+				labels?.locations ?? null,
+			) &&
+			numberArraysEqual(
+				previous?.provinceCounts ?? null,
+				labels?.provinceCounts ?? null,
+			)
+		)
+			return
+		ctx.settlementLabels = labels
 		rebuildSettlementLabels()
 	}
 
@@ -632,7 +646,7 @@ export function createLabelsController(
 		setCultureNames,
 		setHeritageNames,
 		setReligionNames,
-		setSettlementNames,
+		setSettlementLabels,
 		setEarthHistoryLabelPartitions,
 		disposePools,
 	}

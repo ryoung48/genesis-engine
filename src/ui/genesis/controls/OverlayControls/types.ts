@@ -186,6 +186,22 @@ export interface OverlayControlsProps {
 	setShowDaylight?: (v: boolean) => void
 	onEnterSolarSystem?: () => void
 	isEarthImport?: boolean
+	hasMarkets: boolean
+}
+
+export interface EconomyModeSectionProps {
+	colorMode: ColorMode
+	populationMode: SocietyMapMode
+	setPopulationMode: (value: SocietyMapMode) => void
+	setColorMode: (value: ColorMode) => void
+	economyExpanded: boolean
+	setEconomyExpanded: (
+		value: boolean | ((previous: boolean) => boolean),
+	) => void
+	hasMarkets: boolean
+	isEarthImport: boolean
+	tradeGoodsView: TradeGoodsView
+	setTradeGoodsView: (value: TradeGoodsView) => void
 }
 
 export interface SwatchDropdownOption<T extends string> {

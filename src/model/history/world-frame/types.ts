@@ -84,6 +84,7 @@ export interface NationEconomy {
 
 export interface WorldFrame {
 	routes: Route[]
+	markets: Int32Array | null
 	timeMs: number
 	provinceCount: number
 	provinceNation: Int32Array

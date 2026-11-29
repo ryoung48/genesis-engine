@@ -29,7 +29,9 @@ import type {
 	SocietyMapMode,
 } from "@/ui/genesis/shared/map-modes"
 import {
+	type EconomyMapMode,
 	getMapModePrimary,
+	isEconomyMapMode,
 	syncLabelModeToMapMode,
 } from "@/ui/genesis/shared/map-modes"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
@@ -71,6 +73,14 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [societyMode, setSocietyMode] = useState<SocietyMapMode>(
 		initialViewPrefs.societyMode,
 	)
+	const [lastEconomyMode, setLastEconomyMode] =
+		useState<EconomyMapMode>("markets")
+	useEffect(() => {
+		if (isEconomyMapMode({ colorMode, societyMode }))
+			setLastEconomyMode(
+				colorMode === "rawMaterials" ? "rawMaterials" : "markets",
+			)
+	}, [colorMode, societyMode])
 	const [religionMode, setReligionMode] = useState<ReligionMapMode>(
 		initialViewPrefs.religionMode,
 	)
@@ -397,6 +407,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		exportCenterLongitude,
 		geographyMode,
 		lastSocietyColorMode,
+		lastEconomyMode,
 		handleSetDataVariant,
 		labelMode,
 		mapProjectionLatitude,

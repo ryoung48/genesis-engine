@@ -43,6 +43,7 @@ The three history producers are [stored Earth, detailed simulation and default f
 - [Farming arrival and way of life](population/farming.md)
 - [Tech levels](population/tech-levels.md)
 - [Population growth, cities, knowledge and development](population/growth-cities-and-knowledge.md)
+- [Market regions](population/market-regions.md)
 - [Economic output, taxation and state maintenance](population/output-and-taxation.md)
 - [Religions](population/religions.md)
 

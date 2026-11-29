@@ -67,6 +67,7 @@ function getWorldSections({
 	planetStats,
 	worldPopulation,
 	activeWarCount,
+	marketCount,
 	cultureCount,
 	religionCount,
 }: Pick<
@@ -74,6 +75,7 @@ function getWorldSections({
 	| "planetStats"
 	| "worldPopulation"
 	| "activeWarCount"
+	| "marketCount"
 	| "cultureCount"
 	| "religionCount"
 >) {
@@ -133,6 +135,10 @@ function getWorldSections({
 				label: "Religion Count",
 				value: religionCount != null ? religionCount.toLocaleString() : "N/A",
 			},
+			{
+				label: "Market Count",
+				value: marketCount != null ? marketCount.toLocaleString() : "N/A",
+			},
 		],
 	}
 }
@@ -158,6 +164,7 @@ export const WorldDetails: React.FC<WorldDetailsProps> = ({
 	planetStats,
 	worldPopulation,
 	activeWarCount,
+	marketCount,
 	cultureCount,
 	religionCount,
 	nationSizeDistribution,
@@ -181,6 +188,7 @@ export const WorldDetails: React.FC<WorldDetailsProps> = ({
 		planetStats,
 		worldPopulation,
 		activeWarCount,
+		marketCount,
 		cultureCount,
 		religionCount,
 	})
