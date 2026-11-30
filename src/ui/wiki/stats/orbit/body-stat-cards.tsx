@@ -69,6 +69,7 @@ import {
 	temperatureSwatchColor,
 } from "@/ui/wiki/stats/orbit/formatters"
 import { buildSeismologyStats } from "@/ui/wiki/stats/orbit/seismology-stats"
+import { massColor, orbitalPeriodColor } from "@/ui/wiki/stats/orbit/stat-colors"
 import {
 	buildDayLengthStats,
 	buildDirectionalAngleEditorConfig,
@@ -247,7 +248,8 @@ function buildGroupClassStat(
 		{
 			label: "Class",
 			value: classLabel ?? groupLabel,
-			swatchColor: classificationSwatchColor(classification),
+			swatchColor:
+				classificationSwatchColor(classification ?? group) ?? "#94a3b8",
 		},
 	]
 }
@@ -260,7 +262,7 @@ function buildAtmosphereStat(
 	return {
 		label: "Atmosphere",
 		value: parts.base,
-		swatchColor: atmosphereSwatchColor(atmosphere?.code),
+		swatchColor: atmosphereSwatchColor(atmosphere?.code) ?? "#94a3b8",
 		valueAction: parts.qualifier ? (
 			hazard ? (
 				<span>
@@ -396,11 +398,12 @@ function buildBodyStats({
 			valuePrefix: semiMajorAxis.label,
 			value: semiMajorAxis.rangeLabel ? ` · ${semiMajorAxis.rangeLabel}` : "",
 			editor: semiMajorAxis.editor,
-			swatchColor: semiMajorAxis.rangeSwatchColor,
+			swatchColor:
+				semiMajorAxis.rangeSwatchColor ?? orbitalPeriodColor(orbitalPeriodDays),
 		},
 		...(dayLength
 			? []
-			: [{ label: "Period", value: formatDays(orbitalPeriodDays) }]),
+			: [{ label: "Period", value: formatDays(orbitalPeriodDays), swatchColor: orbitalPeriodColor(orbitalPeriodDays) }]),
 		...(dayLength
 			? buildDayLengthStats({
 					...dayLength,
@@ -422,6 +425,10 @@ function buildBodyStats({
 			label: "Inclination",
 			value: `${inclinationDeg.value.toFixed(1)}°`,
 			editor: inclinationDeg.editor,
+			swatchColor: axialTiltSwatchColor({
+				tideLockStatus: undefined,
+				axialTiltDeg: inclinationDeg.value,
+			}),
 		},
 		{
 			label: "Axial Tilt",
@@ -437,19 +444,21 @@ function buildBodyStats({
 			valuePrefix: `${diameterRel.toFixed(2)} R⊕`,
 			value: sizeClass !== undefined ? ` · Size ${sizeClass}` : "",
 			editor: radiusEditor,
-			swatchColor: sizeSwatchColor(sizeClass),
+			swatchColor: sizeSwatchColor(sizeClass) ?? massColor(massRelEarth),
 		},
 		{
 			label: "Mass",
 			valuePrefix: `${massRelEarth.toFixed(3)} M⊕`,
 			value: ` · ${gravityG.toFixed(3)} g`,
+			swatchColor: massColor(massRelEarth),
 		},
 		...(densityEarthRelative !== undefined
 			? [
 					{
 						label: "Density",
 						value: `${densityEarthRelative.toFixed(2)} rhoE${densityDescription ? ` · ${densityDescription}` : ""}`,
-						swatchColor: compositionSwatchColor(densityDescription),
+						swatchColor:
+							compositionSwatchColor(densityDescription) ?? massColor(densityEarthRelative),
 					},
 				]
 			: []),
@@ -465,7 +474,9 @@ function buildBodyStats({
 						valuePrefix: formatHydrosphereValuePrefix(landCoverage),
 						value: formatHydrosphereValueSuffix(hydrosphereCode),
 						editor: landCoverageEditor,
-						swatchColor: hydrosphereSwatchColor(hydrosphereCode),
+						swatchColor:
+							hydrosphereSwatchColor(hydrosphereCode) ??
+							hydrosphereSwatchColor(Math.round((1 - landCoverage) * 10)),
 					},
 				]
 			: []),

@@ -2,7 +2,6 @@ import { useCallback, useMemo } from "react"
 import { HUMIDITY } from "@/model/climate/precipitation/humidity"
 import { HUMIDITY_MARINE } from "@/model/climate/precipitation/humidity/marine"
 import { APPARENT_TEMP } from "@/model/climate/temperature/apparent-temp"
-import { DISTRIBUTION_STATUS } from "@/model/history/distribution/status"
 import { COLOR } from "@/model/history/earth/color"
 import type { RawOrganizationReference } from "@/model/history/earth/data-source/types"
 import { GOVERNMENT } from "@/model/history/earth/government"
@@ -367,7 +366,6 @@ export function useMapColoring(input: MapColoringInput) {
 				cultureColorById: historyCultureColorById ?? undefined,
 				locations: worldForDisplay.locations ?? null,
 				organizationKindById,
-				uninhabitedGray: history.state?.record.pipeline === "distribution",
 			})
 			if (historyColors) {
 				const { regionProvince } = worldForDisplay.provinces
@@ -415,10 +413,6 @@ export function useMapColoring(input: MapColoringInput) {
 				? LAND_STATUS.paintUninhabited({
 						rgb: baseColors,
 						provinceStatus: historyFrame.provinceStatus,
-						distributionOwner:
-							history.state?.record.pipeline === "distribution"
-								? historyFrame.provinceNation
-								: null,
 						regionProvince: worldForDisplay.provinces.regionProvince,
 						elevationKm: worldForDisplay.elevation_km,
 					})
@@ -444,7 +438,6 @@ export function useMapColoring(input: MapColoringInput) {
 		depositsView,
 		tradeGoodsView,
 		organizationKindById,
-		history.state?.record.pipeline,
 	])
 
 	const regionColors = useMemo(() => {
@@ -497,20 +490,12 @@ export function useMapColoring(input: MapColoringInput) {
 		const provinceNation = frame.provinceNation[hoverProvince] ?? -1
 		const owner = isWasteland || provinceNation < 0 ? null : provinceNation
 		const nation = owner === null ? null : (frame.nations.get(owner) ?? null)
-		const statusLabel =
-			isWasteland || history.state.record.pipeline !== "distribution"
-				? null
-				: DISTRIBUTION_STATUS.isStateless({ owner: provinceNation })
-					? "Stateless"
-					: DISTRIBUTION_STATUS.isUninhabited({ owner: provinceNation })
-						? "Uninhabited"
-						: null
 		const nationName =
 			owner !== null
 				? (nation?.name ??
 					history.state.record.nations[owner]?.name ??
 					`nation ${owner}`)
-				: statusLabel
+				: null
 		const nationColor = nation
 			? COLOR.rgb01ToCss([
 					nation.color[0] / 255,
@@ -549,10 +534,6 @@ export function useMapColoring(input: MapColoringInput) {
 
 		const status = LAND_STATUS.statusAt({
 			provinceStatus: frame.provinceStatus,
-			distributionOwner:
-				history.state.record.pipeline === "distribution"
-					? frame.provinceNation
-					: null,
 			province: hoverProvince,
 		})
 		const landStatus =

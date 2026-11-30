@@ -10,14 +10,12 @@ export interface GovernmentRealm {
 	capital: number
 	size: number
 	waterAccess: number
-	habitability: number
 }
 
 export interface GovernmentInputs {
 	seed: number
 	seeds: ArrayLike<number>
 	size: Int32Array
-	habitability: Float32Array
 	waterAccess: Uint8Array
 }
 
@@ -43,10 +41,10 @@ export interface FixGovernmentParams {
 		GenesisNationHierarchy,
 		"seeds" | "size" | "nationColonizer" | "governmentType" | "assignment"
 	>
+	colonyRoot: Int32Array
 	techLevel: Float32Array
 	leadingTechLevel: number
 	seed: number
-	habitability: Float32Array
 	waterAccess: Uint8Array
 }
 

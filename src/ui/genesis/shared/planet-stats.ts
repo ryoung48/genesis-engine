@@ -234,7 +234,6 @@ export function computePlanetStats(
 		riverCount = seenIds.size
 	}
 
-
 	const pressureValue = activeParams?.pressure ?? params.pressure
 	const isTidal = (activeParams?.tideLock ?? params.tideLock)?.type === "solar"
 	const retrograde =

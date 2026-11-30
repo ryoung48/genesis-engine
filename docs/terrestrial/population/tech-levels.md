@@ -1,8 +1,8 @@
 # Tech levels
 
-A generated world is requested by one number: the target tech level, the world maximum province TL on the GURPS ladder (TL0–TL12). The model derives the population-weighted world-average tech level **T̄** from it. Everything else on this page follows from T̄. The code is `src/model/society/tech-level/` (`TECH_LEVEL`, with the province spread in `TECH_SPREAD`). The plan is `plans/archive/tech-levels.md`.
+A generated world is requested by one number: the target tech level, the world maximum province TL on the model's own TL0–TL12 scale. The model derives the population-weighted world-average tech level **T̄** from it. Everything else on this page follows from T̄. The code is `src/model/society/tech-level/` (`TECH_LEVEL`, with the province spread in `TECH_SPREAD`). The plan is `plans/archive/tech-levels.md`.
 
-Every TL is named from one descriptor scale (`TECH_LEVEL.describe`), used by the slider and the hover. Each band has an index. The bands that open a new era are pinned to the GURPS rung boundaries, and the index is interpolated linearly in between:
+Every TL is named from one descriptor scale (`TECH_LEVEL.describe`), used by the slider and the hover. Each band has an index. Whole TLs from 0 to 7 have fixed indices, and the index is interpolated linearly in between:
 
 | Index | Starts at TL | Descriptor | Hallmarks |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Every TL is named from one descriptor scale (`TECH_LEVEL.describe`), used by the
 | 80 | 6 | Machine Age | electricity, combustion engines, aviation |
 | 90 | 7 and above | Space Age | computers, nuclear power, spaceflight |
 
-The GURPS ladder still sets the numbers (energy per person, urban share, city size); the descriptor only names them.
+The TL number sets energy per person, urban share and city size; the descriptor only names it.
 
 ## Request and era
 
@@ -55,7 +55,7 @@ The request does not pick an Earth date. It picks a level of progress, and the p
 - **Evaluation.** A way-of-life reader prepares the year-independent land potentials and farm density capacity once per search. The clock aggregates province readings directly, retaining the Float32 rounding used by map fields without allocating a world field for each trial year. Prepared values belong to that search and are discarded before later farming changes.
 - **Clock.** The search reads the farming state before the crop exchange, the modern-farming ramps and the livestock voyages (`FarmingResult.startClock`, the same pre-voyage clock that dates the ocean year), so the start year cannot depend on land those later steps fill in. Otherwise a world that reaches the ocean year would date its own start by farmland that exists only because of that start's ocean year. On the internal timeline, seed 1311714991 at 7.8 started at 7002 on this clock (7228 with the crop exchange counted, 7842 with the modern ramps counted).
 - **Users of the start year.** Settled land (arrival at or before the start, for every preset), the population weights, held land, TL starting points, and the map's default date.
-- **Planet calendar.** Year 1 is the year the planet's own world reaches leading TL 2.5, where Earth's leading powers stood around 1 CE (`PLANET_CALENDAR`, `src/model/society/planet-calendar/`). Migration and farming are simulated on a fixed internal timeline, whose constants (first migration, sea voyages, the first farming) are the years quoted in their documents; every year they produce is then moved onto the planet calendar by one offset, so durations and order are unchanged. The start year, arrival, contact, farming and cradle years, history dates and map labels all use it. Dates are shown as BCE and CE. The distribution pipeline keeps the internal timeline.
+- **Planet calendar.** Year 1 is the year the planet's own world reaches leading TL 2.5, where Earth's leading powers stood around 1 CE (`PLANET_CALENDAR`, `src/model/society/planet-calendar/`). Migration and farming are simulated on a fixed internal timeline, whose constants (first migration, sea voyages, the first farming) are the years quoted in their documents; every year they produce is then moved onto the planet calendar by one offset, so durations and order are unchanged. The start year, arrival, contact, farming and cradle years, history dates and map labels all use it. Dates are shown as BCE and CE.
 - **Example.** The verification world (seed 14963991, 204,000 points) first farms in 10,302 BCE. It reaches leading TL 1.4 in 4748 BCE, TL 2.5 in 1 CE (by definition) and TL 3.15 in 937 CE. At TL 0.5 only 28% of its habitable land is settled.
 
 ## World population
@@ -158,7 +158,7 @@ The final city sizes use each realm's population-weighted TL (`TECH_LEVEL.realmL
 
 ## State-held land and realm sizes
 
-The start's state-held share of settled land (`TECH_LEVEL.stateHeld`) is interpolated by T̄. Procedural nation placement uses the country-count shares and conditional area means from [distribution history](../politics/distribution-history.md#measured-targets). It maps T̄ to the corresponding reference year and projects the historical distribution onto the state-held area in units of 10,000 km². Thus a larger state-held area produces more target nations at the same reference profile. Placement grows each nation by the physical area of its provinces; indivisible provinces, available capitals and geography can prevent an exact match. `TECH_LEVEL.sizePlan` supplies the fallback province-count profile for callers without physical areas.
+The start's state-held share of settled land (`TECH_LEVEL.stateHeld`) is interpolated by T̄. Procedural nation placement uses the country-count shares and conditional area means from [nation size calibration](../politics/distribution-history.md#measured-targets). It maps T̄ to the corresponding reference year and projects the historical distribution onto the state-held area in units of 10,000 km². Thus a larger state-held area produces more target nations at the same reference profile. Placement grows each nation by the physical area of its provinces; indivisible provinces, available capitals and geography can prevent an exact match. `TECH_LEVEL.sizePlan` supplies the fallback province-count profile for callers without physical areas.
 
 **State-held share:**
 
@@ -181,11 +181,13 @@ The start's state-held share of settled land (`TECH_LEVEL.stateHeld`) is interpo
 | 2.1 | EU4 476 | 1.67 | 10.77 | 12.85 | 13.71 | 15.41 | 13.68 | 31.91 | 280 |
 | 2.35 | EU4 867 | 1.44 | 9.14 | 12.25 | 18.53 | 21.90 | 23.32 | 13.42 | 250 |
 | 2.45 | EU4 1066 | 2.63 | 9.44 | 12.83 | 24.79 | 15.13 | 10.93 | 24.25 | 224 |
-| 3.5 | EU4 1701 | 1.34 | 3.97 | 6.62 | 11.60 | 7.64 | 8.85 | 59.98 | 794 |
-| 5.1 | EU4 1914 | 0.17 | 0.72 | 0.69 | 3.04 | 2.34 | 5.39 | 87.64 | 788 |
-| 6.866666667 | EU4 2025 (leader TL 7.8) | 0.21 | 0.60 | 1.19 | 3.97 | 6.95 | 14.35 | 72.73 | 599 |
+| 3.0 | EU4 1500 | 2.94 | 8.85 | 10.99 | 24.79 | 12.54 | 15.66 | 24.24 | 293 |
+| 3.27 | EU4 1600 | 2.05 | 5.91 | 8.23 | 17.90 | 12.78 | 7.27 | 45.85 | 450 |
+| 3.5 | EU4 1701 | 1.62 | 4.49 | 7.18 | 12.18 | 10.35 | 9.46 | 54.71 | 648 |
+| 5.1 | EU4 1914 | 0.41 | 1.10 | 1.14 | 4.99 | 4.22 | 11.37 | 76.76 | 595 |
+| 6.866666667 | EU4 2025 (leader TL 7.8) | 0.30 | 0.62 | 1.23 | 4.05 | 6.90 | 14.26 | 72.64 | 598 |
 
-- **EU4 rows** are country count × conditional mean size from [distribution history](../politics/distribution-history.md), renormalised to land.
+- **EU4 rows** are country count × conditional mean size from [nation size calibration](../politics/distribution-history.md), renormalised to land. Colonies and company holdings count as their own realms. The 1500 and 1600 anchors follow the population table's leader levels: 4.1 at 1500 (T̄ 3.0), and 4.4 at 1600, interpolated toward 5.0 at 1800 (T̄ 3.27).
 - **Neolithic and Bronze rows** are the old era weights and have no recorded source. The old Iron Age weights were dropped.
 - **Above leader TL 7.8** the 2025 shape is held flat. The 1914 row remains at average TL 5.1 (leader TL 6.19); the profile interpolates between it and the 2025 row.
 - **101+ upper bound.** `NATIONS` spreads a bucket's realms evenly between its bounds, so the bound is 2 × EU4's mean 101+ size − 101.

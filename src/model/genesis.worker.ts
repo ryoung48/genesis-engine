@@ -1,8 +1,5 @@
-import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
 /// <reference lib="webworker" />
 
-import { DISTRIBUTION_ENGINE } from "@/model/history/distribution/engine"
-import type { DistributionEngine } from "@/model/history/distribution/engine/types"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { JOURNAL } from "@/model/history/sim/engine/journal"
 import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
@@ -40,9 +37,7 @@ let historyState: HistoryState | null = null
 let historyRng: ReturnType<typeof HISTORY_RNG.createHistoryRng> | null = null
 let historyTime = 0
 let simulationRunning = false
-let distributionEngine: DistributionEngine | null = null
 let historySession = 0
-let distributionPlaying = false
 let simulationRun = 0
 
 function getProgressLabel(label: string): string {
@@ -290,7 +285,6 @@ function serializeWorld(
 		development: world.development,
 		urbanPopulation: world.urbanPopulation,
 		population: world.population,
-		historyMigration: world.historyMigration,
 		farming: world.farming,
 		dtr_annual: world.dtr_annual,
 		dtr_monthly: world.dtr_monthly,
@@ -645,21 +639,6 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 	}
 	if (world.development) add(world.development.buffer)
 	if (world.urbanPopulation) add(world.urbanPopulation.buffer)
-	if (world.historyMigration.pipeline === "distribution") {
-		const m = world.historyMigration.data
-		add(
-			m.arrivalYear.buffer,
-			m.continuousArrival.buffer,
-			m.predecessor.buffer,
-			m.edgeKind.buffer,
-			m.arrivalTier.buffer,
-			m.order.buffer,
-			m.componentId.buffer,
-			m.areaKm2.buffer,
-			m.suitability.buffer,
-			m.contactYear.buffer,
-		)
-	}
 	if (world.farming)
 		add(
 			world.farming.farmingYear.buffer,
@@ -710,64 +689,6 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 	}
 
 	if (message.type === "simulate") {
-		if (distributionEngine) {
-			if (distributionPlaying || distributionEngine.year >= 2025) return
-			const engine = distributionEngine,
-				session = historySession
-			simulationRunning = true
-			distributionPlaying = true
-			void DISTRIBUTION_ENGINE.play({
-				engine,
-				isCurrent: () => session === historySession,
-				isRunning: () => simulationRunning,
-				onBatch: (batch) =>
-					self.postMessage({
-						type: "distribution-progress",
-						session,
-						batch,
-					} satisfies GenesisWorkerResponse),
-				onPaused: (timeMs) =>
-					self.postMessage({
-						type: "history-stopped",
-						session,
-						timeMs,
-						complete: false,
-					} satisfies GenesisWorkerResponse),
-				batchYears: 20,
-				yieldYear: () =>
-					new Promise((resolve) =>
-						setTimeout(
-							resolve,
-							engine.year <= DISTRIBUTION_TARGETS.firstStateYear ? 100 : 0,
-						),
-					),
-			})
-				.then(() => {
-					if (session !== historySession) return
-					distributionPlaying = false
-					if (engine.year === 2025) {
-						simulationRunning = false
-						self.postMessage({
-							type: "history-stopped",
-							session,
-							timeMs: engine.history.record.maxTimeMs,
-							complete: true,
-						} satisfies GenesisWorkerResponse)
-					}
-				})
-				.catch((error) => {
-					if (session === historySession) {
-						distributionPlaying = false
-						simulationRunning = false
-						self.postMessage({
-							type: "error",
-							message: String(error),
-						} satisfies GenesisWorkerResponse)
-					}
-				})
-			return
-		}
-
 		if (!historyState || !historyRng) {
 			self.postMessage({
 				type: "error",
@@ -841,8 +762,6 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 	historySession++
 	const generationSession = historySession
 	simulationRunning = false
-	distributionPlaying = false
-	distributionEngine = null
 	const progressCb = (label: string, pct?: number) => {
 		if (generationSession !== historySession) return
 		const progressLabel = getProgressLabel(label)
@@ -887,7 +806,6 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 		historyTime = 0
 		simulationRunning = false
 		if (
-			generated.params.historyPipeline !== "distribution" &&
 			!generated.isEarthImport &&
 			generated.nations &&
 			generated.provinces &&
@@ -966,11 +884,6 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 			children: preparationTimings,
 		})
 		world.timings = generated.timings
-		if (
-			!generated.isEarthImport &&
-			generated.params.historyPipeline === "distribution"
-		)
-			distributionEngine = DISTRIBUTION_ENGINE.create({ world })
 		const journal = historyState?.journal ?? []
 		self.postMessage(
 			{
@@ -978,9 +891,7 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 				world,
 				history: generated.isEarthImport
 					? { pipeline: "earth" }
-					: distributionEngine
-						? { pipeline: "distribution", state: distributionEngine.history }
-						: { pipeline: "simulation", journal },
+					: { pipeline: "simulation", journal },
 			} satisfies GenesisWorkerResponse,
 			[...buildTransferList(world), ...JOURNAL.transferList(journal)],
 		)

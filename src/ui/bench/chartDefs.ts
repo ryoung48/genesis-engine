@@ -162,7 +162,7 @@ const FAMILY_REPRESENTATIVE: Record<DrilldownFamily, GovernmentType> = {
 	monarchy: "feudal_monarchy",
 	republic: "oligarchic_republic",
 	theocracy: "theocracy",
-	colonial: "crown_colony",
+	colonial: "colonial_nation",
 }
 
 export function familyLabel(family: DrilldownFamily): string {

@@ -18412,5 +18412,1787 @@
 		"initialGovernmentType": "tribal",
 		"primaryCulture": "iberi",
 		"religion": "druidism"
+	},
+	{
+		"tag": "co_algeria",
+		"name": "French Algeria",
+		"color": [20, 39, 214],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_angola",
+		"name": "Angola",
+		"color": [130, 218, 219],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_australian_new_guinea",
+		"name": "Territory of Papua and New Guinea",
+		"color": [167, 70, 88],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_bahamas",
+		"name": "Bahamas",
+		"color": [217, 16, 56],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_barbados",
+		"name": "Barbados",
+		"color": [199, 89, 14],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_basutoland",
+		"name": "Basutoland",
+		"color": [255, 43, 94],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_bechuanaland",
+		"name": "Bechuanaland",
+		"color": [255, 133, 106],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_belgian_congo",
+		"name": "Belgian Congo",
+		"color": [223, 255, 72],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_bencoolen",
+		"name": "East India Company: Bencoolen",
+		"color": [220, 16, 38],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_bengal_presidency",
+		"name": "East India Company: Bengal",
+		"color": [245, 158, 117],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_bermuda",
+		"name": "Bermuda",
+		"color": [246, 130, 132],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_bombay_presidency",
+		"name": "East India Company: Bombay",
+		"color": [195, 14, 17],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_brazil",
+		"name": "State of Brazil",
+		"color": [69, 146, 202],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_bahrain",
+		"name": "British Bahrain",
+		"color": [255, 84, 85],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_burma",
+		"name": "British Burma",
+		"color": [255, 32, 96],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_columbia",
+		"name": "British Columbia",
+		"color": [202, 66, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_curacao",
+		"name": "British Curacao",
+		"color": [255, 36, 66],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_cyprus",
+		"name": "British Cyprus",
+		"color": [230, 67, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_egypt",
+		"name": "British Egypt",
+		"color": [255, 24, 20],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_guiana",
+		"name": "British Guiana",
+		"color": [221, 18, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_honduras",
+		"name": "British Honduras",
+		"color": [244, 105, 111],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_india",
+		"name": "British India",
+		"color": [255, 35, 111],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_iraq",
+		"name": "Mandatory Iraq",
+		"color": [255, 12, 84],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_kenya",
+		"name": "British East Africa",
+		"color": [221, 0, 73],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_liaodong",
+		"name": "British Liaodong",
+		"color": [246, 84, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_libya",
+		"name": "British-administered Libya",
+		"color": [255, 111, 157],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_malaya",
+		"name": "British Malaya",
+		"color": [255, 28, 67],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_moluccas",
+		"name": "British Moluccas",
+		"color": [255, 98, 73],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_new_guinea",
+		"name": "British New Guinea",
+		"color": [244, 49, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_palestine",
+		"name": "Mandatory Palestine",
+		"color": [255, 69, 135],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_qatar",
+		"name": "British Qatar",
+		"color": [247, 0, 48],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_somaliland",
+		"name": "British Somaliland",
+		"color": [255, 60, 85],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_british_uganda",
+		"name": "Uganda Protectorate",
+		"color": [216, 42, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_candia",
+		"name": "Kingdom of Candia",
+		"color": [115, 210, 176],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_cape_colony",
+		"name": "Cape Colony",
+		"color": [255, 16, 24],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_cape_verde",
+		"name": "Portuguese Cape Verde",
+		"color": [85, 164, 206],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_carolina",
+		"name": "Carolina",
+		"color": [193, 57, 14],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_ceylon",
+		"name": "Ceylon",
+		"color": [255, 62, 7],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_chile",
+		"name": "Captaincy General of Chile",
+		"color": [248, 176, 122],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_christmas_island",
+		"name": "Christmas Island",
+		"color": [192, 106, 104],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_colony_new_zealand",
+		"name": "Colony of New Zealand",
+		"color": [255, 73, 65],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_columbia_district",
+		"name": "Hudson's Bay Company Columbia District",
+		"color": [255, 96, 111],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_comoros",
+		"name": "French Comoros",
+		"color": [82, 92, 239],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_connecticut",
+		"name": "Connecticut",
+		"color": [238, 88, 21],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_cuba",
+		"name": "Captaincy General of Cuba",
+		"color": [249, 214, 117],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_danish_gold_coast",
+		"name": "Danish Gold Coast",
+		"color": [154, 54, 80],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_danish_greenland",
+		"name": "Danish Greenland",
+		"color": [220, 172, 155],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_danish_west_indies",
+		"name": "Danish West Indies",
+		"color": [205, 129, 112],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_delaware",
+		"name": "Delaware",
+		"color": [210, 75, 15],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_district_alaska",
+		"name": "Alaska",
+		"color": [36, 76, 144],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_angola",
+		"name": "Dutch West India Company: Angola",
+		"color": [232, 192, 127],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_antilles",
+		"name": "Dutch West India Company: Antilles",
+		"color": [235, 210, 143],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_brazil",
+		"name": "Dutch West India Company: Brazil",
+		"color": [195, 171, 35],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_cape_colony",
+		"name": "Dutch Cape Colony",
+		"color": [219, 153, 53],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_east_indies",
+		"name": "Dutch East Indies",
+		"color": [219, 181, 49],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_gold_coast",
+		"name": "Dutch West India Company: Gold Coast",
+		"color": [232, 151, 123],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_guiana",
+		"name": "Dutch West India Company: Essequibo and Demerara",
+		"color": [234, 153, 136],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_newfoundland",
+		"name": "Dutch Newfoundland",
+		"color": [223, 99, 75],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_dutch_south_asia",
+		"name": "Dutch Ceylon and India",
+		"color": [234, 150, 135],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_east_florida",
+		"name": "East Florida",
+		"color": [240, 0, 61],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_equatorial_africa",
+		"name": "French Equatorial Africa",
+		"color": [92, 125, 239],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_eritrea",
+		"name": "Italian Eritrea",
+		"color": [108, 176, 91],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_estado_da_india",
+		"name": "Portuguese State of India",
+		"color": [44, 101, 156],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_falklands",
+		"name": "Falkland Islands",
+		"color": [255, 93, 122],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_fiji",
+		"name": "Fiji",
+		"color": [210, 45, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_france_antarctique",
+		"name": "France Antarctique",
+		"color": [33, 19, 197],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_antilles",
+		"name": "French Antilles",
+		"color": [75, 101, 238],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_cameroon",
+		"name": "French Cameroon",
+		"color": [86, 121, 239],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_falklands",
+		"name": "French Falklands",
+		"color": [93, 148, 240],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_fezzan",
+		"name": "French Fezzan",
+		"color": [122, 129, 242],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_florida",
+		"name": "French Florida",
+		"color": [53, 21, 221],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_guiana",
+		"name": "French Guiana",
+		"color": [22, 70, 227],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_india",
+		"name": "French India",
+		"color": [31, 85, 234],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_pacific",
+		"name": "French Pacific Territories",
+		"color": [105, 115, 241],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_somaliland",
+		"name": "French Somaliland",
+		"color": [20, 114, 206],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_southern",
+		"name": "French Southern Lands",
+		"color": [70, 75, 237],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_syria",
+		"name": "Mandatory Syria and Lebanon",
+		"color": [21, 56, 218],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_french_togo",
+		"name": "French Togoland",
+		"color": [97, 154, 240],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_gambia",
+		"name": "Gambia",
+		"color": [255, 94, 64],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_genoese_corsica",
+		"name": "Genoese Corsica",
+		"color": [170, 143, 32],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_genoese_lesbos",
+		"name": "Genoese Lesbos",
+		"color": [225, 199, 95],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_georgia",
+		"name": "Georgia",
+		"color": [244, 31, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_german_east_africa",
+		"name": "German East Africa",
+		"color": [72, 119, 149],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_german_new_guinea",
+		"name": "German New Guinea",
+		"color": [153, 206, 196],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_german_swa",
+		"name": "German South West Africa",
+		"color": [96, 178, 158],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_german_togo",
+		"name": "German Togoland",
+		"color": [106, 169, 183],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_gold_coast",
+		"name": "Gold Coast",
+		"color": [182, 0, 29],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_grao_para",
+		"name": "State of Grao-Para and Maranhao",
+		"color": [130, 166, 219],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_guatemala",
+		"name": "Captaincy General of Guatemala",
+		"color": [247, 224, 95],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_hawaii",
+		"name": "Territory of Hawaii",
+		"color": [150, 177, 228],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_hong_kong",
+		"name": "Hong Kong",
+		"color": [255, 31, 23],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_ifni",
+		"name": "Ifni",
+		"color": [246, 229, 28],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_indian_ocean",
+		"name": "British Indian Ocean Islands",
+		"color": [246, 0, 47],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_indochina",
+		"name": "French Indochina",
+		"color": [119, 172, 242],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_italian_aegean",
+		"name": "Italian Aegean Islands",
+		"color": [117, 165, 80],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_italian_ethiopia",
+		"name": "Italian Ethiopia",
+		"color": [122, 146, 70],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_italian_libya",
+		"name": "Italian Libya",
+		"color": [154, 201, 144],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_italian_somaliland",
+		"name": "Italian Somaliland",
+		"color": [91, 136, 66],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_jamaica",
+		"name": "Jamaica",
+		"color": [242, 119, 76],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_japanese_east_indies",
+		"name": "Japanese-occupied East Indies",
+		"color": [202, 61, 85],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_japanese_korea",
+		"name": "Japanese Korea",
+		"color": [200, 60, 55],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_japanese_taiwan",
+		"name": "Japanese Taiwan",
+		"color": [211, 108, 93],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_kamerun",
+		"name": "Kamerun",
+		"color": [88, 175, 171],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_karafuto",
+		"name": "Karafuto",
+		"color": [162, 55, 44],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_kwantung",
+		"name": "Kwantung Leased Territory",
+		"color": [201, 56, 95],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_leeward_islands",
+		"name": "British Leeward Islands",
+		"color": [244, 124, 97],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_louisiana",
+		"name": "French Louisiana",
+		"color": [106, 132, 241],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_macau",
+		"name": "Macau",
+		"color": [45, 91, 158],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_madagascar",
+		"name": "French Madagascar",
+		"color": [21, 74, 219],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_madras_presidency",
+		"name": "East India Company: Madras",
+		"color": [244, 149, 97],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_maldives",
+		"name": "British Maldives",
+		"color": [255, 142, 81],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_maryland",
+		"name": "Maryland",
+		"color": [245, 165, 114],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_mascarenes",
+		"name": "French Mascarene Islands",
+		"color": [128, 145, 243],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_massachusetts",
+		"name": "Massachusetts Bay",
+		"color": [184, 36, 13],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_mauritius",
+		"name": "Mauritius",
+		"color": [255, 139, 111],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_mosquito_coast",
+		"name": "Mosquito Coast",
+		"color": [210, 0, 44],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_mozambique",
+		"name": "Portuguese Mozambique",
+		"color": [55, 149, 193],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_natal",
+		"name": "Natal",
+		"color": [255, 66, 89],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_brunswick",
+		"name": "New Brunswick",
+		"color": [229, 14, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_france",
+		"name": "New France",
+		"color": [33, 70, 234],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_granada",
+		"name": "Viceroyalty of New Granada",
+		"color": [230, 150, 12],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_hampshire",
+		"name": "New Hampshire",
+		"color": [213, 35, 15],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_jersey",
+		"name": "New Jersey",
+		"color": [168, 12, 53],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_netherland",
+		"name": "Dutch West India Company: New Netherland",
+		"color": [232, 195, 126],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_south_wales",
+		"name": "New South Wales",
+		"color": [255, 116, 127],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_spain",
+		"name": "Viceroyalty of New Spain",
+		"color": [247, 191, 92],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_sweden",
+		"name": "New Sweden",
+		"color": [102, 179, 248],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_new_york",
+		"name": "New York",
+		"color": [246, 129, 156],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_newfoundland",
+		"name": "Newfoundland",
+		"color": [177, 13, 20],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_nigeria",
+		"name": "Nigeria",
+		"color": [187, 0, 55],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_north_borneo",
+		"name": "North Borneo",
+		"color": [194, 0, 5],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_north_carolina",
+		"name": "North Carolina",
+		"color": [231, 0, 77],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_northern_rhodesia",
+		"name": "Northern Rhodesia",
+		"color": [255, 58, 3],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_nova_scotia",
+		"name": "Nova Scotia",
+		"color": [243, 93, 132],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_nyasaland",
+		"name": "Nyasaland",
+		"color": [189, 0, 65],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_nz_pacific",
+		"name": "New Zealand Pacific Territories",
+		"color": [201, 142, 222],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_pennsylvania",
+		"name": "Pennsylvania",
+		"color": [246, 148, 136],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_peru",
+		"name": "Viceroyalty of Peru",
+		"color": [246, 180, 40],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_philippines",
+		"name": "Captaincy General of the Philippines",
+		"color": [228, 130, 12],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_portuguese_gold_coast",
+		"name": "Portuguese Gold Coast",
+		"color": [56, 176, 195],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_portuguese_guinea",
+		"name": "Portuguese Guinea",
+		"color": [49, 106, 173],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_portuguese_timor",
+		"name": "Portuguese Timor",
+		"color": [49, 170, 173],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_puerto_rico",
+		"name": "Puerto Rico",
+		"color": [184, 158, 8],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_qingdao",
+		"name": "Kiautschou Bay",
+		"color": [113, 185, 187],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_quebec",
+		"name": "Province of Quebec",
+		"color": [244, 106, 114],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_queensland",
+		"name": "Queensland",
+		"color": [223, 0, 4],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_rhode_island",
+		"name": "Rhode Island",
+		"color": [241, 56, 101],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_rio_de_la_plata",
+		"name": "Viceroyalty of the Rio de la Plata",
+		"color": [247, 182, 98],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_ruanda_urundi",
+		"name": "Ruanda-Urundi",
+		"color": [244, 255, 11],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_ruperts_land",
+		"name": "Hudson's Bay Company",
+		"color": [244, 100, 103],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_russian_america",
+		"name": "Russian-American Company",
+		"color": [131, 182, 103],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_saint_domingue",
+		"name": "Saint-Domingue",
+		"color": [25, 87, 233],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_santo_domingo",
+		"name": "Santo Domingo",
+		"color": [187, 214, 9],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_sao_tome",
+		"name": "Sao Tome",
+		"color": [67, 149, 201],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_sarawak",
+		"name": "Sarawak",
+		"color": [255, 36, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_seychelles",
+		"name": "Seychelles",
+		"color": [191, 0, 47],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_sierra_leone",
+		"name": "Sierra Leone",
+		"color": [255, 97, 145],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_south_australia",
+		"name": "South Australia",
+		"color": [202, 0, 6],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_south_carolina",
+		"name": "South Carolina",
+		"color": [255, 128, 141],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_south_seas",
+		"name": "Japanese South Seas Mandate",
+		"color": [209, 85, 94],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_south_west_africa",
+		"name": "South West Africa",
+		"color": [189, 98, 57],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_southern_rhodesia",
+		"name": "Southern Rhodesia",
+		"color": [179, 7, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_spanish_florida",
+		"name": "Spanish Florida",
+		"color": [191, 172, 10],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_spanish_formosa",
+		"name": "Spanish Formosa",
+		"color": [247, 204, 96],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_spanish_guinea",
+		"name": "Spanish Guinea",
+		"color": [246, 197, 89],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_spanish_louisiana",
+		"name": "Spanish Louisiana",
+		"color": [224, 219, 12],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_spanish_morocco",
+		"name": "Spanish Morocco",
+		"color": [195, 121, 10],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_spanish_sahara",
+		"name": "Spanish Sahara",
+		"color": [243, 245, 70],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_st_helena",
+		"name": "East India Company: St Helena",
+		"color": [240, 83, 52],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_st_helena_crown",
+		"name": "St Helena",
+		"color": [255, 96, 125],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_straits",
+		"name": "Straits Settlements",
+		"color": [229, 81, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_sudan",
+		"name": "Anglo-Egyptian Sudan",
+		"color": [255, 113, 55],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_suriname",
+		"name": "Suriname",
+		"color": [235, 194, 145],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_swaziland",
+		"name": "Swaziland",
+		"color": [255, 21, 78],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_swedish_gold_coast",
+		"name": "Swedish Gold Coast",
+		"color": [8, 61, 171],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_tanganyika",
+		"name": "Tanganyika",
+		"color": [255, 90, 59],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_tangier",
+		"name": "English Tangier",
+		"color": [241, 104, 59],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_tasmania",
+		"name": "Tasmania",
+		"color": [255, 10, 39],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_tranquebar",
+		"name": "Danish India",
+		"color": [192, 87, 76],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_transjordan",
+		"name": "Transjordan",
+		"color": [255, 47, 78],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_transvaal",
+		"name": "Transvaal",
+		"color": [255, 124, 136],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_trinidad",
+		"name": "Trinidad",
+		"color": [242, 67, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_upper_canada",
+		"name": "Upper Canada",
+		"color": [231, 64, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_us_pacific",
+		"name": "United States Pacific Territories",
+		"color": [72, 200, 209],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_us_philippines",
+		"name": "United States Philippines",
+		"color": [96, 138, 215],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_us_puerto_rico",
+		"name": "Puerto Rico",
+		"color": [43, 119, 172],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_us_virgin_islands",
+		"name": "United States Virgin Islands",
+		"color": [50, 131, 198],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_venetian_cyprus",
+		"name": "Venetian Cyprus",
+		"color": [68, 195, 166],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_venetian_negroponte",
+		"name": "Venetian Negroponte",
+		"color": [50, 154, 132],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_venezuela",
+		"name": "Captaincy General of Venezuela",
+		"color": [228, 146, 12],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_victoria",
+		"name": "Victoria",
+		"color": [255, 34, 51],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_virginia",
+		"name": "Virginia",
+		"color": [244, 99, 103],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_voc_indies",
+		"name": "Dutch East India Company",
+		"color": [227, 139, 98],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "republic",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_west_africa",
+		"name": "French West Africa",
+		"color": [30, 17, 175],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_west_florida",
+		"name": "West Florida",
+		"color": [242, 33, 0],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_western_australia",
+		"name": "Western Australia",
+		"color": [255, 120, 56],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_western_pacific",
+		"name": "British Western Pacific Territories",
+		"color": [255, 71, 100],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
+	},
+	{
+		"tag": "co_windward_islands",
+		"name": "British Windward Islands",
+		"color": [206, 15, 42],
+		"graphicalCulture": "westerngfx",
+		"initialGovernmentType": "monarchy",
+		"primaryCulture": null,
+		"religion": null
 	}
 ]

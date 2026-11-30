@@ -12,7 +12,6 @@ import { BENCH_TARGETS } from "@/bench/targets"
 import type { TargetWindow } from "@/bench/targets/types"
 import type {
 	CompareParams,
-	CountryCountsParams,
 	DiagnosticsParams,
 	FlattenParams,
 	JsonObject,
@@ -41,6 +40,8 @@ function diagnostics({ report, seed }: DiagnosticsParams): JsonObject {
 
 function read(path: string): SavedReport {
 	const data: JsonObject = JSON.parse(readFileSync(path, "utf8"))
+	if (data.pipeline !== undefined && data.pipeline !== "simulation")
+		throw new Error(`Not a detailed history report: ${path}`)
 	const seeds = Object.keys(data)
 		.filter((key) => /^\d+$/.test(key))
 		.sort()
@@ -76,11 +77,7 @@ function read(path: string): SavedReport {
 		if (
 			typeof start !== "number" ||
 			typeof end !== "number" ||
-			(data.pipeline === "distribution"
-				? Array.isArray(diag.annual) && object(diag.annual.at(-1)).year === end
-					? diag.annual.length
-					: -1
-				: end - start) !== diag.annualTicks.length ||
+			end - start !== diag.annualTicks.length ||
 			diag.completed === false
 		)
 			throw new Error(`Partial report: ${path}, seed ${seed}`)
@@ -129,9 +126,7 @@ function configuration(report: SavedReport): JsonObject {
 			from: object(windows[0]).from,
 			to: object(windows.at(-1)).to,
 			lateKnowledgeBand: diag.lateKnowledgeBand ?? null,
-			frameCadence:
-				diag.frameCadence ??
-				(report.data.pipeline === "distribution" ? 1 : null),
+			frameCadence: diag.frameCadence ?? null,
 		}
 	}
 	return result
@@ -231,37 +226,7 @@ function tickSummary(value: JsonValue | undefined): JsonObject {
 	}
 }
 
-function countryCounts({
-	report,
-	seed,
-}: CountryCountsParams): Map<number, number> {
-	const result = new Map<number, number>(),
-		diag = diagnostics({ report, seed })
-	if (report.data.pipeline === "distribution") {
-		for (const value of [
-			diag.initial,
-			...(Array.isArray(diag.annual) ? diag.annual : []),
-		]) {
-			const row = object(value)
-			if (typeof row.year === "number" && typeof row.count === "number")
-				result.set(row.year, row.count)
-		}
-	} else
-		for (const value of Array.isArray(report.data[seed])
-			? report.data[seed]
-			: []) {
-			const row = object(value)
-			if (typeof row.to === "number" && typeof row.sovereigns === "number")
-				result.set(row.to, row.sovereigns)
-		}
-	return result
-}
-
 function metrics({ current, previous }: ReportPair): MetricRow[] {
-	const crossPipeline =
-		previous &&
-		(current.data.pipeline ?? "simulation") !==
-			(previous.data.pipeline ?? "simulation")
 	const rows: MetricRow[] = []
 	addRows({
 		before: previous ? configuration(previous) : undefined,
@@ -281,23 +246,6 @@ function metrics({ current, previous }: ReportPair): MetricRow[] {
 					return [`${row.from}–${row.to}`, row]
 				}),
 			)
-		const countryBefore = previous
-			? countryCounts({ report: previous, seed })
-			: new Map<number, number>()
-		const countryAfter = countryCounts({ report: current, seed })
-		if (crossPipeline)
-			for (const year of new Set([
-				...countryBefore.keys(),
-				...countryAfter.keys(),
-			]))
-				if (countryBefore.has(year) && countryAfter.has(year))
-					rows.push({
-						before: countryBefore.get(year),
-						after: countryAfter.get(year),
-						section: "Shared political statistics",
-						period: `${seed} / year ${year}`,
-						metric: "independentCountries",
-					})
 		const a = windows(previous)
 		const b = windows(current)
 		for (const period of new Set([...a.keys(), ...b.keys()])) {
@@ -430,91 +378,6 @@ function metrics({ current, previous }: ReportPair): MetricRow[] {
 			period: `${seed} / whole run`,
 			rows,
 		})
-		if (
-			current.data.pipeline === "distribution" ||
-			previous?.data.pipeline === "distribution"
-		) {
-			const before = byYear(
-					Array.isArray(da.checkpoints) ? da.checkpoints : da.annual,
-				),
-				after = byYear(
-					Array.isArray(db.checkpoints) ? db.checkpoints : db.annual,
-				)
-			for (const year of new Set([...before.keys(), ...after.keys()])) {
-				const a = { ...before.get(year) },
-					b = { ...after.get(year) }
-				rows.push({
-					before: a.connectivityMs,
-					after: b.connectivityMs,
-					section: "Performance",
-					period: `${seed} / year ${year}`,
-					metric: "connectivityMs",
-				})
-				delete a.connectivityMs
-				delete b.connectivityMs
-				if (
-					a.projectionSummary !== undefined &&
-					isDeepStrictEqual(a.projectionSummary, b.projectionSummary)
-				) {
-					rows.push({
-						section: "Distribution trajectory",
-						period: `${seed} / year ${year}`,
-						metric: "projectionSummary identical",
-						before: true,
-						after: true,
-					})
-					delete a.projectionSummary
-					delete b.projectionSummary
-				}
-				addRows({
-					before: a,
-					after: b,
-					section: "Distribution trajectory",
-					period: `${seed} / year ${year}`,
-					rows,
-				})
-			}
-			const migrationBefore = { ...object(da.migration) },
-				migrationAfter = { ...object(db.migration) }
-			for (const metric of [
-				"preStateAdvanceMs",
-				"politicalAdvanceMs",
-				"settlementRecordBytes",
-				"retainedArrayBytes",
-			]) {
-				rows.push({
-					before: migrationBefore[metric],
-					after: migrationAfter[metric],
-					section: "Performance",
-					period: seed,
-					metric: `migration.${metric}`,
-				})
-				delete migrationBefore[metric]
-				delete migrationAfter[metric]
-			}
-			addRows({
-				before: migrationBefore,
-				after: migrationAfter,
-				section: "Migration diagnostics",
-				period: seed,
-				rows,
-			})
-			for (const key of [
-				"warmupMs",
-				"projectionMs",
-				"recordWritingMs",
-				"recordIngestionMs",
-				"recordBytes",
-				"advanceMs",
-			])
-				rows.push({
-					before: da[key],
-					after: db[key],
-					section: "Performance",
-					period: seed,
-					metric: key,
-				})
-		}
 		addRows({
 			before: object(da.farming),
 			after: object(db.farming),
@@ -539,15 +402,10 @@ function metrics({ current, previous }: ReportPair): MetricRow[] {
 			})
 		const ta = Array.isArray(da.annualTicks) ? (da.annualTicks as number[]) : []
 		const tb = Array.isArray(db.annualTicks) ? (db.annualTicks as number[]) : []
-		const steps = Array.isArray(db.annual)
-			? db.annual
-			: Array.isArray(da.annual)
-				? da.annual
-				: []
 		for (let i = 0; i < Math.max(ta.length, tb.length); i++)
 			rows.push({
 				section: "Performance",
-				period: `${seed} / year ${object(steps[i]).year ?? Number(object(b.values().next().value ?? a.values().next().value).from) + i + 1}`,
+				period: `${seed} / year ${Number(object(b.values().next().value ?? a.values().next().value).from) + i + 1}`,
 				metric: "annualTickMs",
 				before: ta[i],
 				after: tb[i],
@@ -619,20 +477,7 @@ function metrics({ current, previous }: ReportPair): MetricRow[] {
 				after: db[key],
 			})
 	}
-	return crossPipeline
-		? rows.filter(
-				(row) =>
-					[
-						"Configuration",
-						"Performance",
-						"Provenance",
-						"Shared political statistics",
-					].includes(row.section) ||
-					(row.metric === "sovereigns" &&
-						row.before !== undefined &&
-						row.after !== undefined),
-			)
-		: rows
+	return rows
 }
 
 function escapeHtml(value: string): string {
@@ -706,8 +551,6 @@ function html({ current, previous }: ReportPair): string {
 <style>:root{font-family:system-ui;color:#17212b;background:#f5f7fa}body{max-width:1400px;margin:32px auto;padding:0 24px}h1{margin-bottom:8px}p{line-height:1.5;overflow-wrap:anywhere}.warning{background:#fff0cc;padding:16px;border-radius:8px}.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:24px 0}input,select,button{font:inherit;padding:8px}table{border-collapse:collapse;width:100%;background:white}th,td{padding:10px;text-align:left;border-bottom:1px solid #dce1e7;overflow-wrap:anywhere}th{background:#e8edf3}td:nth-child(n+4){font-variant-numeric:tabular-nums}tr.changed{background:#fff8e8}.scroll{overflow:auto}button:disabled{opacity:.5}.status{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.85em}.status.within{background:#d8f3dc;color:#1b4332}.status.above,.status.below{background:#ffe0e0;color:#7a1f1f}.status.missing{background:#e8edf3;color:#4a5560}h2{margin-top:32px}</style>
 <h1>History benchmark comparison</h1><p>Current: ${link(current)}<br>Previous: ${previous ? link(previous) : "No earlier completed matching report found."}</p>
 ${!previous || !configMatches ? '<p class="warning">' + (!previous ? "First comparable run: values are shown without a baseline." : "Configuration differs or is missing from an older report. Review Configuration before interpreting changes as regressions.") + "</p>" : ""}
-${current.data.pipeline === "distribution" ? '<p class="warning">Fast migration fields missing in older reports are labelled Missing. Prehistory warm-up and execution cadence can differ; trajectory rows compare exact checkpoint years.</p>' : ""}
-${previous && (current.data.pipeline ?? "simulation") !== (previous.data.pipeline ?? "simulation") ? '<p class="warning">Different mechanisms: this explicit cross-pipeline comparison shows shared political counts and timings. People, military and economy statistics are inapplicable to distribution history.</p>' : ""}
 ${current.data.pipeline === undefined || (previous && previous.data.pipeline === undefined) ? '<p class="warning">An older saved report has no pipeline field and is interpreted as simulation.</p>' : ""}
 <p>Simulation and diagnostics: ${simulationChanges.filter((row) => row.before !== undefined && row.after !== undefined).length.toLocaleString("en-US")} changed existing values, ${simulationChanges.filter((row) => row.before === undefined).length.toLocaleString("en-US")} added, ${simulationChanges.filter((row) => row.after === undefined).length.toLocaleString("en-US")} removed. Timing and memory: ${changed.filter((row) => row.section === "Performance").length.toLocaleString("en-US")} differences. Numerical changes show current minus previous. No increase or decrease is automatically judged better.</p>
 ${targetSection({ current, previous })}

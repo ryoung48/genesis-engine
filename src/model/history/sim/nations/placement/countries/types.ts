@@ -15,7 +15,7 @@ export interface PlaceCountriesParams {
 	// [JUSTIFICATION] Only simulation placement supplies physical-area targets.
 	targetAreasKm2?: number[]
 	policy: PlacementPolicy
-	// [JUSTIFICATION] null where any province may hold a capital, unweighted (fast history).
+	// [JUSTIFICATION] null where any province may hold a capital without weighting.
 	agrarian: Float32Array | null
 }
 
@@ -25,16 +25,8 @@ export interface PlacedCountries {
 	sizes: number[]
 }
 
-export type PlacementPolicy =
-	| { kind: "simulation"; titles: DejureTitles; titleMembers: TitleMembers }
-	| {
-			kind: "distribution"
-			componentId: Int32Array
-			targetComponents: number[]
-			ceiling: number
-			residualSizes: (params: ResidualCapacityParams) => number[]
-	  }
-
-export interface ResidualCapacityParams {
-	capacity: number
+export type PlacementPolicy = {
+	kind: "simulation"
+	titles: DejureTitles
+	titleMembers: TitleMembers
 }

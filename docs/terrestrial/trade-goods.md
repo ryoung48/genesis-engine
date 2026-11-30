@@ -47,7 +47,7 @@ Farmland locations draw from the farmland rows. Candidates are locations whose p
 | tropical | 1.27% | | | |
 | arctic | 0 | | | |
 
-Shares are of the 20,846 EU5 locations with a raw material. In EU5, farmland clusters in river floodplains of old dense farming (Nile delta, Yangtze delta, Flanders, the Ganges doab, Paris basin, Punjab): 30% of a farmland location's six nearest neighbours are farmland, against 3.6% of all locations. Worlds without a farming clock (Earth imports, the distribution history pipeline) get no farmland.
+Shares are of the 20,846 EU5 locations with a raw material. In EU5, farmland clusters in river floodplains of old dense farming (Nile delta, Yangtze delta, Flanders, the Ganges doab, Paris basin, Punjab): 30% of a farmland location's six nearest neighbours are farmland, against 3.6% of all locations. Earth imports have no farming clock and get no farmland.
 
 ## Livelihood gates
 

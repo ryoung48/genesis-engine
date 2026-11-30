@@ -72,7 +72,6 @@ import { FARMING } from "@/model/society/farming"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
-import type { HistoryMigration } from "@/model/society/migration/types"
 import { PLANET_CALENDAR } from "@/model/society/planet-calendar"
 import { POPULATION } from "@/model/society/population"
 import type { ProvincePopulation } from "@/model/society/population/types"
@@ -1070,10 +1069,6 @@ function runPostElevationPipeline(
 		riverVisible: rivers.visible,
 		horizonYear: MIGRATION_HORIZON_YEAR,
 	})
-	const historyMigration: HistoryMigration =
-		params.historyPipeline === "distribution"
-			? { pipeline: "distribution", data: migration }
-			: { pipeline: "simulation" }
 	const siteScore = Float32Array.from(
 		{ length: provinces.count },
 		(_, province) =>
@@ -1085,16 +1080,13 @@ function runPostElevationPipeline(
 				target: 1,
 			}),
 	)
-	const cradles =
-		historyMigration.pipeline === "distribution"
-			? null
-			: MIGRATION.cradles({
-					provinces,
-					arrivalYear: migration.arrivalYear,
-					siteScore,
-					r_xyz: mesh.r_xyz,
-					planetRadiusKm,
-				})
+	const cradles = MIGRATION.cradles({
+		provinces,
+		arrivalYear: migration.arrivalYear,
+		siteScore,
+		r_xyz: mesh.r_xyz,
+		planetRadiusKm,
+	})
 	const migrationWave = migration.migrationWave
 	TIMING.record({ stage: "Post: migration", startedAt: t0, timings })
 	onProgress?.("Post: migration", 74)
@@ -1115,7 +1107,7 @@ function runPostElevationPipeline(
 	})
 
 	let actualSettlementWave = 1
-	let eraSettledMask: Uint8Array = new Uint8Array(provinces.count)
+	const eraSettledMask: Uint8Array = new Uint8Array(provinces.count)
 	let eraStatehoodMask: Uint8Array | undefined
 	let agrarianShare: Float32Array | undefined
 	const wayOfLife = cradles
@@ -1126,12 +1118,7 @@ function runPostElevationPipeline(
 				techLevel,
 			})
 		: null
-	if (historyMigration.pipeline === "distribution") {
-		eraSettledMask = Uint8Array.from(migration.arrivalYear, (year) =>
-			year === MIGRATION.sentinel ? 0 : 1,
-		)
-		eraStatehoodMask = new Uint8Array(provinces.count)
-	} else if (cradles) {
+	if (cradles) {
 		// Settled land has people (cultures, population); state-held land is the
 		// part of it that gets nations. Both are read from the arrival field at
 		// the planet's own start year.
@@ -1220,8 +1207,6 @@ function runPostElevationPipeline(
 				)
 			: undefined,
 	})
-	// The distribution pipeline keeps the simulation timeline: it replays Earth
-	// dates from the first migration.
 	const calendar = cradles
 		? PLANET_CALENDAR.rebase({
 				migration,
@@ -1323,7 +1308,6 @@ function runPostElevationPipeline(
 		provinces,
 		locations,
 		population,
-		historyMigration,
 		farming: calendar?.farming ?? farming,
 		tradeGoods,
 		hazards,

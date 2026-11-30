@@ -49,14 +49,12 @@ import type {
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
 import type { GenesisVolcanism } from "@/model/geography/terrain/volcano-edifices/types"
-import type { HistoryPipeline } from "@/model/history/record/procedural/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { FarmingResult } from "@/model/society/farming/types"
 import type { RouteComputation } from "@/model/society/infrastructure/trade/routing/types"
 import type { LocationTradeGoods } from "@/model/society/infrastructure/trade/trade-goods/types"
-import type { HistoryMigration } from "@/model/society/migration/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
 import type {
 	GenesisNationHierarchy,
@@ -81,8 +79,6 @@ export type TerrainSnapshot = {
 }
 
 export interface GenesisParams {
-	// [JUSTIFICATION] Terrain-only callers need not select history; application and history runners select it explicitly.
-	historyPipeline?: HistoryPipeline
 	seed: number
 	numPoints: number
 	numPlates: number
@@ -141,7 +137,6 @@ export interface GenesisParams {
 
 export interface GenesisWorld {
 	routes: RouteComputation | null
-	historyMigration: HistoryMigration
 	farming: FarmingResult | null
 	mesh: SphereMesh
 	plates: TectonicPlate[]

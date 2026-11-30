@@ -18,7 +18,6 @@ import { HISTORY_COMPARISON } from "@/test/history-run/comparison"
 import { CORONATION_REPORT } from "@/test/history-run/report/coronation"
 import { DEVELOPMENT_REPORT } from "@/test/history-run/report/development"
 import { DIPLOMATIC_TIES_REPORT } from "@/test/history-run/report/diplomatic-ties"
-import { DISTRIBUTION_REPORT } from "@/test/history-run/report/distribution"
 import { DISTRICTS_REPORT } from "@/test/history-run/report/districts"
 import type { DistrictReport } from "@/test/history-run/report/districts/types"
 import { FARMING_REPORT } from "@/test/history-run/report/farming"
@@ -594,10 +593,6 @@ function runSeed({
 }
 
 function run(options: HistoryReportOptions): Map<number, CenturyReport[]> {
-	if (options.pipeline === "distribution") {
-		DISTRIBUTION_REPORT.run(options)
-		return new Map()
-	}
 	const results = new Map<number, CenturyReport[]>()
 	const saved: Record<string, unknown> = {
 		pipeline: "simulation",

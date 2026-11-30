@@ -1,6 +1,7 @@
 import type {
 	BlendRgbParams,
 	EarthHistoryGovernmentFamily,
+	GovernmentParams,
 	GovernmentReformLabelParams,
 	HistoryGovernmentLabelParams,
 } from "@/model/history/earth/government/types"
@@ -9,7 +10,7 @@ import type { GovernmentType } from "@/model/society/types"
 import { GOVERNMENT_COLORS_BY_TYPE } from "@/ui/genesis/political/government-colors"
 
 const earthHistoryGovernmentFamilies: readonly EarthHistoryGovernmentFamily[] =
-	["tribal", "monarchy", "republic", "theocracy"]
+	["tribal", "monarchy", "republic", "theocracy", "colonial"]
 
 const earthHistoryGovernmentFamilyLabels: Record<
 	EarthHistoryGovernmentFamily,
@@ -19,6 +20,7 @@ const earthHistoryGovernmentFamilyLabels: Record<
 	monarchy: "Monarchy",
 	republic: "Republic",
 	theocracy: "Theocracy",
+	colonial: "Colonial",
 }
 
 const earthHistoryGovernmentFamilyColors: Record<
@@ -29,6 +31,12 @@ const earthHistoryGovernmentFamilyColors: Record<
 	monarchy: GOVERNMENT_COLORS_BY_TYPE.absolute_monarchy,
 	republic: GOVERNMENT_COLORS_BY_TYPE.presidential_republic,
 	theocracy: GOVERNMENT_COLORS_BY_TYPE.theocracy,
+	colonial: GOVERNMENT_COLORS_BY_TYPE.colonial_nation,
+}
+
+const COLONIAL_REFORM_COLORS: Record<string, [number, number, number]> = {
+	colonial_nation: GOVERNMENT_COLORS_BY_TYPE.colonial_nation,
+	chartered_company: GOVERNMENT_COLORS_BY_TYPE.chartered_company,
 }
 
 const earthHistoryNoGovernmentColor: [number, number, number] = [0.2, 0.2, 0.22]
@@ -38,7 +46,7 @@ const BLACK_RGB: [number, number, number] = [0, 0, 0]
 const LIGHTNESS_SHIFT = 0.35
 
 const FAMILY_TYPES: Record<
-	EarthHistoryGovernmentFamily,
+	Exclude<EarthHistoryGovernmentFamily, "colonial">,
 	readonly GovernmentType[]
 > = {
 	tribal: [
@@ -120,9 +128,15 @@ function formatHistoryGovernmentLabel({
 	)
 }
 
-function getEarthHistoryGovernmentFamily(
+function colonialReformColor({
+	governmentReform,
+}: GovernmentReformLabelParams): [number, number, number] | undefined {
+	return COLONIAL_REFORM_COLORS[governmentReform?.trim().toLowerCase() ?? ""]
+}
+
+function baseGovernmentFamily(
 	governmentType: string | null,
-): EarthHistoryGovernmentFamily | null {
+): Exclude<EarthHistoryGovernmentFamily, "colonial"> | null {
 	switch (normalizeGovernmentBase(governmentType)) {
 		case "tribal":
 		case "native":
@@ -139,10 +153,22 @@ function getEarthHistoryGovernmentFamily(
 	}
 }
 
-function getEarthHistoryGovernmentColor(params: {
-	governmentType: string | null
-	governmentReform?: string | null
-}): [number, number, number] | null {
+function getEarthHistoryGovernmentFamily({
+	governmentType,
+	governmentReform,
+}: GovernmentParams): EarthHistoryGovernmentFamily | null {
+	if (colonialReformColor({ governmentReform })) return "colonial"
+	return baseGovernmentFamily(governmentType)
+}
+
+function getEarthHistoryGovernmentColor(
+	params: GovernmentParams,
+): [number, number, number] | null {
+	const colonial = colonialReformColor({
+		governmentReform: params.governmentReform,
+	})
+	if (colonial) return [...colonial]
+
 	// Procedural histories pass a concrete GovernmentType string (e.g.
 	// "feudal_monarchy") rather than an EU4 family base -- colour it directly
 	// from the shared palette so one call site serves both modes.
@@ -151,7 +177,7 @@ function getEarthHistoryGovernmentColor(params: {
 		: undefined
 	if (direct) return [...direct] as [number, number, number]
 
-	const family = getEarthHistoryGovernmentFamily(params.governmentType)
+	const family = baseGovernmentFamily(params.governmentType)
 	if (!family) return null
 
 	const types = FAMILY_TYPES[family]
@@ -183,11 +209,10 @@ function getEarthHistoryGovernmentColor(params: {
 	})
 }
 
-function formatEarthHistoryGovernmentLabel(params: {
-	governmentType: string | null
-	governmentReform?: string | null
-}): string | null {
-	const family = getEarthHistoryGovernmentFamily(params.governmentType)
+function formatEarthHistoryGovernmentLabel(
+	params: GovernmentParams,
+): string | null {
+	const family = getEarthHistoryGovernmentFamily(params)
 	if (!family) return normalizeGovernmentBase(params.governmentType)
 	const reformLabel = formatEarthHistoryGovernmentReformLabel({
 		governmentReform: params.governmentReform,

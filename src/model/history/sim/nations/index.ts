@@ -1,5 +1,5 @@
-import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
-import { DISTRIBUTION_PROJECTION } from "@/model/history/distribution/targets/projection"
+import { DISTRIBUTION_TARGETS } from "@/model/history/sim/nations/calibration"
+import { DISTRIBUTION_PROJECTION } from "@/model/history/sim/nations/calibration/projection"
 import { COLORING } from "@/model/history/sim/nations/coloring"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
@@ -227,7 +227,6 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		seeds,
 		size,
 		leadingTechLevel,
-		habitability,
 		waterAccess,
 		migrationWave: params.migrationWave,
 		seed: params.seed,
@@ -431,4 +430,5 @@ function emptyPartition(nodeCount: number): GenesisNationHierarchy {
 
 export const NATIONS = {
 	computeNations,
+	emptyPartition,
 }

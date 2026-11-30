@@ -28,11 +28,10 @@ export const GOVERNMENT_COLORS_BY_TYPE: Record<
 	military_junta: [0.3, 0.46, 0.16],
 	one_party_state: [0.06, 0.4, 0.18],
 	// colonial
-	trading_company: [0.902, 0.329, 0.239],
-	settler_colony: [0.961, 0.549, 0.502],
+	chartered_company: [0.961, 0.549, 0.502],
 	semi_constitutional_monarchy: [0.3, 0.55, 0.8],
 	semi_presidential_republic: [0.16, 0.76, 0.6],
-	crown_colony: [0.75, 0.24, 0.16],
+	colonial_nation: [0.75, 0.24, 0.16],
 }
 
 export const GOVERNMENT_COLORS_CSS: Record<number, string> = Object.fromEntries(

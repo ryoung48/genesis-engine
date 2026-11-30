@@ -1,4 +1,6 @@
 import { useMemo } from "react"
+import { KOPPEN } from "@/model/climate/classification/koppen"
+import { PASTA } from "@/model/climate/classification/pasta"
 import { VEGETATION } from "@/model/climate/classification/vegetation"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { COLOR } from "@/model/history/earth/color"
@@ -17,7 +19,6 @@ import { ShieldHalfFullIcon } from "@/ui/components/primitives/icons/ShieldHalfF
 import { SwordCrossIcon } from "@/ui/components/primitives/icons/SwordCrossIcon"
 import { Swatch } from "@/ui/components/primitives/Swatch"
 import { uiPalette } from "@/ui/components/tokens"
-import { climateZoneColor } from "@/ui/genesis/shared/colors/misc"
 import { vegetationColor } from "@/ui/genesis/shared/colors/vegetation"
 import { getProvinceAreaKm2 } from "@/ui/genesis/shared/population-density"
 import { getTopographyColor } from "@/ui/genesis/shared/region-colors/palette"
@@ -85,6 +86,7 @@ export function useNationWikiData(
 		world,
 		worldForDisplay,
 		history,
+		climateSubMode,
 		showObservedDistributions,
 		planetName,
 		getProvinceColor,
@@ -1608,17 +1610,29 @@ export function useNationWikiData(
 			fallbackColor: "rgb(148, 163, 184)",
 		})
 
-		// "Observed" sources the real-Earth-derived realClimateZones/
-		// realVegetation arrays instead of the model's own climateZones/
-		// vegetation -- same category scheme and bucketer either way, so this
-		// tracks the Model/Observed radio the map overlay uses rather than
-		// falling back to the EU5 game's coarser per-province preset
-		// categories.
+		const koppen = climateSubMode === "koppen"
+		const climateValues = koppen
+			? showObservedDistributions
+				? world.realKoppenClimate
+				: world.koppenClimate
+			: showObservedDistributions
+				? world.realPastaClimate
+				: world.pastaClimate
+		const climateLabels = koppen
+			? KOPPEN.koppenLabels.map((_, index) =>
+					KOPPEN.koppenClimateName(index),
+				)
+			: PASTA.pastaLabels.map((_, index) => PASTA.pastaClimateName(index))
 		const climateDistribution = buildDistributionForRegions(
-			VEGETATION.climateLabels,
-			showObservedDistributions ? world.realClimateZones : world.climateZones,
+			climateLabels,
+			climateValues,
 			regionIndexes,
-			(index) => rgbToCss(climateZoneColor(index)),
+			(index) =>
+				rgbToCss(
+					koppen
+						? KOPPEN.koppenClimateColor(index)
+						: PASTA.pastaClimateColor(index),
+				),
 			new Set([0]),
 		)
 		const vegetationDistribution = buildDistributionForRegions(
@@ -1706,6 +1720,7 @@ export function useNationWikiData(
 		history.religionColorById,
 		history.provinceMeta,
 		worldForDisplay,
+		climateSubMode,
 		showObservedDistributions,
 		planetName,
 		getProvinceColor,

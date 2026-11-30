@@ -33,11 +33,18 @@ const families: ShareTable<SovereignFamily> = {
 	],
 }
 
-// Share of state-held provinces held as colonies.
+// Share of state-held land held as colonies.
 const colonial: ShareTable<"colonial"> = {
 	columns: ["colonial"],
-	anchors: [4.21, 4.66, 5.93, 6.2, 6.56, 7.08, 7.8],
-	rows: [[0], [10], [17], [43], [35], [1], [0.5]],
+	anchors: [3.3, 4.21, 4.4, 4.66, 5.64, 5.93, 6.2, 6.56, 7.08, 7.8],
+	rows: [[0], [0.2], [14], [19], [11], [14], [27], [29], [4], [1]],
+}
+
+// Share of the colonial land taken from older states rather than the newest ones.
+const olderColonies: ShareTable<"older"> = {
+	columns: ["older"],
+	anchors: [4.21, 4.66, 5.64, 6.2],
+	rows: [[20], [30], [72], [97]],
 }
 
 const types: TypeTables = {
@@ -118,14 +125,14 @@ const types: TypeTables = {
 		],
 	},
 	colonial: {
-		columns: ["trading_company", "crown_colony", "settler_colony"],
-		anchors: [4.21, 4.66, 5.64, 6.2, 7.8],
+		columns: ["chartered_company", "colonial_nation"],
+		anchors: [4.4, 4.66, 5.64, 6.2, 7.08],
 		rows: [
-			[0, 100, 0],
-			[30, 50, 20],
-			[15, 60, 25],
-			[3, 85, 12],
-			[0, 60, 40],
+			[0, 100],
+			[28, 72],
+			[13, 87],
+			[3, 97],
+			[0, 100],
 		],
 	},
 }
@@ -161,6 +168,10 @@ function colonialFraction({ leadingTechLevel }: LeadingTechParams): number {
 	return lookup({ table: colonial, leadingTechLevel })[0].share / 100
 }
 
+function olderColonialShare({ leadingTechLevel }: LeadingTechParams): number {
+	return lookup({ table: olderColonies, leadingTechLevel })[0].share / 100
+}
+
 function typeShares({ family, leadingTechLevel }: FamilyTypeSharesParams) {
 	return lookup({ table: types[family], leadingTechLevel })
 }
@@ -172,5 +183,6 @@ export const GOVERNMENT_TABLES = {
 	minimumCapitalTechLevel,
 	familyShares,
 	colonialFraction,
+	olderColonialShare,
 	typeShares,
 }

@@ -134,7 +134,8 @@ export function buildNationWikiStats(
 			: []),
 		...(params.showGovernment?[{
 			label: "Government",
-			value: [governmentSubtype ?? "Unknown", governmentLine].filter(Boolean).join(" · "),
+			value: governmentSubtype ?? "Unknown",
+			valueHelp: governmentLine ?? undefined,
 			swatchColor: governmentColor,
 		}]:[]),
 		...(economy

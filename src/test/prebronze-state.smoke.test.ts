@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
-import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
-import { DISTRIBUTION_PROJECTION } from "@/model/history/distribution/targets/projection"
+import { DISTRIBUTION_TARGETS } from "@/model/history/sim/nations/calibration"
+import { DISTRIBUTION_PROJECTION } from "@/model/history/sim/nations/calibration/projection"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import { HISTORY_RUN } from "@/test/history-run"
 

@@ -19,7 +19,6 @@ import { WATER_ACCESS } from "@/model/society/water-access"
 
 const SHARED_BORDER_WEIGHT = 0.05
 const CAPITAL_AGRARIAN_SHARE = 0.5
-const COMPACT_SHARED_BORDER_WEIGHT = 1
 const NOISE_FREQ = 4.0
 
 const NOISE_STRENGTH = 0.4
@@ -333,7 +332,6 @@ export const PLACEMENT_FRONTIER = {
 	selectSeed,
 	bestClaim,
 	sharedBorderWeight: SHARED_BORDER_WEIGHT,
-	compactSharedBorderWeight: COMPACT_SHARED_BORDER_WEIGHT,
 	claimProvinceDynamic,
 	markBlocked,
 	nationPlacementScore,

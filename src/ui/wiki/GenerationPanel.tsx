@@ -9,7 +9,6 @@ import type {
 	SurfaceTidesBreakdown,
 	TidalSchedule,
 } from "@/model/climate/ocean/tides/tidal-schedule/types"
-import type { HistoryPipeline } from "@/model/history/record/procedural/types"
 import { SLIDER_RANGES } from "@/model/pipelines/genesis-params/ranges"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { ERAS } from "@/model/society/eras"
@@ -74,8 +73,6 @@ interface GenerationPanelProps {
 	resetMainWorldToEarth?: () => void
 	mainWorldMode: MainWorldMode
 	setMainWorldMode: (v: MainWorldMode) => void
-	historyPipeline: HistoryPipeline
-	setHistoryPipeline: (v: HistoryPipeline) => void
 	fromGalaxy?: boolean
 	/** The main world's SystemBody entry regardless of where it lives -- a
 	 * top-level orbit, or (gas-giant-moon mode) a moon nested inside a
@@ -164,8 +161,6 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	showRealSolNames,
 	mainWorldMode,
 	setMainWorldMode,
-	historyPipeline,
-	setHistoryPipeline,
 	fromGalaxy,
 	mainWorldSystemBody,
 	updateMainWorldBody,
@@ -329,17 +324,6 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 							}
 							onChange={setMainWorldMode}
 						/>
-						<SegmentedControl<HistoryPipeline>
-							tone="panel"
-							size="xs"
-							fullWidth
-							options={[
-								{ value: "distribution", label: "Fast history" },
-								{ value: "simulation", label: "Detailed history" },
-							]}
-							value={historyPipeline}
-							onChange={setHistoryPipeline}
-						/>
 					</>
 				) : null}
 			</div>
@@ -353,7 +337,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 					onChange={setNumPoints}
 					disabled={generating}
 				/>
-				{techLevelEditor === undefined ? (
+				{seed !== SOL_DATA.solSeed && techLevelEditor === undefined ? (
 					<LabeledSlider
 						tone="panel"
 						label="Tech level"

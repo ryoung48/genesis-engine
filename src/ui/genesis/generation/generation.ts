@@ -166,10 +166,6 @@ function createWorker({
 			geometry.start(message.terrain)
 			return
 		}
-		if (message.type === "distribution-progress") {
-			callbacks.onDistributionBatch(message.batch)
-			return
-		}
 		if (message.type === "history-stopped") {
 			callbacks.onHistoryStopped(message.complete)
 			return
@@ -310,8 +306,6 @@ export function generateWorld({
 		craters: overrides?.craters ?? currentParams.craters,
 		targetTechLevel:
 			overrides?.targetTechLevel ?? currentParams.targetTechLevel,
-		historyPipeline:
-			overrides?.historyPipeline ?? currentParams.historyPipeline,
 	} as GenesisParams
 
 	const request: GenesisWorkerRequest = { type: "generate", params }

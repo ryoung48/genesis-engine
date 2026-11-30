@@ -29,8 +29,6 @@ import type {
 	ShoreLayers,
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
-import type { RecordBatch } from "@/model/history/distribution/record/types"
-import type { HistoryState as RecordState } from "@/model/history/record/types"
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
 import type { GenesisParams, TerrainSnapshot } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
@@ -38,7 +36,6 @@ import type { FarmingResult } from "@/model/society/farming/types"
 import type { SerializedRoutes } from "@/model/society/infrastructure/transport/types"
 import type {
 	CradleChoice,
-	HistoryMigration,
 	MigrationDiagnostics,
 } from "@/model/society/migration/types"
 import type {
@@ -99,7 +96,6 @@ export interface SerializedGenesisWorld {
 	// [JUSTIFICATION] Only the display world with a detailed history frame has market data.
 	markets?: Int32Array
 	network: SerializedNetwork | null
-	historyMigration: HistoryMigration
 	farming: FarmingResult | null
 	mesh: SerializedSphereMesh
 	plateAssignment: Int32Array
@@ -526,11 +522,9 @@ export type GenesisWorkerRequest =
 
 export type ProceduralHistoryInitial =
 	| { pipeline: "simulation"; journal: JournalTransaction[] }
-	| { pipeline: "distribution"; state: RecordState }
 	| { pipeline: "earth" }
 
 export type GenesisWorkerResponse =
-	| { type: "distribution-progress"; session: number; batch: RecordBatch }
 	| {
 			type: "history-stopped"
 			session: number

@@ -73,7 +73,7 @@ export interface SelectSeedParams {
 	componentSizes: number[]
 	adjOffset: Int32Array
 	adjList: Int32Array
-	// [JUSTIFICATION] null where any province may hold a capital, unweighted (fast history, organization members).
+	// [JUSTIFICATION] null where any province may hold a capital, unweighted (organization members).
 	agrarian: Float32Array | null
 }
 

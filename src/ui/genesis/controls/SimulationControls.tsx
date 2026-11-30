@@ -10,7 +10,6 @@ import { monthLabels } from "@/ui/genesis/shared/constants"
 const TIMELINE_STEP_MS = 30 * 24 * 60 * 60 * 1000
 
 export const SimulationControls: React.FC<SimulationControlsProps> = ({
-	scale,
 	selectedTimeMs,
 	minTimeMs,
 	maxTimeMs,
@@ -42,7 +41,6 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
 	const handleStepBackward = () =>
 		onTimeChange(
 			HISTORY_SCALE.step({
-				scale,
 				timeMs: selectedTimeMs,
 				direction: -1,
 				stepMs: step,
@@ -53,7 +51,6 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
 	const handleStepForward = () =>
 		onTimeChange(
 			HISTORY_SCALE.step({
-				scale,
 				timeMs: selectedTimeMs,
 				direction: 1,
 				stepMs: step,
@@ -96,20 +93,11 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
 					</div>
 					<input
 						type="range"
-						min={HISTORY_SCALE.encode({ scale, timeMs: minTimeMs })}
-						max={HISTORY_SCALE.encode({ scale, timeMs: maxTimeMs })}
-						step={scale.kind === "phased" ? "any" : step}
-						value={HISTORY_SCALE.encode({ scale, timeMs: selectedTimeMs })}
-						onChange={(e) =>
-							onTimeChange(
-								HISTORY_SCALE.decode({
-									scale,
-									value: Number(e.target.value),
-									minTimeMs,
-									maxTimeMs,
-								}),
-							)
-						}
+						min={minTimeMs}
+						max={maxTimeMs}
+						step={step}
+						value={selectedTimeMs}
+						onChange={(e) => onTimeChange(Number(e.target.value))}
 						disabled={maxTimeMs <= minTimeMs}
 						aria-valuetext={timelineLabel}
 						onKeyDown={(e) => {

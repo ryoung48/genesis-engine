@@ -1,4 +1,3 @@
-import { DISTRIBUTION_TERRITORY } from "@/model/history/distribution/territory"
 import { CULTURE } from "@/model/history/sim/culture"
 import type {
 	DerivedSociety,
@@ -60,13 +59,8 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 			// layer from the earth-history engine (src/model/history/record/),
 			// not the procedural flood-fill nation/government generator.
 			const isEarthImportRaster = !!params.provinces.realIds
-			if (
-					!isEarthImportRaster &&
-					(params.historyPipeline === "distribution" || !eraConfig.hasNations)
-				) {
-				nations = DISTRIBUTION_TERRITORY.emptyNations({
-					provinces: params.provinces,
-				})
+			if (!isEarthImportRaster && !eraConfig.hasNations) {
+				nations = NATIONS.emptyPartition(provinceCount)
 			} else if (eraConfig.hasNations && !isEarthImportRaster) {
 				const provinces = params.provinces
 				const population = params.population
@@ -94,12 +88,15 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 										2.1,
 										2.35,
 										2.45,
+										3.0,
+										3.27,
 										3.5,
 										5.1,
 										TECH_LEVEL.averageLevel({ target: 7.8 }),
 									],
 									range: [
-										-10000, -3000, -1000, 2, 476, 867, 1066, 1701, 1914, 2025,
+										-10000, -3000, -1000, 2, 476, 867, 1066, 1500, 1600, 1701,
+										1914, 2025,
 									],
 									x: params.techLevel,
 								}),

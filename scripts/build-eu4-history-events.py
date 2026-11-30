@@ -21,6 +21,7 @@ from earth_history_organization_membership import (
     CURATED_ORGANIZATION_MEMBERSHIPS,
     CURATED_ORGANIZATION_SITES,
 )
+from earth_history_colonies import apply_colonies
 from eu4_date import eu4_date_to_days
 
 DEFAULT_SOURCE = Path(r"C:\Users\rayou\projects\geo-explorer\public")
@@ -1396,6 +1397,9 @@ def main() -> None:
 
     audit_war_files, audit_wars_merged = apply_audit_wars(wars)
     print(f"audits: merged {audit_war_files} war files ({audit_wars_merged} wars)")
+
+    colony_tags = apply_colonies(provinces, nations, diplomacy)
+    print(f"colonies: {colony_tags} colonial and company holdings split into their own tags")
 
     (args.output_dir / "provinces.json").write_text(json.dumps(provinces), encoding="utf-8")
     print(f"provinces.json: {len(provinces)} provinces")

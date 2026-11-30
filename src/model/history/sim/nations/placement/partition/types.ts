@@ -15,7 +15,7 @@ export interface PartitionRealmsParams {
 	maxNations?: number
 	habitability: Float32Array
 	coastal: Uint8Array
-	// [JUSTIFICATION] null where any province may hold a capital (fast history, Earth imports).
+	// [JUSTIFICATION] null where any province may hold a capital (Earth imports).
 	agrarian: Float32Array | null
 }
 

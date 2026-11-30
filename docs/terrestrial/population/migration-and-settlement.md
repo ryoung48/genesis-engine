@@ -4,7 +4,7 @@ Scope: `:history`. Source: `src/model/society/migration`, `src/model/society/mig
 
 Every habitable province has one dated first settlement, computed once while the world is generated. The yearly census then replays those dates, so land nobody has reached yet is empty, and everything the simulation does afterwards reads the result.
 
-Both history pipelines (`simulation` and `distribution`) read the same arrival field from `MIGRATION.compute`. The distribution engine replays it through `DISTRIBUTION_SETTLEMENT` and builds its cradle schedule with `MIGRATION.cradles`; the same pass also sets each province's `areaKm2`. Earth imports compute it too, from the Omo Kibish origin hint, and keep it in `population.arrivalYear` rather than in `historyMigration`.
+Procedural history and Earth imports use the arrival field from `MIGRATION.compute`. The pass also sets each province's `areaKm2`; Earth imports use the Omo Kibish origin hint.
 
 ## Arrival field
 
@@ -62,7 +62,7 @@ Cultures and religions cover every habitable province, so a province already has
 
 At the start the settled land is the provinces with `arrival ≤ start year`, where the start year is the planet's own year for the requested [tech level](tech-levels.md#the-planets-own-start-year). The start and arrival years are then moved onto the [planet calendar](tech-levels.md#the-planets-own-start-year); the years quoted for the search in this document are on its internal timeline. `MIGRATION.heldCore` takes `round(h × settled)` of them as state-held, with `h` the [tech level](tech-levels.md#state-held-land-and-realm-sizes)'s state-held share (46.35% at the default 2.35), grown from the active cradles plus core seeds spaced a cradle spacing apart over all settled land, with each landmass's count weighted by contact age; the rest of the settled world starts stateless. If nothing seeds the search, it starts at the origin.
 
-Population at this start replaces the wave falloff with farming carrying density: each settled province's weight is `FARMING_WAY_OF_LIFE.wayOfLife` density at the planet's start year × area, renormalised to the total from the [tech level](tech-levels.md#world-population) times the settled habitability score, so a province's share follows its way of life, its yield and how long it has farmed (see [farming](farming.md#carrying-density)). This replaces the earlier settlement-age factor `1 − exp(−age / 4,400)`, which counted years since first arrival and so gave long-settled forager land full density. The distribution pipeline and other eras keep the wave falloff; they have no start year to evaluate density at. See [land status and targets](../politics/land-status-and-targets.md). Other eras keep their wave percentiles.
+Population at this start replaces the wave falloff with farming carrying density: each settled province's weight is `FARMING_WAY_OF_LIFE.wayOfLife` density at the planet's start year × area, renormalised to the total from the [tech level](tech-levels.md#world-population) times the settled habitability score, so a province's share follows its way of life, its yield and how long it has farmed (see [farming](farming.md#carrying-density)). This replaces the earlier settlement-age factor `1 − exp(−age / 4,400)`, which counted years since first arrival and so gave long-settled forager land full density. Other eras keep the wave falloff. See [land status and targets](../politics/land-status-and-targets.md). Other eras keep their wave percentiles.
 
 ## Report
 

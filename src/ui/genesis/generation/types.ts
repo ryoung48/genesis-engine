@@ -1,6 +1,4 @@
 import type { RefObject } from "react"
-import type { RecordBatch } from "@/model/history/distribution/record/types"
-import type { HistoryState } from "@/model/history/record/types"
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
 import type { GenesisParams } from "@/model/pipelines/types"
 import type {
@@ -17,8 +15,6 @@ export interface HistoryTimelineInput {
 	religionMode: ReligionMapMode
 	journalTransactionsRef: RefObject<JournalTransaction[]>
 	journalVersion: number
-	distributionStateRef: RefObject<HistoryState | null>
-	distributionBatchesRef: RefObject<RecordBatch[]>
 }
 
 export interface EarthTimelineInput {
@@ -35,7 +31,6 @@ export interface GenerationCallbacks {
 	onTerrainPreview: (geometry: PreparedGeometry | null) => void
 	workerRef: React.MutableRefObject<Worker | null>
 	onHistoryStart: (initial: ProceduralHistoryInitial | null) => void
-	onDistributionBatch: (batch: RecordBatch) => void
 	onHistoryStopped: (complete: boolean) => void
 	onHistoryJournal: (journal: JournalTransaction[]) => void
 	onGenerationComplete?: () => void

@@ -3,6 +3,7 @@ import type { SurfaceTidesBreakdown } from "@/model/climate/ocean/tides/tidal-sc
 import { ContributionTooltipContent } from "@/ui/components/composites/ContributionTooltipContent"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { formatClassificationLabel } from "@/ui/wiki/stats/orbit/formatters"
+import { seismologyColor } from "@/ui/wiki/stats/orbit/stat-colors"
 
 export function buildSeismologyStats(
 	seismology: SeismologyProfile | undefined,
@@ -23,6 +24,7 @@ export function buildSeismologyStats(
 	return [
 		{
 			label: "Seismology",
+			swatchColor: seismologyColor(seismology.regime),
 			valuePrefix: seismology.totalHeating.toFixed(3),
 			value: `· ${formatClassificationLabel(seismology.regime)}`,
 			valueHelp: (

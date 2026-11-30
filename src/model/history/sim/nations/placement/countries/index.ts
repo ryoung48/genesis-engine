@@ -45,19 +45,9 @@ function placeCountries({
 	const sizes: number[] = []
 	const claimedArea: number[] = []
 	let assigned = 0
-	const quotas: number[] = []
 
 	for (let targetIdx = 0; targetIdx < targets.length; targetIdx++) {
 		const target = targets[targetIdx]
-		const active =
-			policy.kind === "distribution"
-				? Uint8Array.from(baseActive, (value, province) =>
-						value &&
-						policy.componentId[province] === policy.targetComponents[targetIdx]
-							? 1
-							: 0,
-					)
-				: baseActive
 		const components = PLACEMENT_FRONTIER.buildOpenComponents({
 			active,
 			assignment,
@@ -83,21 +73,16 @@ function placeCountries({
 		if (seedProvince < 0) continue
 
 		const nation = seeds.length
-		const seedUnit =
-			policy.kind === "simulation"
-				? TITLE_CLAIM.unitFor({
-						titles: policy.titles,
-						members: policy.titleMembers,
-						provinceCount,
-						assignment,
-						province: seedProvince,
-						remaining: target,
-					})
-				: { title: -1, provinces: [seedProvince] }
+		const seedUnit = TITLE_CLAIM.unitFor({
+			titles: policy.titles,
+			members: policy.titleMembers,
+			provinceCount,
+			assignment,
+			province: seedProvince,
+			remaining: target,
+		})
 		const seat =
-			policy.kind === "simulation" && seedUnit.title >= 0
-				? policy.titles.seat[seedUnit.title]
-				: seedProvince
+			seedUnit.title >= 0 ? policy.titles.seat[seedUnit.title] : seedProvince
 		const root = PLACEMENT_FRONTIER.capitalEligible({
 			agrarian,
 			province: seat,
@@ -107,7 +92,6 @@ function placeCountries({
 		seeds.push(root)
 		sizes.push(0)
 		claimedArea.push(0)
-		quotas.push(target)
 
 		const frontier = new Set<number>()
 		const claimUnit = (unit: number[]) => {
@@ -148,23 +132,18 @@ function placeCountries({
 				adjList: provinces.adjList,
 				noise,
 				maxSpreadRad,
-				sharedBorderWeight:
-					policy.kind === "distribution"
-						? PLACEMENT_FRONTIER.compactSharedBorderWeight
-						: PLACEMENT_FRONTIER.sharedBorderWeight,
+				sharedBorderWeight: PLACEMENT_FRONTIER.sharedBorderWeight,
 			})
 			if (claim < 0) break
 			claimUnit(
-				policy.kind === "simulation"
-					? TITLE_CLAIM.unitFor({
-							titles: policy.titles,
-							members: policy.titleMembers,
-							provinceCount,
-							assignment,
-							province: claim,
-							remaining: Math.max(1, target - sizes[nation]),
-						}).provinces
-					: [claim],
+				TITLE_CLAIM.unitFor({
+					titles: policy.titles,
+					members: policy.titleMembers,
+					provinceCount,
+					assignment,
+					province: claim,
+					remaining: Math.max(1, target - sizes[nation]),
+				}).provinces,
 			)
 		}
 
@@ -179,7 +158,7 @@ function placeCountries({
 		})
 	}
 
-	if (policy.kind === "simulation" && assigned < activeCount) {
+	if (assigned < activeCount) {
 		const components = PLACEMENT_FRONTIER.buildOpenComponents({
 			active,
 			assignment,
@@ -290,126 +269,6 @@ function placeCountries({
 				assignment[members[i]] = nation
 			}
 			assigned += members.length
-		}
-	}
-
-	if (policy.kind === "distribution") {
-		while (assigned < activeCount) {
-			const open = PLACEMENT_FRONTIER.buildOpenComponents({
-				active,
-				assignment,
-				adjOffset: provinces.adjOffset,
-				adjList: provinces.adjList,
-			})
-			const cid = open.componentId.find((value) => value >= 0)
-			if (cid === undefined) break
-			const mask = Uint8Array.from(active, (value, p) =>
-				value && open.componentId[p] === cid ? 1 : 0,
-			)
-			let recipient = -1,
-				candidate = -1,
-				score = -Infinity
-			for (let p = 0; p < provinceCount; p++) {
-				if (!mask[p]) continue
-				for (
-					let j = provinces.adjOffset[p];
-					j < provinces.adjOffset[p + 1];
-					j++
-				) {
-					const n = assignment[provinces.adjList[j]]
-					if (n < 0 || sizes[n] >= Math.min(quotas[n], policy.ceiling)) continue
-					const value =
-						PLACEMENT_FRONTIER.nationPlacementScore({
-							province: p,
-							habitability,
-							waterAccess,
-							provinceContinent,
-							target: open.sizes[cid],
-						}) -
-						sizes[n] * 0.02
-					if (
-						value > score ||
-						(value === score &&
-							(n < recipient || (n === recipient && p < candidate)))
-					) {
-						score = value
-						recipient = n
-						candidate = p
-					}
-				}
-			}
-			if (recipient >= 0) {
-				PLACEMENT_FRONTIER.claimProvinceDynamic({
-					nation: recipient,
-					province: candidate,
-					active,
-					assignment,
-					sizes,
-					frontier: new Set(),
-					adjOffset: provinces.adjOffset,
-					adjList: provinces.adjList,
-				})
-				assigned++
-				continue
-			}
-			const target = Math.min(
-				policy.ceiling,
-				Math.max(...policy.residualSizes({ capacity: open.sizes[cid] })),
-			)
-			const selected = PLACEMENT_FRONTIER.selectSeed({
-				seed: seed + seeds.length,
-				target,
-				active: mask,
-				assignment,
-				blocked,
-				habitability,
-				waterAccess,
-				migrationWave,
-				provinceContinent,
-				componentId: open.componentId,
-				componentSizes: open.sizes,
-				adjOffset: provinces.adjOffset,
-				adjList: provinces.adjList,
-				agrarian,
-			})
-			const root =
-				selected >= 0 ? selected : mask.findIndex((value) => value === 1)
-			const nation = seeds.length,
-				frontier = new Set<number>()
-			seeds.push(root)
-			sizes.push(0)
-			quotas.push(target)
-			let next = root
-			while (next >= 0 && sizes[nation] < target) {
-				PLACEMENT_FRONTIER.claimProvinceDynamic({
-					nation,
-					province: next,
-					active: mask,
-					assignment,
-					sizes,
-					frontier,
-					adjOffset: provinces.adjOffset,
-					adjList: provinces.adjList,
-				})
-				assigned++
-				next = PLACEMENT_FRONTIER.bestClaim({
-					target,
-					nation,
-					seedProvince: root,
-					frontier,
-					active: mask,
-					assignment,
-					habitability,
-					waterAccess,
-					r_xyz,
-					provinceSeeds: provinces.seeds,
-					adjOffset: provinces.adjOffset,
-					adjList: provinces.adjList,
-					noise,
-					maxSpreadRad: Math.PI,
-					sharedBorderWeight: PLACEMENT_FRONTIER.sharedBorderWeight,
-				})
-			}
 		}
 	}
 

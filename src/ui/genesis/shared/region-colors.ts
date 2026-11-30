@@ -1092,11 +1092,7 @@ export function computeRegionColors({
 			: farming && populationMode === "farming"
 				? getArrivalScale({ years: farming.farmingYear, desolate })
 				: { min: 0, span: 0 }
-		const neutralArrival =
-			(arrivalYears || farming) &&
-			world.historyMigration.pipeline === "distribution"
-				? UNOWNED_GRAY
-				: [0.35, 0.33, 0.32]
+		const neutralArrival = [0.35, 0.33, 0.32]
 		const invAbsDiffMax = maxAbsDensityDiff > 0 ? 1 / maxAbsDensityDiff : 0
 		const developmentRange = maxDevelopment - minDevelopment
 		const invDevelopmentRange = developmentRange > 0 ? 1 / developmentRange : 0

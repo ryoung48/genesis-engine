@@ -46,10 +46,7 @@ import type { GenesisParams, GenesisWorld } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { FarmingResult } from "@/model/society/farming/types"
 import type { LocationTradeGoods } from "@/model/society/infrastructure/trade/trade-goods/types"
-import type {
-	HistoryMigration,
-	OriginHint,
-} from "@/model/society/migration/types"
+import type { OriginHint } from "@/model/society/migration/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
 import type { GenesisProvinces } from "@/model/society/types"
 
@@ -165,7 +162,6 @@ export interface PostPipelineInput {
 }
 
 export interface PostPipelineOutput {
-	historyMigration: HistoryMigration
 	farming: FarmingResult | null
 	climate: GenesisClimate
 	wind: WindVectors

@@ -7,10 +7,7 @@ const UPPER_QUANTILE = 0.98
 export function getArrivalYears(
 	world: SerializedGenesisWorld | null | undefined,
 ): Int32Array | undefined {
-	if (!world) return undefined
-	return world.historyMigration.pipeline === "distribution"
-		? world.historyMigration.data.arrivalYear
-		: world.population?.arrivalYear
+	return world?.population?.arrivalYear
 }
 
 const routesCache = new WeakMap<Int32Array, MigrationRoutes>()
@@ -19,10 +16,7 @@ export function getMigrationRoutes(
 	world: SerializedGenesisWorld | null | undefined,
 ): MigrationRoutes | undefined {
 	const arrivalYear = getArrivalYears(world)
-	const predecessor =
-		world?.historyMigration.pipeline === "distribution"
-			? world.historyMigration.data.predecessor
-			: world?.population?.predecessor
+	const predecessor = world?.population?.predecessor
 	if (!world || !arrivalYear || !predecessor) return undefined
 	const cached = routesCache.get(arrivalYear)
 	if (cached) return cached

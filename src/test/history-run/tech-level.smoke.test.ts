@@ -477,21 +477,21 @@ describe("tech level", () => {
 			expect(plan.buckets).toHaveLength(plan.percentages.length)
 		}
 		expect(TECH_LEVEL.sizePlan({ techLevel: 3.5 }).buckets[0]).toEqual([
-			101, 794,
+			101, 648,
 		])
 	})
 
 	it("uses the modern realm-size profile at leader TL 7.8", () => {
 		const modern = TECH_LEVEL.averageLevel({ target: 7.8 })
 		const plan = TECH_LEVEL.sizePlan({ techLevel: modern })
-		expect(plan.percentages[0]).toBeCloseTo(0.7273, 4)
-		expect(plan.buckets[0]).toEqual([101, 599])
+		expect(plan.percentages[0]).toBeCloseTo(0.7264, 4)
+		expect(plan.buckets[0]).toEqual([101, 598])
 		expect(TECH_LEVEL.sizePlan({ techLevel: 5.1 }).percentages[0]).toBeCloseTo(
-			87.64 / 99.99,
+			76.76 / 99.99,
 			8,
 		)
 		const between = TECH_LEVEL.sizePlan({ techLevel: (5.1 + modern) / 2 })
-		expect(between.percentages[0]).toBeCloseTo((87.64 + 72.73) / 199.99, 8)
+		expect(between.percentages[0]).toBeCloseTo((76.76 + 72.64) / 199.99, 8)
 	})
 
 	it("dates the start year from the farming state before the crop exchange and the modern ramps", () => {

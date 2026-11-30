@@ -277,7 +277,7 @@ export function GenerationPlanetNavigator({
 	dayLengthSlider?: SliderDef
 	substellarLonSlider?: SliderDef
 	pressureSlider?: SliderDef
-	// [JUSTIFICATION] Only a procedural world's main world has a tech-level stat row; Earth keeps its TL in the generation controls.
+	// [JUSTIFICATION] Only a procedural world's main world has an editable tech-level stat row.
 	techLevelEditor?: StatEntry["editor"]
 	eccentricitySlider?: SliderDef
 	perihelionSlider?: SliderDef

@@ -89,9 +89,10 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 		>()
 		let unknownCount = 0
 		for (const nation of nations.values()) {
-			const family = GOVERNMENT.getEarthHistoryGovernmentFamily(
-				nation.government ?? null,
-			)
+			const family = GOVERNMENT.getEarthHistoryGovernmentFamily({
+				governmentType: nation.government ?? null,
+				governmentReform: nation.governmentReform,
+			})
 			if (!family) {
 				unknownCount++
 				continue

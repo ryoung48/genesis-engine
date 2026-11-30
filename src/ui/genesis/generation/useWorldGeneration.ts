@@ -52,9 +52,7 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 		setProceduralHistoryPlaying,
 		startProceduralJournal,
 		recordProceduralJournal,
-		recordDistributionBatch,
 		stopProceduralHistory,
-		historyPipeline,
 		seed,
 		setSeed,
 		setDataVariant,
@@ -126,7 +124,6 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 			workerRef,
 			onHistoryStart: startProceduralJournal,
 			onHistoryJournal: recordProceduralJournal,
-			onDistributionBatch: recordDistributionBatch,
 			onHistoryStopped: stopProceduralHistory,
 			onPathfindResult: (result) => {
 				if (result.reachable) {
@@ -164,7 +161,6 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	const currentParams = useMemo<GenerationParams>(
 		() => ({
-			historyPipeline,
 			seed,
 			numPoints,
 			numPlates,
@@ -214,7 +210,6 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 			moons: displayMoons,
 		}),
 		[
-			historyPipeline,
 			seed,
 			numPoints,
 			numPlates,

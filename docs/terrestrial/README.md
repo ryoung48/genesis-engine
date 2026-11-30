@@ -4,7 +4,7 @@ Scope: `:history`.
 
 Start here for the historical simulation’s rules and implementation references. Climate and celestial simulation are separate documentation scopes.
 
-The three history producers are [stored Earth, detailed simulation and default fast history](mechanics/history-pipelines.md). The people, title, military, population and economy rules below describe Pipe 2. [Distribution history](politics/distribution-history.md) describes Pipe 3 and its validated large-world calibration.
+History comes from [stored Earth data or detailed simulation](mechanics/history-pipelines.md). The people, title, military, population and economy rules below describe the simulation. [Nation size calibration](politics/distribution-history.md) documents its placement profiles.
 
 ## Concepts
 

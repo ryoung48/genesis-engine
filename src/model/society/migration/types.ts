@@ -83,10 +83,6 @@ export interface MigrationOutput {
 	seaLinks: SeaLink[][]
 }
 
-export type HistoryMigration =
-	| { pipeline: "distribution"; data: MigrationResult }
-	| { pipeline: "simulation" | "earth" }
-
 export interface HorizonParams {
 	continuousArrival: Float64Array
 	desolate: Uint8Array

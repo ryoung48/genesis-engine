@@ -54,7 +54,9 @@ function report(population: number): JsonObject {
 			engineMs: 10,
 			wallMs: 140,
 			peakMemoryKb: 1000,
-			recruitment: [{ year: 1001, world: { population }, top: [{ nation: 1 }] }],
+			recruitment: [
+				{ year: 1001, world: { population }, top: [{ nation: 1 }] },
+			],
 		},
 	}
 }
@@ -67,28 +69,6 @@ function rows(path: string): MetricRow[] {
 		)![1],
 	)
 }
-
-it("labels different producers and compares shared country counts without people metrics", () => {
-	const root = fixture(tmpdir()),
-		previous = join(root, "previous.json"),
-		current = join(root, "current.json")
-	const before = report(100),
-		after = report(80)
-	after.pipeline = "distribution"
-	;(after.diagnostics as JsonObject).annual = [
-		{ year: 1001, count: 90 },
-		{ year: 1002, count: 80 },
-	]
-	writeFileSync(previous, JSON.stringify(before))
-	writeFileSync(current, JSON.stringify(after))
-	const output = HISTORY_COMPARISON.write({ current, baseline: previous }),
-		metrics = rows(output)
-	expect(readFileSync(output, "utf8")).toContain("Different mechanisms")
-	expect(
-		metrics.find((row) => row.metric === "independentCountries"),
-	).toMatchObject({ before: 100, after: 80 })
-	expect(metrics.some((row) => row.metric === "people.alive")).toBe(false)
-})
 
 it("separates simulation and performance changes, preserves missing fields and escapes HTML", () => {
 	const root = fixture(tmpdir())
@@ -207,38 +187,4 @@ it("rejects checkpoints and unfinished multi-seed reports", () => {
 	expect(() =>
 		HISTORY_COMPARISON.write({ current, baseline: current }),
 	).toThrow("Partial multi-seed")
-})
-
-it("accepts completed distribution reports with multi-year steps and labels their actual years", () => {
-	const root = fixture(tmpdir())
-	const path = join(root, "101.json")
-	const data = report(80)
-	data.pipeline = "distribution"
-	data["42"] = [{ from: -3400, to: -3299, sovereigns: 80 }]
-	const diagnostics = data.diagnostics as JsonObject
-	diagnostics.annualTicks = [10, 20, 30]
-	diagnostics.annual = [
-		{ year: -3350, projectionSummary: [{ capacity: 10, fits: [{ mean: 2 }] }] },
-		{ year: -3300 },
-		{ year: -3299 },
-	]
-	writeFileSync(path, JSON.stringify(data))
-	expect(HISTORY_COMPARISON.read(path).seeds).toEqual(["42"])
-	const previous = join(root, "previous.json")
-	writeFileSync(previous, JSON.stringify(data))
-	const output = HISTORY_COMPARISON.write({ current: path, baseline: previous })
-	expect(
-		rows(output)
-			.filter((row) => row.metric === "annualTickMs")
-			.map((row) => row.period),
-	).toEqual(["42 / year -3350", "42 / year -3300", "42 / year -3299"])
-	expect(
-		rows(output).find((row) => row.metric === "projectionSummary identical"),
-	).toMatchObject({ before: true, after: true })
-	expect(
-		rows(output).some((row) => row.metric.startsWith("projectionSummary[")),
-	).toBe(false)
-	diagnostics.annualTicks = [10, 20]
-	writeFileSync(path, JSON.stringify(data))
-	expect(() => HISTORY_COMPARISON.read(path)).toThrow("Partial report")
 })

@@ -3,6 +3,13 @@ export type EarthHistoryGovernmentFamily =
 	| "monarchy"
 	| "republic"
 	| "theocracy"
+	| "colonial"
+
+export interface GovernmentParams {
+	governmentType: string | null
+	// [JUSTIFICATION] Ruler-change events name only the base government type.
+	governmentReform?: string | null
+}
 
 export interface BlendRgbParams {
 	a: readonly [number, number, number]

@@ -1,6 +1,6 @@
 # Government types
 
-Each procedural realm has one government type. The catalog defines its family, succession, description and city profile. The government map uses a separate color for each type. Hover and the nation wiki show the type and its description. Earth imports use their four EU4 families and reform colors.
+Each procedural realm has one government type. The catalog defines its family, succession, description and city profile. The government map uses a separate color for each type. Hover and the nation wiki show the type and its description. Earth imports use their four EU4 families and reform colors, plus a Colonial family for the `colonial_nation` and `chartered_company` reforms, whatever their base type. It is its own class in the planet wiki government distribution and is red on the government map: colonial nations are dark red and chartered companies light salmon, the same colours as the two procedural colony types.
 
 Code lives in `src/model/society/government` and `src/model/history/sim/nations/government`. For the rules after generation, see [government and succession](government-and-succession.md).
 
@@ -29,17 +29,16 @@ Code lives in `src/model/society/government` and `src/model/history/sim/nations/
 | theocracy | theocracy | appointment | Clergy rule and appoint the next head. |
 | imperial_cult | theocracy | heir | A sacred ruler reigns; the throne passes to a single heir. |
 | monastic_state | theocracy | appointment | A religious order rules and appoints its master. |
-| trading_company | colonial | appointment | A chartered company rules and appoints the governor. |
-| crown_colony | colonial | appointment | The home state rules directly and appoints the governor. |
-| settler_colony | colonial | appointment | Settlers run local affairs under an appointed governor. |
+| chartered_company | colonial | appointment | A chartered company rules and appoints the governor. |
+| colonial_nation | colonial | appointment | An overseas colony ruled by a governor its overlord appoints. |
 
-Each city profile has an urban share `U` and a rank exponent `q`. The three added types use values adapted from the closest existing profile.
+Each city profile has an urban share `U` and a rank exponent `q`. The three types below use values adapted from the closest existing profile.
 
 | New type | U | q | Taken from | Colour (RGB 0–1) |
 |---|---:|---:|---|---|
 | semi_constitutional_monarchy | 0.25 | 1.0 | constitutional_monarchy | 0.30, 0.55, 0.80 |
 | semi_presidential_republic | 0.40 | 1.0 | presidential_republic | 0.16, 0.76, 0.60 |
-| crown_colony | 0.30 | 1.3 | trading company with one dominant port | 0.75, 0.24, 0.16 |
+| colonial_nation | 0.30 | 1.3 | chartered company with one dominant port | 0.75, 0.24, 0.16 |
 
 Each new color uses the hue of its family.
 
@@ -78,13 +77,14 @@ The import omits most tribes before 2 CE (3–50 nations), hence judgment there.
 
 ### Colonial land
 
-Percent of state-held provinces
+Percent of state-held land
 
-| Leading TL | 4.21 | 4.66 | 5.93 | 6.2 | 6.56 | 7.08 | 7.8 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Colonial | 0 | 10 | 17 | 43 | 35 | 1 | 0.5 |
+| Leading TL | 3.3 | 4.21 | 4.4 | 4.66 | 5.64 | 5.93 | 6.2 | 6.56 | 7.08 | 7.8 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Year | 1066 | 1492 | 1600 | 1701 | 1836 | 1876 | 1914 | 1939 | 1975 | 2025 |
+| Colonial | 0 | 0.2 | 14 | 19 | 11 | 14 | 27 | 29 | 4 | 1 |
 
-5.93 (1876) and 6.2 (1914) are colonial area over 133.9 M km² from Supan and Hübner as tabulated in [Lenin, *Imperialism*, ch. 6](https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch06.htm) (23.4 and 57.5 M km²). The rest are judgment.
+Measured from the [Earth data with colonies as separate tags](distribution-history.md#colonies-as-separate-tags): the area of owned, non-wasteland provinces held by a colony or chartered company, over all such area, on 1 January of the year (1.9.1701 and 28.7.1914 for those two). Procedural provinces are about equal in area, so area is the comparable measure. Self-governing dominions have their own tags and are not counted. The 1836 dip follows American independence.
 
 ### Tribal types
 
@@ -156,15 +156,15 @@ Percent within each family
 | 4.66 | 90 | 0 | 10 |
 | 6.2 | 100 | 0 | 0 |
 
-| Leading TL | trading_company | crown_colony | settler_colony |
-|---:|---:|---:|---:|
-| 4.21 | 0 | 100 | 0 |
-| 4.66 | 30 | 50 | 20 |
-| 5.64 | 15 | 60 | 25 |
-| 6.2 | 3 | 85 | 12 |
-| 7.8 | 0 | 60 | 40 |
+| Leading TL | chartered_company | colonial_nation |
+|---:|---:|---:|
+| 4.4 | 0 | 100 |
+| 4.66 | 28 | 72 |
+| 5.64 | 13 | 87 |
+| 6.2 | 3 | 97 |
+| 7.08 | 0 | 100 |
 
-Judgment: Iberian viceroyalties first, then chartered companies, then direct rule.
+Measured as shares of colony nations, not of land, in the Earth data on the dates above. The Dutch East India Company is one nation. Procedural worlds and the Earth data use the same two colony types.
 
 ## Eligibility limits
 
@@ -197,7 +197,27 @@ No colonies exist yet; they are chosen after province tech.
 
 ### Colonies
 
-The relative city pass ignores government when it establishes province development (see [tech levels](../population/tech-levels.md#province-tech-level)). Colonies are chosen once, after province tech is assigned. The budget is the colonial share of state-held provinces. A potential colonizer has an ocean-coastal capital and at least eight provinces. A target owns ocean coast and falls outside the candidate group. It goes to the closest candidate that has a strictly higher capital tech, a capital at least 1.5 times the realm spread radius away, and no shared land border with it. Land borders are read from adjacent land cells, so a narrow sea crossing is not one. Relative size does not matter. A target with no such candidate is skipped. Colonies are assigned whole, so the budget can be exceeded by the last one. They then draw colonial types by the same quota rules, preferring capitals with habitability at least 0.5 for settler quotas.
+The relative city pass ignores government when it establishes province development (see [tech levels](../population/tech-levels.md#province-tech-level)). Colonies are chosen once, after province tech is assigned. The budget is the colonial share of state-held provinces. A potential colonizer has an ocean-coastal capital and at least eight provinces; every other realm is a possible target.
+
+- **Coastal colonies:** a target that owns ocean coast goes to the closest candidate that has a strictly higher capital tech, a capital at least 1.5 times the realm spread radius away, and no shared land border with it. A coastal target with no such candidate is skipped.
+- **Inland colonies:** a target without ocean coast can be colonized only while it shares a land border with a colony. It takes that colony's overlord, which must have a strictly higher capital tech than the target and no land border with it. It also takes the government type of the coastal colony its chain started from. Inland colonies count against the same budget and can extend further inland.
+
+Land borders are read from adjacent land cells, so a narrow sea crossing is not one. Relative size does not matter. Colonies are assigned whole, so a budget can be exceeded by the last one. Coastal colonies then draw colonial types by the same quota rules.
+
+#### Newest and older states
+
+Realms are ranked by the year their capital's land came into routine contact with the origin's network, newest first, with its arrival year breaking ties. The newest realms are taken from the top of that ranking until they hold the share of state land that is new since 1066: `1 - held(TL 2.45) / held(start TL)`, from the [state-held curve](../population/tech-levels.md#state-held-land-and-realm-sizes). All other realms are older. Migration timing separates new state land from old well, but not from land that stays stateless, so it only ranks realms that already exist.
+
+The budget is split between the two groups. Every step colonizes the first realm that is eligible and still has budget: newest realms in ranking order, then older realms in a fixed shuffled order. An inland realm therefore gets its turn as soon as a neighbour is colonized. A share that a group cannot fill stays empty.
+
+| Leading TL | Older states' share of the colonial budget % |
+|---:|---:|
+| 4.21 | 20 |
+| 4.66 | 30 |
+| 5.64 | 72 |
+| 6.2 | 97 |
+
+The Earth data's Old World share of newly colonised provinces, counting each province's first colonisation: 20% before 1650, 30% for 1650-1759, 72% for 1760-1869 and 97% from 1870. The colony boundaries behind these tables are estimates.
 
 ### Capital tech adjustment
 

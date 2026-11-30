@@ -714,7 +714,6 @@ function importGenesisWorld({
 		religionGender: provinceSociety.religionGender,
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
-		historyMigration: { pipeline: "earth" },
 		farming: post.farming,
 		tradeGoods: post.tradeGoods,
 		settlementRegions: provinceSociety.settlementRegions,

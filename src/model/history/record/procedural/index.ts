@@ -121,11 +121,7 @@ function buildProceduralRecord(
 		if (nations) {
 			const sovereign = nations.sovereign[province] ?? -1
 			provinceNation[province] =
-				params.pipeline === "distribution"
-					? nations.assignment[province]
-					: sovereign >= 0
-						? (nationIdByCapital.get(sovereign) ?? -1)
-						: -1
+				sovereign >= 0 ? (nationIdByCapital.get(sovereign) ?? -1) : -1
 		}
 		const culture = cultures ? (cultures.assignment[province] ?? -1) : -1
 		provinceCulture[province] = culture
@@ -145,10 +141,7 @@ function buildProceduralRecord(
 			nationEvents.push({
 				base: {
 					capitalProvinceId: capital,
-					initialGovernment:
-						params.pipeline === "simulation"
-							? (GOVERNMENT_CATALOG.types[governmentType] ?? "")
-							: "",
+					initialGovernment: GOVERNMENT_CATALOG.types[governmentType] ?? "",
 					reforms: [],
 				},
 				events: [],
@@ -180,10 +173,7 @@ function buildProceduralRecord(
 				status: initialStatus[province],
 				ownerId: provinceNation[province],
 				controllerId: provinceNation[province],
-				parentId:
-					params.pipeline === "distribution"
-						? -1
-						: (nations?.parent[province] ?? -1),
+				parentId: nations?.parent[province] ?? -1,
 				cultureId: provinceCulture[province],
 				cultureBlendSecondaryId: provinceCultureBlendSecondary[province],
 				religionId: provinceReligion[province],
@@ -192,18 +182,17 @@ function buildProceduralRecord(
 			events: [],
 		})
 	}
-	const baseTitles: TitleBase | null =
-		params.pipeline === "simulation" && nations
-			? {
-					count: nations.titles.count,
-					tier: nations.titles.tier.slice(),
-					seat: nations.titles.seat.slice(),
-					holder: nations.titles.holder.map(
-						(root) => nationIdByCapital.get(root) ?? -1,
-					),
-					regionOf: nations.titles.regionOf.slice(),
-				}
-			: null
+	const baseTitles: TitleBase | null = nations
+		? {
+				count: nations.titles.count,
+				tier: nations.titles.tier.slice(),
+				seat: nations.titles.seat.slice(),
+				holder: nations.titles.holder.map(
+					(root) => nationIdByCapital.get(root) ?? -1,
+				),
+				regionOf: nations.titles.regionOf.slice(),
+			}
+		: null
 	const organizationEvents: OrganizationEventRecord[] = []
 	for (const organization of nations?.organizations ?? []) {
 		for (const member of organization.members) {
@@ -229,7 +218,7 @@ function buildProceduralRecord(
 	}
 	const record: HistoryRecord = {
 		origin: "procedural",
-		pipeline: params.pipeline,
+		pipeline: "simulation",
 		minTimeMs: recordStartTimeMs,
 		maxTimeMs: recordStartTimeMs,
 		nations: nationIdentities,
@@ -250,14 +239,13 @@ function buildProceduralRecord(
 			raids: [],
 		},
 		titles: baseTitles,
-		marketGraph:
-			params.pipeline === "simulation" && world.provinces
-				? {
-						adjOffset: world.provinces.adjOffset.slice(),
-						adjList: world.provinces.adjList.slice(),
-						desolate: world.provinces.desolate.slice(),
-					}
-				: null,
+		marketGraph: world.provinces
+			? {
+					adjOffset: world.provinces.adjOffset.slice(),
+					adjList: world.provinces.adjList.slice(),
+					desolate: world.provinces.desolate.slice(),
+				}
+			: null,
 	}
 	RULER_NAMES.initialize({
 		record,
@@ -303,10 +291,7 @@ function buildProceduralState(
 			{ length: provinceCount },
 			(_, province): ProvinceMeta => ({
 				name: names.province(province),
-				wasteland:
-					params.pipeline === "distribution"
-						? !!world.provinces?.desolate[province]
-						: false,
+				wasteland: false,
 				area: null,
 				region: null,
 				superregion: null,

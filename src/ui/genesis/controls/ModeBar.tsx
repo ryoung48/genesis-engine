@@ -77,7 +77,6 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 	elevationSubMode,
 	topographySubMode,
 	isEarthImport = false,
-	politicalOnly = false,
 }) => {
 	const activePrimary = getMapModePrimary(colorMode)
 	const geographyOptions = getVisibleGeographyModeOptions(debugMapModes).filter(
@@ -92,25 +91,12 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 			mode !== "realCloudCover" &&
 			(!isEarthImport || (mode !== "dangerZones" && mode !== "rock")),
 	)
-	const economyVisible = !politicalOnly && (hasMarkets || !isEarthImport)
+	const economyVisible = hasMarkets || !isEarthImport
 	const isEconomy = isEconomyMapMode({ colorMode, societyMode })
 	const societyOptions = getVisibleSocietyModeOptions(
 		debugMapModes,
 		isEarthImport,
-	).filter(
-		([mode]) =>
-			(mode !== "economy" || economyVisible) &&
-			(!politicalOnly ||
-				[
-					"borders",
-					"provinces",
-					"culture",
-					"heritage",
-					"religion",
-					"subjects",
-					"timezone",
-				].includes(mode)),
-	)
+	).filter(([mode]) => mode !== "economy" || economyVisible)
 
 	const submodeControl =
 		activePrimary === "geography" ? (

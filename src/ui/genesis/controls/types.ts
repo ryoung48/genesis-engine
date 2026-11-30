@@ -1,4 +1,3 @@
-import type { HistoryScale } from "@/ui/genesis/controls/history-scale/types"
 import type {
 	ClimateSubMode,
 	TopographySubMode,
@@ -39,15 +38,12 @@ export interface ModeBarProps {
 	climateSubMode: ClimateSubMode
 	elevationSubMode: ElevationSubMode
 	topographySubMode: TopographySubMode
-	// [JUSTIFICATION] Callers outside history do not filter by a record.
-	politicalOnly?: boolean
 	// [JUSTIFICATION] Non-Earth callers use the procedural options.
 	isEarthImport?: boolean
 }
 
 import type React from "react"
 export interface SimulationControlsProps {
-	scale: HistoryScale
 	selectedTimeMs: number
 	minTimeMs: number
 	maxTimeMs: number

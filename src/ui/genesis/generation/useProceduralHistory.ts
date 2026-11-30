@@ -1,6 +1,4 @@
 import { useCallback, useRef, useState } from "react"
-import type { RecordBatch } from "@/model/history/distribution/record/types"
-import type { HistoryState } from "@/model/history/record/types"
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import type {
@@ -14,17 +12,12 @@ export function useProceduralHistory(input: ProceduralHistoryInput) {
 
 	const [proceduralHistoryPlaying, setProceduralHistoryPlaying] =
 		useState(false)
-	const distributionStateRef = useRef<HistoryState | null>(null)
-	const distributionBatchesRef = useRef<RecordBatch[]>([])
 	const completedRef = useRef(false)
 	const journalTransactionsRef = useRef<JournalTransaction[]>([])
 	const [journalVersion, setJournalVersion] = useState(0)
 	const startProceduralJournal = useCallback(
 		(initial: ProceduralHistoryInitial | null) => {
 			completedRef.current = false
-			distributionStateRef.current =
-				initial?.pipeline === "distribution" ? initial.state : null
-			distributionBatchesRef.current = []
 			journalTransactionsRef.current =
 				initial?.pipeline === "simulation" ? initial.journal.slice() : []
 			setJournalVersion((version) => version + 1)
@@ -39,10 +32,6 @@ export function useProceduralHistory(input: ProceduralHistoryInput) {
 		[],
 	)
 
-	const recordDistributionBatch = useCallback((batch: RecordBatch) => {
-		distributionBatchesRef.current.push(batch)
-		setJournalVersion((version) => version + 1)
-	}, [])
 	const stopProceduralHistory = useCallback((complete: boolean) => {
 		completedRef.current = complete
 		setProceduralHistoryPlaying(false)
@@ -65,9 +54,6 @@ export function useProceduralHistory(input: ProceduralHistoryInput) {
 	}, [proceduralHistoryPlaying])
 
 	return {
-		distributionStateRef,
-		distributionBatchesRef,
-		recordDistributionBatch,
 		stopProceduralHistory,
 		journalTransactionsRef,
 		journalVersion,

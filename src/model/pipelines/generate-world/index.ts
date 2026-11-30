@@ -682,7 +682,12 @@ function* generateGenesisSteps({
 				}),
 			)
 			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
-			if (nations.nationColonizer)
+			const colonyRoot = new Int32Array(nations.count).fill(-1)
+			if (
+				nations.nationColonizer &&
+				population.contactYear &&
+				population.arrivalYear
+			)
 				COLONIAL.assignColonialRelations({
 					seeds: nations.seeds,
 					size: nations.size,
@@ -693,7 +698,14 @@ function* generateGenesisSteps({
 					colonialFraction: GOVERNMENT_TABLES.colonialFraction({
 						leadingTechLevel: params.targetTechLevel,
 					}),
+					olderColonyShare: GOVERNMENT_TABLES.olderColonialShare({
+						leadingTechLevel: params.targetTechLevel,
+					}),
+					newestLandShare: COLONIAL.newestLandShare({ techLevel }),
+					contactYear: population.contactYear,
+					arrivalYear: population.arrivalYear,
 					nationColonizer: nations.nationColonizer,
+					colonyRoot,
 					techLevel: population.techLevel,
 					waterAccess,
 					provinceSeeds: provinces.seeds,
@@ -702,10 +714,10 @@ function* generateGenesisSteps({
 				})
 			GOVERNMENT.fix({
 				nations,
+				colonyRoot,
 				techLevel: population.techLevel,
 				leadingTechLevel: params.targetTechLevel,
 				seed: params.seed,
-				habitability: population.habitability,
 				waterAccess,
 			})
 			return URBANIZATION.computeUrbanization({
@@ -871,7 +883,6 @@ function* generateGenesisSteps({
 		religionGender: provinceSociety.religionGender,
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
-		historyMigration: post.historyMigration,
 		farming: post.farming,
 		tradeGoods: post.tradeGoods,
 		settlementRegions: provinceSociety.settlementRegions,

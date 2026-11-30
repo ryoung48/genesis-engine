@@ -7,13 +7,11 @@ import type {
 	SystemBody,
 } from "@/model/celestial/system/types"
 import type { WIND } from "@/model/climate/weather/wind"
-import type { RecordBatch } from "@/model/history/distribution/record/types"
 import type {
 	Eu4ProvinceFillGeometry,
 	RawOrganizationReference,
 } from "@/model/history/earth/data-source/types"
 import type { OrgCategorizer } from "@/model/history/earth/organization-categories/types"
-import type { HistoryPipeline } from "@/model/history/record/procedural/types"
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { PersonKey } from "@/model/people/query/types"
@@ -79,13 +77,17 @@ export type NationWikiDataInput = WikiSelectionSetters & {
 	world: SerializedGenesisWorld | null
 	worldForDisplay: SerializedGenesisWorld | null
 	history: HistoryTimeline
+	climateSubMode: ClimateSubMode
 	showObservedDistributions: boolean
 	planetName: string
 	getProvinceColor: (provinceId: number) => string | null
 	sceneRef: SceneRef
 }
 
-export type OrganizationWikiDataInput = NationWikiDataInput & {
+export type OrganizationWikiDataInput = Omit<
+	NationWikiDataInput,
+	"climateSubMode"
+> & {
 	selectedWikiOrganizationId: string | null
 	buildOrgCategorizer: OrgCategorizerBuilder
 }
@@ -281,9 +283,7 @@ export type WorldGenerationInput = {
 	setPathfindingResult: (result: PathfindingResult | null) => void
 	setProceduralHistoryPlaying: (playing: boolean) => void
 	startProceduralJournal: (initial: ProceduralHistoryInitial | null) => void
-	recordDistributionBatch: (batch: RecordBatch) => void
 	stopProceduralHistory: (complete: boolean) => void
-	historyPipeline: HistoryPipeline
 	recordProceduralJournal: (transactions: JournalTransaction[]) => void
 	seed: number
 	setSeed: (seed: number) => void

@@ -7,11 +7,9 @@ import { WEATHER_CLOCK } from "@/model/climate/weather/local/clock"
 import type { WeatherClockSelection } from "@/model/climate/weather/local/clock/types"
 import { WIND } from "@/model/climate/weather/wind"
 import { CLIMATEV2_LOCKED_ORBIT } from "@/model/climatev2/orbit/locked"
-import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
 import { DATA_SOURCE } from "@/model/history/earth/data-source"
 import type { Eu4ProvinceFillGeometry } from "@/model/history/earth/data-source/types"
 import { DATE } from "@/model/history/earth/date"
-import type { HistoryPipeline } from "@/model/history/record/procedural/types"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { FRAME } from "@/model/history/world-frame"
 import type { StageTiming } from "@/model/shared/timing/types"
@@ -387,21 +385,13 @@ export const GenesisView: React.FC<{
 		proceduralHistoryPlaying,
 		startProceduralJournal,
 		recordProceduralJournal,
-		distributionStateRef,
-		distributionBatchesRef,
-		recordDistributionBatch,
 		stopProceduralHistory,
 		journalTransactionsRef,
 		journalVersion,
 		setProceduralHistoryPlaying,
 	} = useProceduralHistory({ workerRef })
 	const [earthHistoryPlaying, setEarthHistoryPlaying] = useState(false)
-	const [historyPipeline, setHistoryPipeline] =
-		useState<HistoryPipeline>("simulation")
-	const simStartTimeMs =
-		historyPipeline === "distribution"
-			? DATE.eu4DateToTimeMs(`${DISTRIBUTION_TARGETS.startYear}.1.1`)
-			: historyYearToTime(world?.population?.startYear ?? 0)
+	const simStartTimeMs = historyYearToTime(world?.population?.startYear ?? 0)
 	const [selectedTimeMs, setSelectedTimeMs] = useState(simStartTimeMs)
 	useEffect(() => {
 		setSelectedTimeMs(simStartTimeMs)
@@ -416,8 +406,6 @@ export const GenesisView: React.FC<{
 		religionMode,
 		journalTransactionsRef,
 		journalVersion,
-		distributionStateRef,
-		distributionBatchesRef,
 	})
 	useEffect(() => {
 		if (!world?.isEarthImport) return
@@ -1709,9 +1697,7 @@ export const GenesisView: React.FC<{
 		setProceduralHistoryPlaying,
 		startProceduralJournal,
 		recordProceduralJournal,
-		recordDistributionBatch,
 		stopProceduralHistory,
-		historyPipeline,
 		seed,
 		setSeed,
 		setDataVariant: handleSetDataVariant,
@@ -1783,12 +1769,6 @@ export const GenesisView: React.FC<{
 		if (!proceduralReplayPlaying || world?.isEarthImport) return
 		const timer = window.setInterval(() => {
 			const next = HISTORY_SCALE.step({
-				scale: {
-					kind:
-						history.state?.record.pipeline === "distribution"
-							? "phased"
-							: "linear",
-				},
 				timeMs: history.selectedTimeMs,
 				direction: 1,
 				stepMs: STATE_CLOCK.yearMs,
@@ -1808,7 +1788,6 @@ export const GenesisView: React.FC<{
 		history.selectedTimeMs,
 		history.maxTimeMs,
 		history.setSelectedTimeMs,
-		history.state?.record.pipeline,
 		proceduralHistoryPlaying,
 		handleToggleProceduralHistoryPlayback,
 		history.minTimeMs,
@@ -1909,6 +1888,7 @@ export const GenesisView: React.FC<{
 		world,
 		worldForDisplay,
 		history,
+		climateSubMode,
 		showObservedDistributions,
 		planetName,
 		getProvinceColor,
@@ -2196,8 +2176,6 @@ export const GenesisView: React.FC<{
 						resetMainWorldToEarth={resetMainWorldToEarth}
 						mainWorldMode={mainWorldMode}
 						setMainWorldMode={setMainWorldMode}
-						historyPipeline={historyPipeline}
-						setHistoryPipeline={setHistoryPipeline}
 						fromGalaxy={galaxyOrigin != null}
 						mainWorldSystemBody={mainWorldSystemBody}
 						updateMainWorldBody={updateMainWorldBody}
@@ -2617,12 +2595,6 @@ export const GenesisView: React.FC<{
 							<div className="pointer-events-none absolute left-1/2 top-3 z-20 -translate-x-1/2">
 								<div className="pointer-events-auto">
 									<SimulationControls
-										scale={{
-											kind:
-												history.state.record.pipeline === "distribution"
-													? "phased"
-													: "linear",
-										}}
 										selectedTimeMs={history.selectedTimeMs}
 										minTimeMs={history.minTimeMs}
 										maxTimeMs={history.maxTimeMs}
@@ -2641,10 +2613,7 @@ export const GenesisView: React.FC<{
 										stepLabels={{
 											previous: "Previous year",
 											next: "Next year",
-											slider:
-												history.state.record.pipeline === "distribution"
-													? "History year (compressed prehistory scale)"
-													: "History year",
+											slider: "History year",
 										}}
 										playPauseLabels={{
 											play: "Start timeline",
@@ -2667,9 +2636,6 @@ export const GenesisView: React.FC<{
 							<div className="absolute bottom-0 left-0 right-0 flex flex-col items-center gap-1.5 pb-3 pointer-events-none">
 								<div className="pointer-events-auto">
 									<ModeBar
-										politicalOnly={
-											history.state?.record.pipeline === "distribution"
-										}
 										colorMode={colorMode}
 										setColorMode={setGeographyColorMode}
 										geographyMode={geographyMode}

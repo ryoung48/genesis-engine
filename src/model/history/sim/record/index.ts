@@ -7,7 +7,6 @@ function buildProceduralState(params: BuildProceduralStateParams) {
 	return PROCEDURAL_RECORD.buildProceduralState({
 		...params,
 		startTimeMs: TRANSLATOR.recordTime(params.startTimeMs),
-		pipeline: "simulation",
 	})
 }
 function buildProceduralRecord(params: BuildProceduralStateParams) {

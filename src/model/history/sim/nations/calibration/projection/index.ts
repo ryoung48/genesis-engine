@@ -1,11 +1,6 @@
 import type {
-	ActionParams,
 	ComponentProjection,
 	EndpointParams,
-	GainParams,
-	Histogram,
-	HistogramParams,
-	LossParams,
 	ObjectiveParams,
 	PmfDiagnostic,
 	PmfParams,
@@ -13,17 +8,11 @@ import type {
 	ProjectComponentParams,
 	SizeParams,
 	SizePmf,
-} from "@/model/history/distribution/targets/projection/types"
+} from "@/model/history/sim/nations/calibration/projection/types"
 
 const lower = [1, 2, 5, 10, 25, 50, 101]
 
 const upper = [1, 4, 9, 24, 49, 100, Infinity]
-
-const countryWeight = 1 / 0.1
-
-const territoryWeight = 1 / 0.15
-
-const countWeight = 1 / Math.log1p(0.25)
 
 function bucket({ size }: SizeParams): number {
 	for (let b = 0; b < upper.length; b++) if (size <= upper[b]) return b
@@ -282,98 +271,4 @@ function projectComponent({
 	}
 }
 
-function histogram({ sizes }: HistogramParams): Histogram {
-	const countries = new Array<number>(7).fill(0),
-		territory = new Array<number>(7).fill(0)
-	let mass = 0,
-		count = 0
-	for (const size of sizes) {
-		if (!Number.isInteger(size) || size <= 0)
-			throw new Error("Invalid live country size")
-		const b = bucket({ size: size })
-		countries[b]++
-		territory[b] += size
-		mass += size
-		count++
-	}
-	return { count, mass, countries, territory }
-}
-
-function loss({ observed: h, target: t }: LossParams): number {
-	if (h.mass === 0 && t.targetN === 0) return 0
-	if (h.count <= 0 || t.targetN <= 0 || h.mass <= 0)
-		throw new Error("Positive territory requires countries")
-	let value = countWeight * Math.abs(Math.log(h.count / t.targetN))
-	for (let b = 0; b < 7; b++)
-		value +=
-			0.5 *
-			(countryWeight * Math.abs(h.countries[b] / h.count - t.countryShares[b]) +
-				territoryWeight *
-					Math.abs(h.territory[b] / h.mass - t.territoryShares[b]))
-	return value
-}
-
-function gain({ before, after, target }: GainParams): number {
-	if (before.mass === 0 && after.mass === 0) return 0
-	if (before.count <= 0 || after.count <= 0)
-		throw new Error("Invalid action counts")
-	let distance =
-		countWeight *
-		Math.abs(Math.log1p((after.count - before.count) / before.count))
-	for (let b = 0; b < 7; b++)
-		distance +=
-			0.5 *
-			(countryWeight *
-				Math.abs(
-					before.countries[b] / before.count - after.countries[b] / after.count,
-				) +
-				territoryWeight *
-					Math.abs(
-						before.territory[b] / before.mass - after.territory[b] / after.mass,
-					))
-	return distance > 0
-		? Math.max(
-				-1,
-				Math.min(
-					1,
-					(loss({ observed: before, target }) -
-						loss({ observed: after, target })) /
-						distance,
-				),
-			)
-		: 0
-}
-
-function action({ observed, remove, add }: ActionParams): Histogram {
-	const result = {
-		count: observed.count,
-		mass: observed.mass,
-		countries: [...observed.countries],
-		territory: [...observed.territory],
-	}
-	for (const size of remove) {
-		const b = bucket({ size: size })
-		result.count--
-		result.mass -= size
-		result.countries[b]--
-		result.territory[b] -= size
-	}
-	for (const size of add) {
-		const b = bucket({ size: size })
-		result.count++
-		result.mass += size
-		result.countries[b]++
-		result.territory[b] += size
-	}
-	return result
-}
-
-export const DISTRIBUTION_PROJECTION = {
-	bucket,
-	action,
-	fitPmf,
-	projectComponent,
-	histogram,
-	loss,
-	gain,
-}
+export const DISTRIBUTION_PROJECTION = { projectComponent }

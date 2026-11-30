@@ -22,6 +22,7 @@ import {
 	formatHours,
 	formatLocalCalendarValue,
 } from "@/ui/wiki/stats/orbit/formatters"
+import { longitudeColor, orbitalPeriodColor } from "@/ui/wiki/stats/orbit/stat-colors"
 
 export function buildDayLengthStats(params: {
 	siderealDayHours: number
@@ -49,6 +50,7 @@ export function buildDayLengthStats(params: {
 	return [
 		{
 			label: "Local Calendar",
+			swatchColor: orbitalPeriodColor(params.orbitalPeriodDays),
 			value: formatLocalCalendarValue(
 				params.orbitalPeriodDays,
 				solarDayHours,
@@ -359,6 +361,7 @@ export function buildSubstellarLonStat(params: {
 	return {
 		label: "Substellar Lon",
 		value: `${value.toFixed(0)}°`,
+		swatchColor: longitudeColor(value),
 		editor: params.onSet
 			? {
 					label: "Substellar Lon",

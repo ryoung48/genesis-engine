@@ -1,5 +1,4 @@
 import type { GenesisLocations } from "@/model/geography/terrain/locations/types"
-import { DISTRIBUTION_STATUS } from "@/model/history/distribution/status"
 import { COLOR } from "@/model/history/earth/color"
 import { GOVERNMENT } from "@/model/history/earth/government"
 import type { OrgCategorizer } from "@/model/history/earth/organization-categories/types"
@@ -83,7 +82,6 @@ export function computeHistoryRegionColors(params: {
 	suppressFill?: boolean
 	locations: Pick<GenesisLocations, "regionLocation"> | null
 	organizationKindById: ReadonlyMap<string, OrganizationKind>
-	uninhabitedGray: boolean
 }): Float32Array | null {
 	const {
 		colorMode,
@@ -99,7 +97,6 @@ export function computeHistoryRegionColors(params: {
 		suppressFill,
 		locations,
 		organizationKindById,
-		uninhabitedGray,
 	} = params
 
 	const isPolitical =
@@ -256,17 +253,9 @@ export function computeHistoryRegionColors(params: {
 				write(r, darkenPoliticalAtElevation(UNOWNED_GRAY, elevationKm[r] ?? 0))
 				continue
 			}
-			if (DISTRIBUTION_STATUS.isStateless({ owner })) {
-				write(
-					r,
-					darkenPoliticalAtElevation(STATELESS_WHITE, elevationKm[r] ?? 0),
-				)
-				continue
-			}
 			if (owner < 0) {
 				const status = LAND_STATUS.statusAt({
 					provinceStatus: frame.provinceStatus,
-					distributionOwner: uninhabitedGray ? frame.provinceNation : null,
 					province: p,
 				})
 				write(
@@ -379,7 +368,6 @@ export function computeHistoryRegionColors(params: {
 		if (
 			LAND_STATUS.statusAt({
 				provinceStatus: frame.provinceStatus,
-				distributionOwner: uninhabitedGray ? frame.provinceNation : null,
 				province: p,
 			}) === "uninhabited"
 		) {

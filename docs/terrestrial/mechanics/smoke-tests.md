@@ -61,24 +61,4 @@ After removing the assertion-free measurement, the experimental ladder compariso
 
 Engine creation includes the knowledge spin-up: about 10 ms on a 30,000-point world and about 70 ms on a 204,000-point world for the default late medieval start.
 
-## Distribution producer
-
-Small deterministic fixtures live in `src/test/history-run/distribution-{time,targets,territory,attacks,record}.smoke.test.ts` and `history-routing.smoke.test.ts`. They check numerical projection, ownership/connectivity revisions, war/identity lifecycles, shared folding, apply-once streaming, empty completion, actual active-batch pause, cancellation and alternate batch sizes. They do not sample rates or target fidelity; those belong to detailed reports.
-
-```powershell
-pnpm test:history:related src/model/history/distribution/engine/index.ts src/model/history/distribution/territory/index.ts
-pnpm test:history
-pnpm lint
-pnpm typecheck
-$env:HISTORY_PIPELINE = 'distribution'
-$env:HISTORY_START = '2'
-$env:HISTORY_YEARS = '2023'
-$env:HISTORY_POINTS = '204000'
-$env:HISTORY_SEEDS = '14963991'
-$env:HISTORY_TITLE = 'distribution-history-pre-default'
-pnpm report:history
-```
-
-Keep HISTORY_OUT unset for the standard local report folder. `gen:history` also accepts the explicit producer; distribution defaults to the complete 2–2025 span. Detailed simulation remains the default for report/baseline reproduction. Calibration uses one 204,000-point world with seed 14963991; preserve the equivalent Pipe 2 benchmark. Automatic comparison matching includes producer metadata; explicit cross-pipeline comparisons label the different mechanisms and omit inapplicable people/military metrics. Clear task-specific environment settings after running commands. See [history pipelines](history-pipelines.md) and the [fixed distribution acceptance gate](../politics/distribution-history.md).
-
 Every comparison page (`<years>-diff.html`, from `report:history` or `pnpm diff:history`) opens with a **Historical targets** table before the full metric list. Each row gives a target range for one century window, the previous and current values with an on-target, below or above marker, whether the range is sourced or an assumption, and its references. The targets live in `src/bench/targets/index.ts`, shared with the `/history/bench` dashboard, whose army, navy and fleet-manning charts draw the same ranges as green bands (hidden in Diff mode) with the references listed beneath. `pnpm diff:history` resolves `@/` imports through a small resolve hook in `scripts/history-diff.mjs`. The targets cover the largest army, the 90th-percentile monarchy army share, the largest fleet, and the largest fleet's sailors as a share of its realm population (0.3–0.9%, France to Britain in 1792–1813; its own dashboard line chart), from 1467 to 1800 sourced to Parker's army sizes, Qing, Prussian, Austrian and Russian strengths and Royal Navy manning, and before that marked as assumptions. They ground comparisons and are not pass/fail gates; add a row there, with its source, when a statistic gains a historical anchor.

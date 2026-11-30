@@ -215,8 +215,8 @@ const rows = [
 		maxProvinces: 9,
 	}),
 	row({
-		type: "trading_company",
-		label: "Trading Company",
+		type: "chartered_company",
+		label: "Chartered Company",
 		family: "colonial",
 		system: "appointment",
 		line: "A chartered company rules and appoints the governor.",
@@ -224,22 +224,13 @@ const rows = [
 		q: 1.3,
 	}),
 	row({
-		type: "crown_colony",
-		label: "Crown Colony",
+		type: "colonial_nation",
+		label: "Colonial Nation",
 		family: "colonial",
 		system: "appointment",
-		line: "The home state rules directly and appoints the governor.",
+		line: "An overseas colony ruled by a governor its overlord appoints.",
 		U: 0.3,
 		q: 1.3,
-	}),
-	row({
-		type: "settler_colony",
-		label: "Settler Colony",
-		family: "colonial",
-		system: "appointment",
-		line: "Settlers run local affairs under an appointed governor.",
-		U: 0.15,
-		q: 1.0,
 	}),
 ]
 

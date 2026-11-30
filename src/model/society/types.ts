@@ -188,11 +188,10 @@ export type GovernmentType =
 	| "one_party_state" // one party rules, no competitive elections — industrial+
 	| "military_junta" // authoritarian military regime — industrial+
 	// colonial  — assigned by post-pass, not the normal gov mix
-	| "trading_company" // chartered company rule — earlyModern+, coastal
-	| "settler_colony"
+	| "chartered_company" // chartered company rule — earlyModern+, coastal
 	| "semi_constitutional_monarchy"
 	| "semi_presidential_republic"
-	| "crown_colony"
+	| "colonial_nation"
 
 export type GovernmentFamily =
 	| "tribal"

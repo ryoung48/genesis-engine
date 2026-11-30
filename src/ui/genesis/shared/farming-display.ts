@@ -1,4 +1,3 @@
-import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
 import { DATE } from "@/model/history/earth/date"
 import type {
 	FarmingResult,
@@ -19,10 +18,6 @@ export function displayYear(params: {
 	world: SerializedGenesisWorld
 }): number {
 	const { timeMs, world } = params
-	if (world.historyMigration.pipeline === "distribution")
-		return timeMs !== null
-			? DATE.historyTimeMsToYear(timeMs)
-			: DISTRIBUTION_TARGETS.startYear
 	return timeMs === null
 		? (world.population?.startYear ?? 0)
 		: DATE.historyTimeMsToYear(timeMs)

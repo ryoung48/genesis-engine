@@ -44,39 +44,6 @@ export interface ProjectComponentParams {
 	profile: TargetProfile
 }
 
-export interface DistributionProjection {
-	components: ComponentProjection[]
-	componentIds: number[]
-	targetN: number
-	targetMean: number
-	countryShares: number[]
-	territoryShares: number[]
-	distributionApplicable: boolean
-	raw: TargetProfile
-}
-
-export interface Histogram {
-	count: number
-	mass: number
-	countries: number[]
-	territory: number[]
-}
-
-export interface HistogramParams {
-	sizes: readonly number[]
-}
-
-export interface LossParams {
-	observed: Histogram
-	target: DistributionProjection
-}
-
-export interface GainParams {
-	before: Histogram
-	after: Histogram
-	target: DistributionProjection
-}
-
 export interface ObjectiveParams {
 	counts: number[]
 	countries: number[]
@@ -86,12 +53,6 @@ export interface ObjectiveParams {
 	shares: number[]
 	territoryShares: number[]
 	pmf: number[]
-}
-
-export interface ActionParams {
-	observed: Histogram
-	remove: number[]
-	add: number[]
 }
 
 export interface PmfDiagnostic {

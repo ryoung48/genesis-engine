@@ -24,7 +24,7 @@ const TRIBAL_CEILING = 4
 const PREMODERN_TECH = 5
 const PREMODERN_MAX_PROVINCES = 40
 const GOVERNMENT_SEED_OFFSET = 7919
-const QUOTA_PRIORITY: GovernmentType[] = ["monastic_state", "settler_colony"]
+const QUOTA_PRIORITY: GovernmentType[] = ["monastic_state"]
 const TRIBAL_DRAW_SEED_OFFSET = 31337
 const TRIBAL_SIZE_PRIORS = [
 	[1, 0.72],
@@ -125,20 +125,13 @@ function allowsCapitalType({
 	)
 }
 
-function shuffledRealms({
-	seeds,
-	size,
-	habitability,
-	waterAccess,
-	seed,
-}: GovernmentInputs) {
+function shuffledRealms({ seeds, size, waterAccess, seed }: GovernmentInputs) {
 	return RNG.createRng({ seed: seed + GOVERNMENT_SEED_OFFSET }).shuffle(
 		Array.from(seeds, (capital, nation) => ({
 			nation,
 			capital,
 			size: size[nation],
 			waterAccess: waterAccess[capital],
-			habitability: habitability[capital],
 		})),
 	)
 }
@@ -160,7 +153,6 @@ function assignTypes({
 		if (i < 0) continue
 		for (const realm of remaining) {
 			if (quotas[i] <= 0) break
-			if (type === "settler_colony" && realm.habitability < 0.5) continue
 			if (!allowsType({ realm, type, techLevel: leadingTechLevel })) continue
 			result[realm.nation] = GOVERNMENT_CATALOG.indexOf(type)
 			quotas[i]--
@@ -315,10 +307,10 @@ function reroll({
 
 function fix({
 	nations,
+	colonyRoot,
 	techLevel,
 	leadingTechLevel,
 	seed,
-	habitability,
 	waterAccess,
 }: FixGovernmentParams): void {
 	const { seeds, size, nationColonizer, governmentType, assignment } = nations
@@ -327,12 +319,12 @@ function fix({
 		realms: shuffledRealms({
 			seeds,
 			size,
-			habitability,
 			waterAccess,
 			seed,
 		}).filter(
 			({ nation }) =>
 				nationColonizer[nation] >= 0 &&
+				colonyRoot[nation] < 0 &&
 				GOVERNMENT_CATALOG.familyOfIndex(types[nation]) !== "colonial",
 		),
 		family: "colonial",
@@ -343,7 +335,6 @@ function fix({
 	const realms = shuffledRealms({
 		seeds,
 		size,
-		habitability,
 		waterAccess,
 		seed,
 	}).sort((a, b) => techLevel[a.capital] - techLevel[b.capital])
@@ -388,6 +379,7 @@ function fix({
 	const rng = RNG.createRng({ seed: seed + GOVERNMENT_SEED_OFFSET })
 	for (const realm of realms) {
 		const { capital, nation } = realm
+		if (colonyRoot[nation] >= 0) continue
 		const current = GOVERNMENT_CATALOG.types[types[nation]]
 		const colony = nationColonizer[nation] >= 0
 		const colonizer = colonizers.has(nation)
@@ -418,6 +410,8 @@ function fix({
 			}),
 		)
 	}
+	for (const [nation, root] of colonyRoot.entries())
+		if (root >= 0) types[nation] = types[root]
 	writeProvinceTypes({ assignment, nationTypes: types, governmentType })
 }
 

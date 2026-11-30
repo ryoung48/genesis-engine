@@ -21,14 +21,8 @@ function optionsFromEnv({ env, log }: ReportEnvParams): HistoryReportOptions {
 	const seed = Number(env.HISTORY_SEEDS ?? DEFAULT_SEED)
 	if (!Number.isInteger(seed) || env.HISTORY_SEEDS?.trim() === "")
 		throw new Error("HISTORY_SEEDS must contain exactly one integer seed")
-	const pipeline = env.HISTORY_PIPELINE ?? "simulation"
-	if (pipeline !== "simulation" && pipeline !== "distribution")
-		throw new Error("Invalid HISTORY_PIPELINE")
-	const years = Number(
-		env.HISTORY_YEARS ?? (pipeline === "distribution" ? 12024 : DEFAULT_YEARS),
-	)
+	const years = Number(env.HISTORY_YEARS ?? DEFAULT_YEARS)
 	return {
-		pipeline,
 		lateKnowledgeBand: Number(
 			env.HISTORY_LATE_KNOWLEDGE ?? DEFAULT_LATE_KNOWLEDGE_BAND,
 		),
