@@ -1619,9 +1619,7 @@ export function useNationWikiData(
 				? world.realPastaClimate
 				: world.pastaClimate
 		const climateLabels = koppen
-			? KOPPEN.koppenLabels.map((_, index) =>
-					KOPPEN.koppenClimateName(index),
-				)
+			? KOPPEN.koppenLabels.map((_, index) => KOPPEN.koppenClimateName(index))
 			: PASTA.pastaLabels.map((_, index) => PASTA.pastaClimateName(index))
 		const climateDistribution = buildDistributionForRegions(
 			climateLabels,
