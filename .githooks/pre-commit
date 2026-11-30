@@ -1,3 +1,11 @@
 #!/bin/sh
 
-pnpm lint && pnpm typecheck
+before="$(git status --porcelain --untracked-files=all)"
+
+pnpm lint && pnpm typecheck || exit $?
+
+after="$(git status --porcelain --untracked-files=all)"
+if [ "$before" != "$after" ]; then
+	echo "Pre-commit checks changed repository files; refusing to commit." >&2
+	exit 1
+fi

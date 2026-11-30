@@ -10,7 +10,7 @@
 		"typecheck": "tsc -b",
 		"build:solver-wasm": "node scripts/build-solver-wasm.mjs",
 		"build": "tsc -b && vite build",
-		"lint": "biome check --write --unsafe",
+		"lint": "biome check --unsafe",
 		"test:history": "vitest run --project history-smoke",
 		"test:history:related": "vitest related --run --project history-smoke",
 		"preview": "vite preview",
