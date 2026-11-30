@@ -60,7 +60,10 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 			// layer from the earth-history engine (src/model/history/record/),
 			// not the procedural flood-fill nation/government generator.
 			const isEarthImportRaster = !!params.provinces.realIds
-			if (params.historyPipeline === "distribution" && !isEarthImportRaster) {
+			if (
+					!isEarthImportRaster &&
+					(params.historyPipeline === "distribution" || !eraConfig.hasNations)
+				) {
 				nations = DISTRIBUTION_TERRITORY.emptyNations({
 					provinces: params.provinces,
 				})
@@ -128,10 +131,16 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 						}
 						return m
 					})()
+				const inhabited = params.population
+					? Uint8Array.from(params.population.population, (people) =>
+							people > 0 ? 1 : 0,
+						)
+					: settledMask
 				cultures = CULTURE.computeCultures({
 					provinces: params.provinces!,
 					seed: params.seed,
 					settledMask,
+					inhabited,
 				})
 				heritages = HERITAGE.computeHeritages({
 					cultures: cultures!,

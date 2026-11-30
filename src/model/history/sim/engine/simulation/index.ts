@@ -52,7 +52,6 @@ function seedColonyRelations({
 }
 
 function initHistory(params: InitHistoryParams): HistoryState {
-	const startYear = params.startYear ?? STATE.defaultStartYear
 	const rng = HISTORY_RNG.createHistoryRng(params.seed + 99999)
 	const state = TIMING.measure({
 		stage: "initHistory:createHistoryState",
@@ -69,7 +68,6 @@ function initHistory(params: InitHistoryParams): HistoryState {
 				heritages: params.heritages,
 				religions: params.religions,
 				religionGender: params.religionGender,
-				startYear,
 				seed: params.seed,
 				waterAccess: params.waterAccess,
 				provinceWaterBody: params.settlementWaterLandmarks,
@@ -88,10 +86,7 @@ function initHistory(params: InitHistoryParams): HistoryState {
 	})
 
 	LAND_SHARES.refresh({ state })
-	state.knowledgeBaseline = KNOWLEDGE.startBaseline({
-		era: state.era,
-		startYear: params.startYear,
-	})
+	state.knowledgeBaseline = KNOWLEDGE.startBaseline(state.era)
 
 	// Seed colony dependencies before init passes so subordinate colonies are
 	// excluded from independent diplomacy and subject formation.

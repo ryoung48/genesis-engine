@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { DISTRIBUTION_RECORD } from "@/model/history/distribution/record"
+import { DATE } from "@/model/history/earth/date"
 import { HISTORY } from "@/model/history/record"
 import { PROCEDURAL_RECORD } from "@/model/history/record/procedural"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
@@ -10,11 +11,6 @@ import type { PartitionRow } from "@/model/history/world-frame/types"
 import { INGEST } from "@/model/people/cast/ingest"
 import type { HistoryTimelineInput } from "@/ui/genesis/generation/types"
 import { PEOPLE_CONTEXT } from "@/ui/genesis/shared/people-context"
-
-const PROCEDURAL_START_TIME_MS =
-	(STATE_CLOCK.defaultStartYear - 2) * 365 * 86_400_000
-const PROCEDURAL_ENGINE_START_TIME_MS =
-	STATE_CLOCK.defaultStartYear * 365 * 86_400_000
 
 function nameMap(rows: PartitionRow[]): Map<string, string> {
 	return new Map(rows.map((row) => [row.key, row.name]))
@@ -44,6 +40,11 @@ export function useProceduralHistoryTimeline({
 	const isProcedural =
 		!!world && !world.isEarthImport && !!world.provinces && !!world.nations
 
+	const startYear = world?.population?.startYear ?? 0
+	const engineStartTimeMs = startYear * STATE_CLOCK.yearMs
+	const startTimeMs =
+		(startYear - DATE.earthHistoryStartYear) * STATE_CLOCK.yearMs
+
 	const [recordVersion, setRecordVersion] = useState(0)
 	const session = useMemo(() => {
 		if (!isProcedural || !world) return null
@@ -52,7 +53,7 @@ export function useProceduralHistoryTimeline({
 			? distributionStateRef.current
 			: SIM_RECORD.buildProceduralState({
 					world,
-					startTimeMs: PROCEDURAL_ENGINE_START_TIME_MS,
+					startTimeMs: engineStartTimeMs,
 				})
 		if (!next) return null
 		if (distribution)
@@ -64,7 +65,7 @@ export function useProceduralHistoryTimeline({
 				: SIM_RECORD.createTranslator({ state: next, world }),
 			progress: { journalVersion: -1 },
 		}
-	}, [isProcedural, world, distributionStateRef])
+	}, [isProcedural, world, distributionStateRef, engineStartTimeMs])
 	const state = session?.state ?? null
 	// biome-ignore lint/correctness/useExhaustiveDependencies: recordVersion signals in-place record appends the cast must ingest.
 	useEffect(() => {
@@ -98,7 +99,7 @@ export function useProceduralHistoryTimeline({
 		setRecordVersion((version) => version + 1)
 	}, [session, journalTransactionsRef, journalVersion, distributionBatchesRef])
 
-	const [selectedTimeMs, setSelectedTimeMs] = useState(PROCEDURAL_START_TIME_MS)
+	const [selectedTimeMs, setSelectedTimeMs] = useState(startTimeMs)
 	useEffect(() => {
 		if (state) setSelectedTimeMs(state.record.minTimeMs)
 	}, [state])
@@ -157,8 +158,8 @@ export function useProceduralHistoryTimeline({
 		setSelectedTimeMs,
 		query,
 		nations: state?.record.nations ?? null,
-		minTimeMs: state?.record.minTimeMs ?? PROCEDURAL_START_TIME_MS,
-		maxTimeMs: state?.record.maxTimeMs ?? PROCEDURAL_START_TIME_MS,
+		minTimeMs: state?.record.minTimeMs ?? startTimeMs,
+		maxTimeMs: state?.record.maxTimeMs ?? startTimeMs,
 		cultureColorById,
 		religionColorById,
 		cultureNameById,

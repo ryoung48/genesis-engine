@@ -12,9 +12,10 @@ import type {
 } from "@/model/society/tech-level/types"
 
 const WORLD_POPULATION_BY_LEADERS = {
-	domain: [0.5, 1.4, 2, 2.5, 3.15, 4.1, 5, 6.1, 7, 7.8, 9],
+	domain: [0, 0.5, 1.4, 2, 2.5, 3.15, 4.1, 5, 6.1, 7, 7.8, 9],
 	range: [
-		4e6, 45e6, 115e6, 190e6, 285e6, 460e6, 1e9, 1.65e9, 2.5e9, 8.1e9, 10.4e9,
+		2e6, 4e6, 45e6, 115e6, 190e6, 285e6, 460e6, 1e9, 1.65e9, 2.5e9, 8.1e9,
+		10.4e9,
 	],
 }
 

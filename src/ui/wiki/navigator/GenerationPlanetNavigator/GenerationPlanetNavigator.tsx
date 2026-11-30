@@ -225,6 +225,7 @@ export function GenerationPlanetNavigator({
 	dayLengthSlider,
 	substellarLonSlider,
 	pressureSlider,
+	techLevelEditor,
 	eccentricitySlider,
 	perihelionSlider,
 	axialTiltSlider,
@@ -276,6 +277,8 @@ export function GenerationPlanetNavigator({
 	dayLengthSlider?: SliderDef
 	substellarLonSlider?: SliderDef
 	pressureSlider?: SliderDef
+	// [JUSTIFICATION] Only a procedural world's main world has a tech-level stat row; Earth keeps its TL in the generation controls.
+	techLevelEditor?: StatEntry["editor"]
 	eccentricitySlider?: SliderDef
 	perihelionSlider?: SliderDef
 	axialTiltSlider?: SliderDef
@@ -1046,6 +1049,7 @@ export function GenerationPlanetNavigator({
 					}),
 					isMainWorld: editableMainWorld,
 					pressureSlider: editableMainWorld ? pressureSlider : undefined,
+					techLevelEditor: editableMainWorld ? techLevelEditor : undefined,
 					landCoverageEditor:
 						editableMainWorld && seed !== SOL_DATA.solSeed
 							? surfaceStats[0]?.editor
@@ -1369,6 +1373,7 @@ export function GenerationPlanetNavigator({
 		orbitalDistanceSlider,
 		perihelionSlider,
 		pressureSlider,
+		techLevelEditor,
 		radiusSlider,
 		seed,
 		selection,

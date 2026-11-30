@@ -8,6 +8,7 @@ function computeCultures({
 	provinces,
 	seed,
 	settledMask,
+	inhabited,
 }: ComputeCulturesParams): GenesisPartition {
 	const active = new Uint8Array(provinces.count)
 	let activeCount = 0
@@ -32,7 +33,9 @@ function computeCultures({
 		nodeCount: provinces.count,
 		adjOffset: provinces.adjOffset,
 		adjList: provinces.adjList,
-		assignment: partition.assignment,
+		assignment: Int32Array.from(partition.assignment, (partitionId, p) =>
+			inhabited[p] ? partitionId : -1,
+		),
 		partitionSize: partition.size,
 		seed: seed + 4103,
 	})

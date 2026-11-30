@@ -1,4 +1,5 @@
 import React from "react"
+import { DATE } from "@/model/history/earth/date"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
 import { IconButton } from "@/ui/components/primitives/IconButton"
 import { HISTORY_SCALE } from "@/ui/genesis/controls/history-scale"
@@ -7,11 +8,6 @@ import { historyTimeParts } from "@/ui/genesis/generation/history-time"
 import { monthLabels } from "@/ui/genesis/shared/constants"
 
 const TIMELINE_STEP_MS = 30 * 24 * 60 * 60 * 1000
-
-function formatTimelineYear(year: number): string {
-	if (year <= 0) return `${1 - year} BC`
-	return `Y${year}`
-}
 
 export const SimulationControls: React.FC<SimulationControlsProps> = ({
 	scale,
@@ -35,7 +31,7 @@ export const SimulationControls: React.FC<SimulationControlsProps> = ({
 		? formatLabel(selectedTimeMs)
 		: (() => {
 				const { year, month, day } = historyTimeParts(selectedTimeMs)
-				return `${formatTimelineYear(year)} ${monthLabels[month] ?? `M${month}`} ${day}`
+				return `${DATE.formatEu4Year(year)} ${monthLabels[month] ?? `M${month}`} ${day}`
 			})()
 	const step = stepValue ?? TIMELINE_STEP_MS
 	const resolvedPlayPauseLabels = playPauseLabels ?? {

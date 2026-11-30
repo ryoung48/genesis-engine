@@ -171,7 +171,7 @@ it("preserves the arithmetic DATE calendar at 80000 BCE and year zero", () => {
 	const ms = DATE.eu4DateToTimeMs("-79999.1.1")
 	expect(ms).toBe(-2522911536000000)
 	expect(DATE.timeMsToEu4Date(ms)).toBe("-79999.1.1")
-	expect(DATE.formatHistoryTimeMs(ms)).toBe("80000 BC.1.1")
+	expect(DATE.formatHistoryTimeMs(ms)).toBe("80000 BCE.1.1")
 	expect(DATE.timeMsToEu4Date(ms + 86400000)).toBe("-79999.1.2")
 	expect(DATE.historyTimeMsToYear(ms)).toBe(-79999)
 	for (const year of [-79999, -9999, -3300, 0, 2025])

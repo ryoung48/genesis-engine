@@ -114,6 +114,7 @@ In the Genesis map controls, open **Export**, select **Terran**, and choose **Ex
 
 Work this project draws on directly. Add an entry here whenever a committed change is built on a clear outside source.
 
+- **Kaneda and Haub, "How Many People Have Ever Lived on Earth?"** ([PRB, 2022](https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/)), **Maher, Richter and Stock (2012), "The Pre-Natufian Epipaleolithic"** ([Evolutionary Anthropology](https://doi.org/10.1002/evan.21307)) and **Mellars (2006), "Why did modern human populations disperse from Africa ca. 60,000 years ago?"** ([PNAS](https://doi.org/10.1073/pnas.0510792103)). Population and dates for worlds before farming; see [tech levels](docs/terrestrial/population/tech-levels.md#the-planets-own-start-year).
 - **Wikipedia, One-party state** ([definition](https://en.wikipedia.org/wiki/One-party_state)). Basis for the one-party republic type that replaces the socialist and fascist types.
 - **Wikipedia, List of countries by system of government** ([country list](https://en.wikipedia.org/wiki/List_of_countries_by_system_of_government)). Basis for the government mix at leading TL 7.8.
 - **Supan and Hübner, colonial area estimates**, as tabulated in [Lenin, Imperialism, chapter 6](https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch06.htm). Basis for the 1876 and 1914 colonial land shares.

@@ -84,6 +84,5 @@ export interface ProvincePopulation {
 	 * without re-importing era configs.
 	 */
 	settlementWave?: number
-	// [JUSTIFICATION] Set by generation from the requested tech level; Earth imports start on their own calendar.
-	startYear?: number
+	startYear: number
 }

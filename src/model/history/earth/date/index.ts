@@ -41,8 +41,8 @@ function daysToEu4Date(days: number): string {
 }
 
 function formatEu4Year(year: number): string {
-	if (year <= 0) return `${1 - year} BC`
-	return `${year} AD`
+	if (year <= 0) return `${1 - year} BCE`
+	return `${year} CE`
 }
 
 function formatEu4Date(dateStr: string): string {

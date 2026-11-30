@@ -14,7 +14,6 @@ import { ARC_CRUST } from "@/model/geography/terrain/arc-crust"
 import { CRATERS } from "@/model/geography/terrain/craters"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
-import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
@@ -635,7 +634,7 @@ function* generateGenesisSteps({
 				? FARMING_WAY_OF_LIFE.wayOfLife({
 						farming,
 						graph: provinces,
-						year: population.startYear ?? STATE_CLOCK.defaultStartYear,
+						year: population.startYear,
 						techLevel,
 					})
 				: null
@@ -678,7 +677,7 @@ function* generateGenesisSteps({
 					urbanPopulation: relative.urbanPopulation,
 					sovereign: nations.sovereign,
 					farming: post.farming,
-					year: population.startYear ?? STATE_CLOCK.defaultStartYear,
+					year: population.startYear,
 					techLevel,
 				}),
 			)

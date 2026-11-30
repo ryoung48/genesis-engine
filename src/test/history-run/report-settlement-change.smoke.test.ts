@@ -16,7 +16,7 @@ it("classifies exact band boundaries, excludes small settlements and orders fall
 		before,
 		after,
 		townMin: 1000,
-		year: 877,
+		year: 1010,
 		roadMembers: new Set([0]),
 	})
 	expect(steps).toHaveLength(21)
@@ -35,8 +35,8 @@ it("classifies exact band boundaries, excludes small settlements and orders fall
 		)
 	const report = SETTLEMENT_CHANGE_REPORT.of({
 		tracker: { previous: after, steps },
-		from: 867,
-		to: 897,
+		from: 1000,
+		to: 1030,
 	})
 	expect(report.bands.halved.count).toBe(3)
 	expect(report.largestRatioFalls[0].ratio).toBeCloseTo(0.49)
@@ -58,7 +58,7 @@ it("reports an injected settlement collapse in a thirty-year history window", ()
 			const result = simulate(params)
 			if (
 				params.targetTimeMs ===
-				(STATE.defaultStartYear + 10) * STATE.yearMs
+				(params.state.startYear + 10) * STATE.yearMs
 			) {
 				after = before * 0.1
 				params.state.popUrbanCurrent[province] = after

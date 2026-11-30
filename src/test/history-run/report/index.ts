@@ -166,7 +166,6 @@ function runSeed({
 			seed,
 			era: options.era,
 			numPoints: options.numPoints,
-			startYear: options.startYear,
 			reachKm: options.reachKm,
 			cohesionStep: options.cohesionStep,
 		})

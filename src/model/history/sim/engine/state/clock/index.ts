@@ -24,10 +24,7 @@ function diffYears({ a, b }: DiffYearsParams): number {
 	return (a - b) / yearMs
 }
 
-const DEFAULT_START_YEAR = 867
-
 export const STATE_CLOCK = {
-	defaultStartYear: DEFAULT_START_YEAR,
 	yearMs,
 	deltaYear,
 	deltaMonth,

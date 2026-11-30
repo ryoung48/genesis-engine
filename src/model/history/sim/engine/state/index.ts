@@ -87,13 +87,7 @@ import { DEJURE } from "@/model/society/dejure"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { MIGRATION } from "@/model/society/migration"
 
-const {
-	defaultStartYear: DEFAULT_START_YEAR,
-	deltaMonth,
-	deltaYear,
-	diffYears,
-	yearMs,
-} = STATE_CLOCK
+const { deltaMonth, deltaYear, diffYears, yearMs } = STATE_CLOCK
 const { isRebel: isRebelGoal } = WAR_GOAL
 
 export const rel = {
@@ -819,7 +813,6 @@ function createHistoryState({
 	heritages,
 	religions,
 	religionGender,
-	startYear,
 	seed,
 	waterAccess,
 	provinceWaterBody,
@@ -841,6 +834,7 @@ function createHistoryState({
 		vegetation,
 		seeds: provinces.seeds,
 	})
+	const { startYear } = population
 	const startTime = startYear * yearMs
 	const waterAccessLevels = waterAccess ?? new Uint8Array(P)
 	const stateless = new Uint8Array(P)
@@ -879,16 +873,9 @@ function createHistoryState({
 		}
 	}
 	const spacingKm = spacingEdges > 0 ? spacingSum / spacingEdges : 1
-	// The planet's timeline is shifted so its own start year lands on the
-	// history calendar's start year.
-	const calendarShift = startYear - (population.startYear ?? startYear)
-	const shifted = (years: Int32Array) =>
-		Int32Array.from(years, (year) =>
-			year === MIGRATION.sentinel ? year : year + calendarShift,
-		)
-	const settledYear = population.arrivalYear
-		? shifted(population.arrivalYear)
-		: new Int32Array(P).fill(MIGRATION.sentinel)
+	const settledYear =
+		population.arrivalYear?.slice() ??
+		new Int32Array(P).fill(MIGRATION.sentinel)
 	const settlementOrder =
 		population.settlementOrder?.slice() ?? new Int32Array(0)
 	let settlementCursor = 0
@@ -913,6 +900,7 @@ function createHistoryState({
 	const state: HistoryState = {
 		riverByProvince,
 		P,
+		startYear,
 		time: startTime,
 		era,
 		parentCurrent: new Int32Array(P).fill(-1),
@@ -946,7 +934,7 @@ function createHistoryState({
 		titleFounded: new Uint8Array(nations.titles.count + TITLE_CAPACITY),
 		titleLapseSince: new Float64Array(
 			nations.titles.count + TITLE_CAPACITY,
-		).fill(-1),
+		).fill(Number.POSITIVE_INFINITY),
 		assignmentCurrent: new Int32Array(P).fill(-1),
 		popRuralCurrent: new Float32Array(P),
 		popUrbanCurrent: new Float32Array(P),
@@ -1004,7 +992,7 @@ function createHistoryState({
 		militaryCandidatesRefresh: { hierarchyVersion: -1, wars: 0 },
 		armySizeCurrent: new Float64Array(P),
 		revenueCurrent: new Float64Array(P),
-		plunderedUntil: new Float64Array(P),
+		plunderedUntil: new Float64Array(P).fill(Number.NEGATIVE_INFINITY),
 		leaderDynCurrent: new Int32Array(P).fill(-1),
 		leaderNameSeedCurrent: new Int32Array(P).fill(-1),
 		leaderClaimCurrent: new Uint8Array(P),
@@ -1021,9 +1009,9 @@ function createHistoryState({
 		stateless,
 		uninhabited,
 		settledYear,
-		contactYear: population.contactYear
-			? shifted(population.contactYear)
-			: new Int32Array(P).fill(MIGRATION.startYear),
+		contactYear:
+			population.contactYear?.slice() ??
+			new Int32Array(P).fill(MIGRATION.startYear),
 		land: {
 			governed: era === "lateMedieval" && population.arrivalYear !== undefined,
 			reachKm,
@@ -1513,7 +1501,6 @@ export const STATE = {
 	disp,
 	getWarAllies,
 	yearMs,
-	defaultStartYear: DEFAULT_START_YEAR,
 	deltaYear,
 	deltaMonth,
 	diffYears,

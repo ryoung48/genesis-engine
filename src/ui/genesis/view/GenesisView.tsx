@@ -401,8 +401,11 @@ export const GenesisView: React.FC<{
 	const simStartTimeMs =
 		historyPipeline === "distribution"
 			? DATE.eu4DateToTimeMs(`${DISTRIBUTION_TARGETS.startYear}.1.1`)
-			: historyYearToTime(STATE_CLOCK.defaultStartYear)
+			: historyYearToTime(world?.population?.startYear ?? 0)
 	const [selectedTimeMs, setSelectedTimeMs] = useState(simStartTimeMs)
+	useEffect(() => {
+		setSelectedTimeMs(simStartTimeMs)
+	}, [simStartTimeMs])
 	// Earth-imported worlds scrub real Gregorian dates via history's own
 	// slider. selectedTimeMs tracks it so Social's population/culture/heritage/
 	// religion counts follow the scrubber. historyDaysToYear/historyYearToTime share

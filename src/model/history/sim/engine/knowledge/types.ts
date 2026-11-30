@@ -1,5 +1,4 @@
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
-import type { SocietyEra } from "@/model/society/types"
 
 export interface InitKnowledgeParams {
 	state: HistoryState
@@ -33,11 +32,6 @@ export interface RealmKnowledgeParams {
 export interface MaxCitySizeParams {
 	knowledge: number
 	realmPopulation: number
-}
-
-export interface StartBaselineParams {
-	era: SocietyEra
-	startYear: number | undefined
 }
 
 export interface KnowledgeSpinUp {

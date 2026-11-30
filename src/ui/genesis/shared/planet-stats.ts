@@ -234,13 +234,6 @@ export function computePlanetStats(
 		riverCount = seenIds.size
 	}
 
-	const groundwaterStats = world?.groundwaterStats ?? null
-	const springTotal = groundwaterStats
-		? groundwaterStats.landRegions - groundwaterStats.springCount.none
-		: null
-	const oasisTotal = groundwaterStats
-		? groundwaterStats.landRegions - groundwaterStats.oasisCount.none
-		: null
 
 	const pressureValue = activeParams?.pressure ?? params.pressure
 	const isTidal = (activeParams?.tideLock ?? params.tideLock)?.type === "solar"
@@ -334,31 +327,19 @@ export function computePlanetStats(
 		{
 			label: "Provinces",
 			value:
-				world?.provinces?.count != null ? String(world.provinces.count) : "-",
-		},
-		{
-			label: "Avg Province Area",
-			value:
-				avgProvinceAreaKm2 !== null
-					? formatArea(avgProvinceAreaKm2, unitSystem, {
-							digits: 0,
-							compact: "k",
-						})
+				world?.provinces?.count != null
+					? avgProvinceAreaKm2 !== null
+						? `${world.provinces.count.toLocaleString()} (${formatArea(avgProvinceAreaKm2, unitSystem, { digits: 0, compact: "k" })} avg)`
+						: world.provinces.count.toLocaleString()
 					: "-",
 		},
 		{
 			label: "Locations",
 			value:
-				world?.locations?.count != null ? String(world.locations.count) : "-",
-		},
-		{
-			label: "Avg Location Area",
-			value:
-				avgLocationAreaKm2 !== null
-					? formatArea(avgLocationAreaKm2, unitSystem, {
-							digits: 0,
-							compact: "k",
-						})
+				world?.locations?.count != null
+					? avgLocationAreaKm2 !== null
+						? `${world.locations.count.toLocaleString()} (${formatArea(avgLocationAreaKm2, unitSystem, { digits: 0, compact: "k" })} avg)`
+						: world.locations.count.toLocaleString()
 					: "-",
 		},
 		{
@@ -376,47 +357,27 @@ export function computePlanetStats(
 					: "-",
 		},
 		{
-			label: "Land Area",
+			label: "Land",
 			value:
-				landAreaKm2 !== null
-					? formatArea(landAreaKm2, unitSystem, { digits: 1, compact: "M" })
+				landAreaKm2 !== null && landPercent !== null
+					? `${formatArea(landAreaKm2, unitSystem, { digits: 1, compact: "M" })} (${landPercent.toFixed(1)}%)`
 					: "-",
-		},
-		{
-			label: "Land Coverage",
-			value: landPercent !== null ? `${landPercent.toFixed(1)}%` : "-",
 		},
 		...(seaLevelShiftStat ? [seaLevelShiftStat] : []),
 		{
 			label: "Major Rivers",
-			value: riverCount !== null ? riverCount.toLocaleString() : "-",
-		},
-		{
-			label: "Longest River",
 			value:
-				longestRiverKm !== null
-					? formatDistance(longestRiverKm, unitSystem)
+				riverCount !== null
+					? longestRiverKm !== null
+						? `${riverCount.toLocaleString()} (longest ${formatDistance(longestRiverKm, unitSystem)})`
+						: riverCount.toLocaleString()
 					: "-",
 		},
 		{
-			label: "Wetlands",
-			value: groundwaterStats
-				? `${(groundwaterStats.wetlandShare * 100).toFixed(1)}%`
-				: "",
-		},
-		{
-			label: "Springs",
-			value: springTotal !== null ? springTotal.toLocaleString() : "",
-		},
-		{
-			label: "Oases",
-			value: oasisTotal !== null ? oasisTotal.toLocaleString() : "",
-		},
-		{
-			label: "Avg Temp",
+			label: "Temperature",
 			value:
 				avgAnnualTempC !== null
-					? formatTemperature(avgAnnualTempC, unitSystem, 1)
+					? `${formatTemperature(avgAnnualTempC, unitSystem, 1)} (DTR ${avgDtrC !== null ? formatTemperatureDelta(avgDtrC, unitSystem, 1) : "-"})`
 					: "-",
 		},
 		{
@@ -445,17 +406,13 @@ export function computePlanetStats(
 					: "-",
 		},
 		{
-			label: "Avg DTR",
+			label: "Wind",
 			value:
-				avgDtrC !== null ? formatTemperatureDelta(avgDtrC, unitSystem, 1) : "-",
-		},
-		{
-			label: "Avg Wind",
-			value: avgWindSpeedMs !== null ? formatWindSpeed(avgWindSpeedMs) : "-",
-		},
-		{
-			label: "Max Wind",
-			value: maxWindSpeedMs !== null ? formatWindSpeed(maxWindSpeedMs) : "-",
+				avgWindSpeedMs !== null
+					? maxWindSpeedMs !== null
+						? `${formatWindSpeed(avgWindSpeedMs)} (max ${formatWindSpeed(maxWindSpeedMs)})`
+						: formatWindSpeed(avgWindSpeedMs)
+					: "-",
 		},
 	]
 }

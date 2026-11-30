@@ -264,7 +264,7 @@ function identityForRoot({
 		name: translator.names.nation(root),
 		color: pastelColor(rawColor),
 		birthTimeMs: timeMs,
-		deathTimeMs: -1,
+		deathTimeMs: Number.POSITIVE_INFINITY,
 		isRebel: false,
 		tag: null,
 	}
@@ -1227,7 +1227,7 @@ function applyTransaction({
 					record.nations[next].birthTimeMs,
 					timeMs,
 				)
-				record.nations[next].deathTimeMs = -1
+				record.nations[next].deathTimeMs = Number.POSITIVE_INFINITY
 			}
 		}
 		translator.owner[province] = next

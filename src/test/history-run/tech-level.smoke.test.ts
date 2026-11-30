@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import { ERAS } from "@/model/society/eras"
 import type { FarmingResult } from "@/model/society/farming/types"
+import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_START } from "@/model/society/tech-level/start-year"
 import { URBANIZATION } from "@/model/society/urbanization"
@@ -90,7 +91,7 @@ describe("tech level", () => {
 				urbanPopulation,
 				sovereign,
 				farming: null,
-				year: 867,
+				year: 1000,
 				techLevel,
 			})
 			const leaders = TECH_LEVEL.leaderLevel({ techLevel })
@@ -123,7 +124,7 @@ describe("tech level", () => {
 				urbanPopulation,
 				sovereign: new Int32Array(3).fill(-1),
 				farming: null,
-				year: 867,
+				year: 1000,
 				techLevel: 2.35,
 			})
 		const raw = run(Float32Array.of(5000, 5000, 5000))
@@ -153,7 +154,7 @@ describe("tech level", () => {
 			urbanPopulation: Float32Array.of(5000, 5000, 5000),
 			sovereign: new Int32Array(3).fill(-1),
 			farming: null,
-			year: 867,
+			year: 1000,
 			techLevel,
 		})
 		expect(levels[0]).toBeCloseTo(leaders, 5)
@@ -172,7 +173,7 @@ describe("tech level", () => {
 				urbanPopulation,
 				sovereign,
 				farming: null,
-				year: 867,
+				year: 1000,
 				techLevel: 3,
 			})
 		expect(run()).toEqual(run())
@@ -188,7 +189,7 @@ describe("tech level", () => {
 			urbanPopulation,
 			sovereign,
 			farming: null,
-			year: 867,
+			year: 1000,
 			techLevel: 2.35,
 		})
 		const mean = (keep: (p: number) => boolean) => {
@@ -215,7 +216,7 @@ describe("tech level", () => {
 			development: new Float32Array(PROVINCES),
 			sovereign: new Int32Array(PROVINCES).fill(-1),
 			farming: null,
-			year: 867,
+			year: 1000,
 			techLevel: 2.35,
 		})
 		const level = levels[1]
@@ -313,6 +314,52 @@ describe("tech level", () => {
 		expect(later - TECH_START.startYear({ ...timeline, techLevel: 3 })).toBe(
 			400,
 		)
+	})
+
+	it("dates every level by farming age, in order from the first farmer", () => {
+		const count = 3
+		const farming = {
+			settledYear: Int32Array.of(-40000, -30000, -2000),
+			adoptionYear: Int32Array.of(-7000, -4000, MIGRATION.sentinel),
+			herdAdoptionYear: Int32Array.of(-7000, -4000, MIGRATION.sentinel),
+			forageDensity: new Float32Array(count).fill(0.5),
+			farmCapacity: new Float32Array(count).fill(60),
+			herdCapacity: new Float32Array(count).fill(2),
+			farmFit: new Float32Array(count).fill(0.9),
+			terraceFit: new Float32Array(count),
+			herdFit: new Float32Array(count),
+			herdColonial: new Uint8Array(count),
+			farmModern: new Uint8Array(count),
+		}
+		const timeline = {
+			farming,
+			areaKm2: new Float32Array(count).fill(1000),
+			graph: {
+				count,
+				desolate: new Uint8Array(count),
+				adjOffset: new Int32Array(count + 1),
+				adjList: new Int32Array(0),
+			},
+			horizonYear: 10000,
+		}
+		const years = [0, 0.1, 0.25, 0.49, 0.5, 1, 1.8, 2.35, 3, 3.8, 7.8].map(
+			(techLevel) => TECH_START.startYear({ ...timeline, techLevel }),
+		)
+		expect(years[0]).toBe(-7000)
+		for (let i = 1; i < years.length; i++)
+			expect(years[i]).toBeGreaterThan(years[i - 1])
+		const before = [-0.5, -0.25, -0.1].map((techLevel) =>
+			TECH_START.startYear({ ...timeline, techLevel }),
+		)
+		expect(before).toEqual([-40000, -17000, -11000])
+		for (const target of [0, 0.25, 0.5]) {
+			const techLevel = TECH_LEVEL.averageLevel({ target })
+			expect(TECH_LEVEL.leaderLevel({ techLevel })).toBeCloseTo(target, 8)
+			expect(TECH_LEVEL.stateHeld({ techLevel })).toBe(0)
+		}
+		farming.adoptionYear.fill(MIGRATION.sentinel)
+		farming.herdAdoptionYear.fill(MIGRATION.sentinel)
+		expect(TECH_START.startYear({ ...timeline, techLevel: 0 })).toBe(-2000)
 	})
 
 	it("caps town-free foragers in and out of states but never towns", () => {

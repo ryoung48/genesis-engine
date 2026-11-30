@@ -15,7 +15,7 @@ import type {
 const EARLY_COLOR = new THREE.Color(0x8e1b12)
 const LATE_COLOR = new THREE.Color(0xf3a69c)
 const ARROW_OPACITY = 0.8
-const LATEST_SHADE_BP = 300
+const LATEST_SHADE_AGE_YEARS = 300
 const ARROW_RENDER_ORDER = 996
 const LABEL_RENDER_ORDER = 999
 const MIN_HALF_WIDTH_RAD = 0.004
@@ -34,17 +34,18 @@ const MIN_LABEL_COS = 0.9962
 const LABEL_HEIGHT = 0.024
 const LABEL_CANVAS_WIDTH = 360
 const LABEL_CANVAS_HEIGHT = 80
-const BP_ANCHOR_YEAR = 1950
-const BP_THRESHOLD_YEAR = -1000
-const BP_ROUND_COARSE = 500
-const BP_ROUND_FINE = 100
+const ROUNDED_ARRIVAL_YEAR = -1000
+const COARSE_ROUNDING_FROM_BC = 10000
+const COARSE_ROUNDING_YEARS = 500
+const FINE_ROUNDING_YEARS = 100
 const MAP_UP = new THREE.Vector3(0, 0, 1)
 
 function formatArrival(year: number): string {
-	if (year > BP_THRESHOLD_YEAR) return DATE.formatEu4Year(year)
-	const before = BP_ANCHOR_YEAR - year
-	const step = before >= 10000 ? BP_ROUND_COARSE : BP_ROUND_FINE
-	return `${(Math.round(before / step) * step).toLocaleString("en-US")} BP`
+	if (year > ROUNDED_ARRIVAL_YEAR) return DATE.formatEu4Year(year)
+	const bc = 1 - year
+	const step =
+		bc >= COARSE_ROUNDING_FROM_BC ? COARSE_ROUNDING_YEARS : FINE_ROUNDING_YEARS
+	return `${(Math.round(bc / step) * step).toLocaleString("en-US")} BCE`
 }
 
 function createLabel(params: { text: string; aspect: number }): THREE.Sprite {
@@ -271,11 +272,11 @@ function build(input: BuildMigrationRoutesInput): MigrationRoutesOverlay {
 			earliest = Math.min(earliest, year)
 			latest = Math.max(latest, year)
 		}
-	const logBp = (year: number) =>
-		Math.log(Math.max(LATEST_SHADE_BP, BP_ANCHOR_YEAR - year))
-	const logRange = Math.max(1e-6, logBp(earliest) - logBp(latest))
+	const logAge = (year: number) =>
+		Math.log(Math.max(LATEST_SHADE_AGE_YEARS, latest - year))
+	const logRange = Math.max(1e-6, logAge(earliest) - logAge(latest))
 	const shade = (year: number) =>
-		THREE.MathUtils.clamp((logBp(earliest) - logBp(year)) / logRange, 0, 1)
+		THREE.MathUtils.clamp((logAge(earliest) - logAge(year)) / logRange, 0, 1)
 	const halfWidth = (size: number) =>
 		MIN_HALF_WIDTH_RAD +
 		(MAX_HALF_WIDTH_RAD - MIN_HALF_WIDTH_RAD) * Math.sqrt(size / total)

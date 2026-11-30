@@ -9,9 +9,11 @@ import type {
 	WayOfLifeCapsParams,
 } from "@/model/society/tech-level/spread/types"
 
+// Averages below 0 are worlds before farming. They exist so that a requested
+// maximum under leading TL 0.5 survives the round trip, down to 0.
 const LEADERS = {
-	domain: [0, 0.5, 1, 1.8, 2.35, 3, 3.8, 5, 6, 7.3, 7.8, 12],
-	range: [0.5, 1.4, 2, 2.5, 3.15, 4.1, 5, 6.1, 7, 8.2, 8.8, 12],
+	domain: [-0.5, 0, 0.5, 1, 1.8, 2.35, 3, 3.8, 5, 6, 7.3, 7.8, 12],
+	range: [0, 0.5, 1.4, 2, 2.5, 3.15, 4.1, 5, 6.1, 7, 8.2, 8.8, 12],
 }
 // Forager caps by the land's own foraging density (people/km2), read on a log
 // scale: sparse desert and tundra bands (about 0.01-0.03/km2, e.g. Western

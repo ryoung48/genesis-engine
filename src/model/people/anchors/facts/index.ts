@@ -108,7 +108,7 @@ function settle({ index, record }: SettleParams): RulerFact[] {
 	for (const [nationId, reign] of index.lastReign) {
 		const identity = record.nations[nationId]
 		if (!identity || reign.settled) continue
-		const alive = identity.deathTimeMs < 0
+		const alive = identity.deathTimeMs === Number.POSITIVE_INFINITY
 		const endMs = alive ? record.maxTimeMs : identity.deathTimeMs
 		if (reign.open !== alive) index.dirty.add(reign.rulerId)
 		reign.endMs = endMs

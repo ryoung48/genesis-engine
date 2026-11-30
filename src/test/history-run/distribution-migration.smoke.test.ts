@@ -121,7 +121,7 @@ it("excludes after-horizon and unreachable provinces from population weights and
 	const climateZones = new Uint8Array(4).fill(5),
 		vegetation = new Uint8Array(4).fill(3),
 		topography = new Uint8Array(4)
-	const population = POPULATION.computePopulation({
+	const demography = POPULATION.computePopulation({
 		provinces,
 		landmarks,
 		climateZones,
@@ -138,7 +138,7 @@ it("excludes after-horizon and unreachable provinces from population weights and
 		migrationFalloff: 0,
 		techLevel: ERAS.defaultTechLevel,
 	})
-	population.migrationWave = migrationWave
+	const population = { ...demography, migrationWave, startYear: 1 }
 	expect(population.population[2]).toBe(0)
 	expect(population.population[3]).toBe(0)
 	const society = SIM_DERIVE.deriveSociety({

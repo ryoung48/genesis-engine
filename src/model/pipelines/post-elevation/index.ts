@@ -55,7 +55,6 @@ import type {
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
 import { SOILS } from "@/model/geography/terrain/soils"
-import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
 import type {
@@ -74,6 +73,7 @@ import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
 import type { HistoryMigration } from "@/model/society/migration/types"
+import { PLANET_CALENDAR } from "@/model/society/planet-calendar"
 import { POPULATION } from "@/model/society/population"
 import type { ProvincePopulation } from "@/model/society/population/types"
 import { TECH_LEVEL } from "@/model/society/tech-level"
@@ -1106,15 +1106,13 @@ function runPostElevationPipeline(
 	})
 	const eraConfig = ERAS.getEraConfig(ERAS.eraOf({ techLevel }))
 	const stateHeld = TECH_LEVEL.stateHeld({ techLevel })
-	const startYear = cradles
-		? TECH_START.startYear({
-				farming: farming.startClock,
-				areaKm2: migration.areaKm2,
-				graph: provinces,
-				horizonYear: MIGRATION_HORIZON_YEAR,
-				techLevel,
-			})
-		: STATE_CLOCK.defaultStartYear
+	const startYear = TECH_START.startYear({
+		farming: farming.startClock,
+		areaKm2: migration.areaKm2,
+		graph: provinces,
+		horizonYear: MIGRATION_HORIZON_YEAR,
+		techLevel,
+	})
 
 	let actualSettlementWave = 1
 	let eraSettledMask: Uint8Array = new Uint8Array(provinces.count)
@@ -1199,7 +1197,7 @@ function runPostElevationPipeline(
 			})
 	}
 
-	const population: ProvincePopulation = POPULATION.computePopulation({
+	const demography = POPULATION.computePopulation({
 		provinces,
 		landmarks,
 		climateZones,
@@ -1222,15 +1220,30 @@ function runPostElevationPipeline(
 				)
 			: undefined,
 	})
-	population.migrationWave = migrationWave
-	population.startYear = startYear
-	if (historyMigration.pipeline !== "distribution") {
-		population.arrivalYear = migration.arrivalYear
-		population.contactYear = migration.contactYear
-		population.predecessor = migration.predecessor
-		population.settlementOrder = migration.order
-		population.cradles = cradles ?? undefined
-		population.migrationDiagnostics = migration.diagnostics
+	// The distribution pipeline keeps the simulation timeline: it replays Earth
+	// dates from the first migration.
+	const calendar = cradles
+		? PLANET_CALENDAR.rebase({
+				migration,
+				farming,
+				cradles,
+				graph: provinces,
+				startYear,
+				horizonYear: MIGRATION_HORIZON_YEAR,
+			})
+		: null
+	const population: ProvincePopulation = {
+		...demography,
+		migrationWave,
+		startYear: calendar?.startYear ?? startYear,
+		...(calendar && {
+			arrivalYear: calendar.arrivalYear,
+			contactYear: calendar.contactYear,
+			predecessor: migration.predecessor,
+			settlementOrder: migration.order,
+			cradles: calendar.cradles,
+			migrationDiagnostics: migration.diagnostics,
+		}),
 	}
 	TIMING.record({ stage: "Post: population", startedAt: t0, timings })
 	onProgress?.("Post: population", 74)
@@ -1311,7 +1324,7 @@ function runPostElevationPipeline(
 		locations,
 		population,
 		historyMigration,
-		farming,
+		farming: calendar?.farming ?? farming,
 		tradeGoods,
 		hazards,
 		cycloneRisk,

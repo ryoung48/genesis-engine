@@ -60,8 +60,6 @@ export interface InitHistoryParams {
 	// [JUSTIFICATION] The default era is used when none is supplied.
 	era?: SocietyEra
 	seed: number
-	// [JUSTIFICATION] The engine supplies the default history start year.
-	startYear?: number
 	// [JUSTIFICATION] Imported worlds can lack procedural landmark data.
 	landmarks?: GenesisLandmarks
 	// [JUSTIFICATION] Older import inputs can omit region-level society mapping.

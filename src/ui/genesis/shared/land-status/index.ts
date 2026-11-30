@@ -1,4 +1,5 @@
 import { DISTRIBUTION_STATUS } from "@/model/history/distribution/status"
+import { DATE } from "@/model/history/earth/date"
 import { PROVINCE_STATUS } from "@/model/history/record/status"
 import type { ProvinceStatusName } from "@/model/history/record/status/types"
 import { darkenPoliticalAtElevation } from "@/ui/genesis/shared/color-helpers"
@@ -23,14 +24,10 @@ function color({ status }: LandStatusColorParams): Rgb {
 	return [...STATUS_COLORS[status]]
 }
 
-function formatYear(year: number): string {
-	return year < 0 ? `${-year} BCE` : `${year}`
-}
-
 function label({ status, settledYear }: LandStatusLabelParams): string {
 	if (status === "uninhabited") return "Uninhabited"
 	if (status === "stateless")
-		return `Stateless · settled ${formatYear(settledYear)}`
+		return `Stateless · settled ${DATE.formatEu4Year(settledYear)}`
 	if (status === "desolate") return "Desolate"
 	return "State"
 }

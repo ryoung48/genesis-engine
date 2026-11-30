@@ -273,6 +273,18 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	const substellarLonSlider = planetSliders.find(
 		(slider) => slider.label === "Substellar Lon",
 	)
+	const techLevelEditor =
+		seed !== SOL_DATA.solSeed && !fromGalaxy
+			? {
+					label: "TL",
+					value: targetTechLevel,
+					min: SLIDER_RANGES.targetTechLevel.min,
+					max: SLIDER_RANGES.targetTechLevel.max,
+					step: SLIDER_RANGES.targetTechLevel.step,
+					display: targetTechLevel.toFixed(2),
+					set: setTargetTechLevel,
+				}
+			: undefined
 	const surfaceStats = buildSurfaceStats(planetSliders, terrainSliders)
 
 	const approximateCellSpacingKm =
@@ -341,15 +353,17 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 					onChange={setNumPoints}
 					disabled={generating}
 				/>
-				<LabeledSlider
-					tone="panel"
-					label="Tech level"
-					value={`TL ${targetTechLevel.toFixed(2)} · ${TECH_LEVEL.describe({ techLevel: targetTechLevel })}`}
-					{...SLIDER_RANGES.targetTechLevel}
-					numericValue={targetTechLevel}
-					onChange={setTargetTechLevel}
-					disabled={generating}
-				/>
+				{techLevelEditor === undefined ? (
+					<LabeledSlider
+						tone="panel"
+						label="Tech level"
+						value={`TL ${targetTechLevel.toFixed(2)} · ${TECH_LEVEL.describe({ techLevel: targetTechLevel })}`}
+						{...SLIDER_RANGES.targetTechLevel}
+						numericValue={targetTechLevel}
+						onChange={setTargetTechLevel}
+						disabled={generating}
+					/>
+				) : null}
 			</div>
 			<Button
 				tone="panel"
@@ -457,6 +471,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 								dayLengthSlider={dayLengthSlider}
 								substellarLonSlider={substellarLonSlider}
 								pressureSlider={pressureSlider}
+								techLevelEditor={techLevelEditor}
 								eccentricitySlider={eccentricitySlider}
 								perihelionSlider={perihelionSlider}
 								axialTiltSlider={axialTiltSlider}

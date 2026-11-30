@@ -188,7 +188,7 @@ function writeYear({
 					name: e.history.provinceMeta[c.capital]?.name ?? "Country",
 					color: PROCEDURAL_RECORD.successorNationColor({ id: c.id }),
 					birthTimeMs: timeMs,
-					deathTimeMs: -1,
+					deathTimeMs: Number.POSITIVE_INFINITY,
 					isRebel: false,
 					tag: null,
 				},

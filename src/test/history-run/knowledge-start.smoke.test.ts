@@ -18,14 +18,11 @@ function populationMean(engine: HistoryState): number {
 	return mass / pop
 }
 
-it.each([
-	867, 1500,
-])("spins knowledge up from the preceding era and lands on the %i baseline", (startYear) => {
+it("spins knowledge up from the preceding era and lands on the start baseline", () => {
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: SEED,
 		era: "lateMedieval",
 		numPoints: POINTS,
-		startYear,
 	})
 	const origin = KNOWLEDGE.eraBaseline("lateMedieval") - 1
 	let below = 0

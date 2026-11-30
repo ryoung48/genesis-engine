@@ -31,7 +31,7 @@ The GURPS ladder still sets the numbers (energy per person, urban share, city si
 
 ## Request and era
 
-`GenesisParams.targetTechLevel` replaces the old era setting. It is the **target**: the exact world maximum province TL, which is the number the generator slider shows (range 0.5 to 7.8, default 3.15 "Early Middle Ages", where the leading powers of an 867 start sit). The calibrated tables are keyed by the world average T̄, so the model converts at the point of use with `TECH_LEVEL.averageLevel({ target })`, the inverse of `TECH_LEVEL.leaderLevel` (the default target 3.15 gives T̄ 2.35). Era chips set the target to `leaderLevel` of the era anchor. Each era preset keeps a `techLevel` anchor: the T̄ whose world population equals the era's old population target, so choosing an era chip reproduces its old total. `ERAS.eraOf` returns the last era whose anchor is at or below T̄. The derived era still sets migration falloff. The [government tables](../politics/government-types.md#shares-by-leading-tech-level) use the leading TL directly.
+`GenesisParams.targetTechLevel` replaces the old era setting. It is the **target**: the exact world maximum province TL, which is the number the generator slider shows (range 0 to 7.8, default 3.15 "Early Middle Ages", where Earth's leading powers sat in the early Middle Ages). World averages below 0 stand for worlds before farming: leading 0 is T̄ −0.5, so a requested maximum below 0.5 is honoured and no province exceeds it. The calibrated tables, keyed by T̄, stay at their lowest row there. The calibrated tables are keyed by the world average T̄, so the model converts at the point of use with `TECH_LEVEL.averageLevel({ target })`, the inverse of `TECH_LEVEL.leaderLevel` (the default target 3.15 gives T̄ 2.35). Era chips set the target to `leaderLevel` of the era anchor. Each era preset keeps a `techLevel` anchor: the T̄ whose world population equals the era's old population target, so choosing an era chip reproduces its old total. `ERAS.eraOf` returns the last era whose anchor is at or below T̄. The derived era still sets migration falloff. The [government tables](../politics/government-types.md#shares-by-leading-tech-level) use the leading TL directly.
 
 | Era | paleolithic | neolithic | bronze | iron | lateMedieval | earlyModern | industrial | information |
 |---|---|---|---|---|---|---|---|---|
@@ -44,31 +44,32 @@ The request does not pick an Earth date. It picks a level of progress, and the p
 - **Progress.** The population-weighted average **farming age**: farm share × years since farming was adopted plus herd share × years since herding was adopted, from the mixed ways of life. Foragers count 0.
 - **Target per TL.** Measured once on the Earth import (observed-climate farming with land expansion, 2026-11-21) at the anchor dates. Only these values come from Earth:
 
-  | TL | 0.5 | 1 | 1.8 | 2.35 | 3 |
-  |---|---|---|---|---|---|
-  | Average farming age | 2,429 | 4,050 | 4,871 | 5,580 | 5,997 |
+  | TL | 0 | 0.5 | 1 | 1.8 | 2.35 | 3 |
+  |---|---|---|---|---|---|---|
+  | Average farming age | 0 | 2,429 | 4,050 | 4,871 | 5,580 | 5,997 |
 
-  - **Below TL 0.5** the target is the settled share of habitable land instead: 0.962 at TL 0 to 0.989 at TL 0.5.
+  - **TL 0** (leading 0.5, Earth around 10,000 BCE) is the dawn of farming: its start is the first year anyone farms or herds. It is a design anchor, not an Earth-import measurement. Land that migration has not reached by then is still empty at the start. A world that never farms starts when its last province is settled.
   - **Above TL 3** the start is the planet's own TL 3 year (searched at TL 3's yield) plus Earth's gap after 1500, used as a duration: 300 years at TL 3.8, 400 at 5, 450 at 6, 500 at 7.3, 525 at 7.8.
-- **Search.** The timeline is scanned in 50-year steps from the first adoption (or first settlement) to the horizon, taking the first step that reaches the target, then bisected to the year. Migration and farming run to year 10,000, so planets that farm late still reach their level. A planet that never reaches it starts at the horizon.
+  - **Below TL 0** (leading below 0.5) the start is that first farming year minus Earth's gap before 10,000 BCE, used as a duration: 10,000 years at leading 0.25, when the Levant's Epipalaeolithic was under way ([Maher, Richter and Stock, 2012](https://doi.org/10.1002/evan.21307)), and 40,000 at leading 0, after modern humans left Africa about 60,000 years ago ([Mellars, 2006](https://doi.org/10.1073/pnas.0510792103)). Assigning these dates to these TLs is a design choice. The start never precedes the first settlement. A world that never farms counts back from its last settlement.
+- **Search.** The timeline is scanned in 50-year steps from the first adoption to the horizon, taking the first step that reaches the target, then bisected to the year. Migration and farming run to year 10,000, so planets that farm late still reach their level. A planet that never reaches it starts at the horizon.
 - **Evaluation.** A way-of-life reader prepares the year-independent land potentials and farm density capacity once per search. The clock aggregates province readings directly, retaining the Float32 rounding used by map fields without allocating a world field for each trial year. Prepared values belong to that search and are discarded before later farming changes.
-- **Clock.** The search reads the farming state before the crop exchange, the modern-farming ramps and the livestock voyages (`FarmingResult.startClock`, the same pre-voyage clock that dates the ocean year), so the start year cannot depend on land those later steps fill in. Otherwise a world that reaches the ocean year would date its own start by farmland that exists only because of that start's ocean year. Seed 1311714991 at 7.8 starts at 7002 on this clock (7228 with the crop exchange counted, 7842 with the modern ramps counted); seed 14963991 at the default level 5369 (5371).
+- **Clock.** The search reads the farming state before the crop exchange, the modern-farming ramps and the livestock voyages (`FarmingResult.startClock`, the same pre-voyage clock that dates the ocean year), so the start year cannot depend on land those later steps fill in. Otherwise a world that reaches the ocean year would date its own start by farmland that exists only because of that start's ocean year. On the internal timeline, seed 1311714991 at 7.8 started at 7002 on this clock (7228 with the crop exchange counted, 7842 with the modern ramps counted).
 - **Users of the start year.** Settled land (arrival at or before the start, for every preset), the population weights, held land, TL starting points, and the map's default date.
-- **History calendar.** History keeps its own calendar starting at 867, because its political targets are keyed to it. The planet's arrival and contact years are shifted so the planet's start lands on 867, and the map converts history dates back to planet years when reading farming.
-- **Example.** The verification world (seed 14963991, 204,000 points) farms about 3,000 years later than Earth and reaches TL 2.35 at year 5,410 on its own calendar.
+- **Planet calendar.** Year 1 is the year the planet's own world reaches leading TL 2.5, where Earth's leading powers stood around 1 CE (`PLANET_CALENDAR`, `src/model/society/planet-calendar/`). Migration and farming are simulated on a fixed internal timeline, whose constants (first migration, sea voyages, the first farming) are the years quoted in their documents; every year they produce is then moved onto the planet calendar by one offset, so durations and order are unchanged. The start year, arrival, contact, farming and cradle years, history dates and map labels all use it. Dates are shown as BCE and CE. The distribution pipeline keeps the internal timeline.
+- **Example.** The verification world (seed 14963991, 204,000 points) first farms in 10,302 BCE. It reaches leading TL 1.4 in 4748 BCE, TL 2.5 in 1 CE (by definition) and TL 3.15 in 937 CE. At TL 0.5 only 28% of its habitable land is settled.
 
 ## World population
 
 `TECH_LEVEL.worldPopulation` reads the population at the request's **leader level** (`TECH_LEVEL.leaderLevel`), interpolating log-linearly between Earth anchors and staying flat beyond the ends:
 
-| Leader TL | 0.5 | 1.4 | 2.0 | 2.5 | 3.15 | 4.1 | 5.0 | 6.1 | 7.0 | 7.8 | 9.0 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| People | 4 M | 45 M | 115 M | 190 M | 285 M | 460 M | 1.0 B | 1.65 B | 2.5 B | 8.1 B | 10.4 B |
-| Earth date | −10,000 | −3000 | −1000 | 1 | 900 | 1500 | 1800 | 1900 | 1950 | 2025 | ≈2080 |
+| Leader TL | 0 | 0.5 | 1.4 | 2.0 | 2.5 | 3.15 | 4.1 | 5.0 | 6.1 | 7.0 | 7.8 | 9.0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| People | 2 M | 4 M | 45 M | 115 M | 190 M | 285 M | 460 M | 1.0 B | 1.65 B | 2.5 B | 8.1 B | 10.4 B |
+| Earth date | −50,000 | −10,000 | −3000 | −1000 | 1 | 900 | 1500 | 1800 | 1900 | 1950 | 2025 | ≈2080 |
 
 So leaders at TL 7.8 mean today's 8.1 billion, and the default request (leaders 3.15) keeps about 285 million.
 
-- **Sources.** HYDE 3.1 totals through 2000, and UN World Population Prospects 2024 for 2025 and the plateau.
+- **Sources.** 2 million at 50,000 BCE is from [Kaneda and Haub (PRB, 2022)](https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/), a rough benchmark with no demographic data behind it; TL 0.25 has no figure of its own and is interpolated. HYDE 3.1 totals through 2000, and UN World Population Prospects 2024 for 2025 and the plateau.
 - **Leader TL for each date** follows the leader targets below, except that 2025 is pinned at 7.8. These pairings are estimates.
 
 `POPULATION.computePopulation` multiplies this by the **settled habitability score**: habitability × area summed over settled provinces only, normalised to Earth. Land migration hasn't reached at the start no longer counts toward the total.
@@ -188,7 +189,7 @@ The start's state-held share of settled land (`TECH_LEVEL.stateHeld`) is interpo
 - **Neolithic and Bronze rows** are the old era weights and have no recorded source. The old Iron Age weights were dropped.
 - **Above leader TL 7.8** the 2025 shape is held flat. The 1914 row remains at average TL 5.1 (leader TL 6.19); the profile interpolates between it and the 2025 row.
 - **101+ upper bound.** `NATIONS` spreads a bucket's realms evenly between its bounds, so the bound is 2 × EU4's mean 101+ size − 101.
-- **Default start.** At the default 2.35, both curves equal the old 867 start exactly. The history run's year-keyed target profile is unchanged.
+- **Default start.** At the default 2.35, both curves equal the first row of the history run's target profile exactly. That profile is keyed by years since the start.
 
 ## Map mode and report
 

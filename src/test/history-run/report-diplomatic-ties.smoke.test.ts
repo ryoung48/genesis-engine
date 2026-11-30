@@ -33,7 +33,7 @@ function fixture(): HistoryState {
 	vi.spyOn(STATE, "canAlly").mockReturnValue(true)
 	return {
 		P: 10,
-		time: 867 * STATE.yearMs,
+		time: 1000 * STATE.yearMs,
 		desolate: Uint8Array.from([0, 0, 0, 0, 0, 0, 0, 0, 0, 1]),
 		stateless: Uint8Array.from([0, 0, 0, 0, 0, 0, 0, 0, 1, 0]),
 		governmentType: new Uint8Array(10).fill(

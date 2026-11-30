@@ -14,15 +14,18 @@ import type {
 } from "@/model/celestial/planet/environment/temperature/types"
 import type { SystemBody } from "@/model/celestial/system/types"
 import type { SurfaceTidesBreakdown } from "@/model/climate/ocean/tides/tidal-schedule/types"
+import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { TraceTooltipContent } from "@/ui/components/composites/TraceTooltipContent"
 import { Slider } from "@/ui/components/primitives/Slider"
 import { Tooltip } from "@/ui/components/primitives/Tooltip"
 import type { SliderDef } from "@/ui/genesis/generation/sliders"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
+import { techLevelColor } from "@/ui/genesis/shared/colors/tech-level"
 import {
 	formatDistance,
 	formatTemperatureDelta,
+	rgbToCss,
 } from "@/ui/genesis/shared/ui-format"
 import {
 	classificationSwatchColor,
@@ -304,6 +307,7 @@ function buildBodyStats({
 	albedo,
 	biosphere,
 	habitability,
+	techLevelEditor,
 	luminositySol,
 	orbitalDistanceAU,
 	pressureBar,
@@ -369,6 +373,8 @@ function buildBodyStats({
 	/** Structurally identical to BiosphereProfile (code + trace) -- see
 	 * OrbitBody's habitability doc. */
 	habitability?: BiosphereProfile
+	// [JUSTIFICATION] Only a procedural world's main world exposes an editable tech level; Earth keeps its TL in the generation controls.
+	techLevelEditor?: StatEntry["editor"]
 	// [JUSTIFICATION] The estimate tooltip needs stellar luminosity and orbital distance.
 	luminositySol?: number
 	orbitalDistanceAU?: number
@@ -563,6 +569,17 @@ function buildBodyStats({
 					},
 				]
 			: []),
+		...(techLevelEditor !== undefined
+			? [
+					{
+						label: "Tech Level",
+						valuePrefix: techLevelEditor.value.toFixed(2),
+						swatchColor: rgbToCss(techLevelColor(techLevelEditor.value)),
+						value: ` · ${TECH_LEVEL.describe({ techLevel: techLevelEditor.value })}`,
+						editor: techLevelEditor,
+					},
+				]
+			: []),
 	]
 }
 
@@ -742,6 +759,8 @@ export function buildOrbitBodyStats(params: {
 	 * GenerationPlanetNavigator) pass it here so the range stays a stable,
 	 * balanced window instead of recentering on every edit. */
 	orbitalDistanceBaselineAU?: number
+	// [JUSTIFICATION] Only a procedural world's main world exposes an editable tech level; Earth keeps its TL in the generation controls.
+	techLevelEditor?: StatEntry["editor"]
 }): StatEntry[] {
 	const {
 		body,
@@ -756,6 +775,7 @@ export function buildOrbitBodyStats(params: {
 		onToggleSpin,
 		unitSystem,
 		orbitalDistanceBaselineAU,
+		techLevelEditor,
 	} = params
 	if (body.group === "asteroid belt") {
 		return [
@@ -993,6 +1013,7 @@ export function buildOrbitBodyStats(params: {
 
 		biosphere: body.biosphere,
 		habitability: body.habitability,
+		techLevelEditor,
 		luminositySol: starLuminositySol,
 		orbitalDistanceAU: body.orbitalDistanceAU,
 		pressureBar: pressureSlider?.value ?? body.atmosphere?.pressureBar,

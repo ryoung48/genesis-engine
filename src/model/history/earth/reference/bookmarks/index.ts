@@ -14,61 +14,65 @@ const RAW_BOOKMARKS: { eu4Date: string; label: string; era: string }[] = [
 	// (earliest polity slice: Sumerian City-States).
 	{
 		eu4Date: "-3399.1.1",
-		label: "3400 BC First Cities",
+		label: "3400 BCE First Cities",
 		era: "Prehistoric Era",
 	},
 	{
 		eu4Date: "-2999.1.1",
-		label: "3000 BC Early Dynastic Egypt",
+		label: "3000 BCE Early Dynastic Egypt",
 		era: "Prehistoric Era",
 	},
 	{
 		eu4Date: "-2499.1.1",
-		label: "2500 BC Bronze Age Kingdoms",
+		label: "2500 BCE Bronze Age Kingdoms",
 		era: "Prehistoric Era",
 	},
 	// Ancient Era -- Bronze/Iron Age, pre-Classical
 	{
 		eu4Date: "-1999.1.1",
-		label: "2000 BC Middle Bronze Age",
+		label: "2000 BCE Middle Bronze Age",
 		era: "Ancient Era",
 	},
 	{
 		eu4Date: "-1499.1.1",
-		label: "1500 BC Late Bronze Age",
+		label: "1500 BCE Late Bronze Age",
 		era: "Ancient Era",
 	},
-	{ eu4Date: "-999.1.1", label: "1000 BC Iron Age Begins", era: "Ancient Era" },
+	{
+		eu4Date: "-999.1.1",
+		label: "1000 BCE Iron Age Begins",
+		era: "Ancient Era",
+	},
 	{
 		eu4Date: "-699.1.1",
-		label: "700 BC Rise of City-States",
+		label: "700 BCE Rise of City-States",
 		era: "Ancient Era",
 	},
 	// Classical Era -- Greece and Rome
 	{
 		eu4Date: "-499.1.1",
-		label: "500 BC Classical Greece",
+		label: "500 BCE Classical Greece",
 		era: "Classical Era",
 	},
 	{
 		eu4Date: "-399.1.1",
-		label: "400 BC Golden Age of Athens",
+		label: "400 BCE Golden Age of Athens",
 		era: "Classical Era",
 	},
 	{
 		eu4Date: "-322.1.1",
-		label: "323 BC Death of Alexander",
+		label: "323 BCE Death of Alexander",
 		era: "Classical Era",
 	},
 	{
 		eu4Date: "-299.1.1",
-		label: "300 BC Hellenistic Era",
+		label: "300 BCE Hellenistic Era",
 		era: "Classical Era",
 	},
-	{ eu4Date: "-199.1.1", label: "200 BC Punic Wars", era: "Classical Era" },
+	{ eu4Date: "-199.1.1", label: "200 BCE Punic Wars", era: "Classical Era" },
 	{
 		eu4Date: "-99.1.1",
-		label: "100 BC Late Roman Republic",
+		label: "100 BCE Late Roman Republic",
 		era: "Classical Era",
 	},
 	{ eu4Date: "2.1.1", label: "2 Roman Expansion", era: "Classical Era" },

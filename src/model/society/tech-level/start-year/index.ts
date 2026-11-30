@@ -11,10 +11,20 @@ import type {
 	TimelineParams,
 } from "@/model/society/tech-level/start-year/types"
 
-const SETTLED_TARGET = { domain: [0, 0.5], range: [0.962, 0.989] }
+// World average TL 0 (leading 0.5, Earth around 10,000 BCE) is the dawn of
+// farming, so its target is no farming experience at all.
 const FARMING_AGE_TARGET = {
-	domain: [0.5, 1, 1.8, 2.35, 3],
-	range: [2429, 4050, 4871, 5580, 5997],
+	domain: [0, 0.5, 1, 1.8, 2.35, 3],
+	range: [0, 2429, 4050, 4871, 5580, 5997],
+}
+// Before farming, years back from the planet's first farming, as Earth ran
+// back from about 10,000 BCE: world average -0.25 (leading 0.25) is about
+// 20,000 BCE, when the Levant's Epipalaeolithic was under way (c. 23,000 cal BP
+// on; Maher, Richter and Stock 2012), and -0.5 (leading 0) is about 50,000 BCE,
+// after modern humans left Africa about 60,000 years ago (Mellars 2006).
+const YEARS_BEFORE_FARMING = {
+	domain: [-0.5, -0.25, 0],
+	range: [40_000, 10_000, 0],
 }
 const AGRARIAN_LIMIT = 3
 const YEARS_AFTER_AGRARIAN = {
@@ -104,27 +114,38 @@ function startYear({
 		graph,
 		techLevel: Math.min(techLevel, AGRARIAN_LIMIT),
 	}
-	const earliest = (years: Int32Array) => {
-		let first = horizonYear
-		for (let p = 0; p < years.length; p++)
-			if (!graph.desolate[p] && years[p] !== MIGRATION.sentinel)
-				first = Math.min(first, years[p])
-		return first
+	let firstFarming = horizonYear
+	let firstSettled = horizonYear
+	let lastSettled: number | null = null
+	for (let p = 0; p < graph.count; p++) {
+		if (graph.desolate[p]) continue
+		for (const year of [farming.adoptionYear[p], farming.herdAdoptionYear[p]])
+			if (year !== MIGRATION.sentinel)
+				firstFarming = Math.min(firstFarming, year)
+		const settled = farming.settledYear[p]
+		if (settled === MIGRATION.sentinel) continue
+		firstSettled = Math.min(firstSettled, settled)
+		lastSettled = Math.max(lastSettled ?? settled, settled)
 	}
-	if (techLevel < SETTLED_TARGET.domain[1])
-		return firstYear({
-			measure: (year) => settledShareAt({ ...timeline, year }),
-			target: MATH.piecewise({ ...SETTLED_TARGET, x: techLevel }),
-			from: earliest(farming.settledYear),
-			to: horizonYear,
-		})
+	// A world that never farms has no farming age to reach: it counts from when
+	// migration has run its course.
+	const farms = firstFarming !== horizonYear
+	if (techLevel < 0)
+		return Math.max(
+			firstSettled,
+			Math.round(
+				(farms ? firstFarming : (lastSettled ?? horizonYear)) -
+					MATH.piecewise({ ...YEARS_BEFORE_FARMING, x: techLevel }),
+			),
+		)
+	if (!farms) return lastSettled ?? horizonYear
 	const agrarian = firstYear({
 		measure: farmingAgeMeasure(timeline),
 		target: MATH.piecewise({
 			...FARMING_AGE_TARGET,
 			x: Math.min(techLevel, AGRARIAN_LIMIT),
 		}),
-		from: earliest(farming.adoptionYear),
+		from: firstFarming,
 		to: horizonYear,
 	})
 	return techLevel <= AGRARIAN_LIMIT

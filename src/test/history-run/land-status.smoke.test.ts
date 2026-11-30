@@ -47,18 +47,21 @@ describe("target profile", () => {
 	})
 
 	it("sums every size row to one hundred percent", () => {
-		for (const year of [867, 1066, 1300, 1701, 1800])
+		for (const elapsedYears of [0, 199, 433, 834, 933])
 			expect(
 				TARGET_PROFILE.at({
-					year,
+					elapsedYears,
 					habitableProvinces: 10974,
 				}).sizeShares.reduce((sum, share) => sum + share, 0),
 			).toBeCloseTo(1, 10)
 	})
 
-	it("starts from the 867 profile at the default tech level", () => {
+	it("starts from the first profile at the default tech level", () => {
 		const plan = TECH_LEVEL.sizePlan({ techLevel: ERAS.defaultTechLevel })
-		const profile = TARGET_PROFILE.at({ year: 867, habitableProvinces: 10974 })
+		const profile = TARGET_PROFILE.at({
+			elapsedYears: 0,
+			habitableProvinces: 10974,
+		})
 		const shares = [...plan.percentages].reverse()
 		shares.forEach((share, b) =>
 			expect(share).toBeCloseTo(profile.sizeShares[b], 4),
@@ -70,19 +73,20 @@ describe("target profile", () => {
 	})
 
 	it("interpolates the state-held share and steps the size ceiling", () => {
-		const at = (year: number) =>
-			TARGET_PROFILE.at({ year, habitableProvinces: 10974 })
-		expect(at(867).stateHeld).toBeCloseTo(0.4635, 4)
-		expect(at(1066).stateHeld).toBeCloseTo(0.6, 10)
-		expect(at(1800).stateHeld).toBeCloseTo(0.864, 3)
-		expect(at(1065).ceiling).toBe(809)
-		expect(at(1066).ceiling).toBe(1870)
-		expect(at(1701).ceiling).toBe(2014)
+		const at = (elapsedYears: number) =>
+			TARGET_PROFILE.at({ elapsedYears, habitableProvinces: 10974 })
+		expect(at(0).stateHeld).toBeCloseTo(0.4635, 4)
+		expect(at(199).stateHeld).toBeCloseTo(0.6, 10)
+		expect(at(933).stateHeld).toBeCloseTo(0.864, 3)
+		expect(at(198).ceiling).toBe(809)
+		expect(at(199).ceiling).toBe(1870)
+		expect(at(834).ceiling).toBe(2014)
 	})
 
 	it("scales the ceiling with the habitable province count", () => {
 		expect(
-			TARGET_PROFILE.at({ year: 1500, habitableProvinces: 5487 }).ceiling,
+			TARGET_PROFILE.at({ elapsedYears: 633, habitableProvinces: 5487 })
+				.ceiling,
 		).toBe(935)
 	})
 })
@@ -99,10 +103,10 @@ describe("generated land status", () => {
 			if (engine.uninhabited[p]) uninhabited++
 			if (!held(engine, p)) continue
 			heldCount++
-			expect(engine.settledYear[p]).toBeLessThanOrEqual(867)
+			expect(engine.settledYear[p]).toBeLessThanOrEqual(engine.startYear)
 		}
 		const target = TARGET_PROFILE.at({
-			year: 867,
+			elapsedYears: 0,
 			habitableProvinces: habitable,
 		})
 		const targetCount = Math.round(target.stateHeld * (habitable - uninhabited))
@@ -145,7 +149,10 @@ describe("generated land status", () => {
 			sizes[TARGET_PROFILE.bucketOf({ size })] += size
 			held += size
 		}
-		const target = TARGET_PROFILE.at({ year: 867, habitableProvinces: held })
+		const target = TARGET_PROFILE.at({
+			elapsedYears: 0,
+			habitableProvinces: held,
+		})
 		sizes.forEach((size, b) =>
 			expect(Math.abs(size / held - target.sizeShares[b])).toBeLessThan(0.025),
 		)

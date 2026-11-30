@@ -38,7 +38,7 @@ PARALLEL.configureBrowser(
 // it. historyState is (re)seeded at generate/import time via initHistory.
 let historyState: HistoryState | null = null
 let historyRng: ReturnType<typeof HISTORY_RNG.createHistoryRng> | null = null
-let historyTime = STATE.defaultStartYear * STATE.yearMs
+let historyTime = 0
 let simulationRunning = false
 let distributionEngine: DistributionEngine | null = null
 let historySession = 0
@@ -884,7 +884,7 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 
 		historyState = null
 		historyRng = null
-		historyTime = STATE.defaultStartYear * STATE.yearMs
+		historyTime = 0
 		simulationRunning = false
 		if (
 			generated.params.historyPipeline !== "distribution" &&

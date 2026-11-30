@@ -1,6 +1,6 @@
 # Land status and realm-size targets
 
-Scope: `:history`, the late medieval start (867) run to 1800. Source: `src/model/history/sim/targets`, `src/model/history/sim/engine/land-shares`, `src/model/history/sim/engine/events/statehood`, `src/model/history/sim/engine/state`, `src/model/history/record/status`.
+Scope: `:history`, the default late medieval start run for 933 years. Source: `src/model/history/sim/targets`, `src/model/history/sim/engine/land-shares`, `src/model/history/sim/engine/events/statehood`, `src/model/history/sim/engine/state`, `src/model/history/record/status`.
 
 Every non-desolate province is in exactly one of three statuses, at the start and on every later date. The simulation also tracks a dated target profile for how much land states hold and how big their realms are. Only the state-held share is enforced; realm sizes are reported against the profile and shaped by the natural brakes below. Ownership is never edited directly.
 
@@ -30,7 +30,7 @@ Buckets: 1, 2–4, 5–9, 10–24, 25–49, 50–100 and 101+ provinces.
 | 1701 | 79 | 1.34 | 3.97 | 6.62 | 11.60 | 7.64 | 8.85 | 59.98 | EU4 |
 | 1914 | 95 | 0.17 | 0.72 | 0.69 | 3.04 | 2.34 | 5.39 | 87.64 | EU4 |
 
-Interpolation is linear and piecewise. `h` uses the five checkpoints 867, 1066, 1500, 1701 and 1914, and is held at its 867 value before 867. Size shares interpolate between the 867, 1066, 1701 and 1914 rows only. The 1914 row exists only to interpolate 1701 to 1800, where `h` is 86.4. The ceiling is a hard cap on one realm, not part of the distribution: 809 provinces up to 1065, 1,870 up to 1700, 2,014 from 1701, scaled by the habitable province count against the 10,974 of the 204,000-point verification world.
+Interpolation is linear and piecewise. The run's targets are keyed by years since its start, whatever the planet year: the table's Earth years 867, 1066, 1500, 1701 and 1914 are 0, 199, 633, 834 and 1,047 years in. `h` uses all five checkpoints. Size shares interpolate between the 867, 1066, 1701 and 1914 rows only. The 1914 row exists only to interpolate between 834 and 933 years in, where `h` reaches 86.4. The ceiling is a hard cap on one realm, not part of the distribution: 809 provinces for the first 198 years, 1,870 from year 199 and 2,014 from year 834, scaled by the habitable province count against the 10,974 of the 204,000-point verification world.
 
 Sources:
 
@@ -68,14 +68,14 @@ The uninhabited share is not steered; it is an output of the [arrival field](../
 
 ## Starting land
 
-The 867 start settles every province whose arrival year is 867 or earlier. `MIGRATION.heldCore` picks `round(h × settled)` settled provinces as state-held, and the rest of the settled world starts stateless. `h` and the size weights come from the requested [tech level](../population/tech-levels.md#state-held-land-and-realm-sizes); at the default 2.35 they equal the 867 row of the target profile. Nations are placed inside that mask with the unchanged placement rules. The in-run target profile stays keyed by year.
+The start settles every province whose arrival year is the start year or earlier. `MIGRATION.heldCore` picks `round(h × settled)` settled provinces as state-held, and the rest of the settled world starts stateless. `h` and the size weights come from the requested [tech level](../population/tech-levels.md#state-held-land-and-realm-sizes); at the default 2.35 they equal the first row of the target profile. Nations are placed inside that mask with the unchanged placement rules. The in-run target profile is keyed by years since the start.
 
-State land prefers farming and herding. Each settled province's suitability, site score and contact weight are multiplied by `0.05 + 0.95 × share`, where share is the fraction of its people who farm or herd at the start (`FARMING_WAY_OF_LIFE.wayOfLife`). Foraging land is still taken where the target needs it. On the verification world (seed 14963991, 204,000 points) this cut mostly-foraging held provinces from 1,860 to 394, and left 52 of the 5,077 target provinces stateless (1%): pockets with no eligible capital. Every one of the 356 starting capitals is in a province where at least half the people farm or herd (mean 91%), and every realm-size bucket is within 0.015 of the 867 profile.
+State land prefers farming and herding. Each settled province's suitability, site score and contact weight are multiplied by `0.05 + 0.95 × share`, where share is the fraction of its people who farm or herd at the start (`FARMING_WAY_OF_LIFE.wayOfLife`). Foraging land is still taken where the target needs it. On the verification world (seed 14963991, 204,000 points) this cut mostly-foraging held provinces from 1,860 to 394, and left 52 of the 5,077 target provinces stateless (1%): pockets with no eligible capital. Every one of the 356 starting capitals is in a province where at least half the people farm or herd (mean 91%), and every realm-size bucket is within 0.015 of the first profile row.
 
 The held provinces grow from core seeds spread over all settled land, so every landmass gets states and the stateless share sits on the poorest ground of each one:
 
-- **Seeds.** The cradles active in 867 are seeds. More seeds are added greedily, the same way cradles are chosen but without the residence rule: the settled province with the highest `site score × min(distance to nearest seed / spacing, 2)` among those at least one cradle spacing (`2000 × radius / 6371` km) from every seed, until none is left. The site score is `PLACEMENT.nationPlacementScore`. Seeds do not join the cradle schedule.
-- **Budgets.** Each landmass's weight is the sum of `contactShare(867 − contact year)` over its settled provinces. The count is apportioned by largest remainder: floors of `count × weight / total`, then one more to the largest remainders until the sum is the count.
+- **Seeds.** The cradles active at the start are seeds. More seeds are added greedily, the same way cradles are chosen but without the residence rule: the settled province with the highest `site score × min(distance to nearest seed / spacing, 2)` among those at least one cradle spacing (`2000 × radius / 6371` km) from every seed, until none is left. The site score is `PLACEMENT.nationPlacementScore`. Seeds do not join the cradle schedule.
+- **Budgets.** Each landmass's weight is the sum of `contactShare(start year − contact year)` over its settled provinces. The count is apportioned by largest remainder: floors of `count × weight / total`, then one more to the largest remainders until the sum is the count.
 - **Search.** One cheapest-first search from every seed at cost `distance / suitability` takes settled provinces while their own landmass is under budget; a full landmass's provinces are skipped. The costly land far from any good site stays stateless on every landmass, origin included. If there are no seeds, the search starts at the origin.
 - **Fill.** If a landmass cannot use its budget, the search continues from all held land without budgets until the count is reached.
 

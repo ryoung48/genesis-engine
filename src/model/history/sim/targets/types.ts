@@ -1,5 +1,5 @@
 export interface TargetProfileParams {
-	year: number
+	elapsedYears: number
 	habitableProvinces: number
 }
 

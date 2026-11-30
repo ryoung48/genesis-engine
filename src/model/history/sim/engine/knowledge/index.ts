@@ -7,7 +7,6 @@ import type {
 	PopulationMeanParams,
 	RealmKnowledgeParams,
 	SovereignsParams,
-	StartBaselineParams,
 } from "@/model/history/sim/engine/knowledge/types"
 import { STATE } from "@/model/history/sim/engine/state"
 import { MATH } from "@/model/shared/math/core"
@@ -28,10 +27,7 @@ const ERA_BASELINE: Record<SocietyEra, number> = {
 	information: 4,
 }
 
-const YEAR_BASELINE = {
-	domain: [867, 1300, 1500, 1800],
-	range: [0.42, 1, 1.44, 2.38],
-}
+const DEFAULT_ERA_START_BASELINE = 0.42
 
 const GROWTH_CURVE = {
 	domain: [0, 1, 2, 2.5, 3, 3.5, 4],
@@ -228,18 +224,8 @@ function eraBaseline(era: SocietyEra): number {
 	return ERA_BASELINE[era]
 }
 
-function startBaseline({ era, startYear }: StartBaselineParams): number {
-	return startYear === undefined && era !== ERAS.defaultEra
-		? eraBaseline(era)
-		: yearBaseline(startYear ?? STATE.defaultStartYear)
-}
-
-function yearBaseline(year: number): number {
-	return MATH.piecewise({
-		domain: YEAR_BASELINE.domain,
-		range: YEAR_BASELINE.range,
-		x: year,
-	})
+function startBaseline(era: SocietyEra): number {
+	return era === ERAS.defaultEra ? DEFAULT_ERA_START_BASELINE : eraBaseline(era)
 }
 
 export const KNOWLEDGE = {
@@ -255,6 +241,5 @@ export const KNOWLEDGE = {
 	logisticsScale,
 	realmKnowledge,
 	eraBaseline,
-	yearBaseline,
 	startBaseline,
 }

@@ -7,4 +7,5 @@ export interface ComputeCulturesParams {
 	>
 	seed: number
 	settledMask?: Uint8Array
+	inhabited: Uint8Array
 }

@@ -1,6 +1,5 @@
 import { DISTRIBUTION_TARGETS } from "@/model/history/distribution/targets"
 import { DATE } from "@/model/history/earth/date"
-import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import type {
 	FarmingResult,
 	WayOfLifeField,
@@ -24,13 +23,9 @@ export function displayYear(params: {
 		return timeMs !== null
 			? DATE.historyTimeMsToYear(timeMs)
 			: DISTRIBUTION_TARGETS.startYear
-	const planetStart =
-		world.population?.startYear ?? STATE_CLOCK.defaultStartYear
 	return timeMs === null
-		? planetStart
-		: DATE.historyTimeMsToYear(timeMs) -
-				STATE_CLOCK.defaultStartYear +
-				planetStart
+		? (world.population?.startYear ?? 0)
+		: DATE.historyTimeMsToYear(timeMs)
 }
 
 const wayOfLifeCache = new WeakMap<

@@ -158,7 +158,7 @@ function buildProceduralRecord(
 				name: names.nation(capital),
 				color: pastelNationColor({ colors: nations.colors, id }),
 				birthTimeMs: recordStartTimeMs,
-				deathTimeMs: -1,
+				deathTimeMs: Number.POSITIVE_INFINITY,
 				isRebel: false,
 				tag: null,
 			})

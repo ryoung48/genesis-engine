@@ -9,14 +9,14 @@ import type {
 
 const BUCKET_UPPER_BOUNDS = [1, 4, 9, 24, 49, 100, Number.POSITIVE_INFINITY]
 
-const STATE_HELD_YEARS = [867, 1066, 1500, 1701, 1914]
+const STATE_HELD_YEARS = [0, 199, 633, 834, 1047]
 const STATE_HELD_PERCENT = [46.35, 60, 71, 79, 95]
 
 const CONNECTED_HELD_SHARE = 0.947
 const ISOLATED_HELD_SHARE = 0.28
 const CONTACT_MATURITY_YEARS = 1200
 
-const SIZE_YEARS = [867, 1066, 1701, 1914]
+const SIZE_YEARS = [0, 199, 834, 1047]
 const SIZE_PERCENT = [
 	[1.44, 9.14, 12.25, 18.53, 21.9, 23.32, 13.42],
 	[3.0, 18.14, 10.84, 12.4, 7.06, 8.97, 39.59],
@@ -24,7 +24,7 @@ const SIZE_PERCENT = [
 	[0.17, 0.72, 0.69, 3.04, 2.34, 5.39, 87.64],
 ]
 
-const CEILING_YEARS = [1066, 1701]
+const CEILING_YEARS = [199, 834]
 const CEILING_PROVINCES = [809, 1870, 2014]
 
 // Non-desolate provinces of the 204,000-point verification world (seed 14963991).
@@ -56,11 +56,14 @@ function ceilingAt(year: number): number {
 	return CEILING_PROVINCES[tier]
 }
 
-function at({ year, habitableProvinces }: TargetProfileParams): TargetProfile {
+function at({
+	elapsedYears,
+	habitableProvinces,
+}: TargetProfileParams): TargetProfile {
 	const percent = interpolateRows({
 		years: SIZE_YEARS,
 		rows: SIZE_PERCENT,
-		year,
+		year: elapsedYears,
 	})
 	const total = percent.reduce((sum, value) => sum + value, 0)
 	return {
@@ -68,13 +71,14 @@ function at({ year, habitableProvinces }: TargetProfileParams): TargetProfile {
 			interpolate({
 				years: STATE_HELD_YEARS,
 				values: STATE_HELD_PERCENT,
-				year,
+				year: elapsedYears,
 			}) / 100,
 		sizeShares: percent.map((value) => value / total),
 		ceiling: Math.max(
 			1,
 			Math.round(
-				(ceilingAt(year) * habitableProvinces) / REFERENCE_HABITABLE_PROVINCES,
+				(ceilingAt(elapsedYears) * habitableProvinces) /
+					REFERENCE_HABITABLE_PROVINCES,
 			),
 		),
 	}

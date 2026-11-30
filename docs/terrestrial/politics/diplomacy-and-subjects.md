@@ -24,7 +24,7 @@ Subject secession thresholds are in [rebellions](rebellions-and-throne-wars.md#s
 
 ## History report
 
-The calibrated 204,000-point late-medieval report (seed 14963991, start year 867) starts with 241 vassals, 121 distinct overlords and 74 alliance pairs involving 135 realms. The previous counts were 451, 234 and 139 pairs involving 242 realms. These are reductions of about 47–48% in counts; chance scaling does not imply an exact halving of each realized count. Across the first 100 years, mean counts fall from 180.8 to 103.6 vassals, 87.3 to 39.7 overlords and 230.2 to 132.7 alliance pairs. Realm shares use the changing realm denominator and need not fall in the same proportion as counts.
+The calibrated 204,000-point late-medieval report (seed 14963991) starts with 241 vassals, 121 distinct overlords and 74 alliance pairs involving 135 realms. The previous counts were 451, 234 and 139 pairs involving 242 realms. These are reductions of about 47–48% in counts; chance scaling does not imply an exact halving of each realized count. Across the first 100 years, mean counts fall from 180.8 to 103.6 vassals, 87.3 to 39.7 overlords and 230.2 to 132.7 alliance pairs. Realm shares use the changing realm denominator and need not fall in the same proportion as counts.
 
 `pnpm report:history` exposes `diplomaticTies` alongside the other per-window report sections and prints a dedicated console table. Its schema is `src/test/history-run/report/diplomatic-ties/types.ts`.
 

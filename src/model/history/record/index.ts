@@ -277,8 +277,8 @@ function buildEarthRecord(params: BuildEarthRecordParams): HistoryRecord {
 				? Math.max(bornMs.get(nation.id) as number, resolvedMinMs)
 				: resolvedMinMs,
 			deathTimeMs: ownsAtEnd.has(nation.id)
-				? -1
-				: (lastLostMs.get(nation.id) ?? -1),
+				? Number.POSITIVE_INFINITY
+				: (lastLostMs.get(nation.id) ?? Number.POSITIVE_INFINITY),
 			isRebel: nation.isRebel,
 			tag: nation.tag,
 		})),

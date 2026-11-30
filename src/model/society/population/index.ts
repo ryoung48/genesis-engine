@@ -97,7 +97,7 @@ function computePopulation({
 	settlementWave,
 	migrationFalloff,
 	densityWeights,
-}: ComputePopulationParams): ProvincePopulation {
+}: ComputePopulationParams): Omit<ProvincePopulation, "startYear"> {
 	const { count } = provinces
 
 	// Habitability is computed purely from terrain — migration never alters it.

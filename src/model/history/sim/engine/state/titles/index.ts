@@ -193,7 +193,7 @@ function found({ state, nation, founding }: FoundParams): boolean {
 	if (founded.tier === 1)
 		for (const province of founded.children) state.duchyGap[province] = 0
 	state.titleFounded[founded.title] = 1
-	state.titleLapseSince[founded.title] = -1
+	state.titleLapseSince[founded.title] = Number.POSITIVE_INFINITY
 	refreshTitleIndex({ state })
 	state.events.push({
 		tag: "title created",
@@ -285,10 +285,10 @@ function dissolveLapsed({ state, nation }: DissolveLapsedParams): void {
 		if (!state.titleFounded[title] || state.titles.holder[title] !== nation)
 			continue
 		if (ownedChildCount({ state, nation, title }) >= FOUNDING.minChildren) {
-			state.titleLapseSince[title] = -1
+			state.titleLapseSince[title] = Number.POSITIVE_INFINITY
 			continue
 		}
-		if (state.titleLapseSince[title] < 0) {
+		if (state.titleLapseSince[title] === Number.POSITIVE_INFINITY) {
 			state.titleLapseSince[title] = state.time
 			continue
 		}

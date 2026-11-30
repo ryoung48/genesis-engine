@@ -229,6 +229,8 @@ export interface HistoryState {
 	coronations: CoronationCounters
 	riverByProvince: Uint8Array
 	P: number
+	// Planet year the run began; political targets are keyed by years since.
+	startYear: number
 	time: number
 	era: SocietyEra
 
@@ -588,7 +590,6 @@ export interface CreateHistoryStateParams {
 	religions?: GenesisPartition
 	// [JUSTIFICATION] Earth imports and worlds without religions have no gender preference.
 	religionGender?: Uint8Array
-	startYear: number
 	waterAccess?: Uint8Array
 	// [JUSTIFICATION] Earth imports have no water-body data and so no ports.
 	provinceWaterBody?: Int32Array

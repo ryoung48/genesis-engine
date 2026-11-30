@@ -16,7 +16,7 @@ import type {
 } from "@/test/history-run/report/farming/types"
 import { REPORT_STATISTICS } from "@/test/history-run/report/statistics"
 
-const REPORT_YEARS = [-5000, 1, 867, 1500]
+const REPORT_YEARS = [-5000, 1, 1000, 1500]
 const WAYS: WayOfLife[] = ["uninhabited", "forage", "farm", "herd"]
 const TERRACE_REPORT_TECH_LEVELS = [0.5, 1, 1.6]
 const TERRACE_REPORT_YEAR = 1500

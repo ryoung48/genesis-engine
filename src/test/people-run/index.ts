@@ -42,7 +42,6 @@ function run({
 				seed,
 				era: history.era,
 				numPoints: history.numPoints,
-				startYear: history.startYear,
 				reachKm: history.reachKm,
 				cohesionStep: history.cohesionStep,
 			},

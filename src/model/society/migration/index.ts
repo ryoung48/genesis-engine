@@ -220,14 +220,16 @@ function rampYears({ arrivalYear, desolate }: RampYearsParams): Int32Array {
 		if (!desolate[p] && arrivalYear[p] !== SENTINEL) ranked.push(p)
 	ranked.sort((a, b) => arrivalYear[a] - arrivalYear[b] || a - b)
 	const steps = Math.max(1, ranked.length - 2)
+	const offset = ranked.length > 0 ? arrivalYear[ranked[0]] - START_YEAR : 0
 	ranked.forEach((p, rank) => {
 		years[p] =
-			rank === 0
+			offset +
+			(rank === 0
 				? START_YEAR
 				: Math.ceil(
 						DISPERSAL_START_YEAR +
 							((rank - 1) / steps) * (RAMP_LAST_YEAR - DISPERSAL_START_YEAR),
-					)
+					))
 	})
 	return years
 }

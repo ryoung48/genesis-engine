@@ -91,29 +91,20 @@ function getWorldSections({
 		// the main world's own stat card in GenerationPanel (buildBodyStats),
 		// and Habitability/Sun had no other purpose worth a whole section for
 		// just two rows. Cell/Land Coverage/Provinces/Avg Province Area/
-		// Locations/Avg Location Area are genuinely unique to this panel (not
+		// Locations (with its average area) is genuinely unique to this panel (not
 		// shown anywhere in GenerationPanel) and world-derived, so they moved
 		// into Environmental instead of staying in an always-visible section.
 		environmental: [
 			{ label: "Continents", value: stats.get("Continents") },
-			{ label: "Land Area", value: stats.get("Land Area") },
-			{ label: "Land Coverage", value: stats.get("Land Coverage") },
+			{ label: "Land", value: stats.get("Land") },
 			{ label: "Cell", value: stats.get("Cell") },
 			{ label: "Provinces", value: stats.get("Provinces") },
-			{ label: "Avg Province Area", value: stats.get("Avg Province Area") },
 			{ label: "Locations", value: stats.get("Locations") },
-			{ label: "Avg Location Area", value: stats.get("Avg Location Area") },
-			{ label: "Avg Temp", value: stats.get("Avg Temp") },
+			{ label: "Temperature", value: stats.get("Temperature") },
 			{ label: "Pole-Eq Gradient", value: stats.get("Pole-Eq Gradient") },
 			{ label: "Avg Rain", value: stats.get("Avg Rain") },
-			{ label: "Avg DTR", value: stats.get("Avg DTR") },
-			{ label: "Avg Wind", value: stats.get("Avg Wind") },
-			{ label: "Max Wind", value: stats.get("Max Wind") },
+			{ label: "Wind", value: stats.get("Wind") },
 			{ label: "Major Rivers", value: stats.get("Major Rivers") },
-			{ label: "Longest River", value: stats.get("Longest River") },
-			{ label: "Wetlands", value: stats.get("Wetlands") },
-			{ label: "Springs", value: stats.get("Springs") },
-			{ label: "Oases", value: stats.get("Oases") },
 		].filter((stat): stat is { label: string; value: string } =>
 			Boolean(stat.value),
 		),
@@ -203,8 +194,18 @@ export const WorldDetails: React.FC<WorldDetailsProps> = ({
 				onToggle={() => onSectionToggle("environmental")}
 			>
 				<div className="space-y-1.5">
-					<div className="grid grid-cols-2 gap-x-3 gap-y-1">
-						{renderStatGrid(worldSections.environmental)}
+					<div className="space-y-1">
+						{worldSections.environmental.map((stat) => (
+							<div
+								key={stat.label}
+								className="flex justify-between gap-2 text-[9px]"
+							>
+								<span className="text-slate-400">{stat.label}</span>
+								<span className="text-right font-mono text-slate-700">
+									{stat.value}
+								</span>
+							</div>
+						))}
 					</div>
 					<div className="space-y-1">
 						<DistributionChart

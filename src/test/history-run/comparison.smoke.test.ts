@@ -35,8 +35,8 @@ function report(population: number): JsonObject {
 	return {
 		"42": [
 			{
-				from: 867,
-				to: 869,
+				from: 1000,
+				to: 1002,
 				sovereigns: population,
 				people: { alive: population, msPerYear: 10 },
 				marriageMarket: { projectionMs: 20, projectionRefreshes: 2 },
@@ -54,7 +54,7 @@ function report(population: number): JsonObject {
 			engineMs: 10,
 			wallMs: 140,
 			peakMemoryKb: 1000,
-			recruitment: [{ year: 868, world: { population }, top: [{ nation: 1 }] }],
+			recruitment: [{ year: 1001, world: { population }, top: [{ nation: 1 }] }],
 		},
 	}
 }
@@ -76,8 +76,8 @@ it("labels different producers and compares shared country counts without people
 		after = report(80)
 	after.pipeline = "distribution"
 	;(after.diagnostics as JsonObject).annual = [
-		{ year: 868, count: 90 },
-		{ year: 869, count: 80 },
+		{ year: 1001, count: 90 },
+		{ year: 1002, count: 80 },
 	]
 	writeFileSync(previous, JSON.stringify(before))
 	writeFileSync(current, JSON.stringify(after))
@@ -141,7 +141,7 @@ it("separates simulation and performance changes, preserves missing fields and e
 		result
 			.filter((row) => row.metric === "annualTickMs")
 			.map((row) => row.period),
-	).toEqual(["42 / year 868", "42 / year 869"])
+	).toEqual(["42 / year 1001", "42 / year 1002"])
 	expect(readFileSync(path, "utf8")).not.toContain("</script><script>alert(1)")
 })
 
