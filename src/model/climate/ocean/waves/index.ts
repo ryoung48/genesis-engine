@@ -2,6 +2,7 @@ import { MECHANICS } from "@/model/celestial/moons/mechanics"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import type {
 	OceanFetchParams,
+	OceanFetchTracing,
 	OceanIceCoveredParams,
 	OceanWaveField,
 	OceanWaveFieldParams,
@@ -12,6 +13,41 @@ const MAX_FETCH_KM = 2000
 const SEAWATER_FREEZING_C = -1.8
 const PIERSON_MOSKOWITZ_WIND_FACTOR = 1.06
 const M_PER_KM = 1000
+
+const tracingByField = new WeakMap<OceanWaveField, OceanFetchTracing>()
+
+function tracing(field: OceanWaveField): OceanFetchTracing {
+	const cached = tracingByField.get(field)
+	if (cached) return cached
+	const { adjOffset, adjList, r_xyz } = field
+	const directionX = new Float64Array(adjList.length)
+	const directionY = new Float64Array(adjList.length)
+	const directionZ = new Float64Array(adjList.length)
+	for (let r = 0; r < adjOffset.length - 1; r++) {
+		const x = r_xyz[3 * r]
+		const y = r_xyz[3 * r + 1]
+		const z = r_xyz[3 * r + 2]
+		for (let j = adjOffset[r]; j < adjOffset[r + 1]; j++) {
+			const neighbor = adjList[j]
+			const dx = r_xyz[3 * neighbor] - x
+			const dy = r_xyz[3 * neighbor + 1] - y
+			const dz = r_xyz[3 * neighbor + 2] - z
+			const length = Math.hypot(dx, dy, dz)
+			directionX[j] = length > 0 ? dx / length : Number.NaN
+			directionY[j] = length > 0 ? dy / length : Number.NaN
+			directionZ[j] = length > 0 ? dz / length : Number.NaN
+		}
+	}
+	const result = {
+		directionX,
+		directionY,
+		directionZ,
+		visited: new Uint32Array(adjOffset.length - 1),
+		stamp: 0,
+	}
+	tracingByField.set(field, result)
+	return result
+}
 
 function field({
 	mesh,
@@ -57,7 +93,14 @@ function fetch({ field: waveField, sea, windU, windV }: OceanFetchParams) {
 	const px = oy * wz - oz * wy
 	const py = oz * wx - ox * wz
 	const pz = ox * wy - oy * wx
-	const visited = new Set([sea])
+	const trace = tracing(waveField)
+	trace.stamp = (trace.stamp + 1) >>> 0
+	if (trace.stamp === 0) {
+		trace.visited.fill(0)
+		trace.stamp = 1
+	}
+	const { directionX, directionY, directionZ, visited, stamp } = trace
+	visited[sea] = stamp
 	let current = sea
 	let fetchKm = 0
 	while (fetchKm < MAX_FETCH_KM) {
@@ -77,25 +120,21 @@ function fetch({ field: waveField, sea, windU, windV }: OceanFetchParams) {
 		let bestDot = -Infinity
 		for (let j = adjOffset[current]; j < adjOffset[current + 1]; j++) {
 			const neighbor = adjList[j]
-			const dx = r_xyz[3 * neighbor] - hx
-			const dy = r_xyz[3 * neighbor + 1] - hy
-			const dz = r_xyz[3 * neighbor + 2] - hz
-			const stepLength = Math.hypot(dx, dy, dz)
-			if (!(stepLength > 0)) continue
 			const alignment =
-				(dx / stepLength) * gx + (dy / stepLength) * gy + (dz / stepLength) * gz
+				directionX[j] * gx + directionY[j] * gy + directionZ[j] * gz
 			if (alignment > bestDot || (alignment === bestDot && neighbor < best)) {
 				bestDot = alignment
 				best = neighbor
 				bestEdge = j
 			}
 		}
-		if (best < 0 || bestDot <= 0 || visited.has(best) || !openWater[best]) break
+		if (best < 0 || bestDot <= 0 || visited[best] === stamp || !openWater[best])
+			break
 		fetchKm = Math.min(
 			MAX_FETCH_KM,
 			fetchKm + neighborDist[bestEdge] * radiusKm,
 		)
-		visited.add(best)
+		visited[best] = stamp
 		current = best
 	}
 	return fetchKm

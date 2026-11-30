@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { OCEAN_WAVES } from "@/model/climate/ocean/waves"
 import { SHORE_EXPOSURE } from "@/model/geography/terrain/shore/exposure"
 import { SHORE_CONFIG } from "@/model/geography/terrain/shore-config"
 import { LINE_RADIUS_KM, lineMesh } from "@/test/shore/line-mesh"
@@ -38,6 +39,27 @@ function run({ seaEnd, windU, iceMin = 0 }: Scenario) {
 }
 
 describe("shore exposure", () => {
+	it("keeps repeated and reversed fetch traces independent", () => {
+		const mesh = lineMesh(COUNT)
+		const openWater = new Uint8Array(COUNT).fill(1)
+		const field = OCEAN_WAVES.field({
+			mesh,
+			openWater,
+			planetRadiusKm: LINE_RADIUS_KM,
+		})
+		const at = { field, sea: 20, windU: -10, windV: 0 }
+		const forward = OCEAN_WAVES.fetch(at)
+		const backward = OCEAN_WAVES.fetch({ ...at, windU: 10 })
+		expect(forward).toBeGreaterThan(backward)
+		for (let i = 0; i < 20; i++) {
+			expect(OCEAN_WAVES.fetch(at)).toBe(forward)
+			expect(OCEAN_WAVES.fetch({ ...at, windU: 10 })).toBe(backward)
+		}
+		openWater[21] = 0
+		expect(OCEAN_WAVES.fetch(at)).toBe(0)
+		expect(OCEAN_WAVES.fetch({ ...at, windU: 0 })).toBe(0)
+	})
+
 	it("classifies at the configured edges", () => {
 		const [low, high] = SHORE_CONFIG.exposureEdgesM
 		expect(SHORE_EXPOSURE.classOf({ exposureM: low - 0.01 })).toBe(0)

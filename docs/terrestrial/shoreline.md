@@ -27,6 +27,8 @@ An index in metres, not a forecast. For every open-water cell touching land:
 
 A land region takes the **open face** `exposureOpenM` (maximum over its open-water neighbours) and the **lee face** `exposureLeeM` (minimum). Classes: sheltered below 0.6 m, moderate below 1.5 m, exposed above (Hayes 1979 medium wave energy, 0.6 to 1.5 m). Rock, sand and cliffs read the open face; marsh, flats, fjords and the wetland shelter factor read the lee face.
 
+Fetch tracing prepares Float64 unit directions for the mesh's directed edges on the first nonzero-wind query and reuses a visitation-stamp buffer across rays. Geometry is assumed fixed for the lifetime of the wave field; the open-water mask is read on each query. A weak cache releases these buffers with the field. Storage is 24 bytes per directed edge plus 4 bytes per region (about 29 MiB at 204,000 regions). Path selection, tie order and fetch distances retain the original arithmetic.
+
 ## Relief
 
 Gradient in m/km: the larger of the region's own height over half its sea edge and the steepest rise to a land neighbour. Low below 1 m/km (the groundwater `shoreSlopeMin`), sloping below 10, steep from 10.

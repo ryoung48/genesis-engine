@@ -1,4 +1,5 @@
 import type { LockedDeck } from "../clouds/locked/types"
+import type { ClimateTiming, TemperatureTimingProfile } from "../timing/types"
 import type { CirculationResult } from "./circulation.js"
 import type { LatLonGrid } from "./grid.js"
 import type { ClimateOrbit } from "./insolation.js"
@@ -32,6 +33,7 @@ export interface LockedSurfaceFields {
 }
 
 export interface TemperatureStageResult {
+	profile: TemperatureTimingProfile
 	T: Float32Array
 	monthly: Float32Array
 	monthlySL: Float32Array
@@ -98,7 +100,7 @@ export interface ComputeClimateResult {
 		ocean: OceanResult
 		rain: RainResult
 	}
-	timing: { stage: string; ms: number }[]
+	timing: ClimateTiming[]
 }
 
 export function computeClimate(

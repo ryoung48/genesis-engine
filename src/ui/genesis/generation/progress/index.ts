@@ -8,7 +8,7 @@ import type {
 	UpdateProgressParams,
 } from "@/ui/genesis/generation/progress/types"
 
-const STORAGE_KEY = "genesis-timing-v1"
+const STORAGE_KEY = "genesis-timing-v2"
 const MAX_CONFIGURATIONS = 8
 const MAX_RUNS = 5
 const UPDATE_MS = 100

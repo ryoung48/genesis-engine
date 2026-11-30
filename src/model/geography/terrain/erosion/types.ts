@@ -1,5 +1,10 @@
 import type { SphereMesh } from "@/model/mesh/types"
 
+export type ErosionMesh = Pick<
+	SphereMesh,
+	"numRegions" | "r_xyz" | "adjOffset" | "adjList" | "neighborDist"
+>
+
 export interface GlacialBuffers {
 	glacIdx: Float32Array
 	iceTarget: Int32Array
@@ -16,14 +21,14 @@ export interface BuildGlacialBuffersParams {
 }
 
 export interface WarpTerrainParams {
-	mesh: SphereMesh
+	mesh: ErosionMesh
 	elev: Float32Array
 	seed: number
 	strength: number
 }
 
 export interface SmoothElevationParams {
-	mesh: SphereMesh
+	mesh: ErosionMesh
 	elev: Float32Array
 	r_isOcean: Uint8Array
 	iterations: number
@@ -31,7 +36,7 @@ export interface SmoothElevationParams {
 }
 
 export interface SharpenRidgesParams {
-	mesh: SphereMesh
+	mesh: ErosionMesh
 	elev: Float32Array
 	r_isOcean: Uint8Array
 	iterations: number
@@ -39,7 +44,7 @@ export interface SharpenRidgesParams {
 }
 
 export interface ApplySoilCreepParams {
-	mesh: SphereMesh
+	mesh: ErosionMesh
 	elev: Float32Array
 	r_isOcean: Uint8Array
 	iterations: number
@@ -55,14 +60,14 @@ export interface DiffuseIterationParams {
 }
 
 export interface PriorityFloodCarveParams {
-	mesh: SphereMesh
+	mesh: ErosionMesh
 	elev: Float32Array
 	r_isOcean: Uint8Array
 	carveStrength: number
 }
 
 export interface ErodeCompositeParams {
-	mesh: SphereMesh
+	mesh: ErosionMesh
 	elev: Float32Array
 	r_isOcean: Uint8Array
 	hIters: number

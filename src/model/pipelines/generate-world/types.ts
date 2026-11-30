@@ -6,8 +6,19 @@ import type {
 } from "@/model/geography/tectonics/types"
 import type { ArcCrustRun } from "@/model/geography/terrain/arc-crust/types"
 import type { SphereMesh } from "@/model/mesh/types"
-import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
-import type { GenesisParams, TerrainSnapshot } from "@/model/pipelines/types"
+import type {
+	BuildPresentTectonicsParams,
+	PresentTectonics,
+} from "@/model/pipelines/present-tectonics/types"
+import type {
+	TerrainProcessingInput,
+	TerrainProcessingResult,
+} from "@/model/pipelines/terrain-processing/types"
+import type {
+	GenesisParams,
+	GenesisWorld,
+	TerrainSnapshot,
+} from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 
 export interface TectonicPathResult {
@@ -16,7 +27,29 @@ export interface TectonicPathResult {
 	boundary: BoundaryInfo
 	distFields: DistanceFields
 	arcRun: ArcCrustRun
+	tectonics: BuildPresentTectonicsParams
+}
+
+export interface GenerationPreparation {
+	terrain: TerrainProcessingInput
+	tectonics: BuildPresentTectonicsParams
+	timings: StageTiming[]
+}
+
+export interface PreparedGeneration {
+	terrain: TerrainProcessingResult
 	presentTectonics: PresentTectonics
+}
+
+export type GenerationSteps = Generator<
+	GenerationPreparation,
+	GenesisWorld,
+	PreparedGeneration
+>
+
+export interface FinishGenerationParams {
+	steps: GenerationSteps
+	prepared: PreparedGeneration
 }
 
 export type ProgressFn = (label: string, pct?: number) => void

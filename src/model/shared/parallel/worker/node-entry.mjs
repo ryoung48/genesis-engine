@@ -6,6 +6,7 @@ register("./alias-hooks.mjs", import.meta.url)
 const { KERNELS } = await import("@/model/shared/parallel/kernels")
 
 parentPort.on("message", ({ task, payload, start, end, control }) => {
+	Atomics.add(control, 2, 1)
 	try {
 		KERNELS[task]({ ...payload, start, end })
 	} catch (error) {

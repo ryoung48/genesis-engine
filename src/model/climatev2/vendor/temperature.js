@@ -24,6 +24,7 @@ import { CLIMATEV2_LOCKED_CLOUDS } from '../clouds/locked/index.ts';
 import { LatLonGrid, coarsenField, refineField, refineForDrawing, fillAcross } from './grid.js';
 import { insolationTable, zenithTable, dailyInsolation, orbitOf, sunAt, lockedSunAt, lockedTables, SOLAR_CONSTANT } from './insolation.js';
 import { HelmholtzSolver } from './solver.js';
+import { CLIMATEV2_HARMONICS } from '../harmonics/index.ts';
 import { PARAMS } from './config.js';
 import { spinScaled } from './rotation.js';
 import { sizeScaled } from './size.js';
@@ -420,7 +421,6 @@ export function energyBalanceTemperature() {
         }
 
         const lockedD = orbit.locked ? lockedDiffusivity(orbit, g.radiusM) : null;
-        const solver = new HelmholtzSolver(g, lockedD ?? P.TEMP_DIFFUSIVITY, lockedD ?? P.TEMP_DIFFUSIVITY_EW);
         // Mountains block the air near the ground, and the heat it carries and mixes, between the lowlands on either
         // side (the Himalaya keeps Tibet's cold out of India; the Sierra and Cascades keep the Pacific's air out of the
         // Great Basin; the Andes part Chile from Argentina). Each face between two cells is open by
@@ -478,7 +478,7 @@ export function energyBalanceTemperature() {
             }
         };
         const F0 = new Float64Array(G), F1r = new Float64Array(G), F1i = new Float64Array(G), F2r = new Float64Array(G), F2i = new Float64Array(G);
-        const sr = new Float64Array(G).fill(P.TEMP_OLR_B), si = new Float64Array(G), zero = new Float64Array(G);
+        const sr = new Float64Array(G).fill(P.TEMP_OLR_B), zero = new Float64Array(G);
         const srSeason = new Float64Array(G);
         const beltYear = { itcz: 0, hiN: 30, hiS: -30 };           // the year's mean belts (from the winds, if derived)
         if (winds?.belts) { beltYear.hiN = 0; beltYear.hiS = 0; for (const b of winds.belts) { beltYear.itcz += b.itcz / 12; beltYear.hiN += b.hiN / 12; beltYear.hiS += b.hiS / 12; } }
@@ -520,7 +520,7 @@ export function energyBalanceTemperature() {
         // stage's evaporation and convection)
         const sunDown = new Float64Array(NT * G), sunTaken = new Float64Array(NT * G);
         const stats = [];
-        const prof = { setup: performance.now() - t0, forcing: 0, operator: 0, solve: 0, output: 0 };
+        const prof = { setup: performance.now() - t0, forcing: 0, operator: 0, solve: 0, harmonics: 0, output: 0 };
         let tp;
         // (the planet's sunlight and what reflects it, over the last outer iteration: diagnostics only)
         // (Earth's greenhouse share at 15 °C, and ρ·c_p·C_H·U·T_a of a surface layer at the dark ground's and at the
@@ -580,21 +580,20 @@ export function energyBalanceTemperature() {
             const relax = it === 0 && !warm ? 1 : 0.8;
             const tol = it === outer - 1 ? 1e-4 : 1e-3;
             prof.forcing += performance.now() - tp;
-            const solveWith = (srArr, sigmaI, fr, fi, xr, xi) => {
-                let ta = performance.now();
-                solver.setOperator(srArr, sigmaI, winds ? uBar : null, winds ? vBar : null, gamma, faces);
-                prof.operator += performance.now() - ta; ta = performance.now();
-                const r = solveRelaxed(solver, fr, fi, xr, xi, relax, tol, !!orbit.locked);
-                prof.solve += performance.now() - ta;
-                return r;
-            };
-            // annual mean, then the first and second harmonics of the year
-            const n0 = solveWith(sr, zero, F0, zero, c0, null);
-            for (let c = 0; c < G; c++) si[c] = OMEGA * C[c];
-            const n1 = solveWith(srSeason, si, F1r, F1i, c1r, c1i);
-            for (let c = 0; c < G; c++) si[c] = 2 * OMEGA * C[c];
-            const n2 = solveWith(srSeason, si, F2r, F2i, c2r, c2i);
-            stats.push({ it, cycles: [n0.cycles, n1.cycles, n2.cycles] });
+            const harmonic = CLIMATEV2_HARMONICS.batch({
+                grid: g, diffusion: lockedD ?? P.TEMP_DIFFUSIVITY, eastDiffusion: lockedD ?? P.TEMP_DIFFUSIVITY_EW,
+                u: winds ? uBar : null, v: winds ? vBar : null, gamma, faces,
+                heatCapacity: C, omega: OMEGA, relax, tol, deflate: !!orbit.locked,
+                jobs: [
+                    { frequency: 0, sr, fr: F0, fi: zero, xr: c0, xi: null },
+                    { frequency: 1, sr: srSeason, fr: F1r, fi: F1i, xr: c1r, xi: c1i },
+                    { frequency: 2, sr: srSeason, fr: F2r, fi: F2i, xr: c2r, xi: c2i },
+                ],
+            });
+            prof.operator += harmonic.operatorMs;
+            prof.solve += harmonic.solveMs;
+            prof.harmonics += harmonic.wallMs;
+            stats.push({ it, cycles: harmonic.cycles });
         }
         tp = performance.now();
 
@@ -1115,17 +1114,6 @@ function ridgeFaces(ctx, core, g, ratio, landKm, hKm, floor = BLOCK_FLOOR) {
         if (j > 0) faces.n[c] = sn / ratio;
     }
     return faces;
-}
-
-function solveRelaxed(solver, fr, fi, xr, xi, relax, tol, deflate) {
-    const n = fr.length;
-    const nr = new Float64Array(xr), ni = xi ? new Float64Array(xi) : new Float64Array(n);
-    const res = solver.solve(fr, fi, nr, ni, { tol, maxCycles: 30, deflate });
-    for (let c = 0; c < n; c++) {
-        xr[c] += relax * (nr[c] - xr[c]);
-        if (xi) xi[c] += relax * (ni[c] - xi[c]);
-    }
-    return res;
 }
 
 // Grid transfers (shared with the circulation stage)

@@ -16,6 +16,7 @@ import { CYCLONES } from "@/model/climate/weather/cyclones"
 import { TORNADOES } from "@/model/climate/weather/tornadoes"
 import { CLIMATE_V2 } from "@/model/climatev2"
 import { CLIMATEV2_ORBIT } from "@/model/climatev2/orbit"
+import { CLIMATEV2_TIMING } from "@/model/climatev2/timing"
 import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { DEPOSITS } from "@/model/geography/terrain/deposits"
@@ -218,6 +219,11 @@ function runPostElevationPipeline(
 		: CLIMATE_V2.computeForWorld(climateInput)
 	const climate = CLIMATE_V2.toClimate({ mesh, params, v2: climateV2 })
 	TIMING.record({ stage: "Post: climate", startedAt: t0, timings })
+	TIMING.attach({
+		stage: "Post: climate",
+		timings,
+		children: CLIMATEV2_TIMING.toStages(climateV2.timing),
+	})
 	onProgress?.("Post: climate", 42)
 
 	const wind = climateV2.wind

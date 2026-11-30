@@ -27,9 +27,11 @@ export interface WorkerJob {
 	payload: unknown
 	start: number
 	end: number
-	// [0] finished chunks, [1] failed chunks.
+	// [0] finished chunks, [1] failed chunks, [2] started chunks.
 	control: Int32Array
 }
+
+export type BrowserWorkerMessage = WorkerJob | { type: "warmup" }
 
 export interface PoolWorker {
 	postMessage: (job: WorkerJob) => void

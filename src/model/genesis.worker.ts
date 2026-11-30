@@ -10,6 +10,7 @@ import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import { IMPORT_HEIGHTMAP } from "@/model/pipelines/import-heightmap"
+import { PARALLEL } from "@/model/shared/parallel"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { ERAS } from "@/model/society/eras"
@@ -24,6 +25,14 @@ import type {
 import { GEOMETRY_DATA } from "@/ui/genesis/renderer/geometry-preparation/data"
 
 declare const self: DedicatedWorkerGlobalScope
+
+PARALLEL.configureBrowser(
+	() =>
+		new Worker(
+			new URL("./shared/parallel/worker/browser.worker.ts", import.meta.url),
+			{ type: "module" },
+		),
+)
 
 // Live-play sim state: the sim only advances as far as "simulate" has ticked
 // it. historyState is (re)seeded at generate/import time via initHistory.
@@ -691,7 +700,7 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 	return Array.from(transfer)
 }
 
-self.onmessage = (event: MessageEvent<GenesisWorkerRequest>) => {
+self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 	const message = event.data
 
 	if (message.type === "pause") {
@@ -830,10 +839,12 @@ self.onmessage = (event: MessageEvent<GenesisWorkerRequest>) => {
 	}
 
 	historySession++
+	const generationSession = historySession
 	simulationRunning = false
 	distributionPlaying = false
 	distributionEngine = null
 	const progressCb = (label: string, pct?: number) => {
+		if (generationSession !== historySession) return
 		const progressLabel = getProgressLabel(label)
 		self.postMessage({
 			type: "progress",
@@ -846,23 +857,30 @@ self.onmessage = (event: MessageEvent<GenesisWorkerRequest>) => {
 	try {
 		let generated: ReturnType<typeof GENERATE_WORLD.generateGenesisWorld>
 		if (message.type === "generate") {
-			generated = GENERATE_WORLD.generateGenesisWorld({
+			generated = await GENERATE_WORLD.generateGenesisWorldAsync({
 				params: message.params,
 				onProgress: progressCb,
-				onTerrainReady: (terrain) =>
+				onTerrainReady: (terrain) => {
+					if (generationSession !== historySession) return
 					self.postMessage({
 						type: "terrain-ready",
 						terrain: GEOMETRY_DATA.snapshot(terrain),
-					} satisfies GenesisWorkerResponse),
+					} satisfies GenesisWorkerResponse)
+				},
 			})
 		} else if (message.type === "import") {
-			generated = IMPORT_HEIGHTMAP.importGenesisWorld({
-				params: message.params,
-				onProgress: progressCb,
-			})
+			try {
+				generated = IMPORT_HEIGHTMAP.importGenesisWorld({
+					params: message.params,
+					onProgress: progressCb,
+				})
+			} finally {
+				PARALLEL.dispose()
+			}
 		} else {
 			return
 		}
+		if (generationSession !== historySession) return
 
 		historyState = null
 		historyRng = null
@@ -968,6 +986,7 @@ self.onmessage = (event: MessageEvent<GenesisWorkerRequest>) => {
 		)
 		if (historyState) JOURNAL.releaseSent(historyState)
 	} catch (error) {
+		if (generationSession !== historySession) return
 		const err = error instanceof Error ? error : new Error(String(error))
 		self.postMessage({
 			type: "error",

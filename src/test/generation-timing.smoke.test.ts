@@ -94,6 +94,29 @@ describe("generation timing", () => {
 		expect(entries).toEqual([{ Stage: "failed", ms: 20, children: [] }])
 	})
 
+	it("uses elapsed group time when child computations overlap", () => {
+		const overlapping: StageTiming[] = [
+			{
+				Stage: "terrain-preparation",
+				ms: 1200,
+				children: [
+					{ Stage: "present-tectonics", ms: 1000, children: [] },
+					{ Stage: "post", ms: 1100, children: [] },
+				],
+			},
+		]
+		const root = getGenerationTimingSummary({ timings: overlapping, path: [] })
+		const detail = getGenerationTimingSummary({
+			timings: overlapping,
+			path: ["terrain-preparation"],
+		})
+		expect(root?.totalMs).toBe(1200)
+		expect(detail?.totalMs).toBe(1200)
+		expect(
+			detail?.entries.some((entry) => entry.label === "Uninstrumented"),
+		).toBe(false)
+	})
+
 	it("learns comparable runs across seeds, advances gently, and stops below completion", () => {
 		saveRun(1000)
 		saveRun(2000)
@@ -166,7 +189,7 @@ describe("generation timing", () => {
 	})
 
 	it("handles unavailable or invalid storage and disposes superseded trackers", () => {
-		storage.set("genesis-timing-v1", "invalid json")
+		storage.set("genesis-timing-v2", "invalid json")
 		const setProgress = vi.fn()
 		let current = true
 		const tracker = GENERATION_PROGRESS.create({

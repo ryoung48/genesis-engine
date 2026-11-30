@@ -76,6 +76,7 @@ function computeCellClimate(input: ClimateV2Input): ClimateV2Cells {
 			},
 		},
 	)
+	const outputStartedAt = performance.now()
 	const { grid } = result
 	const { temperature, circulation, ocean } = result.stages
 	const weights = CLIMATEV2_OUTPUTS.bilinearWeights({ mesh, grid })
@@ -130,7 +131,7 @@ function computeCellClimate(input: ClimateV2Input): ClimateV2Cells {
 			radiation: temperature.budget,
 		}
 	}
-	return {
+	const cells: ClimateV2Cells = {
 		circulation: {
 			itczLatMonthly: CLIMATEV2_OUTPUTS.rainBeltCells({
 				mesh,
@@ -155,6 +156,12 @@ function computeCellClimate(input: ClimateV2Input): ClimateV2Cells {
 		koppen: result.cell.koppen,
 		timing: result.timing,
 	}
+	result.timing.push({
+		stage: "cell outputs",
+		ms: performance.now() - outputStartedAt,
+		children: [],
+	})
+	return cells
 }
 
 function computeForWorld({
@@ -231,6 +238,7 @@ function computeLocked({
 			},
 		},
 	)
+	const outputStartedAt = performance.now()
 	const { grid } = result
 	const sea = new Uint8Array(N)
 	for (let r = 0; r < N; r++) sea[r] = isLand[r] ? 0 : 1
@@ -302,8 +310,9 @@ function computeLocked({
 			rangeAnnual[r] += range / MONTHS
 		}
 	}
-	return {
+	const cells: LockedClimateCells = {
 		diurnalRange: { monthly: rangeMonthly, annual: rangeAnnual },
+		timing: result.timing,
 		seaIceMonths: seaState.iceMonths,
 		petMonthly: CLIMATEV2_OUTPUTS.monthlyCells({
 			weights,
@@ -335,6 +344,12 @@ function computeLocked({
 			}),
 		},
 	}
+	result.timing.push({
+		stage: "cell outputs",
+		ms: performance.now() - outputStartedAt,
+		children: [],
+	})
+	return cells
 }
 
 export const CLIMATE_V2 = {

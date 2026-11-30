@@ -3,10 +3,12 @@ import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
+	FarmingAgeParams,
 	FirstYearParams,
 	StartYearParams,
 	TargetYearParams,
 	TimelineAtParams,
+	TimelineParams,
 } from "@/model/society/tech-level/start-year/types"
 
 const SETTLED_TARGET = { domain: [0, 0.5], range: [0.962, 0.989] }
@@ -21,32 +23,38 @@ const YEARS_AFTER_AGRARIAN = {
 }
 const SCAN_STEP_YEARS = 50
 
-function farmingAgeAt({
+function measureFarmingAge({
 	farming,
 	areaKm2,
 	graph,
-	techLevel,
 	year,
-}: TimelineAtParams): number {
-	const field = FARMING_WAY_OF_LIFE.wayOfLife({
-		farming,
-		graph,
-		year,
-		techLevel,
-	})
+	read,
+}: FarmingAgeParams): number {
 	let people = 0
 	let years = 0
 	for (let province = 0; province < graph.count; province++) {
-		const count = field.density[province] * areaKm2[province]
+		if (graph.desolate[province]) continue
+		const at = read({ province, year })
+		const count = at.density * areaKm2[province]
 		if (!(count > 0)) continue
 		const farmYears = Math.max(0, year - farming.adoptionYear[province])
 		const herdYears = Math.max(0, year - farming.herdAdoptionYear[province])
 		people += count
-		years +=
-			count *
-			(field.farm[province] * farmYears + field.herd[province] * herdYears)
+		years += count * (at.farm * farmYears + at.herd * herdYears)
 	}
 	return people > 0 ? years / people : 0
+}
+
+function farmingAgeAt(params: TimelineAtParams): number {
+	return measureFarmingAge({
+		...params,
+		read: FARMING_WAY_OF_LIFE.reader(params),
+	})
+}
+
+function farmingAgeMeasure(timeline: TimelineParams): (year: number) => number {
+	const read = FARMING_WAY_OF_LIFE.reader(timeline)
+	return (year) => measureFarmingAge({ ...timeline, year, read })
 }
 
 function settledShareAt({
@@ -111,7 +119,7 @@ function startYear({
 			to: horizonYear,
 		})
 	const agrarian = firstYear({
-		measure: (year) => farmingAgeAt({ ...timeline, year }),
+		measure: farmingAgeMeasure(timeline),
 		target: MATH.piecewise({
 			...FARMING_AGE_TARGET,
 			x: Math.min(techLevel, AGRARIAN_LIMIT),

@@ -24,10 +24,7 @@ const TRIBAL_CEILING = 4
 const PREMODERN_TECH = 5
 const PREMODERN_MAX_PROVINCES = 40
 const GOVERNMENT_SEED_OFFSET = 7919
-const QUOTA_PRIORITY: GovernmentType[] = [
-	"monastic_state",
-	"settler_colony",
-]
+const QUOTA_PRIORITY: GovernmentType[] = ["monastic_state", "settler_colony"]
 const TRIBAL_DRAW_SEED_OFFSET = 31337
 const TRIBAL_SIZE_PRIORS = [
 	[1, 0.72],
@@ -278,11 +275,12 @@ function reroll({
 }: RerollGovernmentParams): GovernmentType {
 	const families = colony
 		? [{ column: "colonial" as const, share: 1 }]
-		: GOVERNMENT_TABLES.familyShares({ leadingTechLevel: capitalTechLevel }).filter(
-				({ column }) =>
-					column === "tribal"
-						? !colonizer && capitalTechLevel < TRIBAL_CEILING
-						: colonizer || capitalTechLevel >= TRIBAL_FLOOR,
+		: GOVERNMENT_TABLES.familyShares({
+				leadingTechLevel: capitalTechLevel,
+			}).filter(({ column }) =>
+				column === "tribal"
+					? !colonizer && capitalTechLevel < TRIBAL_CEILING
+					: colonizer || capitalTechLevel >= TRIBAL_FLOOR,
 			)
 	const eligible = families
 		.map(({ column: family, share }) => ({
@@ -294,7 +292,12 @@ function reroll({
 			}).filter(
 				({ column, share }) =>
 					share > 0 &&
-					allowsSeat({ realm, type: column, techLevel: capitalTechLevel, colony }),
+					allowsSeat({
+						realm,
+						type: column,
+						techLevel: capitalTechLevel,
+						colony,
+					}),
 			),
 		}))
 		.filter(({ options }) => options.length > 0)

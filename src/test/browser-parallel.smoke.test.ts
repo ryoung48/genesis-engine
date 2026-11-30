@@ -1,0 +1,76 @@
+import { afterEach, expect, it, vi } from "vitest"
+import { BROWSER_PARALLEL } from "@/model/shared/parallel/browser"
+
+afterEach(() => vi.unstubAllGlobals())
+
+function workers(): Worker[] {
+	const result: Worker[] = []
+	vi.stubGlobal("window", undefined)
+	vi.stubGlobal("crossOriginIsolated", true)
+	vi.stubGlobal("navigator", { hardwareConcurrency: 8 })
+	vi.stubGlobal(
+		"Worker",
+		vi.fn(function () {
+			const worker = {
+				postMessage: vi.fn(),
+				terminate: vi.fn(),
+				onmessage: null,
+				onerror: null,
+				onmessageerror: null,
+			} as unknown as Worker
+			result.push(worker)
+			return worker
+		}),
+	)
+	return result
+}
+
+it("waits for both helpers and terminates them once", async () => {
+	const created = workers()
+	const pool = BROWSER_PARALLEL.create(() => new Worker("test"))
+	expect(created).toHaveLength(2)
+	expect(pool.available()).toBe(false)
+	for (const worker of created)
+		worker.onmessage!.call(worker, { data: { type: "ready" } } as MessageEvent)
+	await pool.ready
+	expect(pool.available()).toBe(true)
+	pool.dispose()
+	pool.dispose()
+	expect(pool.available()).toBe(false)
+	for (const worker of created)
+		expect(worker.terminate).toHaveBeenCalledTimes(1)
+})
+
+it("settles cancellation while helpers are still loading", async () => {
+	const created = workers()
+	const pool = BROWSER_PARALLEL.create(() => new Worker("test"))
+	pool.dispose()
+	await pool.ready
+	expect(pool.available()).toBe(false)
+	for (const worker of created)
+		expect(worker.terminate).toHaveBeenCalledTimes(1)
+})
+
+it("disposes the pool when one helper cannot load", async () => {
+	const created = workers()
+	const pool = BROWSER_PARALLEL.create(() => new Worker("test"))
+	created[0].onerror!.call(created[0], { message: "failed" } as ErrorEvent)
+	await expect(pool.ready).rejects.toThrow("failed")
+	expect(pool.available()).toBe(false)
+	for (const worker of created)
+		expect(worker.terminate).toHaveBeenCalledTimes(1)
+})
+
+it("keeps main-thread and nonisolated callers serial", async () => {
+	const created = workers()
+	vi.stubGlobal("window", {})
+	const main = BROWSER_PARALLEL.create(() => new Worker("test"))
+	await main.ready
+	expect(main.available()).toBe(false)
+	vi.stubGlobal("window", undefined)
+	vi.stubGlobal("crossOriginIsolated", false)
+	const nonisolated = BROWSER_PARALLEL.create(() => new Worker("test"))
+	await nonisolated.ready
+	expect(nonisolated.available()).toBe(false)
+	expect(created).toHaveLength(0)
+})

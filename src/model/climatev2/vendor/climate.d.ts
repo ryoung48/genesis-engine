@@ -1,4 +1,5 @@
 import type { CirculationResult } from "./circulation.js"
+import type { ClimateTiming } from "../timing/types"
 import type { LockedDeck } from "../clouds/locked/types"
 import type { CloudFields } from "../clouds/types"
 import type { ClimateSurface, TemperatureStageResult } from "./core.js"
@@ -77,7 +78,7 @@ export interface PlanetClimateResult {
 		ocean: OceanResult
 		rain: { r: Float32Array }
 	}
-	timing: { stage: string; ms: number }[]
+	timing: ClimateTiming[]
 }
 
 export function planetClimate(

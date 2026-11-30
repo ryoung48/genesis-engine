@@ -5,12 +5,18 @@ import type {
 	AdvantageParams,
 	ModeOfParams,
 	WayOfLife,
-	WayOfLifeAtParams,
 	WayOfLifeField,
 	WayOfLifeFieldParams,
 	WayOfLifePeople,
 	WayOfLifeShares,
 } from "@/model/society/farming/types"
+import type {
+	PotentialParams,
+	PreparedAtParams,
+	PreparedPotential,
+	ReaderParams,
+	WayOfLifeReader,
+} from "@/model/society/farming/way-of-life/types"
 
 const ADVANTAGE_RAMP = { edge0: 1, edge1: 2 }
 
@@ -21,47 +27,62 @@ function advantage({ capacity, forage }: AdvantageParams): number {
 	})
 }
 
-// Share of a province's land each practice holds at a year. Each practice's
-// potential is its climate fit, widened by the yield of the requested tech
-// level and gated by how far it out-yields foraging. Its land is foraged until
-// it is adopted, then switches over along the adoption ramp and keeps
-// expanding toward that potential with age.
+function prepare({ farming, techLevel }: ReaderParams): PreparedPotential {
+	const count = farming.settledYear.length
+	const prepared = {
+		farm: new Float64Array(count),
+		herd: new Float64Array(count),
+		capacity: new Float64Array(count),
+	}
+	const yieldFactor = FARMING_LIVING.yieldFactor({ techLevel })
+	const terrace = FARMING_GROUND.terraceShare({ techLevel })
+	for (let province = 0; province < count; province++) {
+		const forage = farming.forageDensity[province]
+		const potential = ({ fit, capacity }: PotentialParams) =>
+			fit > 0
+				? fit ** (1 / yieldFactor) *
+					advantage({ capacity: capacity * yieldFactor, forage })
+				: 0
+		let farmPotential = potential({
+			fit: farming.farmFit[province] + terrace * farming.terraceFit[province],
+			capacity: farming.farmCapacity[province],
+		})
+		let herdPotential =
+			farming.herdColonial[province] === 1
+				? farming.herdCapacity[province] > forage
+					? farming.herdFit[province]
+					: 0
+				: potential({
+						fit: farming.herdFit[province],
+						capacity: farming.herdCapacity[province],
+					})
+		const overflow = farmPotential + herdPotential
+		if (overflow > 1) {
+			farmPotential /= overflow
+			herdPotential /= overflow
+		}
+		prepared.farm[province] = farmPotential
+		prepared.herd[province] = herdPotential
+		prepared.capacity[province] = FARMING_LIVING.farmDensity({
+			capacity: farming.farmCapacity[province],
+		})
+	}
+	return prepared
+}
+
 function landAt({
 	farming,
 	province,
 	year,
-	techLevel,
-}: WayOfLifeAtParams): WayOfLifeShares {
+	potential,
+}: PreparedAtParams): WayOfLifeShares {
 	if (farming.settledYear[province] > year)
 		return { forage: 0, farm: 0, herd: 0 }
-	const yieldFactor = FARMING_LIVING.yieldFactor({ techLevel })
-	const forage = farming.forageDensity[province]
-	const potential = (fit: number, capacity: number) =>
-		fit > 0
-			? fit ** (1 / yieldFactor) *
-				advantage({ capacity: capacity * yieldFactor, forage })
-			: 0
-	let farmPotential = potential(
-		farming.farmFit[province] +
-			FARMING_GROUND.terraceShare({ techLevel }) * farming.terraceFit[province],
-		farming.farmCapacity[province],
-	)
-	let herdPotential =
-		farming.herdColonial[province] === 1
-			? farming.herdCapacity[province] > forage
-				? farming.herdFit[province]
-				: 0
-			: potential(farming.herdFit[province], farming.herdCapacity[province])
-	const overflow = farmPotential + herdPotential
-	if (overflow > 1) {
-		farmPotential /= overflow
-		herdPotential /= overflow
-	}
 	const farmYears = year - farming.adoptionYear[province]
 	const herdYears = year - farming.herdAdoptionYear[province]
 	const farm =
 		farmYears >= 0
-			? farmPotential *
+			? potential.farm[province] *
 				(farming.farmModern[province] === 1
 					? FARMING_LIVING.colonialRamp({ years: farmYears })
 					: FARMING_LIVING.expansion({ years: farmYears }))
@@ -69,7 +90,7 @@ function landAt({
 	const colonial = farming.herdColonial[province] === 1
 	const herd =
 		herdYears >= 0
-			? herdPotential *
+			? potential.herd[province] *
 				(colonial
 					? FARMING_LIVING.colonialRamp({ years: herdYears })
 					: FARMING_LIVING.expansion({ years: herdYears }))
@@ -77,13 +98,12 @@ function landAt({
 	return { forage: Math.max(0, 1 - farm - herd), farm, herd }
 }
 
-// People per km2 each practice supports on its own land; each practice's
-// density climbs from foraging toward its capacity with time since adoption.
 function densitiesAt({
 	farming,
 	province,
 	year,
-}: WayOfLifeAtParams): WayOfLifePeople {
+	potential,
+}: PreparedAtParams): WayOfLifePeople {
 	const forage = farming.forageDensity[province]
 	return {
 		forage,
@@ -91,9 +111,7 @@ function densitiesAt({
 			? FARMING_LIVING.colonialDensity
 			: FARMING_LIVING.density)({
 			forage,
-			capacity: FARMING_LIVING.farmDensity({
-				capacity: farming.farmCapacity[province],
-			}),
+			capacity: potential.capacity[province],
 			years: year - farming.adoptionYear[province],
 		}),
 		herd: (farming.herdColonial[province] === 1
@@ -106,15 +124,33 @@ function densitiesAt({
 	}
 }
 
-// Ways of life and population density across the whole world at a year,
-// from each province's land shares and per-practice densities. Every map,
-// the Earth checks read this one field, so they agree.
+function reader({ farming, techLevel }: ReaderParams): WayOfLifeReader {
+	const potential = prepare({ farming, techLevel })
+	return ({ province, year }) => {
+		const at = { farming, province, year, potential }
+		const land = landAt(at)
+		const perPractice = densitiesAt(at)
+		const forage = land.forage * perPractice.forage
+		const farm = land.farm * perPractice.farm
+		const herd = land.herd * perPractice.herd
+		const density = forage + farm + herd
+		if (!(density > 0)) return { forage: 0, farm: 0, herd: 0, density: 0 }
+		return {
+			forage: Math.fround(forage / density),
+			farm: Math.fround(farm / density),
+			herd: Math.fround(herd / density),
+			density: Math.fround(density),
+		}
+	}
+}
+
 function wayOfLife({
 	farming,
 	graph,
 	year,
 	techLevel,
 }: WayOfLifeFieldParams): WayOfLifeField {
+	const read = reader({ farming, techLevel })
 	const field: WayOfLifeField = {
 		forage: new Float32Array(graph.count),
 		farm: new Float32Array(graph.count),
@@ -123,18 +159,11 @@ function wayOfLife({
 	}
 	for (let province = 0; province < graph.count; province++) {
 		if (graph.desolate[province]) continue
-		const at = { farming, province, year, techLevel }
-		const land = landAt(at)
-		const perPractice = densitiesAt(at)
-		const forage = land.forage * perPractice.forage
-		const farm = land.farm * perPractice.farm
-		const herd = land.herd * perPractice.herd
-		const density = forage + farm + herd
-		if (!(density > 0)) continue
-		field.forage[province] = forage / density
-		field.farm[province] = farm / density
-		field.herd[province] = herd / density
-		field.density[province] = density
+		const at = read({ province, year })
+		field.forage[province] = at.forage
+		field.farm[province] = at.farm
+		field.herd[province] = at.herd
+		field.density[province] = at.density
 	}
 	return field
 }
@@ -161,4 +190,5 @@ export const FARMING_WAY_OF_LIFE = {
 	foraging,
 	modeOf,
 	wayOfLife,
+	reader,
 }

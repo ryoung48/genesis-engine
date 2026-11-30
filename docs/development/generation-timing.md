@@ -8,13 +8,17 @@ Procedural generation and heightmap import return a nested timing profile. The e
 
 The Generation entry has Terrain, Environment, Society, and (for procedural worlds) Infrastructure children. Terrain retains collision, elevation, and terrain processing details. Environment contains the shared post-elevation stages. Society contains initial political and cultural derivation and settlement preparation. Infrastructure contains urbanization and route construction details.
 
+Terrain's `terrain-preparation` group measures elapsed wall time until both present tectonics and terrain processing finish. Its `present-tectonics` and `post` children measure each task's computation, with the existing warp/erosion breakdown under `post`. These children overlap in browser generation, so their durations must not be summed to estimate group latency. Headless synchronous generation runs the same two tasks sequentially. Parent and root totals retain measured wall time.
+
+Environment's `Post: climate` entry expands into the climate model's stages in execution order: grid preparation, each temperature, circulation and ocean feedback round, the rain and cloud passes, and mapping the results back to terrain cells. Each temperature pass splits into Setup, Forcing, Harmonic solves and Output. Harmonic solves is the elapsed time of the batches, including when [helpers](parallel-kernels.md) run them concurrently; per-thread solver time is not added into it.
+
 The worker adds History initialization and Worker preparation as separate root entries. Initialization retains engine setup measurements. Preparation measures the pathfinding snapshot, serialization, and geometry construction. These measurements use operation boundaries, independently of progress messages.
 
 The panel uses each parent's measured duration rather than adding it to its descendants. Root totals sum the separate root entries. A breakdown shows Uninstrumented time when the parent's duration exceeds its children's sum by at least 1 ms; this avoids presenting instrumentation gaps as measured work. Durations are formatted only for display.
 
 ## Saved estimates
 
-`src/ui/genesis/generation/progress/index.ts` stores completed runs under `genesis-timing-v1` in browser localStorage. The key's version must change when the timing format or progress checkpoint meanings change; older versions are ignored.
+`src/ui/genesis/generation/progress/index.ts` stores completed runs under `genesis-timing-v2` in browser localStorage. Version 2 starts fresh after terrain processing and tectonic preparation were overlapped and grouped in the timing tree. The key's version must change when the timing format or progress checkpoint meanings change; older versions are ignored.
 
 The cache retains up to eight configurations and the last five successful runs per configuration. Eight bounds retained storage across frequently used settings; five smooths occasional slow runs without retaining a large history. These are cache limits, not simulation parameters.
 

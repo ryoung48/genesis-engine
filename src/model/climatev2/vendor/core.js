@@ -18,6 +18,7 @@
 // below feeds real data, measuring the best the rest of the pipeline can do). The coupled order: temperature ↔ winds
 // ↔ ocean for a couple of rounds, then rain, then the temperature once more with the clouds the rain brings.
 
+import { CLIMATEV2_TIMING } from '../timing/index.ts';
 import { orbitOf } from './insolation.js';
 import { CLIMATEV2_CLOUDS } from '../clouds/index.ts';
 import { LatLonGrid, EARTH_RADIUS_M } from './grid.js';
@@ -51,7 +52,7 @@ export function computeClimate(input, options = {}) {
     const o = { ...CORE_DEFAULTS, ...options };
     const timing = [];
     let t0 = performance.now();
-    const lap = (stage) => { const t = performance.now(); timing.push({ stage, ms: t - t0 }); t0 = t; };
+    const lap = ({ stage, children = [] }) => { const t = performance.now(); timing.push({ stage, ms: t - t0, children }); t0 = t; };
 
     const n = input.elevKm.length;
     const grid = new LatLonGrid(o.gridStepDeg, EARTH_RADIUS_M * (o.radiusScale ?? 1)), G = grid.size;
@@ -60,11 +61,11 @@ export function computeClimate(input, options = {}) {
     // 1. Where each terrain cell is
     const lat = new Float32Array(n), lon = new Float32Array(n);
     cellLatLon(input.xyz, input.axes, lat, lon);
-    lap('cell positions');
+    lap({ stage: 'cell positions' });
 
     // 2. The surface as the grid sees it
     const surface = aggregateSurface(grid, lat, lon, input.elevKm, land);
-    lap('surface → grid');
+    lap({ stage: 'surface → grid' });
 
     // 3. The climate at K points in the year — from the stages (winds → temperature → rain; each reads only earlier
     //    ones), or from a single anchor source (Phase 1's oracle run)
@@ -74,7 +75,7 @@ export function computeClimate(input, options = {}) {
     let anchors, stages = null;
     if (o.stages) {
         let winds = o.stages.winds ? o.stages.winds(sctx) : null;
-        lap('winds');
+        lap({ stage: 'winds' });
         let temperature, circulation = null, ocean = null;
         if (o.stages.circulation) {
             // Temperature, winds and ocean need each other (winds carry heat and drive the currents; pressure comes
@@ -83,46 +84,50 @@ export function computeClimate(input, options = {}) {
             const rounds = o.stages.ocean ? o.couplingsWithOcean : o.couplings;
             for (let it = 0; it < rounds; it++) {
                 temperature = o.stages.temperature({ctx: sctx, winds, init: temperature?.state, qflux: ocean?.qflux ?? null, ocean});
+                lap({ stage: `temperature (round ${it + 1})`, children: CLIMATEV2_TIMING.temperature(temperature.profile) });
                 circulation = o.stages.circulation(sctx, temperature);
+                lap({ stage: `circulation (round ${it + 1})` });
                 winds = circulation;
-                if (o.stages.ocean) ocean = o.stages.ocean(sctx, circulation, temperature);
+                if (o.stages.ocean) {
+                    ocean = o.stages.ocean(sctx, circulation, temperature);
+                    lap({ stage: `ocean (round ${it + 1})` });
+                }
             }
-            lap(o.stages.ocean ? 'temperature ↔ winds ↔ ocean' : 'temperature ↔ winds');
         } else {
             temperature = o.stages.temperature({ctx: sctx, winds});
-            lap('temperature');
+            lap({ stage: 'temperature', children: CLIMATEV2_TIMING.temperature(temperature.profile) });
         }
         let rain = o.stages.rain(sctx, winds, temperature);
-        lap('rain');
+        lap({ stage: 'rain' });
         // (the ocean once more, now with the sea's fresh water from the rain and the rivers: its barrier layers)
         if (o.stages.ocean && circulation && rain.E) {
             const freshwater = seaFreshwater({ grid, surface, P: rain.P, E: rain.E, K, yearScale: orbitOf(o).yearScale, anchorPhase: o.anchorPhase });
             ocean = o.stages.ocean(sctx, circulation, temperature, freshwater);
-            lap('ocean with fresh water');
+            lap({ stage: 'ocean with fresh water' });
         }
         let clouds = null;
         if (o.cloudsFromRain && o.stages.circulation) {
             const rainfall = monthsFromAnchors(rain.P, grid.size, K, o.anchorPhase, o.precipTransform);
             clouds = CLIMATEV2_CLOUDS.estimate({ ctx: sctx, winds, humidity: rain.r, stability: rain.stability, temperatureMonthly: temperature.monthly, rainfall, yearScale: orbitOf(o).yearScale });
             temperature = o.stages.temperature({ctx: sctx, winds, init: temperature.state, qflux: ocean?.qflux ?? null, rain: rainfall, ocean, clouds});
-            lap('temperature with clouds');
+            lap({ stage: 'temperature with clouds', children: CLIMATEV2_TIMING.temperature(temperature.profile) });
             if (o.rainAfterClouds) {
                 rain = o.stages.rain(sctx, winds, temperature, rain.state ?? null);
-                lap('rain again');
+                lap({ stage: 'rain again' });
             }
         }
         if (o.stages.clouds) {
             clouds = o.stages.clouds({ ctx: sctx, temperature });
             temperature = o.stages.temperature({ctx: sctx, winds, init: temperature.state, qflux: ocean?.qflux ?? null, ocean, clouds});
-            lap('temperature with clouds');
+            lap({ stage: 'temperature with clouds', children: CLIMATEV2_TIMING.temperature(temperature.profile) });
             rain = o.stages.rain(sctx, winds, temperature);
-            lap('rain again');
+            lap({ stage: 'rain again' });
         }
         anchors = { T: Float32Array.from(temperature.T), P: rain.P };
         stages = { winds, temperature, circulation, ocean, rain, clouds };
     } else {
         anchors = o.anchorSource(sctx);
-        lap('anchors');
+        lap({ stage: 'anchors' });
     }
     // (the pages' Greenhouse and Precipitation work inside the stages — a forcing in the energy balance, the water
     // cycle's pace in the rain budget — so the ice, winds, currents and rain answer them; an anchor source, which has
@@ -130,11 +135,11 @@ export function computeClimate(input, options = {}) {
 
     // 4. Twelve months on the grid (temperature at the grid's reference height)
     const months = synthesizeGrid(grid, anchors, K, o.stages ? { ...o, precipScale: 1 } : o);
-    lap('12 months (grid)');
+    lap({ stage: '12 months (grid)' });
 
     // 5. Per terrain cell: sample, correct for height, classify
     const cell = finishCells(grid, surface, months, lat, lon, input.elevKm, land, o, input.xyz, o.onCell ?? null);
-    lap('terrain cells + Köppen');
+    lap({ stage: 'terrain cells + Köppen' });
 
     return { grid, surface, anchorMonths, anchors, months, cell, stages, timing };
 }

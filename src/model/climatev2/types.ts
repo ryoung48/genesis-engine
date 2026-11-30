@@ -1,6 +1,7 @@
 import type { GenesisOceanCurrents } from "@/model/climate/types"
 import type { WindVectors } from "@/model/climate/weather/wind/types"
 import type { DiurnalCells } from "@/model/climatev2/diurnal/types"
+import type { ClimateTiming } from "@/model/climatev2/timing/types"
 import type { CirculationBelts } from "@/model/climatev2/vendor/circulation.js"
 import type { ClimateBudget } from "@/model/climatev2/vendor/climate.js"
 import type { ClimateOrbit } from "@/model/climatev2/vendor/insolation.js"
@@ -42,7 +43,7 @@ export interface ClimateV2Cells {
 	diagnostics: ClimateV2Diagnostics | null
 	diurnalRange: DiurnalCells
 	koppen: Uint8Array
-	timing: { stage: string; ms: number }[]
+	timing: ClimateTiming[]
 }
 
 export interface ClimateV2WorldParams {
@@ -65,6 +66,7 @@ export interface ClimateV2ClimateParams {
 }
 
 export interface LockedClimateCells {
+	timing: ClimateTiming[]
 	cloudCoverMonthly: Float32Array
 	seaIceMonths: Uint8Array
 	diurnalRange: { monthly: Float32Array; annual: Float32Array }

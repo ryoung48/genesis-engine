@@ -2,6 +2,11 @@ import type {
 	ProvinceGraph,
 	WayOfLifeAtParams,
 } from "@/model/society/farming/types"
+import type { WayOfLifeReader } from "@/model/society/farming/way-of-life/types"
+
+export interface FarmingAgeParams extends TimelineAtParams {
+	read: WayOfLifeReader
+}
 
 export interface TimelineParams {
 	farming: WayOfLifeAtParams["farming"]

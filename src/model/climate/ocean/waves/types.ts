@@ -10,6 +10,14 @@ export interface OceanWaveField {
 	gravityMs2: number
 }
 
+export interface OceanFetchTracing {
+	directionX: Float64Array
+	directionY: Float64Array
+	directionZ: Float64Array
+	visited: Uint32Array
+	stamp: number
+}
+
 export interface OceanSeaIce {
 	perennial: boolean
 	seasonal: boolean

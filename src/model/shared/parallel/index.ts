@@ -1,3 +1,8 @@
+import { BROWSER_PARALLEL } from "@/model/shared/parallel/browser"
+import type {
+	BrowserPool,
+	BrowserWorkerFactory,
+} from "@/model/shared/parallel/browser/types"
 import type {
 	MapCellsParams,
 	PoolWorker,
@@ -10,9 +15,15 @@ const MIN_PARALLEL_CELLS = 50_000
 const MAX_WORKERS = 7
 
 let pool: PoolWorker[] | null = null
+let browser: BrowserPool | null = null
+let browserFactory: BrowserWorkerFactory | null = null
 
-// Worker threads exist only under Node; elsewhere every kernel runs in place.
+// Warm kernels finish well below this at the supported generation sizes.
+const MAX_KERNEL_WAIT_MS = 30_000
+
+// Browser callers await readiness before entering synchronous kernel batches.
 function startPool(): PoolWorker[] {
+	if (typeof SharedArrayBuffer === "undefined") return []
 	const threads =
 		typeof process !== "undefined" && process.versions?.node
 			? process.getBuiltinModule?.("node:worker_threads")
@@ -21,13 +32,11 @@ function startPool(): PoolWorker[] {
 		typeof process !== "undefined"
 			? process.getBuiltinModule?.("node:os")
 			: undefined
-	if (
-		!threads ||
-		!os ||
-		!threads.isMainThread ||
-		process.env.GENESIS_WORKERS === "0"
-	)
-		return []
+	if (!threads || !os) {
+		browser = BROWSER_PARALLEL.create(browserFactory)
+		return browser.workers
+	}
+	if (!threads.isMainThread || process.env.GENESIS_WORKERS === "0") return []
 	const size = Math.min(
 		MAX_WORKERS,
 		Number(process.env.GENESIS_WORKERS ?? os.availableParallelism() - 1),
@@ -46,7 +55,11 @@ function startPool(): PoolWorker[] {
 // Copies an array into memory the pool workers can see; a no-op without a pool.
 function shared<T extends SharedArray>(source: T): T {
 	pool ??= startPool()
-	if (pool.length === 0 || source.buffer instanceof SharedArrayBuffer)
+	if (
+		pool.length === 0 ||
+		(browser && !browser.available()) ||
+		source.buffer instanceof SharedArrayBuffer
+	)
 		return source
 	const copy = new (source.constructor as new (buffer: SharedArrayBuffer) => T)(
 		new SharedArrayBuffer(source.byteLength),
@@ -71,13 +84,13 @@ function mapItems<Payload>({
 	payload,
 }: MapCellsParams<Payload>): void {
 	pool ??= startPool()
-	if (pool.length === 0 || count < 2) {
+	if (pool.length === 0 || (browser && !browser.available()) || count < 2) {
 		kernel({ ...payload, start: 0, end: count })
 		return
 	}
 	const chunks = Math.min(count, pool.length + 1)
 	const size = Math.ceil(count / chunks)
-	const control = new Int32Array(new SharedArrayBuffer(8))
+	const control = new Int32Array(new SharedArrayBuffer(12))
 	const helpers = chunks - 1
 	for (let i = 0; i < helpers; i++)
 		pool[i].postMessage({
@@ -89,8 +102,14 @@ function mapItems<Payload>({
 		})
 	kernel({ ...payload, start: 0, end: Math.min(count, size) })
 	let finished = Atomics.load(control, 0)
+	const deadline = performance.now() + MAX_KERNEL_WAIT_MS
 	while (finished < helpers) {
-		Atomics.wait(control, 0, finished)
+		const remaining = deadline - performance.now()
+		if (remaining <= 0)
+			throw new Error(
+				`Parallel task "${task}" timed out (${Atomics.load(control, 2)}/${helpers} helpers started, ${finished} finished)`,
+			)
+		Atomics.wait(control, 0, finished, remaining)
 		finished = Atomics.load(control, 0)
 	}
 	if (Atomics.load(control, 1) > 0)
@@ -116,4 +135,30 @@ function warm(): void {
 	pool ??= startPool()
 }
 
-export const PARALLEL = { mapCells, mapItems, shared, local, warm }
+async function ready(): Promise<void> {
+	pool ??= startPool()
+	await browser?.ready
+}
+
+function dispose(): void {
+	if (!browser) return
+	browser.dispose()
+	browser = null
+	pool = null
+}
+
+function configureBrowser(factory: BrowserWorkerFactory): void {
+	dispose()
+	browserFactory = factory
+}
+
+export const PARALLEL = {
+	mapCells,
+	mapItems,
+	shared,
+	local,
+	warm,
+	ready,
+	dispose,
+	configureBrowser,
+}

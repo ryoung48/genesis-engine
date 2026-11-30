@@ -13,7 +13,6 @@ import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import { ARC_CRUST } from "@/model/geography/terrain/arc-crust"
 import { CRATERS } from "@/model/geography/terrain/craters"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
-import { EROSION } from "@/model/geography/terrain/erosion"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
@@ -23,13 +22,19 @@ import { MESH } from "@/model/mesh"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import type {
 	ApplyPeakCompressionParams,
+	FinishGenerationParams,
 	GenerateGenesisWorldParams,
+	GenerationPreparation,
+	GenerationSteps,
 	RunActivePathParams,
 	SummarizeHotspotExposureParams,
 	TectonicPathResult,
 } from "@/model/pipelines/generate-world/types"
 import { POST_ELEVATION } from "@/model/pipelines/post-elevation"
 import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
+import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
+import { TERRAIN_PROCESSING } from "@/model/pipelines/terrain-processing"
+import { TERRAIN_PROCESSING_WORKER } from "@/model/pipelines/terrain-processing/worker"
 import type { GenesisWorld } from "@/model/pipelines/types"
 import { STATS } from "@/model/shared/math/stats"
 import { PARALLEL } from "@/model/shared/parallel"
@@ -206,24 +211,19 @@ function runActivePath({
 	const { elevation, terrainFeatures } = blendResult
 	onProgress?.("elevation", 26)
 
-	const presentTectonics = TIMING.measure({
-		stage: "present-tectonics",
-		timings: pipelineTiming,
-		fn: () =>
-			PRESENT_TECTONICS.build({
-				mesh,
-				planetRadiusKm: params.planetRadiusKm,
-				seed: params.seed,
-				r_plate,
-				plateVec: coarse.coarsePlateVec,
-				plateIsOcean: coarse.coarsePlateIsOcean,
-				plateDensity,
-				superPlateData,
-				featureMask: terrainFeatures!.featureMask,
-				arc: arcRun.crust,
-				seaAgeMyr: arcRun.seaAgeMyr,
-			}),
-	})
+	const tectonics = {
+		mesh,
+		planetRadiusKm: params.planetRadiusKm,
+		seed: params.seed,
+		r_plate,
+		plateVec: coarse.coarsePlateVec,
+		plateIsOcean: coarse.coarsePlateIsOcean,
+		plateDensity,
+		superPlateData,
+		featureMask: terrainFeatures!.featureMask,
+		arc: arcRun.crust,
+		seaAgeMyr: arcRun.seaAgeMyr,
+	}
 
 	// 11. Peak compression (Math.pow(elev, 0.92) for positive elevations)
 	TIMING.measure({
@@ -241,21 +241,20 @@ function runActivePath({
 		boundary,
 		distFields,
 		arcRun,
-		presentTectonics,
+		tectonics,
 	}
 }
 
-function generateGenesisWorld({
+function* generateGenesisSteps({
 	params,
 	onProgress,
 	onTerrainReady,
-}: GenerateGenesisWorldParams): GenesisWorld {
+}: GenerateGenesisWorldParams): GenerationSteps {
 	const startedAt = performance.now()
 	PARALLEL.warm()
 	const rng = RNG.createRng({ seed: params.seed })
 	const pipelineTiming: StageTiming[] = []
 	const elevationTiming: StageTiming[] = []
-	const postTiming: StageTiming[] = []
 	onProgress?.("Building sphere mesh...", 5)
 
 	// 1. Build hi-res sphere mesh
@@ -357,124 +356,22 @@ function generateGenesisWorld({
 		onProgress,
 	})
 	;({ elevation, terrainFeatures, boundary, distFields } = activePath)
-	const { arcRun, presentTectonics } = activePath
+	const { arcRun, tectonics } = activePath
 
-	let erosion = EROSION.emptyRecord(mesh.numRegions)
-
-	// 12. Terrain post-processing (genesis order)
-	TIMING.measure({
-		stage: "post",
+	const preparationTimings: StageTiming[] = []
+	const preparationStartedAt = performance.now()
+	const { terrain, presentTectonics } = yield {
+		terrain: { mesh, elevation, params },
+		tectonics,
+		timings: preparationTimings,
+	}
+	elevation.set(terrain.elevation)
+	const erosion = terrain.erosion
+	TIMING.append({
+		stage: "terrain-preparation",
 		timings: pipelineTiming,
-		fn: () => {
-			// Terrain warp — first, before ocean detection or smoothing
-			if (params.terrainWarp > 0) {
-				const postStageStart = performance.now()
-				EROSION.warpTerrain({
-					mesh,
-					elev: elevation,
-					seed: params.seed,
-					strength: params.terrainWarp,
-				})
-				TIMING.record({
-					stage: `Terrain warp (strength=${params.terrainWarp.toFixed(2)})`,
-					timings: postTiming,
-					startedAt: postStageStart,
-				})
-			}
-
-			// Build ocean mask from current elevation (after warp)
-			const ocean = new Uint8Array(mesh.numRegions)
-			for (let r = 0; r < mesh.numRegions; r++) {
-				if (elevation[r] <= 0) ocean[r] = 1
-			}
-
-			// Bilateral smoothing
-			if (params.smoothing > 0) {
-				const smoothIters = Math.round(1 + params.smoothing * 4)
-				const smoothStr = 0.2 + params.smoothing * 0.5
-				const postStageStart = performance.now()
-				EROSION.smoothElevation({
-					mesh,
-					elev: elevation,
-					r_isOcean: ocean,
-					iterations: smoothIters,
-					strength: smoothStr,
-				})
-				TIMING.record({
-					stage: `Smoothing (${smoothIters} iters, str=${smoothStr.toFixed(2)})`,
-					timings: postTiming,
-					startedAt: postStageStart,
-				})
-			}
-
-			// Composite erosion (hydraulic + thermal + glacial interleaved)
-			const gIters = Math.round(params.glacialErosion * 10)
-			if (
-				params.hydraulicErosion > 0 ||
-				params.thermalErosion > 0 ||
-				gIters > 0
-			) {
-				const hIters = Math.round(params.hydraulicErosion * 20)
-				const hK = params.hydraulicErosion * 0.0006
-				const tIters = Math.round(params.thermalErosion * 10)
-				const talusSlope = 1.2 - params.thermalErosion * 0.4
-				const kThermal = params.thermalErosion * 0.15
-				const postStageStart = performance.now()
-				erosion = EROSION.erodeComposite({
-					mesh,
-					elev: elevation,
-					r_isOcean: ocean,
-					hIters,
-					K: hK,
-					m: 0.5,
-					dt: 1.0,
-					tIters,
-					talusSlope,
-					kThermal,
-					gIters,
-					glacialStrength: params.glacialErosion,
-				})
-				TIMING.record({
-					stage: `Erosion composite (h=${hIters}, t=${tIters}, g=${gIters})`,
-					timings: postTiming,
-					startedAt: postStageStart,
-				})
-			}
-
-			// Ridge sharpening
-			if (params.ridgeSharpening > 0) {
-				const rsIters = Math.round(1 + params.ridgeSharpening * 3)
-				const rsStr = params.ridgeSharpening * 0.08
-				const postStageStart = performance.now()
-				EROSION.sharpenRidges({
-					mesh,
-					elev: elevation,
-					r_isOcean: ocean,
-					iterations: rsIters,
-					strength: rsStr,
-				})
-				TIMING.record({
-					stage: `Ridge sharpening (${rsIters} iters)`,
-					timings: postTiming,
-					startedAt: postStageStart,
-				})
-			}
-
-			// Always-on soil creep
-			const postStageStart = performance.now()
-			EROSION.applySoilCreep({
-				mesh,
-				elev: elevation,
-				r_isOcean: ocean,
-				iterations: 3,
-				strength: 0.1125,
-			})
-			TIMING.record({
-				stage: "Soil creep (3 iters)",
-				timings: postTiming,
-				startedAt: postStageStart,
-			})
-		},
+		ms: performance.now() - preparationStartedAt,
+		children: preparationTimings,
 	})
 
 	const maxElevKm = (params.maxElevation ?? 6000) / 1000
@@ -664,11 +561,6 @@ function generateGenesisWorld({
 	}
 
 	// 14–22. Shared post-elevation pipeline (climate → population)
-	TIMING.attach({
-		timings: pipelineTiming,
-		stage: "post",
-		children: postTiming,
-	})
 	const terrainMs = performance.now() - startedAt
 	const terrainTiming = pipelineTiming.splice(0)
 	const post = TIMING.measure({
@@ -995,6 +887,60 @@ function generateGenesisWorld({
 	}
 }
 
+function prepareTectonics(
+	preparation: GenerationPreparation,
+): PresentTectonics {
+	return TIMING.measure({
+		stage: "present-tectonics",
+		timings: preparation.timings,
+		fn: () => PRESENT_TECTONICS.build(preparation.tectonics),
+	})
+}
+
+function finishGeneration({
+	steps,
+	prepared,
+}: FinishGenerationParams): GenesisWorld {
+	const completed = steps.next(prepared)
+	if (!completed.done) throw new Error("Unexpected generation preparation step")
+	return completed.value
+}
+
+function generateGenesisWorld(input: GenerateGenesisWorldParams): GenesisWorld {
+	const steps = generateGenesisSteps(input)
+	const first = steps.next()
+	if (first.done === true) return first.value
+	const presentTectonics = prepareTectonics(first.value)
+	const terrain = TERRAIN_PROCESSING.compute(first.value.terrain)
+	first.value.timings.push(terrain.timing)
+	return finishGeneration({ steps, prepared: { terrain, presentTectonics } })
+}
+
+async function generateGenesisWorldAsync(
+	input: GenerateGenesisWorldParams,
+): Promise<GenesisWorld> {
+	const worker = TERRAIN_PROCESSING_WORKER.create()
+	const steps = generateGenesisSteps(input)
+	try {
+		const first = steps.next()
+		if (first.done === true) return first.value
+		worker.start(first.value.terrain)
+		await worker.started
+		const presentTectonics = prepareTectonics(first.value)
+		const response = await worker.result
+		if (response.type === "error") throw new Error(response.message)
+		const terrain = response.result
+		first.value.timings.push(terrain.timing)
+		await PARALLEL.ready()
+		return finishGeneration({ steps, prepared: { terrain, presentTectonics } })
+	} finally {
+		worker.cancel()
+		PARALLEL.dispose()
+		steps.return(undefined)
+	}
+}
+
 export const GENERATE_WORLD = {
 	generateGenesisWorld,
+	generateGenesisWorldAsync,
 }
