@@ -28,6 +28,7 @@ import type {
 	EarthHistoryNationOverride,
 	GenesisHoverInfo,
 	GenesisViewMode,
+	HistoryLabelPartitions,
 	OrgHighlightSpec,
 	RealmBordersSpec,
 	RiverData,
@@ -211,10 +212,7 @@ export interface GenesisContext {
 	mapHeritageLabels: THREE.Group | null
 	globeReligionLabels: THREE.Group | null
 	mapReligionLabels: THREE.Group | null
-	earthHistoryLabelPartitions: {
-		culture: { assignment: Int32Array; count: number; names: string[] }
-		religion: { assignment: Int32Array; count: number; names: string[] }
-	} | null
+	earthHistoryLabelPartitions: HistoryLabelPartitions | null
 	labelMode: LabelMode
 	heritageScripts: Map<number, HeritageScript> | null
 	nationScriptTextureCache: Map<string, ScriptTextureCacheEntry>

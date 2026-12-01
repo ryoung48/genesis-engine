@@ -4,6 +4,7 @@ import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
 	FarmingAgeParams,
+	FarmsParams,
 	FirstYearParams,
 	StartYearParams,
 	TargetYearParams,
@@ -101,6 +102,24 @@ function firstYear({ measure, target, from, to }: FirstYearParams): number {
 	return to
 }
 
+function firstFarmingYear({
+	farming,
+	graph,
+	horizonYear,
+}: FarmsParams): number {
+	let first = horizonYear
+	for (let p = 0; p < graph.count; p++) {
+		if (graph.desolate[p]) continue
+		for (const year of [farming.adoptionYear[p], farming.herdAdoptionYear[p]])
+			if (year !== MIGRATION.sentinel) first = Math.min(first, year)
+	}
+	return first
+}
+
+function farms(params: FarmsParams): boolean {
+	return firstFarmingYear(params) !== params.horizonYear
+}
+
 function startYear({
 	farming,
 	areaKm2,
@@ -114,14 +133,11 @@ function startYear({
 		graph,
 		techLevel: Math.min(techLevel, AGRARIAN_LIMIT),
 	}
-	let firstFarming = horizonYear
+	const firstFarming = firstFarmingYear({ farming, graph, horizonYear })
 	let firstSettled = horizonYear
 	let lastSettled: number | null = null
 	for (let p = 0; p < graph.count; p++) {
 		if (graph.desolate[p]) continue
-		for (const year of [farming.adoptionYear[p], farming.herdAdoptionYear[p]])
-			if (year !== MIGRATION.sentinel)
-				firstFarming = Math.min(firstFarming, year)
 		const settled = farming.settledYear[p]
 		if (settled === MIGRATION.sentinel) continue
 		firstSettled = Math.min(firstSettled, settled)
@@ -129,16 +145,16 @@ function startYear({
 	}
 	// A world that never farms has no farming age to reach: it counts from when
 	// migration has run its course.
-	const farms = firstFarming !== horizonYear
+	const hasFarming = farms({ farming, graph, horizonYear })
 	if (techLevel < 0)
 		return Math.max(
 			firstSettled,
 			Math.round(
-				(farms ? firstFarming : (lastSettled ?? horizonYear)) -
+				(hasFarming ? firstFarming : (lastSettled ?? horizonYear)) -
 					MATH.piecewise({ ...YEARS_BEFORE_FARMING, x: techLevel }),
 			),
 		)
-	if (!farms) return lastSettled ?? horizonYear
+	if (!hasFarming) return lastSettled ?? horizonYear
 	const agrarian = firstYear({
 		measure: farmingAgeMeasure(timeline),
 		target: MATH.piecewise({
@@ -163,6 +179,7 @@ function targetYear({ target, ...timeline }: TargetYearParams): number {
 }
 
 export const TECH_START = {
+	farms,
 	farmingAgeAt,
 	settledShareAt,
 	startYear,

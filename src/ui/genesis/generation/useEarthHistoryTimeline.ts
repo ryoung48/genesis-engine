@@ -37,6 +37,10 @@ export function useEarthHistoryTimeline({
 		string,
 		string
 	> | null>(null)
+	const [religionFamilyById, setReligionFamilyById] = useState<Map<
+		string,
+		string
+	> | null>(null)
 	const [cultureNameById, setCultureNameById] = useState<Map<
 		string,
 		string
@@ -50,6 +54,7 @@ export function useEarthHistoryTimeline({
 		if (!isEarthImport) return
 		ORGANIZATIONS.getOrganizationReferenceIndex().then(setOrganizationReference)
 		RELIGION_GROUPS.getReligionIndex().then((index) => {
+			setReligionFamilyById(index.religionToGroup)
 			const scaled = new Map<string, [number, number, number]>()
 			const names = new Map<string, string>()
 			for (const group of index.groups) {
@@ -135,6 +140,7 @@ export function useEarthHistoryTimeline({
 		nations: state?.record.nations ?? null,
 		religionColorById,
 		religionNameById,
+		religionFamilyById,
 		cultureNameById,
 		cultureColorById,
 		// Province name/wasteland flag live on engine.provinceMeta -- merged

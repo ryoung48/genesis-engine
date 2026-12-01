@@ -10,6 +10,7 @@ export interface OriginHint {
 }
 
 export interface MigrationParams {
+	gateYears: readonly number[]
 	provinces: GenesisProvinces
 	habitability: Float32Array
 	mesh: Pick<
@@ -40,6 +41,11 @@ export interface MigrationEdge {
 	destination: number
 	distanceKm: number
 	kind: MigrationEdgeKind
+}
+
+export interface SettleParams {
+	edge: MigrationEdge
+	arrival: number
 }
 
 export interface MigrationDiagnostics {

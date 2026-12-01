@@ -110,7 +110,15 @@ claude --resume e60f57a7-0a1d-47d6-b7f2-70d6c833590d
 
 In the Genesis map controls, open **Export**, select **Terran**, and choose **Export Terran world**. In Terran, choose **Import Chaos Machine world**, open the `.terran` file, and pick a location to explore. The file carries elevation, Köppen classes, monthly temperature and rainfall, lakes, river paths with discharge, and marsh coverage.
 
+## Native type checking
+
+Run `pnpm typecheck` to check the application and Vite-config projects with the pinned native TypeScript compiler (`tsgo -b`). `pnpm build` runs the same check before building with Vite. The `typescript` package remains installed for scripts that use its JavaScript API.
+
 ## References
+
+- **Microsoft, [TypeScript native compiler](https://github.com/microsoft/typescript-go)**. The compiler provided by `@typescript/native-preview`, used by `pnpm typecheck` and `pnpm build`.
+
+- **Watabou, [Sigil Generator](https://watabou.itch.io/sigil-generator)**. The original motif inventory, normalized shape geometry, root/extension weights, per-shape assembly and symmetry rules, and seeded random sequence inspected in the shipped [Celestial.js](https://html-classic.itch.zone/html/4401192/bin/Celestial.js); used by the sigil experiment and its source-derived regression fixtures at `/experiments/sigils`. The expanded catalog adds 10 original motifs using the same attachment system. See [sigil generator](docs/development/sigil-generator.md).
 
 Work this project draws on directly. Add an entry here whenever a committed change is built on a clear outside source.
 

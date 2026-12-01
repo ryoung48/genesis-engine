@@ -245,6 +245,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 		culture: false,
 		heritage: false,
 		religion: false,
+		sigils: false,
 		script: false,
 		heraldry: false,
 	},
@@ -338,6 +339,7 @@ function parseLabelMode(value: unknown): LabelMode {
 		culture: typeof v?.culture === "boolean" ? v.culture : false,
 		heritage: typeof v?.heritage === "boolean" ? v.heritage : false,
 		religion: typeof v?.religion === "boolean" ? v.religion : false,
+		sigils: typeof v?.sigils === "boolean" ? v.sigils : false,
 		script: typeof v?.script === "boolean" ? v.script : false,
 		heraldry: typeof v?.heraldry === "boolean" ? v.heraldry : false,
 	}

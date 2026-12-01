@@ -1,14 +1,62 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import { ERAS } from "@/model/society/eras"
+import { FARMING } from "@/model/society/farming"
 import type { FarmingResult } from "@/model/society/farming/types"
 import { MIGRATION } from "@/model/society/migration"
+import { DESOLATE_CROSSINGS } from "@/model/society/migration/desolate-crossings"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_START } from "@/model/society/tech-level/start-year"
 import { URBANIZATION } from "@/model/society/urbanization"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 
 const PROVINCES = 1000
+
+it("dates crossing gates from the ungated farming clock independently of the requested start tech", () => {
+	const migration = vi.spyOn(MIGRATION, "compute")
+	const farming = vi.spyOn(FARMING, "compute")
+	const years: (readonly number[])[] = []
+	try {
+		for (const targetTechLevel of [0.5, 7.8]) {
+			migration.mockClear()
+			farming.mockClear()
+			GENERATE_WORLD.generateGenesisWorld({
+				params: {
+					...DEFAULT_WORLD_PARAMS,
+					seed: 14963991,
+					numPoints: 2000,
+					tideLock: null,
+					targetTechLevel,
+				},
+			})
+			expect(migration).toHaveBeenCalledTimes(2)
+			expect(farming).toHaveBeenCalledTimes(2)
+			expect(migration.mock.calls[0][0].gateYears).toEqual([
+				-Infinity,
+				-Infinity,
+				-Infinity,
+			])
+			const clock = {
+				farming: farming.mock.results[0].value.startClock,
+				areaKm2: migration.mock.results[0].value.result.areaKm2,
+				graph: migration.mock.calls[0][0].provinces,
+				horizonYear: 10000,
+			}
+			const expected = DESOLATE_CROSSINGS.gates.map(({ techLevel }) =>
+				TECH_START.farms(clock)
+					? TECH_START.targetYear({ ...clock, target: techLevel })
+					: Infinity,
+			)
+			const gates = migration.mock.calls[1][0].gateYears
+			expect(gates).toEqual(expected)
+			years.push(gates)
+		}
+		expect(years[0]).toEqual(years[1])
+	} finally {
+		migration.mockRestore()
+		farming.mockRestore()
+	}
+}, 120000)
 
 function ring() {
 	const adjOffset = Int32Array.from({ length: PROVINCES + 1 }, (_, i) => 2 * i)
@@ -357,9 +405,15 @@ describe("tech level", () => {
 			expect(TECH_LEVEL.leaderLevel({ techLevel })).toBeCloseTo(target, 8)
 			expect(TECH_LEVEL.stateHeld({ techLevel })).toBe(0)
 		}
+		expect(TECH_START.farms(timeline)).toBe(true)
 		farming.adoptionYear.fill(MIGRATION.sentinel)
 		farming.herdAdoptionYear.fill(MIGRATION.sentinel)
+		expect(TECH_START.farms(timeline)).toBe(false)
 		expect(TECH_START.startYear({ ...timeline, techLevel: 0 })).toBe(-2000)
+		farming.herdAdoptionYear[1] = -3000
+		expect(TECH_START.farms(timeline)).toBe(true)
+		timeline.graph.desolate[1] = 1
+		expect(TECH_START.farms(timeline)).toBe(false)
 	})
 
 	it("caps town-free foragers in and out of states but never towns", () => {

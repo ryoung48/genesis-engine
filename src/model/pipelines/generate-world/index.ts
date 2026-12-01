@@ -683,12 +683,18 @@ function* generateGenesisSteps({
 			)
 			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
 			const colonyRoot = new Int32Array(nations.count).fill(-1)
+			const settled =
+				post.eraSettledMask ??
+				Uint8Array.from(population.population, (people) => (people > 0 ? 1 : 0))
 			if (
 				nations.nationColonizer &&
 				population.contactYear &&
 				population.arrivalYear
 			)
 				COLONIAL.assignColonialRelations({
+					isLand,
+					settled,
+					desolate: provinces.desolate,
 					seeds: nations.seeds,
 					size: nations.size,
 					assignment: nations.assignment,
@@ -719,6 +725,18 @@ function* generateGenesisSteps({
 				leadingTechLevel: params.targetTechLevel,
 				seed: params.seed,
 				waterAccess,
+			})
+			GOVERNMENT.frontiers({
+				techLevel: population.techLevel,
+				migrationWave: population.migrationWave,
+				nations,
+				provinces,
+				mesh,
+				isLand,
+				settled,
+				waterAccess,
+				seed: params.seed,
+				leadingTechLevel: params.targetTechLevel,
 			})
 			return URBANIZATION.computeUrbanization({
 				era,

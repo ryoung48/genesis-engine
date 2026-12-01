@@ -36,6 +36,7 @@ import type { NationMapMode } from "@/ui/genesis/shared/map-modes"
 import { getArrivalYears } from "@/ui/genesis/shared/migration-arrival"
 import { supportsOceanClimate } from "@/ui/genesis/shared/ocean-climate"
 import { computeRegionColors } from "@/ui/genesis/shared/region-colors"
+import { RELIGION_SIGILS } from "@/ui/genesis/shared/religion-sigils"
 import { TITLE_TIER_LABELS } from "@/ui/genesis/shared/title-colors"
 import {
 	SCENE_REBUILD_THROTTLE_MS,
@@ -848,9 +849,22 @@ export function useMapColoring(input: MapColoringInput) {
 				assignment: historyRenderInputs.religionAssignment,
 				count: historyFrame.religions.length,
 				names: historyFrame.religions.map((religion) => religion.name),
+				families: historyFrame.religions.map((religion) =>
+					RELIGION_SIGILS.family({
+						world: worldForDisplay,
+						religionId: religion.id,
+						religionKey: religion.key,
+						earthFamilies: history.religionFamilyById,
+					}),
+				),
 			},
 		}
-	}, [historyFrame, historyRenderInputs])
+	}, [
+		historyFrame,
+		historyRenderInputs,
+		worldForDisplay,
+		history.religionFamilyById,
+	])
 	const historySceneLabelPartitions = useThrottledValue({
 		value: historySceneLabelPartitionsRaw,
 		intervalMs: SCENE_REBUILD_THROTTLE_MS,

@@ -36,6 +36,7 @@ export function useHistoryTimeline(input: HistoryTimelineInput) {
 	if (input.world?.isEarthImport) return earth
 	return {
 		...procedural,
+		religionFamilyById: null,
 		loading: false,
 		provinceMeta: procedural.state?.provinceMeta ?? null,
 		organizationReference: proceduralOrganizations,

@@ -181,6 +181,8 @@ export const uiTokens = {
 		grid: "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6",
 		card: "flex min-w-0 flex-col items-center gap-4",
 		preview: "w-full max-w-40 h-auto",
+		singleGrid: "grid grid-cols-1 gap-4 max-w-2xl mx-auto",
+		largePreview: "w-full max-w-lg h-auto",
 		caption: "space-y-1 text-center",
 	},
 	wiki: {
@@ -343,4 +345,16 @@ export const uiCoastalWaves = {
 	bandWidth: 0.003,
 	waterStencilRef: 1,
 	mapWidthScale: 2 / Math.PI,
+} as const
+
+export const uiSigils = {
+	textureSize: 512,
+	strokeWidth: 0.055,
+	coreColor: "#ecfeff",
+	glowColor: "#a5f3fc",
+	glowOpacity: 0.75,
+	glowBlurFraction: 0.025,
+	innerGlowBlurFraction: 0.01,
+	paddingFraction: 0.08,
+	outlineWidthMultiplier: 2.1,
 } as const

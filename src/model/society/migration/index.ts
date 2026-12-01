@@ -2,6 +2,7 @@ import { PLACEMENT } from "@/model/history/sim/nations/placement"
 import { PriorityHeap } from "@/model/shared/min-heap"
 import { HASH } from "@/model/shared/random/hash"
 import { UNITS } from "@/model/shared/units"
+import { DESOLATE_CROSSINGS } from "@/model/society/migration/desolate-crossings"
 import { SEA_LINKS } from "@/model/society/migration/sea-links"
 import type { SeaLink } from "@/model/society/migration/sea-links/types"
 import type {
@@ -30,6 +31,7 @@ import type {
 	OriginHint,
 	RampYearsParams,
 	RoutesParams,
+	SettleParams,
 	TargetParams,
 	TransitParams,
 	WalkGraph,
@@ -446,6 +448,7 @@ function unitVector({ lonDeg, latDeg }: OriginHint): [number, number, number] {
 }
 
 function compute({
+	gateYears,
 	provinces: all,
 	habitability,
 	mesh,
@@ -599,6 +602,16 @@ function compute({
 	const originKm = new Float64Array(p.count)
 	if (origin >= 0)
 		for (let i = 0; i < p.count; i++) originKm[i] = provinceDistance(origin, i)
+	const crossings = DESOLATE_CROSSINGS.build({
+		provinces: all,
+		mesh,
+		isLand,
+		planetRadiusKm,
+		walk,
+		originKm,
+		homelandRadiusKm: HOMELAND_RADIUS_KM,
+	})
+	landEdges += crossings.reduce((sum, links) => sum + links.length, 0) / 2
 	if (origin >= 0) {
 		const heap = new PriorityHeap<number>()
 		continuousArrival[origin] = START_YEAR
@@ -608,25 +621,8 @@ function compute({
 			const entry = heap.pop()!
 			const source = entry.value
 			if (entry.key !== continuousArrival[source]) continue
-			const visit = (edge: MigrationEdge) => {
+			const settle = ({ edge, arrival }: SettleParams) => {
 				const q = edge.destination
-				const crossing = !active[source] || !active[q]
-				const arrival = transit({
-					sourceArrival: entry.key,
-					sourceOriginKm: originKm[source],
-					distanceKm: edge.distanceKm,
-					kind: edge.kind,
-					meanSuitability: crossing
-						? 0
-						: (suitability[source] + suitability[q]) / 2,
-					destinationLandmassKm2: landmassKm2[walk.componentId[q]],
-					corridorBonus:
-						!crossing &&
-						(p.riverAccess[source] || p.waterAccess[source] === 2) &&
-						(p.riverAccess[q] || p.waterAccess[q] === 2)
-							? 1.25
-							: 1,
-				})
 				if (arrival >= continuousArrival[q]) return
 				continuousArrival[q] = arrival
 				predecessor[q] = source
@@ -645,16 +641,69 @@ function compute({
 				edgeKind[q] = EDGE_KIND_CODE[edge.kind]
 				heap.push(arrival, q)
 			}
+			const visit = (edge: MigrationEdge) => {
+				const q = edge.destination
+				const arrival = transit({
+					sourceArrival: entry.key,
+					sourceOriginKm: originKm[source],
+					distanceKm: edge.distanceKm,
+					kind: edge.kind,
+					meanSuitability: (suitability[source] + suitability[q]) / 2,
+					destinationLandmassKm2: landmassKm2[walk.componentId[q]],
+					corridorBonus:
+						(p.riverAccess[source] || p.waterAccess[source] === 2) &&
+						(p.riverAccess[q] || p.waterAccess[q] === 2)
+							? 1.25
+							: 1,
+				})
+				settle({ edge, arrival })
+			}
+
 			for (
 				let j = walk.adjOffset[source];
 				j < walk.adjOffset[source + 1];
 				j++
 			) {
 				const q = walk.adjList[j]
+				if (!active[q]) continue
 				visit({
 					destination: q,
 					distanceKm: provinceDistance(source, q),
 					kind: "land",
+				})
+			}
+
+			for (const crossing of crossings[source]) {
+				const gate = DESOLATE_CROSSINGS.gateYear({
+					widthKm: crossing.widthKm,
+					gateYears,
+				})
+				if (gate === Infinity) continue
+				let arrival = Math.max(entry.key, gate)
+				for (const leg of [
+					{ distanceKm: crossing.nearKm, sourceOriginKm: 0 },
+					{
+						distanceKm: crossing.farKm,
+						sourceOriginKm: HOMELAND_RADIUS_KM + 1,
+					},
+				]) {
+					if (leg.distanceKm === 0) continue
+					arrival = transit({
+						...leg,
+						sourceArrival: arrival,
+						kind: "land",
+						meanSuitability: 0,
+						corridorBonus: 1,
+						destinationLandmassKm2: 0,
+					})
+				}
+				settle({
+					edge: {
+						destination: crossing.destination,
+						kind: "land",
+						distanceKm: crossing.nearKm + crossing.farKm,
+					},
+					arrival,
 				})
 			}
 			for (const link of walkSeaLinks[source])
@@ -715,15 +764,6 @@ function compute({
 				predecessor[i] = predecessor[predecessor[i]]
 		}
 	}
-	const settledPredecessor = new Int32Array(p.count).fill(-1)
-	for (let i = 0; i < p.count; i++) {
-		if (!active[i]) continue
-		let from = predecessor[i]
-		while (from >= 0 && !active[from]) from = predecessor[from]
-		settledPredecessor[i] = from
-	}
-	for (let i = 0; i < p.count; i++)
-		if (!active[i]) continuousArrival[i] = Infinity
 	const lengths = open.links.map((link) => link.distanceKm)
 	const nominalSpacingKm = Math.sqrt(
 		(4 * Math.PI * planetRadiusKm ** 2) / Math.max(1, mesh.numRegions),
@@ -737,7 +777,7 @@ function compute({
 		origin,
 		continuousArrival,
 		areaKm2: Float32Array.from(areas),
-		predecessor: settledPredecessor,
+		predecessor,
 		edgeKind,
 		arrivalTier,
 		suitability,

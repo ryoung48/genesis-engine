@@ -418,6 +418,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 									setShowMigrationRoutes={setShowMigrationRoutes}
 								/>
 								<ReligionModeSection
+									labelMode={labelMode}
+									setLabelMode={setLabelMode}
 									colorMode={colorMode}
 									societyMode={populationMode}
 									religionMode={religionMode}

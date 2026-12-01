@@ -33,14 +33,17 @@ import {
 	disposeNationScriptPools,
 } from "@/ui/genesis/renderer/nation-script-overlay"
 import { SETTLEMENT_SCRIPT } from "@/ui/genesis/renderer/settlement-script-overlay"
+import { SIGIL_OVERLAY } from "@/ui/genesis/renderer/sigil-overlay"
 import type {
 	EarthHistoryNationOverride,
+	HistoryLabelPartitions,
 	SettlementLabelData,
 } from "@/ui/genesis/renderer/types"
+import { RELIGION_SIGILS } from "@/ui/genesis/shared/religion-sigils"
 
 export function stringArraysEqual(
-	a: readonly string[] | null,
-	b: readonly string[] | null,
+	a: readonly (string | null)[] | null,
+	b: readonly (string | null)[] | null,
 ): boolean {
 	if (a === b) return true
 	if (!a || !b || a.length !== b.length) return false
@@ -77,14 +80,8 @@ export function earthHistoryNationOverridesEqual(
 }
 
 function earthHistoryLabelPartitionsEqual(
-	a: {
-		culture: { assignment: Int32Array; count: number; names: string[] }
-		religion: { assignment: Int32Array; count: number; names: string[] }
-	} | null,
-	b: {
-		culture: { assignment: Int32Array; count: number; names: string[] }
-		religion: { assignment: Int32Array; count: number; names: string[] }
-	} | null,
+	a: HistoryLabelPartitions | null,
+	b: HistoryLabelPartitions | null,
 ): boolean {
 	if (a === b) return true
 	if (!a || !b) return false
@@ -94,7 +91,8 @@ function earthHistoryLabelPartitionsEqual(
 		numberArraysEqual(a.culture.assignment, b.culture.assignment) &&
 		numberArraysEqual(a.religion.assignment, b.religion.assignment) &&
 		stringArraysEqual(a.culture.names, b.culture.names) &&
-		stringArraysEqual(a.religion.names, b.religion.names)
+		stringArraysEqual(a.religion.names, b.religion.names) &&
+		stringArraysEqual(a.religion.families, b.religion.families)
 	)
 }
 
@@ -116,6 +114,7 @@ export function createLabelsController(
 	// their own copy, unaffected.
 	const nationLabelPools = createNationLabelPools()
 	const heraldryOverlay = HERALDRY_OVERLAY.create()
+	const sigilOverlay = SIGIL_OVERLAY.create()
 	const nationScriptPools = createNationScriptPools()
 	const settlementLabelPools = createSettlementLabelPools()
 	const cultureLabelPools = createNationLabelPools()
@@ -437,6 +436,12 @@ export function createLabelsController(
 			!ctx.labelMode.religion ||
 			(!earthReligion && (!ctx.currentWorld.religions || !ctx.religionNames))
 		) {
+			sigilOverlay.update({
+				groups: [],
+				names: [],
+				families: [],
+				visible: false,
+			})
 			ctx.globeReligionLabels?.clear()
 			ctx.mapReligionLabels?.clear()
 			return
@@ -483,6 +488,21 @@ export function createLabelsController(
 			scaleCurve,
 			ctx.mapReligionLabels ?? undefined,
 		)
+		sigilOverlay.update({
+			groups: [ctx.globeReligionLabels, ctx.mapReligionLabels],
+			names,
+			visible: ctx.labelMode.sigils,
+			families: earthReligion
+				? earthReligion.families
+				: names.map((name, id) =>
+						RELIGION_SIGILS.family({
+							world: ctx.currentWorld,
+							religionId: id,
+							religionKey: name,
+							earthFamilies: null,
+						}),
+					),
+		})
 		if (ctx.globeReligionLabels.parent !== ctx.globeGroup) {
 			ctx.globeGroup.add(ctx.globeReligionLabels)
 		}
@@ -596,10 +616,7 @@ export function createLabelsController(
 	}
 
 	function setEarthHistoryLabelPartitions(
-		partitions: {
-			culture: { assignment: Int32Array; count: number; names: string[] }
-			religion: { assignment: Int32Array; count: number; names: string[] }
-		} | null,
+		partitions: HistoryLabelPartitions | null,
 	) {
 		if (
 			earthHistoryLabelPartitionsEqual(
@@ -615,6 +632,7 @@ export function createLabelsController(
 
 	function disposePools() {
 		heraldryOverlay.dispose()
+		sigilOverlay.dispose()
 		SETTLEMENT_SCRIPT.dispose([
 			settlementLabelPools.globe,
 			settlementLabelPools.map,

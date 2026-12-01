@@ -4,6 +4,7 @@ import type {
 	SeaLink,
 	SeaLinksParams,
 	SeaLinksResult,
+	ShoreDistanceParams,
 } from "@/model/society/migration/sea-links/types"
 
 function build({
@@ -60,7 +61,8 @@ function build({
 			}
 		}
 	}
-	const waterFrom = (r: number) => costs[r] - firstLeg[r] / 2
+	const waterFrom = (r: number) =>
+		shoreDistance({ distanceKm: costs[r], firstLegKm: firstLeg[r] })
 	const best = new Map<string, SeaLink>()
 	const retain = (from: number, to: number, distanceKm: number) => {
 		const a = Math.min(from, to)
@@ -86,4 +88,11 @@ function build({
 	return { links: [...best.values()], waterEdgeLengths }
 }
 
-export const SEA_LINKS = { build }
+function shoreDistance({
+	distanceKm,
+	firstLegKm,
+}: ShoreDistanceParams): number {
+	return distanceKm - firstLegKm / 2
+}
+
+export const SEA_LINKS = { build, shoreDistance }

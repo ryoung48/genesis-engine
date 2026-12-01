@@ -1,5 +1,4 @@
 import type * as THREE from "three"
-import type { Text } from "troika-three-text"
 import type { HeraldryShape } from "@/ui/heraldry/shield/types"
 
 export interface HeraldryOverlayUpdate {
@@ -10,11 +9,6 @@ export interface HeraldryOverlayUpdate {
 	showHeraldry: boolean
 	showNames: boolean
 	showScript: boolean
-}
-
-export interface HeraldryAttachment {
-	label: Text
-	mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>
 }
 
 export interface NationHueParams {

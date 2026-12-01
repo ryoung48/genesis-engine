@@ -105,6 +105,7 @@ it.skipIf(process.env.HISTORY_FARMING_EARTH !== "1")(
 			seed: world.params.seed,
 		})
 		const migration = MIGRATION.compute({
+			gateYears: [-Infinity, -Infinity, -Infinity],
 			provinces,
 			habitability: observedHabitability,
 			mesh,

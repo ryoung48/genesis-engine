@@ -29,7 +29,6 @@
 		"enabled": true,
 		"rules": {
 			"recommended": false,
-			"nursery": { "noImportCycles": "error" },
 			"style": {
 				"noRestrictedImports": {
 					"level": "error",

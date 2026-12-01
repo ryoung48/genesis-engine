@@ -8,6 +8,7 @@ import type {
 	SplitByAgeParams,
 } from "@/model/history/sim/nations/colonial/types"
 import { PLACEMENT_FRONTIER } from "@/model/history/sim/nations/placement/frontier"
+import { STATELESS_FRONTIER } from "@/model/history/sim/nations/stateless-frontier"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 
 const MIN_COLONIZER_PROVINCES = 8
@@ -252,8 +253,16 @@ function assignColonialRelations(params: AssignColonialRelationsParams): void {
 		isNewest.has(target.nation) ? [] : [{ ...target, pool: 1 }],
 	)
 	const olderBudget = Math.round(budget * params.olderColonyShare)
+	const bordered = STATELESS_FRONTIER.find({ ...params, nationCount })
+	const queue = [newest, older].flatMap((pool) => {
+		const coastal = pool
+			.filter((target) => target.coastal)
+			.sort((a, b) => bordered[b.nation] - bordered[a.nation])
+		let next = 0
+		return pool.map((target) => (target.coastal ? coastal[next++] : target))
+	})
 	colonize({
-		queue: [...newest, ...older],
+		queue,
 		budgets: [budget - olderBudget, olderBudget],
 		colonizers,
 		geography: params,

@@ -18,3 +18,8 @@ export interface SeaLinksResult {
 	links: SeaLink[]
 	waterEdgeLengths: number[]
 }
+
+export interface ShoreDistanceParams {
+	distanceKm: number
+	firstLegKm: number
+}

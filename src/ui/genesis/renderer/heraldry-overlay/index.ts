@@ -1,12 +1,11 @@
 import * as THREE from "three"
 import type { Text } from "troika-three-text"
 import type {
-	HeraldryAttachment,
 	HeraldryOverlayUpdate,
 	NationHueParams,
 	TextureParams,
 } from "@/ui/genesis/renderer/heraldry-overlay/types"
-import { LABEL_RENDER_ORDER } from "@/ui/genesis/renderer/nation-label-overlay/constants"
+import { LABEL_SYMBOL_OVERLAY } from "@/ui/genesis/renderer/label-symbol-overlay"
 import { SCRIPT_BLOCK_HEIGHT_FACTOR } from "@/ui/genesis/renderer/nation-script-overlay"
 import { HERALDRY_SHIELD } from "@/ui/heraldry/shield"
 import type { HeraldryShape } from "@/ui/heraldry/shield/types"
@@ -60,9 +59,7 @@ function renderTexture({
 }
 
 function create() {
-	const attachments = new Map<Text, HeraldryAttachment>()
-	const textures = new Map<string, THREE.CanvasTexture>()
-	const geometry = new THREE.PlaneGeometry(1, 1)
+	const symbols = LABEL_SYMBOL_OVERLAY.create()
 
 	function update({
 		groups,
@@ -76,12 +73,7 @@ function create() {
 		const hues = names.map((_, index) => nationHue({ colors, index }))
 		const keyFor = (index: number) => `${names[index]}|${hues[index]}|${shape}`
 		const activeKeys = new Set(names.map((_, index) => keyFor(index)))
-		for (const [key, texture] of textures) {
-			if (activeKeys.has(key)) continue
-			texture.dispose()
-			textures.delete(key)
-		}
-		for (const { mesh } of attachments.values()) mesh.visible = false
+		symbols.prepare(activeKeys)
 		for (const group of groups) {
 			if (!group) continue
 			for (const child of group.children) {
@@ -95,63 +87,26 @@ function create() {
 				}
 				if (!showHeraldry || !name) continue
 				const key = keyFor(index)
-				let texture = textures.get(key)
-				if (!texture) {
-					const rendered = renderTexture({ name, hue: hues[index], shape })
-					if (!rendered) continue
-					texture = rendered
-					textures.set(key, texture)
-				}
-				let attachment = attachments.get(label)
-				if (!attachment) {
-					const mesh = new THREE.Mesh(
-						geometry,
-						new THREE.MeshBasicMaterial({
-							transparent: true,
-							depthWrite: false,
-							toneMapped: false,
-						}),
-					)
-					mesh.renderOrder = LABEL_RENDER_ORDER
-					attachment = { label, mesh }
-					attachments.set(label, attachment)
-					label.add(mesh)
-				}
-				const { mesh } = attachment
-				if (mesh.material.map !== texture) {
-					mesh.material.map = texture
-					mesh.material.needsUpdate = true
-				}
 				const height = label.userData.heraldryFontSize * STYLE.heightInFontSizes
-				mesh.scale.set(height * HERALDRY_SHIELD.aspect(shape), height, 1)
 				const scriptBlock =
 					showScript && showNames
 						? label.fontSize * SCRIPT_BLOCK_HEIGHT_FACTOR
 						: 0
-				mesh.position.set(
-					0,
-					showNames
+				symbols.attach({
+					label,
+					key,
+					render: () => renderTexture({ name, hue: hues[index], shape }),
+					width: height * HERALDRY_SHIELD.aspect(shape),
+					height,
+					y: showNames
 						? -height / 2 - label.fontSize * STYLE.gapInFontSizes - scriptBlock
 						: height / 2,
-					0,
-				)
-				mesh.visible = true
+				})
 			}
 		}
 	}
 
-	function dispose() {
-		for (const { label, mesh } of attachments.values()) {
-			label.remove(mesh)
-			mesh.material.dispose()
-		}
-		attachments.clear()
-		for (const texture of textures.values()) texture.dispose()
-		textures.clear()
-		geometry.dispose()
-	}
-
-	return { update, dispose }
+	return { update, dispose: symbols.dispose }
 }
 
 export const HERALDRY_OVERLAY = { create, shapeForTechLevel }

@@ -33,10 +33,24 @@ const ScriptExperiment = lazy(() =>
 	})),
 )
 
+const SigilGenerator = lazy(() =>
+	import("@/ui/sigil-generator/SigilGenerator").then((module) => ({
+		default: module.SigilGenerator,
+	})),
+)
+
 function App() {
 	return (
 		<div className="relative h-screen w-screen overflow-hidden bg-white font-sans text-slate-900 selection:bg-slate-900 selection:text-white">
 			<Routes>
+				<Route
+					path={APP_PATHS.sigilGenerator}
+					element={
+						<Suspense fallback={<div role="status">Loading sigils…</div>}>
+							<SigilGenerator />
+						</Suspense>
+					}
+				/>
 				<Route path={APP_PATHS.tectonicLab} element={<GenesisView />} />
 				<Route
 					path={APP_PATHS.flagGenerator}

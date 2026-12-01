@@ -47,11 +47,8 @@ export interface LabelMode {
 	settlements: boolean
 	culture: boolean
 	heritage: boolean
-	/** Only meaningful for Earth-imported worlds -- there is no procedural
-	 * religion label overlay (world.religions is culture-indexed, not
-	 * province-indexed). See create-genesis-scene.ts's
-	 * earthHistoryLabelPartitions. */
 	religion: boolean
+	sigils: boolean
 	script: boolean
 	heraldry: boolean
 }

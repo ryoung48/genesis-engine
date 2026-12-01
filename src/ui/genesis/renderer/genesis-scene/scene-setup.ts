@@ -306,6 +306,7 @@ export function buildGenesisSceneSetup(
 			culture: false,
 			heritage: false,
 			religion: false,
+			sigils: false,
 			script: false,
 			heraldry: false,
 		},

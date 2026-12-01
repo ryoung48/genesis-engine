@@ -1,8 +1,175 @@
 import { describe, expect, it } from "vitest"
+import { UNITS } from "@/model/shared/units"
 import { MIGRATION } from "@/model/society/migration"
+import { DESOLATE_CROSSINGS } from "@/model/society/migration/desolate-crossings"
 import { MIGRATION_FIXTURE } from "@/test/history-run/fixtures/migration"
 
 const START = MIGRATION.startYear
+
+describe("desolate crossing gates", () => {
+	it("uses inclusive width limits without interpolating gate years", () => {
+		const gateYears = [-10000, 0, 1000]
+		for (const [widthKm, year] of [
+			[100, -Infinity],
+			[100.001, -10000],
+			[250, -10000],
+			[250.001, 0],
+			[500, 0],
+			[500.001, 1000],
+		])
+			expect(DESOLATE_CROSSINGS.gateYear({ widthKm, gateYears })).toBe(year)
+	})
+
+	it.each([
+		99, 101, 249, 251, 499, 501,
+	])("times a %s km crossing from its gate and retains land metadata", (widthKm) => {
+		const world = MIGRATION_FIXTURE.world({
+			layout: "LLL",
+			stepDegrees: ((widthKm / 6371) * 180) / Math.PI,
+			habitability: [1, 0, 1],
+			horizonYear: 10000,
+		})
+		world.provinces.desolate[1] = 1
+		world.provinces.riverAccess.fill(1)
+		world.originHint = { latDeg: 0, lonDeg: 0 }
+		world.gateYears = [-10000, 0, 1000]
+		const result = MIGRATION.compute(world).result
+		const departure = Math.max(
+			START,
+			DESOLATE_CROSSINGS.gateYear({ widthKm, gateYears: world.gateYears }),
+		)
+		const expected = MIGRATION.transit({
+			sourceArrival: departure,
+			sourceOriginKm: 0,
+			distanceKm: UNITS.regionPathLengthKm({
+				r_xyz: world.mesh.r_xyz,
+				pathRegions: [0, 1, 2],
+				planetRadiusKm: world.planetRadiusKm,
+			}),
+			kind: "land",
+			meanSuitability: 0,
+			corridorBonus: 1,
+			destinationLandmassKm2: 0,
+		})
+		expect(result.continuousArrival[2]).toBeCloseTo(expected, 2)
+		expect(result.predecessor[2]).toBe(0)
+		expect(result.edgeKind[2]).toBe(1)
+		expect(result.arrivalTier[2]).toBe(result.arrivalTier[0])
+		expect(result.contactYear[2]).toBe(result.contactYear[0])
+	})
+
+	it("keeps wider crossings closed on a never-farming world", () => {
+		for (const widthKm of [100, 101]) {
+			const world = MIGRATION_FIXTURE.world({
+				layout: "LLL",
+				stepDegrees: 90,
+				habitability: [1, 0, 1],
+				horizonYear: 10000,
+			})
+			world.provinces.desolate[1] = 1
+			world.planetRadiusKm = (2 * widthKm) / Math.PI
+			world.originHint = { latDeg: 0, lonDeg: 0 }
+			world.gateYears = [Infinity, Infinity, Infinity]
+			const result = MIGRATION.compute(world).result
+			expect(result.arrivalYear[2] === MIGRATION.sentinel).toBe(widthKm > 100)
+		}
+	})
+
+	it("splits crossings at habitable land and departs after a gate already open", () => {
+		const world = MIGRATION_FIXTURE.world({
+			layout: "LLLLL",
+			stepDegrees: 0.5,
+			habitability: [1, 0, 1, 0, 1],
+			horizonYear: 10000,
+		})
+		world.provinces.desolate.set([0, 1, 0, 1, 0])
+		world.originHint = { latDeg: 0, lonDeg: 0 }
+		world.gateYears = [Infinity, Infinity, Infinity]
+		const split = MIGRATION.compute(world).result
+		expect(split.arrivalYear[4]).not.toBe(MIGRATION.sentinel)
+		expect(split.predecessor[4]).toBe(2)
+		world.gateYears = [-Infinity, -Infinity, -Infinity]
+		expect(MIGRATION.compute(world).result.arrivalYear).toEqual(
+			split.arrivalYear,
+		)
+	})
+
+	it("applies the dispersal floor after the leading homeland steps", () => {
+		const world = MIGRATION_FIXTURE.world({
+			layout: "LLLL",
+			stepDegrees: 5,
+			habitability: [1, 0, 0, 1],
+			horizonYear: 10000,
+		})
+		world.provinces.desolate.set([0, 1, 1, 0])
+		world.originHint = { latDeg: 0, lonDeg: 0 }
+		const result = MIGRATION.compute(world).result
+		const km = UNITS.regionDistanceKm({
+			r_xyz: world.mesh.r_xyz,
+			fromRegion: 2,
+			toRegion: 3,
+			planetRadiusKm: world.planetRadiusKm,
+		})
+		expect(result.continuousArrival[3]).toBeCloseTo(
+			-65000 + km / (0.55 * 0.3),
+			2,
+		)
+	})
+
+	it("starts a later crossing at its source arrival when the gate is already open", () => {
+		const world = MIGRATION_FIXTURE.world({
+			layout: "LLLLL",
+			stepDegrees: 1,
+			habitability: [1, 0, 1, 0, 1],
+			horizonYear: 10000,
+		})
+		world.provinces.desolate.set([0, 1, 0, 1, 0])
+		world.originHint = { latDeg: 0, lonDeg: 0 }
+		world.gateYears = [-10000, 0, 1000]
+		const result = MIGRATION.compute(world).result
+		const expected = MIGRATION.transit({
+			sourceArrival: result.continuousArrival[2],
+			sourceOriginKm: 0,
+			distanceKm: UNITS.regionPathLengthKm({
+				r_xyz: world.mesh.r_xyz,
+				pathRegions: [2, 3, 4],
+				planetRadiusKm: world.planetRadiusKm,
+			}),
+			kind: "land",
+			meanSuitability: 0,
+			corridorBonus: 1,
+			destinationLandmassKm2: 0,
+		})
+		expect(result.continuousArrival[2]).toBeGreaterThan(-10000)
+		expect(result.continuousArrival[4]).toBeCloseTo(expected, 2)
+	})
+
+	it("takes an open detour around a wider closed crossing", () => {
+		const world = MIGRATION_FIXTURE.world({
+			layout: "LLLLL",
+			stepDegrees: 1,
+			habitability: [1, 0, 1, 0, 1],
+			horizonYear: 10000,
+		})
+		world.provinces.desolate.set([0, 1, 0, 1, 0])
+		world.originHint = { latDeg: 0, lonDeg: 0 }
+		world.gateYears = [Infinity, Infinity, Infinity]
+		for (const [r, degrees] of [0, 1, 2, 0.4, 1.4].entries()) {
+			const angle = (degrees * Math.PI) / 180
+			world.mesh.r_xyz[r * 3] = Math.cos(angle)
+			world.mesh.r_xyz[r * 3 + 1] = Math.sin(angle)
+		}
+		const offsets = Int32Array.of(0, 2, 4, 6, 8, 10)
+		const neighbors = Int32Array.of(1, 3, 0, 2, 1, 4, 0, 4, 3, 2)
+		world.mesh.adjOffset = offsets
+		world.mesh.adjList = neighbors
+		world.provinces.adjOffset = offsets
+		world.provinces.adjList = neighbors
+		const result = MIGRATION.compute(world).result
+		expect(result.arrivalYear[2]).not.toBe(MIGRATION.sentinel)
+		expect(result.predecessor[2]).toBe(4)
+	})
+})
 
 describe("arrival field", () => {
 	it("settles one origin and every later province strictly after its predecessor", () => {

@@ -37,3 +37,8 @@ export interface TargetYearParams {
 	horizonYear: number
 	target: number
 }
+
+export type FarmsParams = Pick<
+	StartYearParams,
+	"farming" | "graph" | "horizonYear"
+>

@@ -55,6 +55,7 @@ function world({
 	for (let p = 0; p < count; p++)
 		adjOffset[p + 1] = adjOffset[p] + adjacency[p].length
 	return {
+		gateYears: [-Infinity, -Infinity, -Infinity],
 		provinces: {
 			regionProvince,
 			seeds: Int32Array.from(seeds),

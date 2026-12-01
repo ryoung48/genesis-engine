@@ -1,6 +1,8 @@
 import React from "react"
 import { CollapsibleSectionHeader } from "@/ui/components/composites/CollapsibleSectionHeader"
 import { RadioGroup } from "@/ui/components/primitives/RadioGroup"
+import { ToggleRow } from "@/ui/components/primitives/ToggleRow"
+import type { LabelMode } from "@/ui/genesis/controls/OverlayControls/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type {
 	ReligionMapMode,
@@ -11,6 +13,8 @@ interface ReligionModeSectionProps {
 	colorMode: ColorMode
 	societyMode: SocietyMapMode
 	religionMode: ReligionMapMode
+	labelMode: LabelMode
+	setLabelMode: (value: LabelMode) => void
 	setReligionMode: (value: ReligionMapMode) => void
 	religionExpanded: boolean
 	setReligionExpanded: (
@@ -22,6 +26,8 @@ export const ReligionModeSection: React.FC<ReligionModeSectionProps> = ({
 	colorMode,
 	societyMode,
 	religionMode,
+	labelMode,
+	setLabelMode,
 	setReligionMode,
 	religionExpanded,
 	setReligionExpanded,
@@ -45,6 +51,13 @@ export const ReligionModeSection: React.FC<ReligionModeSectionProps> = ({
 						]}
 						value={religionMode}
 						onChange={setReligionMode}
+					/>
+					<ToggleRow
+						label="Sigils"
+						checked={labelMode.sigils}
+						onChange={(checked) =>
+							setLabelMode({ ...labelMode, sigils: checked })
+						}
 					/>
 				</div>
 			)}

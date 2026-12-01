@@ -365,13 +365,8 @@ export interface GenesisScene {
 	setCultureNames(names: string[] | null): void
 	setHeritageNames(names: string[] | null): void
 	setReligionNames(names: string[] | null): void
-	/** Real culture/religion partitions for Earth-imported worlds -- see
-	 * create-genesis-scene.ts's earthHistoryLabelPartitions doc comment. */
 	setEarthHistoryLabelPartitions(
-		partitions: {
-			culture: { assignment: Int32Array; count: number; names: string[] }
-			religion: { assignment: Int32Array; count: number; names: string[] }
-		} | null,
+		partitions: HistoryLabelPartitions | null,
 	): void
 	setSettlementLabels(labels: SettlementLabelData | null): void
 	setElevationVisible(visible: boolean): void
@@ -419,6 +414,16 @@ export interface GenesisScene {
 	setSolarSystemFocusChangeHandler(
 		handler: ((address: OrbitAddress) => void) | null,
 	): void
+}
+
+export interface HistoryLabelPartitions {
+	culture: { assignment: Int32Array; count: number; names: string[] }
+	religion: {
+		assignment: Int32Array
+		count: number
+		names: string[]
+		families: (string | null)[]
+	}
 }
 
 export interface BuildStripeMeshParams {

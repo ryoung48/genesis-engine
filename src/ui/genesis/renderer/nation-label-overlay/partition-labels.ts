@@ -78,14 +78,6 @@ function computePartitionCentralData(
 	return { centralRegions, provinceCounts: counts }
 }
 
-/** Generic label placement shared by culture/heritage labels and, for Earth
- * imports, real culture/religion labels (see create-genesis-scene.ts's
- * rebuildCultureLabels/rebuildReligionLabels) -- callers that don't have a
- * `world.cultures`/`world.heritages`-shaped structure (religion has no such
- * field at all; earth-history's culture/religion partitions are keyed by
- * different ids than the procedural ones) can supply an arbitrary
- * `getProvincePartition` directly instead of going through the
- * buildGlobeCultureLabels-style wrappers below. */
 export function buildGlobePartitionLabels(
 	world: SerializedGenesisWorld,
 	names: string[],
@@ -131,6 +123,7 @@ export function buildGlobePartitionLabels(
 		applyGlobeLabelStyle(text)
 		text.frustumCulled = cullingEnabled
 		text.text = name
+		text.userData.partitionIdx = c
 		text.fontSize = LABEL_FONT_SIZE_GLOBE * scale
 		text.userData.globeNormal = globePlacement.normal
 		text.userData.globeBasePosition = GLOBE_BASE_POSITION.copy(
@@ -211,6 +204,7 @@ export function buildMapPartitionLabels(
 			applyMapLabelStyle(text)
 			text.frustumCulled = cullingEnabled
 			text.text = name
+			text.userData.partitionIdx = c
 			text.position.set(px + wrapOffset, py, pz)
 			text.rotation.set(0, 0, 0)
 			text.fontSize = fontSize

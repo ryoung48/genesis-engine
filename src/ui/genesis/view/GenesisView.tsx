@@ -2548,6 +2548,7 @@ export const GenesisView: React.FC<{
 										culture: false,
 										heritage: false,
 										religion: false,
+										sigils: false,
 										script: false,
 										heraldry: false,
 									})

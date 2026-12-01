@@ -72,6 +72,7 @@ import { FARMING } from "@/model/society/farming"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
+import { DESOLATE_CROSSINGS } from "@/model/society/migration/desolate-crossings"
 import { PLANET_CALENDAR } from "@/model/society/planet-calendar"
 import { POPULATION } from "@/model/society/population"
 import type { ProvincePopulation } from "@/model/society/population/types"
@@ -1037,7 +1038,7 @@ function runPostElevationPipeline(
 		seed: params.seed,
 	})
 	const planetRadiusKm = params.planetRadiusKm ?? UNITS.defaultPlanetRadiusKm
-	const migrationOutput = MIGRATION.compute({
+	const migrationParams = {
 		provinces,
 		habitability: rawHabitability,
 		mesh,
@@ -1049,12 +1050,9 @@ function runPostElevationPipeline(
 		planetRadiusKm,
 		seed: params.seed,
 		horizonYear: MIGRATION_HORIZON_YEAR,
-	})
-	const migration = migrationOutput.result
-	provinces.areaKm2 = migration.areaKm2
-	const farming = FARMING.compute({
+	}
+	const farmingParams = {
 		provinces,
-		migration: migrationOutput,
 		mesh,
 		planetRadiusKm,
 		temperatureMonthly: climate.temperature_monthly,
@@ -1068,6 +1066,31 @@ function runPostElevationPipeline(
 		vegetation,
 		riverVisible: rivers.visible,
 		horizonYear: MIGRATION_HORIZON_YEAR,
+	}
+
+	const ungated = MIGRATION.compute({
+		...migrationParams,
+		gateYears: DESOLATE_CROSSINGS.gates.map(() => -Infinity),
+	})
+	provinces.areaKm2 = ungated.result.areaKm2
+	const firstFarming = FARMING.compute({ ...farmingParams, migration: ungated })
+	const clock = {
+		farming: firstFarming.startClock,
+		areaKm2: ungated.result.areaKm2,
+		graph: provinces,
+		horizonYear: MIGRATION_HORIZON_YEAR,
+	}
+	const gateYears = DESOLATE_CROSSINGS.gates.map(({ techLevel }) =>
+		TECH_START.farms(clock)
+			? TECH_START.targetYear({ ...clock, target: techLevel })
+			: Infinity,
+	)
+	const migrationOutput = MIGRATION.compute({ ...migrationParams, gateYears })
+	const migration = migrationOutput.result
+	provinces.areaKm2 = migration.areaKm2
+	const farming = FARMING.compute({
+		...farmingParams,
+		migration: migrationOutput,
 	})
 	const siteScore = Float32Array.from(
 		{ length: provinces.count },
