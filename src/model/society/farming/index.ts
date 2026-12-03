@@ -17,7 +17,7 @@ import { TECH_START } from "@/model/society/tech-level/start-year"
 
 const HERD_ONLY_SHARE = 1
 
-function compute({
+function baseline({
 	provinces,
 	migration,
 	mesh,
@@ -26,7 +26,7 @@ function compute({
 	slopeScore,
 	soilFertility,
 	...climate
-}: FarmingParams): FarmingResult {
+}: FarmingParams) {
 	const { result, landGraph } = migration
 	const traversable = Uint8Array.from(provinces.desolate, (desolate, p) =>
 		!desolate && result.arrivalYear[p] !== MIGRATION.sentinel ? 1 : 0,
@@ -230,27 +230,78 @@ function compute({
 			colonial: null,
 		}).farmingYear,
 	)
+	const startClock = {
+		settledYear: Int32Array.from(result.arrivalYear),
+		adoptionYear: farmingOnly.adoption,
+		herdAdoptionYear: farmingOnly.herdAdoptionYear,
+		forageDensity: capacities.forage,
+		farmCapacity: capacities.farm,
+		herdCapacity: capacities.herd,
+		farmFit,
+		terraceFit,
+		herdFit: farmingOnly.herdFit,
+		herdColonial: farmingOnly.herdColonial,
+		farmModern: new Uint8Array(provinces.count),
+	}
+	return {
+		startClock,
+		capacities,
+		ground,
+		cropFit,
+		terraceFit,
+		herdShare,
+		postMode,
+		traversable,
+		schedule,
+		spread,
+		farmAdoptionYear,
+		dependentAdoptionYear,
+		farmFit,
+		herdsWithCrops,
+		pastoralYear,
+		herdSearch,
+		herdAdoption,
+		herdingFrom,
+	}
+}
+
+function startClock(params: FarmingParams): FarmingResult["startClock"] {
+	return baseline(params).startClock
+}
+
+function compute(params: FarmingParams): FarmingResult {
+	const { provinces, migration, mesh, planetRadiusKm, horizonYear } = params
+	const { result } = migration
+	const farmingBaseline = baseline(params)
+	const {
+		capacities,
+		ground,
+		cropFit,
+		terraceFit,
+		herdShare,
+		postMode,
+		traversable,
+		schedule,
+		spread,
+		farmAdoptionYear,
+		dependentAdoptionYear,
+		farmFit,
+		herdsWithCrops,
+		pastoralYear,
+		herdSearch,
+		herdAdoption,
+		herdingFrom,
+	} = farmingBaseline
 	const clock = {
-		farming: {
-			settledYear: Int32Array.from(result.arrivalYear),
-			adoptionYear: farmingOnly.adoption,
-			herdAdoptionYear: farmingOnly.herdAdoptionYear,
-			forageDensity: capacities.forage,
-			farmCapacity: capacities.farm,
-			herdCapacity: capacities.herd,
-			farmFit,
-			terraceFit,
-			herdFit: farmingOnly.herdFit,
-			herdColonial: farmingOnly.herdColonial,
-			farmModern: new Uint8Array(provinces.count),
-		},
+		farming: farmingBaseline.startClock,
 		areaKm2: result.areaKm2,
 		graph: provinces,
 		horizonYear,
 	}
-	const knotYears = LIVESTOCK_VOYAGES.levels.map((target) =>
-		TECH_START.targetYear({ ...clock, target }),
-	)
+	const knotYears = TECH_START.targetYears({
+		...clock,
+		targets: LIVESTOCK_VOYAGES.levels,
+	})
 	const oceanYear = LIVESTOCK_VOYAGES.openOceanYear({ knotYears })
 	for (let p = 0; p < provinces.count; p++)
 		farmAdoptionYear[p] = Math.min(
@@ -333,4 +384,4 @@ function compute({
 	}
 }
 
-export const FARMING = { compute }
+export const FARMING = { compute, startClock }

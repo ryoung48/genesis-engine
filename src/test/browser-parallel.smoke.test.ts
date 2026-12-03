@@ -25,10 +25,10 @@ function workers(): Worker[] {
 	return result
 }
 
-it("waits for both helpers and terminates them once", async () => {
+it("waits for all helpers and terminates them once", async () => {
 	const created = workers()
 	const pool = BROWSER_PARALLEL.create(() => new Worker("test"))
-	expect(created).toHaveLength(2)
+	expect(created).toHaveLength(4)
 	expect(pool.available()).toBe(false)
 	for (const worker of created)
 		worker.onmessage!.call(worker, { data: { type: "ready" } } as MessageEvent)
@@ -39,6 +39,19 @@ it("waits for both helpers and terminates them once", async () => {
 	expect(pool.available()).toBe(false)
 	for (const worker of created)
 		expect(worker.terminate).toHaveBeenCalledTimes(1)
+})
+
+it("reserves a core on machines below the helper cap", async () => {
+	const created = workers()
+	vi.stubGlobal("navigator", { hardwareConcurrency: 2 })
+	const pool = BROWSER_PARALLEL.create(() => new Worker("test"))
+	expect(created).toHaveLength(1)
+	created[0].onmessage!.call(created[0], {
+		data: { type: "ready" },
+	} as MessageEvent)
+	await pool.ready
+	expect(pool.available()).toBe(true)
+	pool.dispose()
 })
 
 it("settles cancellation while helpers are still loading", async () => {

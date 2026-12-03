@@ -46,3 +46,57 @@ it("admits every eligible settlement in a large land group", () => {
 	expect(major.every(Boolean)).toBe(true)
 	expect(minor.every(Boolean)).toBe(true)
 })
+
+function spacedMembership({
+	population,
+	knowledge,
+}: {
+	population: (major: number) => number[]
+	knowledge: number
+}) {
+	const { state, inputs } = ROUTE_FIXTURE.create({ sea: false, landCount: 4 })
+	const major = routePopulationThresholds(state.world.era).majorSettlementMin
+	inputs.urbanPopulation.set(population(major))
+	ROUTE_MEMBERSHIP.advance({
+		state,
+		urbanPopulation: inputs.urbanPopulation,
+		knowledge: new Float32Array(4).fill(knowledge),
+	})
+	return state.membership.slice(0, 2).map((flags) => Array.from(flags))
+}
+
+it("thins settlements closer than the tech-level spacing, keeping major ones as minor endpoints", () => {
+	expect(
+		spacedMembership({
+			population: (major) => Array(4).fill(major * 2),
+			knowledge: 1,
+		}),
+	).toEqual([
+		[1, 0, 1, 0],
+		[1, 1, 1, 1],
+	])
+})
+
+it("widens the spacing as tech level rises", () => {
+	expect(
+		spacedMembership({
+			population: (major) => Array(4).fill(major * 2),
+			knowledge: 3,
+		}),
+	).toEqual([
+		[1, 0, 0, 0],
+		[1, 0, 1, 0],
+	])
+})
+
+it("lets the larger settlement win a spacing conflict", () => {
+	expect(
+		spacedMembership({
+			population: (major) => [major * 2, major * 3, major * 2, major * 2],
+			knowledge: 1,
+		}),
+	).toEqual([
+		[0, 1, 0, 1],
+		[1, 1, 1, 1],
+	])
+})

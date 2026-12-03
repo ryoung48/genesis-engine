@@ -1,6 +1,7 @@
 import { DEPOSIT_CONFIG } from "@/model/geography/terrain/deposit-config"
 import { DISTRICT_THRESHOLDS } from "@/model/geography/terrain/deposits/districts/thresholds"
 import type {
+	BuildDistrictsParams,
 	CalibrateDistrictsParams,
 	CreateDistrictsParams,
 	DistrictCell,
@@ -95,7 +96,7 @@ function createLattice({ step, per, fill }: LatticeParams): Lattice {
 	return { data: () => data, corners, slots, weights }
 }
 
-function build({ seed, systems, gridDeg, radiusKm: R }: CreateDistrictsParams) {
+function build({ seed, systems, gridDeg, radiusKm: R }: BuildDistrictsParams) {
 	const n = new SimplexNoise(((seed | 0) * 0x2f3b + 0x91) >>> 0)
 	const warpF = S.warpKm.map((km) => R / km)
 	const warpA = S.warpAmpKm.map((km) => km / R)
@@ -256,8 +257,8 @@ function build({ seed, systems, gridDeg, radiusKm: R }: CreateDistrictsParams) {
 	}
 	const prepare = () => {
 		ready = true
-		const fd = fine.data()
 		fine.corners(place)
+		const fd = fine.data()
 		let dx = 0
 		let dy = 0
 		let dz = 0
@@ -541,30 +542,36 @@ function calibrate({
 	}).calibrate()
 }
 
+function thresholds({ systems, radiusKm }: CalibrateDistrictsParams) {
+	const key = thresholdKey({ systems, radiusKm })
+	let found = calibrated.get(key)
+	if (!found) {
+		found =
+			DISTRICT_THRESHOLDS.key === key
+				? DISTRICT_THRESHOLDS.thresholds
+				: calibrate({ systems, radiusKm })
+		calibrated.set(key, found)
+	}
+	return found
+}
+
 function create({
 	seed,
 	systems,
 	gridDeg,
 	radiusKm,
+	thresholds: fitted,
 }: CreateDistrictsParams): DistrictShapes {
 	const engine = build({ seed, systems, gridDeg, radiusKm })
-	const key = thresholdKey({ systems, radiusKm })
-	let thresholds = calibrated.get(key)
-	if (!thresholds) {
-		thresholds =
-			DISTRICT_THRESHOLDS.key === key
-				? DISTRICT_THRESHOLDS.thresholds
-				: calibrate({ systems, radiusKm })
-		calibrated.set(key, thresholds)
-	}
 	engine.sys.forEach((s, k) => {
-		;[s.t0, s.t1, s.tr] = thresholds[k]
+		;[s.t0, s.t1, s.tr] = fitted[k]
 	})
 	return { cell: engine.cell, at: engine.at, warped: engine.warped }
 }
 
 export const DISTRICTS = {
 	create,
+	thresholds,
 	calibrate,
 	thresholdKey,
 	systems,

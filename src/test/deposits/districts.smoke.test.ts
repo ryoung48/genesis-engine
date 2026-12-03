@@ -17,6 +17,7 @@ function sweep(seed: number): Float64Array[] {
 		systems,
 		gridDeg: 1,
 		radiusKm: RADIUS_KM,
+		thresholds: DISTRICTS.thresholds({ systems, radiusKm: RADIUS_KM }),
 	})
 	const values = systems.map(() => new Float64Array(POINTS))
 	for (let i = 0; i < POINTS; i++) {

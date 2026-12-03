@@ -76,19 +76,20 @@ export function computeClimate(input, options = {}) {
     if (o.stages) {
         let winds = o.stages.winds ? o.stages.winds(sctx) : null;
         lap({ stage: 'winds' });
-        let temperature, circulation = null, ocean = null;
+        let temperature, circulation = null, ocean = null, rounds = 0;
         if (o.stages.circulation) {
             // Temperature, winds and ocean need each other (winds carry heat and drive the currents; pressure comes
             // from temperature; the currents move heat): a few rounds settle them. The first temperature has the
             // given winds (or none) and no ocean heat; later ones the derived winds and the ocean's heat.
-            const rounds = o.stages.ocean ? o.couplingsWithOcean : o.couplings;
+            rounds = o.stages.ocean ? o.couplingsWithOcean : o.couplings;
             for (let it = 0; it < rounds; it++) {
                 temperature = o.stages.temperature({ctx: sctx, winds, init: temperature?.state, qflux: ocean?.qflux ?? null, ocean});
                 lap({ stage: `temperature (round ${it + 1})`, children: CLIMATEV2_TIMING.temperature(temperature.profile) });
                 circulation = o.stages.circulation(sctx, temperature);
                 lap({ stage: `circulation (round ${it + 1})` });
                 winds = circulation;
-                if (o.stages.ocean) {
+                // (the last round's ocean is only needed if the rain gives no fresh water to redo it with, so it waits for the rain)
+                if (o.stages.ocean && it < rounds - 1) {
                     ocean = o.stages.ocean(sctx, circulation, temperature);
                     lap({ stage: `ocean (round ${it + 1})` });
                 }
@@ -104,6 +105,9 @@ export function computeClimate(input, options = {}) {
             const freshwater = seaFreshwater({ grid, surface, P: rain.P, E: rain.E, K, yearScale: orbitOf(o).yearScale, anchorPhase: o.anchorPhase });
             ocean = o.stages.ocean(sctx, circulation, temperature, freshwater);
             lap({ stage: 'ocean with fresh water' });
+        } else if (o.stages.ocean && circulation && rounds > 0) {
+            ocean = o.stages.ocean(sctx, circulation, temperature);
+            lap({ stage: `ocean (round ${rounds})` });
         }
         let clouds = null;
         if (o.cloudsFromRain && o.stages.circulation) {

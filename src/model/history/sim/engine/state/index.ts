@@ -28,6 +28,7 @@ import {
 	getRelation,
 	getRulerRelation,
 	getSovereign,
+	hasSubjects,
 	isSovereign,
 	isSubjectLink,
 	setDisposition,
@@ -507,10 +508,7 @@ function regroup({ state, generations }: RegroupParams): void {
 			group.map((p) => [p, getNationProvinces({ state, root: p }).length]),
 		)
 		const senior = [...group].sort(
-			(x, y) =>
-				Number(mustLead({ state, p: y })) - Number(mustLead({ state, p: x })) ||
-				sizes.get(y)! - sizes.get(x)! ||
-				x - y,
+			(x, y) => sizes.get(y)! - sizes.get(x)! || x - y,
 		)[0]
 		state.unionGenerations.delete(senior)
 		const juniors = group.filter((p) => p !== senior)
@@ -1223,15 +1221,6 @@ function seniorOf({ state, p }: UnionRealmParams): number {
 	)
 }
 
-// A realm that already has a senior (union junior) or an overlord, or that
-// leads union juniors, can only be the senior of a new union.
-function mustLead({ state, p }: UnionRealmParams): boolean {
-	return (
-		!!getRulerRelation({ state, nation: p }) ||
-		juniorsOf({ state, p }).length > 0
-	)
-}
-
 function isUnionJunior({ state, p }: UnionRealmParams): boolean {
 	return getRulerRelation({ state, nation: p })?.relation === rel.PU_SENIOR
 }
@@ -1242,9 +1231,9 @@ function unionAllowed({ state, a, b }: RealmPairParams): boolean {
 			"single_heir" &&
 		GOVERNMENT_CATALOG.systemOfIndex(state.governmentType[b]) ===
 			"single_heir" &&
-		!isUnionJunior({ state, p: a }) &&
-		!isUnionJunior({ state, p: b }) &&
-		!(mustLead({ state, p: a }) && mustLead({ state, p: b }))
+		!getRulerRelation({ state, nation: a }) &&
+		!getRulerRelation({ state, nation: b }) &&
+		!(hasSubjects({ state, nation: a }) && hasSubjects({ state, nation: b }))
 	)
 }
 
@@ -1254,7 +1243,7 @@ function isLinked({ state, a, b }: RealmPairParams): boolean {
 }
 
 // Two single-heir realms may enter a union when they are not at war, neither is
-// already a union junior, and at most one of them must lead.
+// a subject, and at most one of them has subjects.
 function canUnite({ state, a, b }: RealmPairParams): boolean {
 	if (isLinked({ state, a, b })) return true
 	return (
@@ -1394,8 +1383,8 @@ function claimStateless({
 }
 
 function unionLink({ state, a, b }: RealmPairParams): UnionLink {
-	const leadsA = mustLead({ state, p: a })
-	const leadsB = mustLead({ state, p: b })
+	const leadsA = hasSubjects({ state, nation: a })
+	const leadsB = hasSubjects({ state, nation: b })
 	let senior = a
 	let junior = b
 	if (
@@ -1465,7 +1454,10 @@ function seedUnions({ state, rng }: SeedRulersParams): void {
 			realms.push(p)
 	let pairs = Math.floor((UNION_SEED_SHARE * realms.length) / 2)
 	const free = (p: number) =>
-		isSovereign({ state, p }) && !mustLead({ state, p })
+		isSovereign({ state, p }) && !getRulerRelation({ state, nation: p })
+	const size = (p: number) => getNationProvinces({ state, root: p }).length
+	const sizeSimilarity = ({ a, b }: Omit<RealmPairParams, "state">) =>
+		Math.min(size(a), size(b)) / Math.max(size(a), size(b))
 	for (const a of rng.shuffle(realms)) {
 		if (pairs === 0) break
 		if (!free(a)) continue
@@ -1479,7 +1471,10 @@ function seedUnions({ state, rng }: SeedRulersParams): void {
 			)
 			.sort((x, y) => x - y)
 		if (partners.length === 0) continue
-		const b = rng.choice(partners)
+		const closest = Math.max(...partners.map((b) => sizeSimilarity({ a, b })))
+		const b = rng.choice(
+			partners.filter((b) => sizeSimilarity({ a, b }) === closest),
+		)
 		const { senior } = unionLink({ state, a, b })
 		unite({
 			state,
@@ -1517,6 +1512,7 @@ export const STATE = {
 	canAlly,
 	diplomaticOverlord,
 	getRulerRelation,
+	hasSubjects,
 	getSovereign,
 	isSovereign,
 	isSubjectLink,

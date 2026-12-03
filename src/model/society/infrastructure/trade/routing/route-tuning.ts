@@ -3,15 +3,27 @@ import type { SocietyEra } from "@/model/society/types"
 
 export const ROUTE_TUNING = {
 	batchIntervalYears: 10,
-	membership: { releaseShare: 0.7, minDwellBatches: 2 },
+	membership: {
+		releaseShare: 0.7,
+		minDwellBatches: 2,
+		spacing: {
+			referenceTechLevel: 1,
+			minorKm: 60,
+			techGrowth: Math.SQRT2,
+			majorRatio: 2,
+		},
+	},
 	search: {
 		costScale: 4,
 		landBucketCount: 5,
 		seaBucketCount: 45,
+		straightenReach: 8,
 	},
 	land: {
 		minBodyShare: 0.001,
 		majorMaxLengthKm: 3_000,
+		majorStretch: 2,
+		minorStretch: 3,
 		minorMaxLengthKm: 1_000,
 		newEdgeCost: 1,
 		existingEdgeCost: 0.25,
@@ -19,9 +31,11 @@ export const ROUTE_TUNING = {
 	sea: {
 		maxLengthKm: 5_000,
 		shortRouteMaxLengthKm: 2_500,
+		majorStretch: 2,
 		minBodyShare: 0.001,
 		coastalPenalty: 10,
 		nearCoastPenalty: 1,
+		clearanceKm: 150,
 		newEdgeCost: 1,
 		existingEdgeCost: 0.25,
 	},

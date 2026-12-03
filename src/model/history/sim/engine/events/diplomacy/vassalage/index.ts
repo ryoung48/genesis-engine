@@ -34,6 +34,7 @@ function tributary({ state, vassal, overlord }: VassalLinkParams): boolean {
 function bind({ state, vassal, overlord, cause }: VassalBondParams): boolean {
 	if (
 		STATE.getRulerRelation({ state, nation: vassal }) ||
+		STATE.hasSubjects({ state, nation: vassal }) ||
 		STATE.getRulerRelation({ state, nation: overlord })
 	)
 		return false

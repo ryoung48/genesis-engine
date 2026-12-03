@@ -3,8 +3,8 @@ import type {
 	BrowserWorkerFactory,
 } from "@/model/shared/parallel/browser/types"
 
-// The three temperature solves use the generation worker and at most two helpers.
-const MAX_BROWSER_WORKERS = 2
+// Monthly climate batches can use more lanes than the three harmonic solves.
+const MAX_BROWSER_WORKERS = 4
 
 function create(factory: BrowserWorkerFactory | null): BrowserPool {
 	const workers: Worker[] = []

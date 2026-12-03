@@ -7,12 +7,9 @@ import type {
 	WayOfLife,
 	WayOfLifeField,
 	WayOfLifeFieldParams,
-	WayOfLifePeople,
-	WayOfLifeShares,
 } from "@/model/society/farming/types"
 import type {
 	PotentialParams,
-	PreparedAtParams,
 	PreparedPotential,
 	ReaderParams,
 	WayOfLifeReader,
@@ -70,77 +67,56 @@ function prepare({ farming, techLevel }: ReaderParams): PreparedPotential {
 	return prepared
 }
 
-function landAt({
-	farming,
-	province,
-	year,
-	potential,
-}: PreparedAtParams): WayOfLifeShares {
-	if (farming.settledYear[province] > year)
-		return { forage: 0, farm: 0, herd: 0 }
-	const farmYears = year - farming.adoptionYear[province]
-	const herdYears = year - farming.herdAdoptionYear[province]
-	const farm =
-		farmYears >= 0
-			? potential.farm[province] *
-				(farming.farmModern[province] === 1
-					? FARMING_LIVING.colonialRamp({ years: farmYears })
-					: FARMING_LIVING.expansion({ years: farmYears }))
-			: 0
-	const colonial = farming.herdColonial[province] === 1
-	const herd =
-		herdYears >= 0
-			? potential.herd[province] *
-				(colonial
-					? FARMING_LIVING.colonialRamp({ years: herdYears })
-					: FARMING_LIVING.expansion({ years: herdYears }))
-			: 0
-	return { forage: Math.max(0, 1 - farm - herd), farm, herd }
-}
-
-function densitiesAt({
-	farming,
-	province,
-	year,
-	potential,
-}: PreparedAtParams): WayOfLifePeople {
-	const forage = farming.forageDensity[province]
-	return {
-		forage,
-		farm: (farming.farmModern[province] === 1
-			? FARMING_LIVING.colonialDensity
-			: FARMING_LIVING.density)({
-			forage,
-			capacity: potential.capacity[province],
-			years: year - farming.adoptionYear[province],
-		}),
-		herd: (farming.herdColonial[province] === 1
-			? FARMING_LIVING.colonialDensity
-			: FARMING_LIVING.density)({
-			forage,
-			capacity: farming.herdCapacity[province],
-			years: year - farming.herdAdoptionYear[province],
-		}),
-	}
-}
-
 function reader({ farming, techLevel }: ReaderParams): WayOfLifeReader {
 	const potential = prepare({ farming, techLevel })
+	const reading = { forage: 0, farm: 0, herd: 0, density: 0 }
 	return ({ province, year }) => {
-		const at = { farming, province, year, potential }
-		const land = landAt(at)
-		const perPractice = densitiesAt(at)
-		const forage = land.forage * perPractice.forage
-		const farm = land.farm * perPractice.farm
-		const herd = land.herd * perPractice.herd
+		reading.forage = 0
+		reading.farm = 0
+		reading.herd = 0
+		reading.density = 0
+		if (farming.settledYear[province] > year) return reading
+		const forageDensity = farming.forageDensity[province]
+		const farmYears = year - farming.adoptionYear[province]
+		const herdYears = year - farming.herdAdoptionYear[province]
+		const farmModern = farming.farmModern[province] === 1
+		const colonial = farming.herdColonial[province] === 1
+		const farmLand =
+			farmYears >= 0
+				? potential.farm[province] *
+					(farmModern
+						? FARMING_LIVING.colonialRamp({ years: farmYears })
+						: FARMING_LIVING.expansion({ years: farmYears }))
+				: 0
+		const herdLand =
+			herdYears >= 0
+				? potential.herd[province] *
+					(colonial
+						? FARMING_LIVING.colonialRamp({ years: herdYears })
+						: FARMING_LIVING.expansion({ years: herdYears }))
+				: 0
+		const forage = Math.max(0, 1 - farmLand - herdLand) * forageDensity
+		const farm =
+			farmLand *
+			(farmModern ? FARMING_LIVING.colonialDensity : FARMING_LIVING.density)({
+				forage: forageDensity,
+				capacity: potential.capacity[province],
+				years: farmYears,
+			})
+		const herd =
+			herdLand *
+			(colonial ? FARMING_LIVING.colonialDensity : FARMING_LIVING.density)({
+				forage: forageDensity,
+				capacity: farming.herdCapacity[province],
+				years: herdYears,
+			})
 		const density = forage + farm + herd
-		if (!(density > 0)) return { forage: 0, farm: 0, herd: 0, density: 0 }
-		return {
-			forage: Math.fround(forage / density),
-			farm: Math.fround(farm / density),
-			herd: Math.fround(herd / density),
-			density: Math.fround(density),
-		}
+		if (!(density > 0)) return reading
+		reading.forage = Math.fround(forage / density)
+		reading.farm = Math.fround(farm / density)
+		reading.herd = Math.fround(herd / density)
+		reading.density = Math.fround(density)
+		return reading
 	}
 }
 

@@ -1,4 +1,5 @@
 import * as THREE from "three"
+import { POLYLINE } from "@/model/shared/polyline"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import type { SerializedRouteKind } from "@/model/society/infrastructure/transport/types"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
@@ -19,6 +20,8 @@ const GLOBE_Z_LIFT = 0.009
 const MAP_Z_LIFT = 0.012
 const MAP_Z_ELEVATION_FACTOR = 0.5
 const CURVE_TOLERANCE_SQUARED = 0.0001 ** 2
+const CURVE_SUBDIVISIONS = 4
+const SEA_SIMPLIFY_SPACING_SHARE = 1
 
 interface Corridor {
 	regions: number[]
@@ -86,18 +89,10 @@ function buildTradeRouteCorridors(network: SerializedNetwork): Corridor[] {
 	}) => {
 		const key = `${edge.kind}:${networkKey(edge.fromRegion, edge.toRegion)}`
 		const fromList = adjacency.get(edge.fromRegion) ?? []
-		fromList.push({
-			neighbor: edge.toRegion,
-			kind: edge.kind,
-			key,
-		})
+		fromList.push({ neighbor: edge.toRegion, kind: edge.kind, key })
 		adjacency.set(edge.fromRegion, fromList)
 		const toList = adjacency.get(edge.toRegion) ?? []
-		toList.push({
-			neighbor: edge.fromRegion,
-			kind: edge.kind,
-			key,
-		})
+		toList.push({ neighbor: edge.fromRegion, kind: edge.kind, key })
 		adjacency.set(edge.toRegion, toList)
 	}
 	TRANSPORT.forEachEdge({ network, callback: appendEdge })
@@ -133,10 +128,7 @@ function buildTradeRouteCorridors(network: SerializedNetwork): Corridor[] {
 			regions.push(current)
 		}
 
-		return {
-			regions,
-			kind,
-		}
+		return { regions, kind }
 	}
 
 	for (const [region, neighbors] of adjacency) {
@@ -186,6 +178,8 @@ function appendPolylineSegments(
 	const midpoint = new THREE.Vector3()
 	const chord = new THREE.Line3()
 	const nearest = new THREE.Vector3()
+	const previous = new THREE.Vector3()
+	const sample = new THREE.Vector3()
 	for (let i = 0; i < edgeCount; i++) {
 		const start = points[i]
 		const end = points[i + 1]
@@ -193,15 +187,20 @@ function appendPolylineSegments(
 			curve.getPoint((i + 0.5) / edgeCount, midpoint)
 			chord.set(start, end).closestPointToPoint(midpoint, true, nearest)
 			if (midpoint.distanceToSquared(nearest) > CURVE_TOLERANCE_SQUARED) {
-				positions.push(
-					start.x,
-					start.y,
-					start.z,
-					midpoint.x,
-					midpoint.y,
-					midpoint.z,
-				)
-				positions.push(midpoint.x, midpoint.y, midpoint.z, end.x, end.y, end.z)
+				previous.copy(start)
+				for (let step = 1; step < CURVE_SUBDIVISIONS; step++) {
+					curve.getPoint((i + step / CURVE_SUBDIVISIONS) / edgeCount, sample)
+					positions.push(
+						previous.x,
+						previous.y,
+						previous.z,
+						sample.x,
+						sample.y,
+						sample.z,
+					)
+					previous.copy(sample)
+				}
+				positions.push(previous.x, previous.y, previous.z, end.x, end.y, end.z)
 				continue
 			}
 		}
@@ -235,12 +234,19 @@ function compute({
 	)
 	const globe = createEmptyBatchedPositions()
 	const map = createEmptyBatchedPositions()
+	const globeTolerance =
+		Math.sqrt((4 * Math.PI) / (r_xyz.length / 3)) * SEA_SIMPLIFY_SPACING_SHARE
+	const mapTolerance = (globeTolerance * projection.halfWidth) / Math.PI
 	for (const corridor of buildTradeRouteCorridors(network)) {
+		const sea = corridor.kind === TRANSPORT.ROUTE_SEA
+		const globePoints = corridor.regions.map((region) =>
+			regionPositionGlobe(r_xyz, elevation, region, elevationVisible),
+		)
 		appendPolylineSegments(
 			globe[corridor.kind],
-			corridor.regions.map((region) =>
-				regionPositionGlobe(r_xyz, elevation, region, elevationVisible),
-			),
+			sea
+				? POLYLINE.simplify({ points: globePoints, tolerance: globeTolerance })
+				: globePoints,
 		)
 		const mapPoints = corridor.regions.map((region) =>
 			regionPositionMap(projection, r_xyz, elevation, region),
@@ -250,7 +256,12 @@ function compute({
 			halfWidth: projection.halfWidth,
 			repeatWidth: projection.repeatWidth,
 		})) {
-			appendPolylineSegments(map[corridor.kind], segment)
+			appendPolylineSegments(
+				map[corridor.kind],
+				sea
+					? POLYLINE.simplify({ points: segment, tolerance: mapTolerance })
+					: segment,
+			)
 		}
 	}
 	return { globe: toPositionSet(globe), map: toPositionSet(map) }

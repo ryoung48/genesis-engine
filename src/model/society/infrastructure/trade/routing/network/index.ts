@@ -1,12 +1,16 @@
 import { BUCKET_QUEUE } from "@/model/shared/bucket-queue"
 import { TIMING } from "@/model/shared/timing"
+import { ERAS } from "@/model/society/eras"
 import { PATHFIND } from "@/model/society/infrastructure/pathfinding"
 import { EDGE_USAGE } from "@/model/society/infrastructure/trade/routing/edge-usage"
 import { LAND_ELIGIBILITY } from "@/model/society/infrastructure/trade/routing/land/eligibility"
 import { LAND_ROUTES } from "@/model/society/infrastructure/trade/routing/land/index"
 import { ROUTE_MEMBERSHIP } from "@/model/society/infrastructure/trade/routing/membership"
 import { ROUTE_EDGES } from "@/model/society/infrastructure/trade/routing/network/edges/index"
-import type { RecordUsageParams } from "@/model/society/infrastructure/trade/routing/network/types"
+import type {
+	EraKnowledgeParams,
+	RecordUsageParams,
+} from "@/model/society/infrastructure/trade/routing/network/types"
 import { ROUTE_TUNING } from "@/model/society/infrastructure/trade/routing/route-tuning"
 import { SEA_ROUTES } from "@/model/society/infrastructure/trade/routing/sea/index"
 import type {
@@ -130,7 +134,10 @@ function createState({ world, inputs }: CreateRouteStateParams): RouteState {
 			landPassable,
 			provinceClusters,
 		}),
-		waterDepthPenalty: SEA_ROUTES.computeWaterDepthPenalty(state),
+		waterDepthPenalty: SEA_ROUTES.computeWaterDepthPenalty({
+			state,
+			planetRadiusKm: world.params.planetRadiusKm,
+		}),
 		workspace: createSearchWorkspace(state.regionProvince.length),
 		neighborWorkspace: SEA_ROUTES.createSeaNeighborWorkspace(
 			state.regionProvince.length,
@@ -167,11 +174,19 @@ function recordUsage({ state, route, delta }: RecordUsageParams): void {
 	if (route.kind === TRANSPORT.ROUTE_LAND_MAJOR)
 		EDGE_USAGE.recordPath({ ...params, counts: state.landMajorUsage })
 }
-function advance({ state, urbanPopulation }: AdvanceRoutesParams): RouteBatch {
+function advance({
+	state,
+	urbanPopulation,
+	knowledge,
+}: AdvanceRoutesParams): RouteBatch {
 	const started = performance.now()
 	const world = state.world
 	const before = state.pairs.map((work) => new Set(work.stored.keys()))
-	const changes = ROUTE_MEMBERSHIP.advance({ state, urbanPopulation })
+	const changes = ROUTE_MEMBERSHIP.advance({
+		state,
+		urbanPopulation,
+		knowledge,
+	})
 	const landStart = performance.now()
 	const landCandidates = LAND_ROUTES.collectLandCandidatesByKind({
 		state: world,
@@ -218,6 +233,8 @@ function advance({ state, urbanPopulation }: AdvanceRoutesParams): RouteBatch {
 			routes: added,
 			work: state.pairs[kind],
 			centers: state.centers,
+			majorMembership: state.membership[0],
+			urbanPopulation,
 		})
 		for (const route of added.slice(begin)) {
 			const key = PATHFIND.pairKey({
@@ -350,6 +367,7 @@ function computeRoutes(params: CreateRouteStateParams): RouteComputation {
 	const batch = advance({
 		state,
 		urbanPopulation: params.inputs.urbanPopulation,
+		knowledge: params.inputs.knowledge,
 	})
 	TIMING.append({
 		stage: "computeRoutes:appendLandRoutes",
@@ -373,7 +391,12 @@ function computeRoutes(params: CreateRouteStateParams): RouteComputation {
 		}),
 	}
 }
+function eraKnowledge({ era, count }: EraKnowledgeParams): Float32Array {
+	return new Float32Array(count).fill(ERAS.getEraConfig(era).knowledgeBaseline)
+}
+
 export const ROUTES = {
+	eraKnowledge,
 	computeRoutes,
 	createState,
 	advance,

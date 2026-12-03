@@ -13,13 +13,17 @@ import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 const PROVINCES = 1000
 
 it("dates crossing gates from the ungated farming clock independently of the requested start tech", () => {
-	const migration = vi.spyOn(MIGRATION, "compute")
+	const preparation = vi.spyOn(MIGRATION, "prepare")
+	const migration = vi.spyOn(MIGRATION, "spread")
 	const farming = vi.spyOn(FARMING, "compute")
+	const startClock = vi.spyOn(FARMING, "startClock")
 	const years: (readonly number[])[] = []
 	try {
 		for (const targetTechLevel of [0.5, 7.8]) {
+			preparation.mockClear()
 			migration.mockClear()
 			farming.mockClear()
+			startClock.mockClear()
 			GENERATE_WORLD.generateGenesisWorld({
 				params: {
 					...DEFAULT_WORLD_PARAMS,
@@ -30,16 +34,18 @@ it("dates crossing gates from the ungated farming clock independently of the req
 				},
 			})
 			expect(migration).toHaveBeenCalledTimes(2)
-			expect(farming).toHaveBeenCalledTimes(2)
+			expect(preparation).toHaveBeenCalledTimes(1)
+			expect(farming).toHaveBeenCalledTimes(1)
+			expect(startClock).toHaveBeenCalledTimes(1)
 			expect(migration.mock.calls[0][0].gateYears).toEqual([
 				-Infinity,
 				-Infinity,
 				-Infinity,
 			])
 			const clock = {
-				farming: farming.mock.results[0].value.startClock,
+				farming: startClock.mock.results[0].value,
 				areaKm2: migration.mock.results[0].value.result.areaKm2,
-				graph: migration.mock.calls[0][0].provinces,
+				graph: preparation.mock.calls[0][0].provinces,
 				horizonYear: 10000,
 			}
 			const expected = DESOLATE_CROSSINGS.gates.map(({ techLevel }) =>
@@ -53,8 +59,10 @@ it("dates crossing gates from the ungated farming clock independently of the req
 		}
 		expect(years[0]).toEqual(years[1])
 	} finally {
+		preparation.mockRestore()
 		migration.mockRestore()
 		farming.mockRestore()
+		startClock.mockRestore()
 	}
 }, 120000)
 

@@ -14,6 +14,7 @@ const nationBuckets: [number, number][] = [
 const eraConfigs: Record<SocietyEra, EraConfig> = {
 	paleolithic: {
 		id: "paleolithic",
+		knowledgeBaseline: -3,
 		label: "Paleolithic",
 		techLevel: 0,
 		migrationFalloff: 12,
@@ -21,6 +22,7 @@ const eraConfigs: Record<SocietyEra, EraConfig> = {
 	},
 	neolithic: {
 		id: "neolithic",
+		knowledgeBaseline: -2,
 		label: "Neolithic",
 		techLevel: 0.19,
 		migrationFalloff: 8,
@@ -28,6 +30,7 @@ const eraConfigs: Record<SocietyEra, EraConfig> = {
 	},
 	bronze: {
 		id: "bronze",
+		knowledgeBaseline: -1,
 		label: "Bronze Age",
 		techLevel: 0.56,
 		migrationFalloff: 5,
@@ -35,6 +38,7 @@ const eraConfigs: Record<SocietyEra, EraConfig> = {
 	},
 	iron: {
 		id: "iron",
+		knowledgeBaseline: 0,
 		label: "Iron Age",
 		techLevel: 1.42,
 		migrationFalloff: 3,
@@ -42,6 +46,7 @@ const eraConfigs: Record<SocietyEra, EraConfig> = {
 	},
 	lateMedieval: {
 		id: "lateMedieval",
+		knowledgeBaseline: 1,
 		label: "Late Medieval",
 		techLevel: 2.35,
 		migrationFalloff: 1.5,
@@ -49,6 +54,7 @@ const eraConfigs: Record<SocietyEra, EraConfig> = {
 	},
 	earlyModern: {
 		id: "earlyModern",
+		knowledgeBaseline: 2,
 		label: "Early Modern",
 		techLevel: 3.27,
 		migrationFalloff: 1.5,
@@ -56,6 +62,7 @@ const eraConfigs: Record<SocietyEra, EraConfig> = {
 	},
 	industrial: {
 		id: "industrial",
+		knowledgeBaseline: 3,
 		label: "Industrial",
 		techLevel: 4.24,
 		migrationFalloff: 1.5,
@@ -63,6 +70,7 @@ const eraConfigs: Record<SocietyEra, EraConfig> = {
 	},
 	information: {
 		id: "information",
+		knowledgeBaseline: 4,
 		label: "Information Age",
 		techLevel: 7.78,
 		migrationFalloff: 1.5,

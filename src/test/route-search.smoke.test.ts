@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { BUCKET_QUEUE } from "@/model/shared/bucket-queue"
 import { LAND_ELIGIBILITY } from "@/model/society/infrastructure/trade/routing/land/eligibility"
 import { ROUTE_TUNING } from "@/model/society/infrastructure/trade/routing/route-tuning"
+import { SEA_ROUTES } from "@/model/society/infrastructure/trade/routing/sea"
 
 describe("route bucket queue", () => {
 	it("preserves queue order after a queued distance decreases", () => {
@@ -52,6 +53,34 @@ describe("route bucket queue", () => {
 				}
 			}
 		}
+	})
+})
+
+describe("sea clearance penalty", () => {
+	it("keeps a hard coastal penalty, then tapers to zero over the clearance distance in half-unit steps", () => {
+		const regions = 9
+		const state = {
+			regionProvince: new Int32Array(regions),
+			regionIsLand: Uint8Array.from({ length: regions }, (_, i) =>
+				i === 0 ? 1 : 0,
+			),
+			regionAdjOffset: Int32Array.from({ length: regions + 1 }, (_, i) =>
+				Math.max(0, 2 * i - 1),
+			),
+			regionAdjList: Int32Array.from(
+				Array.from({ length: regions }, (_, i) =>
+					[i - 1, i + 1].filter((n) => n >= 0 && n < regions),
+				).flat(),
+			),
+		} as unknown as Parameters<
+			typeof SEA_ROUTES.computeWaterDepthPenalty
+		>[0]["state"]
+		const planetRadiusKm = 50 * Math.sqrt(regions / (4 * Math.PI))
+		const penalty = SEA_ROUTES.computeWaterDepthPenalty({
+			state,
+			planetRadiusKm,
+		})
+		expect(Array.from(penalty).slice(1)).toEqual([10, 1, 0.5, 0.5, 0, 0, 0, 0])
 	})
 })
 

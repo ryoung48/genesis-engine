@@ -1,9 +1,13 @@
+import { SPANNER } from "@/model/shared/spanner"
+import type { EdgeEndpoints } from "@/model/shared/spanner/types"
+import { SPANNING_TREE } from "@/model/shared/spanning-tree"
 import { UNITS } from "@/model/shared/units"
 import { URQUHART } from "@/model/shared/urquhart"
 import { PATHFIND } from "@/model/society/infrastructure/pathfinding"
 import { EDGE_USAGE } from "@/model/society/infrastructure/trade/routing/edge-usage"
 import type {
 	AppendLandRoutesParams,
+	FeederRootsParams,
 	LandCandidatesParams,
 	ProvinceLandClustersParams,
 	PushLandCandidateParams,
@@ -160,6 +164,22 @@ function pushLandCandidate({
 	})
 }
 
+function feederRoots({
+	candidates,
+	majorMembership,
+	urbanPopulation,
+}: FeederRootsParams): Uint8Array {
+	return SPANNING_TREE.anchoredRoots({
+		flags: Uint8Array.from(
+			candidates,
+			(candidate) => majorMembership[candidate.province],
+		),
+		weights: candidates.map(
+			(candidate) => urbanPopulation[candidate.province] ?? 0,
+		),
+	})
+}
+
 function appendLandRoutes({
 	state,
 	kind,
@@ -173,6 +193,8 @@ function appendLandRoutes({
 	routes,
 	work,
 	centers,
+	majorMembership,
+	urbanPopulation,
 }: AppendLandRoutesParams): void {
 	const maxLengthKm =
 		kind === TRANSPORT.ROUTE_LAND_MAJOR
@@ -193,10 +215,36 @@ function appendLandRoutes({
 			r_xyz: state.r_xyz,
 			center: centers.get(groupKey) as readonly [number, number, number],
 		})
-		const candidatePairs = URQUHART.buildUrquhartEdgesFromFlat(points).sort(
-			([sourceA, targetA], [sourceB, targetB]) =>
-				sourceA - sourceB || targetA - targetB,
-		)
+		const length = ({ a, b }: EdgeEndpoints) =>
+			Math.hypot(
+				points[2 * a] - points[2 * b],
+				points[2 * a + 1] - points[2 * b + 1],
+			)
+		const urquhart = URQUHART.buildUrquhartEdgesFromFlat(points)
+		const tree =
+			kind === TRANSPORT.ROUTE_LAND_MAJOR
+				? []
+				: SPANNING_TREE.grow({
+						flatPoints: points,
+						roots: feederRoots({
+							candidates,
+							majorMembership,
+							urbanPopulation,
+						}),
+					})
+		const candidatePairs = [
+			...tree,
+			...SPANNER.greedy({
+				count: candidates.length,
+				edges: urquhart,
+				seed: tree,
+				stretch:
+					kind === TRANSPORT.ROUTE_LAND_MAJOR
+						? ROUTE_TUNING.land.majorStretch
+						: ROUTE_TUNING.land.minorStretch,
+				length,
+			}),
+		]
 		for (const [sourceIndex, targetIndex] of candidatePairs) {
 			const source = candidates[sourceIndex]
 			const target = candidates[targetIndex]

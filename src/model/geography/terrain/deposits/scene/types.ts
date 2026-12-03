@@ -4,7 +4,6 @@ import type { GroundFields } from "@/model/geography/terrain/deposits/ground/typ
 import type { HostTables } from "@/model/geography/terrain/deposits/hosts/types"
 import type { RecordFields } from "@/model/geography/terrain/deposits/record/types"
 import type { SystemId } from "@/model/geography/terrain/deposits/systems/types"
-import type { SphereMesh } from "@/model/mesh/types"
 
 export interface SceneFields {
 	record: RecordFields
@@ -32,7 +31,6 @@ export interface Spot {
 }
 
 export interface Scene {
-	mesh: SphereMesh
 	numRegions: number
 	rows: Uint8Array
 	scale: Float32Array

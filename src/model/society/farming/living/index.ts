@@ -58,6 +58,7 @@ const MIXED_HERD_DELAY_YEARS = 30
 // (Crosby 1972, The Columbian Exchange). An e-folding time of 50 years puts
 // land and density at 95% of their capacity after 150 years.
 const COLONIAL_RAMP_YEARS = 50
+const CACHED_AGES = 100_000
 const MODE_CODES: PostFarmingMode[] = ["none", "farm", "herd"]
 
 function cropFit({ measures }: CropFitParams): Float64Array {
@@ -189,15 +190,36 @@ function mixedHerdAdoption({
 	return year > horizonYear ? MIGRATION.sentinel : year
 }
 
+// The tech-year solver reads these curves millions of times at the same
+// whole-year ages.
+function byAge(curve: (age: number) => number): (years: number) => number {
+	const cache = new Float64Array(CACHED_AGES).fill(Number.NaN)
+	return (years) => {
+		const age = Math.max(0, years)
+		if (age >= CACHED_AGES || !Number.isInteger(age)) return curve(age)
+		if (Number.isNaN(cache[age])) cache[age] = curve(age)
+		return cache[age]
+	}
+}
+
+const rampAt = byAge((age) => 1 - Math.exp(-age / RAMP_YEARS))
+const intensityAt = byAge((age) => 1 - Math.exp(-age / INTENSIFY_YEARS))
+const colonialRampAt = byAge((age) => 1 - Math.exp(-age / COLONIAL_RAMP_YEARS))
+const expansionAt = byAge(
+	(age) =>
+		rampAt(age) *
+		(EXPANSION_START +
+			(1 - EXPANSION_START) * (1 - Math.exp(-age / EXPANSION_YEARS))),
+)
+
 function density({ forage, capacity, years }: DensityParams): number {
-	const age = Math.max(0, years)
-	const ramp = 1 - Math.exp(-age / RAMP_YEARS)
-	const intensity = 1 - Math.exp(-age / INTENSIFY_YEARS)
-	return forage + Math.max(0, capacity - forage) * ramp * intensity
+	return (
+		forage + Math.max(0, capacity - forage) * rampAt(years) * intensityAt(years)
+	)
 }
 
 function colonialRamp({ years }: RampParams): number {
-	return 1 - Math.exp(-Math.max(0, years) / COLONIAL_RAMP_YEARS)
+	return colonialRampAt(years)
 }
 
 function colonialDensity({ forage, capacity, years }: DensityParams): number {
@@ -214,16 +236,11 @@ function farmDensity({ capacity }: FarmDensityParams): number {
 }
 
 function ramp({ years }: RampParams): number {
-	return 1 - Math.exp(-Math.max(0, years) / RAMP_YEARS)
+	return rampAt(years)
 }
 
 function expansion({ years }: RampParams): number {
-	const age = Math.max(0, years)
-	return (
-		ramp({ years: age }) *
-		(EXPANSION_START +
-			(1 - EXPANSION_START) * (1 - Math.exp(-age / EXPANSION_YEARS)))
-	)
+	return expansionAt(years)
 }
 
 function yieldFactor({ techLevel }: YieldFactorParams): number {

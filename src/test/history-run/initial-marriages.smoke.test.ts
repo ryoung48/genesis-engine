@@ -24,6 +24,13 @@ it("starts with marriage ties and unions retaining each senior's ruler", () => {
 		(note) => note.tag === "personal union formed",
 	)
 	expect(unions.length).toBeGreaterThan(0)
+	const nested = Array.from({ length: engine.P }, (_, p) => p).filter(
+		(p) =>
+			STATE.isSovereign({ state: engine, p }) &&
+			STATE.getRulerRelation({ state: engine, nation: p }) &&
+			STATE.hasSubjects({ state: engine, nation: p }),
+	)
+	expect(nested).toEqual([])
 	expect(unions.length).toBe(engine.unionGenerations.size)
 	for (const note of unions) {
 		const senior = note.data.senior as number
@@ -41,11 +48,24 @@ it("starts with marriage ties and unions retaining each senior's ruler", () => {
 		expect(
 			GOVERNMENT_CATALOG.systemOfIndex(engine.governmentType[junior]),
 		).toBe("single_heir")
-		expect(
-			STATE.getNationProvinces({ state: engine, root: senior }).length,
-		).toBeGreaterThanOrEqual(
-			STATE.getNationProvinces({ state: engine, root: junior }).length,
-		)
+		const first = unions.find((other) => other.data.senior === senior)
+		const overlord = [...engine.relationColumns[senior]].some((other) => {
+			const relation = STATE.getRelation({
+				state: engine,
+				a: senior,
+				b: other,
+			})
+			return relation !== STATE.rel.PU_JUNIOR && STATE.isSubjectLink(relation)
+		})
+		if (!overlord)
+			expect(
+				STATE.getNationProvinces({ state: engine, root: senior }).length,
+			).toBeGreaterThanOrEqual(
+				STATE.getNationProvinces({
+					state: engine,
+					root: first?.data.junior as number,
+				}).length,
+			)
 		expect(engine.unionGenerations.get(junior)).toBe(1)
 	}
 }, 120000)

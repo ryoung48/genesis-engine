@@ -16,103 +16,6 @@ import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 const TARGETS = [1.4, 3.15, 4.66, 6.2, 7.8]
 const SEEDS = [14963991, 777]
 
-it.each([
-	20, 60, 80,
-])("reserves %s border states inside the tribal quota before filling other families", (borders) => {
-	const count = 100
-	const forcedTribal = Uint8Array.from({ length: count }, (_, nation) =>
-		nation < borders ? 1 : 0,
-	)
-	const result = GOVERNMENT.assign({
-		seed: SEEDS[0],
-		seeds: Int32Array.from({ length: count }, (_, nation) => nation),
-		size: new Int32Array(count).fill(2),
-		waterAccess: new Uint8Array(count),
-		leadingTechLevel: 3.15,
-		migrationWave: undefined,
-		constraints: {
-			forcedTribal,
-			techLevel: new Float32Array(count).fill(2),
-			colonizers: new Uint8Array(count),
-		},
-	})
-	const families = [...result].map((type) =>
-		GOVERNMENT_CATALOG.familyOfIndex(type),
-	)
-	for (let nation = 0; nation < borders; nation++)
-		expect(families[nation]).toBe("tribal")
-	expect(families.filter((family) => family === "tribal")).toHaveLength(
-		Math.max(60, borders),
-	)
-	if (borders <= 60) {
-		for (const [family, count] of [
-			["monarchy", 38],
-			["republic", 1],
-			["theocracy", 1],
-		] as const)
-			expect(families.filter((value) => value === family)).toHaveLength(count)
-	}
-})
-
-it("makes inhabited stateless land borders tribal and tribal realms above 125 provinces federations", () => {
-	const monarchy = GOVERNMENT_CATALOG.indexOf("constitutional_monarchy")
-	const tribal = GOVERNMENT_CATALOG.indexOf("tribal_monarchy")
-	const federation = GOVERNMENT_CATALOG.indexOf("tribal_federation")
-	const governmentType = Uint8Array.of(
-		monarchy,
-		monarchy,
-		monarchy,
-		monarchy,
-		tribal,
-		tribal,
-		monarchy,
-		0,
-		0,
-		0,
-		0,
-		tribal,
-	)
-	const assignment = Int32Array.of(0, 1, 2, 3, 4, 5, 6, -1, -1, -1, -1, 5)
-	const isLand = new Uint8Array(12).fill(1)
-	isLand[10] = 0
-	const settled = new Uint8Array(12).fill(1)
-	settled[8] = 0
-	const desolate = new Uint8Array(12)
-	desolate[9] = 1
-	GOVERNMENT.frontiers({
-		techLevel: Float32Array.of(7.8, 7.8, 7.8, 7.8, 1, 1, 7.8, 0, 0, 0, 0, 1),
-		migrationWave: undefined,
-		nations: {
-			assignment,
-			seeds: Int32Array.of(0, 1, 2, 3, 4, 5, 6),
-			size: Int32Array.of(1, 1, 1, 1, 125, 126, 126),
-			nationColonizer: new Int32Array(7).fill(-1),
-			governmentType,
-		},
-		provinces: {
-			regionProvince: Int32Array.from({ length: 12 }, (_, r) => r),
-			desolate,
-		},
-		mesh: {
-			numRegions: 12,
-			adjOffset: Int32Array.of(0, 1, 2, 3, 4, 4, 4, 4, 5, 6, 7, 8, 8),
-			adjList: Int32Array.of(7, 8, 9, 10, 0, 1, 2, 3),
-		},
-		isLand,
-		settled,
-		waterAccess: new Uint8Array(12),
-		seed: SEEDS[0],
-		leadingTechLevel: 7.8,
-	})
-	expect(GOVERNMENT_CATALOG.familyOfIndex(governmentType[0])).toBe("tribal")
-	for (const type of governmentType.slice(1, 4))
-		expect(GOVERNMENT_CATALOG.familyOfIndex(type)).not.toBe("tribal")
-	expect(governmentType[4]).toBe(tribal)
-	expect(governmentType[5]).toBe(federation)
-	expect(GOVERNMENT_CATALOG.familyOfIndex(governmentType[6])).not.toBe("tribal")
-	expect(governmentType[11]).toBe(federation)
-})
-
 it("gives each catalog type one description and its listed succession rules", () => {
 	const { types, entries } = GOVERNMENT_CATALOG
 	expect(types).toHaveLength(21)
@@ -152,7 +55,6 @@ it("fills the apportioned family and type quotas when every realm is eligible", 
 	])
 	for (const leadingTechLevel of techLevels) {
 		const assigned = GOVERNMENT.assign({
-			constraints: null,
 			leadingTechLevel,
 			seed: SEEDS[0],
 			seeds,
@@ -193,57 +95,6 @@ it("combines the imperial and absolute monarchy shares at every anchor", () => {
 	])
 })
 
-it.each([
-	"frontier",
-	"water",
-	"uninhabited",
-	"desolate",
-	"ineligible",
-	"inland",
-])("prefers eligible coastal stateless borders within both budget pools: %s", (mode) => {
-	for (const newest of [false, true]) {
-		const nationColonizer = new Int32Array(3).fill(-1)
-		const isLand = new Uint8Array(4).fill(1)
-		const settled = new Uint8Array(4).fill(1)
-		const desolate = new Uint8Array(4)
-		if (mode === "water") isLand[3] = 0
-		if (mode === "uninhabited") settled[3] = 0
-		if (mode === "desolate") desolate[3] = 1
-		COLONIAL.assignColonialRelations({
-			seeds: Int32Array.of(0, 1, 2),
-			size: Int32Array.of(8, 1, 1),
-			assignment: Int32Array.of(0, 1, 2, -1),
-			regionProvince: Int32Array.of(0, 1, 2, 3),
-			regionAdjOffset: Int32Array.of(0, 0, 0, 1, 2),
-			regionAdjList: Int32Array.of(3, 2),
-			isLand,
-			settled,
-			desolate,
-			waterAccess: Uint8Array.of(2, 2, mode === "inland" ? 0 : 2, 0),
-			techLevel: Float32Array.of(7, 5, mode === "ineligible" ? 7 : 5, 0),
-			provinceSeeds: Int32Array.of(0, 1, 2, 3),
-			r_xyz: Float32Array.from(
-				[0, 1, 2, 2.1].flatMap((angle) => [
-					Math.cos(angle),
-					Math.sin(angle),
-					0,
-				]),
-			),
-			maxSpreadRad: 0.1,
-			colonialFraction: 0.1,
-			olderColonyShare: newest ? 0 : 1,
-			newestLandShare: newest ? 1 : 0,
-			contactYear: Int32Array.of(0, 100, 0, 0),
-			arrivalYear: new Int32Array(4),
-			nationColonizer,
-			colonyRoot: new Int32Array(3).fill(-1),
-		})
-		expect([...nationColonizer]).toEqual(
-			mode === "frontier" ? [-1, -1, 0] : [-1, 0, -1],
-		)
-	}
-})
-
 it("colonises less advanced realms that share no land border", () => {
 	const angles = [2.3, 1.4, 1.1, -1.8, 0.1, 0, 0.15, 0.4]
 	const seeds = Int32Array.from(angles, (_, index) => index)
@@ -252,9 +103,6 @@ it("colonises less advanced realms that share no land border", () => {
 	const nationColonizer = new Int32Array(seeds.length).fill(-1)
 	const techLevel = Float32Array.of(4, 4, 5, 6, 7, 4, 6.5, 4)
 	const geography = {
-		isLand: new Uint8Array(seeds.length).fill(1),
-		settled: new Uint8Array(seeds.length).fill(1),
-		desolate: new Uint8Array(seeds.length),
 		colonyRoot: new Int32Array(seeds.length).fill(-1),
 		seeds,
 		size,
@@ -274,6 +122,9 @@ it("colonises less advanced realms that share no land border", () => {
 			angles.flatMap((angle) => [Math.cos(angle), Math.sin(angle), 0]),
 		),
 		maxSpreadRad: 0.3,
+		governmentType: new Uint8Array(seeds.length).fill(
+			GOVERNMENT_CATALOG.indexOf("absolute_monarchy"),
+		),
 	}
 	COLONIAL.assignColonialRelations({ ...geography, nationColonizer })
 	const bordered = new Int32Array(seeds.length).fill(-1)
@@ -334,7 +185,7 @@ it("colonises less advanced realms that share no land border", () => {
 
 	const absolute = GOVERNMENT_CATALOG.indexOf("absolute_monarchy")
 	const governmentType = new Uint8Array(seeds.length).fill(absolute)
-	GOVERNMENT.fix({
+	const government = {
 		nations: {
 			seeds,
 			size,
@@ -342,11 +193,15 @@ it("colonises less advanced realms that share no land border", () => {
 			governmentType,
 			nationColonizer,
 		},
-		colonyRoot: new Int32Array(seeds.length).fill(-1),
 		techLevel,
 		leadingTechLevel: 7.8,
 		seed: SEEDS[0],
 		waterAccess,
+	}
+	GOVERNMENT.settle(government)
+	GOVERNMENT.fix({
+		...government,
+		colonyRoot: new Int32Array(seeds.length).fill(-1),
 	})
 	expect(
 		Array.from(governmentType, (index) =>
@@ -364,6 +219,37 @@ it("colonises less advanced realms that share no land border", () => {
 	])
 })
 
+it("bars tribal realms from colonising and lets them be colonised", () => {
+	const seeds = Int32Array.of(0, 1, 2)
+	const monarchy = GOVERNMENT_CATALOG.indexOf("absolute_monarchy")
+	const chiefdom = GOVERNMENT_CATALOG.indexOf("chiefdom")
+	const nationColonizer = new Int32Array(seeds.length).fill(-1)
+	COLONIAL.assignColonialRelations({
+		seeds,
+		size: Int32Array.of(8, 8, 8),
+		assignment: seeds,
+		regionProvince: seeds,
+		regionAdjOffset: new Int32Array(seeds.length + 1),
+		regionAdjList: new Int32Array(0),
+		colonialFraction: 1,
+		olderColonyShare: 1,
+		newestLandShare: 0,
+		contactYear: new Int32Array(seeds.length),
+		arrivalYear: new Int32Array(seeds.length),
+		waterAccess: new Uint8Array(seeds.length).fill(2),
+		techLevel: Float32Array.of(5, 3, 7),
+		provinceSeeds: seeds,
+		r_xyz: Float32Array.from(
+			[0, 1, 2].flatMap((angle) => [Math.cos(angle), Math.sin(angle), 0]),
+		),
+		maxSpreadRad: 0.3,
+		nationColonizer,
+		colonyRoot: new Int32Array(seeds.length).fill(-1),
+		governmentType: Uint8Array.of(monarchy, chiefdom, chiefdom),
+	})
+	expect(Array.from(nationColonizer)).toEqual([-1, 0, -1])
+})
+
 it("extends colonies inland under the same overlord and government", () => {
 	const seeds = Int32Array.of(0, 1, 2, 3, 4)
 	const size = Int32Array.of(8, 1, 1, 1, 1)
@@ -372,9 +258,6 @@ it("extends colonies inland under the same overlord and government", () => {
 	const nationColonizer = new Int32Array(seeds.length).fill(-1)
 	const colonyRoot = new Int32Array(seeds.length).fill(-1)
 	COLONIAL.assignColonialRelations({
-		isLand: new Uint8Array(seeds.length).fill(1),
-		settled: new Uint8Array(seeds.length).fill(1),
-		desolate: new Uint8Array(seeds.length),
 		seeds,
 		size,
 		assignment: seeds,
@@ -399,6 +282,9 @@ it("extends colonies inland under the same overlord and government", () => {
 		maxSpreadRad: 0.3,
 		nationColonizer,
 		colonyRoot,
+		governmentType: new Uint8Array(seeds.length).fill(
+			GOVERNMENT_CATALOG.indexOf("absolute_monarchy"),
+		),
 	})
 	expect(Array.from(nationColonizer)).toEqual([-1, 0, 0, 0, -1])
 	expect(Array.from(colonyRoot)).toEqual([-1, -1, 1, 1, -1])
@@ -428,10 +314,9 @@ it("extends colonies inland under the same overlord and government", () => {
 })
 
 it("exchanges compatible governments without changing type counts", () => {
-	const seeds = Int32Array.of(0, 1, 2, 3, 4, 5, 6, 7)
+	const seeds = Int32Array.of(0, 1, 2, 3, 4, 5)
 	const chiefdom = GOVERNMENT_CATALOG.indexOf("chiefdom")
 	const monarchy = GOVERNMENT_CATALOG.indexOf("elective_monarchy")
-	const colony = GOVERNMENT_CATALOG.indexOf("colonial_nation")
 	const governmentType = Uint8Array.of(
 		monarchy,
 		chiefdom,
@@ -439,20 +324,16 @@ it("exchanges compatible governments without changing type counts", () => {
 		chiefdom,
 		monarchy,
 		chiefdom,
-		colony,
-		monarchy,
 	)
-	const nationColonizer = Int32Array.of(-1, -1, -1, -1, -1, -1, 7, -1)
-	GOVERNMENT.fix({
+	GOVERNMENT.settle({
 		nations: {
 			seeds,
 			size: new Int32Array(seeds.length).fill(1),
 			assignment: seeds,
 			governmentType,
-			nationColonizer,
+			nationColonizer: new Int32Array(seeds.length).fill(-1),
 		},
-		colonyRoot: new Int32Array(8).fill(-1),
-		techLevel: Float32Array.of(1, 4, 1, 3, 2, 4, 0.5, 0.5),
+		techLevel: Float32Array.of(1, 4, 1, 3, 2, 4),
 		leadingTechLevel: 4.66,
 		seed: SEEDS[0],
 		waterAccess: new Uint8Array(seeds.length).fill(2),
@@ -463,8 +344,6 @@ it("exchanges compatible governments without changing type counts", () => {
 		chiefdom,
 		chiefdom,
 		monarchy,
-		monarchy,
-		colony,
 		monarchy,
 	])
 })
@@ -482,7 +361,7 @@ it("rerolls governments below their subtype minimum using the capital's tech lev
 		company,
 		constitutional,
 	)
-	GOVERNMENT.fix({
+	const government = {
 		nations: {
 			seeds: Int32Array.of(0, 1, 2, 3, 4, 5),
 			size: Int32Array.of(2, 1, 1, 1, 1, 1),
@@ -490,12 +369,14 @@ it("rerolls governments below their subtype minimum using the capital's tech lev
 			governmentType,
 			nationColonizer: Int32Array.of(-1, -1, -1, -1, 0, 0),
 		},
-		colonyRoot: new Int32Array(8).fill(-1),
 		techLevel: Float32Array.of(3.5, 4.66, 4, 5.64, 1, 4.66, 7.8),
 		leadingTechLevel: 7.8,
 		seed: SEEDS[0],
 		waterAccess: new Uint8Array(7).fill(2),
-	})
+	}
+	GOVERNMENT.settle(government)
+	governmentType.fill(company, 4, 6)
+	GOVERNMENT.fix({ ...government, colonyRoot: new Int32Array(6).fill(-1) })
 	expect(governmentType[0]).not.toBe(constitutional)
 	expect(
 		GOVERNMENT_TABLES.minimumCapitalTechLevel[
@@ -513,6 +394,31 @@ it("rerolls governments below their subtype minimum using the capital's tech lev
 	expect(governmentType[4]).toBe(company)
 	expect(governmentType[5]).toBe(company)
 	expect(governmentType[6]).toBe(governmentType[0])
+})
+
+it("makes tribal realms above 125 provinces federations", () => {
+	const seeds = Int32Array.of(0, 1, 2)
+	const tribal = GOVERNMENT_CATALOG.indexOf("tribal_monarchy")
+	const monarchy = GOVERNMENT_CATALOG.indexOf("elective_monarchy")
+	const governmentType = Uint8Array.of(tribal, tribal, monarchy)
+	GOVERNMENT.settle({
+		nations: {
+			seeds,
+			size: Int32Array.of(125, 126, 126),
+			assignment: seeds,
+			governmentType,
+			nationColonizer: new Int32Array(3).fill(-1),
+		},
+		techLevel: Float32Array.of(2, 2, 2),
+		leadingTechLevel: 4.66,
+		seed: SEEDS[0],
+		waterAccess: new Uint8Array(3),
+	})
+	expect(Array.from(governmentType)).toEqual([
+		tribal,
+		GOVERNMENT_CATALOG.indexOf("tribal_federation"),
+		monarchy,
+	])
 })
 
 it("keeps government through succession and inherits it on release", () => {
@@ -565,7 +471,7 @@ it("enforces the capital tech bounds across generated worlds", () => {
 	const cases = []
 	for (const seed of SEEDS) {
 		for (const targetTechLevel of TARGETS) {
-			const { nations, population, waterAccess, provinces, mesh, isLand } =
+			const { nations, population, waterAccess } =
 				GENERATE_WORLD.generateGenesisWorld({
 					params: {
 						...DEFAULT_WORLD_PARAMS,
@@ -575,11 +481,10 @@ it("enforces the capital tech bounds across generated worlds", () => {
 						tideLock: null,
 					},
 				})
-			if (!nations || !population || !waterAccess || !provinces)
+			if (!nations || !population || !waterAccess)
 				throw new Error("Missing generated society")
 			expect(nations.count).toBeGreaterThan(0)
 			const first = GOVERNMENT.assign({
-				constraints: null,
 				leadingTechLevel: targetTechLevel,
 				seed,
 				seeds: nations.seeds,
@@ -592,24 +497,6 @@ it("enforces the capital tech bounds across generated worlds", () => {
 				(capital) => nations.governmentType[capital],
 			)
 			const colonizers = new Set(nations.nationColonizer)
-			const frontier = new Set<number>()
-			for (let r = 0; r < mesh.numRegions; r++) {
-				const province = provinces.regionProvince[r]
-				if (
-					!isLand[r] ||
-					province < 0 ||
-					provinces.desolate[province] ||
-					population.population[province] <= 0 ||
-					nations.assignment[province] >= 0
-				)
-					continue
-				for (let j = mesh.adjOffset[r]; j < mesh.adjOffset[r + 1]; j++) {
-					const q = mesh.adjList[j]
-					const neighbor = provinces.regionProvince[q]
-					if (isLand[q] && neighbor >= 0 && nations.assignment[neighbor] >= 0)
-						frontier.add(nations.assignment[neighbor])
-				}
-			}
 			for (const [nation, capital] of nations.seeds.entries()) {
 				const type = GOVERNMENT_CATALOG.types[final[nation]]
 				expect(type).toBeDefined()
@@ -617,10 +504,6 @@ it("enforces the capital tech bounds across generated worlds", () => {
 				const tech = population.techLevel[capital]
 				if (family === "tribal" && nations.size[nation] > 125)
 					expect(type).toBe("tribal_federation")
-				if (frontier.has(nation)) {
-					expect(family).toBe("tribal")
-					continue
-				}
 				if (nations.nationColonizer[nation] < 0)
 					expect(tech).toBeGreaterThanOrEqual(
 						Math.fround(GOVERNMENT_TABLES.minimumCapitalTechLevel[type]),
@@ -657,48 +540,10 @@ it("enforces the capital tech bounds across generated worlds", () => {
 						nations.size.reduce((sum, size) => sum + size, 0),
 				}
 			}
-			const total = [...final].filter(
-				(index) => GOVERNMENT_CATALOG.familyOfIndex(index) !== "colonial",
-			).length
-			const shares = GOVERNMENT_TABLES.familyShares({
-				leadingTechLevel: targetTechLevel,
-			})
-			const quotas = MATH.apportion({
-				shares: shares.map(({ share }) => share),
-				total,
-			})
-			const targetCounts = Object.fromEntries(
-				shares.map(({ column }, index) => [column, quotas[index]]),
-			)
-			const minimumTribal = [...nations.seeds].filter(
-				(capital, nation) =>
-					frontier.has(nation) ||
-					(GOVERNMENT_CATALOG.familyOfIndex(final[nation]) !== "colonial" &&
-						!colonizers.has(nation) &&
-						population.techLevel[capital] < 1.33),
-			).length
-			const maximumTribal = [...nations.seeds].filter(
-				(capital, nation) =>
-					frontier.has(nation) ||
-					(GOVERNMENT_CATALOG.familyOfIndex(final[nation]) !== "colonial" &&
-						!colonizers.has(nation) &&
-						population.techLevel[capital] < 4),
-			).length
-			const actualTribal = [...final].filter(
-				(index) => GOVERNMENT_CATALOG.familyOfIndex(index) === "tribal",
-			).length
-			expect(actualTribal).toBe(
-				Math.max(minimumTribal, Math.min(maximumTribal, targetCounts.tribal)),
-			)
 			cases.push({
 				seed,
 				targetTechLevel,
 				realms: nations.count,
-				targetCounts,
-				minimumTribal,
-				maximumTribal,
-				frontierStates: frontier.size,
-				tribalTargetDeviation: actualTribal - targetCounts.tribal,
 				first: summarize(first),
 				final: summarize(final),
 			})

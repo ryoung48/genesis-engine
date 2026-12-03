@@ -1,4 +1,4 @@
-// Vendored from github.com/raguilar011095/planet_heightmap_generation@47edc28acc17719b6bed03e211d20eb87441c2be v2/js/climate/temperature.js (GPL-3.0, see LICENSE). Modified in chaos-machine: hot loops moved into top-level functions (forcingSweep, windSamples, monthsToSamples) and the albedo variety cached, computing the same values; OUTER 4 → 3 and OUTER_WARM 2 → 1 (fewer snow/ice outer iterations); the orbit, spin, size and year scaled through orbitOf, spinScaled and sizeScaled (the sea ice's time step by yearScale); the day cycle (diurnal.js); the surface albedos and the air's absorption; the cold-limit gray-body heat to space (coldOlr), never above a black body's; the locked planet's solve deflated (solver.js); a TEMP_SEA_ICE switch (0 = no sea ice); snow cover on land from the rain stage's snowfall (SNOW_COVER_MM).
+// Vendored from github.com/raguilar011095/planet_heightmap_generation@47edc28acc17719b6bed03e211d20eb87441c2be v2/js/climate/temperature.js (GPL-3.0, see LICENSE). Modified in chaos-machine: hot loops moved into top-level functions (forcingSweep, windSamples, monthsToSamples), invariant trigonometry hoisted, and albedo variety and output samples cached, computing the same values; OUTER 4 → 3 and OUTER_WARM 2 → 1 (fewer snow/ice outer iterations); the orbit, spin, size and year scaled through orbitOf, spinScaled and sizeScaled (the sea ice's time step by yearScale); the day cycle (diurnal.js); the surface albedos and the air's absorption; the cold-limit gray-body heat to space (coldOlr), never above a black body's; the locked planet's solve deflated (solver.js); a TEMP_SEA_ICE switch (0 = no sea ice); snow cover on land from the rain stage's snowfall (SNOW_COVER_MM).
 // Temperature stage: a seasonal energy-balance model on the climate grid. DOM-free.
 //
 //   C·∂T/∂t = S·(1 − α) − (A + B·T) + D·∇²T − γ·(u·∇)T
@@ -23,7 +23,7 @@ import { CLIMATEV2_CLOUD_RADIATION } from '../clouds/radiation/index.ts';
 import { CLIMATEV2_LOCKED_CLOUDS } from '../clouds/locked/index.ts';
 import { LatLonGrid, coarsenField, refineField, refineForDrawing, fillAcross } from './grid.js';
 import { insolationTable, zenithTable, dailyInsolation, orbitOf, sunAt, lockedSunAt, lockedTables, SOLAR_CONSTANT } from './insolation.js';
-import { HelmholtzSolver } from './solver.js';
+import { CLIMATEV2_AIR_MASSES } from '../air-masses/index.ts';
 import { CLIMATEV2_HARMONICS } from '../harmonics/index.ts';
 import { PARAMS } from './config.js';
 import { spinScaled } from './rotation.js';
@@ -46,6 +46,13 @@ const SEAWATER_HEAT_CAP = 1025 * 3990;      // J/m³/K
 // "too warm for clouds" (Worldbuilding Pasta 2022, "Climate Explorations: Obliquity", ExoPlaSim)
 const STORM_GRADIENT_K = 8;
 const NT = 12;                              // samples per year for what is evaluated in time (≥ 5 for 2 harmonics)
+const SAMPLE_COS = new Float64Array(NT), SAMPLE_SIN = new Float64Array(NT);
+const SAMPLE_COS2 = new Float64Array(NT), SAMPLE_SIN2 = new Float64Array(NT);
+for (let k = 0; k < NT; k++) {
+    const th = 2 * Math.PI * k / NT;
+    SAMPLE_COS[k] = Math.cos(th); SAMPLE_SIN[k] = Math.sin(th);
+    SAMPLE_COS2[k] = Math.cos(2 * th); SAMPLE_SIN2[k] = Math.sin(2 * th);
+}
 const OUTER = 3;                            // outer iterations (snow / ice, seasonal winds)
 const OUTER_LOCKED = 12;                   // … on a locked planet, whose cells start far from their steady state (Phase: locked)
 const OUTER_LOCKED_WARM = 10;              // … and from a previous run
@@ -56,7 +63,6 @@ const BLOCK_FLOOR = 0.5;        // the share of a face that stays open over any 
 const EXPOSURE_KM = 700;                    // km: how far upwind the sea still makes land maritime (e-folding) …
 const EXPOSURE_REACH_KM = 1330;             // … looked at this far upwind: the 4 grid steps it was fitted on at 3° (≈ 1.9 e-foldings)
 const CURRENT_ROW_DEG = 6;                  // °: the currents' warmth and cold are relative to the sea within this of latitude
-const AIR_CYCLES = 6;                       // multigrid cycles for the air masses (each month)
 const DRY_LAPSE = 9.8;                      // °C/km: air carried up or down warms or cools at the dry adiabatic rate
 const AIR_STABLE_SUN = SOLAR_CONSTANT / 10; // W/m² daily sunlight (top of the air) below which land's air lies stable (≈ 45° in midwinter) …
 const AIR_MIXED_SUN = SOLAR_CONSTANT / 5;   // … and above which convection mixes it (≈ 25° in midwinter)
@@ -226,17 +232,6 @@ function lockedSurface({ surf, Tk, harmonics, Q, landFrac, lat, w, h, olr, gEart
         }
     }
 }
-/**
- * The heat a locked planet's air carries between its day and night sides, as the unit-sphere diffusivity (W/m²/K)
- * the energy balance spreads it with. The overturning crosses the planet at the speed of the first baroclinic gravity
- * wave, c = N·H/π ≈ R·√T / (π·√c_p) (≈ 46 m/s at 255 K: Vallis 2017 §6; Pierrehumbert & Hammond 2019 §3), carrying
- * the column's heat C_air = c_p·p/g, so a diffusivity κ = η·c·R and D = C_air·κ / R² = η·C_air·c / R: more air carries
- * more, a bigger planet less. Rotation holds it back once the waves' Rossby radius c/2Ω falls below the planet's radius
- * R, as η = min(1, c / (2·Ω·R)) (Earth's own spin gives 0.05; a 20-day or longer orbit gives 1). Both are for a dry
- * troposphere, and stay so under thin air (unlike the rotating planet's spread, pressure.js, which keeps its latent part):
- * the dayside's water rains out in the substellar convection, so the nightside gets the dry static energy alone. The
- * sea and its ice, and the clouds, answer through the rest of the energy balance.
- */
 function lockedDiffusivity(orbit, radiusM) {
     const sBlack = 5.67e-8, tK = (SOLAR_CONSTANT * orbit.sunScale * (1 - ALBEDO_FOR_WAVES) / (4 * sBlack)) ** 0.25;
     const c = AIR_R * Math.sqrt(tK) / (Math.PI * Math.sqrt(AIR_CP));
@@ -446,7 +441,8 @@ export function energyBalanceTemperature() {
             if (sp > 0) gaussianSmooth(g, wS, tmpS, sp);
             for (let k = 0; k < n; k++) {
                 const th = 2 * Math.PI * (k + phase) / n, f = Tn.subarray(k * G, (k + 1) * G);
-                for (let c = 0; c < G; c++) f[c] = (1 - landFrac[c]) * (c0[c] + 2 * (c1r[c] * Math.cos(th) - c1i[c] * Math.sin(th)) + 2 * (c2r[c] * Math.cos(2 * th) - c2i[c] * Math.sin(2 * th)));
+                const co = Math.cos(th), sn = Math.sin(th), co2 = Math.cos(2 * th), sn2 = Math.sin(2 * th);
+                for (let c = 0; c < G; c++) f[c] = (1 - landFrac[c]) * (c0[c] + 2 * (c1r[c] * co - c1i[c] * sn) + 2 * (c2r[c] * co2 - c2i[c] * sn2));
                 if (sp > 0) { gaussianSmooth(g, f, tmpS, sp); for (let c = 0; c < G; c++) f[c] = wS[c] > 1e-3 ? f[c] / wS[c] : 0; }
                 else for (let c = 0; c < G; c++) f[c] = landFrac[c] < 1 ? f[c] / (1 - landFrac[c]) : 0;
                 for (let c = 0; c < G; c++) f[c] += offset[c];
@@ -501,8 +497,7 @@ export function energyBalanceTemperature() {
             for (let c = 0; c < G; c++) {
                 if (!(landFrac[c] > 0)) continue;
                 for (let k = 0; k < NT; k++) {
-                    const th = 2 * Math.PI * k / NT;
-                    Tm[k] = c0[c] + 2 * (c1r[c] * Math.cos(th) - c1i[c] * Math.sin(th)) + 2 * (c2r[c] * Math.cos(2 * th) - c2i[c] * Math.sin(2 * th)) - lapseEff[c] * surfKm[c];
+                    Tm[k] = c0[c] + 2 * (c1r[c] * SAMPLE_COS[k] - c1i[c] * SAMPLE_SIN[k]) + 2 * (c2r[c] * SAMPLE_COS2[k] - c2i[c] * SAMPLE_SIN2[k]) - lapseEff[c] * surfKm[c];
                 }
                 let swe = 0;
                 for (let turn = 0; turn < 2; turn++) for (let k = 0; k < NT; k++) {
@@ -708,44 +703,26 @@ export function energyBalanceTemperature() {
         // temperature — air coming down from a plateau warms as it sinks, air rising onto one cools. The
         // land's air is A; the sea's surface stays its own. Calm air goes nowhere, so a still interior keeps its own
         // temperature; islands and coasts downwind of the sea take the sea's air.
+        const sunCache = new Map();
         const cellSun = (t) => {
+            const cached = sunCache.get(t);
+            if (cached) return cached;
             const out = new Float64Array(G);
-            if (orbit.locked) { lockedSunAt(g.lat, g.lon, orbit, t, out, null); return out; }
-            const sun = sunAt(t, orbit);
-            for (let j = 0; j < h; j++) out.fill(dailyInsolation(g.lat[j] * Math.PI / 180, sun.delta, sun.s0), j * w, (j + 1) * w);
+            if (orbit.locked) lockedSunAt(g.lat, g.lon, orbit, t, out, null);
+            else {
+                const sun = sunAt(t, orbit);
+                for (let j = 0; j < h; j++) out.fill(dailyInsolation(g.lat[j] * Math.PI / 180, sun.delta, sun.s0), j * w, (j + 1) * w);
+            }
+            sunCache.set(t, out);
             return out;
         };
-        const airSolver = winds && P.TEMP_AIR_DARK_DAYS > 0 ? new HelmholtzSolver(g, 0, 0) : null;
+        const airOn = Boolean(winds && P.TEMP_AIR_DARK_DAYS > 0);
         // (the low air itself, not the weather aloft: a range blocks it fully — Pacific air stays out of the Great Plains)
-        const airFaces = airSolver && P.TEMP_BLOCK_KM > 0 ? ridgeFaces(ctx, core, g, ratio, landKm, P.TEMP_BLOCK_KM, 0) : null;
-        const airCache = new Map(), airA = new Float64Array(G), airAi = new Float64Array(G), airRhs = new Float64Array(G);
-        const airSig = new Float64Array(G), airU = new Float64Array(G), airV = new Float64Array(G), airTheta = new Float64Array(G);
+        const airFaces = airOn && P.TEMP_BLOCK_KM > 0 ? ridgeFaces(ctx, core, g, ratio, landKm, P.TEMP_BLOCK_KM, 0) : null;
+        const airCache = new Map();
         const airMass = (t, T) => {
-            let A = airCache.get(t);
-            if (!A) {
-                const qCell = cellSun(t);
-                const pos = t - 0.5, m0 = Math.floor(pos), fm = pos - m0, ma = ((m0 % 12) + 12) % 12, mb = (ma + 1) % 12;
-                const day = 86400, sSea = 1 / (P.TEMP_AIR_SEA_DAYS * day);
-                for (let j = 0; j < h; j++) {
-                    for (let i = 0; i < w; i++) {
-                        const c = j * w + i, f = landFrac[c], ice = iceRamp(T[c]);
-                        // stable where the ground loses more heat than the sun gives it (winter poleward of ≈ 45°): below
-                        // AIR_STABLE_SUN of daily sunlight, mixed above AIR_MIXED_SUN
-                        let x = (AIR_MIXED_SUN - qCell[c]) / (AIR_MIXED_SUN - AIR_STABLE_SUN); x = x <= 0 ? 0 : x >= 1 ? 1 : x;
-                        const dark = x * x * (3 - 2 * x), sLand = 1 / ((P.TEMP_AIR_SUN_DAYS + (P.TEMP_AIR_DARK_DAYS - P.TEMP_AIR_SUN_DAYS) * dark) * day);
-                        airSig[c] = f * sLand + (1 - f) * ((1 - ice) * sSea + ice * sLand);
-                        airTheta[c] = T[c] + (dryLapse - lapseEff[c]) * f * landKm[c];
-                        airRhs[c] = airSig[c] * airTheta[c];
-                        airU[c] = (1 - fm) * uM[ma * G + c] + fm * uM[mb * G + c]; airV[c] = (1 - fm) * vM[ma * G + c] + fm * vM[mb * G + c];
-                    }
-                }
-                airA.set(airTheta); airAi.fill(0);
-                airSolver.setOperator(airSig, zero, airU, airV, 1, airFaces);
-                airSolver.solve(airRhs, zero, airA, airAi, { maxCycles: AIR_CYCLES, tol: 1e-4 });
-                A = new Float64Array(G);
-                for (let c = 0; c < G; c++) A[c] = airA[c] - (dryLapse - lapseEff[c]) * landFrac[c] * landKm[c];
-                airCache.set(t, A);
-            }
+            const A = airCache.get(t);
+            if (!A) throw new Error('Missing air-mass sample');
             for (let c = 0; c < G; c++) if (landFrac[c] > 0) T[c] += landFrac[c] * (A[c] - T[c]);
         };
 
@@ -753,14 +730,18 @@ export function energyBalanceTemperature() {
         // near snowy or icy ground under a weak sun — the winter inversion, the air by the ground colder than the air
         // above it.
         const tmp = new Float64Array(G);
+        // Output harmonics and lapse rates are fixed; lazy ice/drawing reads reuse these samples.
+        const surfaceCache = [new Map(), new Map()];
         const surfaceAt = (t, withInversion) => {
+            const cache = surfaceCache[withInversion ? 1 : 0], cached = cache.get(t);
+            if (cached) return cached;
             const th = 2 * Math.PI * t / 12, co = Math.cos(th), sn = Math.sin(th), co2 = Math.cos(2 * th), sn2 = Math.sin(2 * th);
             const qCell = cellSun(t);
             const pos = t - 0.5, m0 = Math.floor(pos), fm = pos - m0, ma = ((m0 % 12) + 12) % 12, mb = (ma + 1) % 12;
             const U0sq = P.TEMP_INVERSION_WIND * P.TEMP_INVERSION_WIND;
             const ts = t * NT / 12, ks0 = Math.floor(ts) % NT, ks1 = (ks0 + 1) % NT, fs = ts - Math.floor(ts);
             for (let c = 0; c < G; c++) tmp[c] = c0[c] + 2 * (c1r[c] * co - c1i[c] * sn) + 2 * (c2r[c] * co2 - c2i[c] * sn2);
-            if (airSolver) airMass(t, tmp);
+            if (airOn) airMass(t, tmp);
             for (let j = 0; j < h; j++) {
                 for (let i = 0; i < w; i++) {
                     const c = j * w + i;
@@ -783,13 +764,30 @@ export function energyBalanceTemperature() {
                     tmp[c] = T;
                 }
             }
-            return tmp;
+            const out = new Float64Array(tmp);
+            cache.set(t, out);
+            return out;
         };
         // Back to the core grid: monthly sea-level temperature (no inversion: used for the sea surface), and the
         // surface air temperature at each grid cell's reference height
         const href = ctx.surface.meanLandKm;
         const domeG = new Float64Array(G);
         for (let c = 0; c < G; c++) { const p = perennial[c] = sheetOf(snowYear, c); lapseEff[c] = P.TEMP_PLATEAU_LAPSE + (P.TEMP_ICE_LAPSE - P.TEMP_PLATEAU_LAPSE) * p; domeG[c] = P.TEMP_ICE_DOME_KM * p; }
+        if (airOn) {
+            const times = [];
+            for (let m = 0; m < 12; m++) times.push(m + 0.5);
+            for (const a of ctx.anchorMonths) if (!times.includes(a + 0.5)) times.push(a + 0.5);
+            const fields = CLIMATEV2_AIR_MASSES.batch({
+                grid: { w, h, radiusM: g.radiusM },
+                jobs: times.map(time => ({ time, sun: cellSun(time) })),
+                c0, c1r, c1i, c2r, c2i, landFrac, landKm, lapseEff, uM, vM,
+                faces: airFaces, dryLapse,
+                iceWarmC: P.TEMP_ICE_WARM_C, iceColdC: P.TEMP_ICE_COLD_C,
+                stableSun: AIR_STABLE_SUN, mixedSun: AIR_MIXED_SUN,
+                sunDays: P.TEMP_AIR_SUN_DAYS, darkDays: P.TEMP_AIR_DARK_DAYS, seaDays: P.TEMP_AIR_SEA_DAYS,
+            });
+            times.forEach((time, index) => airCache.set(time, fields[index]));
+        }
         const lapseCore = new Float32Array(core.size), domeCore = new Float32Array(core.size);
         refine(g, core, ratio, lapseEff, lapseCore, 0);
         refine(g, core, ratio, domeG, domeCore, 0);
@@ -801,7 +799,7 @@ export function energyBalanceTemperature() {
         for (let m = 0; m < 12; m++) {
             const sl = surfaceAt(m + 0.5, false);
             refine(g, core, ratio, sl, monthlySL, m * core.size);
-            const air = surfaceAt(m + 0.5, true);                     // (surfaceAt's buffer is shared: sl is done with)
+            const air = surfaceAt(m + 0.5, true);
             refine(g, core, ratio, air, monthly, m * core.size);
             // (the inversion alone: a layer by the ground — the circulation reads the air above it)
             for (let c = 0, o = m * core.size; c < core.size; c++) inversion[o + c] = monthly[o + c] - monthlySL[o + c];
@@ -1013,10 +1011,11 @@ function forcingSweep(G, w, h, c0, c1r, c1i, c2r, c2i, Tk, Q, albBase, lat, dRad
         dryAll[c] = SURF_SNOW + (SNOW_OPEN - SURF_SNOW) * open;
     }
     for (let k = 0; k < NT; k++) {
-        const th = 2 * Math.PI * k / NT, co = Math.cos(th), sn = Math.sin(th), co2 = Math.cos(2 * th), sn2 = Math.sin(2 * th);
+        const co = SAMPLE_COS[k], sn = SAMPLE_SIN[k], co2 = SAMPLE_COS2[k], sn2 = SAMPLE_SIN2[k];
         for (let c = 0; c < G; c++) Tk[c] = c0[c] + 2 * (c1r[c] * co - c1i[c] * sn) + 2 * (c2r[c] * co2 - c2i[c] * sn2);
         for (let j = 0; j < h; j++) {
-            const sx = 1 / (R_PLANET * Math.cos(lat[j] * Math.PI / 180) * dRad), sy = 1 / (R_PLANET * dRad);
+            const rowWeight = Math.cos(lat[j] * Math.PI / 180);
+            const sx = 1 / (R_PLANET * rowWeight * dRad), sy = 1 / (R_PLANET * dRad);
             for (let i = 0; i < w; i++) {
                 const c = j * w + i, T = Tk[c], f = landFrac[c], q = Q[k * G + c], ab = albBase[k * G + c];
                 // (snow and ice follow the ground's and the sea's own temperature: on a locked planet the air's, offset by
@@ -1053,7 +1052,7 @@ function forcingSweep(G, w, h, c0, c1r, c1i, c2r, c2i, Tk, Q, albBase, lat, dRad
                 const down = Math.max(0, q * tr / (1 - R * as) - q * (1 - sLa) * (cloudT ? cloudT.land[k * G + c] : 0));
                 sunDown[k * G + c] = down; sunTaken[k * G + c] = down * (1 - landS);
                 if (budget) {
-                    const wl = Math.cos(lat[j] * Math.PI / 180), wq = wl * q, ar = f * SURF_LAND + (1 - f) * SURF_SEA, bare = tr * tr * ar / (1 - R * ar);
+                    const wl = rowWeight, wq = wl * q, ar = f * SURF_LAND + (1 - f) * SURF_SEA, bare = tr * tr * ar / (1 - R * ar);
                     const R1 = (ab - pressureSun.extra[k * G + c]) * airLeft[c], tr1 = Math.max(0, 1 - R1 - absorb + pressureSun.absorb);
                     budget.surfaceSun += wq * tr / (1 - R * as); budget.surfaceSun1 += wq * tr1 / (1 - R1 * as);
                     budget.sun += wq; budget.base += wq * R; budget.vary += wq * albVary[c]; budget.ground += wq * bare;

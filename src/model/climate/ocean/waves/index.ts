@@ -107,14 +107,9 @@ function fetch({ field: waveField, sea, windU, windV }: OceanFetchParams) {
 		const hx = r_xyz[3 * current]
 		const hy = r_xyz[3 * current + 1]
 		const hz = r_xyz[3 * current + 2]
-		const fx = py * hz - pz * hy
-		const fy = pz * hx - px * hz
-		const fz = px * hy - py * hx
-		const forwardLength = Math.hypot(fx, fy, fz)
-		if (!(forwardLength > 0)) break
-		const gx = fx / forwardLength
-		const gy = fy / forwardLength
-		const gz = fz / forwardLength
+		const gx = py * hz - pz * hy
+		const gy = pz * hx - px * hz
+		const gz = px * hy - py * hx
 		let best = -1
 		let bestEdge = -1
 		let bestDot = -Infinity

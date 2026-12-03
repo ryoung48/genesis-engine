@@ -16,17 +16,6 @@ import type { KnowledgeGraph } from "@/model/society/knowledge-diffusion/types"
 import type { SocietyEra } from "@/model/society/types"
 import { URBANIZATION } from "@/model/society/urbanization"
 
-const ERA_BASELINE: Record<SocietyEra, number> = {
-	paleolithic: -3,
-	neolithic: -2,
-	bronze: -1,
-	iron: 0,
-	lateMedieval: 1,
-	earlyModern: 2,
-	industrial: 3,
-	information: 4,
-}
-
 const DEFAULT_ERA_START_BASELINE = 0.42
 
 const GROWTH_CURVE = {
@@ -121,7 +110,7 @@ function heldMask({ state }: InitKnowledgeParams): Uint8Array {
 }
 
 function initKnowledge({ state }: InitKnowledgeParams): void {
-	const origin = ERA_BASELINE[state.era] - 1
+	const origin = eraBaseline(state.era) - 1
 	for (let p = 0; p < state.P; p++)
 		if (!state.desolate[p]) state.knowledgeCurrent[p] = origin
 	const years = KNOWLEDGE_DIFFUSION.spinUp({
@@ -221,7 +210,7 @@ function logisticsScale({ knee, troops }: LogisticsScaleParams): number {
 }
 
 function eraBaseline(era: SocietyEra): number {
-	return ERA_BASELINE[era]
+	return ERAS.getEraConfig(era).knowledgeBaseline
 }
 
 function startBaseline(era: SocietyEra): number {

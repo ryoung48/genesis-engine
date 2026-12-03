@@ -1,4 +1,5 @@
 import type { SphereMesh } from "@/model/mesh/types"
+import type { Crossing } from "@/model/society/migration/desolate-crossings/types"
 import type { SeaLink } from "@/model/society/migration/sea-links/types"
 import type { GenesisProvinces } from "@/model/society/types"
 
@@ -9,8 +10,34 @@ export interface OriginHint {
 	latDeg: number
 }
 
-export interface MigrationParams {
+export interface MigrationParams extends MigrationPreparationParams {
 	gateYears: readonly number[]
+}
+
+export interface MigrationPreparation {
+	active: Uint8Array
+	landGraph: GenesisProvinces
+	walk: WalkGraph
+	componentId: MigrationResult["componentId"]
+	landmassKm2: Float64Array
+	suitability: Float64Array
+	origin: number
+	originKm: Float64Array
+	crossings: Crossing[][]
+	seaLinks: SeaLink[][]
+	walkSeaLinks: SeaLink[][]
+	walkShelfLinks: SeaLink[][]
+	provinceDistance: (from: number, to: number) => number
+	horizonYear: number
+	diagnostics: MigrationResult["diagnostics"]
+}
+
+export interface MigrationSpreadParams {
+	preparation: MigrationPreparation
+	gateYears: readonly number[]
+}
+
+export interface MigrationPreparationParams {
 	provinces: GenesisProvinces
 	habitability: Float32Array
 	mesh: Pick<
@@ -82,6 +109,13 @@ export interface MigrationResult {
 	contactYear: Int32Array
 	diagnostics: MigrationDiagnostics
 }
+
+export interface BoundedTransitParams extends TransitParams {
+	// The arrival the edge has to beat to matter.
+	before: number
+}
+
+export type LandTransitParams = Omit<BoundedTransitParams, "kind">
 
 export interface MigrationOutput {
 	result: MigrationResult

@@ -10,6 +10,7 @@ import type {
 	AddNearestParams,
 	ApportionParams,
 	BestSpacedParams,
+	BoundedTransitParams,
 	CapabilityParams,
 	CoreSeedsParams,
 	CradleChoice,
@@ -21,12 +22,16 @@ import type {
 	HeldCoreParams,
 	HorizonParams,
 	IndexLinksParams,
+	LandTransitParams,
 	MatureScoreParams,
 	MigrationEdge,
 	MigrationOutput,
 	MigrationParams,
+	MigrationPreparation,
+	MigrationPreparationParams,
 	MigrationResult,
 	MigrationRoutes,
+	MigrationSpreadParams,
 	MigrationTrunk,
 	OriginHint,
 	RampYearsParams,
@@ -64,6 +69,7 @@ const LATE_SPEED_KM_PER_YEAR = 50
 const SPREAD_GROWTH_START_YEAR = -10000
 const SPREAD_GROWTH_END_YEAR = 1500
 const SPREAD_GROWTH_FACTOR = LATE_SPEED_KM_PER_YEAR / EARLY_SPEED_KM_PER_YEAR
+const PROGRESS_MARGIN = 0.001
 const TARGET_REFERENCE_KM2 = 1_000_000
 const TARGET_GAIN = 2
 
@@ -162,22 +168,27 @@ function yearAtSpreadProgress(progress: number): number {
 	return high
 }
 
+// Returns Infinity without solving for the year when it cannot beat `before`;
+// the margin is far wider than the solver's error.
 function landTransit({
 	sourceArrival,
 	distanceKm,
 	meanSuitability,
 	corridorBonus,
-}: Omit<TransitParams, "kind">): number {
+	before,
+}: LandTransitParams): number {
 	const distance = Math.max(1, distanceKm)
 	const speed =
 		(SUITABILITY_FLOOR + (1 - SUITABILITY_FLOOR) * meanSuitability) *
 		corridorBonus
 	const target =
 		spreadProgress(sourceArrival) + distance / (EARLY_SPEED_KM_PER_YEAR * speed)
-	return yearAtSpreadProgress(target)
+	return target > spreadProgress(before) + PROGRESS_MARGIN
+		? Infinity
+		: yearAtSpreadProgress(target)
 }
 
-function transit(input: TransitParams): number {
+function transitBefore(input: BoundedTransitParams): number {
 	const params = {
 		...input,
 		sourceArrival:
@@ -190,6 +201,10 @@ function transit(input: TransitParams): number {
 	return params.sourceArrival < SHELF_CLOSES_YEAR
 		? Math.min(landTransit(params), seaTransit(params))
 		: seaTransit(params)
+}
+
+function transit(input: TransitParams): number {
+	return transitBefore({ ...input, before: Infinity })
 }
 
 function waveOf({ year, horizonYear }: WaveParams): number {
@@ -380,7 +395,7 @@ function indexLinks({ count, links }: IndexLinksParams): SeaLink[][] {
 }
 
 function quantiles(values: number[]): number[] {
-	const sorted = [...values].sort((a, b) => a - b)
+	const sorted = Float64Array.from(values).sort()
 	return [0, 0.25, 0.5, 0.75, 1].map((q) =>
 		sorted.length ? sorted[Math.floor(q * (sorted.length - 1))] : 0,
 	)
@@ -447,8 +462,7 @@ function unitVector({ lonDeg, latDeg }: OriginHint): [number, number, number] {
 	]
 }
 
-function compute({
-	gateYears,
+function prepare({
 	provinces: all,
 	habitability,
 	mesh,
@@ -460,7 +474,7 @@ function compute({
 	planetRadiusKm,
 	seed,
 	horizonYear,
-}: MigrationParams): MigrationOutput {
+}: MigrationPreparationParams): MigrationPreparation {
 	const p = landGraph(all)
 	const walk = walkGraph(all)
 	const active = Uint8Array.from(p.desolate, (d) => (d ? 0 : 1))
@@ -589,11 +603,6 @@ function compute({
 			toRegion: p.seeds[b],
 			planetRadiusKm,
 		})
-	const continuousArrival = new Float64Array(p.count).fill(Infinity)
-	const predecessor = new Int32Array(p.count).fill(-1)
-	const edgeKind = new Uint8Array(p.count)
-	const arrivalTier = new Uint8Array(p.count)
-	const contact = new Float64Array(p.count).fill(Infinity)
 	let landEdges = 0
 	for (let i = 0; i < p.count; i++)
 		if (active[i])
@@ -612,6 +621,66 @@ function compute({
 		homelandRadiusKm: HOMELAND_RADIUS_KM,
 	})
 	landEdges += crossings.reduce((sum, links) => sum + links.length, 0) / 2
+	const lengths = open.links.map((link) => link.distanceKm)
+	const nominalSpacingKm = Math.sqrt(
+		(4 * Math.PI * planetRadiusKm ** 2) / Math.max(1, mesh.numRegions),
+	)
+	const areaKm2 = Float32Array.from(areas)
+	return {
+		active,
+		landGraph: { ...p, areaKm2 },
+		walk,
+		componentId: components.componentId,
+		landmassKm2,
+		suitability,
+		origin,
+		originKm,
+		crossings,
+		seaLinks,
+		walkSeaLinks,
+		walkShelfLinks,
+		provinceDistance,
+		horizonYear,
+		diagnostics: {
+			seaEdges: open.links.length,
+			shelfEdges: shelf.links.length,
+			landEdges,
+			seaLengthQuantiles: quantiles(lengths),
+			waterEdgeQuantiles: quantiles(open.waterEdgeLengths),
+			nominalSpacingKm,
+			gateSensitivityCounts: SEA_VOYAGE_KNOTS.slice(0, 3).map(
+				(tier) =>
+					lengths.filter((v) => Math.abs(v - tier.km) <= nominalSpacingKm)
+						.length,
+			),
+			suitabilityScale: scale,
+		},
+	}
+}
+
+function spread({
+	preparation,
+	gateYears,
+}: MigrationSpreadParams): MigrationOutput {
+	const {
+		active,
+		landGraph: p,
+		walk,
+		landmassKm2,
+		suitability,
+		origin,
+		originKm,
+		crossings,
+		walkSeaLinks,
+		walkShelfLinks,
+		provinceDistance,
+		horizonYear,
+	} = preparation
+	const continuousArrival = new Float64Array(p.count).fill(Infinity)
+	const predecessor = new Int32Array(p.count).fill(-1)
+	const edgeKind = new Uint8Array(p.count)
+	const arrivalTier = new Uint8Array(p.count)
+	const contact = new Float64Array(p.count).fill(Infinity)
 	if (origin >= 0) {
 		const heap = new PriorityHeap<number>()
 		continuousArrival[origin] = START_YEAR
@@ -643,7 +712,10 @@ function compute({
 			}
 			const visit = (edge: MigrationEdge) => {
 				const q = edge.destination
-				const arrival = transit({
+				const before = continuousArrival[q]
+				if (before <= entry.key) return
+				const arrival = transitBefore({
+					before,
 					sourceArrival: entry.key,
 					sourceOriginKm: originKm[source],
 					distanceKm: edge.distanceKm,
@@ -764,10 +836,6 @@ function compute({
 				predecessor[i] = predecessor[predecessor[i]]
 		}
 	}
-	const lengths = open.links.map((link) => link.distanceKm)
-	const nominalSpacingKm = Math.sqrt(
-		(4 * Math.PI * planetRadiusKm ** 2) / Math.max(1, mesh.numRegions),
-	)
 	const reached = horizon({
 		continuousArrival,
 		desolate: p.desolate,
@@ -776,32 +844,23 @@ function compute({
 	const result: MigrationResult = {
 		origin,
 		continuousArrival,
-		areaKm2: Float32Array.from(areas),
+		areaKm2: Float32Array.from(p.areaKm2),
 		predecessor,
 		edgeKind,
 		arrivalTier,
 		suitability,
-		componentId: components.componentId,
+		componentId: preparation.componentId,
 		...reached,
 		contactYear: Int32Array.from(reached.arrivalYear, (year, i) =>
 			year === SENTINEL ? SENTINEL : Math.ceil(contact[i]),
 		),
-		diagnostics: {
-			seaEdges: open.links.length,
-			shelfEdges: shelf.links.length,
-			landEdges,
-			seaLengthQuantiles: quantiles(lengths),
-			waterEdgeQuantiles: quantiles(open.waterEdgeLengths),
-			nominalSpacingKm,
-			gateSensitivityCounts: SEA_VOYAGE_KNOTS.slice(0, 3).map(
-				(tier) =>
-					lengths.filter((v) => Math.abs(v - tier.km) <= nominalSpacingKm)
-						.length,
-			),
-			suitabilityScale: scale,
-		},
+		diagnostics: preparation.diagnostics,
 	}
-	return { result, landGraph: p, seaLinks }
+	return { result, landGraph: p, seaLinks: preparation.seaLinks }
+}
+
+function compute({ gateYears, ...params }: MigrationParams): MigrationOutput {
+	return spread({ preparation: prepare(params), gateYears })
 }
 
 function matureScore({
@@ -1069,6 +1128,8 @@ export const MIGRATION = {
 	startYear: START_YEAR,
 	sentinel: SENTINEL,
 	compute,
+	prepare,
+	spread,
 	transit,
 	waveOf,
 	matureScore,

@@ -27,6 +27,11 @@ export interface RegionDistanceKmParams {
 	planetRadiusKm?: number
 }
 
+export type RegionCosineParams = Pick<
+	RegionDistanceKmParams,
+	"r_xyz" | "fromRegion" | "toRegion"
+>
+
 export interface SecondsPerYearParams {
 	/** [JUSTIFICATION] Callers pass the planet's own orbital and rotation settings, which may be unset. */
 	daysPerYear?: number

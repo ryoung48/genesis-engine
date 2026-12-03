@@ -42,3 +42,8 @@ export interface SeaNeighborPairsParams {
 	waterDepthPenalty: Float32Array
 	workspace: SeaNeighborWorkspace
 }
+
+export interface WaterDepthPenaltyParams {
+	state: RouteWorld
+	planetRadiusKm: number | undefined
+}

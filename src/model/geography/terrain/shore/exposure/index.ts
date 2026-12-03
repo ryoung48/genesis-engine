@@ -4,6 +4,7 @@ import type {
 	EffectiveFetchParams,
 	ExposureClassParams,
 	SeaExposureParams,
+	SeaExposuresKernelParams,
 	ShelterParams,
 	ShoreExposure,
 	ShoreExposureClass,
@@ -11,6 +12,7 @@ import type {
 } from "@/model/geography/terrain/shore/exposure/types"
 import { SHORE_CONFIG } from "@/model/geography/terrain/shore-config"
 import { MATH } from "@/model/shared/math/core"
+import { PARALLEL } from "@/model/shared/parallel"
 
 const C = SHORE_CONFIG
 const MONTHS = 12
@@ -85,6 +87,30 @@ function seaExposure({
 	return weightSum > 0 ? Math.sqrt(energySum / weightSum) : 0
 }
 
+function seaExposuresKernel({
+	start,
+	end,
+	seas,
+	seaIndex,
+	field,
+	windMonthly,
+	temperatureMonthly,
+	iceMinMonthly,
+	iceMaxMonthly,
+}: SeaExposuresKernelParams): void {
+	const numRegions = seaIndex.length
+	for (let i = start; i < end; i++)
+		seaIndex[seas[i]] = seaExposure({
+			field,
+			sea: seas[i],
+			numRegions,
+			windMonthly,
+			temperatureMonthly,
+			iceMinMonthly,
+			iceMaxMonthly,
+		})
+}
+
 function compute({
 	mesh,
 	isLand,
@@ -97,9 +123,46 @@ function compute({
 }: ShoreExposureParams): ShoreExposure {
 	const N = mesh.numRegions
 	const { adjOffset, adjList } = mesh
-	const field = OCEAN_WAVES.field({ mesh, openWater, planetRadiusKm })
+	const field = OCEAN_WAVES.field({
+		mesh: {
+			adjOffset: PARALLEL.shared(mesh.adjOffset),
+			adjList: PARALLEL.shared(mesh.adjList),
+			neighborDist: PARALLEL.shared(mesh.neighborDist),
+			r_xyz: PARALLEL.shared(mesh.r_xyz),
+		},
+		openWater: PARALLEL.shared(openWater),
+		planetRadiusKm,
+	})
 	const coastal = LANDMARKS.coastalLandMask({ mesh, isLand, openWater })
-	const seaIndex = new Float32Array(N).fill(-1)
+	const listed = new Uint8Array(N)
+	const found: number[] = []
+	for (let r = 0; r < N; r++) {
+		if (!coastal[r]) continue
+		for (let j = adjOffset[r]; j < adjOffset[r + 1]; j++) {
+			const sea = adjList[j]
+			if (!openWater[sea] || listed[sea]) continue
+			listed[sea] = 1
+			found.push(sea)
+		}
+	}
+	const seaIndex = PARALLEL.shared(new Float32Array(N))
+	PARALLEL.mapItems({
+		task: "shoreSeaExposures",
+		kernel: seaExposuresKernel,
+		count: found.length,
+		payload: {
+			seas: PARALLEL.shared(Int32Array.from(found)),
+			seaIndex,
+			field,
+			windMonthly: {
+				u: PARALLEL.shared(windMonthly.u),
+				v: PARALLEL.shared(windMonthly.v),
+			},
+			temperatureMonthly: PARALLEL.shared(temperatureMonthly),
+			iceMinMonthly: PARALLEL.shared(iceMinMonthly),
+			iceMaxMonthly: PARALLEL.shared(iceMaxMonthly),
+		},
+	})
 	const exposureOpenM = new Float32Array(N)
 	const exposureLeeM = new Float32Array(N)
 	for (let r = 0; r < N; r++) {
@@ -109,16 +172,6 @@ function compute({
 		for (let j = adjOffset[r]; j < adjOffset[r + 1]; j++) {
 			const sea = adjList[j]
 			if (!openWater[sea]) continue
-			if (seaIndex[sea] < 0)
-				seaIndex[sea] = seaExposure({
-					field,
-					sea,
-					numRegions: N,
-					windMonthly,
-					temperatureMonthly,
-					iceMinMonthly,
-					iceMaxMonthly,
-				})
 			open = Math.max(open, seaIndex[sea])
 			lee = Math.min(lee, seaIndex[sea])
 		}
@@ -146,4 +199,10 @@ function shelter({ exposureLeeM }: ShelterParams): Float32Array {
 	)
 }
 
-export const SHORE_EXPOSURE = { classes, compute, classOf, shelter }
+export const SHORE_EXPOSURE = {
+	classes,
+	compute,
+	classOf,
+	shelter,
+	seaExposuresKernel,
+}

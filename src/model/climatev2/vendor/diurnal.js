@@ -28,6 +28,7 @@
 // of heat and water with the ground (next round), the rain stage's evaporation and the ocean's wind stress feel
 // ⟨u′²⟩ on top of the monthly winds and their gusts (on Earth's day none: Earth's sea breezes are in those fits).
 
+import { PARALLEL } from '../../shared/parallel/index.ts';
 import { HelmholtzSolver } from './solver.js';
 import { LatLonGrid, coarsenField, refineField } from './grid.js';
 import { WET_MONTH_MM } from './temperature.js';
@@ -137,14 +138,89 @@ const earthRe = new Float64Array(HARMONICS), earthIm = new Float64Array(HARMONIC
 
 function sunRange(re, im, o) {
     let lo = Infinity, hi = -Infinity;
+    const r0 = re[o], r1 = re[o + 1], r2 = re[o + 2], r3 = re[o + 3];
+    const i0 = im[o], i1 = im[o + 1], i2 = im[o + 2], i3 = im[o + 3];
     for (let k = 0; k < SAMPLES; k++) {
+        const b = k * HARMONICS;
         let v = 0;
-        for (let n = 0; n < HARMONICS; n++) v += re[o + n] * COS[k * HARMONICS + n] - im[o + n] * SIN[k * HARMONICS + n];
+        v += r0 * COS[b] - i0 * SIN[b];
+        v += r1 * COS[b + 1] - i1 * SIN[b + 1];
+        v += r2 * COS[b + 2] - i2 * SIN[b + 2];
+        v += r3 * COS[b + 3] - i3 * SIN[b + 3];
         if (v < lo) lo = v;
         if (v > hi) hi = v;
     }
     return hi - lo;
 }
+
+function tileAt({ tiles, cell, kind }) {
+    const o = (cell * 3 + kind) * TILE_FIELDS, sf = surf[kind];
+    sf.sun = tiles[o]; sf.lamRad = tiles[o + 1]; sf.h = tiles[o + 2]; sf.lamLat = tiles[o + 3];
+    sf.inertia = tiles[o + 4]; sf.slab = tiles[o + 5]; sf.weather = tiles[o + 6]; sf.Tk = tiles[o + 7];
+    return sf;
+}
+
+function dayCycleTiles({ start, end, w, G, p, earthDay, omega, omegaE, orbit, landFrac, ice, harm, xr, xi, cos, sin, tiles, rangeL, rangeS, heatK, rectK, lowR, lowI, wind2On, offset: o }) {
+    const share = new Float64Array(3);
+    // each tile's air and ground, the range, the heating and the extra heat radiated
+    for (let c = start; c < end; c++) {
+        const j = (c / w) | 0, i = c - j * w;
+        share[LAND] = landFrac[c]; share[WATER] = (1 - landFrac[c]) * (1 - ice[c]); share[ICE] = (1 - landFrac[c]) * ice[c];
+        let rect = 0;
+        for (let q = 0; q < 3; q++) {
+            const sf = tileAt({ tiles, cell: c, kind: q });
+            let varP = 0, varE = 0;
+            for (let n = 1; n <= HARMONICS; n++) {
+                const z = tileResponse(sf, n * omega, p, orbit.pressureScale, resp[q]), S = harm[j * HARMONICS + n - 1] * sf.sun;
+                // the solved harmonics bring the free air's T_f (back in the cell's own phase: × e^{−i n lon})
+                let fRe = 0, fIm = 0;
+                if (n <= SOLVED) {
+                    const cr = cos[i * SOLVED + n - 1], ci = sin[i * SOLVED + n - 1], xR = xr[(n - 1) * G + c], xI = xi[(n - 1) * G + c];
+                    fRe = xR * cr + xI * ci; fIm = xI * cr - xR * ci;
+                }
+                const k = p.AIR_LOSS, nRe = sf.h * S * z.igRe + k * fRe, nIm = sf.h * S * z.igIm + k * fIm;
+                const aRe = nRe * z.iaRe - nIm * z.iaIm, aIm = nRe * z.iaIm + nIm * z.iaRe;               // T_a
+                const mRe = S + sf.h * aRe, mIm = sf.h * aIm;
+                const sRe = mRe * z.igRe - mIm * z.igIm, sIm = mRe * z.igIm + mIm * z.igRe;               // T_s
+                taRe[q * HARMONICS + n - 1] = aRe; taIm[q * HARMONICS + n - 1] = aIm;
+                if (wind2On && n <= SOLVED && share[q] > 0) {
+                    // the cell's air by the ground, back in the field's phase (× e^{i n lon}), for the winds below
+                    const cr = cos[i * SOLVED + n - 1], ci = sin[i * SOLVED + n - 1];
+                    lowR[(n - 1) * G + c] += share[q] * (aRe * cr - aIm * ci); lowI[(n - 1) * G + c] += share[q] * (aRe * ci + aIm * cr);
+                }
+                varP += (sRe * sRe + sIm * sIm) / 2;
+                if (!earthDay) {
+                    const zE = tileResponse(sf, n * omegaE, p, orbit.pressureScale, respE[q]);
+                    const eRe = sf.h * S * zE.igRe, eIm = sf.h * S * zE.igIm;
+                    const a2Re = eRe * zE.iaRe - eIm * zE.iaIm, a2Im = eRe * zE.iaIm + eIm * zE.iaRe;
+                    const m2Re = S + sf.h * a2Re, m2Im = sf.h * a2Im;
+                    const s2Re = m2Re * zE.igRe - m2Im * zE.igIm, s2Im = m2Re * zE.igIm + m2Im * zE.igRe;
+                    varE += (s2Re * s2Re + s2Im * s2Im) / 2;
+                }
+            }
+            const sunR = sunRange(taRe, taIm, q * HARMONICS), range = Math.sqrt(sunR * sunR + sf.weather * sf.weather);
+            if (q === LAND) {
+                rangeL[o + c] = range;
+                if (heatK) {
+                    // the land's own range on an Earth day (its free air barely moves on one)
+                    for (let n = 1; n <= HARMONICS; n++) {
+                        const zE = tileResponse(sf, n * omegaE, p, orbit.pressureScale, respE[q]), S = harm[j * HARMONICS + n - 1] * sf.sun;
+                        const eRe = sf.h * S * zE.igRe, eIm = sf.h * S * zE.igIm;
+                        earthRe[n - 1] = eRe * zE.iaRe - eIm * zE.iaIm;
+                        earthIm[n - 1] = eRe * zE.iaIm + eIm * zE.iaRe;
+                    }
+                    const earthR = sunRange(earthRe, earthIm, 0);
+                    heatK[o + c] = earthR > 1e-6 ? sunR / earthR : 1;
+                }
+            } else if (q === WATER) rangeS[o + c] = range;
+            else rangeS[o + c] = (1 - ice[c]) * rangeS[o + c] + ice[c] * range;
+            if (rectK) rect += share[q] * 6 * p.EMISSIVITY * SIGMA * sf.Tk * sf.Tk * (varP - varE);
+        }
+        if (rectK) rectK[o + c] = rect;
+    }
+}
+
+export const DIURNAL_KERNELS = { tiles: dayCycleTiles };
 
 export function dayCycle({ g, P, orbit, landFrac, gamma, airAt, windAt, rainAt, cloudAt, iceAt, wind2Prev = null, params = DIURNAL_PARAMS }) {
     const { w, h } = g, G = g.size, p = params, earthDay = orbit.solarDayScale === 1, R_PLANET = g.radiusM, airCap = AIR_COLUMN_HEAT_CAP * orbit.pressureScale / orbit.gravityScale;
@@ -158,24 +234,20 @@ export function dayCycle({ g, P, orbit, landFrac, gamma, airAt, windAt, rainAt, 
     const ratio = Math.max(1, Math.round(FIELD_GRID_DEG / g.step)), gc = ratio > 1 ? new LatLonGrid(g.step * ratio, g.radiusM) : g, Gc = gc.size;
     const toC = (src) => ratio > 1 ? coarsenField(g, gc, ratio, src) : src;
     const solver = new HelmholtzSolver(gc, P.TEMP_DIFFUSIVITY + waves, P.TEMP_DIFFUSIVITY_EW + waves);
-    const cos = new Float64Array(w * SOLVED), sin = new Float64Array(w * SOLVED);
+    const cos = PARALLEL.shared(new Float64Array(w * SOLVED)), sin = PARALLEL.shared(new Float64Array(w * SOLVED));
     for (let i = 0; i < w; i++) for (let n = 1; n <= SOLVED; n++) { const a = n * g.lon[i] * Math.PI / 180; cos[i * SOLVED + n - 1] = Math.cos(a); sin[i * SOLVED + n - 1] = Math.sin(a); }
     const K = DAY_TIMES.length;
-    const rangeL = new Float64Array(K * G), rangeS = new Float64Array(K * G), heatK = earthDay ? null : new Float64Array(K * G), rectK = earthDay ? null : new Float64Array(K * G);
+    const sharedLand = PARALLEL.shared(landFrac);
+    const rangeL = PARALLEL.shared(new Float64Array(K * G)), rangeS = PARALLEL.shared(new Float64Array(K * G)), heatK = earthDay ? null : PARALLEL.shared(new Float64Array(K * G)), rectK = earthDay ? null : PARALLEL.shared(new Float64Array(K * G));
     const sr = new Float64Array(G), si = new Float64Array(G), fr = new Float64Array(G), fi = new Float64Array(G);
-    const xr = new Float64Array(SOLVED * G), xi = new Float64Array(SOLVED * G);
+    const xr = PARALLEL.shared(new Float64Array(SOLVED * G)), xi = PARALLEL.shared(new Float64Array(SOLVED * G));
     const xrC = new Float64Array(SOLVED * Gc), xiC = new Float64Array(SOLVED * Gc);
-    const harm = new Float64Array(HARMONICS * h), tmp = new Float64Array(HARMONICS);
+    const harm = PARALLEL.shared(new Float64Array(HARMONICS * h)), tmp = new Float64Array(HARMONICS);
     const share = new Float64Array(3);
     const landC = toC(landFrac), wind2K = earthDay ? null : new Float64Array(K * G), wind2C = new Float64Array(Gc);
-    const tiles = new Float64Array(3 * TILE_FIELDS * G);
-    const tileAt = (c, q) => {
-        const o = (c * 3 + q) * TILE_FIELDS, sf = surf[q];
-        sf.sun = tiles[o]; sf.lamRad = tiles[o + 1]; sf.h = tiles[o + 2]; sf.lamLat = tiles[o + 3];
-        sf.inertia = tiles[o + 4]; sf.slab = tiles[o + 5]; sf.weather = tiles[o + 6]; sf.Tk = tiles[o + 7];
-        return sf;
-    };
-    const lowR = new Float64Array(SOLVED * G), lowI = new Float64Array(SOLVED * G), lowRC = new Float64Array(SOLVED * Gc), lowIC = new Float64Array(SOLVED * Gc);
+    const tiles = PARALLEL.shared(new Float64Array(3 * TILE_FIELDS * G));
+
+    const lowR = PARALLEL.shared(new Float64Array(SOLVED * G)), lowI = PARALLEL.shared(new Float64Array(SOLVED * G)), lowRC = new Float64Array(SOLVED * Gc), lowIC = new Float64Array(SOLVED * Gc);
     for (let s = 0; s < K; s++) {
         const t = DAY_TIMES[s], sun = sunAt(t, orbit), T = airAt(t), { u, v } = windAt(t), rain = rainAt(t), ice = iceAt(t), clouds = cloudAt(t);
         // (the wind the exchange feels: the month's mean and, from the previous round, the day's own swing)
@@ -200,7 +272,7 @@ export function dayCycle({ g, P, orbit, landFrac, gamma, airAt, windAt, rainAt, 
                 let dRe = 0, dIm = 0, bRe = 0, bIm = 0;
                 for (let q = 0; q < 3; q++) {
                     if (!(share[q] > 0)) continue;
-                    const sf = tileAt(c, q), z = tileResponse(sf, wn, p, orbit.pressureScale, resp[q]);
+                    const sf = tileAt({ tiles, cell: c, kind: q }), z = tileResponse(sf, wn, p, orbit.pressureScale, resp[q]);
                     // k² / Z_a and k h S / (Z_g Z_a), weighted by the tile's share
                     const k = p.AIR_LOSS, S = a * sf.sun;
                     dRe += share[q] * k * k * z.iaRe; dIm += share[q] * k * k * z.iaIm;
@@ -219,62 +291,12 @@ export function dayCycle({ g, P, orbit, landFrac, gamma, airAt, windAt, rainAt, 
         }
         const o = s * G;
         if (wind2K) { lowR.fill(0); lowI.fill(0); }
-        // each tile's air and ground, the range, the heating and the extra heat radiated
-        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-            const c = j * w + i;
-            share[LAND] = landFrac[c]; share[WATER] = (1 - landFrac[c]) * (1 - ice[c]); share[ICE] = (1 - landFrac[c]) * ice[c];
-            let rect = 0;
-            for (let q = 0; q < 3; q++) {
-                const sf = tileAt(c, q);
-                let varP = 0, varE = 0;
-                for (let n = 1; n <= HARMONICS; n++) {
-                    const z = tileResponse(sf, n * omega, p, orbit.pressureScale, resp[q]), S = harm[j * HARMONICS + n - 1] * sf.sun;
-                    // the solved harmonics bring the free air's T_f (back in the cell's own phase: × e^{−i n lon})
-                    let fRe = 0, fIm = 0;
-                    if (n <= SOLVED) {
-                        const cr = cos[i * SOLVED + n - 1], ci = sin[i * SOLVED + n - 1], xR = xr[(n - 1) * G + c], xI = xi[(n - 1) * G + c];
-                        fRe = xR * cr + xI * ci; fIm = xI * cr - xR * ci;
-                    }
-                    const k = p.AIR_LOSS, nRe = sf.h * S * z.igRe + k * fRe, nIm = sf.h * S * z.igIm + k * fIm;
-                    const aRe = nRe * z.iaRe - nIm * z.iaIm, aIm = nRe * z.iaIm + nIm * z.iaRe;               // T_a
-                    const mRe = S + sf.h * aRe, mIm = sf.h * aIm;
-                    const sRe = mRe * z.igRe - mIm * z.igIm, sIm = mRe * z.igIm + mIm * z.igRe;               // T_s
-                    taRe[q * HARMONICS + n - 1] = aRe; taIm[q * HARMONICS + n - 1] = aIm;
-                    if (wind2K && n <= SOLVED && share[q] > 0) {
-                        // the cell's air by the ground, back in the field's phase (× e^{i n lon}), for the winds below
-                        const cr = cos[i * SOLVED + n - 1], ci = sin[i * SOLVED + n - 1];
-                        lowR[(n - 1) * G + c] += share[q] * (aRe * cr - aIm * ci); lowI[(n - 1) * G + c] += share[q] * (aRe * ci + aIm * cr);
-                    }
-                    varP += (sRe * sRe + sIm * sIm) / 2;
-                    if (!earthDay) {
-                        const zE = tileResponse(sf, n * omegaE, p, orbit.pressureScale, respE[q]);
-                        const eRe = sf.h * S * zE.igRe, eIm = sf.h * S * zE.igIm;
-                        const a2Re = eRe * zE.iaRe - eIm * zE.iaIm, a2Im = eRe * zE.iaIm + eIm * zE.iaRe;
-                        const m2Re = S + sf.h * a2Re, m2Im = sf.h * a2Im;
-                        const s2Re = m2Re * zE.igRe - m2Im * zE.igIm, s2Im = m2Re * zE.igIm + m2Im * zE.igRe;
-                        varE += (s2Re * s2Re + s2Im * s2Im) / 2;
-                    }
-                }
-                const sunR = sunRange(taRe, taIm, q * HARMONICS), range = Math.sqrt(sunR * sunR + sf.weather * sf.weather);
-                if (q === LAND) {
-                    rangeL[o + c] = range;
-                    if (heatK) {
-                        // the land's own range on an Earth day (its free air barely moves on one)
-                        for (let n = 1; n <= HARMONICS; n++) {
-                            const zE = tileResponse(sf, n * omegaE, p, orbit.pressureScale, respE[q]), S = harm[j * HARMONICS + n - 1] * sf.sun;
-                            const eRe = sf.h * S * zE.igRe, eIm = sf.h * S * zE.igIm;
-                            earthRe[n - 1] = eRe * zE.iaRe - eIm * zE.iaIm;
-                            earthIm[n - 1] = eRe * zE.iaIm + eIm * zE.iaRe;
-                        }
-                        const earthR = sunRange(earthRe, earthIm, 0);
-                        heatK[o + c] = earthR > 1e-6 ? sunR / earthR : 1;
-                    }
-                } else if (q === WATER) rangeS[o + c] = range;
-                else rangeS[o + c] = (1 - ice[c]) * rangeS[o + c] + ice[c] * range;
-                if (rectK) rect += share[q] * 6 * p.EMISSIVITY * SIGMA * sf.Tk * sf.Tk * (varP - varE);
-            }
-            if (rectK) rectK[o + c] = rect;
-        }
+        PARALLEL.mapCells({
+            task: 'dayCycleTiles', kernel: dayCycleTiles, count: G,
+            payload: { w, G, p, earthDay, omega, omegaE, orbit,
+                landFrac: sharedLand, ice: PARALLEL.shared(ice), harm, xr, xi, cos, sin, tiles,
+                rangeL, rangeS, heatK, rectK, lowR, lowI, wind2On: Boolean(wind2K), offset: o },
+        });
         // the winds the day's pressure drives (their mean square over the day)
         if (wind2K) {
             for (let n = 0; n < SOLVED; n++) {

@@ -1,7 +1,9 @@
 import { MATH } from "@/model/shared/math/core"
+import { PARALLEL } from "@/model/shared/parallel"
 import { UNITS } from "@/model/shared/units"
 import type {
 	CrossingYearParams,
+	NearestShoresKernelParams,
 	OpenOceanYearParams,
 	RoutesParams,
 	VoyageKnot,
@@ -61,48 +63,104 @@ function crossingYear({ distanceKm, knotYears }: CrossingYearParams): number {
 // links cannot express. The line is not checked to stay over ocean: the
 // nearest coast of each landmass is the shortest line to it, and a landmass
 // in the way is a nearer landmass that the herds cross to first.
+// For each coastal province in the range, the nearest coastal province of every
+// other landmass, written to that province's row of `nearest`.
+function nearestShoresKernel({
+	start,
+	end,
+	coastal,
+	seeds,
+	landmassId,
+	r_xyz,
+	planetRadiusKm,
+	landmasses,
+	nearest,
+	nearestKm,
+}: NearestShoresKernelParams): void {
+	const nearestCosine = new Float64Array(landmasses)
+	for (let i = start; i < end; i++) {
+		const a = coastal[i]
+		const row = i * landmasses
+		nearest.fill(-1, row, row + landmasses)
+		nearestKm.fill(Infinity, row, row + landmasses)
+		nearestCosine.fill(-Infinity)
+		const own = landmassId[a]
+		for (const b of coastal) {
+			const landmass = landmassId[b]
+			if (landmass === own) continue
+			// Distance only falls as the cosine rises, so most pairs need no arc.
+			const cosine = UNITS.regionCosine({
+				r_xyz,
+				fromRegion: seeds[a],
+				toRegion: seeds[b],
+			})
+			if (cosine <= nearestCosine[landmass]) continue
+			const km = UNITS.regionDistanceKm({
+				r_xyz,
+				fromRegion: seeds[a],
+				toRegion: seeds[b],
+				planetRadiusKm,
+			})
+			if (km < nearestKm[row + landmass]) {
+				nearestKm[row + landmass] = km
+				nearest[row + landmass] = b
+				nearestCosine[landmass] = cosine
+			}
+		}
+	}
+}
+
+// Direct ocean routes: from every coastal province, one route to the nearest
+// coastal province of every other landmass within range. Shipped livestock
+// sailed straight to a far shore rather than hopping between adjacent shores
+// (the 1493 stock went from Spain to Hispaniola), which the adjacent sea
+// links cannot express. The line is not checked to stay over ocean: the
+// nearest coast of each landmass is the shortest line to it, and a landmass
+// in the way is a nearer landmass that the herds cross to first.
 function routes({
 	provinces,
 	r_xyz,
 	planetRadiusKm,
 	traversable,
 }: RoutesParams): VoyageRoutes {
-	const coastal: number[] = []
+	const found: number[] = []
 	for (let p = 0; p < provinces.count; p++)
-		if (traversable[p] && provinces.waterAccess[p] === COAST) coastal.push(p)
+		if (traversable[p] && provinces.waterAccess[p] === COAST) found.push(p)
+	const coastal = PARALLEL.shared(Int32Array.from(found))
 	const landmasses = Math.max(0, ...provinces.landmassId) + 1
-	const nearest = new Int32Array(landmasses)
-	const nearestKm = new Float64Array(landmasses)
+	const nearest = PARALLEL.shared(new Int32Array(coastal.length * landmasses))
+	const nearestKm = PARALLEL.shared(
+		new Float64Array(coastal.length * landmasses),
+	)
+	PARALLEL.mapItems({
+		task: "nearestShores",
+		kernel: nearestShoresKernel,
+		count: coastal.length,
+		payload: {
+			coastal,
+			seeds: PARALLEL.shared(provinces.seeds),
+			landmassId: PARALLEL.shared(provinces.landmassId),
+			r_xyz: PARALLEL.shared(r_xyz),
+			planetRadiusKm,
+			landmasses,
+			nearest,
+			nearestKm,
+		},
+	})
 	const links: VoyageRoutes = Array.from(
 		{ length: provinces.count },
 		(): SeaLink[] => [],
 	)
-	for (const a of coastal) {
-		nearest.fill(-1)
-		nearestKm.fill(Infinity)
-		const own = provinces.landmassId[a]
-		for (const b of coastal) {
-			const landmass = provinces.landmassId[b]
-			if (landmass === own) continue
-			const km = UNITS.regionDistanceKm({
-				r_xyz,
-				fromRegion: provinces.seeds[a],
-				toRegion: provinces.seeds[b],
-				planetRadiusKm,
-			})
-			if (km < nearestKm[landmass]) {
-				nearestKm[landmass] = km
-				nearest[landmass] = b
-			}
-		}
-		for (let landmass = 0; landmass < landmasses; landmass++)
-			if (nearest[landmass] >= 0 && nearestKm[landmass] <= MAX_ROUTE_KM)
+	for (const [i, a] of coastal.entries())
+		for (let landmass = 0; landmass < landmasses; landmass++) {
+			const cell = i * landmasses + landmass
+			if (nearest[cell] >= 0 && nearestKm[cell] <= MAX_ROUTE_KM)
 				links[a].push({
 					a,
-					b: nearest[landmass],
-					distanceKm: Math.max(1, nearestKm[landmass]),
+					b: nearest[cell],
+					distanceKm: Math.max(1, nearestKm[cell]),
 				})
-	}
+		}
 	return links
 }
 
@@ -116,4 +174,5 @@ export const LIVESTOCK_VOYAGES = {
 	openOceanLevel,
 	openOceanYear,
 	routes,
+	nearestShoresKernel,
 }

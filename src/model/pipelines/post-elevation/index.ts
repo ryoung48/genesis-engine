@@ -8,30 +8,17 @@ import { VEGETATION } from "@/model/climate/classification/vegetation"
 import { HABITABILITY } from "@/model/climate/habitability"
 import { OBSERVED_EARTH } from "@/model/climate/observed-earth"
 import { COASTAL_MASK } from "@/model/climate/ocean/tides/coastal-mask"
-import { TIDAL_MAP } from "@/model/climate/ocean/tides/tidal-map"
-import { TIDAL_SCHEDULE } from "@/model/climate/ocean/tides/tidal-schedule"
 import { CALENDAR } from "@/model/climate/shared/calendar"
 import type { GenesisRainfall } from "@/model/climate/types"
-import { CYCLONES } from "@/model/climate/weather/cyclones"
-import { TORNADOES } from "@/model/climate/weather/tornadoes"
 import { CLIMATE_V2 } from "@/model/climatev2"
 import { CLIMATEV2_ORBIT } from "@/model/climatev2/orbit"
 import { CLIMATEV2_TIMING } from "@/model/climatev2/timing"
-import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
-import { DEPOSITS } from "@/model/geography/terrain/deposits"
-import type { GenesisDeposits } from "@/model/geography/terrain/deposits/types"
 import { GROUNDWATER } from "@/model/geography/terrain/groundwater"
 import type {
 	GroundwaterLayers,
 	GroundwaterStats,
 } from "@/model/geography/terrain/groundwater/types"
-import { HAZARDS } from "@/model/geography/terrain/hazards"
-import { KARST_CAVES } from "@/model/geography/terrain/karst-caves"
-import type {
-	GenesisKarst,
-	KarstCavesStats,
-} from "@/model/geography/terrain/karst-caves/types"
 import { LAKES } from "@/model/geography/terrain/lakes"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import type { GenesisLandmarks } from "@/model/geography/terrain/landmarks/types"
@@ -42,27 +29,21 @@ import { RIVERS } from "@/model/geography/terrain/rivers"
 import type { GenesisRivers } from "@/model/geography/terrain/rivers/types"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import type { GenesisSurface } from "@/model/geography/terrain/rocks/types"
-import { SEABED } from "@/model/geography/terrain/seabed"
-import type {
-	SeabedLayers,
-	SeabedStats,
-} from "@/model/geography/terrain/seabed/types"
-import { SHORE } from "@/model/geography/terrain/shore"
 import { SHORE_EXPOSURE } from "@/model/geography/terrain/shore/exposure"
 import type { ShoreExposure } from "@/model/geography/terrain/shore/exposure/types"
-import type {
-	ShoreLayers,
-	ShoreStats,
-} from "@/model/geography/terrain/shore/types"
 import { SOILS } from "@/model/geography/terrain/soils"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
+import { OFF_PATH } from "@/model/pipelines/post-elevation/off-path"
+import type { OffPathTerrainInputs } from "@/model/pipelines/post-elevation/off-path/types"
+import { TIDAL } from "@/model/pipelines/post-elevation/tidal"
 import type {
 	PostPipelineInput,
 	PostPipelineOutput,
 } from "@/model/pipelines/post-elevation/types"
 import type { GenesisWorld } from "@/model/pipelines/types"
 import { STATS } from "@/model/shared/math/stats"
+import { PARALLEL } from "@/model/shared/parallel"
 import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
@@ -392,6 +373,17 @@ function runPostElevationPipeline(
 	// Ice, pasta climate, and vegetation run below on the corrected climate.
 	t0 = performance.now()
 	const landmarks = LANDMARKS.computeLandmarks({ mesh, isLand })
+	const coastalMask = COASTAL_MASK.computeCoastalMask({ mesh, isLand })
+	const tidalJob = TIDAL.spawn({
+		schedule: { moons: params.moons, params },
+		map: {
+			mesh,
+			isLand,
+			isCoastal: coastalMask,
+			params,
+			landmarks,
+		},
+	})
 	distCoast.set(
 		STATS.computeCoastDistances({
 			mesh,
@@ -636,25 +628,6 @@ function runPostElevationPipeline(
 	TIMING.record({ stage: "Post: vegetation", startedAt: t0, timings })
 	onProgress?.("Post: vegetation", 60)
 
-	// ── Tidal range ────────────────────────────────────────────────────
-	// Computed before topography so the tidal bonus can nudge coastal marsh
-	// formation in classifyTopography.
-	t0 = performance.now()
-	const coastalMask = COASTAL_MASK.computeCoastalMask({ mesh, isLand })
-	const tidalSchedule = TIDAL_SCHEDULE.computeTidalSchedule({
-		moons: params.moons,
-		params,
-	})
-	const tidalRange = TIDAL_MAP.computeSpringTideMap({
-		mesh,
-		isLand,
-		isCoastal: coastalMask,
-		schedule: tidalSchedule,
-		params,
-		landmarks,
-	})
-	TIMING.record({ stage: "Post: tidal range", startedAt: t0, timings })
-
 	// ── Topography ─────────────────────────────────────────────────────
 	t0 = performance.now()
 	const { topography, coastal, oceanCoastal, lakeCoastal } =
@@ -720,19 +693,16 @@ function runPostElevationPipeline(
 	TIMING.record({ stage: "Post: koppen climate", startedAt: t0, timings })
 	onProgress?.("Post: koppen climate", 69)
 
+	t0 = performance.now()
+	const { tidalSchedule, tidalRange } = PARALLEL.join(tidalJob)
+	TIMING.record({ stage: "Post: tidal range", startedAt: t0, timings })
+
 	// ── Rock and soil ──────────────────────────────────────────────────
 	let surfaceFields: GenesisSurface | undefined
 	let groundwaterLayers: GroundwaterLayers | undefined
 	let groundwaterStats: GroundwaterStats | undefined
 	let shoreExposure: ShoreExposure | undefined
-	let shoreLayers: ShoreLayers | undefined
-	let shoreStats: ShoreStats | undefined
-	let seabedLayers: SeabedLayers | undefined
-	let seabedStats: SeabedStats | undefined
-	let karstLayers: GenesisKarst | undefined
-	let caveSites: GenesisCaveSites | undefined
-	let karstStats: KarstCavesStats | undefined
-	let deposits: GenesisDeposits | undefined
+	let offPathTerrain: OffPathTerrainInputs | null = null
 	const openWater = LANDMARKS.openWaterMask({ isLand, landmarks })
 	if (surface) {
 		t0 = performance.now()
@@ -832,134 +802,101 @@ function runPostElevationPipeline(
 		TIMING.record({ stage: "Post: groundwater", startedAt: t0, timings })
 		onProgress?.("Post: groundwater", 69)
 
-		t0 = performance.now()
-		deposits = DEPOSITS.compute({
-			mesh,
-			seed: params.seed,
-			planetRadiusKm: params.planetRadiusKm,
-			crust: presentTectonics.crust,
-			simMesh: presentTectonics.simMesh,
-			sample: presentTectonics.sample,
-			isLand,
-			elevationKm: elevation_km,
-			rock: surfaceFields.rock,
-			youngKind: surfaceFields.youngKind,
-			glaciated: surfaceFields.glaciated,
-			temperatureMonthly: climate.temperature_monthly,
-			rainfallMonthly: rainfall.monthly,
-			flow: rivers.flow,
-			lakeKind: rivers.lakeKind,
-			coastal: coastalMask,
-			sand: groundwater.layers.sand,
-		})
-		TIMING.record({ stage: "Post: deposits", startedAt: t0, timings })
-		onProgress?.("Post: deposits", 69)
+		offPathTerrain = {
+			deposits: {
+				mesh,
+				seed: params.seed,
+				planetRadiusKm: params.planetRadiusKm,
+				crust: presentTectonics.crust,
+				simMesh: { mesh: presentTectonics.simMesh.mesh },
+				sample: presentTectonics.sample,
+				isLand,
+				elevationKm: elevation_km,
+				rock: surfaceFields.rock,
+				youngKind: surfaceFields.youngKind,
+				glaciated: surfaceFields.glaciated,
+				temperatureMonthly: climate.temperature_monthly,
+				rainfallMonthly: rainfall.monthly,
+				flow: rivers.flow,
+				lakeKind: rivers.lakeKind,
+				coastal: coastalMask,
+				sand: groundwater.layers.sand,
+			},
+			shore: {
+				mesh,
+				isLand,
+				openWater,
+				elevationKm: elevation_km,
+				planetRadiusKm: params.planetRadiusKm,
+				exposure: shoreExposure,
+				rock: surfaceFields.rock,
+				youngKind: surfaceFields.youngKind,
+				glaciated: surfaceFields.glaciated,
+				pastaClimate,
+				groundwater: groundwater.layers,
+				flow: rivers.flow,
+				tidalRange,
+			},
+			seabed: {
+				mesh,
+				isLand,
+				openWater,
+				elevationKm: elevation_km,
+				planetRadiusKm: params.planetRadiusKm,
+				flow: rivers.flow,
+				climate,
+				iceMinMonthly,
+				iceMaxMonthly,
+			},
+			karst: {
+				mesh,
+				seed: params.seed,
+				isLand,
+				openWater,
+				surface: surfaceFields,
+				groundwater: groundwater.layers,
+				topography,
+				slopeScore,
+				iceMinMonthly,
+				pastaClimate,
+				climate,
+				rainfall,
+			},
+		}
 	}
 
-	// ── Hazards ────────────────────────────────────────────────────────
-	t0 = performance.now()
-	const hazards = HAZARDS.computeHazards({
-		mesh,
-		boundary,
-		distFields,
-		elevationKm: elevation_km,
-		isLand,
-		volcanoActivity,
-		planetRadiusKm: params.planetRadiusKm,
-	})
-	TIMING.record({ stage: "Post: hazards", startedAt: t0, timings })
-	onProgress?.("Post: hazards", 70)
-
-	if (surface && surfaceFields && groundwaterLayers && shoreExposure) {
-		t0 = performance.now()
-		const shore = SHORE.classify({
+	const offPath = OFF_PATH.spawn({
+		hazards: {
 			mesh,
-			isLand,
-			openWater,
+			boundary,
+			distFields,
 			elevationKm: elevation_km,
+			isLand,
+			volcanoActivity,
 			planetRadiusKm: params.planetRadiusKm,
-			exposure: shoreExposure,
-			rock: surfaceFields.rock,
-			youngKind: surfaceFields.youngKind,
-			glaciated: surfaceFields.glaciated,
-			pastaClimate,
-			groundwater: groundwaterLayers,
-			flow: rivers.flow,
-			tidalRange,
-			volcano: hazards.volcano,
-		})
-		shoreLayers = shore.layers
-		shoreStats = shore.stats
-		TIMING.record({ stage: "Post: shoreline", startedAt: t0, timings })
-		onProgress?.("Post: shoreline", 70)
-
-		t0 = performance.now()
-		const seabed = SEABED.compute({
+		},
+		terrain: offPathTerrain,
+		cyclones: {
 			mesh,
-			isLand,
-			openWater,
-			elevationKm: elevation_km,
-			planetRadiusKm: params.planetRadiusKm,
-			flow: rivers.flow,
-			shore: shore.layers,
 			climate,
-			iceMinMonthly,
-			iceMaxMonthly,
-		})
-		seabedLayers = seabed.layers
-		seabedStats = seabed.stats
-		TIMING.record({ stage: "Post: seabed", startedAt: t0, timings })
-		onProgress?.("Post: seabed", 70)
-
-		t0 = performance.now()
-		const karstCaves = KARST_CAVES.compute({
-			mesh,
-			seed: params.seed,
 			isLand,
-			openWater,
-			surface: surfaceFields,
-			groundwater: groundwaterLayers,
-			shore: shore.layers,
-			volcano: hazards.volcano,
 			topography,
-			slopeScore,
-			iceMinMonthly,
-			pastaClimate,
-			climate,
-			rainfall,
-		})
-		karstLayers = karstCaves.karst
-		caveSites = karstCaves.sites
-		karstStats = karstCaves.stats
-		TIMING.record({ stage: "Post: karst and caves", startedAt: t0, timings })
-		onProgress?.("Post: karst and caves", 70)
-	}
-
-	t0 = performance.now()
-	const cycloneRisk = CYCLONES.computeCycloneRisk({
-		mesh,
-		climate,
-		isLand,
-		topography,
-		circulation,
-		rainfallAnnual: rainfall.annual,
-		params,
+			circulation,
+			rainfallAnnual: rainfall.annual,
+			params,
+		},
+		tornadoes: {
+			mesh,
+			temperatureAvg: climate.temperature_avg,
+			temperatureMax: climate.temperature_max,
+			temperatureMin: climate.temperature_min,
+			isLand,
+			topography,
+			vegetation,
+			oceanDist,
+			circulation,
+		},
 	})
-	TIMING.record({ stage: "Post: cyclones", startedAt: t0, timings })
-
-	t0 = performance.now()
-	const tornadoRisk = TORNADOES.computeTornadoRisk({
-		mesh,
-		temperatureAvg: climate.temperature_avg,
-		temperatureMax: climate.temperature_max,
-		temperatureMin: climate.temperature_min,
-		isLand,
-		topography,
-		vegetation,
-		oceanDist,
-		circulation,
-	})
-	TIMING.record({ stage: "Post: tornadoes", startedAt: t0, timings })
 
 	// ── Provinces ──────────────────────────────────────────────────────
 	t0 = performance.now()
@@ -1068,24 +1005,25 @@ function runPostElevationPipeline(
 		horizonYear: MIGRATION_HORIZON_YEAR,
 	}
 
-	const ungated = MIGRATION.compute({
-		...migrationParams,
+	const preparation = MIGRATION.prepare(migrationParams)
+	const ungated = MIGRATION.spread({
+		preparation,
 		gateYears: DESOLATE_CROSSINGS.gates.map(() => -Infinity),
 	})
 	provinces.areaKm2 = ungated.result.areaKm2
-	const firstFarming = FARMING.compute({ ...farmingParams, migration: ungated })
 	const clock = {
-		farming: firstFarming.startClock,
+		farming: FARMING.startClock({ ...farmingParams, migration: ungated }),
 		areaKm2: ungated.result.areaKm2,
 		graph: provinces,
 		horizonYear: MIGRATION_HORIZON_YEAR,
 	}
-	const gateYears = DESOLATE_CROSSINGS.gates.map(({ techLevel }) =>
-		TECH_START.farms(clock)
-			? TECH_START.targetYear({ ...clock, target: techLevel })
-			: Infinity,
-	)
-	const migrationOutput = MIGRATION.compute({ ...migrationParams, gateYears })
+	const gateYears = TECH_START.farms(clock)
+		? TECH_START.targetYears({
+				...clock,
+				targets: DESOLATE_CROSSINGS.gates.map(({ techLevel }) => techLevel),
+			})
+		: DESOLATE_CROSSINGS.gates.map(() => Infinity)
+	const migrationOutput = MIGRATION.spread({ preparation, gateYears })
 	const migration = migrationOutput.result
 	provinces.areaKm2 = migration.areaKm2
 	const farming = FARMING.compute({
@@ -1285,6 +1223,24 @@ function runPostElevationPipeline(
 		: undefined
 	TIMING.record({ stage: "Post: trade goods", startedAt: t0, timings })
 	onProgress?.("Post: trade goods", 75)
+
+	t0 = performance.now()
+	const background = PARALLEL.join(offPath)
+	TIMING.append({
+		stage: "Post: background stages",
+		timings,
+		ms: performance.now() - t0,
+		children: background.timings,
+	})
+	const { hazards, cycloneRisk, tornadoRisk } = background
+	const deposits = background.terrain?.deposits
+	const shoreLayers = background.terrain?.shore.layers
+	const shoreStats = background.terrain?.shore.stats
+	const seabedLayers = background.terrain?.seabed.layers
+	const seabedStats = background.terrain?.seabed.stats
+	const karstLayers = background.terrain?.karst.karst
+	const caveSites = background.terrain?.karst.sites
+	const karstStats = background.terrain?.karst.stats
 
 	return {
 		climate,

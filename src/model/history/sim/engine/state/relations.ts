@@ -80,6 +80,18 @@ function isSubject(relation: Relation): boolean {
 	)
 }
 
+export function hasSubjects({
+	state,
+	nation,
+}: GetRulerRelationParams): boolean {
+	return [...state.relationColumns[nation]].some(
+		(other) =>
+			other !== nation &&
+			!state.desolate[other] &&
+			isSubject(getRelation({ state, a: nation, b: other })),
+	)
+}
+
 export function vassalOverlord({
 	state,
 	nation,

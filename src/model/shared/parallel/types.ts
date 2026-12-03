@@ -36,3 +36,20 @@ export type BrowserWorkerMessage = WorkerJob | { type: "warmup" }
 export interface PoolWorker {
 	postMessage: (job: WorkerJob) => void
 }
+
+export interface SpawnParams<Payload, Result> {
+	task: string
+	run: (payload: Payload) => Result
+	payload: Payload
+}
+
+export interface BackgroundOutput {
+	output: SharedArrayBuffer
+}
+
+export interface BackgroundJob<Result> {
+	control: Int32Array
+	output: SharedArrayBuffer
+	lane: number
+	inline: { result: Result } | null
+}

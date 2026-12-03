@@ -23,6 +23,14 @@ export interface AppendLandRoutesParams {
 	routes: Route[]
 	work: RoutePairWork
 	centers: Map<number, readonly [number, number, number]>
+	majorMembership: Uint8Array
+	urbanPopulation: Float32Array
+}
+
+export interface FeederRootsParams {
+	candidates: RouteCandidate[]
+	majorMembership: Uint8Array
+	urbanPopulation: Float32Array
 }
 
 export interface ProvinceLandClustersParams {

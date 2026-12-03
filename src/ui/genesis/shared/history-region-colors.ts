@@ -26,6 +26,8 @@ import {
 } from "@/ui/genesis/shared/title-colors"
 
 const STATELESS_WHITE: [number, number, number] = [1, 1, 1]
+const OVERLORD_COLOR: [number, number, number] = [0.95, 0.72, 0.1]
+const PU_SENIOR_COLOR: [number, number, number] = [0.8, 0.62, 0.95]
 
 type Rgb = [number, number, number]
 type OrganizationKind = GenesisOrganization["kind"]
@@ -182,19 +184,6 @@ export function computeHistoryRegionColors(params: {
 		}
 		return c
 	}
-	const subjectTypeByNation = new Map<number, string>()
-	for (const nation of frame.nations.values()) {
-		if (nation.relations.unionJuniorPartner >= 0) {
-			subjectTypeByNation.set(nation.id, "personal_union")
-			continue
-		}
-		const overlord = frame.nations.get(nation.relations.overlord)
-		if (!overlord) continue
-		const subjectType = overlord.relations.vassalSubjectTypes.find(
-			(entry) => entry.nationId === nation.id,
-		)?.subjectType
-		subjectTypeByNation.set(nation.id, subjectType?.trim() || "subject")
-	}
 	const subjectTypeColor = (subjectType: string): [number, number, number] => {
 		switch (subjectType.toLowerCase()) {
 			case "vassal":
@@ -211,6 +200,30 @@ export function computeHistoryRegionColors(params: {
 				return colorFor(`subject-type:${subjectType}`)
 		}
 	}
+	const subjectColorByNation = new Map<number, [number, number, number]>()
+	for (const nation of frame.nations.values()) {
+		if (nation.relations.unionSeniorOf.length > 0) {
+			subjectColorByNation.set(nation.id, [...PU_SENIOR_COLOR])
+			continue
+		}
+		if (nation.relations.unionJuniorPartner >= 0) {
+			subjectColorByNation.set(nation.id, subjectTypeColor("personal_union"))
+			continue
+		}
+		const overlord = frame.nations.get(nation.relations.overlord)
+		if (overlord) {
+			const subjectType = overlord.relations.vassalSubjectTypes.find(
+				(entry) => entry.nationId === nation.id,
+			)?.subjectType
+			subjectColorByNation.set(
+				nation.id,
+				subjectTypeColor(subjectType?.trim() || "subject"),
+			)
+			continue
+		}
+		if (nation.relations.vassals.length > 0)
+			subjectColorByNation.set(nation.id, [...OVERLORD_COLOR])
+	}
 
 	for (let r = 0; r < N; r++) {
 		const p = regionProvince[r]
@@ -220,14 +233,11 @@ export function computeHistoryRegionColors(params: {
 		}
 		const owner = frame.provinceNation[p]
 		if (isPolitical && nationMode === "subjects") {
-			const subjectType = owner >= 0 ? subjectTypeByNation.get(owner) : null
+			const subjectColor = owner >= 0 ? subjectColorByNation.get(owner) : null
 			write(
 				r,
-				subjectType
-					? darkenPoliticalAtElevation(
-							subjectTypeColor(subjectType),
-							elevationKm[r] ?? 0,
-						)
+				subjectColor
+					? darkenPoliticalAtElevation(subjectColor, elevationKm[r] ?? 0)
 					: STATELESS_WHITE,
 			)
 			continue

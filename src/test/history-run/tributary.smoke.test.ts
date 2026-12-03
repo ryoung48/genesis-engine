@@ -25,16 +25,8 @@ function isolated(): {
 	for (const a of nations)
 		for (const b of nations)
 			if (a < b) STATE.setRelation({ state: engine, a, b, rel: STATE.rel.NONE })
-	for (const nation of nations) {
-		const ruler = STATE.getRulerRelation({ state: engine, nation })
-		if (ruler)
-			STATE.setRelation({
-				state: engine,
-				a: nation,
-				b: ruler.ruler,
-				rel: STATE.rel.NONE,
-			})
-	}
+	for (const nation of nations)
+		STATE.releaseSubjectRelations({ state: engine, nation })
 	return { engine, nations: nations as [number, number, number] }
 }
 

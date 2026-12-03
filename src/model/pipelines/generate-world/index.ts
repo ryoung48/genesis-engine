@@ -683,18 +683,21 @@ function* generateGenesisSteps({
 			)
 			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
 			const colonyRoot = new Int32Array(nations.count).fill(-1)
-			const settled =
-				post.eraSettledMask ??
-				Uint8Array.from(population.population, (people) => (people > 0 ? 1 : 0))
+			const government = {
+				nations,
+				techLevel: population.techLevel,
+				leadingTechLevel: params.targetTechLevel,
+				seed: params.seed,
+				waterAccess,
+			}
+			GOVERNMENT.settle(government)
 			if (
 				nations.nationColonizer &&
+				nations.governmentType &&
 				population.contactYear &&
 				population.arrivalYear
 			)
 				COLONIAL.assignColonialRelations({
-					isLand,
-					settled,
-					desolate: provinces.desolate,
 					seeds: nations.seeds,
 					size: nations.size,
 					assignment: nations.assignment,
@@ -711,6 +714,7 @@ function* generateGenesisSteps({
 					contactYear: population.contactYear,
 					arrivalYear: population.arrivalYear,
 					nationColonizer: nations.nationColonizer,
+					governmentType: nations.governmentType,
 					colonyRoot,
 					techLevel: population.techLevel,
 					waterAccess,
@@ -718,26 +722,7 @@ function* generateGenesisSteps({
 					r_xyz: mesh.r_xyz,
 					maxSpreadRad: PLACEMENT.maxSpreadRad(params.planetRadiusKm),
 				})
-			GOVERNMENT.fix({
-				nations,
-				colonyRoot,
-				techLevel: population.techLevel,
-				leadingTechLevel: params.targetTechLevel,
-				seed: params.seed,
-				waterAccess,
-			})
-			GOVERNMENT.frontiers({
-				techLevel: population.techLevel,
-				migrationWave: population.migrationWave,
-				nations,
-				provinces,
-				mesh,
-				isLand,
-				settled,
-				waterAccess,
-				seed: params.seed,
-				leadingTechLevel: params.targetTechLevel,
-			})
+			GOVERNMENT.fix({ ...government, colonyRoot })
 			return URBANIZATION.computeUrbanization({
 				era,
 				provinces,
@@ -768,6 +753,10 @@ function* generateGenesisSteps({
 							},
 							inputs: {
 								urbanPopulation: urbanization.urbanPopulation,
+								knowledge: ROUTES.eraKnowledge({
+									era: ERAS.eraOf({ techLevel }),
+									count: provinces.count,
+								}),
 								settlementRegions: provinceSociety.settlementRegions,
 								settlementWaterLandmarks:
 									provinceSociety.settlementWaterLandmarks,

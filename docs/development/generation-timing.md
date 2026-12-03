@@ -1,5 +1,7 @@
 # Generation timing and estimated progress
 
+For measured bottlenecks, output-preserving temperature optimizations and their limits, see [surface generation performance](planet-generation-performance.md).
+
 Procedural generation and heightmap import return a nested timing profile. The existing Timing panel consumes the profile directly; clicking a row with children opens its breakdown. Breadcrumbs return to the parent.
 
 ## Measurement

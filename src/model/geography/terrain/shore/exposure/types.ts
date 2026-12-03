@@ -30,6 +30,18 @@ export interface SeaExposureParams {
 	iceMaxMonthly: Float32Array
 }
 
+export interface SeaExposuresKernelParams {
+	start: number
+	end: number
+	seas: Int32Array
+	seaIndex: Float32Array
+	field: OceanWaveField
+	windMonthly: GenesisWindMonthly
+	temperatureMonthly: Float32Array
+	iceMinMonthly: Float32Array
+	iceMaxMonthly: Float32Array
+}
+
 export interface EffectiveFetchParams {
 	field: OceanWaveField
 	sea: number

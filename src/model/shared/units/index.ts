@@ -1,6 +1,7 @@
 import type {
 	MeanEdgeLengthKmParams,
 	RegionAreasKm2Params,
+	RegionCosineParams,
 	RegionDistanceKmParams,
 	RegionPathLengthKmParams,
 	SecondsPerYearParams,
@@ -74,6 +75,20 @@ function regionPathLengthKm({
 	return totalKm
 }
 
+function regionCosine({
+	r_xyz,
+	fromRegion,
+	toRegion,
+}: RegionCosineParams): number {
+	const fromOffset = fromRegion * 3
+	const toOffset = toRegion * 3
+	return (
+		r_xyz[fromOffset] * r_xyz[toOffset] +
+		r_xyz[fromOffset + 1] * r_xyz[toOffset + 1] +
+		r_xyz[fromOffset + 2] * r_xyz[toOffset + 2]
+	)
+}
+
 function regionDistanceKm({
 	r_xyz,
 	fromRegion,
@@ -81,12 +96,7 @@ function regionDistanceKm({
 	planetRadiusKm = defaultPlanetRadiusKm,
 }: RegionDistanceKmParams): number {
 	if (fromRegion < 0 || toRegion < 0 || fromRegion === toRegion) return 0
-	const fromOffset = fromRegion * 3
-	const toOffset = toRegion * 3
-	const cosTheta =
-		r_xyz[fromOffset] * r_xyz[toOffset] +
-		r_xyz[fromOffset + 1] * r_xyz[toOffset + 1] +
-		r_xyz[fromOffset + 2] * r_xyz[toOffset + 2]
+	const cosTheta = regionCosine({ r_xyz, fromRegion, toRegion })
 	return Math.acos(Math.max(-1, Math.min(1, cosTheta))) * planetRadiusKm
 }
 
@@ -111,6 +121,7 @@ export const UNITS = {
 	meanEdgeLengthKm,
 	regionAreasKm2,
 	regionPathLengthKm,
+	regionCosine,
 	regionDistanceKm,
 	secondsPerYear,
 }

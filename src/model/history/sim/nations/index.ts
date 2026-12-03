@@ -224,7 +224,6 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 	const nationColonizer = new Int32Array(nationCount).fill(-1)
 	const { leadingTechLevel } = params
 	const nationTypes = GOVERNMENT.assign({
-		constraints: null,
 		seeds,
 		size,
 		leadingTechLevel,

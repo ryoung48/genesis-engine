@@ -1,4 +1,5 @@
 import { BUCKET_QUEUE } from "@/model/shared/bucket-queue"
+import { SPANNING_TREE } from "@/model/shared/spanning-tree"
 import { UNITS } from "@/model/shared/units"
 import { PATHFIND } from "@/model/society/infrastructure/pathfinding"
 import { EDGE_USAGE } from "@/model/society/infrastructure/trade/routing/edge-usage"
@@ -6,15 +7,16 @@ import {
 	ROUTE_TUNING,
 	routePopulationThresholds,
 } from "@/model/society/infrastructure/trade/routing/route-tuning"
+import { SEA_HIERARCHY } from "@/model/society/infrastructure/trade/routing/sea/hierarchy"
 import type {
 	AppendSeaRoutesParams,
 	SeaCandidatesParams,
 	SeaNeighborPairsParams,
 	SeaRouteLimitParams,
+	WaterDepthPenaltyParams,
 } from "@/model/society/infrastructure/trade/routing/sea/types"
 import { ROUTE_SEARCH } from "@/model/society/infrastructure/trade/routing/search"
 import type {
-	RouteWorld,
 	SeaCandidateGroup,
 	SeaNeighborWorkspace,
 } from "@/model/society/infrastructure/trade/routing/types"
@@ -63,7 +65,10 @@ function collectSeaCandidates({
 	return [...groups.values()]
 }
 
-function computeWaterDepthPenalty(state: RouteWorld): Float32Array {
+function computeWaterDepthPenalty({
+	state,
+	planetRadiusKm,
+}: WaterDepthPenaltyParams): Float32Array {
 	const waterDepth = new Int32Array(state.regionProvince.length).fill(-1)
 	const penalty = new Float32Array(state.regionProvince.length)
 	const queue = new Int32Array(state.regionProvince.length)
@@ -106,15 +111,22 @@ function computeWaterDepthPenalty(state: RouteWorld): Float32Array {
 		}
 	}
 
+	const radius = planetRadiusKm ?? UNITS.defaultPlanetRadiusKm
+	const spacingKm = Math.sqrt(
+		(4 * Math.PI * radius * radius) / state.regionProvince.length,
+	)
 	for (let region = 0; region < waterDepth.length; region++) {
 		const depth = waterDepth[region]
 		if (depth <= 0) continue
-		penalty[region] =
+		const tail =
 			depth === 1
 				? ROUTE_TUNING.sea.coastalPenalty
-				: depth === 2
-					? ROUTE_TUNING.sea.nearCoastPenalty
-					: 0
+				: ROUTE_TUNING.sea.nearCoastPenalty *
+					Math.max(
+						0,
+						1 - ((depth - 2) * spacingKm) / ROUTE_TUNING.sea.clearanceKm,
+					)
+		penalty[region] = Math.round(tail * 2) / 2
 	}
 	return penalty
 }
@@ -237,17 +249,16 @@ function appendSeaRoutes({
 	routes,
 	work,
 }: AppendSeaRoutesParams): void {
+	const thresholds = routePopulationThresholds(state.era)
 	for (const { waterLandmark, candidates } of candidateGroups) {
 		const desired = new Set<number>()
 		work.desired.set(waterLandmark, desired)
 		if (candidates.length < 2) continue
-		const candidatePopulation = new Float32Array(candidates.length)
-		for (let i = 0; i < candidates.length; i++) {
-			candidatePopulation[i] =
-				urbanPopulation[candidates[i]?.province ?? -1] ?? 0
-		}
+		const candidatePopulation = candidates.map(
+			(candidate) => urbanPopulation[candidate.province] ?? 0,
+		)
 		const neighborStart = performance.now()
-		const candidatePairs = collectSeaNeighborPairs({
+		const neighborPairs = collectSeaNeighborPairs({
 			state,
 			waterLandmark,
 			candidates,
@@ -255,118 +266,102 @@ function appendSeaRoutes({
 			workspace: neighborWorkspace,
 		})
 		work.neighborMs += performance.now() - neighborStart
-		const targetIndexScratch = new Int32Array(candidatePairs.length)
-		const targetPortScratch = new Int32Array(candidatePairs.length)
-		const maxLengthScratch = new Float32Array(candidatePairs.length)
-		for (let pairIndex = 0; pairIndex < candidatePairs.length; ) {
-			const sourceIndex = candidatePairs[pairIndex]?.[0] ?? -1
-			if (sourceIndex < 0) {
-				pairIndex++
+		const candidatePairs = SEA_HIERARCHY.pairs({
+			count: candidates.length,
+			edges: neighborPairs,
+			lengths: neighborPairs.map(([a, b]) =>
+				UNITS.regionDistanceKm({
+					r_xyz: state.r_xyz,
+					fromRegion: candidates[a].portRegion,
+					toRegion: candidates[b].portRegion,
+					planetRadiusKm,
+				}),
+			),
+			roots: SPANNING_TREE.anchoredRoots({
+				flags: Uint8Array.from(candidatePopulation, (population) =>
+					Number(population >= thresholds.shortRouteMaxPop),
+				),
+				weights: candidatePopulation,
+			}),
+			stretch: ROUTE_TUNING.sea.majorStretch,
+		})
+		for (const [sourceIndex, targetIndex] of candidatePairs) {
+			const source = candidates[sourceIndex]
+			const target = candidates[targetIndex]
+			const maxLen = computeSeaRouteMaxLengthKm({
+				state,
+				sourcePopulation: candidatePopulation[sourceIndex],
+				targetPopulation: candidatePopulation[targetIndex],
+			})
+			const key = PATHFIND.pairKey({
+				a: source.province,
+				b: target.province,
+				span: state.P,
+			})
+			desired.add(key)
+			if (work.stored.has(key) || (work.rejected.get(key) ?? -1) >= maxLen)
+				continue
+			if (work.rejected.has(key)) work.retried++
+			work.attempted++
+			work.rejected.set(key, maxLen)
+			if (
+				Math.max(
+					UNITS.regionDistanceKm({
+						r_xyz: state.r_xyz,
+						fromRegion: source.anchorRegion,
+						toRegion: target.anchorRegion,
+						planetRadiusKm,
+					}),
+					UNITS.regionDistanceKm({
+						r_xyz: state.r_xyz,
+						fromRegion: source.portRegion,
+						toRegion: target.portRegion,
+						planetRadiusKm,
+					}),
+				) > maxLen
+			) {
 				continue
 			}
-			const source = candidates[sourceIndex]
-			const sourcePop = candidatePopulation[sourceIndex] ?? 0
-			let routableTargetCount = 0
-			while (
-				pairIndex < candidatePairs.length &&
-				(candidatePairs[pairIndex]?.[0] ?? -1) === sourceIndex
-			) {
-				const targetIndex = candidatePairs[pairIndex]?.[1] ?? -1
-				pairIndex++
-				if (targetIndex < 0) continue
-				const target = candidates[targetIndex]
-				const targetPop = candidatePopulation[targetIndex] ?? 0
-				const maxLen = computeSeaRouteMaxLengthKm({
-					state,
-					sourcePopulation: sourcePop,
-					targetPopulation: targetPop,
-				})
-				const key = PATHFIND.pairKey({
-					a: source.province,
-					b: target.province,
-					span: state.P,
-				})
-				desired.add(key)
-				if (work.stored.has(key) || (work.rejected.get(key) ?? -1) >= maxLen)
-					continue
-				if (work.rejected.has(key)) work.retried++
-				work.attempted++
-				work.rejected.set(key, maxLen)
-				if (
-					Math.max(
-						UNITS.regionDistanceKm({
-							r_xyz: state.r_xyz,
-							fromRegion: source.anchorRegion,
-							toRegion: target.anchorRegion,
-							planetRadiusKm,
-						}),
-						UNITS.regionDistanceKm({
-							r_xyz: state.r_xyz,
-							fromRegion: source.portRegion,
-							toRegion: target.portRegion,
-							planetRadiusKm,
-						}),
-					) > maxLen
-				) {
-					continue
-				}
-				targetIndexScratch[routableTargetCount] = targetIndex
-				targetPortScratch[routableTargetCount] = target.portRegion
-				maxLengthScratch[routableTargetCount] = maxLen
-				routableTargetCount++
-			}
-			if (routableTargetCount === 0) continue
-			for (let i = 0; i < routableTargetCount; i++) {
-				const targetIndex = targetIndexScratch[i] ?? -1
-				const target = candidates[targetIndex]
-				const maxLen = maxLengthScratch[i] ?? 0
-				work.searched++
-				const waterPath = ROUTE_SEARCH.findPath({
-					state,
-					workspace,
-					startRegion: source.portRegion,
-					endRegion: targetPortScratch[i] ?? -1,
-					groupId: waterLandmark,
-					groupIds: null,
-					edgeUsed: seaUsage,
-					waterDepthPenalty,
-					kind: "sea",
-				})
-				if (waterPath.length < 2) continue
-				const pathRegions = [
-					source.anchorRegion,
-					...waterPath,
-					target.anchorRegion,
-				]
-				const lengthKm = UNITS.regionPathLengthKm({
-					r_xyz: state.r_xyz,
-					pathRegions,
-					planetRadiusKm,
-				})
-				if (lengthKm > maxLen) continue
-				work.rejected.delete(
-					PATHFIND.pairKey({
-						a: source.province,
-						b: target.province,
-						span: state.P,
-					}),
-				)
-				routes.push({
-					fromProvince: source.province,
-					toProvince: target.province,
-					kind: TRANSPORT.ROUTE_SEA,
-					pathRegions,
-				})
-				EDGE_USAGE.recordPath({
-					adjOffset: state.regionAdjOffset,
-					adjList: state.regionAdjList,
-					counts: seaUsage,
-					pathRegions,
-					firstEdge: 2,
-					endEdge: pathRegions.length - 1,
-					delta: 1,
-				})
-			}
+			work.searched++
+			const waterPath = ROUTE_SEARCH.findPath({
+				state,
+				workspace,
+				startRegion: source.portRegion,
+				endRegion: target.portRegion,
+				groupId: waterLandmark,
+				groupIds: null,
+				edgeUsed: seaUsage,
+				waterDepthPenalty,
+				kind: "sea",
+			})
+			if (waterPath.length < 2) continue
+			const pathRegions = [
+				source.anchorRegion,
+				...waterPath,
+				target.anchorRegion,
+			]
+			const lengthKm = UNITS.regionPathLengthKm({
+				r_xyz: state.r_xyz,
+				pathRegions,
+				planetRadiusKm,
+			})
+			if (lengthKm > maxLen) continue
+			work.rejected.delete(key)
+			routes.push({
+				fromProvince: source.province,
+				toProvince: target.province,
+				kind: TRANSPORT.ROUTE_SEA,
+				pathRegions,
+			})
+			EDGE_USAGE.recordPath({
+				adjOffset: state.regionAdjOffset,
+				adjList: state.regionAdjList,
+				counts: seaUsage,
+				pathRegions,
+				firstEdge: 2,
+				endEdge: pathRegions.length - 1,
+				delta: 1,
+			})
 		}
 	}
 }

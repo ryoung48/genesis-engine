@@ -1,5 +1,7 @@
 import { BUCKET_QUEUE } from "@/model/shared/bucket-queue"
 import { ROUTE_TUNING } from "@/model/society/infrastructure/trade/routing/route-tuning"
+import { STRAIGHTEN } from "@/model/society/infrastructure/trade/routing/search/straighten"
+import type { StepCostParams } from "@/model/society/infrastructure/trade/routing/search/straighten/types"
 import type {
 	BackwardWorkspace,
 	FindPathParams,
@@ -155,7 +157,24 @@ function findPath({
 		region = back.prev[region]
 		path.push(region)
 	}
-	return path
+	const stepCost = ({ from, to }: StepCostParams) => {
+		let slot = regionAdjOffset[from]
+		while (regionAdjList[slot] !== to) slot++
+		const base = edgeUsed[slot] !== 0 ? existingEdgeCost : newEdgeCost
+		const penalty = isLand
+			? 0
+			: (waterDepthPenalty[from] + waterDepthPenalty[to]) * (costScale / 2)
+		return base + penalty
+	}
+	return STRAIGHTEN.path({
+		path,
+		r_xyz: state.r_xyz,
+		adjOffset: regionAdjOffset,
+		adjList: regionAdjList,
+		passable,
+		stepCost,
+		reach: ROUTE_TUNING.search.straightenReach,
+	})
 }
 
 export const ROUTE_SEARCH = { findPath }

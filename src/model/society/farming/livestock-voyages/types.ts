@@ -23,3 +23,16 @@ export interface RoutesParams {
 }
 
 export type VoyageRoutes = SeaLink[][]
+
+export interface NearestShoresKernelParams {
+	start: number
+	end: number
+	coastal: Int32Array
+	seeds: Int32Array
+	landmassId: Int32Array
+	r_xyz: Float32Array
+	planetRadiusKm: number
+	landmasses: number
+	nearest: Int32Array
+	nearestKm: Float64Array
+}

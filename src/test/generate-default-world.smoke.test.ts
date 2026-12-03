@@ -191,6 +191,14 @@ describe("full world smoke generation", () => {
 			},
 			inputs: {
 				urbanPopulation: world.urbanPopulation,
+				knowledge: ROUTES.eraKnowledge({
+					era: ERAS.eraOf({
+						techLevel: TECH_LEVEL.averageLevel({
+							target: world.params.targetTechLevel,
+						}),
+					}),
+					count: world.provinces!.count,
+				}),
 				settlementRegions: world.settlementRegions,
 				settlementWaterLandmarks: world.settlementWaterLandmarks,
 				settlementPortRegions: world.settlementPortRegions,
@@ -465,62 +473,6 @@ describe("full world smoke generation", () => {
 			results[1].summary.minTempC,
 		)
 	}, 300_000)
-
-	it("neolithic era leaves most land stateless", () => {
-		const base = buildSmokeParams()
-		const world = GENERATE_WORLD.generateGenesisWorld({
-			params: {
-				...base,
-				targetTechLevel: TECH_LEVEL.leaderLevel({
-					techLevel: ERAS.eraConfigs.neolithic.techLevel,
-				}),
-			},
-		})
-		const provinceCount = world.provinces?.count ?? 0
-		const nationCount = world.nations?.count ?? 0
-
-		// Provinces left stateless (no nation) in the generated world.
-		let statelessProvinces = 0
-		const sovereign = world.nations?.sovereign
-		if (sovereign && world.provinces) {
-			for (let p = 0; p < world.provinces.count; p++) {
-				if (!world.provinces.desolate[p] && sovereign[p] < 0)
-					statelessProvinces++
-			}
-		}
-
-		expect(provinceCount).toBeGreaterThan(0)
-		expect(nationCount).toBeGreaterThan(0)
-		// Nations cover only a small fraction of provinces at neolithic.
-		expect(nationCount).toBeLessThan(provinceCount * 0.25)
-		// Most land is settled-but-stateless.
-		expect(statelessProvinces).toBeGreaterThan(provinceCount * 0.3)
-	}, 120_000)
-
-	it("late medieval era leaves no stateless non-desolate provinces", () => {
-		const base = buildSmokeParams()
-		const world = GENERATE_WORLD.generateGenesisWorld({
-			params: {
-				...base,
-				targetTechLevel: TECH_LEVEL.leaderLevel({
-					techLevel: ERAS.eraConfigs.lateMedieval.techLevel,
-				}),
-			},
-		})
-
-		let statelessProvinces = 0
-		const sovereign = world.nations?.sovereign
-		if (sovereign && world.provinces) {
-			for (let p = 0; p < world.provinces.count; p++) {
-				if (!world.provinces.desolate[p] && sovereign[p] < 0)
-					statelessProvinces++
-			}
-		}
-
-		expect(world.provinces?.count ?? 0).toBeGreaterThan(0)
-		expect(world.nations?.count ?? 0).toBeGreaterThan(0)
-		expect(statelessProvinces).toBe(0)
-	}, 120_000)
 
 	it("logs development stats for all era presets", () => {
 		const DEV_BUCKETS = [

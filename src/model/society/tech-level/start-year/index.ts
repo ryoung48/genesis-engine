@@ -1,13 +1,18 @@
 import { MATH } from "@/model/shared/math/core"
+import { PARALLEL } from "@/model/shared/parallel"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
+	AgrarianYearsKernelParams,
 	FarmingAgeParams,
 	FarmsParams,
 	FirstYearParams,
+	SolveAgrarianYearsParams,
+	SolveStartYearParams,
 	StartYearParams,
 	TargetYearParams,
+	TargetYearsParams,
 	TimelineAtParams,
 	TimelineParams,
 } from "@/model/society/tech-level/start-year/types"
@@ -44,7 +49,8 @@ function measureFarmingAge({
 	let people = 0
 	let years = 0
 	for (let province = 0; province < graph.count; province++) {
-		if (graph.desolate[province]) continue
+		if (graph.desolate[province] || farming.settledYear[province] > year)
+			continue
 		const at = read({ province, year })
 		const count = at.density * areaKm2[province]
 		if (!(count > 0)) continue
@@ -120,19 +126,23 @@ function farms(params: FarmsParams): boolean {
 	return firstFarmingYear(params) !== params.horizonYear
 }
 
-function startYear({
+function agrarianYear({ horizonYear, ...timeline }: StartYearParams): number {
+	return firstYear({
+		measure: farmingAgeMeasure(timeline),
+		target: MATH.piecewise({ ...FARMING_AGE_TARGET, x: timeline.techLevel }),
+		from: firstFarmingYear({ ...timeline, horizonYear }),
+		to: horizonYear,
+	})
+}
+
+function solveStartYear({
 	farming,
 	areaKm2,
 	graph,
 	horizonYear,
 	techLevel,
-}: StartYearParams): number {
-	const timeline = {
-		farming,
-		areaKm2,
-		graph,
-		techLevel: Math.min(techLevel, AGRARIAN_LIMIT),
-	}
+	solved,
+}: SolveStartYearParams): number {
 	const firstFarming = firstFarmingYear({ farming, graph, horizonYear })
 	let firstSettled = horizonYear
 	let lastSettled: number | null = null
@@ -155,20 +165,97 @@ function startYear({
 			),
 		)
 	if (!hasFarming) return lastSettled ?? horizonYear
-	const agrarian = firstYear({
-		measure: farmingAgeMeasure(timeline),
-		target: MATH.piecewise({
-			...FARMING_AGE_TARGET,
-			x: Math.min(techLevel, AGRARIAN_LIMIT),
-		}),
-		from: firstFarming,
-		to: horizonYear,
-	})
+	const agrarianLevel = Math.min(techLevel, AGRARIAN_LIMIT)
+	const agrarian =
+		solved.get(agrarianLevel) ??
+		agrarianYear({
+			farming,
+			areaKm2,
+			graph,
+			horizonYear,
+			techLevel: agrarianLevel,
+		})
+	solved.set(agrarianLevel, agrarian)
 	return techLevel <= AGRARIAN_LIMIT
 		? agrarian
 		: Math.round(
 				agrarian + MATH.piecewise({ ...YEARS_AFTER_AGRARIAN, x: techLevel }),
 			)
+}
+
+function startYear(params: StartYearParams): number {
+	return solveStartYear({ ...params, solved: new Map() })
+}
+
+function agrarianYearsKernel({
+	start,
+	end,
+	levels,
+	years,
+	...timeline
+}: AgrarianYearsKernelParams): void {
+	for (let i = start; i < end; i++)
+		years[i] = agrarianYear({ ...timeline, techLevel: levels[i] })
+}
+
+// The farming-age searches are independent, so each level can take its own
+// worker.
+function solveAgrarianYears({
+	farming,
+	areaKm2,
+	graph,
+	horizonYear,
+	levels,
+}: SolveAgrarianYearsParams): Map<number, number> {
+	const years = PARALLEL.shared(new Int32Array(levels.length))
+	PARALLEL.mapItems({
+		task: "agrarianYears",
+		kernel: agrarianYearsKernel,
+		count: levels.length,
+		payload: {
+			farming: {
+				settledYear: PARALLEL.shared(farming.settledYear),
+				adoptionYear: PARALLEL.shared(farming.adoptionYear),
+				herdAdoptionYear: PARALLEL.shared(farming.herdAdoptionYear),
+				forageDensity: PARALLEL.shared(farming.forageDensity),
+				farmCapacity: PARALLEL.shared(farming.farmCapacity),
+				herdCapacity: PARALLEL.shared(farming.herdCapacity),
+				farmFit: PARALLEL.shared(farming.farmFit),
+				terraceFit: PARALLEL.shared(farming.terraceFit),
+				herdFit: PARALLEL.shared(farming.herdFit),
+				herdColonial: PARALLEL.shared(farming.herdColonial),
+				farmModern: PARALLEL.shared(farming.farmModern),
+			},
+			areaKm2: PARALLEL.shared(areaKm2),
+			graph: {
+				count: graph.count,
+				desolate: PARALLEL.shared(graph.desolate),
+				adjOffset: PARALLEL.shared(graph.adjOffset),
+				adjList: PARALLEL.shared(graph.adjList),
+			},
+			horizonYear,
+			levels,
+			years,
+		},
+	})
+	return new Map(levels.map((level, i) => [level, years[i]]))
+}
+
+function targetYears({ targets, ...timeline }: TargetYearsParams): number[] {
+	const techLevels = targets.map((target) =>
+		TECH_LEVEL.averageLevel({ target }),
+	)
+	const levels = new Set(
+		techLevels
+			.filter((techLevel) => techLevel >= 0)
+			.map((techLevel) => Math.min(techLevel, AGRARIAN_LIMIT)),
+	)
+	const solved = farms(timeline)
+		? solveAgrarianYears({ ...timeline, levels: [...levels] })
+		: new Map<number, number>()
+	return techLevels.map((techLevel) =>
+		solveStartYear({ ...timeline, techLevel, solved }),
+	)
 }
 
 function targetYear({ target, ...timeline }: TargetYearParams): number {
@@ -184,4 +271,6 @@ export const TECH_START = {
 	settledShareAt,
 	startYear,
 	targetYear,
+	targetYears,
+	agrarianYearsKernel,
 }

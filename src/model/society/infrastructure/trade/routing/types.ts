@@ -41,6 +41,8 @@ export interface RouteWorld {
 
 export interface RouteInputs {
 	urbanPopulation: Float32Array
+	// [JUSTIFICATION] Fixtures and worlds without a knowledge field keep every eligible settlement.
+	knowledge?: Float32Array
 	// [JUSTIFICATION] Imported worlds have no procedural settlements.
 	settlementRegions?: Int32Array
 	// [JUSTIFICATION] Inland worlds can lack port water bodies.
@@ -141,6 +143,8 @@ export interface CreateRouteStateParams {
 export interface AdvanceRoutesParams {
 	state: RouteState
 	urbanPopulation: Float32Array
+	// [JUSTIFICATION] Fixtures and worlds without a knowledge field keep every eligible settlement.
+	knowledge?: Float32Array
 }
 export interface RouteBatch {
 	added: Route[]

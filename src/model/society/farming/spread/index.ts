@@ -88,7 +88,7 @@ function landSpeed({
 
 function quantiles(values: number[]): Quantiles {
 	if (!values.length) return { samples: 0, p10: null, p50: null, p90: null }
-	const sorted = values.toSorted((a, b) => a - b)
+	const sorted = Float64Array.from(values).sort()
 	const at = (fraction: number) =>
 		sorted[Math.floor((sorted.length - 1) * fraction)]
 	return { samples: sorted.length, p10: at(0.1), p50: at(0.5), p90: at(0.9) }

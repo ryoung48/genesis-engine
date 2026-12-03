@@ -38,6 +38,27 @@ export interface TargetYearParams {
 	target: number
 }
 
+export interface SolveStartYearParams extends StartYearParams {
+	// Farming-age solves by clamped tech level, valid for this timeline only.
+	solved: Map<number, number>
+}
+
+export interface TargetYearsParams extends Omit<TargetYearParams, "target"> {
+	areaKm2: Float32Array
+	targets: number[]
+}
+
+export interface SolveAgrarianYearsParams
+	extends Omit<TargetYearsParams, "targets"> {
+	levels: number[]
+}
+
+export interface AgrarianYearsKernelParams extends SolveAgrarianYearsParams {
+	start: number
+	end: number
+	years: Int32Array
+}
+
 export type FarmsParams = Pick<
 	StartYearParams,
 	"farming" | "graph" | "horizonYear"

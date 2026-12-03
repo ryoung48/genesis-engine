@@ -40,7 +40,10 @@ export interface CreateDistrictsParams {
 	systems: DistrictSystem[]
 	gridDeg: number
 	radiusKm: number
+	thresholds: number[][]
 }
+
+export type BuildDistrictsParams = Omit<CreateDistrictsParams, "thresholds">
 
 export interface DistrictThresholds {
 	key: string

@@ -19,10 +19,6 @@ export interface PotentialParams {
 	capacity: number
 }
 
-export interface PreparedAtParams extends Omit<WayOfLifeAtParams, "techLevel"> {
-	potential: PreparedPotential
-}
-
 export interface ReadParams {
 	province: number
 	year: number

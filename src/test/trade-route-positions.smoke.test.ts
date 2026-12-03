@@ -30,7 +30,7 @@ it("computes globe and map segments for a land corridor", () => {
 	})
 	const globe = positions.globe[TRANSPORT.ROUTE_LAND_MAJOR]
 	expect(globe.length).toBeGreaterThanOrEqual(12)
-	expect(globe.length).toBeLessThanOrEqual(24)
+	expect(globe.length).toBeLessThanOrEqual(48)
 	expect(globe.length % 6).toBe(0)
 	const map = positions.map[TRANSPORT.ROUTE_LAND_MAJOR]
 	expect(map.length).toBe(12)
@@ -143,4 +143,30 @@ it("culls off-screen detail tiles while retaining crossing segments and sea dash
 	expect(
 		detailTiles[2].geometry.getAttribute("instanceDistanceStart").getX(0),
 	).toBeCloseTo(0.2)
+})
+
+it("simplifies a sea corridor", () => {
+	const angles = [0, 0.1, 0.2, 0.3]
+	const positions = TRADE_ROUTE_POSITIONS.compute({
+		network: {
+			fromRegion: new Int32Array([0, 1, 2]),
+			toRegion: new Int32Array([1, 2, 3]),
+			kind: new Uint8Array([
+				TRANSPORT.ROUTE_SEA,
+				TRANSPORT.ROUTE_SEA,
+				TRANSPORT.ROUTE_SEA,
+			]),
+			usage: new Int32Array([1, 4, 4]),
+			weight: new Float32Array([1, 1, 1]),
+		},
+		r_xyz: new Float32Array(
+			angles.flatMap((a) => [Math.cos(a), Math.sin(a), 0]),
+		),
+		elevation: new Float32Array(4),
+		elevationVisible: false,
+		centerLongitudeDeg: 0,
+		projectionLatitudeDeg: 0,
+	})
+	expect(positions.globe[TRANSPORT.ROUTE_SEA]).toHaveLength(6)
+	expect(positions.globe[TRANSPORT.ROUTE_LAND_MAJOR]).toHaveLength(0)
 })

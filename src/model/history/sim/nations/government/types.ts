@@ -1,27 +1,9 @@
-import { GovernmentConstraints } from "@/model/history/sim/nations/government/eligibility/types"
-import type { SphereMesh } from "@/model/mesh/types"
 import type { SharedRng } from "@/model/shared/random/rng"
 import type {
 	GenesisNationHierarchy,
-	GenesisProvinces,
 	GovernmentFamily,
+	GovernmentType,
 } from "@/model/society/types"
-
-export interface FrontierGovernmentParams {
-	nations: Pick<
-		GenesisNationHierarchy,
-		"assignment" | "seeds" | "size" | "governmentType" | "nationColonizer"
-	>
-	provinces: Pick<GenesisProvinces, "regionProvince" | "desolate">
-	mesh: Pick<SphereMesh, "numRegions" | "adjOffset" | "adjList">
-	isLand: Uint8Array
-	settled: Uint8Array
-	waterAccess: Uint8Array
-	seed: number
-	leadingTechLevel: number
-	techLevel: Float32Array
-	migrationWave: Float32Array | undefined
-}
 
 export interface GovernmentRealm {
 	nation: number
@@ -40,7 +22,6 @@ export interface GovernmentInputs {
 export interface AssignGovernmentParams extends GovernmentInputs {
 	leadingTechLevel: number
 	migrationWave: Float32Array | undefined
-	constraints: GovernmentConstraints | null
 }
 
 export interface TribalWeightParams {
@@ -67,12 +48,23 @@ export interface FixGovernmentParams {
 	waterAccess: Uint8Array
 }
 
+export type SettleGovernmentParams = Omit<FixGovernmentParams, "colonyRoot">
+
 export interface AssignTypesParams {
 	realms: GovernmentRealm[]
 	family: GovernmentFamily
 	leadingTechLevel: number
 	result: Uint8Array
-	constraints: GovernmentConstraints | null
+}
+
+export interface TypeEligibilityParams {
+	realm: GovernmentRealm
+	type: GovernmentType
+	techLevel: number
+}
+
+export interface SeatEligibilityParams extends TypeEligibilityParams {
+	colony: boolean
 }
 
 export interface GovernmentSwapParams {
@@ -89,11 +81,16 @@ export interface ProvinceGovernmentsParams {
 	governmentType: Uint8Array
 }
 
+export interface FamilyEligibilityParams {
+	realm: GovernmentRealm
+	family: GovernmentFamily
+	techLevel: number
+}
+
 export interface RerollGovernmentParams {
 	realm: GovernmentRealm
 	capitalTechLevel: number
 	leadingTechLevel: number
 	colony: boolean
-	colonizer: boolean
 	rng: SharedRng
 }

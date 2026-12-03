@@ -1,5 +1,3 @@
-import type { FrontierParams } from "@/model/history/sim/nations/stateless-frontier/types"
-
 export interface ColonialGeography {
 	seeds: ArrayLike<number>
 	size: Int32Array
@@ -10,10 +8,10 @@ export interface ColonialGeography {
 	maxSpreadRad: number
 }
 
-export interface AssignColonialRelationsParams
-	extends ColonialGeography,
-		Pick<FrontierParams, "isLand" | "settled" | "desolate"> {
+export interface AssignColonialRelationsParams extends ColonialGeography {
 	nationColonizer: Int32Array
+	// Per province, settled for every realm before colonies are chosen.
+	governmentType: Uint8Array
 	// Per nation, the coastal colony an inland colony grew from, else -1.
 	colonyRoot: Int32Array
 	assignment: Int32Array
