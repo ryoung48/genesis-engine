@@ -22,7 +22,10 @@ import {
 	formatHours,
 	formatLocalCalendarValue,
 } from "@/ui/wiki/stats/orbit/formatters"
-import { longitudeColor, orbitalPeriodColor } from "@/ui/wiki/stats/orbit/stat-colors"
+import {
+	longitudeColor,
+	orbitalPeriodColor,
+} from "@/ui/wiki/stats/orbit/stat-colors"
 
 export function buildDayLengthStats(params: {
 	siderealDayHours: number

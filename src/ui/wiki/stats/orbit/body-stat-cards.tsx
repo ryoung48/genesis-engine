@@ -20,8 +20,8 @@ import { TraceTooltipContent } from "@/ui/components/composites/TraceTooltipCont
 import { Slider } from "@/ui/components/primitives/Slider"
 import { Tooltip } from "@/ui/components/primitives/Tooltip"
 import type { SliderDef } from "@/ui/genesis/generation/sliders"
-import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 import { techLevelColor } from "@/ui/genesis/shared/colors/tech-level"
+import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 import {
 	formatDistance,
 	formatTemperatureDelta,
@@ -69,7 +69,10 @@ import {
 	temperatureSwatchColor,
 } from "@/ui/wiki/stats/orbit/formatters"
 import { buildSeismologyStats } from "@/ui/wiki/stats/orbit/seismology-stats"
-import { massColor, orbitalPeriodColor } from "@/ui/wiki/stats/orbit/stat-colors"
+import {
+	massColor,
+	orbitalPeriodColor,
+} from "@/ui/wiki/stats/orbit/stat-colors"
 import {
 	buildDayLengthStats,
 	buildDirectionalAngleEditorConfig,
@@ -403,7 +406,13 @@ function buildBodyStats({
 		},
 		...(dayLength
 			? []
-			: [{ label: "Period", value: formatDays(orbitalPeriodDays), swatchColor: orbitalPeriodColor(orbitalPeriodDays) }]),
+			: [
+					{
+						label: "Period",
+						value: formatDays(orbitalPeriodDays),
+						swatchColor: orbitalPeriodColor(orbitalPeriodDays),
+					},
+				]),
 		...(dayLength
 			? buildDayLengthStats({
 					...dayLength,
@@ -458,7 +467,8 @@ function buildBodyStats({
 						label: "Density",
 						value: `${densityEarthRelative.toFixed(2)} rhoE${densityDescription ? ` · ${densityDescription}` : ""}`,
 						swatchColor:
-							compositionSwatchColor(densityDescription) ?? massColor(densityEarthRelative),
+							compositionSwatchColor(densityDescription) ??
+							massColor(densityEarthRelative),
 					},
 				]
 			: []),

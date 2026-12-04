@@ -37,6 +37,6 @@ scripts/planets/tmp-*/
 verification/
 
 # Benchmark runs, reports and comparison pages are large; keep them local.
-stats/
+/stats/
 scripts/webgcm-native/
 scripts/webgcm-islands/

@@ -6,8 +6,8 @@ export interface ArmyStatParams {
 }
 
 export interface BuildNationWikiStatsParams {
-	showPopulation:boolean
-	showGovernment:boolean
+	showPopulation: boolean
+	showGovernment: boolean
 	territoryBasis: "owned" | "controlled"
 	totalAreaKm2: number
 	totalPopulation: number
@@ -22,4 +22,7 @@ export interface BuildNationWikiStatsParams {
 	yearLabel: string
 }
 
-export interface UrbanizationParams {totalUrbanPopulation:number;totalPopulation:number}
+export interface UrbanizationParams {
+	totalUrbanPopulation: number
+	totalPopulation: number
+}
