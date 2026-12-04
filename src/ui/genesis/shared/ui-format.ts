@@ -76,7 +76,8 @@ export function formatWithUnit(
 	options?: { compact?: boolean },
 ): string {
 	const separator = options?.compact ? "" : " "
-	return `${value.toFixed(digits)}${separator}${unit}`
+	const text = value.toFixed(digits)
+	return `${/^-0(\.0+)?$/.test(text) ? text.slice(1) : text}${separator}${unit}`
 }
 
 export function formatTemperature(

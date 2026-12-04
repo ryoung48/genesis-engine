@@ -36,6 +36,17 @@ export interface OceanFetchParams {
 	windV: number
 }
 
+export interface OceanTraceStep {
+	region: number
+	distanceKm: number
+	tangent: [number, number, number]
+}
+
+export interface OceanTraceParams extends OceanFetchParams {
+	maxKm: number
+	visit: ((step: OceanTraceStep) => void) | null
+}
+
 export interface OceanWaveHeightParams {
 	windSpeedMs: number
 	fetchKm: number

@@ -51,6 +51,7 @@ export interface StoredViewPrefs {
 	showWireframe: boolean
 	showGrid: boolean
 	showCoordinateTicks: boolean
+	showWeatherBadges: boolean
 	showNationBorders: boolean
 	showDistrictBorders: boolean
 	titleBorderTiers: TitleBorderTier[]
@@ -59,7 +60,6 @@ export interface StoredViewPrefs {
 	showClouds: boolean
 	showContours: boolean
 	showCoastlines: boolean
-	showWaves: boolean
 	showWindArrows: boolean
 	showWaterSymbols: boolean
 	showCaves: boolean
@@ -119,6 +119,7 @@ export function copySolarSystemOverlayPrefs({
 }
 
 const COLOR_MODES = new Set<ColorMode>([
+	"waves",
 	"terrain",
 	"terrainAlt",
 	"terrainRed",
@@ -235,6 +236,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showWireframe: false,
 	showGrid: true,
 	showCoordinateTicks: true,
+	showWeatherBadges: false,
 	showNationBorders: false,
 	showDistrictBorders: false,
 	titleBorderTiers: [],
@@ -253,7 +255,6 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showClouds: false,
 	showContours: false,
 	showCoastlines: false,
-	showWaves: false,
 	showWindArrows: false,
 	showWaterSymbols: false,
 	showCaves: true,
@@ -427,6 +428,10 @@ export function parseStoredViewPrefs(
 				parsed.showCoordinateTicks,
 				DEFAULT_VIEW_PREFS.showCoordinateTicks,
 			),
+			showWeatherBadges: readBoolean(
+				parsed.showWeatherBadges,
+				DEFAULT_VIEW_PREFS.showWeatherBadges,
+			),
 			showNationBorders: readBoolean(
 				parsed.showNationBorders,
 				DEFAULT_VIEW_PREFS.showNationBorders,
@@ -450,7 +455,6 @@ export function parseStoredViewPrefs(
 				parsed.showCoastlines,
 				DEFAULT_VIEW_PREFS.showCoastlines,
 			),
-			showWaves: readBoolean(parsed.showWaves, DEFAULT_VIEW_PREFS.showWaves),
 			showWindArrows: readBoolean(
 				parsed.showWindArrows,
 				DEFAULT_VIEW_PREFS.showWindArrows,

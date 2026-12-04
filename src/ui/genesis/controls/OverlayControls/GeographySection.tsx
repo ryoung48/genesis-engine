@@ -22,10 +22,8 @@ export interface GeographySectionProps {
 	setShowContours: (v: boolean) => void
 	showCoastlines: boolean
 	setShowCoastlines: (v: boolean) => void
-	showSeaIceExtent: boolean
-	setShowSeaIceExtent: (v: boolean) => void
-	showWaves: boolean
-	setShowWaves: (v: boolean) => void
+	showWeatherBadges: boolean
+	setShowWeatherBadges: (v: boolean) => void
 	availableVariants: DataVariant[]
 	dataVariant: DataVariant
 	setDataVariant: (v: DataVariant) => void
@@ -49,10 +47,8 @@ export const GeographySection: React.FC<GeographySectionProps> = ({
 	showCoastlines,
 	setShowContours,
 	setShowCoastlines,
-	showSeaIceExtent,
-	setShowSeaIceExtent,
-	showWaves,
-	setShowWaves,
+	showWeatherBadges,
+	setShowWeatherBadges,
 	availableVariants,
 	dataVariant,
 	setDataVariant,
@@ -83,6 +79,11 @@ export const GeographySection: React.FC<GeographySectionProps> = ({
 						onChange={setShowContours}
 					/>
 					<ToggleRow
+						label="Coastlines"
+						checked={showCoastlines}
+						onChange={setShowCoastlines}
+					/>
+					<ToggleRow
 						label="Rivers"
 						checked={showRivers}
 						onChange={setShowRivers}
@@ -103,19 +104,9 @@ export const GeographySection: React.FC<GeographySectionProps> = ({
 						onChange={setShowClouds}
 					/>
 					<ToggleRow
-						label="Coastlines"
-						checked={showCoastlines}
-						onChange={setShowCoastlines}
-					/>
-					<ToggleRow
-						label="Waves"
-						checked={showWaves}
-						onChange={setShowWaves}
-					/>
-					<ToggleRow
-						label="Sea ice extent"
-						checked={showSeaIceExtent}
-						onChange={setShowSeaIceExtent}
+						label="Local weather"
+						checked={showWeatherBadges}
+						onChange={setShowWeatherBadges}
 					/>
 					{showDataVariantRadio && (
 						<div className="pt-1">

@@ -20,7 +20,6 @@ import {
 	isGeologyColorMode,
 	isPoliticalChildNationMode,
 	isPopulationSocietyMode,
-	isTemperatureColorMode,
 	isWeatherColorMode,
 	PRIMARY_MAP_MODE_OPTIONS,
 } from "@/ui/genesis/shared/map-modes"
@@ -105,22 +104,26 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 				value={
 					isWeatherColorMode(geographyMode)
 						? "precipitation"
-						: isTemperatureColorMode(geographyMode)
-							? "temperature"
-							: isGeologyColorMode(geographyMode)
-								? "rock"
-								: geographyMode
+						: isGeologyColorMode(geographyMode)
+							? "rock"
+							: geographyMode
 				}
 				onChange={(mode) => {
-					setColorMode(
-						resolveSubMode({
-							baseMode: mode,
-							vegetationSubMode,
-							climateSubMode,
-							elevationSubMode,
-							topographySubMode,
-						}),
-					)
+					if (mode === "precipitation") {
+						setColorMode(
+							isWeatherColorMode(colorMode) ? colorMode : "temperature",
+						)
+					} else {
+						setColorMode(
+							resolveSubMode({
+								baseMode: mode,
+								vegetationSubMode,
+								climateSubMode,
+								elevationSubMode,
+								topographySubMode,
+							}),
+						)
+					}
 					setGeographyMode(mode)
 				}}
 				buttonClassName="px-1.5"

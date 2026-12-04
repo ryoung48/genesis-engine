@@ -1,7 +1,10 @@
 import type { MoonBody } from "@/model/celestial/moons/types"
 import type { WeatherOutlook } from "@/model/climate/weather/local/outlook/types"
 import type { SkyCycle } from "@/model/climate/weather/local/sky/types"
-import type { WeatherSnapshot } from "@/model/climate/weather/local/types"
+import type {
+	WeatherFieldCell,
+	WeatherSnapshot,
+} from "@/model/climate/weather/local/types"
 import type { GenesisParams } from "@/model/pipelines/types"
 import type {
 	MoonIconPhase,
@@ -119,7 +122,7 @@ export interface WeatherSkyItem {
 	value: string
 	// [JUSTIFICATION] Only items with a secondary measurement need a second line.
 	detail?: string | null
-	icon: WeatherIconName
+	icon: WeatherIconName | null
 }
 
 export interface WeatherSkyRow {
@@ -167,4 +170,24 @@ export interface WeatherSkyClockParams {
 
 export interface WeatherTileProps {
 	tile: WeatherTile
+}
+
+export interface WeatherWaveReadingParams {
+	heightM: number
+	unitSystem: UnitSystem
+}
+
+export interface PresentBadgesParams {
+	cells: WeatherFieldCell[]
+	unitSystem: UnitSystem
+}
+
+export interface WeatherBadge {
+	province: number
+	latitude: number
+	longitude: number
+	temperature: string
+	swatch: string
+	icon: string
+	iconColor: string
 }

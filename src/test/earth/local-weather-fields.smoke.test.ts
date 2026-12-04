@@ -12,6 +12,7 @@ it("has deterministic smooth fields across the seam, with independent channels a
 		radiusKm: 6371,
 		seconds: 123456789,
 		driftMs: [10, 0] as [number, number],
+		systemScale: 1,
 	}
 	const a = WEATHER_FIELDS.sample(input)
 	expect(WEATHER_FIELDS.sample(input)).toBe(a)

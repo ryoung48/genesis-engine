@@ -11,6 +11,8 @@ import { LOCAL_WEATHER } from "@/model/climate/weather/local"
 import { WEATHER_CLOCK } from "@/model/climate/weather/local/clock"
 import type { WeatherInstant } from "@/model/climate/weather/local/clock/types"
 import { WEATHER_MARINE } from "@/model/climate/weather/local/marine"
+import { MARINE_SWELL } from "@/model/climate/weather/local/marine/swell"
+import type { MarineSwellClimate } from "@/model/climate/weather/local/marine/swell/types"
 import { MARINE_TIDE } from "@/model/climate/weather/local/marine/tide"
 import type { MarineShore } from "@/model/climate/weather/local/marine/types"
 import { MARINE_WAVES } from "@/model/climate/weather/local/marine/waves"
@@ -226,7 +228,7 @@ it("shows upcoming tides after earlier tides have passed", () => {
 					instant: midnight,
 					deltaSeconds: fraction * instant.solarDaySeconds!,
 				}),
-				marine: { shore: equator, waves: null },
+				marine: { shore: equator, waves: null, phenomenon: null },
 			},
 			moons: [luna],
 			params: baseParams,
@@ -454,6 +456,7 @@ it("keeps province weather values unchanged by the marine sample", () => {
 				xyz: [Math.cos(0.01), Math.sin(0.01), 0],
 			},
 		},
+		swell: null,
 		shore: equator,
 		ice: { perennial: false, seasonal: false },
 	}
@@ -481,4 +484,44 @@ it("keeps province weather values unchanged by the marine sample", () => {
 	} finally {
 		spy.mockRestore()
 	}
+})
+
+it("raises swell where the storm table carries more eddy wind", () => {
+	const { field, center } = grid({ centerLon: 0 })
+	const regions = field.r_xyz.length / 3
+	const cells = 12 * regions
+	const sources = {
+		region: Int32Array.of(center),
+		bearing: Uint8Array.of(0),
+		distanceKm: Float32Array.of(1000),
+		fetchKm: Float32Array.of(800),
+		towardEast: Float32Array.of(1),
+		towardNorth: Float32Array.of(0),
+	}
+	const climate = (eddyWindMs: number): MarineSwellClimate => ({
+		numRegions: regions,
+		windU: new Float32Array(cells),
+		windV: new Float32Array(cells),
+		temperature: new Float32Array(cells).fill(15),
+		iceMin: new Float32Array(cells),
+		iceMax: new Float32Array(cells),
+		storms: {
+			eddyWindMs: new Float32Array(12 * 90).fill(eddyWindMs),
+			substellar: null,
+		},
+		systemScale: 1,
+	})
+	const mean = (eddyWindMs: number) => {
+		let total = 0
+		for (let k = 0; k < 200; k++)
+			total += MARINE_SWELL.sample({
+				seed: 7,
+				field,
+				climate: climate(eddyWindMs),
+				sources,
+				instant: resolve(baseParams, k * 7 * 3600),
+			}).heightM
+		return total / 200
+	}
+	expect(mean(6)).toBeGreaterThan(1.5 * mean(0))
 })

@@ -2,42 +2,20 @@ import * as THREE from "three"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import type {
 	GridLineParams,
-	GridPoint,
 	LabelParams,
-	ProjectionParams,
 } from "@/ui/genesis/renderer/grid-labels/types"
-import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import { SCREEN_OVERLAY } from "@/ui/genesis/renderer/screen-overlay"
+import type { ScreenPoint } from "@/ui/genesis/renderer/screen-overlay/types"
 import { GRID_SPACING_DEG } from "@/ui/genesis/shared/constants"
 
 export function createGridLabels(ctx: GenesisContext) {
-	const canvas = document.createElement("canvas")
-	canvas.style.cssText =
-		"position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"
-	ctx.canvas.insertAdjacentElement("afterend", canvas)
-	const context = canvas.getContext("2d")
-	const occupied: GridPoint[] = []
+	const overlay = SCREEN_OVERLAY.create(ctx)
+	const occupied: ScreenPoint[] = []
 
 	function draw() {
-		if (!context) return
-		const width = ctx.canvas.clientWidth
-		const height = ctx.canvas.clientHeight
-		const ratio = window.devicePixelRatio || 1
-		if (
-			canvas.width !== Math.round(width * ratio) ||
-			canvas.height !== Math.round(height * ratio)
-		) {
-			canvas.width = Math.round(width * ratio)
-			canvas.height = Math.round(height * ratio)
-		}
-		context.setTransform(ratio, 0, 0, ratio, 0, 0)
-		context.clearRect(0, 0, width, height)
-		if (
-			!ctx.coordinateTicksVisible ||
-			ctx.solarSystemActive ||
-			!width ||
-			!height
-		)
-			return
+		const frame = overlay.begin()
+		if (!frame || !ctx.coordinateTicksVisible) return
+		const { context, width, height, map, project } = frame
 		occupied.length = 0
 		context.font = "bold 11px sans-serif"
 		context.textAlign = "center"
@@ -45,14 +23,6 @@ export function createGridLabels(ctx: GenesisContext) {
 		context.lineWidth = 3
 		context.strokeStyle = "rgba(0,0,0,0.9)"
 		context.fillStyle = "white"
-		ctx.camera.updateMatrixWorld()
-		ctx.mapCamera.updateMatrixWorld()
-		ctx.globeGroup.updateMatrixWorld()
-		const projection = createMapProjection(
-			ctx.currentMapCenterLongitudeDeg,
-			ctx.currentMapProjectionLatitudeDeg,
-		)
-		const map = ctx.currentViewMode === "map"
 		const edge = 16
 		const mapTop = new THREE.Vector3(0, 1, 0).project(ctx.mapCamera)
 		const mapBottom = new THREE.Vector3(0, -1, 0).project(ctx.mapCamera)
@@ -62,33 +32,6 @@ export function createGridLabels(ctx: GenesisContext) {
 		const bottom = map
 			? Math.min(height - edge, ((1 - mapBottom.y) * height) / 2 - edge)
 			: height - edge
-
-		function project({ point, copy }: ProjectionParams): GridPoint | null {
-			if (map) {
-				const p = projection.projectCartesian(point.x, point.y, point.z)
-				const coords = projection.projectRadians(p.lon, p.lat)
-				point
-					.set(
-						coords[0] + copy * 4 + (ctx.mapMesh?.position.x ?? 0),
-						coords[1] + (ctx.mapMesh?.position.y ?? 0),
-						0,
-					)
-					.project(ctx.mapCamera)
-			} else {
-				point.applyMatrix4(ctx.globeGroup.matrixWorld)
-				const normal = point
-					.clone()
-					.sub(
-						new THREE.Vector3().setFromMatrixPosition(
-							ctx.globeGroup.matrixWorld,
-						),
-					)
-					.normalize()
-				if (normal.dot(ctx.camera.position.clone().sub(point)) <= 0) return null
-				point.project(ctx.camera)
-			}
-			return { x: ((point.x + 1) * width) / 2, y: ((1 - point.y) * height) / 2 }
-		}
 
 		function label({ text, x, y }: LabelParams) {
 			if (x < edge || x > width - edge || y < edge || y > height - edge) return
@@ -175,7 +118,7 @@ export function createGridLabels(ctx: GenesisContext) {
 						? "180°"
 						: `${Math.abs(value)}°${longitude !== null ? (value < 0 ? "W" : "E") : value < 0 ? "S" : "N"}`
 			for (const copy of map ? [-1, 0, 1] : [0]) {
-				let previous: GridPoint | null = null
+				let previous: ScreenPoint | null = null
 				for (
 					let angle = longitude !== null ? -90 : -180;
 					angle <= (longitude !== null ? 90 : 180);
@@ -235,5 +178,5 @@ export function createGridLabels(ctx: GenesisContext) {
 		}
 	}
 
-	return { draw, dispose: () => canvas.remove() }
+	return { draw, dispose: overlay.dispose }
 }

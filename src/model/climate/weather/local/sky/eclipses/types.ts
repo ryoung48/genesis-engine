@@ -1,4 +1,5 @@
 import type {
+	EclipseCategory,
 	EclipseKind,
 	EclipseStatus,
 	PlanetEclipse,
@@ -15,6 +16,7 @@ export interface WeatherEclipseCalendarParams {
 export interface WeatherEclipseNextParams {
 	params: GenesisParams
 	startS: number
+	category: EclipseCategory | null
 }
 export interface WeatherEclipseNext {
 	status: EclipseStatus

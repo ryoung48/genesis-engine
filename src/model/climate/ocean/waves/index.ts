@@ -4,6 +4,7 @@ import type {
 	OceanFetchParams,
 	OceanFetchTracing,
 	OceanIceCoveredParams,
+	OceanTraceParams,
 	OceanWaveField,
 	OceanWaveFieldParams,
 	OceanWaveHeightParams,
@@ -13,6 +14,14 @@ const MAX_FETCH_KM = 2000
 const SEAWATER_FREEZING_C = -1.8
 const PIERSON_MOSKOWITZ_WIND_FACTOR = 1.06
 const M_PER_KM = 1000
+const FULLY_DEVELOPED_PERIOD = 239.8
+const SAVILLE_RADIALS_DEG = [-45, -22.5, 0, 22.5, 45]
+
+const radials = SAVILLE_RADIALS_DEG.map((deg) => {
+	const angle = (deg * Math.PI) / 180
+	return { cos: Math.cos(angle), sin: Math.sin(angle) }
+})
+const radialWeightSum = radials.reduce((sum, radial) => sum + radial.cos, 0)
 
 const tracingByField = new WeakMap<OceanWaveField, OceanFetchTracing>()
 
@@ -69,7 +78,14 @@ function field({
 	}
 }
 
-function fetch({ field: waveField, sea, windU, windV }: OceanFetchParams) {
+function trace({
+	field: waveField,
+	sea,
+	windU,
+	windV,
+	maxKm,
+	visit,
+}: OceanTraceParams): number {
 	const { adjOffset, adjList, neighborDist, r_xyz, openWater, radiusKm } =
 		waveField
 	const ox = r_xyz[3 * sea]
@@ -103,7 +119,7 @@ function fetch({ field: waveField, sea, windU, windV }: OceanFetchParams) {
 	visited[sea] = stamp
 	let current = sea
 	let fetchKm = 0
-	while (fetchKm < MAX_FETCH_KM) {
+	while (fetchKm < maxKm) {
 		const hx = r_xyz[3 * current]
 		const hy = r_xyz[3 * current + 1]
 		const hz = r_xyz[3 * current + 2]
@@ -125,14 +141,34 @@ function fetch({ field: waveField, sea, windU, windV }: OceanFetchParams) {
 		}
 		if (best < 0 || bestDot <= 0 || visited[best] === stamp || !openWater[best])
 			break
-		fetchKm = Math.min(
-			MAX_FETCH_KM,
-			fetchKm + neighborDist[bestEdge] * radiusKm,
-		)
+		fetchKm = Math.min(maxKm, fetchKm + neighborDist[bestEdge] * radiusKm)
 		visited[best] = stamp
 		current = best
+		visit?.({ region: best, distanceKm: fetchKm, tangent: [gx, gy, gz] })
 	}
 	return fetchKm
+}
+
+function fetch(params: OceanFetchParams): number {
+	return trace({ ...params, maxKm: MAX_FETCH_KM, visit: null })
+}
+
+function effectiveFetch({ field, sea, windU, windV }: OceanFetchParams) {
+	let weighted = 0
+	for (const radial of radials) {
+		const fetchKm = fetch({
+			field,
+			sea,
+			windU: windU * radial.cos - windV * radial.sin,
+			windV: windU * radial.sin + windV * radial.cos,
+		})
+		weighted += fetchKm * radial.cos * radial.cos
+	}
+	return weighted / radialWeightSum
+}
+
+function frictionVelocity(windSpeedMs: number): number {
+	return Math.sqrt(0.001 * (1.1 + 0.035 * windSpeedMs)) * windSpeedMs
 }
 
 function height({
@@ -141,13 +177,26 @@ function height({
 	gravityMs2,
 }: OceanWaveHeightParams): number {
 	if (windSpeedMs <= 0 || fetchKm <= 0) return 0
-	const drag = 0.001 * (1.1 + 0.035 * windSpeedMs)
-	const friction = Math.sqrt(drag) * windSpeedMs
+	const friction = frictionVelocity(windSpeedMs)
 	const fetchLimited =
 		4.13e-2 * friction * Math.sqrt((fetchKm * M_PER_KM) / gravityMs2)
 	const fullyDeveloped =
 		(0.21 * (PIERSON_MOSKOWITZ_WIND_FACTOR * windSpeedMs) ** 2) / gravityMs2
 	return Math.min(fetchLimited, fullyDeveloped)
+}
+
+function period({
+	windSpeedMs,
+	fetchKm,
+	gravityMs2,
+}: OceanWaveHeightParams): number {
+	if (windSpeedMs <= 0 || fetchKm <= 0) return 0
+	const friction = frictionVelocity(windSpeedMs)
+	const fetchLimited =
+		0.651 * Math.cbrt((gravityMs2 * fetchKm * M_PER_KM) / (friction * friction))
+	return (
+		(Math.min(fetchLimited, FULLY_DEVELOPED_PERIOD) * friction) / gravityMs2
+	)
 }
 
 function iceCovered({ ice, temperatureNormalC }: OceanIceCoveredParams) {
@@ -156,4 +205,12 @@ function iceCovered({ ice, temperatureNormalC }: OceanIceCoveredParams) {
 	)
 }
 
-export const OCEAN_WAVES = { field, fetch, height, iceCovered }
+export const OCEAN_WAVES = {
+	field,
+	trace,
+	fetch,
+	effectiveFetch,
+	height,
+	period,
+	iceCovered,
+}

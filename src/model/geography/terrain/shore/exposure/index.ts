@@ -1,7 +1,6 @@
 import { OCEAN_WAVES } from "@/model/climate/ocean/waves"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import type {
-	EffectiveFetchParams,
 	ExposureClassParams,
 	SeaExposureParams,
 	SeaExposuresKernelParams,
@@ -22,31 +21,6 @@ const classes: readonly ShoreExposureClass[] = [
 	"moderate",
 	"exposed",
 ]
-
-const radials = C.radialDeg.map((deg) => {
-	const angle = (deg * Math.PI) / 180
-	return { cos: Math.cos(angle), sin: Math.sin(angle) }
-})
-const radialWeightSum = radials.reduce((sum, radial) => sum + radial.cos, 0)
-
-function effectiveFetchKm({
-	field,
-	sea,
-	windU,
-	windV,
-}: EffectiveFetchParams): number {
-	let weighted = 0
-	for (const radial of radials) {
-		const fetchKm = OCEAN_WAVES.fetch({
-			field,
-			sea,
-			windU: windU * radial.cos - windV * radial.sin,
-			windV: windU * radial.sin + windV * radial.cos,
-		})
-		weighted += fetchKm * radial.cos * radial.cos
-	}
-	return weighted / radialWeightSum
-}
 
 function seaExposure({
 	field,
@@ -78,7 +52,7 @@ function seaExposure({
 			continue
 		const heightM = OCEAN_WAVES.height({
 			windSpeedMs: C.refWindMs,
-			fetchKm: effectiveFetchKm({ field, sea, windU, windV }),
+			fetchKm: OCEAN_WAVES.effectiveFetch({ field, sea, windU, windV }),
 			gravityMs2: field.gravityMs2,
 		})
 		weightSum += speed * speed

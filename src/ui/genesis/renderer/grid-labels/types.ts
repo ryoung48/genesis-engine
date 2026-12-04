@@ -1,15 +1,8 @@
-import type * as THREE from "three"
-
-export type GridPoint = { x: number; y: number }
+import type { ScreenPoint } from "@/ui/genesis/renderer/screen-overlay/types"
 
 export type GridLineParams = {
 	latitude: number | null
 	longitude: number | null
 }
 
-export type LabelParams = GridPoint & { text: string }
-
-export type ProjectionParams = {
-	point: THREE.Vector3
-	copy: number
-}
+export type LabelParams = ScreenPoint & { text: string }

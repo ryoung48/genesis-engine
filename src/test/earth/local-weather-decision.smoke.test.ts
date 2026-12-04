@@ -1,7 +1,10 @@
 import { expect, it } from "vitest"
 import { LOCAL_WEATHER } from "@/model/climate/weather/local"
+import { WEATHER_BASELINE } from "@/model/climate/weather/local/baseline"
+import { WEATHER_CLOCK } from "@/model/climate/weather/local/clock"
 import { WEATHER_DECISION } from "@/model/climate/weather/local/decision"
 import type { WeatherDecisionInputs } from "@/model/climate/weather/local/decision/types"
+import { WEATHER_REGION } from "@/model/climate/weather/local/region"
 import { WEATHER_FIXTURE } from "@/test/earth/fixtures/local-weather"
 
 const base: WeatherDecisionInputs = {
@@ -16,6 +19,7 @@ const base: WeatherDecisionInputs = {
 	windSpeedMs: 4,
 	gustMs: 6,
 	daylight: true,
+	solarElevationDeg: 60,
 	particleSource: null,
 	aridity: 0.5,
 	convectiveBias: 0,
@@ -23,6 +27,8 @@ const base: WeatherDecisionInputs = {
 	stormTrack: 1,
 	severeRisk: 0,
 	pressureTendencyHpa: 0,
+	planet: WEATHER_FIXTURE.planet(),
+	upslopeRiseM: 0,
 }
 const order = ["stormy", "rainy", "overcast", "cloudy", "clear"]
 it("keeps the cloud table at its rainfall-probability boundaries", () => {
@@ -569,31 +575,6 @@ it("gives the clear regime few clouds while keeping the monthly mean cover", () 
 	expect(clear(0.1).cloud).toBe("cumulus clouds")
 })
 
-it("adds haze to dry hours in arid climates and dry months", () => {
-	const haze = (input: Partial<WeatherDecisionInputs>) =>
-		WEATHER_DECISION.prepare({
-			...base,
-			rainChance: 0.1,
-			aridity: 0.1,
-			dewPointC: 0,
-			...input,
-		})
-			.branches[4].outcomes.filter((o) => o.kind === "haze")
-			.reduce((sum, o) => sum + o.weight, 0)
-	expect(haze({})).toBeGreaterThan(0.2)
-	expect(haze({ aridity: 0.6 })).toBe(0)
-	expect(haze({ rainChance: 0.35 })).toBe(0)
-	expect(haze({ dewPointC: 24 })).toBe(0)
-	expect(
-		WEATHER_DECISION.prepare({
-			...base,
-			rainChance: 0.1,
-			aridity: 0.1,
-			dewPointC: 0,
-		}).branches[0].outcomes.some((o) => o.kind === "haze"),
-	).toBe(false)
-})
-
 it("picks one layered cloud type for overcast and cloudy hours and shifts to altostratus ahead of fronts", () => {
 	const choices = (pressureTendencyHpa: number) =>
 		WEATHER_DECISION.prepare({ ...base, cloudMean: 0.6, pressureTendencyHpa })
@@ -628,4 +609,162 @@ it("gives rainy hours without rain a layered cloud and keeps raining hours' clou
 	expect(rainy(0.99).cloud).toBe("altostratus clouds")
 	expect(rainy(0).rainRateMmH).toBeGreaterThan(0)
 	expect(rainy(0).cloud).toBe("stratus clouds")
+})
+
+it("raises dust devils over hot, calm bare ground on clear afternoons", () => {
+	const devil = (input: Partial<WeatherDecisionInputs>) =>
+		WEATHER_DECISION.prepare({
+			...base,
+			particleSource: "sand",
+			aridity: 0.1,
+			convectiveBias: 0.4,
+			...input,
+		})
+			.branches.find((b) => b.regime === "clear")!
+			.outcomes.find((o) => o.kind === "dust devil")?.weight ?? 0
+	expect(devil({})).toBeGreaterThan(0)
+	expect(devil({ particleSource: null })).toBe(0)
+	expect(devil({ aridity: 0.5 })).toBe(0)
+	expect(devil({ daylight: false })).toBe(0)
+	expect(devil({ solarElevationDeg: 25 })).toBe(0)
+	expect(devil({ windSpeedMs: 7.9 })).toBeLessThan(devil({}))
+	expect(devil({ land: false })).toBe(0)
+})
+
+it("adds waterspouts to warm, light-wind convection at sea only", () => {
+	const spout = (input: Partial<WeatherDecisionInputs>) =>
+		WEATHER_DECISION.prepare({
+			...base,
+			land: false,
+			dewPointC: 22,
+			monthlyTemperatureC: 28,
+			...input,
+		})
+			.branches.flatMap((b) => b.outcomes)
+			.filter((o) => o.kind === "waterspout")
+			.reduce((sum, o) => sum + o.weight, 0)
+	expect(spout({})).toBeGreaterThan(0)
+	expect(spout({ rainChance: 0.6 })).toBeGreaterThan(0)
+	expect(spout({ land: true })).toBe(0)
+	expect(spout({ monthlyTemperatureC: 15 })).toBe(0)
+	expect(spout({ windSpeedMs: 10 })).toBe(0)
+	const totals = WEATHER_DECISION.prepare({
+		...base,
+		land: false,
+		dewPointC: 22,
+		monthlyTemperatureC: 28,
+	}).branches.map((b) => b.outcomes.reduce((sum, o) => sum + o.weight, 0))
+	for (const total of totals) expect(total).toBeCloseTo(1, 9)
+})
+
+it("reports black ice only on dry sub-freezing land after recent liquid precipitation", () => {
+	const context = WEATHER_FIXTURE.context()
+	const baseline = {
+		...context.provinces[0].baselines[0],
+		temperature: new Float32Array(12).fill(0),
+		dewPoint: new Float32Array(12).fill(-2),
+		rain: new Float32Array(12).fill(120),
+	}
+	const start = WEATHER_FIXTURE.instant()
+	const at = (hours: number) =>
+		WEATHER_CLOCK.shift({ instant: start, deltaSeconds: hours * 3600 })
+	let found = 0
+	for (let hour = 0; hour < 24 * 60; hour++) {
+		const values = WEATHER_REGION.sample({
+			context,
+			baseline,
+			instant: at(hour),
+		})!
+		if (values.dominant !== "black ice") continue
+		found++
+		expect(values.temperatureC).toBeLessThan(0)
+		expect(values.rainRateMmH).toBe(0)
+		const earlier = [2, 4, 6].map(
+			(back) =>
+				WEATHER_REGION.sample({ context, baseline, instant: at(hour - back) })!,
+		)
+		expect(
+			earlier.some((v) => v.rainRateMmH > 0 && v.precipitation.liquid > 0),
+		).toBe(true)
+	}
+	expect(found).toBeGreaterThan(0)
+	const sea = { ...baseline, isLand: false }
+	for (let hour = 0; hour < 24 * 10; hour++)
+		expect(
+			WEATHER_REGION.sample({ context, baseline: sea, instant: at(hour) })!
+				.dominant,
+		).not.toBe("black ice")
+})
+
+it("immerses windward slopes above the lifted cloud base in fog", () => {
+	const overcast = (input: Partial<WeatherDecisionInputs>) =>
+		WEATHER_DECISION.prepare({
+			...base,
+			cloudMean: 0.8,
+			rainChance: 0.2,
+			temperatureC: 15,
+			dewPointC: 13,
+			...input,
+		}).branches.find((b) => b.regime === "overcast")!
+	expect(overcast({ upslopeRiseM: 800 }).outcomes[0].kind).toBe("fog")
+	expect(overcast({ upslopeRiseM: 800 }).system).toBe("fog")
+	expect(overcast({ upslopeRiseM: 800 }).cloud).toBe("stratus clouds")
+	expect(overcast({ upslopeRiseM: 500 }).outcomes[0].kind).not.toBe("fog")
+	expect(overcast({ upslopeRiseM: 0 }).outcomes[0].kind).not.toBe("fog")
+	expect(
+		overcast({ upslopeRiseM: 250, dewPointC: 15, windSpeedMs: 12, gustMs: 16 })
+			.outcomes[0].kind,
+	).not.toBe("fog")
+	expect(
+		overcast({ upslopeRiseM: 300, dewPointC: 15, windSpeedMs: 12, gustMs: 16 })
+			.outcomes[0].kind,
+	).toBe("fog")
+	expect(
+		overcast({ upslopeRiseM: 800, windSpeedMs: 14, gustMs: 20 }).outcomes[0]
+			.kind,
+	).toBe("fog")
+	expect(
+		overcast({ upslopeRiseM: 800, temperatureC: -5, dewPointC: -7 }).outcomes[0]
+			.kind,
+	).toBe("freezing fog")
+	expect(
+		overcast({ upslopeRiseM: 800, temperatureC: -15, dewPointC: -17 })
+			.outcomes[0].kind,
+	).not.toMatch(/fog/)
+	const wet = WEATHER_DECISION.prepare({
+		...base,
+		rainChance: 0.9,
+		temperatureC: 15,
+		dewPointC: 13,
+		upslopeRiseM: 1500,
+	})
+	const quiet = WEATHER_DECISION.resolve({
+		choices: wet,
+		draws: { branch: 0, event: 0.999, precipitation: 0.999, layer: 0.5 },
+	})
+	expect(quiet.rainRateMmH).toBe(0)
+	expect(quiet.kind).toBe("fog")
+	expect(quiet.system).toBe("fog")
+})
+
+it("reads the upwind rise for the current wind and ignores calm air", () => {
+	const upwindRiseM = new Float32Array(16)
+	upwindRiseM[0] = 1000
+	upwindRiseM[1] = 600
+	const baseline = {
+		...WEATHER_FIXTURE.context().provinces[0].baselines[0],
+		upwindRiseM,
+	}
+	const rise = (windU: number, windV: number) =>
+		WEATHER_BASELINE.upslopeRise({
+			baseline,
+			windU,
+			windV,
+			windSpeedMs: Math.hypot(windU, windV),
+		})
+	expect(rise(0, 5)).toBeCloseTo(1000, 3)
+	const between = (Math.PI * 2) / 32
+	expect(rise(5 * Math.sin(between), 5 * Math.cos(between))).toBeCloseTo(800, 2)
+	expect(rise(0, -5)).toBe(0)
+	expect(rise(0, 1)).toBe(0)
 })

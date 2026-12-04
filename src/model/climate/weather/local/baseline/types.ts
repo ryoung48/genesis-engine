@@ -1,3 +1,5 @@
+import type { OceanWaveField } from "@/model/climate/ocean/waves/types"
+import type { WeatherStormTable } from "@/model/climate/weather/local/storms/types"
 import type { ProvinceSampleLocation } from "@/model/geography/terrain/provinces/locations/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 
@@ -20,6 +22,10 @@ export interface WeatherBaseline {
 	cycloneRisk: number
 	tornadoRisk: number
 	bare: boolean
+	upwindRiseM: Float32Array
+	katabaticDrive: Float32Array
+	katabaticTowardRad: Float32Array
+	eddyWindMs: Float32Array
 	valid: boolean
 }
 
@@ -39,9 +45,53 @@ export interface BuildWeatherBaselineParams {
 		| "isLand"
 		| "cycloneRisk"
 		| "tornadoRisk"
+		| "elevation_km"
+		| "iceMinMonthly"
+		| "iceMaxMonthly"
 	>
 	location: ProvinceSampleLocation
 	yearSeconds: number
+	terrain: OceanWaveField
+	storms: WeatherStormTable
+}
+
+export interface WeatherTerrainProfileParams {
+	terrain: OceanWaveField
+	world: BuildWeatherBaselineParams["world"]
+	region: number
+}
+
+export interface WeatherTerrainProfile {
+	upwindRiseM: Float32Array
+	katabaticDrive: Float32Array
+	katabaticTowardRad: Float32Array
+}
+
+export interface WeatherKatabaticParams {
+	baseline: WeatherBaseline
+	phase: number
+}
+
+export interface WeatherKatabatic {
+	drive: number
+	towardRad: number
+}
+
+export interface WeatherUpslopeParams {
+	baseline: WeatherBaseline
+	windU: number
+	windV: number
+	windSpeedMs: number
+}
+
+export interface WeatherMonthWeightsParams {
+	phase: number
+}
+
+export interface WeatherMonthWeights {
+	lower: number
+	upper: number
+	weight: number
 }
 
 export interface SampleMonthlyWeatherParams {

@@ -121,7 +121,6 @@ const DEFAULT_GEOGRAPHY_MODE_OPTIONS: ReadonlyArray<
 	["topography", "Topography"],
 	["vegetation", "Vegetation"],
 	["climate", "Climate"],
-	["temperature", "Temperature"],
 	["realTemperature", "Observed Temp"],
 	["temperatureDiff", "EBM - Real"],
 	["realDtr", "Observed DTR"],
@@ -135,20 +134,12 @@ const DEFAULT_GEOGRAPHY_MODE_OPTIONS: ReadonlyArray<
 	["dangerZones", "Danger"],
 ]
 
-export const WEATHER_MAP_MODE_OPTIONS: ReadonlyArray<
+export const RAIN_MAP_MODE_OPTIONS: ReadonlyArray<
 	readonly [ColorMode, string]
 > = [
 	["precipitation", "Rain"],
 	["rainfallSeasonality", "Rain Δ"],
-	["humidity", "Humidity"],
-	["cloudCover", "Clouds"],
-	["wind", "Wind"],
 ]
-
-export function isWeatherColorMode(colorMode: ColorMode): boolean {
-	const baseMode = getBaseMapMode(colorMode)
-	return WEATHER_MAP_MODE_OPTIONS.some(([mode]) => mode === baseMode)
-}
 
 export const TEMPERATURE_MAP_MODE_OPTIONS: ReadonlyArray<
 	readonly [ColorMode, string]
@@ -157,12 +148,43 @@ export const TEMPERATURE_MAP_MODE_OPTIONS: ReadonlyArray<
 	["dtr", "DTR"],
 	["misery", "MI"],
 	["temperatureDelta", "Seasonality"],
-	["oceanCurrents", "Current"],
 ]
+
+export const WEATHER_MAP_MODE_OPTIONS: ReadonlyArray<
+	readonly [ColorMode, string]
+> = [
+	["temperature", "Temperature"],
+	["precipitation", "Rain"],
+	["humidity", "Humidity"],
+	["cloudCover", "Clouds"],
+	["wind", "Wind"],
+	["waves", "Waves"],
+	["oceanCurrents", "Currents"],
+]
+
+export function isRainColorMode(colorMode: ColorMode): boolean {
+	const baseMode = getBaseMapMode(colorMode)
+	return RAIN_MAP_MODE_OPTIONS.some(([mode]) => mode === baseMode)
+}
 
 export function isTemperatureColorMode(colorMode: ColorMode): boolean {
 	const baseMode = getBaseMapMode(colorMode)
 	return TEMPERATURE_MAP_MODE_OPTIONS.some(([mode]) => mode === baseMode)
+}
+
+export function isWeatherColorMode(colorMode: ColorMode): boolean {
+	const baseMode = getBaseMapMode(colorMode)
+	return (
+		isRainColorMode(colorMode) ||
+		isTemperatureColorMode(colorMode) ||
+		WEATHER_MAP_MODE_OPTIONS.some(([mode]) => mode === baseMode)
+	)
+}
+
+export function weatherGroupMode(colorMode: ColorMode): ColorMode {
+	if (isRainColorMode(colorMode)) return "precipitation"
+	if (isTemperatureColorMode(colorMode)) return "temperature"
+	return getBaseMapMode(colorMode)
 }
 
 export const GEOLOGY_MAP_MODE_OPTIONS: ReadonlyArray<

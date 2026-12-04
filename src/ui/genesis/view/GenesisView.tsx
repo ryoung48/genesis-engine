@@ -96,8 +96,10 @@ import {
 	SCENE_REBUILD_THROTTLE_MS,
 	useThrottledValue,
 } from "@/ui/genesis/shared/useThrottledValue"
+import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
 import { ECLIPSE_DISPLAY } from "@/ui/genesis/shared/weather-display/eclipses"
 import type { WeatherSummaryProps } from "@/ui/genesis/shared/weather-display/types"
+import { WEATHER_MAP_DISPLAY } from "@/ui/genesis/shared/weather-map"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay/types"
 import { SolarSystemControls } from "@/ui/genesis/solar-system/SolarSystemControls"
 import { useSolarSystemBodies } from "@/ui/genesis/solar-system/useSolarSystemBodies"
@@ -228,11 +230,11 @@ export const GenesisView: React.FC<{
 		setReligionMode,
 		setShowContours,
 		setShowCoastlines,
-		setShowWaves,
 		setShowDaylight,
 		setShowElevation,
 		setShowGrid,
 		setShowCoordinateTicks,
+		setShowWeatherBadges,
 		setShowInfrastructure,
 		setShowMigrationRoutes,
 		setShowNationBorders,
@@ -262,11 +264,11 @@ export const GenesisView: React.FC<{
 		setViewMode,
 		showContours,
 		showCoastlines,
-		showWaves,
 		showDaylight,
 		showElevation,
 		showGrid,
 		showCoordinateTicks,
+		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
 		showNationBorders,
@@ -307,11 +309,6 @@ export const GenesisView: React.FC<{
 	// Entered via the primary star's "view galaxy" dice icon or the solar-
 	// system view's "back to galaxy" control, exited by opening a system or
 	// the galaxy panel's "view Sol system" Earth icon.
-	const [showSeaIceExtent, setShowSeaIceExtent] = useState(false)
-	useEffect(() => {
-		sceneRef.current?.setSeaIceExtentVisible(showSeaIceExtent)
-	}, [showSeaIceExtent])
-
 	const [galaxyModeActive, setGalaxyModeActive] = useState(
 		initialGalaxyModeActive,
 	)
@@ -1095,12 +1092,55 @@ export const GenesisView: React.FC<{
 		[world, eu4HoverFillGeometry],
 	)
 
+	const weatherFieldInstant = useMemo(() => {
+		if (!showWeatherBadges || !world || !weatherClock) return null
+		if (weatherInstant) return weatherInstant
+		return WEATHER_CLOCK.resolve({
+			params: world.params,
+			elapsedYears: 0,
+			manual: {
+				year: weatherClock.year,
+				month: 0,
+				day: 0,
+				dialHour: clockHour,
+			},
+		})
+	}, [showWeatherBadges, world, weatherClock, weatherInstant, clockHour])
+	const weatherMapMode = WEATHER_MAP_DISPLAY.mode(colorMode)
+	useEffect(() => {
+		if (weatherMapMode && !clockCurrent && clockMonthMode === "annual")
+			setClockMonthMode("monthly")
+	}, [weatherMapMode, clockCurrent, clockMonthMode, setClockMonthMode])
+	const weatherMapQuery = useMemo(
+		() =>
+			weatherMapMode && weatherClock
+				? { mode: weatherMapMode, instant: weatherClock }
+				: null,
+		[weatherMapMode, weatherClock],
+	)
 	const localWeather = useLocalWeather({
+		mapQuery: weatherMapQuery,
 		world,
 		instant: weatherInstant,
 		selectedProvince: selectedWikiProvince,
+		fieldInstant: weatherFieldInstant,
 		representatives: weatherRepresentatives,
 	})
+	const weatherField = localWeather.field
+	const hoveredWaveHeightM =
+		hoverInfo && localWeather.map
+			? localWeather.map.heightM[hoverInfo.region]
+			: Number.NaN
+	const hoverWaveHeightM = Number.isFinite(hoveredWaveHeightM)
+		? hoveredWaveHeightM
+		: null
+	const weatherBadges = useMemo(
+		() =>
+			weatherField
+				? WEATHER_DISPLAY.badges({ cells: weatherField, unitSystem })
+				: null,
+		[weatherField, unitSystem],
+	)
 	const selectWeatherDate = useCallback(() => {
 		setClockMonthMode("monthly")
 	}, [setClockMonthMode])
@@ -1166,6 +1206,7 @@ export const GenesisView: React.FC<{
 		organizationHighlightSpec,
 		regionColors,
 	} = useMapColoring({
+		weatherMap: localWeather.map,
 		hoverProvince,
 		worldForDisplay,
 		history,
@@ -1180,7 +1221,6 @@ export const GenesisView: React.FC<{
 		tradeGoodsView,
 		viewMode,
 		showElevation,
-		showWaves,
 		dangerSubMode,
 		selectedWikiOrganizationId,
 		windVectors,
@@ -1662,6 +1702,7 @@ export const GenesisView: React.FC<{
 		showCoastlines,
 		showGrid,
 		showCoordinateTicks,
+		weatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
 		showElevation,
@@ -2324,6 +2365,7 @@ export const GenesisView: React.FC<{
 								hoverTerrainFeature={hoverTerrainFeature}
 								hoverOceanCurrents={hoverOceanCurrents}
 								hoverWindSpeed={hoverWindSpeed}
+								hoverWaveHeightM={hoverWaveHeightM}
 								hoverWindDir={hoverWindDir}
 								hoverWindMonthly={hoverWindMonthly}
 								showWindArrows={showWindArrows}
@@ -2430,10 +2472,6 @@ export const GenesisView: React.FC<{
 								setShowContours={setShowContours}
 								showCoastlines={showCoastlines}
 								setShowCoastlines={setShowCoastlines}
-								showSeaIceExtent={showSeaIceExtent}
-								setShowSeaIceExtent={setShowSeaIceExtent}
-								showWaves={showWaves}
-								setShowWaves={setShowWaves}
 								showWindArrows={showWindArrows}
 								setShowWindArrows={setShowWindArrows}
 								showWaterSymbols={showWaterSymbols}
@@ -2453,6 +2491,8 @@ export const GenesisView: React.FC<{
 								showGrid={showGrid}
 								showCoordinateTicks={showCoordinateTicks}
 								setShowCoordinateTicks={setShowCoordinateTicks}
+								showWeatherBadges={showWeatherBadges}
+								setShowWeatherBadges={setShowWeatherBadges}
 								setShowGrid={setShowGrid}
 								showNationBorders={showNationBorders}
 								showDistrictBorders={showDistrictBorders}
@@ -2634,7 +2674,7 @@ export const GenesisView: React.FC<{
 							</div>
 						) : null}
 						{!solarSystemViewActive && (
-							<div className="absolute bottom-0 left-0 right-0 flex flex-col items-center gap-1.5 pb-3 pointer-events-none">
+							<div className="absolute bottom-0 left-0 right-0 z-10 flex flex-col items-center gap-1.5 pb-3 pointer-events-none">
 								<div className="pointer-events-auto">
 									<ModeBar
 										colorMode={colorMode}

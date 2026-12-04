@@ -22,7 +22,6 @@ import {
 	windSpeedColor,
 } from "@/ui/genesis/shared/colors"
 import { applyBorderShadow } from "@/ui/genesis/shared/colors/border-shadow"
-import { applyWaves } from "@/ui/genesis/shared/colors/waves"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 import { displayYear } from "@/ui/genesis/shared/farming-display"
 import {
@@ -42,6 +41,7 @@ import {
 	SCENE_REBUILD_THROTTLE_MS,
 	useThrottledValue,
 } from "@/ui/genesis/shared/useThrottledValue"
+import { WEATHER_MAP_DISPLAY } from "@/ui/genesis/shared/weather-map"
 import type { MapColoringInput } from "@/ui/genesis/view/types"
 
 function tierForNationMode(nationMode: NationMapMode): TitleTier | null {
@@ -73,7 +73,6 @@ export function useMapColoring(input: MapColoringInput) {
 		depositsView,
 		tradeGoodsView,
 		viewMode,
-		showWaves,
 		dangerSubMode,
 		selectedWikiOrganizationId,
 		windVectors,
@@ -442,15 +441,13 @@ export function useMapColoring(input: MapColoringInput) {
 	])
 
 	const regionColors = useMemo(() => {
-		if (!showWaves || !baseRegionColors || !worldForDisplay?.distCoast) {
-			return baseRegionColors
-		}
-		return applyWaves({
-			rgb: baseRegionColors,
-			isLand: worldForDisplay.isLand,
-			distCoast: worldForDisplay.distCoast,
-		})
-	}, [showWaves, baseRegionColors, worldForDisplay])
+		if (WEATHER_MAP_DISPLAY.mode(colorMode) && worldForDisplay)
+			return WEATHER_MAP_DISPLAY.colors({
+				isLand: worldForDisplay.isLand,
+				field: input.weatherMap,
+			})
+		return baseRegionColors
+	}, [baseRegionColors, worldForDisplay, colorMode, input.weatherMap])
 
 	// Earth-import political/demographic fills are temporarily rendered only
 	// via the base region mesh, not the real-EU4-province overlay, to avoid

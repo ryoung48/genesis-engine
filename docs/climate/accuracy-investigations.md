@@ -149,6 +149,14 @@ The retained settings change the monthly concentration used by the ocean and rai
 
 To reproduce the original settings, run `earth-climatev2-compare.diagnostic.smoke.test.ts` with `CLIMATE_PARAMS` set to `{"TEMP_SEA_ICE_SPREAD_KM":700,"TEMP_SEA_ICE_FREEZE_C":0,"TEMP_SEA_ICE_EDGE_SHIFT_C":0,"TEMP_SEA_ICE_MELT_SHIELD":0}`.
 
+## Ocean winds on Earth (2026-12-04)
+
+Local weather's hourly ocean winds against NCEP/NCAR monthly mean 10 m vectors on the Earth import (800 ocean cells × 100 instants; about 30 s, most of it the import):
+
+- **Monthly means are fine:** 4.18 m/s area-weighted against 4.22 observed. Substituting the observed means under the same anomalies barely moved the hourly mean (5.94 → 5.84 m/s), so the shortfall was the hourly anomaly spread (`stats/weather/ocean-wind-compare-2026-12-04.json`).
+- **Fix:** the [storm table](local-weather.md#storm-table) replaced the fixed `sin²(2φ)` term. The hourly ocean mean is now 7.4 m/s (trades 7.1–7.3, 45–60°N 8.2, equatorial unchanged at 6.2–6.4), and calm hours went from 8–24% to 2–13% (`stats/weather/ocean-wind-storms-2026-12-04.json`). Real open-ocean scalar means are about 7–7.5 m/s globally; comparing against an observed scalar-speed raster (NCEP `wspd.mon.ltm`) is not done yet.
+- **Open:** the climate model's Southern Ocean monthly vectors are 36–38% of observed at 60–90°S, a mean-wind problem in `src/model/climate/weather/wind`. Subtropical 30°S stays high (9.5 m/s) because its monthly vectors are 1.35× observed.
+
 ## Tools
 
 | Diagnostic (`src/test/earth/`) | What it measures | Run time |

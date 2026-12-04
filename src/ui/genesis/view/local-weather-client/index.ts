@@ -1,5 +1,7 @@
 import { LOCAL_WEATHER } from "@/model/climate/weather/local"
 import { WEATHER_CLOCK } from "@/model/climate/weather/local/clock"
+import type { WeatherInstant } from "@/model/climate/weather/local/clock/types"
+import type { WeatherMapQuery } from "@/model/climate/weather/local/map/types"
 import type {
 	LocalWeatherRequest,
 	LocalWeatherResponse,
@@ -70,11 +72,32 @@ export function createWeatherClient({
 			else item?.resolve(result)
 		}
 		worker.onerror = (event) => {
-			fail(new Error(event.message || "Weather worker failed"))
+			const detail =
+				event.message ||
+				event.error?.message ||
+				"Worker startup or module loading failed"
+			const source = event.filename
+				? ` (${event.filename}:${event.lineno})`
+				: ""
+			fail(new Error(`Weather worker failed: ${detail}${source}`))
 			worker?.terminate()
 			worker = null
+			initialized = null
 		}
-		await send({ type: "init", context, revision, requestId: ++nextId })
+		await send({
+			type: "init",
+			context,
+			revision,
+			requestId: ++nextId,
+			mapWorld: {
+				mesh: {
+					adjOffset: world.mesh.adjOffset,
+					adjList: world.mesh.adjList,
+				},
+				isLand: world.isLand,
+				regionProvince: world.provinces?.regionProvince ?? null,
+			},
+		})
 	}
 	async function request(
 		query: WeatherClientQuery,
@@ -89,11 +112,21 @@ export function createWeatherClient({
 			instant: query.instant,
 		})
 	}
+	async function field(instant: WeatherInstant): Promise<LocalWeatherResponse> {
+		initialized ??= initialize()
+		await initialized
+		return send({ type: "field", revision, requestId: ++nextId, instant })
+	}
 	function dispose() {
 		disposed = true
 		worker?.terminate()
 		worker = null
 		fail(new Error("Weather worker disposed"))
 	}
-	return { request, dispose }
+	async function map(query: WeatherMapQuery): Promise<LocalWeatherResponse> {
+		initialized ??= initialize()
+		await initialized
+		return send({ type: "map", revision, requestId: ++nextId, ...query })
+	}
+	return { request, field, map, dispose }
 }

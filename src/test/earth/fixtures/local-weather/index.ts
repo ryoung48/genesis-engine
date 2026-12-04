@@ -1,4 +1,6 @@
 import { WEATHER_CLOCK } from "@/model/climate/weather/local/clock"
+import { WEATHER_PLANET } from "@/model/climate/weather/local/planet"
+import type { WeatherPlanet } from "@/model/climate/weather/local/planet/types"
 import type { WeatherContext } from "@/model/climate/weather/local/types"
 import type { GenesisParams } from "@/model/pipelines/types"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
@@ -7,6 +9,13 @@ const params: GenesisParams = {
 	...DEFAULT_WORLD_PARAMS,
 	seed: 14963991,
 	tideLock: null,
+}
+function planet(): WeatherPlanet {
+	return WEATHER_PLANET.build({
+		orbit: WEATHER_CLOCK.orbit(params),
+		radiusKm: params.planetRadiusKm,
+		gravityMs2: 9.80665,
+	})
 }
 function context(): WeatherContext {
 	const location = {
@@ -19,6 +28,8 @@ function context(): WeatherContext {
 		seed: params.seed,
 		radiusKm: params.planetRadiusKm,
 		marine: null,
+		swell: null,
+		planet: planet(),
 		provinces: [
 			{
 				location: {
@@ -47,6 +58,10 @@ function context(): WeatherContext {
 						tornadoRisk: 0,
 						bare: false,
 						particleSource: null,
+						upwindRiseM: new Float32Array(16),
+						katabaticDrive: new Float32Array(12),
+						katabaticTowardRad: new Float32Array(12),
+						eddyWindMs: new Float32Array(12),
 						valid: true,
 					},
 				],
@@ -58,4 +73,4 @@ function context(): WeatherContext {
 function instant() {
 	return WEATHER_CLOCK.resolve({ params, elapsedYears: 0.25, manual: null })
 }
-export const WEATHER_FIXTURE = { context, instant, params }
+export const WEATHER_FIXTURE = { context, instant, params, planet }

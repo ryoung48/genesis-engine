@@ -7,7 +7,6 @@ export const SHORE_CONFIG = {
 	refWindMs: 10,
 	exposureEdgesM: [0.6, 1.5],
 	shelterEdgesM: [1.5, 2.4],
-	radialDeg: [-45, -22.5, 0, 22.5, 45],
 	reliefLowMPerKm: GROUNDWATER_CONFIG.shoreSlopeMin * M_PER_KM,
 	reliefSteepMPerKm: 10,
 	resist: {

@@ -25,6 +25,7 @@ it("boots the dedicated protocol, rejects stale revisions, and preserves missing
 			revision: 1,
 			requestId: 1,
 			context: structuredClone(context),
+			mapWorld: null,
 		})
 		expect(messages.pop()?.type).toBe("initialized")
 		send({

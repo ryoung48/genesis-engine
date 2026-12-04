@@ -42,6 +42,7 @@ export type ColorMode =
 	| "realPrecipitation"
 	| "precipitationDiff"
 	| "cloudCover"
+	| "waves"
 	| "realCloudCover"
 	| "vegetation"
 	| "vegetationMaps"

@@ -1,4 +1,3 @@
-import { WEATHER_COMFORT } from "@/model/climate/weather/local/comfort"
 import type {
 	ResolveWeatherParams,
 	SelectWeatherParams,
@@ -21,6 +20,7 @@ import type {
 	WeatherPhase,
 	WeatherPhaseParams,
 	WeatherRegime,
+	WeatherSpoutParams,
 	WeatherSystem,
 	WeatherWetParams,
 	WeightedWeatherEntry,
@@ -35,22 +35,25 @@ const precipitationWeights: Record<WeatherPhenomenon, number> = {
 	cloudy: 0,
 	dew: 0,
 	frost: 0,
+	"black ice": 0,
 	mist: 0,
 	fog: 0,
 	"freezing fog": 0,
 	"ice fog": 0,
 	"ice crystals": 0,
-	haze: 0,
 	"drifting snow": 0,
 	"blowing sand": 0,
 	"blowing dust": 0,
 	"sand storm": 0,
 	"dust storm": 0,
+	"katabatic gale": 0,
+	"dust devil": 0,
 	drizzle: 0.2,
 	"freezing drizzle": 0.2,
 	"light rain": 1,
 	"moderate rain": 3,
 	"heavy rain": 10,
+	"torrential rain": 10,
 	"light showers": 1,
 	"rain showers": 3,
 	"freezing rain": 1,
@@ -58,6 +61,7 @@ const precipitationWeights: Record<WeatherPhenomenon, number> = {
 	thunderstorm: 5,
 	hail: 4,
 	tornado: 5,
+	waterspout: 3,
 	thundersnow: 2.5,
 	"light snow": 0.2,
 	"moderate snow": 1,
@@ -67,7 +71,9 @@ const precipitationWeights: Record<WeatherPhenomenon, number> = {
 	blizzard: 2.5,
 	"tropical storm": 10,
 	hurricane: 10,
+	hypercane: 10,
 }
+const TORRENTIAL_MMH = 50
 const BAND_FAMILIES: {
 	kinds: WeatherPhenomenon[]
 	bands: [number, WeatherPhenomenon][]
@@ -77,7 +83,8 @@ const BAND_FAMILIES: {
 		bands: [
 			[2.5, "light rain"],
 			[7.6, "moderate rain"],
-			[Infinity, "heavy rain"],
+			[TORRENTIAL_MMH, "heavy rain"],
+			[Infinity, "torrential rain"],
 		],
 	},
 	{
@@ -85,7 +92,8 @@ const BAND_FAMILIES: {
 		bands: [
 			[2.5, "light showers"],
 			[7.6, "rain showers"],
-			[Infinity, "heavy rain"],
+			[TORRENTIAL_MMH, "heavy rain"],
+			[Infinity, "torrential rain"],
 		],
 	},
 	{
@@ -126,16 +134,17 @@ const FREEZING_RAIN_FULL_C = -1
 const FREEZING_RAIN_MAX_SHARE = 0.4
 const FREEZING_RAIN_ANOMALY_SPAN_C = 8
 const MIN_OUTCOME_SHARE = 1e-3
-const THUNDERSTORM_MIN_DEW_POINT_C = ((55 - 32) * 5) / 9
 const THUNDERSTORM_MAX_DEPRESSION_C = 10
 const THUNDERSNOW_SHARE = 0.02
 const HAIL_MAX_SHARE = 0.1
 const TORNADO_MAX_SHARE = 0.015
 const HAIL_ORGANISATION_FLOOR = 0.25
-const LAPSE_RATE_C_PER_KM = 6.5
 const HAIL_MELT_START_KM = 3.5
 const HAIL_MELT_END_KM = 4.5
 const ADVECTION_FOG_WIND_MS = 10
+const LCL_M_PER_C = 125
+const IMMERSION_MIN_RISE_M = 300
+const DEW_POINT_LAPSE_C_PER_KM = 1.8
 const RADIATION_FOG_WIND_MS = 2.5
 const ICE_CRYSTALS_MAX_C = -25
 const ICE_CRYSTALS_WIND_MS = 5
@@ -145,13 +154,21 @@ const COLD_SHOWER_MAX_C = 0
 const PARTICLE_ARIDITY = 0.3
 const BLOWING_PARTICLE_GUST_MS = 10
 const PARTICLE_STORM_GUST_MS = 15
+const DUST_DEVIL_MAX_SHARE = 0.25
+const DUST_DEVIL_SUN_MIN_DEG = 30
+const DUST_DEVIL_SUN_FULL_DEG = 50
+const DUST_DEVIL_CALM_MS = 4
+const WATERSPOUT_MAX_SHARE = 0.1
+const WATERSPOUT_MIN_C = 18
+const WATERSPOUT_FULL_C = 26
+const WATERSPOUT_CALM_MS = 5
+const WATERSPOUT_MAX_WIND_MS = 10
 const MAX_STORM_SHARE = 0.9
 const STORMY_COVER = 0.95
 const RAINY_COVER = 0.9
 const OVERCAST_COVER = 0.9
 const CLOUDY_COVER = 0.5
 const CLEAR_COVER = 0.1
-const HAZE_MAX_SHARE = 0.3
 const CLOUD_LAYERS: Record<WeatherLayeredRegime, [number, number][]> = {
 	overcast: [
 		[0.15, 0.45],
@@ -168,10 +185,6 @@ const CLOUD_LAYERS: Record<WeatherLayeredRegime, [number, number][]> = {
 }
 const FRONT_LAYER_SHIFT = 0.5
 const FRONT_RAPID_HPA = 2
-const HAZE_ARIDITY = 0.5
-const HAZE_DRY_MONTH_CHANCE = 0.15
-const HAZE_WET_MONTH_CHANCE = 0.3
-const HAZE_MAX_HUMIDITY = 80
 const FEW_CLOUDS_MIN = 1 / 16
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value))
 function band({
@@ -310,9 +323,10 @@ function constrain({
 }
 function groundSnow(input: WeatherDecisionInputs): WeatherPhenomenon | null {
 	if (input.monthlyTemperatureC >= 0 || input.temperatureC >= -0.5) return null
-	return input.windSpeedMs >= LIMITS.blowingSnowMs
+	const lift = input.planet.liftFactor
+	return input.windSpeedMs >= LIMITS.blowingSnowMs * lift
 		? "blizzard"
-		: input.windSpeedMs >= LIMITS.windyMs
+		: input.windSpeedMs >= LIMITS.windyMs * lift
 			? "drifting snow"
 			: null
 }
@@ -321,11 +335,30 @@ function iceSaturated(input: WeatherDecisionInputs): boolean {
 		d = input.dewPointC!
 	return (17.62 * d) / (243.12 + d) >= (22.46 * t) / (272.62 + t)
 }
+function immersion(input: WeatherDecisionInputs): WeatherPhenomenon | null {
+	if (input.dewPointC === null || input.upslopeRiseM < IMMERSION_MIN_RISE_M)
+		return null
+	const riseKm = input.upslopeRiseM / 1000
+	const footSpreadC =
+		Math.max(0, input.temperatureC - input.dewPointC) +
+		(input.planet.lapseKPerKm -
+			DEW_POINT_LAPSE_C_PER_KM * input.planet.gravityScale) *
+			riseKm
+	if (
+		input.upslopeRiseM <
+		(LCL_M_PER_C / input.planet.gravityScale) * footSpreadC
+	)
+		return null
+	if (input.temperatureC >= 0) return "fog"
+	return input.temperatureC >= SUPERCOOLED_FOG_MIN_C ? "freezing fog" : null
+}
 function condensation({
 	input,
 	radiative,
 }: WeatherCondensationParams): WeatherPhenomenon | null {
 	if (input.dewPointC === null) return null
+	const orographic = radiative ? null : immersion(input)
+	if (orographic) return orographic
 	const t = (input.temperatureC * 9) / 5 + 32,
 		d = input.temperatureC - input.dewPointC,
 		wind = input.windSpeedMs,
@@ -351,21 +384,6 @@ function condensation({
 	if (surfaceC > 0) return margin <= 0 ? "dew" : mist
 	return margin <= 1 ? "frost" : mist
 }
-function hazeShare(input: WeatherDecisionInputs): number {
-	const humidity = WEATHER_COMFORT.relativeHumidity({
-		temperatureC: input.temperatureC,
-		dewPointC: input.dewPointC,
-	})
-	if (humidity === null || humidity >= HAZE_MAX_HUMIDITY) return 0
-	return (
-		HAZE_MAX_SHARE *
-		clamp01((HAZE_ARIDITY - input.aridity) / HAZE_ARIDITY) *
-		clamp01(
-			(HAZE_WET_MONTH_CHANCE - input.rainChance) /
-				(HAZE_WET_MONTH_CHANCE - HAZE_DRY_MONTH_CHANCE),
-		)
-	)
-}
 function outcomes({
 	system,
 	cloud: c,
@@ -384,7 +402,7 @@ function outcomes({
 	const layeredPhase = precipitationPhase({ input, layered: true })
 	const showerPhase = precipitationPhase({ input, layered: false })
 	const freezingLevelKm =
-		Math.max(0, input.monthlyTemperatureC) / LAPSE_RATE_C_PER_KM
+		Math.max(0, input.monthlyTemperatureC) / input.planet.lapseKPerKm
 	const hail =
 		HAIL_MAX_SHARE *
 		(input.land ? 1 : 0) *
@@ -404,6 +422,17 @@ function outcomes({
 		(input.land ? 1 : 0) *
 		input.severeRisk *
 		Math.max(0, 1 + input.convectiveBias)
+	const waterspout = input.land
+		? 0
+		: WATERSPOUT_MAX_SHARE *
+			clamp01(
+				(input.monthlyTemperatureC - WATERSPOUT_MIN_C) /
+					(WATERSPOUT_FULL_C - WATERSPOUT_MIN_C),
+			) *
+			clamp01(
+				(WATERSPOUT_MAX_WIND_MS - input.windSpeedMs) /
+					(WATERSPOUT_MAX_WIND_MS - WATERSPOUT_CALM_MS),
+			)
 	const wet = ({ rain, snow, weight, convective }: WeatherWetParams) => {
 		const phase = convective ? showerPhase : layeredPhase
 		const thundersnow = snow === "blizzard" ? THUNDERSNOW_SHARE : 0
@@ -428,19 +457,39 @@ function outcomes({
 	}
 	const calm = (weight: number) =>
 		add({ kind: quiet, weight, convective: false })
+	const spouts = ({ weight, outcomes: list }: WeatherSpoutParams) =>
+		waterspout > 0
+			? [
+					...list.map((o) => ({ ...o, weight: o.weight * (1 - waterspout) })),
+					add({
+						kind: "waterspout",
+						weight: weight * waterspout,
+						convective: false,
+					}),
+				]
+			: list
 	if (system === "stormy") {
 		const chance = Math.min(1, 2 * p)
 		if (c === "nimbus clouds")
 			return [
 				calm(1 - chance),
 				...(input.dewPointC !== null &&
-				input.dewPointC >= THUNDERSTORM_MIN_DEW_POINT_C
+				input.dewPointC >= input.planet.thunderstormDewPointC
 					? [
 							add({
 								kind: "thunderstorm",
-								weight: chance * (1 - hail - tornado),
+								weight: chance * (1 - hail - tornado - waterspout),
 								convective: false,
 							}),
+							...(waterspout > 0
+								? [
+										add({
+											kind: "waterspout",
+											weight: chance * waterspout,
+											convective: false,
+										}),
+									]
+								: []),
 							...(hail > 0
 								? [
 										add({
@@ -470,11 +519,14 @@ function outcomes({
 		if (c === "cumulus clouds")
 			return [
 				calm(1 - chance),
-				...wet({
-					rain: "light rain",
-					snow: "light snow",
+				...spouts({
 					weight: chance,
-					convective: true,
+					outcomes: wet({
+						rain: "light rain",
+						snow: "light snow",
+						weight: chance,
+						convective: true,
+					}),
 				}),
 			]
 	}
@@ -505,20 +557,23 @@ function outcomes({
 				}),
 			]
 		if (c === "cumulus clouds")
-			return [
-				...wet({
-					rain: "drizzle",
-					snow: "light snow",
-					weight: 1 - p,
-					convective: true,
-				}),
-				...wet({
-					rain: "moderate rain",
-					snow: "moderate snow",
-					weight: p,
-					convective: true,
-				}),
-			]
+			return spouts({
+				weight: 1,
+				outcomes: [
+					...wet({
+						rain: "drizzle",
+						snow: "light snow",
+						weight: 1 - p,
+						convective: true,
+					}),
+					...wet({
+						rain: "moderate rain",
+						snow: "moderate snow",
+						weight: p,
+						convective: true,
+					}),
+				],
+			})
 	}
 	if (system === "windy") {
 		const snow = groundSnow(input)
@@ -526,9 +581,10 @@ function outcomes({
 		if (
 			input.particleSource !== null &&
 			input.aridity < PARTICLE_ARIDITY &&
-			input.gustMs >= BLOWING_PARTICLE_GUST_MS
+			input.gustMs >= BLOWING_PARTICLE_GUST_MS * input.planet.liftFactor
 		) {
-			const storm = input.gustMs >= PARTICLE_STORM_GUST_MS
+			const storm =
+				input.gustMs >= PARTICLE_STORM_GUST_MS * input.planet.liftFactor
 			const kind: WeatherPhenomenon =
 				input.particleSource === "sand"
 					? storm
@@ -540,10 +596,28 @@ function outcomes({
 			return [{ kind, weight: 1, water: 0 }]
 		}
 	}
-	const haze = hazeShare(input)
-	return system === "stormy" || system === "rainy" || haze <= 0
-		? [calm(1)]
-		: [{ kind: "haze", weight: haze, water: 0 }, calm(1 - haze)]
+	if (
+		system === "clear" &&
+		input.land &&
+		input.daylight &&
+		input.particleSource !== null &&
+		input.aridity < PARTICLE_ARIDITY
+	) {
+		const devil =
+			DUST_DEVIL_MAX_SHARE *
+			clamp01(
+				(input.solarElevationDeg - DUST_DEVIL_SUN_MIN_DEG) /
+					(DUST_DEVIL_SUN_FULL_DEG - DUST_DEVIL_SUN_MIN_DEG),
+			) *
+			clamp01(
+				(LIMITS.windyMs - input.windSpeedMs) /
+					(LIMITS.windyMs - DUST_DEVIL_CALM_MS),
+			) *
+			Math.max(0, 1 + input.convectiveBias)
+		if (devil > 0)
+			return [{ kind: "dust devil", weight: devil, water: 0 }, calm(1 - devil)]
+	}
+	return [calm(1)]
 }
 function dryShares({
 	cloudMean,
@@ -673,10 +747,7 @@ function prepare(input: WeatherDecisionInputs): WeatherChoices {
 		)
 	const expectedWater = expected((o) => o.water)
 	const wetProbability = expected((o) => (o.water > 0 ? 1 : 0))
-	const wetHourRate = Math.min(
-		4,
-		Math.max(0.3, 0.6 * 1.065 ** input.monthlyTemperatureC),
-	)
+	const wetHourRate = Math.max(0.3, 0.6 * 1.065 ** input.monthlyTemperatureC)
 	const acceptance =
 		wetProbability > 0
 			? Math.min(
@@ -767,10 +838,19 @@ function resolve({ choices, draws }: ResolveWeatherParams): WeatherDecision {
 					rateMmH: rainRateMmH,
 					stratiform: branch.cloud === "stratus clouds",
 				})
-	const windy =
-		branch.wetBranch &&
-		(kind === "cloudy" || kind === "clear skies") &&
-		choices.input.windSpeedMs >= LIMITS.windyMs
+	const quietWet =
+		branch.wetBranch && (kind === "cloudy" || kind === "clear skies")
+	const immersed = quietWet ? immersion(choices.input) : null
+	if (immersed)
+		return {
+			regime: branch.regime,
+			system: "fog",
+			cloud: cloudCover ? "stratus clouds" : cloud,
+			kind: immersed,
+			rainRateMmH,
+			cloudCover,
+		}
+	const windy = quietWet && choices.input.windSpeedMs >= LIMITS.windyMs
 	return {
 		regime: branch.regime,
 		system: windy ? "windy" : branch.system,

@@ -65,10 +65,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	showCoastlines,
 	setShowContours,
 	setShowCoastlines,
-	showSeaIceExtent,
-	setShowSeaIceExtent,
-	showWaves,
-	setShowWaves,
 	showWindArrows,
 	setShowWindArrows,
 	showWaterSymbols,
@@ -88,7 +84,9 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	showGrid,
 	setShowGrid,
 	showCoordinateTicks,
+	showWeatherBadges,
 	setShowCoordinateTicks,
+	setShowWeatherBadges,
 	showNationBorders,
 	showDistrictBorders,
 	setShowNationBorders,
@@ -374,10 +372,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 									setShowContours={setShowContours}
 									showCoastlines={showCoastlines}
 									setShowCoastlines={setShowCoastlines}
-									showSeaIceExtent={showSeaIceExtent}
-									setShowSeaIceExtent={setShowSeaIceExtent}
-									showWaves={showWaves}
-									setShowWaves={setShowWaves}
+									showWeatherBadges={showWeatherBadges}
+									setShowWeatherBadges={setShowWeatherBadges}
 									availableVariants={availableVariants}
 									dataVariant={dataVariant}
 									setDataVariant={setDataVariant}

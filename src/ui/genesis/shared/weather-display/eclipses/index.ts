@@ -193,7 +193,11 @@ function planet({ params }: EclipsePlanetParams): string | null {
 		elapsedYears: 0,
 		manual: null,
 	})
-	const { status, event } = WEATHER_ECLIPSES.next({ params, startS: 0 })
+	const { status, event } = WEATHER_ECLIPSES.next({
+		params,
+		startS: 0,
+		category: null,
+	})
 	if (status === "unavailable") return "Eclipse geometry unavailable"
 	if (!event) return null
 	const year = Math.floor(event.maximumS / instant.yearSeconds)

@@ -16,13 +16,6 @@ import type {
 	SerializedNetwork,
 } from "@/model/worker-protocol/types"
 import type { LabelMode } from "@/ui/genesis/controls/OverlayControls"
-import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
-
-export interface SeaIceExtentControllerParams {
-	ctx: GenesisContext
-	requestRender: () => void
-	updateOverlayVisibility: () => void
-}
 
 import type {
 	ColorForRawId,
@@ -32,6 +25,7 @@ import type { CloudDisplay } from "@/ui/genesis/renderer/clouds/types"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
+import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
 import type {
 	OrbitAddress,
 	SolarSystemOverlayParams,
@@ -306,6 +300,7 @@ export interface GenesisScene {
 	setWireframeVisible(visible: boolean): void
 	setGridVisible(visible: boolean): void
 	setCoordinateTicksVisible(visible: boolean): void
+	setWeatherBadges(badges: WeatherBadge[] | null): void
 	setMapCenterLongitude(longitudeDeg: number): void
 	setMapProjectionLatitude(latitudeDeg: number): void
 	commitMapCenterLongitude(): void
@@ -342,7 +337,6 @@ export interface GenesisScene {
 	setClouds(display: CloudDisplay): void
 	setContours(contours: ContourDisplay): void
 	setCoastlineOverlayVisible(visible: boolean): void
-	setSeaIceExtentVisible(visible: boolean): void
 	setFullAmbient(enabled: boolean): void
 	focusOnProvince(provinceId: number, opts?: FocusOnProvinceOptions): void
 	setSettlements(params: SetSettlementsParams): void

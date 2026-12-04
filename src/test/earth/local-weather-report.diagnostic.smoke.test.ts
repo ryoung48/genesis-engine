@@ -3,11 +3,14 @@ import os from "node:os"
 import path from "node:path"
 import { it } from "vitest"
 import { VEGETATION } from "@/model/climate/classification/vegetation"
+import { OCEAN_WAVES } from "@/model/climate/ocean/waves"
 import { LOCAL_WEATHER } from "@/model/climate/weather/local"
 import { WEATHER_BASELINE } from "@/model/climate/weather/local/baseline"
 import { WEATHER_CLOCK } from "@/model/climate/weather/local/clock"
 import { WEATHER_DECISION } from "@/model/climate/weather/local/decision"
 import type { WeatherReportCondition as WeatherCondition } from "@/model/climate/weather/local/description/types"
+import { WEATHER_PLANET } from "@/model/climate/weather/local/planet"
+import { WEATHER_STORMS } from "@/model/climate/weather/local/storms"
 import type { WeatherContext } from "@/model/climate/weather/local/types"
 import type { ProvinceLocation } from "@/model/geography/terrain/provinces/locations/types"
 import { HASH } from "@/model/shared/random/hash"
@@ -75,11 +78,33 @@ it(
 			manual: null,
 		})
 		const initStart = performance.now()
+		const terrain = OCEAN_WAVES.field({
+			mesh: world.mesh,
+			openWater: new Uint8Array(world.mesh.numRegions).fill(1),
+			planetRadiusKm: world.params.planetRadiusKm,
+		})
+		const orbit = WEATHER_CLOCK.orbit(world.params)
+		const planet = WEATHER_PLANET.build({
+			orbit,
+			radiusKm: world.params.planetRadiusKm,
+			gravityMs2: terrain.gravityMs2,
+		})
+		const storms = WEATHER_STORMS.table({
+			mesh: world.mesh,
+			temperatureC: world.climate.temperature_monthly,
+			elevationKm: world.elevation_km,
+			radiusKm: world.params.planetRadiusKm,
+			gravityMs2: terrain.gravityMs2,
+			lapseKPerKm: planet.lapseKPerKm,
+			orbit,
+		})
 		const context: WeatherContext = {
 			revision: 1,
 			seed: 14963991,
 			radiusKm: world.params.planetRadiusKm,
 			marine: null,
+			swell: null,
+			planet,
 			provinces: chosen.map((region, province) => {
 				const point = {
 					region,
@@ -104,6 +129,8 @@ it(
 							world,
 							location: point,
 							yearSeconds: epoch.yearSeconds,
+							terrain,
+							storms,
 						}),
 					],
 					marine: null as WeatherContext["provinces"][number]["marine"],
@@ -545,7 +572,7 @@ it(
 			),
 		}
 		const report = {
-			model: "original-tree-constrained-v6",
+			model: "original-tree-constrained-v7",
 			distributions: distributionReport,
 			comparison,
 			configuration: {

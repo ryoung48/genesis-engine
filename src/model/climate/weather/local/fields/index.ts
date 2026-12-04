@@ -1,7 +1,16 @@
-import type { WeatherFieldParams } from "@/model/climate/weather/local/fields/types"
+import type {
+	WeatherFieldParams,
+	WeatherSystemKmParams,
+} from "@/model/climate/weather/local/fields/types"
 import { HASH } from "@/model/shared/random/hash"
 
+const SYSTEM_KM = 600
+const SYSTEM_SECONDS = 48 * 3600
 const smooth = (f: number) => f * f * (3 - 2 * f)
+
+function systemKm({ systemScale }: WeatherSystemKmParams): number {
+	return SYSTEM_KM * systemScale
+}
 
 function sample({
 	seed,
@@ -10,12 +19,13 @@ function sample({
 	radiusKm,
 	seconds,
 	driftMs,
+	systemScale,
 }: WeatherFieldParams): number {
 	const gust = channel === "gust"
 	const event =
 		channel === "weather-event" || channel === "weather-precipitation"
-	const spacing = gust ? 60 : event ? 150 : 600
-	const period = gust ? 600 : event ? 6 * 3600 : 48 * 3600
+	const spacing = gust ? 60 : event ? 150 : systemKm({ systemScale })
+	const period = gust ? 600 : event ? 6 * 3600 : SYSTEM_SECONDS * systemScale
 	const channelSeed = HASH.keyed({ seed, key: channel })
 	const [x, y, z] = xyz
 	const horizontal = Math.hypot(x, y)
@@ -71,4 +81,4 @@ function sample({
 	return sum / Math.sqrt(squares)
 }
 
-export const WEATHER_FIELDS = { sample }
+export const WEATHER_FIELDS = { sample, systemKm }

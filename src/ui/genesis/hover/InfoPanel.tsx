@@ -99,6 +99,7 @@ import {
 	rgbToCss,
 	type UnitSystem,
 } from "@/ui/genesis/shared/ui-format"
+import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
 
 const MONTH_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
 
@@ -150,6 +151,7 @@ interface InfoPanelProps {
 	hoverTerrainFeature: HoverTerrainFeature | null
 	hoverOceanCurrents: HoverOceanCurrents | null
 	hoverWindSpeed: number | null
+	hoverWaveHeightM: number | null
 	hoverWindDir: string | null
 	hoverWindMonthly: Array<{ speedMs: number; dir: string }> | null
 	showWindArrows?: boolean
@@ -243,6 +245,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	hoverTerrainFeature,
 	hoverOceanCurrents,
 	hoverWindSpeed,
+	hoverWaveHeightM,
 	hoverWindDir,
 	hoverWindMonthly,
 	showWindArrows = false,
@@ -699,6 +702,15 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									value={`${hoverWindDir} ${unitSystem === "imperial" ? `${(hoverWindSpeed * 2.237).toFixed(1)} mph` : `${hoverWindSpeed.toFixed(1)} m/s`}`}
 								/>
 							)}
+						{colorMode === "waves" && hoverWaveHeightM !== null && (
+							<Row
+								label="Waves"
+								value={WEATHER_DISPLAY.waveReading({
+									heightM: hoverWaveHeightM,
+									unitSystem,
+								})}
+							/>
+						)}
 						{colorMode === "pastaClimate" && hoverIceSummary && (
 							<Row label="Ice" value={hoverIceSummary} />
 						)}

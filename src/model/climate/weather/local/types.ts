@@ -13,10 +13,21 @@ import type {
 	WeatherSystem,
 } from "@/model/climate/weather/local/decision/types"
 import type {
+	WeatherMapField,
+	WeatherMapQuery,
+	WeatherMapWorld,
+} from "@/model/climate/weather/local/map/types"
+import type {
+	MarineSwellClimate,
+	MarineSwellSources,
+} from "@/model/climate/weather/local/marine/swell/types"
+import type {
 	MarineShore,
 	MarineSnapshot,
 } from "@/model/climate/weather/local/marine/types"
 import type { WeatherOutlook } from "@/model/climate/weather/local/outlook/types"
+import type { WeatherPlanet } from "@/model/climate/weather/local/planet/types"
+import type { WeatherStormTable } from "@/model/climate/weather/local/storms/types"
 import type {
 	WeatherCloudDescription,
 	WeatherPhenomenon,
@@ -29,6 +40,7 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 
 export interface WeatherProvinceMarine {
 	baseline: WeatherBaseline
+	swell: MarineSwellSources | null
 	shore: MarineShore
 	ice: OceanSeaIce
 }
@@ -45,6 +57,8 @@ export interface WeatherContext {
 	radiusKm: number
 	provinces: WeatherProvince[]
 	marine: OceanWaveField | null
+	swell: MarineSwellClimate | null
+	planet: WeatherPlanet
 }
 
 export interface CreateLocalWeatherParams {
@@ -109,6 +123,18 @@ export interface WeatherSnapshot {
 	marine: MarineSnapshot | null
 }
 
+export interface WeatherFieldCell {
+	province: number
+	latitude: number
+	longitude: number
+	values: LocalWeatherValues
+}
+
+export interface SampleWeatherFieldParams {
+	context: WeatherContext
+	instant: WeatherInstant
+}
+
 export interface SampleProvinceWeatherParams {
 	context: WeatherContext
 	province: number
@@ -131,7 +157,9 @@ export type LocalWeatherRequest =
 			revision: number
 			requestId: number
 			context: WeatherContext
+			mapWorld: WeatherMapWorld | null
 	  }
+	| ({ type: "map"; revision: number; requestId: number } & WeatherMapQuery)
 	| {
 			type: "snapshot"
 			revision: number
@@ -139,9 +167,16 @@ export type LocalWeatherRequest =
 			province: number
 			instant: WeatherInstant
 	  }
+	| {
+			type: "field"
+			revision: number
+			requestId: number
+			instant: WeatherInstant
+	  }
 	| { type: "dispose"; revision: number; requestId: number }
 
 export type LocalWeatherResponse =
+	| { type: "map"; revision: number; requestId: number; field: WeatherMapField }
 	| { type: "initialized"; revision: number; requestId: number }
 	| {
 			type: "snapshot"
@@ -149,6 +184,12 @@ export type LocalWeatherResponse =
 			requestId: number
 			snapshot: WeatherSnapshot
 			outlook: WeatherOutlook
+	  }
+	| {
+			type: "field"
+			revision: number
+			requestId: number
+			cells: WeatherFieldCell[]
 	  }
 	| { type: "error"; revision: number; requestId: number; message: string }
 
@@ -189,7 +230,11 @@ export interface MarineEvaluationParams {
 
 export interface PrepareMarineParams {
 	world: CreateLocalWeatherParams["world"]
+	field: OceanWaveField | null
 	marine: ProvinceMarineLocation
 	tidalRange: Float32Array | null
 	yearSeconds: number
+	terrain: OceanWaveField
+	storms: WeatherStormTable
+	systemKm: number
 }

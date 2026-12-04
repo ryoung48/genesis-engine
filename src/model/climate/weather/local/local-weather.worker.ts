@@ -1,4 +1,5 @@
 import { LOCAL_WEATHER } from "@/model/climate/weather/local"
+import type { WeatherMapWorld } from "@/model/climate/weather/local/map/types"
 import { WEATHER_OUTLOOK } from "@/model/climate/weather/local/outlook"
 import type {
 	WeatherHour,
@@ -7,35 +8,78 @@ import type {
 import type {
 	LocalWeatherWorkerScope,
 	WeatherContext,
+	WeatherFieldCell,
 	WeatherSnapshot,
 } from "@/model/climate/weather/local/types"
 
 let context: WeatherContext | null = null
+let mapWorld: WeatherMapWorld | null = null
 const cache = new Map<string, WeatherSnapshot>()
 const hours = new Map<string, WeatherHour[]>()
 const months = new Map<number, WeatherMonth[]>()
+let field: { seconds: number; cells: WeatherFieldCell[] } | null = null
 const scope = self as unknown as LocalWeatherWorkerScope
 
-scope.onmessage = (event) => {
+scope.onmessage = async (event) => {
 	const request = event.data
 	const { revision, requestId } = request
 	try {
 		if (request.type === "dispose") {
 			context = null
+			mapWorld = null
 			cache.clear()
 			hours.clear()
 			months.clear()
+			field = null
 			return
 		}
 		if (request.type === "init") {
 			context = request.context
+			mapWorld = request.mapWorld
 			cache.clear()
 			hours.clear()
 			months.clear()
+			field = null
 			scope.postMessage({ type: "initialized", revision, requestId })
 			return
 		}
 		if (!context || context.revision !== revision) return
+		if (request.type === "map") {
+			if (!mapWorld) throw new Error("Weather map geometry unavailable")
+			const activeContext = context
+			const activeWorld = mapWorld
+			const { WEATHER_MAP } = await import("@/model/climate/weather/local/map")
+			scope.postMessage({
+				type: "map",
+				revision,
+				requestId,
+				field: WEATHER_MAP.sample({
+					context: activeContext,
+					world: activeWorld,
+					mode: request.mode,
+					instant: request.instant,
+				}),
+			})
+			return
+		}
+		if (request.type === "field") {
+			const seconds = request.instant.seconds
+			if (field?.seconds !== seconds)
+				field = {
+					seconds,
+					cells: LOCAL_WEATHER.sampleField({
+						context,
+						instant: request.instant,
+					}),
+				}
+			scope.postMessage({
+				type: "field",
+				revision,
+				requestId,
+				cells: field.cells,
+			})
+			return
+		}
 		if (request.type === "snapshot") {
 			const key = `${request.province}:${request.instant.seconds}`
 			const snapshot =

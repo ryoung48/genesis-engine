@@ -5,4 +5,9 @@ export interface WeatherFieldParams {
 	radiusKm: number
 	seconds: number
 	driftMs: [number, number]
+	systemScale: number
+}
+
+export interface WeatherSystemKmParams {
+	systemScale: number
 }

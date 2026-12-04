@@ -21,6 +21,18 @@ const OUTFLOW_AFTERNOON_MS = 10
 const OUTFLOW_HAIL_MS = 5
 const OUTFLOW_SEVERE_MS = 5
 const HURRICANE_MS = 32.9
+const HYPERCANE_SEA_C = 40
+const HYPERCANE_MS = WEATHER_INPUTS.cycloneCeiling({
+	seaC: HYPERCANE_SEA_C,
+	pressureScale: 1,
+})
+const KATABATIC_GALE_MS = 17.2
+const KATABATIC_SURFACES: WeatherPhenomenon[] = [
+	"clear skies",
+	"cloudy",
+	"frost",
+	"drifting snow",
+]
 const LIMITS = WEATHER_DECISION.limits()
 const CONVECTIVE: WeatherPhenomenon[] = [
 	"thunderstorm",
@@ -30,6 +42,9 @@ const CONVECTIVE: WeatherPhenomenon[] = [
 ]
 const TORNADO_GUST_MS = 29
 const TORNADO_GUST_SPAN_MS = 20
+const ICE_SURFACES: WeatherPhenomenon[] = ["clear skies", "cloudy", "frost"]
+const BLACK_ICE_STEP_HOURS = 2
+const BLACK_ICE_LOOKBACK_HOURS = 6
 const FROZEN: WeatherPhenomenon[] = [
 	"light snow",
 	"moderate snow",
@@ -59,6 +74,7 @@ function sampleRaw(
 		windSpeedMs: atmosphere.windSpeedMs,
 		gustMs: atmosphere.gustMs,
 		daylight: atmosphere.solar.daylight,
+		solarElevationDeg: atmosphere.solar.elevationDeg,
 		particleSource: input.baseline.particleSource,
 		aridity: input.baseline.aridity,
 		convectiveBias: atmosphere.convectiveBias,
@@ -66,6 +82,8 @@ function sampleRaw(
 		stormTrack: atmosphere.stormTrack,
 		severeRisk: input.baseline.tornadoRisk,
 		pressureTendencyHpa: atmosphere.pressureTendencyHpa,
+		upslopeRiseM: atmosphere.upslopeRiseM,
+		planet: input.context.planet,
 	})
 	const cyclone = atmosphere.cyclone > 0
 	const decision = WEATHER_DECISION.resolve({
@@ -83,11 +101,21 @@ function sampleRaw(
 		? {
 				...decision,
 				system: "stormy" as const,
-				kind: (atmosphere.windSpeedMs >= HURRICANE_MS
-					? "hurricane"
-					: "tropical storm") as WeatherPhenomenon,
+				kind: (atmosphere.windSpeedMs >= HYPERCANE_MS
+					? "hypercane"
+					: atmosphere.windSpeedMs >= HURRICANE_MS
+						? "hurricane"
+						: "tropical storm") as WeatherPhenomenon,
 			}
-		: decision
+		: atmosphere.katabaticMs >= KATABATIC_GALE_MS &&
+				atmosphere.katabaticMs >= atmosphere.windSpeedMs &&
+				KATABATIC_SURFACES.includes(decision.kind)
+			? {
+					...decision,
+					system: "windy" as const,
+					kind: "katabatic gale" as WeatherPhenomenon,
+				}
+			: decision
 	const gustMs = CONVECTIVE.includes(result.kind)
 		? Math.max(
 				atmosphere.gustMs,
@@ -132,7 +160,6 @@ function sampleRaw(
 	)
 		visibilityM = Math.min(visibilityM, 100)
 	else if (result.kind === "mist") visibilityM = Math.min(visibilityM, 2000)
-	else if (result.kind === "haze") visibilityM = Math.min(visibilityM, 5000)
 	else if (result.kind === "sand storm" || result.kind === "dust storm")
 		visibilityM = Math.min(visibilityM, 300)
 	else if (result.kind === "blowing sand" || result.kind === "blowing dust")
@@ -205,6 +232,35 @@ function evaluate({
 				stratiform: false,
 			})
 			values.conditions = [{ kind: values.dominant, share: 1 }]
+		}
+	}
+	if (
+		weather.baseline.isLand &&
+		values.temperatureC < 0 &&
+		values.rainRateMmH === 0 &&
+		ICE_SURFACES.includes(values.dominant!)
+	) {
+		for (
+			let hours = BLACK_ICE_STEP_HOURS;
+			hours <= BLACK_ICE_LOOKBACK_HOURS;
+			hours += BLACK_ICE_STEP_HOURS
+		) {
+			const previous = sampleRaw({
+				...weather,
+				instant: WEATHER_CLOCK.shift({
+					instant: weather.instant,
+					deltaSeconds: -hours * 3600,
+				}),
+			})
+			if (
+				previous !== null &&
+				previous.rainRateMmH > 0 &&
+				previous.precipitation.liquid > 0
+			) {
+				values.dominant = "black ice"
+				values.conditions = [{ kind: values.dominant, share: 1 }]
+				break
+			}
 		}
 	}
 	if (trace)

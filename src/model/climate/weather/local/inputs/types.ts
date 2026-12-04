@@ -18,13 +18,28 @@ export interface WeatherInputs {
 	clearSurfaceC: number
 	stormTrack: number
 	pressureTendencyHpa: number
+	upslopeRiseM: number
 	cyclone: number
+	katabaticMs: number
 	branchDraw: number
 	eventDraw: number
 	precipitationDraw: number
 	gustDraw: number
 	layerDraw: number
 }
+export type WeatherSurface = "land" | "sea"
+
+export interface WeatherCycloneCeilingParams {
+	seaC: number
+	pressureScale: number
+}
+
+export interface WeatherWindSpreadParams {
+	eddyWindMs: number
+	surface: WeatherSurface
+	branch: number
+}
+
 export interface WeatherWindVectorParams {
 	u: number
 	v: number

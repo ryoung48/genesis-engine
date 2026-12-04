@@ -114,7 +114,11 @@ function seaState({
 		const cellNoise = new Float32Array(N)
 		sampleCells({ ...sampling, months: 1, field: noise, out: cellNoise })
 		for (let m = 0; m < MONTHS; m++)
-			for (let r = 0; r < N; r++) temperatureMonthly[m * N + r] += cellNoise[r]
+			for (let r = 0; r < N; r++) {
+				const k = m * N + r
+				temperatureMonthly[k] +=
+					cellNoise[r] * SST_NOISE.strength({ sstC: temperatureMonthly[k] })
+			}
 	}
 	const iceMonthly = new Float32Array(MONTHS * N)
 	sampleCells({

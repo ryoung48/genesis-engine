@@ -1,9 +1,17 @@
-import type { SstNoiseParams } from "@/model/climatev2/sst-noise/types"
+import type {
+	SstNoiseParams,
+	SstNoiseStrengthParams,
+} from "@/model/climatev2/sst-noise/types"
 import { SimplexNoise } from "@/model/shared/math/simplex-noise"
 
 const SCALE = 0.24
 const AMPLITUDE_C = 2
 const RAD = Math.PI / 180
+const ZERO_EFFECT_SST_C = 15
+
+function strength({ sstC }: SstNoiseStrengthParams): number {
+	return Math.min(1, Math.max(0, 1 - sstC / ZERO_EFFECT_SST_C))
+}
 
 function field({ grid, seed }: SstNoiseParams): Float32Array {
 	const noise = new SimplexNoise(seed ^ 0x5ea1ce)
@@ -24,4 +32,4 @@ function field({ grid, seed }: SstNoiseParams): Float32Array {
 	return out
 }
 
-export const SST_NOISE = { field }
+export const SST_NOISE = { field, strength }

@@ -13,6 +13,19 @@ function palette(...stops: string[]): readonly RgbColor[] {
 	return stops.map(hexToRgb)
 }
 
+function srgbToLinear(channel: number): number {
+	return channel <= 0.04045
+		? channel / 12.92
+		: ((channel + 0.055) / 1.055) ** 2.4
+}
+
+function linearPalette(...stops: string[]): readonly RgbColor[] {
+	return stops.map((hex) => {
+		const [r, g, b] = hexToRgb(hex)
+		return [srgbToLinear(r), srgbToLinear(g), srgbToLinear(b)]
+	})
+}
+
 const bupuStops = palette(
 	"#f7fcfd",
 	"#e0ecf4",
@@ -108,6 +121,18 @@ const windStops = palette(
 	"#00cfe8",
 )
 
+const waveHeightStops = linearPalette(
+	"#0055a7",
+	"#2c69b3",
+	"#497dbf",
+	"#6592cb",
+	"#80a6d6",
+	"#9cbae1",
+	"#b7ceec",
+	"#d4e3f7",
+	"#f0f8ff",
+)
+
 export const COLOR_PALETTES = {
 	bupuStops,
 	orangesStops,
@@ -118,4 +143,5 @@ export const COLOR_PALETTES = {
 	spectralStops,
 	cloudStops,
 	windStops,
+	waveHeightStops,
 }

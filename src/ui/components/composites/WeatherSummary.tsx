@@ -90,10 +90,16 @@ function WeatherSkyRows({ label, rows }: WeatherSkyRowsProps) {
 										item.detail && styles.skyItemStacked,
 									)}
 								>
-									<WeatherIcon
-										name={item.icon}
-										className={styles.skyItemIcon}
-									/>
+									{item.icon ? (
+										<WeatherIcon
+											name={item.icon}
+											className={styles.skyItemIcon}
+										/>
+									) : (
+										<span className={styles.skyItemDot} aria-hidden>
+											·
+										</span>
+									)}
 									<span>
 										<span>{item.value}</span>
 										{item.detail && (

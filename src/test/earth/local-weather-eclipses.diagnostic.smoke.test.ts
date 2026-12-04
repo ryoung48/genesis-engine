@@ -59,7 +59,11 @@ it("records cold and warm eclipse scan latency", () => {
 	})
 	const earthNext = { ...earth }
 	let started = performance.now()
-	const next = WEATHER_ECLIPSES.next({ params: earthNext, startS: 0 })
+	const next = WEATHER_ECLIPSES.next({
+		params: earthNext,
+		startS: 0,
+		category: null,
+	})
 	const nextMs = performance.now() - started
 	const site = { ...earth }
 	const instant = WEATHER_CLOCK.resolve({

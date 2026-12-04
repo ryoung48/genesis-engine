@@ -6,6 +6,7 @@ import { WEATHER_COMFORT } from "@/model/climate/weather/local/comfort"
 import { WEATHER_DESCRIPTION } from "@/model/climate/weather/local/description"
 import { WEATHER_MARINE } from "@/model/climate/weather/local/marine"
 import type { MarineTideEvent } from "@/model/climate/weather/local/marine/tide/types"
+import { MARINE_WAVES } from "@/model/climate/weather/local/marine/waves"
 import type { MarineSeaState } from "@/model/climate/weather/local/marine/waves/types"
 import { WEATHER_SKY } from "@/model/climate/weather/local/sky"
 import { WEATHER_ECLIPSES } from "@/model/climate/weather/local/sky/eclipses"
@@ -18,7 +19,10 @@ import { WEATHER_VOCABULARY } from "@/model/climate/weather/local/vocabulary"
 import type { WeatherPhenomenon } from "@/model/climate/weather/local/vocabulary/types"
 import { TEXT } from "@/model/shared/text"
 import type { WeatherIconName } from "@/ui/components/primitives/icons/types"
+import { WEATHER_ICON_PATHS } from "@/ui/components/primitives/icons/weather-icon-paths"
+import { uiWeatherBadges } from "@/ui/components/tokens"
 import { formatClockTimeDisplay } from "@/ui/genesis/shared/clock"
+import { temperatureColor } from "@/ui/genesis/shared/colors/temperature"
 import { monthLabels } from "@/ui/genesis/shared/constants"
 import {
 	compassLabel,
@@ -32,11 +36,13 @@ import {
 } from "@/ui/genesis/shared/ui-format"
 import { ECLIPSE_DISPLAY } from "@/ui/genesis/shared/weather-display/eclipses"
 import type {
+	PresentBadgesParams,
 	PresentHourlyParams,
 	PresentMonthlyParams,
 	PresentSeaParams,
 	PresentSkyParams,
 	PresentWeatherParams,
+	WeatherBadge,
 	WeatherHourlyDisplay,
 	WeatherMonthlySeries,
 	WeatherMoonPhaseDisplay,
@@ -46,6 +52,7 @@ import type {
 	WeatherSkyRow,
 	WeatherTile,
 	WeatherTone,
+	WeatherWaveReadingParams,
 } from "@/ui/genesis/shared/weather-display/types"
 
 const cloudLabels: Record<CloudGenus, string> = {
@@ -59,13 +66,16 @@ const cloudLabels: Record<CloudGenus, string> = {
 	cumulonimbus: "Cumulonimbus clouds",
 }
 
-const phenomenonIcons: Record<WeatherPhenomenon, WeatherIconName> = {
+const phenomenonIcons: Record<
+	WeatherPhenomenon,
+	keyof typeof WEATHER_ICON_PATHS
+> = {
 	"clear skies": "weather-sunny",
 	cloudy: "weather-cloudy",
 	dew: "water",
 	frost: "snowflake",
+	"black ice": "snowflake",
 	mist: "weather-hazy",
-	haze: "weather-hazy",
 	fog: "weather-fog",
 	"freezing fog": "weather-fog",
 	"ice fog": "weather-fog",
@@ -75,6 +85,7 @@ const phenomenonIcons: Record<WeatherPhenomenon, WeatherIconName> = {
 	"light rain": "weather-rainy",
 	"moderate rain": "weather-rainy",
 	"heavy rain": "weather-pouring",
+	"torrential rain": "weather-pouring",
 	"light showers": "weather-partly-rainy",
 	"rain showers": "weather-rainy",
 	"freezing rain": "weather-snowy-rainy",
@@ -82,6 +93,7 @@ const phenomenonIcons: Record<WeatherPhenomenon, WeatherIconName> = {
 	thunderstorm: "weather-lightning-rainy",
 	hail: "weather-lightning-rainy",
 	tornado: "weather-tornado",
+	waterspout: "weather-tornado",
 	thundersnow: "weather-lightning-rainy",
 	"light snow": "weather-partly-snowy",
 	"moderate snow": "weather-snowy",
@@ -90,12 +102,15 @@ const phenomenonIcons: Record<WeatherPhenomenon, WeatherIconName> = {
 	"heavy snow showers": "weather-snowy-heavy",
 	"drifting snow": "weather-windy",
 	blizzard: "weather-snowy-heavy",
+	"katabatic gale": "weather-windy",
 	"blowing sand": "weather-dust",
 	"blowing dust": "weather-dust",
 	"sand storm": "weather-dust",
 	"dust storm": "weather-dust",
+	"dust devil": "weather-tornado",
 	"tropical storm": "weather-pouring",
 	hurricane: "weather-pouring",
+	hypercane: "weather-pouring",
 }
 const iconTones: Record<WeatherIconName, WeatherTone> = {
 	"weather-sunny": "sun",
@@ -143,7 +158,9 @@ const iconTones: Record<WeatherIconName, WeatherTone> = {
 	tide: "sea",
 }
 
-function conditionIcon(values: LocalWeatherValues): WeatherIconName {
+function conditionIcon(
+	values: LocalWeatherValues,
+): keyof typeof WEATHER_ICON_PATHS {
 	const kind = values.dominant ?? "clear skies"
 	if (kind === "clear skies")
 		return values.daylight ? "weather-sunny" : "weather-night"
@@ -521,6 +538,10 @@ const seaStateLabels: Record<MarineSeaState, string> = {
 }
 const directionArrows = { rising: "↑", falling: "↓", steady: "→" }
 
+function waveReading({ heightM, unitSystem }: WeatherWaveReadingParams) {
+	return `${formatHeight({ value: heightM, unitSystem })} · ${seaStateLabels[MARINE_WAVES.seaState(heightM)]}`
+}
+
 function sea({
 	snapshot,
 	moons,
@@ -607,19 +628,57 @@ function sea({
 							? "Unavailable"
 							: frozen
 								? seaStateLabels.iceCovered
-								: `${height(waves.heightM)} · ${seaStateLabels[waves.state]}`,
+								: waveReading({ heightM: waves.heightM, unitSystem }),
 						icon: "waves",
 					},
+					...(waves && !frozen && waves.swellFromDeg !== null
+						? [
+								{
+									label: "Swell height, direction and period",
+									value: `${height(waves.swellM)} from ${compassLabel(waves.swellFromDeg)} · ${Math.round(waves.swellPeriodS ?? 0)} s`,
+									icon: null,
+								},
+							]
+						: []),
+					...(marine.phenomenon === "waterspout"
+						? [
+								{
+									label: "Conditions at sea",
+									value: conditionLabel(marine.phenomenon),
+									icon: phenomenonIcons[marine.phenomenon],
+								},
+							]
+						: []),
 				],
 			},
 		],
 	}
 }
 
+function badges({ cells, unitSystem }: PresentBadgesParams): WeatherBadge[] {
+	return cells.map(({ province, latitude, longitude, values }) => {
+		const icon = conditionIcon(values)
+		const [r, g, b] = temperatureColor(values.temperatureC)
+		return {
+			province,
+			latitude,
+			longitude,
+			temperature: formatTemperature(values.temperatureC, unitSystem, 0, {
+				compact: true,
+			}),
+			swatch: `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`,
+			icon: WEATHER_ICON_PATHS[icon],
+			iconColor: uiWeatherBadges.tone[iconTones[icon]],
+		}
+	})
+}
+
 export const WEATHER_DISPLAY = {
 	present,
+	badges,
 	sky,
 	sea,
+	waveReading,
 	hourly,
 	monthly,
 	conditionLabel,

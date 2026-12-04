@@ -28,6 +28,12 @@ const YEAR_SECONDS = 3.156e7
 const TAU = 2 * Math.PI
 const wrap = (value: number) => ((value % 1) + 1) % 1
 
+function orbitOf(params: GenesisParams) {
+	return params.tideLock?.type === "solar"
+		? CLIMATEV2_ORBIT.lockedFromParams(params)
+		: CLIMATEV2_ORBIT.fromParams(params)
+}
+
 function tableFor(params: GenesisParams) {
 	let table = orbitalTables.get(params)
 	if (!table) {
@@ -43,10 +49,7 @@ function ecliptic({
 }: WeatherEclipticParams): WeatherEclipticState {
 	let yearSeconds = yearLengths.get(params)
 	if (yearSeconds === undefined) {
-		const orbit =
-			params.tideLock?.type === "solar"
-				? CLIMATEV2_ORBIT.lockedFromParams(params)
-				: CLIMATEV2_ORBIT.fromParams(params)
+		const orbit = orbitOf(params)
 		yearSeconds = orbit.yearScale * YEAR_SECONDS
 		yearLengths.set(params, yearSeconds)
 	}
@@ -78,10 +81,7 @@ function ecliptic({
 function rates(params: GenesisParams): WeatherClockRates {
 	const previous = clockRates.get(params)
 	if (previous) return previous
-	const orbit =
-		params.tideLock?.type === "solar"
-			? CLIMATEV2_ORBIT.lockedFromParams(params)
-			: CLIMATEV2_ORBIT.fromParams(params)
+	const orbit = orbitOf(params)
 	const yearSeconds = orbit.yearScale * YEAR_SECONDS
 	const table = tableFor(params)
 	const count = table.solarLongitude.length
@@ -135,10 +135,8 @@ function resolve({
 	elapsedYears,
 	manual,
 }: ResolveWeatherClockParams): WeatherInstant {
-	const locked = params.tideLock?.type === "solar"
-	const orbit = locked
-		? CLIMATEV2_ORBIT.lockedFromParams(params)
-		: CLIMATEV2_ORBIT.fromParams(params)
+	const orbit = orbitOf(params)
+	const locked = orbit.locked !== null
 	const yearSeconds = orbit.yearScale * YEAR_SECONDS
 	const rotationSeconds = TAU / orbit.rotationRateRadS
 	const seconds = manual
@@ -281,6 +279,7 @@ function season({ instant, latitudeDeg }: WeatherSeasonParams): string {
 }
 
 export const WEATHER_CLOCK = {
+	orbit: orbitOf,
 	ecliptic,
 	rates,
 	resolve,

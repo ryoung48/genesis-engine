@@ -6,6 +6,7 @@ import type {
 	SolarSystemState,
 	SystemBody,
 } from "@/model/celestial/system/types"
+import type { WeatherMapField } from "@/model/climate/weather/local/map/types"
 import type { WIND } from "@/model/climate/weather/wind"
 import type {
 	Eu4ProvinceFillGeometry,
@@ -42,6 +43,7 @@ import type {
 	TitleBorderTier,
 } from "@/ui/genesis/shared/map-modes"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
+import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
 
 /** The live `GenesisScene` handle shared by every GenesisView concern hook. */
 export type SceneRef = RefObject<GenesisScene | null>
@@ -235,6 +237,7 @@ export type MapExportInput = {
 }
 
 export type MapColoringInput = {
+	weatherMap: WeatherMapField | null
 	worldForDisplay: SerializedGenesisWorld | null
 	history: HistoryTimeline
 	historyFrame: WorldFrame | null
@@ -252,7 +255,6 @@ export type MapColoringInput = {
 	tradeGoodsView: TradeGoodsView
 	viewMode: GenesisViewMode
 	showElevation: boolean
-	showWaves: boolean
 	dangerSubMode: DangerSubMode
 	selectedWikiOrganizationId: string | null
 	windVectors: ReturnType<typeof WIND.observedWindVectorsForMonth> | null
@@ -353,6 +355,7 @@ export type GenesisSceneSyncInput = {
 	showCoastlines: boolean
 	showGrid: boolean
 	showCoordinateTicks: boolean
+	weatherBadges: WeatherBadge[] | null
 	showInfrastructure: boolean
 	showMigrationRoutes: boolean
 	showElevation: boolean

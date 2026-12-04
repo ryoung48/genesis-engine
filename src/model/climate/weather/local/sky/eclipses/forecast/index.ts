@@ -1,3 +1,4 @@
+import { ECLIPSES } from "@/model/celestial/eclipses"
 import { ECLIPSE_CALENDAR } from "@/model/celestial/eclipses/calendar"
 import type { EclipseCalendarResult } from "@/model/celestial/eclipses/types"
 import { MECHANICS } from "@/model/celestial/moons/mechanics"
@@ -108,11 +109,17 @@ function calendar({
 function next({
 	params,
 	startS,
+	category,
 }: WeatherEclipseNextParams): WeatherEclipseNext {
 	const year = getCache(params).yearSeconds
 	for (let years = 1; years <= HORIZON_YEARS; years++) {
 		const result = calendar({ params, startS, endS: startS + years * year })
-		const event = result.events.find((e) => e.maximumS >= startS) ?? null
+		const event =
+			result.events.find(
+				(e) =>
+					e.egressS >= startS &&
+					(category === null || ECLIPSES.category(e.kind) === category),
+			) ?? null
 		if (result.status === "unavailable" || event)
 			return { status: result.status, event }
 	}

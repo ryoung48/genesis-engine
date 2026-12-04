@@ -36,6 +36,7 @@ import type {
 	WindArrowData,
 } from "@/ui/genesis/renderer/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
+import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
 import type {
 	OrbitAddress,
 	SolarSystemOverlayState,
@@ -114,10 +115,6 @@ export interface GenesisContext {
 	derivedCoastlineData: CoastlineLineData | null
 	coastlineOverlayVisible: boolean
 	coastlineMaterials: LineMaterial[]
-	seaIceExtentVisible: boolean
-	seaIceExtentMaterials: LineMaterial[]
-	globeSeaIceExtent: THREE.Group | null
-	mapSeaIceExtent: THREE.Group | null
 
 	// overlay-controllers/measurement.ts's state.
 	globeMeasureLine: THREE.Line | null
@@ -328,6 +325,7 @@ export interface GenesisContext {
 	wireframeVisible: boolean
 	gridVisible: boolean
 	coordinateTicksVisible: boolean
+	weatherBadges: WeatherBadge[] | null
 	globeSolarTerminator: THREE.Group | null
 	mapSolarTerminator: THREE.Group | null
 	solarTerminatorVisible: boolean

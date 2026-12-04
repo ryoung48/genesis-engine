@@ -54,6 +54,10 @@ export const CLOUDS: {
 	thick: number
 	thinOp: number
 	thinGrey: number
+	band: number
+	lowThin: number
+	anvil: number
+	anvilWidth: number
 	streakLat: number[]
 	lowScale: number
 	convScale: number

@@ -1,4 +1,5 @@
 import type { MarineWaves } from "@/model/climate/weather/local/marine/waves/types"
+import type { WeatherPhenomenon } from "@/model/climate/weather/local/vocabulary/types"
 
 export interface MarineShore {
 	region: number
@@ -11,4 +12,5 @@ export interface MarineShore {
 export interface MarineSnapshot {
 	shore: MarineShore
 	waves: MarineWaves | null
+	phenomenon: WeatherPhenomenon | null
 }

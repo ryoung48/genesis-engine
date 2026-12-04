@@ -347,4 +347,12 @@ function combine({
 	}
 }
 
-export const LOCAL_ECLIPSES = { point, union, circumstances, combine }
+export const LOCAL_ECLIPSES = {
+	frame,
+	altitude,
+	stateOf,
+	point,
+	union,
+	circumstances,
+	combine,
+}

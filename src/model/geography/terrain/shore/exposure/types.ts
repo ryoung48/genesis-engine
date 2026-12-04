@@ -42,13 +42,6 @@ export interface SeaExposuresKernelParams {
 	iceMaxMonthly: Float32Array
 }
 
-export interface EffectiveFetchParams {
-	field: OceanWaveField
-	sea: number
-	windU: number
-	windV: number
-}
-
 export interface ExposureClassParams {
 	exposureM: number
 }

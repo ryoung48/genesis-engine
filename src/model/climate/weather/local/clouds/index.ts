@@ -22,9 +22,11 @@ const STORM_CELLS: WeatherPhenomenon[] = [
 	"thunderstorm",
 	"hail",
 	"tornado",
+	"waterspout",
 	"thundersnow",
 	"tropical storm",
 	"hurricane",
+	"hypercane",
 ]
 
 function fromCategory({

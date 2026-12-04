@@ -5,18 +5,24 @@
 // planet's mean, radiusKm, the modeled cyclone risk).
 export const CLOUDS = {
     sizeKm: 5400, stretch: 1.5, warp1: 0.7, warp2: 0.16, w0: 0.7, w1: 0.25, w2: 0.05, contrast: 1.4,
-    edgeLow: 0.08, edgeConv: 0.065, edgeFront: 0.09, edgeCirrus: 0.08, veil: 0.16, veilWidth: 0.1, erosion: 0.45, detail: 4, sharp: 1.2,
-    opLow: 0.78, opConv: 0.97, opFront: 0.92, opCirrus: 0.38, greyLow: 0.86, greyCirrus: 0.97, light: 0.3,
-    billow: 0.7, relief: 0.55, thick: 0.14, thinOp: 0.68, thinGrey: 0.82, streakLat: [0.25, 18, 38],
+    edgeLow: 0.12, edgeConv: 0.065, edgeFront: 0.11, edgeCirrus: 0.08, veil: 0.16, veilWidth: 0.1, erosion: 0.45, detail: 4, sharp: 1.2,
+    opLow: 0.78, opConv: 0.97, opFront: 0.92, opCirrus: 0.38, greyLow: 0.8, greyCirrus: 0.97, light: 0.3,
+    billow: 0.7, relief: 0.55, thick: 0.22, thinOp: 0.45, thinGrey: 0.82, streakLat: [0.25, 18, 38],
     lowScale: 3.2, convScale: 2.6, cirrusScale: 1.7, streakFrontKm: 155, streakCirrusKm: 700, windFull: 6,
     shadow: 0.25, shadowKm: 30,
+    // (fronts as long narrow bands — a share of ridged noise in the frontal layer — and broken low cloud as grey speckle,
+    // its opacity down to lowThin where its cover is thin: trade cumulus is dim in imagery, only full decks are white)
+    band: 0.45, lowThin: 0.4,
+    // (deep convection in clusters — a coarse noise gathers the cells into groups with clear sky between, as the ITCZ's
+    // mesoscale systems are — each cluster spreading a thin anvil around it, as the cirrus shields of cumulonimbus do)
+    anvil: 0.32, anvilWidth: 0.12,
     // (each layer's noise's steepness — its 90 % quantile, noise units a radian, measured — so an edge is at least this × a
     // pixel wide: none sharper than about two pixels, however far out; up close each keeps its own width)
     aa: [22.6, 38.7, 30.8, 63.0],
     storms: 10, stormKm: 1100, stormTwist: 0.7, stormCover: 0.06, tropical: 3, tropicalTwist: 1.1,
     weatherScale: 0.11, weatherAmp: 0.45, streakVary: 0.45, cirrusWarp: 0.45, cirrusFine: 0.3,
     driftDegPerS: 0.25, evolve: 0.009, flowPeriod: 12, flowKm: 160, flowLat: [0.55, 1.35],
-    QLow: [0.358, 0.437, 0.494, 0.553, 0.638], QConv: [0.36, 0.442, 0.5, 0.559, 0.64], QFront: [0.309, 0.442, 0.533, 0.626, 0.759], QCirrus: [0.362, 0.458, 0.525, 0.594, 0.689],
+    QLow: [0.358, 0.437, 0.494, 0.553, 0.638], QConv: [0.361, 0.449, 0.511, 0.574, 0.662], QFront: [0.411, 0.53, 0.614, 0.692, 0.791], QCirrus: [0.362, 0.458, 0.525, 0.594, 0.689],
 };
 
 const NOISE_N = 64;
@@ -244,7 +250,7 @@ uniform float uCloudScale, uCloudStretch, uCloudWarp1, uCloudWarp2, uCloudW0, uC
 uniform vec4 uCloudAA; uniform float uCloudEdge[4], uCloudQ[20], uCloudVeil, uCloudVeilWidth, uCloudErosion, uCloudDetail, uCloudSharp;
 uniform float uCloudLowScale, uCloudConvScale, uCloudCirrusScale, uCloudStreakFront, uCloudStreakCirrus, uCloudWindFull;
 uniform float uCloudTime, uCloudDrift, uCloudEvolve, uCloudFlowPeriod, uCloudFlowKm, uCloudStormKm, uCloudStormTwist, uCloudStormCover, uCloudTropicalTwist;
-uniform vec2 uCloudFlowLat, uCloudHigh; uniform float uCloudItcz, uCloudZonal, uCloudRadiusKm, uCloudLowsN[${MAX_LOWS}], uCloudLowsS[${MAX_LOWS}]; uniform ivec2 uCloudLowCount; uniform vec3 uCloudStreakLat, uCloudSeason; uniform float uCloudCirrusWarp, uCloudCirrusFine; uniform float uCloudWeatherScale, uCloudWeatherAmp, uCloudStreakVary; uniform float uCloudBillow, uCloudRelief, uCloudThick, uCloudThinOp, uCloudThinGrey;
+uniform vec2 uCloudFlowLat, uCloudHigh; uniform float uCloudItcz, uCloudZonal, uCloudRadiusKm, uCloudLowsN[${MAX_LOWS}], uCloudLowsS[${MAX_LOWS}]; uniform ivec2 uCloudLowCount; uniform vec3 uCloudStreakLat, uCloudSeason; uniform float uCloudCirrusWarp, uCloudCirrusFine; uniform float uCloudWeatherScale, uCloudWeatherAmp, uCloudStreakVary; uniform float uCloudBillow, uCloudRelief, uCloudThick, uCloudThinOp, uCloudThinGrey, uCloudBand, uCloudLowThin, uCloudAnvil, uCloudAnvilWidth;
 
 // (beltLatitude: uCloudHigh the highs', uCloudLowsN/S each hemisphere's lows' latitudes)
 float cloudBeltLat(float lat) {
@@ -302,6 +308,8 @@ vec4 cloudRaw(vec3 q0, vec3 r, vec3 Wq, float ss, float px, float tm, vec4 need,
         float fine = textureLod(uCloudNoise, a2.yzx + vec3(0.7, 0.0, 0.0), max(1.0, cloudNoiseLod(fineFootprint))).r;
         n += uCloudW2 * mix(fine, 0.5, smoothstep(0.5, 1.5, fineFootprint));
         float ws = uCloudW0 + uCloudW1 + uCloudW2; nF = 0.5 + (n - 0.5 * ws) / ws * uCloudContrast;
+        float ridge = 1.0 - abs(2.0 * cloudR(w * 0.3 + vec3(0.19, 0.71, 0.0)) - 1.0);
+        nF = mix(nF, 0.15 + 0.85 * ridge * ridge, uCloudBand);
     }
     if (need.x > 0.5) {
     vec3 ql = q0 * uCloudLowScale + 0.3 * r;
@@ -313,7 +321,8 @@ vec4 cloudRaw(vec3 q0, vec3 r, vec3 Wq, float ss, float px, float tm, vec4 need,
         vec3 qc = q0 * (uCloudConvScale * 0.5) + 0.12 * r + vec3(0.0, 0.37, 0.0) + 1.5 * ev * vec3(0.0, 0.3, 0.2);
         vec2 cells = cloudN(qc).gb;
         puffOut.x = dot(cells - 0.48, puffWeights);
-        nC = 0.55 * (0.48 + puffOut.x) + 0.45 * cloudR(q0 * 0.9 + vec3(0.0, 0.0, 0.61) + ev * vec3(-0.3, 0.2, 0.0));
+        float cluster = 0.5 + 1.5 * (cloudR(q0 * 0.45 + vec3(0.43, 0.0, 0.19) + 0.5 * ev * vec3(0.2, -0.1, 0.3)) - 0.5);
+        nC = 0.4 * (0.48 + puffOut.x) + 0.25 * cloudR(q0 * 0.9 + vec3(0.0, 0.0, 0.61) + ev * vec3(-0.3, 0.2, 0.0)) + 0.35 * cluster;
         if (dot(puffLightStep, puffLightStep) > 0.0) {
             puffOut.y = dot(cells - cloudN(qc + puffLightStep).gb, puffWeights);
         }
@@ -398,7 +407,9 @@ vec4 cloudLayers(vec3 p, vec2 uv, float px, float fast, float lit, out float vei
     float tv = clamp((n.z - (cut - uCloudVeilWidth)) / uCloudVeilWidth, 0.0, 1.0);
     veil = fast > 0.5 ? 0.0 : uCloudVeil * tv * tv * fadeOut.z;
     float cutC = cloudCut(1, cv.g), dC = need.y * fadeOut.y * cloudStep(n.y, cutC, eW.y);
-    vec4 dens = vec4(need.x * fadeOut.x * cloudStep(n.x, cloudCut(0, cv.r), eW.x), dC, pow(dF, uCloudSharp), need.w * fadeOut.w * cloudStep(n.w, cloudCut(3, cv.a), eW.w));
+    float ta = clamp((n.y - (cutC - uCloudAnvilWidth)) / uCloudAnvilWidth, 0.0, 1.0);
+    if (fast < 0.5) veil = max(veil, uCloudAnvil * ta * ta * fadeOut.y * (1.0 - smoothstep(18.0, 30.0, beltLat)));
+    vec4 dens = vec4(need.x * fadeOut.x * cloudStep(n.x, cloudCut(0, cv.r), eW.x) * mix(uCloudLowThin, 1.0, smoothstep(0.3, 0.85, cv.r)), dC, pow(dF, uCloudSharp), need.w * fadeOut.w * cloudStep(n.w, cloudCut(3, cv.a), eW.w));
     if (dC > 0.0) {
         vec2 puff = (wa * puffA + wb * puffB) / nw;
         float gap = 1.0 - smoothstep(-0.16, 0.16, puff.x);

@@ -1,3 +1,8 @@
+export const uiWeatherMap = {
+	land: [0.0232, 0.0284, 0.0356] as [number, number, number],
+	ocean: [0.008, 0.0194, 0.0423] as [number, number, number],
+}
+
 export const uiPalette = {
 	war: "#b91c1c",
 	siege: "#7f1d1d",
@@ -257,6 +262,7 @@ export const uiTokens = {
 		skyItem:
 			"inline-flex cursor-help items-center gap-0.5 font-mono text-[9px] text-slate-700",
 		skyItemIcon: "h-3 w-3 text-slate-400",
+		skyItemDot: "flex h-3 w-3 items-center justify-center text-slate-400",
 		skyItemStacked: "items-start",
 		skyItemDetail: "block text-slate-400",
 		tile: "flex min-w-0 items-start gap-1.5 rounded-lg border border-slate-200/80 bg-white/80 px-2 py-1.5",
@@ -355,6 +361,33 @@ export const uiCoastalWaves = {
 	bandWidth: 0.003,
 	waterStencilRef: 1,
 	mapWidthScale: 2 / Math.PI,
+} as const
+
+export const uiWeatherBadges = {
+	heightPx: 20,
+	paddingPx: 4,
+	gapPx: 4,
+	swatchPx: 10,
+	iconPx: 16,
+	radiusPx: 4,
+	spacingPx: 6,
+	edgePx: 8,
+	font: "bold 11px sans-serif",
+	background: "rgba(2, 6, 23, 0.78)",
+	border: "rgba(255, 255, 255, 0.18)",
+	text: "#ffffff",
+	tone: {
+		sun: "#fbbf24",
+		night: "#a5b4fc",
+		cloud: "#cbd5e1",
+		fog: "#94a3b8",
+		rain: "#38bdf8",
+		storm: "#a78bfa",
+		snow: "#67e8f9",
+		dust: "#fb923c",
+		wind: "#2dd4bf",
+		sea: "#60a5fa",
+	},
 } as const
 
 export const uiSigils = {

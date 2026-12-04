@@ -137,6 +137,9 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [showCoordinateTicks, setShowCoordinateTicks] = useState(
 		initialViewPrefs.showCoordinateTicks,
 	)
+	const [showWeatherBadges, setShowWeatherBadges] = useState(
+		initialViewPrefs.showWeatherBadges,
+	)
 	const [showNationBorders, setShowNationBorders] = useState(
 		initialViewPrefs.showNationBorders,
 	)
@@ -153,7 +156,6 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [showCoastlines, setShowCoastlines] = useState(
 		initialViewPrefs.showCoastlines,
 	)
-	const [showWaves, setShowWaves] = useState(initialViewPrefs.showWaves)
 	const [showWindArrows, setShowWindArrows] = useState(
 		initialViewPrefs.showWindArrows,
 	)
@@ -271,6 +273,7 @@ export function useOverlayState(input: OverlayStateInput) {
 			showWireframe,
 			showGrid,
 			showCoordinateTicks,
+			showWeatherBadges,
 			showNationBorders,
 			showDistrictBorders,
 			titleBorderTiers,
@@ -279,7 +282,6 @@ export function useOverlayState(input: OverlayStateInput) {
 			showClouds,
 			showContours,
 			showCoastlines,
-			showWaves,
 			showWindArrows,
 			showWaterSymbols,
 			showCaves,
@@ -362,6 +364,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		religionMode,
 		showGrid,
 		showCoordinateTicks,
+		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
 		showNationBorders,
@@ -373,7 +376,6 @@ export function useOverlayState(input: OverlayStateInput) {
 		showClouds,
 		showContours,
 		showCoastlines,
-		showWaves,
 		showWindArrows,
 		showWaterSymbols,
 		showCaves,
@@ -446,11 +448,11 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowClouds,
 		setShowContours,
 		setShowCoastlines,
-		setShowWaves,
 		setShowDaylight,
 		setShowElevation,
 		setShowGrid,
 		setShowCoordinateTicks,
+		setShowWeatherBadges,
 		setShowInfrastructure,
 		setShowMigrationRoutes,
 		setShowNationBorders,
@@ -481,11 +483,11 @@ export function useOverlayState(input: OverlayStateInput) {
 		showClouds,
 		showContours,
 		showCoastlines,
-		showWaves,
 		showDaylight,
 		showElevation,
 		showGrid,
 		showCoordinateTicks,
+		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
 		showNationBorders,

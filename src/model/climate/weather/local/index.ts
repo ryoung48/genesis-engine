@@ -1,9 +1,15 @@
 import { OCEAN_WAVES } from "@/model/climate/ocean/waves"
 import { WEATHER_AGGREGATION } from "@/model/climate/weather/local/aggregation"
 import { WEATHER_BASELINE } from "@/model/climate/weather/local/baseline"
+import { WEATHER_CLOCK } from "@/model/climate/weather/local/clock"
+import { WEATHER_FIELDS } from "@/model/climate/weather/local/fields"
 import { WEATHER_MARINE } from "@/model/climate/weather/local/marine"
+import { MARINE_SWELL } from "@/model/climate/weather/local/marine/swell"
+import type { MarineSwell } from "@/model/climate/weather/local/marine/swell/types"
 import type { MarineSnapshot } from "@/model/climate/weather/local/marine/types"
+import { WEATHER_PLANET } from "@/model/climate/weather/local/planet"
 import { WEATHER_REGION } from "@/model/climate/weather/local/region"
+import { WEATHER_STORMS } from "@/model/climate/weather/local/storms"
 import type {
 	CreateLocalWeatherParams,
 	LocalWeatherValues,
@@ -12,7 +18,9 @@ import type {
 	ProvinceWeatherEvaluationParams,
 	ProvinceWeatherInspection,
 	SampleProvinceWeatherParams,
+	SampleWeatherFieldParams,
 	WeatherContext,
+	WeatherFieldCell,
 	WeatherProvinceMarine,
 	WeatherSnapshot,
 } from "@/model/climate/weather/local/types"
@@ -20,11 +28,17 @@ import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { PROVINCE_LOCATIONS } from "@/model/geography/terrain/provinces/locations"
 import { RNG } from "@/model/shared/random/rng"
 
+const NO_SWELL: MarineSwell = { heightM: 0, fromDeg: null, periodS: null }
+
 function prepareMarine({
 	world,
+	field,
 	marine,
 	tidalRange,
 	yearSeconds,
+	terrain,
+	storms,
+	systemKm,
 }: PrepareMarineParams): WeatherProvinceMarine {
 	const { shore, sea } = marine
 	const xyz: [number, number, number] = [
@@ -33,7 +47,16 @@ function prepareMarine({
 		world.mesh.r_xyz[3 * shore + 2],
 	]
 	return {
-		baseline: WEATHER_BASELINE.build({ world, location: sea, yearSeconds }),
+		baseline: WEATHER_BASELINE.build({
+			world,
+			location: sea,
+			yearSeconds,
+			terrain,
+			storms,
+		}),
+		swell: field
+			? MARINE_SWELL.sources({ field, sea: sea.region, systemKm })
+			: null,
 		shore: {
 			region: shore,
 			latitudeDeg:
@@ -62,6 +85,29 @@ async function createContext({
 			})
 		: null
 	const tidalRange = world.tidalRange ?? null
+	const terrain = OCEAN_WAVES.field({
+		mesh: world.mesh,
+		openWater: new Uint8Array(world.mesh.numRegions).fill(1),
+		planetRadiusKm: world.params.planetRadiusKm,
+	})
+	const orbit = WEATHER_CLOCK.orbit(world.params)
+	const planet = WEATHER_PLANET.build({
+		orbit,
+		radiusKm: world.params.planetRadiusKm,
+		gravityMs2: terrain.gravityMs2,
+	})
+	const storms = WEATHER_STORMS.table({
+		mesh: world.mesh,
+		temperatureC: world.climate.temperature_monthly,
+		elevationKm: world.elevation_km,
+		radiusKm: world.params.planetRadiusKm,
+		gravityMs2: terrain.gravityMs2,
+		lapseKPerKm: planet.lapseKPerKm,
+		orbit,
+	})
+	const systemKm = WEATHER_FIELDS.systemKm({
+		systemScale: planet.systemScale,
+	})
 	const locations = world.provinces
 		? PROVINCE_LOCATIONS.build({
 				mesh: world.mesh,
@@ -84,20 +130,38 @@ async function createContext({
 					planetRadiusKm: world.params.planetRadiusKm,
 				})
 			: null,
+		swell: openWater
+			? MARINE_SWELL.climate({
+					world,
+					storms,
+					systemScale: planet.systemScale,
+				})
+			: null,
+		planet,
 	}
 	for (let first = 0; first < locations.length; first += 256) {
 		for (const location of locations.slice(first, first + 256)) {
 			context.provinces.push({
 				location,
 				baselines: location.samples.map((point) =>
-					WEATHER_BASELINE.build({ world, location: point, yearSeconds }),
+					WEATHER_BASELINE.build({
+						world,
+						location: point,
+						yearSeconds,
+						terrain,
+						storms,
+					}),
 				),
 				marine: location.marine
 					? prepareMarine({
 							world,
+							field: context.marine,
 							marine: location.marine,
 							tidalRange,
 							yearSeconds,
+							terrain,
+							storms,
+							systemKm,
 						})
 					: null,
 			})
@@ -124,9 +188,20 @@ function evaluateMarine({
 						field: context.marine,
 						sea: marine.baseline.location.region,
 						ice: marine.ice,
+						swell:
+							context.swell && marine.swell
+								? MARINE_SWELL.sample({
+										seed: context.seed,
+										field: context.marine,
+										climate: context.swell,
+										sources: marine.swell,
+										instant,
+									})
+								: NO_SWELL,
 						values,
 					})
 				: null,
+		phenomenon: values?.dominant ?? null,
 	}
 }
 
@@ -179,6 +254,28 @@ function sampleProvinceValues(
 ): LocalWeatherValues | null {
 	return evaluateProvince({ weather, trace: null, includeMarine: false }).values
 }
+function sampleField({
+	context,
+	instant,
+}: SampleWeatherFieldParams): WeatherFieldCell[] {
+	const cells: WeatherFieldCell[] = []
+	for (const { location } of context.provinces) {
+		const values = sampleProvinceValues({
+			context,
+			province: location.province,
+			instant,
+		})
+		if (values)
+			cells.push({
+				province: location.province,
+				latitude: location.latitude,
+				longitude: location.longitude,
+				values,
+			})
+	}
+	return cells
+}
+
 function inspectProvince(
 	weather: SampleProvinceWeatherParams,
 ): ProvinceWeatherInspection {
@@ -191,8 +288,10 @@ function inspectProvince(
 	return { snapshot, traces }
 }
 export const LOCAL_WEATHER = {
+	sampleMarine: evaluateMarine,
 	createContext,
 	sampleProvince,
 	sampleProvinceValues,
+	sampleField,
 	inspectProvince,
 }

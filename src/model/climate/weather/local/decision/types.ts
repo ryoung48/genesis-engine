@@ -1,4 +1,5 @@
 import type { WeatherParticleSource } from "@/model/climate/weather/local/baseline/types"
+import type { WeatherPlanet } from "@/model/climate/weather/local/planet/types"
 import type {
 	WeatherCloudDescription,
 	WeatherPhenomenon,
@@ -24,6 +25,7 @@ export interface WeatherDecisionInputs {
 	windSpeedMs: number
 	gustMs: number
 	daylight: boolean
+	solarElevationDeg: number
 	particleSource: WeatherParticleSource | null
 	aridity: number
 	convectiveBias: number
@@ -31,6 +33,8 @@ export interface WeatherDecisionInputs {
 	stormTrack: number
 	severeRisk: number
 	pressureTendencyHpa: number
+	upslopeRiseM: number
+	planet: WeatherPlanet
 }
 export interface WeatherOutcome {
 	kind: WeatherPhenomenon
@@ -134,6 +138,10 @@ export interface WeatherLimits {
 	blowingSnowMs: number
 	blizzardGustMs: number
 	blizzardVisibilityM: number
+}
+export interface WeatherSpoutParams {
+	weight: number
+	outcomes: WeatherOutcome[]
 }
 export interface WeatherAddParams {
 	kind: WeatherPhenomenon

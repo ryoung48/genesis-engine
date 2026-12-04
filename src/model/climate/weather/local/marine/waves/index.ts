@@ -21,31 +21,51 @@ function seaState(heightM: number): MarineSeaState {
 	return "phenomenal"
 }
 
-function waves({ field, sea, ice, values }: MarineWavesParams): MarineWaves {
+function waves({
+	field,
+	sea,
+	ice,
+	swell,
+	values,
+}: MarineWavesParams): MarineWaves {
 	if (
 		OCEAN_WAVES.iceCovered({
 			ice,
 			temperatureNormalC: values.temperatureNormalC,
 		})
 	)
-		return { heightM: 0, state: "iceCovered", fromDeg: null, fetchKm: 0 }
-	const fetchKm = OCEAN_WAVES.fetch({
+		return {
+			heightM: 0,
+			swellM: 0,
+			swellFromDeg: null,
+			swellPeriodS: null,
+			state: "iceCovered",
+			fromDeg: null,
+			fetchKm: 0,
+		}
+	const fetchKm = OCEAN_WAVES.effectiveFetch({
 		field,
 		sea,
 		windU: values.windU,
 		windV: values.windV,
 	})
-	const heightM = OCEAN_WAVES.height({
+	const windSeaM = OCEAN_WAVES.height({
 		windSpeedMs: values.windSpeedMs,
 		fetchKm,
 		gravityMs2: field.gravityMs2,
 	})
+	const heightM = Math.hypot(windSeaM, swell.heightM)
 	return {
 		heightM,
+		swellM: swell.heightM,
+		swellFromDeg: swell.fromDeg,
+		swellPeriodS: swell.periodS,
 		state: seaState(heightM),
 		fromDeg: values.windDirectionDeg,
 		fetchKm,
 	}
 }
 
-export const MARINE_WAVES = { waves, seaState }
+const seaStateBoundsM = [0, ...DOUGLAS_BANDS.map(([upper]) => upper)]
+
+export const MARINE_WAVES = { waves, seaState, seaStateBoundsM }

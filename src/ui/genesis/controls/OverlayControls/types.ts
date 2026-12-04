@@ -78,10 +78,6 @@ export interface OverlayControlsProps {
 	setShowContours: (v: boolean) => void
 	showCoastlines: boolean
 	setShowCoastlines: (v: boolean) => void
-	showSeaIceExtent: boolean
-	setShowSeaIceExtent: (v: boolean) => void
-	showWaves: boolean
-	setShowWaves: (v: boolean) => void
 	showWindArrows: boolean
 	setShowWindArrows: (v: boolean) => void
 	showWaterSymbols: boolean
@@ -101,6 +97,8 @@ export interface OverlayControlsProps {
 	showGrid: boolean
 	showCoordinateTicks: boolean
 	setShowCoordinateTicks: (v: boolean) => void
+	showWeatherBadges: boolean
+	setShowWeatherBadges: (v: boolean) => void
 	setShowGrid: (v: boolean) => void
 	showNationBorders: boolean
 	showDistrictBorders: boolean
