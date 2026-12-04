@@ -144,14 +144,9 @@ function spawn<Payload extends object, Result>({
 }: SpawnParams<Payload, Result>): BackgroundJob<Result> {
 	pool ??= startPool()
 	const lane = pool.findLastIndex((_, index) => !occupied.has(index))
-	const control = new Int32Array(new SharedArrayBuffer(12))
 	if (lane < 0 || (browser && !browser.available()))
-		return {
-			control,
-			output: new SharedArrayBuffer(0),
-			lane: -1,
-			inline: { result: run(payload) },
-		}
+		return { kind: "inline", result: run(payload) }
+	const control = new Int32Array(new SharedArrayBuffer(12))
 	const output = new (
 		SharedArrayBuffer as unknown as GrowableSharedBufferConstructor
 	)(0, {
@@ -165,11 +160,11 @@ function spawn<Payload extends object, Result>({
 		end: 1,
 		control,
 	})
-	return { control, output, lane, inline: null }
+	return { kind: "worker", control, output, lane }
 }
 
 function join<Result>(job: BackgroundJob<Result>): Result {
-	if (job.inline) return job.inline.result
+	if (job.kind === "inline") return job.result
 	const deadline = performance.now() + MAX_BACKGROUND_WAIT_MS
 	let finished = Atomics.load(job.control, 0)
 	while (finished < 1) {

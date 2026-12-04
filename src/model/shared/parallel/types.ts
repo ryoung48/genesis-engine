@@ -47,9 +47,11 @@ export interface BackgroundOutput {
 	output: SharedArrayBuffer
 }
 
-export interface BackgroundJob<Result> {
-	control: Int32Array
-	output: SharedArrayBuffer
-	lane: number
-	inline: { result: Result } | null
-}
+export type BackgroundJob<Result> =
+	| { kind: "inline"; result: Result }
+	| {
+			kind: "worker"
+			control: Int32Array
+			output: SharedArrayBuffer
+			lane: number
+	  }

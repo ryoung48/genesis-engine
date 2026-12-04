@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest"
+import { PARALLEL } from "@/model/shared/parallel"
 import { BROWSER_PARALLEL } from "@/model/shared/parallel/browser"
 
 afterEach(() => vi.unstubAllGlobals())
@@ -86,4 +87,12 @@ it("keeps main-thread and nonisolated callers serial", async () => {
 	await nonisolated.ready
 	expect(nonisolated.available()).toBe(false)
 	expect(created).toHaveLength(0)
+})
+
+it("runs and joins background work without SharedArrayBuffer", () => {
+	vi.stubGlobal("SharedArrayBuffer", undefined)
+	const run = vi.fn(({ value }: { value: number }) => value * 2)
+	const job = PARALLEL.spawn({ task: "tidal", payload: { value: 21 }, run })
+	expect(run).toHaveBeenCalledOnce()
+	expect(PARALLEL.join(job)).toBe(42)
 })
