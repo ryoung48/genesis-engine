@@ -71,3 +71,8 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 ## Interface and navigation
 
 [Province wiki](../development/province-wiki.md) explains map-click routing, current-frame province detail and synthetic local weather. Weather does not affect historical outcomes.
+
+## Terrain
+
+- [Volcanoes: plumes, arc sites, edifices and hazards](volcanism.md)
+- [Volcano catalog and eruptions](eruptions.md)

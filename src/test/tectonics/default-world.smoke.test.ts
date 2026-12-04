@@ -205,7 +205,7 @@ describe("present tectonics: plumes and volcano sites", () => {
 				sample,
 				field: world.arcRun!.crust.arcFront,
 			})
-			const counts = { arc: 0, andean: 0, hotspot: 0 }
+			const counts = { arc: 0, andean: 0, hotspot: 0, landHotspot: 0 }
 			for (const site of sites) {
 				counts[site.kind]++
 				if (site.kind === "arc") {
@@ -216,6 +216,11 @@ describe("present tectonics: plumes and volcano sites", () => {
 					expect(crust.oroLast[site.cell]).toBeGreaterThan(
 						-P.volcano.coneActiveMyr,
 					)
+				} else if (site.kind === "landHotspot") {
+					expect(crust.type[site.cell]).not.toBe(CRUST.TYPE.OCEAN)
+					expect(crust.type[site.cell]).not.toBe(CRUST.TYPE.ARC)
+					expect(crust.volcType[site.cell]).toBe(CRUST.VOLCANIC.TRACK)
+					expect(site.active).toBe(true)
 				} else {
 					expect(crust.type[site.cell]).toBe(CRUST.TYPE.OCEAN)
 					expect(crust.volcType[site.cell]).toBe(CRUST.VOLCANIC.TRACK)

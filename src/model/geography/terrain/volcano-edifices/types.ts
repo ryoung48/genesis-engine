@@ -1,9 +1,11 @@
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
 import type { SimSpace } from "@/model/geography/tectonics/sim-mesh/types"
+import type { Volcano } from "@/model/geography/terrain/eruptions/types"
+import type { PlumeRecord } from "@/model/geography/terrain/plumes/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 
-export type VolcanoKind = "hotspot" | "arc" | "andean"
+export type VolcanoKind = "hotspot" | "landHotspot" | "arc" | "andean"
 
 export interface VolcanoSite {
 	cell: number
@@ -14,6 +16,7 @@ export interface VolcanoSite {
 	strike: Vec3 | null
 	floorKm: number | null
 	active: boolean
+	supervolcano: boolean
 }
 
 export interface Edifice {
@@ -29,11 +32,25 @@ export interface Edifice {
 	ribFade: number
 	floorKm: number | null
 	shape: Float32Array
+	supervolcano: boolean
+	siteIndex: number
+	primary: boolean
 }
 
 export interface HotspotSitesParams {
 	crust: CrustRaster
 	seaAgeMyr: Float32Array
+}
+
+export interface LandHotspotSitesParams {
+	crust: CrustRaster
+	plumes: PlumeRecord
+}
+
+export interface ChooseSupervolcanoesParams {
+	crust: CrustRaster
+	sites: VolcanoSite[]
+	seed: number
 }
 
 export interface BuildEdificesParams {
@@ -49,6 +66,7 @@ export interface StampEdificesParams {
 	edifices: Edifice[]
 	seed: number
 	heightKm: Float32Array
+	continentalRegion: Uint8Array
 }
 
 export interface StampResult {
@@ -57,6 +75,7 @@ export interface StampResult {
 	kindAt: Uint8Array
 	activity: Float32Array
 	count: number
+	ventRegion: Int32Array
 }
 
 export interface ConeAtParams {
@@ -78,6 +97,7 @@ export interface HotspotExposureSummary {
 
 export interface GenesisVolcanism {
 	hotspot: Float32Array
+	volcanoes: Volcano[]
 	// [JUSTIFICATION]: filled after the final land mask exists, so the stamper cannot supply it.
 	hotspotExposure?: HotspotExposureSummary
 }

@@ -9,11 +9,19 @@ import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import { ARC_CRUST } from "@/model/geography/terrain/arc-crust"
 import { ARC_SITES } from "@/model/geography/terrain/arc-sites"
+import { ERUPTIONS } from "@/model/geography/terrain/eruptions"
+import type {
+	Volcano,
+	VolcanoSetting,
+	VolcanoVent,
+} from "@/model/geography/terrain/eruptions/types"
 import { HEIGHT_SCALE } from "@/model/geography/terrain/height-scale"
 import { PLUMES } from "@/model/geography/terrain/plumes"
 import { VOLCANO_EDIFICES } from "@/model/geography/terrain/volcano-edifices"
+import type { VolcanoKind } from "@/model/geography/terrain/volcano-edifices/types"
 import type {
 	BuildPresentTectonicsParams,
+	BuildVolcanoCatalogParams,
 	MarkVolcanoFeaturesParams,
 	PresentTectonics,
 	StampVolcanoesParams,
@@ -98,7 +106,7 @@ function build({
 		arc: simArc,
 	})
 	const plumes = PLUMES.build({ space, crust, motion, seed })
-	const sites = [
+	const baseSites = [
 		...ARC_SITES.build({
 			space,
 			crust,
@@ -107,7 +115,13 @@ function build({
 			seed,
 		}),
 		...VOLCANO_EDIFICES.hotspotSites({ crust, seaAgeMyr: simSeaAge }),
+		...VOLCANO_EDIFICES.landHotspotSites({ crust, plumes }),
 	]
+	const sites = VOLCANO_EDIFICES.chooseSupervolcanoes({
+		crust,
+		sites: baseSites,
+		seed,
+	})
 	const edifices = VOLCANO_EDIFICES.build({
 		space,
 		sites,
@@ -158,12 +172,20 @@ function stampVolcanoes({
 		planetRadiusKm,
 	})
 	for (let r = 0; r < mesh.numRegions; r++) heightKm[r] += lipKm[r]
+	const { cellOfRegion } = present.sample
+	const continentalRegion = new Uint8Array(mesh.numRegions)
+	for (let r = 0; r < mesh.numRegions; r++) {
+		const type = present.crust.type[cellOfRegion[r]]
+		continentalRegion[r] =
+			type !== CRUST.TYPE.OCEAN && type !== CRUST.TYPE.ARC ? 1 : 0
+	}
 	const stamped = VOLCANO_EDIFICES.stamp({
 		mesh,
 		planetRadiusKm,
 		edifices: present.edifices,
 		seed,
 		heightKm,
+		continentalRegion,
 	})
 	const result: VolcanoStamp = { ...stamped, lipKm }
 	for (let r = 0; r < mesh.numRegions; r++)
@@ -202,4 +224,34 @@ function markVolcanoFeatures({
 	}
 }
 
-export const PRESENT_TECTONICS = { build, stampVolcanoes }
+const SETTING_OF_KIND: Record<VolcanoKind, VolcanoSetting> = {
+	arc: "arc",
+	andean: "andean",
+	hotspot: "hotspot",
+	landHotspot: "continentalHotspot",
+}
+
+function volcanoCatalog({
+	present,
+	elevationKm,
+	planetRadiusKm,
+	seed,
+}: BuildVolcanoCatalogParams): Volcano[] {
+	const stamp = present.volcano
+	if (!stamp) return []
+	const vents: VolcanoVent[] = []
+	present.edifices.forEach((edifice, index) => {
+		const site = present.sites[edifice.siteIndex]
+		if (!edifice.primary || !site.active) return
+		const region = stamp.ventRegion[index]
+		vents.push({
+			id: edifice.siteIndex,
+			region,
+			setting: SETTING_OF_KIND[site.kind],
+			supervolcano: site.supervolcano && elevationKm[region] > 0,
+		})
+	})
+	return ERUPTIONS.catalog({ vents, planetRadiusKm, seed })
+}
+
+export const PRESENT_TECTONICS = { build, stampVolcanoes, volcanoCatalog }

@@ -50,6 +50,7 @@ import {
 	tornadoLandColor,
 	VEGETATION_WATER_BLUE,
 	volcanicLandColor,
+	volcanicOceanColor,
 	wayOfLifeBlend,
 } from "@/ui/genesis/shared/colors"
 import {
@@ -932,7 +933,10 @@ export function computeRegionColors({
 		const isOcean = (r: number) => isOceanRegion(r)
 		for (let r = 0; r < N; r++) {
 			if (isOcean(r)) {
-				const [cr, cg, cb] = OCEAN_LIGHT_BLUE
+				const [cr, cg, cb] =
+					dangerSubMode === "volcanic"
+						? volcanicOceanColor(world.hazards.volcano[r] ?? 0)
+						: OCEAN_LIGHT_BLUE
 				rgb[3 * r] = cr
 				rgb[3 * r + 1] = cg
 				rgb[3 * r + 2] = cb

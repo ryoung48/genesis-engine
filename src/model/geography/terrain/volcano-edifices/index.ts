@@ -3,9 +3,11 @@ import { PRESENT_CONFIG } from "@/model/geography/tectonics/present-config"
 import { ARC_HEIGHTS } from "@/model/geography/terrain/arc-heights"
 import type {
 	BuildEdificesParams,
+	ChooseSupervolcanoesParams,
 	ConeAtParams,
 	Edifice,
 	HotspotSitesParams,
+	LandHotspotSitesParams,
 	StampEdificesParams,
 	StampResult,
 	VolcanoKind,
@@ -31,16 +33,24 @@ const COLLAPSE = 30
 const WOBBLE = 33
 const NOISE = 34
 const STRIDE = 36
+const SUPER_SALT = 0x5b9e
 const SALT: Record<VolcanoKind, number> = {
 	hotspot: 101,
+	landHotspot: 104,
 	arc: 102,
 	andean: 103,
 }
-const KIND_CODE: Record<VolcanoKind, number> = { arc: 1, andean: 2, hotspot: 3 }
+const KIND_CODE: Record<VolcanoKind, number> = {
+	arc: 1,
+	andean: 2,
+	hotspot: 3,
+	landHotspot: 3,
+}
 const ACTIVITY_WEIGHT: Record<VolcanoKind, number> = {
 	arc: 0.9,
 	andean: 0.9,
 	hotspot: 0.6,
+	landHotspot: 0.6,
 }
 
 function smooth({ a, b, x }: { a: number; b: number; x: number }): number {
@@ -99,9 +109,85 @@ function hotspotSites({ crust, seaAgeMyr }: HotspotSitesParams): VolcanoSite[] {
 			strike: null,
 			floorKm: -ARC_HEIGHTS.seaDepthKm(seaAgeMyr[c]),
 			active: -crust.volcAt[c] < P.activeMyr,
+			supervolcano: false,
 		})
 	}
 	return sites
+}
+
+function landHotspotSites({
+	crust,
+	plumes,
+}: LandHotspotSitesParams): VolcanoSite[] {
+	const sites: VolcanoSite[] = []
+	for (const plume of plumes.plumes) {
+		let best = -1
+		let bestAge = Infinity
+		let bestKm = 0
+		for (let c = 0; c < crust.numCells; c++) {
+			if (
+				crust.volcSource[c] !== plume.id + 1 ||
+				crust.volcType[c] !== CRUST.VOLCANIC.TRACK ||
+				crust.type[c] === CRUST.TYPE.OCEAN ||
+				crust.type[c] === CRUST.TYPE.ARC
+			)
+				continue
+			const age = -crust.volcAt[c]
+			const km = crust.volcKm[c] - crust.volcWornKm[c]
+			if (age >= P.activeMyr || km < V.hotspotMinKm) continue
+			if (age < bestAge || (age === bestAge && km > bestKm)) {
+				best = c
+				bestAge = age
+				bestKm = km
+			}
+		}
+		if (best < 0) continue
+		const h = Math.min(V.landHotspotMaxKm, bestKm)
+		sites.push({
+			cell: best,
+			kind: "landHotspot",
+			heightKm: h,
+			radiusKm: 25 + 25 * Math.sqrt(h),
+			ageMyr: bestAge,
+			strike: null,
+			floorKm: null,
+			active: true,
+			supervolcano: false,
+		})
+	}
+	return sites
+}
+
+function chooseSupervolcanoes({
+	crust,
+	sites,
+	seed,
+}: ChooseSupervolcanoesParams): VolcanoSite[] {
+	const rng = RNG.makeRng((seed ^ SUPER_SALT) >>> 0)
+	const pools: Record<"land" | "andean", number[]> = { land: [], andean: [] }
+	sites.forEach((site, i) => {
+		if (!site.active) return
+		if (site.kind === "landHotspot") pools.land.push(i)
+		else if (
+			site.kind === "andean" &&
+			crust.type[site.cell] !== CRUST.TYPE.OCEAN &&
+			crust.type[site.cell] !== CRUST.TYPE.ARC
+		)
+			pools.andean.push(i)
+	})
+	const chosen = new Set<number>()
+	const draw = (pool: number[]) => {
+		const open = pool.filter((i) => !chosen.has(i))
+		if (open.length > 0) chosen.add(open[Math.floor(rng() * open.length)])
+	}
+	if (pools.land.length > 0 && pools.andean.length > 0) {
+		draw(pools.land)
+		draw(pools.andean)
+	}
+	const union = [...pools.land, ...pools.andean]
+	while (chosen.size < V.supervolcanoCount && chosen.size < union.length)
+		draw(union)
+	return sites.map((site, i) => ({ ...site, supervolcano: chosen.has(i) }))
 }
 
 function build({
@@ -125,6 +211,8 @@ function build({
 		floorKm,
 		active,
 		armsFrom,
+		siteIndex,
+		primary,
 	}: {
 		kind: VolcanoKind
 		rng: () => number
@@ -136,6 +224,8 @@ function build({
 		floorKm: number | null
 		active: boolean
 		armsFrom: readonly [number, number] | null
+		siteIndex: number
+		primary: boolean
 	}) => {
 		const a = 1 + V.coneElongation[kind] * rng()
 		const sa = Math.sqrt(a)
@@ -152,7 +242,7 @@ function build({
 		s[ARM_COUNT] = count
 		for (let i = 0; i < count; i++) {
 			const angle =
-				kind === "hotspot"
+				kind === "hotspot" || kind === "landHotspot"
 					? start + (TAU * i) / count + (rng() * 2 - 1) * 0.5
 					: (i % 2) * Math.PI + (rng() * 2 - 1) * 0.35
 			s[ARMS + 4 * i] = angle
@@ -203,11 +293,35 @@ function build({
 			}),
 			floorKm,
 			shape: s,
+			supervolcano: false,
+			siteIndex,
+			primary,
 		})
 		return { s, sa }
 	}
 
-	for (const site of sites) {
+	sites.forEach((site, siteIndex) => {
+		if (site.supervolcano) {
+			const pos = VEC3.at({ xyz: r_xyz, cell: site.cell })
+			out.push({
+				kind: site.kind,
+				active: site.active,
+				pos,
+				axis: tangent({ p: pos, v: [1, 0, 0] }),
+				heightKm: V.superRiseKm,
+				radiusKm: V.superRiseRadiusKm,
+				rounded: 0,
+				aspect: 1,
+				reachKm: V.superRiseRadiusKm,
+				ribFade: 0,
+				floorKm: null,
+				shape: new Float32Array(STRIDE),
+				supervolcano: true,
+				siteIndex,
+				primary: true,
+			})
+			return
+		}
 		const rng = RNG.makeRng(
 			((seed ^ 0x5a10) + site.cell * 7919 + SALT[site.kind] * 131) >>> 0,
 		)
@@ -254,6 +368,8 @@ function build({
 			floorKm: site.floorKm,
 			active: site.active,
 			armsFrom: null,
+			siteIndex,
+			primary: true,
 		})
 		if (rng() < V.coneSatellites[site.kind]) {
 			const count = rng() < 0.4 ? 2 : 1
@@ -296,10 +412,12 @@ function build({
 					floorKm: site.floorKm,
 					active: site.active,
 					armsFrom: [0, 1],
+					siteIndex,
+					primary: false,
 				})
 			}
 		}
-	}
+	})
 	return out
 }
 
@@ -318,6 +436,13 @@ function coneAt({
 	const dz = pz - cz
 	const rk = k.reachKm / radiusKm
 	if (dx * dx + dy * dy + dz * dz >= rk * rk) return 0
+	if (k.supervolcano) {
+		const d = Math.hypot(dx, dy, dz) * radiusKm
+		const rise = (1 - (d / V.superRiseRadiusKm) ** 2) ** 2
+		const dip =
+			d < V.superDipRadiusKm ? (1 - (d / V.superDipRadiusKm) ** 2) ** 2 : 0
+		return Math.max(0, V.superRiseKm * rise - V.superDipKm * dip)
+	}
 	const [ex, ey, ez] = k.axis
 	const qx = cy * ez - cz * ey
 	const qy = cz * ex - cx * ez
@@ -401,6 +526,7 @@ function stamp({
 	edifices,
 	seed,
 	heightKm,
+	continentalRegion,
 }: StampEdificesParams): StampResult {
 	const n = mesh.numRegions
 	const { adjOffset, adjList, r_xyz } = mesh
@@ -410,11 +536,14 @@ function stamp({
 	const hotspotKm = new Float32Array(n)
 	const kindAt = new Uint8Array(n)
 	const activity = new Float32Array(n)
-	for (const unplaced of edifices) {
+	const ventRegion = new Int32Array(edifices.length)
+	for (const [edificeIndex, unplaced] of edifices.entries()) {
 		const r0 = index.nearest(
 			(Math.atan2(unplaced.pos[1], unplaced.pos[0]) * 180) / Math.PI,
 			(Math.asin(Math.max(-1, Math.min(1, unplaced.pos[2]))) * 180) / Math.PI,
 		)
+		ventRegion[edificeIndex] = r0
+		const landOnly = unplaced.supervolcano || unplaced.kind === "landHotspot"
 		const cx = r_xyz[3 * r0]
 		const cy = r_xyz[3 * r0 + 1]
 		const cz = r_xyz[3 * r0 + 2]
@@ -430,15 +559,18 @@ function stamp({
 			const py = r_xyz[3 * r + 1]
 			const pz = r_xyz[3 * r + 2]
 			if (px * cx + py * cy + pz * cz < cosReach) continue
-			const add = coneAt({
-				edifice,
-				px,
-				py,
-				pz,
-				groundKm: heightKm[r],
-				radiusKm: planetRadiusKm,
-				noise,
-			})
+			const add =
+				landOnly && !continentalRegion[r]
+					? 0
+					: coneAt({
+							edifice,
+							px,
+							py,
+							pz,
+							groundKm: heightKm[r],
+							radiusKm: planetRadiusKm,
+							noise,
+						})
 			if (add > 0.01) {
 				if (add > addedKm[r]) {
 					addedKm[r] = add
@@ -458,7 +590,20 @@ function stamp({
 			}
 		}
 	}
-	return { addedKm, hotspotKm, kindAt, activity, count: edifices.length }
+	return {
+		addedKm,
+		hotspotKm,
+		kindAt,
+		activity,
+		count: edifices.length,
+		ventRegion,
+	}
 }
 
-export const VOLCANO_EDIFICES = { hotspotSites, build, stamp }
+export const VOLCANO_EDIFICES = {
+	hotspotSites,
+	landHotspotSites,
+	chooseSupervolcanoes,
+	build,
+	stamp,
+}

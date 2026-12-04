@@ -75,3 +75,10 @@ export interface MarkVolcanoFeaturesParams {
 	result: StampResult
 	terrainFeatures: GenesisTerrainFeatures
 }
+
+export interface BuildVolcanoCatalogParams {
+	present: PresentTectonics
+	elevationKm: Float32Array
+	planetRadiusKm: number
+	seed: number
+}

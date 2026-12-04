@@ -39,6 +39,11 @@ export interface DotSymbolData {
 	side: Int8Array
 }
 
+export interface SiteSymbolSet {
+	data: DotSymbolData
+	colors: readonly number[]
+}
+
 export type GenesisViewMode = "globe" | "map"
 
 export interface MapCloudMeshInput {
@@ -366,7 +371,7 @@ export interface GenesisScene {
 	setElevationVisible(visible: boolean): void
 	setWindArrows(data: WindArrowData | null): void
 	setWaterSymbols(data: DotSymbolData | null): void
-	setSiteSymbols(data: DotSymbolData | null): void
+	setSiteSymbols(set: SiteSymbolSet | null): void
 	setMoonOrbitOverlay(
 		moons: MoonBody[] | null,
 		planetRadiusKm: number,

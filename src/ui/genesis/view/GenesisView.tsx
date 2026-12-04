@@ -71,6 +71,7 @@ import { createGenesisScene, type GenesisScene } from "@/ui/genesis/renderer"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import { SINGLE_PROVINCE_FOCUS_DISTANCE_SCALE } from "@/ui/genesis/renderer/focus"
 import { buildCaveSymbolData } from "@/ui/genesis/renderer/overlay-builders/cave-symbols"
+import { buildVolcanoSymbolData } from "@/ui/genesis/renderer/overlay-builders/volcano-symbols"
 import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/water-symbols"
 import { buildWindArrowData } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
 import { scaleClockDialHourToDayLength } from "@/ui/genesis/shared/clock"
@@ -1349,8 +1350,13 @@ export const GenesisView: React.FC<{
 	const siteSymbolData = useMemo(() => {
 		if (showCaves && colorMode === "karst" && world?.caveSites)
 			return buildCaveSymbolData(world.caveSites)
+		if (colorMode === "dangerZones" && dangerSubMode === "volcanic" && world)
+			return buildVolcanoSymbolData({
+				volcanoes: world.volcanism.volcanoes,
+				r_xyz: world.mesh.r_xyz,
+			})
 		return null
-	}, [showCaves, colorMode, world])
+	}, [showCaves, colorMode, dangerSubMode, world])
 
 	useEffect(() => {
 		sceneRef.current?.setSiteSymbols(siteSymbolData)

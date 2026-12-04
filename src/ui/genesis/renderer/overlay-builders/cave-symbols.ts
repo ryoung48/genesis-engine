@@ -1,10 +1,20 @@
+import { CAVES } from "@/model/geography/terrain/caves"
 import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
-import type { DotSymbolData } from "@/ui/genesis/renderer/types"
+import { DOT_SYMBOLS } from "@/ui/genesis/renderer/overlay-builders/dot-symbols"
+import type { SiteSymbolSet } from "@/ui/genesis/renderer/types"
+import { CAVE_DOT_COLORS } from "@/ui/genesis/shared/region-colors/palette"
 
-export function buildCaveSymbolData(sites: GenesisCaveSites): DotSymbolData {
+const COLORS = CAVES.types.map((type) =>
+	DOT_SYMBOLS.rgbHex(CAVE_DOT_COLORS[type]),
+)
+
+export function buildCaveSymbolData(sites: GenesisCaveSites): SiteSymbolSet {
 	return {
-		r_xyz: sites.xyz,
-		key: sites.type,
-		side: new Int8Array(sites.type.length),
+		data: {
+			r_xyz: sites.xyz,
+			key: sites.type,
+			side: new Int8Array(sites.type.length),
+		},
+		colors: COLORS,
 	}
 }

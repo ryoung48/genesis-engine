@@ -10,6 +10,7 @@ import {
 	hex,
 	redElevationToColor,
 } from "@/ui/genesis/shared/colors/elevation"
+import { OCEAN_LIGHT_BLUE } from "@/ui/genesis/shared/colors/misc"
 import { temperatureDifferenceColor } from "@/ui/genesis/shared/colors/temperature"
 
 export { OCEAN_LIGHT_BLUE } from "@/ui/genesis/shared/colors/misc"
@@ -368,6 +369,22 @@ export function earthquakeLandColor(score: number): [number, number, number] {
 export function volcanicLandColor(score: number): [number, number, number] {
 	const t = Math.max(0, Math.min(1, score))
 	return [1 - 0.3 * t, 1 - 0.9 * t, 1 - t]
+}
+
+const VOLCANIC_OCEAN_BLEND = 0.7
+const VOLCANIC_OCEAN_FLOOR = 0.35
+
+export function volcanicOceanColor(score: number): [number, number, number] {
+	const t = Math.max(0, Math.min(1, score))
+	if (t <= 0) return [...OCEAN_LIGHT_BLUE]
+	const hot = volcanicLandColor(
+		VOLCANIC_OCEAN_FLOOR + (1 - VOLCANIC_OCEAN_FLOOR) * t,
+	)
+	return [
+		OCEAN_LIGHT_BLUE[0] + (hot[0] - OCEAN_LIGHT_BLUE[0]) * VOLCANIC_OCEAN_BLEND,
+		OCEAN_LIGHT_BLUE[1] + (hot[1] - OCEAN_LIGHT_BLUE[1]) * VOLCANIC_OCEAN_BLEND,
+		OCEAN_LIGHT_BLUE[2] + (hot[2] - OCEAN_LIGHT_BLUE[2]) * VOLCANIC_OCEAN_BLEND,
+	]
 }
 
 const CLIMATE_LAYER_RAMPS: Record<ClimateLayerMode, RgbColor[]> = {

@@ -669,6 +669,7 @@ function importGenesisWorld({
 		cloudCoverMonthly: post.cloudCoverMonthly,
 		volcanism: {
 			hotspot: new Float32Array(mesh.numRegions),
+			volcanoes: [],
 		},
 		climateZones: post.climateZones,
 		realClimateZones: post.realClimateZones,
