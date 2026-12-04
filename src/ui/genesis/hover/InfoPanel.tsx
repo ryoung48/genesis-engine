@@ -624,9 +624,9 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 								/>
 							</>
 						)}
-						{hoverGroundwater.map((row) => (
+						{hoverGroundwater.map((row, index) => (
 							<SwatchRow
-								key={row.label}
+								key={`${row.label}-${index}`}
 								label={row.label}
 								value={row.value}
 								color={row.color}
