@@ -77,6 +77,7 @@ function build({
 				strike: strikeAt({ space, crust, cell: c }),
 				floorKm: null,
 				active: true,
+				supervolcano: false,
 			})
 			continue
 		}
@@ -105,6 +106,7 @@ function build({
 			strike: strikeAt({ space, crust, cell: c }),
 			floorKm: null,
 			active: true,
+			supervolcano: false,
 		})
 	}
 	return sites

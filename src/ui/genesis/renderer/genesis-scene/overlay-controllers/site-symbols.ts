@@ -1,15 +1,9 @@
-import { CAVES } from "@/model/geography/terrain/caves"
 import { uiSiteSymbols } from "@/ui/components/tokens"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import { DOT_SYMBOLS } from "@/ui/genesis/renderer/overlay-builders/dot-symbols"
-import type { DotSymbolData } from "@/ui/genesis/renderer/types"
-import { CAVE_DOT_COLORS } from "@/ui/genesis/shared/region-colors/palette"
-
-const COLORS = [
-	...CAVES.types.map((type) => DOT_SYMBOLS.rgbHex(CAVE_DOT_COLORS[type])),
-]
+import type { SiteSymbolSet } from "@/ui/genesis/renderer/types"
 
 export interface SiteSymbolsControllerDeps {
 	rebuildOverlays: () => void
@@ -28,10 +22,10 @@ export function createSiteSymbolsController(
 
 	function rebuild() {
 		dispose()
-		if (!ctx.siteSymbolData) return
+		if (!ctx.siteSymbolSet) return
 		ctx.globeSiteSymbols = DOT_SYMBOLS.buildGlobeDots({
-			data: ctx.siteSymbolData,
-			colors: COLORS,
+			data: ctx.siteSymbolSet.data,
+			colors: ctx.siteSymbolSet.colors,
 			radiusRad: uiSiteSymbols.radiusRad,
 			globeRadius: ctx.elevationVisible
 				? uiSiteSymbols.raisedGlobeRadius
@@ -39,8 +33,8 @@ export function createSiteSymbolsController(
 			viewMode: ctx.currentViewMode,
 		})
 		ctx.mapSiteSymbols = DOT_SYMBOLS.buildMapDots({
-			data: ctx.siteSymbolData,
-			colors: COLORS,
+			data: ctx.siteSymbolSet.data,
+			colors: ctx.siteSymbolSet.colors,
 			radiusRad: uiSiteSymbols.radiusRad,
 			mapDepth: uiSiteSymbols.mapDepth,
 			viewMode: ctx.currentViewMode,
@@ -53,8 +47,8 @@ export function createSiteSymbolsController(
 		}
 	}
 
-	function setSiteSymbols(data: DotSymbolData | null) {
-		ctx.siteSymbolData = data
+	function setSiteSymbols(set: SiteSymbolSet | null) {
+		ctx.siteSymbolSet = set
 		deps.rebuildOverlays()
 	}
 

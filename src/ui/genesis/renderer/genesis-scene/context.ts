@@ -33,6 +33,7 @@ import type {
 	RealmBordersSpec,
 	RiverData,
 	SettlementLabelData,
+	SiteSymbolSet,
 	WindArrowData,
 } from "@/ui/genesis/renderer/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
@@ -174,7 +175,7 @@ export interface GenesisContext {
 	waterSymbolData: DotSymbolData | null
 	globeSiteSymbols: THREE.Group | null
 	mapSiteSymbols: THREE.Group | null
-	siteSymbolData: DotSymbolData | null
+	siteSymbolSet: SiteSymbolSet | null
 	globeRivers: THREE.Group | null
 	mapRivers: THREE.Group | null
 	riverData: RiverData | null

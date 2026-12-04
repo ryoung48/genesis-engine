@@ -1,6 +1,6 @@
 # Volcanoes: plumes, arc sites, edifices and hazards
 
-Scope: terrain generation. Overview in [tectonics.md](tectonics.md); the arcs these volcanoes stand on are in [island arcs](island-arcs.md).
+Scope: terrain generation. Overview in [tectonics.md](tectonics.md); each active volcano's last and next eruption is in [eruptions.md](eruptions.md); the arcs these volcanoes stand on are in [island arcs](island-arcs.md).
 
 Volcanoes are placed from the present-day records, not from a volcanism parameter. The `volcanism` parameter is inert: its type, slider and plumbing remain, and nothing in the model reads it. Code: `src/model/geography/terrain/plumes`, `arc-sites`, `volcano-edifices` and `hazards`.
 
@@ -15,6 +15,12 @@ Between 2 and 6 plume heads (`lipCount`) make a flood basalt, each with chance 0
 A LIP also raises the ground (`PLUMES.lift`, applied in the volcano stamp before the cones): each region under it gets its remaining pile (thickness minus wear, at most `lipMaxPileKm`) times 0.75 km of height per km of basalt on land or 1.4 km per km at sea (an oceanic plateau). The lift is then diffused over about `lipFeatherKm` and never lowered inside the province, so the edge slopes instead of stepping. LIPs are a terrain feature (shown in purple on the features map mode) but still carry no volcano danger.
 
 A track is written wherever its plate carries it, in either rotation direction, until it reaches another plate. Hotspot cones are stamped only where the track crosses oceanic crust: a track under a continent stays a record (the crust's `volcType`), and a volcano old enough to have worn below `hotspotMinKm` is dropped.
+
+## Land hotspots and supervolcanoes (`volcano-edifices`)
+
+For each plume, the youngest track cell on crust that is neither ocean nor arc and under 2 Myr old becomes a land hotspot site: one cone, no extinct chain, height the track's worn height capped at 2.5 km (`landHotspotMaxKm`), added to the ground. These sites are appended after all existing sites, so oceanic hotspot and arc placement and their random streams (keyed by cell) are unchanged; they feed the volcano danger field with the hotspot weight, 0.6.
+
+Three supervolcanoes (`supervolcanoCount`) are drawn by a separate seeded stream from the active land hotspots and Andean sites on continental crust; when both pools are non-empty one is drawn from each first. A supervolcano replaces its cone with a low broad rise of 0.6 km over 100 km with a central 0.2 km dip over 35 km. Land hotspot and supervolcano shapes are stamped only on continental regions. After final sea level, a supervolcano whose vent region is at or below sea level loses the flag and is not replaced. Default-world runs give 7 to 9 land hotspots and 3 supervolcanoes.
 
 ## Arc and Andean sites (`arc-sites`)
 
@@ -36,7 +42,7 @@ The mesh is coarse (about 54 km between regions at 204,000 regions), so each con
 
 ## Hazards
 
-`HAZARDS.computeHazards` now takes `volcanoActivity`, a field over the mesh: for every edifice that is active by its own record (a hotspot volcano under 2 Myr since its last eruption, every arc cone, every Andean cone), the regions of its core (where it adds at least a quarter of its own rise, `activityCoreShare`) get the kind weight: 0.9 for arc and Andean, 0.6 for hotspot. Extinct edifices and LIPs contribute nothing. The volcano danger is this field spread outward (`propagateInfluence`) so it falls to 0.05 at about 100 km. The old boundary term (any convergent boundary near a mountain, with or without a volcano) and the hotspot term are gone; earthquake danger is untouched.
+`HAZARDS.computeHazards` now takes `volcanoActivity`, a field over the mesh: for every edifice that is active by its own record (a hotspot volcano under 2 Myr since its last eruption, every arc cone, every Andean cone), the regions of its core (where it adds at least a quarter of its own rise, `activityCoreShare`) get the kind weight: 0.9 for arc and Andean, 0.6 for hotspot. Extinct edifices and LIPs contribute nothing. In the volcanic danger sub-mode of the map, ocean regions are tinted by the same field so active submarine volcanoes show. The volcano danger is this field spread outward (`propagateInfluence`) so it falls to 0.05 at about 100 km. The old boundary term (any convergent boundary near a mountain, with or without a volcano) and the hotspot term are gone; earthquake danger is untouched.
 
 ## Constants
 

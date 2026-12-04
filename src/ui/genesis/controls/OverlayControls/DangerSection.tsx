@@ -2,6 +2,8 @@ import React from "react"
 import { CollapsibleSectionHeader } from "@/ui/components/composites/CollapsibleSectionHeader"
 import { RadioGroup } from "@/ui/components/primitives/RadioGroup"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
+import { volcanoLegend } from "@/ui/genesis/shared/region-colors/palette"
+import { rgbToCss } from "@/ui/genesis/shared/ui-format"
 import type { DangerSubMode } from "./types"
 
 export interface DangerSectionProps {
@@ -60,6 +62,19 @@ export const DangerSection: React.FC<DangerSectionProps> = ({
 						value={dangerSubMode}
 						onChange={setDangerSubMode}
 					/>
+					{dangerSubMode === "volcanic" && (
+						<ul className="space-y-0.5 text-xs">
+							{volcanoLegend().map(({ label, color }) => (
+								<li key={label} className="flex items-center gap-1.5">
+									<span
+										className="inline-block size-2.5 rounded-full"
+										style={{ backgroundColor: rgbToCss(color) }}
+									/>
+									{label}
+								</li>
+							))}
+						</ul>
+					)}
 				</div>
 			)}
 		</div>

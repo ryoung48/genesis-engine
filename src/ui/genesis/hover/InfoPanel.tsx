@@ -52,6 +52,7 @@ import {
 	buildHoverLakeKind,
 	buildHoverSeabed,
 	buildHoverShore,
+	buildHoverVolcanoes,
 	buildMarketDisplayData,
 	buildPastaMonthlyData,
 	buildProvinceName,
@@ -377,6 +378,12 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 			world,
 			region: hoverRegion,
 			colorMode,
+		}),
+		...buildHoverVolcanoes({
+			world,
+			region: hoverRegion,
+			colorMode,
+			dangerSubMode,
 		}),
 	]
 	const hoverLakeKind = showGeography

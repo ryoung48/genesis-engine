@@ -12,6 +12,7 @@ import type {
 import type { CirculationBelts } from "@/model/climatev2/vendor/circulation.js"
 import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
 import type { GenesisDeposits } from "@/model/geography/terrain/deposits/types"
+import type { Volcano } from "@/model/geography/terrain/eruptions/types"
 import type {
 	GroundwaterLayers,
 	GroundwaterStats,
@@ -128,6 +129,7 @@ export interface SerializedGenesisWorld {
 	}
 	volcanism: {
 		hotspot: Float32Array
+		volcanoes: Volcano[]
 		hotspotExposure?: {
 			threshold: number
 			activeCells: number

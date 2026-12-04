@@ -2,6 +2,7 @@ import { KOPPEN } from "@/model/climate/classification/koppen"
 import { PASTA } from "@/model/climate/classification/pasta"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { CAVES } from "@/model/geography/terrain/caves"
+import { ERUPTIONS } from "@/model/geography/terrain/eruptions"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
 import { SPRINGS } from "@/model/geography/terrain/groundwater/springs"
 import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
@@ -72,6 +73,7 @@ import {
 	rockColor,
 	SHORE_LABEL_COLORS,
 	soilColor,
+	VOLCANO_PAST_VEI_COLORS,
 	WATER_DOT_COLORS,
 	WATER_DOT_LABELS,
 	WETLAND_KIND_COLORS,
@@ -846,6 +848,54 @@ export function buildHoverDeposits({
 		value,
 		color: rgbToCss(rgb),
 	}))
+}
+
+export function buildHoverVolcanoes({
+	world,
+	region,
+	colorMode,
+	dangerSubMode,
+}: {
+	world: SerializedGenesisWorld | null
+	region: number | null
+	colorMode: ColorMode
+	dangerSubMode: string
+}): HoverGroundwaterRow[] {
+	if (
+		!world ||
+		region === null ||
+		colorMode !== "dangerZones" ||
+		dangerSubMode !== "volcanic"
+	)
+		return []
+	const rows: HoverGroundwaterRow[] = []
+	for (const volcano of world.volcanism.volcanoes) {
+		if (volcano.region !== region) continue
+		const color =
+			VOLCANO_PAST_VEI_COLORS[
+				volcano.largestPastVei === null ? 0 : volcano.largestPastVei - 3
+			]
+		const eruption = ({ years, vei }: { years: number; vei: number }) =>
+			`${Math.round(years).toLocaleString("en-US")} years, VEI ${vei} (${ERUPTIONS.label(vei)})`
+		rows.push(
+			{
+				label: "Volcano",
+				value: `${camelWords(volcano.setting)}${volcano.supervolcano ? " · Supervolcano" : ""}`,
+				color: rgbToCss(color),
+			},
+			{
+				label: "Last eruption",
+				value: `${eruption(volcano.last).replace(" years,", " years ago,")}`,
+				color: null,
+			},
+			{
+				label: "Next eruption",
+				value: `in ${eruption(volcano.next)}`,
+				color: null,
+			},
+		)
+	}
+	return rows
 }
 
 export function buildHoverKarst({
