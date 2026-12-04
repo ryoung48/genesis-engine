@@ -7,4 +7,5 @@ export const APP_PATHS = {
 	flagGenerator: "/experiments/flags",
 	sigilGenerator: "/experiments/sigils",
 	scriptExperiment: "/experiments/scripts",
+	conscriptGenerator: "/experiments/fictional-scripts",
 } as const

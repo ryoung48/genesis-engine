@@ -33,6 +33,12 @@ const ScriptExperiment = lazy(() =>
 	})),
 )
 
+const ConscriptGenerator = lazy(() =>
+	import("@/ui/conscript-generator/ConscriptGenerator").then((module) => ({
+		default: module.ConscriptGenerator,
+	})),
+)
+
 const SigilGenerator = lazy(() =>
 	import("@/ui/sigil-generator/SigilGenerator").then((module) => ({
 		default: module.SigilGenerator,
@@ -67,6 +73,16 @@ function App() {
 					element={
 						<Suspense fallback={<div role="status">Loading scripts…</div>}>
 							<ScriptExperiment />
+						</Suspense>
+					}
+				/>
+				<Route
+					path={APP_PATHS.conscriptGenerator}
+					element={
+						<Suspense
+							fallback={<div role="status">Loading fictional scripts…</div>}
+						>
+							<ConscriptGenerator />
 						</Suspense>
 					}
 				/>

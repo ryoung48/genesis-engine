@@ -184,6 +184,16 @@ export const uiTokens = {
 		singleGrid: "grid grid-cols-1 gap-4 max-w-2xl mx-auto",
 		largePreview: "w-full max-w-lg h-auto",
 		caption: "space-y-1 text-center",
+		scriptLayout: "mx-auto flex max-w-6xl flex-col gap-5",
+		scriptTitle: "text-2xl font-semibold",
+		scriptPanel: "space-y-5 border p-5",
+		scriptAlphabet:
+			"grid grid-cols-5 gap-2 border p-3 sm:grid-cols-9 lg:grid-cols-13",
+		scriptGlyphCell:
+			"flex flex-col items-center justify-center gap-1 overflow-hidden",
+		scriptGlyph: "h-12 w-auto max-w-full text-slate-900",
+		scriptPreview: "space-y-2 overflow-auto border p-2",
+		scriptPreviewText: "h-9 w-auto max-w-none text-slate-900",
 	},
 	wiki: {
 		body: "font-mono text-[9px] leading-relaxed text-slate-700",
