@@ -17,6 +17,7 @@ History comes from [stored Earth data or detailed simulation](mechanics/history-
 
 - [Government types and assignment](politics/government-types.md)
 - [Rulers and dynasties](politics/rulers-and-dynasties.md)
+- [Timezones](politics/timezones.md)
 - [Government, rulers and succession](politics/government-and-succession.md) ([interregnum](politics/government-and-succession.md#interregnum))
 - [Royal marriages](politics/royal-marriages.md)
 - [Personal unions and foreign claims](politics/personal-unions.md)

@@ -117,7 +117,6 @@ interface InfoPanelProps {
 	hoverCoordinates: string | null
 	hoverTimezone: string | null
 	hoverLandmark: HoverLandmark | null
-	hoverIsLand: boolean | null
 	hoverTemperatureDelta: number | null
 	hoverRealTemperature: HoverTemperatureSeries | null
 	hoverTemperatureDiff: HoverTemperatureSeries | null
@@ -218,7 +217,6 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	hoverCoordinates,
 	hoverTimezone,
 	hoverLandmark,
-	hoverIsLand,
 	hoverTemperatureDelta,
 	hoverRealTemperature,
 	hoverTemperatureDiff,
@@ -328,15 +326,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 		: null
 	const timezoneSwatch =
 		hoverRegion !== null && world
-			? rgbToCss(
-					(hoverIsLand ?? true)
-						? TIMEZONE.timezoneLandColor(
-								TIMEZONE.regionTimezoneOffset({ world, region: hoverRegion }),
-							)
-						: TIMEZONE.timezoneWaterColor(
-								TIMEZONE.regionTimezoneOffset({ world, region: hoverRegion }),
-							),
-				)
+			? rgbToCss(TIMEZONE.regionColor({ world, region: hoverRegion }))
 			: null
 	const terrainFeatureSwatches = showGeography
 		? buildTerrainFeatureSwatches(hoverTerrainFeature)

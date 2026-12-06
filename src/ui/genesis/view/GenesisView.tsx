@@ -961,7 +961,6 @@ export const GenesisView: React.FC<{
 		hoverHumidity,
 		hoverHumidityDiff,
 		hoverIceSummary,
-		hoverIsLand,
 		hoverLandmark,
 		hoverMisery,
 		hoverOccupation,
@@ -2341,7 +2340,6 @@ export const GenesisView: React.FC<{
 								hoverCoordinates={hoverCoordinates}
 								hoverTimezone={hoverTimezone}
 								hoverLandmark={hoverLandmark}
-								hoverIsLand={hoverIsLand}
 								hoverTemperatureDelta={hoverTemperatureDelta}
 								hoverRealTemperature={hoverRealTemperature}
 								hoverTemperatureDiff={hoverTemperatureDiff}
