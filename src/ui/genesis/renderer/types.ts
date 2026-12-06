@@ -42,6 +42,7 @@ export interface DotSymbolData {
 export interface SiteSymbolSet {
 	data: DotSymbolData
 	colors: readonly number[]
+	radiusScales: readonly number[]
 }
 
 export type GenesisViewMode = "globe" | "map"
@@ -66,6 +67,7 @@ export interface BuildMapWindArrowsInput {
 export interface BuildGlobeDotsInput {
 	data: DotSymbolData
 	colors: readonly number[]
+	radiusScales: readonly number[]
 	radiusRad: number
 	globeRadius: number
 	viewMode: GenesisViewMode
@@ -74,6 +76,7 @@ export interface BuildGlobeDotsInput {
 export interface BuildMapDotsInput {
 	data: DotSymbolData
 	colors: readonly number[]
+	radiusScales: readonly number[]
 	radiusRad: number
 	mapDepth: number
 	viewMode: GenesisViewMode

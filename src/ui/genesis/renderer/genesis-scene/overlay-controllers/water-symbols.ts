@@ -12,6 +12,7 @@ import {
 const COLORS = WATER_DOT_KEYS.map((key) =>
 	DOT_SYMBOLS.rgbHex(WATER_DOT_COLORS[key]),
 )
+const SCALES = DOT_SYMBOLS.unitScales(COLORS)
 
 export interface WaterSymbolsControllerDeps {
 	rebuildOverlays: () => void
@@ -34,6 +35,7 @@ export function createWaterSymbolsController(
 		ctx.globeWaterSymbols = DOT_SYMBOLS.buildGlobeDots({
 			data: ctx.waterSymbolData,
 			colors: COLORS,
+			radiusScales: SCALES,
 			radiusRad: uiWaterSymbols.radiusRad,
 			globeRadius: ctx.elevationVisible
 				? uiWaterSymbols.raisedGlobeRadius
@@ -43,6 +45,7 @@ export function createWaterSymbolsController(
 		ctx.mapWaterSymbols = DOT_SYMBOLS.buildMapDots({
 			data: ctx.waterSymbolData,
 			colors: COLORS,
+			radiusScales: SCALES,
 			radiusRad: uiWaterSymbols.radiusRad,
 			mapDepth: uiWaterSymbols.mapDepth,
 			viewMode: ctx.currentViewMode,

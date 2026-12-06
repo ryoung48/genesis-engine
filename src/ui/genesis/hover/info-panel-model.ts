@@ -2,6 +2,7 @@ import { KOPPEN } from "@/model/climate/classification/koppen"
 import { PASTA } from "@/model/climate/classification/pasta"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { CAVES } from "@/model/geography/terrain/caves"
+import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ERUPTIONS } from "@/model/geography/terrain/eruptions"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
 import { SPRINGS } from "@/model/geography/terrain/groundwater/springs"
@@ -32,6 +33,7 @@ import {
 	getReligionColorForProvince,
 	getReligionIndexForProvince,
 } from "@/ui/genesis/political/religion-type"
+import { quakeBin } from "@/ui/genesis/renderer/overlay-builders/quake-symbols"
 import {
 	type ColorMode,
 	VEGETATION_WATER_BLUE,
@@ -70,6 +72,7 @@ import {
 	getTerrainFeatureColor,
 	getTopographyColor,
 	KARST_CLASS_COLORS,
+	QUAKE_MAGNITUDE_COLORS,
 	rockColor,
 	SHORE_LABEL_COLORS,
 	soilColor,
@@ -896,6 +899,40 @@ export function buildHoverVolcanoes({
 		)
 	}
 	return rows
+}
+
+export function buildHoverQuakes({
+	world,
+	region,
+	colorMode,
+	dangerSubMode,
+}: {
+	world: SerializedGenesisWorld | null
+	region: number | null
+	colorMode: ColorMode
+	dangerSubMode: string
+}): HoverGroundwaterRow[] {
+	if (
+		!world ||
+		region === null ||
+		colorMode !== "dangerZones" ||
+		dangerSubMode !== "earthquake"
+	)
+		return []
+	return world.seismicity.quakes
+		.filter((quake) => quake.region === region)
+		.flatMap((quake) => [
+			{
+				label: "Earthquake",
+				value: `M${quake.magnitude.toFixed(1)} (${EARTHQUAKES.label(quake.magnitude)}) · ${camelWords(quake.setting)}`,
+				color: rgbToCss(QUAKE_MAGNITUDE_COLORS[quakeBin(quake.magnitude)]),
+			},
+			{
+				label: "Occurred",
+				value: `${quake.years.toFixed(1)} years ago`,
+				color: null,
+			},
+		])
 }
 
 export function buildHoverKarst({

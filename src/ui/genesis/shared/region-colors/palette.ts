@@ -276,6 +276,16 @@ export const VOLCANO_PAST_VEI_COLORS: Array<[number, number, number]> = [
 	rgb255(40, 10, 60),
 ]
 
+export const QUAKE_MAGNITUDE_COLORS: Array<[number, number, number]> = [
+	rgb255(250, 220, 90),
+	rgb255(245, 150, 40),
+	rgb255(220, 60, 40),
+	rgb255(150, 20, 110),
+	rgb255(40, 10, 60),
+]
+
+export const QUAKE_RADIUS_SCALES = [1.2, 1.6, 2, 2.4, 2.8]
+
 export const SUPERVOLCANO_DOT_COLOR: [number, number, number] = rgb255(0, 0, 0)
 
 export function waterTableClass(depthM: number): number {

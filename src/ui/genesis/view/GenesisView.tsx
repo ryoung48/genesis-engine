@@ -71,6 +71,7 @@ import { createGenesisScene, type GenesisScene } from "@/ui/genesis/renderer"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import { SINGLE_PROVINCE_FOCUS_DISTANCE_SCALE } from "@/ui/genesis/renderer/focus"
 import { buildCaveSymbolData } from "@/ui/genesis/renderer/overlay-builders/cave-symbols"
+import { buildQuakeSymbolData } from "@/ui/genesis/renderer/overlay-builders/quake-symbols"
 import { buildVolcanoSymbolData } from "@/ui/genesis/renderer/overlay-builders/volcano-symbols"
 import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/water-symbols"
 import { buildWindArrowData } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
@@ -1353,6 +1354,11 @@ export const GenesisView: React.FC<{
 		if (colorMode === "dangerZones" && dangerSubMode === "volcanic" && world)
 			return buildVolcanoSymbolData({
 				volcanoes: world.volcanism.volcanoes,
+				r_xyz: world.mesh.r_xyz,
+			})
+		if (colorMode === "dangerZones" && dangerSubMode === "earthquake" && world)
+			return buildQuakeSymbolData({
+				quakes: world.seismicity.quakes,
 				r_xyz: world.mesh.r_xyz,
 			})
 		return null

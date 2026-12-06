@@ -3,6 +3,7 @@ import type {
 	DrawVolcanoParams,
 	Volcano,
 } from "@/model/geography/terrain/eruptions/types"
+import { POISSON } from "@/model/shared/random/poisson"
 import { RNG } from "@/model/shared/random/rng"
 
 const EARTH_RADIUS_KM = 6371
@@ -58,31 +59,16 @@ function classRates({
 	})
 }
 
-function drawSize({
-	rates,
-	total,
-	u,
-}: {
-	rates: Record<number, number>
-	total: number
-	u: number
-}): number {
-	let acc = 0
-	for (const vei of VEI_CLASSES) {
-		acc += rates[vei]
-		if (u * total < acc) return vei
-	}
-	return VEI_CLASSES[VEI_CLASSES.length - 1]
-}
-
 function drawVolcano({ vent, rates, seed }: DrawVolcanoParams): Volcano {
 	const rng = RNG.makeRng(((seed ^ STREAM_SALT) + vent.id * 7919) >>> 0)
 	const total = VEI_CLASSES.reduce((sum, vei) => sum + rates[vei], 0)
-	const wait = () => -Math.log(1 - rng()) / total
+	const wait = () => POISSON.wait({ rng, rate: total })
+	const draw = () =>
+		POISSON.drawClass({ classes: VEI_CLASSES, rates, total, u: rng() })
 	const next = { years: wait(), vei: 0 }
 	const last = { years: wait(), vei: 0 }
-	next.vei = drawSize({ rates, total, u: rng() })
-	last.vei = drawSize({ rates, total, u: rng() })
+	next.vei = draw()
+	last.vei = draw()
 	let largestPastVei: number | null = null
 	if (last.years <= PAST_YEARS) {
 		largestPastVei = last.vei

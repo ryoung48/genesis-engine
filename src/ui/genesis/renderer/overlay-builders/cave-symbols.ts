@@ -7,6 +7,7 @@ import { CAVE_DOT_COLORS } from "@/ui/genesis/shared/region-colors/palette"
 const COLORS = CAVES.types.map((type) =>
 	DOT_SYMBOLS.rgbHex(CAVE_DOT_COLORS[type]),
 )
+const SCALES = DOT_SYMBOLS.unitScales(COLORS)
 
 export function buildCaveSymbolData(sites: GenesisCaveSites): SiteSymbolSet {
 	return {
@@ -16,5 +17,6 @@ export function buildCaveSymbolData(sites: GenesisCaveSites): SiteSymbolSet {
 			side: new Int8Array(sites.type.length),
 		},
 		colors: COLORS,
+		radiusScales: SCALES,
 	}
 }

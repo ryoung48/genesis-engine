@@ -11,6 +11,7 @@ const SUPERVOLCANO_KEY = VOLCANO_PAST_VEI_COLORS.length
 const COLORS = [...VOLCANO_PAST_VEI_COLORS, SUPERVOLCANO_DOT_COLOR].map(
 	DOT_SYMBOLS.rgbHex,
 )
+const SCALES = DOT_SYMBOLS.unitScales(COLORS)
 
 function pastKey(largestPastVei: number | null): number {
 	return largestPastVei === null ? 0 : largestPastVei - LOWEST_VEI + 1
@@ -45,5 +46,6 @@ export function buildVolcanoSymbolData({
 			side: Int8Array.from(dots, (dot) => dot.side),
 		},
 		colors: COLORS,
+		radiusScales: SCALES,
 	}
 }

@@ -12,7 +12,9 @@ import type {
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import { ARC_CRUST } from "@/model/geography/terrain/arc-crust"
 import { CRATERS } from "@/model/geography/terrain/craters"
+import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
+import { HAZARDS } from "@/model/geography/terrain/hazards"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
@@ -812,6 +814,19 @@ function* generateGenesisSteps({
 		children: parts,
 	})
 
+	const quakeSeeds = HAZARDS.quakeSeeds({ boundary, oceanic: "full" })
+	const quakeHistory = EARTHQUAKES.history({
+		segments: EARTHQUAKES.segments({
+			mesh,
+			boundary,
+			seeds: quakeSeeds.seeds,
+			base: quakeSeeds.base,
+			planetRadiusKm: params.planetRadiusKm,
+		}),
+		planetRadiusKm: params.planetRadiusKm,
+		seed: params.seed,
+	})
+
 	return {
 		mesh,
 		isEarthImport: false,
@@ -846,6 +861,9 @@ function* generateGenesisSteps({
 				planetRadiusKm: params.planetRadiusKm,
 				seed: params.seed,
 			}),
+		},
+		seismicity: {
+			quakes: quakeHistory,
 		},
 		climateZones: post.climateZones,
 		realClimateZones: post.realClimateZones,

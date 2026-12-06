@@ -66,7 +66,7 @@ The full cone shape constants are in `present-config`'s `volcano` block.
 
 ## Not modeled
 
-- Rate-based earthquake danger (earthquake danger still comes from the boundary stress).
+- Rate-based earthquake danger (earthquake danger still comes from the boundary stress; the seeded quake history in [earthquakes.md](earthquakes.md) is display only).
 - Ridge volcanism (the mid-ocean ridge is marked, but has no volcano danger).
 - Plume count tied to the heating or volcanism parameter.
 - Escarpment retreat, canyons, stepped walls and plume domes on flood basalts.

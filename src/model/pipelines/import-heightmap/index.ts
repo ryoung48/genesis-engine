@@ -671,6 +671,7 @@ function importGenesisWorld({
 			hotspot: new Float32Array(mesh.numRegions),
 			volcanoes: [],
 		},
+		seismicity: { quakes: [] },
 		climateZones: post.climateZones,
 		realClimateZones: post.realClimateZones,
 		pastaClimate: post.pastaClimate,

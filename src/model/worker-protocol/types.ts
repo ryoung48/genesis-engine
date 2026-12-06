@@ -12,6 +12,7 @@ import type {
 import type { CirculationBelts } from "@/model/climatev2/vendor/circulation.js"
 import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
 import type { GenesisDeposits } from "@/model/geography/terrain/deposits/types"
+import type { GenesisSeismicity } from "@/model/geography/terrain/earthquakes/types"
 import type { Volcano } from "@/model/geography/terrain/eruptions/types"
 import type {
 	GroundwaterLayers,
@@ -137,6 +138,7 @@ export interface SerializedGenesisWorld {
 			aboveWaterAfterFlood: number
 		}
 	}
+	seismicity: GenesisSeismicity
 	climateZones: Uint8Array
 	/** [JUSTIFICATION] Present only for Earth imports, where zones are classified from observed temperatures. */
 	realClimateZones?: Uint8Array

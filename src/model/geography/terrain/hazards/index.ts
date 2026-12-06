@@ -5,6 +5,9 @@ import type {
 	NormalizeFieldParams,
 	PercentileParams,
 	PropagateInfluenceParams,
+	QuakeSeedField,
+	QuakeSeedParams,
+	StrongBoundaryParams,
 	ThresholdFieldParams,
 } from "@/model/geography/terrain/hazards/types"
 import { MATH } from "@/model/shared/math/core"
@@ -87,6 +90,67 @@ function thresholdField({
 	return out
 }
 
+function isStrongBoundary({
+	type,
+	stress,
+	cutoff,
+	bothOcean,
+	oceanic,
+}: StrongBoundaryParams): boolean {
+	if (oceanic === "full") {
+		const factor = type === 1 ? 0.96 : type === 3 ? 1.18 : 1
+		return stress >= cutoff * factor
+	}
+	if (type === 1) return stress >= cutoff * 0.96
+	if (type === 3) return stress >= cutoff * 1.18
+	return bothOcean ? stress >= cutoff * 2.3 : stress >= cutoff * 1.45
+}
+
+function quakeSeedField({
+	boundary,
+	oceanic,
+}: QuakeSeedParams): QuakeSeedField {
+	const N = boundary.r_stress.length
+	const stress = normalizeField({
+		values: boundary.r_stress,
+		percentileQ: 0.97,
+	})
+	const base = new Float32Array(N)
+	const seeds: number[] = []
+	const boundaryStressValues: number[] = []
+	for (let r = 0; r < N; r++) {
+		if (boundary.r_boundaryType[r] !== 0 && stress[r] > 0.01) {
+			boundaryStressValues.push(stress[r])
+		}
+	}
+	const cutoff = Math.max(
+		0.3,
+		percentile({ values: boundaryStressValues, q: 0.82 }),
+	)
+	const minSeed = oceanic === "full" ? 0 : 0.2
+	for (let r = 0; r < N; r++) {
+		const type = boundary.r_boundaryType[r]
+		if (type === 0) continue
+		const bothOcean = boundary.r_bothOcean[r] === 1
+		const hasOcean = boundary.r_hasOcean[r] === 1
+		let seed = 0
+		if (
+			isStrongBoundary({ type, stress: stress[r], cutoff, bothOcean, oceanic })
+		) {
+			if (type === 1) seed = 0.42 + stress[r] * 0.5
+			else if (type === 3) seed = 0.3 + stress[r] * 0.42
+			else if (type === 2)
+				seed = (bothOcean ? 0.08 : 0.18) + stress[r] * (bothOcean ? 0.16 : 0.24)
+		}
+		if (hasOcean || bothOcean) seed *= 1.02
+		if (seed > minSeed) {
+			base[r] = seed
+			seeds.push(r)
+		}
+	}
+	return { seeds, base, stress }
+}
+
 function computeHazards({
 	mesh,
 	boundary,
@@ -101,54 +165,17 @@ function computeHazards({
 	const volcano = new Float32Array(N)
 	const danger = new Float32Array(N)
 
-	const stressNorm = normalizeField({
-		values: boundary.r_stress,
-		percentileQ: 0.97,
+	const {
+		seeds: quakeSeeds,
+		base: quakeSeedBase,
+		stress: stressNorm,
+	} = quakeSeedField({
+		boundary,
+		oceanic: "damped",
 	})
 
 	const tectonicReach = Math.max(7, Math.round(16 * Math.sqrt(N / 10000)))
 	const coastalReach = Math.max(5, Math.round(12 * Math.sqrt(N / 10000)))
-	const quakeSeedBase = new Float32Array(N)
-	const quakeSeeds: number[] = []
-	const boundaryStressValues: number[] = []
-
-	for (let r = 0; r < N; r++) {
-		if (boundary.r_boundaryType[r] !== 0 && stressNorm[r] > 0.01) {
-			boundaryStressValues.push(stressNorm[r])
-		}
-	}
-	const boundaryStressCutoff = Math.max(
-		0.3,
-		percentile({ values: boundaryStressValues, q: 0.82 }),
-	)
-
-	for (let r = 0; r < N; r++) {
-		const type = boundary.r_boundaryType[r]
-		if (type === 0) continue
-		const stress = stressNorm[r]
-		const hasOcean = boundary.r_hasOcean[r] === 1
-		const bothOcean = boundary.r_bothOcean[r] === 1
-		const isStrongBoundary =
-			type === 1
-				? stress >= boundaryStressCutoff * 0.96
-				: type === 3
-					? stress >= boundaryStressCutoff * 1.18
-					: bothOcean
-						? stress >= boundaryStressCutoff * 2.3
-						: stress >= boundaryStressCutoff * 1.45
-		let seed = 0
-		if (isStrongBoundary) {
-			if (type === 1) seed = 0.42 + stress * 0.5
-			else if (type === 3) seed = 0.3 + stress * 0.42
-			else if (type === 2)
-				seed = (bothOcean ? 0.08 : 0.18) + stress * (bothOcean ? 0.16 : 0.24)
-		}
-		if (hasOcean || bothOcean) seed *= 1.02
-		if (seed > 0.2) {
-			quakeSeedBase[r] = seed
-			quakeSeeds.push(r)
-		}
-	}
 
 	const quakeBelt = propagateInfluence({
 		mesh,
@@ -249,4 +276,5 @@ function computeHazards({
 
 export const HAZARDS = {
 	computeHazards,
+	quakeSeeds: quakeSeedField,
 }
