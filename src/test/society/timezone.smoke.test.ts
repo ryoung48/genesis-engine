@@ -273,14 +273,14 @@ describe("timezone labels and colours", () => {
 	it("labels half-hour land zones and stripes the whole nation", () => {
 		const seed = SEEDS.find(
 			(s) =>
-				minutesOf(singleNation({ lonDegs: [74, 76.5, 79], seed: s }))[0] ===
+				minutesOf(singleNation({ lonDegs: [74.3, 76.5, 78.7], seed: s }))[0] ===
 				330,
 		)
 		expect(seed).toBeDefined()
-		const world = singleNation({ lonDegs: [74, 76.5, 79], seed: seed ?? 1 })
+		const world = singleNation({ lonDegs: [74.3, 76.5, 78.7], seed: seed ?? 1 })
 		expect(TIMEZONE.regionTimezoneLabel({ world, region: 0 })).toBe("UTC+5:30")
 		const here = TIMEZONE.regionColor({ world, region: 0 })
-		const there = TIMEZONE.regionColor({ world, region: 1 })
+		const there = TIMEZONE.regionColor({ world, region: 2 })
 		const hour = (minutes: number) =>
 			TIMEZONE_PALETTE.color({ land: true, minutes, lonDeg: 0, latDeg: 0 })
 		expect(here).not.toEqual(there)
@@ -293,7 +293,7 @@ describe("timezone labels and colours", () => {
 		const spacingDeg =
 			Math.sqrt((4 * Math.PI) / DEFAULT_WORLD_PARAMS.numPoints) *
 			(180 / Math.PI)
-		expect(3).toBeGreaterThanOrEqual(2 * spacingDeg)
+		expect(1.5).toBeGreaterThanOrEqual(2 * spacingDeg)
 	})
 
 	it("caches per nations object", () => {

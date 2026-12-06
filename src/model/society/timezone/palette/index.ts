@@ -3,7 +3,7 @@ import type {
 	TimezoneColorParams,
 } from "@/model/society/timezone/palette/types"
 
-const STRIPE_PERIOD_DEG = 3
+const STRIPE_PERIOD_DEG = 1.5
 
 const BAND_WATER: readonly [number, number, number][] = [
 	[0.635, 0.718, 0.725],
