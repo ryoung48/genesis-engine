@@ -162,9 +162,6 @@ export function getHoverTimezone(
 	world: SerializedGenesisWorld | null,
 ): string | null {
 	if (!hoverInfo || !world) return null
-	// Reuse the colorer's band resolution so the hovered offset always matches
-	// the stripe under the cursor: land follows its province/nation, water
-	// follows the region's own longitude.
 	return TIMEZONE.regionTimezoneLabel({ world, region: hoverInfo.region })
 }
 
@@ -777,13 +774,6 @@ export function getHoverLandmark(
 		type: LANDMARKS.landmarkTypes[world.landmarks.type[landmarkId]] ?? null,
 		size: world.landmarks.size[landmarkId] ?? null,
 	}
-}
-
-export function getHoverIsLand(
-	hoverInfo: HoverInfo | null,
-	world: SerializedGenesisWorld | null,
-): boolean | null {
-	return hoverInfo && world?.isLand ? !!world.isLand[hoverInfo.region] : null
 }
 
 export function getHoverOceanDist(

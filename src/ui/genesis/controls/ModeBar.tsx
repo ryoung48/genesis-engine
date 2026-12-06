@@ -70,6 +70,7 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 	societyMode,
 	setSocietyMode,
 	hasMarkets,
+	hasTimezones,
 	debugMapModes,
 	vegetationSubMode,
 	climateSubMode,
@@ -95,7 +96,11 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 	const societyOptions = getVisibleSocietyModeOptions(
 		debugMapModes,
 		isEarthImport,
-	).filter(([mode]) => mode !== "economy" || economyVisible)
+	).filter(
+		([mode]) =>
+			(mode !== "economy" || economyVisible) &&
+			(mode !== "timezone" || hasTimezones),
+	)
 
 	const submodeControl =
 		activePrimary === "geography" ? (

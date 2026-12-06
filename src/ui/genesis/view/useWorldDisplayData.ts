@@ -15,7 +15,6 @@ import {
 	getHoverHotspot,
 	getHoverHumidity,
 	getHoverHumidityDiff,
-	getHoverIsLand,
 	getHoverKoppenClimate,
 	getHoverLandmark,
 	getHoverMisery,
@@ -194,7 +193,6 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 		[hoverInfo, worldForDisplay, eu4HoverFillGeometry],
 	)
 	const hoverLandmark = getHoverLandmark(hoverInfo, worldForDisplay)
-	const hoverIsLand = getHoverIsLand(hoverInfo, worldForDisplay)
 	const hoverOceanDist = getHoverOceanDist(hoverInfo, worldForDisplay)
 	const hoverDistCoast = getHoverDistCoast(hoverInfo, worldForDisplay)
 	const hoverHazards = getHoverHazards(hoverInfo, worldForDisplay)
@@ -492,7 +490,6 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 		hoverHumidity,
 		hoverHumidityDiff,
 		hoverIceSummary,
-		hoverIsLand,
 		hoverLandmark,
 		hoverMisery,
 		hoverOccupation,

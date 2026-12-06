@@ -125,6 +125,8 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 Work this project draws on directly. Add an entry here whenever a committed change is built on a clear outside source.
 
+- **[IANA time zone database](https://www.iana.org/time-zones)** and **[Natural Earth](https://www.naturalearthdata.com/)**. Real standard offsets and country centroid longitudes behind the timezone map's eastward bias calibration table; see [timezones](docs/terrestrial/politics/timezones.md).
+
 - **Papale, "Global time-size distribution of volcanic eruptions on Earth"** ([Scientific Reports, 2018](https://www.nature.com/articles/s41598-018-25286-y)), **Rougier et al., "The global magnitude-frequency relationship for large explosive volcanic eruptions"** ([EPSL, 2018](https://ui.adsabs.harvard.edu/abs/2018E&PSL.482..621R/abstract)), and the **[Volcanic explosivity index](https://en.wikipedia.org/wiki/Volcanic_explosivity_index)**. The global annual rates of VEI 4 to 8 eruptions, their exponential return times and the VEI labels behind each volcano's last and next eruption; see [eruptions](docs/terrestrial/eruptions.md).
 
 - **Kaneda and Haub, "How Many People Have Ever Lived on Earth?"** ([PRB, 2022](https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/)), **Maher, Richter and Stock (2012), "The Pre-Natufian Epipaleolithic"** ([Evolutionary Anthropology](https://doi.org/10.1002/evan.21307)) and **Mellars (2006), "Why did modern human populations disperse from Africa ca. 60,000 years ago?"** ([PNAS](https://doi.org/10.1073/pnas.0510792103)). Population and dates for worlds before farming; see [tech levels](docs/terrestrial/population/tech-levels.md#the-planets-own-start-year).

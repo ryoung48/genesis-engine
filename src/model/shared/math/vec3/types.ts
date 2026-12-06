@@ -19,3 +19,8 @@ export interface RotateAboutParams {
 export interface GreatCircleKmParams extends Vec3Pair {
 	radiusKm: number
 }
+
+export interface LonLat {
+	lonDeg: number
+	latDeg: number
+}

@@ -33,6 +33,7 @@ export interface ModeBarProps {
 	societyMode: SocietyMapMode
 	setSocietyMode: (v: SocietyMapMode) => void
 	hasMarkets: boolean
+	hasTimezones: boolean
 	debugMapModes: boolean
 	vegetationSubMode: VegetationSubMode
 	climateSubMode: ClimateSubMode
