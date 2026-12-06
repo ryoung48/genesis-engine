@@ -250,6 +250,19 @@ describe("timezone assignment", () => {
 	})
 })
 
+describe("timezone availability", () => {
+	const withLeadingLevel = (targetTechLevel: number): SerializedGenesisWorld =>
+		({ params: { targetTechLevel } }) as unknown as SerializedGenesisWorld
+
+	it("needs a leading tech level of 5 or above", () => {
+		expect(TIMEZONE.isAvailable(null)).toBe(false)
+		expect(TIMEZONE.isAvailable(withLeadingLevel(3.15))).toBe(false)
+		expect(TIMEZONE.isAvailable(withLeadingLevel(4.99))).toBe(false)
+		expect(TIMEZONE.isAvailable(withLeadingLevel(5))).toBe(true)
+		expect(TIMEZONE.isAvailable(withLeadingLevel(7.8))).toBe(true)
+	})
+})
+
 describe("timezone labels and colours", () => {
 	it("follows nominal 15 degree bands over the ocean", () => {
 		const ocean = (lonDeg: number) =>

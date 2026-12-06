@@ -6,6 +6,13 @@ import type {
 	RegionMinutesParams,
 	RegionTimezoneParams,
 } from "@/model/society/timezone/types"
+import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+
+const MIN_LEADING_TECH_LEVEL = 5
+
+function isAvailable(world: SerializedGenesisWorld | null): boolean {
+	return (world?.params.targetTechLevel ?? 0) >= MIN_LEADING_TECH_LEVEL
+}
 
 function regionLonLat({ world, region }: RegionTimezoneParams): LonLat {
 	return VEC3.lonLatDeg(VEC3.at({ xyz: world.mesh.r_xyz, cell: region }))
@@ -43,4 +50,4 @@ function regionColor(params: RegionTimezoneParams): [number, number, number] {
 	})
 }
 
-export const TIMEZONE = { regionTimezoneLabel, regionColor }
+export const TIMEZONE = { isAvailable, regionTimezoneLabel, regionColor }

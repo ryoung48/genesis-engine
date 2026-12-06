@@ -13,6 +13,7 @@ import { DATE } from "@/model/history/earth/date"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { FRAME } from "@/model/history/world-frame"
 import type { StageTiming } from "@/model/shared/timing/types"
+import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
 import { HISTORY_SCALE } from "@/ui/genesis/controls/history-scale"
@@ -885,6 +886,12 @@ export const GenesisView: React.FC<{
 		() => getAvailablePopulationModes(worldForDisplay),
 		[worldForDisplay],
 	)
+	const timezoneAvailable = TIMEZONE.isAvailable(worldForDisplay)
+	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters arrive as hook parameters here, so Biome cannot see their useState origin.
+	useEffect(() => {
+		if (!worldForDisplay || history.loading) return
+		if (colorMode === "timezone" && !timezoneAvailable) setColorMode("nations")
+	}, [worldForDisplay, history.loading, colorMode, timezoneAvailable])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters arrive as hook parameters here, so Biome cannot see their useState origin.
 	useEffect(() => {
 		if (!worldForDisplay || history.loading) return
@@ -2692,6 +2699,7 @@ export const GenesisView: React.FC<{
 										societyMode={societyMode}
 										setSocietyMode={setSocietyMode}
 										hasMarkets={hasMarketData(worldForDisplay)}
+										hasTimezones={timezoneAvailable}
 										debugMapModes={debugMapModes}
 										vegetationSubMode={vegetationSubMode}
 										climateSubMode={climateSubMode}

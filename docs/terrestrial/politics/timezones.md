@@ -4,6 +4,10 @@ The timezone map gives every land province a UTC offset in minutes from its nati
 
 Code lives in `src/model/society/timezone`: `assignment` picks offsets, `palette` picks colours, and the `TIMEZONE` namespace is the entry point. Offsets are computed once per world and cached on its `nations` object.
 
+## Availability
+
+The Timezones map mode only appears when the world's leading tech level, the "Tech level" generation parameter (`targetTechLevel`), is at least 5 ("Industrial Revolution" on the descriptor scale). Standard time answers railways and the telegraph: British railways kept London time from the 1840s, North American railroads adopted four zones in 1883, and the International Meridian Conference met in 1884. Before that, towns keep local solar time. If the mode is active when a world below TL 5 is shown, the map returns to Political.
+
 ## Rules
 
 Offsets lean east of solar time, as real governments choose later sunsets. Every longitude below becomes a whole-hour offset as `floor(lon / 15 + 0.4 + 0.5)`, and the eastward bias is 0.4 h.
