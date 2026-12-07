@@ -1,8 +1,8 @@
 # Land status and realm-size targets
 
-Scope: `:history`, the default late medieval start run for 933 years. Source: `src/model/history/sim/targets`, `src/model/history/sim/engine/land-shares`, `src/model/history/sim/engine/events/statehood`, `src/model/history/sim/engine/state`, `src/model/history/record/status`.
+Scope: `:history`, the history run from any leading-TL start. Source: `src/model/history/sim/targets`, `src/model/history/sim/engine/land-shares`, `src/model/history/sim/engine/events/statehood`, `src/model/history/sim/engine/state`, `src/model/history/record/status`.
 
-Every non-desolate province is in exactly one of three statuses, at the start and on every later date. The simulation also tracks a dated target profile for how much land states hold and how big their realms are. Only the state-held share is enforced; realm sizes are reported against the profile and shaped by the natural brakes below. Ownership is never edited directly.
+Every non-desolate province is in exactly one of three statuses, at the start and on every later date. The simulation also tracks a target profile keyed by the leading TL for how much land states hold and how big their realms are. Only the state-held share is enforced; realm sizes are reported against the profile and shaped by the natural brakes below. Ownership is never edited directly.
 
 ## Statuses
 
@@ -18,26 +18,24 @@ Status changes are journalled per province. Settlement turns uninhabited into st
 
 ## Target profile
 
-`TARGET_PROFILE.at({ year, habitableProvinces })` returns the state-held share `h` of habitable provinces, the share of state-held provinces in each realm-size bucket, and the size ceiling. Everything is a percentage; no absolute count is a target, because counts change with the point count and shares do not. A **realm** is one sovereign with everything held under them: their own land and all their diplomatic vassals' land. Vassals are never counted as realms, in the simulation or in the CK3 measurement.
+`TARGET_PROFILE.at({ leaderLevel, habitableProvinces })` returns the state-held share `h` of habitable provinces, the share of state-held provinces in each realm-size bucket, and the size ceiling, all keyed by the leading TL (`state.leaderLevel`, which follows the planet's own leader schedule). The curves are the generator's: `h` is `TECH_LEVEL.stateHeld` and the size shares are `TECH_LEVEL.sizePlan`, so a start at any leading TL from 0 to 7.8 reads its own row and the run moves along the same tables as it advances. Both tables are in [tech levels](../population/tech-levels.md#state-held-land-and-realm-sizes). Everything is a percentage; no absolute count is a target, because counts change with the point count and shares do not. A **realm** is one sovereign with everything held under them: their own land and all their diplomatic vassals' land.
 
 Buckets: 1, 2–4, 5–9, 10–24, 25–49, 50–100 and 101+ provinces.
 
-| Year | State-held % of habitable | 1 | 2–4 | 5–9 | 10–24 | 25–49 | 50–100 | 101+ | Size source |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 867 | 46.35 | 1.44 | 9.14 | 12.25 | 18.53 | 21.90 | 23.32 | 13.42 | EU4 extended timeline, area-normalised |
-| 1066 | 60 | 3.00 | 18.14 | 10.84 | 12.40 | 7.06 | 8.97 | 39.59 | CK3 sovereigns, singles trimmed |
-| 1500 | 71 | 2.94 | 8.85 | 10.99 | 24.79 | 12.54 | 15.66 | 24.24 | EU4 |
-| 1600 | interpolated | 2.05 | 5.91 | 8.23 | 17.90 | 12.78 | 7.27 | 45.85 | EU4 |
-| 1701 | 79 | 1.62 | 4.49 | 7.18 | 12.18 | 10.35 | 9.46 | 54.71 | EU4 |
-| 1914 | 95 | 0.41 | 1.10 | 1.14 | 4.99 | 4.22 | 11.37 | 76.76 | EU4 |
+The ceiling is a hard cap on one realm, not part of the distribution, and it steps with the leading TL (the Earth years are only where each step was measured):
 
-Interpolation is linear and piecewise. The run's targets are keyed by years since its start, whatever the planet year: the table's Earth years 867, 1066, 1500, 1600, 1701 and 1914 are 0, 199, 633, 733, 834 and 1,047 years in. `h` uses every checkpoint except 1600. Size shares interpolate between all six rows. The drop in the 101+ share from the 1066 row to the 1500 row is partly a difference between the CK3 and EU4 sources. The 1914 row exists only to interpolate between 834 and 933 years in, where `h` reaches 86.4. The ceiling is a hard cap on one realm, not part of the distribution: 809 provinces for the first 198 years, 1,870 from year 199 and 2,014 from year 834, scaled by the habitable province count against the 10,974 of the 204,000-point verification world.
+| Leading TL below | 2.855 | 3.296 | 4.662 | 6.19 | above |
+|---|---:|---:|---:|---:|---:|
+| Ceiling (provinces of the 10,974-province reference world) | 500 | 809 | 1,870 | 2,014 | 2,189 |
+| Earth year | 476 | 1066 | 1701 | 1914 | |
+
+It is scaled by the habitable province count over 10,974 (the non-desolate provinces of the 204,000-point verification world).
 
 Sources:
 
-- **State-held share at 867** is measured from the EU4 extended timeline: 52.75 million km² owned of 113.80 million km² habitable, which is the 132.73 million km² of mapped land minus 14.26% removed as desolate-equivalent (1,822 of the 12,775 provinces of the 204,000-point verification world, seed 14963991, under the former climate-zone rule; the habitability gates give a different generated desolate share, and the target is not retuned to this figure), taking the emptiest unowned provinces first by HYDE people per km² at 800–900 and counting EU4 wasteland first. That is 46.35%. The later values (60 at 1066, 71 at 1500, 79 at 1701, 95 at 1914) are a design series from the earlier Fast-history work, not sourced data. Cross-check: 3,835 held CK3 counties of about 15,000 km² in 867 is 57.5 million km², about 53% of a 109 million km² habitable world.
-- **867 sizes** are measured from the EU4 extended-timeline ownership log (`public/earth-history/events/provinces.json`) at 867.1.1: 464 owner tags, vassals not folded, on 2,280 provinces and 52.7 million km². Each tag's area, from `provinceAreasKm2` in `public/earth-data/earth-real-population-eu4.json`, is divided by 10,000 km² per generated province, rounded and floored at 1, then bucketed by share of held land. The [tech level](../population/tech-levels.md#state-held-land-and-realm-sizes) size plan carries the same row at its default 2.35, and a test keeps the two in step. At a 15,000 km² province the singles share would be 3.7% and the 101+ share 11.4%.
-- **1066 sizes** were measured from the local CK3 install at 867.1.1 and 1066.9.15, counting sovereign rulers only: each held county is assigned to its holder, each holder to their liege's holder through the highest-tier title that has a liege, and counties are summed under the ruler at the top. Singles are trimmed to 3% and the freed mass spread proportionally. `scripts/measure-ck3-governments.py` groups counties this way.
+- **State-held share at 867** is measured from the EU4 extended timeline: 52.75 million km² owned of 113.80 million km² habitable, which is the 132.73 million km² of mapped land minus 14.26% removed as desolate-equivalent (1,822 of the 12,775 provinces of the 204,000-point verification world, seed 14963991, under the former climate-zone rule; the habitability gates give a different generated desolate share, and the target is not retuned to this figure), taking the emptiest unowned provinces first by HYDE people per km² at 800–900 and counting EU4 wasteland first. That is 46.35%. The later values of the earlier history table (60 at 1066, 71 at 1500, 79 at 1701, 95 at 1914) were a design series from the earlier Fast-history work, not sourced data. Cross-check: 3,835 held CK3 counties of about 15,000 km² in 867 is 57.5 million km², about 53% of a 109 million km² habitable world.
+- **867 sizes** are measured from the EU4 extended-timeline ownership log (`public/earth-history/events/provinces.json`) at 867.1.1: 464 owner tags, vassals not folded, on 2,280 provinces and 52.7 million km². Each tag's area, from `provinceAreasKm2` in `public/earth-data/earth-real-population-eu4.json`, is divided by 10,000 km² per generated province, rounded and floored at 1, then bucketed by share of held land. The [tech level](../population/tech-levels.md#state-held-land-and-realm-sizes) size plan carries the same row at its default 3.15, and a test keeps the two in step. At a 15,000 km² province the singles share would be 3.7% and the 101+ share 11.4%.
+- **1066 CK3 sizes** (a cross-check; the table no longer uses them) were measured from the local CK3 install at 867.1.1 and 1066.9.15, counting sovereign rulers only: each held county is assigned to its holder, each holder to their liege's holder through the highest-tier title that has a liege, and counties are summed under the ruler at the top. Singles are trimmed to 3% and the freed mass spread proportionally. `scripts/measure-ck3-governments.py` groups counties this way.
 - **1500, 1600, 1701 and 1914 rows** are measured from the same ownership log, with colonies and company holdings as their own tags ([distribution history](distribution-history.md#measured-targets)); `python scripts/measure-eu4-size-rows.py` reproduces them. **The ceilings** come from the period peaks of the earlier work.
 - A province is treated as one CK3 county, as `ck3.md` does, although a county is about 15,000 km² and a 204,000-point province about 10,000 km².
 

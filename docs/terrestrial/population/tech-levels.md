@@ -196,7 +196,7 @@ The start's state-held share of settled land (`TECH_LEVEL.stateHeld`) is interpo
 - **Neolithic and Bronze rows** are the old era weights and have no recorded source. The old Iron Age weights were dropped.
 - **Above leading TL 7.8** the 2025 shape is held flat. The profile interpolates between the 1914 row (6.19) and the 2025 row.
 - **101+ upper bound.** `NATIONS` spreads a bucket's realms evenly between its bounds, so the bound is 2 × EU4's mean 101+ size − 101.
-- **Default start.** At the default 3.15, both curves equal the first row of the history run's target profile exactly. That profile is keyed by years since the start.
+- **History run.** The history run's `TARGET_PROFILE` reads these same tables at the current leading TL, so its first row at the default 3.15 is exactly the 867 row.
 
 ## Map mode and report
 
