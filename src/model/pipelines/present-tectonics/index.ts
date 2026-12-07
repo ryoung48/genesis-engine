@@ -11,7 +11,7 @@ import { ARC_CRUST } from "@/model/geography/terrain/arc-crust"
 import { ARC_SITES } from "@/model/geography/terrain/arc-sites"
 import { ERUPTIONS } from "@/model/geography/terrain/eruptions"
 import type {
-	Volcano,
+	Eruption,
 	VolcanoSetting,
 	VolcanoVent,
 } from "@/model/geography/terrain/eruptions/types"
@@ -20,8 +20,8 @@ import { PLUMES } from "@/model/geography/terrain/plumes"
 import { VOLCANO_EDIFICES } from "@/model/geography/terrain/volcano-edifices"
 import type { VolcanoKind } from "@/model/geography/terrain/volcano-edifices/types"
 import type {
+	BuildEruptionHistoryParams,
 	BuildPresentTectonicsParams,
-	BuildVolcanoCatalogParams,
 	MarkVolcanoFeaturesParams,
 	PresentTectonics,
 	StampVolcanoesParams,
@@ -231,12 +231,12 @@ const SETTING_OF_KIND: Record<VolcanoKind, VolcanoSetting> = {
 	landHotspot: "continentalHotspot",
 }
 
-function volcanoCatalog({
+function eruptionHistory({
 	present,
 	elevationKm,
 	planetRadiusKm,
 	seed,
-}: BuildVolcanoCatalogParams): Volcano[] {
+}: BuildEruptionHistoryParams): Eruption[] {
 	const stamp = present.volcano
 	if (!stamp) return []
 	const vents: VolcanoVent[] = []
@@ -251,7 +251,7 @@ function volcanoCatalog({
 			supervolcano: site.supervolcano && elevationKm[region] > 0,
 		})
 	})
-	return ERUPTIONS.catalog({ vents, planetRadiusKm, seed })
+	return ERUPTIONS.history({ vents, planetRadiusKm, seed })
 }
 
-export const PRESENT_TECTONICS = { build, stampVolcanoes, volcanoCatalog }
+export const PRESENT_TECTONICS = { build, stampVolcanoes, eruptionHistory }

@@ -2,7 +2,6 @@ import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import type { CaveType } from "@/model/geography/terrain/caves/types"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import type { IsSaltFlatParams } from "@/model/geography/terrain/classification/types"
-import { ERUPTIONS } from "@/model/geography/terrain/eruptions"
 import type {
 	OasisKind,
 	SpringKind,
@@ -267,8 +266,7 @@ export const CAVE_DOT_COLORS: Record<CaveType, [number, number, number]> = {
 	glacier: rgb255(150, 225, 250),
 }
 
-export const VOLCANO_PAST_VEI_COLORS: Array<[number, number, number]> = [
-	rgb255(120, 120, 120),
+export const VOLCANO_VEI_COLORS: Array<[number, number, number]> = [
 	rgb255(250, 220, 90),
 	rgb255(245, 150, 40),
 	rgb255(220, 60, 40),
@@ -284,9 +282,7 @@ export const QUAKE_MAGNITUDE_COLORS: Array<[number, number, number]> = [
 	rgb255(0, 0, 0),
 ]
 
-export const QUAKE_RADIUS_SCALES = [2, 2.75, 3.5, 4.25, 5]
-
-export const SUPERVOLCANO_DOT_COLOR: [number, number, number] = rgb255(0, 0, 0)
+export const SEVERITY_RADIUS_SCALES = [2, 2.75, 3.5, 4.25, 5]
 
 export function waterTableClass(depthM: number): number {
 	const bounds = GROUNDWATER_CONFIG.depthColourBoundsM
@@ -355,18 +351,4 @@ export const WATER_DOT_LABELS: Record<WaterDotKey, string> = {
 	foothill: "Foothill oasis (mountain front)",
 	fossil: "Fossil aquifer oasis (depression)",
 	wells: "Well oasis",
-}
-
-export function volcanoLegend(): Array<{
-	label: string
-	color: [number, number, number]
-}> {
-	return [
-		{ label: "No VEI 4+ in 10,000 years", color: VOLCANO_PAST_VEI_COLORS[0] },
-		...[4, 5, 6, 7, 8].map((vei) => ({
-			label: `Largest past eruption: VEI ${vei} (${ERUPTIONS.label(vei)})`,
-			color: VOLCANO_PAST_VEI_COLORS[vei - 3],
-		})),
-		{ label: "Supervolcano (second dot)", color: SUPERVOLCANO_DOT_COLOR },
-	]
 }

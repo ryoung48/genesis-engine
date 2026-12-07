@@ -1,6 +1,6 @@
 # Volcanoes: plumes, arc sites, edifices and hazards
 
-Scope: terrain generation. Overview in [tectonics.md](tectonics.md); each active volcano's last and next eruption is in [eruptions.md](eruptions.md); the arcs these volcanoes stand on are in [island arcs](island-arcs.md).
+Scope: terrain generation. Overview in [tectonics.md](tectonics.md); the eruptions of the last 10 years are in [eruptions.md](eruptions.md); the arcs these volcanoes stand on are in [island arcs](island-arcs.md).
 
 Volcanoes are placed from the present-day records, not from a volcanism parameter. The `volcanism` parameter is inert: its type, slider and plumbing remain, and nothing in the model reads it. Code: `src/model/geography/terrain/plumes`, `arc-sites`, `volcano-edifices` and `hazards`.
 

@@ -1,16 +1,16 @@
-# Volcano catalog and eruptions
+# Eruptions: the 10-year eruption history
 
-Scope: terrain generation outputs and the genesis map. Placement and hazards are in [volcanism.md](volcanism.md). Code: `src/model/geography/terrain/eruptions`.
+Scope: terrain generation outputs and the genesis map. Placement and hazards are in [volcanism.md](volcanism.md). Code: `src/model/geography/terrain/eruptions`, `src/model/shared/random/poisson`. The same approach is used for quakes in [earthquakes.md](earthquakes.md).
 
 Display only. Nothing here changes the history simulation, elevation or hazards beyond the land volcano shapes described in [volcanism.md](volcanism.md).
 
-## Catalog
+## History
 
-`world.volcanism.volcanoes` has one entry per active site in `presentTectonics.sites` (arc and Andean cones, hotspot volcanoes under 2 Myr, and land hotspots); satellite vents are part of their site. An entry is `{ id, region, setting, supervolcano, last, next, largestPastVei }`: `id` is the site index, `region` the primary vent's mesh region, `setting` one of `arc`, `andean`, `hotspot` (oceanic), `continentalHotspot`. Earth imports store an empty list. Default-world runs give 340 to 430 volcanoes.
+`world.volcanism.eruptions` lists every VEI 4 or larger eruption of the last 10 years, sorted by `years` (years before the present). One entry is `{ volcano, region, setting, supervolcano, years, vei }`: `volcano` is the site index in `presentTectonics.sites`, `region` the primary vent's mesh region, `setting` one of `arc`, `andean`, `hotspot` (oceanic), `continentalHotspot`. Volcanoes are the active sites (arc and Andean cones, hotspot volcanoes under 2 Myr, and land hotspots); satellite vents are part of their site. Earth imports store an empty list. There are no future eruptions: nothing is stored or shown about the next one.
 
-## Last and next eruption
+## Rates and draws
 
-Times are years relative to the present, VEI 4 and larger only. Global annual rates are scaled by `(planetRadiusKm / 6371)²`:
+Global annual rates are scaled by `(planetRadiusKm / 6371)²`:
 
 | VEI | Label | Rate per year | Source |
 |---|---|---|---|
@@ -20,20 +20,19 @@ Times are years relative to the present, VEI 4 and larger only. Global annual ra
 | 7 | Colossal | 3.56e-4 | Papale 2018 |
 | 8 | Super | 5.9e-5 | Rougier et al. 2018 (1 in 17,000 years) |
 
-The labels are display wording. Each class rate is split equally among its eligible volcanoes: VEI 4 all; VEI 5 to 7 all except oceanic hotspots (mainly effusive); VEI 8 supervolcanoes only. Return times are exponential (Papale 2018), so the process is memoryless: from a stream seeded by the world seed and the volcano id, the time to the next eruption and the time since the last are each one exponential draw at the volcano's total rate, and each size is drawn in proportion to its class rates. No schedule or eruption list is stored.
-
-`largestPastVei` is the largest VEI in the last 10,000 years (about the Holocene, 11,700 years), counting the last eruption; each larger class occurred earlier than the last eruption with probability `1 - exp(-rate * (10000 - timeSinceLast))`. It is `null` when the last eruption is older than that.
+The labels are display wording. Each class rate is split equally among its eligible volcanoes: VEI 4 all; VEI 5 to 7 all except oceanic hotspots (mainly effusive); VEI 8 supervolcanoes only. Return times are exponential (Papale 2018), so the process is memoryless: per volcano, from a stream seeded by the world seed and the volcano id, exponential waits at its total rate run backward from the present until 10 years are passed, and each eruption draws its size in proportion to the class rates. About 0.63 eruptions a year on Earth means roughly 6 in the window, so the map is sparse by design.
 
 ## Map display
 
-In the volcanic danger sub-mode each volcano is a dot coloured by `largestPastVei` (grey for none, then VEI 4 to 8); a supervolcano has a second, black dot beside it. Hover lists the setting, "Supervolcano", and the last and next eruption with size and label. A legend sits under the danger mode selector. Ocean regions are tinted by volcano danger in this sub-mode only, so active submarine volcanoes show.
+In the volcanic danger sub-mode every eruption is a dot at its volcano's vent. Five bins by VEI (4 to 8) each have a colour and a radius scale (2.0, 2.75, 3.5, 4.25, 5.0 times the site-symbol radius, shared with the earthquake dots), so size and colour grow with severity. There is no legend. Hover on a vent region lists the VEI with its label, the setting, "Supervolcano" if it is one, and the years ago. Ocean regions are tinted by volcano danger in this sub-mode only, so active submarine volcanoes show.
 
 ## Constants
 
 | Constant | Value | Basis |
 |---|---|---|
 | rates, labels | table above | Papale 2018; Rougier et al. 2018 |
-| `pastYears` | 10,000 | about the Holocene |
+| `historyYears` | 10 | fixed by the requirement |
+| dot radius scales | 2.0 to 5.0 | linear in severity; shared with earthquakes |
 | `supervolcanoCount` | 3 | Yellowstone, Toba, Taupō; a design choice |
 | `superRiseKm` / `superRiseRadiusKm` | 0.6 / 100 | scale of the Yellowstone plateau (from memory, not verified) |
 | `superDipKm` / `superDipRadiusKm` | 0.2 / 35 | Yellowstone's roughly 70 by 45 km caldera (from memory, not verified) |
@@ -41,4 +40,4 @@ In the volcanic danger sub-mode each volcano is a dot coloured by `largestPastVe
 
 ## Not modeled
 
-Damage footprints, eruption lists, time-window controls, climate cooling, tsunamis, new islands, ridge eruptions, underwater supervolcanoes, per-volcano rate weighting, and Earth heightmap imports.
+Eruptions below VEI 4 (no rates were available for them: the Papale 2018 table could not be read from this environment), last and next eruptions per volcano, damage footprints, time-window controls, climate cooling, tsunamis, new islands, ridge eruptions, underwater supervolcanoes, per-volcano rate weighting, and Earth heightmap imports.

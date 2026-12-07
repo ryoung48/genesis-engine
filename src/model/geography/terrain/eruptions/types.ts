@@ -1,18 +1,12 @@
 export type VolcanoSetting = "arc" | "andean" | "hotspot" | "continentalHotspot"
 
 export interface Eruption {
-	years: number
-	vei: number
-}
-
-export interface Volcano {
-	id: number
+	volcano: number
 	region: number
 	setting: VolcanoSetting
 	supervolcano: boolean
-	last: Eruption
-	next: Eruption
-	largestPastVei: number | null
+	years: number
+	vei: number
 }
 
 export interface VolcanoVent {
@@ -22,13 +16,13 @@ export interface VolcanoVent {
 	supervolcano: boolean
 }
 
-export interface CatalogParams {
+export interface HistoryParams {
 	vents: VolcanoVent[]
 	planetRadiusKm: number
 	seed: number
 }
 
-export interface DrawVolcanoParams {
+export interface DrawEruptionsParams {
 	vent: VolcanoVent
 	rates: Record<number, number>
 	seed: number

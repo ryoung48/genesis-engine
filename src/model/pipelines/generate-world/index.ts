@@ -855,7 +855,7 @@ function* generateGenesisSteps({
 		volcanism: {
 			hotspot: r_hotspot,
 			hotspotExposure,
-			volcanoes: PRESENT_TECTONICS.volcanoCatalog({
+			eruptions: PRESENT_TECTONICS.eruptionHistory({
 				present: presentTectonics,
 				elevationKm: elevation_km,
 				planetRadiusKm: params.planetRadiusKm,

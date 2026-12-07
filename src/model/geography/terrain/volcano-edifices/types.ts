@@ -1,6 +1,6 @@
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
 import type { SimSpace } from "@/model/geography/tectonics/sim-mesh/types"
-import type { Volcano } from "@/model/geography/terrain/eruptions/types"
+import type { Eruption } from "@/model/geography/terrain/eruptions/types"
 import type { PlumeRecord } from "@/model/geography/terrain/plumes/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
@@ -97,7 +97,7 @@ export interface HotspotExposureSummary {
 
 export interface GenesisVolcanism {
 	hotspot: Float32Array
-	volcanoes: Volcano[]
+	eruptions: Eruption[]
 	// [JUSTIFICATION]: filled after the final land mask exists, so the stamper cannot supply it.
 	hotspotExposure?: HotspotExposureSummary
 }

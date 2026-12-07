@@ -1353,7 +1353,7 @@ export const GenesisView: React.FC<{
 			return buildCaveSymbolData(world.caveSites)
 		if (colorMode === "dangerZones" && dangerSubMode === "volcanic" && world)
 			return buildVolcanoSymbolData({
-				volcanoes: world.volcanism.volcanoes,
+				eruptions: world.volcanism.eruptions,
 				r_xyz: world.mesh.r_xyz,
 			})
 		if (colorMode === "dangerZones" && dangerSubMode === "earthquake" && world)

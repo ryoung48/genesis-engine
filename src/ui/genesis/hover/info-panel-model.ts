@@ -34,6 +34,7 @@ import {
 	getReligionIndexForProvince,
 } from "@/ui/genesis/political/religion-type"
 import { quakeBin } from "@/ui/genesis/renderer/overlay-builders/quake-symbols"
+import { veiBin } from "@/ui/genesis/renderer/overlay-builders/volcano-symbols"
 import {
 	type ColorMode,
 	VEGETATION_WATER_BLUE,
@@ -76,7 +77,7 @@ import {
 	rockColor,
 	SHORE_LABEL_COLORS,
 	soilColor,
-	VOLCANO_PAST_VEI_COLORS,
+	VOLCANO_VEI_COLORS,
 	WATER_DOT_COLORS,
 	WATER_DOT_LABELS,
 	WETLAND_KIND_COLORS,
@@ -871,34 +872,20 @@ export function buildHoverVolcanoes({
 		dangerSubMode !== "volcanic"
 	)
 		return []
-	const rows: HoverGroundwaterRow[] = []
-	for (const volcano of world.volcanism.volcanoes) {
-		if (volcano.region !== region) continue
-		const color =
-			VOLCANO_PAST_VEI_COLORS[
-				volcano.largestPastVei === null ? 0 : volcano.largestPastVei - 3
-			]
-		const eruption = ({ years, vei }: { years: number; vei: number }) =>
-			`${Math.round(years).toLocaleString("en-US")} years, VEI ${vei} (${ERUPTIONS.label(vei)})`
-		rows.push(
+	return world.volcanism.eruptions
+		.filter((eruption) => eruption.region === region)
+		.flatMap((eruption) => [
 			{
-				label: "Volcano",
-				value: `${camelWords(volcano.setting)}${volcano.supervolcano ? " · Supervolcano" : ""}`,
-				color: rgbToCss(color),
+				label: "Eruption",
+				value: `VEI ${eruption.vei} (${ERUPTIONS.label(eruption.vei)}) · ${camelWords(eruption.setting)}${eruption.supervolcano ? " · Supervolcano" : ""}`,
+				color: rgbToCss(VOLCANO_VEI_COLORS[veiBin(eruption.vei)]),
 			},
 			{
-				label: "Last eruption",
-				value: `${eruption(volcano.last).replace(" years,", " years ago,")}`,
+				label: "Occurred",
+				value: `${eruption.years.toFixed(1)} years ago`,
 				color: null,
 			},
-			{
-				label: "Next eruption",
-				value: `in ${eruption(volcano.next)}`,
-				color: null,
-			},
-		)
-	}
-	return rows
+		])
 }
 
 export function buildHoverQuakes({
