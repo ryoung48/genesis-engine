@@ -24,7 +24,7 @@ The labels are display wording. Each class rate is split equally among its eligi
 
 ## Map display
 
-In the volcanic danger sub-mode every eruption is a dot at its volcano's vent. Five bins by VEI (4 to 8) each have a colour and a radius scale (2.0, 2.75, 3.5, 4.25, 5.0 times the site-symbol radius, shared with the earthquake dots), so size and colour grow with severity. There is no legend. Hover on a vent region lists the VEI with its label, the setting, "Supervolcano" if it is one, and the years ago. Ocean regions are tinted by volcano danger in this sub-mode only, so active submarine volcanoes show.
+In the volcanic danger sub-mode every eruption is a dot at its volcano's vent. Five bins by VEI (4 to 8) each have a colour and a radius scale (4.0, 5.5, 7.0, 8.5, 10.0 times the site-symbol radius; larger than the earthquake dots because only about six eruptions are shown), so size and colour grow with severity. There is no legend. Hover on a vent region lists the VEI with its label, the setting, "Supervolcano" if it is one, and the years ago. Ocean regions are tinted by volcano danger in this sub-mode only, so active submarine volcanoes show.
 
 ## Constants
 
@@ -32,7 +32,7 @@ In the volcanic danger sub-mode every eruption is a dot at its volcano's vent. F
 |---|---|---|
 | rates, labels | table above | Papale 2018; Rougier et al. 2018 |
 | `historyYears` | 10 | fixed by the requirement |
-| dot radius scales | 2.0 to 5.0 | linear in severity; shared with earthquakes |
+| dot radius scales | 4.0 to 10.0 | linear in VEI (1.5 per class); the first picture run with 2.0 to 5.0 left the few dots hard to spot |
 | `supervolcanoCount` | 3 | Yellowstone, Toba, Taupō; a design choice |
 | `superRiseKm` / `superRiseRadiusKm` | 0.6 / 100 | scale of the Yellowstone plateau (from memory, not verified) |
 | `superDipKm` / `superDipRadiusKm` | 0.2 / 35 | Yellowstone's roughly 70 by 45 km caldera (from memory, not verified) |

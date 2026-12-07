@@ -3,7 +3,7 @@ import { DOT_SYMBOLS } from "@/ui/genesis/renderer/overlay-builders/dot-symbols"
 import type { SiteSymbolSet } from "@/ui/genesis/renderer/types"
 import {
 	QUAKE_MAGNITUDE_COLORS,
-	SEVERITY_RADIUS_SCALES,
+	QUAKE_RADIUS_SCALES,
 } from "@/ui/genesis/shared/region-colors/palette"
 
 const LOWEST_MAGNITUDE = 7
@@ -34,6 +34,6 @@ export function buildQuakeSymbolData({
 			side: new Int8Array(quakes.length),
 		},
 		colors: COLORS,
-		radiusScales: SEVERITY_RADIUS_SCALES,
+		radiusScales: QUAKE_RADIUS_SCALES,
 	}
 }
