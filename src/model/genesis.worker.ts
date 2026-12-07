@@ -201,6 +201,7 @@ function serializeWorld(
 		circulationBelts: world.circulationBelts,
 		cloudCoverMonthly: world.cloudCoverMonthly,
 		tornadoRisk: world.tornadoRisk,
+		floodRisk: world.floodRisk,
 		tidalRange: world.tidalRange,
 		tidalSchedule: world.tidalSchedule,
 		volcanism: world.volcanism,
@@ -515,6 +516,7 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 	}
 	if (world.cycloneRisk) add(world.cycloneRisk.buffer)
 	if (world.tornadoRisk) add(world.tornadoRisk.buffer)
+	if (world.floodRisk) add(world.floodRisk.buffer)
 	if (world.tidalRange) add(world.tidalRange.buffer)
 	if (world.hazards) {
 		add(

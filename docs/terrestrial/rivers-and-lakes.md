@@ -12,6 +12,10 @@ Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, constants
 
 Rivers build `basinId` first: connected land regions with `waterLevel > elevation` share an id. Monthly discharge then accumulates down the drain order from each region's own runoff (rain minus actual evapotranspiration, boosted with elevation), less a small pass-through loss that grows with PET and shrinks with discharge.
 
+## Floodplain spread
+
+`FLOODPLAIN.spread` (`terrain/floodplain`) spreads from large-river regions over land that stays within `floodplainHandKm[1]` of the river bed, out to a discharge-dependent reach. The [river sediment mask](rocks-and-soil.md) reads it with `floodplainQ[0]` as the starting discharge, and [river flood risk](river-flood-risk.md) reads it from 250 m³/s.
+
 ## Open basins
 
 A basin that is not terminal is handled as before. Basins whose mean rain is under 250 mm a year hold no lake. Otherwise a lake of `ceil(inflow / 1200 mm)` regions is grown over the basin's low ground (`selectConnectedLakeCells`) and its cells become water (`isLand` 0) at one surface level. Every such lake has `lakeKind` 1, fresh. Lake cells that were emerged land above sea level stay land.

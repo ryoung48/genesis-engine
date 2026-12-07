@@ -850,6 +850,7 @@ function* generateGenesisSteps({
 		circulationBelts: post.circulationBelts,
 		cloudCoverMonthly: post.cloudCoverMonthly,
 		tornadoRisk: post.tornadoRisk,
+		floodRisk: post.floodRisk,
 		tidalRange: post.tidalRange,
 		tidalSchedule: post.tidalSchedule,
 		volcanism: {

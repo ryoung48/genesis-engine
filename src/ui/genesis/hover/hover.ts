@@ -52,6 +52,7 @@ export interface HoverHazards {
 	danger: number
 	cyclone: number
 	tornado: number
+	flood: number
 	/** Raw tidal range in metres for the hovered cell. */
 	tidal: number
 }
@@ -805,6 +806,7 @@ export function getHoverHazards(
 				danger: world.hazards.danger[hoverInfo.region],
 				cyclone: world.cycloneRisk?.[hoverInfo.region] ?? 0,
 				tornado: world.tornadoRisk?.[hoverInfo.region] ?? 0,
+				flood: world.floodRisk?.[hoverInfo.region] ?? 0,
 				// Raw metres from the model; InfoPanel formats to m/ft
 				tidal: world.tidalRange?.[hoverInfo.region] ?? 0,
 			}

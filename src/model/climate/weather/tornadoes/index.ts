@@ -158,22 +158,7 @@ function computeTornadoRisk({
 	}
 
 	// --- Normalise to [0, 1] at 99th percentile ---
-	const nonZero: number[] = []
-	for (let r = 0; r < N; r++) {
-		if (risk[r] > 1e-5) nonZero.push(risk[r])
-	}
-	if (nonZero.length === 0) return risk
-
-	nonZero.sort((a, b) => a - b)
-	const p99 =
-		nonZero[Math.min(nonZero.length - 1, Math.floor(0.99 * nonZero.length))]
-	if (p99 <= 0) return risk
-
-	const invP99 = 1 / p99
-	for (let r = 0; r < N; r++) {
-		risk[r] = Math.min(1, risk[r] * invP99)
-	}
-	return risk
+	return MATH.normalizeToP99({ values: risk })
 }
 
 export const TORNADOES = {

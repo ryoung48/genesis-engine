@@ -19,6 +19,7 @@ export type DangerSubMode =
 	| "cyclone"
 	| "tornado"
 	| "tidal"
+	| "flood"
 export type VegetationSubMode = "base" | "maps" | "satellite"
 export type ClimateSubMode =
 	| "basic"
@@ -163,6 +164,7 @@ export interface OverlayControlsProps {
 	hasCycloneRisk: boolean
 	hasTornadoRisk: boolean
 	hasTidalRisk: boolean
+	hasFloodRisk: boolean
 	exportExpanded?: boolean
 	setExportExpanded?: (v: boolean | ((prev: boolean) => boolean)) => void
 	exportWidthPreset: ExportWidthPreset

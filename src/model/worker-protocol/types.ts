@@ -121,6 +121,8 @@ export interface SerializedGenesisWorld {
 	circulationBelts: CirculationBelts[] | null
 	cloudCoverMonthly: Float32Array
 	tornadoRisk?: Float32Array
+	/** [JUSTIFICATION] Earth imports skip the flood stage; dangerZones is hidden for them. */
+	floodRisk?: Float32Array
 	tidalRange?: Float32Array
 	tidalSchedule?: TidalSchedule
 	hazards: {

@@ -13,6 +13,7 @@ export interface DangerSectionProps {
 	hasCycloneRisk: boolean
 	hasTornadoRisk: boolean
 	hasTidalRisk: boolean
+	hasFloodRisk: boolean
 }
 
 export const DangerSection: React.FC<DangerSectionProps> = ({
@@ -24,6 +25,7 @@ export const DangerSection: React.FC<DangerSectionProps> = ({
 	hasCycloneRisk,
 	hasTornadoRisk,
 	hasTidalRisk,
+	hasFloodRisk,
 }) => {
 	if (colorMode !== "dangerZones") return null
 	return (
@@ -55,6 +57,11 @@ export const DangerSection: React.FC<DangerSectionProps> = ({
 								value: "tidal" as const,
 								label: "Tidal Range",
 								disabled: !hasTidalRisk,
+							},
+							{
+								value: "flood" as const,
+								label: "Flooding",
+								disabled: !hasFloodRisk,
 							},
 						]}
 						value={dangerSubMode}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import type {
 	ClimateSubMode,
+	DangerSubMode,
 	LabelMode,
 	MeasureMode,
 	TopographySubMode,
@@ -232,9 +233,9 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [topographySubMode, setTopographySubMode] = useState<TopographySubMode>(
 		initialViewPrefs.topographySubMode,
 	)
-	const [dangerSubMode, setDangerSubMode] = useState<
-		"earthquake" | "volcanic" | "cyclone" | "tornado" | "tidal"
-	>(initialViewPrefs.dangerSubMode)
+	const [dangerSubMode, setDangerSubMode] = useState<DangerSubMode>(
+		initialViewPrefs.dangerSubMode,
+	)
 	const [debugMapModes, setDebugMapModes] = useState(
 		initialViewPrefs.debugMapModes,
 	)

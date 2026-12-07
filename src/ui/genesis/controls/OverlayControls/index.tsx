@@ -150,6 +150,7 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	hasCycloneRisk,
 	hasTornadoRisk,
 	hasTidalRisk,
+	hasFloodRisk,
 	exportWidthPreset,
 	setExportWidthPreset,
 	exportCenterLongitude,
@@ -467,6 +468,7 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 									hasCycloneRisk={hasCycloneRisk}
 									hasTornadoRisk={hasTornadoRisk}
 									hasTidalRisk={hasTidalRisk}
+									hasFloodRisk={hasFloodRisk}
 								/>
 
 								<ElevationModeSection

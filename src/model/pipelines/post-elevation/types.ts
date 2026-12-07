@@ -234,6 +234,7 @@ export interface PostPipelineOutput {
 	circulationBelts: CirculationBelts[] | null
 	cloudCoverMonthly: Float32Array
 	tornadoRisk: Float32Array
+	floodRisk: Float32Array
 	tidalRange: Float32Array
 	tidalSchedule: TidalSchedule
 	landmarks: GenesisLandmarks

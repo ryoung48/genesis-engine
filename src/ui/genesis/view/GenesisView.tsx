@@ -2577,6 +2577,7 @@ export const GenesisView: React.FC<{
 								hasCycloneRisk={!!world?.cycloneRisk}
 								hasTornadoRisk={!!world?.tornadoRisk}
 								hasTidalRisk={!!world?.tidalRange}
+								hasFloodRisk={!!world?.floodRisk}
 								exportWidthPreset={exportWidthPreset}
 								setExportWidthPreset={setExportWidthPreset}
 								exportCenterLongitude={exportCenterLongitude}

@@ -313,6 +313,22 @@ export function tornadoLandColor(risk: number): [number, number, number] {
 	)
 }
 
+const FLOOD_LAND_STOPS: RgbColor[] = [
+	"#ffffff",
+	"#99f6e4",
+	"#0d9488",
+	"#134e4a",
+].map(COLOR_INTERPOLATION.cssColorToRgb)
+
+export function floodLandColor(risk: number): [number, number, number] {
+	return COLOR_INTERPOLATION.quantizeRgb(
+		COLOR_INTERPOLATION.sampleBasisColorStops({
+			stops: FLOOD_LAND_STOPS,
+			t: Math.max(0, Math.min(1, risk)),
+		}),
+	)
+}
+
 export const TIDAL_LAND_COLOR: [number, number, number] = [0.006, 0.006, 0.008]
 
 export const TIDAL_RANGE_STOPS: ReadonlyArray<

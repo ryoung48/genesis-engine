@@ -14,6 +14,7 @@ import { CLIMATE_V2 } from "@/model/climatev2"
 import { CLIMATEV2_ORBIT } from "@/model/climatev2/orbit"
 import { CLIMATEV2_TIMING } from "@/model/climatev2/timing"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
+import { FLOOD_RISK } from "@/model/geography/terrain/flood-risk"
 import { GROUNDWATER } from "@/model/geography/terrain/groundwater"
 import type {
 	GroundwaterLayers,
@@ -1233,6 +1234,16 @@ function runPostElevationPipeline(
 		children: background.timings,
 	})
 	const { hazards, cycloneRisk, tornadoRisk } = background
+	t0 = performance.now()
+	const floodRisk = FLOOD_RISK.compute({
+		mesh,
+		planetRadiusKm: params.planetRadiusKm,
+		isLand,
+		elevationKm: elevation_km,
+		flow: rivers.flow,
+		flowMonthly: rivers.flow_monthly,
+	})
+	TIMING.record({ stage: "Post: floods", startedAt: t0, timings })
 	const deposits = background.terrain?.deposits
 	const shoreLayers = background.terrain?.shore.layers
 	const shoreStats = background.terrain?.shore.stats
@@ -1294,6 +1305,7 @@ function runPostElevationPipeline(
 		circulationBelts: circulation?.belts ?? null,
 		cloudCoverMonthly: climateV2.cloudCoverMonthly,
 		tornadoRisk,
+		floodRisk,
 		tidalRange,
 		tidalSchedule,
 		landmarks,

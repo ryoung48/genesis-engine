@@ -203,6 +203,8 @@ export interface GenesisWorld {
 	cloudCoverMonthly: Float32Array
 	/** Per-cell tornado risk score in [0, 1]. */
 	tornadoRisk?: Float32Array
+	/** [JUSTIFICATION] Earth imports skip the flood stage; dangerZones is hidden for them. */
+	floodRisk?: Float32Array
 	/** Per-cell modeled tidal range in meters. */
 	tidalRange?: Float32Array
 	/** Tidal schedule with events. */

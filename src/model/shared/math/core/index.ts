@@ -5,6 +5,7 @@ import type {
 	EulerVelocityAtParams,
 	LerpParams,
 	MaskedRanksParams,
+	NormalizeToP99Params,
 	PiecewiseParams,
 	RampParams,
 	SmoothstepParams,
@@ -110,7 +111,23 @@ function maskedRanks({ values, mask }: MaskedRanksParams): Float32Array {
 	return ranks
 }
 
+function normalizeToP99({ values }: NormalizeToP99Params): Float32Array {
+	const nonZero: number[] = []
+	for (let i = 0; i < values.length; i++)
+		if (values[i] > 1e-5) nonZero.push(values[i])
+	if (nonZero.length === 0) return values
+	nonZero.sort((a, b) => a - b)
+	const p99 =
+		nonZero[Math.min(nonZero.length - 1, Math.floor(0.99 * nonZero.length))]
+	if (p99 <= 0) return values
+	const inv = 1 / p99
+	for (let i = 0; i < values.length; i++)
+		values[i] = Math.min(1, values[i] * inv)
+	return values
+}
+
 export const MATH = {
+	normalizeToP99,
 	maskedRanks,
 	apportion,
 	clamp,

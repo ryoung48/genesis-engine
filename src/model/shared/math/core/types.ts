@@ -44,3 +44,7 @@ export interface MaskedRanksParams {
 	values: Float32Array
 	mask: Uint8Array
 }
+
+export interface NormalizeToP99Params {
+	values: Float32Array
+}

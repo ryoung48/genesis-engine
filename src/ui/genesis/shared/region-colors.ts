@@ -35,6 +35,7 @@ import {
 	EU5_TOPOGRAPHY_COLORS,
 	EU5_VEGETATION_COLORS,
 	earthquakeLandColor,
+	floodLandColor,
 	getColor,
 	humidityColor,
 	humidityDifferenceColor,
@@ -944,6 +945,9 @@ export function computeRegionColors({
 			} else if (dangerSubMode === "tornado") {
 				const risk = world.tornadoRisk?.[r] ?? 0
 				landColor = tornadoLandColor(risk)
+			} else if (dangerSubMode === "flood") {
+				const risk = world.floodRisk?.[r] ?? 0
+				landColor = floodLandColor(risk)
 			} else if (dangerSubMode === "volcanic") {
 				const score = world.hazards.volcano[r] ?? 0
 				landColor = volcanicLandColor(score)

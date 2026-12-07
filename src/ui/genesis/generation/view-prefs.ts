@@ -12,6 +12,7 @@ import { type ColorMode, isClimateLayerMode } from "@/ui/genesis/shared/colors"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import {
+	DANGER_SUB_MODES,
 	DEFAULT_GEOGRAPHY_MODE,
 	type ElevationSubMode,
 	getMapModePrimary,
@@ -581,13 +582,8 @@ export function parseStoredViewPrefs(
 					? parsed.topographySubMode
 					: DEFAULT_VIEW_PREFS.topographySubMode,
 			dangerSubMode:
-				parsed.dangerSubMode === "earthquake" ||
-				parsed.dangerSubMode === "volcanic" ||
-				parsed.dangerSubMode === "cyclone" ||
-				parsed.dangerSubMode === "tornado" ||
-				parsed.dangerSubMode === "tidal"
-					? parsed.dangerSubMode
-					: DEFAULT_VIEW_PREFS.dangerSubMode,
+				DANGER_SUB_MODES.find((mode) => mode === parsed.dangerSubMode) ??
+				DEFAULT_VIEW_PREFS.dangerSubMode,
 		}
 	} catch {
 		return null

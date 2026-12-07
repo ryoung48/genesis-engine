@@ -1,4 +1,7 @@
-import type { LabelMode } from "@/ui/genesis/controls/OverlayControls"
+import type {
+	DangerSubMode,
+	LabelMode,
+} from "@/ui/genesis/controls/OverlayControls"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 
@@ -69,6 +72,15 @@ export type SocietyMapOption =
 	| SocietyMapMode
 	| "economy"
 	| "timezone"
+
+export const DANGER_SUB_MODES: readonly DangerSubMode[] = [
+	"earthquake",
+	"volcanic",
+	"cyclone",
+	"tornado",
+	"tidal",
+	"flood",
+]
 
 export type MapModePrimary = "geography" | "society"
 

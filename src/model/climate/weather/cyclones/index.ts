@@ -151,22 +151,7 @@ function computeCycloneRisk({
 		combined[r] = isLand[r] ? coastalRisk[r] : trackDensity[r]
 	}
 
-	const nonZero: number[] = []
-	for (let r = 0; r < N; r++) {
-		if (combined[r] > 1e-5) nonZero.push(combined[r])
-	}
-	if (nonZero.length === 0) return combined
-
-	nonZero.sort((a, b) => a - b)
-	const p99 =
-		nonZero[Math.min(nonZero.length - 1, Math.floor(0.99 * nonZero.length))]
-	if (p99 <= 0) return combined
-
-	const invP99 = 1 / p99
-	for (let r = 0; r < N; r++) {
-		combined[r] = Math.min(1, combined[r] * invP99)
-	}
-	return combined
+	return MATH.normalizeToP99({ values: combined })
 }
 
 export const CYCLONES = {

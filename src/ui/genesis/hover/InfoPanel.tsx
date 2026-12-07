@@ -5,6 +5,7 @@ import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
 import { SeriesBars } from "@/ui/components/primitives/charts/SeriesBars"
+import type { DangerSubMode } from "@/ui/genesis/controls/OverlayControls"
 import type {
 	HoverDtr,
 	HoverHazards,
@@ -72,6 +73,7 @@ import {
 	cloudCoverColor,
 	cycloneLandColor,
 	dangerColor,
+	floodLandColor,
 	tidalTierColor,
 	tornadoLandColor,
 	volcanicLandColor,
@@ -159,7 +161,7 @@ interface InfoPanelProps {
 	showRivers?: boolean
 	showOceanCurrentOverlay?: boolean
 	colorMode: ColorMode
-	dangerSubMode: "earthquake" | "volcanic" | "cyclone" | "tornado" | "tidal"
+	dangerSubMode: DangerSubMode
 	populationMode: SocietyMapMode
 	dataVariant: DataVariant
 	selectedTimeMs: number | null
@@ -767,6 +769,15 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 											label="Tornado"
 											value={`${Math.round(hoverHazards.tornado * 100)}%`}
 											color={rgbToCss(tornadoLandColor(hoverHazards.tornado))}
+										/>
+									)
+								}
+								if (dangerSubMode === "flood") {
+									return (
+										<SwatchRow
+											label="Flood risk"
+											value={`${Math.round(hoverHazards.flood * 100)}%`}
+											color={rgbToCss(floodLandColor(hoverHazards.flood))}
 										/>
 									)
 								}
