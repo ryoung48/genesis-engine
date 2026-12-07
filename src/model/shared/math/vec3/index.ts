@@ -1,6 +1,7 @@
 import type {
 	CellVecParams,
 	GreatCircleKmParams,
+	LonLat,
 	RotateAboutParams,
 	Vec3,
 	Vec3Pair,
@@ -43,4 +44,20 @@ function greatCircleKm({ a, b, radiusKm }: GreatCircleKmParams): number {
 	return radiusKm * Math.acos(Math.max(-1, Math.min(1, dot({ a, b }))))
 }
 
-export const VEC3 = { dot, cross, unit, at, rotateAbout, greatCircleKm }
+function lonLatDeg(v: Vec3): LonLat {
+	const l = Math.hypot(v[0], v[1], v[2]) || 1
+	return {
+		lonDeg: Math.atan2(v[1], v[0]) * (180 / Math.PI),
+		latDeg: Math.asin(Math.max(-1, Math.min(1, v[2] / l))) * (180 / Math.PI),
+	}
+}
+
+export const VEC3 = {
+	dot,
+	cross,
+	unit,
+	at,
+	rotateAbout,
+	greatCircleKm,
+	lonLatDeg,
+}

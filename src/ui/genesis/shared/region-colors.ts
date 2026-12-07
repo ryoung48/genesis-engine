@@ -199,9 +199,7 @@ export function computeRegionColors({
 			const p = provinces ? provinces.regionProvince[r] : -1
 			if (p < 0) {
 				// Water: the timezone stripe under the region itself.
-				const [cr, cg, cb] = TIMEZONE.timezoneWaterColor(
-					TIMEZONE.regionTimezoneOffset({ world, region: r }),
-				)
+				const [cr, cg, cb] = TIMEZONE.regionColor({ world, region: r })
 				rgb[3 * r] = cr
 				rgb[3 * r + 1] = cg
 				rgb[3 * r + 2] = cb
@@ -213,10 +211,7 @@ export function computeRegionColors({
 				rgb[3 * r + 2] = 0.32
 				continue
 			}
-			// Land: the province's single zone (its nation's capital zone if any).
-			const base = TIMEZONE.timezoneLandColor(
-				TIMEZONE.regionTimezoneOffset({ world, region: r }),
-			)
+			const base = TIMEZONE.regionColor({ world, region: r })
 			const [cr, cg, cb] = darkenPoliticalAtElevation(
 				base,
 				world.elevation_km[r],
