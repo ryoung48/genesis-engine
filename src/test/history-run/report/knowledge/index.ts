@@ -20,7 +20,7 @@ function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
 		realms.push({
 			nation,
 			population: STATE.getNationPopulation({ state: engine, root: nation }),
-			knowledge: ECONOMY.realmKnowledge({ state: engine, p: nation }),
+			techLevel: ECONOMY.realmTechLevel({ state: engine, p: nation }),
 			government: GOVERNMENT_CATALOG.entries[type]?.family,
 			type,
 			surplus: ECONOMY.surplus({ state: engine, p: nation }),
@@ -33,20 +33,20 @@ function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
 	for (const realm of realms) {
 		population += realm.population
 		;(typed[realm.type] ??= []).push(realm)
-		weighted += realm.population * realm.knowledge
+		weighted += realm.population * realm.techLevel
 		const cohort = (cohorts[realm.government] ??= {
 			population: 0,
 			realms: 0,
-			weightedKnowledge: 0,
+			weightedTechLevel: 0,
 		})
 		cohort.population += realm.population
 		cohort.realms++
-		cohort.weightedKnowledge += realm.population * realm.knowledge
+		cohort.weightedTechLevel += realm.population * realm.techLevel
 	}
 	for (const cohort of Object.values(cohorts))
-		cohort.weightedKnowledge /= Math.max(1, cohort.population)
+		cohort.weightedTechLevel /= Math.max(1, cohort.population)
 	const quantiles = (members: KnowledgeRealm[]) => {
-		const levels = members.map((realm) => realm.knowledge).sort((a, b) => a - b)
+		const levels = members.map((realm) => realm.techLevel).sort((a, b) => a - b)
 		return [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1].map(
 			(q) => levels[Math.floor(q * Math.max(0, levels.length - 1))] ?? 0,
 		)
@@ -57,8 +57,8 @@ function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
 		types[type] = {
 			realms: members.length,
 			population: typePopulation,
-			weightedKnowledge:
-				members.reduce((sum, r) => sum + r.population * r.knowledge, 0) /
+			weightedTechLevel:
+				members.reduce((sum, r) => sum + r.population * r.techLevel, 0) /
 				Math.max(1, typePopulation),
 			quantiles: quantiles(members),
 		}
@@ -66,7 +66,7 @@ function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
 	return {
 		year: engine.time / STATE.yearMs,
 		population,
-		weightedKnowledge: weighted / Math.max(1, population),
+		weightedTechLevel: weighted / Math.max(1, population),
 		quantiles: quantiles(realms),
 		top: realms.sort((a, b) => b.population - a.population).slice(0, 20),
 		cohorts,

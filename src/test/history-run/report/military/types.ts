@@ -56,7 +56,7 @@ export interface BattleSample {
 	topography: string
 	vegetation: string
 	water: boolean
-	knowledge: number
+	techLevel: number
 	casualties: number
 }
 

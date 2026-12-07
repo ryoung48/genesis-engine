@@ -2,7 +2,6 @@ import type { ProvincePopulation } from "@/model/society/population/types"
 import type {
 	GenesisNationHierarchy,
 	GenesisProvinces,
-	SocietyEra,
 } from "@/model/society/types"
 
 export interface CitySizeQuery {
@@ -81,7 +80,7 @@ export interface SpreadEntry {
 }
 
 export interface UrbanizationInputs {
-	era: SocietyEra
+	worldLevel: number
 	provinces: Pick<
 		GenesisProvinces,
 		"count" | "desolate" | "adjOffset" | "adjList" | "waterAccess"
@@ -91,7 +90,7 @@ export interface UrbanizationInputs {
 		"parent" | "sovereign" | "governmentType" | "titles"
 	>
 	population: Pick<ProvincePopulation, "population" | "habitability">
-	knowledge: UrbanKnowledge
+	techLevel: UrbanKnowledge
 	foraging: Uint8Array
 }
 

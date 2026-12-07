@@ -23,7 +23,7 @@ export interface RecruitmentCohort {
 export interface RecruitmentRealm {
 	nation: number
 	government: string
-	knowledge: number
+	techLevel: number
 	population: number
 	surplus: number
 	enrolled: Troops
@@ -48,12 +48,12 @@ export interface RecruitmentSnapshot {
 	cohorts: Record<string, RecruitmentCohort>
 	top: RecruitmentRealm[]
 	concentrationTop20: number
-	lateKnowledgeBand: number
+	lateTechLevelBand: number
 }
 
 export interface SnapshotParams {
 	engine: HistoryState
-	lateKnowledgeBand: number
+	lateTechLevelBand: number
 }
 
 export interface CohortParams {

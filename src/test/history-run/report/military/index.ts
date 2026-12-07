@@ -266,8 +266,8 @@ function observeBattle({ engine, tracker, note }: ObserveNoteParams): void {
 		topography: (data.topography as string | undefined) ?? "n/a",
 		vegetation: (data.vegetation as string | undefined) ?? "n/a",
 		water: (data.waterTarget as boolean | undefined) ?? false,
-		knowledge: Math.floor(
-			ECONOMY.realmKnowledge({ state: engine, p: data.attacker as number }),
+		techLevel: Math.floor(
+			ECONOMY.realmTechLevel({ state: engine, p: data.attacker as number }),
 		),
 		casualties:
 			(attackerArmy * (data.attackerLosses as number)) / 100 +
@@ -1229,9 +1229,9 @@ function summarize({ tracker }: SummarizeParams): MilitaryReport {
 			group.map((battle) => battle.attackerWon),
 		)
 	}
-	const levels = new Set(battles.map((battle) => battle.knowledge))
+	const levels = new Set(battles.map((battle) => battle.techLevel))
 	for (const level of levels) {
-		const group = battles.filter((battle) => battle.knowledge === level)
+		const group = battles.filter((battle) => battle.techLevel === level)
 		report[`battles.byKnowledge.${level}.n`] = group.length
 		report[`battles.byKnowledge.${level}.attackerWinShare`] = share(
 			group.map((battle) => battle.attackerWon),

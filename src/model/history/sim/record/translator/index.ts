@@ -1349,7 +1349,7 @@ function applyTransaction({
 			urban: transaction.census.urban,
 			rural: transaction.census.rural,
 			development: transaction.census.development,
-			knowledge: transaction.census.knowledge,
+			techLevel: transaction.census.techLevel,
 			economy: {
 				...transaction.census.economy,
 				nations: Int32Array.from(transaction.census.economy.nations, (root) =>

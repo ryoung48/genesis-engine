@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest"
 import { BATTLE } from "@/model/history/sim/engine/events/battle"
 import { BATTLE_KIND } from "@/model/history/sim/engine/events/battle/kind"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
@@ -139,7 +139,7 @@ describe("battle odds", () => {
 			(nation) => nation !== war.attacker && nation !== war.defender,
 		)
 		if (ally === undefined) throw new Error("missing ally fixture")
-		const limit = vi.spyOn(KNOWLEDGE, "fieldArmyKnee").mockReturnValue(500)
+		const limit = vi.spyOn(TECH_EFFECTS, "fieldArmyKnee").mockReturnValue(500)
 		const fight = () =>
 			MILITARY.fight({
 				state: engine,

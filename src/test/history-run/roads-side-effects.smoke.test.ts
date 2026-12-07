@@ -62,7 +62,7 @@ it("leaves all non-road simulation state identical with settlement inputs absent
 			"popUrbanCurrent",
 			"popRuralCurrent",
 			"developmentCurrent",
-			"knowledgeCurrent",
+			"techLevelCurrent",
 			"wars",
 			"events",
 		] as const)

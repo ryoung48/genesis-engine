@@ -191,7 +191,7 @@ describe("full world smoke generation", () => {
 			},
 			inputs: {
 				urbanPopulation: world.urbanPopulation,
-				knowledge: ROUTES.eraKnowledge({
+				techLevel: ROUTES.eraKnowledge({
 					era: ERAS.eraOf({
 						techLevel: TECH_LEVEL.averageLevel({
 							target: world.params.targetTechLevel,

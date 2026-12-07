@@ -177,7 +177,7 @@ function recordUsage({ state, route, delta }: RecordUsageParams): void {
 function advance({
 	state,
 	urbanPopulation,
-	knowledge,
+	techLevel,
 }: AdvanceRoutesParams): RouteBatch {
 	const started = performance.now()
 	const world = state.world
@@ -185,7 +185,7 @@ function advance({
 	const changes = ROUTE_MEMBERSHIP.advance({
 		state,
 		urbanPopulation,
-		knowledge,
+		techLevel,
 	})
 	const landStart = performance.now()
 	const landCandidates = LAND_ROUTES.collectLandCandidatesByKind({
@@ -367,7 +367,7 @@ function computeRoutes(params: CreateRouteStateParams): RouteComputation {
 	const batch = advance({
 		state,
 		urbanPopulation: params.inputs.urbanPopulation,
-		knowledge: params.inputs.knowledge,
+		techLevel: params.inputs.techLevel,
 	})
 	TIMING.append({
 		stage: "computeRoutes:appendLandRoutes",
@@ -392,7 +392,7 @@ function computeRoutes(params: CreateRouteStateParams): RouteComputation {
 	}
 }
 function eraKnowledge({ era, count }: EraKnowledgeParams): Float32Array {
-	return new Float32Array(count).fill(ERAS.getEraConfig(era).knowledgeBaseline)
+	return new Float32Array(count).fill(ERAS.getEraConfig(era).techLevelBaseline)
 }
 
 export const ROUTES = {

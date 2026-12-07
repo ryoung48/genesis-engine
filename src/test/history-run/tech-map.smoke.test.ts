@@ -1,8 +1,9 @@
 import { expect, it } from "vitest"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import { techLevelColor } from "@/ui/genesis/shared/colors/tech-level"
 import { computeRegionColors } from "@/ui/genesis/shared/region-colors"
 
-it("scales knowledge from yellow to purple within each frame, excluding desolate provinces", () => {
+it("colours the tech level map from the frame TL when a census exists and from the generated TL otherwise", () => {
 	const world = {
 		mesh: { numRegions: 3 },
 		climate: { temperature_avg: new Float32Array(3) },
@@ -15,13 +16,14 @@ it("scales knowledge from yellow to purple within each frame, excluding desolate
 			regionProvince: new Int32Array([0, 1, 2]),
 			desolate: new Uint8Array([0, 0, 1]),
 		},
-		knowledge: new Float32Array([0.4, 0.7, -100]),
+		techLevel: new Float32Array([2.5, 4.5, -100]),
+		population: { techLevel: new Float32Array([1, 1, 1]) },
 		development: new Float32Array([0.9, 0.1, 0]),
 	} as unknown as SerializedGenesisWorld
 	const input = {
 		colorMode: "population",
 		nationMode: "borders",
-		populationMode: "knowledge",
+		populationMode: "techLevel",
 		temperatureMonth: -1,
 		rainfallMonth: -1,
 		dtrMonth: -1,
@@ -33,29 +35,17 @@ it("scales knowledge from yellow to purple within each frame, excluding desolate
 		tradeGoodsView: "all",
 		year: 0,
 	} as const
-	const first = computeRegionColors({
+	const frame = computeRegionColors({ ...input, world })
+	if (!frame) throw new Error("Tech level produced no colors")
+	const close = (actual: ArrayLike<number> | undefined, expected: number[]) =>
+		expected.forEach((value, i) => {
+			expect(actual?.[i]).toBeCloseTo(value, 5)
+		})
+	close(frame.slice(0, 3), techLevelColor(2.5))
+	close(frame.slice(3, 6), techLevelColor(4.5))
+	const generated = computeRegionColors({
 		...input,
-		world,
+		world: { ...world, techLevel: undefined },
 	})
-	if (!first) throw new Error("Knowledge produced no colors")
-	expect(first.slice(0, 3)).not.toEqual(first.slice(3, 6))
-	expect(first[0]).toBeGreaterThan(0.8)
-	expect(first[1]).toBeGreaterThan(0.8)
-	expect(first[2]).toBeLessThan(0.2)
-	expect(first[5]).toBeGreaterThan(first[3])
-	expect(first[4]).toBeLessThan(0.1)
-	world.knowledge?.set([10, 20, -100])
-	const later = computeRegionColors({
-		...input,
-		world,
-	})
-	expect(later?.slice(0, 3)).toEqual(first.slice(0, 3))
-	expect(later?.slice(3, 6)).toEqual(first.slice(3, 6))
-	world.knowledge?.set([2, 2, -100])
-	const uniform = computeRegionColors({
-		...input,
-		world,
-	})
-	expect(uniform?.slice(0, 3)).toEqual(uniform?.slice(3, 6))
-	expect(uniform?.every(Number.isFinite)).toBe(true)
+	close(generated?.slice(0, 3), techLevelColor(1))
 })

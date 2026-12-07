@@ -543,7 +543,7 @@ export const BenchDashboard: React.FC = () => {
 									})}
 								/>
 							</ChartCard>
-							<ChartCard title="Development and knowledge: provinces per bucket (development left, knowledge right)">
+							<ChartCard title="Development and tech level: provinces per bucket (development left, tech level right)">
 								<StackedBarChart
 									labels={current.windows.map((w) => w.label)}
 									unit="count"

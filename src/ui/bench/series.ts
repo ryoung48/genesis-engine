@@ -124,14 +124,15 @@ export function outcomeSpecs(params: {
 }
 
 const DEVELOPMENT_LABELS = ["0–0.2", "0.2–0.4", "0.4–0.6", "0.6–0.8", "0.8–1"]
-const KNOWLEDGE_LABELS = [
-	"−3 to −2",
-	"−2 to −1",
-	"−1 to 0",
-	"0 to 1",
-	"1 to 2",
-	"2 to 3",
-	"3 to 4",
+const TECH_LEVEL_LABELS = [
+	"TL 0–1",
+	"TL 1–2",
+	"TL 2–3",
+	"TL 3–4",
+	"TL 4–5",
+	"TL 5–6",
+	"TL 6–7",
+	"TL 7–8",
 ]
 
 export function levelSpecs(params: {
@@ -140,7 +141,7 @@ export function levelSpecs(params: {
 }): SeriesSpec[] {
 	const runs = runsOf(params)
 	const series = (
-		key: "development" | "knowledge",
+		key: "development" | "techLevel",
 		labels: readonly string[],
 		colors: readonly string[],
 	): SeriesSpec[] =>
@@ -164,7 +165,7 @@ export function levelSpecs(params: {
 			DEVELOPMENT_LABELS,
 			uiChartPalette.bench.development,
 		),
-		...series("knowledge", KNOWLEDGE_LABELS, uiChartPalette.bench.knowledge),
+		...series("techLevel", TECH_LEVEL_LABELS, uiChartPalette.bench.techLevel),
 	]
 }
 

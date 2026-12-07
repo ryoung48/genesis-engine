@@ -187,7 +187,7 @@ export interface CensusKeyframe {
 	urban: Float32Array
 	rural: Float32Array
 	development: Float32Array
-	knowledge: Float32Array
+	techLevel: Float32Array
 	economy: CensusEconomy
 }
 

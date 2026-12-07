@@ -13,7 +13,6 @@ export interface SizePlan {
 
 export interface RealmLevelsParams {
 	sovereign: Int32Array
-	population: Float32Array
 	techLevel: Float32Array
 }
 

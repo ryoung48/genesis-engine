@@ -79,7 +79,7 @@ const MEDIEVAL_SHARE =
 	"Large pre-modern empires kept about 1% under arms; the 90th-percentile realm sits toward the militarized end. No sourced anchor yet."
 
 const LATE_FLEET =
-	"The Royal Navy, the largest sailing navy: 120,000 men required by 1799, about 320 ships in commission in 1805, 138,000 active in 1813, and by the 1780s it needed every seaman Britain had. A simulated ship carries 375 crew from knowledge 2.38."
+	"The Royal Navy, the largest sailing navy: 120,000 men required by 1799, about 320 ships in commission in 1805, 138,000 active in 1813, and by the 1780s it needed every seaman Britain had. A simulated ship carries 375 crew from techLevel 2.38."
 
 const METRICS: Record<TargetMetricId, TargetMetric> = {
 	largestArmy: {

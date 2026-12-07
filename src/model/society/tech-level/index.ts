@@ -193,21 +193,9 @@ function sizePlan({ techLevel }: TechLevelParams): SizePlan {
 	}
 }
 
-function realmLevels({
-	sovereign,
-	population,
-	techLevel,
-}: RealmLevelsParams): Float32Array {
-	const mass = new Float64Array(sovereign.length)
-	const weight = new Float64Array(sovereign.length)
-	for (let p = 0; p < sovereign.length; p++) {
-		const root = sovereign[p]
-		if (root < 0 || !Number.isFinite(techLevel[p])) continue
-		mass[root] += population[p] * techLevel[p]
-		weight[root] += population[p]
-	}
-	return Float32Array.from(mass, (value, root) =>
-		weight[root] > 0 ? value / weight[root] : 0,
+function realmLevels({ sovereign, techLevel }: RealmLevelsParams): Float32Array {
+	return Float32Array.from(sovereign, (root, p) =>
+		root === p && Number.isFinite(techLevel[p]) ? techLevel[p] : 0,
 	)
 }
 

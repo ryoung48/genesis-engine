@@ -125,7 +125,7 @@ function configuration(report: SavedReport): JsonObject {
 			requestedPoints: diag.requestedPoints ?? null,
 			from: object(windows[0]).from,
 			to: object(windows.at(-1)).to,
-			lateKnowledgeBand: diag.lateKnowledgeBand ?? null,
+			lateTechLevelBand: diag.lateTechLevelBand ?? null,
 			frameCadence: diag.frameCadence ?? null,
 		}
 	}
@@ -137,11 +137,11 @@ function matches({ current, previous }: MatchParams): boolean {
 	const b = configuration(previous)
 	for (const seed of current.seeds) {
 		if (
-			object(a[seed]).lateKnowledgeBand === null ||
-			object(b[seed]).lateKnowledgeBand === null
+			object(a[seed]).lateTechLevelBand === null ||
+			object(b[seed]).lateTechLevelBand === null
 		) {
-			delete object(a[seed]).lateKnowledgeBand
-			delete object(b[seed]).lateKnowledgeBand
+			delete object(a[seed]).lateTechLevelBand
+			delete object(b[seed]).lateTechLevelBand
 		}
 	}
 	return isDeepStrictEqual(a, b)

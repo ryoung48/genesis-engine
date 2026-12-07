@@ -61,7 +61,7 @@ function cohort({ realms }: CohortParams): RecruitmentCohort {
 
 function snapshot({
 	engine,
-	lateKnowledgeBand,
+	lateTechLevelBand,
 }: SnapshotParams): RecruitmentSnapshot {
 	const realms: RecruitmentRealm[] = []
 	const pending = { levy: 0, regular: 0 }
@@ -91,7 +91,7 @@ function snapshot({
 			government: GOVERNMENT_CATALOG.familyOfIndex(
 				engine.governmentType[nation],
 			),
-			knowledge: ECONOMY.realmKnowledge({ state: engine, p: nation }),
+			techLevel: ECONOMY.realmTechLevel({ state: engine, p: nation }),
 			population: ECONOMY.realmPopulation({ state: engine, p: nation }),
 			surplus: ECONOMY.surplus({ state: engine, p: nation }),
 			enrolled,
@@ -118,16 +118,16 @@ function snapshot({
 	const groups = new Map<string, RecruitmentRealm[]>()
 	for (const realm of realms) {
 		const band =
-			realm.knowledge >= lateKnowledgeBand
+			realm.techLevel >= lateTechLevelBand
 				? "late"
-				: realm.knowledge >= 1
+				: realm.techLevel >= 2.93
 					? "middle"
 					: "early"
 		const fiscal = realm.surplus > 0 ? "positive" : "nonpositive"
 		const family = realm.government === "tribal" ? "tribal" : "nontribal"
 		for (const key of [
 			"government." + realm.government,
-			"knowledge." + band,
+			"techLevel." + band,
 			"fiscal." + fiscal,
 			band + "." + family + "." + fiscal,
 		]) {
@@ -151,7 +151,7 @@ function snapshot({
 		concentrationTop20:
 			top.reduce((sum, realm) => sum + realm.population, 0) /
 			Math.max(1, world.population),
-		lateKnowledgeBand,
+		lateTechLevelBand,
 	}
 }
 

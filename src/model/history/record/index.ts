@@ -727,7 +727,7 @@ function buildFrame({ state, timeMs }: FrameAtParams): WorldFrame {
 	const provincePopulation = census?.rural ?? new Float32Array(count)
 	const provincePopulationUrban = census?.urban ?? new Float32Array(count)
 	const provinceDevelopment = census?.development ?? new Float32Array(count)
-	const provinceKnowledge = census?.knowledge ?? new Float32Array(count)
+	const provinceTechLevel = census?.techLevel ?? new Float32Array(count)
 	let totalPopulation = 0
 	for (let province = 0; province < count; province++)
 		totalPopulation +=
@@ -755,7 +755,7 @@ function buildFrame({ state, timeMs }: FrameAtParams): WorldFrame {
 		provincePopulation,
 		provincePopulationUrban,
 		provinceDevelopment,
-		provinceKnowledge,
+		provinceTechLevel,
 		economy: census?.economy ?? null,
 		titles: record.titles
 			? TITLE_RECORD.fold({

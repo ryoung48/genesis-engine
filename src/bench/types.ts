@@ -57,7 +57,7 @@ export interface BenchWindow {
 	ties: BenchDistribution
 	peacefulAnnexations: number | null
 	development: BenchDistribution
-	knowledge: BenchDistribution
+	techLevel: BenchDistribution
 	warOutcomes: {
 		attacker: BenchDistribution
 		defender: BenchDistribution

@@ -1,4 +1,8 @@
-import type { SettlementEraTuning } from "@/model/society/settlement-tuning/types"
+import { MATH } from "@/model/shared/math/core"
+import type {
+	SettlementEraTuning,
+	SettlementLevelParams,
+} from "@/model/society/settlement-tuning/types"
 import type { SocietyEra } from "@/model/society/types"
 
 const LATE_MEDIEVAL_TUNING: SettlementEraTuning = {
@@ -32,6 +36,27 @@ function getSettlementEraTuning(
 	return era ? (ERA_TUNING[era] ?? LATE_MEDIEVAL_TUNING) : LATE_MEDIEVAL_TUNING
 }
 
+const TUNING_LEVELS = [2.93, 3.93, 4.93, 5.93]
+
+const TOWN_MIN = [1_000, 2_000, 5_000, 10_000]
+
+const CITY_MIN = [8_000, 12_000, 20_000, 50_000]
+
+function at({ techLevel }: SettlementLevelParams): SettlementEraTuning {
+	return {
+		townMin: MATH.piecewise({
+			domain: TUNING_LEVELS,
+			range: TOWN_MIN,
+			x: techLevel,
+		}),
+		cityMin: MATH.piecewise({
+			domain: TUNING_LEVELS,
+			range: CITY_MIN,
+			x: techLevel,
+		}),
+	}
+}
+
 function getSettlementRenderThresholds(
 	era?: SocietyEra,
 ): readonly [number, number, number, number, number, number] {
@@ -44,6 +69,7 @@ function getSettlementRenderThresholds(
 }
 
 export const SETTLEMENT_TUNING = {
+	at,
 	getSettlementEraTuning,
 	getSettlementRenderThresholds,
 }

@@ -106,11 +106,11 @@ const prov = {
 			MILITARY.afterMutation({ state })
 		},
 	},
-	knowledge: {
-		get: ({ state, p }: ProvGetParams) => state.knowledgeCurrent[p],
+	techLevel: {
+		get: ({ state, p }: ProvGetParams) => state.techLevelCurrent[p],
 		set: ({ state, p, value }: ProvSetParams) => {
 			MILITARY.beforeProvinceMutation({ state, p })
-			state.knowledgeCurrent[p] = value
+			state.techLevelCurrent[p] = value
 			MILITARY.afterMutation({ state })
 		},
 	},

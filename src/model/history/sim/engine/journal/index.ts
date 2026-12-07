@@ -336,7 +336,7 @@ function flush({
 				urban: state.popUrbanCurrent.slice(),
 				rural: state.popRuralCurrent.slice(),
 				development: state.developmentCurrent.slice(),
-				knowledge: state.knowledgeCurrent.slice(),
+				techLevel: state.techLevelCurrent.slice(),
 				economy: censusEconomy(state),
 			}
 		: null
@@ -400,7 +400,7 @@ function transferList(journal: JournalTransaction[]): Transferable[] {
 					transaction.census.urban.buffer,
 					transaction.census.rural.buffer,
 					transaction.census.development.buffer,
-					transaction.census.knowledge.buffer,
+					transaction.census.techLevel.buffer,
 				]
 			: []),
 		...(transaction.roads

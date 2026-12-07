@@ -6,7 +6,7 @@ import type {
 	JournalTransaction,
 	PendingJournal,
 } from "@/model/history/sim/engine/journal/types"
-import type { KnowledgeSpinUp } from "@/model/history/sim/engine/knowledge/types"
+import type { FarmingResult } from "@/model/society/farming/types"
 import type {
 	Assignment,
 	WarSide,
@@ -158,7 +158,7 @@ export interface RealmCacheEntry {
 	coastalManpower: number
 	hierarchyVersion: number
 	censusVersion: number
-	knowledge: number
+	techLevel: number
 	revenue: number
 	stateMaintenance: number
 	// Grams of silver of output per resident, before extraction.
@@ -171,8 +171,8 @@ export interface ProvinceEconomyCache {
 	distanceMultiplier: Float64Array
 	development: Float64Array
 	developmentFactor: Float64Array
-	knowledge: Float64Array
-	knowledgeFactor: Float64Array
+	techLevel: Float64Array
+	techFactor: Float64Array
 }
 
 export interface CandidatesRefresh {
@@ -271,9 +271,10 @@ export interface HistoryState {
 	popUrbanCurrent: Float32Array
 	developmentCurrent: Float32Array
 	// 0 = iron age, 1 = late medieval, 2 = early modern, 3 = industrial, 4 = information.
-	knowledgeCurrent: Float32Array
-	knowledgeBaseline: number
-	knowledgeSpinUp: KnowledgeSpinUp
+	techLevelCurrent: Float32Array
+	startLeader: number
+	farming: FarmingResult | null
+	migrationWave: Float32Array | null
 	// Bumped at each census; with hierarchyVersion it keys realmCache.
 	censusVersion: number
 	realmCache: Map<number, RealmCacheEntry>

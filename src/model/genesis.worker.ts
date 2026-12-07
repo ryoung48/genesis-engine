@@ -829,6 +829,8 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 				population: generated.population,
 				urbanPopulation: generated.urbanPopulation,
 				development: generated.development,
+				startLeader: generated.params.targetTechLevel,
+				farming: generated.farming,
 				coastal: generated.coastal,
 				waterAccess: generated.waterAccess,
 				riverVisible: generated.rivers.visible,

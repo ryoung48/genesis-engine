@@ -109,6 +109,8 @@ function build({
 		population,
 		urbanPopulation: generated.urbanPopulation,
 		development: generated.development,
+		startLeader: generated.params.targetTechLevel,
+		farming: generated.farming,
 		coastal: generated.coastal,
 		waterAccess: generated.waterAccess,
 		riverVisible,

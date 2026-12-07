@@ -6,7 +6,7 @@ import type {
 	TravelDaysParams,
 } from "@/model/history/sim/engine/economy/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
 import { MATH } from "@/model/shared/math/core"
@@ -46,12 +46,12 @@ function realmProvinces({ state, p }: EconomyLookupParams): number[] {
 	return result
 }
 
-// Output is population times a development factor times a knowledge factor.
+// Output is population times a development factor times a techLevel factor.
 // The two factors change only at a census, so they are kept per province.
 function refreshOutputFactors({ state, p }: EconomyLookupParams): void {
 	const cache = state.provinceEconomyCache
 	const development = state.developmentCurrent[p]
-	const knowledge = state.knowledgeCurrent[p]
+	const techLevel = state.techLevelCurrent[p]
 	if (cache.development[p] !== development) {
 		cache.development[p] = development
 		cache.developmentFactor[p] = MATH.piecewise({
@@ -60,9 +60,9 @@ function refreshOutputFactors({ state, p }: EconomyLookupParams): void {
 			x: development,
 		})
 	}
-	if (cache.knowledge[p] !== knowledge) {
-		cache.knowledge[p] = knowledge
-		cache.knowledgeFactor[p] = KNOWLEDGE.productivity({ knowledge })
+	if (cache.techLevel[p] !== techLevel) {
+		cache.techLevel[p] = techLevel
+		cache.techFactor[p] = TECH_EFFECTS.productivity({ techLevel })
 	}
 }
 
@@ -72,7 +72,7 @@ function provinceOutput({ state, p }: EconomyLookupParams): number {
 	return (
 		(state.popRuralCurrent[p] + state.popUrbanCurrent[p]) *
 		cache.developmentFactor[p] *
-		cache.knowledgeFactor[p]
+		cache.techFactor[p]
 	)
 }
 
@@ -114,14 +114,14 @@ function realm({ state, p }: EconomyLookupParams): RealmCacheEntry {
 }
 
 function territory({ state, p, provinces }: TerritoryParams): RealmCacheEntry {
-	const knowledge = KNOWLEDGE.realmKnowledge({ state, provinces })
-	const collected = KNOWLEDGE.extractionRate({ knowledge })
+	const techLevel = state.techLevelCurrent[p]
+	const collected = TECH_EFFECTS.extractionRate({ techLevel })
 	const cache = state.provinceEconomyCache
 	const {
 		popRuralCurrent,
 		popUrbanCurrent,
 		developmentCurrent,
-		knowledgeCurrent,
+		techLevelCurrent,
 	} = state
 	let output = 0
 	let population = 0
@@ -135,13 +135,13 @@ function territory({ state, p, provinces }: TerritoryParams): RealmCacheEntry {
 			popRuralCurrent[province] + popUrbanCurrent[province]
 		if (
 			cache.development[province] !== developmentCurrent[province] ||
-			cache.knowledge[province] !== knowledgeCurrent[province]
+			cache.techLevel[province] !== techLevelCurrent[province]
 		)
 			refreshOutputFactors({ state, p: province })
 		const provinceOut =
 			provincePopulation *
 			cache.developmentFactor[province] *
-			cache.knowledgeFactor[province]
+			cache.techFactor[province]
 		const provinceRevenue = provinceOut * collected
 		output += provinceOut
 		population += provincePopulation
@@ -161,7 +161,7 @@ function territory({ state, p, provinces }: TerritoryParams): RealmCacheEntry {
 		coastalManpower,
 		hierarchyVersion: state.hierarchyVersion,
 		censusVersion: state.censusVersion,
-		knowledge,
+		techLevel,
 		revenue,
 		stateMaintenance,
 		outputPerHead: population > 0 ? output / population / DUCATS_PER_GRAM : 0,
@@ -176,8 +176,8 @@ function revenue({ state, p }: EconomyLookupParams): number {
 	return realm({ state, p }).revenue
 }
 
-function realmKnowledge({ state, p }: EconomyLookupParams): number {
-	return realm({ state, p }).knowledge
+function realmTechLevel({ state, p }: EconomyLookupParams): number {
+	return realm({ state, p }).techLevel
 }
 
 function stateMaintenance({ state, p }: EconomyLookupParams): number {
@@ -226,7 +226,7 @@ export const ECONOMY = {
 	provinceOutput,
 	realmPopulation,
 	revenue,
-	realmKnowledge,
+	realmTechLevel,
 	travelDays,
 	distanceMultiplier,
 	stateMaintenance,

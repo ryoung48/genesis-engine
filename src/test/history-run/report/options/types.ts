@@ -5,7 +5,7 @@ export interface HistoryReportOptions {
 	era: SocietyEra
 	numPoints: number
 	years: number
-	lateKnowledgeBand: number
+	lateTechLevelBand: number
 	// [JUSTIFICATION] Omitted, runs start at the engine's default year.
 	startYear?: number
 	reachKm: number

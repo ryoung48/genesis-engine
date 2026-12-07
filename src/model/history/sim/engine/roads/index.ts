@@ -12,7 +12,7 @@ function build({ state }: AdvanceRoadsParams): void {
 	const batch = ROUTES.advance({
 		state: state.roads,
 		urbanPopulation: state.popUrbanCurrent,
-		knowledge: state.knowledgeCurrent,
+		techLevel: state.techLevelCurrent,
 	})
 	state.roadsLastBatchTime = state.time
 	if (batch.added.length || batch.released.length)

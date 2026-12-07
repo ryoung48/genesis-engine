@@ -14,7 +14,6 @@ import { WAR } from "@/model/history/sim/engine/events/war"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { JOURNAL } from "@/model/history/sim/engine/journal"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
 import { LAND_SHARES } from "@/model/history/sim/engine/land-shares"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { ROADS } from "@/model/history/sim/engine/roads"
@@ -86,14 +85,15 @@ function initHistory(params: InitHistoryParams): HistoryState {
 	})
 
 	LAND_SHARES.refresh({ state })
-	state.knowledgeBaseline = KNOWLEDGE.startBaseline(state.era)
+	state.startLeader = params.startLeader
+	state.farming = params.farming
 
 	// Seed colony dependencies before init passes so subordinate colonies are
 	// excluded from independent diplomacy and subject formation.
 	seedColonyRelations({ state, nations: params.nations })
 
 	// Population runs first: diplomacy and war seeding compare revenue and
-	// armies, which read development, knowledge and the seeded economy.
+	// armies, which read development, techLevel and the seeded economy.
 	TIMING.measure({
 		stage: "initHistory:initPopulation",
 		timings: params.timings,
@@ -108,6 +108,7 @@ function initHistory(params: InitHistoryParams): HistoryState {
 					),
 					development: params.development,
 				},
+				techLevel: params.population.techLevel,
 			}),
 	})
 	if (

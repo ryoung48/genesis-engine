@@ -1,5 +1,6 @@
 import type { GenesisLandmarks } from "@/model/geography/terrain/landmarks/types"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
+import type { FarmingResult } from "@/model/society/farming/types"
 import type { SharedRng } from "@/model/shared/random/rng"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
@@ -45,6 +46,8 @@ export interface InitHistoryParams {
 	population: ProvincePopulation
 	urbanPopulation: Float32Array
 	development: Float32Array
+	startLeader: number
+	farming: FarmingResult | null
 	coastal: Uint8Array
 	// [JUSTIFICATION] Worlds without a separate water-access mask use coastal access.
 	waterAccess?: Uint8Array

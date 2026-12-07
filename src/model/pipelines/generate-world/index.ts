@@ -630,7 +630,6 @@ function* generateGenesisSteps({
 					urbanPopulation: new Float32Array(provinces?.count ?? 0),
 					development: new Float32Array(provinces?.count ?? 0),
 				}
-			const era = ERAS.eraOf({ techLevel })
 			const farming = post.farming
 			const wayOfLife = farming
 				? FARMING_WAY_OF_LIFE.wayOfLife({
@@ -655,11 +654,11 @@ function* generateGenesisSteps({
 				governmentType: undefined,
 			}
 			const relative = URBANIZATION.computeUrbanization({
-				era,
+				worldLevel: techLevel,
 				provinces,
 				nations: ungoverned,
 				population: even,
-				knowledge: URBANIZATION.techKnowledge({
+				techLevel: URBANIZATION.techKnowledge({
 					nations: ungoverned,
 					population: even,
 				}),
@@ -726,11 +725,11 @@ function* generateGenesisSteps({
 				})
 			GOVERNMENT.fix({ ...government, colonyRoot })
 			return URBANIZATION.computeUrbanization({
-				era,
+				worldLevel: techLevel,
 				provinces,
 				nations,
 				population,
-				knowledge: URBANIZATION.techKnowledge({ nations, population }),
+				techLevel: URBANIZATION.techKnowledge({ nations, population }),
 				foraging,
 			})
 		},
@@ -755,7 +754,7 @@ function* generateGenesisSteps({
 							},
 							inputs: {
 								urbanPopulation: urbanization.urbanPopulation,
-								knowledge: ROUTES.eraKnowledge({
+								techLevel: ROUTES.eraKnowledge({
 									era: ERAS.eraOf({ techLevel }),
 									count: provinces.count,
 								}),

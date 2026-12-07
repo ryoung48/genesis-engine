@@ -23,15 +23,15 @@ import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
 import { MATH } from "@/model/shared/math/core"
 
-const CREW = { domain: [0.42, 1, 1.44, 2.38], range: [60, 200, 250, 375] }
+const CREW = { domain: [2.35, 2.93, 3.37, 4.31], range: [60, 200, 250, 375] }
 const NAVAL_SHARE_CAP = 0.35
 const LAND_BORDER_WEIGHT = 1
 const BUILD_RATE = 0.25
 
 const exposureCache = new WeakMap<RealmCacheEntry, NavalExposureCacheEntry>()
 
-function crew({ knowledge }: CrewParams): number {
-	return MATH.piecewise({ ...CREW, x: knowledge })
+function crew({ techLevel }: CrewParams): number {
+	return MATH.piecewise({ ...CREW, x: techLevel })
 }
 
 function ships({ state, nation }: NationParams): number {
@@ -118,7 +118,7 @@ function reaches({ state, nation, waterBody }: ReachParams): boolean {
 function strength({ state, nation }: NationParams): number {
 	return (
 		ships({ state, nation }) *
-		crew({ knowledge: ECONOMY.realmKnowledge({ state, p: nation }) })
+		crew({ techLevel: ECONOMY.realmTechLevel({ state, p: nation }) })
 	)
 }
 
@@ -135,7 +135,7 @@ function coalition({
 		if (committed <= 0 || !reaches({ state, nation, waterBody })) continue
 		const force =
 			committed *
-			crew({ knowledge: ECONOMY.realmKnowledge({ state, p: nation }) })
+			crew({ techLevel: ECONOMY.realmTechLevel({ state, p: nation }) })
 		members.push({ nation, levy: 0, regular: force, force })
 		total += committed
 	}

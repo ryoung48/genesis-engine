@@ -12,7 +12,7 @@ const DEFAULT_SEED = 14963991
 const DEFAULT_YEARS = 300
 
 // Year 1800 quantile from the original 933-year history baseline.
-const DEFAULT_LATE_KNOWLEDGE_BAND = 2.366478320318625
+const DEFAULT_LATE_TECH_LEVEL_BAND = 4.296478320318625
 
 function optionsFromEnv({ env, log }: ReportEnvParams): HistoryReportOptions {
 	const era = (env.HISTORY_ERA ?? "lateMedieval") as SocietyEra
@@ -23,8 +23,8 @@ function optionsFromEnv({ env, log }: ReportEnvParams): HistoryReportOptions {
 		throw new Error("HISTORY_SEEDS must contain exactly one integer seed")
 	const years = Number(env.HISTORY_YEARS ?? DEFAULT_YEARS)
 	return {
-		lateKnowledgeBand: Number(
-			env.HISTORY_LATE_KNOWLEDGE ?? DEFAULT_LATE_KNOWLEDGE_BAND,
+		lateTechLevelBand: Number(
+			env.HISTORY_LATE_TECH_LEVEL ?? DEFAULT_LATE_TECH_LEVEL_BAND,
 		),
 		seeds: [seed],
 		era,

@@ -71,7 +71,7 @@ export interface TargetParams {
 	manpower: number
 	coastalManpower: number
 	tribal: boolean
-	knowledge: number
+	techLevel: number
 	surplus: number
 	outputPerHead: number
 	navalShare: number

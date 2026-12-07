@@ -282,12 +282,12 @@ function runSeed({
 		}).trim(),
 		generationMs,
 		engineMs,
-		initial: { ...initial, spinUp: engine.knowledgeSpinUp },
-		lateKnowledgeBand: options.lateKnowledgeBand,
+		initial,
+		lateTechLevelBand: options.lateTechLevelBand,
 		recruitment: [
 			RECRUITMENT_REPORT.snapshot({
 				engine,
-				lateKnowledgeBand: options.lateKnowledgeBand,
+				lateTechLevelBand: options.lateTechLevelBand,
 			}),
 		],
 		snapshots: [initial],
@@ -397,7 +397,7 @@ function runSeed({
 			diagnostics.recruitment.push(
 				RECRUITMENT_REPORT.snapshot({
 					engine,
-					lateKnowledgeBand: options.lateKnowledgeBand,
+					lateTechLevelBand: options.lateTechLevelBand,
 				}),
 			)
 			const recordStart = performance.now()

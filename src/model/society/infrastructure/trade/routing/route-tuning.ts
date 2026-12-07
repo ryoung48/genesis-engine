@@ -7,7 +7,7 @@ export const ROUTE_TUNING = {
 		releaseShare: 0.7,
 		minDwellBatches: 2,
 		spacing: {
-			referenceTechLevel: 1,
+			referenceTechLevel: 2.93,
 			minorKm: 60,
 			techGrowth: Math.SQRT2,
 			majorRatio: 2,

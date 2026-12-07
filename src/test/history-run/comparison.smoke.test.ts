@@ -48,7 +48,7 @@ function report(population: number): JsonObject {
 			seed: 42,
 			era: "lateMedieval",
 			requestedPoints: 20,
-			lateKnowledgeBand: 2.38,
+			lateTechLevelBand: 2.38,
 			annualTicks: [10, 20],
 			generationMs: 100,
 			engineMs: 10,

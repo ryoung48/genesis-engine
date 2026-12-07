@@ -748,7 +748,7 @@ export const GenesisView: React.FC<{
 				urbanPopulation: frame.provincePopulationUrban,
 				...(frame.markets ? { markets: frame.markets } : {}),
 				development: frame.provinceDevelopment,
-				knowledge: frame.provinceKnowledge,
+				techLevel: frame.provinceTechLevel,
 			}
 		}
 		const displayProvinces = attachEarthProvinceAreas({
