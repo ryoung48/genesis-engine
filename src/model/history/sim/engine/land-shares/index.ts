@@ -36,7 +36,7 @@ function refresh({ state }: LandSharesRefreshParams): void {
 	for (let root = 0; root < state.P; root++)
 		if (own[root] > 0) land.realmSize[realmRoot({ state, root })] += own[root]
 	const profile = TARGET_PROFILE.at({
-		elapsedYears: Math.floor(state.time / STATE.yearMs) - state.startYear,
+		leaderLevel: state.leaderLevel,
 		habitableProvinces: land.habitable,
 	})
 	land.stateHeldTarget = profile.stateHeld

@@ -41,9 +41,7 @@ function summarize({
 	let urbanPeople = 0
 	if (urban) for (let p = 0; p < urban.length; p++) urbanPeople += urban[p]
 	return {
-		requested: TECH_LEVEL.averageLevel({
-			target: generated.params.targetTechLevel,
-		}),
+		requested: generated.params.targetTechLevel,
 		settledScore: population.habitabilityScore,
 		totalPopulation: population.totalPopulation,
 		mean,

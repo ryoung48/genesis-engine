@@ -398,9 +398,7 @@ export function buildFarmingDisplayData(params: {
 		farming,
 		province: hoverProvince,
 		year: displayYear({ timeMs, world }),
-		techLevel: TECH_LEVEL.averageLevel({
-			target: world.params.targetTechLevel,
-		}),
+		leaderLevel: world.params.targetTechLevel,
 	}
 	const describeMix = (shares: WayOfLifeShares) =>
 		(["farm", "herd", "forage"] as const)

@@ -8,7 +8,7 @@ const POINTS = 30_000
 it("starts at the generated tech levels with the leader at the target", () => {
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: SEED,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: POINTS,
 	})
 	let lowest = Number.POSITIVE_INFINITY
@@ -26,7 +26,7 @@ it("starts at the generated tech levels with the leader at the target", () => {
 it("is deterministic", () => {
 	const params = {
 		seed: SEED,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: POINTS,
 	} as const
 	const first = HISTORY_RUN.createEngine(params).engine
@@ -37,7 +37,7 @@ it("is deterministic", () => {
 it("keeps the generated tech levels at the first census", () => {
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: SEED,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: POINTS,
 	})
 	const before = engine.techLevelCurrent.slice()

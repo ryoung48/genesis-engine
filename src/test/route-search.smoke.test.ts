@@ -89,7 +89,7 @@ describe("route land eligibility", () => {
 		const groupIds = LAND_ELIGIBILITY.computeGroupIds({
 			state: {
 				P: 3,
-				worldTechLevel: 2.35,
+				leaderLevel: 3.15,
 				desolate: new Uint8Array(3),
 				stateless: new Uint8Array(3),
 				regionProvince: new Int32Array([0, 1, 2, -1, 0, 1]),

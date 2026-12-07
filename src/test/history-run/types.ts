@@ -4,7 +4,7 @@ import type { CachedWorldParams } from "@/test/history-run/world-cache/types"
 
 export interface HistoryRunOptions {
 	seed: number
-	techLevel: number
+	leaderLevel: number
 	numPoints: number
 	years: number
 	summaryPath: string
@@ -35,7 +35,7 @@ export interface YearReport {
 
 export interface HistoryRunSummary {
 	seed: number
-	techLevel: number
+	leaderLevel: number
 	numPoints: number
 	provinceCount: number
 	generationMs: number
@@ -45,7 +45,7 @@ export interface HistoryRunSummary {
 
 export interface CreateEngineParams {
 	seed: number
-	techLevel: number
+	leaderLevel: number
 	numPoints: number
 	// [JUSTIFICATION] Omitted, wars use the tuned reach of 400 km.
 	reachKm?: number

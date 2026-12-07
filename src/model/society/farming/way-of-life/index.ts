@@ -24,15 +24,15 @@ function advantage({ capacity, forage }: AdvantageParams): number {
 	})
 }
 
-function prepare({ farming, techLevel }: ReaderParams): PreparedPotential {
+function prepare({ farming, leaderLevel }: ReaderParams): PreparedPotential {
 	const count = farming.settledYear.length
 	const prepared = {
 		farm: new Float64Array(count),
 		herd: new Float64Array(count),
 		capacity: new Float64Array(count),
 	}
-	const yieldFactor = FARMING_LIVING.yieldFactor({ techLevel })
-	const terrace = FARMING_GROUND.terraceShare({ techLevel })
+	const yieldFactor = FARMING_LIVING.yieldFactor({ leaderLevel })
+	const terrace = FARMING_GROUND.terraceShare({ leaderLevel })
 	for (let province = 0; province < count; province++) {
 		const forage = farming.forageDensity[province]
 		const potential = ({ fit, capacity }: PotentialParams) =>
@@ -67,8 +67,8 @@ function prepare({ farming, techLevel }: ReaderParams): PreparedPotential {
 	return prepared
 }
 
-function reader({ farming, techLevel }: ReaderParams): WayOfLifeReader {
-	const potential = prepare({ farming, techLevel })
+function reader({ farming, leaderLevel }: ReaderParams): WayOfLifeReader {
+	const potential = prepare({ farming, leaderLevel })
 	const reading = { forage: 0, farm: 0, herd: 0, density: 0 }
 	return ({ province, year }) => {
 		reading.forage = 0
@@ -124,9 +124,9 @@ function wayOfLife({
 	farming,
 	graph,
 	year,
-	techLevel,
+	leaderLevel,
 }: WayOfLifeFieldParams): WayOfLifeField {
-	const read = reader({ farming, techLevel })
+	const read = reader({ farming, leaderLevel })
 	const field: WayOfLifeField = {
 		forage: new Float32Array(graph.count),
 		farm: new Float32Array(graph.count),

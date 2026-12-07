@@ -24,7 +24,7 @@ it("keeps road endpoints below townMin visible in both marker builders and label
 	const capitalProvinces = new Set(FRAME.toRenderInputs({ frame }).seeds)
 	const urbanPop = frame.provincePopulationUrban.slice()
 	urbanPop[province] =
-		0.8 * SETTLEMENT_TUNING.at({ techLevel: engine.worldTechLevel }).townMin
+		0.8 * SETTLEMENT_TUNING.at({ leaderLevel: engine.leaderLevel }).townMin
 	const displayWorld = { ...world, urbanPopulation: urbanPop }
 	const context = {
 		clearRect: vi.fn(),
@@ -88,7 +88,7 @@ it("keeps road endpoints below townMin visible in both marker builders and label
 		endpointOnlyMarkers: [...endpoints].filter(
 			(p) =>
 				urbanPop[p] <
-				SETTLEMENT_TUNING.at({ techLevel: engine.worldTechLevel }).townMin,
+				SETTLEMENT_TUNING.at({ leaderLevel: engine.leaderLevel }).townMin,
 		).length,
 	})
 })
@@ -110,7 +110,7 @@ it("moves capital styling with the selected frame and clears extinct capitals", 
 	expect(newCapital).toBeGreaterThanOrEqual(0)
 	const urbanPop = frame.provincePopulationUrban.slice()
 	const townMin = SETTLEMENT_TUNING.at({
-		techLevel: engine.worldTechLevel,
+		leaderLevel: engine.leaderLevel,
 	}).townMin
 	urbanPop[oldCapital] = townMin
 	urbanPop[newCapital] = townMin

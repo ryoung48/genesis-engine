@@ -5,7 +5,7 @@ import type {
 
 export interface ReaderParams {
 	farming: WayOfLifeAtParams["farming"]
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface PreparedPotential {

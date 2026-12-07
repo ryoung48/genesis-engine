@@ -28,7 +28,7 @@ function isolated(p: number): boolean {
 function setup(): void {
 	engine = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 30000,
 	}).engine
 	for (const id of [...engine.activeWarIds])

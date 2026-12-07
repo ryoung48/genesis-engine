@@ -6,7 +6,7 @@ export interface TechCensusParams {
 }
 
 export interface CensusTarget {
-	worldLevel: number
+	leaderLevel: number
 	year: number
 	provinces: Pick<
 		GenesisProvinces,

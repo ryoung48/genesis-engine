@@ -4,25 +4,33 @@ import type {
 	SettlementTuning,
 } from "@/model/society/settlement-tuning/types"
 
-const TUNING_LEVELS = [2.35, 3.27, 4.24, 7.78]
+const TUNING_LEVELS = [3.15, 4.404, 5.403, 7.8]
 
-const TOWN_MIN = [1_000, 2_000, 5_000, 10_000]
+const TOWN_MIN = [1_000, 2_000, 5_000, 8_553]
 
-const CITY_MIN = [8_000, 12_000, 20_000, 50_000]
+const CITY_MIN = [8_000, 12_000, 20_000, 41_319]
 
-function at({ techLevel }: SettlementLevelParams): SettlementTuning {
+function at({ leaderLevel }: SettlementLevelParams): SettlementTuning {
 	return {
 		townMin: Math.round(
-			MATH.piecewise({ domain: TUNING_LEVELS, range: TOWN_MIN, x: techLevel }),
+			MATH.piecewise({
+				domain: TUNING_LEVELS,
+				range: TOWN_MIN,
+				x: leaderLevel,
+			}),
 		),
 		cityMin: Math.round(
-			MATH.piecewise({ domain: TUNING_LEVELS, range: CITY_MIN, x: techLevel }),
+			MATH.piecewise({
+				domain: TUNING_LEVELS,
+				range: CITY_MIN,
+				x: leaderLevel,
+			}),
 		),
 	}
 }
 
 function getSettlementRenderThresholds({
-	techLevel,
+	leaderLevel,
 }: SettlementLevelParams): readonly [
 	number,
 	number,
@@ -31,7 +39,7 @@ function getSettlementRenderThresholds({
 	number,
 	number,
 ] {
-	const { townMin } = at({ techLevel })
+	const { townMin } = at({ leaderLevel })
 	return [townMin, 10_000, 20_000, 50_000, 200_000, 1_000_000] as const
 }
 

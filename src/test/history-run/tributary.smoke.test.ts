@@ -13,7 +13,7 @@ function isolated(): {
 } {
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 30000,
 	})
 	const nations = Array.from({ length: engine.P }, (_, p) => p)

@@ -36,7 +36,7 @@ function sovereigns({ state }: TechCensusParams): Int32Array {
 }
 
 function target({ state }: TechCensusParams): CensusTarget {
-	const worldLevel = TECH_LEVEL.averageLevel({ target: leader({ state }) })
+	const leaderLevel = leader({ state })
 	const year = Math.floor(state.time / STATE.yearMs)
 	const provinces = {
 		count: state.P,
@@ -47,13 +47,13 @@ function target({ state }: TechCensusParams): CensusTarget {
 	}
 	const population = totalPopulation({ state })
 	const sovereign = sovereigns({ state })
-	const even = new Float32Array(state.P).fill(worldLevel)
+	const even = new Float32Array(state.P).fill(leaderLevel)
 	const wayOfLife = state.farming
 		? FARMING_WAY_OF_LIFE.wayOfLife({
 				farming: state.farming,
 				graph: provinces,
 				year,
-				techLevel: worldLevel,
+				leaderLevel,
 			})
 		: null
 	const foraging = Uint8Array.from({ length: state.P }, (_, p) =>
@@ -68,7 +68,7 @@ function target({ state }: TechCensusParams): CensusTarget {
 		titles: state.titles,
 	}
 	const relative = URBANIZATION.computeUrbanization({
-		worldLevel,
+		leaderLevel,
 		provinces,
 		nations,
 		population: { population, habitability: state.habitability },
@@ -79,7 +79,7 @@ function target({ state }: TechCensusParams): CensusTarget {
 		foraging,
 	})
 	return {
-		worldLevel,
+		leaderLevel,
 		year,
 		provinces,
 		population,
@@ -104,7 +104,7 @@ function assign({ state, target: at }: AssignCensusParams): void {
 		sovereign: at.sovereign,
 		farming: state.farming,
 		year: at.year,
-		techLevel: at.worldLevel,
+		leaderLevel: at.leaderLevel,
 	})
 	for (let p = 0; p < state.P; p++) {
 		if (state.desolate[p] || state.uninhabited[p]) continue
@@ -114,7 +114,7 @@ function assign({ state, target: at }: AssignCensusParams): void {
 
 function start({ state }: TechCensusParams): void {
 	const at = target({ state })
-	state.worldTechLevel = at.worldLevel
+	state.leaderLevel = at.leaderLevel
 	for (let p = 0; p < state.P; p++)
 		if (!state.desolate[p] && !state.uninhabited[p])
 			state.developmentCurrent[p] = at.development[p]
@@ -122,7 +122,7 @@ function start({ state }: TechCensusParams): void {
 
 function recompute({ state }: TechCensusParams): void {
 	const at = target({ state })
-	state.worldTechLevel = at.worldLevel
+	state.leaderLevel = at.leaderLevel
 	for (let p = 0; p < state.P; p++) {
 		if (state.desolate[p] || state.uninhabited[p]) continue
 		const gap = at.development[p] - state.developmentCurrent[p]

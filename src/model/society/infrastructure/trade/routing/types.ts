@@ -15,7 +15,7 @@ import type {
 export interface RouteWorldInput {
 	mesh: Pick<SphereMesh, "r_xyz" | "adjOffset" | "adjList">
 	params: Pick<GenesisParams, "planetRadiusKm">
-	worldTechLevel: number
+	leaderLevel: number
 	provinces: Pick<
 		GenesisProvinces,
 		"count" | "desolate" | "regionProvince" | "adjOffset" | "adjList"
@@ -27,7 +27,7 @@ export interface RouteWorldInput {
 
 export interface RouteWorld {
 	P: number
-	worldTechLevel: number
+	leaderLevel: number
 	desolate: Uint8Array
 	stateless: Uint8Array
 	regionProvince: Int32Array

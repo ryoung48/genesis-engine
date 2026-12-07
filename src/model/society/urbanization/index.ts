@@ -371,7 +371,7 @@ function computeDevelopment({
 	} = inputs.provinces
 	const { sovereign } = inputs.nations
 	const { cityMin } = SETTLEMENT_TUNING.at({
-		techLevel: inputs.worldLevel,
+		leaderLevel: inputs.leaderLevel,
 	})
 	const development = spreadDevelopment({
 		count: P,

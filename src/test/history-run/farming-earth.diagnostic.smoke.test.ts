@@ -195,7 +195,7 @@ it.skipIf(process.env.HISTORY_FARMING_EARTH !== "1")(
 				farming,
 				graph,
 				year,
-				techLevel: FARMING_EARTH.techLevelAt({ year }),
+				leaderLevel: FARMING_EARTH.leaderLevelAt({ year }),
 			})
 			fields.set(year, field)
 			return field
@@ -309,14 +309,14 @@ it.skipIf(process.env.HISTORY_FARMING_EARTH !== "1")(
 					farming,
 					areaKm2: migration.result.areaKm2,
 					graph: provinces,
-					techLevel: FARMING_EARTH.techLevelAt({ year }),
+					leaderLevel: FARMING_EARTH.leaderLevelAt({ year }),
 					year,
 				}),
 				settledShare: TECH_START.settledShareAt({
 					farming,
 					areaKm2: migration.result.areaKm2,
 					graph: provinces,
-					techLevel: FARMING_EARTH.techLevelAt({ year }),
+					leaderLevel: FARMING_EARTH.leaderLevelAt({ year }),
 					year,
 				}),
 			})),

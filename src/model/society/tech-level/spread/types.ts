@@ -15,7 +15,7 @@ export interface AssignTechLevelParams {
 	sovereign: Int32Array
 	farming: FarmingResult | null
 	year: number
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface SmoothRuralParams {
@@ -25,19 +25,10 @@ export interface SmoothRuralParams {
 	urbanPopulation: Float32Array
 }
 
-export interface LeaderLevelParams {
-	techLevel: number
-}
-
-export interface AverageLevelParams {
-	target: number
-}
-
 export interface StretchParams {
 	values: Float32Array
 	settled: number[]
-	techLevel: number
-	leaders: number
+	leaderLevel: number
 	caps: Float32Array
 }
 

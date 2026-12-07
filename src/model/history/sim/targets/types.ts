@@ -1,5 +1,5 @@
 export interface TargetProfileParams {
-	elapsedYears: number
+	leaderLevel: number
 	habitableProvinces: number
 }
 
@@ -15,16 +15,4 @@ export interface ContactShareParams {
 
 export interface SizeBucketParams {
 	size: number
-}
-
-export interface InterpolateParams {
-	years: number[]
-	values: number[]
-	year: number
-}
-
-export interface InterpolateRowsParams {
-	years: number[]
-	rows: number[][]
-	year: number
 }

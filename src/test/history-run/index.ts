@@ -27,15 +27,13 @@ const DEFAULT_SEED = 14963991
 const DEFAULT_YEARS = 50
 
 function optionsFromEnv({ env, log }: EnvParams): HistoryRunOptions {
-	const techLevel = Number(
-		env.HISTORY_TECH_LEVEL ?? TECH_LEVEL.defaultTechLevel,
-	)
-	if (!Number.isFinite(techLevel) || techLevel < 0 || techLevel > 7.78)
-		throw new Error("HISTORY_TECH_LEVEL must be a number from 0 to 7.78")
+	const leaderLevel = Number(env.HISTORY_TECH_LEVEL ?? TECH_LEVEL.defaultTarget)
+	if (!Number.isFinite(leaderLevel) || leaderLevel < 0 || leaderLevel > 7.8)
+		throw new Error("HISTORY_TECH_LEVEL must be a number from 0 to 7.8")
 	const years = Number(env.HISTORY_YEARS ?? DEFAULT_YEARS)
 	return {
 		seed: Number(env.HISTORY_SEED ?? DEFAULT_SEED),
-		techLevel,
+		leaderLevel,
 		numPoints: Number(env.HISTORY_POINTS ?? DEFAULT_WORLD_PARAMS.numPoints),
 		years,
 		summaryPath: HISTORY_OUTPUT.path({ env, years, kind: "pipeline" }),
@@ -68,7 +66,7 @@ function countEngine({ engine }: { engine: EngineState }): {
 
 function build({
 	seed,
-	techLevel,
+	leaderLevel,
 	numPoints,
 	reachKm,
 	cohesionStep,
@@ -79,9 +77,7 @@ function build({
 		params: {
 			...DEFAULT_WORLD_PARAMS,
 			seed,
-			targetTechLevel: TECH_LEVEL.leaderLevel({
-				techLevel,
-			}),
+			targetTechLevel: leaderLevel,
 			numPoints,
 			tideLock: null,
 		},
@@ -153,10 +149,10 @@ function createFreshEngine(params: CreateEngineParams): CreatedEngine {
 }
 
 function run(options: HistoryRunOptions): HistoryRunSummary {
-	const { seed, techLevel, numPoints, years, log } = options
+	const { seed, leaderLevel, numPoints, years, log } = options
 	const { generated, engine, generationMs, engineMs } = createFreshEngine({
 		seed,
-		techLevel,
+		leaderLevel,
 		numPoints,
 	})
 	const recordStart = performance.now()
@@ -170,7 +166,7 @@ function run(options: HistoryRunOptions): HistoryRunSummary {
 	JOURNAL.releaseSent(engine)
 	const initMs = engineMs + performance.now() - recordStart
 	log(
-		`seed ${seed} tech level ${techLevel} points ${numPoints} provinces ${engine.P} generation ${generationMs.toFixed(0)}ms init ${initMs.toFixed(0)}ms`,
+		`seed ${seed} tech level ${leaderLevel} points ${numPoints} provinces ${engine.P} generation ${generationMs.toFixed(0)}ms init ${initMs.toFixed(0)}ms`,
 	)
 	log(
 		"year   tick  frame  nations  wars(rebel)  striped  occupied  recNations  provEvents  diploEvents  titleEvents",
@@ -242,7 +238,7 @@ function run(options: HistoryRunOptions): HistoryRunSummary {
 
 	const summary: HistoryRunSummary = {
 		seed,
-		techLevel,
+		leaderLevel,
 		numPoints,
 		provinceCount: engine.P,
 		generationMs,

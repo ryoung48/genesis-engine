@@ -9,7 +9,7 @@ import { ROUTE_FIXTURE } from "@/test/history-run/route-fixture"
 it("promotes, demotes and releases with exact reference counts and transition counters", () => {
 	const { state, inputs } = ROUTE_FIXTURE.create({ sea: false, landCount: 2 })
 	const threshold = routePopulationThresholds(
-		state.world.worldTechLevel,
+		state.world.leaderLevel,
 	).majorSettlementMin
 	inputs.urbanPopulation[0] = threshold + 1
 	ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation })
@@ -91,7 +91,7 @@ it("retries sea rejections only when the length limit first rises", () => {
 	).toBe(1)
 	expect(state.pairs[2].rejected.get(1)).toBe(2500)
 	inputs.urbanPopulation[0] = routePopulationThresholds(
-		state.world.worldTechLevel,
+		state.world.leaderLevel,
 	).shortRouteMaxPop
 	const retry = ROUTES.advance({
 		state,
@@ -105,7 +105,7 @@ it("retries sea rejections only when the length limit first rises", () => {
 		ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation }).searched,
 	).toBe(0)
 	inputs.urbanPopulation[0] = routePopulationThresholds(
-		state.world.worldTechLevel,
+		state.world.leaderLevel,
 	).shortRouteMaxPop
 	expect(
 		ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation }).searched,

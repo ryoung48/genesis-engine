@@ -51,7 +51,7 @@ function create({
 }: DistrictFixtureParams): DistrictFixture {
 	const { engine: state } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 3000,
 	})
 	const rng = HISTORY_RNG.createHistoryRng(1729)

@@ -2,7 +2,6 @@ import { MATH } from "@/model/shared/math/core"
 import { PARALLEL } from "@/model/shared/parallel"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { MIGRATION } from "@/model/society/migration"
-import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
 	AgrarianYearsKernelParams,
 	FarmingAgeParams,
@@ -17,26 +16,27 @@ import type {
 	TimelineParams,
 } from "@/model/society/tech-level/start-year/types"
 
-// World average TL 0 (leading 0.5, Earth around 10,000 BCE) is the dawn of
-// farming, so its target is no farming experience at all.
+// Leading TL 0.5 (Earth around 10,000 BCE) is the dawn of farming, so its
+// target is no farming experience at all.
 const FARMING_AGE_TARGET = {
-	domain: [0, 0.5, 1, 1.8, 2.35, 3],
+	domain: [0.5, 1.4, 2, 2.5, 3.15, 4.1],
 	range: [0, 2429, 4050, 4871, 5580, 5997],
 }
 // Before farming, years back from the planet's first farming, as Earth ran
-// back from about 10,000 BCE: world average -0.25 (leading 0.25) is about
-// 20,000 BCE, when the Levant's Epipalaeolithic was under way (c. 23,000 cal BP
-// on; Maher, Richter and Stock 2012), and -0.5 (leading 0) is about 50,000 BCE,
-// after modern humans left Africa about 60,000 years ago (Mellars 2006).
+// back from about 10,000 BCE: leading TL 0.25 is about 20,000 BCE, when the
+// Levant's Epipalaeolithic was under way (c. 23,000 cal BP on; Maher, Richter
+// and Stock 2012), and 0 is about 50,000 BCE, after modern humans left Africa
+// about 60,000 years ago (Mellars 2006).
 const YEARS_BEFORE_FARMING = {
-	domain: [-0.5, -0.25, 0],
+	domain: [0, 0.25, 0.5],
 	range: [40_000, 10_000, 0],
 }
-const AGRARIAN_LIMIT = 3
+const AGRARIAN_LIMIT = 4.1
 const YEARS_AFTER_AGRARIAN = {
-	domain: [3, 3.8, 5, 6, 7.3, 7.8],
-	range: [0, 300, 400, 450, 500, 525],
+	domain: [4.1, 5, 6.1, 7, 7.8],
+	range: [0, 300, 400, 450, 483.33],
 }
+const FIRST_FARMING_LEVEL = 0.5
 const SCAN_STEP_YEARS = 50
 
 function measureFarmingAge({
@@ -129,7 +129,7 @@ function farms(params: FarmsParams): boolean {
 function agrarianYear({ horizonYear, ...timeline }: StartYearParams): number {
 	return firstYear({
 		measure: farmingAgeMeasure(timeline),
-		target: MATH.piecewise({ ...FARMING_AGE_TARGET, x: timeline.techLevel }),
+		target: MATH.piecewise({ ...FARMING_AGE_TARGET, x: timeline.leaderLevel }),
 		from: firstFarmingYear({ ...timeline, horizonYear }),
 		to: horizonYear,
 	})
@@ -140,7 +140,7 @@ function solveStartYear({
 	areaKm2,
 	graph,
 	horizonYear,
-	techLevel,
+	leaderLevel,
 	solved,
 }: SolveStartYearParams): number {
 	const firstFarming = firstFarmingYear({ farming, graph, horizonYear })
@@ -156,16 +156,16 @@ function solveStartYear({
 	// A world that never farms has no farming age to reach: it counts from when
 	// migration has run its course.
 	const hasFarming = farms({ farming, graph, horizonYear })
-	if (techLevel < 0)
+	if (leaderLevel < FIRST_FARMING_LEVEL)
 		return Math.max(
 			firstSettled,
 			Math.round(
 				(hasFarming ? firstFarming : (lastSettled ?? horizonYear)) -
-					MATH.piecewise({ ...YEARS_BEFORE_FARMING, x: techLevel }),
+					MATH.piecewise({ ...YEARS_BEFORE_FARMING, x: leaderLevel }),
 			),
 		)
 	if (!hasFarming) return lastSettled ?? horizonYear
-	const agrarianLevel = Math.min(techLevel, AGRARIAN_LIMIT)
+	const agrarianLevel = Math.min(leaderLevel, AGRARIAN_LIMIT)
 	const agrarian =
 		solved.get(agrarianLevel) ??
 		agrarianYear({
@@ -173,13 +173,13 @@ function solveStartYear({
 			areaKm2,
 			graph,
 			horizonYear,
-			techLevel: agrarianLevel,
+			leaderLevel: agrarianLevel,
 		})
 	solved.set(agrarianLevel, agrarian)
-	return techLevel <= AGRARIAN_LIMIT
+	return leaderLevel <= AGRARIAN_LIMIT
 		? agrarian
 		: Math.round(
-				agrarian + MATH.piecewise({ ...YEARS_AFTER_AGRARIAN, x: techLevel }),
+				agrarian + MATH.piecewise({ ...YEARS_AFTER_AGRARIAN, x: leaderLevel }),
 			)
 }
 
@@ -195,7 +195,7 @@ function agrarianYearsKernel({
 	...timeline
 }: AgrarianYearsKernelParams): void {
 	for (let i = start; i < end; i++)
-		years[i] = agrarianYear({ ...timeline, techLevel: levels[i] })
+		years[i] = agrarianYear({ ...timeline, leaderLevel: levels[i] })
 }
 
 // The farming-age searches are independent, so each level can take its own
@@ -242,26 +242,23 @@ function solveAgrarianYears({
 }
 
 function targetYears({ targets, ...timeline }: TargetYearsParams): number[] {
-	const techLevels = targets.map((target) =>
-		TECH_LEVEL.averageLevel({ target }),
-	)
 	const levels = new Set(
-		techLevels
-			.filter((techLevel) => techLevel >= 0)
-			.map((techLevel) => Math.min(techLevel, AGRARIAN_LIMIT)),
+		targets
+			.filter((leaderLevel) => leaderLevel >= FIRST_FARMING_LEVEL)
+			.map((leaderLevel) => Math.min(leaderLevel, AGRARIAN_LIMIT)),
 	)
 	const solved = farms(timeline)
 		? solveAgrarianYears({ ...timeline, levels: [...levels] })
 		: new Map<number, number>()
-	return techLevels.map((techLevel) =>
-		solveStartYear({ ...timeline, techLevel, solved }),
+	return targets.map((leaderLevel) =>
+		solveStartYear({ ...timeline, leaderLevel, solved }),
 	)
 }
 
 function targetYear({ target, ...timeline }: TargetYearParams): number {
 	return startYear({
 		...timeline,
-		techLevel: TECH_LEVEL.averageLevel({ target }),
+		leaderLevel: target,
 	})
 }
 

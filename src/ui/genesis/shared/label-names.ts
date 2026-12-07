@@ -40,7 +40,7 @@ export function buildSettlementLabelNames({
 	)
 		return null
 	const { townMin } = SETTLEMENT_TUNING.at({
-		techLevel: TECH_LEVEL.worldLevel({
+		leaderLevel: TECH_LEVEL.leaderOrDefault({
 			target: world.params?.targetTechLevel,
 		}),
 	})

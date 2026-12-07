@@ -619,7 +619,7 @@ function* generateGenesisSteps({
 	const infrastructureTiming: StageTiming[] = []
 	const { provinces, population } = post
 	const { nations, landmarks } = provinceSociety
-	const techLevel = TECH_LEVEL.averageLevel({ target: params.targetTechLevel })
+	const leaderLevel = params.targetTechLevel
 	const urbanization = TIMING.measure({
 		stage: "urbanization",
 		timings: infrastructureTiming,
@@ -635,7 +635,7 @@ function* generateGenesisSteps({
 						farming,
 						graph: provinces,
 						year: population.startYear,
-						techLevel,
+						leaderLevel,
 					})
 				: null
 			const foraging = Uint8Array.from({ length: provinces.count }, (_, p) =>
@@ -646,14 +646,14 @@ function* generateGenesisSteps({
 			)
 			const even = {
 				...population,
-				techLevel: new Float32Array(provinces.count).fill(techLevel),
+				techLevel: new Float32Array(provinces.count).fill(leaderLevel),
 			}
 			const ungoverned: GenesisNationHierarchy = {
 				...nations,
 				governmentType: undefined,
 			}
 			const relative = URBANIZATION.computeUrbanization({
-				worldLevel: techLevel,
+				leaderLevel,
 				provinces,
 				nations: ungoverned,
 				population: even,
@@ -678,7 +678,7 @@ function* generateGenesisSteps({
 					sovereign: nations.sovereign,
 					farming: post.farming,
 					year: population.startYear,
-					techLevel,
+					leaderLevel,
 				}),
 			)
 			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
@@ -710,7 +710,7 @@ function* generateGenesisSteps({
 					olderColonyShare: GOVERNMENT_TABLES.olderColonialShare({
 						leadingTechLevel: params.targetTechLevel,
 					}),
-					newestLandShare: COLONIAL.newestLandShare({ techLevel }),
+					newestLandShare: COLONIAL.newestLandShare({ leaderLevel }),
 					contactYear: population.contactYear,
 					arrivalYear: population.arrivalYear,
 					nationColonizer: nations.nationColonizer,
@@ -724,7 +724,7 @@ function* generateGenesisSteps({
 				})
 			GOVERNMENT.fix({ ...government, colonyRoot })
 			return URBANIZATION.computeUrbanization({
-				worldLevel: techLevel,
+				leaderLevel,
 				provinces,
 				nations,
 				population,
@@ -745,7 +745,7 @@ function* generateGenesisSteps({
 							world: {
 								mesh,
 								params,
-								worldTechLevel: techLevel,
+								leaderLevel,
 								provinces,
 								nations,
 								landmarks,

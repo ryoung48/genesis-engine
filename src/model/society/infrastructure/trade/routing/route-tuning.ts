@@ -41,8 +41,8 @@ export const ROUTE_TUNING = {
 	},
 } as const
 
-export function routePopulationThresholds(techLevel: number) {
-	const tuning = SETTLEMENT_TUNING.at({ techLevel })
+export function routePopulationThresholds(leaderLevel: number) {
+	const tuning = SETTLEMENT_TUNING.at({ leaderLevel })
 	return {
 		majorSettlementMin: tuning.cityMin * 2,
 		minorSettlementMin: tuning.townMin,

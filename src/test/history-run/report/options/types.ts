@@ -1,6 +1,6 @@
 export interface HistoryReportOptions {
 	seeds: number[]
-	techLevel: number
+	leaderLevel: number
 	numPoints: number
 	years: number
 	lateTechLevelBand: number

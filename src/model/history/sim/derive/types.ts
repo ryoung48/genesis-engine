@@ -15,7 +15,7 @@ export interface DeriveSocietyParams {
 	r_xyz: Float32Array
 	seed: number
 	planetRadiusKm: number
-	techLevel: number
+	leaderLevel: number
 	// [JUSTIFICATION] undefined outside statehood-gated pipelines -- means "all non-desolate provinces qualify".
 	settledMask: Uint8Array | undefined
 	// [JUSTIFICATION] undefined outside statehood-gated pipelines -- means "all non-desolate provinces qualify".

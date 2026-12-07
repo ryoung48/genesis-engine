@@ -31,5 +31,5 @@ export interface GroundFits {
 }
 
 export interface TerraceShareParams {
-	techLevel: number
+	leaderLevel: number
 }

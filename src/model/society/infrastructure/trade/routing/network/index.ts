@@ -30,7 +30,7 @@ function toRouteWorld(input: RouteWorldInput): RouteWorld {
 	}
 	return {
 		P: provinces.count,
-		worldTechLevel: input.worldTechLevel,
+		leaderLevel: input.leaderLevel,
 		desolate: provinces.desolate,
 		stateless,
 		regionProvince: provinces.regionProvince,

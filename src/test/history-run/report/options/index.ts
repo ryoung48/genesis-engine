@@ -14,11 +14,9 @@ const DEFAULT_YEARS = 300
 const DEFAULT_LATE_TECH_LEVEL_BAND = 4.296478320318625
 
 function optionsFromEnv({ env, log }: ReportEnvParams): HistoryReportOptions {
-	const techLevel = Number(
-		env.HISTORY_TECH_LEVEL ?? TECH_LEVEL.defaultTechLevel,
-	)
-	if (!Number.isFinite(techLevel) || techLevel < 0 || techLevel > 7.78)
-		throw new Error("HISTORY_TECH_LEVEL must be a number from 0 to 7.78")
+	const leaderLevel = Number(env.HISTORY_TECH_LEVEL ?? TECH_LEVEL.defaultTarget)
+	if (!Number.isFinite(leaderLevel) || leaderLevel < 0 || leaderLevel > 7.8)
+		throw new Error("HISTORY_TECH_LEVEL must be a number from 0 to 7.8")
 	const seed = Number(env.HISTORY_SEEDS ?? DEFAULT_SEED)
 	if (!Number.isInteger(seed) || env.HISTORY_SEEDS?.trim() === "")
 		throw new Error("HISTORY_SEEDS must contain exactly one integer seed")
@@ -28,7 +26,7 @@ function optionsFromEnv({ env, log }: ReportEnvParams): HistoryReportOptions {
 			env.HISTORY_LATE_TECH_LEVEL ?? DEFAULT_LATE_TECH_LEVEL_BAND,
 		),
 		seeds: [seed],
-		techLevel,
+		leaderLevel,
 		numPoints: Number(env.HISTORY_POINTS ?? DEFAULT_WORLD_PARAMS.numPoints),
 		years,
 		startYear: env.HISTORY_START ? Number(env.HISTORY_START) : undefined,

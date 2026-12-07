@@ -26,10 +26,10 @@ const SOIL_REF = 0.5
 // Topography's hill rule (elevation > 0.1 km): lower land is flat at any score.
 const LOW_LAND_KM = 0.1
 // Terraces come in between the 3rd millennium BCE highland terraces of Yemen
-// (average tech level 0.5, about -3000 on the Earth timeline) and the dated
-// terrace settlements of southern Peru (1.6, about -250). See
+// (leading TL 1.4, about -3000 on the Earth timeline) and the dated
+// terrace settlements of southern Peru (2.375, about -250). See
 // plans/farming-slope-terraces.md.
-const TERRACE_TECH = { edge0: 0.5, edge1: 1.6 }
+const TERRACE_TECH = { edge0: 1.4, edge1: 2.375 }
 
 function groundFactor({ slope, edges }: GroundFactorParams): number {
 	return 1 - MAX_SLOPE_LOSS * MATH.smoothstep({ ...edges, x: slope })
@@ -90,8 +90,8 @@ function fits({ climateFit, ground }: GroundFitsParams): GroundFits {
 	}
 }
 
-function terraceShare({ techLevel }: TerraceShareParams): number {
-	return MATH.smoothstep({ ...TERRACE_TECH, x: techLevel })
+function terraceShare({ leaderLevel }: TerraceShareParams): number {
+	return MATH.smoothstep({ ...TERRACE_TECH, x: leaderLevel })
 }
 
 export const FARMING_GROUND = { provinceGround, fits, terraceShare }

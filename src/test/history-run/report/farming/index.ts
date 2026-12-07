@@ -2,7 +2,6 @@ import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import type { WayOfLife, WayOfLifeShares } from "@/model/society/farming/types"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { MIGRATION } from "@/model/society/migration"
-import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
 	FarmingReport,
 	FarmingReportParams,
@@ -18,7 +17,7 @@ import { REPORT_STATISTICS } from "@/test/history-run/report/statistics"
 
 const REPORT_YEARS = [-5000, 1, 1000, 1500]
 const WAYS: WayOfLife[] = ["uninhabited", "forage", "farm", "herd"]
-const TERRACE_REPORT_TECH_LEVELS = [0.5, 1, 1.6]
+const TERRACE_REPORT_TECH_LEVELS = [1.4, 2, 2.375]
 const TERRACE_REPORT_YEAR = 1500
 const HALF = 0.5
 const HILL = CLASSIFICATION.topoHill
@@ -90,7 +89,7 @@ function meanShares({
 		farming,
 		graph: provinces,
 		year: TERRACE_REPORT_YEAR,
-		techLevel,
+		leaderLevel: techLevel,
 	})
 	let weight = 0
 	for (const p of settled) {
@@ -144,9 +143,7 @@ function summarize({ generated }: FarmingReportParams): FarmingReport | null {
 			farming,
 			graph: provinces,
 			year,
-			techLevel: TECH_LEVEL.averageLevel({
-				target: generated.params.targetTechLevel,
-			}),
+			leaderLevel: generated.params.targetTechLevel,
 		})
 		for (const province of settled)
 			counts[FARMING_WAY_OF_LIFE.modeOf({ field, province })]++

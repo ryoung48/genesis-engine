@@ -69,7 +69,7 @@ export interface RampParams {
 }
 
 export interface YieldFactorParams {
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface PastoralYearParams {

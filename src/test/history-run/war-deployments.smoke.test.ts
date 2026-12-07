@@ -9,7 +9,7 @@ import { HISTORY_RUN } from "@/test/history-run"
 it("weights shared deployments and carries losses into the next battle", () => {
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 30000,
 	})
 	const war = engine.wars.find(
@@ -108,7 +108,7 @@ it("weights shared deployments and carries losses into the next battle", () => {
 it("changes each side's losses when the battle outcome changes", () => {
 	const options = {
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 30000,
 	}
 	const winning = HISTORY_RUN.createEngine(options).engine

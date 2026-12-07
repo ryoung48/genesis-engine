@@ -47,7 +47,7 @@ export interface CrossingsKernelParams
 
 export interface Gate {
 	upToKm: number
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface GateYearParams {

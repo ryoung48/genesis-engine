@@ -2,11 +2,12 @@ import { MATH } from "@/model/shared/math/core"
 import { TECH_SPREAD } from "@/model/society/tech-level/spread"
 import type {
 	KardashevParams,
+	LeaderLevelParams,
+	LeaderOrDefaultParams,
 	LogLinearParams,
 	RealmLevelsParams,
 	SizePlan,
 	TechLevelParams,
-	WorldLevelParams,
 	WorldPower,
 	WorldPowerParams,
 } from "@/model/society/tech-level/types"
@@ -38,7 +39,9 @@ const LARGEST_CITY = {
 }
 
 const STATE_HELD = {
-	domain: [0, 0.19, 0.5, 0.56, 0.8, 1, 1.8, 2.1, 2.35, 2.45, 3.5, 5.1, 7.8],
+	domain: [
+		0, 0.84, 1.4, 1.472, 1.76, 2, 2.5, 2.855, 3.15, 3.296, 4.662, 6.19, 7.8,
+	],
 	range: [
 		0, 0, 0.002, 0.005, 0.02, 0.05, 0.3285, 0.3669, 0.4635, 0.4682, 0.7191, 1,
 		1,
@@ -46,17 +49,7 @@ const STATE_HELD = {
 }
 
 const SIZE_ANCHORS = [
-	0.19,
-	0.56,
-	1.8,
-	2.1,
-	2.35,
-	2.45,
-	3.0,
-	3.27,
-	3.5,
-	5.1,
-	TECH_SPREAD.averageLevel({ target: 7.8 }),
+	0.84, 1.472, 2.5, 2.855, 3.15, 3.296, 4.1, 4.404, 4.662, 6.19, 7.8,
 ]
 
 const SIZE_SHARES: number[][] = [
@@ -87,16 +80,14 @@ const SIZE_BUCKETS_BY_SHARE: [number, number][] = [
 	[101, 250],
 ]
 
-const DEFAULT_TECH_LEVEL = 2.35
+const DEFAULT_LEADER_LEVEL = 3.15
 
-const FIRST_NATION_LEVEL = 0.19
+const FIRST_NATION_LEVEL = 0.84
 
 const MIGRATION_FALLOFF = {
-	domain: [0, 0.19, 0.56, 1.42, 2.35],
+	domain: [0.5, 0.84, 1.472, 2.263, 3.15],
 	range: [12, 8, 5, 3, 1.5],
 }
-
-const MAX_TECH_LEVEL = 12
 
 const DESCRIPTOR_INDEX = {
 	domain: [0, 1, 2, 3, 4, 5, 6, 7],
@@ -140,11 +131,8 @@ function logLinear({ domain, range, x }: LogLinearParams): number {
 	)
 }
 
-function worldPopulation({ techLevel }: TechLevelParams): number {
-	return logLinear({
-		...WORLD_POPULATION_BY_LEADERS,
-		x: TECH_SPREAD.leaderLevel({ techLevel }),
-	})
+function worldPopulation({ leaderLevel }: LeaderLevelParams): number {
+	return logLinear({ ...WORLD_POPULATION_BY_LEADERS, x: leaderLevel })
 }
 
 function watts({ techLevel }: TechLevelParams): number {
@@ -166,8 +154,8 @@ function largestCity({ techLevel }: TechLevelParams): number {
 	return logLinear({ ...LARGEST_CITY, x: techLevel })
 }
 
-function stateHeld({ techLevel }: TechLevelParams): number {
-	return MATH.piecewise({ ...STATE_HELD, x: techLevel })
+function stateHeld({ leaderLevel }: LeaderLevelParams): number {
+	return MATH.piecewise({ ...STATE_HELD, x: leaderLevel })
 }
 
 function describe({ techLevel }: TechLevelParams): string {
@@ -177,19 +165,19 @@ function describe({ techLevel }: TechLevelParams): string {
 	return name
 }
 
-function sizePlan({ techLevel }: TechLevelParams): SizePlan {
+function sizePlan({ leaderLevel }: LeaderLevelParams): SizePlan {
 	const shares = SIZE_BUCKETS_BY_SHARE.map((_, bucket) =>
 		MATH.piecewise({
 			domain: SIZE_ANCHORS,
 			range: SIZE_SHARES.map((row) => row[bucket]),
-			x: techLevel,
+			x: leaderLevel,
 		}),
 	)
 	const upper = Math.round(
 		MATH.piecewise({
 			domain: SIZE_ANCHORS,
 			range: LARGEST_BUCKET_UPPER,
-			x: techLevel,
+			x: leaderLevel,
 		}),
 	)
 	const buckets = SIZE_BUCKETS_BY_SHARE.map(
@@ -211,18 +199,16 @@ function realmLevels({
 	)
 }
 
-function worldLevel({ target }: WorldLevelParams): number {
-	return target === undefined
-		? DEFAULT_TECH_LEVEL
-		: TECH_SPREAD.averageLevel({ target })
+function leaderOrDefault({ target }: LeaderOrDefaultParams): number {
+	return target === undefined ? DEFAULT_LEADER_LEVEL : target
 }
 
-function migrationFalloff({ techLevel }: TechLevelParams): number {
-	return MATH.piecewise({ ...MIGRATION_FALLOFF, x: techLevel })
+function migrationFalloff({ leaderLevel }: LeaderLevelParams): number {
+	return MATH.piecewise({ ...MIGRATION_FALLOFF, x: leaderLevel })
 }
 
-function hasNations({ techLevel }: TechLevelParams): boolean {
-	return techLevel >= FIRST_NATION_LEVEL
+function hasNations({ leaderLevel }: LeaderLevelParams): boolean {
+	return leaderLevel >= FIRST_NATION_LEVEL
 }
 
 function worldPower({ population, techLevel }: WorldPowerParams): WorldPower {
@@ -245,15 +231,11 @@ export const TECH_LEVEL = {
 	largestCity,
 	stateHeld,
 	sizePlan,
-	worldLevel,
+	leaderOrDefault,
 	migrationFalloff,
 	hasNations,
 	describe,
 	realmLevels,
 	assign: TECH_SPREAD.assign,
-	leaderLevel: TECH_SPREAD.leaderLevel,
-	averageLevel: TECH_SPREAD.averageLevel,
-	defaultTarget: TECH_SPREAD.leaderLevel({ techLevel: DEFAULT_TECH_LEVEL }),
-	defaultTechLevel: DEFAULT_TECH_LEVEL,
-	maxTechLevel: MAX_TECH_LEVEL,
+	defaultTarget: DEFAULT_LEADER_LEVEL,
 }

@@ -18,7 +18,7 @@ const POINTS = 204000
 function create() {
 	return HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: POINTS,
 	})
 }
@@ -46,47 +46,42 @@ describe("target profile", () => {
 	})
 
 	it("sums every size row to one hundred percent", () => {
-		for (const elapsedYears of [0, 199, 433, 834, 933])
+		for (const leaderLevel of [0, 0.84, 2.5, 3.15, 4.662, 6.19, 7.8])
 			expect(
 				TARGET_PROFILE.at({
-					elapsedYears,
+					leaderLevel,
 					habitableProvinces: 10974,
 				}).sizeShares.reduce((sum, share) => sum + share, 0),
 			).toBeCloseTo(1, 10)
 	})
 
-	it("starts from the first profile at the default tech level", () => {
-		const plan = TECH_LEVEL.sizePlan({ techLevel: TECH_LEVEL.defaultTechLevel })
-		const profile = TARGET_PROFILE.at({
-			elapsedYears: 0,
-			habitableProvinces: 10974,
-		})
-		const shares = [...plan.percentages].reverse()
-		shares.forEach((share, b) =>
-			expect(share).toBeCloseTo(profile.sizeShares[b], 4),
-		)
-		expect(plan.buckets[0]).toEqual([101, 250])
+	it("reads the state-held and size shares from the leading TL tables", () => {
+		for (const leaderLevel of [0, 0.84, 1.76, 3.15, 4.662, 7.8]) {
+			const profile = TARGET_PROFILE.at({
+				leaderLevel,
+				habitableProvinces: 10974,
+			})
+			const plan = TECH_LEVEL.sizePlan({ leaderLevel })
+			expect(profile.stateHeld).toBe(TECH_LEVEL.stateHeld({ leaderLevel }))
+			;[...plan.percentages]
+				.reverse()
+				.forEach((share, b) => expect(profile.sizeShares[b]).toBe(share))
+		}
 		expect(
-			TECH_LEVEL.stateHeld({ techLevel: TECH_LEVEL.defaultTechLevel }),
-		).toBeCloseTo(profile.stateHeld, 10)
+			TARGET_PROFILE.at({ leaderLevel: 3.15, habitableProvinces: 10974 })
+				.stateHeld,
+		).toBeCloseTo(0.4635, 4)
 	})
 
-	it("interpolates the state-held share and steps the size ceiling", () => {
-		const at = (elapsedYears: number) =>
-			TARGET_PROFILE.at({ elapsedYears, habitableProvinces: 10974 })
-		expect(at(0).stateHeld).toBeCloseTo(0.4635, 4)
-		expect(at(199).stateHeld).toBeCloseTo(0.6, 10)
-		expect(at(933).stateHeld).toBeCloseTo(0.864, 3)
-		expect(at(198).ceiling).toBe(809)
-		expect(at(199).ceiling).toBe(1870)
-		expect(at(834).ceiling).toBe(2014)
-	})
-
-	it("scales the ceiling with the habitable province count", () => {
-		expect(
-			TARGET_PROFILE.at({ elapsedYears: 633, habitableProvinces: 5487 })
-				.ceiling,
-		).toBe(935)
+	it("steps the size ceiling by leading TL and scales it with habitable provinces", () => {
+		const at = (leaderLevel: number, habitableProvinces = 10974) =>
+			TARGET_PROFILE.at({ leaderLevel, habitableProvinces }).ceiling
+		expect(at(2.8)).toBe(500)
+		expect(at(2.855)).toBe(809)
+		expect(at(3.3)).toBe(1870)
+		expect(at(4.662)).toBe(2014)
+		expect(at(6.19)).toBe(2189)
+		expect(at(4.662, 5487)).toBe(1007)
 	})
 })
 
@@ -105,7 +100,7 @@ describe("generated land status", () => {
 			expect(engine.settledYear[p]).toBeLessThanOrEqual(engine.startYear)
 		}
 		const target = TARGET_PROFILE.at({
-			elapsedYears: 0,
+			leaderLevel: TECH_LEVEL.defaultTarget,
 			habitableProvinces: habitable,
 		})
 		const targetCount = Math.round(target.stateHeld * (habitable - uninhabited))
@@ -149,7 +144,7 @@ describe("generated land status", () => {
 			held += size
 		}
 		const target = TARGET_PROFILE.at({
-			elapsedYears: 0,
+			leaderLevel: TECH_LEVEL.defaultTarget,
 			habitableProvinces: held,
 		})
 		sizes.forEach((size, b) =>
