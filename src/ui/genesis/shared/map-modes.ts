@@ -15,6 +15,7 @@ export type SocietyMapMode =
 	| "migration"
 	| "farming"
 	| "wayOfLife"
+	| "disease"
 
 export type PopulationSocietyMode =
 	| "density"
@@ -24,6 +25,7 @@ export type PopulationSocietyMode =
 	| "development"
 	| "knowledge"
 	| "techLevel"
+	| "disease"
 
 export type ReligionMapMode = "religions" | "types"
 
@@ -233,6 +235,7 @@ export const POPULATION_MAP_MODE_OPTIONS: ReadonlyArray<
 	["development", "Development"],
 	["knowledge", "Knowledge"],
 	["techLevel", "Tech level"],
+	["disease", "Disease"],
 ]
 
 export function isPopulationSocietyMode(

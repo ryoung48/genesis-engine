@@ -2,6 +2,7 @@ import { PROVINCE_STATUS } from "@/model/history/record/status"
 import { DERIVE } from "@/model/history/sim/engine/derive"
 import { TREASURY_BUDGET } from "@/model/history/sim/engine/economy/treasury-budget"
 import { EVENT_HEAP, EventHeap } from "@/model/history/sim/engine/event-heap"
+import { DISEASE } from "@/model/history/sim/engine/events/disease"
 import { SIEGE } from "@/model/history/sim/engine/events/siege"
 import { CORONATION_COUNTERS } from "@/model/history/sim/engine/events/succession/coronation/counters"
 import { FIELDS } from "@/model/history/sim/engine/fields"
@@ -1088,6 +1089,7 @@ function createHistoryState({
 		},
 		roads: null,
 		roadsLastBatchTime: 0,
+		disease: DISEASE.createState({ provinceCount: P, seed }),
 		landmarks: landmarks
 			? {
 					...landmarks,

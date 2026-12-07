@@ -1,4 +1,5 @@
 import React from "react"
+import type { WorldFrame } from "@/model/history/world-frame/types"
 import { TEXT } from "@/model/shared/text"
 import type { SerializedRoutes } from "@/model/society/infrastructure/transport/types"
 import { TIMEZONE } from "@/model/society/timezone"
@@ -84,6 +85,7 @@ import {
 	getDataVariant,
 } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
+import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import {
 	getMapModePrimary,
 	type SocietyMapMode,
@@ -112,6 +114,7 @@ interface DemographicEntry {
 }
 
 interface InfoPanelProps {
+	historyFrame: WorldFrame | null
 	hoverInfo: HoverInfo | null
 	hoverElevationKm: number | null
 	hoverTopography: string | null
@@ -254,6 +257,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	colorMode,
 	dangerSubMode,
 	populationMode,
+	historyFrame,
 	dataVariant,
 	displayMonth,
 	clockMonthMode,
@@ -445,6 +449,23 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 				getProvinceName: (id) => getProvinceName?.(id) ?? `Province ${id}`,
 			})
 		: []
+	const diseaseHover =
+		showSociety &&
+		populationMode === "disease" &&
+		historyFrame !== null &&
+		hoverProvince !== null &&
+		hoverProvince >= 0
+			? DISEASE_DISPLAY.hover({ frame: historyFrame, province: hoverProvince })
+			: null
+	const diseaseDisplays: DemographicEntry[] = diseaseHover
+		? [
+				{
+					label: diseaseHover.label,
+					value: diseaseHover.value,
+					color: diseaseHover.color ? rgbToCss(diseaseHover.color) : null,
+				},
+			]
+		: []
 	const urbanPopulation =
 		showSociety &&
 		hoverProvince !== null &&
@@ -471,6 +492,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	const demographicEntries: DemographicEntry[] = [
 		...demographicDisplays,
 		...farmingDisplays,
+		...diseaseDisplays,
 	]
 	if (urbanPopulation !== null && urbanPopulation > 0) {
 		demographicEntries.push({

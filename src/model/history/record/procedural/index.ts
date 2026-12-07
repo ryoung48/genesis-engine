@@ -237,6 +237,7 @@ function buildProceduralRecord(
 			roads: RECORD_ROUTES.create(),
 			titleEvents: [],
 			raids: [],
+			outbreaks: [],
 		},
 		titles: baseTitles,
 		marketGraph: world.provinces

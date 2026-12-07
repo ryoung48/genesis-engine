@@ -777,6 +777,15 @@ function appendNote({
 			raiderLosses: data.raiderLosses as number,
 			victimLosses: data.victimLosses as number,
 		})
+	} else if (note.tag === "outbreak") {
+		record.events.outbreaks.push({
+			startMs: timeMs,
+			provinceId: data.province as number,
+			diseaseId: data.disease as number,
+			tier: data.tier as number,
+			mortality: data.mortality as number,
+			endMs: recordTime(data.end as number),
+		})
 	} else if (note.tag === "war ended") {
 		const warId = data.war as number
 		const war = record.events.wars[warId]

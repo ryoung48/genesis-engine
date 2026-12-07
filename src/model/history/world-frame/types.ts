@@ -100,6 +100,10 @@ export interface WorldFrame {
 	provincePopulationUrban: Float32Array
 	provinceDevelopment: Float32Array
 	provinceKnowledge: Float32Array
+	provinceDisease: Int32Array
+	provinceDiseaseTier: Uint8Array
+	provinceDiseaseProgress: Float32Array
+	provinceDiseaseAftermath: Float32Array
 	// [JUSTIFICATION] Earth records carry no census, so they have no economy.
 	economy: CensusEconomy | null
 	// [JUSTIFICATION] Earth frames have no de jure title layer.
@@ -109,6 +113,7 @@ export interface WorldFrame {
 	organizations: OrganizationFrame[]
 	cultures: PartitionRow[]
 	religions: PartitionRow[]
+	diseases: PartitionRow[]
 	nationCount: number
 	totalPopulation: number
 }

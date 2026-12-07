@@ -1,6 +1,7 @@
 import type { GenesisLandmarks } from "@/model/geography/terrain/landmarks/types"
 import type { TreasuryBudget } from "@/model/history/sim/engine/economy/treasury-budget/types"
 import type { EventHeap } from "@/model/history/sim/engine/event-heap"
+import type { DiseaseState } from "@/model/history/sim/engine/events/disease/types"
 import type { CoronationCounters } from "@/model/history/sim/engine/events/succession/coronation/counters/types"
 import type {
 	JournalTransaction,
@@ -376,6 +377,7 @@ export interface HistoryState {
 	leaderRuntime: LeaderRuntime
 	roads: RouteState | null
 	roadsLastBatchTime: number
+	disease: DiseaseState
 	landmarks: GenesisLandmarks
 }
 

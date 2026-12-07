@@ -25,7 +25,7 @@ The history engine schedules a census one year after initialization and schedule
 3. Recalculate each realm's city targets and move population between rural and urban pools toward them.
 4. Recalculate each province's development target and move its current development partway toward that target.
 
-The growth and knowledge steps multiply their rates by the elapsed fraction of a year. The city adjustment limit also uses that fraction. Development's 10% rise and 5% fall are applied per census. Battle losses can additionally reduce rural population between censuses.
+The growth and knowledge steps multiply their rates by the elapsed fraction of a year. The city adjustment limit also uses that fraction. Development's 10% rise and 5% fall are applied per census. Battle losses and [disease outbreaks](disease.md) can additionally reduce population between censuses.
 
 ## Population growth
 
@@ -41,7 +41,7 @@ The annual growth rate is interpolated from local knowledge:
 | 3.5 | 1.00% |
 | 4 | 0.50% |
 
-Values outside the table use the nearest endpoint rate. For a one-year census, each province's rural and urban populations are multiplied by `1 + growthRate(knowledge)`. Growth is calculated before people move between rural and urban pools. The census has no explicit food, land, or carrying-capacity term that reduces this rate as population rises. Military casualties subtract from rural population separately.
+Values outside the table use the nearest endpoint rate. For a one-year census, each province's rural and urban populations are multiplied by `1 + growthRate(knowledge)`. Growth is calculated before people move between rural and urban pools. The census has no explicit food, land, or carrying-capacity term that reduces this rate as population rises. Military casualties and outbreak mortality subtract from population separately.
 
 ## Urbanization and city sizes
 

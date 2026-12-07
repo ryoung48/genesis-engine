@@ -1,6 +1,7 @@
 import { DATA_SOURCE } from "@/model/history/earth/data-source"
 import { EU4_PROVINCE_MAP } from "@/model/history/earth/import/eu4-province-map"
 import { NATIONS } from "@/model/history/earth/reference/nations"
+import { OUTBREAK_FRAME } from "@/model/history/record/disease"
 import { RECORD_ROUTES } from "@/model/history/record/routes"
 import { RULER_NAMES } from "@/model/history/record/rulers"
 import { TITLE_RECORD } from "@/model/history/record/titles"
@@ -261,6 +262,7 @@ function buildEarthRecord(params: BuildEarthRecordParams): HistoryRecord {
 		roads: RECORD_ROUTES.create(),
 		titleEvents: [],
 		raids: [],
+		outbreaks: [],
 	}
 	const resolvedMinMs = minTimeMs === Infinity ? 0 : minTimeMs
 	return {
@@ -756,6 +758,12 @@ function buildFrame({ state, timeMs }: FrameAtParams): WorldFrame {
 		provincePopulationUrban,
 		provinceDevelopment,
 		provinceKnowledge,
+		...OUTBREAK_FRAME.frameFields({
+			outbreaks: record.events.outbreaks,
+			provinceMap,
+			count,
+			timeMs,
+		}),
 		economy: census?.economy ?? null,
 		titles: record.titles
 			? TITLE_RECORD.fold({
@@ -770,6 +778,7 @@ function buildFrame({ state, timeMs }: FrameAtParams): WorldFrame {
 		organizations,
 		cultures: record.cultures,
 		religions: record.religions,
+		diseases: record.pipeline === "simulation" ? OUTBREAK_FRAME.rows() : [],
 		nationCount: nations.size,
 		totalPopulation,
 	}

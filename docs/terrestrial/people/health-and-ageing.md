@@ -15,4 +15,4 @@
 
 Mortality applies only after `survivesMs`, the latest date the person is known to be alive. A ruler with a recorded natural death passes `fixedDeathMs`: health death is off until then, Faltering Heart is capped at 99 XP until then, and the record's date is used. A deposed ruler is anchored only to the deposition. A ruler still reigning at the horizon has no death.
 
-Diseases, wounds and battle death are not modeled. Attribute effects of conditions are not modeled; only health, fertility and life-expectancy effects remain.
+Person-level diseases, wounds and battle death are not modeled; province outbreaks are described in [disease](../population/disease.md). Attribute effects of conditions are not modeled; only health, fertility and life-expectancy effects remain.
