@@ -9,9 +9,9 @@ const HEALTHY_LAND: DiseaseRgb = [0.62, 0.6, 0.54]
 
 const AFTERMATH_GREY: DiseaseRgb = [0.25, 0.25, 0.27]
 
-const AFTERMATH_BLEND = 0.25
+const AFTERMATH_BLEND = 0.1
 
-const MIN_ACTIVE_STRENGTH = 0.5
+const MIN_ACTIVE_STRENGTH = 0.2
 
 function mix(from: DiseaseRgb, to: DiseaseRgb, weight: number): DiseaseRgb {
 	return [

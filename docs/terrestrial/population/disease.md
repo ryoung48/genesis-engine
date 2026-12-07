@@ -61,8 +61,8 @@ The aftermath of an outbreak that ended with effective mortality of at least 0.1
 
 Disease is a Population submode. It appears when the frame has disease rows, which means procedural worlds with the detailed simulation, and falls back to Density otherwise.
 
-- Healthy land is a neutral parchment color. An active province blends toward its disease's hue by `peak × (0.5 + 0.5 × sin(π × progress))`, where `peak` is the tier's color strength. The 0.5 floor keeps a just-infected province clearly visible.
-- A province in aftermath blends toward dark grey by `0.25 × aftermath`. Even the faintest outbreak that leaves an aftermath, a Minor plague at its first day, is drawn more strongly than a fresh aftermath, so the two cannot be confused.
+- Healthy land is a neutral parchment color. An active province blends toward its disease's hue by `peak × (0.2 + 0.8 × sin(π × progress))`, where `peak` is the tier's color strength. The 0.2 floor keeps a just-infected or nearly recovered province faintly visible, so the colour ramps up to the middle of the outbreak and fades again as it recovers.
+- A province in aftermath blends toward dark grey by `0.1 × aftermath`. Even the faintest outbreak that leaves an aftermath, a Minor plague at its first day, is drawn more strongly than a fresh aftermath, so the two cannot be confused.
 - Hover shows the tier, disease and whole months left (for example "Major plague · 3 months left"), or "Depopulated by a recent outbreak" during aftermath.
 - There is no legend and no overlay controls section.
 
