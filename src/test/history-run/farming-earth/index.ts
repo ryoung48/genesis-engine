@@ -776,26 +776,26 @@ function hydeCompare({ year, hyde, model }: HydeCompareParams): HydeComparison {
 	}
 }
 
-const EARTH_CHECK_LEVELS = [3, 7.3]
+const EARTH_CHECK_LEVELS = [4.1, 7.8]
 
 function techLevelCheck({ settledScore }: TechLevelCheckParams) {
 	return {
 		settledScore,
 		totals: EARTH_CHECK_LEVELS.map((techLevel) => ({
 			techLevel,
-			population: TECH_LEVEL.worldPopulation({ techLevel }) * settledScore,
+			population:
+				TECH_LEVEL.worldPopulation({ leaderLevel: techLevel }) * settledScore,
 		})),
 	}
 }
 
-// Calibration-only pairing of Earth years with the population-weighted world
-// tech level; see docs/terrestrial/population/tech-levels.md.
+// Calibration-only pairing of Earth years with the leading tech level; see docs/terrestrial/population/tech-levels.md.
 const EARTH_TECH_LEVEL = {
 	domain: [-10000, -3000, -1000, 1, 1000, 1500, 1800, 1900, 1950, 2000, 2025],
-	range: [0, 0.5, 1, 1.8, 2.4, 3, 3.8, 5, 6, 7.3, 7.8],
+	range: [0.5, 1.4, 2, 2.5, 3.22, 4.1, 5, 6.1, 7, 7.8, 7.8],
 }
 
-function techLevelAt({ year }: TechLevelAtParams): number {
+function leaderLevelAt({ year }: TechLevelAtParams): number {
 	return MATH.piecewise({ ...EARTH_TECH_LEVEL, x: year })
 }
 
@@ -812,5 +812,5 @@ export const FARMING_EARTH = {
 	regionMembers,
 	wayOfLife,
 	techLevelCheck,
-	techLevelAt,
+	leaderLevelAt,
 }

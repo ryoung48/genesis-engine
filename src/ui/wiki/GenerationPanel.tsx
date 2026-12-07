@@ -213,8 +213,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	religionWiki,
 }) => {
 	const [societySubtab, setSocietySubtab] = useState<"era" | "runes">("era")
-	const techLevel = TECH_LEVEL.averageLevel({ target: targetTechLevel })
-	const activePreset = TECH_PRESETS.activeOf({ techLevel })
+	const activePreset = TECH_PRESETS.activeOf({ leaderLevel: targetTechLevel })
 	const [showGenerationTimings, setShowGenerationTimings] = useState(false)
 	const [openWorldSections, setOpenWorldSections] = useState<
 		ReadonlySet<WorldSection>
@@ -535,13 +534,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 											<ToggleChip
 												key={cfg.id}
 												active={active}
-												onClick={() =>
-													setTargetTechLevel(
-														TECH_LEVEL.leaderLevel({
-															techLevel: cfg.techLevel,
-														}),
-													)
-												}
+												onClick={() => setTargetTechLevel(cfg.leaderLevel)}
 											>
 												<div
 													className={`text-[10px] font-semibold uppercase tracking-[0.1em] ${active ? "text-white" : "text-slate-700"}`}
@@ -551,10 +544,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 												<div
 													className={`mt-0.5 font-mono text-[9px] ${active ? "text-slate-300" : "text-slate-400"}`}
 												>
-													TL{" "}
-													{TECH_LEVEL.leaderLevel({
-														techLevel: cfg.techLevel,
-													}).toFixed(2)}
+													TL {cfg.leaderLevel.toFixed(2)}
 												</div>
 											</ToggleChip>
 										)
@@ -562,9 +552,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 								</div>
 								{(() => {
 									const stateHeld = Math.round(
-										100 * TECH_LEVEL.stateHeld({ techLevel }),
+										100 *
+											TECH_LEVEL.stateHeld({ leaderLevel: targetTechLevel }),
 									)
-									const pop = TECH_LEVEL.worldPopulation({ techLevel })
+									const pop = TECH_LEVEL.worldPopulation({
+										leaderLevel: targetTechLevel,
+									})
 									const popLabel =
 										pop >= 1e9
 											? `${(pop / 1e9).toFixed(1)}B`
@@ -588,7 +581,9 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 											<div className="flex justify-between text-[10px]">
 												<span className="text-slate-500">Under states</span>
 												<span className="font-mono text-slate-700">
-													{TECH_LEVEL.hasNations({ techLevel })
+													{TECH_LEVEL.hasNations({
+														leaderLevel: targetTechLevel,
+													})
 														? `${stateHeld}% of settled`
 														: "none"}
 												</span>

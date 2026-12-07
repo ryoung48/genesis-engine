@@ -1,9 +1,9 @@
 export interface TechPreset {
 	id: string
 	label: string
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface ActivePresetParams {
-	techLevel: number
+	leaderLevel: number
 }

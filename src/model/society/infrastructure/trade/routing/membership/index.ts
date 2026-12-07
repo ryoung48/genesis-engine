@@ -66,7 +66,7 @@ function advance({
 	urbanPopulation,
 	techLevel,
 }: MembershipParams): MembershipChanges {
-	const thresholds = routePopulationThresholds(state.world.worldTechLevel)
+	const thresholds = routePopulationThresholds(state.world.leaderLevel)
 	const limits = [
 		thresholds.majorSettlementMin,
 		thresholds.minorSettlementMin,

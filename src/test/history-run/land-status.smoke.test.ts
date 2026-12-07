@@ -18,7 +18,7 @@ const POINTS = 204000
 function create() {
 	return HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: POINTS,
 	})
 }
@@ -56,7 +56,7 @@ describe("target profile", () => {
 	})
 
 	it("starts from the first profile at the default tech level", () => {
-		const plan = TECH_LEVEL.sizePlan({ techLevel: TECH_LEVEL.defaultTechLevel })
+		const plan = TECH_LEVEL.sizePlan({ leaderLevel: TECH_LEVEL.defaultTarget })
 		const profile = TARGET_PROFILE.at({
 			elapsedYears: 0,
 			habitableProvinces: 10974,
@@ -67,7 +67,7 @@ describe("target profile", () => {
 		)
 		expect(plan.buckets[0]).toEqual([101, 250])
 		expect(
-			TECH_LEVEL.stateHeld({ techLevel: TECH_LEVEL.defaultTechLevel }),
+			TECH_LEVEL.stateHeld({ leaderLevel: TECH_LEVEL.defaultTarget }),
 		).toBeCloseTo(profile.stateHeld, 10)
 	})
 

@@ -12,7 +12,7 @@ export interface TimelineParams {
 	farming: WayOfLifeAtParams["farming"]
 	areaKm2: ArrayLike<number>
 	graph: ProvinceGraph
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface TimelineAtParams extends TimelineParams {
@@ -39,7 +39,7 @@ export interface TargetYearParams {
 }
 
 export interface SolveStartYearParams extends StartYearParams {
-	// Farming-age solves by clamped tech level, valid for this timeline only.
+	// Farming-age solves by clamped leading TL, valid for this timeline only.
 	solved: Map<number, number>
 }
 

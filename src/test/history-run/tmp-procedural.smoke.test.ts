@@ -7,7 +7,7 @@ it("tmp", () => {
 	for (const seed of [14963991, 7, 123456]) {
 		const { generated } = HISTORY_RUN.createFreshEngine({
 			seed,
-			techLevel: 2.35,
+			leaderLevel: 3.15,
 			numPoints: 204000,
 		})
 		const prov = generated.provinces!

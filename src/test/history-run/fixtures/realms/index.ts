@@ -22,7 +22,7 @@ function endWars(state: HistoryState): void {
 function neighbours({ neighbours: count }: RealmsFixtureParams): RealmsFixture {
 	const { engine: state } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 30000,
 	})
 	endWars(state)

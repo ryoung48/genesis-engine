@@ -229,7 +229,7 @@ export interface HistoryState {
 	// Planet year the run began; political targets are keyed by years since.
 	startYear: number
 	time: number
-	worldTechLevel: number
+	leaderLevel: number
 
 	// Live state, written through FIELDS; sovereign/child caches rebuild from
 	// parentCurrent when hierarchyDirty.
@@ -596,7 +596,7 @@ export interface CreateHistoryStateParams {
 	regionAdjOffset?: Int32Array
 	regionAdjList?: Int32Array
 	regionIsLand?: Uint8Array
-	worldTechLevel: number
+	leaderLevel: number
 	planetRadiusKm: number
 	topography: Uint8Array | null
 	vegetation: Uint8Array | null

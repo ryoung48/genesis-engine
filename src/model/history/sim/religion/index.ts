@@ -24,7 +24,7 @@ const religionTypeColors: readonly (readonly [number, number, number])[] = [
 	[0.908, 0.848, 0.652], // 4: non-theistic
 ]
 
-const TYPE_WEIGHT_LEVELS = [0, 0.19, 0.56, 1.42, 2.35, 3.27, 4.24, 7.78]
+const TYPE_WEIGHT_LEVELS = [0.5, 0.84, 1.472, 2.263, 3.15, 4.404, 5.403, 7.8]
 
 const TYPE_WEIGHTS = [
 	[84.0, 9.7, 0.7, 5.4, 0.3],
@@ -34,15 +34,15 @@ const TYPE_WEIGHTS = [
 	[34.7, 9.3, 2.2, 40.5, 13.2],
 	[34.4, 8.9, 2.1, 40.6, 14.0],
 	[9.6, 6.3, 2.0, 50.0, 32.1],
-	[2.5, 3.5, 1.2, 43.1, 49.7],
+	[4.55, 4.31, 1.43, 45.1, 44.61],
 ]
 
-function typeWeights({ techLevel }: TypeWeightsParams): number[] {
+function typeWeights({ leaderLevel }: TypeWeightsParams): number[] {
 	return TYPE_WEIGHTS[0].map((_, type) =>
 		MATH.piecewise({
 			domain: TYPE_WEIGHT_LEVELS,
 			range: TYPE_WEIGHTS.map((row) => row[type]),
-			x: techLevel,
+			x: leaderLevel,
 		}),
 	)
 }
@@ -108,7 +108,7 @@ function assignReligionTypes(params: AssignReligionTypesParams): Uint8Array {
 		cultureCount,
 		provinceCount,
 		cultureAssignment,
-		techLevel,
+		leaderLevel,
 		migrationWave,
 		seed,
 	} = params
@@ -135,7 +135,7 @@ function assignReligionTypes(params: AssignReligionTypesParams): Uint8Array {
 		const count = familyProvCount[family]
 		const avgMig = count > 0 ? familyMigSum[family] / count : 0.5
 
-		prior.set(typeWeights({ techLevel }))
+		prior.set(typeWeights({ leaderLevel }))
 		if (avgMig > 0.55) {
 			const s = (avgMig - 0.55) / 0.45
 			prior[0] *= 1 + s * 2.0

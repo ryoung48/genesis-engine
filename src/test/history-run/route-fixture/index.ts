@@ -31,7 +31,7 @@ function create({ sea, landCount }: RouteFixtureParams) {
 			adjList,
 		},
 		params: { planetRadiusKm: 6371 },
-		worldTechLevel: 2.35,
+		leaderLevel: 3.15,
 		provinces: {
 			count: provinces,
 			desolate: new Uint8Array(provinces),

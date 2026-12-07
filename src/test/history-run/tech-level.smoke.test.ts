@@ -48,9 +48,9 @@ it("dates crossing gates from the ungated farming clock independently of the req
 				graph: preparation.mock.calls[0][0].provinces,
 				horizonYear: 10000,
 			}
-			const expected = DESOLATE_CROSSINGS.gates.map(({ techLevel }) =>
+			const expected = DESOLATE_CROSSINGS.gates.map(({ leaderLevel }) =>
 				TECH_START.farms(clock)
-					? TECH_START.targetYear({ ...clock, target: techLevel })
+					? TECH_START.targetYear({ ...clock, target: leaderLevel })
 					: Infinity,
 			)
 			const gates = migration.mock.calls[1][0].gateYears
@@ -98,46 +98,32 @@ function ring() {
 
 describe("tech level", () => {
 	it("derives the preset from the requested level", () => {
-		for (const { id, techLevel } of TECH_PRESETS.presets)
-			expect(TECH_PRESETS.activeOf({ techLevel }).id).toBe(id)
-		expect(TECH_PRESETS.activeOf({ techLevel: 2.34 }).id).toBe("iron")
+		for (const { id, leaderLevel } of TECH_PRESETS.presets)
+			expect(TECH_PRESETS.activeOf({ leaderLevel }).id).toBe(id)
+		expect(TECH_PRESETS.activeOf({ leaderLevel: 3.14 }).id).toBe("iron")
 		expect(
-			TECH_PRESETS.activeOf({ techLevel: TECH_LEVEL.defaultTechLevel }).id,
+			TECH_PRESETS.activeOf({ leaderLevel: TECH_LEVEL.defaultTarget }).id,
 		).toBe("lateMedieval")
 	})
 
-	it("converts the target back to the average it came from", () => {
-		for (const average of [0, 0.19, 1, 2.35, 3.27, 4.24, 6.87, 7.78]) {
-			const target = TECH_LEVEL.leaderLevel({ techLevel: average })
-			expect(TECH_LEVEL.averageLevel({ target })).toBeCloseTo(average, 9)
-		}
-		expect(DEFAULT_WORLD_PARAMS.targetTechLevel).toBeCloseTo(3.15, 9)
-		expect(
-			TECH_LEVEL.averageLevel({ target: DEFAULT_WORLD_PARAMS.targetTechLevel }),
-		).toBe(TECH_LEVEL.defaultTechLevel)
+	it("defaults to leading TL 3.15", () => {
+		expect(DEFAULT_WORLD_PARAMS.targetTechLevel).toBe(TECH_LEVEL.defaultTarget)
+		expect(TECH_LEVEL.defaultTarget).toBe(3.15)
 	})
 
-	it("reads world population at the leaders' level", () => {
-		const forLeaders = (leaders: number) => {
-			let low = 0
-			let high = 12
-			for (let step = 0; step < 60; step++) {
-				const mid = (low + high) / 2
-				if (TECH_LEVEL.leaderLevel({ techLevel: mid }) < leaders) low = mid
-				else high = mid
-			}
-			return TECH_LEVEL.worldPopulation({ techLevel: (low + high) / 2 })
-		}
-		expect(forLeaders(3.15) / 285e6).toBeCloseTo(1, 4)
-		expect(forLeaders(7.8) / 8.1e9).toBeCloseTo(1, 4)
-		expect(forLeaders(2.825) / Math.sqrt(190e6 * 285e6)).toBeCloseTo(1, 4)
+	it("reads world population at the leading TL", () => {
+		const at = (leaderLevel: number) =>
+			TECH_LEVEL.worldPopulation({ leaderLevel })
+		expect(at(3.15) / 285e6).toBeCloseTo(1, 4)
+		expect(at(7.8) / 8.1e9).toBeCloseTo(1, 4)
+		expect(at(2.825) / Math.sqrt(190e6 * 285e6)).toBeCloseTo(1, 4)
 	})
 
 	it("puts the maximum province level on the leader target", () => {
 		const { provinces, population, development, sovereign, urbanPopulation } =
 			ring()
 		let misses = 0
-		for (const techLevel of [0.1, 2.35, 7.3]) {
+		for (const leaderLevel of [0.6, 3.15, 7.8]) {
 			const levels = TECH_LEVEL.assign({
 				provinces,
 				population,
@@ -146,13 +132,12 @@ describe("tech level", () => {
 				sovereign,
 				farming: null,
 				year: 1000,
-				techLevel,
+				leaderLevel,
 			})
-			const leaders = TECH_LEVEL.leaderLevel({ techLevel })
 			let peak = Number.NEGATIVE_INFINITY
 			for (let p = 0; p < PROVINCES; p++)
 				if (Number.isFinite(levels[p])) peak = Math.max(peak, levels[p])
-			if (Math.abs(peak - leaders) > 1e-3) misses++
+			if (Math.abs(peak - leaderLevel) > 1e-3) misses++
 			for (let p = 0; p < PROVINCES; p++) {
 				if (population[p] === 0 && !Number.isNaN(levels[p])) misses++
 				if (levels[p] < 0) misses++
@@ -179,7 +164,7 @@ describe("tech level", () => {
 				sovereign: new Int32Array(3).fill(-1),
 				farming: null,
 				year: 1000,
-				techLevel: 2.35,
+				leaderLevel: 3.15,
 			})
 		const raw = run(Float32Array.of(5000, 5000, 5000))
 		const smoothed = run(Float32Array.of(5000, 0, 5000))
@@ -187,15 +172,11 @@ describe("tech level", () => {
 		expect(smoothed[2]).toBe(raw[2])
 		expect(smoothed[1]).toBeGreaterThan(smoothed[2])
 		expect(smoothed[1]).toBeLessThan(smoothed[0])
-		expect(smoothed[0]).toBeCloseTo(
-			TECH_LEVEL.leaderLevel({ techLevel: 2.35 }),
-			4,
-		)
+		expect(smoothed[0]).toBeCloseTo(3.15, 4)
 	})
 
 	it("reads TL off the top, 0.45 and floor development anchors", () => {
-		const techLevel = 2.35
-		const leaders = TECH_LEVEL.leaderLevel({ techLevel })
+		const leaderLevel = 3.15
 		const levels = TECH_LEVEL.assign({
 			provinces: {
 				count: 3,
@@ -209,9 +190,9 @@ describe("tech level", () => {
 			sovereign: new Int32Array(3).fill(-1),
 			farming: null,
 			year: 1000,
-			techLevel,
+			leaderLevel,
 		})
-		expect(levels[0]).toBeCloseTo(leaders, 5)
+		expect(levels[0]).toBeCloseTo(leaderLevel, 5)
 		expect(levels[1]).toBeCloseTo(2.3, 5)
 		expect(levels[2]).toBeCloseTo(1, 5)
 	})
@@ -228,7 +209,7 @@ describe("tech level", () => {
 				sovereign,
 				farming: null,
 				year: 1000,
-				techLevel: 3,
+				leaderLevel: 4.1,
 			})
 		expect(run()).toEqual(run())
 	})
@@ -244,7 +225,7 @@ describe("tech level", () => {
 			sovereign,
 			farming: null,
 			year: 1000,
-			techLevel: 2.35,
+			leaderLevel: 3.15,
 		})
 		const mean = (keep: (p: number) => boolean) => {
 			let mass = 0
@@ -271,7 +252,7 @@ describe("tech level", () => {
 			sovereign: new Int32Array(PROVINCES).fill(-1),
 			farming: null,
 			year: 1000,
-			techLevel: 2.35,
+			leaderLevel: 3.15,
 		})
 		const level = levels[1]
 		let off = 0
@@ -347,10 +328,10 @@ describe("tech level", () => {
 				adjList: new Int32Array(0),
 			},
 			horizonYear: 2025,
-			techLevel: 2.35,
+			leaderLevel: 3.15,
 		}
-		const early = TECH_START.startYear({ ...timeline, techLevel: 1 })
-		const late = TECH_START.startYear({ ...timeline, techLevel: 2.35 })
+		const early = TECH_START.startYear({ ...timeline, leaderLevel: 2 })
+		const late = TECH_START.startYear({ ...timeline, leaderLevel: 3.15 })
 		expect(late).toBeGreaterThan(early)
 		expect(
 			TECH_START.farmingAgeAt({ ...timeline, year: late }),
@@ -364,10 +345,10 @@ describe("tech level", () => {
 				target: 3.15,
 			}),
 		).toBe(late)
-		const later = TECH_START.startYear({ ...timeline, techLevel: 5 })
-		expect(later - TECH_START.startYear({ ...timeline, techLevel: 3 })).toBe(
-			400,
-		)
+		const later = TECH_START.startYear({ ...timeline, leaderLevel: 6.1 })
+		expect(
+			later - TECH_START.startYear({ ...timeline, leaderLevel: 4.1 }),
+		).toBe(400)
 	})
 
 	it("dates every level by farming age, in order from the first farmer", () => {
@@ -396,26 +377,24 @@ describe("tech level", () => {
 			},
 			horizonYear: 10000,
 		}
-		const years = [0, 0.1, 0.25, 0.49, 0.5, 1, 1.8, 2.35, 3, 3.8, 7.8].map(
-			(techLevel) => TECH_START.startYear({ ...timeline, techLevel }),
+		const years = [0.5, 0.6, 0.95, 1.382, 1.4, 2, 2.5, 3.15, 4.1, 5, 7.8].map(
+			(leaderLevel) => TECH_START.startYear({ ...timeline, leaderLevel }),
 		)
 		expect(years[0]).toBe(-7000)
 		for (let i = 1; i < years.length; i++)
 			expect(years[i]).toBeGreaterThan(years[i - 1])
-		const before = [-0.5, -0.25, -0.1].map((techLevel) =>
-			TECH_START.startYear({ ...timeline, techLevel }),
+		const before = [0, 0.25, 0.4].map((leaderLevel) =>
+			TECH_START.startYear({ ...timeline, leaderLevel }),
 		)
 		expect(before).toEqual([-40000, -17000, -11000])
 		for (const target of [0, 0.25, 0.5]) {
-			const techLevel = TECH_LEVEL.averageLevel({ target })
-			expect(TECH_LEVEL.leaderLevel({ techLevel })).toBeCloseTo(target, 8)
-			expect(TECH_LEVEL.stateHeld({ techLevel })).toBe(0)
+			expect(TECH_LEVEL.stateHeld({ leaderLevel: target })).toBe(0)
 		}
 		expect(TECH_START.farms(timeline)).toBe(true)
 		farming.adoptionYear.fill(MIGRATION.sentinel)
 		farming.herdAdoptionYear.fill(MIGRATION.sentinel)
 		expect(TECH_START.farms(timeline)).toBe(false)
-		expect(TECH_START.startYear({ ...timeline, techLevel: 0 })).toBe(-2000)
+		expect(TECH_START.startYear({ ...timeline, leaderLevel: 0.5 })).toBe(-2000)
 		farming.herdAdoptionYear[1] = -3000
 		expect(TECH_START.farms(timeline)).toBe(true)
 		timeline.graph.desolate[1] = 1
@@ -481,7 +460,7 @@ describe("tech level", () => {
 			sovereign: Int32Array.of(0, 0, -1, -1),
 			farming,
 			year: 2025,
-			techLevel: 2,
+			leaderLevel: 2.736,
 		})
 		expect(levels[0]).toBeGreaterThan(0.2 + 0.1)
 		expect(levels[1]).toBeLessThanOrEqual(0.2 + 1e-6)
@@ -505,10 +484,6 @@ describe("tech level", () => {
 			expect(TECH_LEVEL.describe({ techLevel })).toBe(name)
 	})
 
-	it("reads the leader target from Earth", () => {
-		expect(TECH_LEVEL.leaderLevel({ techLevel: 2.35 })).toBeCloseTo(3.15, 10)
-	})
-
 	it("reads energy, urban share and state-held anchors", () => {
 		expect(TECH_LEVEL.watts({ techLevel: 2 })).toBeCloseTo(1000, 6)
 		expect(TECH_LEVEL.watts({ techLevel: 8 })).toBeCloseTo(10000, 6)
@@ -516,41 +491,39 @@ describe("tech level", () => {
 		expect(TECH_LEVEL.urbanShare({ techLevel: 3 })).toBeCloseTo(0.08, 10)
 		expect(TECH_LEVEL.urbanShare({ techLevel: 12 })).toBeCloseTo(0.8, 10)
 		expect(TECH_LEVEL.largestCity({ techLevel: 8 })).toBeCloseTo(37e6, -1)
-		expect(TECH_LEVEL.stateHeld({ techLevel: 1.8 })).toBeCloseTo(0.3285, 10)
-		expect(TECH_LEVEL.stateHeld({ techLevel: 9 })).toBe(1)
+		expect(TECH_LEVEL.stateHeld({ leaderLevel: 2.5 })).toBeCloseTo(0.3285, 10)
+		expect(TECH_LEVEL.stateHeld({ leaderLevel: 9 })).toBe(1)
 	})
 
 	it("grows early state-held land from rare first states", () => {
-		expect(TECH_LEVEL.stateHeld({ techLevel: 0.19 })).toBe(0)
-		expect(TECH_LEVEL.stateHeld({ techLevel: 0.5 })).toBeCloseTo(0.002, 10)
-		expect(TECH_LEVEL.stateHeld({ techLevel: 0.56 })).toBeCloseTo(0.005, 10)
-		expect(TECH_LEVEL.stateHeld({ techLevel: 1 })).toBeCloseTo(0.05, 10)
-		expect(TECH_LEVEL.stateHeld({ techLevel: 1.8 })).toBeCloseTo(0.3285, 10)
+		expect(TECH_LEVEL.stateHeld({ leaderLevel: 0.84 })).toBe(0)
+		expect(TECH_LEVEL.stateHeld({ leaderLevel: 1.4 })).toBeCloseTo(0.002, 10)
+		expect(TECH_LEVEL.stateHeld({ leaderLevel: 1.472 })).toBeCloseTo(0.005, 10)
+		expect(TECH_LEVEL.stateHeld({ leaderLevel: 2 })).toBeCloseTo(0.05, 10)
+		expect(TECH_LEVEL.stateHeld({ leaderLevel: 2.5 })).toBeCloseTo(0.3285, 10)
 	})
 
 	it("sums every realm-size row to one", () => {
-		for (const techLevel of [0, 0.19, 0.56, 1.8, 2.35, 3, 5.1, 7.8, 12]) {
-			const plan = TECH_LEVEL.sizePlan({ techLevel })
+		for (const leaderLevel of [0, 0.84, 1.472, 2.5, 3.15, 4.1, 6.19, 7.8, 12]) {
+			const plan = TECH_LEVEL.sizePlan({ leaderLevel })
 			expect(
 				plan.percentages.reduce((sum, share) => sum + share, 0),
 			).toBeCloseTo(1, 10)
 			expect(plan.buckets).toHaveLength(plan.percentages.length)
 		}
-		expect(TECH_LEVEL.sizePlan({ techLevel: 3.5 }).buckets[0]).toEqual([
+		expect(TECH_LEVEL.sizePlan({ leaderLevel: 4.662 }).buckets[0]).toEqual([
 			101, 648,
 		])
 	})
 
 	it("uses the modern realm-size profile at leader TL 7.8", () => {
-		const modern = TECH_LEVEL.averageLevel({ target: 7.8 })
-		const plan = TECH_LEVEL.sizePlan({ techLevel: modern })
+		const plan = TECH_LEVEL.sizePlan({ leaderLevel: 7.8 })
 		expect(plan.percentages[0]).toBeCloseTo(0.7264, 4)
 		expect(plan.buckets[0]).toEqual([101, 598])
-		expect(TECH_LEVEL.sizePlan({ techLevel: 5.1 }).percentages[0]).toBeCloseTo(
-			76.76 / 99.99,
-			8,
-		)
-		const between = TECH_LEVEL.sizePlan({ techLevel: (5.1 + modern) / 2 })
+		expect(
+			TECH_LEVEL.sizePlan({ leaderLevel: 6.19 }).percentages[0],
+		).toBeCloseTo(76.76 / 99.99, 8)
+		const between = TECH_LEVEL.sizePlan({ leaderLevel: (6.19 + 7.8) / 2 })
 		expect(between.percentages[0]).toBeCloseTo((76.76 + 72.64) / 199.99, 8)
 	})
 
@@ -567,13 +540,12 @@ describe("tech level", () => {
 		const farming = generated.farming
 		const provinces = generated.provinces
 		if (!farming || !provinces) throw new Error("world has no farming")
-		const techLevel = TECH_LEVEL.averageLevel({ target: 7.8 })
 		const fromClock = TECH_START.startYear({
 			farming: farming.startClock,
 			areaKm2: provinces.areaKm2 ?? [],
 			graph: provinces,
 			horizonYear: 10000,
-			techLevel,
+			leaderLevel: 7.8,
 		})
 		expect(generated.population?.startYear).toBe(fromClock)
 		expect(farming.startClock.farmModern.some((flag) => flag === 1)).toBe(false)

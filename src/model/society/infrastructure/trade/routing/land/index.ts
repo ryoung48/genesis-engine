@@ -90,7 +90,7 @@ function collectLandCandidatesByKind({
 	urbanPopulation,
 	membership,
 }: LandCandidatesParams): LandCandidateGroupsByKind {
-	const thresholds = routePopulationThresholds(state.worldTechLevel)
+	const thresholds = routePopulationThresholds(state.leaderLevel)
 	const majorGroups = new Map<number, LandCandidateGroup>()
 	const minorGroups = new Map<number, LandCandidateGroup>()
 	const minLandBodySize =

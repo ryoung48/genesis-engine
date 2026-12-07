@@ -28,7 +28,7 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 	let religionTypes: DerivedSociety["religionTypes"]
 	let nations: DerivedSociety["nations"]
 
-	const hasNations = TECH_LEVEL.hasNations({ techLevel: params.techLevel })
+	const hasNations = TECH_LEVEL.hasNations({ leaderLevel: params.leaderLevel })
 	const providedSettledMask = params.settledMask
 	const statehoodMask = params.statehoodMask
 
@@ -61,7 +61,9 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 			} else if (hasNations && !isEarthImportRaster) {
 				const provinces = params.provinces
 				const population = params.population
-				const sizePlan = TECH_LEVEL.sizePlan({ techLevel: params.techLevel })
+				const sizePlan = TECH_LEVEL.sizePlan({
+					leaderLevel: params.leaderLevel,
+				})
 				nations = TIMING.measure({
 					stage: "nations",
 					timings,
@@ -78,24 +80,14 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 							calibrationYear: Math.round(
 								MATH.piecewise({
 									domain: [
-										0,
-										0.5,
-										1,
-										1.8,
-										2.1,
-										2.35,
-										2.45,
-										3.0,
-										3.27,
-										3.5,
-										5.1,
-										TECH_LEVEL.averageLevel({ target: 7.8 }),
+										0.5, 1.4, 2, 2.5, 2.855, 3.15, 3.296, 4.1, 4.404, 4.662,
+										6.19, 7.8,
 									],
 									range: [
 										-10000, -3000, -1000, 2, 476, 867, 1066, 1500, 1600, 1701,
 										1914, 2025,
 									],
-									x: params.techLevel,
+									x: params.leaderLevel,
 								}),
 							),
 							planetRadiusKm: params.planetRadiusKm,
@@ -103,9 +95,7 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 							agrarian: params.agrarianShare ?? null,
 							nationPercentages: sizePlan.percentages,
 							nationBuckets: sizePlan.buckets,
-							leadingTechLevel: TECH_LEVEL.leaderLevel({
-								techLevel: params.techLevel,
-							}),
+							leadingTechLevel: params.leaderLevel,
 							migrationWave: population.migrationWave,
 						}),
 				})
@@ -158,7 +148,7 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 					provinceCount,
 					cultureAssignment: cultures!.assignment,
 					migrationWave: params.population?.migrationWave,
-					techLevel: params.techLevel,
+					leaderLevel: params.leaderLevel,
 					seed: params.seed,
 				})
 				if (!params.isEarthImport)

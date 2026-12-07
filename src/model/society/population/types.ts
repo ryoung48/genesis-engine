@@ -37,7 +37,7 @@ export interface ComputePopulationParams {
 	seed: number
 	mesh: SphereMesh
 	planetRadiusKm?: number
-	techLevel: number
+	leaderLevel: number
 	migrationWave?: Float32Array
 	settlementWave?: number
 	migrationFalloff?: number

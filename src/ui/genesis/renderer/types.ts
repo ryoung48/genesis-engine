@@ -616,7 +616,7 @@ export interface BuildGlobeSettlementsParams {
 }
 export interface SettlementExistsParams {
 	pop: number
-	techLevel: number
+	leaderLevel: number
 	province: number
 	routeEndpoints: ReadonlySet<number>
 }

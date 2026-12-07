@@ -2,18 +2,17 @@ import { MATH } from "@/model/shared/math/core"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import type {
 	AssignTechLevelParams,
-	AverageLevelParams,
-	LeaderLevelParams,
 	SmoothRuralParams,
 	StretchParams,
 	WayOfLifeCapsParams,
 } from "@/model/society/tech-level/spread/types"
 
-// Averages below 0 are worlds before farming. They exist so that a requested
-// maximum under leading TL 0.5 survives the round trip, down to 0.
-const LEADERS = {
-	domain: [-0.5, 0, 0.5, 1, 1.8, 2.35, 3, 3.8, 5, 6, 7.3, 7.8, 12],
-	range: [0, 0.5, 1.4, 2, 2.5, 3.15, 4.1, 5, 6.1, 7, 8.2, 8.8, 12],
+// How far the typical settled province trails the leading province, by leading
+// TL: Earth's wide lead in the Paleolithic and Bronze Age narrows to about 0.7
+// around 2 CE and widens again to about 1.1 in the industrial era.
+const LEADER_LAG = {
+	domain: [0, 0.5, 1.4, 2, 2.5, 3.15, 4.1, 5, 6.1, 7, 8.2, 8.8, 12],
+	range: [0.5, 0.5, 0.9, 1, 0.7, 0.8, 1.1, 1.2, 1.1, 1, 0.9, 1, 0],
 }
 // Forager caps by the land's own foraging density (people/km2), read on a log
 // scale: sparse desert and tundra bands (about 0.01-0.03/km2, e.g. Western
@@ -37,8 +36,8 @@ const STATELESS_TL_CAP = {
 	range: [0.95, 1.67, 2.3],
 }
 // TL falls steeply just below the most developed province and levels off
-// toward the floor. Anchors chosen by the user at the default (target 3.15,
-// leader-to-average gap 0.8): development 0.45 sits at TL 2.3 and the floor
+// toward the floor. Anchors chosen by the user at the default (leading TL 3.15,
+// lag 0.8): development 0.45 sits at TL 2.3 and the floor
 // at TL 1. The drops are kept as multiples of the gap so other eras keep the
 // same shape: 0.85 / 0.8 and 2.15 / 0.8.
 const MID_DEVELOPMENT = 0.45
@@ -57,21 +56,6 @@ const SMOOTHING_PASSES = 2
 // neighbourhood's pull, the simplest split that visibly blends.
 const SELF_WEIGHT = 0.5
 
-function leaderLevel({ techLevel }: LeaderLevelParams): number {
-	return MATH.piecewise({ ...LEADERS, x: techLevel })
-}
-
-const AVERAGE_PRECISION = 1e9
-
-function averageLevel({ target }: AverageLevelParams): number {
-	const average = MATH.piecewise({
-		domain: LEADERS.range,
-		range: LEADERS.domain,
-		x: target,
-	})
-	return Math.round(average * AVERAGE_PRECISION) / AVERAGE_PRECISION
-}
-
 // TL is read off log2(development) through three anchors: the floor, 0.45 and
 // the most developed province, which sits exactly on the leader target.
 // Between anchors it is linear in log2(development); levels are then clamped
@@ -79,26 +63,25 @@ function averageLevel({ target }: AverageLevelParams): number {
 function stretch({
 	values,
 	settled,
-	techLevel,
-	leaders,
+	leaderLevel,
 	caps,
 }: StretchParams): Float32Array {
 	let top = DEVELOPMENT_FLOOR
 	for (const p of settled) top = Math.max(top, values[p])
-	const gap = leaders - techLevel
+	const gap = MATH.piecewise({ ...LEADER_LAG, x: leaderLevel })
 	const anchors =
 		top > MID_DEVELOPMENT
 			? {
 					domain: [DEVELOPMENT_FLOOR, MID_DEVELOPMENT, top].map(Math.log2),
 					range: [
-						leaders - FLOOR_DROP_GAPS * gap,
-						leaders - MID_DROP_GAPS * gap,
-						leaders,
+						leaderLevel - FLOOR_DROP_GAPS * gap,
+						leaderLevel - MID_DROP_GAPS * gap,
+						leaderLevel,
 					],
 				}
 			: {
 					domain: [DEVELOPMENT_FLOOR, top].map(Math.log2),
-					range: [leaders - FLOOR_DROP_GAPS * gap, leaders],
+					range: [leaderLevel - FLOOR_DROP_GAPS * gap, leaderLevel],
 				}
 	const levels = new Float32Array(values.length).fill(Number.NaN)
 	for (const p of settled)
@@ -111,7 +94,7 @@ function stretch({
 							...anchors,
 							x: Math.log2(Math.max(values[p], DEVELOPMENT_FLOOR)),
 						})
-					: leaders,
+					: leaderLevel,
 			),
 		)
 	return levels
@@ -203,7 +186,7 @@ function assign({
 	sovereign,
 	farming,
 	year,
-	techLevel,
+	leaderLevel,
 }: AssignTechLevelParams): Float32Array {
 	const settled: number[] = []
 	for (let p = 0; p < provinces.count; p++)
@@ -216,7 +199,7 @@ function assign({
 				farming,
 				graph: provinces,
 				year,
-				techLevel,
+				leaderLevel,
 			})
 		: null
 	const caps = wayOfLifeCaps({
@@ -229,8 +212,7 @@ function assign({
 	const stretched = stretch({
 		values: development,
 		settled,
-		techLevel,
-		leaders: leaderLevel({ techLevel }),
+		leaderLevel,
 		caps,
 	})
 	return smoothRural({
@@ -241,4 +223,4 @@ function assign({
 	})
 }
 
-export const TECH_SPREAD = { assign, leaderLevel, averageLevel }
+export const TECH_SPREAD = { assign }

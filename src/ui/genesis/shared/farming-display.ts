@@ -4,7 +4,6 @@ import type {
 	WayOfLifeField,
 } from "@/model/society/farming/types"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
-import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 
 export function getFarming(
@@ -49,9 +48,7 @@ export function getWayOfLife(params: {
 		farming,
 		graph: provinces,
 		year,
-		techLevel: TECH_LEVEL.averageLevel({
-			target: world.params.targetTechLevel,
-		}),
+		leaderLevel: world.params.targetTechLevel,
 	})
 	byYear.set(year, field)
 	return field

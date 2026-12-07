@@ -92,7 +92,7 @@ function computePopulation({
 	seed,
 	mesh,
 	planetRadiusKm,
-	techLevel,
+	leaderLevel,
 	migrationWave,
 	settlementWave,
 	migrationFalloff,
@@ -156,7 +156,8 @@ function computePopulation({
 		habitabilityScore += meanCellAreaKm2 * habitability[i]
 	}
 	habitabilityScore /= 81234131.618
-	const totalPop = TECH_LEVEL.worldPopulation({ techLevel }) * habitabilityScore
+	const totalPop =
+		TECH_LEVEL.worldPopulation({ leaderLevel }) * habitabilityScore
 
 	const population = new Float32Array(count)
 	if (totalWeight > 0) {

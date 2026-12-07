@@ -24,7 +24,7 @@ let governments: Uint8Array
 beforeAll(() => {
 	state = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 30000,
 	}).engine
 	for (const idx of [...state.activeWarIds])
@@ -998,7 +998,7 @@ describe("military transitions and conservation", () => {
 	it("preserves troops on succession and disbands an annexed army without transferring it", () => {
 		const { engine } = HISTORY_RUN.createEngine({
 			seed: 14963991,
-			techLevel: 2.35,
+			leaderLevel: 3.15,
 			numPoints: 30000,
 		})
 		for (const idx of [...engine.activeWarIds])

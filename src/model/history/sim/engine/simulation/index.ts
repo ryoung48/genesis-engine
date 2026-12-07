@@ -28,7 +28,6 @@ import { HEIR_PLAN } from "@/model/history/sim/engine/state/rulers/heirs"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { TIMING } from "@/model/shared/timing"
 import { UNITS } from "@/model/shared/units"
-import { TECH_LEVEL } from "@/model/society/tech-level"
 
 function seedColonyRelations({
 	state,
@@ -76,7 +75,7 @@ function initHistory(params: InitHistoryParams): HistoryState {
 				regionAdjOffset: params.regionAdjOffset,
 				regionAdjList: params.regionAdjList,
 				regionIsLand: params.regionIsLand,
-				worldTechLevel: TECH_LEVEL.averageLevel({ target: params.startLeader }),
+				leaderLevel: params.startLeader,
 				planetRadiusKm: params.planetRadiusKm ?? UNITS.defaultPlanetRadiusKm,
 				topography: params.topography,
 				vegetation: params.vegetation,
@@ -133,7 +132,7 @@ function initHistory(params: InitHistoryParams): HistoryState {
 							adjList: state.regionAdjList,
 						},
 						params: { planetRadiusKm: state.planetRadiusKm },
-						worldTechLevel: state.worldTechLevel,
+						leaderLevel: state.leaderLevel,
 						provinces: {
 							count: state.P,
 							desolate: state.desolate,

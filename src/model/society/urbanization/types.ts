@@ -80,7 +80,7 @@ export interface SpreadEntry {
 }
 
 export interface UrbanizationInputs {
-	worldLevel: number
+	leaderLevel: number
 	provinces: Pick<
 		GenesisProvinces,
 		"count" | "desolate" | "adjOffset" | "adjList" | "waterAccess"

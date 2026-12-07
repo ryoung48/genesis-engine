@@ -1019,7 +1019,7 @@ function runPostElevationPipeline(
 	const gateYears = TECH_START.farms(clock)
 		? TECH_START.targetYears({
 				...clock,
-				targets: DESOLATE_CROSSINGS.gates.map(({ techLevel }) => techLevel),
+				targets: DESOLATE_CROSSINGS.gates.map(({ leaderLevel }) => leaderLevel),
 			})
 		: DESOLATE_CROSSINGS.gates.map(() => Infinity)
 	const migrationOutput = MIGRATION.spread({ preparation, gateYears })
@@ -1053,16 +1053,14 @@ function runPostElevationPipeline(
 
 	// ── Population ─────────────────────────────────────────────────────
 	t0 = performance.now()
-	const techLevel = TECH_LEVEL.averageLevel({
-		target: params.targetTechLevel,
-	})
-	const stateHeld = TECH_LEVEL.stateHeld({ techLevel })
+	const leaderLevel = params.targetTechLevel
+	const stateHeld = TECH_LEVEL.stateHeld({ leaderLevel })
 	const startYear = TECH_START.startYear({
 		farming: farming.startClock,
 		areaKm2: migration.areaKm2,
 		graph: provinces,
 		horizonYear: MIGRATION_HORIZON_YEAR,
-		techLevel,
+		leaderLevel,
 	})
 
 	let actualSettlementWave = 1
@@ -1074,7 +1072,7 @@ function runPostElevationPipeline(
 				farming,
 				graph: provinces,
 				year: startYear,
-				techLevel,
+				leaderLevel,
 			})
 		: null
 	if (cradles) {
@@ -1117,7 +1115,7 @@ function runPostElevationPipeline(
 				: 0,
 		)
 		const stateLandCount = stateLand.reduce((sum, value) => sum + value, 0)
-		if (TECH_LEVEL.hasNations({ techLevel }) && provinces.count > 0)
+		if (TECH_LEVEL.hasNations({ leaderLevel }) && provinces.count > 0)
 			statehoodMask = MIGRATION.heldCore({
 				provinces,
 				suitability: Float64Array.from(
@@ -1155,10 +1153,10 @@ function runPostElevationPipeline(
 		seed: params.seed,
 		mesh,
 		planetRadiusKm: params.planetRadiusKm,
-		techLevel,
+		leaderLevel,
 		migrationWave,
 		settlementWave: actualSettlementWave,
-		migrationFalloff: TECH_LEVEL.migrationFalloff({ techLevel }),
+		migrationFalloff: TECH_LEVEL.migrationFalloff({ leaderLevel }),
 		densityWeights: wayOfLife
 			? Float32Array.from(
 					wayOfLife.density,
@@ -1207,7 +1205,7 @@ function runPostElevationPipeline(
 				pastaClimate,
 				r_xyz: mesh.r_xyz,
 				regionLandmark: landmarks.regionLandmark,
-				leaderTechLevel: TECH_LEVEL.leaderLevel({ techLevel }),
+				leaderTechLevel: leaderLevel,
 				wayOfLife: wayOfLife
 					? {
 							farm: wayOfLife.farm,

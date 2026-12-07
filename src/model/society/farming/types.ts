@@ -83,7 +83,7 @@ export interface WayOfLifeAtParams {
 	>
 	province: number
 	year: number
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface WayOfLifeShares {
@@ -107,7 +107,7 @@ export interface WayOfLifeFieldParams {
 	farming: WayOfLifeAtParams["farming"]
 	graph: ProvinceGraph
 	year: number
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface WayOfLifeArrays {

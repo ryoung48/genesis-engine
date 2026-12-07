@@ -20,10 +20,10 @@ export interface AssignReligionTypesParams {
 	cultureAssignment: Int32Array
 	// [JUSTIFICATION] Population migration is not computed for every world-generation path.
 	migrationWave?: Float32Array
-	techLevel: number
+	leaderLevel: number
 	seed: number
 }
 
 export interface TypeWeightsParams {
-	techLevel: number
+	leaderLevel: number
 }

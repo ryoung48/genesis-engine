@@ -4,5 +4,5 @@ export interface SettlementTuning {
 }
 
 export interface SettlementLevelParams {
-	techLevel: number
+	leaderLevel: number
 }

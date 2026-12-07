@@ -40,7 +40,7 @@ function run({
 		const input = PEOPLE_INPUT.build({
 			history: {
 				seed,
-				techLevel: history.techLevel,
+				leaderLevel: history.leaderLevel,
 				numPoints: history.numPoints,
 				reachKm: history.reachKm,
 				cohesionStep: history.cohesionStep,
@@ -58,7 +58,7 @@ function run({
 			sampleSize,
 		})
 		result.seeds[seed] = {
-			techLevel: history.techLevel,
+			techLevel: history.leaderLevel,
 			numPoints: history.numPoints,
 			startYear: input.startYear,
 			years: 0,

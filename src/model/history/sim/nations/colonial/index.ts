@@ -14,14 +14,16 @@ import { TECH_LEVEL } from "@/model/society/tech-level"
 const MIN_COLONIZER_PROVINCES = 8
 const COLONIAL_SPREAD_MULTIPLIER = 1.5
 // The 1066 start. State land added since then belongs to the newest states.
-const NEWEST_BASELINE_TECH_LEVEL = 2.45
+const NEWEST_BASELINE_LEADER_LEVEL = 3.296
 
-function newestLandShare({ techLevel }: NewestLandShareParams): number {
-	const held = TECH_LEVEL.stateHeld({ techLevel })
+function newestLandShare({ leaderLevel }: NewestLandShareParams): number {
+	const held = TECH_LEVEL.stateHeld({ leaderLevel })
 	if (held <= 0) return 0
 	return Math.max(
 		0,
-		1 - TECH_LEVEL.stateHeld({ techLevel: NEWEST_BASELINE_TECH_LEVEL }) / held,
+		1 -
+			TECH_LEVEL.stateHeld({ leaderLevel: NEWEST_BASELINE_LEADER_LEVEL }) /
+				held,
 	)
 }
 

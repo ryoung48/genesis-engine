@@ -36,9 +36,9 @@ const YIELD_CONTRAST = 3
 const IRRIGATION_CONTRAST = 2
 const EXPANSION_START = 0.6
 const EXPANSION_YEARS = 4000
-const YIELD_BY_TECH_LEVEL = {
-	domain: [3, 4, 5, 6, 7, 8],
-	range: [1, 1.4, 2, 2.5, 3.5, 5.5],
+const YIELD_BY_LEADER_LEVEL = {
+	domain: [4.1, 5.183, 6.1, 7, 7.8],
+	range: [1, 1.4, 2, 2.5, 3.367],
 }
 // Specialised and mounted pastoralism opens this many years after the planet's
 // first origin-landmass hearth fires. Earth's first such hearth starts at
@@ -243,8 +243,8 @@ function expansion({ years }: RampParams): number {
 	return expansionAt(years)
 }
 
-function yieldFactor({ techLevel }: YieldFactorParams): number {
-	return MATH.piecewise({ ...YIELD_BY_TECH_LEVEL, x: techLevel })
+function yieldFactor({ leaderLevel }: YieldFactorParams): number {
+	return MATH.piecewise({ ...YIELD_BY_LEADER_LEVEL, x: leaderLevel })
 }
 
 export const FARMING_LIVING = {

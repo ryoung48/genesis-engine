@@ -2,6 +2,10 @@ export interface TechLevelParams {
 	techLevel: number
 }
 
+export interface LeaderLevelParams {
+	leaderLevel: number
+}
+
 export interface KardashevParams {
 	watts: number
 }
@@ -32,6 +36,6 @@ export interface LogLinearParams {
 	x: number
 }
 
-export interface WorldLevelParams {
+export interface LeaderOrDefaultParams {
 	target: number | undefined
 }

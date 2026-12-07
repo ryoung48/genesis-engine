@@ -30,7 +30,7 @@ it("preserves hierarchy traversal and population summation order", () => {
 it("keeps flushed journal snapshots intact when subsequent batches reuse buffers", () => {
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 10000,
 	})
 	engine.journal.length = 0
@@ -73,7 +73,7 @@ it("builds the same complete record while releasing translated journal batches",
 	const seed = 14963991
 	const { generated, engine } = HISTORY_RUN.createEngine({
 		seed,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 10000,
 	})
 	const world = generated as unknown as SerializedGenesisWorld

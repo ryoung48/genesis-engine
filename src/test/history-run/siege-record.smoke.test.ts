@@ -14,7 +14,7 @@ import { HISTORY_RUN } from "@/test/history-run"
 it("translates every siege snapshot and synchronizes coalition changes at siege events", () => {
 	const { engine, generated } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 30000,
 	})
 	const world = generated as unknown as SerializedGenesisWorld

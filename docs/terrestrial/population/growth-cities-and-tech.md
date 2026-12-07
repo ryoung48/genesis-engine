@@ -30,8 +30,8 @@ The growth step multiplies its rate by the elapsed fraction of a year. The city 
 TL does not diffuse. At every census it is recomputed from development with the generator's own function, so a province's TL is an output of where development is, and development has no TL feedback.
 
 - **Leader schedule.** `TECH_SCHEDULE.leaderAt({ startLeader, elapsedYears })` returns the leading TL. It is the inverse of the Earth leader table in [tech levels](tech-levels.md) (TL 0 at −50000, 0.5 at −10000, 1.4 at −3000, 2.0 at −1000, 2.5 at 1, 3.15 at 900, 4.1 at 1500, 5.0 at 1800, 6.1 at 1900, 7.0 at 1950, 7.8 at 2025), linear between points. The simulation keeps its planet calendar; the Earth dates supply durations only. The schedule is capped at TL 7.8; leaders above it are out of scope.
-- **World level.** `T̄ = TECH_LEVEL.averageLevel({ target: leader })` is the world average, used only for the relative city sizing, the way-of-life shares and the thresholds below.
-- **Development.** Cities are sized relatively at T̄ with every province given TL T̄ and no government profile. `URBANIZATION.computeUrbanization` turns them into development, and `URBANIZATION.stateDevelopment` applies the migration-wave and frontier losses. Current development closes 10% of a positive gap or 5% of a negative gap per census.
+- **Leading TL.** The scheduled leader (`state.leaderLevel`) keys the relative city sizing, the way-of-life shares and the thresholds below.
+- **Development.** Cities are sized relatively with every province given the leading TL and no government profile. `URBANIZATION.computeUrbanization` turns them into development, and `URBANIZATION.stateDevelopment` applies the migration-wave and frontier losses. Current development closes 10% of a positive gap or 5% of a negative gap per census.
 - **Assignment.** `TECH_LEVEL.assign` pins the top-development province to the leader, places the rest by the log2 stretch, applies way-of-life caps and rural smoothing. The world maximum is therefore the scheduled leader, and the lead passes between states as development moves.
 - **Realm TL.** A realm's TL is its capital province's TL (`TECH_LEVEL.realmLevels`); it is never an average of the realm's provinces. National stats (extraction, funding, field-army knee, navy crew) and the census urban share and city cap read it.
 
@@ -53,7 +53,7 @@ All sim tech curves share one anchor row set, keyed by the leading TL and dated 
 
 Values between anchors are linear; outside the table the nearest endpoint applies. Province output is population × 300 g per head × productivity (300 g is a design value: the middle of the earlier 150–700 g range, so a rural province at TL 4.1 and below keeps about its earlier output). Development no longer scales output or sets a floor. Route spacing is `60 × √2^(TL − 2.93)` km, held at its TL 7.8 value above that.
 
-Other TL-keyed values: the migration falloff is 12, 8, 5, 3, 1.5 at T̄ 0, 0.19, 0.56, 1.42, 2.35 and flat above; nations exist when T̄ ≥ 0.19; the religion type prior interpolates its eight-row table over T̄; `townMin` and `cityMin` are 1,000 / 8,000 at T̄ 2.35, 2,000 / 12,000 at 3.27, 5,000 / 20,000 at 4.24 and 10,000 / 50,000 at 7.78 (`SETTLEMENT_TUNING.at`). These are the old era-table values with linear interpolation between the old anchors; they have no source in the repository.
+Other TL-keyed values: the migration falloff is 12, 8, 5, 3, 1.5 at leading TL 0.5, 0.84, 1.47, 2.26, 3.15 and flat above; nations exist when the leading TL is at least 0.84; the religion type prior interpolates its eight-row table over the leading TL; `townMin` and `cityMin` are 1,000 / 8,000 at leading TL 3.15, 2,000 / 12,000 at 4.4, 5,000 / 20,000 at 5.4 and 8,553 / 41,319 at 7.8 (`SETTLEMENT_TUNING.at`). These are the old era-table values with linear interpolation between the old anchors; they have no source in the repository.
 
 ## Population growth
 
@@ -81,9 +81,9 @@ Urban population sets [road-network membership](../mechanics/road-network.md) on
 
 An urban population of 0 / 1,000 / 5,000 / 20,000 / 100,000 / 1 million corresponds to local development of 0 / 0.05 / 0.10 / 0.25 / 0.65 / 0.95. Intermediate values are interpolated, and values outside the table use its endpoints. A province with no town has no local development.
 
-Cities spread some development into neighboring provinces. A same-realm hop retains 75% of the incoming value; a hop across a sovereign border retains 65%. A destination marked with river access multiplies that retained value by 1.1. Spreading stops below 0.01 or after 20 hops. Only cities above the world level's city threshold (`SETTLEMENT_TUNING.at({ techLevel: T̄ }).cityMin`) seed this spread; the province's own urban population contributes even if it is below that threshold. Development is an **intensity**, not multiplied by province area.
+Cities spread some development into neighboring provinces. A same-realm hop retains 75% of the incoming value; a hop across a sovereign border retains 65%. A destination marked with river access multiplies that retained value by 1.1. Spreading stops below 0.01 or after 20 hops. Only cities above the leading TL's city threshold (`SETTLEMENT_TUNING.at({ leaderLevel }).cityMin`) seed this spread; the province's own urban population contributes even if it is below that threshold. Development is an **intensity**, not multiplied by province area.
 
-The development used by the census is the relative one: cities sized at T̄, not the final cities sized by each realm's capital TL, so development never reads province or realm TL.
+The development used by the census is the relative one: cities sized at the leading TL, not the final cities sized by each realm's capital TL, so development never reads province or realm TL.
 
 **Spread calibration note (2026-11-21).** A faster-decay sweep (50% / 40% per hop, 8 hops, no floor) was tried to match EU5's near-empty development map and reverted: it left 65% of land under 0.05 and a land median of 0.011, against 0.052 for the 75% / 65%, 20 hops setting.
 
@@ -147,5 +147,5 @@ Sources, retrieved this session: Wikipedia, [List of regions by past GDP (PPP) p
 
 **Route spacing.** No source found. The existing `60 × √2^(TL − 2.93)` km form is kept (*design*: it is the earlier tuning on the converted unit), held at 324 km above TL 7.8 because it would exceed 1,000 km by TL 12 with no evidence.
 
-**Unchanged and out of scope.** `TECH_LEVEL.urbanShare`, `largestCity`, `watts`, `stateHeld`, `sizePlan` already span TL 0–8+ with sources in `tech-levels.md`. Migration falloff, settlement thresholds and religion type weights are era-table values carried over (the T̄ functions) with no source in the repo; Appendix A did not research them.
+**Unchanged and out of scope.** `TECH_LEVEL.urbanShare`, `largestCity`, `watts`, `stateHeld`, `sizePlan` already span TL 0–8+ with sources in `tech-levels.md`. Migration falloff, settlement thresholds and religion type weights are era-table values carried over (the leading-TL functions) with no source in the repo; Appendix A did not research them.
 

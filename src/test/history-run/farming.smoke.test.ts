@@ -772,7 +772,7 @@ describe("way of life", () => {
 			adjList: new Int32Array(0),
 		}
 		const fieldAt = (year: number) =>
-			FARMING_WAY_OF_LIFE.wayOfLife({ farming, graph, year, techLevel: 2.35 })
+			FARMING_WAY_OF_LIFE.wayOfLife({ farming, graph, year, leaderLevel: 3.15 })
 		const at = (province: number, year: number) =>
 			FARMING_WAY_OF_LIFE.modeOf({ field: fieldAt(year), province })
 		expect(at(0, -4001)).toBe("uninhabited")
@@ -837,7 +837,7 @@ describe("colonial herds", () => {
 				farming: farming(colonial),
 				graph,
 				year,
-				techLevel: 2.35,
+				leaderLevel: 3.15,
 			})
 		const fast = at(1, 1150)
 		const slow = at(0, 1150)
@@ -856,7 +856,7 @@ describe("colonial herds", () => {
 				farming: noGain,
 				graph,
 				year: 1500,
-				techLevel: 2.35,
+				leaderLevel: 3.15,
 			}).herd[0],
 		).toBe(0)
 	})
@@ -886,7 +886,7 @@ describe("colonial herds", () => {
 				farming: farming(modern),
 				graph,
 				year,
-				techLevel: 5,
+				leaderLevel: 6.1,
 			})
 		const potential = at(1, 5000).farm[0]
 		const fast = at(1, 1150)
@@ -1008,11 +1008,14 @@ describe("ground and terraces", () => {
 	})
 
 	it("brings terraces in over the tech window", () => {
-		expect(FARMING_GROUND.terraceShare({ techLevel: 0 })).toBe(0)
-		expect(FARMING_GROUND.terraceShare({ techLevel: 0.5 })).toBe(0)
-		expect(FARMING_GROUND.terraceShare({ techLevel: 1.05 })).toBeCloseTo(0.5, 6)
-		expect(FARMING_GROUND.terraceShare({ techLevel: 1.6 })).toBe(1)
-		expect(FARMING_GROUND.terraceShare({ techLevel: 7 })).toBe(1)
+		expect(FARMING_GROUND.terraceShare({ leaderLevel: 0 })).toBe(0)
+		expect(FARMING_GROUND.terraceShare({ leaderLevel: 1.4 })).toBe(0)
+		expect(FARMING_GROUND.terraceShare({ leaderLevel: 1.8875 })).toBeCloseTo(
+			0.5,
+			6,
+		)
+		expect(FARMING_GROUND.terraceShare({ leaderLevel: 2.375 })).toBe(1)
+		expect(FARMING_GROUND.terraceShare({ leaderLevel: 7 })).toBe(1)
 	})
 
 	it("splits the climate fit into the plough share and the terrace gain", () => {
@@ -1048,16 +1051,16 @@ describe("ground and terraces", () => {
 			adjOffset: new Int32Array(2),
 			adjList: new Int32Array(0),
 		}
-		const farmAt = (terraceFit: number, techLevel: number) =>
+		const farmAt = (terraceFit: number, leaderLevel: number) =>
 			FARMING_WAY_OF_LIFE.wayOfLife({
 				farming: farming(terraceFit),
 				graph,
 				year: 2000,
-				techLevel,
+				leaderLevel,
 			}).farm[0]
-		expect(farmAt(0.4, 0.5)).toBe(farmAt(0, 0.5))
-		expect(farmAt(0.4, 1.6)).toBeGreaterThan(farmAt(0, 1.6))
-		expect(farmAt(0.4, 1.05)).toBeGreaterThan(farmAt(0.4, 0.5))
-		expect(farmAt(0.4, 1.05)).toBeLessThan(farmAt(0.4, 1.6))
+		expect(farmAt(0.4, 1.4)).toBe(farmAt(0, 1.4))
+		expect(farmAt(0.4, 2.375)).toBeGreaterThan(farmAt(0, 2.375))
+		expect(farmAt(0.4, 1.8875)).toBeGreaterThan(farmAt(0.4, 1.4))
+		expect(farmAt(0.4, 1.8875)).toBeLessThan(farmAt(0.4, 2.375))
 	})
 })

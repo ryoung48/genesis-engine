@@ -54,7 +54,7 @@ function fixture({
 }): Fixture {
 	const { engine: state, generated } = HISTORY_RUN.createEngine({
 		seed: 14963993,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 30000,
 	})
 	const rng = HISTORY_RNG.createHistoryRng(1729)

@@ -12,9 +12,9 @@ import type {
 import { SEA_LINKS } from "@/model/society/migration/sea-links"
 
 const gates: readonly Gate[] = [
-	{ upToKm: 250, techLevel: 2 },
-	{ upToKm: 500, techLevel: 6 },
-	{ upToKm: Infinity, techLevel: 7 },
+	{ upToKm: 250, leaderLevel: 2 },
+	{ upToKm: 500, leaderLevel: 6 },
+	{ upToKm: Infinity, leaderLevel: 7 },
 ]
 
 const RECORD_FIELDS = 4

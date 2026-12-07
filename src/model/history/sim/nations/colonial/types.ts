@@ -26,7 +26,7 @@ export interface AssignColonialRelationsParams extends ColonialGeography {
 }
 
 export interface NewestLandShareParams {
-	techLevel: number
+	leaderLevel: number
 }
 
 export interface ColonialTarget {

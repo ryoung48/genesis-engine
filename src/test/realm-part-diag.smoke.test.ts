@@ -122,7 +122,9 @@ it("split variants", () => {
 				: 0,
 		)
 		const held = active.reduce((a, b) => a + b, 0)
-		const plan = [...TECH_LEVEL.sizePlan({ techLevel }).percentages].reverse()
+		const plan = [
+			...TECH_LEVEL.sizePlan({ leaderLevel: techLevel }).percentages,
+		].reverse()
 		const pixels = pixelProvinces(params, 3000, 1500)
 		for (const variant of VARIANTS) {
 			process.env.REALM_EXP = variant

@@ -10,7 +10,7 @@ The history adapter reads the engine's owned geography buffers and copies settle
 
 `ROUTES.advance` is the single build and update operation. Generation applies it once to empty state; history repeats that build after population initialization. At the default start year the two use identical urban population and produce identical routes. An explicit historical start year uses that year's TL and city targets. Worlds without settlement inputs keep `roads: null`.
 
-Membership uses the world level T̄ (`SETTLEMENT_TUNING.at({ techLevel })`) the routes were built at: minor land and ports enter at `townMin`, major land above `2 × cityMin`. Existing geographic eligibility and isolated-town exclusions remain. Population alone removes a member only below 70% of its threshold and after two batches of dwell. With ten-year batches, capped migration alone leaves `0.97^10 ≈ 73.7%`; the two-batch dwell also prevents immediate release after siege storms. A severe decline just after entry can retain roads for about twenty years.
+Membership uses the leading TL (`SETTLEMENT_TUNING.at({ leaderLevel })`) the routes were built at: minor land and ports enter at `townMin`, major land above `2 × cityMin`. Existing geographic eligibility and isolated-town exclusions remain. Population alone removes a member only below 70% of its threshold and after two batches of dwell. With ten-year batches, capped migration alone leaves `0.97^10 ≈ 73.7%`; the two-batch dwell also prevents immediate release after siege storms. A severe decline just after entry can retain roads for about twenty years.
 
 Each connected land group admits the settlements selected for its major and minor tiers. The tiers can share endpoints.
 

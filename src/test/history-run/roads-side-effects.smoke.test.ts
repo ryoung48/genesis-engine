@@ -12,7 +12,7 @@ it("leaves all non-road simulation state identical with settlement inputs absent
 	const withRoads = ROAD_HISTORY_FIXTURE.create()
 	const without = HISTORY_RUN.build({
 		seed: 42,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 12000,
 		generate: () => ({
 			...withRoads.generated,

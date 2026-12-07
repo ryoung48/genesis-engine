@@ -12,7 +12,7 @@ it("starts with marriage ties and unions retaining each senior's ruler", () => {
 	})
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		techLevel: 2.35,
+		leaderLevel: 3.15,
 		numPoints: 60000,
 	})
 	seeding.mockRestore()

@@ -121,13 +121,13 @@ function textureFor(isCapital: boolean): THREE.CanvasTexture {
 
 function settlementExists({
 	pop,
-	techLevel,
+	leaderLevel,
 	province,
 	routeEndpoints,
 }: SettlementExistsParams): boolean {
 	return (
 		routeEndpoints.has(province) ||
-		pop >= SETTLEMENT_TUNING.getSettlementRenderThresholds({ techLevel })[0]
+		pop >= SETTLEMENT_TUNING.getSettlementRenderThresholds({ leaderLevel })[0]
 	)
 }
 
@@ -186,7 +186,7 @@ export function buildGlobeSettlements({
 		if (
 			!settlementExists({
 				pop,
-				techLevel: TECH_LEVEL.worldLevel({
+				leaderLevel: TECH_LEVEL.leaderOrDefault({
 					target: world.params?.targetTechLevel,
 				}),
 				province: p,
@@ -283,7 +283,7 @@ export function buildMapSettlements({
 		if (
 			!settlementExists({
 				pop,
-				techLevel: TECH_LEVEL.worldLevel({
+				leaderLevel: TECH_LEVEL.leaderOrDefault({
 					target: world.params?.targetTechLevel,
 				}),
 				province: p,
