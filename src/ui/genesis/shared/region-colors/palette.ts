@@ -267,11 +267,11 @@ export const CAVE_DOT_COLORS: Record<CaveType, [number, number, number]> = {
 }
 
 export const VOLCANO_VEI_COLORS: Array<[number, number, number]> = [
-	rgb255(250, 220, 90),
-	rgb255(245, 150, 40),
-	rgb255(220, 60, 40),
-	rgb255(150, 20, 110),
-	rgb255(40, 10, 60),
+	rgb255(20, 100, 190),
+	rgb255(10, 50, 140),
+	rgb255(70, 20, 130),
+	rgb255(35, 0, 80),
+	rgb255(0, 0, 0),
 ]
 
 export const QUAKE_MAGNITUDE_COLORS: Array<[number, number, number]> = [
