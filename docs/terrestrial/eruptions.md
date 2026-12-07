@@ -2,6 +2,8 @@
 
 Scope: terrain generation outputs and the genesis map. Placement and hazards are in [volcanism.md](volcanism.md). Code: `src/model/geography/terrain/eruptions`, `src/model/shared/random/poisson`. The same approach is used for quakes in [earthquakes.md](earthquakes.md).
 
+VEI 6 and larger eruptions at the coast or under the sea feed the tsunami layer in [tsunamis.md](tsunamis.md).
+
 Display only. Nothing here changes the history simulation, elevation or hazards beyond the land volcano shapes described in [volcanism.md](volcanism.md).
 
 ## History
@@ -40,4 +42,4 @@ In the volcanic danger sub-mode every eruption is a dot at its volcano's vent. F
 
 ## Not modeled
 
-Eruptions below VEI 4 (no rates were available for them: the Papale 2018 table could not be read from this environment), last and next eruptions per volcano, damage footprints, time-window controls, climate cooling, tsunamis, new islands, ridge eruptions, underwater supervolcanoes, per-volcano rate weighting, and Earth heightmap imports.
+Eruptions below VEI 4 (no rates were available for them: the Papale 2018 table could not be read from this environment), last and next eruptions per volcano, damage footprints, time-window controls, climate cooling, new islands, ridge eruptions, underwater supervolcanoes, per-volcano rate weighting, and Earth heightmap imports.

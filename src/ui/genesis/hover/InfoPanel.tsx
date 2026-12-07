@@ -5,6 +5,7 @@ import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
 import { SeriesBars } from "@/ui/components/primitives/charts/SeriesBars"
+import type { DangerSubMode } from "@/ui/genesis/controls/OverlayControls/types"
 import type {
 	HoverDtr,
 	HoverHazards,
@@ -53,6 +54,7 @@ import {
 	buildHoverQuakes,
 	buildHoverSeabed,
 	buildHoverShore,
+	buildHoverTsunami,
 	buildHoverVolcanoes,
 	buildMarketDisplayData,
 	buildPastaMonthlyData,
@@ -159,7 +161,7 @@ interface InfoPanelProps {
 	showRivers?: boolean
 	showOceanCurrentOverlay?: boolean
 	colorMode: ColorMode
-	dangerSubMode: "earthquake" | "volcanic" | "cyclone" | "tornado" | "tidal"
+	dangerSubMode: DangerSubMode
 	populationMode: SocietyMapMode
 	dataVariant: DataVariant
 	selectedTimeMs: number | null
@@ -381,6 +383,13 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 			region: hoverRegion,
 			colorMode,
 			dangerSubMode,
+		}),
+		...buildHoverTsunami({
+			world,
+			region: hoverRegion,
+			colorMode,
+			dangerSubMode,
+			unitSystem,
 		}),
 	]
 	const hoverLakeKind = showGeography

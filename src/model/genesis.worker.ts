@@ -205,6 +205,7 @@ function serializeWorld(
 		tidalSchedule: world.tidalSchedule,
 		volcanism: world.volcanism,
 		seismicity: world.seismicity,
+		tsunamis: world.tsunamis,
 		climateZones: world.climateZones,
 		realClimateZones: world.realClimateZones,
 		pastaClimate: world.pastaClimate,
@@ -516,6 +517,12 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 	if (world.cycloneRisk) add(world.cycloneRisk.buffer)
 	if (world.tornadoRisk) add(world.tornadoRisk.buffer)
 	if (world.tidalRange) add(world.tidalRange.buffer)
+	add(
+		world.tsunamis.heightM.buffer,
+		world.tsunamis.depthM.buffer,
+		world.tsunamis.arrivalMin.buffer,
+		world.tsunamis.event.buffer,
+	)
 	if (world.hazards) {
 		add(
 			world.hazards.earthquake.buffer,

@@ -49,6 +49,7 @@ import type {
 	ShoreLayers,
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
+import type { GenesisTsunamis } from "@/model/geography/terrain/tsunamis/types"
 import type { GenesisVolcanism } from "@/model/geography/terrain/volcano-edifices/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
@@ -175,6 +176,7 @@ export interface GenesisWorld {
 	hazards: GenesisHazards
 	volcanism: GenesisVolcanism
 	seismicity: GenesisSeismicity
+	tsunamis: GenesisTsunamis
 	/** Per-cell climate zone code (0=ocean, 1=arctic, 2=subarctic, 3=boreal, 4=temperate, 5=subtropical, 6=tropical, 7=infernal, 8=chaotic) */
 	climateZones: Uint8Array
 	/** Per-cell climate zone code classified from observed-Earth temperature instead of the procedural model. Earth-import only. */

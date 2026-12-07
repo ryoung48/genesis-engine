@@ -31,6 +31,7 @@ import type {
 	ShoreLayers,
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
+import type { GenesisTsunamis } from "@/model/geography/terrain/tsunamis/types"
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
 import type { GenesisParams, TerrainSnapshot } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
@@ -139,6 +140,7 @@ export interface SerializedGenesisWorld {
 		}
 	}
 	seismicity: GenesisSeismicity
+	tsunamis: GenesisTsunamis
 	climateZones: Uint8Array
 	/** [JUSTIFICATION] Present only for Earth imports, where zones are classified from observed temperatures. */
 	realClimateZones?: Uint8Array

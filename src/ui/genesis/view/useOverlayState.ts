@@ -6,6 +6,7 @@ import type {
 	TopographySubMode,
 	VegetationSubMode,
 } from "@/ui/genesis/controls/OverlayControls"
+import type { DangerSubMode } from "@/ui/genesis/controls/OverlayControls/types"
 import { VIEW_PREFS_STORAGE_KEY } from "@/ui/genesis/generation/defaults"
 import {
 	copySolarSystemOverlayPrefs,
@@ -232,9 +233,9 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [topographySubMode, setTopographySubMode] = useState<TopographySubMode>(
 		initialViewPrefs.topographySubMode,
 	)
-	const [dangerSubMode, setDangerSubMode] = useState<
-		"earthquake" | "volcanic" | "cyclone" | "tornado" | "tidal"
-	>(initialViewPrefs.dangerSubMode)
+	const [dangerSubMode, setDangerSubMode] = useState<DangerSubMode>(
+		initialViewPrefs.dangerSubMode,
+	)
 	const [debugMapModes, setDebugMapModes] = useState(
 		initialViewPrefs.debugMapModes,
 	)

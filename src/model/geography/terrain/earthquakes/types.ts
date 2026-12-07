@@ -38,10 +38,15 @@ export interface HistoryParams {
 	seed: number
 }
 
+export interface LookbackParams extends HistoryParams {
+	windows: Record<number, number>
+}
+
 export interface DrawQuakesParams {
 	segment: FaultSegment
 	rates: Record<number, number>
 	seed: number
+	windows: Record<number, number>
 }
 
 export interface DrawMagnitudeParams {

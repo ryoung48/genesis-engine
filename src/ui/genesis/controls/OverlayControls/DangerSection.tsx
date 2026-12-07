@@ -41,6 +41,7 @@ export const DangerSection: React.FC<DangerSectionProps> = ({
 						options={[
 							{ value: "earthquake" as const, label: "Earthquakes" },
 							{ value: "volcanic" as const, label: "Volcanic" },
+							{ value: "tsunami" as const, label: "Tsunamis" },
 							{
 								value: "cyclone" as const,
 								label: "Cyclones",

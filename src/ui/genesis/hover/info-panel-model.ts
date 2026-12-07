@@ -20,6 +20,7 @@ import { SHORE_MATERIAL } from "@/model/geography/terrain/shore/material"
 import { SHORE_RELIEF } from "@/model/geography/terrain/shore/relief"
 import { SHORE_SETTING } from "@/model/geography/terrain/shore/setting"
 import { SOILS } from "@/model/geography/terrain/soils"
+import { TSUNAMIS } from "@/model/geography/terrain/tsunamis"
 import { DATE } from "@/model/history/earth/date"
 import { TIME } from "@/model/shared/time"
 import type { WayOfLifeShares } from "@/model/society/farming/types"
@@ -77,6 +78,7 @@ import {
 	rockColor,
 	SHORE_LABEL_COLORS,
 	soilColor,
+	TSUNAMI_SEVERITY_COLORS,
 	VOLCANO_VEI_COLORS,
 	WATER_DOT_COLORS,
 	WATER_DOT_LABELS,
@@ -87,6 +89,7 @@ import {
 import { SEABED_COLORS } from "@/ui/genesis/shared/region-colors/seabed"
 import {
 	formatDensity,
+	formatDurationHours,
 	formatFlowRate,
 	formatHeight,
 	formatPassage,
@@ -682,6 +685,7 @@ export interface HoverGroundwaterRow {
 }
 
 const SHARE_BYTE = 255
+const MINUTES_PER_HOUR = 60
 
 const percentOf = (share: number) => `${Math.round(share * 100)}%`
 
@@ -886,6 +890,67 @@ export function buildHoverVolcanoes({
 				color: null,
 			},
 		])
+}
+
+export function buildHoverTsunami({
+	world,
+	region,
+	colorMode,
+	dangerSubMode,
+	unitSystem,
+}: {
+	world: SerializedGenesisWorld | null
+	region: number | null
+	colorMode: ColorMode
+	dangerSubMode: string
+	unitSystem: UnitSystem
+}): HoverGroundwaterRow[] {
+	if (
+		!world ||
+		region === null ||
+		colorMode !== "dangerZones" ||
+		dangerSubMode !== "tsunami"
+	)
+		return []
+	const { tsunamis } = world
+	const heightM = tsunamis.heightM[region]
+	if (!(heightM > 0)) return []
+	const event = tsunamis.events[tsunamis.event[region]]
+	const severity = TSUNAMIS.severity(heightM)
+	const cause =
+		event.cause === "quake"
+			? `M${event.size.toFixed(1)} (${EARTHQUAKES.label(event.size)})`
+			: `VEI ${event.size} (${ERUPTIONS.label(event.size)})`
+	const depthM = tsunamis.depthM[region]
+	return [
+		{
+			label: "Tsunami",
+			value: `${formatHeight({ value: heightM, unitSystem })} (${TSUNAMIS.label(severity)})`,
+			color: rgbToCss(TSUNAMI_SEVERITY_COLORS[severity]),
+		},
+		...(depthM > 0
+			? [
+					{
+						label: "Flood depth",
+						value: formatHeight({ value: depthM, unitSystem }),
+						color: null,
+					},
+				]
+			: []),
+		{
+			label: "Cause",
+			value: `${cause} · ${camelWords(event.setting)}`,
+			color: null,
+		},
+		{ label: "Occurred", value: yearsAgo(event.years), color: null },
+		{
+			label: "Arrives",
+			value: formatDurationHours(
+				tsunamis.arrivalMin[region] / MINUTES_PER_HOUR,
+			),
+			color: null,
+		},
+	]
 }
 
 function yearsAgo(years: number): string {

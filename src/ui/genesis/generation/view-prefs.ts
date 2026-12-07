@@ -585,7 +585,8 @@ export function parseStoredViewPrefs(
 				parsed.dangerSubMode === "volcanic" ||
 				parsed.dangerSubMode === "cyclone" ||
 				parsed.dangerSubMode === "tornado" ||
-				parsed.dangerSubMode === "tidal"
+				parsed.dangerSubMode === "tidal" ||
+				parsed.dangerSubMode === "tsunami"
 					? parsed.dangerSubMode
 					: DEFAULT_VIEW_PREFS.dangerSubMode,
 		}

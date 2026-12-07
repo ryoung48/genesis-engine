@@ -8,6 +8,7 @@ import { KARST_CAVES } from "@/model/geography/terrain/karst-caves"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { SHORE } from "@/model/geography/terrain/shore"
+import { TSUNAMIS } from "@/model/geography/terrain/tsunamis"
 import { RELIGION } from "@/model/history/sim/religion"
 import { MESH } from "@/model/mesh"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
@@ -101,6 +102,8 @@ import {
 	soilColor,
 	TERRAIN_FEATURE_COLORS,
 	TOPOGRAPHY_COLORS,
+	TSUNAMI_SEVERITY_COLORS,
+	TSUNAMI_UNAFFECTED_LAND_COLOR,
 	UNOWNED_GRAY,
 	waterTableClass,
 	waterTableColor,
@@ -947,6 +950,12 @@ export function computeRegionColors({
 			} else if (dangerSubMode === "volcanic") {
 				const score = world.hazards.volcano[r] ?? 0
 				landColor = volcanicLandColor(score)
+			} else if (dangerSubMode === "tsunami") {
+				const severity = TSUNAMIS.severity(world.tsunamis.heightM[r])
+				landColor =
+					severity < 0
+						? TSUNAMI_UNAFFECTED_LAND_COLOR
+						: TSUNAMI_SEVERITY_COLORS[severity]
 			} else {
 				const score = world.hazards.earthquake[r] ?? 0
 				landColor = earthquakeLandColor(score)

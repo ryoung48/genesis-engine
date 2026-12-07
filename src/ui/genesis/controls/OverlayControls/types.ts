@@ -19,6 +19,7 @@ export type DangerSubMode =
 	| "cyclone"
 	| "tornado"
 	| "tidal"
+	| "tsunami"
 export type VegetationSubMode = "base" | "maps" | "satellite"
 export type ClimateSubMode =
 	| "basic"

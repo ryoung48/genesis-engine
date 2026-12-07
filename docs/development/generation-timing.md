@@ -10,6 +10,8 @@ Procedural generation and heightmap import return a nested timing profile. The e
 
 The Generation entry has Terrain, Environment, Society, and (for procedural worlds) Infrastructure children. Terrain retains collision, elevation, and terrain processing details. Environment contains the shared post-elevation stages. Society contains initial political and cultural derivation and settlement preparation. Infrastructure contains urbanization and route construction details.
 
+After the Generation entry, a separate `Tsunamis` stage records the tsunami layer (see [tsunamis](../terrestrial/tsunamis.md)).
+
 Terrain's `terrain-preparation` group measures elapsed wall time until both present tectonics and terrain processing finish. Its `present-tectonics` and `post` children measure each task's computation, with the existing warp/erosion breakdown under `post`. These children overlap in browser generation, so their durations must not be summed to estimate group latency. Headless synchronous generation runs the same two tasks sequentially. Parent and root totals retain measured wall time.
 
 Environment's `Post: climate` entry expands into the climate model's stages in execution order: grid preparation, each temperature, circulation and ocean feedback round, the rain and cloud passes, and mapping the results back to terrain cells. Each temperature pass splits into Setup, Forcing, Harmonic solves and Output. Harmonic solves is the elapsed time of the batches, including when [helpers](parallel-kernels.md) run them concurrently; per-thread solver time is not added into it.

@@ -282,6 +282,18 @@ export const QUAKE_MAGNITUDE_COLORS: Array<[number, number, number]> = [
 	rgb255(0, 0, 0),
 ]
 
+export const TSUNAMI_SEVERITY_COLORS: Array<[number, number, number]> = [
+	rgb255(204, 251, 241),
+	rgb255(153, 246, 228),
+	rgb255(94, 234, 212),
+	rgb255(20, 184, 166),
+	rgb255(13, 148, 136),
+	rgb255(15, 118, 110),
+	rgb255(19, 78, 74),
+]
+
+export const TSUNAMI_UNAFFECTED_LAND_COLOR = rgb255(255, 255, 255)
+
 export const QUAKE_RADIUS_SCALES = [2, 2.75, 3.5, 4.25, 5]
 
 export const VOLCANO_RADIUS_SCALES = [4, 5.5, 7, 8.5, 10]

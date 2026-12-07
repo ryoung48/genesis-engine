@@ -5,6 +5,7 @@ import { COAST_DENSITY } from "@/model/geography/terrain/coast-density"
 import { EROSION } from "@/model/geography/terrain/erosion"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
+import { TSUNAMIS } from "@/model/geography/terrain/tsunamis"
 import { MESH } from "@/model/mesh"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import { REAL_EARTH_DATA } from "@/model/pipelines/import-heightmap/real-earth-data"
@@ -672,6 +673,7 @@ function importGenesisWorld({
 			eruptions: [],
 		},
 		seismicity: { quakes: [] },
+		tsunamis: TSUNAMIS.empty({ numRegions: mesh.numRegions }),
 		climateZones: post.climateZones,
 		realClimateZones: post.realClimateZones,
 		pastaClimate: post.pastaClimate,

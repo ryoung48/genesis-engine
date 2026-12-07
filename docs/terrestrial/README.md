@@ -78,3 +78,4 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 - [Volcanoes: plumes, arc sites, edifices and hazards](volcanism.md)
 - [Eruptions and the eruption history](eruptions.md)
 - [Earthquakes and the quake history](earthquakes.md)
+- [Tsunamis: impact zones and severity](tsunamis.md)

@@ -8,6 +8,8 @@ Code: `src/model/geography/terrain/shore` (`SHORE`, `SHORE_EXPOSURE`, `SHORE_REL
 
 A *coastal land region* is a land region adjacent to open water (`LANDMARKS.openWaterMask`: not land and not a lake landmark; seas count; `LANDMARKS.coastalLandMask`). The wetlands' `touchesSea` uses the same mask.
 
+The relief class also sets the run-up gain of the [tsunami](tsunamis.md) layer.
+
 ## Pipeline position
 
 Two stages in `pipelines/post-elevation`:

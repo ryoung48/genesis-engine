@@ -75,10 +75,11 @@ export class PriorityHeap<T> {
 		}
 	}
 
-	pop(): { key: number; value: T } | undefined {
-		const n = this._keys.length
-		if (n === 0) return undefined
-		const key = this._keys[0]
+	peekKey(): number {
+		return this._keys[0]
+	}
+
+	popValue(): T {
 		const value = this._values[0]
 		const lastKey = this._keys.pop()!
 		const lastValue = this._values.pop()!
@@ -98,7 +99,13 @@ export class PriorityHeap<T> {
 				i = smallest
 			}
 		}
-		return { key, value }
+		return value
+	}
+
+	pop(): { key: number; value: T } | undefined {
+		if (this._keys.length === 0) return undefined
+		const key = this._keys[0]
+		return { key, value: this.popValue() }
 	}
 
 	private _swap(a: number, b: number) {

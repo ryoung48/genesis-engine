@@ -15,7 +15,10 @@ import { CRATERS } from "@/model/geography/terrain/craters"
 import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { HAZARDS } from "@/model/geography/terrain/hazards"
+import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
+import { TSUNAMI_CONFIG } from "@/model/geography/terrain/tsunami-config"
+import { TSUNAMIS } from "@/model/geography/terrain/tsunamis"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
@@ -815,16 +818,58 @@ function* generateGenesisSteps({
 	})
 
 	const quakeSeeds = HAZARDS.quakeSeeds({ boundary, oceanic: "full" })
+	const faultSegments = EARTHQUAKES.segments({
+		mesh,
+		boundary,
+		seeds: quakeSeeds.seeds,
+		base: quakeSeeds.base,
+		planetRadiusKm: params.planetRadiusKm,
+	})
 	const quakeHistory = EARTHQUAKES.history({
-		segments: EARTHQUAKES.segments({
-			mesh,
-			boundary,
-			seeds: quakeSeeds.seeds,
-			base: quakeSeeds.base,
-			planetRadiusKm: params.planetRadiusKm,
-		}),
+		segments: faultSegments,
 		planetRadiusKm: params.planetRadiusKm,
 		seed: params.seed,
+	})
+	const eruptionHistory = PRESENT_TECTONICS.eruptionHistory({
+		present: presentTectonics,
+		elevationKm: elevation_km,
+		planetRadiusKm: params.planetRadiusKm,
+		seed: params.seed,
+	})
+	const tsunamiStart = performance.now()
+	const { shore } = post
+	const { landmarks: tsunamiLandmarks } = provinceSociety
+	const tsunamis =
+		shore && tsunamiLandmarks
+			? TSUNAMIS.compute({
+					mesh,
+					elevationKm: elevation_km,
+					isLand,
+					openWater: LANDMARKS.openWaterMask({
+						isLand,
+						landmarks: tsunamiLandmarks,
+					}),
+					relief: shore.relief,
+					quakes: EARTHQUAKES.lookback({
+						segments: faultSegments,
+						planetRadiusKm: params.planetRadiusKm,
+						seed: params.seed,
+						windows: Object.fromEntries(
+							TSUNAMI_CONFIG.quakeClasses.map((quakeClass) => [
+								quakeClass,
+								TSUNAMI_CONFIG.quakeLookbackYears,
+							]),
+						),
+					}),
+					eruptions: eruptionHistory,
+					planetRadiusKm: params.planetRadiusKm,
+				})
+			: TSUNAMIS.empty({ numRegions: mesh.numRegions })
+	TIMING.append({
+		stage: "Tsunamis",
+		timings,
+		ms: performance.now() - tsunamiStart,
+		children: [],
 	})
 
 	return {
@@ -855,16 +900,12 @@ function* generateGenesisSteps({
 		volcanism: {
 			hotspot: r_hotspot,
 			hotspotExposure,
-			eruptions: PRESENT_TECTONICS.eruptionHistory({
-				present: presentTectonics,
-				elevationKm: elevation_km,
-				planetRadiusKm: params.planetRadiusKm,
-				seed: params.seed,
-			}),
+			eruptions: eruptionHistory,
 		},
 		seismicity: {
 			quakes: quakeHistory,
 		},
+		tsunamis,
 		climateZones: post.climateZones,
 		realClimateZones: post.realClimateZones,
 		pastaClimate: post.pastaClimate,

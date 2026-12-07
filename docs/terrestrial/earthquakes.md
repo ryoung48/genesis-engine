@@ -2,6 +2,8 @@
 
 Scope: terrain generation outputs and the genesis map. The smooth earthquake danger field is in [volcanism.md](volcanism.md#hazards). Code: `src/model/geography/terrain/earthquakes`, `hazards` and `src/model/shared/random/poisson`.
 
+Tsunamis from these quakes are in [tsunamis.md](tsunamis.md). `EARTHQUAKES.lookback({ segments, planetRadiusKm, seed, windows })` draws the same stream with caller-chosen class windows; `EARTHQUAKES.history` is `lookback` with the windows below, and a longer lookback only adds later events (the stream is unchanged).
+
 Display only. Nothing here changes the history simulation, elevation or `hazards.earthquake` and `hazards.danger`, which stay bit-identical.
 
 ## Quake history
@@ -40,4 +42,4 @@ In the danger map's earthquake sub-mode every quake is a dot. Five half-unit mag
 
 ## Not modeled
 
-Tsunamis, damage footprints, aftershocks, elastic-rebound recurrence, intraplate quakes, quakes below M7, a time-window control, per-segment last and next quakes, and Earth heightmap imports.
+Damage footprints, aftershocks, elastic-rebound recurrence, intraplate quakes, quakes below M7, a time-window control, per-segment last and next quakes, and Earth heightmap imports.
