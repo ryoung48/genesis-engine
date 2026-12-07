@@ -882,10 +882,16 @@ export function buildHoverVolcanoes({
 			},
 			{
 				label: "Occurred",
-				value: `${eruption.years.toFixed(1)} years ago`,
+				value: yearsAgo(eruption.years),
 				color: null,
 			},
 		])
+}
+
+function yearsAgo(years: number): string {
+	return years < 100
+		? `${years.toFixed(1)} years ago`
+		: `${Math.round(years).toLocaleString("en-US")} years ago`
 }
 
 export function buildHoverQuakes({
@@ -916,7 +922,7 @@ export function buildHoverQuakes({
 			},
 			{
 				label: "Occurred",
-				value: `${quake.years.toFixed(1)} years ago`,
+				value: yearsAgo(quake.years),
 				color: null,
 			},
 		])

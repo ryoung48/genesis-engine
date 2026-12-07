@@ -8,7 +8,14 @@ import { POISSON } from "@/model/shared/random/poisson"
 import { RNG } from "@/model/shared/random/rng"
 
 const EARTH_RADIUS_KM = 6371
-const HISTORY_YEARS = 10
+const WINDOW_YEARS: Record<number, number> = {
+	4: 10,
+	5: 100,
+	6: 500,
+	7: 2000,
+	8: 20000,
+}
+const MAX_WINDOW_YEARS = Math.max(...Object.values(WINDOW_YEARS))
 const STREAM_SALT = 0xe7a9
 const VEI_CLASSES = [4, 5, 6, 7, 8] as const
 const RATE_PER_YEAR: Record<number, number> = {
@@ -60,15 +67,22 @@ function drawEruptions({ vent, rates, seed }: DrawEruptionsParams): Eruption[] {
 	const rng = RNG.makeRng(((seed ^ STREAM_SALT) + vent.id * 7919) >>> 0)
 	const eruptions: Eruption[] = []
 	let years = POISSON.wait({ rng, rate: total })
-	while (years <= HISTORY_YEARS) {
-		eruptions.push({
-			volcano: vent.id,
-			region: vent.region,
-			setting: vent.setting,
-			supervolcano: vent.supervolcano,
-			years,
-			vei: POISSON.drawClass({ classes: VEI_CLASSES, rates, total, u: rng() }),
+	while (years <= MAX_WINDOW_YEARS) {
+		const vei = POISSON.drawClass({
+			classes: VEI_CLASSES,
+			rates,
+			total,
+			u: rng(),
 		})
+		if (years <= WINDOW_YEARS[vei])
+			eruptions.push({
+				volcano: vent.id,
+				region: vent.region,
+				setting: vent.setting,
+				supervolcano: vent.supervolcano,
+				years,
+				vei,
+			})
 		years += POISSON.wait({ rng, rate: total })
 	}
 	return eruptions

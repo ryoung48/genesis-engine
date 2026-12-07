@@ -11,7 +11,7 @@ import { generateWorld } from "./world-cache"
 
 const SEED = SEED_LABEL.resolveSeedLabel("0uhxys") as number
 const NUM_POINTS = 204_000
-const HISTORY_YEARS = 10
+const WINDOW_YEARS: Record<number, number> = { 7: 10, 8: 50, 9: 200 }
 const MAX_MAGNITUDE: Record<QuakeSetting, number> = {
 	subduction: 9.5,
 	continentalCollision: 8.6,
@@ -47,15 +47,15 @@ describe("quake history draws", () => {
 			planetRadiusKm: 63710,
 			seed: 1,
 		})
-		const expected = 16 * HISTORY_YEARS * 100
+		const expected = (15 * 10 + 0.96 * 50 + 0.04 * 200) * 100
 		expect(quakes.length / expected).toBeGreaterThan(0.95)
 		expect(quakes.length / expected).toBeLessThan(1.05)
 		expect(
 			quakes.filter((q) => q.magnitude < 8).length / quakes.length,
-		).toBeGreaterThan(0.9)
+		).toBeGreaterThan(0.6)
 		for (const q of quakes) {
 			expect(q.years).toBeGreaterThan(0)
-			expect(q.years).toBeLessThanOrEqual(HISTORY_YEARS)
+			expect(q.years).toBeLessThanOrEqual(WINDOW_YEARS[Math.floor(q.magnitude)])
 			expect(q.magnitude).toBeGreaterThanOrEqual(7)
 			expect(q.magnitude).toBeLessThanOrEqual(MAX_MAGNITUDE[q.setting])
 			expect(q.setting).not.toBe("ridge")
