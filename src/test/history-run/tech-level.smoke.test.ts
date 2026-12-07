@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
-import { ERAS } from "@/model/society/eras"
 import { FARMING } from "@/model/society/farming"
 import type { FarmingResult } from "@/model/society/farming/types"
 import { MIGRATION } from "@/model/society/migration"
 import { DESOLATE_CROSSINGS } from "@/model/society/migration/desolate-crossings"
 import { TECH_LEVEL } from "@/model/society/tech-level"
+import { TECH_PRESETS } from "@/model/society/tech-level/presets"
 import { TECH_START } from "@/model/society/tech-level/start-year"
 import { URBANIZATION } from "@/model/society/urbanization"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
@@ -97,15 +97,13 @@ function ring() {
 }
 
 describe("tech level", () => {
-	it("derives the era preset from the requested level", () => {
-		for (const era of ERAS.eraOrder) {
-			const { techLevel } = ERAS.eraConfigs[era]
-			expect(ERAS.eraOf({ techLevel })).toBe(era)
-		}
-		expect(ERAS.eraOf({ techLevel: 2.34 })).toBe("iron")
-		expect(ERAS.eraOf({ techLevel: ERAS.defaultTechLevel })).toBe(
-			"lateMedieval",
-		)
+	it("derives the preset from the requested level", () => {
+		for (const { id, techLevel } of TECH_PRESETS.presets)
+			expect(TECH_PRESETS.activeOf({ techLevel }).id).toBe(id)
+		expect(TECH_PRESETS.activeOf({ techLevel: 2.34 }).id).toBe("iron")
+		expect(
+			TECH_PRESETS.activeOf({ techLevel: TECH_LEVEL.defaultTechLevel }).id,
+		).toBe("lateMedieval")
 	})
 
 	it("converts the target back to the average it came from", () => {
@@ -116,7 +114,7 @@ describe("tech level", () => {
 		expect(DEFAULT_WORLD_PARAMS.targetTechLevel).toBeCloseTo(3.15, 9)
 		expect(
 			TECH_LEVEL.averageLevel({ target: DEFAULT_WORLD_PARAMS.targetTechLevel }),
-		).toBe(ERAS.defaultTechLevel)
+		).toBe(TECH_LEVEL.defaultTechLevel)
 	})
 
 	it("reads world population at the leaders' level", () => {

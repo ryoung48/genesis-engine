@@ -2,7 +2,6 @@ import type { ProvincePopulation } from "@/model/society/population/types"
 import type {
 	GenesisNationHierarchy,
 	GenesisProvinces,
-	SocietyEra,
 } from "@/model/society/types"
 
 export interface CitySizeQuery {
@@ -10,7 +9,7 @@ export interface CitySizeQuery {
 	realmPopulation: number
 }
 
-export interface UrbanKnowledge {
+export interface CityLimits {
 	urbanFactor: (nation: number) => number
 	maxCitySize: (query: CitySizeQuery) => number
 }
@@ -26,7 +25,7 @@ export interface StateDevelopmentParams {
 	migrationWave: Float32Array | undefined
 }
 
-export interface TechKnowledgeParams {
+export interface CityLimitsParams {
 	nations: Pick<GenesisNationHierarchy, "sovereign" | "governmentType">
 	population: Pick<ProvincePopulation, "population" | "techLevel">
 }
@@ -81,7 +80,7 @@ export interface SpreadEntry {
 }
 
 export interface UrbanizationInputs {
-	era: SocietyEra
+	worldLevel: number
 	provinces: Pick<
 		GenesisProvinces,
 		"count" | "desolate" | "adjOffset" | "adjList" | "waterAccess"
@@ -91,7 +90,7 @@ export interface UrbanizationInputs {
 		"parent" | "sovereign" | "governmentType" | "titles"
 	>
 	population: Pick<ProvincePopulation, "population" | "habitability">
-	knowledge: UrbanKnowledge
+	techLevel: CityLimits
 	foraging: Uint8Array
 }
 

@@ -13,7 +13,6 @@ export interface SizePlan {
 
 export interface RealmLevelsParams {
 	sovereign: Int32Array
-	population: Float32Array
 	techLevel: Float32Array
 }
 
@@ -31,4 +30,8 @@ export interface LogLinearParams {
 	domain: number[]
 	range: number[]
 	x: number
+}
+
+export interface WorldLevelParams {
+	target: number | undefined
 }

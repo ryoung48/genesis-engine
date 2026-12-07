@@ -13,6 +13,7 @@ export interface DevelopmentParams {
 export interface InitPopulationParams {
 	state: HistoryState
 	urbanization: UrbanizationResult
+	techLevel: Float32Array
 }
 
 export interface RunPopulationParams {

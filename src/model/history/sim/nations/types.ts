@@ -7,8 +7,8 @@ export interface IntegerMassParams {
 
 export interface BuildNationPlanParams {
 	total: number
-	nationPercentages?: number[]
-	nationBuckets?: [number, number][]
+	nationPercentages: number[]
+	nationBuckets: [number, number][]
 }
 
 export interface SpreadBucketSizesParams {
@@ -33,14 +33,12 @@ export interface ComputeNationsParams {
 	calibrationYear?: number
 	/** [JUSTIFICATION] defaults to UNITS.defaultPlanetRadiusKm when the caller doesn't model a custom planet size */
 	planetRadiusKm?: number
-	/** [JUSTIFICATION] when provided, only provinces where eraActiveMask[p] === 1 are eligible for nations; omitted entirely outside era-gated pipelines */
-	eraActiveMask?: Uint8Array
+	/** [JUSTIFICATION] when provided, only provinces where activeMask[p] === 1 are eligible for nations; omitted entirely outside statehood-gated pipelines */
+	activeMask?: Uint8Array
 	// [JUSTIFICATION] null where any province may hold a capital, unweighted (Earth imports).
 	agrarian: Float32Array | null
-	/** [JUSTIFICATION] era-specific nation budget percentages (must align with nationBuckets); omitted callers fall back to the default NATION_PERCENTAGES */
-	nationPercentages?: number[]
-	/** [JUSTIFICATION] era-specific province-size ranges for nation buckets; omitted callers fall back to ERAS.nationBuckets */
-	nationBuckets?: [number, number][]
+	nationPercentages: number[]
+	nationBuckets: [number, number][]
 	leadingTechLevel: number
 	/**
 	 * Per-province migration wave (0 = settlement cradle, 1 = frontier).

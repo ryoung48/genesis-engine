@@ -49,7 +49,7 @@ export interface ShareParams {
 }
 
 export interface CrewParams {
-	knowledge: number
+	techLevel: number
 }
 
 export interface InitializeParams extends NationParams {

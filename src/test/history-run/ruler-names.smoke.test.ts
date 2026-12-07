@@ -16,7 +16,7 @@ function history({ years, points }: { years: number; points: number }) {
 	const seed = 14963991
 	const { generated, engine } = HISTORY_RUN.createEngine({
 		seed,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: points,
 	})
 	const world = generated as unknown as SerializedGenesisWorld

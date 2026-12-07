@@ -57,7 +57,7 @@ export interface BenchWindow {
 	ties: BenchDistribution
 	peacefulAnnexations: number | null
 	development: BenchDistribution
-	knowledge: BenchDistribution
+	techLevel: BenchDistribution
 	warOutcomes: {
 		attacker: BenchDistribution
 		defender: BenchDistribution
@@ -88,7 +88,7 @@ export interface BenchEventYear {
 export interface BenchRunDetail {
 	run: BenchRunSummary
 	revision: string
-	era: string
+	requestedTechLevel: number
 	points: number
 	seeds: string[]
 	complete: boolean

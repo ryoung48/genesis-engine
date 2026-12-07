@@ -1,5 +1,4 @@
-import { ERAS } from "@/model/society/eras"
-import type { SocietyEra } from "@/model/society/types"
+import { TECH_LEVEL } from "@/model/society/tech-level"
 import { HISTORY_OUTPUT } from "@/test/history-run/output"
 import type {
 	HistoryReportOptions,
@@ -12,22 +11,24 @@ const DEFAULT_SEED = 14963991
 const DEFAULT_YEARS = 300
 
 // Year 1800 quantile from the original 933-year history baseline.
-const DEFAULT_LATE_KNOWLEDGE_BAND = 2.366478320318625
+const DEFAULT_LATE_TECH_LEVEL_BAND = 4.296478320318625
 
 function optionsFromEnv({ env, log }: ReportEnvParams): HistoryReportOptions {
-	const era = (env.HISTORY_ERA ?? "lateMedieval") as SocietyEra
-	if (!ERAS.eraOrder.includes(era))
-		throw new Error(`HISTORY_ERA must be one of ${ERAS.eraOrder.join(", ")}`)
+	const techLevel = Number(
+		env.HISTORY_TECH_LEVEL ?? TECH_LEVEL.defaultTechLevel,
+	)
+	if (!Number.isFinite(techLevel) || techLevel < 0 || techLevel > 7.78)
+		throw new Error("HISTORY_TECH_LEVEL must be a number from 0 to 7.78")
 	const seed = Number(env.HISTORY_SEEDS ?? DEFAULT_SEED)
 	if (!Number.isInteger(seed) || env.HISTORY_SEEDS?.trim() === "")
 		throw new Error("HISTORY_SEEDS must contain exactly one integer seed")
 	const years = Number(env.HISTORY_YEARS ?? DEFAULT_YEARS)
 	return {
-		lateKnowledgeBand: Number(
-			env.HISTORY_LATE_KNOWLEDGE ?? DEFAULT_LATE_KNOWLEDGE_BAND,
+		lateTechLevelBand: Number(
+			env.HISTORY_LATE_TECH_LEVEL ?? DEFAULT_LATE_TECH_LEVEL_BAND,
 		),
 		seeds: [seed],
-		era,
+		techLevel,
 		numPoints: Number(env.HISTORY_POINTS ?? DEFAULT_WORLD_PARAMS.numPoints),
 		years,
 		startYear: env.HISTORY_START ? Number(env.HISTORY_START) : undefined,

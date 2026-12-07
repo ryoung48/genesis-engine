@@ -10,23 +10,25 @@ import {
 	routePopulationThresholds,
 } from "@/model/society/infrastructure/trade/routing/route-tuning"
 
-function spacingKm({ tier, knowledge }: SpacingKmParams): number {
-	const { referenceTechLevel, minorKm, techGrowth, majorRatio } =
+function spacingKm({ tier, techLevel }: SpacingKmParams): number {
+	const { referenceTechLevel, maxTechLevel, minorKm, techGrowth, majorRatio } =
 		ROUTE_TUNING.membership.spacing
-	const base = minorKm * techGrowth ** (knowledge - referenceTechLevel)
+	const base =
+		minorKm *
+		techGrowth ** (Math.min(techLevel, maxTechLevel) - referenceTechLevel)
 	return tier === 0 ? base * majorRatio : base
 }
 
 function spacedTier({
 	state,
-	knowledge,
+	techLevel,
 	tier,
 	eligible,
 	priority,
 	population,
 }: SpacedTierParams): Uint8Array {
 	const radiusKm = state.planetRadiusKm
-	if (radiusKm === undefined || !knowledge) return eligible
+	if (radiusKm === undefined || !techLevel) return eligible
 	const { r_xyz } = state.world
 	const regions =
 		tier === 2 ? state.settlementPortRegions : state.settlementRegions
@@ -50,7 +52,7 @@ function spacedTier({
 		xyz[3 * i + 2] = r_xyz[3 * region + 2]
 		minDistanceKm[i] = spacingKm({
 			tier,
-			knowledge: knowledge[ranked[i]],
+			techLevel: techLevel[ranked[i]],
 		})
 	}
 	const accepted = SPACING.select({ xyz, minDistanceKm, radiusKm })
@@ -62,9 +64,9 @@ function spacedTier({
 function advance({
 	state,
 	urbanPopulation,
-	knowledge,
+	techLevel,
 }: MembershipParams): MembershipChanges {
-	const thresholds = routePopulationThresholds(state.world.era)
+	const thresholds = routePopulationThresholds(state.world.worldTechLevel)
 	const limits = [
 		thresholds.majorSettlementMin,
 		thresholds.minorSettlementMin,
@@ -97,7 +99,7 @@ function advance({
 	const next: Uint8Array[] = eligible.slice()
 	next[0] = spacedTier({
 		state,
-		knowledge,
+		techLevel,
 		tier: 0,
 		eligible: eligible[0],
 		priority: null,
@@ -105,7 +107,7 @@ function advance({
 	})
 	next[1] = spacedTier({
 		state,
-		knowledge,
+		techLevel,
 		tier: 1,
 		eligible: eligible[1],
 		priority: next[0],
@@ -113,7 +115,7 @@ function advance({
 	})
 	next[2] = spacedTier({
 		state,
-		knowledge,
+		techLevel,
 		tier: 2,
 		eligible: eligible[2],
 		priority: null,

@@ -7,5 +7,5 @@ export interface GenderReligionReportParams {
 	systems: Uint8Array
 	cultureToReligion: Int32Array
 	religionGender: Uint8Array | undefined
-	era: string
+	techLevel: number
 }

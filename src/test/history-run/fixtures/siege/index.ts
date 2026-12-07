@@ -3,10 +3,10 @@ import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { EventHeap } from "@/model/history/sim/engine/event-heap"
 import { CONQUEST } from "@/model/history/sim/engine/events/battle/conquest"
 import { FIELDS } from "@/model/history/sim/engine/fields"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import type {
 	SiegeFixture,
 	SiegeMockParams,
@@ -70,9 +70,9 @@ function mock({ caps }: SiegeMockParams): void {
 	vi.spyOn(STATE, "isSovereign").mockReturnValue(true)
 	vi.spyOn(STATE, "getSovereign").mockImplementation(({ p }) => p)
 	vi.spyOn(STATE, "getNationProvinces").mockImplementation(({ root }) => [root])
-	vi.spyOn(ECONOMY, "realmKnowledge").mockImplementation(({ p }) => caps()[p])
-	vi.spyOn(KNOWLEDGE, "fieldArmyKnee").mockImplementation(
-		({ knowledge }) => knowledge,
+	vi.spyOn(ECONOMY, "realmTechLevel").mockImplementation(({ p }) => caps()[p])
+	vi.spyOn(TECH_EFFECTS, "fieldArmyKnee").mockImplementation(
+		({ techLevel }) => techLevel,
 	)
 	vi.spyOn(RECRUITMENT, "advance").mockReturnValue(undefined)
 	vi.spyOn(RECRUITMENT, "realmTargets").mockReturnValue(
@@ -80,7 +80,7 @@ function mock({ caps }: SiegeMockParams): void {
 			manpower: 100000,
 			coastalManpower: 100000,
 			tribal: false,
-			knowledge: 1,
+			techLevel: 1,
 			surplus: 100,
 			outputPerHead: 450,
 			navalShare: 0,

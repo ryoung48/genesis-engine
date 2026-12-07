@@ -5,12 +5,12 @@ import { RAID } from "@/model/history/sim/engine/events/raid"
 import { TAX } from "@/model/history/sim/engine/events/tax"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 
@@ -24,7 +24,7 @@ let governments: Uint8Array
 beforeAll(() => {
 	state = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	}).engine
 	for (const idx of [...state.activeWarIds])
@@ -110,12 +110,12 @@ function war() {
 describe("recruitment and integrated military expense", () => {
 	it("gives diminishing returns beyond the knee without changing the uncapped target composition", () => {
 		for (const tribal of [false, true])
-			for (const knowledge of [0.42, 1.44, 2.38]) {
+			for (const techLevel of [2.35, 3.37, 4.31]) {
 				const target = RECRUITMENT.targets({
 					manpower: 1e8,
 					coastalManpower: 1e8,
 					tribal,
-					knowledge,
+					techLevel,
 					surplus: 1e6,
 					outputPerHead: 450,
 					navalShare: 0,
@@ -132,7 +132,7 @@ describe("recruitment and integrated military expense", () => {
 					raw * Math.min(1, target.budget / expense, target.safety / raw)
 				expect(total).toBeCloseTo(
 					raised *
-						KNOWLEDGE.logisticsScale({ knee: target.knee, troops: raised }),
+						TECH_EFFECTS.logisticsScale({ knee: target.knee, troops: raised }),
 					7,
 				)
 				expect(target.levy / target.uncapped.levy).toBeCloseTo(
@@ -153,7 +153,7 @@ describe("recruitment and integrated military expense", () => {
 			manpower: 1e6,
 			coastalManpower: 1e6,
 			tribal: false,
-			knowledge: 0.42,
+			techLevel: 3.15,
 			surplus: (1e6 / 0.75) * ECONOMY.ducatsPerGram,
 			outputPerHead: 450,
 			navalShare: 0,
@@ -162,14 +162,14 @@ describe("recruitment and integrated military expense", () => {
 			manpower: 1e6,
 			coastalManpower: 1e6,
 			tribal: false,
-			knowledge: 2.38,
+			techLevel: 5,
 			surplus: (5e6 / 0.75) * ECONOMY.ducatsPerGram,
 			outputPerHead: 450,
 			navalShare: 0,
 		})
-		expect(early.uncapped.regular).toBeCloseTo(500)
+		expect(early.uncapped.regular).toBeCloseTo(1500)
 		expect(early.levy).toBeCloseTo(20000)
-		expect(early.regular).toBeCloseTo(500)
+		expect(early.regular).toBeCloseTo(1500)
 		expect(late.uncapped.regular).toBeCloseTo(22500)
 		expect(late.levy).toBeCloseTo((20000 * 35000) / 42500)
 		expect(late.regular).toBeCloseTo((22500 * 35000) / 42500)
@@ -178,7 +178,7 @@ describe("recruitment and integrated military expense", () => {
 				manpower: 1e6,
 				coastalManpower: 1e6,
 				tribal: false,
-				knowledge: 4,
+				techLevel: 5.93,
 				surplus: 0,
 				outputPerHead: 450,
 				navalShare: 0,
@@ -189,7 +189,7 @@ describe("recruitment and integrated military expense", () => {
 				manpower: 1e6,
 				coastalManpower: 1e6,
 				tribal: false,
-				knowledge: 4,
+				techLevel: 5.93,
 				surplus: 1e6,
 				outputPerHead: 0,
 				navalShare: 0,
@@ -202,13 +202,13 @@ describe("recruitment and integrated military expense", () => {
 			manpower: 1e6,
 			coastalManpower: 1e6,
 			tribal: false,
-			knowledge: 1,
+			techLevel: 3.15,
 			surplus: 1 / 0.75,
 			outputPerHead: 450,
 			navalShare: 0,
 		})
 		expect(target.uncapped.levy).toBe(20000)
-		expect(target.uncapped.regular).toBeCloseTo(62.5, 9)
+		expect(target.uncapped.regular).toBeCloseTo(75, 9)
 		expect(target.regular).toBeGreaterThan(0)
 		expect(target.levy / target.uncapped.levy).toBeCloseTo(
 			target.regular / target.uncapped.regular,
@@ -227,7 +227,7 @@ describe("recruitment and integrated military expense", () => {
 			manpower: 1e6,
 			coastalManpower: 1e6,
 			tribal: false,
-			knowledge: 1,
+			techLevel: 2.93,
 			surplus: 0,
 			outputPerHead: 450,
 			navalShare: 0,
@@ -241,7 +241,7 @@ describe("recruitment and integrated military expense", () => {
 			manpower: 1000,
 			coastalManpower: 1000,
 			tribal: false,
-			knowledge: 1,
+			techLevel: 2.93,
 			surplus: 1e6,
 			outputPerHead: 450,
 			navalShare: 0,
@@ -378,7 +378,7 @@ describe("recruitment and integrated military expense", () => {
 		const common = {
 			manpower: 1e6,
 			coastalManpower: 1e6,
-			knowledge: 1.44,
+			techLevel: 3.37,
 			surplus: 100 / 0.75,
 			outputPerHead: 450,
 			navalShare: 0,
@@ -404,18 +404,21 @@ describe("military transitions and conservation", () => {
 		reset()
 		const nation = nations[0]
 		const active = war()
-		advance(0.5)
+		advance(3)
 		const before = counts()
 		const reference = { ...state.militaryIntervals.get(nation)!.reference }
-		const uncapped = RECRUITMENT.realmTargets({ state, nation }).uncapped
-		const cap =
-			(0.25 * (before[0] + before[1]) ** 2) / (uncapped.levy + uncapped.regular)
-		const limit = vi.spyOn(KNOWLEDGE, "fieldArmyKnee").mockReturnValue(cap)
+		const open = RECRUITMENT.realmTargets({ state, nation })
+		const capped = Math.min(
+			open.uncapped.levy + open.uncapped.regular,
+			open.safety,
+		)
+		const cap = (0.25 * (before[0] + before[1]) ** 2) / capped
+		const limit = vi.spyOn(TECH_EFFECTS, "fieldArmyKnee").mockReturnValue(cap)
 		try {
-			FIELDS.prov.knowledge.set({
+			FIELDS.prov.techLevel.set({
 				state,
 				p: nation,
-				value: state.knowledgeCurrent[nation],
+				value: state.techLevelCurrent[nation],
 			})
 			const target = RECRUITMENT.realmTargets({ state, nation })
 			expect(counts()[0]).toBeCloseTo(target.levy, 8)
@@ -442,7 +445,7 @@ describe("military transitions and conservation", () => {
 		if (overlord === undefined) throw new Error("missing crown fixture")
 		const subject = STATE.getChildren({ state, p: overlord })[0]
 		const real = MILITARY.rebellionPreview({ state, overlord, subject })
-		const limit = vi.spyOn(KNOWLEDGE, "fieldArmyKnee").mockReturnValue(1)
+		const limit = vi.spyOn(TECH_EFFECTS, "fieldArmyKnee").mockReturnValue(1)
 		try {
 			const tight = MILITARY.rebellionPreview({ state, overlord, subject })
 			expect(tight.crownStrength).toBeLessThan(real.crownStrength)
@@ -995,7 +998,7 @@ describe("military transitions and conservation", () => {
 	it("preserves troops on succession and disbands an annexed army without transferring it", () => {
 		const { engine } = HISTORY_RUN.createEngine({
 			seed: 14963991,
-			era: "lateMedieval",
+			techLevel: 2.35,
 			numPoints: 30000,
 		})
 		for (const idx of [...engine.activeWarIds])

@@ -40,7 +40,7 @@ const BASE = {
 	manpower: 1_000_000,
 	coastalManpower: 1e12,
 	tribal: false,
-	knowledge: 1,
+	techLevel: 1,
 	surplus: 1_000_000,
 	outputPerHead: 450,
 }
@@ -48,7 +48,7 @@ const BASE = {
 beforeAll(() => {
 	state = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	}).engine
 	for (const idx of [...state.activeWarIds])
@@ -176,14 +176,15 @@ describe("FR1 naval budget", () => {
 
 describe("FR2 fleet holdings", () => {
 	it("interpolates the crew curve", () => {
-		for (const [knowledge, crew] of [
-			[0.42, 60],
-			[1, 200],
-			[1.44, 250],
-			[2.38, 375],
-			[0.71, 130],
+		for (const [techLevel, crew] of [
+			[0, 12],
+			[2.5, 200],
+			[3.15, 65],
+			[4.1, 200],
+			[5, 850],
+			[2.825, 132.5],
 		])
-			expectClose(NAVY.crew({ knowledge }), crew)
+			expectClose(NAVY.crew({ techLevel }), crew)
 	})
 
 	it("delivers a one-ship target after about two and a half years and bills whole ships", () => {
@@ -768,7 +769,7 @@ describe("FR8 threat", () => {
 		)
 		state.shipsCurrent[a] = 3
 		const crew = NAVY.crew({
-			knowledge: ECONOMY.realmKnowledge({ state, p: a }),
+			techLevel: ECONOMY.realmTechLevel({ state, p: a }),
 		})
 		expectClose(
 			MILITARY.threat({ state, attacker: a, defender: b }),

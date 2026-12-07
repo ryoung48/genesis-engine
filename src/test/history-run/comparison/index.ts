@@ -121,11 +121,11 @@ function configuration(report: SavedReport): JsonObject {
 		const diag = diagnostics({ report, seed })
 		const windows = report.data[seed] as JsonValue[]
 		result[seed] = {
-			era: diag.era ?? null,
+			requestedTechLevel: diag.requestedTechLevel ?? null,
 			requestedPoints: diag.requestedPoints ?? null,
 			from: object(windows[0]).from,
 			to: object(windows.at(-1)).to,
-			lateKnowledgeBand: diag.lateKnowledgeBand ?? null,
+			lateTechLevelBand: diag.lateTechLevelBand ?? null,
 			frameCadence: diag.frameCadence ?? null,
 		}
 	}
@@ -137,11 +137,11 @@ function matches({ current, previous }: MatchParams): boolean {
 	const b = configuration(previous)
 	for (const seed of current.seeds) {
 		if (
-			object(a[seed]).lateKnowledgeBand === null ||
-			object(b[seed]).lateKnowledgeBand === null
+			object(a[seed]).lateTechLevelBand === null ||
+			object(b[seed]).lateTechLevelBand === null
 		) {
-			delete object(a[seed]).lateKnowledgeBand
-			delete object(b[seed]).lateKnowledgeBand
+			delete object(a[seed]).lateTechLevelBand
+			delete object(b[seed]).lateTechLevelBand
 		}
 	}
 	return isDeepStrictEqual(a, b)
@@ -424,7 +424,7 @@ function metrics({ current, previous }: ReportPair): MetricRow[] {
 					before,
 					after,
 					section:
-						key === "recruitment" ? "Annual armies and economy" : "Knowledge",
+						key === "recruitment" ? "Annual armies and economy" : "Tech level",
 					period: `${seed} / ${year}`,
 					rows,
 				})
@@ -538,7 +538,7 @@ function html({ current, previous }: ReportPair): string {
 			"Century statistics",
 			"Government",
 			"Annual armies and economy",
-			"Knowledge",
+			"Tech level",
 			"Raw diagnostics",
 		].includes(row.section),
 	)

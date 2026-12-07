@@ -1,6 +1,5 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { TREASURY_BUDGET } from "@/model/history/sim/engine/economy/treasury-budget"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
 import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
 import type { FleetTarget } from "@/model/history/sim/engine/military/navy/types"
@@ -18,10 +17,8 @@ import type {
 } from "@/model/history/sim/engine/military/recruitment/types"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
-import { MATH } from "@/model/shared/math/core"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
-
-const FUNDING = { domain: [0.42, 1, 1.44, 2.38], range: [0.1, 0.25, 0.55, 0.9] }
 
 const SAILOR_SHARE = 0.01
 
@@ -31,7 +28,7 @@ function targets({
 	manpower,
 	coastalManpower,
 	tribal,
-	knowledge,
+	techLevel,
 	surplus,
 	outputPerHead,
 	navalShare,
@@ -46,14 +43,11 @@ function targets({
 	const living = Number.isFinite(manpower) ? Math.max(0, manpower) : 0
 	const levyEligibility = tribal ? 0.05 : 0.02
 	const safety = living * (tribal ? 0.06 : 0.035)
-	const level = Number.isFinite(knowledge) ? knowledge : 0
-	const knee = KNOWLEDGE.fieldArmyKnee({ knowledge: level })
-	const funding = MATH.piecewise({
-		...FUNDING,
-		x: level,
-	})
+	const level = Number.isFinite(techLevel) ? techLevel : 0
+	const knee = TECH_EFFECTS.fieldArmyKnee({ techLevel: level })
+	const funding = TECH_EFFECTS.funding({ techLevel: level })
 	const levy = home.levy > 0 ? living * levyEligibility : 0
-	const crew = NAVY.crew({ knowledge: level })
+	const crew = NAVY.crew({ techLevel: level })
 	const shipHome = crew * 200 * price * (1 + HULL_UPKEEP)
 	const sailors = Number.isFinite(coastalManpower)
 		? Math.max(0, coastalManpower) * SAILOR_SHARE
@@ -74,7 +68,7 @@ function targets({
 	const budgetScale = expense > 0 ? Math.min(1, budget / expense) : 1
 	const populationScale = total > 0 ? Math.min(1, safety / total) : 1
 	const capScale = Math.min(budgetScale, populationScale)
-	const logisticsScale = KNOWLEDGE.logisticsScale({
+	const logisticsScale = TECH_EFFECTS.logisticsScale({
 		knee,
 		troops: total * capScale,
 	})
@@ -118,7 +112,7 @@ function realmTargets({ state, nation }: NationParams): RecruitmentTargets {
 		tribal:
 			GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[nation]) ===
 			"tribal",
-		knowledge: realm.knowledge,
+		techLevel: realm.techLevel,
 		surplus: realm.revenue - realm.stateMaintenance,
 		outputPerHead: realm.outputPerHead,
 		navalShare: NAVY.share({ exposure: NAVY.exposure({ state, nation }) }),
@@ -129,7 +123,7 @@ function realmTargets({ state, nation }: NationParams): RecruitmentTargets {
 		cached.inputs.manpower === inputs.manpower &&
 		cached.inputs.coastalManpower === inputs.coastalManpower &&
 		cached.inputs.tribal === inputs.tribal &&
-		cached.inputs.knowledge === inputs.knowledge &&
+		cached.inputs.techLevel === inputs.techLevel &&
 		cached.inputs.surplus === inputs.surplus &&
 		cached.inputs.outputPerHead === inputs.outputPerHead &&
 		cached.inputs.navalShare === inputs.navalShare
@@ -152,7 +146,7 @@ function territoryTargets({
 		tribal:
 			GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[nation]) ===
 			"tribal",
-		knowledge: economy.knowledge,
+		techLevel: economy.techLevel,
 		surplus: economy.revenue - economy.stateMaintenance,
 		outputPerHead: economy.outputPerHead,
 		navalShare: NAVY.share({

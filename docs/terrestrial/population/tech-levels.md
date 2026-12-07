@@ -29,13 +29,17 @@ Every TL is named from one descriptor scale (`TECH_LEVEL.describe`), used by the
 
 The TL number sets energy per person, urban share and city size; the descriptor only names it.
 
-## Request and era
+## Request and presets
 
-`GenesisParams.targetTechLevel` replaces the old era setting. It is the **target**: the exact world maximum province TL, which is the number the generator slider shows (range 0 to 7.8, default 3.15 "Early Middle Ages", where Earth's leading powers sat in the early Middle Ages). World averages below 0 stand for worlds before farming: leading 0 is T̄ −0.5, so a requested maximum below 0.5 is honoured and no province exceeds it. The calibrated tables, keyed by T̄, stay at their lowest row there. The calibrated tables are keyed by the world average T̄, so the model converts at the point of use with `TECH_LEVEL.averageLevel({ target })`, the inverse of `TECH_LEVEL.leaderLevel` (the default target 3.15 gives T̄ 2.35). Era chips set the target to `leaderLevel` of the era anchor. Each era preset keeps a `techLevel` anchor: the T̄ whose world population equals the era's old population target, so choosing an era chip reproduces its old total. `ERAS.eraOf` returns the last era whose anchor is at or below T̄. The derived era still sets migration falloff. The [government tables](../politics/government-types.md#shares-by-leading-tech-level) use the leading TL directly.
+`GenesisParams.targetTechLevel` is the **target**: the exact world maximum province TL, which is the number the generator slider shows (range 0 to 7.8, default 3.15 "Early Middle Ages", where Earth's leading powers sat in the early Middle Ages). World averages below 0 stand for worlds before farming: leading 0 is T̄ −0.5, so a requested maximum below 0.5 is honoured and no province exceeds it. The calibrated tables keyed by T̄ stay at their lowest row there. The model converts at the point of use with `TECH_LEVEL.averageLevel({ target })`, the inverse of `TECH_LEVEL.leaderLevel` (the default target 3.15 gives T̄ 2.35, `TECH_LEVEL.defaultTechLevel`). The [government tables](../politics/government-types.md#shares-by-leading-tech-level) use the leading TL directly.
 
-| Era | paleolithic | neolithic | bronze | iron | lateMedieval | earlyModern | industrial | information |
+The generator's preset chips are data only (`TECH_PRESETS`, `src/model/society/tech-level/presets/`): each sets the target to `leaderLevel` of its T̄ anchor, and `TECH_PRESETS.activeOf({ techLevel })` returns the last preset whose anchor is at or below T̄ so the matching chip lights up. Nothing in the simulation is keyed by a preset. Each anchor is the T̄ whose world population equals the old preset's population target.
+
+| Preset | paleolithic | neolithic | bronze | iron | lateMedieval | earlyModern | industrial | information |
 |---|---|---|---|---|---|---|---|---|
 | T̄ anchor | 0 | 0.19 | 0.56 | 1.42 | 2.35 (default) | 3.27 | 4.24 | 7.78 |
+
+Values that were once keyed by the derived era are continuous functions of T̄ instead (migration falloff, whether nations exist, settlement thresholds, the religion type prior); their tables are in [growth, cities and tech level](growth-cities-and-tech.md#tables).
 
 ## The planet's own start year
 
@@ -95,7 +99,7 @@ Generation runs in this order:
 
 **Steps inside `TECH_LEVEL.assign`:**
 
-1. **Development is the input.** Province TL comes straight from its state development; there is no starting knowledge or knowledge spin-up. Way of life enters only through the caps below. The spin-up (starting points from farming age, then the history diffusion rule) was dropped because its neighbour pull flattened each realm toward its oldest-farming provinces, leaving development a few hundredths of a TL.
+1. **Development is the input.** Province TL comes straight from its state development; there is no starting value or spin-up. Way of life enters only through the caps below. The spin-up (starting points from farming age, then the history diffusion rule) was dropped because its neighbour pull flattened each realm toward its oldest-farming provinces, leaving development a few hundredths of a TL.
 2. **Log-development stretch.** TL is piecewise linear in log2(development) through three anchors (top development → leader target; 0.45 → target − (0.85/0.8) × gap; 0.05 floor → target − (2.15/0.8) × gap), clamped at 0 and at each province's way-of-life cap.
    - **Rule.** TL is read off log2(development) through three anchors, linear between them: the most developed settled province sits exactly on the **leader target** (the world's maximum; it is state land, so uncapped), development 0.45 sits 1.0625 gaps below it and the 0.05 floor 2.6875 gaps below, where a gap is leaders − T̄. At the default (target 3.15, gap 0.8) that is TL 2.3 at 0.45 and TL 1 at the floor: steep just below the leaders, levelling off toward the floor. These anchors are the user's choice; a constant 0.4–0.5 TL per halving of development left realms too bunched. If the top development is 0.45 or less, the middle anchor is dropped.
    - **Floor.** Development is floored at 0.05, the lowest value the urbanization curve gives a settled place (1,000 people). It also keeps stateless land, at development 0, finite: those provinces sit at the floor level before their caps.
@@ -143,9 +147,9 @@ Generation runs in this order:
 
 ## Urban share and city size
 
-The final city sizes use each realm's population-weighted TL (`TECH_LEVEL.realmLevels`, `URBANIZATION.techKnowledge`). The history simulation starts from this generated urban population and development rather than recomputing them.
+The final city sizes use each realm's capital TL (`TECH_LEVEL.realmLevels`, `URBANIZATION.cityLimits`); a realm's TL is never a population average. The history simulation starts from this generated urban population and development.
 
-- **Urban share.** A realm's share is `urbanShare(realm TL) × U_gov / Ū`, capped at 85%. Ū is the population-weighted mean government `U`, so governments shift realms around the TL level without moving the world mean.
+- **Urban share.** A realm's share is `urbanShare(capital TL) × U_gov / Ū`, capped at 85%. Ū is the population-weighted mean government `U`, so governments shift realms around the TL level without moving the world mean.
 
   | TL | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8+ |
   |---|---|---|---|---|---|---|---|---|---|
@@ -155,7 +159,7 @@ The final city sizes use each realm's population-weighted TL (`TECH_LEVEL.realmL
 
 - **No towns in foraging land.** A province where most people forage (`FARMING_WAY_OF_LIFE.foraging`, forage share above 50%) gets no urban population unless it is its realm's capital. The realm's urban total still comes from its whole population, so its cities concentrate in farming and herding provinces. Without this, at high targets almost every foraging province held 1,000+ urban people, which exempted it from the forager TL cap and rural smoothing and left large forager areas at Machine Age.
 - **City-size cap.** The largest city interpolates log-linearly: TL1 80 k, TL2 1 M, TL3 1 M, TL4 1.1 M, TL5 2.3 M, TL6 6.5 M, TL7 16 M, TL8+ 37 M (Chandler; UN WUP 2018). The cap for a realm is that value ÷ 2.5 × the realm factor `min(2.5, (realm population / 10 M)^0.3)`, so only the biggest realms reach it.
-- **History.** The history simulation's censuses keep their own knowledge formulas; see [growth, cities and knowledge](growth-cities-and-knowledge.md#urbanization-and-city-sizes).
+- **History.** The history census uses the same tables and recomputes TL from development each year; see [growth, cities and tech level](growth-cities-and-tech.md#tech-level-through-a-run).
 
 ## State-held land and realm sizes
 

@@ -109,7 +109,7 @@ export const uiChartPalette = {
 		secondary: "#f59e0b",
 		annexation: "#0d9488",
 		development: ["#e0e7ff", "#a5b4fc", "#6366f1", "#4338ca", "#1e1b4b"],
-		knowledge: [
+		techLevel: [
 			"#ecfdf5",
 			"#d1fae5",
 			"#a7f3d0",

@@ -239,7 +239,7 @@ export interface PostPipelineOutput {
 	landmarks: GenesisLandmarks
 	oceanCurrents: GenesisOceanCurrents
 	timings: StageTiming[]
-	eraSettledMask: Uint8Array | undefined
-	eraStatehoodMask: Uint8Array | undefined
+	settledMask: Uint8Array | undefined
+	statehoodMask: Uint8Array | undefined
 	agrarianShare: Float32Array | undefined
 }

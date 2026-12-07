@@ -526,19 +526,20 @@ export function buildDemographicDisplayData(params: {
 		}
 	}
 
-	if (populationMode === "development" || populationMode === "knowledge") {
-		const values =
-			populationMode === "knowledge" ? world.knowledge : world.development
+	if (populationMode === "development") {
+		const values = world.development
 		if (isDesolate || !values) return null
 		return {
-			label: populationMode === "knowledge" ? "Knowledge" : "Development",
+			label: "Development",
 			value: values[province].toFixed(2),
 			color: null,
 		}
 	}
 
 	if (populationMode === "techLevel") {
-		const techLevel = world.population?.techLevel[province]
+		const techLevel = (world.techLevel ?? world.population?.techLevel)?.[
+			province
+		]
 		if (isDesolate || techLevel === undefined || !Number.isFinite(techLevel))
 			return null
 		return {

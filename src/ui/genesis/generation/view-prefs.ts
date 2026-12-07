@@ -202,7 +202,6 @@ const SOCIETY_MAP_MODES = new Set<SocietyMapMode>([
 	"density",
 	"urban",
 	"development",
-	"knowledge",
 	"techLevel",
 	"culture",
 	"heritage",

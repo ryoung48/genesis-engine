@@ -117,7 +117,7 @@ it("split variants", () => {
 		const { adjOffset, adjList } = params.provinces
 		const active = Uint8Array.from({ length: n }, (_, p) =>
 			!params.provinces.desolate[p] &&
-			(!params.eraActiveMask || params.eraActiveMask[p])
+			(!params.activeMask || params.activeMask[p])
 				? 1
 				: 0,
 		)

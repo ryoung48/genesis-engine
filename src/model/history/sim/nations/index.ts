@@ -9,18 +9,12 @@ import type {
 	IntegerMassParams,
 	SpreadBucketSizesParams,
 } from "@/model/history/sim/nations/types"
-import { MATH } from "@/model/shared/math/core"
 import { IDENTITY_SEEDS } from "@/model/shared/random/identity-seeds"
 import { DEJURE } from "@/model/society/dejure"
 import { HOLDING } from "@/model/society/dejure/holding"
-import { ERAS } from "@/model/society/eras"
 import { HIERARCHY } from "@/model/society/hierarchy"
 import type { GenesisNationHierarchy } from "@/model/society/types"
 import { WATER_ACCESS } from "@/model/society/water-access"
-
-const NATION_PERCENTAGES = MATH.normalize([
-	0.0, 0.11, 0.144, 0.194, 0.165, 0.251, 0.137,
-])
 
 function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 	const {
@@ -48,7 +42,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 	let activeCount = 0
 	for (let p = 0; p < provinceCount; p++) {
 		if (provinces.desolate[p]) continue
-		if (params.eraActiveMask && !params.eraActiveMask[p]) continue
+		if (params.activeMask && !params.activeMask[p]) continue
 		active[p] = 1
 		activeCount++
 	}
@@ -121,7 +115,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 			seeds,
 			sizes,
 			budgets: plan.targetProvinceMass,
-			buckets: params.nationBuckets ?? ERAS.nationBuckets,
+			buckets: params.nationBuckets,
 			areaWeighted: targetAreasKm2 !== undefined,
 			maxNations: targetAreasKm2?.length,
 			habitability,
@@ -313,9 +307,8 @@ function buildNationPlan({
 	targetNationCount: number[]
 	targets: number[]
 } {
-	const percentages = nationPercentages ?? NATION_PERCENTAGES
-	const buckets = nationBuckets ?? ERAS.nationBuckets
-	const budgets = integerMass({ total, weights: percentages })
+	const budgets = integerMass({ total, weights: nationPercentages })
+	const buckets = nationBuckets
 	const targetNationCount = new Array<number>(buckets.length).fill(0)
 	const targets: number[] = []
 	for (let i = 0; i < budgets.length; i++) {

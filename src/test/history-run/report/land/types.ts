@@ -9,7 +9,7 @@ export interface LandReport {
 		stateHeld: number
 	}
 	development: number[]
-	knowledge: number[]
+	techLevel: number[]
 	population: {
 		stateHeld: number
 		stateless: number

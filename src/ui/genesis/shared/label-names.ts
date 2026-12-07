@@ -1,4 +1,3 @@
-import { ERAS } from "@/model/society/eras"
 import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -40,15 +39,11 @@ export function buildSettlementLabelNames({
 		!resolvers
 	)
 		return null
-	const { townMin } = SETTLEMENT_TUNING.getSettlementEraTuning(
-		world.params
-			? ERAS.eraOf({
-					techLevel: TECH_LEVEL.averageLevel({
-						target: world.params.targetTechLevel,
-					}),
-				})
-			: undefined,
-	)
+	const { townMin } = SETTLEMENT_TUNING.at({
+		techLevel: TECH_LEVEL.worldLevel({
+			target: world.params?.targetTechLevel,
+		}),
+	})
 	const provinceCount = world.provinces?.count ?? world.settlementRegions.length
 	const names: string[] = new Array(provinceCount)
 	for (let p = 0; p < provinceCount; p++) {

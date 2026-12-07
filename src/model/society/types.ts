@@ -154,16 +154,6 @@ export interface GenesisNationHierarchy extends GenesisPartition {
 	organizations?: GenesisOrganization[]
 }
 
-export type SocietyEra =
-	| "paleolithic"
-	| "neolithic"
-	| "bronze"
-	| "iron"
-	| "lateMedieval"
-	| "earlyModern"
-	| "industrial"
-	| "information"
-
 export type GovernmentType =
 	// tribal
 	| "chiefdom" // small hereditary chief — default tribal

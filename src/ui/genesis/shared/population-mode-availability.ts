@@ -16,9 +16,11 @@ function hasPopulationModeData(params: {
 	const { world, mode } = params
 	if (mode === "migration") return getArrivalYears(world) !== undefined
 	if (mode === "development") return world.development !== undefined
-	if (mode === "knowledge") return world.knowledge !== undefined
 	if (mode === "techLevel")
-		return world.population?.techLevel.some(Number.isFinite) ?? false
+		return (
+			world.techLevel !== undefined ||
+			(world.population?.techLevel.some(Number.isFinite) ?? false)
+		)
 	if (mode === "farming" || mode === "wayOfLife") return world.farming !== null
 	return true
 }

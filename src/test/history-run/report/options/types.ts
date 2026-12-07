@@ -1,11 +1,9 @@
-import type { SocietyEra } from "@/model/society/types"
-
 export interface HistoryReportOptions {
 	seeds: number[]
-	era: SocietyEra
+	techLevel: number
 	numPoints: number
 	years: number
-	lateKnowledgeBand: number
+	lateTechLevelBand: number
 	// [JUSTIFICATION] Omitted, runs start at the engine's default year.
 	startYear?: number
 	reachKm: number

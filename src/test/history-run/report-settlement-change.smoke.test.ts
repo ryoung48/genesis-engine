@@ -68,10 +68,10 @@ it("reports an injected settlement collapse in a thirty-year history window", ()
 	try {
 		const reports = HISTORY_REPORT.run({
 			seeds: [42],
-			era: "lateMedieval",
+			techLevel: 2.35,
 			numPoints: 12000,
 			years: 30,
-			lateKnowledgeBand: 2.366478320318625,
+			lateTechLevelBand: 4.296478320318625,
 			outPath: "",
 			baselinePath: null,
 			reachKm: 800,

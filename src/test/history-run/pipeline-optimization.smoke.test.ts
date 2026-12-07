@@ -30,7 +30,7 @@ it("preserves hierarchy traversal and population summation order", () => {
 it("keeps flushed journal snapshots intact when subsequent batches reuse buffers", () => {
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 10000,
 	})
 	engine.journal.length = 0
@@ -73,7 +73,7 @@ it("builds the same complete record while releasing translated journal batches",
 	const seed = 14963991
 	const { generated, engine } = HISTORY_RUN.createEngine({
 		seed,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 10000,
 	})
 	const world = generated as unknown as SerializedGenesisWorld
@@ -87,8 +87,8 @@ it("builds the same complete record while releasing translated journal batches",
 	const all = queue.slice()
 	JOURNAL.releaseSent(engine)
 	SIM_RECORD.consumeJournal({ translator, transactions: queue })
-	expect(streamed.record.events.censuses[0].knowledge).toEqual(
-		engine.knowledgeCurrent,
+	expect(streamed.record.events.censuses[0].techLevel).toEqual(
+		engine.techLevelCurrent,
 	)
 	expect(queue).toHaveLength(0)
 	const rng = HISTORY_RNG.createHistoryRng(seed + 99999)
@@ -123,7 +123,7 @@ it("builds the same complete record while releasing translated journal batches",
 			expect(frame.provincePopulation).toBe(census.rural)
 			expect(frame.provincePopulationUrban).toBe(census.urban)
 			expect(frame.provinceDevelopment).toBe(census.development)
-			expect(frame.provinceKnowledge).toBe(census.knowledge)
+			expect(frame.provinceTechLevel).toBe(census.techLevel)
 		}
 	}
 })

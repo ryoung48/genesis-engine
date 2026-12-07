@@ -8,9 +8,7 @@ import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState as EngineState } from "@/model/history/sim/engine/state/types"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
-import { ERAS } from "@/model/society/eras"
 import { TECH_LEVEL } from "@/model/society/tech-level"
-import type { SocietyEra } from "@/model/society/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_OUTPUT } from "@/test/history-run/output"
 import type {
@@ -29,13 +27,15 @@ const DEFAULT_SEED = 14963991
 const DEFAULT_YEARS = 50
 
 function optionsFromEnv({ env, log }: EnvParams): HistoryRunOptions {
-	const era = (env.HISTORY_ERA ?? "lateMedieval") as SocietyEra
-	if (!ERAS.eraOrder.includes(era))
-		throw new Error(`HISTORY_ERA must be one of ${ERAS.eraOrder.join(", ")}`)
+	const techLevel = Number(
+		env.HISTORY_TECH_LEVEL ?? TECH_LEVEL.defaultTechLevel,
+	)
+	if (!Number.isFinite(techLevel) || techLevel < 0 || techLevel > 7.78)
+		throw new Error("HISTORY_TECH_LEVEL must be a number from 0 to 7.78")
 	const years = Number(env.HISTORY_YEARS ?? DEFAULT_YEARS)
 	return {
 		seed: Number(env.HISTORY_SEED ?? DEFAULT_SEED),
-		era,
+		techLevel,
 		numPoints: Number(env.HISTORY_POINTS ?? DEFAULT_WORLD_PARAMS.numPoints),
 		years,
 		summaryPath: HISTORY_OUTPUT.path({ env, years, kind: "pipeline" }),
@@ -68,7 +68,7 @@ function countEngine({ engine }: { engine: EngineState }): {
 
 function build({
 	seed,
-	era,
+	techLevel,
 	numPoints,
 	reachKm,
 	cohesionStep,
@@ -80,7 +80,7 @@ function build({
 			...DEFAULT_WORLD_PARAMS,
 			seed,
 			targetTechLevel: TECH_LEVEL.leaderLevel({
-				techLevel: ERAS.getEraConfig(era).techLevel,
+				techLevel,
 			}),
 			numPoints,
 			tideLock: null,
@@ -109,6 +109,8 @@ function build({
 		population,
 		urbanPopulation: generated.urbanPopulation,
 		development: generated.development,
+		startLeader: generated.params.targetTechLevel,
+		farming: generated.farming,
 		coastal: generated.coastal,
 		waterAccess: generated.waterAccess,
 		riverVisible,
@@ -117,7 +119,6 @@ function build({
 		religions: generated.religions,
 		religionGender: generated.religionGender,
 		heritages: generated.heritages,
-		era,
 		seed: generated.params.seed,
 		reachKm,
 		cohesionStep,
@@ -152,10 +153,10 @@ function createFreshEngine(params: CreateEngineParams): CreatedEngine {
 }
 
 function run(options: HistoryRunOptions): HistoryRunSummary {
-	const { seed, era, numPoints, years, log } = options
+	const { seed, techLevel, numPoints, years, log } = options
 	const { generated, engine, generationMs, engineMs } = createFreshEngine({
 		seed,
-		era,
+		techLevel,
 		numPoints,
 	})
 	const recordStart = performance.now()
@@ -169,7 +170,7 @@ function run(options: HistoryRunOptions): HistoryRunSummary {
 	JOURNAL.releaseSent(engine)
 	const initMs = engineMs + performance.now() - recordStart
 	log(
-		`seed ${seed} era ${era} points ${numPoints} provinces ${engine.P} generation ${generationMs.toFixed(0)}ms init ${initMs.toFixed(0)}ms`,
+		`seed ${seed} tech level ${techLevel} points ${numPoints} provinces ${engine.P} generation ${generationMs.toFixed(0)}ms init ${initMs.toFixed(0)}ms`,
 	)
 	log(
 		"year   tick  frame  nations  wars(rebel)  striped  occupied  recNations  provEvents  diploEvents  titleEvents",
@@ -241,7 +242,7 @@ function run(options: HistoryRunOptions): HistoryRunSummary {
 
 	const summary: HistoryRunSummary = {
 		seed,
-		era,
+		techLevel,
 		numPoints,
 		provinceCount: engine.P,
 		generationMs,

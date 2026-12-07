@@ -3,9 +3,9 @@ import { CONQUEST } from "@/model/history/sim/engine/events/battle/conquest"
 import { SIEGE } from "@/model/history/sim/engine/events/siege"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { JOURNAL } from "@/model/history/sim/engine/journal"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { TRANSLATOR } from "@/model/history/sim/record/translator"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -14,7 +14,7 @@ import { HISTORY_RUN } from "@/test/history-run"
 it("translates every siege snapshot and synchronizes coalition changes at siege events", () => {
 	const { engine, generated } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	})
 	const world = generated as unknown as SerializedGenesisWorld
@@ -48,13 +48,13 @@ it("translates every siege snapshot and synchronizes coalition changes at siege 
 			manpower: 100000,
 			coastalManpower: 100000,
 			tribal: false,
-			knowledge: 1,
+			techLevel: 1,
 			surplus: 100,
 			outputPerHead: 450,
 			navalShare: 0,
 		}),
 	)
-	vi.spyOn(KNOWLEDGE, "fieldArmyKnee").mockReturnValue(1000)
+	vi.spyOn(TECH_EFFECTS, "fieldArmyKnee").mockReturnValue(1000)
 	vi.spyOn(MILITARY, "clash").mockReturnValue({
 		attackerWon: true,
 		outcome: "inconclusive",

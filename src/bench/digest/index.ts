@@ -295,7 +295,7 @@ function sideOutcomes(params: {
 
 function levelBuckets(params: {
 	rows: JsonObject[]
-	key: "development" | "knowledge"
+	key: "development" | "techLevel"
 	count: number
 }): BenchDistribution {
 	return Object.fromEntries(
@@ -337,7 +337,7 @@ function windowsFor(params: {
 			governments: distribution({ rows, counts: governmentCounts }),
 			ties: distribution({ rows, counts: tieRealmCounts }),
 			development: levelBuckets({ rows, key: "development", count: 5 }),
-			knowledge: levelBuckets({ rows, key: "knowledge", count: 7 }),
+			techLevel: levelBuckets({ rows, key: "techLevel", count: 8 }),
 			peacefulAnnexations: mean(
 				rows.map((row) =>
 					number(object(row.military)["peacefulAnnexations.n"]),
@@ -462,7 +462,10 @@ function detail(params: BenchDetailParams): BenchRunDetail {
 		run: summary,
 		revision:
 			typeof first.revision === "string" ? first.revision.slice(0, 8) : "",
-		era: typeof first.era === "string" ? first.era : "",
+		requestedTechLevel:
+			typeof first.requestedTechLevel === "number"
+				? first.requestedTechLevel
+				: 0,
 		points: number(first.requestedPoints) ?? 0,
 		seeds,
 		complete:

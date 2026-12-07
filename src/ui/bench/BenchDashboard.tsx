@@ -399,7 +399,7 @@ export const BenchDashboard: React.FC = () => {
 						<h1 className={uiTokens.type.title}>History bench</h1>
 						{current && (
 							<p className={cx(uiTokens.type.valueSm, uiTokens.text.muted)}>
-								{current.seeds.length} seeds · {current.era} ·{" "}
+								{current.seeds.length} seeds · TL {current.requestedTechLevel} ·{" "}
 								{current.points.toLocaleString("en-US")} points ·{" "}
 								{current.run.years} years · rev {current.revision}
 								{!current.complete && (
@@ -543,7 +543,7 @@ export const BenchDashboard: React.FC = () => {
 									})}
 								/>
 							</ChartCard>
-							<ChartCard title="Development and knowledge: provinces per bucket (development left, knowledge right)">
+							<ChartCard title="Development and tech level: provinces per bucket (development left, tech level right)">
 								<StackedBarChart
 									labels={current.windows.map((w) => w.label)}
 									unit="count"

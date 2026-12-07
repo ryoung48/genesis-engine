@@ -754,7 +754,7 @@ it("makes a composite realm's districts one weak-claim step easier to lose", () 
 it("finds the same qualifying children as the per-realm scan and reads each title's members once", () => {
 	const { engine: state } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 10000,
 	})
 	const perRealm = (target: HistoryState) => {
@@ -872,7 +872,7 @@ it("reports coronations per window, carrying a deferred coronation into the wind
 function generated(tier: number) {
 	const { engine: state, generated: world } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	})
 	const provinces = Array.from({ length: state.P }, (_, p) => p).filter(

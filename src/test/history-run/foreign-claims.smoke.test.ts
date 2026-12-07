@@ -45,7 +45,7 @@ function occupyCapital(war: War): void {
 beforeAll(() => {
 	state = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	}).engine
 	endWars()

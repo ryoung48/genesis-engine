@@ -10,13 +10,12 @@ import type {
 import type {
 	GenesisNationHierarchy,
 	GenesisProvinces,
-	SocietyEra,
 } from "@/model/society/types"
 
 export interface RouteWorldInput {
 	mesh: Pick<SphereMesh, "r_xyz" | "adjOffset" | "adjList">
 	params: Pick<GenesisParams, "planetRadiusKm">
-	era: SocietyEra
+	worldTechLevel: number
 	provinces: Pick<
 		GenesisProvinces,
 		"count" | "desolate" | "regionProvince" | "adjOffset" | "adjList"
@@ -28,7 +27,7 @@ export interface RouteWorldInput {
 
 export interface RouteWorld {
 	P: number
-	era: SocietyEra
+	worldTechLevel: number
 	desolate: Uint8Array
 	stateless: Uint8Array
 	regionProvince: Int32Array
@@ -41,8 +40,8 @@ export interface RouteWorld {
 
 export interface RouteInputs {
 	urbanPopulation: Float32Array
-	// [JUSTIFICATION] Fixtures and worlds without a knowledge field keep every eligible settlement.
-	knowledge?: Float32Array
+	// [JUSTIFICATION] Fixtures and worlds without a techLevel field keep every eligible settlement.
+	techLevel?: Float32Array
 	// [JUSTIFICATION] Imported worlds have no procedural settlements.
 	settlementRegions?: Int32Array
 	// [JUSTIFICATION] Inland worlds can lack port water bodies.
@@ -143,8 +142,8 @@ export interface CreateRouteStateParams {
 export interface AdvanceRoutesParams {
 	state: RouteState
 	urbanPopulation: Float32Array
-	// [JUSTIFICATION] Fixtures and worlds without a knowledge field keep every eligible settlement.
-	knowledge?: Float32Array
+	// [JUSTIFICATION] Fixtures and worlds without a techLevel field keep every eligible settlement.
+	techLevel?: Float32Array
 }
 export interface RouteBatch {
 	added: Route[]

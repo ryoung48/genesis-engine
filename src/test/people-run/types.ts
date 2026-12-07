@@ -14,7 +14,7 @@ export interface PeopleRunResult {
 }
 
 export interface PeopleSeedReport {
-	era: HistoryReportOptions["era"]
+	techLevel: HistoryReportOptions["techLevel"]
 	numPoints: number
 	startYear: number
 	years: number

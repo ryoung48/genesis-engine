@@ -34,12 +34,12 @@ it.skipIf(!process.env.HISTORY_MEMORY_OUT)(
 		expect(typeof collect).toBe("function")
 		const retain = process.env.HISTORY_MEMORY_RETAIN === "1"
 		const seed = 14963991
-		const era = "lateMedieval"
+		const techLevel = 2.35
 		const numPoints = 204000
 		const years = 300
 		const { generated, engine } = HISTORY_RUN.createEngine({
 			seed,
-			era,
+			techLevel,
 			numPoints,
 		})
 		const world = generated as unknown as SerializedGenesisWorld
@@ -115,7 +115,7 @@ it.skipIf(!process.env.HISTORY_MEMORY_OUT)(
 				census.rural.buffer,
 				census.urban.buffer,
 				census.development.buffer,
-				census.knowledge.buffer,
+				census.techLevel.buffer,
 			]),
 		)
 		const extraFrameBuffers = new Set(
@@ -124,7 +124,7 @@ it.skipIf(!process.env.HISTORY_MEMORY_OUT)(
 					frame.provincePopulation.buffer,
 					frame.provincePopulationUrban.buffer,
 					frame.provinceDevelopment.buffer,
-					frame.provinceKnowledge.buffer,
+					frame.provinceTechLevel.buffer,
 				].filter((buffer) => !censusBuffers.has(buffer)),
 			),
 		)
@@ -149,7 +149,7 @@ it.skipIf(!process.env.HISTORY_MEMORY_OUT)(
 			gcAfterYield: true,
 			retain,
 			seed,
-			era,
+			techLevel,
 			numPoints,
 			years,
 			provinces: engine.P,

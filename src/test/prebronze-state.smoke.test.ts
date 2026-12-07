@@ -24,7 +24,7 @@ it("allows an Egypt-sized territory in a Bronze Age projection", () => {
 it("initializes history when the settled world has no states", () => {
 	const { generated, engine } = HISTORY_RUN.build({
 		seed: 1311714991,
-		era: "neolithic",
+		techLevel: 0.19,
 		numPoints: 20000,
 		generate: ({ params }) =>
 			GENERATE_WORLD.generateGenesisWorld({

@@ -99,7 +99,7 @@ export interface WorldFrame {
 	provincePopulation: Float32Array
 	provincePopulationUrban: Float32Array
 	provinceDevelopment: Float32Array
-	provinceKnowledge: Float32Array
+	provinceTechLevel: Float32Array
 	// [JUSTIFICATION] Earth records carry no census, so they have no economy.
 	economy: CensusEconomy | null
 	// [JUSTIFICATION] Earth frames have no de jure title layer.

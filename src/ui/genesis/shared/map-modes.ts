@@ -7,7 +7,6 @@ export type SocietyMapMode =
 	| "density"
 	| "urban"
 	| "development"
-	| "knowledge"
 	| "techLevel"
 	| "culture"
 	| "heritage"
@@ -22,7 +21,6 @@ export type PopulationSocietyMode =
 	| "farming"
 	| "wayOfLife"
 	| "development"
-	| "knowledge"
 	| "techLevel"
 
 export type ReligionMapMode = "religions" | "types"
@@ -231,7 +229,6 @@ export const POPULATION_MAP_MODE_OPTIONS: ReadonlyArray<
 	["farming", "Farming"],
 	["wayOfLife", "Way of life"],
 	["development", "Development"],
-	["knowledge", "Knowledge"],
 	["techLevel", "Tech level"],
 ]
 

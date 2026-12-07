@@ -16,10 +16,10 @@ export interface DeriveSocietyParams {
 	seed: number
 	planetRadiusKm: number
 	techLevel: number
-	// [JUSTIFICATION] undefined outside era-gated pipelines -- means "all non-desolate provinces qualify".
-	eraSettledMask: Uint8Array | undefined
-	// [JUSTIFICATION] undefined outside era-gated pipelines -- means "all non-desolate provinces qualify".
-	eraStatehoodMask: Uint8Array | undefined
+	// [JUSTIFICATION] undefined outside statehood-gated pipelines -- means "all non-desolate provinces qualify".
+	settledMask: Uint8Array | undefined
+	// [JUSTIFICATION] undefined outside statehood-gated pipelines -- means "all non-desolate provinces qualify".
+	statehoodMask: Uint8Array | undefined
 	// [JUSTIFICATION] undefined outside the arrival-steered start: any held province may hold a capital.
 	agrarianShare: Float32Array | undefined
 	timings: StageTiming[]

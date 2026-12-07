@@ -39,7 +39,6 @@ import {
 	humidityColor,
 	humidityDifferenceColor,
 	isClimateLayerMode,
-	knowledgeColor,
 	migrationColor,
 	OCEAN_LIGHT_BLUE,
 	populationColor,
@@ -1052,14 +1051,10 @@ export function computeRegionColors({
 				}
 			}
 		}
-		const developmentValues =
-			populationMode === "knowledge" ? world.knowledge : world.development
-		let minDevelopment = populationMode === "knowledge" ? Infinity : 0
-		let maxDevelopment = populationMode === "knowledge" ? -Infinity : 0
-		if (
-			(populationMode === "development" || populationMode === "knowledge") &&
-			developmentValues
-		) {
+		const developmentValues = world.development
+		let minDevelopment = 0
+		let maxDevelopment = 0
+		if (populationMode === "development" && developmentValues) {
 			for (let i = 0; i < world.provinces.count; i++) {
 				if (desolate[i]) continue
 				minDevelopment = Math.min(minDevelopment, developmentValues[i])
@@ -1067,7 +1062,9 @@ export function computeRegionColors({
 			}
 		}
 		const techLevels =
-			populationMode === "techLevel" ? world.population?.techLevel : undefined
+			populationMode === "techLevel"
+				? (world.techLevel ?? world.population?.techLevel)
+				: undefined
 		let maxUrbanPopulation = 0
 		if (populationMode === "urban" && urbanPop) {
 			for (let i = 0; i < world.provinces.count; i++) {
@@ -1145,18 +1142,10 @@ export function computeRegionColors({
 					rgb[3 * r] = cr
 					rgb[3 * r + 1] = cg
 					rgb[3 * r + 2] = cb
-				} else if (
-					(populationMode === "development" ||
-						populationMode === "knowledge") &&
-					developmentValues
-				) {
-					const color =
-						populationMode === "knowledge" ? knowledgeColor : developmentColor
-					const normalized =
-						populationMode === "knowledge" && developmentRange === 0
-							? 0.5
-							: (developmentValues[p] - minDevelopment) * invDevelopmentRange
-					const [cr, cg, cb] = color(normalized)
+				} else if (populationMode === "development" && developmentValues) {
+					const [cr, cg, cb] = developmentColor(
+						(developmentValues[p] - minDevelopment) * invDevelopmentRange,
+					)
 					rgb[3 * r] = cr
 					rgb[3 * r + 1] = cg
 					rgb[3 * r + 2] = cb

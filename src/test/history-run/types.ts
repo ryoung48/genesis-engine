@@ -1,11 +1,10 @@
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import type { GenesisWorld } from "@/model/pipelines/types"
-import type { SocietyEra } from "@/model/society/types"
 import type { CachedWorldParams } from "@/test/history-run/world-cache/types"
 
 export interface HistoryRunOptions {
 	seed: number
-	era: SocietyEra
+	techLevel: number
 	numPoints: number
 	years: number
 	summaryPath: string
@@ -36,7 +35,7 @@ export interface YearReport {
 
 export interface HistoryRunSummary {
 	seed: number
-	era: SocietyEra
+	techLevel: number
 	numPoints: number
 	provinceCount: number
 	generationMs: number
@@ -46,7 +45,7 @@ export interface HistoryRunSummary {
 
 export interface CreateEngineParams {
 	seed: number
-	era: SocietyEra
+	techLevel: number
 	numPoints: number
 	// [JUSTIFICATION] Omitted, wars use the tuned reach of 400 km.
 	reachKm?: number

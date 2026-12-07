@@ -60,7 +60,8 @@ function sample({ tracker, engine, year }: SettlementSampleParams): void {
 		...classify({
 			before: tracker.previous,
 			after: engine.popUrbanCurrent,
-			townMin: SETTLEMENT_TUNING.getSettlementEraTuning(engine.era).townMin,
+			townMin: SETTLEMENT_TUNING.at({ techLevel: engine.worldTechLevel })
+				.townMin,
 			year,
 			roadMembers,
 		}),

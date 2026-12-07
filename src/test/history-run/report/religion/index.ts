@@ -23,7 +23,7 @@ function genderSystems({
 	systems,
 	cultureToReligion,
 	religionGender,
-	era,
+	techLevel,
 }: GenderReligionReportParams) {
 	const counts: Record<string, number[]> = {
 		male_dominated: [0, 0, 0],
@@ -41,7 +41,7 @@ function genderSystems({
 		counts[option][systems[culture]]++
 	}
 	return {
-		era,
+		techLevel,
 		counts,
 		shares: Object.fromEntries(
 			Object.entries(counts).map(([name, row]) => [

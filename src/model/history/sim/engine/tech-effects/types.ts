@@ -1,16 +1,16 @@
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 
-export interface InitKnowledgeParams {
+export interface InitTechLevelParams {
 	state: HistoryState
 }
 
-export interface AdvanceKnowledgeParams {
+export interface AdvanceTechLevelParams {
 	state: HistoryState
 	yearFraction: number
 }
 
-export interface KnowledgeLevelParams {
-	knowledge: number
+export interface TechEffectParams {
+	techLevel: number
 }
 
 export interface LogisticsScaleParams {
@@ -24,17 +24,17 @@ export interface PopulationMeanParams {
 	values: Float32Array
 }
 
-export interface RealmKnowledgeParams {
+export interface RealmTechLevelParams {
 	state: HistoryState
 	provinces: Iterable<number>
 }
 
 export interface MaxCitySizeParams {
-	knowledge: number
+	techLevel: number
 	realmPopulation: number
 }
 
-export interface KnowledgeSpinUp {
+export interface TechLevelSpinUp {
 	origin: number
 	years: number
 }

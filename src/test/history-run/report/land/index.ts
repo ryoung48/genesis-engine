@@ -16,7 +16,7 @@ function tracker(): LandTracker {
 
 const DEVELOPMENT_BUCKETS = 5
 const MIN_LANDMASS_SHARE = 0.01
-const KNOWLEDGE_BUCKETS = 7
+const TECH_LEVEL_BUCKETS = 8
 
 function levelBucket(params: {
 	value: number
@@ -165,7 +165,7 @@ function snapshot({
 		}
 	}
 	const development = new Array<number>(DEVELOPMENT_BUCKETS).fill(0)
-	const knowledge = new Array<number>(KNOWLEDGE_BUCKETS).fill(0)
+	const techLevel = new Array<number>(TECH_LEVEL_BUCKETS).fill(0)
 	for (let p = 0; p < engine.P; p++) {
 		if (engine.desolate[p] || engine.uninhabited[p]) continue
 		development[
@@ -176,12 +176,12 @@ function snapshot({
 				count: DEVELOPMENT_BUCKETS,
 			})
 		]++
-		knowledge[
+		techLevel[
 			levelBucket({
-				value: engine.knowledgeCurrent[p],
-				low: -3,
-				high: 4,
-				count: KNOWLEDGE_BUCKETS,
+				value: engine.techLevelCurrent[p],
+				low: 0,
+				high: 8,
+				count: TECH_LEVEL_BUCKETS,
 			})
 		]++
 	}
@@ -204,7 +204,7 @@ function snapshot({
 			stateHeld: percent(counts.stateHeld),
 		},
 		development,
-		knowledge,
+		techLevel,
 		population,
 		largestCity,
 		stateHeldTarget: 100 * land.stateHeldTarget,

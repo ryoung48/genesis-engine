@@ -48,7 +48,6 @@ import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
-import { ERAS } from "@/model/society/eras"
 import { FARMING } from "@/model/society/farming"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
@@ -1057,7 +1056,6 @@ function runPostElevationPipeline(
 	const techLevel = TECH_LEVEL.averageLevel({
 		target: params.targetTechLevel,
 	})
-	const eraConfig = ERAS.getEraConfig(ERAS.eraOf({ techLevel }))
 	const stateHeld = TECH_LEVEL.stateHeld({ techLevel })
 	const startYear = TECH_START.startYear({
 		farming: farming.startClock,
@@ -1068,8 +1066,8 @@ function runPostElevationPipeline(
 	})
 
 	let actualSettlementWave = 1
-	const eraSettledMask: Uint8Array = new Uint8Array(provinces.count)
-	let eraStatehoodMask: Uint8Array | undefined
+	const settledMask: Uint8Array = new Uint8Array(provinces.count)
+	let statehoodMask: Uint8Array | undefined
 	let agrarianShare: Float32Array | undefined
 	const wayOfLife = cradles
 		? FARMING_WAY_OF_LIFE.wayOfLife({
@@ -1095,7 +1093,7 @@ function runPostElevationPipeline(
 		let settledCount = 0
 		for (let p = 0; p < provinces.count; p++) {
 			if (provinces.desolate[p]) continue
-			eraSettledMask[p] = 1
+			settledMask[p] = 1
 			settledAtStart[p] = migration.arrivalYear[p] <= startYear ? 1 : 0
 			settledCount += settledAtStart[p]
 		}
@@ -1119,8 +1117,8 @@ function runPostElevationPipeline(
 				: 0,
 		)
 		const stateLandCount = stateLand.reduce((sum, value) => sum + value, 0)
-		if (eraConfig.hasNations && provinces.count > 0)
-			eraStatehoodMask = MIGRATION.heldCore({
+		if (TECH_LEVEL.hasNations({ techLevel }) && provinces.count > 0)
+			statehoodMask = MIGRATION.heldCore({
 				provinces,
 				suitability: Float64Array.from(
 					migration.suitability,
@@ -1160,7 +1158,7 @@ function runPostElevationPipeline(
 		techLevel,
 		migrationWave,
 		settlementWave: actualSettlementWave,
-		migrationFalloff: eraConfig.migrationFalloff,
+		migrationFalloff: TECH_LEVEL.migrationFalloff({ techLevel }),
 		densityWeights: wayOfLife
 			? Float32Array.from(
 					wayOfLife.density,
@@ -1299,9 +1297,9 @@ function runPostElevationPipeline(
 		landmarks,
 		oceanCurrents,
 		timings,
-		eraSettledMask,
+		settledMask,
 		agrarianShare,
-		eraStatehoodMask,
+		statehoodMask,
 	}
 }
 

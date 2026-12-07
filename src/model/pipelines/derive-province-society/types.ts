@@ -12,8 +12,8 @@ export interface DeriveProvinceSocietyInput {
 	post: Pick<
 		ReturnType<typeof POST_ELEVATION.runPostElevationPipeline>,
 		| "coastal"
-		| "eraSettledMask"
-		| "eraStatehoodMask"
+		| "settledMask"
+		| "statehoodMask"
 		| "agrarianShare"
 		| "landmarks"
 		| "population"

@@ -20,7 +20,7 @@ export interface RebelLogisticsObservation {
 	role: "crown" | "rebel" | "backer"
 	source: ObservationSource
 	population: number
-	knowledge: number
+	techLevel: number
 	surplus: number
 	uncappedTargets: Troops
 	targets: Troops

@@ -1,9 +1,9 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import type {
 	AttachedDiagnostics,
 	AttachParams,
@@ -32,8 +32,8 @@ function observation({
 			(war.deployed[participant]?.regular ?? 0),
 		0,
 	)
-	const fieldKnee = KNOWLEDGE.fieldArmyKnee({
-		knowledge: ECONOMY.realmKnowledge({ state: engine, p: leader }),
+	const fieldKnee = TECH_EFFECTS.fieldArmyKnee({
+		techLevel: ECONOMY.realmTechLevel({ state: engine, p: leader }),
 	})
 	const enrolled = {
 		levy: engine.levyCurrent[nation],
@@ -47,7 +47,7 @@ function observation({
 		role: nation === crown ? "crown" : nation === rebels ? "rebel" : "backer",
 		source,
 		population: ECONOMY.realmPopulation({ state: engine, p: nation }),
-		knowledge: ECONOMY.realmKnowledge({ state: engine, p: nation }),
+		techLevel: ECONOMY.realmTechLevel({ state: engine, p: nation }),
 		surplus: ECONOMY.surplus({ state: engine, p: nation }),
 		uncappedTargets: target.uncapped,
 		targets: { levy: target.levy, regular: target.regular },

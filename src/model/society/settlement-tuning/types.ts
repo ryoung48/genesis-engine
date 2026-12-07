@@ -1,4 +1,8 @@
-export interface SettlementEraTuning {
+export interface SettlementTuning {
 	townMin: number
 	cityMin: number
+}
+
+export interface SettlementLevelParams {
+	techLevel: number
 }

@@ -43,7 +43,6 @@ import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
-import { ERAS } from "@/model/society/eras"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
@@ -630,7 +629,6 @@ function* generateGenesisSteps({
 					urbanPopulation: new Float32Array(provinces?.count ?? 0),
 					development: new Float32Array(provinces?.count ?? 0),
 				}
-			const era = ERAS.eraOf({ techLevel })
 			const farming = post.farming
 			const wayOfLife = farming
 				? FARMING_WAY_OF_LIFE.wayOfLife({
@@ -655,11 +653,11 @@ function* generateGenesisSteps({
 				governmentType: undefined,
 			}
 			const relative = URBANIZATION.computeUrbanization({
-				era,
+				worldLevel: techLevel,
 				provinces,
 				nations: ungoverned,
 				population: even,
-				knowledge: URBANIZATION.techKnowledge({
+				techLevel: URBANIZATION.cityLimits({
 					nations: ungoverned,
 					population: even,
 				}),
@@ -726,11 +724,11 @@ function* generateGenesisSteps({
 				})
 			GOVERNMENT.fix({ ...government, colonyRoot })
 			return URBANIZATION.computeUrbanization({
-				era,
+				worldLevel: techLevel,
 				provinces,
 				nations,
 				population,
-				knowledge: URBANIZATION.techKnowledge({ nations, population }),
+				techLevel: URBANIZATION.cityLimits({ nations, population }),
 				foraging,
 			})
 		},
@@ -747,7 +745,7 @@ function* generateGenesisSteps({
 							world: {
 								mesh,
 								params,
-								era: ERAS.eraOf({ techLevel }),
+								worldTechLevel: techLevel,
 								provinces,
 								nations,
 								landmarks,
@@ -755,10 +753,7 @@ function* generateGenesisSteps({
 							},
 							inputs: {
 								urbanPopulation: urbanization.urbanPopulation,
-								knowledge: ROUTES.eraKnowledge({
-									era: ERAS.eraOf({ techLevel }),
-									count: provinces.count,
-								}),
+								techLevel: population.techLevel,
 								settlementRegions: provinceSociety.settlementRegions,
 								settlementWaterLandmarks:
 									provinceSociety.settlementWaterLandmarks,

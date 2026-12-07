@@ -11,7 +11,6 @@ import { RELIGION } from "@/model/history/sim/religion"
 import { RELIGION_GENDER } from "@/model/history/sim/religion/gender"
 import { MATH } from "@/model/shared/math/core"
 import { TIMING } from "@/model/shared/timing"
-import { ERAS } from "@/model/society/eras"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 
 // The political layer of a procedurally generated history's initial conditions:
@@ -29,11 +28,9 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 	let religionTypes: DerivedSociety["religionTypes"]
 	let nations: DerivedSociety["nations"]
 
-	const eraConfig = ERAS.getEraConfig(
-		ERAS.eraOf({ techLevel: params.techLevel }),
-	)
-	const eraSettledMask = params.eraSettledMask
-	const eraStatehoodMask = params.eraStatehoodMask
+	const hasNations = TECH_LEVEL.hasNations({ techLevel: params.techLevel })
+	const providedSettledMask = params.settledMask
+	const statehoodMask = params.statehoodMask
 
 	if (params.provinces) {
 		const provinceCount = params.provinces.count
@@ -59,9 +56,9 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 			// layer from the earth-history engine (src/model/history/record/),
 			// not the procedural flood-fill nation/government generator.
 			const isEarthImportRaster = !!params.provinces.realIds
-			if (!isEarthImportRaster && !eraConfig.hasNations) {
+			if (!isEarthImportRaster && !hasNations) {
 				nations = NATIONS.emptyPartition(provinceCount)
-			} else if (eraConfig.hasNations && !isEarthImportRaster) {
+			} else if (hasNations && !isEarthImportRaster) {
 				const provinces = params.provinces
 				const population = params.population
 				const sizePlan = TECH_LEVEL.sizePlan({ techLevel: params.techLevel })
@@ -102,7 +99,7 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 								}),
 							),
 							planetRadiusKm: params.planetRadiusKm,
-							eraActiveMask: eraStatehoodMask,
+							activeMask: statehoodMask,
 							agrarian: params.agrarianShare ?? null,
 							nationPercentages: sizePlan.percentages,
 							nationBuckets: sizePlan.buckets,
@@ -120,7 +117,7 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 			timings,
 			fn: () => {
 				const settledMask =
-					eraSettledMask ??
+					providedSettledMask ??
 					(() => {
 						const m = new Uint8Array(provinceCount)
 						for (let p = 0; p < provinceCount; p++) {
@@ -161,7 +158,7 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 					provinceCount,
 					cultureAssignment: cultures!.assignment,
 					migrationWave: params.population?.migrationWave,
-					era: eraConfig.id,
+					techLevel: params.techLevel,
 					seed: params.seed,
 				})
 				if (!params.isEarthImport)

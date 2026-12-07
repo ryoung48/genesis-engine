@@ -26,7 +26,7 @@ function constant(value: number): SharedRng {
 function fixture() {
 	const { engine: state, generated } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 3000,
 	})
 	const p = [...state.rulerRealmCounts.keys()]
@@ -64,7 +64,7 @@ function planEvents(record: HistoryRecord): HeirPlanChange[] {
 it("retains initial plan creations and union cancellations in the first transaction", () => {
 	const { engine: state, generated } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	})
 	const initial = state.journal[0]

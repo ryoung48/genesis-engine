@@ -3,7 +3,6 @@ import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { TREASURY_BUDGET } from "@/model/history/sim/engine/economy/treasury-budget"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { RELATION_CODE } from "@/model/history/sim/engine/fields/relation-code"
-import { KNOWLEDGE } from "@/model/history/sim/engine/knowledge"
 import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
 import type { NavalCoalition } from "@/model/history/sim/engine/military/navy/types"
@@ -52,6 +51,7 @@ import type {
 } from "@/model/history/sim/engine/military/types"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MATH } from "@/model/shared/math/core"
 
 const DEFENDER_BONUS = 1.2
@@ -110,19 +110,19 @@ const RAID_PARTY_SHARE = 0.25
 
 const RESPONSE_SHARE = 0.15
 
-function realmKnowledge({ state, nation }: NationParams): number {
-	return ECONOMY.realmKnowledge({ state, p: nation })
+function realmTechLevel({ state, nation }: NationParams): number {
+	return ECONOMY.realmTechLevel({ state, p: nation })
 }
 
 function logistics({ state, nation }: NationParams): number {
-	return KNOWLEDGE.fieldArmyKnee({
-		knowledge: realmKnowledge({ state, nation }),
+	return TECH_EFFECTS.fieldArmyKnee({
+		techLevel: realmTechLevel({ state, nation }),
 	})
 }
 
 function attend({ state, nation, members }: AttendParams): CoalitionMember[] {
 	const lead = members.find((member) => member.nation === nation)
-	const scale = KNOWLEDGE.logisticsScale({
+	const scale = TECH_EFFECTS.logisticsScale({
 		knee: Math.max(
 			logistics({ state, nation }),
 			lead ? lead.levy + lead.regular : 0,
@@ -288,7 +288,7 @@ function rebellionPreview({
 	const rebelStrength = Math.max(
 		MIN_FORCE,
 		ARMY_STRENGTH.of(rebelEstimate) *
-			KNOWLEDGE.logisticsScale({
+			TECH_EFFECTS.logisticsScale({
 				knee: Math.max(rebel.knee, rebel.levy + rebel.regular),
 				troops: rebelCount,
 			}) +
@@ -765,7 +765,7 @@ function fightNaval({
 				ships *
 				CREW_DEATH_SHARE *
 				NAVY.crew({
-					knowledge: ECONOMY.realmKnowledge({ state, p: member.nation }),
+					techLevel: ECONOMY.realmTechLevel({ state, p: member.nation }),
 				})
 			crewDeaths += deaths
 			state.navalTotals.crewDeaths += deaths

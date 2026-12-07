@@ -11,7 +11,7 @@ import { HISTORY_RUN } from "@/test/history-run"
 it("preserves recruitment composition and combined maintenance at historical census dates", () => {
 	const { generated, engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 10000,
 	})
 	const world = generated as unknown as SerializedGenesisWorld

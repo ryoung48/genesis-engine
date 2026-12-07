@@ -43,7 +43,7 @@ History comes from [stored Earth data or detailed simulation](mechanics/history-
 - [Migration and settlement](population/migration-and-settlement.md)
 - [Farming arrival and way of life](population/farming.md)
 - [Tech levels](population/tech-levels.md)
-- [Population growth, cities, knowledge and development](population/growth-cities-and-knowledge.md)
+- [Population growth, cities, tech level and development](population/growth-cities-and-tech.md)
 - [Market regions](population/market-regions.md)
 - [Economic output, taxation and state maintenance](population/output-and-taxation.md)
 - [Religions](population/religions.md)

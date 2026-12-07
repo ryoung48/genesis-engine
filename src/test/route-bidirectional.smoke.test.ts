@@ -28,7 +28,7 @@ function createRequest(): FindPathParams {
 	return {
 		state: {
 			P: 5,
-			era: "lateMedieval",
+			worldTechLevel: 2.35,
 			desolate: new Uint8Array(5),
 			stateless: new Uint8Array(5),
 			regionProvince: new Int32Array([0, 1, 2, 3, 4]),
