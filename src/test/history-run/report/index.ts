@@ -23,7 +23,6 @@ import type { DistrictReport } from "@/test/history-run/report/districts/types"
 import { FARMING_REPORT } from "@/test/history-run/report/farming"
 import { GOVERNMENT_REPORT } from "@/test/history-run/report/government"
 import { INTERREGNUM_REPORT } from "@/test/history-run/report/interregnum"
-import { KNOWLEDGE_REPORT } from "@/test/history-run/report/knowledge"
 import { LAND_REPORT } from "@/test/history-run/report/land"
 import type { LandReport } from "@/test/history-run/report/land/types"
 import { MIGRATION_REPORT } from "@/test/history-run/report/migration"
@@ -35,6 +34,7 @@ import { NAVY_REPORT } from "@/test/history-run/report/navy"
 import type { HistoryReportOptions } from "@/test/history-run/report/options/types"
 import { PARTITION_REPORT } from "@/test/history-run/report/partition"
 import type { PartitionReport } from "@/test/history-run/report/partition/types"
+import { REALM_TECH_REPORT } from "@/test/history-run/report/realm-tech"
 import { RELIGION_REPORT } from "@/test/history-run/report/religion"
 import { ROADS_REPORT } from "@/test/history-run/report/roads"
 import { RULERS_REPORT } from "@/test/history-run/report/rulers"
@@ -198,7 +198,7 @@ function runSeed({
 		record: logs.rebelLogistics.add,
 	})
 	digestEvents()
-	const initial = KNOWLEDGE_REPORT.snapshot({ engine })
+	const initial = REALM_TECH_REPORT.snapshot({ engine })
 	const initialTies = DIPLOMATIC_TIES_REPORT.capture({ engine })
 	const diplomaticTies = DIPLOMATIC_TIES_REPORT.create({
 		initial: initialTies.snapshot,
@@ -432,7 +432,7 @@ function runSeed({
 				[1000, 1100, 1200, 1367, 1500, 1800].includes(year) ||
 				year === start + options.years
 			) {
-				diagnostics.snapshots.push(KNOWLEDGE_REPORT.snapshot({ engine }))
+				diagnostics.snapshots.push(REALM_TECH_REPORT.snapshot({ engine }))
 				persist()
 			}
 			DISTRICTS_REPORT.sample({ engine, tracker: districts.tracker })

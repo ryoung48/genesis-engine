@@ -2,13 +2,13 @@ import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { STATE } from "@/model/history/sim/engine/state"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import type {
-	KnowledgeRealm,
-	KnowledgeSnapshot,
+	RealmTech,
+	RealmTechSnapshot,
 	SnapshotParams,
-} from "@/test/history-run/report/knowledge/types"
+} from "@/test/history-run/report/realm-tech/types"
 
-function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
-	const realms: KnowledgeRealm[] = []
+function snapshot({ engine }: SnapshotParams): RealmTechSnapshot {
+	const realms: RealmTech[] = []
 	for (let nation = 0; nation < engine.P; nation++) {
 		if (
 			engine.desolate[nation] ||
@@ -26,8 +26,8 @@ function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
 			surplus: ECONOMY.surplus({ state: engine, p: nation }),
 		})
 	}
-	const cohorts: KnowledgeSnapshot["cohorts"] = {}
-	const typed: Record<string, KnowledgeRealm[]> = {}
+	const cohorts: RealmTechSnapshot["cohorts"] = {}
+	const typed: Record<string, RealmTech[]> = {}
 	let population = 0
 	let weighted = 0
 	for (const realm of realms) {
@@ -45,13 +45,13 @@ function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
 	}
 	for (const cohort of Object.values(cohorts))
 		cohort.weightedTechLevel /= Math.max(1, cohort.population)
-	const quantiles = (members: KnowledgeRealm[]) => {
+	const quantiles = (members: RealmTech[]) => {
 		const levels = members.map((realm) => realm.techLevel).sort((a, b) => a - b)
 		return [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1].map(
 			(q) => levels[Math.floor(q * Math.max(0, levels.length - 1))] ?? 0,
 		)
 	}
-	const types: KnowledgeSnapshot["types"] = {}
+	const types: RealmTechSnapshot["types"] = {}
 	for (const [type, members] of Object.entries(typed)) {
 		const typePopulation = members.reduce((sum, r) => sum + r.population, 0)
 		types[type] = {
@@ -74,4 +74,4 @@ function snapshot({ engine }: SnapshotParams): KnowledgeSnapshot {
 	}
 }
 
-export const KNOWLEDGE_REPORT = { snapshot }
+export const REALM_TECH_REPORT = { snapshot }

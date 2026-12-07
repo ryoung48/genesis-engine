@@ -1,6 +1,6 @@
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 
-export interface KnowledgeRealm {
+export interface RealmTech {
 	nation: number
 	population: number
 	techLevel: number
@@ -9,12 +9,12 @@ export interface KnowledgeRealm {
 	surplus: number
 }
 
-export interface KnowledgeSnapshot {
+export interface RealmTechSnapshot {
 	year: number
 	population: number
 	weightedTechLevel: number
 	quantiles: number[]
-	top: KnowledgeRealm[]
+	top: RealmTech[]
 	cohorts: Record<
 		string,
 		{ population: number; realms: number; weightedTechLevel: number }

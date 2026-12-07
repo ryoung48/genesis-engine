@@ -72,7 +72,7 @@ function target({ state }: TechCensusParams): CensusTarget {
 		provinces,
 		nations,
 		population: { population, habitability: state.habitability },
-		techLevel: URBANIZATION.techKnowledge({
+		techLevel: URBANIZATION.cityLimits({
 			nations,
 			population: { population, techLevel: even },
 		}),

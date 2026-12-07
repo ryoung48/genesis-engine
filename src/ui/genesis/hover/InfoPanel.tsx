@@ -530,7 +530,6 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 				"Culture",
 				"Religion",
 				"Development",
-				"Knowledge",
 				"Tech level",
 				"Population",
 				"Population (Real)",

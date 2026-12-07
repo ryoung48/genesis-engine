@@ -14,7 +14,7 @@ A **district** is a flagged seat exactly one tier below its realm’s top tier, 
 
 ## Rebellion threat
 
-The threat compares independently calculated rebel and remaining-crown recruitment targets. Each prospective territory uses its own population, knowledge, tax extraction, state maintenance, affordability, and field logistics (diminishing returns beyond the knee). The crown's territory excludes the departing district, whose territory includes all land attached by adjacency. It uses the cubed force share from [military](armies-and-wars.md#war-starts).
+The threat compares independently calculated rebel and remaining-crown recruitment targets. Each prospective territory uses its own population, tech level, tax extraction, state maintenance, affordability, and field logistics (diminishing returns beyond the knee). The crown's territory excludes the departing district, whose territory includes all land attached by adjacency. It uses the cubed force share from [military](armies-and-wars.md#war-starts).
 
 ```text
 crownTarget = recruitment targets for the remaining crown territory

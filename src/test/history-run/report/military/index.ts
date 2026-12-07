@@ -1232,8 +1232,8 @@ function summarize({ tracker }: SummarizeParams): MilitaryReport {
 	const levels = new Set(battles.map((battle) => battle.techLevel))
 	for (const level of levels) {
 		const group = battles.filter((battle) => battle.techLevel === level)
-		report[`battles.byKnowledge.${level}.n`] = group.length
-		report[`battles.byKnowledge.${level}.attackerWinShare`] = share(
+		report[`battles.byTechLevel.${level}.n`] = group.length
+		report[`battles.byTechLevel.${level}.attackerWinShare`] = share(
 			group.map((battle) => battle.attackerWon),
 		)
 	}

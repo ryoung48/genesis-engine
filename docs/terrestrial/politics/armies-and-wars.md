@@ -153,7 +153,7 @@ rout chance = 1 / (1 + e^(−20 × (R − 0.40)))
 
 Deployment shortfall compares surviving commitments with their allocated participation-episode reference strength. Casualties and demobilization retain that reference until final peace. A routed loser loses a further 5–20% of its remaining troops. The rout midpoint was calibrated to 0.40 so that about a third of contested battles rout; real battles are lopsided. An inconclusive battle without a rout blocks all progress: no plunder, sack, occupation, restoration, or capital victory. If one side has no troops, the other wins uncontested with no losses; if neither does, the war ends (`no troops`).
 
-Battle casualties reduce enrolled troops and each realm's rural population proportionally. Losses split among participating members by headcount, then by each member's own levy/regular mix. The battle record stores the kind, ambushing side, initial and final results, pre-battle win probability, power share, terrain, knowledge-capped troops, deployments, losses, target province, and plunder. Both war and nation timelines name the ambusher or river crossing; open battles add no special clause.
+Battle casualties reduce enrolled troops and each realm's rural population proportionally. Losses split among participating members by headcount, then by each member's own levy/regular mix. The battle record stores the kind, ambushing side, initial and final results, pre-battle win probability, power share, terrain, TL-capped troops, deployments, losses, target province, and plunder. Both war and nation timelines name the ambusher or river crossing; open battles add no special clause.
 
 ## Sieges
 
@@ -336,4 +336,4 @@ Raids keep the squared force share and their own random loss shares (10% × forc
 
 These rules describe the procedural `:history` simulation. Imported historical wars are translated into history records and do not run through this live army and battle engine; their battles have no simulated kind, and their siege lists are empty.
 
-Rebellion previews calculate each prospective territory with the same economy and recruitment formulas used after release. Crown territory excludes the departing subject; both armies use their own knowledge-derived limits. Potential support and the existing-war discount remain preview estimates.
+Rebellion previews calculate each prospective territory with the same economy and recruitment formulas used after release. Crown territory excludes the departing subject; both armies use their own TL-derived limits. Potential support and the existing-war discount remain preview estimates.

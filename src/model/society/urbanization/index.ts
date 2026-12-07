@@ -5,6 +5,8 @@ import type { NationProfile } from "@/model/society/government/types"
 import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
+	CityLimits,
+	CityLimitsParams,
 	CityTargetsParams,
 	ComputeDevelopmentParams,
 	RankSizeCitiesParams,
@@ -13,10 +15,8 @@ import type {
 	SpreadDevelopmentParams,
 	SpreadEntry,
 	StateDevelopmentParams,
-	TechKnowledgeParams,
 	UrbanizationInputs,
 	UrbanizationResult,
-	UrbanKnowledge,
 } from "@/model/society/urbanization/types"
 
 function nationProfile(governmentTypeIndex: number): NationProfile {
@@ -64,10 +64,7 @@ function realmCityFactor(realmPopulation: number): number {
 	)
 }
 
-function techKnowledge({
-	nations,
-	population,
-}: TechKnowledgeParams): UrbanKnowledge {
+function cityLimits({ nations, population }: CityLimitsParams): CityLimits {
 	const realm = TECH_LEVEL.realmLevels({
 		sovereign: nations.sovereign,
 		techLevel: population.techLevel,
@@ -414,7 +411,7 @@ export const URBANIZATION = {
 	computeUrbanization,
 	rankSizesForNation,
 	realmCityFactor,
-	techKnowledge,
+	cityLimits,
 	sortByRank,
 	spreadDevelopment,
 	stateDevelopment,

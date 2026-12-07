@@ -424,7 +424,7 @@ function metrics({ current, previous }: ReportPair): MetricRow[] {
 					before,
 					after,
 					section:
-						key === "recruitment" ? "Annual armies and economy" : "Knowledge",
+						key === "recruitment" ? "Annual armies and economy" : "Tech level",
 					period: `${seed} / ${year}`,
 					rows,
 				})
@@ -538,7 +538,7 @@ function html({ current, previous }: ReportPair): string {
 			"Century statistics",
 			"Government",
 			"Annual armies and economy",
-			"Knowledge",
+			"Tech level",
 			"Raw diagnostics",
 		].includes(row.section),
 	)

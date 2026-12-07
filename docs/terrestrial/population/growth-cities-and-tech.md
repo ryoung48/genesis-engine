@@ -63,7 +63,7 @@ The annual growth rate is the Growth row above, read at the province's own TL. F
 
 A realm's urban target follows its [government profile](../politics/government-types.md#catalog). A released realm uses the profile it inherits from its former sovereign.
 
-Each sovereign realm has a government profile with an urban share `U` and a city-rank exponent `q`. For example, `U` is 1.5% for a chiefdom, 5% for a feudal monarchy, 12% for an absolute monarchy, and 20% for an oligarchic republic. The realm's target urban share is `min(85%, U × urbanShare(capital TL) / mean U)`, where `urbanShare` is the TL table in [tech levels](tech-levels.md#urban-share-and-city-size) and the mean is population-weighted over realms. The city-size cap comes from the same module (`TECH_LEVEL.largestCity` at the capital's TL, scaled by realm population). Generation and the census both use `URBANIZATION.techKnowledge`.
+Each sovereign realm has a government profile with an urban share `U` and a city-rank exponent `q`. For example, `U` is 1.5% for a chiefdom, 5% for a feudal monarchy, 12% for an absolute monarchy, and 20% for an oligarchic republic. The realm's target urban share is `min(85%, U × urbanShare(capital TL) / mean U)`, where `urbanShare` is the TL table in [tech levels](tech-levels.md#urban-share-and-city-size) and the mean is population-weighted over realms. The city-size cap comes from the same module (`TECH_LEVEL.largestCity` at the capital's TL, scaled by realm population). Generation and the census both use `URBANIZATION.cityLimits`.
 
 | Government | Urban share `U` | City-rank exponent `q` |
 |---|---:|---:|
@@ -145,7 +145,7 @@ Sources, retrieved this session: Wikipedia, [List of regions by past GDP (PPP) p
 
 **Diffusion (`SELF_ADVANCE`, `MAX_LEAD`, neighbour pull).** Deleted by the census recompute. The leader table gives a leading-TL velocity of 0.0000125, 0.00013, 0.0003, 0.0005, 0.00072, 0.0016, 0.003, 0.011, 0.018, 0.0107 and 0.0218 TL per year over the spans from TL 0 to 9. The old own-advance rate (0.006 × development, so at most 0.0057 and typically 0.001–0.003) matched the leader velocity to TL 5.0 (0.003) and was 2–6× too slow after it (0.011–0.018); raising it would bring back the runaway the docs report after 1667. The schedule `L(year)` delivers these velocities by construction, so they are a consistency check, not a target to fit.
 
-**Route spacing.** No source found. The existing `60 × √2^(TL − 2.93)` km form is kept (*design*: it is the old knowledge-keyed tuning on the converted unit), held at 324 km above TL 7.8 because it would exceed 1,000 km by TL 12 with no evidence.
+**Route spacing.** No source found. The existing `60 × √2^(TL − 2.93)` km form is kept (*design*: it is the earlier tuning on the converted unit), held at 324 km above TL 7.8 because it would exceed 1,000 km by TL 12 with no evidence.
 
 **Unchanged and out of scope.** `TECH_LEVEL.urbanShare`, `largestCity`, `watts`, `stateHeld`, `sizePlan` already span TL 0–8+ with sources in `tech-levels.md`. Migration falloff, settlement thresholds and religion type weights are era-table values carried over (the T̄ functions) with no source in the repo; Appendix A did not research them.
 

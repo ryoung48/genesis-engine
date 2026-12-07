@@ -657,7 +657,7 @@ function* generateGenesisSteps({
 				provinces,
 				nations: ungoverned,
 				population: even,
-				techLevel: URBANIZATION.techKnowledge({
+				techLevel: URBANIZATION.cityLimits({
 					nations: ungoverned,
 					population: even,
 				}),
@@ -728,7 +728,7 @@ function* generateGenesisSteps({
 				provinces,
 				nations,
 				population,
-				techLevel: URBANIZATION.techKnowledge({ nations, population }),
+				techLevel: URBANIZATION.cityLimits({ nations, population }),
 				foraging,
 			})
 		},

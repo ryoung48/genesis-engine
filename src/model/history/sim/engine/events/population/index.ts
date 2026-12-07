@@ -25,7 +25,7 @@ function urbanization({ state, yearFraction }: UrbanizationParams): void {
 		state.popRuralCurrent,
 		(rural, p) => rural + state.popUrbanCurrent[p],
 	)
-	const knowledge = URBANIZATION.techKnowledge({
+	const limits = URBANIZATION.cityLimits({
 		nations: {
 			sovereign: Int32Array.from({ length: state.P }, (_, p) =>
 				state.desolate[p] || state.stateless[p]
@@ -58,9 +58,9 @@ function urbanization({ state, yearFraction }: UrbanizationParams): void {
 			governmentTypeIndex: state.governmentType[p],
 			totalPopulation: totalPop,
 			provinceCount: sorted.length,
-			urbanFactor: knowledge.urbanFactor(p),
+			urbanFactor: limits.urbanFactor(p),
 		})
-		const maxCitySize = knowledge.maxCitySize({
+		const maxCitySize = limits.maxCitySize({
 			nation: p,
 			realmPopulation: totalPop,
 		})

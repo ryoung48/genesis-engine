@@ -9,7 +9,7 @@ export interface CitySizeQuery {
 	realmPopulation: number
 }
 
-export interface UrbanKnowledge {
+export interface CityLimits {
 	urbanFactor: (nation: number) => number
 	maxCitySize: (query: CitySizeQuery) => number
 }
@@ -25,7 +25,7 @@ export interface StateDevelopmentParams {
 	migrationWave: Float32Array | undefined
 }
 
-export interface TechKnowledgeParams {
+export interface CityLimitsParams {
 	nations: Pick<GenesisNationHierarchy, "sovereign" | "governmentType">
 	population: Pick<ProvincePopulation, "population" | "techLevel">
 }
@@ -90,7 +90,7 @@ export interface UrbanizationInputs {
 		"parent" | "sovereign" | "governmentType" | "titles"
 	>
 	population: Pick<ProvincePopulation, "population" | "habitability">
-	techLevel: UrbanKnowledge
+	techLevel: CityLimits
 	foraging: Uint8Array
 }
 

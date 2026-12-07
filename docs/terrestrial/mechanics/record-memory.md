@@ -62,14 +62,14 @@ $env:HISTORY_MEMORY_OUT = 'stats/history/<run-start-timestamp>-scrub-memory/afte
 pnpm exec vitest run --project smoke src/test/history-run/retained-memory.smoke.test.ts
 ```
 
-The required detailed-report baseline is `stats/history/2026-10-03T20-06-52-591Z-full-benchmark/933.json`: seed 14963991, lateMedieval, 204,000 requested points, 933 years and late-knowledge threshold 2.366478320318625, with the runner's standard diagnostics and no profiling. Its equivalent after-change report uses:
+The required detailed-report baseline is `stats/history/2026-10-03T20-06-52-591Z-full-benchmark/933.json`: seed 14963991, lateMedieval, 204,000 requested points, 933 years and late tech-level threshold 2.366478320318625, with the runner's standard diagnostics and no profiling. Its equivalent after-change report uses:
 
 ```powershell
 $env:HISTORY_SEEDS = '14963991'
 $env:HISTORY_TECH_LEVEL = '2.35'
 $env:HISTORY_POINTS = '204000'
 $env:HISTORY_YEARS = '933'
-$env:HISTORY_LATE_KNOWLEDGE = '2.366478320318625'
+$env:HISTORY_LATE_TECH_LEVEL = '2.366478320318625'
 $env:HISTORY_BASELINE = 'stats/history/2026-10-03T20-06-52-591Z-full-benchmark/933.json'
 $env:HISTORY_TITLE = 'scrub-history-memory'
 Remove-Item Env:HISTORY_OUT -ErrorAction SilentlyContinue

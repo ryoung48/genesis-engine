@@ -99,7 +99,7 @@ Generation runs in this order:
 
 **Steps inside `TECH_LEVEL.assign`:**
 
-1. **Development is the input.** Province TL comes straight from its state development; there is no starting knowledge or knowledge spin-up. Way of life enters only through the caps below. The spin-up (starting points from farming age, then the history diffusion rule) was dropped because its neighbour pull flattened each realm toward its oldest-farming provinces, leaving development a few hundredths of a TL.
+1. **Development is the input.** Province TL comes straight from its state development; there is no starting value or spin-up. Way of life enters only through the caps below. The spin-up (starting points from farming age, then the history diffusion rule) was dropped because its neighbour pull flattened each realm toward its oldest-farming provinces, leaving development a few hundredths of a TL.
 2. **Log-development stretch.** TL is piecewise linear in log2(development) through three anchors (top development → leader target; 0.45 → target − (0.85/0.8) × gap; 0.05 floor → target − (2.15/0.8) × gap), clamped at 0 and at each province's way-of-life cap.
    - **Rule.** TL is read off log2(development) through three anchors, linear between them: the most developed settled province sits exactly on the **leader target** (the world's maximum; it is state land, so uncapped), development 0.45 sits 1.0625 gaps below it and the 0.05 floor 2.6875 gaps below, where a gap is leaders − T̄. At the default (target 3.15, gap 0.8) that is TL 2.3 at 0.45 and TL 1 at the floor: steep just below the leaders, levelling off toward the floor. These anchors are the user's choice; a constant 0.4–0.5 TL per halving of development left realms too bunched. If the top development is 0.45 or less, the middle anchor is dropped.
    - **Floor.** Development is floored at 0.05, the lowest value the urbanization curve gives a settled place (1,000 people). It also keeps stateless land, at development 0, finite: those provinces sit at the floor level before their caps.
@@ -147,7 +147,7 @@ Generation runs in this order:
 
 ## Urban share and city size
 
-The final city sizes use each realm's capital TL (`TECH_LEVEL.realmLevels`, `URBANIZATION.techKnowledge`); a realm's TL is never a population average. The history simulation starts from this generated urban population and development.
+The final city sizes use each realm's capital TL (`TECH_LEVEL.realmLevels`, `URBANIZATION.cityLimits`); a realm's TL is never a population average. The history simulation starts from this generated urban population and development.
 
 - **Urban share.** A realm's share is `urbanShare(capital TL) × U_gov / Ū`, capped at 85%. Ū is the population-weighted mean government `U`, so governments shift realms around the TL level without moving the world mean.
 
