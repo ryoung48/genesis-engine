@@ -2,7 +2,7 @@ import type { Eruption } from "@/model/geography/terrain/eruptions/types"
 import { DOT_SYMBOLS } from "@/ui/genesis/renderer/overlay-builders/dot-symbols"
 import type { SiteSymbolSet } from "@/ui/genesis/renderer/types"
 import {
-	QUAKE_RADIUS_SCALES,
+	VOLCANO_RADIUS_SCALES,
 	VOLCANO_VEI_COLORS,
 } from "@/ui/genesis/shared/region-colors/palette"
 
@@ -32,6 +32,6 @@ export function buildVolcanoSymbolData({
 			side: new Int8Array(eruptions.length),
 		},
 		colors: COLORS,
-		radiusScales: QUAKE_RADIUS_SCALES,
+		radiusScales: VOLCANO_RADIUS_SCALES,
 	}
 }
