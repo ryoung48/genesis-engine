@@ -24,7 +24,7 @@ Per segment, from a stream seeded by the world seed, a salt and the segment id, 
 
 ## Map display
 
-In the danger map's earthquake sub-mode every quake is a dot. Five half-unit magnitude bins (7.0, 7.5, 8.0, 8.5, 9.0 and above) each have a colour and a radius scale (1.2, 1.6, 2.0, 2.4, 2.8 times the site-symbol radius). There is no legend. Hover on an epicenter region lists the magnitude with its label, the setting and the years ago. The ocean is not tinted.
+In the danger map's earthquake sub-mode every quake is a dot. Five half-unit magnitude bins (7.0, 7.5, 8.0, 8.5, 9.0 and above) each have a colour and a radius scale (2.0, 2.75, 3.5, 4.25, 5.0 times the site-symbol radius, violet to black so they stand out from the orange danger tint). There is no legend. Hover on an epicenter region lists the magnitude with its label, the setting and the years ago. The ocean is not tinted.
 
 ## Constants
 
@@ -35,7 +35,7 @@ In the danger map's earthquake sub-mode every quake is a dot. Five half-unit mag
 | maximum magnitude | subduction 9.5, continental collision 8.6, continental transform 8.0, continental rift 7.6, oceanic transform 7.9, ridge 6.9 | rounded design choices at or under the Bird and Kagan 2004 corner magnitudes (9.58, 8.46, 8.01, 7.64); the oceanic transform and ridge values are not from the paper |
 | `b` | 1 | Gutenberg and Richter 1944 (not checked) |
 | `historyYears` | 10 | fixed by the requirement; about 160 dots on an Earth-sized planet |
-| dot radius scales | 1.2 to 2.8 | linear in magnitude, a design choice |
+| dot radius scales | 2.0 to 5.0 | linear in magnitude (1.5 per magnitude unit); the site-symbol radius alone is under a pixel on the flat map at 204,000 points, so the smallest dot is already twice it; a design choice |
 | `streamSalt` | 0x51e3 | arbitrary |
 
 ## Not modeled

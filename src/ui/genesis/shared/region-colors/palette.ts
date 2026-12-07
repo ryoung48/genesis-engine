@@ -277,14 +277,14 @@ export const VOLCANO_PAST_VEI_COLORS: Array<[number, number, number]> = [
 ]
 
 export const QUAKE_MAGNITUDE_COLORS: Array<[number, number, number]> = [
-	rgb255(250, 220, 90),
-	rgb255(245, 150, 40),
-	rgb255(220, 60, 40),
-	rgb255(150, 20, 110),
-	rgb255(40, 10, 60),
+	rgb255(110, 70, 190),
+	rgb255(140, 30, 170),
+	rgb255(190, 0, 120),
+	rgb255(120, 0, 50),
+	rgb255(0, 0, 0),
 ]
 
-export const QUAKE_RADIUS_SCALES = [1.2, 1.6, 2, 2.4, 2.8]
+export const QUAKE_RADIUS_SCALES = [2, 2.75, 3.5, 4.25, 5]
 
 export const SUPERVOLCANO_DOT_COLOR: [number, number, number] = rgb255(0, 0, 0)
 
