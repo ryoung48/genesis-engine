@@ -122,7 +122,7 @@ function fixture({
 }): Fixture {
 	const { engine: state, generated } = HISTORY_RUN.createEngine({
 		seed: 14963993,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	})
 	REALMS_FIXTURE.endWars(state)

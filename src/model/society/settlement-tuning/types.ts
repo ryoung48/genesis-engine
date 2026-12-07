@@ -1,4 +1,4 @@
-export interface SettlementEraTuning {
+export interface SettlementTuning {
 	townMin: number
 	cityMin: number
 }

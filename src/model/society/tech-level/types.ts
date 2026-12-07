@@ -31,3 +31,7 @@ export interface LogLinearParams {
 	range: number[]
 	x: number
 }
+
+export interface WorldLevelParams {
+	target: number | undefined
+}

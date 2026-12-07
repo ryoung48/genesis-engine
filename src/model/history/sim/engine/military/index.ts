@@ -3,7 +3,6 @@ import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { TREASURY_BUDGET } from "@/model/history/sim/engine/economy/treasury-budget"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { RELATION_CODE } from "@/model/history/sim/engine/fields/relation-code"
-import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
 import type { NavalCoalition } from "@/model/history/sim/engine/military/navy/types"
@@ -52,6 +51,7 @@ import type {
 } from "@/model/history/sim/engine/military/types"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MATH } from "@/model/shared/math/core"
 
 const DEFENDER_BONUS = 1.2

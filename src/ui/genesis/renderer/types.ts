@@ -10,7 +10,6 @@ import type {
 } from "@/model/history/earth/data-source/types"
 import type { SerializedRouteKind } from "@/model/society/infrastructure/transport/types"
 import type { MigrationRoutes } from "@/model/society/migration/types"
-import type { SocietyEra } from "@/model/society/types"
 import type {
 	SerializedGenesisWorld,
 	SerializedNetwork,
@@ -617,7 +616,7 @@ export interface BuildGlobeSettlementsParams {
 }
 export interface SettlementExistsParams {
 	pop: number
-	era: SocietyEra | undefined
+	techLevel: number
 	province: number
 	routeEndpoints: ReadonlySet<number>
 }

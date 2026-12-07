@@ -88,7 +88,7 @@ export interface BenchEventYear {
 export interface BenchRunDetail {
 	run: BenchRunSummary
 	revision: string
-	era: string
+	requestedTechLevel: number
 	points: number
 	seeds: string[]
 	complete: boolean

@@ -47,7 +47,7 @@ Details: [nobility and the spouse search](nobility.md), [religion and doctrines]
 
 ## Reporting
 
-`pnpm report:people` generates a procedural world with its initial conditions and rulers, then measures people queries at that starting date. It does not advance the simulation. `HISTORY_YEARS` is ignored. World generation uses `HISTORY_SEEDS`, `HISTORY_ERA`, `HISTORY_POINTS`, `HISTORY_START`, `HISTORY_REACH_KM` and `HISTORY_COHESION_STEP`.
+`pnpm report:people` generates a procedural world with its initial conditions and rulers, then measures people queries at that starting date. It does not advance the simulation. `HISTORY_YEARS` is ignored. World generation uses `HISTORY_SEEDS`, `HISTORY_TECH_LEVEL`, `HISTORY_POINTS`, `HISTORY_START`, `HISTORY_REACH_KM` and `HISTORY_COHESION_STEP`.
 
 The report opens 12 distinct rulers selected deterministically across sex and minor/adult cohorts, and times each page and a warm revisit. `PEOPLE_PAGES` can reduce the sample to between 1 and 12 pages. It then forces every kin ruler and every tie into the cast (`placementMs`) to measure `relabelShare` and `unfilledTieShare`; sample statistics are taken before that pass.
 

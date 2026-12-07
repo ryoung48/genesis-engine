@@ -25,7 +25,7 @@ let supporter: number
 beforeAll(() => {
 	state = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 10000,
 	}).engine
 	for (const idx of [...state.activeWarIds])

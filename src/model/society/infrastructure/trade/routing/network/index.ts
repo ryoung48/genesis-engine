@@ -1,16 +1,12 @@
 import { BUCKET_QUEUE } from "@/model/shared/bucket-queue"
 import { TIMING } from "@/model/shared/timing"
-import { ERAS } from "@/model/society/eras"
 import { PATHFIND } from "@/model/society/infrastructure/pathfinding"
 import { EDGE_USAGE } from "@/model/society/infrastructure/trade/routing/edge-usage"
 import { LAND_ELIGIBILITY } from "@/model/society/infrastructure/trade/routing/land/eligibility"
 import { LAND_ROUTES } from "@/model/society/infrastructure/trade/routing/land/index"
 import { ROUTE_MEMBERSHIP } from "@/model/society/infrastructure/trade/routing/membership"
 import { ROUTE_EDGES } from "@/model/society/infrastructure/trade/routing/network/edges/index"
-import type {
-	EraKnowledgeParams,
-	RecordUsageParams,
-} from "@/model/society/infrastructure/trade/routing/network/types"
+import type { RecordUsageParams } from "@/model/society/infrastructure/trade/routing/network/types"
 import { ROUTE_TUNING } from "@/model/society/infrastructure/trade/routing/route-tuning"
 import { SEA_ROUTES } from "@/model/society/infrastructure/trade/routing/sea/index"
 import type {
@@ -34,7 +30,7 @@ function toRouteWorld(input: RouteWorldInput): RouteWorld {
 	}
 	return {
 		P: provinces.count,
-		era: input.era,
+		worldTechLevel: input.worldTechLevel,
 		desolate: provinces.desolate,
 		stateless,
 		regionProvince: provinces.regionProvince,
@@ -391,12 +387,7 @@ function computeRoutes(params: CreateRouteStateParams): RouteComputation {
 		}),
 	}
 }
-function eraKnowledge({ era, count }: EraKnowledgeParams): Float32Array {
-	return new Float32Array(count).fill(ERAS.getEraConfig(era).techLevelBaseline)
-}
-
 export const ROUTES = {
-	eraKnowledge,
 	computeRoutes,
 	createState,
 	advance,

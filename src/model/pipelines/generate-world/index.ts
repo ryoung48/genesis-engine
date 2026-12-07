@@ -43,7 +43,6 @@ import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
-import { ERAS } from "@/model/society/eras"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
@@ -746,7 +745,7 @@ function* generateGenesisSteps({
 							world: {
 								mesh,
 								params,
-								era: ERAS.eraOf({ techLevel }),
+								worldTechLevel: techLevel,
 								provinces,
 								nations,
 								landmarks,
@@ -754,10 +753,7 @@ function* generateGenesisSteps({
 							},
 							inputs: {
 								urbanPopulation: urbanization.urbanPopulation,
-								techLevel: ROUTES.eraKnowledge({
-									era: ERAS.eraOf({ techLevel }),
-									count: provinces.count,
-								}),
+								techLevel: population.techLevel,
 								settlementRegions: provinceSociety.settlementRegions,
 								settlementWaterLandmarks:
 									provinceSociety.settlementWaterLandmarks,

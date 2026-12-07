@@ -29,8 +29,8 @@ function deriveProvinceSociety({
 		seed: params.seed,
 		planetRadiusKm: params.planetRadiusKm,
 		techLevel: TECH_LEVEL.averageLevel({ target: params.targetTechLevel }),
-		eraSettledMask: post.eraSettledMask,
-		eraStatehoodMask: post.eraStatehoodMask,
+		settledMask: post.settledMask,
+		statehoodMask: post.statehoodMask,
 		agrarianShare: post.agrarianShare,
 		timings,
 	})
@@ -62,7 +62,7 @@ function deriveProvinceSociety({
 					isLand,
 					landmarks,
 				},
-				activeProvinceMask: post.eraStatehoodMask,
+				activeProvinceMask: post.statehoodMask,
 			}),
 	})
 

@@ -19,24 +19,24 @@ For each sovereign, over its realm provinces:
 
 ```text
 naval share  = 0.35 × S / (S + L)             (0 when S = 0)
-navy money   = naval share × funding(knowledge) × B
-ship price   = 2 × crew(knowledge) × 200 g × price scale    (home upkeep, crew plus hull)
+navy money   = naval share × funding(TL) × B
+ship price   = 2 × crew(TL) × 200 g × price scale    (home upkeep, crew plus hull)
 sailor pool  = 0.01 × coastal manpower
-target ships = min(floor(navy money / ship price), floor(sailor pool / crew(knowledge)))
-army budget  = B − target ships × ship price / funding(knowledge)
+target ships = min(floor(navy money / ship price), floor(sailor pool / crew(TL)))
+army budget  = B − target ships × ship price / funding(TL)
 ```
 
 Crews come only from port provinces. Coastal manpower is the realm's [manpower](armies-and-wars.md#enrollment-and-recruitment) summed over its ports, so each port also counts less the farther it is from the capital. The sailor pool is separate from the army's safety ceiling: coastal seafarers and inland levies were largely different people, so sailors are not counted against it. Navy money the sailor pool cannot crew stays in the army budget.
 
-`B` is the existing readiness budget (`0.75 × max(0, civilian surplus)`), `funding` the existing piecewise from 10% at knowledge 0.42 to 90% at 2.38, and the price scale the existing `(output per resident / 450)^0.5 × ducats per gram`. The army runs its levy and regular logic on `army budget`, so it loses exactly what the navy buys: regular spending plus whole-ship home upkeep equals the regular spending without a navy. A budget too small for one ship goes to the army. Exposure is cached per realm and refreshed when the hierarchy or any relation changes. Rebellion previews apply the same split to each prospective territory; a province outside the previewed territory that shares its current sovereign counts as hostile, because it becomes a separate realm.
+`B` is the existing readiness budget (`0.75 × max(0, civilian surplus)`), `funding` the TL table in [growth, cities and tech level](../population/growth-cities-and-tech.md#tables), and the price scale the existing `(output per resident / 450)^0.5 × ducats per gram`. The army runs its levy and regular logic on `army budget`, so it loses exactly what the navy buys: regular spending plus whole-ship home upkeep equals the regular spending without a navy. A budget too small for one ship goes to the army. Exposure is cached per realm and refreshed when the hierarchy or any relation changes. Rebellion previews apply the same split to each prospective territory; a province outside the previewed territory that shares its current sovereign counts as hostile, because it becomes a separate realm.
 
 ## Ships, crews and upkeep
 
-| Knowledge | 0.42 | 1 | 1.44 | 2.38 |
-| --- | ---: | ---: | ---: | ---: |
-| Crew per ship | 60 | 200 | 250 | 375 |
+| TL | 0 | 0.5 | 1.4 | 2.0 | 2.5 | 3.15 | 4.1 | 5.0 | 6.1 | 7.0 | 7.15 | 7.8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Crew per ship | 12 | 25 | 50 | 100 | 200 | 65 | 200 | 850 | 750 | 2,800 | 2,800 | 2,600 |
 
-Crew interpolates linearly and uses the realm's current knowledge. Each crew member has combat strength 1, as a regular does: a fleet's strength is whole ships × crew.
+Crew interpolates linearly and uses the realm capital's current TL (sources: trireme, longship, HMS Victory, USS Iowa; see the appendix of the growth document). Each crew member has combat strength 1, as a regular does: a fleet's strength is whole ships × crew.
 
 `state.shipsCurrent` holds fractional build progress `h`. The fleet that exists, fights and is billed is `round(h)` whole ships. `h` recovers toward the target through the same exponential rule as regulars at 0.25 per year, in peace or war, so the first ship of a build from nothing is delivered after `ln 2 / 0.288 ≈ 2.4` years. The money for unbuilt ships is saved, not passed to the army. When the target falls below `round(h)`, `h` drops to the target at once and each ship removed counts as a decommission. A target that wobbles around an integer boundary can therefore decommission and rebuild ships; the report counts it. Initial fleets start at their full target.
 

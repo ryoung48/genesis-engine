@@ -7,7 +7,7 @@ import { ROUTE_FIXTURE } from "@/test/history-run/route-fixture"
 it("uses hysteresis and two batches of dwell even after storm losses", () => {
 	const { state, inputs } = ROUTE_FIXTURE.create({ sea: false, landCount: 2 })
 	const threshold = routePopulationThresholds(
-		state.world.era,
+		state.world.worldTechLevel,
 	).minorSettlementMin
 	inputs.urbanPopulation.set([threshold, threshold * 0.75])
 	ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation })
@@ -36,7 +36,7 @@ it("admits every eligible settlement in a large land group", () => {
 		landCount,
 	})
 	const population =
-		routePopulationThresholds(state.world.era).majorSettlementMin * 2
+		routePopulationThresholds(state.world.worldTechLevel).majorSettlementMin * 2
 	const { urbanPopulation } = inputs
 	urbanPopulation.fill(population)
 	const [major, minor] = state.membership
@@ -55,7 +55,9 @@ function spacedMembership({
 	techLevel: number
 }) {
 	const { state, inputs } = ROUTE_FIXTURE.create({ sea: false, landCount: 4 })
-	const major = routePopulationThresholds(state.world.era).majorSettlementMin
+	const major = routePopulationThresholds(
+		state.world.worldTechLevel,
+	).majorSettlementMin
 	inputs.urbanPopulation.set(population(major))
 	ROUTE_MEMBERSHIP.advance({
 		state,

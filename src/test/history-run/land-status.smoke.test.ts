@@ -8,7 +8,6 @@ import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
-import { ERAS } from "@/model/society/eras"
 import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -19,7 +18,7 @@ const POINTS = 204000
 function create() {
 	return HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: POINTS,
 	})
 }
@@ -57,7 +56,7 @@ describe("target profile", () => {
 	})
 
 	it("starts from the first profile at the default tech level", () => {
-		const plan = TECH_LEVEL.sizePlan({ techLevel: ERAS.defaultTechLevel })
+		const plan = TECH_LEVEL.sizePlan({ techLevel: TECH_LEVEL.defaultTechLevel })
 		const profile = TARGET_PROFILE.at({
 			elapsedYears: 0,
 			habitableProvinces: 10974,
@@ -68,7 +67,7 @@ describe("target profile", () => {
 		)
 		expect(plan.buckets[0]).toEqual([101, 250])
 		expect(
-			TECH_LEVEL.stateHeld({ techLevel: ERAS.defaultTechLevel }),
+			TECH_LEVEL.stateHeld({ techLevel: TECH_LEVEL.defaultTechLevel }),
 		).toBeCloseTo(profile.stateHeld, 10)
 	})
 

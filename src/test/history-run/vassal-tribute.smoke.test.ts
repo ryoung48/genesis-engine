@@ -11,7 +11,7 @@ import { HISTORY_RUN } from "@/test/history-run"
 it("transfers vassal tribute and keeps subject alliances inside the ruler's bloc", () => {
 	const { engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	})
 	const sovereigns = Array.from({ length: engine.P }, (_, p) => p).filter(

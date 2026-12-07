@@ -1,5 +1,9 @@
 import { STATE } from "@/model/history/sim/engine/state"
-import type { TechCensusParams } from "@/model/history/sim/engine/tech-census/types"
+import type {
+	AssignCensusParams,
+	CensusTarget,
+	TechCensusParams,
+} from "@/model/history/sim/engine/tech-census/types"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_SCHEDULE } from "@/model/society/tech-level/schedule"
@@ -31,9 +35,8 @@ function sovereigns({ state }: TechCensusParams): Int32Array {
 	)
 }
 
-function recompute({ state }: TechCensusParams): void {
-	const target = leader({ state })
-	const worldLevel = TECH_LEVEL.averageLevel({ target })
+function target({ state }: TechCensusParams): CensusTarget {
+	const worldLevel = TECH_LEVEL.averageLevel({ target: leader({ state }) })
 	const year = Math.floor(state.time / STATE.yearMs)
 	const provinces = {
 		count: state.P,
@@ -75,27 +78,33 @@ function recompute({ state }: TechCensusParams): void {
 		}),
 		foraging,
 	})
-	const targetDevelopment = URBANIZATION.stateDevelopment({
-		provinces,
-		sovereign,
-		development: relative.development,
-		urbanPopulation: relative.urbanPopulation,
-		migrationWave: state.migrationWave ?? undefined,
-	})
-	for (let p = 0; p < state.P; p++) {
-		if (state.desolate[p] || state.uninhabited[p]) continue
-		const gap = targetDevelopment[p] - state.developmentCurrent[p]
-		state.developmentCurrent[p] += gap * (gap > 0 ? DEV_RISE : DEV_FALL)
-	}
-	const assigned = TECH_LEVEL.assign({
+	return {
+		worldLevel,
+		year,
 		provinces,
 		population,
-		development: state.developmentCurrent,
-		urbanPopulation: relative.urbanPopulation,
 		sovereign,
+		urbanPopulation: relative.urbanPopulation,
+		development: URBANIZATION.stateDevelopment({
+			provinces,
+			sovereign,
+			development: relative.development,
+			urbanPopulation: relative.urbanPopulation,
+			migrationWave: state.migrationWave ?? undefined,
+		}),
+	}
+}
+
+function assign({ state, target: at }: AssignCensusParams): void {
+	const assigned = TECH_LEVEL.assign({
+		provinces: at.provinces,
+		population: at.population,
+		development: state.developmentCurrent,
+		urbanPopulation: at.urbanPopulation,
+		sovereign: at.sovereign,
 		farming: state.farming,
-		year,
-		techLevel: worldLevel,
+		year: at.year,
+		techLevel: at.worldLevel,
 	})
 	for (let p = 0; p < state.P; p++) {
 		if (state.desolate[p] || state.uninhabited[p]) continue
@@ -103,4 +112,23 @@ function recompute({ state }: TechCensusParams): void {
 	}
 }
 
-export const TECH_CENSUS = { recompute }
+function start({ state }: TechCensusParams): void {
+	const at = target({ state })
+	state.worldTechLevel = at.worldLevel
+	for (let p = 0; p < state.P; p++)
+		if (!state.desolate[p] && !state.uninhabited[p])
+			state.developmentCurrent[p] = at.development[p]
+}
+
+function recompute({ state }: TechCensusParams): void {
+	const at = target({ state })
+	state.worldTechLevel = at.worldLevel
+	for (let p = 0; p < state.P; p++) {
+		if (state.desolate[p] || state.uninhabited[p]) continue
+		const gap = at.development[p] - state.developmentCurrent[p]
+		state.developmentCurrent[p] += gap * (gap > 0 ? DEV_RISE : DEV_FALL)
+	}
+	assign({ state, target: at })
+}
+
+export const TECH_CENSUS = { start, recompute }

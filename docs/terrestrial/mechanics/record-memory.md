@@ -66,7 +66,7 @@ The required detailed-report baseline is `stats/history/2026-10-03T20-06-52-591Z
 
 ```powershell
 $env:HISTORY_SEEDS = '14963991'
-$env:HISTORY_ERA = 'lateMedieval'
+$env:HISTORY_TECH_LEVEL = '2.35'
 $env:HISTORY_POINTS = '204000'
 $env:HISTORY_YEARS = '933'
 $env:HISTORY_LATE_KNOWLEDGE = '2.366478320318625'

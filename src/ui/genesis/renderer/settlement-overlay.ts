@@ -1,5 +1,4 @@
 ﻿import * as THREE from "three"
-import { ERAS } from "@/model/society/eras"
 import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
@@ -122,13 +121,13 @@ function textureFor(isCapital: boolean): THREE.CanvasTexture {
 
 function settlementExists({
 	pop,
-	era,
+	techLevel,
 	province,
 	routeEndpoints,
 }: SettlementExistsParams): boolean {
 	return (
 		routeEndpoints.has(province) ||
-		pop >= SETTLEMENT_TUNING.getSettlementRenderThresholds(era)[0]
+		pop >= SETTLEMENT_TUNING.getSettlementRenderThresholds({ techLevel })[0]
 	)
 }
 
@@ -187,13 +186,9 @@ export function buildGlobeSettlements({
 		if (
 			!settlementExists({
 				pop,
-				era: world.params
-					? ERAS.eraOf({
-							techLevel: TECH_LEVEL.averageLevel({
-								target: world.params.targetTechLevel,
-							}),
-						})
-					: undefined,
+				techLevel: TECH_LEVEL.worldLevel({
+					target: world.params?.targetTechLevel,
+				}),
 				province: p,
 				routeEndpoints,
 			})
@@ -288,13 +283,9 @@ export function buildMapSettlements({
 		if (
 			!settlementExists({
 				pop,
-				era: world.params
-					? ERAS.eraOf({
-							techLevel: TECH_LEVEL.averageLevel({
-								target: world.params.targetTechLevel,
-							}),
-						})
-					: undefined,
+				techLevel: TECH_LEVEL.worldLevel({
+					target: world.params?.targetTechLevel,
+				}),
 				province: p,
 				routeEndpoints,
 			})

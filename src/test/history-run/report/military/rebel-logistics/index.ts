@@ -1,9 +1,9 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
-import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import type {
 	AttachedDiagnostics,
 	AttachParams,

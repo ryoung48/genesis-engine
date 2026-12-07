@@ -1,5 +1,4 @@
 import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
-import type { SocietyEra } from "@/model/society/types"
 
 export const ROUTE_TUNING = {
 	batchIntervalYears: 10,
@@ -8,6 +7,7 @@ export const ROUTE_TUNING = {
 		minDwellBatches: 2,
 		spacing: {
 			referenceTechLevel: 2.93,
+			maxTechLevel: 7.8,
 			minorKm: 60,
 			techGrowth: Math.SQRT2,
 			majorRatio: 2,
@@ -41,8 +41,8 @@ export const ROUTE_TUNING = {
 	},
 } as const
 
-export function routePopulationThresholds(era: SocietyEra) {
-	const tuning = SETTLEMENT_TUNING.getSettlementEraTuning(era)
+export function routePopulationThresholds(techLevel: number) {
+	const tuning = SETTLEMENT_TUNING.at({ techLevel })
 	return {
 		majorSettlementMin: tuning.cityMin * 2,
 		minorSettlementMin: tuning.townMin,

@@ -121,7 +121,7 @@ function configuration(report: SavedReport): JsonObject {
 		const diag = diagnostics({ report, seed })
 		const windows = report.data[seed] as JsonValue[]
 		result[seed] = {
-			era: diag.era ?? null,
+			requestedTechLevel: diag.requestedTechLevel ?? null,
 			requestedPoints: diag.requestedPoints ?? null,
 			from: object(windows[0]).from,
 			to: object(windows.at(-1)).to,

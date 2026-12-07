@@ -30,7 +30,7 @@ function collectSeaCandidates({
 	urbanPopulation,
 	membership,
 }: SeaCandidatesParams): SeaCandidateGroup[] {
-	const thresholds = routePopulationThresholds(state.era)
+	const thresholds = routePopulationThresholds(state.worldTechLevel)
 	const groups = new Map<number, SeaCandidateGroup>()
 	const minWaterBodySize =
 		state.regionProvince.length * ROUTE_TUNING.sea.minBodyShare
@@ -136,7 +136,7 @@ function computeSeaRouteMaxLengthKm({
 	sourcePopulation,
 	targetPopulation,
 }: SeaRouteLimitParams): number {
-	const thresholds = routePopulationThresholds(state.era)
+	const thresholds = routePopulationThresholds(state.worldTechLevel)
 	return sourcePopulation < thresholds.shortRouteMaxPop &&
 		targetPopulation < thresholds.shortRouteMaxPop
 		? ROUTE_TUNING.sea.shortRouteMaxLengthKm
@@ -249,7 +249,7 @@ function appendSeaRoutes({
 	routes,
 	work,
 }: AppendSeaRoutesParams): void {
-	const thresholds = routePopulationThresholds(state.era)
+	const thresholds = routePopulationThresholds(state.worldTechLevel)
 	for (const { waterLandmark, candidates } of candidateGroups) {
 		const desired = new Set<number>()
 		work.desired.set(waterLandmark, desired)

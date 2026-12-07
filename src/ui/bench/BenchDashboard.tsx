@@ -399,7 +399,7 @@ export const BenchDashboard: React.FC = () => {
 						<h1 className={uiTokens.type.title}>History bench</h1>
 						{current && (
 							<p className={cx(uiTokens.type.valueSm, uiTokens.text.muted)}>
-								{current.seeds.length} seeds · {current.era} ·{" "}
+								{current.seeds.length} seeds · TL {current.requestedTechLevel} ·{" "}
 								{current.points.toLocaleString("en-US")} points ·{" "}
 								{current.run.years} years · rev {current.revision}
 								{!current.complete && (

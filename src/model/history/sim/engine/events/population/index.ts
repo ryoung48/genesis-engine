@@ -8,10 +8,10 @@ import type {
 	UrbanizationParams,
 } from "@/model/history/sim/engine/events/population/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
-import { TECH_CENSUS } from "@/model/history/sim/engine/tech-census"
-import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
+import { TECH_CENSUS } from "@/model/history/sim/engine/tech-census"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { URBANIZATION } from "@/model/society/urbanization"
 
 const MAX_ADJUSTMENT_RATE = 0.03
@@ -148,6 +148,7 @@ function initPopulation({
 		state.developmentCurrent[p] = start.development[p]
 		state.techLevelCurrent[p] = techLevel[p]
 	}
+	TECH_CENSUS.start({ state })
 	state.heap.enqueue(
 		state.time + STATE.yearMs,
 		EVENT_HEAP.evt.CENSUS,

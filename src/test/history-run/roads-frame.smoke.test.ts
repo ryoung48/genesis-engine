@@ -60,13 +60,13 @@ it("replays exact route paths at and before each ten-year batch", () => {
 it("retains routing inputs after generation buffers and journals transfer to the UI", () => {
 	const original = HISTORY_RUN.createEngine({
 		seed: 42,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 12000,
 	})
 	const generated = structuredClone(original.generated)
 	const control = HISTORY_RUN.build({
 		seed: 42,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 12000,
 		generate: () => generated,
 	})

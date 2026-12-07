@@ -819,7 +819,7 @@ function createHistoryState({
 	regionAdjOffset,
 	regionAdjList,
 	regionIsLand,
-	era = "lateMedieval",
+	worldTechLevel,
 	planetRadiusKm,
 	topography,
 	vegetation,
@@ -900,7 +900,7 @@ function createHistoryState({
 		P,
 		startYear,
 		time: startTime,
-		era,
+		worldTechLevel,
 		parentCurrent: new Int32Array(P).fill(-1),
 		childOffset: new Int32Array(P + 1),
 		childList: new Int32Array(0),
@@ -946,8 +946,6 @@ function createHistoryState({
 		provinceEconomyCache: {
 			capital: new Int32Array(P).fill(-1),
 			distanceMultiplier: new Float64Array(P),
-			development: new Float64Array(P).fill(Number.NaN),
-			developmentFactor: new Float64Array(P),
 			techLevel: new Float64Array(P).fill(Number.NaN),
 			techFactor: new Float64Array(P),
 		},
@@ -1012,7 +1010,7 @@ function createHistoryState({
 			population.contactYear?.slice() ??
 			new Int32Array(P).fill(MIGRATION.startYear),
 		land: {
-			governed: era === "lateMedieval" && population.arrivalYear !== undefined,
+			governed: population.arrivalYear !== undefined,
 			reachKm,
 			cohesionStep,
 			predecessor:

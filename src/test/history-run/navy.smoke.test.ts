@@ -48,7 +48,7 @@ const BASE = {
 beforeAll(() => {
 	state = HISTORY_RUN.createEngine({
 		seed: 14963991,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 30000,
 	}).engine
 	for (const idx of [...state.activeWarIds])
@@ -177,11 +177,12 @@ describe("FR1 naval budget", () => {
 describe("FR2 fleet holdings", () => {
 	it("interpolates the crew curve", () => {
 		for (const [techLevel, crew] of [
-			[2.35, 60],
-			[2.93, 200],
-			[3.37, 250],
-			[4.31, 375],
-			[2.64, 130],
+			[0, 12],
+			[2.5, 200],
+			[3.15, 65],
+			[4.1, 200],
+			[5, 850],
+			[2.825, 132.5],
 		])
 			expectClose(NAVY.crew({ techLevel }), crew)
 	})

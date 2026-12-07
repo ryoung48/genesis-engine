@@ -6,17 +6,14 @@ import type {
 	TravelDaysParams,
 } from "@/model/history/sim/engine/economy/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
-import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MATH } from "@/model/shared/math/core"
 
 const DUCATS_PER_GRAM = 1 / 50_000
 
-const OUTPUT_CURVE = {
-	domain: [0, 0.25, 0.65, 0.95],
-	range: [150, 250, 450, 700].map((grams) => grams * DUCATS_PER_GRAM),
-}
+const OUTPUT_PER_HEAD = 300 * DUCATS_PER_GRAM
 
 const STATE_MAINTENANCE_SHARE = 0.35
 
@@ -46,23 +43,15 @@ function realmProvinces({ state, p }: EconomyLookupParams): number[] {
 	return result
 }
 
-// Output is population times a development factor times a techLevel factor.
-// The two factors change only at a census, so they are kept per province.
+// Output is population times a techLevel factor, which changes only at a
+// census, so it is kept per province.
 function refreshOutputFactors({ state, p }: EconomyLookupParams): void {
 	const cache = state.provinceEconomyCache
-	const development = state.developmentCurrent[p]
 	const techLevel = state.techLevelCurrent[p]
-	if (cache.development[p] !== development) {
-		cache.development[p] = development
-		cache.developmentFactor[p] = MATH.piecewise({
-			domain: OUTPUT_CURVE.domain,
-			range: OUTPUT_CURVE.range,
-			x: development,
-		})
-	}
 	if (cache.techLevel[p] !== techLevel) {
 		cache.techLevel[p] = techLevel
-		cache.techFactor[p] = TECH_EFFECTS.productivity({ techLevel })
+		cache.techFactor[p] =
+			OUTPUT_PER_HEAD * TECH_EFFECTS.productivity({ techLevel })
 	}
 }
 
@@ -70,9 +59,7 @@ function provinceOutput({ state, p }: EconomyLookupParams): number {
 	refreshOutputFactors({ state, p })
 	const cache = state.provinceEconomyCache
 	return (
-		(state.popRuralCurrent[p] + state.popUrbanCurrent[p]) *
-		cache.developmentFactor[p] *
-		cache.techFactor[p]
+		(state.popRuralCurrent[p] + state.popUrbanCurrent[p]) * cache.techFactor[p]
 	)
 }
 
@@ -117,12 +104,7 @@ function territory({ state, p, provinces }: TerritoryParams): RealmCacheEntry {
 	const techLevel = state.techLevelCurrent[p]
 	const collected = TECH_EFFECTS.extractionRate({ techLevel })
 	const cache = state.provinceEconomyCache
-	const {
-		popRuralCurrent,
-		popUrbanCurrent,
-		developmentCurrent,
-		techLevelCurrent,
-	} = state
+	const { popRuralCurrent, popUrbanCurrent, techLevelCurrent } = state
 	let output = 0
 	let population = 0
 	let manpower = 0
@@ -133,15 +115,9 @@ function territory({ state, p, provinces }: TerritoryParams): RealmCacheEntry {
 		const province = provinces[i]
 		const provincePopulation =
 			popRuralCurrent[province] + popUrbanCurrent[province]
-		if (
-			cache.development[province] !== developmentCurrent[province] ||
-			cache.techLevel[province] !== techLevelCurrent[province]
-		)
+		if (cache.techLevel[province] !== techLevelCurrent[province])
 			refreshOutputFactors({ state, p: province })
-		const provinceOut =
-			provincePopulation *
-			cache.developmentFactor[province] *
-			cache.techFactor[province]
+		const provinceOut = provincePopulation * cache.techFactor[province]
 		const provinceRevenue = provinceOut * collected
 		output += provinceOut
 		population += provincePopulation

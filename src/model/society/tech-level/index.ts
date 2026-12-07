@@ -1,5 +1,4 @@
 import { MATH } from "@/model/shared/math/core"
-import { ERAS } from "@/model/society/eras"
 import { TECH_SPREAD } from "@/model/society/tech-level/spread"
 import type {
 	KardashevParams,
@@ -7,6 +6,7 @@ import type {
 	RealmLevelsParams,
 	SizePlan,
 	TechLevelParams,
+	WorldLevelParams,
 	WorldPower,
 	WorldPowerParams,
 } from "@/model/society/tech-level/types"
@@ -86,6 +86,15 @@ const SIZE_BUCKETS_BY_SHARE: [number, number][] = [
 	[50, 100],
 	[101, 250],
 ]
+
+const DEFAULT_TECH_LEVEL = 2.35
+
+const FIRST_NATION_LEVEL = 0.19
+
+const MIGRATION_FALLOFF = {
+	domain: [0, 0.19, 0.56, 1.42, 2.35],
+	range: [12, 8, 5, 3, 1.5],
+}
 
 const MAX_TECH_LEVEL = 12
 
@@ -193,10 +202,27 @@ function sizePlan({ techLevel }: TechLevelParams): SizePlan {
 	}
 }
 
-function realmLevels({ sovereign, techLevel }: RealmLevelsParams): Float32Array {
+function realmLevels({
+	sovereign,
+	techLevel,
+}: RealmLevelsParams): Float32Array {
 	return Float32Array.from(sovereign, (root, p) =>
 		root === p && Number.isFinite(techLevel[p]) ? techLevel[p] : 0,
 	)
+}
+
+function worldLevel({ target }: WorldLevelParams): number {
+	return target === undefined
+		? DEFAULT_TECH_LEVEL
+		: TECH_SPREAD.averageLevel({ target })
+}
+
+function migrationFalloff({ techLevel }: TechLevelParams): number {
+	return MATH.piecewise({ ...MIGRATION_FALLOFF, x: techLevel })
+}
+
+function hasNations({ techLevel }: TechLevelParams): boolean {
+	return techLevel >= FIRST_NATION_LEVEL
 }
 
 function worldPower({ population, techLevel }: WorldPowerParams): WorldPower {
@@ -219,11 +245,15 @@ export const TECH_LEVEL = {
 	largestCity,
 	stateHeld,
 	sizePlan,
+	worldLevel,
+	migrationFalloff,
+	hasNations,
 	describe,
 	realmLevels,
 	assign: TECH_SPREAD.assign,
 	leaderLevel: TECH_SPREAD.leaderLevel,
 	averageLevel: TECH_SPREAD.averageLevel,
-	defaultTarget: TECH_SPREAD.leaderLevel({ techLevel: ERAS.defaultTechLevel }),
+	defaultTarget: TECH_SPREAD.leaderLevel({ techLevel: DEFAULT_TECH_LEVEL }),
+	defaultTechLevel: DEFAULT_TECH_LEVEL,
 	maxTechLevel: MAX_TECH_LEVEL,
 }

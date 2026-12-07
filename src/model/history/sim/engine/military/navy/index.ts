@@ -21,9 +21,9 @@ import type {
 import { RECOVERY } from "@/model/history/sim/engine/military/recovery"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MATH } from "@/model/shared/math/core"
 
-const CREW = { domain: [2.35, 2.93, 3.37, 4.31], range: [60, 200, 250, 375] }
 const NAVAL_SHARE_CAP = 0.35
 const LAND_BORDER_WEIGHT = 1
 const BUILD_RATE = 0.25
@@ -31,7 +31,7 @@ const BUILD_RATE = 0.25
 const exposureCache = new WeakMap<RealmCacheEntry, NavalExposureCacheEntry>()
 
 function crew({ techLevel }: CrewParams): number {
-	return MATH.piecewise({ ...CREW, x: techLevel })
+	return TECH_EFFECTS.crew({ techLevel })
 }
 
 function ships({ state, nation }: NationParams): number {

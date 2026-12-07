@@ -7,11 +7,11 @@ import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import { IMPORT_HEIGHTMAP } from "@/model/pipelines/import-heightmap"
 import type { GenesisParams, GenesisWorld } from "@/model/pipelines/types"
 import { TIMING } from "@/model/shared/timing"
-import { ERAS } from "@/model/society/eras"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import { TECH_LEVEL } from "@/model/society/tech-level"
+import { TECH_PRESETS } from "@/model/society/tech-level/presets"
 import { loadEarthGrayscale } from "@/test/earth/assets"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 
@@ -179,10 +179,8 @@ describe("full world smoke generation", () => {
 			world: {
 				mesh: world.mesh,
 				params: world.params,
-				era: ERAS.eraOf({
-					techLevel: TECH_LEVEL.averageLevel({
-						target: world.params.targetTechLevel,
-					}),
+				worldTechLevel: TECH_LEVEL.averageLevel({
+					target: world.params.targetTechLevel,
 				}),
 				provinces: world.provinces!,
 				nations: world.nations!,
@@ -191,14 +189,7 @@ describe("full world smoke generation", () => {
 			},
 			inputs: {
 				urbanPopulation: world.urbanPopulation,
-				techLevel: ROUTES.eraKnowledge({
-					era: ERAS.eraOf({
-						techLevel: TECH_LEVEL.averageLevel({
-							target: world.params.targetTechLevel,
-						}),
-					}),
-					count: world.provinces!.count,
-				}),
+				techLevel: world.population!.techLevel,
 				settlementRegions: world.settlementRegions,
 				settlementWaterLandmarks: world.settlementWaterLandmarks,
 				settlementPortRegions: world.settlementPortRegions,
@@ -485,12 +476,12 @@ describe("full world smoke generation", () => {
 		]
 
 		const base = buildSmokeParams()
-		for (const era of ERAS.eraOrder) {
+		for (const { id: era, techLevel: presetLevel } of TECH_PRESETS.presets) {
 			const world = GENERATE_WORLD.generateGenesisWorld({
 				params: {
 					...base,
 					targetTechLevel: TECH_LEVEL.leaderLevel({
-						techLevel: ERAS.eraConfigs[era].techLevel,
+						techLevel: presetLevel,
 					}),
 				},
 			})

@@ -1,14 +1,13 @@
 import type { GenesisLandmarks } from "@/model/geography/terrain/landmarks/types"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
-import type { FarmingResult } from "@/model/society/farming/types"
 import type { SharedRng } from "@/model/shared/random/rng"
 import type { StageTiming } from "@/model/shared/timing/types"
+import type { FarmingResult } from "@/model/society/farming/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
 import type {
 	GenesisNationHierarchy,
 	GenesisPartition,
 	GenesisProvinces,
-	SocietyEra,
 } from "@/model/society/types"
 
 export interface SeedColonyRelationsParams {
@@ -60,8 +59,6 @@ export interface InitHistoryParams {
 	religions?: GenesisPartition
 	// [JUSTIFICATION] Earth imports and worlds without religions have no gender preference.
 	religionGender?: Uint8Array
-	// [JUSTIFICATION] The default era is used when none is supplied.
-	era?: SocietyEra
 	seed: number
 	// [JUSTIFICATION] Imported worlds can lack procedural landmark data.
 	landmarks?: GenesisLandmarks

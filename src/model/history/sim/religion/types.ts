@@ -1,4 +1,4 @@
-import type { GenesisPartition, SocietyEra } from "@/model/society/types"
+import type { GenesisPartition } from "@/model/society/types"
 
 export interface ComputeReligionsParams {
 	cultures: GenesisPartition
@@ -20,6 +20,10 @@ export interface AssignReligionTypesParams {
 	cultureAssignment: Int32Array
 	// [JUSTIFICATION] Population migration is not computed for every world-generation path.
 	migrationWave?: Float32Array
-	era: SocietyEra
+	techLevel: number
 	seed: number
+}
+
+export interface TypeWeightsParams {
+	techLevel: number
 }

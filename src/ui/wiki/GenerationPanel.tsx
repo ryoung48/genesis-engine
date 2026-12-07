@@ -11,8 +11,8 @@ import type {
 } from "@/model/climate/ocean/tides/tidal-schedule/types"
 import { SLIDER_RANGES } from "@/model/pipelines/genesis-params/ranges"
 import type { StageTiming } from "@/model/shared/timing/types"
-import { ERAS } from "@/model/society/eras"
 import { TECH_LEVEL } from "@/model/society/tech-level"
+import { TECH_PRESETS } from "@/model/society/tech-level/presets"
 import { Button } from "@/ui/components/primitives/Button"
 import { DisclosureButton } from "@/ui/components/primitives/DisclosureButton"
 import { LabeledSlider } from "@/ui/components/primitives/LabeledSlider"
@@ -214,7 +214,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 }) => {
 	const [societySubtab, setSocietySubtab] = useState<"era" | "runes">("era")
 	const techLevel = TECH_LEVEL.averageLevel({ target: targetTechLevel })
-	const era = ERAS.eraOf({ techLevel })
+	const activePreset = TECH_PRESETS.activeOf({ techLevel })
 	const [showGenerationTimings, setShowGenerationTimings] = useState(false)
 	const [openWorldSections, setOpenWorldSections] = useState<
 		ReadonlySet<WorldSection>
@@ -529,12 +529,11 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									disabled={generating}
 								/>
 								<div className="grid grid-cols-2 gap-1.5">
-									{ERAS.eraOrder.map((eraId) => {
-										const cfg = ERAS.eraConfigs[eraId]
-										const active = era === eraId
+									{TECH_PRESETS.presets.map((cfg) => {
+										const active = activePreset.id === cfg.id
 										return (
 											<ToggleChip
-												key={eraId}
+												key={cfg.id}
 												active={active}
 												onClick={() =>
 													setTargetTechLevel(
@@ -562,7 +561,6 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									})}
 								</div>
 								{(() => {
-									const cfg = ERAS.eraConfigs[era]
 									const stateHeld = Math.round(
 										100 * TECH_LEVEL.stateHeld({ techLevel }),
 									)
@@ -590,7 +588,9 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 											<div className="flex justify-between text-[10px]">
 												<span className="text-slate-500">Under states</span>
 												<span className="font-mono text-slate-700">
-													{cfg.hasNations ? `${stateHeld}% of settled` : "none"}
+													{TECH_LEVEL.hasNations({ techLevel })
+														? `${stateHeld}% of settled`
+														: "none"}
 												</span>
 											</div>
 										</div>

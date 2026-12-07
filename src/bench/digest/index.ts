@@ -462,7 +462,10 @@ function detail(params: BenchDetailParams): BenchRunDetail {
 		run: summary,
 		revision:
 			typeof first.revision === "string" ? first.revision.slice(0, 8) : "",
-		era: typeof first.era === "string" ? first.era : "",
+		requestedTechLevel:
+			typeof first.requestedTechLevel === "number"
+				? first.requestedTechLevel
+				: 0,
 		points: number(first.requestedPoints) ?? 0,
 		seeds,
 		complete:

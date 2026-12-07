@@ -5,7 +5,7 @@ import { HISTORY_RUN } from "@/test/history-run"
 it("starts history from the generated urban population and development", () => {
 	const { generated, engine } = HISTORY_RUN.createEngine({
 		seed: 42,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 12000,
 	})
 	let mismatches = 0

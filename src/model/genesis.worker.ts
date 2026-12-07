@@ -10,10 +10,8 @@ import { IMPORT_HEIGHTMAP } from "@/model/pipelines/import-heightmap"
 import { PARALLEL } from "@/model/shared/parallel"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
-import { ERAS } from "@/model/society/eras"
 import { PATHFIND } from "@/model/society/infrastructure/pathfinding"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
-import { TECH_LEVEL } from "@/model/society/tech-level"
 import type {
 	GenesisWorkerRequest,
 	GenesisWorkerResponse,
@@ -839,11 +837,6 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 				heritages: generated.heritages,
 				religions: generated.religions,
 				religionGender: generated.religionGender,
-				era: ERAS.eraOf({
-					techLevel: TECH_LEVEL.averageLevel({
-						target: generated.params.targetTechLevel,
-					}),
-				}),
 				seed: generated.params.seed,
 				landmarks: generated.landmarks,
 				regionProvince: generated.provinces.regionProvince,

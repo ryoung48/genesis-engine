@@ -6,7 +6,6 @@ import type {
 	JournalTransaction,
 	PendingJournal,
 } from "@/model/history/sim/engine/journal/types"
-import type { FarmingResult } from "@/model/society/farming/types"
 import type {
 	Assignment,
 	WarSide,
@@ -31,13 +30,13 @@ import type {
 } from "@/model/history/sim/engine/state/rulers/types"
 import type { SharedRng } from "@/model/shared/random/rng"
 import type { DejureTitles, TitleMembers } from "@/model/society/dejure/types"
+import type { FarmingResult } from "@/model/society/farming/types"
 import type { RouteState } from "@/model/society/infrastructure/trade/routing/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
 import type {
 	GenesisNationHierarchy,
 	GenesisPartition,
 	GenesisProvinces,
-	SocietyEra,
 } from "@/model/society/types"
 
 export interface RebuildAssignmentParams {
@@ -169,8 +168,6 @@ export interface RealmCacheEntry {
 export interface ProvinceEconomyCache {
 	capital: Int32Array
 	distanceMultiplier: Float64Array
-	development: Float64Array
-	developmentFactor: Float64Array
 	techLevel: Float64Array
 	techFactor: Float64Array
 }
@@ -232,7 +229,7 @@ export interface HistoryState {
 	// Planet year the run began; political targets are keyed by years since.
 	startYear: number
 	time: number
-	era: SocietyEra
+	worldTechLevel: number
 
 	// Live state, written through FIELDS; sovereign/child caches rebuild from
 	// parentCurrent when hierarchyDirty.
@@ -599,7 +596,7 @@ export interface CreateHistoryStateParams {
 	regionAdjOffset?: Int32Array
 	regionAdjList?: Int32Array
 	regionIsLand?: Uint8Array
-	era?: SocietyEra
+	worldTechLevel: number
 	planetRadiusKm: number
 	topography: Uint8Array | null
 	vegetation: Uint8Array | null

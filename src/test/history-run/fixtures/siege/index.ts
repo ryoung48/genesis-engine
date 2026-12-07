@@ -3,10 +3,10 @@ import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { EventHeap } from "@/model/history/sim/engine/event-heap"
 import { CONQUEST } from "@/model/history/sim/engine/events/battle/conquest"
 import { FIELDS } from "@/model/history/sim/engine/fields"
-import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import type {
 	SiegeFixture,
 	SiegeMockParams,

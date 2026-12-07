@@ -88,7 +88,6 @@ const plasmaStops = palette(
 	"#f0f921",
 )
 
-
 const spectralStops = palette(
 	"#5e4fa2",
 	"#3288bd",

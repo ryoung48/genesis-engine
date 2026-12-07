@@ -527,8 +527,7 @@ export function buildDemographicDisplayData(params: {
 	}
 
 	if (populationMode === "development") {
-		const values =
-			world.development
+		const values = world.development
 		if (isDesolate || !values) return null
 		return {
 			label: "Development",

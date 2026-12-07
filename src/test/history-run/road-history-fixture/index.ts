@@ -12,7 +12,7 @@ import type {
 function create() {
 	const created = HISTORY_RUN.createEngine({
 		seed: 42,
-		era: "lateMedieval",
+		techLevel: 2.35,
 		numPoints: 12000,
 	})
 	const { generated, engine } = created

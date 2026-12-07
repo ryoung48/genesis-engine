@@ -1,8 +1,6 @@
-import type { SocietyEra } from "@/model/society/types"
-
 export interface HistoryReportOptions {
 	seeds: number[]
-	era: SocietyEra
+	techLevel: number
 	numPoints: number
 	years: number
 	lateTechLevelBand: number

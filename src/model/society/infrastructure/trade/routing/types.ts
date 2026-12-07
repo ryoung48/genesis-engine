@@ -10,13 +10,12 @@ import type {
 import type {
 	GenesisNationHierarchy,
 	GenesisProvinces,
-	SocietyEra,
 } from "@/model/society/types"
 
 export interface RouteWorldInput {
 	mesh: Pick<SphereMesh, "r_xyz" | "adjOffset" | "adjList">
 	params: Pick<GenesisParams, "planetRadiusKm">
-	era: SocietyEra
+	worldTechLevel: number
 	provinces: Pick<
 		GenesisProvinces,
 		"count" | "desolate" | "regionProvince" | "adjOffset" | "adjList"
@@ -28,7 +27,7 @@ export interface RouteWorldInput {
 
 export interface RouteWorld {
 	P: number
-	era: SocietyEra
+	worldTechLevel: number
 	desolate: Uint8Array
 	stateless: Uint8Array
 	regionProvince: Int32Array

@@ -6,7 +6,7 @@ import { PEOPLE_INPUT } from "@/test/people-run/input"
 
 function create({ years, points }: PeopleFixtureParams): PeopleFixture {
 	return PEOPLE_INPUT.build({
-		history: { seed: 14963991, era: "lateMedieval", numPoints: points },
+		history: { seed: 14963991, techLevel: 2.35, numPoints: points },
 		years,
 		fresh: false,
 	})

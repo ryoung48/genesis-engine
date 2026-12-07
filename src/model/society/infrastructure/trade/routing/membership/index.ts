@@ -11,9 +11,11 @@ import {
 } from "@/model/society/infrastructure/trade/routing/route-tuning"
 
 function spacingKm({ tier, techLevel }: SpacingKmParams): number {
-	const { referenceTechLevel, minorKm, techGrowth, majorRatio } =
+	const { referenceTechLevel, maxTechLevel, minorKm, techGrowth, majorRatio } =
 		ROUTE_TUNING.membership.spacing
-	const base = minorKm * techGrowth ** (techLevel - referenceTechLevel)
+	const base =
+		minorKm *
+		techGrowth ** (Math.min(techLevel, maxTechLevel) - referenceTechLevel)
 	return tier === 0 ? base * majorRatio : base
 }
 
@@ -64,7 +66,7 @@ function advance({
 	urbanPopulation,
 	techLevel,
 }: MembershipParams): MembershipChanges {
-	const thresholds = routePopulationThresholds(state.world.era)
+	const thresholds = routePopulationThresholds(state.world.worldTechLevel)
 	const limits = [
 		thresholds.majorSettlementMin,
 		thresholds.minorSettlementMin,

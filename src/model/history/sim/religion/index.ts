@@ -3,7 +3,9 @@ import type {
 	AssignReligionTypesParams,
 	ComputeReligionFamiliesParams,
 	ComputeReligionsParams,
+	TypeWeightsParams,
 } from "@/model/history/sim/religion/types"
+import { MATH } from "@/model/shared/math/core"
 import type { GenesisPartition } from "@/model/society/types"
 
 const religionTypeNames = [
@@ -22,15 +24,27 @@ const religionTypeColors: readonly (readonly [number, number, number])[] = [
 	[0.908, 0.848, 0.652], // 4: non-theistic
 ]
 
-const ERA_TYPE_WEIGHTS = {
-	paleolithic: [84.0, 9.7, 0.7, 5.4, 0.3],
-	neolithic: [79.8, 10.1, 0.9, 8.7, 0.5],
-	bronze: [59.6, 10.3, 1.5, 24.5, 4.1],
-	iron: [50.0, 10.0, 1.8, 30.9, 7.3],
-	lateMedieval: [34.7, 9.3, 2.2, 40.5, 13.2],
-	earlyModern: [34.4, 8.9, 2.1, 40.6, 14.0],
-	industrial: [9.6, 6.3, 2.0, 50.0, 32.1],
-	information: [2.5, 3.5, 1.2, 43.1, 49.7],
+const TYPE_WEIGHT_LEVELS = [0, 0.19, 0.56, 1.42, 2.35, 3.27, 4.24, 7.78]
+
+const TYPE_WEIGHTS = [
+	[84.0, 9.7, 0.7, 5.4, 0.3],
+	[79.8, 10.1, 0.9, 8.7, 0.5],
+	[59.6, 10.3, 1.5, 24.5, 4.1],
+	[50.0, 10.0, 1.8, 30.9, 7.3],
+	[34.7, 9.3, 2.2, 40.5, 13.2],
+	[34.4, 8.9, 2.1, 40.6, 14.0],
+	[9.6, 6.3, 2.0, 50.0, 32.1],
+	[2.5, 3.5, 1.2, 43.1, 49.7],
+]
+
+function typeWeights({ techLevel }: TypeWeightsParams): number[] {
+	return TYPE_WEIGHTS[0].map((_, type) =>
+		MATH.piecewise({
+			domain: TYPE_WEIGHT_LEVELS,
+			range: TYPE_WEIGHTS.map((row) => row[type]),
+			x: techLevel,
+		}),
+	)
 }
 
 const CULTURES_PER_RELIGION = 6
@@ -94,7 +108,7 @@ function assignReligionTypes(params: AssignReligionTypesParams): Uint8Array {
 		cultureCount,
 		provinceCount,
 		cultureAssignment,
-		era,
+		techLevel,
 		migrationWave,
 		seed,
 	} = params
@@ -121,7 +135,7 @@ function assignReligionTypes(params: AssignReligionTypesParams): Uint8Array {
 		const count = familyProvCount[family]
 		const avgMig = count > 0 ? familyMigSum[family] / count : 0.5
 
-		prior.set(ERA_TYPE_WEIGHTS[era])
+		prior.set(typeWeights({ techLevel }))
 		if (avgMig > 0.55) {
 			const s = (avgMig - 0.55) / 0.45
 			prior[0] *= 1 + s * 2.0

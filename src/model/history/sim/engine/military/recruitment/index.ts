@@ -1,6 +1,5 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { TREASURY_BUDGET } from "@/model/history/sim/engine/economy/treasury-budget"
-import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
 import type { FleetTarget } from "@/model/history/sim/engine/military/navy/types"
@@ -18,10 +17,8 @@ import type {
 } from "@/model/history/sim/engine/military/recruitment/types"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
-import { MATH } from "@/model/shared/math/core"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
-
-const FUNDING = { domain: [2.35, 2.93, 3.37, 4.31], range: [0.1, 0.25, 0.55, 0.9] }
 
 const SAILOR_SHARE = 0.01
 
@@ -48,10 +45,7 @@ function targets({
 	const safety = living * (tribal ? 0.06 : 0.035)
 	const level = Number.isFinite(techLevel) ? techLevel : 0
 	const knee = TECH_EFFECTS.fieldArmyKnee({ techLevel: level })
-	const funding = MATH.piecewise({
-		...FUNDING,
-		x: level,
-	})
+	const funding = TECH_EFFECTS.funding({ techLevel: level })
 	const levy = home.levy > 0 ? living * levyEligibility : 0
 	const crew = NAVY.crew({ techLevel: level })
 	const shipHome = crew * 200 * price * (1 + HULL_UPKEEP)

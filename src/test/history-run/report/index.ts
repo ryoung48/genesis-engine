@@ -163,7 +163,7 @@ function runSeed({
 	const { engine, generated, generationMs, engineMs } =
 		HISTORY_RUN.createFreshEngine({
 			seed,
-			era: options.era,
+			techLevel: options.techLevel,
 			numPoints: options.numPoints,
 			reachKm: options.reachKm,
 			cohesionStep: options.cohesionStep,
@@ -223,7 +223,7 @@ function runSeed({
 			systems: engine.cultureGenderSystems,
 			cultureToReligion: engine.religion,
 			religionGender: generated.religionGender,
-			era: options.era,
+			techLevel: options.techLevel,
 		}),
 		religion: RELIGION_REPORT.genderShare({
 			religionTypes: generated.religionTypes,
@@ -273,7 +273,7 @@ function runSeed({
 			)
 			.digest("hex"),
 		seed,
-		era: options.era,
+		requestedTechLevel: options.techLevel,
 		requestedPoints: options.numPoints,
 		generatedPoints: generated.mesh.r_xyz.length / 3,
 		provinces: engine.P,
