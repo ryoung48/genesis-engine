@@ -1,3 +1,4 @@
+import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import type { FloodRiskParams } from "@/model/geography/terrain/flood-risk/types"
 import { FLOODPLAIN } from "@/model/geography/terrain/floodplain"
 import { SURFACE_CONFIG } from "@/model/geography/terrain/surface-config"
@@ -8,11 +9,28 @@ const Q_MAX = 16000
 const PEAK_RANGE: [number, number] = [1.5, 4]
 const SWING_FLOOR = 0.35
 
+function confinementFactor(topoCode: number): number {
+	switch (topoCode) {
+		case CLASSIFICATION.topoFlat:
+		case CLASSIFICATION.topoMarsh:
+			return 1
+		case CLASSIFICATION.topoPlateau:
+			return 0.7
+		case CLASSIFICATION.topoHill:
+			return 0.5
+		case CLASSIFICATION.topoMountain:
+			return 0.15
+		default:
+			return 0
+	}
+}
+
 function compute({
 	mesh,
 	planetRadiusKm,
 	isLand,
 	elevationKm,
+	topography,
 	flow,
 	flowMonthly,
 }: FloodRiskParams): Float32Array {
@@ -41,7 +59,12 @@ function compute({
 			edge1: handFull,
 			x: elevationKm[r] - base[r],
 		})
-		risk[r] = part[r] * hand * size * (SWING_FLOOR + (1 - SWING_FLOOR) * swing)
+		risk[r] =
+			part[r] *
+			hand *
+			size *
+			(SWING_FLOOR + (1 - SWING_FLOOR) * swing) *
+			confinementFactor(topography[r])
 	}
 	return MATH.normalizeToP99({ values: risk })
 }

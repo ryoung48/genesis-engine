@@ -1,4 +1,5 @@
 import { beforeAll, expect, it } from "vitest"
+import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { FLOOD_RISK } from "@/model/geography/terrain/flood-risk"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import type { GenesisParams } from "@/model/pipelines/types"
@@ -60,15 +61,18 @@ it("scores river regions above land far from rivers", () => {
 function computeOnSmallPlanet({
 	elevationKm,
 	flowMonthly,
+	topography = world.topography,
 }: {
 	elevationKm: Float32Array
 	flowMonthly: Float32Array
+	topography?: Uint8Array
 }): Float32Array {
 	return FLOOD_RISK.compute({
 		mesh: world.mesh,
 		planetRadiusKm: SMALL_RADIUS_KM,
 		isLand: world.isLand,
 		elevationKm,
+		topography,
 		flow: world.rivers.flow,
 		flowMonthly,
 	})
@@ -126,6 +130,36 @@ it("scores rivers with a strong seasonal peak above steady ones", () => {
 	expect(peakyCount).toBeGreaterThan(0)
 	expect(steadyCount).toBeGreaterThan(0)
 	expect(peakySum / peakyCount).toBeGreaterThan(1.5 * (steadySum / steadyCount))
+})
+
+it("scores confined valleys below plains at equal discharge", () => {
+	const { flow } = world.rivers
+	const n = flow.length
+	const topography = Uint8Array.from({ length: n }, (_, r) =>
+		r % 2 === 0 ? CLASSIFICATION.topoMountain : CLASSIFICATION.topoFlat,
+	)
+	const risk = computeOnSmallPlanet({
+		elevationKm: world.elevation_km,
+		flowMonthly: world.rivers.flow_monthly,
+		topography,
+	})
+	let mountainSum = 0
+	let mountainCount = 0
+	let flatSum = 0
+	let flatCount = 0
+	for (let r = 0; r < n; r++) {
+		if (!world.isLand[r] || flow[r] < Q_MIN) continue
+		if (r % 2 === 0) {
+			mountainSum += risk[r]
+			mountainCount++
+		} else {
+			flatSum += risk[r]
+			flatCount++
+		}
+	}
+	expect(mountainCount).toBeGreaterThan(0)
+	expect(flatCount).toBeGreaterThan(0)
+	expect(mountainSum / mountainCount).toBeLessThan(0.3 * (flatSum / flatCount))
 })
 
 it("exposes flood risk to the hover panel", () => {

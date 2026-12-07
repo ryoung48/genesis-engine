@@ -1240,6 +1240,7 @@ function runPostElevationPipeline(
 		planetRadiusKm: params.planetRadiusKm,
 		isLand,
 		elevationKm: elevation_km,
+		topography,
 		flow: rivers.flow,
 		flowMonthly: rivers.flow_monthly,
 	})
