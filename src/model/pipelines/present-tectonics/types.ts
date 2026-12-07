@@ -76,7 +76,7 @@ export interface MarkVolcanoFeaturesParams {
 	terrainFeatures: GenesisTerrainFeatures
 }
 
-export interface BuildVolcanoCatalogParams {
+export interface BuildEruptionHistoryParams {
 	present: PresentTectonics
 	elevationKm: Float32Array
 	planetRadiusKm: number

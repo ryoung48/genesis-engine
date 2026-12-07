@@ -28,6 +28,7 @@ import type {
 import type { ArcCrustRun } from "@/model/geography/terrain/arc-crust/types"
 import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
 import type { GenesisDeposits } from "@/model/geography/terrain/deposits/types"
+import type { GenesisSeismicity } from "@/model/geography/terrain/earthquakes/types"
 import type {
 	GroundwaterLayers,
 	GroundwaterStats,
@@ -173,6 +174,7 @@ export interface GenesisWorld {
 	rainfall: GenesisRainfall
 	hazards: GenesisHazards
 	volcanism: GenesisVolcanism
+	seismicity: GenesisSeismicity
 	/** Per-cell climate zone code (0=ocean, 1=arctic, 2=subarctic, 3=boreal, 4=temperate, 5=subtropical, 6=tropical, 7=infernal, 8=chaotic) */
 	climateZones: Uint8Array
 	/** Per-cell climate zone code classified from observed-Earth temperature instead of the procedural model. Earth-import only. */

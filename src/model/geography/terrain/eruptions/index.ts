@@ -1,12 +1,21 @@
 import type {
-	CatalogParams,
-	DrawVolcanoParams,
-	Volcano,
+	DrawEruptionsParams,
+	Eruption,
+	HistoryParams,
+	VolcanoVent,
 } from "@/model/geography/terrain/eruptions/types"
+import { POISSON } from "@/model/shared/random/poisson"
 import { RNG } from "@/model/shared/random/rng"
 
 const EARTH_RADIUS_KM = 6371
-const PAST_YEARS = 10000
+const WINDOW_YEARS: Record<number, number> = {
+	4: 10,
+	5: 100,
+	6: 500,
+	7: 2000,
+	8: 20000,
+}
+const MAX_WINDOW_YEARS = Math.max(...Object.values(WINDOW_YEARS))
 const STREAM_SALT = 0xe7a9
 const VEI_CLASSES = [4, 5, 6, 7, 8] as const
 const RATE_PER_YEAR: Record<number, number> = {
@@ -28,13 +37,7 @@ function label(vei: number): string {
 	return LABELS[vei]
 }
 
-function eligible({
-	vei,
-	vent,
-}: {
-	vei: number
-	vent: CatalogParams["vents"][number]
-}): boolean {
+function eligible({ vei, vent }: { vei: number; vent: VolcanoVent }): boolean {
 	if (vei === 8) return vent.supervolcano
 	if (vei === 4) return true
 	return vent.setting !== "hotspot"
@@ -43,7 +46,7 @@ function eligible({
 function classRates({
 	vents,
 	planetRadiusKm,
-}: Pick<CatalogParams, "vents" | "planetRadiusKm">): Record<number, number>[] {
+}: Pick<HistoryParams, "vents" | "planetRadiusKm">): Record<number, number>[] {
 	const scale = (planetRadiusKm / EARTH_RADIUS_KM) ** 2
 	const share: Record<number, number> = {}
 	for (const vei of VEI_CLASSES) {
@@ -58,54 +61,38 @@ function classRates({
 	})
 }
 
-function drawSize({
-	rates,
-	total,
-	u,
-}: {
-	rates: Record<number, number>
-	total: number
-	u: number
-}): number {
-	let acc = 0
-	for (const vei of VEI_CLASSES) {
-		acc += rates[vei]
-		if (u * total < acc) return vei
-	}
-	return VEI_CLASSES[VEI_CLASSES.length - 1]
-}
-
-function drawVolcano({ vent, rates, seed }: DrawVolcanoParams): Volcano {
-	const rng = RNG.makeRng(((seed ^ STREAM_SALT) + vent.id * 7919) >>> 0)
+function drawEruptions({ vent, rates, seed }: DrawEruptionsParams): Eruption[] {
 	const total = VEI_CLASSES.reduce((sum, vei) => sum + rates[vei], 0)
-	const wait = () => -Math.log(1 - rng()) / total
-	const next = { years: wait(), vei: 0 }
-	const last = { years: wait(), vei: 0 }
-	next.vei = drawSize({ rates, total, u: rng() })
-	last.vei = drawSize({ rates, total, u: rng() })
-	let largestPastVei: number | null = null
-	if (last.years <= PAST_YEARS) {
-		largestPastVei = last.vei
-		for (const vei of VEI_CLASSES) {
-			if (vei <= last.vei) continue
-			const earlier = 1 - Math.exp(-rates[vei] * (PAST_YEARS - last.years))
-			if (rng() < earlier) largestPastVei = vei
-		}
+	if (total <= 0) return []
+	const rng = RNG.makeRng(((seed ^ STREAM_SALT) + vent.id * 7919) >>> 0)
+	const eruptions: Eruption[] = []
+	let years = POISSON.wait({ rng, rate: total })
+	while (years <= MAX_WINDOW_YEARS) {
+		const vei = POISSON.drawClass({
+			classes: VEI_CLASSES,
+			rates,
+			total,
+			u: rng(),
+		})
+		if (years <= WINDOW_YEARS[vei])
+			eruptions.push({
+				volcano: vent.id,
+				region: vent.region,
+				setting: vent.setting,
+				supervolcano: vent.supervolcano,
+				years,
+				vei,
+			})
+		years += POISSON.wait({ rng, rate: total })
 	}
-	return {
-		id: vent.id,
-		region: vent.region,
-		setting: vent.setting,
-		supervolcano: vent.supervolcano,
-		last,
-		next,
-		largestPastVei,
-	}
+	return eruptions
 }
 
-function catalog({ vents, planetRadiusKm, seed }: CatalogParams): Volcano[] {
+function history({ vents, planetRadiusKm, seed }: HistoryParams): Eruption[] {
 	const rates = classRates({ vents, planetRadiusKm })
-	return vents.map((vent, i) => drawVolcano({ vent, rates: rates[i], seed }))
+	return vents
+		.flatMap((vent, i) => drawEruptions({ vent, rates: rates[i], seed }))
+		.sort((a, b) => a.years - b.years)
 }
 
-export const ERUPTIONS = { catalog, label }
+export const ERUPTIONS = { history, label }

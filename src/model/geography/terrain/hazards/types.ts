@@ -48,3 +48,24 @@ export interface GenesisHazards {
 	volcano: Float32Array
 	danger: Float32Array
 }
+
+export type QuakeSeedMode = "damped" | "full"
+
+export interface QuakeSeedParams {
+	boundary: BoundaryInfo
+	oceanic: QuakeSeedMode
+}
+
+export interface QuakeSeedField {
+	seeds: number[]
+	base: Float32Array
+	stress: Float32Array
+}
+
+export interface StrongBoundaryParams {
+	type: number
+	stress: number
+	cutoff: number
+	bothOcean: boolean
+	oceanic: QuakeSeedMode
+}

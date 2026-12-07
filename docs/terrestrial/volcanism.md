@@ -1,6 +1,6 @@
 # Volcanoes: plumes, arc sites, edifices and hazards
 
-Scope: terrain generation. Overview in [tectonics.md](tectonics.md); each active volcano's last and next eruption is in [eruptions.md](eruptions.md); the arcs these volcanoes stand on are in [island arcs](island-arcs.md).
+Scope: terrain generation. Overview in [tectonics.md](tectonics.md); the eruption history is in [eruptions.md](eruptions.md); the arcs these volcanoes stand on are in [island arcs](island-arcs.md).
 
 Volcanoes are placed from the present-day records, not from a volcanism parameter. The `volcanism` parameter is inert: its type, slider and plumbing remain, and nothing in the model reads it. Code: `src/model/geography/terrain/plumes`, `arc-sites`, `volcano-edifices` and `hazards`.
 
@@ -66,7 +66,7 @@ The full cone shape constants are in `present-config`'s `volcano` block.
 
 ## Not modeled
 
-- Rate-based earthquake danger (earthquake danger still comes from the boundary stress).
+- Rate-based earthquake danger (earthquake danger still comes from the boundary stress; the seeded quake history in [earthquakes.md](earthquakes.md) is display only).
 - Ridge volcanism (the mid-ocean ridge is marked, but has no volcano danger).
 - Plume count tied to the heating or volcanism parameter.
 - Escarpment retreat, canyons, stepped walls and plume domes on flood basalts.

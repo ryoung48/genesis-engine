@@ -204,6 +204,7 @@ function serializeWorld(
 		tidalRange: world.tidalRange,
 		tidalSchedule: world.tidalSchedule,
 		volcanism: world.volcanism,
+		seismicity: world.seismicity,
 		climateZones: world.climateZones,
 		realClimateZones: world.realClimateZones,
 		pastaClimate: world.pastaClimate,

@@ -50,6 +50,7 @@ import {
 	buildHoverGroundwater,
 	buildHoverKarst,
 	buildHoverLakeKind,
+	buildHoverQuakes,
 	buildHoverSeabed,
 	buildHoverShore,
 	buildHoverVolcanoes,
@@ -370,6 +371,12 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 			colorMode,
 		}),
 		...buildHoverVolcanoes({
+			world,
+			region: hoverRegion,
+			colorMode,
+			dangerSubMode,
+		}),
+		...buildHoverQuakes({
 			world,
 			region: hoverRegion,
 			colorMode,

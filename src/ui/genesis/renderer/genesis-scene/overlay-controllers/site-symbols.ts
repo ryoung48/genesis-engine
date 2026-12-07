@@ -26,6 +26,7 @@ export function createSiteSymbolsController(
 		ctx.globeSiteSymbols = DOT_SYMBOLS.buildGlobeDots({
 			data: ctx.siteSymbolSet.data,
 			colors: ctx.siteSymbolSet.colors,
+			radiusScales: ctx.siteSymbolSet.radiusScales,
 			radiusRad: uiSiteSymbols.radiusRad,
 			globeRadius: ctx.elevationVisible
 				? uiSiteSymbols.raisedGlobeRadius
@@ -35,6 +36,7 @@ export function createSiteSymbolsController(
 		ctx.mapSiteSymbols = DOT_SYMBOLS.buildMapDots({
 			data: ctx.siteSymbolSet.data,
 			colors: ctx.siteSymbolSet.colors,
+			radiusScales: ctx.siteSymbolSet.radiusScales,
 			radiusRad: uiSiteSymbols.radiusRad,
 			mapDepth: uiSiteSymbols.mapDepth,
 			viewMode: ctx.currentViewMode,

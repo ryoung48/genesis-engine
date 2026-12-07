@@ -83,6 +83,10 @@ function collect(dots: Array<THREE.Mesh | null>): THREE.Group | null {
 	return group
 }
 
+function unitScales(colors: readonly number[]): number[] {
+	return colors.map(() => 1)
+}
+
 function rgbHex(rgb: readonly [number, number, number]): number {
 	return new THREE.Color(rgb[0], rgb[1], rgb[2]).getHex()
 }
@@ -90,6 +94,7 @@ function rgbHex(rgb: readonly [number, number, number]): number {
 function buildGlobeDots({
 	data,
 	colors,
+	radiusScales,
 	radiusRad,
 	globeRadius,
 	viewMode,
@@ -100,7 +105,7 @@ function buildGlobeDots({
 				positions: dotTriangles({
 					data,
 					keyIndex,
-					radiusRad,
+					radiusRad: radiusRad * radiusScales[keyIndex],
 				}).flatMap((point) =>
 					point.clone().multiplyScalar(globeRadius).toArray(),
 				),
@@ -114,6 +119,7 @@ function buildGlobeDots({
 function buildMapDots({
 	data,
 	colors,
+	radiusScales,
 	radiusRad,
 	mapDepth,
 	viewMode,
@@ -125,7 +131,7 @@ function buildMapDots({
 			const triangles = dotTriangles({
 				data,
 				keyIndex,
-				radiusRad,
+				radiusRad: radiusRad * radiusScales[keyIndex],
 			})
 			const positions: number[] = []
 			for (let i = 0; i < triangles.length; i += 3) {
@@ -153,6 +159,7 @@ function buildMapDots({
 
 export const DOT_SYMBOLS = {
 	rgbHex,
+	unitScales,
 	buildGlobeDots,
 	buildMapDots,
 }
