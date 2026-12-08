@@ -18,6 +18,7 @@ import type {
 	EventStatsParams,
 	FamilyErrorParams,
 	FamilyErrorResult,
+	FinalColonizersParams,
 	LogProgressParams,
 	LogsEqualParams,
 	MeanParams,
@@ -132,12 +133,15 @@ function familyError({
 	}))
 		targets[column] = share / 100
 	let colonizers = 0
+	for (let n = 0; n < nations.count; n++)
+		if ((nations.nationColonizer?.[n] ?? -1) >= 0) colonizers++
+	const sovereign = nations.count - colonizers
 	for (let n = 0; n < nations.count; n++) {
+		if ((nations.nationColonizer?.[n] ?? -1) >= 0) continue
 		const family = GOVERNMENT_CATALOG.familyOfIndex(
 			nations.governmentType?.[nations.seeds[n]] ?? 0,
 		)
-		shares[family] = (shares[family] ?? 0) + 1 / Math.max(1, nations.count)
-		if ((nations.nationColonizer?.[n] ?? -1) >= 0) colonizers++
+		shares[family] = (shares[family] ?? 0) + 1 / Math.max(1, sovereign)
 	}
 	const families = new Set([...Object.keys(shares), ...Object.keys(targets)])
 	let total = 0
@@ -383,6 +387,10 @@ function variant({ name, chronicle, config }: VariantParams): VariantReport {
 	}
 }
 
+function finalColonizerCount({ nations }: FinalColonizersParams): number {
+	return Array.from(nations?.nationColonizer ?? []).filter((c) => c >= 0).length
+}
+
 function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
 	const startedAt = performance.now()
 	const world = GENERATE_WORLD.generateGenesisWorld({
@@ -394,13 +402,27 @@ function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
 		},
 	})
 	const generationMs = performance.now() - startedAt
+	const finalColonizers: Record<string, number> = {
+		"7.8": finalColonizerCount({ nations: world.nations }),
+		"6.19": finalColonizerCount({
+			nations: GENERATE_WORLD.generateGenesisWorld({
+				params: {
+					...DEFAULT_WORLD_PARAMS,
+					seed,
+					targetTechLevel: 6.19,
+					tideLock: null,
+				},
+			}).nations,
+		}),
+	}
 	const cache = world.chronicle
 	if (!cache || !world.population || !world.provinces?.areaKm2)
 		throw new Error("World has no chronicle")
 	const { chronicle, source, built } = cache
 	let previousSeats: Int32Array | null = null
 	let previousIdentity = new Map<number, string>()
-	const anchors = built.levels.map((leaderLevel, k) => {
+	const anchors = built.levels.flatMap((leaderLevel, k) => {
+		if (leaderLevel < ANCHORS[0]) return []
 		const snapshot = CHRONICLE_SNAPSHOT.snapshot({
 			chronicle,
 			source,
@@ -424,12 +446,14 @@ function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
 			if (before !== undefined && before !== signature) identityMismatches++
 		})
 		previousIdentity = identity
-		return {
-			...measure,
-			year: built.years[k],
-			ties: ties({ state: snapshot.state }),
-			identityMismatches,
-		}
+		return [
+			{
+				...measure,
+				year: built.years[k],
+				ties: ties({ state: snapshot.state }),
+				identityMismatches,
+			},
+		]
 	})
 	const years: number[] = []
 	const edges = [chronicle.log.startYear, ...built.years]
@@ -464,6 +488,7 @@ function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
 		eventsByKind: stats.byKind,
 		inconclusiveWarShare: stats.inconclusiveShare,
 		anchors,
+		finalColonizers,
 		structure: structure({ chronicle, years }),
 		variants: [
 			variant({
@@ -498,6 +523,7 @@ export const CHRONICLE_CALIBRATION = {
 	binOf,
 	mean,
 	sizeError,
+	ties,
 	familyError,
 	measureAnchor,
 	measureGenerated,

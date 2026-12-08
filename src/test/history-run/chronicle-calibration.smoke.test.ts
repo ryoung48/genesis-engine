@@ -211,14 +211,13 @@ it.skipIf(!afterMode)(
 			within({ value: tieMeans.alliedPct, target: ALLIED_TARGET })
 		const colonyRows = worlds.flatMap((world) =>
 			[6.19, 7.8].map((level) => {
-				const k = world.anchors.findIndex((a) => a.leaderLevel === level)
 				const before = baselineOf(world.seed).find(
 					(a) => a.leaderLevel === level,
 				)!.colonizers
 				return {
 					seed: world.seed,
 					level,
-					chronicle: world.anchors[k].colonizers,
+					chronicle: world.finalColonizers[String(level)],
 					baseline: before,
 				}
 			}),

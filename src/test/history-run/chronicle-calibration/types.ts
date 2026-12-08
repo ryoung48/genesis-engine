@@ -127,6 +127,7 @@ export interface AfterWorldReport {
 	eventsByKind: Record<string, number>
 	inconclusiveWarShare: number
 	anchors: WorldAnchorReport[]
+	finalColonizers: Record<string, number>
 	structure: StructureCheck
 	variants: VariantReport[]
 }
@@ -165,4 +166,8 @@ export interface EventStatsParams {
 
 export interface StateBytesParams {
 	state: ChronicleState
+}
+
+export interface FinalColonizersParams {
+	nations: GenesisNationHierarchy | undefined
 }

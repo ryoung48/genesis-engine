@@ -24,12 +24,18 @@ describe("state-held land dates", () => {
 		for (let p = 0; p < 30; p++) {
 			if (first[p]) {
 				expect(dates[p]).toBeGreaterThan(
-					years[0] - STATEHOOD_DATES.firstLeadYears,
+					years[0] -
+						STATEHOOD_DATES.settleLagYears -
+						STATEHOOD_DATES.firstLeadYears,
 				)
-				expect(dates[p]).toBeLessThanOrEqual(years[0])
+				expect(dates[p]).toBeLessThanOrEqual(
+					years[0] - STATEHOOD_DATES.settleLagYears,
+				)
 			} else if (second[p]) {
 				expect(dates[p]).toBeGreaterThan(years[0])
-				expect(dates[p]).toBeLessThanOrEqual(years[1])
+				expect(dates[p]).toBeLessThanOrEqual(
+					years[1] - STATEHOOD_DATES.settleLagYears,
+				)
 			} else expect(dates[p]).toBe(Infinity)
 		}
 	})
