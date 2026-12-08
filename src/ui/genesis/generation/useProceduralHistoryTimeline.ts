@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { DATE } from "@/model/history/earth/date"
 import { HISTORY } from "@/model/history/record"
-import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
-import { SIM_RECORD } from "@/model/history/sim/record"
+import { PROCEDURAL_RECORD } from "@/model/history/record/procedural"
 import { RELIGION } from "@/model/history/sim/religion"
 import { FRAME } from "@/model/history/world-frame"
 import type { PartitionRow } from "@/model/history/world-frame/types"
@@ -30,65 +29,37 @@ function colorMap(rows: PartitionRow[]): Map<string, [number, number, number]> {
 export function useProceduralHistoryTimeline({
 	world,
 	religionMode,
-	journalTransactionsRef,
-	journalVersion,
+	record,
 }: HistoryTimelineInput) {
 	const isProcedural =
 		!!world && !world.isEarthImport && !!world.provinces && !!world.nations
 
-	const startYear = world?.population?.startYear ?? 0
-	const engineStartTimeMs = startYear * STATE_CLOCK.yearMs
-	const startTimeMs =
-		(startYear - DATE.earthHistoryStartYear) * STATE_CLOCK.yearMs
-
-	const [recordVersion, setRecordVersion] = useState(0)
-	const session = useMemo(() => {
-		if (!isProcedural || !world) return null
-		const next = SIM_RECORD.buildProceduralState({
-			world,
-			startTimeMs: engineStartTimeMs,
-		})
-		return {
-			state: next,
-			translator: SIM_RECORD.createTranslator({ state: next, world }),
-			progress: { journalVersion: -1 },
-		}
-	}, [isProcedural, world, engineStartTimeMs])
-	const state = session?.state ?? null
-	// biome-ignore lint/correctness/useExhaustiveDependencies: recordVersion signals in-place record appends the cast must ingest.
+	const state = useMemo(
+		() =>
+			isProcedural && world && record
+				? PROCEDURAL_RECORD.stateFromRecord({ world, record })
+				: null,
+		[isProcedural, world, record],
+	)
 	useEffect(() => {
-		if (!session || !world) return
+		if (!state || !world) return
 		INGEST.open({
-			record: session.state.record,
-			context: PEOPLE_CONTEXT.of({ world, state: session.state }),
+			record: state.record,
+			context: PEOPLE_CONTEXT.of({ world, state }),
 		})
-	}, [session, world, recordVersion])
-	useEffect(() => {
-		if (!session) return
-		const { state: sessionState, translator, progress } = session
-		if (progress.journalVersion === journalVersion) return
-		progress.journalVersion = journalVersion
-		const transactions = journalTransactionsRef.current
-		if (transactions.length === 0) return
-		const previousMax = sessionState.record.maxTimeMs
-		SIM_RECORD.consumeJournal({ translator, transactions })
-		setSelectedTimeMs((time) =>
-			time >= previousMax ? sessionState.record.maxTimeMs : time,
-		)
-		setRecordVersion((version) => version + 1)
-	}, [session, journalTransactionsRef, journalVersion])
+	}, [state, world])
 
+	const startTimeMs = DATE.historyYearMs * (world?.population?.startYear ?? 0)
 	const [selectedTimeMs, setSelectedTimeMs] = useState(startTimeMs)
 	useEffect(() => {
-		if (state) setSelectedTimeMs(state.record.minTimeMs)
+		if (state) setSelectedTimeMs(state.record.maxTimeMs)
 	}, [state])
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: recordVersion signals in-place record appends that frameAt cannot observe.
 	const query = useMemo(() => {
 		if (!state) return null
 		const frame = HISTORY.frameAt({ state, timeMs: selectedTimeMs })
 		return { frame, renderInputs: FRAME.toRenderInputs({ frame }) }
-	}, [state, selectedTimeMs, recordVersion])
+	}, [state, selectedTimeMs])
 
 	const cultureNameById = useMemo(
 		() => (state ? nameMap(state.record.cultures) : null),
@@ -132,7 +103,6 @@ export function useProceduralHistoryTimeline({
 
 	return {
 		state,
-		recordVersion,
 		selectedTimeMs,
 		setSelectedTimeMs,
 		query,

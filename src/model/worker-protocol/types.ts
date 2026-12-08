@@ -31,7 +31,7 @@ import type {
 	ShoreLayers,
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
-import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
+import type { HistoryRecord } from "@/model/history/record/types"
 import type { GenesisParams, TerrainSnapshot } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { FarmingResult } from "@/model/society/farming/types"
@@ -517,24 +517,15 @@ export type GenesisWorkerRequest =
 			network?: SerializedNetwork | null
 	  }
 	| {
-			type: "simulate"
-			tickMs?: number
-	  }
-	| {
-			type: "pause"
+			type: "retime"
+			targetTechLevel: number
 	  }
 
 export type ProceduralHistoryInitial =
-	| { pipeline: "simulation"; journal: JournalTransaction[] }
+	| { pipeline: "chronicle"; record: HistoryRecord | null }
 	| { pipeline: "earth" }
 
 export type GenesisWorkerResponse =
-	| {
-			type: "history-stopped"
-			session: number
-			timeMs: number
-			complete: boolean
-	  }
 	| {
 			type: "progress"
 			stage: string
@@ -563,9 +554,4 @@ export type GenesisWorkerResponse =
 			seaKm: number
 			travelDays: number
 			reachable: boolean
-	  }
-	| {
-			type: "sim-progress"
-			timeMs: number
-			journal: JournalTransaction[]
 	  }

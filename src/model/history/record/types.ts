@@ -293,7 +293,7 @@ export interface HistoryRecordCommon {
 
 export type HistoryRecord = HistoryRecordCommon & {
 	origin: "earth" | "procedural"
-	pipeline: "earth" | "simulation"
+	pipeline: "earth" | "simulation" | "chronicle"
 	events: HistoryEvents
 	// [JUSTIFICATION] Earth records have no de jure title layer.
 	titles: TitleBase | null

@@ -10,7 +10,7 @@ import { CLIMATEV2_LOCKED_ORBIT } from "@/model/climatev2/orbit/locked"
 import { DATA_SOURCE } from "@/model/history/earth/data-source"
 import type { Eu4ProvinceFillGeometry } from "@/model/history/earth/data-source/types"
 import { DATE } from "@/model/history/earth/date"
-import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
+import type { HistoryRecord } from "@/model/history/record/types"
 import { FRAME } from "@/model/history/world-frame"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { TIMEZONE } from "@/model/society/timezone"
@@ -56,7 +56,6 @@ import {
 	buildTerrainSliders,
 } from "@/ui/genesis/generation/sliders"
 import { useHistoryTimeline } from "@/ui/genesis/generation/useHistoryTimeline"
-import { useProceduralHistory } from "@/ui/genesis/generation/useProceduralHistory"
 import { useWorldDistributions } from "@/ui/genesis/generation/useWorldDistributions"
 import { useWorldGeneration } from "@/ui/genesis/generation/useWorldGeneration"
 import {
@@ -380,16 +379,8 @@ export const GenesisView: React.FC<{
 		[colorMode, geographyMode],
 	)
 
-	const {
-		handleToggleProceduralHistoryPlayback,
-		proceduralHistoryPlaying,
-		startProceduralJournal,
-		recordProceduralJournal,
-		stopProceduralHistory,
-		journalTransactionsRef,
-		journalVersion,
-		setProceduralHistoryPlaying,
-	} = useProceduralHistory({ workerRef })
+	const [proceduralRecord, setProceduralRecord] =
+		useState<HistoryRecord | null>(null)
 	const [earthHistoryPlaying, setEarthHistoryPlaying] = useState(false)
 	const simStartTimeMs = historyYearToTime(world?.population?.startYear ?? 0)
 	const [selectedTimeMs, setSelectedTimeMs] = useState(simStartTimeMs)
@@ -404,8 +395,7 @@ export const GenesisView: React.FC<{
 	const history = useHistoryTimeline({
 		world,
 		religionMode,
-		journalTransactionsRef,
-		journalVersion,
+		record: proceduralRecord,
 	})
 	useEffect(() => {
 		if (!world?.isEarthImport) return
@@ -1055,10 +1045,10 @@ export const GenesisView: React.FC<{
 		}
 		const selection = WEATHER_CLOCK.select({
 			params: world.params,
-			elapsedYears: history.selectedTimeMs / STATE_CLOCK.yearMs,
+			elapsedYears: history.selectedTimeMs / DATE.historyYearMs,
 			current: clockCurrent,
 			manual: {
-				year: Math.floor(history.selectedTimeMs / STATE_CLOCK.yearMs),
+				year: Math.floor(history.selectedTimeMs / DATE.historyYearMs),
 				month: clockMonth,
 				day: clockDay,
 				dialHour: clockHour,
@@ -1753,10 +1743,7 @@ export const GenesisView: React.FC<{
 		setShowCoastlines,
 		setSolarSystemViewActive,
 		setPathfindingResult,
-		setProceduralHistoryPlaying,
-		startProceduralJournal,
-		recordProceduralJournal,
-		stopProceduralHistory,
+		setProceduralRecord,
 		seed,
 		setSeed,
 		setDataVariant: handleSetDataVariant,
@@ -1830,15 +1817,12 @@ export const GenesisView: React.FC<{
 			const next = HISTORY_SCALE.step({
 				timeMs: history.selectedTimeMs,
 				direction: 1,
-				stepMs: STATE_CLOCK.yearMs,
+				stepMs: DATE.historyYearMs,
 				minTimeMs: history.minTimeMs,
 				maxTimeMs: history.maxTimeMs,
 			})
 			history.setSelectedTimeMs(next)
-			if (next >= history.maxTimeMs) {
-				setProceduralReplayPlaying(false)
-				if (!proceduralHistoryPlaying) handleToggleProceduralHistoryPlayback()
-			}
+			if (next >= history.maxTimeMs) setProceduralReplayPlaying(false)
 		}, 1000)
 		return () => window.clearInterval(timer)
 	}, [
@@ -1847,8 +1831,6 @@ export const GenesisView: React.FC<{
 		history.selectedTimeMs,
 		history.maxTimeMs,
 		history.setSelectedTimeMs,
-		proceduralHistoryPlaying,
-		handleToggleProceduralHistoryPlayback,
 		history.minTimeMs,
 	])
 	const handleToggleHistoryPlayback = useCallback(() => {
@@ -1862,16 +1844,13 @@ export const GenesisView: React.FC<{
 		}
 		if (history.selectedTimeMs < history.maxTimeMs) {
 			setProceduralReplayPlaying(true)
-			return
 		}
-		handleToggleProceduralHistoryPlayback()
 	}, [
 		world?.isEarthImport,
 		handleToggleEarthHistoryPlayback,
 		proceduralReplayPlaying,
 		history.selectedTimeMs,
 		history.maxTimeMs,
-		handleToggleProceduralHistoryPlayback,
 	])
 	const handleHistoryTimeChange = useCallback(
 		(timeMs: number) => {
@@ -2662,9 +2641,7 @@ export const GenesisView: React.FC<{
 										simPlaying={
 											worldForDisplay.isEarthImport
 												? earthHistoryPlaying
-												: proceduralReplayPlaying ||
-													(proceduralHistoryPlaying &&
-														history.selectedTimeMs >= history.maxTimeMs)
+												: proceduralReplayPlaying
 										}
 										formatLabel={historyFormatLabel}
 										stepValue={365 * 86_400_000}

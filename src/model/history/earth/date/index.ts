@@ -85,6 +85,8 @@ function historyDaysToYear(days: number): number {
 	return earthHistoryStartYear + Math.floor(days / 365)
 }
 
+const historyYearMs = 365 * MS_PER_DAY
+
 const earthHistoryMinDays = 0
 
 const earthHistoryMaxDays = eu4DateToDays(`${EARTH_HISTORY_END_YEAR}.12.31`)
@@ -98,6 +100,7 @@ const earthHistoryMaxTimeMs = earthHistoryMaxDays * MS_PER_DAY
 const earthHistoryDefaultStartTimeMs = earthHistoryDefaultStartDays * MS_PER_DAY
 
 export const DATE = {
+	historyYearMs,
 	earthHistoryStartYear,
 	earthHistoryMinDays,
 	earthHistoryMaxDays,

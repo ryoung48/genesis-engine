@@ -7,10 +7,12 @@ import type {
 	GenesisWorkerResponse,
 } from "@/model/worker-protocol/types"
 import { GENERATION_PROGRESS } from "@/ui/genesis/generation/progress"
+import type { GenerationRequest } from "@/ui/genesis/generation/progress/types"
 import type {
 	CreateWorkerParams,
 	GenerateWorldParams,
 	GenerationCallbacks,
+	RetimeOnlyParams,
 } from "@/ui/genesis/generation/types"
 import { GEOMETRY_PREPARATION } from "@/ui/genesis/renderer/geometry-preparation"
 import type { GeometryPreparation } from "@/ui/genesis/renderer/geometry-preparation/types"
@@ -124,14 +126,20 @@ function createWorker({
 	onDone,
 	failLabel,
 	request,
+	reuse,
 }: CreateWorkerParams): Worker {
 	const previous = callbacks.workerRef.current
-	terminateGenerationWorker(previous)
 	callbacks.onTerrainPreview(null)
-	const worker = new Worker(
-		new URL("../../../model/genesis.worker.ts", import.meta.url),
-		{ type: "module" },
-	)
+	const worker =
+		reuse && previous
+			? previous
+			: (() => {
+					terminateGenerationWorker(previous)
+					return new Worker(
+						new URL("../../../model/genesis.worker.ts", import.meta.url),
+						{ type: "module" },
+					)
+				})()
 	callbacks.workerRef.current = worker
 	const progress = GENERATION_PROGRESS.create({
 		request,
@@ -139,6 +147,7 @@ function createWorker({
 		isCurrent: () => callbacks.workerRef.current === worker,
 	})
 
+	geometryPreparations.get(worker)?.cancel()
 	const geometry = GEOMETRY_PREPARATION.create({
 		onReady: (prepared) => {
 			if (callbacks.workerRef.current === worker)
@@ -149,7 +158,6 @@ function createWorker({
 			callbacks.onTerrainPreview(null)
 			console.error("Geometry preparation failed", error)
 			progress.stop()
-			callbacks.onHistoryStopped(false)
 			callbacks.setGenerationLabel(failLabel)
 			callbacks.setGenerating(false)
 			worker.terminate()
@@ -164,10 +172,6 @@ function createWorker({
 		if (callbacks.workerRef.current !== worker) return
 		if (message.type === "terrain-ready") {
 			geometry.start(message.terrain)
-			return
-		}
-		if (message.type === "history-stopped") {
-			callbacks.onHistoryStopped(message.complete)
 			return
 		}
 		if (message.type === "progress") {
@@ -200,7 +204,6 @@ function createWorker({
 			callbacks.onTerrainPreview(null)
 			progress.stop()
 			console.error("Genesis worker failed", message.message, message.stack)
-			callbacks.onHistoryStopped(false)
 			callbacks.setGenerationLabel(failLabel)
 			callbacks.setGenerating(false)
 			return
@@ -214,11 +217,6 @@ function createWorker({
 				travelDays: message.travelDays,
 				reachable: message.reachable,
 			})
-			return
-		}
-
-		if (message.type === "sim-progress") {
-			callbacks.onHistoryJournal(message.journal)
 			return
 		}
 	}
@@ -235,7 +233,6 @@ function createWorker({
 				.join(":") ||
 			"Unknown worker error"
 		console.error("Genesis worker crashed", detail, event.error)
-		callbacks.onHistoryStopped(false)
 		callbacks.setGenerationLabel(failLabel)
 		callbacks.setGenerating(false)
 		worker.terminate()
@@ -246,12 +243,24 @@ function createWorker({
 	return worker
 }
 
+function isRetimeOnly({ previous, next }: RetimeOnlyParams): boolean {
+	if (!previous || previous.targetTechLevel === next.targetTechLevel)
+		return false
+	const keys = Object.keys(next) as (keyof GenesisParams)[]
+	return keys.every(
+		(key) =>
+			key === "targetTechLevel" ||
+			JSON.stringify(previous[key]) === JSON.stringify(next[key]),
+	)
+}
+
 export function generateWorld({
 	overrideSeed,
 	overrides,
 	currentParams,
 	callbacks,
 }: GenerateWorldParams): void {
+	const previous = callbacks.previousParams()
 	callbacks.setGenerating(true)
 	callbacks.setGenerationProgress(0)
 	callbacks.setGenerationLabel("Starting generation...")
@@ -308,13 +317,24 @@ export function generateWorld({
 			overrides?.targetTechLevel ?? currentParams.targetTechLevel,
 	} as GenesisParams
 
-	const request: GenesisWorkerRequest = { type: "generate", params }
+	const retime =
+		callbacks.workerRef.current !== null &&
+		isRetimeOnly({ previous, next: params })
+	const progressRequest: GenerationRequest = { type: "generate", params }
+	const request: GenesisWorkerRequest = retime
+		? { type: "retime", targetTechLevel: params.targetTechLevel }
+		: progressRequest
 	requestAnimationFrame(() => {
 		const worker = createWorker({
+			reuse: retime,
 			callbacks,
 			onDone: (message) => {
 				callbacks.setWorld(message.world)
-				callbacks.onHistoryStart(message.history)
+				callbacks.onHistoryRecord(
+					message.history.pipeline === "chronicle"
+						? message.history.record
+						: null,
+				)
 				callbacks.setGenerationLabel("Done")
 				callbacks.setGenerationProgress(100)
 				callbacks.setGenerating(false)
@@ -322,7 +342,7 @@ export function generateWorld({
 				// Keep the worker alive to serve pathfind requests.
 			},
 			failLabel: "Generation failed",
-			request,
+			request: progressRequest,
 		})
 		worker.postMessage(request)
 	})
@@ -481,10 +501,15 @@ export function importHeightmap(
 	}
 	requestAnimationFrame(() => {
 		const worker = createWorker({
+			reuse: false,
 			callbacks,
 			onDone: (message) => {
 				callbacks.setWorld(message.world)
-				callbacks.onHistoryStart(message.history)
+				callbacks.onHistoryRecord(
+					message.history.pipeline === "chronicle"
+						? message.history.record
+						: null,
+				)
 				callbacks.setGenerationLabel("Done")
 				callbacks.setGenerationProgress(100)
 				callbacks.setGenerating(false)

@@ -13,13 +13,10 @@ import type {
 	RawOrganizationReference,
 } from "@/model/history/earth/data-source/types"
 import type { OrgCategorizer } from "@/model/history/earth/organization-categories/types"
-import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
+import type { HistoryRecord } from "@/model/history/record/types"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { PersonKey } from "@/model/people/query/types"
-import type {
-	ProceduralHistoryInitial,
-	SerializedGenesisWorld,
-} from "@/model/worker-protocol/types"
+import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type {
 	DangerSubMode,
 	LabelMode,
@@ -225,10 +222,6 @@ export type WorldDistributionsInput = {
 	climateSubMode: ClimateSubMode
 }
 
-export type ProceduralHistoryInput = {
-	workerRef: RefObject<Worker | null>
-}
-
 export type MapExportInput = {
 	sceneRef: SceneRef
 	worldForDisplay: SerializedGenesisWorld | null
@@ -283,10 +276,7 @@ export type WorldGenerationInput = {
 	setShowCoastlines: (show: boolean) => void
 	setSolarSystemViewActive: (active: boolean) => void
 	setPathfindingResult: (result: PathfindingResult | null) => void
-	setProceduralHistoryPlaying: (playing: boolean) => void
-	startProceduralJournal: (initial: ProceduralHistoryInitial | null) => void
-	stopProceduralHistory: (complete: boolean) => void
-	recordProceduralJournal: (transactions: JournalTransaction[]) => void
+	setProceduralRecord: (record: HistoryRecord | null) => void
 	seed: number
 	setSeed: (seed: number) => void
 	/** Flips the display data source -- an Earth-import Generate (seed ===

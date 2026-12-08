@@ -49,10 +49,7 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 		setShowCoastlines,
 		setSolarSystemViewActive,
 		setPathfindingResult,
-		setProceduralHistoryPlaying,
-		startProceduralJournal,
-		recordProceduralJournal,
-		stopProceduralHistory,
+		setProceduralRecord,
 		seed,
 		setSeed,
 		setDataVariant,
@@ -96,17 +93,14 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	const handleSetWorld = useCallback(
 		(w: SerializedGenesisWorld | null) => {
-			if (w === null) {
-				setProceduralHistoryPlaying(false)
-				startProceduralJournal(null)
-			}
+			if (w === null) setProceduralRecord(null)
 			setWorld(
 				w && !w.isEarthImport && starDiameterSol !== null
 					? { ...w, params: { ...w.params, starDiameterSol } }
 					: w,
 			)
 		},
-		[startProceduralJournal, starDiameterSol],
+		[setProceduralRecord, starDiameterSol],
 	)
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
@@ -122,9 +116,8 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 				else sceneRef.current?.updateWorld(null)
 			},
 			workerRef,
-			onHistoryStart: startProceduralJournal,
-			onHistoryJournal: recordProceduralJournal,
-			onHistoryStopped: stopProceduralHistory,
+			onHistoryRecord: setProceduralRecord,
+			previousParams: () => lastWorldRef.current?.params ?? null,
 			onPathfindResult: (result) => {
 				if (result.reachable) {
 					const pathArray = Array.from(result.pathRegions)
@@ -155,7 +148,7 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 				}
 			},
 		}),
-		[handleSetWorld, startProceduralJournal, recordProceduralJournal],
+		[handleSetWorld, setProceduralRecord],
 	)
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.

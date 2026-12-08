@@ -33,6 +33,8 @@ import { SHORE_EXPOSURE } from "@/model/geography/terrain/shore/exposure"
 import type { ShoreExposure } from "@/model/geography/terrain/shore/exposure/types"
 import { SOILS } from "@/model/geography/terrain/soils"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
+import { POPULATION_AT } from "@/model/pipelines/population-at"
+import type { PopulationInputs } from "@/model/pipelines/population-at/types"
 import { OFF_PATH } from "@/model/pipelines/post-elevation/off-path"
 import type { OffPathTerrainInputs } from "@/model/pipelines/post-elevation/off-path/types"
 import { TIDAL } from "@/model/pipelines/post-elevation/tidal"
@@ -40,7 +42,6 @@ import type {
 	PostPipelineInput,
 	PostPipelineOutput,
 } from "@/model/pipelines/post-elevation/types"
-import { SETTLEMENT_AT } from "@/model/pipelines/settlement-at"
 import type { SettlementSource } from "@/model/pipelines/settlement-at/types"
 import type { GenesisWorld } from "@/model/pipelines/types"
 import { STATS } from "@/model/shared/math/stats"
@@ -50,13 +51,9 @@ import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
 import { FARMING } from "@/model/society/farming"
-import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
 import { DESOLATE_CROSSINGS } from "@/model/society/migration/desolate-crossings"
-import { PLANET_CALENDAR } from "@/model/society/planet-calendar"
 import { POPULATION } from "@/model/society/population"
-import type { ProvincePopulation } from "@/model/society/population/types"
-import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_START } from "@/model/society/tech-level/start-year"
 import type { GenesisProvinces } from "@/model/society/types"
 
@@ -1040,20 +1037,12 @@ function runPostElevationPipeline(
 		r_xyz: mesh.r_xyz,
 		planetRadiusKm,
 	})
-	const migrationWave = migration.migrationWave
 	TIMING.record({ stage: "Post: migration", startedAt: t0, timings })
 	onProgress?.("Post: migration", 74)
 
 	// ── Population ─────────────────────────────────────────────────────
 	t0 = performance.now()
 	const leaderLevel = params.targetTechLevel
-	const startYear = TECH_START.startYear({
-		farming: farming.startClock,
-		areaKm2: migration.areaKm2,
-		graph: provinces,
-		horizonYear: MIGRATION_HORIZON_YEAR,
-		leaderLevel,
-	})
 
 	const settlementSource: SettlementSource = {
 		provinces,
@@ -1065,26 +1054,11 @@ function runPostElevationPipeline(
 		planetRadiusKm,
 		horizonYear: MIGRATION_HORIZON_YEAR,
 	}
-	const settlement = SETTLEMENT_AT.at({
-		source: settlementSource,
-		startYear,
-		leaderLevel,
-	})
-	const { settledMask, agrarianShare, wayOfLife } = settlement
-	const actualSettlementWave = settlement.wave
-	const statehoodMask =
-		TECH_LEVEL.hasNations({ leaderLevel }) && provinces.count > 0
-			? SETTLEMENT_AT.held({
-					source: settlementSource,
-					startYear,
-					leaderLevel,
-					settlement,
-					required: new Uint8Array(provinces.count),
-				})
-			: undefined
-
-	const demography = POPULATION.computePopulation({
-		provinces,
+	const populationInputs: PopulationInputs = {
+		seed: params.seed,
+		planetRadiusKm: params.planetRadiusKm,
+		mesh,
+		settlement: settlementSource,
 		landmarks,
 		climateZones,
 		vegetation,
@@ -1092,75 +1066,21 @@ function runPostElevationPipeline(
 		oceanCoastal,
 		lakeCoastal,
 		riverVisible: rivers.visible,
-		seed: params.seed,
-		mesh,
-		planetRadiusKm: params.planetRadiusKm,
-		leaderLevel,
-		migrationWave,
-		settlementWave: actualSettlementWave,
-		migrationFalloff: TECH_LEVEL.migrationFalloff({ leaderLevel }),
-		densityWeights: wayOfLife
-			? Float32Array.from(
-					wayOfLife.density,
-					(density, province) => density * migration.areaKm2[province],
-				)
-			: undefined,
-	})
-	const calendar = cradles
-		? PLANET_CALENDAR.rebase({
-				migration,
-				farming,
-				cradles,
-				graph: provinces,
-				startYear,
-				horizonYear: MIGRATION_HORIZON_YEAR,
-			})
-		: null
-	const population: ProvincePopulation = {
-		...demography,
-		migrationWave,
-		startYear: calendar?.startYear ?? startYear,
-		...(calendar && {
-			arrivalYear: calendar.arrivalYear,
-			contactYear: calendar.contactYear,
-			predecessor: migration.predecessor,
-			settlementOrder: migration.order,
-			cradles: calendar.cradles,
-			migrationDiagnostics: migration.diagnostics,
-		}),
+		coastal,
+		pastaClimate,
+		locations,
 	}
+	const {
+		population,
+		farming: populationFarming,
+		tradeGoods,
+		settledMask,
+		agrarianShare,
+		statehoodMask,
+		settlementYear,
+	} = POPULATION_AT.at({ inputs: populationInputs, leaderLevel })
 	TIMING.record({ stage: "Post: population", startedAt: t0, timings })
-	onProgress?.("Post: population", 74)
-
-	// ── Trade goods ─────────────────────────────────────────────────────
-	t0 = performance.now()
-	const tradeGoods = locations
-		? TRADE_GOODS.computeTradeGoods({
-				seed: params.seed,
-				locations,
-				provinces,
-				climateZones,
-				vegetation,
-				topography,
-				coastal,
-				numRegions: N,
-				pastaClimate,
-				r_xyz: mesh.r_xyz,
-				regionLandmark: landmarks.regionLandmark,
-				leaderTechLevel: leaderLevel,
-				wayOfLife: wayOfLife
-					? {
-							farm: wayOfLife.farm,
-							herd: wayOfLife.herd,
-							density: wayOfLife.density,
-							herdAdoptionYear: farming.herdAdoptionYear,
-							startYear,
-						}
-					: null,
-			})
-		: undefined
-	TIMING.record({ stage: "Post: trade goods", startedAt: t0, timings })
-	onProgress?.("Post: trade goods", 75)
+	onProgress?.("Post: population", 75)
 
 	t0 = performance.now()
 	const background = PARALLEL.join(offPath)
@@ -1225,7 +1145,7 @@ function runPostElevationPipeline(
 		provinces,
 		locations,
 		population,
-		farming: calendar?.farming ?? farming,
+		farming: populationFarming,
 		tradeGoods,
 		hazards,
 		cycloneRisk,
@@ -1241,7 +1161,8 @@ function runPostElevationPipeline(
 		agrarianShare,
 		statehoodMask,
 		settlementSource,
-		settlementYear: startYear,
+		settlementYear,
+		populationInputs,
 	}
 }
 

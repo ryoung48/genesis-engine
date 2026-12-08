@@ -2,6 +2,9 @@ import type { LonLat } from "@/model/history/earth/types"
 import type {
 	AttachNamesParams,
 	BuildProceduralStateParams,
+	PartitionsParams,
+	ProceduralPartitions,
+	StateFromRecordParams,
 } from "@/model/history/record/procedural/types"
 import { RECORD_ROUTES } from "@/model/history/record/routes"
 import { RULER_NAMES } from "@/model/history/record/rulers"
@@ -76,17 +79,9 @@ function identityProvinceMap(provinceCount: number): ProvinceMap {
 	return { compactToRealId, realIdToCompact }
 }
 
-function buildProceduralRecord(
-	params: BuildProceduralStateParams,
-): HistoryRecord {
-	const { world, startTimeMs } = params
-	const recordStartTimeMs = startTimeMs
+function partitions({ world, names }: PartitionsParams): ProceduralPartitions {
 	const provinceCount = world.provinces?.count ?? 0
-	const { nations, cultures, religions } = world
-	const names = NAMES.createWorldNames(world)
-
-	// `key` is a stable join handle for the hook's colour/name side-maps
-	// (mirrors the Earth path, where PartitionRow.key joins to reference data).
+	const { cultures, religions } = world
 	const cultureRows: PartitionRow[] = cultures
 		? Array.from({ length: cultures.count }, (_, id) => ({
 				id,
@@ -95,7 +90,6 @@ function buildProceduralRecord(
 				color: partitionColor({ colors: cultures.colors, id }),
 			}))
 		: []
-
 	const religionRows: PartitionRow[] = religions
 		? Array.from({ length: religions.count }, (_, id) => ({
 				id,
@@ -104,6 +98,44 @@ function buildProceduralRecord(
 				color: partitionColor({ colors: religions.colors, id }),
 			}))
 		: []
+	const provinceCulture = new Int32Array(provinceCount).fill(-1)
+	const provinceReligion = new Int32Array(provinceCount).fill(-1)
+	for (let province = 0; province < provinceCount; province++) {
+		const culture = cultures ? (cultures.assignment[province] ?? -1) : -1
+		provinceCulture[province] = culture
+		provinceReligion[province] =
+			culture >= 0 && religions ? (religions.assignment[culture] ?? -1) : -1
+	}
+	return {
+		cultureRows,
+		religionRows,
+		provinceCulture,
+		provinceReligion,
+		provinceCultureBlendSecondary:
+			cultures?.blendSecondary?.slice() ??
+			new Int32Array(provinceCount).fill(-1),
+		heritageOfCulture:
+			world.heritages?.assignment.slice() ??
+			new Int32Array(cultureRows.length).fill(-1),
+	}
+}
+
+function buildProceduralRecord(
+	params: BuildProceduralStateParams,
+): HistoryRecord {
+	const { world, startTimeMs } = params
+	const recordStartTimeMs = startTimeMs
+	const provinceCount = world.provinces?.count ?? 0
+	const { nations } = world
+	const names = NAMES.createWorldNames(world)
+	const {
+		cultureRows,
+		religionRows,
+		provinceCulture,
+		provinceReligion,
+		provinceCultureBlendSecondary,
+		heritageOfCulture,
+	} = partitions({ world, names })
 
 	// nation id == raw partition index; a province's nation is its SOVEREIGN,
 	// found by mapping the sovereign-root province back to its nation index.
@@ -115,21 +147,13 @@ function buildProceduralRecord(
 	}
 
 	const provinceNation = new Int32Array(provinceCount).fill(-1)
-	const provinceCulture = new Int32Array(provinceCount).fill(-1)
-	const provinceReligion = new Int32Array(provinceCount).fill(-1)
-	for (let province = 0; province < provinceCount; province++) {
-		if (nations) {
+	if (nations) {
+		for (let province = 0; province < provinceCount; province++) {
 			const sovereign = nations.sovereign[province] ?? -1
 			provinceNation[province] =
 				sovereign >= 0 ? (nationIdByCapital.get(sovereign) ?? -1) : -1
 		}
-		const culture = cultures ? (cultures.assignment[province] ?? -1) : -1
-		provinceCulture[province] = culture
-		provinceReligion[province] =
-			culture >= 0 && religions ? (religions.assignment[culture] ?? -1) : -1
 	}
-	const provinceCultureBlendSecondary =
-		cultures?.blendSecondary?.slice() ?? new Int32Array(provinceCount).fill(-1)
 
 	const nationEvents: NationEventLog[] = []
 	const nationIdentities: NationIdentity[] = []
@@ -223,9 +247,7 @@ function buildProceduralRecord(
 		maxTimeMs: recordStartTimeMs,
 		nations: nationIdentities,
 		cultures: cultureRows,
-		heritageOfCulture:
-			world.heritages?.assignment.slice() ??
-			new Int32Array(cultureRows.length).fill(-1),
+		heritageOfCulture,
 		religions: religionRows,
 		events: {
 			provinceEvents,
@@ -277,14 +299,14 @@ function provinceLonLat({
 	}
 }
 
-function buildProceduralState(
-	params: BuildProceduralStateParams,
-): HistoryState {
-	const { world } = params
+function stateFromRecord({
+	world,
+	record,
+}: StateFromRecordParams): HistoryState {
 	const provinceCount = world.provinces?.count ?? 0
 	const names = NAMES.createWorldNames(world)
 	return {
-		record: buildProceduralRecord(params),
+		record,
 		frameCache: new Map(),
 		provinceMap: identityProvinceMap(provinceCount),
 		provinceMeta: Array.from(
@@ -303,6 +325,15 @@ function buildProceduralState(
 	}
 }
 
+function buildProceduralState(
+	params: BuildProceduralStateParams,
+): HistoryState {
+	return stateFromRecord({
+		world: params.world,
+		record: buildProceduralRecord(params),
+	})
+}
+
 // A record that crossed from the worker is a structured-clone copy: ruler names keep their world context per
 // record object, so the copy needs its own before any name resolves.
 function attachNames({ record, world }: AttachNamesParams): void {
@@ -315,6 +346,10 @@ function attachNames({ record, world }: AttachNamesParams): void {
 
 export const PROCEDURAL_RECORD = {
 	buildProceduralState,
+	stateFromRecord,
+	partitions,
+	partitionColor,
+	pastelNationColor,
 	attachNames,
 	successorNationColor,
 }

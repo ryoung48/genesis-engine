@@ -1,12 +1,10 @@
 /// <reference lib="webworker" />
 
-import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
-import { JOURNAL } from "@/model/history/sim/engine/journal"
-import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
-import { STATE } from "@/model/history/sim/engine/state"
-import type { HistoryState } from "@/model/history/sim/engine/state/types"
+import { CHRONICLE_RECORD } from "@/model/history/chronicle/record"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import { IMPORT_HEIGHTMAP } from "@/model/pipelines/import-heightmap"
+import { RETIME } from "@/model/pipelines/retime"
+import type { GenesisWorld } from "@/model/pipelines/types"
 import { PARALLEL } from "@/model/shared/parallel"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
@@ -15,6 +13,7 @@ import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import type {
 	GenesisWorkerRequest,
 	GenesisWorkerResponse,
+	ProceduralHistoryInitial,
 	SerializedGenesisWorld,
 } from "@/model/worker-protocol/types"
 import { GEOMETRY_DATA } from "@/ui/genesis/renderer/geometry-preparation/data"
@@ -29,14 +28,8 @@ PARALLEL.configureBrowser(
 		),
 )
 
-// Live-play sim state: the sim only advances as far as "simulate" has ticked
-// it. historyState is (re)seeded at generate/import time via initHistory.
-let historyState: HistoryState | null = null
-let historyRng: ReturnType<typeof HISTORY_RNG.createHistoryRng> | null = null
-let historyTime = 0
-let simulationRunning = false
 let historySession = 0
-let simulationRun = 0
+let liveWorld: GenesisWorld | null = null
 
 function getProgressLabel(label: string): string {
 	switch (label) {
@@ -99,47 +92,6 @@ function getProgressLabel(label: string): string {
 	}
 	const shortLabel = label.startsWith("Post: ") ? label.slice(6) : label
 	return `${shortLabel[0].toUpperCase()}${shortLabel.slice(1)}`
-}
-
-async function runSimulation(tickMs = STATE.yearMs): Promise<void> {
-	if (!historyState || !historyRng || simulationRunning) return
-	const session = historySession,
-		run = ++simulationRun
-	simulationRunning = true
-
-	while (
-		simulationRunning &&
-		session === historySession &&
-		run === simulationRun
-	) {
-		try {
-			historyTime += tickMs
-			SIM_ENGINE.simulateUntil({
-				state: historyState,
-				targetTimeMs: historyTime,
-				rng: historyRng,
-				validate: false,
-			})
-			const journal = historyState.journal
-			const progress: GenesisWorkerResponse = {
-				type: "sim-progress",
-				timeMs: historyTime,
-				journal,
-			}
-			self.postMessage(progress, JOURNAL.transferList(journal))
-			JOURNAL.releaseSent(historyState)
-		} catch (error) {
-			const err = error instanceof Error ? error : new Error(String(error))
-			self.postMessage({
-				type: "error",
-				message: `Simulation error at ${historyTime}: ${err.message}`,
-				stack: err.stack,
-			} satisfies GenesisWorkerResponse)
-			simulationRunning = false
-			return
-		}
-		await new Promise((resolve) => setTimeout(resolve, 0))
-	}
 }
 
 interface PathfindSeedWorld {
@@ -681,24 +633,6 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 	const message = event.data
 
-	if (message.type === "pause") {
-		simulationRun++
-		simulationRunning = false
-		return
-	}
-
-	if (message.type === "simulate") {
-		if (!historyState || !historyRng) {
-			self.postMessage({
-				type: "error",
-				message: "No world generated yet - generate a world first",
-			} satisfies GenesisWorkerResponse)
-			return
-		}
-		void runSimulation(message.tickMs ?? STATE.yearMs)
-		return
-	}
-
 	if (message.type === "pathfind") {
 		if (!lastGeneratedWorld) {
 			self.postMessage({
@@ -760,7 +694,6 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 
 	historySession++
 	const generationSession = historySession
-	simulationRunning = false
 	const progressCb = (label: string, pct?: number) => {
 		if (generationSession !== historySession) return
 		const progressLabel = getProgressLabel(label)
@@ -795,69 +728,17 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 			} finally {
 				PARALLEL.dispose()
 			}
+		} else if (message.type === "retime") {
+			if (!liveWorld?.populationInputs)
+				throw new Error("No procedural world to retime")
+			generated = RETIME.retime({
+				world: liveWorld,
+				targetTechLevel: message.targetTechLevel,
+			})
 		} else {
 			return
 		}
 		if (generationSession !== historySession) return
-
-		historyState = null
-		historyRng = null
-		historyTime = 0
-		simulationRunning = false
-		if (
-			!generated.isEarthImport &&
-			generated.nations &&
-			generated.provinces &&
-			generated.population &&
-			generated.coastal &&
-			generated.waterAccess &&
-			generated.rivers?.visible &&
-			generated.cultures &&
-			generated.urbanPopulation &&
-			generated.development
-		) {
-			progressCb("Initializing history", 95)
-			historyRng = HISTORY_RNG.createHistoryRng(generated.params.seed + 99999)
-			const historyStartedAt = performance.now()
-			const historyTimings: StageTiming[] = []
-			historyState = SIM_ENGINE.initHistory({
-				timings: historyTimings,
-				nations: generated.nations,
-				provinces: generated.provinces,
-				population: generated.population,
-				urbanPopulation: generated.urbanPopulation,
-				development: generated.development,
-				startLeader: generated.params.targetTechLevel,
-				farming: generated.farming,
-				coastal: generated.coastal,
-				waterAccess: generated.waterAccess,
-				riverVisible: generated.rivers.visible,
-				r_xyz: generated.mesh.r_xyz,
-				cultures: generated.cultures,
-				heritages: generated.heritages,
-				religions: generated.religions,
-				religionGender: generated.religionGender,
-				seed: generated.params.seed,
-				landmarks: generated.landmarks,
-				regionProvince: generated.provinces.regionProvince,
-				regionAdjOffset: generated.mesh.adjOffset,
-				regionAdjList: generated.mesh.adjList,
-				regionIsLand: generated.isLand,
-				planetRadiusKm: generated.params.planetRadiusKm,
-				topography: generated.topography ?? null,
-				vegetation: generated.vegetation ?? null,
-				settlementRegions: generated.settlementRegions,
-				settlementWaterLandmarks: generated.settlementWaterLandmarks,
-				settlementPortRegions: generated.settlementPortRegions,
-			})
-			TIMING.append({
-				stage: "History initialization",
-				timings: generated.timings,
-				ms: performance.now() - historyStartedAt,
-				children: historyTimings,
-			})
-			historyTime = historyState.time
-		}
 
 		progressCb("Preparing world", 98)
 		const preparationStartedAt = performance.now()
@@ -880,18 +761,31 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 			children: preparationTimings,
 		})
 		world.timings = generated.timings
-		const journal = historyState?.journal ?? []
+		const cache = generated.chronicle
+		liveWorld = generated.isEarthImport ? null : generated
+		const history: ProceduralHistoryInitial = generated.isEarthImport
+			? { pipeline: "earth" }
+			: {
+					pipeline: "chronicle",
+					record:
+						cache && generated.population
+							? TIMING.measure({
+									stage: "Record",
+									timings: generated.timings,
+									fn: () =>
+										CHRONICLE_RECORD.build({
+											chronicle: cache.chronicle,
+											world,
+											endYear: cache.year,
+											yearOffset: generated.population!.startYear - cache.year,
+										}),
+								})
+							: null,
+				}
 		self.postMessage(
-			{
-				type: "done",
-				world,
-				history: generated.isEarthImport
-					? { pipeline: "earth" }
-					: { pipeline: "simulation", journal },
-			} satisfies GenesisWorkerResponse,
-			[...buildTransferList(world), ...JOURNAL.transferList(journal)],
+			{ type: "done", world, history } satisfies GenesisWorkerResponse,
+			liveWorld ? [] : buildTransferList(world),
 		)
-		if (historyState) JOURNAL.releaseSent(historyState)
 	} catch (error) {
 		if (generationSession !== historySession) return
 		const err = error instanceof Error ? error : new Error(String(error))

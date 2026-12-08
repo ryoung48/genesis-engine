@@ -41,6 +41,7 @@ import type {
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
 import type { SphereMesh } from "@/model/mesh/types"
+import type { PopulationInputs } from "@/model/pipelines/population-at/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type { SettlementSource } from "@/model/pipelines/settlement-at/types"
 import type { GenesisParams, GenesisWorld } from "@/model/pipelines/types"
@@ -244,5 +245,6 @@ export interface PostPipelineOutput {
 	statehoodMask: Uint8Array | undefined
 	settlementSource: SettlementSource
 	settlementYear: number
+	populationInputs: PopulationInputs
 	agrarianShare: Float32Array | undefined
 }

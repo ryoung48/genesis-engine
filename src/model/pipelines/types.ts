@@ -52,6 +52,7 @@ import type {
 import type { GenesisVolcanism } from "@/model/geography/terrain/volcano-edifices/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { ChronicleCache } from "@/model/pipelines/chronicle-snapshot/types"
+import type { PopulationInputs } from "@/model/pipelines/population-at/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { FarmingResult } from "@/model/society/farming/types"
@@ -153,6 +154,8 @@ export interface GenesisWorld {
 	presentTectonics?: PresentTectonics
 	/** [JUSTIFICATION] Present only for procedural worlds with nations; Earth imports and levels before the first nation have no chronicle. */
 	chronicle?: ChronicleCache
+	/** [JUSTIFICATION] Present only for procedural worlds; the worker keeps it so a new target tech level can rerun population and society without the terrain and environment stages. */
+	populationInputs?: PopulationInputs
 	/** Per-cell elevation in km (radius-scaled). Positive = land height, negative = ocean depth. */
 	elevation_km: Float32Array
 	params: GenesisParams
