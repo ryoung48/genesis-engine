@@ -19,6 +19,8 @@ const CONTINUATION_SEED = 14963991
 const MIDDLE_LEVEL = 4.1
 const READ_LEVEL = 3.15
 const SIZE_TOLERANCE_PCT = 5
+// Owned land is the statehood mask by construction (largest gap measured 0.01 pp); the requested bound was "a few points"
+const OWNED_LAND_TOLERANCE_PP = 3
 const VASSAL_TARGET = { center: 22, tolerance: 5 }
 const OVERLORD_TARGET = { center: 12, tolerance: 4 }
 const ALLIED_TARGET = { center: 12, tolerance: 4 }
@@ -189,10 +191,19 @@ it.skipIf(!afterMode)(
 			(row) => row.chronicleMeanPp <= row.baselineMeanPp,
 		)
 		const fr12 = worlds.every((world) =>
-			world.anchors.every((anchor) =>
-				anchor.leaderLevel < FIRST_COMPARED_LEVEL
-					? anchor.realms === anchor.countTarget
-					: Math.abs(anchor.countErrorPct) <= SIZE_TOLERANCE_PCT,
+			world.anchors.every(
+				(anchor) =>
+					anchor.realms === anchor.ownedRealms &&
+					(anchor.leaderLevel < FIRST_COMPARED_LEVEL
+						? anchor.realms === anchor.countTarget
+						: Math.abs(anchor.countErrorPct) <= SIZE_TOLERANCE_PCT),
+			),
+		)
+		const fr12Land = worlds.every((world) =>
+			world.anchors.every(
+				(anchor) =>
+					Math.abs(anchor.ownedLandPct - anchor.impliedLandPct) <=
+					OWNED_LAND_TOLERANCE_PP,
 			),
 		)
 		const defaultIndex = worlds[0].anchors.findIndex(
@@ -263,6 +274,7 @@ it.skipIf(!afterMode)(
 			"FR1.1 anchor means": fr11Anchors,
 			"FR1.1 world means": fr11Worlds,
 			"FR1.2 counts": fr12,
+			"FR1.2 owned land": fr12Land,
 			"FR1.3 tie shares": fr13Ties,
 			"FR1.3 colonies": fr13Colonies,
 			"FR1.3 government families": fr13Government,

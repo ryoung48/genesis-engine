@@ -131,7 +131,7 @@ Secession was not isolated at the final setting. At `T` = 2 × 10⁻⁴ it was w
 
 - **FR1 Calibration at anchors.** At every anchor TL in `SIZE_ANCHORS` from 2.5 to 7.8, the snapshot's political layer matches the targets:
   - **FR1.1** realm-size error is no worse than today's generator;
-  - **FR1.2** the realm count is close to the projected count;
+  - **FR1.2** the realm count is close to the count projected from the statehood-implied land (`heldCore` mask at the anchor, independent of what realms own), and owned land equals that mask;
   - **FR1.3** subject, alliance and colony shares, and government family shares, are close to their targets.
 - **FR2 Consistency across TLs.**
   - **FR2.1** For any year `t` at or before the requested TL's year, the political state at `t` is identical whichever TL was requested.
@@ -364,6 +364,7 @@ There are no compatibility shims (`AGENTS.md`).
 | `COUNT_WEIGHT` | 1 | DP3 | Measured: 0.25 left 630 realms against 265 at TL 6.19, while 1 held counts within about 4 %. 2 was worse (8.0 against 6.2 pp). |
 | Size bins | 11 bins above | DP3 | Roughly doubling ranges across 1–800 units, plus an open top bin. Today's `sizePlan` lumps everything over 101 units, which hid missing great powers in the tree plan's v1 maps. |
 | `CHECKPOINT_YEARS` | 250 | DP4 | 25 steps between checkpoints. The prototype's whole run of about 990 steps took 0.25–0.57 s, so replaying at most 25 steps costs well under 20 ms. About 40 checkpoints of the owner array (12,000 × 4 bytes) take about 2 MB. |
+| `OWNED_LAND_TOLERANCE_PP` | 3 | DP1, DP2 (test) | The requested bound is "a few points". Measured gap between owned land and the statehood mask is at most 0.01 pp over five worlds and ten anchors (owned land is the mask by construction, `EXPANSION_YEARS`/`FORMATION_PATIENCE_YEARS`), so 3 pp is far above rounding and far below the 8-13 pp that the earlier generator left unowned (stats/chronicle/tuning.md #15). |
 | `STATEHOOD_CHANNEL` | 5 | DP1 | Any value distinct from other `HASH.unit` channels in the module. |
 
 ## Matrix
@@ -460,7 +461,8 @@ All of these live in `src/test/history-run/chronicle-calibration.smoke.test.ts` 
 | FR | Check | Acceptance |
 |---|---|---|
 | FR1.1 | Realm-size error at each anchor from 2.5 to 7.8, five worlds | Mean over worlds at or below the baseline mean at every anchor; each world's mean over anchors at or below its baseline mean |
-| FR1.2 | Realm count against the projected count | Within ±5 % at every anchor from 2.5; exact at 1.472 |
+| FR1.2 | Listed realm count (`nations.count` of the snapshot) against the count projected from the statehood mask's area (`statehoodYear <= anchor year`), not from owned land; every listed realm owns land | Within ±5 % at every anchor from 2.5; exact at 1.472 |
+| FR1.2 | Owned-land area share against the statehood mask's area share | Within ±3 pp at every anchor |
 | FR1.3 | Vassal, overlord, allied and colony realm shares; government family total variation | Vassals 22 ± 5 %, overlords 12 ± 4 % and allied realms 12 ± 4 % of realms at the default TL (`docs/terrestrial/politics/diplomacy-and-subjects.md` half-baseline targets); colony land share within ±5 pp of `GOVERNMENT_TABLES.colonialFraction` at every anchor from 4.662, and no colony dropped by `GOVERNMENT.fix` at the snapshot (each colonizer is more advanced than its colony when the tie forms and while it lasts); government family total variation ≤ 5 pp at every anchor |
 | FR2.1 | World 14963991 at TL 3.15 fresh, after retime from 6.19, and after retime from 1.5 | All political arrays byte-equal |
 | FR2.1 | Chronicle to TL 4.1 then continued to 7.8, against one run to 7.8 | Event logs equal |

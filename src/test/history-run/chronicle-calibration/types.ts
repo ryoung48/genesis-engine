@@ -15,12 +15,16 @@ export interface MeasureAnchorParams {
 	leaderLevel: number
 	areaKm2: Float32Array
 	nations: GenesisNationHierarchy
+	statehoodMask: Uint8Array
 	previousSeats: Int32Array | null
 }
 
 export interface AnchorMeasure {
 	leaderLevel: number
 	realms: number
+	ownedRealms: number
+	ownedLandPct: number
+	impliedLandPct: number
 	countTarget: number
 	countErrorPct: number
 	sizeErrorPp: number
@@ -45,12 +49,19 @@ export interface BinOfParams {
 export interface SizeErrorParams {
 	areaKm2: Float32Array
 	assignment: Int32Array
-	seatOf: Int32Array
+	statehoodMask: Uint8Array
 	leaderLevel: number
+}
+
+export interface MaskAtParams {
+	statehoodYear: Float64Array
+	year: number
 }
 
 export interface SizeErrorResult {
 	realms: number
+	ownedLandPct: number
+	impliedLandPct: number
 	countTarget: number
 	errorPp: number
 	maxUnits: number

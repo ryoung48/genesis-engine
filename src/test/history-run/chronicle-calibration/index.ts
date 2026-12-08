@@ -23,6 +23,7 @@ import type {
 	FinalColonizersParams,
 	LogProgressParams,
 	LogsEqualParams,
+	MaskAtParams,
 	MeanParams,
 	MeasureAnchorParams,
 	MeasureWorldParams,
@@ -78,25 +79,45 @@ function mean({ values }: MeanParams): number {
 		: values.reduce((sum, value) => sum + value, 0) / values.length
 }
 
+function maskAt({ statehoodYear, year }: MaskAtParams): Uint8Array {
+	return Uint8Array.from(statehoodYear, (date) => (date <= year ? 1 : 0))
+}
+
 function sizeError({
 	areaKm2,
 	assignment,
-	seatOf,
+	statehoodMask,
 	leaderLevel,
 }: SizeErrorParams): SizeErrorResult {
 	const sizes = new Map<number, number>()
 	let totalUnits = 0
+	let ownedArea = 0
+	let impliedArea = 0
+	let landArea = 0
 	for (let p = 0; p < assignment.length; p++) {
+		landArea += areaKm2[p]
+		if (statehoodMask[p]) impliedArea += areaKm2[p]
 		const nation = assignment[p]
 		if (nation < 0) continue
 		const units = areaKm2[p] / 10000
 		totalUnits += units
-		sizes.set(seatOf[nation], (sizes.get(seatOf[nation]) ?? 0) + units)
+		ownedArea += areaKm2[p]
+		sizes.set(nation, (sizes.get(nation) ?? 0) + units)
 	}
+	const ownedLandPct = (100 * ownedArea) / landArea
+	const impliedLandPct = (100 * impliedArea) / landArea
 	if (totalUnits <= 0)
-		return { realms: 0, countTarget: 0, errorPp: 0, maxUnits: 0, totalUnits }
+		return {
+			realms: 0,
+			ownedLandPct,
+			impliedLandPct,
+			countTarget: 0,
+			errorPp: 0,
+			maxUnits: 0,
+			totalUnits,
+		}
 	const projected = DISTRIBUTION_PROJECTION.projectComponent({
-		capacity: Math.max(1, Math.round(totalUnits)),
+		capacity: Math.max(1, Math.round(impliedArea / 10000)),
 		profile: DISTRIBUTION_TARGETS.profile({
 			year: DISTRIBUTION_TARGETS.calibrationYear({ leaderLevel }),
 		}),
@@ -118,6 +139,8 @@ function sizeError({
 		total += Math.abs(actual[b] / totalUnits - target[b] / targetTotal)
 	return {
 		realms: sizes.size,
+		ownedLandPct,
+		impliedLandPct,
 		countTarget: projected.sizes.length,
 		errorPp: 50 * total,
 		maxUnits,
@@ -157,13 +180,13 @@ function measureAnchor({
 	leaderLevel,
 	areaKm2,
 	nations,
+	statehoodMask,
 	previousSeats,
 }: MeasureAnchorParams): AnchorMeasure {
-	const seatOf = Int32Array.from(nations.seeds)
 	const size = sizeError({
 		areaKm2,
 		assignment: nations.assignment,
-		seatOf,
+		statehoodMask,
 		leaderLevel,
 	})
 	const family = familyError({ nations, leaderLevel })
@@ -180,11 +203,14 @@ function measureAnchor({
 			}
 	return {
 		leaderLevel,
-		realms: size.realms,
+		realms: nations.count,
+		ownedRealms: size.realms,
+		ownedLandPct: size.ownedLandPct,
+		impliedLandPct: size.impliedLandPct,
 		countTarget: size.countTarget,
 		countErrorPct:
 			size.countTarget > 0
-				? (100 * (size.realms - size.countTarget)) / size.countTarget
+				? (100 * (nations.count - size.countTarget)) / size.countTarget
 				: 0,
 		sizeErrorPp: size.errorPp,
 		maxUnits: size.maxUnits,
@@ -214,6 +240,10 @@ function measureGenerated({
 		leaderLevel,
 		areaKm2: world.provinces!.areaKm2!,
 		nations: world.nations!,
+		statehoodMask: maskAt({
+			statehoodYear: world.chronicle!.chronicle.statehoodYear,
+			year: world.chronicle!.year,
+		}),
 		previousSeats,
 	})
 	const flat = TIMING.flatten(world.timings)
@@ -379,7 +409,10 @@ function variant({ name, chronicle, config }: VariantParams): VariantReport {
 			size: sizeError({
 				areaKm2,
 				assignment: state.owner,
-				seatOf: Int32Array.from(state.realms.seat),
+				statehoodMask: maskAt({
+					statehoodYear: chronicle.statehoodYear,
+					year: anchor.year,
+				}),
 				leaderLevel: anchor.leaderLevel,
 			}),
 		}
@@ -457,6 +490,10 @@ function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
 			leaderLevel,
 			areaKm2: world.provinces!.areaKm2!,
 			nations: snapshot.nations,
+			statehoodMask: maskAt({
+				statehoodYear: chronicle.statehoodYear,
+				year: built.years[k],
+			}),
 			previousSeats,
 		})
 		previousSeats = seats
@@ -545,6 +582,7 @@ export const CHRONICLE_CALIBRATION = {
 	bins: BINS,
 	binOf,
 	mean,
+	maskAt,
 	sizeError,
 	ties,
 	familyError,
