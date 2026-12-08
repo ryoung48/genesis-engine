@@ -1,6 +1,10 @@
 # Procedural history as a steered chronicle (:history)
 
-Status: proposed. It replaces `plans/history-chronology-tree.md` (a dated province tree), which is deleted. The tree only covered borders and identity, and on the v2 measurement it fitted realm sizes worse than today's generator at 7 of 9 anchors. This plan replaces both the per-TL nation placement and the detailed history engine with one forward chronicle per seed.
+Status: phase 1 (DP1–DP5) implemented. Phase-1 tuning changed several constants; `stats/chronicle/tuning.md` lists them until `docs/terrestrial/politics/chronicle.md` takes them over.
+
+The colony criterion in FR1.3 was changed after phase 1: today's colony count is a by-product of its assignment rule and varied 4.5-fold between worlds (35–158 at TL 6.19), so it is not a calibration source. The colonial land share from `GOVERNMENT_TABLES` is.
+
+Originally proposed. It replaces `plans/history-chronology-tree.md` (a dated province tree), which is deleted. The tree only covered borders and identity, and on the v2 measurement it fitted realm sizes worse than today's generator at 7 of 9 anchors. This plan replaces both the per-TL nation placement and the detailed history engine with one forward chronicle per seed.
 
 ## Objective
 
@@ -457,7 +461,7 @@ All of these live in `src/test/history-run/chronicle-calibration.smoke.test.ts` 
 |---|---|---|
 | FR1.1 | Realm-size error at each anchor from 2.5 to 7.8, five worlds | Mean over worlds at or below the baseline mean at every anchor; each world's mean over anchors at or below its baseline mean |
 | FR1.2 | Realm count against the projected count | Within ±5 % at every anchor from 2.5; exact at 1.472 |
-| FR1.3 | Vassal, overlord, allied and colony realm shares; government family total variation | Vassals 22 ± 5 %, overlords 12 ± 4 % and allied realms 12 ± 4 % of realms at the default TL (`docs/terrestrial/politics/diplomacy-and-subjects.md` half-baseline targets); colonies at 6.19 and 7.8 within ±30 % of the baseline colonizer count; government family total variation ≤ 5 pp at every anchor |
+| FR1.3 | Vassal, overlord, allied and colony realm shares; government family total variation | Vassals 22 ± 5 %, overlords 12 ± 4 % and allied realms 12 ± 4 % of realms at the default TL (`docs/terrestrial/politics/diplomacy-and-subjects.md` half-baseline targets); colony land share within ±5 pp of `GOVERNMENT_TABLES.colonialFraction` at every anchor from 4.662, and no colony dropped by `GOVERNMENT.fix` at the snapshot (each colonizer is more advanced than its colony when the tie forms and while it lasts); government family total variation ≤ 5 pp at every anchor |
 | FR2.1 | World 14963991 at TL 3.15 fresh, after retime from 6.19, and after retime from 1.5 | All political arrays byte-equal |
 | FR2.1 | Chronicle to TL 4.1 then continued to 7.8, against one run to 7.8 | Event logs equal |
 | FR2.2 | Every realm alive at two consecutive anchors | Same seat, `nameSeed` and colour |
