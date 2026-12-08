@@ -314,6 +314,7 @@ function reroll({
 	capitalTechLevel,
 	leadingTechLevel,
 	colony,
+	tribalAllowed,
 	rng,
 }: RerollGovernmentParams): GovernmentType {
 	const families = colony
@@ -322,7 +323,7 @@ function reroll({
 				leadingTechLevel: capitalTechLevel,
 			}).filter(({ column }) =>
 				column === "tribal"
-					? capitalTechLevel < TRIBAL_CEILING
+					? tribalAllowed && capitalTechLevel < TRIBAL_CEILING
 					: capitalTechLevel >= TRIBAL_FLOOR,
 			)
 	const eligible = families
@@ -426,6 +427,7 @@ function settle({
 				capitalTechLevel,
 				leadingTechLevel,
 				colony: false,
+				tribalAllowed: true,
 				rng,
 			}),
 		)
@@ -462,6 +464,29 @@ function fix({
 		result: types,
 	})
 	const rng = RNG.createRng({ seed: seed + GOVERNMENT_SEED_OFFSET })
+	const colonizers = new Set(nationColonizer)
+	for (const realm of shuffledRealms({ seeds, size, waterAccess, seed }))
+		if (
+			nationColonizer[realm.nation] < 0 &&
+			(!allowsCapitalType({
+				realm,
+				type: GOVERNMENT_CATALOG.types[types[realm.nation]],
+				techLevel: techLevel[realm.capital],
+			}) ||
+				(GOVERNMENT_CATALOG.familyOfIndex(types[realm.nation]) === "tribal" &&
+					(techLevel[realm.capital] >= TRIBAL_CEILING ||
+						colonizers.has(realm.nation))))
+		)
+			types[realm.nation] = GOVERNMENT_CATALOG.indexOf(
+				reroll({
+					realm,
+					capitalTechLevel: techLevel[realm.capital],
+					leadingTechLevel,
+					colony: false,
+					tribalAllowed: !colonizers.has(realm.nation),
+					rng,
+				}),
+			)
 	for (const realm of colonies.sort(
 		(a, b) => techLevel[a.capital] - techLevel[b.capital],
 	)) {
@@ -481,6 +506,7 @@ function fix({
 				capitalTechLevel,
 				leadingTechLevel,
 				colony: true,
+				tribalAllowed: true,
 				rng,
 			}),
 		)

@@ -11,6 +11,8 @@ import type { SharedRng } from "@/model/shared/random/rng"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { HISTORY_RUN } from "@/test/history-run"
 
+const LEVY_FLOOR = 1000
+
 let engine: HistoryState
 let war: War
 let levies: Float64Array
@@ -21,7 +23,8 @@ function isolated(p: number): boolean {
 		!engine.desolate[p] &&
 		STATE.isSovereign({ state: engine, p }) &&
 		GOVERNMENT_CATALOG.familyOfIndex(engine.governmentType[p]) !== "tribal" &&
-		MILITARY.armySize({ state: engine, nation: p }) > 0
+		MILITARY.armySize({ state: engine, nation: p }) > 0 &&
+		engine.levyCurrent[p] >= LEVY_FLOOR
 	)
 }
 

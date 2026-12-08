@@ -92,6 +92,7 @@ export interface RerollGovernmentParams {
 	capitalTechLevel: number
 	leadingTechLevel: number
 	colony: boolean
+	tribalAllowed: boolean
 	rng: SharedRng
 }
 

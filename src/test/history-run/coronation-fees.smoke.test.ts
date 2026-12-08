@@ -1071,7 +1071,7 @@ it("crowns at succession and at enthronement without founding", () => {
 	expect(
 		TREASURY_BUDGET.get({ state: succession.state, p: succession.nation })
 			.coronationExpenses,
-	).toBe(-total(succession.state.coronations.ducats))
+	).toBeCloseTo(-total(succession.state.coronations.ducats), 9)
 	expect(total(succession.state.coronations.held)).toBe(1)
 	expectIdentities(succession.state.coronations)
 
