@@ -14,6 +14,7 @@ function deriveProvinceSociety({
 	post,
 	isLand,
 	isEarthImport,
+	statehood,
 }: DeriveProvinceSocietyInput): DerivedProvinceSociety {
 	const timings: StageTiming[] = []
 	const society = SIM_DERIVE.deriveSociety({
@@ -29,7 +30,8 @@ function deriveProvinceSociety({
 		planetRadiusKm: params.planetRadiusKm,
 		leaderLevel: params.targetTechLevel,
 		settledMask: post.settledMask,
-		statehoodMask: post.statehoodMask,
+		statehoodMask: statehood.mask,
+		nations: statehood.nations,
 		agrarianShare: post.agrarianShare,
 		timings,
 	})
@@ -61,7 +63,7 @@ function deriveProvinceSociety({
 					isLand,
 					landmarks,
 				},
-				activeProvinceMask: post.statehoodMask,
+				activeProvinceMask: statehood.mask,
 			}),
 	})
 

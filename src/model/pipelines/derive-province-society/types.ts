@@ -4,6 +4,7 @@ import type { SphereMesh } from "@/model/mesh/types"
 import type { POST_ELEVATION } from "@/model/pipelines/post-elevation"
 import type { GenesisParams } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
+import type { GenesisNationHierarchy } from "@/model/society/types"
 
 export interface DeriveProvinceSocietyInput {
 	isEarthImport: boolean
@@ -13,7 +14,6 @@ export interface DeriveProvinceSocietyInput {
 		ReturnType<typeof POST_ELEVATION.runPostElevationPipeline>,
 		| "coastal"
 		| "settledMask"
-		| "statehoodMask"
 		| "agrarianShare"
 		| "landmarks"
 		| "population"
@@ -23,6 +23,10 @@ export interface DeriveProvinceSocietyInput {
 		| "waterAccess"
 	>
 	isLand: Uint8Array
+	statehood: {
+		nations: GenesisNationHierarchy | undefined
+		mask: Uint8Array | undefined
+	}
 }
 
 type DerivedSociety = ReturnType<typeof SIM_DERIVE.deriveSociety>

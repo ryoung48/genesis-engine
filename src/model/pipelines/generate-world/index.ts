@@ -16,10 +16,10 @@ import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { HAZARDS } from "@/model/geography/terrain/hazards"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
-import { COLONIAL } from "@/model/history/sim/nations/colonial"
+import { CHRONICLE } from "@/model/history/chronicle"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
-import { PLACEMENT } from "@/model/history/sim/nations/placement"
 import { MESH } from "@/model/mesh"
+import { CHRONICLE_SNAPSHOT } from "@/model/pipelines/chronicle-snapshot"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import type {
 	ApplyPeakCompressionParams,
@@ -44,7 +44,6 @@ import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
-import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { GenesisNationHierarchy } from "@/model/society/types"
@@ -602,13 +601,39 @@ function* generateGenesisSteps({
 	})
 
 	const societyStart = performance.now()
+	const chronicleTimings: StageTiming[] = []
+	const chronicle =
+		TECH_LEVEL.hasNations({ leaderLevel: params.targetTechLevel }) &&
+		post.provinces &&
+		post.population
+			? CHRONICLE_SNAPSHOT.generate({
+					source: post.settlementSource,
+					seed: params.seed,
+					requestedYear: post.settlementYear,
+					habitability: post.population.habitability,
+					cache: null,
+					config: CHRONICLE.defaultConfig,
+					timings: chronicleTimings,
+				})
+			: null
 	const provinceSociety = DERIVE_PROVINCE_SOCIETY.deriveProvinceSociety({
 		isEarthImport: false,
 		mesh,
 		params,
 		post,
 		isLand,
+		statehood: {
+			nations: chronicle?.snapshot.nations,
+			mask: chronicle?.snapshot.statehoodMask,
+		},
 	})
+	if (chronicleTimings.length > 0)
+		TIMING.append({
+			stage: "Chronicle",
+			timings: provinceSociety.timings,
+			ms: chronicleTimings.reduce((sum, entry) => sum + entry.ms, 0),
+			children: chronicleTimings,
+		})
 	const societyMs = performance.now() - societyStart
 	onProgress?.("cultures", 77)
 
@@ -682,47 +707,14 @@ function* generateGenesisSteps({
 				}),
 			)
 			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
-			const colonyRoot = new Int32Array(nations.count).fill(-1)
-			const government = {
+			GOVERNMENT.fix({
 				nations,
+				colonyRoot: new Int32Array(nations.count).fill(-1),
 				techLevel: population.techLevel,
 				leadingTechLevel: params.targetTechLevel,
 				seed: params.seed,
 				waterAccess,
-			}
-			GOVERNMENT.settle(government)
-			if (
-				nations.nationColonizer &&
-				nations.governmentType &&
-				population.contactYear &&
-				population.arrivalYear
-			)
-				COLONIAL.assignColonialRelations({
-					seeds: nations.seeds,
-					size: nations.size,
-					assignment: nations.assignment,
-					regionProvince: provinces.regionProvince,
-					regionAdjOffset: mesh.adjOffset,
-					regionAdjList: mesh.adjList,
-					colonialFraction: GOVERNMENT_TABLES.colonialFraction({
-						leadingTechLevel: params.targetTechLevel,
-					}),
-					olderColonyShare: GOVERNMENT_TABLES.olderColonialShare({
-						leadingTechLevel: params.targetTechLevel,
-					}),
-					newestLandShare: COLONIAL.newestLandShare({ leaderLevel }),
-					contactYear: population.contactYear,
-					arrivalYear: population.arrivalYear,
-					nationColonizer: nations.nationColonizer,
-					governmentType: nations.governmentType,
-					colonyRoot,
-					techLevel: population.techLevel,
-					waterAccess,
-					provinceSeeds: provinces.seeds,
-					r_xyz: mesh.r_xyz,
-					maxSpreadRad: PLACEMENT.maxSpreadRad(params.planetRadiusKm),
-				})
-			GOVERNMENT.fix({ ...government, colonyRoot })
+			})
 			return URBANIZATION.computeUrbanization({
 				leaderLevel,
 				provinces,
@@ -901,6 +893,7 @@ function* generateGenesisSteps({
 		provinces: post.provinces,
 		locations: post.locations,
 		nations: provinceSociety.nations,
+		chronicle: chronicle?.cache,
 		cultures: provinceSociety.cultures,
 		heritages: provinceSociety.heritages,
 		religions: provinceSociety.religions,

@@ -1,3 +1,9 @@
+import type {
+	Chronicle,
+	ChronicleConfig,
+	ChronicleLog,
+	ChronicleState,
+} from "@/model/history/chronicle/types"
 import type { GenesisNationHierarchy } from "@/model/society/types"
 
 export interface SizeBin {
@@ -30,10 +36,6 @@ export interface AnchorMeasure {
 export interface SerializableMeasure extends Omit<AnchorMeasure, "seats"> {
 	societyMs: number
 	generationMs: number
-}
-
-export interface CalibrationYearParams {
-	leaderLevel: number
 }
 
 export interface BinOfParams {
@@ -84,4 +86,83 @@ export interface WriteStatsParams {
 
 export interface LogProgressParams {
 	line: string
+}
+
+export interface TieShares {
+	vassalPct: number
+	overlordPct: number
+	alliedPct: number
+	colonyPct: number
+}
+
+export interface StructureCheck {
+	disconnected: number
+	subjectsWithSubjects: number
+	endBeforeStart: number
+	unmatchedEnds: number
+	sampledYears: number
+}
+
+interface WorldAnchorReport extends Omit<AnchorMeasure, "seats"> {
+	year: number
+	ties: TieShares
+	identityMismatches: number
+}
+
+export interface VariantReport {
+	name: string
+	errorsPp: number[]
+	meanPp: number
+	realms: number[]
+	ms: number
+}
+
+export interface AfterWorldReport {
+	seed: number
+	generationMs: number
+	chronicleMsRuns: number[]
+	chronicleMsMedian: number
+	steps: number
+	eventCount: number
+	eventsByKind: Record<string, number>
+	inconclusiveWarShare: number
+	anchors: WorldAnchorReport[]
+	structure: StructureCheck
+	variants: VariantReport[]
+}
+
+export interface MeasureWorldParams {
+	seed: number
+}
+
+export interface TiesParams {
+	state: ChronicleState
+}
+
+export interface StructureParams {
+	chronicle: Chronicle
+	years: number[]
+}
+
+export interface LogsEqualParams {
+	a: ChronicleLog
+	b: ChronicleLog
+}
+
+export interface MedianParams {
+	values: number[]
+}
+
+export interface VariantParams {
+	name: string
+	chronicle: Chronicle
+	config: ChronicleConfig
+}
+
+export interface EventStatsParams {
+	log: ChronicleLog
+}
+
+export interface StateBytesParams {
+	state: ChronicleState
 }

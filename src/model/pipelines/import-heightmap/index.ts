@@ -600,6 +600,7 @@ function importGenesisWorld({
 		params: genesisParams,
 		post,
 		isLand,
+		statehood: { nations: undefined, mask: post.statehoodMask },
 	})
 	TIMING.record({ stage: "Imported province society", startedAt: t0, timings })
 	TIMING.attach({

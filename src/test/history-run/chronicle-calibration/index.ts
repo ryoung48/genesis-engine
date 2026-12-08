@@ -1,25 +1,40 @@
+import { createHash } from "node:crypto"
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs"
 import { dirname } from "node:path"
+import { CHRONICLE } from "@/model/history/chronicle"
+import { CHRONICLE_LOG } from "@/model/history/chronicle/log"
+import { CHRONICLE_REALMS } from "@/model/history/chronicle/realms"
 import { DISTRIBUTION_TARGETS } from "@/model/history/sim/nations/calibration"
 import { DISTRIBUTION_PROJECTION } from "@/model/history/sim/nations/calibration/projection"
+import { CHRONICLE_SNAPSHOT } from "@/model/pipelines/chronicle-snapshot"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
-import { MATH } from "@/model/shared/math/core"
 import { TIMING } from "@/model/shared/timing"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import type {
+	AfterWorldReport,
 	AnchorMeasure,
 	BinOfParams,
-	CalibrationYearParams,
+	EventStatsParams,
 	FamilyErrorParams,
 	FamilyErrorResult,
 	LogProgressParams,
+	LogsEqualParams,
 	MeanParams,
 	MeasureAnchorParams,
+	MeasureWorldParams,
+	MedianParams,
 	SerializableMeasure,
 	SizeBin,
 	SizeErrorParams,
 	SizeErrorResult,
+	StateBytesParams,
+	StructureCheck,
+	StructureParams,
+	TieShares,
+	TiesParams,
+	VariantParams,
+	VariantReport,
 	WorldMeasureParams,
 	WriteStatsParams,
 } from "@/test/history-run/chronicle-calibration/types"
@@ -29,6 +44,8 @@ const STATS_DIR = "stats/chronicle"
 const PROGRESS_LOG = `${STATS_DIR}/progress.log`
 
 const WORLD_SEEDS = [14963991, 1234567, 7654321, 271828, 31415926]
+const SAMPLES_PER_INTERVAL = 20
+const TIMING_RUNS = 5
 const ANCHORS = [1.472, 2.5, 2.855, 3.15, 3.296, 4.1, 4.404, 4.662, 6.19, 7.8]
 
 const BINS: SizeBin[] = [
@@ -44,17 +61,6 @@ const BINS: SizeBin[] = [
 	{ low: 501, high: 800 },
 	{ low: 801, high: Infinity },
 ]
-
-const CALIBRATION_YEARS = {
-	domain: [0.5, 1.4, 2, 2.5, 2.855, 3.15, 3.296, 4.1, 4.404, 4.662, 6.19, 7.8],
-	range: [
-		-10000, -3000, -1000, 2, 476, 867, 1066, 1500, 1600, 1701, 1914, 2025,
-	],
-}
-
-function calibrationYear({ leaderLevel }: CalibrationYearParams): number {
-	return Math.round(MATH.piecewise({ ...CALIBRATION_YEARS, x: leaderLevel }))
-}
 
 function binOf({ units }: BinOfParams): number {
 	const whole = Math.max(1, Math.round(units))
@@ -88,7 +94,7 @@ function sizeError({
 	const projected = DISTRIBUTION_PROJECTION.projectComponent({
 		capacity: Math.max(1, Math.round(totalUnits)),
 		profile: DISTRIBUTION_TARGETS.profile({
-			year: calibrationYear({ leaderLevel }),
+			year: DISTRIBUTION_TARGETS.calibrationYear({ leaderLevel }),
 		}),
 	})
 	const target = new Float64Array(BINS.length)
@@ -213,6 +219,267 @@ function measureGenerated({
 	}
 }
 
+function median({ values }: MedianParams): number {
+	const sorted = values.slice().sort((a, b) => a - b)
+	return sorted[Math.floor(sorted.length / 2)] ?? 0
+}
+
+function ties({ state }: TiesParams): TieShares {
+	const { realms } = state
+	const allied = new Set<number>()
+	for (const key of state.alliances) {
+		const [a, b] = CHRONICLE_REALMS.pairMembers({ key })
+		allied.add(a)
+		allied.add(b)
+	}
+	let living = 0
+	let vassals = 0
+	let overlords = 0
+	let colonies = 0
+	for (let realm = 0; realm < realms.count; realm++) {
+		if (!realms.alive[realm]) continue
+		living++
+		if (realms.tie[realm] === CHRONICLE_REALMS.vassalTie) vassals++
+		if (realms.tie[realm] === CHRONICLE_REALMS.colonyTie) colonies++
+		if (realms.subjects[realm] > 0) overlords++
+	}
+	const pct = (value: number) => (living > 0 ? (100 * value) / living : 0)
+	return {
+		vassalPct: pct(vassals),
+		overlordPct: pct(overlords),
+		alliedPct: pct(allied.size),
+		colonyPct: pct(colonies),
+	}
+}
+
+function structure({ chronicle, years }: StructureParams): StructureCheck {
+	const { graph, log } = chronicle
+	let disconnected = 0
+	let subjectsWithSubjects = 0
+	for (const year of years) {
+		const state = CHRONICLE.stateAt({ chronicle, year })
+		const { realms } = state
+		for (let realm = 0; realm < realms.count; realm++) {
+			if (!realms.alive[realm]) continue
+			if (
+				CHRONICLE_REALMS.members({ state, graph, realm }).length !==
+				realms.provinces[realm]
+			)
+				disconnected++
+			if (realms.overlord[realm] >= 0 && realms.subjects[realm] > 0)
+				subjectsWithSubjects++
+		}
+	}
+	const started = new Map<string, number>()
+	let endBeforeStart = 0
+	let unmatchedEnds = 0
+	const close = (key: string, date: number) => {
+		const start = started.get(key)
+		if (start === undefined) unmatchedEnds++
+		else if (date < start) endBeforeStart++
+		started.delete(key)
+	}
+	for (const event of CHRONICLE_LOG.events({ log })) {
+		const pair = `${Math.min(event.a, event.b)}:${Math.max(event.a, event.b)}`
+		if (event.kind === "alliance-start")
+			started.set(`alliance:${pair}`, event.date)
+		else if (event.kind === "alliance-end")
+			close(`alliance:${pair}`, event.date)
+		else if (event.kind === "vassal-start")
+			started.set(`vassal:${event.a}`, event.date)
+		else if (event.kind === "vassal-end") close(`vassal:${event.a}`, event.date)
+		else if (event.kind === "colony-start")
+			started.set(`colony:${event.a}`, event.date)
+		else if (event.kind === "colony-end") close(`colony:${event.a}`, event.date)
+		else if (event.kind === "war-start") started.set("war", event.date)
+		else if (event.kind === "war-end") close("war", event.date)
+	}
+	return {
+		disconnected,
+		subjectsWithSubjects,
+		endBeforeStart,
+		unmatchedEnds,
+		sampledYears: years.length,
+	}
+}
+
+function logsEqual({ a, b }: LogsEqualParams): boolean {
+	return (
+		a.startYear === b.startYear &&
+		a.stepYears === b.stepYears &&
+		[a.kinds, a.a, a.b, a.c, a.dates, a.groups, a.stepStart].every(
+			(column, i) => {
+				const other = [b.kinds, b.a, b.b, b.c, b.dates, b.groups, b.stepStart][
+					i
+				]
+				return (
+					column.length === other.length &&
+					column.every((value, index) => value === other[index])
+				)
+			},
+		)
+	)
+}
+
+function stateDigest({ state }: StateBytesParams): string {
+	const hash = createHash("sha1")
+	hash.update(Buffer.from(state.owner.buffer))
+	hash.update(JSON.stringify(state.realms))
+	hash.update(JSON.stringify([...state.attitudes].sort((x, y) => x[0] - y[0])))
+	hash.update(JSON.stringify([...state.alliances].sort((x, y) => x - y)))
+	return hash.digest("hex")
+}
+
+function eventStats({ log }: EventStatsParams) {
+	const byKind: Record<string, number> = {}
+	let wars = 0
+	let inconclusive = 0
+	const inconclusiveCode = CHRONICLE_LOG.outcomes.indexOf("inconclusive")
+	for (let index = 0; index < log.kinds.length; index++) {
+		const kind = CHRONICLE_LOG.kinds[log.kinds[index]]
+		byKind[kind] = (byKind[kind] ?? 0) + 1
+		if (kind === "war-end") {
+			wars++
+			if (log.c[index] === inconclusiveCode) inconclusive++
+		}
+	}
+	return { byKind, inconclusiveShare: wars > 0 ? inconclusive / wars : 0 }
+}
+
+function variant({ name, chronicle, config }: VariantParams): VariantReport {
+	const startedAt = performance.now()
+	const run = CHRONICLE.run({
+		graph: chronicle.graph,
+		statehoodYear: chronicle.statehoodYear,
+		anchors: chronicle.anchors,
+		colonialYear: chronicle.colonialYear,
+		seed: chronicle.seed,
+		config,
+		untilYear: chronicle.anchors[chronicle.anchors.length - 1].year,
+	})
+	const ms = performance.now() - startedAt
+	const areaKm2 = Float32Array.from(run.graph.units, (units) => units * 10000)
+	const errors = run.anchors.map((anchor) => {
+		const state = CHRONICLE.stateAt({ chronicle: run, year: anchor.year })
+		return {
+			size: sizeError({
+				areaKm2,
+				assignment: state.owner,
+				seatOf: Int32Array.from(state.realms.seat),
+				leaderLevel: anchor.leaderLevel,
+			}),
+		}
+	})
+	return {
+		name,
+		errorsPp: errors.map(({ size }) => size.errorPp),
+		meanPp: mean({
+			values: errors
+				.filter((_, k) => run.anchors[k].leaderLevel >= 2.5)
+				.map(({ size }) => size.errorPp),
+		}),
+		realms: errors.map(({ size }) => size.realms),
+		ms,
+	}
+}
+
+function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
+	const startedAt = performance.now()
+	const world = GENERATE_WORLD.generateGenesisWorld({
+		params: {
+			...DEFAULT_WORLD_PARAMS,
+			seed,
+			targetTechLevel: ANCHORS[ANCHORS.length - 1],
+			tideLock: null,
+		},
+	})
+	const generationMs = performance.now() - startedAt
+	const cache = world.chronicle
+	if (!cache || !world.population || !world.provinces?.areaKm2)
+		throw new Error("World has no chronicle")
+	const { chronicle, source, built } = cache
+	let previousSeats: Int32Array | null = null
+	let previousIdentity = new Map<number, string>()
+	const anchors = built.levels.map((leaderLevel, k) => {
+		const snapshot = CHRONICLE_SNAPSHOT.snapshot({
+			chronicle,
+			source,
+			seed,
+			year: built.years[k],
+			habitability: world.population!.habitability,
+		})
+		const { seats, ...measure } = measureAnchor({
+			leaderLevel,
+			areaKm2: world.provinces!.areaKm2!,
+			nations: snapshot.nations,
+			previousSeats,
+		})
+		previousSeats = seats
+		const identity = new Map<number, string>()
+		let identityMismatches = 0
+		snapshot.realmOf.forEach((realm, nation) => {
+			const signature = `${snapshot.nations.seeds[nation]}:${snapshot.nations.nameSeeds[nation]}:${[0, 1, 2].map((c) => snapshot.nations.colors[3 * nation + c]).join(",")}`
+			identity.set(realm, signature)
+			const before = previousIdentity.get(realm)
+			if (before !== undefined && before !== signature) identityMismatches++
+		})
+		previousIdentity = identity
+		return {
+			...measure,
+			year: built.years[k],
+			ties: ties({ state: snapshot.state }),
+			identityMismatches,
+		}
+	})
+	const years: number[] = []
+	const edges = [chronicle.log.startYear, ...built.years]
+	for (let i = 1; i < edges.length; i++)
+		for (let j = 0; j < SAMPLES_PER_INTERVAL; j++)
+			years.push(
+				edges[i - 1] +
+					((edges[i] - edges[i - 1]) * (j + 0.5)) / SAMPLES_PER_INTERVAL,
+			)
+	const runs: number[] = []
+	for (let run = 0; run < TIMING_RUNS; run++) {
+		const t0 = performance.now()
+		CHRONICLE.run({
+			graph: chronicle.graph,
+			statehoodYear: chronicle.statehoodYear,
+			anchors: chronicle.anchors,
+			colonialYear: chronicle.colonialYear,
+			seed,
+			config: chronicle.config,
+			untilYear: built.years[built.years.length - 1],
+		})
+		runs.push(performance.now() - t0)
+	}
+	const stats = eventStats({ log: chronicle.log })
+	return {
+		seed,
+		generationMs,
+		chronicleMsRuns: runs,
+		chronicleMsMedian: median({ values: runs }),
+		steps: chronicle.log.stepStart.length,
+		eventCount: chronicle.log.kinds.length,
+		eventsByKind: stats.byKind,
+		inconclusiveWarShare: stats.inconclusiveShare,
+		anchors,
+		structure: structure({ chronicle, years }),
+		variants: [
+			variant({
+				name: "secession-off",
+				chronicle,
+				config: { ...chronicle.config, secessionShare: 0 },
+			}),
+			variant({
+				name: "step-25",
+				chronicle,
+				config: { ...chronicle.config, stepYears: 25 },
+			}),
+		],
+	}
+}
+
 function writeStats({ file, value }: WriteStatsParams): void {
 	mkdirSync(dirname(file), { recursive: true })
 	writeFileSync(file, JSON.stringify(value, null, 1))
@@ -228,13 +495,17 @@ export const CHRONICLE_CALIBRATION = {
 	worldSeeds: WORLD_SEEDS,
 	anchors: ANCHORS,
 	bins: BINS,
-	calibrationYear,
 	binOf,
 	mean,
 	sizeError,
 	familyError,
 	measureAnchor,
 	measureGenerated,
+	measureWorld,
+	logsEqual,
+	structure,
+	stateDigest,
+	median,
 	writeStats,
 	log,
 }
