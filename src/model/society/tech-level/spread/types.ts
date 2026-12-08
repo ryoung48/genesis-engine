@@ -18,6 +18,12 @@ export interface AssignTechLevelParams {
 	leaderLevel: number
 }
 
+export interface CapColoniesParams {
+	seeds: Int32Array
+	nationColonizer: Int32Array
+	techLevel: Float32Array
+}
+
 export interface SmoothRuralParams {
 	provinces: Pick<GenesisProvinces, "adjOffset" | "adjList">
 	levels: Float32Array

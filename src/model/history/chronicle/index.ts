@@ -46,11 +46,23 @@ function advance({ chronicle }: AdvanceParams): void {
 		anchors: chronicle.anchors,
 		year: start + config.stepYears,
 	})
+	const end = start + config.stepYears
+	const anchorIndex = chronicle.anchors.findIndex(
+		(anchor) => anchor.year >= end,
+	)
 	const ctx: StepContext = {
 		chronicle,
 		start,
 		dt: config.stepYears,
 		targets,
+		capacity:
+			chronicle.graph.capacity[
+				Math.min(
+					chronicle.graph.capacity.length - 1,
+					anchorIndex < 0 ? chronicle.anchors.length - 1 : anchorIndex,
+				)
+			],
+		realmCapacity: new Map(),
 		colony: CHRONICLE_SUBJECTS.colonyBudget({
 			chronicle,
 			level: targets.level,

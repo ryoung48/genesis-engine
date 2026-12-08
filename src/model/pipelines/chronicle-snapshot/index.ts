@@ -13,6 +13,7 @@ import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
 import type {
 	AdvanceChronicleParams,
+	AnchorCapacityParams,
 	AnchorsParams,
 	BuildGraphParams,
 	BuiltAnchors,
@@ -27,6 +28,7 @@ import type {
 } from "@/model/pipelines/chronicle-snapshot/types"
 import { SETTLEMENT_AT } from "@/model/pipelines/settlement-at"
 import { TIMING } from "@/model/shared/timing"
+import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { STATEHOOD_DATES } from "@/model/society/migration/statehood-dates"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_START } from "@/model/society/tech-level/start-year"
@@ -87,6 +89,24 @@ function anchors({
 	return all
 }
 
+function anchorCapacity({
+	source,
+	built,
+	units,
+	index,
+}: AnchorCapacityParams): Float64Array {
+	const field = FARMING_WAY_OF_LIFE.wayOfLife({
+		farming: source.farming,
+		graph: source.provinces,
+		year: built.years[index],
+		leaderLevel: built.levels[index],
+	})
+	return Float64Array.from(
+		units,
+		(size, province) => size * field.density[province],
+	)
+}
+
 function buildGraph({ source }: BuildGraphParams): ChronicleGraph {
 	const { provinces, migration } = source
 	return {
@@ -97,6 +117,7 @@ function buildGraph({ source }: BuildGraphParams): ChronicleGraph {
 			provinces.areaKm2 as Float32Array,
 			(area) => area / 10000,
 		),
+		capacity: [],
 		landmassId: provinces.landmassId,
 		waterAccess: provinces.waterAccess,
 		maturity: Float32Array.from(migration.arrivalYear, (year) => -year),
@@ -163,6 +184,10 @@ function advance({
 		graph: source.provinces,
 		seed,
 	})
+	for (let index = graph.capacity.length; index < built.masks.length; index++)
+		graph.capacity.push(
+			anchorCapacity({ source, built, units: graph.units, index }),
+		)
 	const list = chronicleAnchors({ graph, built })
 	return previous
 		? CHRONICLE.extend({
@@ -280,7 +305,7 @@ function generate({
 			}),
 	})
 	return {
-		cache: { source, built, chronicle },
+		cache: { source, built, chronicle, year: requestedYear },
 		snapshot: TIMING.measure({
 			stage: "chronicle snapshot",
 			timings,

@@ -26,6 +26,13 @@ export interface BuildGraphParams {
 	source: SettlementSource
 }
 
+export interface AnchorCapacityParams {
+	source: SettlementSource
+	built: BuiltAnchors
+	units: Float64Array
+	index: number
+}
+
 export interface ChronicleAnchorsParams {
 	graph: ChronicleGraph
 	built: BuiltAnchors
@@ -75,6 +82,7 @@ export interface ChronicleCache {
 	source: SettlementSource
 	built: BuiltAnchors
 	chronicle: Chronicle
+	year: number
 }
 
 export interface GenerateChronicleParams {

@@ -93,6 +93,19 @@ export interface TieShares {
 	overlordPct: number
 	alliedPct: number
 	colonyPct: number
+	colonyCount: number
+	colonyLandPct: number
+}
+
+export interface ColonyDrops {
+	chronicle: number
+	final: number
+	dropped: number
+}
+
+export interface ColonyDropsParams {
+	seed: number
+	leaderLevel: number
 }
 
 export interface StructureCheck {
@@ -127,7 +140,7 @@ export interface AfterWorldReport {
 	eventsByKind: Record<string, number>
 	inconclusiveWarShare: number
 	anchors: WorldAnchorReport[]
-	finalColonizers: Record<string, number>
+	colonyDrops: Record<string, ColonyDrops>
 	structure: StructureCheck
 	variants: VariantReport[]
 }

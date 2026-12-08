@@ -27,6 +27,7 @@ export interface ChronicleGraph {
 	landmassId: Int32Array
 	waterAccess: Uint8Array
 	maturity: Float32Array
+	capacity: Float64Array[]
 	provinceSeeds: Int32Array
 	r_xyz: Float32Array
 	maxSpreadRad: number
@@ -151,6 +152,8 @@ export interface StepContext {
 	dt: number
 	targets: SteeringTargets
 	colony: ColonyBudget
+	capacity: Float64Array
+	realmCapacity: Map<number, number>
 }
 
 export interface LandOrderParams {

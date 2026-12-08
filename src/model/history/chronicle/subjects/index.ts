@@ -2,8 +2,10 @@ import { CHRONICLE_GOVERNMENT } from "@/model/history/chronicle/government"
 import { CHRONICLE_LOG } from "@/model/history/chronicle/log"
 import { CHRONICLE_REALMS } from "@/model/history/chronicle/realms"
 import type {
+	CapacityOfParams,
 	ColonyBudgetParams,
 	IndependenceParams,
+	OutranksParams,
 	ReleaseParams,
 	SettleParams,
 } from "@/model/history/chronicle/subjects/types"
@@ -12,6 +14,31 @@ import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 
 const SUBJECT_LIFESPAN_YEARS = 220
+const COLONIZER_CAPACITY_RATIO = 2
+const COLONY_CAPACITY_RATIO = 1
+
+function capacityOf({ ctx, realm }: CapacityOfParams): number {
+	const cached = ctx.realmCapacity.get(realm)
+	if (cached !== undefined) return cached
+	const { state, graph } = ctx.chronicle
+	const total = CHRONICLE_REALMS.capacityOf({
+		state,
+		graph,
+		realm,
+		capacity: ctx.capacity,
+	})
+	ctx.realmCapacity.set(realm, total)
+	return total
+}
+
+function outranks({ ctx, colonizer, realm, ratio }: OutranksParams) {
+	const { realms } = ctx.chronicle.state
+	return (
+		ctx.chronicle.graph.maturity[realms.seat[colonizer]] >
+			ctx.chronicle.graph.maturity[realms.seat[realm]] &&
+		capacityOf({ ctx, realm: colonizer }) > ratio * capacityOf({ ctx, realm })
+	)
+}
 
 function colonyBudget({ chronicle, level }: ColonyBudgetParams) {
 	const { realms } = chronicle.state
@@ -87,6 +114,12 @@ function chooseColonizer({ ctx, realm }: SettleParams): number {
 			other !== realm &&
 			realms.overlord[other] < 0 &&
 			realms.provinces[other] >= COLONIAL.minColonizerProvinces &&
+			outranks({
+				ctx,
+				colonizer: other,
+				realm,
+				ratio: COLONIZER_CAPACITY_RATIO,
+			}) &&
 			graph.waterAccess[realms.seat[other]] >= 2 &&
 			GOVERNMENT_CATALOG.familyOfIndex(realms.government[other]) !== "tribal"
 		)
@@ -119,7 +152,16 @@ function settle({ ctx, realm, colonizer }: SettleParams): void {
 	if (ctx.colony.held >= ctx.colony.budget) return
 	const chosen =
 		colonizer >= 0 ? colonizer : chooseColonizer({ ctx, realm, colonizer })
-	if (chosen < 0) return
+	if (
+		chosen < 0 ||
+		!outranks({
+			ctx,
+			colonizer: chosen,
+			realm,
+			ratio: COLONIZER_CAPACITY_RATIO,
+		})
+	)
+		return
 	ctx.colony.held += realms.provinces[realm]
 	CHRONICLE_LOG.record({
 		chronicle,
@@ -150,6 +192,18 @@ function independence({ ctx }: IndependenceParams): void {
 	for (let realm = 0; realm < realms.count; realm++) {
 		if (!realms.alive[realm] || realms.overlord[realm] < 0) continue
 		const isColony = realms.tie[realm] === CHRONICLE_REALMS.colonyTie
+		if (
+			isColony &&
+			!outranks({
+				ctx,
+				colonizer: realms.overlord[realm],
+				realm,
+				ratio: COLONY_CAPACITY_RATIO,
+			})
+		) {
+			endTie({ ctx, realm })
+			continue
+		}
 		if (chronicle.runtime.random() >= (isColony ? shed : chance)) continue
 		endTie({ ctx, realm })
 	}

@@ -3,6 +3,7 @@ import type {
 	AlliesParams,
 	BordersParams,
 	BumpParams,
+	CapacityParams,
 	CreateStateParams,
 	FamilyParams,
 	GovernmentFamilySlot,
@@ -234,6 +235,13 @@ function members({ state, graph, realm }: MembersParams): number[] {
 	return list
 }
 
+function capacityOf({ state, graph, realm, capacity }: CapacityParams): number {
+	let total = 0
+	for (const province of members({ state, graph, realm }))
+		total += capacity[province]
+	return total
+}
+
 function bordersOf({ state, graph, provinces }: BordersParams): Set<number> {
 	const borders = new Set<number>()
 	for (const p of provinces)
@@ -264,5 +272,6 @@ export const CHRONICLE_REALMS = {
 	setAlliance,
 	alliesOf,
 	members,
+	capacityOf,
 	bordersOf,
 }

@@ -19,3 +19,15 @@ export interface ColonyBudgetParams {
 	chronicle: Chronicle
 	level: number
 }
+
+export interface CapacityOfParams {
+	ctx: StepContext
+	realm: number
+}
+
+export interface OutranksParams {
+	ctx: StepContext
+	colonizer: number
+	realm: number
+	ratio: number
+}

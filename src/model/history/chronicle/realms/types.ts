@@ -37,6 +37,10 @@ export interface RealmParams {
 	realm: number
 }
 
+export interface CapacityParams extends MembersParams {
+	capacity: Float64Array
+}
+
 export interface MembersParams {
 	state: ChronicleState
 	graph: ChronicleGraph

@@ -15,6 +15,8 @@ import type {
 	AfterWorldReport,
 	AnchorMeasure,
 	BinOfParams,
+	ColonyDrops,
+	ColonyDropsParams,
 	EventStatsParams,
 	FamilyErrorParams,
 	FamilyErrorResult,
@@ -45,6 +47,7 @@ const STATS_DIR = "stats/chronicle"
 const PROGRESS_LOG = `${STATS_DIR}/progress.log`
 
 const WORLD_SEEDS = [14963991, 1234567, 7654321, 271828, 31415926]
+const COLONY_LEVELS = [4.662, 6.19, 7.8]
 const SAMPLES_PER_INTERVAL = 20
 const TIMING_RUNS = 5
 const ANCHORS = [1.472, 2.5, 2.855, 3.15, 3.296, 4.1, 4.404, 4.662, 6.19, 7.8]
@@ -240,8 +243,13 @@ function ties({ state }: TiesParams): TieShares {
 	let vassals = 0
 	let overlords = 0
 	let colonies = 0
+	let colonyProvinces = 0
+	let provinces = 0
 	for (let realm = 0; realm < realms.count; realm++) {
 		if (!realms.alive[realm]) continue
+		provinces += realms.provinces[realm]
+		if (realms.tie[realm] === CHRONICLE_REALMS.colonyTie)
+			colonyProvinces += realms.provinces[realm]
 		living++
 		if (realms.tie[realm] === CHRONICLE_REALMS.vassalTie) vassals++
 		if (realms.tie[realm] === CHRONICLE_REALMS.colonyTie) colonies++
@@ -253,6 +261,8 @@ function ties({ state }: TiesParams): TieShares {
 		overlordPct: pct(overlords),
 		alliedPct: pct(allied.size),
 		colonyPct: pct(colonies),
+		colonyCount: colonies,
+		colonyLandPct: provinces > 0 ? (100 * colonyProvinces) / provinces : 0,
 	}
 }
 
@@ -391,6 +401,26 @@ function finalColonizerCount({ nations }: FinalColonizersParams): number {
 	return Array.from(nations?.nationColonizer ?? []).filter((c) => c >= 0).length
 }
 
+function colonyDrops({ seed, leaderLevel }: ColonyDropsParams): ColonyDrops {
+	const world = GENERATE_WORLD.generateGenesisWorld({
+		params: {
+			...DEFAULT_WORLD_PARAMS,
+			seed,
+			targetTechLevel: leaderLevel,
+			tideLock: null,
+		},
+	})
+	const cache = world.chronicle
+	if (!cache) throw new Error("World has no chronicle")
+	const state = CHRONICLE.stateAt({
+		chronicle: cache.chronicle,
+		year: cache.built.years[cache.built.levels.indexOf(leaderLevel)],
+	})
+	const chronicle = ties({ state }).colonyCount
+	const final = finalColonizerCount({ nations: world.nations })
+	return { chronicle, final, dropped: chronicle - final }
+}
+
 function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
 	const startedAt = performance.now()
 	const world = GENERATE_WORLD.generateGenesisWorld({
@@ -402,19 +432,12 @@ function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
 		},
 	})
 	const generationMs = performance.now() - startedAt
-	const finalColonizers: Record<string, number> = {
-		"7.8": finalColonizerCount({ nations: world.nations }),
-		"6.19": finalColonizerCount({
-			nations: GENERATE_WORLD.generateGenesisWorld({
-				params: {
-					...DEFAULT_WORLD_PARAMS,
-					seed,
-					targetTechLevel: 6.19,
-					tideLock: null,
-				},
-			}).nations,
-		}),
-	}
+	const colonyReport: Record<string, ColonyDrops> = Object.fromEntries(
+		COLONY_LEVELS.map((leaderLevel) => [
+			String(leaderLevel),
+			colonyDrops({ seed, leaderLevel }),
+		]),
+	)
 	const cache = world.chronicle
 	if (!cache || !world.population || !world.provinces?.areaKm2)
 		throw new Error("World has no chronicle")
@@ -488,7 +511,7 @@ function measureWorld({ seed }: MeasureWorldParams): AfterWorldReport {
 		eventsByKind: stats.byKind,
 		inconclusiveWarShare: stats.inconclusiveShare,
 		anchors,
-		finalColonizers,
+		colonyDrops: colonyReport,
 		structure: structure({ chronicle, years }),
 		variants: [
 			variant({

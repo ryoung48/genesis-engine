@@ -2,6 +2,7 @@ import { MATH } from "@/model/shared/math/core"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import type {
 	AssignTechLevelParams,
+	CapColoniesParams,
 	SmoothRuralParams,
 	StretchParams,
 	WayOfLifeCapsParams,
@@ -178,6 +179,21 @@ function wayOfLifeCaps({
 	})
 }
 
+const COLONY_LEVEL_GAP = 0.01
+
+function capColonies({
+	seeds,
+	nationColonizer,
+	techLevel,
+}: CapColoniesParams): void {
+	for (let nation = 0; nation < nationColonizer.length; nation++) {
+		const colonizer = nationColonizer[nation]
+		if (colonizer < 0) continue
+		const ceiling = techLevel[seeds[colonizer]] - COLONY_LEVEL_GAP
+		if (techLevel[seeds[nation]] > ceiling) techLevel[seeds[nation]] = ceiling
+	}
+}
+
 function assign({
 	provinces,
 	population,
@@ -223,4 +239,4 @@ function assign({
 	})
 }
 
-export const TECH_SPREAD = { assign }
+export const TECH_SPREAD = { assign, capColonies }

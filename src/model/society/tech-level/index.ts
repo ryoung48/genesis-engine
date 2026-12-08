@@ -237,6 +237,7 @@ export const TECH_LEVEL = {
 	describe,
 	realmLevels,
 	assign: TECH_SPREAD.assign,
+	capColonies: TECH_SPREAD.capColonies,
 	defaultTarget: DEFAULT_LEADER_LEVEL,
 	sizeAnchors: SIZE_ANCHORS,
 }

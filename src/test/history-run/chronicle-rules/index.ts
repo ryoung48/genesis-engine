@@ -38,6 +38,7 @@ function lattice({ count, chord }: LatticeParams): ChronicleGraph {
 		landmassId: new Int32Array(count),
 		waterAccess: new Uint8Array(count).fill(2),
 		maturity: Float32Array.from({ length: count }, (_, p) => -p),
+		capacity: [Float64Array.from({ length: count }, (_, p) => 1 + (p % 3))],
 		provinceSeeds: Int32Array.from({ length: count }, (_, p) => p),
 		r_xyz: new Float32Array(3 * count),
 		maxSpreadRad: 0.1,

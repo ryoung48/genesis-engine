@@ -455,7 +455,8 @@ function fix({
 		const colonizer = nationColonizer[nation]
 		if (
 			colonizer >= 0 &&
-			techLevel[seeds[colonizer]] <= techLevel[seeds[nation]]
+			(techLevel[seeds[colonizer]] <= techLevel[seeds[nation]] ||
+				techLevel[seeds[colonizer]] < TRIBAL_FLOOR)
 		)
 			nationColonizer[nation] = -1
 	}

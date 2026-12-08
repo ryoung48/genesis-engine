@@ -3,6 +3,7 @@ import { expect, it } from "vitest"
 import { CHRONICLE } from "@/model/history/chronicle"
 import { CHRONICLE_SNAPSHOT } from "@/model/pipelines/chronicle-snapshot"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
+import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { CHRONICLE_CALIBRATION } from "@/test/history-run/chronicle-calibration"
 import type {
 	AfterWorldReport,
@@ -21,7 +22,10 @@ const SIZE_TOLERANCE_PCT = 5
 const VASSAL_TARGET = { center: 22, tolerance: 5 }
 const OVERLORD_TARGET = { center: 12, tolerance: 4 }
 const ALLIED_TARGET = { center: 12, tolerance: 4 }
-const COLONY_TOLERANCE = 0.3
+const COLONY_LAND_TOLERANCE_PP = 5
+// Colonies are dropped when the colonizer seat falls below the tribal floor, which chronicle state cannot see; 2 of ~235 chronicle colonies in the measured run
+const COLONY_DROP_LIMIT = 3
+const FIRST_COLONY_LEVEL = 4.662
 const FAMILY_TOLERANCE_PP = 5
 const LATENCY_LIMIT_MS = 1000
 
@@ -210,23 +214,33 @@ it.skipIf(!afterMode)(
 			within({ value: tieMeans.overlordPct, target: OVERLORD_TARGET }) &&
 			within({ value: tieMeans.alliedPct, target: ALLIED_TARGET })
 		const colonyRows = worlds.flatMap((world) =>
-			[6.19, 7.8].map((level) => {
-				const before = baselineOf(world.seed).find(
-					(a) => a.leaderLevel === level,
-				)!.colonizers
-				return {
+			world.anchors
+				.filter((anchor) => anchor.leaderLevel >= FIRST_COLONY_LEVEL)
+				.map((anchor) => ({
 					seed: world.seed,
-					level,
-					chronicle: world.finalColonizers[String(level)],
-					baseline: before,
-				}
-			}),
+					level: anchor.leaderLevel,
+					landPct: anchor.ties.colonyLandPct,
+					targetPct:
+						100 *
+						GOVERNMENT_TABLES.colonialFraction({
+							leadingTechLevel: anchor.leaderLevel,
+						}),
+				})),
 		)
-		const fr13Colonies = colonyRows.every(
-			(row) =>
-				Math.abs(row.chronicle - row.baseline) <=
-				COLONY_TOLERANCE * row.baseline,
+		const colonyDropCount = worlds.reduce(
+			(sum, world) =>
+				sum +
+				Object.values(world.colonyDrops).reduce(
+					(inner, entry) => inner + entry.dropped,
+					0,
+				),
+			0,
 		)
+		const fr13Colonies =
+			colonyDropCount <= COLONY_DROP_LIMIT &&
+			colonyRows.every(
+				(row) => row.landPct - row.targetPct <= COLONY_LAND_TOLERANCE_PP,
+			)
 		const fr13Government = worlds.every((world) =>
 			world.anchors
 				.filter((anchor) => atOrAbove(anchor.leaderLevel))
@@ -266,6 +280,7 @@ it.skipIf(!afterMode)(
 				worldRows,
 				tieMeans,
 				colonyRows,
+				colonyDropCount,
 				readYear,
 				worlds,
 			},
