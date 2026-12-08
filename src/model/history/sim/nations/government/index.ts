@@ -1,6 +1,10 @@
 import type {
 	AssignGovernmentParams,
 	AssignTypesParams,
+	DrawFamily,
+	DrawGovernmentParams,
+	DrawTable,
+	DrawTableParams,
 	FamilyEligibilityParams,
 	FixGovernmentParams,
 	GovernmentInputs,
@@ -224,6 +228,52 @@ function assign(params: AssignGovernmentParams): Uint8Array {
 		for (const realm of group) remaining.delete(realm)
 	}
 	return result
+}
+
+function drawTable({ leadingTechLevel }: DrawTableParams): DrawTable {
+	const family = (column: GovernmentFamily, share: number): DrawFamily => ({
+		family: column,
+		share,
+		options: GOVERNMENT_TABLES.typeShares({
+			family: column,
+			leadingTechLevel,
+		}).map(({ column: type, share: typeShare }) => ({
+			type,
+			share: typeShare,
+		})),
+	})
+	return {
+		leadingTechLevel,
+		families: GOVERNMENT_TABLES.familyShares({ leadingTechLevel }).map(
+			({ column, share }) => family(column, share),
+		),
+		colonial: family("colonial", 1),
+	}
+}
+
+function draw({ table, size, colony, rng }: DrawGovernmentParams): number {
+	const realm = { nation: -1, capital: -1, size, waterAccess: 0 }
+	const techLevel = table.leadingTechLevel
+	const eligible = (colony ? [table.colonial] : table.families)
+		.filter(({ family }) => allowsFamily({ realm, family, techLevel }))
+		.map((group) => ({
+			...group,
+			options: group.options.filter(
+				({ type, share }) =>
+					share > 0 && allowsType({ realm, type, techLevel }),
+			),
+		}))
+		.filter(({ options }) => options.length > 0)
+	const group =
+		rng.weightedChoice(
+			eligible.map((entry) => ({ v: entry, w: entry.share })),
+		) ?? eligible[0]
+	if (!group) return GOVERNMENT_CATALOG.indexOf("absolute_monarchy")
+	const type =
+		rng.weightedChoice(
+			group.options.map((option) => ({ v: option.type, w: option.share })),
+		) ?? group.options[0].type
+	return GOVERNMENT_CATALOG.indexOf(type)
 }
 
 function swap({
@@ -451,4 +501,11 @@ function writeProvinceTypes({
 	}
 }
 
-export const GOVERNMENT = { assign, settle, fix, writeProvinceTypes }
+export const GOVERNMENT = {
+	assign,
+	drawTable,
+	draw,
+	settle,
+	fix,
+	writeProvinceTypes,
+}

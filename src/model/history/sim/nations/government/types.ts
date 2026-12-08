@@ -94,3 +94,31 @@ export interface RerollGovernmentParams {
 	colony: boolean
 	rng: SharedRng
 }
+
+export interface DrawTableParams {
+	leadingTechLevel: number
+}
+
+interface DrawOption {
+	type: GovernmentType
+	share: number
+}
+
+export interface DrawFamily {
+	family: GovernmentFamily
+	share: number
+	options: DrawOption[]
+}
+
+export interface DrawTable {
+	leadingTechLevel: number
+	families: DrawFamily[]
+	colonial: DrawFamily
+}
+
+export interface DrawGovernmentParams {
+	table: DrawTable
+	size: number
+	colony: boolean
+	rng: SharedRng
+}

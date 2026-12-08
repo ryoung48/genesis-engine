@@ -7,9 +7,9 @@ import { GENDER_SYSTEM } from "@/model/history/sim/gender-system"
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import { HERITAGE } from "@/model/history/sim/heritage"
 import { NATIONS } from "@/model/history/sim/nations"
+import { DISTRIBUTION_TARGETS } from "@/model/history/sim/nations/calibration"
 import { RELIGION } from "@/model/history/sim/religion"
 import { RELIGION_GENDER } from "@/model/history/sim/religion/gender"
-import { MATH } from "@/model/shared/math/core"
 import { TIMING } from "@/model/shared/timing"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 
@@ -56,7 +56,9 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 			// layer from the earth-history engine (src/model/history/record/),
 			// not the procedural flood-fill nation/government generator.
 			const isEarthImportRaster = !!params.provinces.realIds
-			if (!isEarthImportRaster && !hasNations) {
+			if (params.nations) {
+				nations = params.nations
+			} else if (!isEarthImportRaster && !hasNations) {
 				nations = NATIONS.emptyPartition(provinceCount)
 			} else if (hasNations && !isEarthImportRaster) {
 				const provinces = params.provinces
@@ -77,19 +79,9 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 							habitability: population.habitability,
 							r_xyz: params.r_xyz,
 							seed: params.seed,
-							calibrationYear: Math.round(
-								MATH.piecewise({
-									domain: [
-										0.5, 1.4, 2, 2.5, 2.855, 3.15, 3.296, 4.1, 4.404, 4.662,
-										6.19, 7.8,
-									],
-									range: [
-										-10000, -3000, -1000, 2, 476, 867, 1066, 1500, 1600, 1701,
-										1914, 2025,
-									],
-									x: params.leaderLevel,
-								}),
-							),
+							calibrationYear: DISTRIBUTION_TARGETS.calibrationYear({
+								leaderLevel: params.leaderLevel,
+							}),
 							planetRadiusKm: params.planetRadiusKm,
 							activeMask: statehoodMask,
 							agrarian: params.agrarianShare ?? null,

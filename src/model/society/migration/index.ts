@@ -1033,6 +1033,9 @@ function growHeld({
 			budgets[provinces.landmassId[province]]
 	const heap = new PriorityHeap<number>()
 	let taken = mask.reduce((total, held) => total + held, 0)
+	if (budgets.length)
+		for (let p = 0; p < provinces.count; p++)
+			if (mask[p]) used[provinces.landmassId[p]]++
 	for (const source of sources)
 		if (settled[source] && cost[source] > 0) {
 			cost[source] = 0
@@ -1081,6 +1084,7 @@ function heldCore({
 	heldWeight,
 	activeCradles,
 	fallbackSource,
+	required,
 	count,
 	r_xyz,
 	planetRadiusKm,
@@ -1099,7 +1103,9 @@ function heldCore({
 	for (let p = 0; p < provinces.count; p++)
 		if (settled[p] && provinces.landmassId[p] >= 0)
 			weights[provinces.landmassId[p]] += heldWeight[p]
-	const mask = new Uint8Array(provinces.count)
+	const mask = Uint8Array.from(required)
+	const claimed: number[] = []
+	for (let p = 0; p < provinces.count; p++) if (required[p]) claimed.push(p)
 	const shared = {
 		provinces,
 		suitability,
@@ -1111,7 +1117,7 @@ function heldCore({
 	}
 	growHeld({
 		...shared,
-		sources: seeds.length ? seeds : [fallbackSource],
+		sources: [...claimed, ...(seeds.length ? seeds : [fallbackSource])],
 		budgets: apportion({ weights, count }),
 	})
 	const held: number[] = []

@@ -4,9 +4,12 @@ import { COLORING } from "@/model/history/sim/nations/coloring"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
 import type {
+	AssembleNationsParams,
 	BuildNationPlanParams,
+	BuildTitlesParams,
 	ComputeNationsParams,
 	IntegerMassParams,
+	SeatNameSeedsParams,
 	SpreadBucketSizesParams,
 } from "@/model/history/sim/nations/types"
 import { IDENTITY_SEEDS } from "@/model/shared/random/identity-seeds"
@@ -48,15 +51,12 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 	}
 	if (activeCount === 0) return emptyPartition(provinceCount)
 
-	const titles = DEJURE.build({
-		adjOffset: provinces.adjOffset,
-		adjList: provinces.adjList,
+	const { titles, titleMembers } = buildTitles({
+		provinces,
 		active,
 		habitability,
 		waterAccess,
-		provinceCount,
 	})
-	const titleMembers = DEJURE.membersOf({ titles, provinceCount })
 	const plan = buildNationPlan({
 		total: activeCount,
 		nationPercentages: params.nationPercentages,
@@ -125,6 +125,61 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 
 	compactZeroSizeNations({ seeds, sizes, assignment })
 
+	const nationTypes = GOVERNMENT.assign({
+		seeds,
+		size: Int32Array.from(sizes),
+		leadingTechLevel: params.leadingTechLevel,
+		waterAccess,
+		migrationWave: params.migrationWave,
+		seed: params.seed,
+	})
+	return assemble({
+		provinces,
+		titles,
+		titleMembers,
+		habitability,
+		assignment,
+		seeds,
+		sizes,
+		nationTypes,
+		nationColonizer: new Int32Array(seeds.length).fill(-1),
+		waterAccess,
+		seed: params.seed,
+	})
+}
+
+function buildTitles({
+	provinces,
+	active,
+	habitability,
+	waterAccess,
+}: BuildTitlesParams) {
+	const provinceCount = provinces.count
+	const titles = DEJURE.build({
+		adjOffset: provinces.adjOffset,
+		adjList: provinces.adjList,
+		active,
+		habitability,
+		waterAccess,
+		provinceCount,
+	})
+	return { titles, titleMembers: DEJURE.membersOf({ titles, provinceCount }) }
+}
+
+function assemble({
+	provinces,
+	titles,
+	titleMembers,
+	habitability,
+	assignment,
+	seeds,
+	sizes,
+	nationTypes,
+	nationColonizer,
+	waterAccess,
+	seed,
+}: AssembleNationsParams): GenesisNationHierarchy {
+	const provinceCount = provinces.count
 	const nationCount = seeds.length
 	const size = Int32Array.from(sizes)
 
@@ -215,37 +270,18 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 	})
 
 	const governmentType = new Uint8Array(provinceCount)
-	const nationColonizer = new Int32Array(nationCount).fill(-1)
-	const { leadingTechLevel } = params
-	const nationTypes = GOVERNMENT.assign({
-		seeds,
-		size,
-		leadingTechLevel,
-		waterAccess,
-		migrationWave: params.migrationWave,
-		seed: params.seed,
-	})
 	GOVERNMENT.writeProvinceTypes({ assignment, nationTypes, governmentType })
 
 	return {
 		assignment,
 		seeds: new Int32Array(seeds),
 		languageSeeds: new Int32Array(0),
-		nameSeeds: IDENTITY_SEEDS.buildIdentitySeeds({
-			count: nationCount,
-			seed: params.seed + 4103,
-		}),
+		nameSeeds: seatNameSeeds({ provinceCount, seeds, seed }),
 		count: nationCount,
 		adjOffset,
 		adjList,
 		size,
-		colors: COLORING.nationColorsFromProvinces({
-			nationCount,
-			seeds,
-			provinceColors: provinces.colors,
-			adjOffset,
-			adjList,
-		}),
+		colors: COLORING.seatColors({ seeds, provinceColors: provinces.colors }),
 		parent,
 		depth,
 		childOffset,
@@ -256,6 +292,18 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		governmentType,
 		nationColonizer,
 	}
+}
+
+function seatNameSeeds({
+	provinceCount,
+	seeds,
+	seed,
+}: SeatNameSeedsParams): Int32Array {
+	const all = IDENTITY_SEEDS.buildIdentitySeeds({
+		count: provinceCount,
+		seed: seed + 4103,
+	})
+	return Int32Array.from(seeds, (seat) => all[seat])
 }
 
 function compactZeroSizeNations(params: {
@@ -423,5 +471,7 @@ function emptyPartition(nodeCount: number): GenesisNationHierarchy {
 
 export const NATIONS = {
 	computeNations,
+	assemble,
+	buildTitles,
 	emptyPartition,
 }

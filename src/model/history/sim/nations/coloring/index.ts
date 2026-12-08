@@ -4,6 +4,7 @@ import type {
 	GroupByNationParams,
 	NationColorForParams,
 	NationColorsFromProvincesParams,
+	SeatColorsParams,
 } from "@/model/history/sim/nations/coloring/types"
 
 function groupByNation({
@@ -79,6 +80,14 @@ function nationColorsFromProvinces(
 	return colors
 }
 
+function seatColors({ seeds, provinceColors }: SeatColorsParams): Float32Array {
+	const colors = new Float32Array(seeds.length * 3)
+	for (let nation = 0; nation < seeds.length; nation++)
+		for (let channel = 0; channel < 3; channel++)
+			colors[3 * nation + channel] = provinceColors[3 * seeds[nation] + channel]
+	return colors
+}
+
 function nationColorFor({
 	baseColor,
 	neighborColors,
@@ -145,4 +154,5 @@ export const COLORING = {
 	groupByNation,
 	nationColorsFromProvinces,
 	nationColorFor,
+	seatColors,
 }

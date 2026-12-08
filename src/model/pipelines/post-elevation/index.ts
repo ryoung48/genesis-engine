@@ -33,7 +33,6 @@ import { SHORE_EXPOSURE } from "@/model/geography/terrain/shore/exposure"
 import type { ShoreExposure } from "@/model/geography/terrain/shore/exposure/types"
 import { SOILS } from "@/model/geography/terrain/soils"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
-import { TARGET_PROFILE } from "@/model/history/sim/targets"
 import { OFF_PATH } from "@/model/pipelines/post-elevation/off-path"
 import type { OffPathTerrainInputs } from "@/model/pipelines/post-elevation/off-path/types"
 import { TIDAL } from "@/model/pipelines/post-elevation/tidal"
@@ -41,6 +40,8 @@ import type {
 	PostPipelineInput,
 	PostPipelineOutput,
 } from "@/model/pipelines/post-elevation/types"
+import { SETTLEMENT_AT } from "@/model/pipelines/settlement-at"
+import type { SettlementSource } from "@/model/pipelines/settlement-at/types"
 import type { GenesisWorld } from "@/model/pipelines/types"
 import { STATS } from "@/model/shared/math/stats"
 import { PARALLEL } from "@/model/shared/parallel"
@@ -49,7 +50,6 @@ import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
 import { FARMING } from "@/model/society/farming"
-import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
 import { DESOLATE_CROSSINGS } from "@/model/society/migration/desolate-crossings"
@@ -63,13 +63,6 @@ import type { GenesisProvinces } from "@/model/society/types"
 const LAKE_RETENTION_THRESHOLD = 100
 
 const MIGRATION_HORIZON_YEAR = 10000
-
-const AGRARIAN_PREFERENCE_FLOOR = 0.05
-
-// States prefer farming and herding land but may still take foraging land.
-function agrarianPreference(share: number): number {
-	return AGRARIAN_PREFERENCE_FLOOR + (1 - AGRARIAN_PREFERENCE_FLOOR) * share
-}
 
 function reconcileClosedWaterBodies(params: {
 	isLand: Uint8Array
@@ -1054,7 +1047,6 @@ function runPostElevationPipeline(
 	// ── Population ─────────────────────────────────────────────────────
 	t0 = performance.now()
 	const leaderLevel = params.targetTechLevel
-	const stateHeld = TECH_LEVEL.stateHeld({ leaderLevel })
 	const startYear = TECH_START.startYear({
 		farming: farming.startClock,
 		areaKm2: migration.areaKm2,
@@ -1063,83 +1055,33 @@ function runPostElevationPipeline(
 		leaderLevel,
 	})
 
-	let actualSettlementWave = 1
-	const settledMask: Uint8Array = new Uint8Array(provinces.count)
-	let statehoodMask: Uint8Array | undefined
-	let agrarianShare: Float32Array | undefined
-	const wayOfLife = cradles
-		? FARMING_WAY_OF_LIFE.wayOfLife({
-				farming,
-				graph: provinces,
-				year: startYear,
-				leaderLevel,
-			})
-		: null
-	if (cradles) {
-		// Settled land has people (cultures, population); state-held land is the
-		// part of it that gets nations. Both are read from the arrival field at
-		// the planet's own start year.
-		actualSettlementWave = Math.fround(
-			MIGRATION.waveOf({
-				year: startYear,
-				horizonYear: MIGRATION_HORIZON_YEAR,
-			}),
-		)
-		// Cultures and religions cover every habitable province, so land settled
-		// after the start (or never) already has them and a name.
-		const settledAtStart = new Uint8Array(provinces.count)
-		let settledCount = 0
-		for (let p = 0; p < provinces.count; p++) {
-			if (provinces.desolate[p]) continue
-			settledMask[p] = 1
-			settledAtStart[p] = migration.arrivalYear[p] <= startYear ? 1 : 0
-			settledCount += settledAtStart[p]
-		}
-		// The share of each settled province's people who farm or herd at the
-		// start: capitals need a majority and placement prefers more.
-		agrarianShare = Float32Array.from(settledAtStart, (settled, province) =>
-			settled && wayOfLife
-				? wayOfLife.farm[province] + wayOfLife.herd[province]
-				: 0,
-		)
-		const farmingGate = (
-			globalThis as { process?: { env: Record<string, string | undefined> } }
-		).process?.env.STATE_GATE?.includes("G")
-		const stateLand = Uint8Array.from(settledAtStart, (settled, p) =>
-			settled &&
-			(!farmingGate ||
-				startYear -
-					Math.min(farming.adoptionYear[p], farming.herdAdoptionYear[p]) >=
-					4000)
-				? 1
-				: 0,
-		)
-		const stateLandCount = stateLand.reduce((sum, value) => sum + value, 0)
-		if (TECH_LEVEL.hasNations({ leaderLevel }) && provinces.count > 0)
-			statehoodMask = MIGRATION.heldCore({
-				provinces,
-				suitability: Float64Array.from(
-					migration.suitability,
-					(value, p) => value * agrarianPreference(agrarianShare?.[p] ?? 0),
-				),
-				settled: stateLand,
-				siteScore: Float32Array.from(
-					siteScore,
-					(value, p) => value * agrarianPreference(agrarianShare?.[p] ?? 0),
-				),
-				heldWeight: Float32Array.from(migration.contactYear, (year, p) =>
-					stateLand[p]
-						? TARGET_PROFILE.contactShare({ years: startYear - year }) *
-							agrarianPreference(agrarianShare?.[p] ?? 0)
-						: 0,
-				),
-				activeCradles: MIGRATION.activeCradles({ cradles, year: startYear }),
-				fallbackSource: migration.origin,
-				count: Math.min(stateLandCount, Math.round(stateHeld * settledCount)),
-				r_xyz: mesh.r_xyz,
-				planetRadiusKm,
-			})
+	const settlementSource: SettlementSource = {
+		provinces,
+		migration,
+		farming,
+		cradles,
+		siteScore,
+		r_xyz: mesh.r_xyz,
+		planetRadiusKm,
+		horizonYear: MIGRATION_HORIZON_YEAR,
 	}
+	const settlement = SETTLEMENT_AT.at({
+		source: settlementSource,
+		startYear,
+		leaderLevel,
+	})
+	const { settledMask, agrarianShare, wayOfLife } = settlement
+	const actualSettlementWave = settlement.wave
+	const statehoodMask =
+		TECH_LEVEL.hasNations({ leaderLevel }) && provinces.count > 0
+			? SETTLEMENT_AT.held({
+					source: settlementSource,
+					startYear,
+					leaderLevel,
+					settlement,
+					required: new Uint8Array(provinces.count),
+				})
+			: undefined
 
 	const demography = POPULATION.computePopulation({
 		provinces,
@@ -1298,6 +1240,8 @@ function runPostElevationPipeline(
 		settledMask,
 		agrarianShare,
 		statehoodMask,
+		settlementSource,
+		settlementYear: startYear,
 	}
 }
 

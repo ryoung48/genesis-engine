@@ -516,6 +516,7 @@ describe("state-held core", () => {
 			),
 			activeCradles: [0],
 			fallbackSource: 0,
+			required: new Uint8Array(total),
 			count,
 			r_xyz: world.mesh.r_xyz,
 			planetRadiusKm: 6371,

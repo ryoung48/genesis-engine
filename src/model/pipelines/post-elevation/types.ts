@@ -42,6 +42,7 @@ import type {
 } from "@/model/geography/terrain/shore/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
+import type { SettlementSource } from "@/model/pipelines/settlement-at/types"
 import type { GenesisParams, GenesisWorld } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { FarmingResult } from "@/model/society/farming/types"
@@ -241,5 +242,7 @@ export interface PostPipelineOutput {
 	timings: StageTiming[]
 	settledMask: Uint8Array | undefined
 	statehoodMask: Uint8Array | undefined
+	settlementSource: SettlementSource
+	settlementYear: number
 	agrarianShare: Float32Array | undefined
 }

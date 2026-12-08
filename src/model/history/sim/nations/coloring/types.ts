@@ -21,3 +21,8 @@ export interface NationColorForParams {
 	baseColor: [number, number, number]
 	neighborColors: [number, number, number][]
 }
+
+export interface SeatColorsParams {
+	seeds: ArrayLike<number>
+	provinceColors: Float32Array
+}

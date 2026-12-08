@@ -1,3 +1,4 @@
+import type { DejureTitles, TitleMembers } from "@/model/society/dejure/types"
 import type { GenesisProvinces } from "@/model/society/types"
 
 export interface IntegerMassParams {
@@ -46,4 +47,31 @@ export interface ComputeNationsParams {
 	 * [JUSTIFICATION] not every pipeline computes a migration wave; the frontier/core tribal skew is simply skipped when absent
 	 */
 	migrationWave?: Float32Array
+}
+
+export interface AssembleNationsParams {
+	provinces: GenesisProvinces
+	titles: DejureTitles
+	titleMembers: TitleMembers
+	habitability: Float32Array
+	assignment: Int32Array
+	seeds: number[]
+	sizes: number[]
+	nationTypes: Uint8Array
+	nationColonizer: Int32Array
+	waterAccess: Uint8Array
+	seed: number
+}
+
+export interface BuildTitlesParams {
+	provinces: GenesisProvinces
+	active: Uint8Array
+	habitability: Float32Array
+	waterAccess: Uint8Array
+}
+
+export interface SeatNameSeedsParams {
+	provinceCount: number
+	seeds: ArrayLike<number>
+	seed: number
 }

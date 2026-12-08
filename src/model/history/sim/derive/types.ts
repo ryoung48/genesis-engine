@@ -2,7 +2,11 @@ import type { GenesisLandmarks } from "@/model/geography/terrain/landmarks/types
 import type { NATIONS } from "@/model/history/sim/nations"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
-import type { GenesisPartition, GenesisProvinces } from "@/model/society/types"
+import type {
+	GenesisNationHierarchy,
+	GenesisPartition,
+	GenesisProvinces,
+} from "@/model/society/types"
 
 export interface DeriveSocietyParams {
 	isEarthImport: boolean
@@ -22,6 +26,8 @@ export interface DeriveSocietyParams {
 	statehoodMask: Uint8Array | undefined
 	// [JUSTIFICATION] undefined outside the arrival-steered start: any held province may hold a capital.
 	agrarianShare: Float32Array | undefined
+	// [JUSTIFICATION] procedural worlds with nations receive them from the chronicle; undefined elsewhere (Earth imports, pre-nation levels).
+	nations: GenesisNationHierarchy | undefined
 	timings: StageTiming[]
 }
 

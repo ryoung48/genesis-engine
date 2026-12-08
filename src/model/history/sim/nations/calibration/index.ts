@@ -1,8 +1,10 @@
 import type { TargetProfile } from "@/model/history/sim/nations/calibration/projection/types"
 import type {
+	LeaderLevelParams,
 	SegmentParams,
 	YearParams,
 } from "@/model/history/sim/nations/calibration/types"
+import { MATH } from "@/model/shared/math/core"
 
 const years = [
 	-3000, -2000, -1000, -500, 2, 476, 1066, 1500, 1600, 1701, 1914, 2025,
@@ -38,6 +40,16 @@ const means = [
 	[1, 2.5312, 6.4, 15.4706, 35.84, 71.2692, 349.5185],
 ]
 const START_YEAR = -79999
+const CALIBRATION_YEARS = {
+	domain: [0.5, 1.4, 2, 2.5, 2.855, 3.15, 3.296, 4.1, 4.404, 4.662, 6.19, 7.8],
+	range: [
+		-10000, -3000, -1000, 2, 476, 867, 1066, 1500, 1600, 1701, 1914, 2025,
+	],
+}
+
+function calibrationYear({ leaderLevel }: LeaderLevelParams): number {
+	return Math.round(MATH.piecewise({ ...CALIBRATION_YEARS, x: leaderLevel }))
+}
 
 function segment({ axis, year }: SegmentParams): { i: number; f: number } {
 	let i = 0
@@ -73,4 +85,4 @@ function profile({ year }: YearParams): TargetProfile {
 	}
 }
 
-export const DISTRIBUTION_TARGETS = { profile }
+export const DISTRIBUTION_TARGETS = { profile, calibrationYear }

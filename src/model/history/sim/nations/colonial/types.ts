@@ -1,4 +1,4 @@
-export interface ColonialGeography {
+interface ColonialGeography {
 	seeds: ArrayLike<number>
 	size: Int32Array
 	waterAccess: Uint8Array
@@ -29,7 +29,7 @@ export interface NewestLandShareParams {
 	leaderLevel: number
 }
 
-export interface ColonialTarget {
+interface ColonialTarget {
 	nation: number
 	coastal: boolean
 	pool: number
@@ -52,7 +52,10 @@ export interface ColonizeParams {
 export interface ClosestColonizerParams {
 	target: number
 	colonizers: number[]
-	geography: ColonialGeography
+	geography: Pick<
+		ColonialGeography,
+		"seeds" | "techLevel" | "provinceSeeds" | "r_xyz" | "maxSpreadRad"
+	>
 	landBorders: Set<number>
 	blockedColonizers: Set<number>
 }

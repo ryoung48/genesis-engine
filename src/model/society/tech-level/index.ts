@@ -238,4 +238,5 @@ export const TECH_LEVEL = {
 	realmLevels,
 	assign: TECH_SPREAD.assign,
 	defaultTarget: DEFAULT_LEADER_LEVEL,
+	sizeAnchors: SIZE_ANCHORS,
 }

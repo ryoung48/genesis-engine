@@ -213,6 +213,7 @@ export interface HeldCoreParams {
 	heldWeight: Float32Array
 	activeCradles: number[]
 	fallbackSource: number
+	required: Uint8Array
 	count: number
 	r_xyz: Float32Array
 	planetRadiusKm: number

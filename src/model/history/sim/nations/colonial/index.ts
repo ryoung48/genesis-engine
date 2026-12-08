@@ -267,4 +267,10 @@ function assignColonialRelations(params: AssignColonialRelationsParams): void {
 	})
 }
 
-export const COLONIAL = { assignColonialRelations, newestLandShare }
+export const COLONIAL = {
+	assignColonialRelations,
+	closestColonizer,
+	newestLandShare,
+	minColonizerProvinces: MIN_COLONIZER_PROVINCES,
+	baselineLeaderLevel: NEWEST_BASELINE_LEADER_LEVEL,
+}
