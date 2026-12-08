@@ -451,6 +451,14 @@ function fix({
 }: FixGovernmentParams): void {
 	const { seeds, size, nationColonizer, governmentType, assignment } = nations
 	const types = Uint8Array.from(seeds, (capital) => governmentType[capital])
+	for (let nation = 0; nation < nationColonizer.length; nation++) {
+		const colonizer = nationColonizer[nation]
+		if (
+			colonizer >= 0 &&
+			techLevel[seeds[colonizer]] <= techLevel[seeds[nation]]
+		)
+			nationColonizer[nation] = -1
+	}
 	const colonies = shuffledRealms({ seeds, size, waterAccess, seed }).filter(
 		({ nation }) => nationColonizer[nation] >= 0 && colonyRoot[nation] < 0,
 	)
@@ -475,7 +483,9 @@ function fix({
 			}) ||
 				(GOVERNMENT_CATALOG.familyOfIndex(types[realm.nation]) === "tribal" &&
 					(techLevel[realm.capital] >= TRIBAL_CEILING ||
-						colonizers.has(realm.nation))))
+						colonizers.has(realm.nation))) ||
+				(GOVERNMENT_CATALOG.familyOfIndex(types[realm.nation]) !== "tribal" &&
+					techLevel[realm.capital] < TRIBAL_FLOOR))
 		)
 			types[realm.nation] = GOVERNMENT_CATALOG.indexOf(
 				reroll({
@@ -511,6 +521,12 @@ function fix({
 			}),
 		)
 	}
+	for (const [nation, type] of types.entries())
+		if (
+			size[nation] > TRIBAL_FEDERATION_THRESHOLD &&
+			GOVERNMENT_CATALOG.familyOfIndex(type) === "tribal"
+		)
+			types[nation] = GOVERNMENT_CATALOG.indexOf("tribal_federation")
 	for (const [nation, root] of colonyRoot.entries())
 		if (root >= 0) types[nation] = types[root]
 	writeProvinceTypes({ assignment, nationTypes: types, governmentType })

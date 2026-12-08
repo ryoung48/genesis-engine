@@ -513,8 +513,12 @@ it("enforces the capital tech bounds across generated worlds", () => {
 				const overlord = nations.nationColonizer[nation]
 				if (overlord >= 0) {
 					expect(family).toBe("colonial")
+					expect(population.techLevel[nations.seeds[overlord]]).toBeGreaterThan(
+						tech,
+					)
 				} else if (colonizers.has(nation) || tech >= 4)
 					expect(family).not.toBe("tribal")
+				else if (tech < 1.33) expect(family).toBe("tribal")
 			}
 			const summarize = (assigned: Uint8Array) => {
 				const typeCounts: Record<string, number> = {}
