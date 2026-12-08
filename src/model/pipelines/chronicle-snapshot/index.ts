@@ -31,9 +31,7 @@ import { STATEHOOD_DATES } from "@/model/society/migration/statehood-dates"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_START } from "@/model/society/tech-level/start-year"
 
-const ANCHOR_LEVELS = TECH_LEVEL.sizeAnchors.filter(
-	(level) => TECH_LEVEL.stateHeld({ leaderLevel: level }) > 0,
-)
+const ANCHOR_LEVELS = TECH_LEVEL.sizeAnchors
 
 function count({ mask }: MaskCountParams): number {
 	return mask.reduce((sum, value) => sum + value, 0)

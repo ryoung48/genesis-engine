@@ -16,7 +16,8 @@ import { MATH } from "@/model/shared/math/core"
 const TEMPERATURE = 5e-5
 const CDF_WEIGHT = 0.5
 const COUNT_WEIGHT = 1
-const MAX_EXPONENT = 300
+const COUNT_SMALL_UNITS = 1000
+const HOLD_SHARE = 0.25
 
 const BINS: SizeBin[] = [
 	{ low: 1, high: 1 },
@@ -55,7 +56,8 @@ function targetsAt({ anchors, year }: TargetsAtParams): SteeringTargets {
 	const t =
 		to.year > from.year
 			? MATH.clamp({
-					value: (year - from.year) / (to.year - from.year),
+					value:
+						(year - from.year) / ((to.year - from.year) * (1 - HOLD_SHARE)),
 					lo: 0,
 					hi: 1,
 				})
@@ -90,7 +92,10 @@ function objective({ hist, total, realms, targets }: ObjectiveParams): number {
 	return (
 		variation / 2 +
 		CDF_WEIGHT * cumulativeError +
-		(COUNT_WEIGHT * Math.abs(realms - targets.count)) / targets.count
+		(COUNT_WEIGHT *
+			(1 + COUNT_SMALL_UNITS / total) *
+			Math.abs(realms - targets.count)) /
+			targets.count
 	)
 }
 
@@ -120,19 +125,19 @@ function delta({ state, targets, changes, realmDelta }: DeltaParams): number {
 	)
 }
 
-function weight({ delta: change }: WeightParams): number {
-	return Math.exp(Math.min(MAX_EXPONENT, -change / TEMPERATURE))
+function exponent({ delta: change }: WeightParams): number {
+	return -change / TEMPERATURE
 }
 
 function accept({ delta: change, random }: AcceptParams): boolean {
-	return random() < Math.min(1, weight({ delta: change }))
+	return random() < Math.exp(Math.min(0, exponent({ delta: change })))
 }
 
 function governmentObjective({
 	counts,
 	shares,
 }: GovernmentObjectiveParams): number {
-	const total = counts.reduce((sum, n) => sum + n, 0)
+	const total = counts.slice(0, shares.length).reduce((sum, n) => sum + n, 0)
 	if (total <= 0) return 0
 	return (
 		shares.reduce(
@@ -167,7 +172,7 @@ export const STEERING = {
 	levelAt,
 	targetsAt,
 	delta,
-	weight,
+	exponent,
 	accept,
 	governmentDelta,
 }

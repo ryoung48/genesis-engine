@@ -8,12 +8,14 @@ export interface FoundParams {
 	ctx: StepContext
 	seat: number
 	provinces: number[]
+	colonizer: number
 }
 
 export interface PartitionParams {
 	ctx: StepContext
 	realm: number
 	members: number[]
+	colonizer: number
 }
 
 export interface SecedeParams extends PartitionParams {}

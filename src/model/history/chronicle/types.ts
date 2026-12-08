@@ -140,11 +140,17 @@ export interface StateAtParams {
 	year: number
 }
 
+interface ColonyBudget {
+	held: number
+	budget: number
+}
+
 export interface StepContext {
 	chronicle: Chronicle
 	start: number
 	dt: number
 	targets: SteeringTargets
+	colony: ColonyBudget
 }
 
 export interface LandOrderParams {

@@ -16,23 +16,29 @@ import type {
 const EXPANSION_YEARS = 10
 const FORMATION_WEIGHT = 0.05
 const FORMATION_PATIENCE_YEARS = 50
-const FORCED_WEIGHT = 1e9
-const LIFESPAN_YEARS = 110
+const FORMATION_LOG_WEIGHT = Math.log(FORMATION_WEIGHT)
+const LIFESPAN_YEARS = 60
 const MIN_BREAKUP_PROVINCES = 2
 const MIN_PARTS = 2
 const PART_SPREAD = 3
 
-function found({ ctx, seat, provinces }: FoundParams): number {
+function found({ ctx, seat, provinces, colonizer }: FoundParams): number {
 	const { chronicle } = ctx
 	const realm = chronicle.state.realms.count
 	CHRONICLE_LOG.atomic({
 		chronicle,
-		action: () => foundRealm({ ctx, seat, provinces, realm }),
+		action: () => foundRealm({ ctx, seat, provinces, colonizer, realm }),
 	})
 	return realm
 }
 
-function foundRealm({ ctx, seat, provinces, realm }: FoundRealmParams): void {
+function foundRealm({
+	ctx,
+	seat,
+	provinces,
+	colonizer,
+	realm,
+}: FoundRealmParams): void {
 	const { chronicle } = ctx
 	CHRONICLE_LOG.record({
 		chronicle,
@@ -53,7 +59,7 @@ function foundRealm({ ctx, seat, provinces, realm }: FoundRealmParams): void {
 			b: chronicle.state.owner[province],
 			c: realm,
 		})
-	CHRONICLE_SUBJECTS.settle({ ctx, realm })
+	CHRONICLE_SUBJECTS.settle({ ctx, realm, colonizer })
 }
 
 function openLand({ ctx }: OpenLandParams): void {
@@ -90,8 +96,8 @@ function expand({ ctx }: TerritoryParams): void {
 			const owner = state.owner[graph.adjList[j]]
 			if (owner >= 0 && !options.includes(owner)) options.push(owner)
 		}
-		const weights = options.map((realm) =>
-			STEERING.weight({
+		const exponents = options.map((realm) =>
+			STEERING.exponent({
 				delta: STEERING.delta({
 					state,
 					targets,
@@ -102,39 +108,45 @@ function expand({ ctx }: TerritoryParams): void {
 				}),
 			}),
 		)
-		const foundWeight =
-			STEERING.weight({
+		const foundExponent =
+			STEERING.exponent({
 				delta: STEERING.delta({
 					state,
 					targets,
 					changes: [{ before: 0, after: units }],
 					realmDelta: 1,
 				}),
-			}) *
-			(options.length === 0 ? 1 : FORMATION_WEIGHT) *
-			(options.length === 0 &&
-			start - statehoodYear[province] > FORMATION_PATIENCE_YEARS
-				? FORCED_WEIGHT
-				: 1)
-		const sum = weights.reduce((total, weight) => total + weight, 0)
-		const pick = runtime.random() * Math.max(1, sum + foundWeight)
-		if (pick < sum) {
-			let cumulative = 0
-			for (let o = 0; o < options.length; o++) {
-				cumulative += weights[o]
-				if (pick < cumulative) {
-					CHRONICLE_LOG.record({
-						chronicle,
-						kind: "owner",
-						a: province,
-						b: -1,
-						c: options[o],
-					})
-					break
-				}
+			}) + (options.length === 0 ? 0 : FORMATION_LOG_WEIGHT)
+		if (options.length === 0) {
+			const patient = start - statehoodYear[province] > FORMATION_PATIENCE_YEARS
+			if (patient || runtime.random() < Math.exp(Math.min(0, foundExponent)))
+				found({ ctx, seat: province, provinces: [province], colonizer: -1 })
+			continue
+		}
+		const top = Math.max(foundExponent, ...exponents)
+		const weights = exponents.map((exponent) => Math.exp(exponent - top))
+		const foundWeight = Math.exp(foundExponent - top)
+		const pick =
+			runtime.random() *
+			(weights.reduce((total, weight) => total + weight, 0) + foundWeight)
+		let cumulative = 0
+		let chosen = -1
+		for (let o = 0; o < options.length; o++) {
+			cumulative += weights[o]
+			if (pick < cumulative) {
+				chosen = o
+				break
 			}
-		} else if (pick < sum + foundWeight)
-			found({ ctx, seat: province, provinces: [province] })
+		}
+		if (chosen >= 0)
+			CHRONICLE_LOG.record({
+				chronicle,
+				kind: "owner",
+				a: province,
+				b: -1,
+				c: options[chosen],
+			})
+		else found({ ctx, seat: province, provinces: [province], colonizer: -1 })
 	}
 }
 
@@ -153,7 +165,7 @@ function reattach({ ctx, realm, taker, original }: ReattachParams): void {
 			})
 }
 
-function secede({ ctx, realm, members }: SecedeParams): void {
+function secede({ ctx, realm, members, colonizer }: SecedeParams): void {
 	const { chronicle, targets } = ctx
 	const { state, graph, runtime } = chronicle
 	const { realms } = state
@@ -232,10 +244,10 @@ function secede({ ctx, realm, members }: SecedeParams): void {
 		realmDelta: 1,
 	})
 	if (!STEERING.accept({ delta, random: runtime.random })) return
-	found({ ctx, seat: start, provinces: piece })
+	found({ ctx, seat: start, provinces: piece, colonizer })
 }
 
-function breakup({ ctx, realm, members }: PartitionParams): void {
+function breakup({ ctx, realm, members, colonizer }: PartitionParams): void {
 	const { chronicle, targets } = ctx
 	const { state, graph, runtime } = chronicle
 	const { realms } = state
@@ -279,7 +291,7 @@ function breakup({ ctx, realm, members }: PartitionParams): void {
 		chronicle,
 		action: () => {
 			for (let s = 1; s < seeds; s++)
-				found({ ctx, seat: queue[s], provinces: groups[s] })
+				found({ ctx, seat: queue[s], provinces: groups[s], colonizer })
 		},
 	})
 }
@@ -294,14 +306,19 @@ function lifespan({ ctx }: TerritoryParams): void {
 		if (
 			!realms.alive[realm] ||
 			realms.provinces[realm] < MIN_BREAKUP_PROVINCES ||
-			realms.overlord[realm] >= 0 ||
+			(realms.overlord[realm] >= 0 &&
+				realms.tie[realm] !== CHRONICLE_REALMS.colonyTie) ||
 			runtime.random() >= chance
 		)
 			continue
 		const members = CHRONICLE_REALMS.members({ state, graph, realm })
+		const colonizer =
+			realms.tie[realm] === CHRONICLE_REALMS.colonyTie
+				? realms.overlord[realm]
+				: -1
 		if (runtime.random() < config.secessionShare)
-			secede({ ctx, realm, members })
-		else breakup({ ctx, realm, members })
+			secede({ ctx, realm, members, colonizer })
+		else breakup({ ctx, realm, members, colonizer })
 	}
 }
 

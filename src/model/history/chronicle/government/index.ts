@@ -8,7 +8,7 @@ import { STEERING } from "@/model/history/chronicle/steering"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 
-const GOVERNMENT_YEARS = 100
+const GOVERNMENT_YEARS = 10
 const SOVEREIGN_FAMILIES = 4
 const PERCENT = 100
 

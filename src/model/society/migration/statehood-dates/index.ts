@@ -6,6 +6,7 @@ import type {
 
 const FIRST_LEAD_YEARS = 500
 const STATEHOOD_CHANNEL = 5
+const SETTLE_LAG_YEARS = 45
 
 function hops({ graph, first, anchor }: HopsParams): Int32Array {
 	const hop = new Int32Array(graph.count).fill(-1)
@@ -53,7 +54,7 @@ function build({
 		let maxHop = 1
 		for (let p = 0; p < graph.count; p++)
 			if (first[p] === k) maxHop = Math.max(maxHop, hop[p])
-		const end = years[k]
+		const end = years[k] - SETTLE_LAG_YEARS
 		const start = k === 0 ? end - FIRST_LEAD_YEARS : years[k - 1]
 		for (let p = 0; p < graph.count; p++)
 			if (first[p] === k)
@@ -68,4 +69,8 @@ function build({
 	return statehoodYear
 }
 
-export const STATEHOOD_DATES = { build, firstLeadYears: FIRST_LEAD_YEARS }
+export const STATEHOOD_DATES = {
+	build,
+	firstLeadYears: FIRST_LEAD_YEARS,
+	settleLagYears: SETTLE_LAG_YEARS,
+}

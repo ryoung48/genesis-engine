@@ -2,28 +2,57 @@ import { CHRONICLE_GOVERNMENT } from "@/model/history/chronicle/government"
 import { CHRONICLE_LOG } from "@/model/history/chronicle/log"
 import { CHRONICLE_REALMS } from "@/model/history/chronicle/realms"
 import type {
+	ColonyBudgetParams,
 	IndependenceParams,
 	ReleaseParams,
 	SettleParams,
 } from "@/model/history/chronicle/subjects/types"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 
 const SUBJECT_LIFESPAN_YEARS = 220
+
+function colonyBudget({ chronicle, level }: ColonyBudgetParams) {
+	const { realms } = chronicle.state
+	let total = 0
+	let held = 0
+	for (let realm = 0; realm < realms.count; realm++) {
+		if (!realms.alive[realm]) continue
+		total += realms.provinces[realm]
+		if (realms.tie[realm] === CHRONICLE_REALMS.colonyTie)
+			held += realms.provinces[realm]
+	}
+	return {
+		held,
+		budget:
+			total * GOVERNMENT_TABLES.colonialFraction({ leadingTechLevel: level }),
+	}
+}
 
 function endTie({ ctx, realm }: ReleaseParams): void {
 	const { chronicle } = ctx
 	const { realms } = chronicle.state
+	const colony = realms.tie[realm] === CHRONICLE_REALMS.colonyTie
 	CHRONICLE_LOG.record({
 		chronicle,
-		kind:
-			realms.tie[realm] === CHRONICLE_REALMS.vassalTie
-				? "vassal-end"
-				: "colony-end",
+		kind: colony ? "colony-end" : "vassal-end",
 		a: realm,
 		b: realms.overlord[realm],
 		c: 0,
 	})
+	if (colony)
+		CHRONICLE_LOG.record({
+			chronicle,
+			kind: "government",
+			a: realm,
+			b: CHRONICLE_GOVERNMENT.form({
+				ctx,
+				size: realms.provinces[realm],
+				colony: false,
+			}),
+			c: 0,
+		})
 }
 
 function release({ ctx, realm }: ReleaseParams): void {
@@ -45,12 +74,12 @@ function release({ ctx, realm }: ReleaseParams): void {
 		})
 }
 
-function settle({ ctx, realm }: SettleParams): void {
+function chooseColonizer({ ctx, realm }: SettleParams): number {
 	const { chronicle } = ctx
 	const { state, graph, statehoodYear } = chronicle
 	const { realms } = state
 	const seat = realms.seat[realm]
-	if (!(statehoodYear[seat] > chronicle.colonialYear)) return
+	if (!(statehoodYear[seat] > chronicle.colonialYear)) return -1
 	const colonizers: number[] = []
 	for (let other = 0; other < realms.count; other++)
 		if (
@@ -69,7 +98,7 @@ function settle({ ctx, realm }: SettleParams): void {
 		provinces: [seat],
 	}))
 		landBorders.add(realm * realms.count + neighbor)
-	const colonizer = COLONIAL.closestColonizer({
+	return COLONIAL.closestColonizer({
 		target: realm,
 		colonizers,
 		geography: {
@@ -82,12 +111,21 @@ function settle({ ctx, realm }: SettleParams): void {
 		landBorders,
 		blockedColonizers: new Set(),
 	})
-	if (colonizer < 0) return
+}
+
+function settle({ ctx, realm, colonizer }: SettleParams): void {
+	const { chronicle } = ctx
+	const { realms } = chronicle.state
+	if (ctx.colony.held >= ctx.colony.budget) return
+	const chosen =
+		colonizer >= 0 ? colonizer : chooseColonizer({ ctx, realm, colonizer })
+	if (chosen < 0) return
+	ctx.colony.held += realms.provinces[realm]
 	CHRONICLE_LOG.record({
 		chronicle,
 		kind: "colony-start",
 		a: realm,
-		b: colonizer,
+		b: chosen,
 		c: 0,
 	})
 	CHRONICLE_LOG.record({
@@ -104,16 +142,22 @@ function settle({ ctx, realm }: SettleParams): void {
 }
 
 function independence({ ctx }: IndependenceParams): void {
-	const { chronicle, dt } = ctx
+	const { chronicle, dt, colony } = ctx
 	const { realms } = chronicle.state
 	const chance = 1 - Math.exp(-dt / SUBJECT_LIFESPAN_YEARS)
-	for (let realm = 0; realm < realms.count; realm++)
-		if (
-			realms.alive[realm] &&
-			realms.overlord[realm] >= 0 &&
-			chronicle.runtime.random() < chance
-		)
-			endTie({ ctx, realm })
+	const shed =
+		Math.max(0, colony.held - colony.budget) / Math.max(1, colony.held)
+	for (let realm = 0; realm < realms.count; realm++) {
+		if (!realms.alive[realm] || realms.overlord[realm] < 0) continue
+		const isColony = realms.tie[realm] === CHRONICLE_REALMS.colonyTie
+		if (chronicle.runtime.random() >= (isColony ? shed : chance)) continue
+		endTie({ ctx, realm })
+	}
 }
 
-export const CHRONICLE_SUBJECTS = { release, settle, independence }
+export const CHRONICLE_SUBJECTS = {
+	release,
+	settle,
+	independence,
+	colonyBudget,
+}

@@ -42,13 +42,18 @@ function advance({ chronicle }: AdvanceParams): void {
 	const start = log.startYear + step * config.stepYears
 	CHRONICLE_LOG.checkpoint({ chronicle, step })
 	CHRONICLE_LOG.beginStep({ log })
+	const targets = STEERING.targetsAt({
+		anchors: chronicle.anchors,
+		year: start + config.stepYears,
+	})
 	const ctx: StepContext = {
 		chronicle,
 		start,
 		dt: config.stepYears,
-		targets: STEERING.targetsAt({
-			anchors: chronicle.anchors,
-			year: start + config.stepYears,
+		targets,
+		colony: CHRONICLE_SUBJECTS.colonyBudget({
+			chronicle,
+			level: targets.level,
 		}),
 	}
 	CHRONICLE_TERRITORY.openLand({ ctx })
