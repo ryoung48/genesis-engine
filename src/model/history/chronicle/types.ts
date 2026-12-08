@@ -102,7 +102,6 @@ export interface ChronicleRuntime {
 	order: number[]
 	cursor: number
 	open: number[]
-	heldAtBaseline: Uint8Array
 	government: DrawTable | null
 }
 
@@ -150,12 +149,6 @@ export interface StepContext {
 
 export interface LandOrderParams {
 	statehoodYear: Float64Array
-}
-
-export interface BaselineLandParams {
-	graph: ChronicleGraph
-	statehoodYear: Float64Array
-	colonialYear: number
 }
 
 export interface AdvanceParams {

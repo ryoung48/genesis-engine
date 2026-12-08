@@ -7,7 +7,6 @@ import { CHRONICLE_SUBJECTS } from "@/model/history/chronicle/subjects"
 import { CHRONICLE_TERRITORY } from "@/model/history/chronicle/territory"
 import type {
 	AdvanceParams,
-	BaselineLandParams,
 	Chronicle,
 	ChronicleConfig,
 	ChronicleRuntime,
@@ -35,20 +34,6 @@ function landOrder({ statehoodYear }: LandOrderParams) {
 	for (let p = 0; p < statehoodYear.length; p++)
 		if (Number.isFinite(statehoodYear[p])) order.push(p)
 	return order.sort((x, y) => statehoodYear[x] - statehoodYear[y] || x - y)
-}
-
-function baselineLand({
-	graph,
-	statehoodYear,
-	colonialYear,
-}: BaselineLandParams) {
-	const held = new Uint8Array(
-		graph.landmassId.reduce((max, id) => Math.max(max, id), -1) + 1,
-	)
-	for (let p = 0; p < graph.count; p++)
-		if (statehoodYear[p] <= colonialYear && graph.landmassId[p] >= 0)
-			held[graph.landmassId[p]] = 1
-	return held
 }
 
 function advance({ chronicle }: AdvanceParams): void {
@@ -93,15 +78,23 @@ function run({
 }: RunChronicleParams): Chronicle {
 	const startYear = anchors[0].year - STATEHOOD_DATES.firstLeadYears
 	const random = RNG.makeRng(HASH.keyed({ seed, key: "chronicle" }))
-	const runtime: ChronicleRuntime = {
-		random,
-		rng: RNG.fromSource({ random, nonPositiveWeightBehavior: "undefined" }),
-		order: landOrder({ statehoodYear }),
-		cursor: 0,
-		open: [],
-		heldAtBaseline: baselineLand({ graph, statehoodYear, colonialYear }),
-		government: null,
-	}
+	const runtime = Object.defineProperties(
+		{
+			order: landOrder({ statehoodYear }),
+			cursor: 0,
+			open: [],
+			government: null,
+		},
+		{
+			random: { value: random },
+			rng: {
+				value: RNG.fromSource({
+					random,
+					nonPositiveWeightBehavior: "undefined",
+				}),
+			},
+		},
+	) as ChronicleRuntime
 	const chronicle: Chronicle = {
 		graph,
 		seed,
@@ -126,11 +119,6 @@ function extend({
 	chronicle.statehoodYear = statehoodYear
 	chronicle.anchors = anchors
 	chronicle.runtime.order = landOrder({ statehoodYear })
-	chronicle.runtime.heldAtBaseline = baselineLand({
-		graph: chronicle.graph,
-		statehoodYear,
-		colonialYear: chronicle.colonialYear,
-	})
 	return runUntil({ chronicle, untilYear })
 }
 

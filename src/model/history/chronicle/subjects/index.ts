@@ -47,16 +47,10 @@ function release({ ctx, realm }: ReleaseParams): void {
 
 function settle({ ctx, realm }: SettleParams): void {
 	const { chronicle } = ctx
-	const { state, graph, runtime, statehoodYear } = chronicle
+	const { state, graph, statehoodYear } = chronicle
 	const { realms } = state
 	const seat = realms.seat[realm]
-	const landmass = graph.landmassId[seat]
-	if (
-		!(statehoodYear[seat] > chronicle.colonialYear) ||
-		landmass < 0 ||
-		runtime.heldAtBaseline[landmass]
-	)
-		return
+	if (!(statehoodYear[seat] > chronicle.colonialYear)) return
 	const colonizers: number[] = []
 	for (let other = 0; other < realms.count; other++)
 		if (

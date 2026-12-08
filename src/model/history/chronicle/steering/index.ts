@@ -132,7 +132,7 @@ function governmentObjective({
 	counts,
 	shares,
 }: GovernmentObjectiveParams): number {
-	const total = counts.slice(0, shares.length).reduce((sum, n) => sum + n, 0)
+	const total = counts.reduce((sum, n) => sum + n, 0)
 	if (total <= 0) return 0
 	return (
 		shares.reduce(
