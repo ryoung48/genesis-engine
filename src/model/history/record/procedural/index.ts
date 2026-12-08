@@ -1,6 +1,5 @@
 import type { LonLat } from "@/model/history/earth/types"
 import type {
-	AttachNamesParams,
 	BuildProceduralStateParams,
 	PartitionsParams,
 	ProceduralPartitions,
@@ -305,6 +304,7 @@ function stateFromRecord({
 }: StateFromRecordParams): HistoryState {
 	const provinceCount = world.provinces?.count ?? 0
 	const names = NAMES.createWorldNames(world)
+	RULER_NAMES.initialize({ record, seed: world.params.seed, generator: names })
 	return {
 		record,
 		frameCache: new Map(),
@@ -334,22 +334,11 @@ function buildProceduralState(
 	})
 }
 
-// A record that crossed from the worker is a structured-clone copy: ruler names keep their world context per
-// record object, so the copy needs its own before any name resolves.
-function attachNames({ record, world }: AttachNamesParams): void {
-	RULER_NAMES.initialize({
-		record,
-		seed: world.params.seed,
-		generator: NAMES.createWorldNames(world),
-	})
-}
-
 export const PROCEDURAL_RECORD = {
 	buildProceduralState,
 	stateFromRecord,
 	partitions,
 	partitionColor,
 	pastelNationColor,
-	attachNames,
 	successorNationColor,
 }

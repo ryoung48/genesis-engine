@@ -7,11 +7,6 @@ export interface BuildProceduralStateParams {
 	startTimeMs: number
 }
 
-export interface AttachNamesParams {
-	record: HistoryRecord
-	world: SerializedGenesisWorld
-}
-
 export interface PartitionsParams {
 	world: SerializedGenesisWorld
 	names: LanguageNames
