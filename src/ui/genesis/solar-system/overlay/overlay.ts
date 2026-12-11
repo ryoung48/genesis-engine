@@ -441,26 +441,10 @@ export function buildSolarSystemOverlay(
 		starFrame.remove(starMesh)
 		starMesh.geometry.dispose()
 		starMaterial.dispose()
-		// Port of a volumetric-raymarch black hole shader (Shadertoy-style: a
-		// fixed 200-step march accumulating gravitational lensing + a glowing
-		// disc, rather than a single sphere/disc-plane intersection test).
-		// `bh` in the source shader is always the local origin -- centre/
-		// objectScale (from the vertex shader) convert the true camera ray
-		// into that local unit-sphere space so the same march applies however
-		// this mesh is scaled/positioned in the scene.
-		//
-		// This mesh renders ONLY the glow/disc, additively, with no background
-		// sampling at all -- there's a separate plain black opaque sphere
-		// (below) for the actual event-horizon shadow. An earlier version
-		// tried to recomposite a captured copy of the background wherever the
-		// march contributed nothing, which needed the resampled copy's
-		// resolution/color-space to exactly match the real scene; any mismatch
-		// (and a raw ShaderMaterial skips Three's automatic output color-space
-		// encoding entirely) showed up as a tinted circle at the mesh's own
-		// silhouette. Additive blending with zero contribution is just zero --
-		// nothing to mismatch, so the real scene shows through untouched.
+		// March the accretion disk in local space and blend its light over
+		// the opaque horizon and the surrounding scene.
 		const discNoiseTexture = loadBodyTexture(
-			"/textures/celestial/black-hole/disc-noise.png",
+			`${import.meta.env.BASE_URL}textures/celestial/black-hole/disc-noise.png`,
 		)
 		// The source shader's iChannel1: a small tileable noise texture,
 		// sampled with wraparound as the disc spins past the seam.
@@ -476,123 +460,68 @@ export function buildSolarSystemOverlay(
 				time: { value: 0 },
 			},
 			vertexShader: `
-				varying vec3 fragPosWs;
 				varying vec3 localPosition;
+				varying vec3 localViewRay;
 				void main() {
-					vec4 worldPosition = modelMatrix * vec4(position, 1.0);
-					fragPosWs = worldPosition.xyz;
-					// The geometry is a UNIT sphere (radius 1, world size comes from
-					// mesh.scale) -- its raw object-space position IS the black
-					// hole's local frame ("bh" at the origin, event horizon well
-					// inside radius 1), no arithmetic required. Deriving this same
-					// point in the fragment shader instead, as
-					// (cameraWorldPos - centre) / scale, produced a value whose
-					// magnitude grows with camera distance; subtracting the march's
-					// small step offsets from that then hit catastrophic
-					// floating-point cancellation -- the concentric moire/banding
-					// rings seen at most zoom levels.
+					vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
 					localPosition = position;
-					gl_Position = projectionMatrix * viewMatrix * worldPosition;
+					// Project the view ray onto the local axes. The uniform mesh
+					// scale cancels when the fragment shader normalizes the ray.
+					localViewRay = viewPosition.xyz * mat3(modelViewMatrix);
+					gl_Position = projectionMatrix * viewPosition;
 				}
 			`,
 			fragmentShader: `
-				// cameraPosition below is Three.js's own built-in uniform --
-				// ShaderMaterial (unlike RawShaderMaterial) auto-declares and
-				// updates it every frame, so it must NOT be redeclared here.
 				uniform sampler2D discTexture;
 				uniform float holeRadius;
 				uniform float holeMass;
 				uniform vec3 innerColor;
 				uniform vec3 outerColor;
 				uniform float time;
-				varying vec3 fragPosWs;
 				varying vec3 localPosition;
+				varying vec3 localViewRay;
 
-				float hash13(vec3 p) {
-					p = fract(p * vec3(0.16532, 0.17369, 0.15787));
-					p += dot(p.xyz, p.yzx + 19.19);
-					return fract(p.x * p.y * p.z);
-				}
-				float sdSphere(vec3 p, float s) { return length(p) - s; }
 				float sdTorus(vec3 p, vec2 t) {
-					vec2 q = vec2(length(p.xz) - t.x, p.y);
+					vec2 q = vec2(length(p.xy) - t.x, p.z);
 					return length(q) - t.y;
 				}
 				void main() {
-					vec3 rayDirWs = normalize(fragPosWs - cameraPosition);
-					// localPosition (the mesh's own unit-sphere object-space
-					// position, radius <= 1) is already the black hole's local
-					// frame ("bh" at the origin) -- well-conditioned regardless of
-					// camera distance, unlike deriving it from the camera position.
-					vec3 ro = localPosition;
-					vec3 rd = rayDirWs;
-
-					vec3 bhMass = vec3(holeMass * 0.001);
-					// The march only ever covers 200*dt = 4 local units total.
-					// Jump straight to a point just before the ray's closest
-					// approach to the hole (skipping the empty vacuum in between,
-					// where gravity is negligible anyway) so a grazing ray that
-					// enters the mesh far from the hole still gets there in time.
-					float tClosest = dot(-ro, rd);
-					vec3 p = ro + rd * max(0.0, tClosest - 4.0);
-					vec3 pv = rd;
-					p += pv * hash13(rd + vec3(time)) * 0.02;
-
-					float dt = 0.02;
+					const float dt = 0.02;
+					const float discOuterRadius = 0.8 + 0.99;
+					vec3 pv = normalize(localViewRay);
+					vec3 p = localPosition;
 					vec3 col = vec3(0.0);
-					float noncaptured = 1.0;
 
-					// The march is otherwise unconditional (200 iterations for every
-					// pixel the mesh covers, however far the ray passes from the
-					// hole) -- fine for a small Shadertoy preview, but on a
-					// screen-filling mesh in a real scene that's enough per-pixel
-					// work to trip a GPU driver's hang detection and take down the
-					// whole WebGL context. Skip the march for rays that never come
-					// near the hole/disc, and bail out early once a ray has clearly
-					// escaped -- both are no-ops for the rays that actually matter.
-					float closestApproach = length(ro - rd * dot(ro, rd));
-					if (closestApproach < 4.0) {
-						for (int i = 0; i < 200; i++) {
-							p += pv * dt * noncaptured;
+					for (int i = 0; i < 200; i++) {
+						p += pv * dt;
+						float radius = length(p);
+						float heightAboveHorizon = radius - holeRadius;
+						if (heightAboveHorizon <= 0.0) break;
+						if (radius > discOuterRadius && dot(p, pv) > 0.0) break;
 
-							vec3 bhv = -p;
-							float r = dot(bhv, bhv);
-							pv += normalize(bhv) * (bhMass.x / r);
+						float radiusSquared = dot(p, p);
+						pv -= (p / radius) * (holeMass * 0.001 / radiusSquared);
 
-							noncaptured = smoothstep(0.0, 0.01, sdSphere(p, holeRadius));
-
-							float dr = length(bhv.xz);
-							float da = atan(bhv.x, bhv.z);
-							vec2 ra = vec2(dr, da * (0.01 + (dr - holeRadius) * 0.002) + 2.0 * 3.14159265 + time * 0.02);
-							ra *= vec2(10.0, 20.0);
-
-							vec3 dcol = mix(innerColor, outerColor, pow(length(bhv) - holeRadius, 2.0))
-								* max(0.0, texture2D(discTexture, ra * vec2(0.1, 0.5)).r + 0.05)
-								* (4.0 / (0.001 + (length(bhv) - holeRadius) * 50.0));
-
-							col += max(vec3(0.0), dcol * step(0.0, -sdTorus((p * vec3(1.0, 50.0, 1.0)), vec2(0.8, 0.99))) * noncaptured);
-							// Ambient point-glow, gated only by noncaptured in the
-							// source shader -- fine there (a full open 3D scene
-							// where a grazing ray's bhv grows large quickly), but
-							// here every ray is pre-jumped to start near its
-							// closest approach (see tClosest above, added to fix
-							// a separate zoom/precision bug), so bhv stays small
-							// for most of the march on almost every pixel of the
-							// mesh, not just ones actually near the hole. Summed
-							// over ~200 steps that reads as a near-uniform dull
-							// wash across the whole sphere. An explicit falloff
-							// confines it to actually being near the hole/disc.
-							float glowFalloff = smoothstep(holeRadius * 3.0, holeRadius, length(bhv));
-							col += vec3(1.0, 0.9, 0.7) * (1.0 / vec3(dot(bhv, bhv))) * 0.003 * noncaptured * glowFalloff;
-
-							if (noncaptured > 0.5 && length(p) > 4.0) break;
+						float visibility = smoothstep(0.0, 0.01, heightAboveHorizon);
+						if (abs(p.z) < 0.99 / 50.0) {
+							float density = 1.0 - smoothstep(
+								-0.08, 0.0, sdTorus(p * vec3(1.0, 1.0, 50.0), vec2(0.8, 0.99))
+							);
+							if (density > 0.0) {
+								float dr = length(p.xy);
+								float angle = atan(p.y, p.x);
+								vec2 uv = vec2(dr, angle * (0.01 + (dr - holeRadius) * 0.002) + 6.2831853 + time * 0.02);
+								uv.y *= 10.0;
+								vec3 diskColor = mix(innerColor, outerColor, min(1.0, heightAboveHorizon * heightAboveHorizon));
+								float noise = texture2D(discTexture, uv).r + 0.05;
+								col += diskColor * noise * density * visibility *
+									(4.0 / (0.001 + heightAboveHorizon * 50.0));
+							}
 						}
+						float glowFalloff = 1.0 - smoothstep(holeRadius, holeRadius * 3.0, radius);
+						col += vec3(1.0, 0.9, 0.7) * (0.003 / radiusSquared) * visibility * glowFalloff;
 					}
 
-					// Additive: zero contribution here is genuinely zero, so the
-					// real scene (whatever's actually behind this mesh) shows
-					// through untouched -- no captured/resampled background to
-					// mismatch resolution or color-space with.
 					gl_FragColor = vec4(col, 1.0);
 				}
 			`,
@@ -602,15 +531,6 @@ export function buildSolarSystemOverlay(
 			depthWrite: false,
 			depthTest: true,
 		})
-		// See body meshes elsewhere in this file: a unit-radius geometry
-		// scaled via mesh.scale keeps objectScale (read by the shader above)
-		// equal to the mesh's real world-space radius.
-		// The accretion disc's own torus (major/minor radius 0.8/0.99 in the
-		// shader's local units, below) reaches out to about 1.8 -- a bounding
-		// radius of 1 clips it flat exactly at the mesh's silhouette instead
-		// of letting it taper off. mesh.scale (not this geometry radius) is
-		// what ties local units to starRadius, so bounding the mesh bigger
-		// only changes which pixels get shaded, not the disc's actual size.
 		blackHoleMesh = new THREE.Mesh(
 			new THREE.SphereGeometry(BLACK_HOLE_BOUNDS_RADIUS, 48, 32),
 			blackHoleDiskMaterial,
@@ -620,10 +540,6 @@ export function buildSolarSystemOverlay(
 			material: blackHoleDiskMaterial,
 			deferral: { kind: "hide" },
 		})
-		// The actual event-horizon shadow: a plain opaque black sphere, sized
-		// to the shader's own holeRadius (in the same unit-sphere local
-		// space). A flat MeshBasicMaterial can't produce a tint/seam bug --
-		// there's no resampling or color-space step for it to get wrong.
 		const blackHoleShadowMesh = new THREE.Mesh(
 			new THREE.SphereGeometry(HOLE_RADIUS, 32, 24),
 			new THREE.MeshBasicMaterial({ color: 0x000000 }),
@@ -2083,7 +1999,7 @@ export function buildSolarSystemOverlay(
 		if (address.kind === "star") {
 			return {
 				position: starFrame.getWorldPosition(new THREE.Vector3()),
-				radius: starRadius,
+				radius: starRadius * (isBlackHole ? BLACK_HOLE_BOUNDS_RADIUS : 1),
 			}
 		}
 		const p = placed[address.bodyIdx]
