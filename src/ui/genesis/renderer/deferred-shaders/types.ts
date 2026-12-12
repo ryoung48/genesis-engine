@@ -10,6 +10,13 @@ export interface ShaderSwap {
 	placeholder: THREE.Material | null
 }
 
+export type ShaderPrepare = (renderer: THREE.WebGLRenderer) => Promise<void>
+
+export interface MarkPrepareInput {
+	material: THREE.Material
+	prepare: ShaderPrepare
+}
+
 export interface MarkDeferredInput {
 	material: THREE.Material
 	deferral: ShaderDeferral

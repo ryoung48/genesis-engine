@@ -486,8 +486,7 @@ export function buildMoonOrbitOverlay(
 			(proceduralSystem || !moon.texturePath) && moon.classification
 				? buildProceduralBodyMaterial({
 						seed: i + 1,
-						classification: moon.classification,
-						atmosphere: moon.atmosphere,
+						body: moon,
 						swatchHex:
 							CLASSIFICATION_COLOR[moon.classification] ?? ROCKY_SIBLING_COLOR,
 					})

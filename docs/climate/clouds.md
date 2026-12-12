@@ -4,7 +4,9 @@ V2 diagnoses monthly cloud fractions on its climate grid. The same fractions sup
 
 ## Genesis cloud overlay
 
-The **Clouds** overlay on the Genesis globe and flat map uses [World Orogen's procedural cloud renderer](https://github.com/raguilar011095/planet_heightmap_generation/blob/9432fa2b11d6058550fbc5eb0abdd986992739e4/v2/js/view/clouds.js), vendored under `src/ui/genesis/renderer/clouds/vendor/` under GPL-3.0. It builds low, convective, frontal, and cirrus layers from the selected month's climate, then uses Perlin and Worley noise, winds, and seeded storm centers to shape and animate them. Annual mode uses annual climate and average monthly rainfall. Map PNGs include a still cloud frame when the overlay is enabled.
+The **Clouds** overlay on the Genesis globe and flat map places clouds with [World Orogen's procedural cloud renderer](https://github.com/raguilar011095/planet_heightmap_generation/blob/9432fa2b11d6058550fbc5eb0abdd986992739e4/v2/js/view/clouds.js), vendored under `src/ui/genesis/renderer/clouds/vendor/` under GPL-3.0. It builds low, convective, frontal, and cirrus cover from the selected month's climate (annual mode uses annual climate and average monthly rainfall) and seeds storm centres from the storm tracks and cyclone risk.
+
+The cloud shape is the tectonic planets' storm-swirled, domain-warped noise (`src/ui/genesis/renderer/cloud-shape-glsl.ts`). A measured quantile table turns the union of the four covers into a noise threshold, so the drawn cloud fraction follows the climate cover. Planet pressure sets opacity below 1 bar and density above it. The clouds drift with the planet's spin and evolve over time, and storms move along their tracks. Map PNGs include a still cloud frame when the overlay is enabled.
 
 The renderer uses annual sea-level pressure with the planet's pressure offset removed, sea-surface temperature anomalies as a proxy for upwelling, and perennial sea ice as its ice mask. It computes visual coverage independently from the diagnosed cloud fractions used by Climate v2 and the Clouds data map.
 

@@ -1,4 +1,8 @@
 import * as THREE from "three"
+import {
+	atmospherePressureFactor,
+	atmosphereRimStrength,
+} from "@/ui/genesis/renderer/atmosphere-material"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import {
 	DEFAULT_AMBIENT_INTENSITY,
@@ -28,12 +32,9 @@ export function createLightingController(
 	const worldToMap = new THREE.Matrix3()
 
 	function setAtmospherePressure(pressureBar: number) {
-		const clamped = Math.max(
-			0.1,
-			Math.min(10, Number.isFinite(pressureBar) ? pressureBar : 1),
-		)
-		const pressureFactor = Math.pow(clamped, 0.4)
-		ctx.atmosMat.uniforms.atmosphereStrength.value = 0.7 + pressureFactor * 0.45
+		const pressureFactor = atmospherePressureFactor(pressureBar)
+		ctx.atmosMat.uniforms.atmosphereStrength.value =
+			atmosphereRimStrength(pressureBar)
 		const shellScale = 1.105 + pressureFactor * 0.02
 		ctx.atmosMesh.scale.setScalar(shellScale / 1.12)
 		deps.requestRender()

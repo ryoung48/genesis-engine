@@ -1,4 +1,9 @@
 import * as THREE from "three"
+import { RNG } from "@/model/shared/random/rng"
+import { UNITS } from "@/model/shared/units"
+import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
+import { atmospherePressureFactor } from "@/ui/genesis/renderer/atmosphere-material"
+import { CLOUD_SHAPE_GLSL } from "@/ui/genesis/renderer/cloud-shape-glsl"
 import type {
 	CloudDisplay,
 	CloudLighting,
@@ -6,22 +11,16 @@ import type {
 } from "@/ui/genesis/renderer/clouds/types"
 import type { CloudClimateGrid } from "@/ui/genesis/renderer/clouds/vendor/orogen.js"
 import {
-	CLOUD_GLSL,
 	CLOUDS,
-	cloudBeltUniforms,
-	cloudEdges,
 	cloudFields,
-	cloudNoiseTexture,
-	cloudQuantileList,
 	cloudStorms,
 	cloudStormsAt,
 	driftRadPerS,
-	MAX_LOWS,
 	MAX_STORMS,
-	scaleOf,
 } from "@/ui/genesis/renderer/clouds/vendor/orogen.js"
 import { rasterizeCloudWeather } from "@/ui/genesis/renderer/clouds/weather"
 import { SURFACE_LIGHTING_GLSL } from "@/ui/genesis/renderer/surface-lighting"
+import { TECTONIC_NOISE_GLSL } from "@/ui/genesis/renderer/tectonic-planet/glsl"
 
 export const CLOUD_FRAME_MS = 80
 
@@ -44,21 +43,80 @@ const MAP_VERTEX = `
 	}
 `
 
+// Half-width of the clear-to-cloud fade, in noise units. The noise spreads
+// about 0.18 either side of its middle (90% level 0.229 / 1.28), so +-0.08
+// leaves about a third of a half-covered area semi-transparent where +-0.2
+// left three quarters of it, which read as grey mush on the flat map.
+const COVER_EDGE = 0.08
+// Noise above the cover threshold at which cloud counts as fully thick.
+const THICK_ABOVE_EDGE = 0.2
+
+// Cloud noise level (warped body plus 0.22 wisps) left uncovered at 0%, 10%,
+// ... 100% of the sphere's area, averaged over GPU bakes of three offsets at
+// feature scales 1 and 2 (each within 0.01 of the mean). The ends are past the
+// measured 2% and 98% levels (-0.36 and 0.36) so 0% and 100% cover are exact.
+const COVER_NOISE_LEVELS = [
+	-0.5, -0.225, -0.147, -0.091, -0.043, 0.002, 0.047, 0.096, 0.152, 0.229, 0.5,
+]
+
 const FRAGMENT = `
-	${CLOUD_GLSL}
+	${TECTONIC_NOISE_GLSL}
+	${CLOUD_SHAPE_GLSL}
 	${SURFACE_LIGHTING_GLSL}
-	uniform vec4 uCloudOp;
-	uniform vec2 uCloudGrey;
-	uniform float uCloudLight, uCloudLit, uCloudShadow, uCloudShadowStep;
+	uniform sampler2D uCloudCover;
+	uniform float uCloudLevels[${COVER_NOISE_LEVELS.length}];
+	uniform vec4 uCloudStorm[${MAX_STORMS}];
+	uniform float uCloudStormSize[${MAX_STORMS}];
+	uniform int uCloudStorms;
+	uniform float uCloudStormKm, uCloudRadiusKm, uCloudScale;
+	uniform vec3 uCloudOffset;
+	uniform float uCloudOpacity, uCloudDensity;
+	uniform float uCloudTime, uCloudDrift, uCloudEvolve;
+	uniform float uCloudShadow, uCloudShadowStep;
 	uniform bool uCloudDaylight;
 	varying vec3 vCloudPoint;
 	vec2 cloudUv(vec3 p) {
 		float longitude = atan(-p.z, p.x);
 		return vec2(longitude / 6.283185307 + 0.5, asin(clamp(p.y, -1.0, 1.0)) / 3.141592654 + 0.5);
 	}
+	float cloudCoverAt(vec2 uv) {
+		vec4 layers = texture(uCloudCover, vec2(uv.x, 1.0 - uv.y));
+		return 1.0 - (1.0 - layers.r) * (1.0 - layers.g) * (1.0 - layers.b) * (1.0 - layers.a);
+	}
+	float cloudLevel(float cover) {
+		float x = clamp(1.0 - cover, 0.0, 1.0) * ${(COVER_NOISE_LEVELS.length - 1).toFixed(1)};
+		int i = int(min(floor(x), ${(COVER_NOISE_LEVELS.length - 2).toFixed(1)}));
+		return mix(uCloudLevels[i], uCloudLevels[i + 1], x - float(i));
+	}
+	vec2 mapClouds(vec3 p, float px) {
+		CloudSwirl swirl = CloudSwirl(p, 0.0, 0.0);
+		for (int i = 0; i < ${MAX_STORMS}; i++) {
+			if (i >= uCloudStorms) break;
+			float radius = uCloudStormKm * uCloudStormSize[i] / uCloudRadiusKm;
+			cloudSwirl(swirl, normalize(uCloudStorm[i].xyz), uCloudStorm[i].w, radius);
+		}
+		float spin = uCloudTime * uCloudDrift;
+		vec3 drifted = vec3(
+			swirl.point.x * cos(spin) - swirl.point.z * sin(spin),
+			swirl.point.y,
+			swirl.point.x * sin(spin) + swirl.point.z * cos(spin)
+		);
+		vec3 offset = uCloudOffset + vec3(1.0, 0.3, 0.7) * uCloudTime * uCloudEvolve;
+		float body = cloudBody(drifted, offset, uCloudScale, 7);
+		float wisps = cloudWisps(drifted, offset, uCloudScale);
+		float wispFade = 1.0 - smoothstep(0.004, 0.02, px);
+		float noise = body + wisps * 0.22 * wispFade + swirl.density;
+		float level = cloudLevel(cloudCoverAt(cloudUv(p)));
+		float coverage = smoothstep(level - ${COVER_EDGE.toFixed(2)}, level + ${COVER_EDGE.toFixed(2)}, noise) * (1.0 - clamp(swirl.eye, 0.0, 1.0));
+		float thickness = clamp((noise - level) / ${THICK_ABOVE_EDGE.toFixed(2)} * uCloudDensity, 0.0, 1.0);
+		return vec2(coverage, thickness);
+	}
+	vec3 cloudTowardLight(vec3 p, float stepL) {
+		vec3 east = normalize(vec3(p.z + 1e-6, 0.0, -p.x));
+		return normalize(p + stepL * normalize(cross(p, east) - east));
+	}
 	void main() {
 		vec3 p = normalize(vCloudPoint);
-		vec2 uv = cloudUv(p);
 		float px = length(fwidth(p));
 		float daylight = sunlightAt(p);
 		float shadow = 0.0;
@@ -68,16 +126,18 @@ const FRAGMENT = `
 			vec3 towardLight = uCloudDaylight
 				? normalize(p + uSunDirection * uCloudShadowStep)
 				: cloudTowardLight(p, uCloudShadowStep);
-			shadow = shadowStrength * cloudShade(towardLight, cloudUv(towardLight), px);
+			shadow = shadowStrength * mapClouds(towardLight, px).x * uCloudOpacity;
 		}
 		#endif
 		#ifdef CLOUD_SHADOW
 		gl_FragColor = vec4(0.0, 0.0, 0.0, shadow);
 		#else
-		vec4 cloud = cloudColour(p, uv, px, uCloudOp, uCloudGrey, uCloudLight, uCloudLit);
-		vec3 rgb = sRGBTransferEOTF(vec4(cloud.rgb, 1.0)).rgb * surfaceLight(daylight);
-		float alpha = cloud.a + shadow * (1.0 - cloud.a);
-		gl_FragColor = vec4(rgb * cloud.a / max(alpha, 1e-4), alpha);
+		vec2 cloud = mapClouds(p, px);
+		float alpha = cloud.x * mix(0.75, 0.98, cloud.y) * uCloudOpacity;
+		float shade = 0.9 + 0.1 * cloud.y;
+		vec3 rgb = sRGBTransferEOTF(vec4(shade, shade, min(1.0, shade * 1.02), 1.0)).rgb * surfaceLight(daylight);
+		float total = alpha + shadow * (1.0 - alpha);
+		gl_FragColor = vec4(rgb * alpha / max(total, 1e-4), total);
 		#endif
 		#include <colorspace_fragment>
 	}
@@ -93,75 +153,22 @@ export function createCloudOverlay() {
 		uSunLight: { value: new THREE.Vector3() },
 		uCloudDaylight: { value: false },
 		uCloudCover: { value: null as THREE.DataTexture | null },
-		uCloudWind: { value: null as THREE.DataTexture | null },
-		uCloudNoise: { value: null as THREE.Data3DTexture | null },
+		uCloudLevels: { value: COVER_NOISE_LEVELS },
 		uCloudMapRotation: { value: mapRotation },
-		uCloudScale: { value: 0 },
+		uCloudScale: { value: 1 },
 		uCloudRadiusKm: { value: 1 },
-		uCloudItcz: { value: 0 },
-		uCloudHigh: { value: new THREE.Vector2() },
-		uCloudLowsN: { value: new Float32Array(MAX_LOWS) },
-		uCloudLowsS: { value: new Float32Array(MAX_LOWS) },
-		uCloudLowCount: { value: new THREE.Vector2() },
-		uCloudZonal: { value: 0 },
-		uCloudStretch: { value: K.stretch },
-		uCloudWarp1: { value: K.warp1 },
-		uCloudWarp2: { value: K.warp2 },
-		uCloudW0: { value: K.w0 },
-		uCloudW1: { value: K.w1 },
-		uCloudW2: { value: K.w2 },
-		uCloudContrast: { value: K.contrast },
-		uCloudVeil: { value: K.veil },
-		uCloudVeilWidth: { value: K.veilWidth },
-		uCloudErosion: { value: K.erosion },
-		uCloudDetail: { value: K.detail },
-		uCloudSharp: { value: K.sharp },
-		uCloudLowScale: { value: K.lowScale },
-		uCloudConvScale: { value: K.convScale },
-		uCloudCirrusScale: { value: K.cirrusScale },
-		uCloudStreakFront: { value: K.streakFrontKm },
-		uCloudStreakCirrus: { value: K.streakCirrusKm },
-		uCloudWindFull: { value: K.windFull },
-		uCloudEvolve: { value: K.evolve },
-		uCloudFlowPeriod: { value: K.flowPeriod },
-		uCloudFlowKm: { value: K.flowKm },
+		uCloudOffset: { value: new THREE.Vector3() },
 		uCloudStormKm: { value: K.stormKm },
-		uCloudStormTwist: { value: K.stormTwist },
-		uCloudStormCover: { value: K.stormCover },
-		uCloudTropicalTwist: { value: K.tropicalTwist },
-		uCloudCirrusWarp: { value: K.cirrusWarp },
-		uCloudCirrusFine: { value: K.cirrusFine },
-		uCloudWeatherScale: { value: K.weatherScale },
-		uCloudWeatherAmp: { value: K.weatherAmp },
-		uCloudStreakVary: { value: K.streakVary },
-		uCloudBillow: { value: K.billow },
-		uCloudRelief: { value: K.relief },
-		uCloudThick: { value: K.thick },
-		uCloudThinOp: { value: K.thinOp },
-		uCloudThinGrey: { value: K.thinGrey },
-		uCloudBand: { value: K.band },
-		uCloudLowThin: { value: K.lowThin },
-		uCloudAnvil: { value: K.anvil },
-		uCloudAnvilWidth: { value: K.anvilWidth },
-		uCloudLight: { value: K.light },
-		uCloudEdge: { value: cloudEdges() },
-		uCloudAA: { value: new THREE.Vector4().fromArray(K.aa) },
-		uCloudQ: { value: cloudQuantileList() },
+		uCloudEvolve: { value: K.evolve },
 		uCloudTime: { value: 0 },
 		uCloudDrift: { value: driftRadPerS() },
-		uCloudFlowLat: { value: new THREE.Vector2().fromArray(K.flowLat) },
-		uCloudStreakLat: { value: new THREE.Vector3().fromArray(K.streakLat) },
-		uCloudSeason: { value: new THREE.Vector3() },
 		uCloudStorm: {
 			value: Array.from({ length: MAX_STORMS }, () => new THREE.Vector4()),
 		},
 		uCloudStormSize: { value: new Float32Array(MAX_STORMS) },
 		uCloudStorms: { value: 0 },
-		uCloudOp: {
-			value: new THREE.Vector4(K.opLow, K.opConv, K.opFront, K.opCirrus),
-		},
-		uCloudGrey: { value: new THREE.Vector2(K.greyLow, K.greyCirrus) },
-		uCloudLit: { value: Number(lit) },
+		uCloudOpacity: { value: 1 },
+		uCloudDensity: { value: 1 },
 		uCloudShadow: { value: lit ? K.shadow : 0 },
 		uCloudShadowStep: { value: 0 },
 	}
@@ -245,36 +252,26 @@ export function createCloudOverlay() {
 		if (world === source && month === currentMonth) return
 
 		const weather = rasterizeCloudWeather({ world, month })
-		const { w, h, cover, wind } = cloudFields(weather)
+		const { w, h, cover } = cloudFields(weather)
 		uniforms.uCloudCover.value?.dispose()
-		uniforms.uCloudWind.value?.dispose()
 		uniforms.uCloudCover.value = createWeatherTexture({ data: cover, w, h })
-		uniforms.uCloudWind.value = createWeatherTexture({ data: wind, w, h })
-		if (!uniforms.uCloudNoise.value) {
-			const { data, N } = cloudNoiseTexture()
-			const texture = new THREE.Data3DTexture(data, N, N, N)
-			texture.minFilter = THREE.LinearMipmapLinearFilter
-			texture.magFilter = THREE.LinearFilter
-			texture.generateMipmaps = true
-			texture.wrapS = texture.wrapT = texture.wrapR = THREE.RepeatWrapping
-			texture.needsUpdate = true
-			uniforms.uCloudNoise.value = texture
-		}
 
-		const season = month === 0 ? 0 : Math.cos(((month - 1) * Math.PI) / 6)
-		uniforms.uCloudSeason.value.set(0.42 * season, -0.3 * season, 0.25 * season)
 		const radiusKm = world.params.planetRadiusKm
-		uniforms.uCloudScale.value = scaleOf(radiusKm)
+		uniforms.uCloudScale.value = radiusKm / UNITS.defaultPlanetRadiusKm
 		uniforms.uCloudRadiusKm.value = radiusKm
 		uniforms.uCloudShadowStep.value = K.shadowKm / radiusKm
+		const pressureFactor = atmospherePressureFactor(
+			world.params.pressure ?? DEFAULT_WORLD_PARAMS.pressure,
+		)
+		uniforms.uCloudOpacity.value = Math.min(1, pressureFactor)
+		uniforms.uCloudDensity.value = pressureFactor
+		const rng = RNG.createStringRng({ seed: `map-clouds:${world.params.seed}` })
+		uniforms.uCloudOffset.value.set(
+			rng.uniform(-40, 40),
+			rng.uniform(-40, 40),
+			rng.uniform(-40, 40),
+		)
 		belts = weather.belts
-		uniforms.uCloudZonal.value = Number(!!belts)
-		const beltUniforms = cloudBeltUniforms(belts)
-		uniforms.uCloudItcz.value = beltUniforms.itcz
-		uniforms.uCloudHigh.value.fromArray(beltUniforms.high)
-		uniforms.uCloudLowsN.value.set(beltUniforms.lowsN)
-		uniforms.uCloudLowsS.value.set(beltUniforms.lowsS)
-		uniforms.uCloudLowCount.value.fromArray(beltUniforms.lowCount)
 		storms = cloudStorms(world.params.seed, weather)
 		uniforms.uCloudStorms.value = storms.length
 		source = world
@@ -307,8 +304,6 @@ export function createCloudOverlay() {
 		shadowMaterial.dispose()
 		mapMaterial.dispose()
 		uniforms.uCloudCover.value?.dispose()
-		uniforms.uCloudWind.value?.dispose()
-		uniforms.uCloudNoise.value?.dispose()
 	}
 
 	return {

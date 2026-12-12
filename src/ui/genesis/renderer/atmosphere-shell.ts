@@ -1,6 +1,10 @@
 import * as THREE from "three"
 import type { AtmosphereProfile } from "@/model/celestial/orbit-body/types"
-import { buildAtmosphereMaterial } from "@/ui/genesis/renderer/atmosphere-material"
+import {
+	atmospherePressureFactor,
+	atmosphereRimStrength,
+	buildAtmosphereMaterial,
+} from "@/ui/genesis/renderer/atmosphere-material"
 
 // Limb colour per atmosphere type. Breathable air scatters blue for the same
 // reason Earth's does; the hostile types read as their own chemistry so a
@@ -86,11 +90,9 @@ export function buildBodyAtmosphereShell(
 		return null
 	}
 
-	// Same clamp and exponent as the globe view's own pressure response, so a
-	// world looks consistent whether viewed up close or from the system map.
-	// The clamp also keeps a 5000 bar hydrogen envelope from getting a shell
-	// wider than the planet it wraps.
-	const pressureFactor = Math.pow(Math.max(0.1, Math.min(10, pressureBar)), 0.4)
+	// The shared pressure response clamps at 10 bar, which keeps a 5000 bar
+	// hydrogen envelope from getting a shell wider than the planet it wraps.
+	const pressureFactor = atmospherePressureFactor(pressureBar)
 	const thickness =
 		BASE_SHELL_THICKNESS + SHELL_THICKNESS_PER_PRESSURE * pressureFactor
 
@@ -98,7 +100,7 @@ export function buildBodyAtmosphereShell(
 		new THREE.SphereGeometry(1, 32, 24),
 		buildAtmosphereMaterial({
 			color: shellColor(input),
-			strength: (0.7 + pressureFactor * 0.45) * SCREEN_SIZE_COMPENSATION,
+			strength: atmosphereRimStrength(pressureBar) * SCREEN_SIZE_COMPENSATION,
 			limbConcentration: LIMB_CONCENTRATION,
 		}),
 	)

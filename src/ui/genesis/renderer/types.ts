@@ -213,12 +213,6 @@ export type CloudBandMaterialInput = {
 	style: CloudBandStyle
 }
 
-export type CraterMaterialInput = {
-	seed: number
-	color: string
-	style: "cratered" | "martian" | "meltball"
-}
-
 export interface GenesisHoverInfo {
 	region: number
 	longitude: number
