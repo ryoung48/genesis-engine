@@ -213,12 +213,6 @@ export type CloudBandMaterialInput = {
 	style: CloudBandStyle
 }
 
-export type CraterMaterialInput = {
-	seed: number
-	color: string
-	style: "cratered" | "martian" | "meltball"
-}
-
 export interface GenesisHoverInfo {
 	region: number
 	longitude: number
@@ -401,7 +395,7 @@ export interface GenesisScene {
 	setNebulaBackgroundSeed(seed: number): void
 	updateSolarSystemDay(day: number): void
 	/** Spins every body/moon mesh around its own axis for the solar-system
-	 * view's rotation clock — independent of updateSolarSystemDay. */
+	 * view's rotation clock - independent of updateSolarSystemDay. */
 	setSolarSystemSpinHours(hours: number): void
 	/** Enters the solar-system view if needed, then animates the camera to
 	 * frame the addressed node (a star, one of its bodies, or a body's

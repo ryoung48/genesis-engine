@@ -1,4 +1,8 @@
 import * as THREE from "three"
+import {
+	atmospherePressureFactor,
+	atmosphereRimStrength,
+} from "@/ui/genesis/renderer/atmosphere-material"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import {
 	DEFAULT_AMBIENT_INTENSITY,
@@ -28,19 +32,16 @@ export function createLightingController(
 	const worldToMap = new THREE.Matrix3()
 
 	function setAtmospherePressure(pressureBar: number) {
-		const clamped = Math.max(
-			0.1,
-			Math.min(10, Number.isFinite(pressureBar) ? pressureBar : 1),
-		)
-		const pressureFactor = Math.pow(clamped, 0.4)
-		ctx.atmosMat.uniforms.atmosphereStrength.value = 0.7 + pressureFactor * 0.45
+		const pressureFactor = atmospherePressureFactor(pressureBar)
+		ctx.atmosMat.uniforms.atmosphereStrength.value =
+			atmosphereRimStrength(pressureBar)
 		const shellScale = 1.105 + pressureFactor * 0.02
 		ctx.atmosMesh.scale.setScalar(shellScale / 1.12)
 		deps.requestRender()
 	}
 
 	function applyGlobeOrientation(subSolarLatRad: number, spinAngle: number) {
-		// Obliquity: north pole tips toward sun (+X) by subSolarLatRad → Y rotation
+		// Obliquity: north pole tips toward sun (+X) by subSolarLatRad  Y rotation
 		const obliquityQ = new THREE.Quaternion().setFromAxisAngle(
 			Y_AXIS,
 			subSolarLatRad,
@@ -71,7 +72,7 @@ export function createLightingController(
 		const oblRad = (obliquityDeg * Math.PI) / 180
 		const subSolarLat =
 			month === 0 ? 0 : oblRad * Math.sin((2 * Math.PI * (month - 4)) / 12)
-		// Spin angle: offset by π so noon (timeOfDay=hoursPerDay/2) faces +X (sun)
+		// Spin angle: offset by � so noon (timeOfDay=hoursPerDay/2) faces +X (sun)
 		const spinAngle = Math.PI + 2 * Math.PI * (timeOfDay / (hoursPerDay || 24))
 		ctx.currentSunHoursPerDay = hoursPerDay || 24
 		applyGlobeOrientation(subSolarLat, spinAngle)

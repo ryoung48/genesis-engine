@@ -2,7 +2,9 @@ import * as THREE from "three"
 import type {
 	CompileDeferredInput,
 	MarkDeferredInput,
+	MarkPrepareInput,
 	ShaderDeferral,
+	ShaderPrepare,
 	ShaderSwap,
 } from "@/ui/genesis/renderer/deferred-shaders/types"
 
@@ -24,6 +26,12 @@ function placeholderFor(
 
 function mark(input: MarkDeferredInput) {
 	input.material.userData.shaderDeferral = input.deferral
+}
+
+// Work a material needs done on the GPU before it can draw, such as baking a
+// texture it samples; it runs alongside the compile, before the swap back.
+function markPrepare(input: MarkPrepareInput) {
+	input.material.userData.shaderPrepare = input.prepare
 }
 
 function defer(root: THREE.Object3D): ShaderSwap[] {
@@ -52,17 +60,23 @@ async function compile(input: CompileDeferredInput) {
 	const { renderer, camera, scene, swaps } = input
 	const staging = new THREE.Group()
 	const staged = new Set<THREE.Material>()
+	const prepares: Promise<void>[] = []
 	for (const { mesh, real } of swaps) {
 		if (staged.has(real)) continue
 		staged.add(real)
 		staging.add(new THREE.Mesh(mesh.geometry, real))
+		const prepare = real.userData.shaderPrepare as ShaderPrepare | undefined
+		if (prepare) prepares.push(prepare(renderer))
 	}
 	let timer: ReturnType<typeof setTimeout> | undefined
 	const timeout = new Promise<void>((resolve) => {
 		timer = setTimeout(resolve, COMPILE_TIMEOUT_MS)
 	})
 	try {
-		await Promise.race([renderer.compileAsync(staging, camera, scene), timeout])
+		await Promise.race([
+			Promise.all([renderer.compileAsync(staging, camera, scene), ...prepares]),
+			timeout,
+		])
 	} finally {
 		clearTimeout(timer)
 	}
@@ -77,4 +91,4 @@ function restore(swaps: ShaderSwap[]) {
 	}
 }
 
-export const DEFERRED_SHADERS = { mark, defer, compile, restore }
+export const DEFERRED_SHADERS = { mark, markPrepare, defer, compile, restore }

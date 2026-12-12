@@ -1,5 +1,19 @@
 import * as THREE from "three"
 
+// The globe view, the solar-system shells and the tectonic preview share one
+// pressure response so a world looks alike in each.
+export function atmospherePressureFactor(pressureBar: number): number {
+	const clamped = Math.max(
+		0.1,
+		Math.min(10, Number.isFinite(pressureBar) ? pressureBar : 1),
+	)
+	return Math.pow(clamped, 0.4)
+}
+
+export function atmosphereRimStrength(pressureBar: number): number {
+	return 0.7 + atmospherePressureFactor(pressureBar) * 0.45
+}
+
 export type AtmosphereMaterialInput = {
 	color: THREE.Color
 	/** Scales the whole rim term. Roughly 1 for an Earth-pressure shell; see

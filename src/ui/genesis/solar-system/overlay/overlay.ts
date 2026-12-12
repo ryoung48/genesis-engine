@@ -391,8 +391,8 @@ export function buildSolarSystemOverlay(
 		new THREE.SphereGeometry(starSurfaceRadius, 48, 32),
 		starMaterial,
 	)
-	// SphereGeometry's poles sit on ±Y, but this scene's equatorial plane is
-	// XY (Z-north) — without this the star renders "on its side" relative to
+	// SphereGeometry's poles sit on �Y, but this scene's equatorial plane is
+	// XY (Z-north) - without this the star renders "on its side" relative to
 	// the planets' orbital plane. Same fix already applied to the gas-giant
 	// mesh elsewhere in this renderer.
 	starMesh.rotation.x = Math.PI / 2
@@ -559,7 +559,7 @@ export function buildSolarSystemOverlay(
 	}
 
 	// decay=0 keeps the light's intensity constant regardless of a body's
-	// orbital distance — with the physically-correct inverse-square falloff
+	// orbital distance - with the physically-correct inverse-square falloff
 	// (decay=2) the star was too dim at typical distances to cast any visible
 	// day/night terminator.
 	const starLight = new THREE.PointLight(
@@ -620,7 +620,7 @@ export function buildSolarSystemOverlay(
 	}
 
 	// --- Build every body (siblings + main world), each with its own nested
-	// moon system, but don't position them yet — spacing depends on every
+	// moon system, but don't position them yet - spacing depends on every
 	// body's own size, computed below in orbital order. ---
 	const placed: PlacedBody[] = bodies.map((body) => {
 		groupCounters[body.group] += 1
@@ -681,8 +681,7 @@ export function buildSolarSystemOverlay(
 		const material = usesProceduralMaterial
 			? buildProceduralBodyMaterial({
 					seed: body.idx,
-					classification: body.classification,
-					atmosphere: body.atmosphere,
+					body,
 					swatchHex: bodySwatchHex,
 				})
 			: mainWorldSatelliteMap
@@ -711,15 +710,15 @@ export function buildSolarSystemOverlay(
 								metalness: 0,
 							})
 		const mesh = new THREE.Mesh(bodyGeometryForTier(0), material)
-		// SphereGeometry's poles sit on ±Y, but this scene's equatorial plane is
-		// XY (Z-north) — a body needs this quarter-turn to bring its geometry
+		// SphereGeometry's poles sit on �Y, but this scene's equatorial plane is
+		// XY (Z-north) - a body needs this quarter-turn to bring its geometry
 		// pole (and texture "north") onto world +Z. Every downstream rotation
 		// system assumes it: the sidereal spin axis (bodySpinAxis = local Y,
 		// applied after baseQuaternion), the axial-tilt axis (an in-plane
 		// perifocal vector), and solarLockedSpinAngle (which works in the
 		// geometry-local frame via inverseBaseQuat). Cloud-band meshes band
 		// their noise about object-space Y, so this same turn also carries
-		// those bands onto north — they stay latitudinal, just correctly
+		// those bands onto north - they stay latitudinal, just correctly
 		// oriented. Untextured solid-color rocky spheres have no visible poles
 		// and no locked face to show, so they're left alone.
 		if (isGasGiant || texturePath || usesProceduralMaterial)
@@ -1716,7 +1715,7 @@ export function buildSolarSystemOverlay(
 		for (const p of placed) p.moonState?.dispose()
 		for (const c of placedCompanions) c.overlay.dispose()
 		// troika Text's own dispose() releases its SDF glyph atlas/font
-		// ref-count too — the generic Mesh handling below only disposes the
+		// ref-count too - the generic Mesh handling below only disposes the
 		// geometry/material, which isn't enough for it.
 		starNameLabel?.dispose()
 		for (const p of placed) p.nameLabel?.dispose()
@@ -1772,7 +1771,7 @@ export function buildSolarSystemOverlay(
 
 	// Bodies are drawn from a shared low-tessellation sphere by default, which
 	// is indistinguishable from a smooth one until a body actually fills part
-	// of the screen — at which point its silhouette turns visibly polygonal.
+	// of the screen - at which point its silhouette turns visibly polygonal.
 	// Apparent size is what decides that, not distance alone: a jovian and a
 	// dwarf at the same range need different tiers. Only one or two bodies can
 	// be large on screen at once, so the higher tiers cost close to nothing.
@@ -1794,7 +1793,7 @@ export function buildSolarSystemOverlay(
 			p.bodyGroup.getWorldPosition(lodWorldPosition)
 			const distance = camera.position.distanceTo(lodWorldPosition)
 			// The body's projected radius as a fraction of the viewport's
-			// half-height — resolution-independent, and correct for any fov.
+			// half-height - resolution-independent, and correct for any fov.
 			const relativeRadius =
 				p.sceneRadius / Math.max(distance * halfHeightTangent, 1e-6)
 			let tier = 0
