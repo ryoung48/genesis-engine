@@ -1,15 +1,19 @@
 import type { LabelMode } from "@/ui/genesis/controls/OverlayControls"
+import type {
+	DangerSubMode,
+	VegetationSubMode,
+	ZoneSubMode,
+} from "@/ui/genesis/controls/OverlayControls/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 
 export type SocietyMapMode =
 	| "markets"
 	| "density"
-	| "urban"
-	| "development"
+	| "provinceTotal"
+	| "nationTotal"
 	| "techLevel"
 	| "culture"
-	| "heritage"
 	| "religion"
 	| "migration"
 	| "farming"
@@ -17,10 +21,13 @@ export type SocietyMapMode =
 
 export type PopulationSocietyMode =
 	| "density"
+	| "provinceTotal"
+	| "nationTotal"
+	| "culture"
+	| "religion"
 	| "migration"
 	| "farming"
 	| "wayOfLife"
-	| "development"
 	| "techLevel"
 
 export type ReligionMapMode = "religions" | "types"
@@ -54,8 +61,6 @@ export const TITLE_BORDER_TIERS: readonly TitleBorderTier[] = [
 export type NationMapMode =
 	| "borders"
 	| "borderShadow"
-	| "provinces"
-	| "earthProvinces"
 	| "dynasty"
 	| "government"
 	| "subjects"
@@ -70,6 +75,8 @@ export type SocietyMapOption =
 
 export type MapModePrimary = "geography" | "society"
 
+export type MapModeOption = ColorMode | SocietyMapOption
+
 export type EconomyMapMode = "markets" | "rawMaterials"
 
 export const ECONOMY_MAP_MODE_OPTIONS: ReadonlyArray<
@@ -79,64 +86,117 @@ export const ECONOMY_MAP_MODE_OPTIONS: ReadonlyArray<
 	["rawMaterials", "Raw Materials"],
 ]
 
-export type ElevationSubMode =
-	| "colored"
-	| "grayscale"
-	| "alt"
-	| "red"
+export type ElevationSubMode = "natural" | "grayscale" | "atlas" | "red"
+
+export type GeologySubMode = "rock" | "soil" | "karst" | "deposits"
+
+export type OceanSubMode = "oceanCurrents" | "waves" | "tidalRange"
+
+export type TerrainView =
+	| "elevation"
+	| "landforms"
 	| "features"
 	| "basins"
+	| "waterTable"
+	| "wetlands"
+	| "shore"
+	| "vegetation"
+	| "geology"
+	| "ocean"
+	| "danger"
 
 export const ELEVATION_SUB_MODE_COLOR_MODE: Record<
 	ElevationSubMode,
 	ColorMode
 > = {
-	colored: "terrain",
+	natural: "terrain",
 	grayscale: "landHeightmap",
-	alt: "terrainAlt",
+	atlas: "terrainAtlas",
 	red: "terrainRed",
+}
+
+export const TERRAIN_VIEW_COLOR_MODE: Record<
+	Exclude<
+		TerrainView,
+		"elevation" | "vegetation" | "geology" | "ocean" | "danger"
+	>,
+	ColorMode
+> = {
+	landforms: "topography",
 	features: "terrainFeatures",
 	basins: "basins",
+	waterTable: "waterTable",
+	wetlands: "wetlands",
+	shore: "shore",
+}
+
+export const VEGETATION_SUB_MODE_COLOR_MODE: Record<
+	VegetationSubMode,
+	ColorMode
+> = {
+	natural: "vegetation",
+	maps: "vegetationMaps",
+	satellite: "vegetationSatellite",
+}
+
+export function terrainViewOf(colorMode: ColorMode): TerrainView | null {
+	if (Object.values(ELEVATION_SUB_MODE_COLOR_MODE).includes(colorMode)) {
+		return "elevation"
+	}
+	const base = getBaseMapMode(colorMode)
+	if (Object.values(VEGETATION_SUB_MODE_COLOR_MODE).includes(base)) {
+		return "vegetation"
+	}
+	if (isGeologyColorMode(colorMode)) return "geology"
+	if (isOceanColorMode(colorMode)) return "ocean"
+	if (isDangerColorMode(colorMode)) return "danger"
+	const match = Object.entries(TERRAIN_VIEW_COLOR_MODE).find(
+		([, mode]) => mode === colorMode,
+	)
+	return match ? (match[0] as TerrainView) : null
+}
+
+export function terrainColorMode({
+	terrainView,
+	elevationSubMode,
+	vegetationSubMode,
+	geologySubMode,
+	oceanSubMode,
+	dangerSubMode,
+}: {
+	terrainView: TerrainView
+	elevationSubMode: ElevationSubMode
+	vegetationSubMode: VegetationSubMode
+	geologySubMode: GeologySubMode
+	oceanSubMode: OceanSubMode
+	dangerSubMode: DangerSubMode
+}): ColorMode {
+	if (terrainView === "geology") return geologySubMode
+	if (terrainView === "ocean") return oceanSubMode
+	if (terrainView === "danger") return dangerSubMode
+	if (terrainView === "elevation") {
+		return ELEVATION_SUB_MODE_COLOR_MODE[elevationSubMode]
+	}
+	if (terrainView === "vegetation") {
+		return VEGETATION_SUB_MODE_COLOR_MODE[vegetationSubMode]
+	}
+	return TERRAIN_VIEW_COLOR_MODE[terrainView]
 }
 
 export function isElevationColorMode(colorMode: ColorMode): boolean {
-	return Object.values(ELEVATION_SUB_MODE_COLOR_MODE).includes(colorMode)
+	const view = terrainViewOf(colorMode)
+	return view === "elevation" || view === "features" || view === "basins"
 }
 
-export const DEFAULT_GEOGRAPHY_MODE: ColorMode = "terrain"
-
-export const PRIMARY_MAP_MODE_OPTIONS: ReadonlyArray<
-	readonly [MapModePrimary, string]
-> = [
-	["geography", "Geography"],
-	["society", "Society"],
-]
-
-const DEFAULT_GEOGRAPHY_MODE_OPTIONS: ReadonlyArray<
-	readonly [ColorMode, string]
-> = [
-	["terrain", "Elevation"],
-	["topography", "Topography"],
-	["vegetation", "Vegetation"],
-	["climate", "Climate"],
-	["realTemperature", "Observed Temp"],
-	["temperatureDiff", "EBM - Real"],
-	["realDtr", "Observed DTR"],
-	["dtrDiff", "DTR Diff"],
-	["precipitation", "Weather"],
-	["realPrecipitation", "Observed Rain"],
-	["precipitationDiff", "Rain Diff"],
-	["cloudCover", "Clouds"],
-	["realCloudCover", "Observed Clouds"],
-	["rock", "Geology"],
-	["dangerZones", "Danger"],
-]
+export const DEFAULT_MAP_MODE: ColorMode = "terrain"
 
 export const RAIN_MAP_MODE_OPTIONS: ReadonlyArray<
 	readonly [ColorMode, string]
 > = [
-	["precipitation", "Rain"],
-	["rainfallSeasonality", "Rain Δ"],
+	["precipitation", "Precipitation"],
+	["rainfallSeasonality", "Seasonality"],
+	["humidity", "Humidity"],
+	["cloudCover", "Clouds"],
 ]
 
 export const TEMPERATURE_MAP_MODE_OPTIONS: ReadonlyArray<
@@ -148,16 +208,69 @@ export const TEMPERATURE_MAP_MODE_OPTIONS: ReadonlyArray<
 	["temperatureDelta", "Seasonality"],
 ]
 
-export const WEATHER_MAP_MODE_OPTIONS: ReadonlyArray<
+export const ZONE_SUB_MODE_COLOR_MODE: Record<ZoneSubMode, ColorMode> = {
+	basic: "climate",
+	pasta: "pastaClimate",
+	koppen: "koppenClimate",
+}
+
+export const ZONE_SUB_MODE_OPTIONS: ReadonlyArray<
+	readonly [ZoneSubMode, string]
+> = [
+	["basic", "Basic"],
+	["pasta", "Pasta"],
+	["koppen", "Köppen"],
+]
+
+export const GROWING_SEASON_MAP_MODE_OPTIONS: ReadonlyArray<
 	readonly [ColorMode, string]
 > = [
+	["gdd", "GDD"],
+	["gint", "GInt"],
+	["grs", "GrS"],
+]
+
+export const WATER_BALANCE_MAP_MODE_OPTIONS: ReadonlyArray<
+	readonly [ColorMode, string]
+> = [
+	["pet", "PET"],
+	["aet", "AET"],
+	["ar", "AR"],
+	["gar", "GAR"],
+]
+
+export const OCEAN_MAP_MODE_OPTIONS: ReadonlyArray<
+	readonly [OceanSubMode, string]
+> = [
+	["oceanCurrents", "Currents"],
+	["waves", "Waves"],
+	["tidalRange", "Tidal range"],
+]
+
+export const DANGER_MAP_MODE_OPTIONS: ReadonlyArray<
+	readonly [DangerSubMode, string]
+> = [
+	["earthquake", "Earthquakes"],
+	["volcanic", "Volcanic"],
+]
+
+export const STORM_MAP_MODE_OPTIONS: ReadonlyArray<
+	readonly [ColorMode, string]
+> = [
+	["cyclone", "Cyclones"],
+	["tornado", "Tornadoes"],
+]
+
+export const CLIMATE_MAP_MODE_OPTIONS: ReadonlyArray<
+	readonly [ColorMode, string]
+> = [
+	["pastaClimate", "Zones"],
 	["temperature", "Temperature"],
 	["precipitation", "Rain"],
-	["humidity", "Humidity"],
-	["cloudCover", "Clouds"],
 	["wind", "Wind"],
-	["waves", "Waves"],
-	["oceanCurrents", "Currents"],
+	["cyclone", "Storms"],
+	["gdd", "Growing season"],
+	["pet", "Water balance"],
 ]
 
 export function isRainColorMode(colorMode: ColorMode): boolean {
@@ -170,23 +283,59 @@ export function isTemperatureColorMode(colorMode: ColorMode): boolean {
 	return TEMPERATURE_MAP_MODE_OPTIONS.some(([mode]) => mode === baseMode)
 }
 
-export function isWeatherColorMode(colorMode: ColorMode): boolean {
+export function zoneSubModeOf(colorMode: ColorMode): ZoneSubMode | null {
 	const baseMode = getBaseMapMode(colorMode)
+	const match = ZONE_SUB_MODE_OPTIONS.find(
+		([zone]) => ZONE_SUB_MODE_COLOR_MODE[zone] === baseMode,
+	)
+	return match ? match[0] : null
+}
+
+export function isGrowingSeasonColorMode(colorMode: ColorMode): boolean {
+	return GROWING_SEASON_MAP_MODE_OPTIONS.some(([mode]) => mode === colorMode)
+}
+
+export function isWaterBalanceColorMode(colorMode: ColorMode): boolean {
+	return WATER_BALANCE_MAP_MODE_OPTIONS.some(([mode]) => mode === colorMode)
+}
+
+export function isOceanColorMode(colorMode: ColorMode): boolean {
+	return OCEAN_MAP_MODE_OPTIONS.some(([mode]) => mode === colorMode)
+}
+
+export function isDangerColorMode(colorMode: ColorMode): boolean {
+	return DANGER_MAP_MODE_OPTIONS.some(([mode]) => mode === colorMode)
+}
+
+export function isStormColorMode(colorMode: ColorMode): boolean {
+	return STORM_MAP_MODE_OPTIONS.some(([mode]) => mode === colorMode)
+}
+
+export function isHazardColorMode(colorMode: ColorMode): boolean {
 	return (
-		isRainColorMode(colorMode) ||
-		isTemperatureColorMode(colorMode) ||
-		WEATHER_MAP_MODE_OPTIONS.some(([mode]) => mode === baseMode)
+		isDangerColorMode(colorMode) ||
+		isStormColorMode(colorMode) ||
+		colorMode === "tidalRange"
 	)
 }
 
-export function weatherGroupMode(colorMode: ColorMode): ColorMode {
+export function climateGroupMode(colorMode: ColorMode): ColorMode {
 	if (isRainColorMode(colorMode)) return "precipitation"
 	if (isTemperatureColorMode(colorMode)) return "temperature"
+	if (zoneSubModeOf(colorMode)) return "pastaClimate"
+	if (isGrowingSeasonColorMode(colorMode)) return "gdd"
+	if (isWaterBalanceColorMode(colorMode)) return "pet"
+	if (isStormColorMode(colorMode)) return "cyclone"
 	return getBaseMapMode(colorMode)
 }
 
+export function isClimateColorMode(colorMode: ColorMode): boolean {
+	const groupMode = climateGroupMode(colorMode)
+	return CLIMATE_MAP_MODE_OPTIONS.some(([mode]) => mode === groupMode)
+}
+
 export const GEOLOGY_MAP_MODE_OPTIONS: ReadonlyArray<
-	readonly [ColorMode, string]
+	readonly [GeologySubMode, string]
 > = [
 	["rock", "Rock"],
 	["soil", "Soil"],
@@ -206,54 +355,37 @@ export function isGroundwaterColorMode(colorMode: ColorMode): boolean {
 	return colorMode === "waterTable" || colorMode === "wetlands"
 }
 
-const DEFAULT_DEMOGRAPHIC_MODE_OPTIONS: ReadonlyArray<
+export const POPULATION_MAP_MODE_OPTIONS: ReadonlyArray<
 	readonly [SocietyMapMode, string]
 > = [
 	["density", "Population"],
 	["culture", "Culture"],
 	["religion", "Religion"],
-]
-
-const DEBUG_DEMOGRAPHIC_MODE_OPTIONS: ReadonlyArray<
-	readonly [SocietyMapMode, string]
-> = [
-	["urban", "Urban"],
-	["heritage", "Heritage"],
-]
-
-export const POPULATION_MAP_MODE_OPTIONS: ReadonlyArray<
-	readonly [SocietyMapMode, string]
-> = [
-	["density", "Density"],
 	["migration", "Migration"],
 	["farming", "Farming"],
 	["wayOfLife", "Way of life"],
-	["development", "Development"],
 	["techLevel", "Tech level"],
 ]
 
+export const HEADCOUNT_MODE_OPTIONS: ReadonlyArray<
+	readonly [SocietyMapMode, string]
+> = [
+	["density", "Density"],
+	["provinceTotal", "Province total"],
+	["nationTotal", "Nation total"],
+]
+
+export function isHeadcountMode(mode: SocietyMapMode): boolean {
+	return HEADCOUNT_MODE_OPTIONS.some(([headcount]) => headcount === mode)
+}
+
 export function isPopulationSocietyMode(
-	mode: SocietyMapOption,
+	mode: MapModeOption,
 ): mode is PopulationSocietyMode {
-	return POPULATION_MAP_MODE_OPTIONS.some(
+	return [...HEADCOUNT_MODE_OPTIONS, ...POPULATION_MAP_MODE_OPTIONS].some(
 		([populationMode]) => populationMode === mode,
 	)
 }
-
-const DEFAULT_POLITICAL_MODE_OPTIONS: ReadonlyArray<
-	readonly [SocietyMapOption, string]
-> = [["borders", "Political"]]
-
-const DEBUG_POLITICAL_MODE_OPTIONS: ReadonlyArray<
-	readonly [NationMapMode, string]
-> = [["provinces", "Provinces"]]
-
-// Only meaningful for a real-Earth import (see world.isEarthImport). Province
-// boundaries/names come from imported real-world data rather than the
-// procedural BFS partition.
-const EARTH_IMPORT_POLITICAL_MODE_OPTIONS: ReadonlyArray<
-	readonly [NationMapMode, string]
-> = [["earthProvinces", "Provinces (Real)"]]
 
 export function getMapModePrimary(colorMode: ColorMode): MapModePrimary {
 	return colorMode === "nations" ||
@@ -313,30 +445,10 @@ export function isPoliticalChildNationMode(nationMode: NationMapMode): boolean {
 	)
 }
 
-export function isDebugNationMode(nationMode: NationMapMode): boolean {
-	return (
-		DEBUG_POLITICAL_MODE_OPTIONS.some(([mode]) => mode === nationMode) ||
-		EARTH_IMPORT_POLITICAL_MODE_OPTIONS.some(([mode]) => mode === nationMode)
-	)
-}
-
-const EARTH_IMPORT_ONLY_NATION_MODES: ReadonlySet<NationMapMode> =
-	new Set<NationMapMode>(
-		EARTH_IMPORT_POLITICAL_MODE_OPTIONS.map(([mode]) => mode),
-	)
-
-/**
- * Falls back to "borders" when a persisted nation mode has no data source on
- * the current world — e.g. a saved "earthProvinces" pref carried into a
- * procedural world.
- */
 export function normalizeNationMapMode(
 	nationMode: NationMapMode,
 	isEarthImport: boolean,
 ): NationMapMode {
-	if (!isEarthImport && EARTH_IMPORT_ONLY_NATION_MODES.has(nationMode)) {
-		return "borders"
-	}
 	if (isEarthImport && isTitlesNationMode(nationMode)) return "borders"
 	return nationMode
 }
@@ -344,6 +456,9 @@ export function normalizeNationMapMode(
 export function normalizeGeographyColorMode({
 	colorMode,
 	hasHazards,
+	hasCycloneRisk,
+	hasTornadoRisk,
+	hasTidalRange,
 	hasRock,
 	hasGroundwater,
 	hasShore,
@@ -352,13 +467,19 @@ export function normalizeGeographyColorMode({
 }: {
 	colorMode: ColorMode
 	hasHazards: boolean
+	hasCycloneRisk: boolean
+	hasTornadoRisk: boolean
+	hasTidalRange: boolean
 	hasRock: boolean
 	hasGroundwater: boolean
 	hasShore: boolean
 	hasKarst: boolean
 	hasDeposits: boolean
 }): ColorMode {
-	if (!hasHazards && colorMode === "dangerZones") return "terrain"
+	if (!hasHazards && isDangerColorMode(colorMode)) return "terrain"
+	if (!hasCycloneRisk && colorMode === "cyclone") return "terrain"
+	if (!hasTornadoRisk && colorMode === "tornado") return "terrain"
+	if (!hasTidalRange && colorMode === "tidalRange") return "oceanCurrents"
 	if (!hasRock && isGeologyColorMode(colorMode)) return "terrain"
 	if (!hasKarst && colorMode === "karst") return "rock"
 	if (!hasDeposits && colorMode === "deposits") return "rock"
@@ -367,103 +488,41 @@ export function normalizeGeographyColorMode({
 	return colorMode
 }
 
-export function getVisibleGeographyModeOptions(
-	debugEnabled: boolean,
-): ReadonlyArray<readonly [ColorMode, string]> {
-	return debugEnabled
-		? [...DEFAULT_GEOGRAPHY_MODE_OPTIONS]
-		: DEFAULT_GEOGRAPHY_MODE_OPTIONS
-}
-
-export function getVisibleSocietyModeOptions(
-	debugEnabled: boolean,
-	isEarthImport = false,
-): ReadonlyArray<readonly [SocietyMapOption, string]> {
-	const politicalOptions = debugEnabled
-		? [...DEFAULT_POLITICAL_MODE_OPTIONS, ...DEBUG_POLITICAL_MODE_OPTIONS]
-		: [...DEFAULT_POLITICAL_MODE_OPTIONS]
-	if (debugEnabled && isEarthImport) {
-		politicalOptions.push(...EARTH_IMPORT_POLITICAL_MODE_OPTIONS)
-	}
-	const demographicOptions = debugEnabled
-		? [...DEFAULT_DEMOGRAPHIC_MODE_OPTIONS, ...DEBUG_DEMOGRAPHIC_MODE_OPTIONS]
-		: [...DEFAULT_DEMOGRAPHIC_MODE_OPTIONS]
-	const trailingSocietyModes = new Set<SocietyMapMode>([
-		"density",
-		"urban",
-		"development",
-	])
-	const leadingDemographicOptions = demographicOptions.filter(
-		([mode]) => !trailingSocietyModes.has(mode),
-	)
-	const trailingDemographicOptions = demographicOptions.filter(([mode]) =>
-		trailingSocietyModes.has(mode),
-	)
+export function getVisibleMapModeOptions(): ReadonlyArray<
+	readonly [MapModeOption, string]
+> {
 	return [
-		...politicalOptions,
-		...leadingDemographicOptions,
-		...trailingDemographicOptions,
+		["terrain", "Terrain"],
+		["temperature", "Climate"],
+		["density", "Demographics"],
+		["borders", "Political"],
 		["economy", "Economy"],
 		["timezone", "Timezones"],
 	]
 }
 
-export function syncLabelModeToMapMode(params: {
+export function visibleLabelMode({
+	labelMode,
+	colorMode,
+	nationMode,
+	societyMode,
+}: {
 	labelMode: LabelMode
 	colorMode: ColorMode
 	nationMode: NationMapMode
 	societyMode: SocietyMapMode
 }): LabelMode {
-	const { labelMode, colorMode, nationMode, societyMode } = params
-	const anyActive =
-		labelMode.nations ||
-		labelMode.dynasty ||
-		labelMode.culture ||
-		labelMode.heritage ||
-		labelMode.religion
-	if (!anyActive) return labelMode
-
-	const politicalFallback = {
+	const populationView =
+		getBaseMapMode(colorMode) === "population" ? societyMode : null
+	const culture = populationView === "culture"
+	const religion = populationView === "religion"
+	const dynasty = colorMode === "nations" && nationMode === "dynasty"
+	return {
 		...labelMode,
-		nations: nationMode !== "dynasty",
-		dynasty: nationMode === "dynasty",
-		culture: false,
+		nations: labelMode.nations && !culture && !religion && !dynasty,
+		dynasty: labelMode.dynasty && dynasty,
+		culture: labelMode.culture && culture,
+		religion: labelMode.religion && religion,
 		heritage: false,
-		religion: false,
 	}
-
-	if (getBaseMapMode(colorMode) === "population") {
-		if (societyMode === "culture") {
-			return {
-				...labelMode,
-				nations: false,
-				dynasty: false,
-				culture: true,
-				heritage: false,
-				religion: false,
-			}
-		}
-		if (societyMode === "religion") {
-			return {
-				...labelMode,
-				nations: false,
-				dynasty: false,
-				culture: false,
-				heritage: false,
-				religion: true,
-			}
-		}
-		if (societyMode === "heritage") {
-			return {
-				...labelMode,
-				nations: false,
-				dynasty: false,
-				culture: false,
-				heritage: true,
-				religion: false,
-			}
-		}
-		return politicalFallback
-	}
-	return politicalFallback
 }

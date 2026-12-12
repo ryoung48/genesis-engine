@@ -3,24 +3,15 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { CONTOURS } from "@/ui/genesis/renderer/contours"
 import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
-import {
-	createPlaceholderSatelliteTexture,
-	getSatelliteStyleTexture,
-} from "@/ui/genesis/renderer/satellite-texture"
 import { SURFACE_LIGHTING_GLSL } from "@/ui/genesis/renderer/surface-lighting"
 import {
 	computeMapGeometryArrays,
 	computeTerrainGeometryArrays,
 	type MapGeometryArrays,
-	TERRAIN_ELEVATION_SCALE,
 	type TerrainGeometryArrays,
 } from "@/ui/genesis/renderer/terrain-geometry"
 import { TRIANGLE_VALUES } from "@/ui/genesis/renderer/triangle-values"
-import type {
-	BuildMapWireframeParams,
-	GenesisViewMode,
-	MapCloudMeshInput,
-} from "@/ui/genesis/renderer/types"
+import type { MapCloudMeshInput } from "@/ui/genesis/renderer/types"
 import { getColor } from "@/ui/genesis/shared/colors"
 
 interface MeshBuildResult {
@@ -91,14 +82,6 @@ export function buildTerrainMesh(
 		dithering: true,
 	})
 	material.onBeforeCompile = (shader) => {
-		const satelliteTexture = getSatelliteStyleTexture(world, colorMode)
-		shader.uniforms.uSatelliteDetail = {
-			value: satelliteTexture ? 1 : 0,
-		}
-		shader.uniforms.uSatelliteMap = {
-			value: satelliteTexture ?? createPlaceholderSatelliteTexture(),
-		}
-		material.userData.shader = shader
 		// Normals now come from the geometry's own (properly smoothed)
 		// "normal" attribute — no need to fake one from raw position here.
 		shader.vertexShader = shader.vertexShader.replace(
@@ -118,20 +101,11 @@ export function buildTerrainMesh(
 			`varying vec3 vOccColor;
 			varying float vOccMask;
 			varying vec3 vWorldPos;
-			uniform float uSatelliteDetail;
-			uniform sampler2D uSatelliteMap;
 			void main() {`,
 		)
 		shader.fragmentShader = shader.fragmentShader.replace(
 			"#include <color_fragment>",
 			`#include <color_fragment>
-			if (uSatelliteDetail > 0.5) {
-				vec3 n = normalize(vWorldPos);
-				float lon = atan(n.y, n.x);
-				float lat = asin(clamp(n.z, -1.0, 1.0));
-				vec2 satUv = vec2((lon + 3.14159265) / 6.2831853, 0.5 - lat / 3.14159265);
-				diffuseColor.rgb = texture2D(uSatelliteMap, satUv).rgb;
-			}
 			if (vOccMask > 0.5) {
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
@@ -150,59 +124,6 @@ export function buildTerrainMesh(
 		colorExpression: "outgoingLight",
 	})
 	return { mesh: new THREE.Mesh(geometry, material), faceToRegion }
-}
-
-export function buildTerrainWireframe(
-	world: SerializedGenesisWorld,
-	wireframeVisible: boolean,
-	viewMode: GenesisViewMode,
-	elevationVisible: boolean,
-): THREE.LineSegments {
-	const { mesh, elevation } = world
-	const { numSides, halfedges, s_inner_t, s_outer_t, t_xyz, s_begin_r } = mesh
-	const positions: number[] = []
-
-	for (let side = 0; side < numSides; side++) {
-		const opposite = halfedges[side]
-		if (opposite >= 0 && side > opposite) continue
-		const tInner = s_inner_t[side]
-		const tOuter = s_outer_t[side]
-		if (tInner < 0 || tOuter < 0) continue
-
-		const regionA = s_begin_r[side]
-		const regionB = opposite >= 0 ? s_begin_r[opposite] : regionA
-		const averageElevation = (elevation[regionA] + elevation[regionB]) * 0.5
-		const elevationFactor = elevationVisible
-			? averageElevation > 0
-				? averageElevation * TERRAIN_ELEVATION_SCALE
-				: averageElevation * TERRAIN_ELEVATION_SCALE * 0.3
-			: 0
-		const radius = 1.002 + elevationFactor
-
-		positions.push(
-			t_xyz[3 * tInner] * radius,
-			t_xyz[3 * tInner + 1] * radius,
-			t_xyz[3 * tInner + 2] * radius,
-			t_xyz[3 * tOuter] * radius,
-			t_xyz[3 * tOuter + 1] * radius,
-			t_xyz[3 * tOuter + 2] * radius,
-		)
-	}
-
-	const geometry = new THREE.BufferGeometry()
-	geometry.setAttribute(
-		"position",
-		new THREE.Float32BufferAttribute(new Float32Array(positions), 3),
-	)
-	const material = new THREE.LineBasicMaterial({
-		color: 0x0f172a,
-		transparent: true,
-		opacity: 0.32,
-		depthWrite: false,
-	})
-	const lines = new THREE.LineSegments(geometry, material)
-	lines.visible = wireframeVisible && viewMode === "globe"
-	return lines
 }
 
 export function buildMapMesh(
@@ -258,19 +179,12 @@ export function buildMapMesh(
 		new THREE.BufferAttribute(new Float32Array(vertexCount), 1),
 	)
 
-	const mapSatelliteTexture = getSatelliteStyleTexture(world, colorMode)
 	const material = new THREE.ShaderMaterial({
 		side: THREE.DoubleSide,
 		uniforms: {
 			uAmbient: { value: new THREE.Vector3(1.0, 1.0, 1.0) },
 			uSunDirection: { value: new THREE.Vector3(1.0, 0.0, 0.0) },
 			uSunLight: { value: new THREE.Vector3(0.0, 0.0, 0.0) },
-			uSatelliteDetail: {
-				value: mapSatelliteTexture ? 1 : 0,
-			},
-			uSatelliteMap: {
-				value: mapSatelliteTexture ?? createPlaceholderSatelliteTexture(),
-			},
 		},
 		vertexShader: `
 			attribute vec3 color;
@@ -293,8 +207,6 @@ export function buildMapMesh(
 		`,
 		fragmentShader: `
 			${SURFACE_LIGHTING_GLSL}
-			uniform float uSatelliteDetail;
-			uniform sampler2D uSatelliteMap;
 			varying vec3 vColor;
 			varying vec3 vOccColor;
 			varying float vOccMask;
@@ -309,10 +221,6 @@ export function buildMapMesh(
 				);
 				vec3 light = surfaceLight(sunlightAt(surfaceNormal));
 				vec3 baseColor = vColor;
-				if (uSatelliteDetail > 0.5) {
-					vec2 satUv = vec2((vLonLat.x + 3.14159265) / 6.2831853, 0.5 - vLonLat.y / 3.14159265);
-					baseColor = texture2D(uSatelliteMap, satUv).rgb;
-				}
 				vec3 finalColor = baseColor * light;
 				if (vOccMask > 0.5) {
 					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
@@ -362,77 +270,6 @@ export function buildMapCloudMesh({
 // and per-frame GPU cost whenever an occupation overlay was active. Since
 // mapMesh already paints the identical stripe for free, nothing else needs
 // to build or render this separately.
-
-export function buildMapWireframe({
-	world,
-	centerLongitudeDeg,
-	projectionLatitudeDeg,
-	wireframeVisible,
-	viewMode,
-}: BuildMapWireframeParams): THREE.LineSegments {
-	const { mesh } = world
-	const { numSides, halfedges, s_inner_t, s_outer_t, t_xyz } = mesh
-	const projection = createMapProjection(
-		centerLongitudeDeg,
-		projectionLatitudeDeg,
-	)
-	const positions: number[] = []
-
-	const writeSegment = (
-		lon0: number,
-		lat0: number,
-		lon1: number,
-		lat1: number,
-	) => {
-		const a = projection.projectRadians(lon0, lat0, 0.001)
-		const b = projection.projectRadians(lon1, lat1, 0.001)
-		positions.push(a[0], a[1], a[2], b[0], b[1], b[2])
-	}
-
-	for (let side = 0; side < numSides; side++) {
-		const opposite = halfedges[side]
-		if (opposite >= 0 && side > opposite) continue
-		const tInner = s_inner_t[side]
-		const tOuter = s_outer_t[side]
-		if (tInner < 0 || tOuter < 0) continue
-
-		const a = projection.projectCartesian(
-			t_xyz[3 * tInner],
-			t_xyz[3 * tInner + 1],
-			t_xyz[3 * tInner + 2],
-		)
-		const b = projection.projectCartesian(
-			t_xyz[3 * tOuter],
-			t_xyz[3 * tOuter + 1],
-			t_xyz[3 * tOuter + 2],
-		)
-		let lon0 = a.lon
-		let lon1 = b.lon
-		if (Math.abs(lon1 - lon0) > Math.PI) {
-			if (lon0 < lon1) lon0 += 2 * Math.PI
-			else lon1 += 2 * Math.PI
-			writeSegment(lon0, a.lat, lon1, b.lat)
-			writeSegment(lon0 - 2 * Math.PI, a.lat, lon1 - 2 * Math.PI, b.lat)
-		} else {
-			writeSegment(lon0, a.lat, lon1, b.lat)
-		}
-	}
-
-	const geometry = new THREE.BufferGeometry()
-	geometry.setAttribute(
-		"position",
-		new THREE.Float32BufferAttribute(new Float32Array(positions), 3),
-	)
-	const material = new THREE.LineBasicMaterial({
-		color: 0xf8fafc,
-		transparent: true,
-		opacity: 0.22,
-		depthWrite: false,
-	})
-	const lines = new THREE.LineSegments(geometry, material)
-	lines.visible = wireframeVisible && viewMode === "map"
-	return lines
-}
 
 function applyOccupationOverlayColors(
 	geometry: THREE.BufferGeometry,

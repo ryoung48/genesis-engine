@@ -40,7 +40,6 @@ export function createExportController(
 	function syncMapExportObjectPositions() {
 		const mapObjects = [
 			ctx.mapCloudMesh,
-			ctx.mapWireframe,
 			ctx.mapNationBorders,
 			ctx.mapSelectedProvinceBorder,
 			ctx.mapGrid,
@@ -73,7 +72,6 @@ export function createExportController(
 			{ object: ctx.clouds.globe, visible: false },
 			{ object: ctx.waterMesh, visible: false },
 			{ object: ctx.atmosMesh, visible: false },
-			{ object: ctx.terrainWireframe, visible: false },
 			{ object: ctx.globeGrid, visible: false },
 			{ object: ctx.globeRivers, visible: false },
 			{ object: ctx.globeNationBorders, visible: false },
@@ -95,7 +93,6 @@ export function createExportController(
 			{ object: ctx.pulseGlobe, visible: false },
 			{ object: ctx.mapMesh, visible: true },
 			{ object: ctx.mapCloudMesh, visible: ctx.clouds.ready },
-			{ object: ctx.mapWireframe, visible: ctx.wireframeVisible },
 			{ object: ctx.mapGrid, visible: ctx.gridVisible },
 			{
 				object: ctx.mapSolarTerminator,

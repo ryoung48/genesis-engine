@@ -263,7 +263,7 @@ export function createCloudOverlay() {
 		const pressureFactor = atmospherePressureFactor(
 			world.params.pressure ?? DEFAULT_WORLD_PARAMS.pressure,
 		)
-		uniforms.uCloudOpacity.value = Math.min(1, pressureFactor)
+		uniforms.uCloudOpacity.value = 0.7 * Math.min(1, pressureFactor)
 		uniforms.uCloudDensity.value = pressureFactor
 		const rng = RNG.createStringRng({ seed: `map-clouds:${world.params.seed}` })
 		uniforms.uCloudOffset.value.set(

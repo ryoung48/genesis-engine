@@ -6,8 +6,6 @@ import {
 	getHoverClimateDisplay,
 	getHoverClimateZone,
 	getHoverCoordinates,
-	getHoverDistCoast,
-	getHoverDistCoastKm,
 	getHoverDtr,
 	getHoverDtrDiff,
 	getHoverElevationKm,
@@ -20,7 +18,6 @@ import {
 	getHoverMisery,
 	getHoverModeledCloudCover,
 	getHoverOceanCurrents,
-	getHoverOceanDist,
 	getHoverPastaClimate,
 	getHoverRainfall,
 	getHoverRainfallDiff,
@@ -102,10 +99,7 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 
 	const hoverElevationKm = getHoverElevationKm(hoverInfo, worldForDisplay)
 	const hoverTopography = getHoverTopography(hoverInfo, worldForDisplay)
-	const hoverCoordinates = useMemo(
-		() => getHoverCoordinates(hoverInfo, worldForDisplay),
-		[hoverInfo, worldForDisplay],
-	)
+	const hoverCoordinates = getHoverCoordinates(hoverInfo)
 	const hoverTimezone = useMemo(
 		() => getHoverTimezone(hoverInfo, worldForDisplay),
 		[hoverInfo, worldForDisplay],
@@ -193,8 +187,6 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 		[hoverInfo, worldForDisplay, eu4HoverFillGeometry],
 	)
 	const hoverLandmark = getHoverLandmark(hoverInfo, worldForDisplay)
-	const hoverOceanDist = getHoverOceanDist(hoverInfo, worldForDisplay)
-	const hoverDistCoast = getHoverDistCoast(hoverInfo, worldForDisplay)
 	const hoverHazards = getHoverHazards(hoverInfo, worldForDisplay)
 	const hoverHotspot = getHoverHotspot(hoverInfo, worldForDisplay)
 	const hoverRiver = getHoverRiver(hoverInfo, worldForDisplay)
@@ -266,11 +258,6 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 			worldNames?.culture(cultureId) ?? `Culture #${cultureId}`,
 		[worldNames],
 	)
-	const getHeritageName = useCallback(
-		(heritageId: number) =>
-			worldNames?.heritage(heritageId) ?? `Heritage #${heritageId}`,
-		[worldNames],
-	)
 	const getReligionName = useCallback(
 		(religionId: number) =>
 			worldNames?.religion(religionId) ?? `Religion #${religionId}`,
@@ -317,7 +304,6 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 		},
 		[worldForDisplay],
 	)
-	const hoverDistCoastKm = getHoverDistCoastKm(hoverDistCoast)
 	// Occupation came from the procedural sim's active wars, which no longer
 	// exist; Earth import surfaces its own occupation overlay separately.
 	const hoverOccupation: {
@@ -468,7 +454,6 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 		getCultureName,
 		getDynastyName,
 		getGlobeCameraDir,
-		getHeritageName,
 		getReligionName,
 		getLandmarkName,
 		getLeaderName,
@@ -480,8 +465,6 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 		hoverClimateDisplay,
 		hoverCloudCover,
 		hoverCoordinates,
-		hoverDistCoast,
-		hoverDistCoastKm,
 		hoverDtr,
 		hoverDtrDiff,
 		hoverElevationKm,
@@ -494,7 +477,6 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 		hoverMisery,
 		hoverOccupation,
 		hoverOceanCurrents,
-		hoverOceanDist,
 		hoverProvince,
 		hoverRainfall,
 		hoverRainfallDiff,

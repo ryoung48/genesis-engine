@@ -20,11 +20,8 @@ import type {
 	ProceduralHistoryInitial,
 	SerializedGenesisWorld,
 } from "@/model/worker-protocol/types"
-import type {
-	DangerSubMode,
-	LabelMode,
-} from "@/ui/genesis/controls/OverlayControls"
-import type { ClimateSubMode } from "@/ui/genesis/controls/OverlayControls/types"
+import type { LabelMode } from "@/ui/genesis/controls/OverlayControls"
+import type { ZoneSubMode } from "@/ui/genesis/controls/OverlayControls/types"
 import type { Eu4GhslSettlementAsset } from "@/ui/genesis/generation/earth-assets"
 import type { loadGenerationSessionSnapshotSync } from "@/ui/genesis/generation/session-persistence"
 import type { resetWorldDefaults } from "@/ui/genesis/generation/sliders"
@@ -36,6 +33,7 @@ import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
+import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type {
 	NationMapMode,
 	ReligionMapMode,
@@ -43,7 +41,6 @@ import type {
 	TitleBorderTier,
 } from "@/ui/genesis/shared/map-modes"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
-import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
 
 /** The live `GenesisScene` handle shared by every GenesisView concern hook. */
 export type SceneRef = RefObject<GenesisScene | null>
@@ -79,7 +76,7 @@ export type NationWikiDataInput = WikiSelectionSetters & {
 	world: SerializedGenesisWorld | null
 	worldForDisplay: SerializedGenesisWorld | null
 	history: HistoryTimeline
-	climateSubMode: ClimateSubMode
+	zoneSubMode: ZoneSubMode
 	showObservedDistributions: boolean
 	planetName: string
 	getProvinceColor: (provinceId: number) => string | null
@@ -88,7 +85,7 @@ export type NationWikiDataInput = WikiSelectionSetters & {
 
 export type OrganizationWikiDataInput = Omit<
 	NationWikiDataInput,
-	"climateSubMode"
+	"zoneSubMode"
 > & {
 	selectedWikiOrganizationId: string | null
 	buildOrgCategorizer: OrgCategorizerBuilder
@@ -222,7 +219,7 @@ export type WorldDistributionsInput = {
 	worldForDisplay: SerializedGenesisWorld | null
 	history: HistoryTimeline
 	dataVariant: DataVariant
-	climateSubMode: ClimateSubMode
+	zoneSubMode: ZoneSubMode
 }
 
 export type ProceduralHistoryInput = {
@@ -255,7 +252,6 @@ export type MapColoringInput = {
 	tradeGoodsView: TradeGoodsView
 	viewMode: GenesisViewMode
 	showElevation: boolean
-	dangerSubMode: DangerSubMode
 	selectedWikiOrganizationId: string | null
 	windVectors: ReturnType<typeof WIND.observedWindVectorsForMonth> | null
 	hoverProvince: number | null
@@ -350,12 +346,11 @@ export type GenesisSceneSyncInput = {
 	showDistrictBorders: boolean
 	titleBorderTiers: readonly TitleBorderTier[]
 	sceneFrame: WorldFrame | null
-	showWireframe: boolean
 	contours: ContourDisplay
 	showCoastlines: boolean
 	showGrid: boolean
-	showCoordinateTicks: boolean
-	weatherBadges: WeatherBadge[] | null
+	weatherBadges: MapBadge[] | null
+	hazardBadges: MapBadge[] | null
 	showInfrastructure: boolean
 	showMigrationRoutes: boolean
 	showElevation: boolean

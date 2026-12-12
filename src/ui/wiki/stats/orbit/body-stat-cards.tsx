@@ -549,6 +549,25 @@ function buildBodyStats({
 				]
 			: []),
 		...buildSeismologyStats(seismology, surfaceTidesM),
+		...(habitability !== undefined
+			? [
+					{
+						label: "Habitability",
+						valuePrefix: formatHabitabilityValue(habitability),
+						value: ` · ${habitabilityCategoryLabel(habitability.code)}`,
+						swatchColor: habitabilitySwatchColor(habitability.code),
+						valueHelp: (
+							<TraceTooltipContent
+								title="Habitability Factors"
+								trace={habitability.trace}
+								finalLabel="Final Habitability"
+								finalValue={habitability.code}
+							/>
+						),
+						valueHelpTarget: "prefix" as const,
+					},
+				]
+			: []),
 		...(biosphere !== undefined
 			? [
 					(() => {
@@ -569,25 +588,6 @@ function buildBodyStats({
 							valueHelpTarget: "prefix" as const,
 						}
 					})(),
-				]
-			: []),
-		...(habitability !== undefined
-			? [
-					{
-						label: "Habitability",
-						valuePrefix: formatHabitabilityValue(habitability),
-						value: ` · ${habitabilityCategoryLabel(habitability.code)}`,
-						swatchColor: habitabilitySwatchColor(habitability.code),
-						valueHelp: (
-							<TraceTooltipContent
-								title="Habitability Factors"
-								trace={habitability.trace}
-								finalLabel="Final Habitability"
-								finalValue={habitability.code}
-							/>
-						),
-						valueHelpTarget: "prefix" as const,
-					},
 				]
 			: []),
 		...(techLevelEditor !== undefined

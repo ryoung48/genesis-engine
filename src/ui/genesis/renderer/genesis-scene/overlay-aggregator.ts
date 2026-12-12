@@ -2,10 +2,6 @@ import { disposeGroup, disposeObject3D } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import {
-	buildMapWireframe,
-	buildTerrainWireframe,
-} from "@/ui/genesis/renderer/mesh-builders"
-import {
 	buildGlobeGrid,
 	buildMapGrid,
 } from "@/ui/genesis/renderer/overlay-builders/grid"
@@ -32,19 +28,11 @@ export interface OverlayAggregatorControllerDeps {
 	updateOverlayVisibility: () => void
 }
 
-/** Disposes and rebuilds every overlay group from scratch (wireframe, grid,
- * plus a full rebuild pass across every overlay controller), then syncs
- * visibility -- the "something structural changed" full-rebuild path, as
- * opposed to each controller's own narrower rebuild used for smaller
- * changes. Called on world load, wireframe/grid toggles, and grid spacing
- * changes. See plans/genesis-scene-controller-split.md. */
 export function createOverlayAggregatorController(
 	ctx: GenesisContext,
 	deps: OverlayAggregatorControllerDeps,
 ) {
 	function rebuildOverlays() {
-		disposeObject3D(ctx.globeGroup, ctx.terrainWireframe)
-		disposeObject3D(ctx.scene, ctx.mapWireframe)
 		disposeObject3D(ctx.globeGroup, ctx.globeGrid)
 		disposeObject3D(ctx.scene, ctx.mapGrid)
 		disposeGroup(ctx.scene, ctx.mapSolarTerminator)
@@ -74,8 +62,6 @@ export function createOverlayAggregatorController(
 		if (ctx.mapNationScripts) ctx.scene.remove(ctx.mapNationScripts)
 		disposeGroup(ctx.globeGroup, ctx.globeSettlementLabels)
 		disposeGroup(ctx.scene, ctx.mapSettlementLabels)
-		ctx.terrainWireframe = null
-		ctx.mapWireframe = null
 		ctx.globeGrid = null
 		ctx.mapGrid = null
 		ctx.mapSolarTerminator = null
@@ -108,26 +94,6 @@ export function createOverlayAggregatorController(
 		ctx.mapSettlementLabels = null
 		deps.syncAnimationState()
 
-		if (ctx.wireframeVisible && ctx.currentWorld) {
-			ctx.terrainWireframe = buildTerrainWireframe(
-				ctx.currentWorld,
-				ctx.wireframeVisible,
-				ctx.currentViewMode,
-				ctx.elevationVisible,
-			)
-			ctx.globeGroup.add(ctx.terrainWireframe)
-		}
-		if (ctx.wireframeVisible && ctx.currentWorld) {
-			ctx.mapWireframe = buildMapWireframe({
-				world: ctx.currentWorld,
-				centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
-				projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
-				wireframeVisible: ctx.wireframeVisible,
-				viewMode: ctx.currentViewMode,
-			})
-			addMapSlideClones(ctx.mapWireframe)
-			ctx.scene.add(ctx.mapWireframe)
-		}
 		if (ctx.gridVisible) {
 			ctx.globeGrid = buildGlobeGrid(
 				GRID_SPACING_DEG,

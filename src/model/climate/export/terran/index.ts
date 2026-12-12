@@ -17,7 +17,7 @@ async function createFile(world: TerranWorldInput): Promise<Blob> {
 	const lakeLevels = new Float32Array(landmarks.count + 1)
 	const lakeCounts = new Uint32Array(lakeLevels.length)
 	const maxElevKm = (params.maxElevation ?? 6000) / 1000
-	const maxDepthKm = UNITS.getMaxOceanDepthKm(params.planetRadiusKm)
+	const maxDepthKm = UNITS.getMaxOceanDepthKm()
 	const koppen = world.realKoppenClimate ?? world.koppenClimate
 	const temperature =
 		world.climate.real_temperature_monthly ?? world.climate.temperature_monthly

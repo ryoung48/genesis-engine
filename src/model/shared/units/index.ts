@@ -29,7 +29,7 @@ function isRetrogradeObliquity(obliquity: number): boolean {
 	return obliquity > 90
 }
 
-function getMaxOceanDepthKm(_planetRadiusKm: number): number {
+function getMaxOceanDepthKm(): number {
 	return 10
 }
 

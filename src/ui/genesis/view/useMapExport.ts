@@ -1,12 +1,6 @@
 import { useCallback, useState } from "react"
-import { TERRAN_EXPORT } from "@/model/climate/export/terran"
-import { WEBGCM_EXPORT } from "@/model/climate/export/webgcm"
-import { WEBGCM_NATIVE } from "@/model/climate/export/webgcm/native"
 import type { ExportWidthPreset } from "@/ui/genesis/controls/OverlayControls/types"
-import {
-	buildMapExportFilename,
-	sanitizeExportIdentity,
-} from "@/ui/genesis/shared/export/map-export-naming"
+import { buildMapExportFilename } from "@/ui/genesis/shared/export/map-export-naming"
 import type { MapExportInput } from "@/ui/genesis/view/types"
 
 export function useMapExport(input: MapExportInput) {
@@ -22,46 +16,22 @@ export function useMapExport(input: MapExportInput) {
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	const handleExportMap = useCallback(async () => {
-		const native = exportWidthPreset === "webgcm-native"
-		const terran = exportWidthPreset === "terran"
-		const terrain = exportWidthPreset === "webgcm" || native || terran
-		if (!worldForDisplay || exportProgress || (!terrain && !sceneRef.current))
-			return
+		if (!worldForDisplay || exportProgress || !sceneRef.current) return
 		const width = Number(exportWidthPreset)
 		setExportError(null)
 		setExportProgress({ percent: 0, label: "Preparing export" })
 		try {
-			const blob = terran
-				? await TERRAN_EXPORT.createFile(worldForDisplay)
-				: terrain
-					? new Blob(
-							[
-								native
-									? await WEBGCM_NATIVE.createFile({
-											world: worldForDisplay,
-											onProgress: setExportProgress,
-										})
-									: await WEBGCM_EXPORT.createRaster({
-											mesh: worldForDisplay.mesh,
-											elevationKm: worldForDisplay.elevation_km,
-											onProgress: setExportProgress,
-										}),
-							],
-							{ type: "application/octet-stream" },
-						)
-					: await sceneRef.current.exportMapPng({
-							width,
-							centerLongitudeDeg: exportCenterLongitude,
-							onProgress: (percent, label) => {
-								setExportProgress({ percent, label })
-							},
-						})
+			const blob = await sceneRef.current.exportMapPng({
+				width,
+				centerLongitudeDeg: exportCenterLongitude,
+				onProgress: (percent, label) => {
+					setExportProgress({ percent, label })
+				},
+			})
 			const objectUrl = window.URL.createObjectURL(blob)
 			const link = document.createElement("a")
 			link.href = objectUrl
-			link.download = terrain
-				? `chaos-world-${sanitizeExportIdentity(seed?.toString()) ?? "terrain"}.${terran ? "terran" : native ? "gcmworld" : "bin"}`
-				: buildMapExportFilename(seed, width)
+			link.download = buildMapExportFilename(seed, width)
 			document.body.appendChild(link)
 			link.click()
 			link.remove()

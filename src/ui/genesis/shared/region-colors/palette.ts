@@ -282,10 +282,6 @@ export const QUAKE_MAGNITUDE_COLORS: Array<[number, number, number]> = [
 	rgb255(0, 0, 0),
 ]
 
-export const QUAKE_RADIUS_SCALES = [2, 2.75, 3.5, 4.25, 5]
-
-export const VOLCANO_RADIUS_SCALES = [4, 5.5, 7, 8.5, 10]
-
 export function waterTableClass(depthM: number): number {
 	const bounds = GROUNDWATER_CONFIG.depthColourBoundsM
 	for (let k = 0; k < bounds.length; k++) if (depthM <= bounds[k]) return k

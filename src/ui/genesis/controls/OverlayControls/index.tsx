@@ -1,48 +1,41 @@
 import React from "react"
 import { fadeVisibilityClassName } from "@/ui/components/animations/fade"
-import { CollapsibleSectionHeader } from "@/ui/components/composites/CollapsibleSectionHeader"
 import { CopyButton } from "@/ui/components/composites/CopyButton"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
 import { PanelHeader } from "@/ui/components/composites/PanelHeader"
 import { IconButton } from "@/ui/components/primitives/IconButton"
-import { BugIcon } from "@/ui/components/primitives/icons/BugIcon"
 import { DetailsIcon } from "@/ui/components/primitives/icons/DetailsIcon"
 import { GearIcon } from "@/ui/components/primitives/icons/GearIcon"
 import { RefreshIcon } from "@/ui/components/primitives/icons/RefreshIcon"
 import { TransferUpIcon } from "@/ui/components/primitives/icons/TransferUpIcon"
-import { ToggleRow } from "@/ui/components/primitives/ToggleRow"
+import { SegmentedControl } from "@/ui/components/primitives/SegmentedControl"
 import { Tooltip } from "@/ui/components/primitives/Tooltip"
-import { GRID_SPACING_DEG } from "@/ui/genesis/shared/constants"
 import {
 	getAvailableVariants,
 	getBaseMapMode,
 } from "@/ui/genesis/shared/data-variant"
-import { ClimateModeSection } from "./ClimateModeSection"
-import { ClimateToggleSection } from "./ClimateToggleSection"
+import { ClimateSection } from "./ClimateSection"
 import { ClockSection } from "./ClockSection"
-import { DangerSection } from "./DangerSection"
 import { EconomyModeSection } from "./EconomyModeSection"
-import { ElevationModeSection } from "./ElevationModeSection"
 import { GeographySection } from "./GeographySection"
-import { GeologyModeSection } from "./GeologyModeSection"
-import { MeasureSection } from "./MeasureSection"
+import { MeasureSection, MeasureToggle } from "./MeasureSection"
 import { NationsModeSection } from "./NationsModeSection"
 import { PopulationModeSection } from "./PopulationModeSection"
-import { ReligionModeSection } from "./ReligionModeSection"
-import { SocietySection } from "./SocietySection"
-import { TopographyModeSection } from "./TopographyModeSection"
-import type { OverlayControlsProps } from "./types"
-import { VegetationModeSection } from "./VegetationModeSection"
-import { ViewExportSection } from "./ViewExportSection"
+import { TerrainModeSection } from "./TerrainModeSection"
+import type { OverlayControlsProps, SettingsSection } from "./types"
+import {
+	MapProjectionControls,
+	MapViewControls,
+	ViewExportSection,
+} from "./ViewExportSection"
 
 export type {
-	ClimateSubMode,
 	DangerSubMode,
 	ExportWidthPreset,
 	LabelMode,
 	MeasureMode,
-	TopographySubMode,
 	VegetationSubMode,
+	ZoneSubMode,
 } from "./types"
 
 export const OverlayControls: React.FC<OverlayControlsProps> = ({
@@ -55,8 +48,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	pathfindingSea,
 	setPathfindingSea,
 	pathfindingResult,
-	showWireframe,
-	setShowWireframe,
 	showRivers,
 	setShowRivers,
 	showClouds,
@@ -72,6 +63,7 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	hasGroundwater,
 	hasShore,
 	hasKarst,
+	hasRock,
 	showCaves,
 	setShowCaves,
 	hasDeposits,
@@ -83,9 +75,7 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setShowOceanCurrents,
 	showGrid,
 	setShowGrid,
-	showCoordinateTicks,
 	showWeatherBadges,
-	setShowCoordinateTicks,
 	setShowWeatherBadges,
 	showNationBorders,
 	showDistrictBorders,
@@ -116,8 +106,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	draftMapProjectionLatitude,
 	setDraftMapProjectionLatitude,
 	setMapProjectionLatitude,
-	debugMapModes,
-	setDebugMapModes,
 	colorMode,
 	setColorMode,
 	dataVariant,
@@ -139,17 +127,25 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	daysPerYear,
 	vegetationSubMode,
 	setVegetationSubMode,
-	climateSubMode,
-	setClimateSubMode,
+	zoneSubMode,
+	setZoneSubMode,
 	elevationSubMode,
 	setElevationSubMode,
-	topographySubMode,
-	setTopographySubMode,
+	setTerrainView,
+	geologySubMode,
+	setGeologySubMode,
+	oceanSubMode,
+	setOceanSubMode,
 	dangerSubMode,
 	setDangerSubMode,
 	hasCycloneRisk,
 	hasTornadoRisk,
 	hasTidalRisk,
+	hasHazards,
+	showEruptions,
+	setShowEruptions,
+	showQuakes,
+	setShowQuakes,
 	exportWidthPreset,
 	setExportWidthPreset,
 	exportCenterLongitude,
@@ -165,32 +161,13 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	showDaylight = false,
 	setShowDaylight,
 	onEnterSolarSystem,
-	exportExpanded: controlledExportExpanded,
-	setExportExpanded: controlledSetExportExpanded,
 	isEarthImport = false,
 	hasMarkets,
 }) => {
-	const [mapExpanded, setMapExpanded] = React.useState(false)
-	const [societyExpanded, setSocietyExpanded] = React.useState(false)
-	const [geographyExpanded, setGeographyExpanded] = React.useState(false)
-	const [clockExpanded, setClockExpanded] = React.useState(false)
-	const [vegetationExpanded, setVegetationExpanded] = React.useState(false)
-	const [climateExpanded, setClimateExpanded] = React.useState(false)
-	const [geologyExpanded, setGeologyExpanded] = React.useState(false)
-	const [dangerExpanded, setDangerExpanded] = React.useState(false)
-	const [elevationExpanded, setElevationExpanded] = React.useState(false)
-	const [topographyExpanded, setTopographyExpanded] = React.useState(false)
-	const [nationsExpanded, setNationsExpanded] = React.useState(false)
-	const [religionExpanded, setReligionExpanded] = React.useState(false)
-	const [economyExpanded, setEconomyExpanded] = React.useState(false)
-	const [localExportExpanded, setLocalExportExpanded] = React.useState(false)
-	const exportExpanded =
-		controlledExportExpanded !== undefined
-			? controlledExportExpanded
-			: localExportExpanded
-	const setExportExpanded =
-		controlledSetExportExpanded ?? setLocalExportExpanded
+	const [settingsSection, setSettingsSection] =
+		React.useState<SettingsSection>("layers")
 	const availableVariants = getAvailableVariants(colorMode)
+	const showDataSettings = isEarthImport && availableVariants.length > 1
 	const baseColorMode = getBaseMapMode(colorMode)
 	const commitMapProjectionLatitude = (
 		event:
@@ -205,31 +182,14 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	}
 	const headerAction = (
 		<div className="flex items-center gap-1">
-			<Tooltip
-				content={debugMapModes ? "Disable debug modes" : "Enable debug modes"}
-				position="top"
-			>
-				<IconButton
-					onClick={() => setDebugMapModes(!debugMapModes)}
-					tone="overlay"
-					shape="pill"
-					size="sm"
-					className={
-						debugMapModes
-							? "border-emerald-300/60 bg-emerald-400/20 shadow-none"
-							: "shadow-none"
-					}
-				>
-					<BugIcon className="h-3.5 w-3.5" filled={debugMapModes} />
-				</IconButton>
-			</Tooltip>
 			{onReset && (
 				<Tooltip content="Reset to defaults" position="top">
 					<IconButton
 						onClick={onReset}
+						aria-label="Reset to defaults"
 						tone="overlay"
 						shape="pill"
-						size="sm"
+						size="compact"
 						className="shadow-none"
 					>
 						<RefreshIcon className="h-3.5 w-3.5" />
@@ -240,9 +200,10 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 				<Tooltip content="Solar system view" position="top">
 					<IconButton
 						onClick={onEnterSolarSystem}
+						aria-label="Solar system view"
 						tone="overlay"
 						shape="pill"
-						size="sm"
+						size="compact"
 						className="shadow-none"
 					>
 						<TransferUpIcon className="h-3.5 w-3.5" />
@@ -253,7 +214,7 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	)
 
 	return (
-		<div className="absolute inset-0 z-20 pointer-events-none">
+		<div className="pointer-events-none absolute inset-0 z-20 [container-type:size]">
 			<div className="hidden" aria-hidden="true">
 				<CopyButton text="" disabled tone="overlay" size="sm" />
 			</div>
@@ -278,258 +239,215 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 					)}
 				>
 					<div
+						inert={!overlaysExpanded}
 						className={
 							overlaysExpanded ? "pointer-events-auto" : "pointer-events-none"
 						}
 					>
 						<FloatingPanel
 							interactive={overlaysExpanded}
-							className="w-64"
-							padding="md"
+							className="flex max-h-[calc(100cqh-3.5rem)] w-64 max-w-[calc(100cqw-1.5rem)] flex-col"
+							padding="sm"
 						>
 							<PanelHeader
 								title="Settings"
 								tone="overlay"
 								action={headerAction}
+								className="mb-1.5 shrink-0"
 							/>
-							<div className="space-y-3">
-								<div>
-									<CollapsibleSectionHeader
-										title="Map"
-										expanded={mapExpanded}
-										onToggle={() => setMapExpanded((v) => !v)}
-									/>
-									{mapExpanded && (
-										<div className="mt-1.5 space-y-1.5">
-											<ToggleRow
-												label="Wireframe"
-												checked={showWireframe}
-												onChange={() => setShowWireframe(!showWireframe)}
-												labelClassName="text-slate-200"
-											/>
-
-											<ToggleRow
-												label={`Latitude/longitudes (${GRID_SPACING_DEG}°)`}
-												checked={showGrid}
-												onChange={setShowGrid}
-											/>
-											<ToggleRow
-												label="Latitude/longitude ticks"
-												checked={showCoordinateTicks}
-												onChange={setShowCoordinateTicks}
-											/>
-											<MeasureSection
-												measureMode={measureMode}
-												setMeasureMode={setMeasureMode}
-												pathfindingLand={pathfindingLand}
-												setPathfindingLand={setPathfindingLand}
-												pathfindingSea={pathfindingSea}
-												setPathfindingSea={setPathfindingSea}
-												pathfindingResult={pathfindingResult}
-												unitSystem={unitSystem}
-											/>
-										</div>
-									)}
-								</div>
-
-								<ClockSection
-									clockExpanded={clockExpanded}
-									setClockExpanded={setClockExpanded}
-									clockCurrent={clockCurrent}
-									setClockCurrent={setClockCurrent}
-									clockMonthMode={clockMonthMode}
-									setClockMonthMode={setClockMonthMode}
-									clockMonth={clockMonth}
-									setClockMonth={setClockMonth}
-									clockDay={clockDay}
-									setClockDay={setClockDay}
-									clockHour={clockHour}
-									setClockHour={setClockHour}
-									clockUseMeridiem={clockUseMeridiem}
-									setClockUseMeridiem={setClockUseMeridiem}
-									hoursPerDay={hoursPerDay}
-									tidallyLocked={tidallyLocked}
-									daysPerYear={daysPerYear}
-									showDaylight={showDaylight}
-									setShowDaylight={setShowDaylight}
-								/>
-
-								<GeographySection
-									geographyExpanded={geographyExpanded}
-									setGeographyExpanded={setGeographyExpanded}
-									showElevation={showElevation}
-									setShowElevation={setShowElevation}
-									showRivers={showRivers}
-									setShowRivers={setShowRivers}
-									showWindArrows={showWindArrows}
-									setShowWindArrows={setShowWindArrows}
-									isEarthImport={isEarthImport}
-									showOceanCurrents={showOceanCurrents}
-									setShowOceanCurrents={setShowOceanCurrents}
-									showClouds={showClouds}
-									setShowClouds={setShowClouds}
-									showContours={showContours}
-									setShowContours={setShowContours}
-									showCoastlines={showCoastlines}
-									setShowCoastlines={setShowCoastlines}
-									showWeatherBadges={showWeatherBadges}
-									setShowWeatherBadges={setShowWeatherBadges}
-									availableVariants={availableVariants}
-									dataVariant={dataVariant}
-									setDataVariant={setDataVariant}
-								/>
-
-								<SocietySection
-									societyExpanded={societyExpanded}
-									setSocietyExpanded={setSocietyExpanded}
-									showNationBorders={showNationBorders}
-									showDistrictBorders={showDistrictBorders}
-									setShowNationBorders={setShowNationBorders}
-									setShowDistrictBorders={setShowDistrictBorders}
-									showInfrastructure={showInfrastructure}
-									setShowInfrastructure={setShowInfrastructure}
-									colorMode={colorMode}
-									populationMode={populationMode}
-									nationMode={nationMode}
-									labelMode={labelMode}
-									setLabelMode={setLabelMode}
-									isEarthImport={isEarthImport}
-								/>
-
-								<NationsModeSection
-									colorMode={colorMode}
-									nationMode={nationMode}
-									setNationMode={setNationMode}
-									nationsExpanded={nationsExpanded}
-									setNationsExpanded={setNationsExpanded}
-									titleBorderTiers={titleBorderTiers}
-									setTitleBorderTiers={setTitleBorderTiers}
-								/>
-								<PopulationModeSection
-									colorMode={colorMode}
-									societyMode={populationMode}
-									setSocietyMode={setPopulationMode}
-									availableModes={availablePopulationModes}
-									showMigrationRoutes={showMigrationRoutes}
-									setShowMigrationRoutes={setShowMigrationRoutes}
-								/>
-								<ReligionModeSection
-									labelMode={labelMode}
-									setLabelMode={setLabelMode}
-									colorMode={colorMode}
-									societyMode={populationMode}
-									religionMode={religionMode}
-									setReligionMode={setReligionMode}
-									religionExpanded={religionExpanded}
-									setReligionExpanded={setReligionExpanded}
-								/>
-
-								<ClimateToggleSection
-									colorMode={colorMode}
-									baseColorMode={baseColorMode}
-									setColorMode={setColorMode}
-									climateExpanded={climateExpanded}
-									setClimateExpanded={setClimateExpanded}
-								/>
-
-								<GeologyModeSection
-									colorMode={colorMode}
-									setColorMode={setColorMode}
-									geologyExpanded={geologyExpanded}
-									setGeologyExpanded={setGeologyExpanded}
-									hasKarst={hasKarst}
-									showCaves={showCaves}
-									setShowCaves={setShowCaves}
-									hasDeposits={hasDeposits}
-									depositsView={depositsView}
-									setDepositsView={setDepositsView}
-								/>
-
-								<EconomyModeSection
-									colorMode={colorMode}
-									populationMode={populationMode}
-									setPopulationMode={setPopulationMode}
-									setColorMode={setColorMode}
-									economyExpanded={economyExpanded}
-									setEconomyExpanded={setEconomyExpanded}
-									hasMarkets={hasMarkets}
-									isEarthImport={isEarthImport}
-									tradeGoodsView={tradeGoodsView}
-									setTradeGoodsView={setTradeGoodsView}
-								/>
-
-								<DangerSection
-									colorMode={colorMode}
-									dangerExpanded={dangerExpanded}
-									setDangerExpanded={setDangerExpanded}
-									dangerSubMode={dangerSubMode}
-									setDangerSubMode={setDangerSubMode}
-									hasCycloneRisk={hasCycloneRisk}
-									hasTornadoRisk={hasTornadoRisk}
-									hasTidalRisk={hasTidalRisk}
-								/>
-
-								<ElevationModeSection
-									colorMode={colorMode}
-									setColorMode={setColorMode}
-									elevationExpanded={elevationExpanded}
-									setElevationExpanded={setElevationExpanded}
-									elevationSubMode={elevationSubMode}
-									setElevationSubMode={setElevationSubMode}
-								/>
-
-								<TopographyModeSection
-									colorMode={colorMode}
-									setColorMode={setColorMode}
-									topographyExpanded={topographyExpanded}
-									setTopographyExpanded={setTopographyExpanded}
-									topographySubMode={topographySubMode}
-									setTopographySubMode={setTopographySubMode}
-									hasGroundwater={hasGroundwater}
-									hasShore={hasShore}
-									showWaterSymbols={showWaterSymbols}
-									setShowWaterSymbols={setShowWaterSymbols}
-								/>
-
-								<VegetationModeSection
-									colorMode={colorMode}
-									setColorMode={setColorMode}
-									vegetationExpanded={vegetationExpanded}
-									setVegetationExpanded={setVegetationExpanded}
-									vegetationSubMode={vegetationSubMode}
-									setVegetationSubMode={setVegetationSubMode}
-								/>
-
-								<ClimateModeSection
-									colorMode={colorMode}
-									setColorMode={setColorMode}
-									climateExpanded={climateExpanded}
-									setClimateExpanded={setClimateExpanded}
-									climateSubMode={climateSubMode}
-									setClimateSubMode={setClimateSubMode}
-								/>
-
-								<ViewExportSection
+							<div className="min-h-0 space-y-2 overflow-y-auto overscroll-contain">
+								<MapProjectionControls
 									viewMode={viewMode}
-									setViewMode={setViewMode}
-									unitSystem={unitSystem}
-									setUnitSystem={setUnitSystem}
+									showGrid={showGrid}
+									setShowGrid={setShowGrid}
 									draftMapProjectionLatitude={draftMapProjectionLatitude}
 									setDraftMapProjectionLatitude={setDraftMapProjectionLatitude}
 									commitMapProjectionLatitude={commitMapProjectionLatitude}
-									exportExpanded={exportExpanded}
-									setExportExpanded={setExportExpanded}
-									exportWidthPreset={exportWidthPreset}
-									setExportWidthPreset={setExportWidthPreset}
-									exportCenterLongitude={exportCenterLongitude}
-									setExportCenterLongitude={setExportCenterLongitude}
-									exportDisabled={exportDisabled}
-									exportBusy={exportBusy}
-									exportProgress={exportProgress}
-									exportError={exportError}
-									onExport={onExport}
 								/>
+								{measureMode === "pathfinding" && (
+									<MeasureSection
+										pathfindingLand={pathfindingLand}
+										setPathfindingLand={setPathfindingLand}
+										pathfindingSea={pathfindingSea}
+										setPathfindingSea={setPathfindingSea}
+										pathfindingResult={pathfindingResult}
+										unitSystem={unitSystem}
+									/>
+								)}
+								<SegmentedControl<SettingsSection>
+									options={[
+										...(colorMode !== "timezone"
+											? [{ value: "layers" as const, label: "Layers" }]
+											: []),
+										{ value: "clock", label: "Clock" },
+										...(showDataSettings
+											? [{ value: "data" as const, label: "Data" }]
+											: []),
+										{ value: "export", label: "Export" },
+									]}
+									value={settingsSection}
+									onChange={(section) =>
+										setSettingsSection(
+											section === settingsSection ? "none" : section,
+										)
+									}
+									tone="overlay"
+									size="xs"
+									fullWidth
+								/>
+								{settingsSection === "layers" && colorMode !== "timezone" && (
+									<>
+										<TerrainModeSection
+											colorMode={colorMode}
+											setColorMode={setColorMode}
+											elevationSubMode={elevationSubMode}
+											setElevationSubMode={setElevationSubMode}
+											vegetationSubMode={vegetationSubMode}
+											setVegetationSubMode={setVegetationSubMode}
+											setTerrainView={setTerrainView}
+											geologySubMode={geologySubMode}
+											setGeologySubMode={setGeologySubMode}
+											oceanSubMode={oceanSubMode}
+											setOceanSubMode={setOceanSubMode}
+											dangerSubMode={dangerSubMode}
+											setDangerSubMode={setDangerSubMode}
+											showEruptions={showEruptions}
+											setShowEruptions={setShowEruptions}
+											showQuakes={showQuakes}
+											setShowQuakes={setShowQuakes}
+											hasHazards={hasHazards}
+											hasTidalRange={hasTidalRisk}
+											hasRock={hasRock}
+											hasKarst={hasKarst}
+											hasDeposits={hasDeposits}
+											showCaves={showCaves}
+											setShowCaves={setShowCaves}
+											depositsView={depositsView}
+											setDepositsView={setDepositsView}
+											hasGroundwater={hasGroundwater}
+											hasShore={hasShore}
+											showWaterSymbols={showWaterSymbols}
+											setShowWaterSymbols={setShowWaterSymbols}
+											showRivers={showRivers}
+											setShowRivers={setShowRivers}
+											showOceanCurrents={showOceanCurrents}
+											setShowOceanCurrents={setShowOceanCurrents}
+											showElevation={showElevation}
+											setShowElevation={setShowElevation}
+											showContours={showContours}
+											setShowContours={setShowContours}
+											showCoastlines={showCoastlines}
+											setShowCoastlines={setShowCoastlines}
+										/>
+										<ClimateSection
+											colorMode={colorMode}
+											zoneSubMode={zoneSubMode}
+											setZoneSubMode={setZoneSubMode}
+											hasCycloneRisk={hasCycloneRisk}
+											hasTornadoRisk={hasTornadoRisk}
+											baseColorMode={baseColorMode}
+											setColorMode={setColorMode}
+											showWeatherBadges={showWeatherBadges}
+											setShowWeatherBadges={setShowWeatherBadges}
+											showWindArrows={showWindArrows}
+											setShowWindArrows={setShowWindArrows}
+											showClouds={showClouds}
+											setShowClouds={setShowClouds}
+										/>
+										<NationsModeSection
+											colorMode={colorMode}
+											nationMode={nationMode}
+											setNationMode={setNationMode}
+											titleBorderTiers={titleBorderTiers}
+											setTitleBorderTiers={setTitleBorderTiers}
+											showNationBorders={showNationBorders}
+											setShowNationBorders={setShowNationBorders}
+											showDistrictBorders={showDistrictBorders}
+											setShowDistrictBorders={setShowDistrictBorders}
+											showInfrastructure={showInfrastructure}
+											setShowInfrastructure={setShowInfrastructure}
+											labelMode={labelMode}
+											setLabelMode={setLabelMode}
+											isEarthImport={isEarthImport}
+										/>
+										<PopulationModeSection
+											colorMode={colorMode}
+											societyMode={populationMode}
+											setSocietyMode={setPopulationMode}
+											availableModes={availablePopulationModes}
+											showMigrationRoutes={showMigrationRoutes}
+											setShowMigrationRoutes={setShowMigrationRoutes}
+											religionMode={religionMode}
+											setReligionMode={setReligionMode}
+											labelMode={labelMode}
+											setLabelMode={setLabelMode}
+										/>
+										<EconomyModeSection
+											colorMode={colorMode}
+											populationMode={populationMode}
+											setPopulationMode={setPopulationMode}
+											setColorMode={setColorMode}
+											hasMarkets={hasMarkets}
+											isEarthImport={isEarthImport}
+											tradeGoodsView={tradeGoodsView}
+											setTradeGoodsView={setTradeGoodsView}
+										/>
+									</>
+								)}
+								{settingsSection === "clock" && (
+									<ClockSection
+										clockCurrent={clockCurrent}
+										setClockCurrent={setClockCurrent}
+										clockMonthMode={clockMonthMode}
+										setClockMonthMode={setClockMonthMode}
+										clockMonth={clockMonth}
+										setClockMonth={setClockMonth}
+										clockDay={clockDay}
+										setClockDay={setClockDay}
+										clockHour={clockHour}
+										setClockHour={setClockHour}
+										clockUseMeridiem={clockUseMeridiem}
+										setClockUseMeridiem={setClockUseMeridiem}
+										hoursPerDay={hoursPerDay}
+										tidallyLocked={tidallyLocked}
+										daysPerYear={daysPerYear}
+										showDaylight={showDaylight}
+										setShowDaylight={setShowDaylight}
+									/>
+								)}
+								{settingsSection === "data" && showDataSettings && (
+									<GeographySection
+										availableVariants={availableVariants}
+										dataVariant={dataVariant}
+										setDataVariant={setDataVariant}
+									/>
+								)}
+								{settingsSection === "export" && (
+									<ViewExportSection
+										exportWidthPreset={exportWidthPreset}
+										setExportWidthPreset={setExportWidthPreset}
+										exportCenterLongitude={exportCenterLongitude}
+										setExportCenterLongitude={setExportCenterLongitude}
+										exportDisabled={exportDisabled}
+										exportBusy={exportBusy}
+										exportProgress={exportProgress}
+										exportError={exportError}
+										onExport={onExport}
+									/>
+								)}
 							</div>
+							<MapViewControls
+								viewMode={viewMode}
+								setViewMode={setViewMode}
+								measureToggle={
+									<MeasureToggle
+										measureMode={measureMode}
+										setMeasureMode={setMeasureMode}
+									/>
+								}
+								unitSystem={unitSystem}
+								setUnitSystem={setUnitSystem}
+							/>
 						</FloatingPanel>
 					</div>
 				</div>
@@ -540,6 +458,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 					>
 						<IconButton
 							onClick={() => setOverlaysExpanded((value) => !value)}
+							aria-label="Settings"
+							aria-expanded={overlaysExpanded}
 							tone="overlay"
 							selected={overlaysExpanded}
 							shape="rounded"

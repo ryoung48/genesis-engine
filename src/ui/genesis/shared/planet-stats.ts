@@ -258,7 +258,7 @@ export function computePlanetStats(
 	const seaLevelValue = activeParams?.seaLevel ?? params.seaLevel
 	let seaLevelShiftStat: PlanetStat | null = null
 	if (seaLevelValue != null && seaLevelValue !== 1) {
-		const maxDepthKm = UNITS.getMaxOceanDepthKm(radiusKm)
+		const maxDepthKm = UNITS.getMaxOceanDepthKm()
 		const offsetKm = SEA_LEVEL.computeSeaLevelOffsetKm({
 			seaLevel: seaLevelValue,
 			maxDepthKm,

@@ -277,7 +277,6 @@ export function buildGlobeNationScripts(
 	scripts: Map<number, HeritageScript>,
 	textureCache: Map<string, ScriptTextureCacheEntry>,
 	textureQueue: PendingNationScriptTextureQueue,
-	_camera: THREE.PerspectiveCamera,
 	pool: ScriptMeshPool,
 	cullingEnabled = false,
 	elevationVisible = true,

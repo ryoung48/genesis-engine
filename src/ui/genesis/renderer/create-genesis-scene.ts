@@ -33,7 +33,7 @@ import { createNationLabelPools } from "@/ui/genesis/renderer/nation-label-overl
 import { disposeScriptTextureCache } from "@/ui/genesis/renderer/nation-script-overlay"
 import { sizeNebulaBackground } from "@/ui/genesis/renderer/nebula-background"
 import type { GenesisScene } from "@/ui/genesis/renderer/types"
-import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
+import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 
 const CONTROL_SETTLE_FRAMES = 2
 
@@ -332,17 +332,16 @@ export function createGenesisScene(
 		setEarthHistoryNationOverride,
 		setOrganizationHighlight,
 		setViewMode,
-		setWireframeVisible,
 		setGridVisible,
 		setElevationVisible,
 		projectToScreen,
 	} = viewStateController
-	function setCoordinateTicksVisible(visible: boolean) {
-		context.coordinateTicksVisible = visible
+	function setWeatherBadges(badges: MapBadge[] | null) {
+		context.weatherBadges = badges
 		requestRender()
 	}
-	function setWeatherBadges(badges: WeatherBadge[] | null) {
-		context.weatherBadges = badges
+	function setHazardBadges(badges: MapBadge[] | null) {
+		context.hazardBadges = badges
 		requestRender()
 	}
 
@@ -462,10 +461,9 @@ export function createGenesisScene(
 		setEarthHistoryNationOverride,
 		setOrganizationHighlight,
 		setViewMode,
-		setWireframeVisible,
 		setGridVisible,
-		setCoordinateTicksVisible,
 		setWeatherBadges,
+		setHazardBadges,
 		setMapCenterLongitude,
 		setMapProjectionLatitude,
 		commitMapCenterLongitude,

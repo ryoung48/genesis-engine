@@ -37,7 +37,7 @@ import type {
 	WindArrowData,
 } from "@/ui/genesis/renderer/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
-import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
+import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type {
 	OrbitAddress,
 	SolarSystemOverlayState,
@@ -315,18 +315,15 @@ export interface GenesisContext {
 	globeControlActivityFrames: number
 	mapControlActivityFrames: number
 
-	// Wireframe/grid/solar-terminator overlay state -- read by export.ts and
+	// Grid and solar terminator overlay state -- read by export.ts and
 	// dispose.ts; not yet split into their own controllers (solar terminator
 	// in particular is still a large not-yet-extracted block in
 	// create-genesis-scene.ts).
-	terrainWireframe: THREE.LineSegments | null
-	mapWireframe: THREE.LineSegments | null
 	globeGrid: THREE.LineSegments | null
 	mapGrid: THREE.LineSegments | null
-	wireframeVisible: boolean
 	gridVisible: boolean
-	coordinateTicksVisible: boolean
-	weatherBadges: WeatherBadge[] | null
+	weatherBadges: MapBadge[] | null
+	hazardBadges: MapBadge[] | null
 	globeSolarTerminator: THREE.Group | null
 	mapSolarTerminator: THREE.Group | null
 	solarTerminatorVisible: boolean

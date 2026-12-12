@@ -51,7 +51,7 @@ function unknownGovernmentBucket(count: number): DistributionBucket[] {
 }
 
 export function useWorldDistributions(input: WorldDistributionsInput) {
-	const { world, worldForDisplay, history, dataVariant, climateSubMode } = input
+	const { world, worldForDisplay, history, dataVariant, zoneSubMode } = input
 	const techLevelDistribution = useMemo((): DistributionBucket[] => {
 		const population = worldForDisplay?.population
 		if (!population) return []
@@ -207,7 +207,7 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 
 	const climateDistribution = useMemo(() => {
 		if (!world) return []
-		const koppen = climateSubMode === "koppen"
+		const koppen = zoneSubMode === "koppen"
 		const values = koppen
 			? showObservedDistributions
 				? world.realKoppenClimate
@@ -238,7 +238,7 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 				),
 			new Set([0]),
 		)
-	}, [world, climateSubMode, showObservedDistributions])
+	}, [world, zoneSubMode, showObservedDistributions])
 
 	const vegetationDistribution = useMemo(
 		() =>

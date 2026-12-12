@@ -55,3 +55,15 @@ export interface GetHoverClimateDisplayParams {
 	hoverRealPastaClimate?: { code: string | null; name: string } | null
 	hoverRealKoppenClimate?: { code: string | null; name: string } | null
 }
+
+export interface HoverChartInput {
+	hoverInfo: HoverInfo
+	world: SerializedGenesisWorld | null
+}
+
+export interface HoverDemographicHistory {
+	cultureName: string | null
+	cultureColor: string | null
+	religionName: string | null
+	religionColor: string | null
+}

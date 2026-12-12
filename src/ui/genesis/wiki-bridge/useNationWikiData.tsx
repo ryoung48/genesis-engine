@@ -86,7 +86,7 @@ export function useNationWikiData(
 		world,
 		worldForDisplay,
 		history,
-		climateSubMode,
+		zoneSubMode,
 		showObservedDistributions,
 		planetName,
 		getProvinceColor,
@@ -1610,7 +1610,7 @@ export function useNationWikiData(
 			fallbackColor: "rgb(148, 163, 184)",
 		})
 
-		const koppen = climateSubMode === "koppen"
+		const koppen = zoneSubMode === "koppen"
 		const climateValues = koppen
 			? showObservedDistributions
 				? world.realKoppenClimate
@@ -1718,7 +1718,7 @@ export function useNationWikiData(
 		history.religionColorById,
 		history.provinceMeta,
 		worldForDisplay,
-		climateSubMode,
+		zoneSubMode,
 		showObservedDistributions,
 		planetName,
 		getProvinceColor,

@@ -16,7 +16,6 @@ import {
 	buildMapMesh,
 	buildTerrainMesh,
 } from "@/ui/genesis/renderer/mesh-builders"
-import { getSatelliteStyleTexture } from "@/ui/genesis/renderer/satellite-texture"
 import { TERRAIN_PREVIEW } from "@/ui/genesis/renderer/terrain-preview"
 import type {
 	GenesisHoverInfo,
@@ -191,37 +190,6 @@ export function createTerrainController(
 		}
 	}
 
-	// The satellite noise/relief shading is uniform-gated rather than baked
-	// into the shader at compile time, since switching color modes normally
-	// takes the recolorModeColorsInPlace fast path (vertex-color-only, no
-	// mesh/material rebuild) -- see refreshMeshColors below.
-	function applySatelliteDetailForMode(mode: ColorMode) {
-		const texture = ctx.currentWorld
-			? getSatelliteStyleTexture(ctx.currentWorld, mode)
-			: null
-		const enabled = texture !== null
-
-		const terrainShader = ctx.terrainMesh?.material as
-			| (THREE.Material & {
-					userData: { shader?: THREE.WebGLProgramParametersWithUniforms }
-			  })
-			| undefined
-		if (terrainShader?.userData.shader) {
-			terrainShader.userData.shader.uniforms.uSatelliteDetail.value = enabled
-				? 1
-				: 0
-			if (texture)
-				terrainShader.userData.shader.uniforms.uSatelliteMap.value = texture
-		}
-		const mapMaterial = ctx.mapMesh?.material as
-			| THREE.ShaderMaterial
-			| undefined
-		if (mapMaterial?.uniforms?.uSatelliteDetail) {
-			mapMaterial.uniforms.uSatelliteDetail.value = enabled ? 1 : 0
-			if (texture) mapMaterial.uniforms.uSatelliteMap.value = texture
-		}
-	}
-
 	function disposeMapCloudMesh() {
 		ctx.mapCloudMesh?.removeFromParent()
 		ctx.mapCloudMesh = null
@@ -358,7 +326,6 @@ export function createTerrainController(
 		if (mode === ctx.currentColorMode) return
 		ctx.currentColorMode = mode
 		applyWaterMaterialForMode(mode)
-		applySatelliteDetailForMode(mode)
 		refreshMeshColors()
 	}
 
@@ -374,7 +341,6 @@ export function createTerrainController(
 		ctx.currentColorMode = mode
 		ctx.currentRegionColors = colors
 		applyWaterMaterialForMode(mode)
-		applySatelliteDetailForMode(mode)
 		refreshMeshColors()
 	}
 

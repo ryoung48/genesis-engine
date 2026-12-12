@@ -35,11 +35,6 @@ export interface HoverInfo {
 	y: number
 }
 
-interface HoverLonLat {
-	lonDeg: number
-	latDeg: number
-}
-
 export interface HoverLandmark {
 	id: number
 	type: string | null
@@ -136,25 +131,13 @@ export function getHoverTopography(
 
 export function getHoverCoordinates(
 	hoverInfo: HoverInfo | null,
-	world: SerializedGenesisWorld | null,
 ): string | null {
-	const lonLat = getHoverLonLat(hoverInfo, world)
-	if (!lonLat) return null
-	return formatLatLon({
-		latitude: lonLat.latDeg,
-		longitude: lonLat.lonDeg,
-	})
-}
-
-export function getHoverLonLat(
-	hoverInfo: HoverInfo | null,
-	world: SerializedGenesisWorld | null,
-): HoverLonLat | null {
-	if (!hoverInfo || !world) return null
-	return {
-		latDeg: hoverInfo.latitude,
-		lonDeg: hoverInfo.longitude,
-	}
+	return hoverInfo
+		? formatLatLon({
+				latitude: hoverInfo.latitude,
+				longitude: hoverInfo.longitude,
+			})
+		: null
 }
 
 export function getHoverTimezone(
@@ -776,24 +759,6 @@ export function getHoverLandmark(
 	}
 }
 
-export function getHoverOceanDist(
-	hoverInfo: HoverInfo | null,
-	world: SerializedGenesisWorld | null,
-): number | null {
-	return hoverInfo && world?.oceanDist
-		? world.oceanDist[hoverInfo.region]
-		: null
-}
-
-export function getHoverDistCoast(
-	hoverInfo: HoverInfo | null,
-	world: SerializedGenesisWorld | null,
-): number | null {
-	return hoverInfo && world?.distCoast && world.elevation[hoverInfo.region] <= 0
-		? world.distCoast[hoverInfo.region]
-		: null
-}
-
 export function getHoverHazards(
 	hoverInfo: HoverInfo | null,
 	world: SerializedGenesisWorld | null,
@@ -909,21 +874,6 @@ export function getHoverOceanCurrents(
 		sstAnomalyMonthly,
 		sstAnomalyAverage,
 	}
-}
-
-// computeCoastDistances (src/model/shared/stats.ts) returns distCoast
-// already in real km (a Dijkstra shortest-path distance, not a hop count),
-// so no further per-hop conversion is needed here — this used to multiply
-// by an average edge length to convert a hop count into km, which is now
-// stale and would double-convert an already-km value.
-export function getHoverDistCoastKm(
-	hoverDistCoast: number | null,
-): number | null {
-	return hoverDistCoast !== null
-		? Number.isFinite(hoverDistCoast)
-			? hoverDistCoast
-			: Infinity
-		: null
 }
 
 export function getHoverClimateDisplay({

@@ -1,13 +1,7 @@
-// Rasterizes a full-resolution equirectangular texture for the
-// vegetationSatellite color mode -- unlike the mesh's per-face vertex
-// colors (one flat color per triangle), this samples fractal noise and a
-// heightmap-derived relief shade per output pixel, independent of mesh
-// resolution. Mirrors the raster approach an earlier version of this app's
-// satellite worker used, minus the river-glow pass.
 import * as THREE from "three"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
-import { vegetationSatelliteColor } from "@/ui/genesis/shared/colors/vegetation"
+import { satelliteRegionColors } from "@/ui/genesis/shared/colors/vegetation"
 
 const TEX_WIDTH = 1536
 const TEX_HEIGHT = 768
@@ -161,80 +155,27 @@ function fractalDetail(x: number, y: number, z: number): number {
 	return n * 0.5
 }
 
-let placeholderTexture: THREE.DataTexture | null = null
-
-/** A 1x1 stand-in bound to uSatelliteMap before the real texture (built
- * lazily on first switch to vegetationSatellite, see satellite-texture
- * cache below) is ready -- avoids sampling an unset/null sampler. */
-export function createPlaceholderSatelliteTexture(): THREE.DataTexture {
-	if (placeholderTexture) return placeholderTexture
-	const data = new Uint8ClampedArray([0, 0, 0, 255])
-	const texture = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat)
-	texture.needsUpdate = true
-	placeholderTexture = texture
-	return texture
-}
-
-// Keyed by mode too, not just world -- an Earth import can carry both
-// pastaClimate (any generation-side rerun) and realPastaClimate (observed),
-// and "Satellite" vs "Satellite (Real)" must not share a cached texture.
 const satelliteTextureCache = new WeakMap<
 	SerializedGenesisWorld,
-	Map<string, THREE.DataTexture>
+	THREE.DataTexture
 >()
 
 export function getSatelliteTexture(
 	world: SerializedGenesisWorld,
-	colorMode: string,
 ): THREE.DataTexture | null {
-	let byMode = satelliteTextureCache.get(world)
-	if (!byMode) {
-		byMode = new Map()
-		satelliteTextureCache.set(world, byMode)
-	}
-	const cached = byMode.get(colorMode)
+	const cached = satelliteTextureCache.get(world)
 	if (cached) return cached
-	const texture = buildSatelliteTexture(world, colorMode)
-	if (texture) byMode.set(colorMode, texture)
+	const texture = buildSatelliteTexture(world)
+	if (texture) satelliteTextureCache.set(world, texture)
 	return texture
-}
-
-/** The "Satellite" vegetation submode's raster texture -- both the
- * generated-world ("vegetationSatellite") and Earth-import observed-data
- * ("realVegetationSatellite") variants. Returns null for every other color
- * mode ("Maps" stays on its original flat per-region palette from
- * region-colors.ts), or if the world is missing the relevant climate array. */
-export function getSatelliteStyleTexture(
-	world: SerializedGenesisWorld,
-	colorMode: string,
-): THREE.DataTexture | null {
-	if (
-		colorMode === "vegetationSatellite" ||
-		colorMode === "realVegetationSatellite"
-	) {
-		return getSatelliteTexture(world, colorMode)
-	}
-	return null
 }
 
 function buildSatelliteTexture(
 	world: SerializedGenesisWorld,
-	colorMode: string,
 ): THREE.DataTexture | null {
 	const { mesh, elevation_km } = world
-	const pastaClimate =
-		colorMode === "realVegetationSatellite"
-			? world.realPastaClimate
-			: world.pastaClimate
-	if (!pastaClimate) return null
-	const temperature_avg =
-		colorMode === "realVegetationSatellite"
-			? (world.climate.real_temperature_avg ?? world.climate.temperature_avg)
-			: world.climate.temperature_avg
-	const rainfallAnnual =
-		colorMode === "realVegetationSatellite"
-			? (world.rainfall.real_annual ?? world.rainfall.annual)
-			: world.rainfall.annual
+	const satelliteColor = satelliteRegionColors({ world, observed: false })
+	if (!satelliteColor) return null
 
 	const W = TEX_WIDTH
 	const H = TEX_HEIGHT
@@ -267,11 +208,7 @@ function buildSatelliteTexture(
 	const colorForRegion = (region: number): [number, number, number] => {
 		const cached = regionColorCache.get(region)
 		if (cached) return cached
-		const [r, g, b] = vegetationSatelliteColor(
-			world.isLand[region] !== 0,
-			temperature_avg[region],
-			rainfallAnnual[region],
-		)
+		const [r, g, b] = satelliteColor(region)
 		const rgb: [number, number, number] = [
 			Math.round(r * 255),
 			Math.round(g * 255),
@@ -472,9 +409,6 @@ function normalize3(v: [number, number, number]): [number, number, number] {
 	return [v[0] / len, v[1] / len, v[2] / len]
 }
 
-/** Lambert relief multiplier from a fake heightmap normal (central
- * differences on elevBuf), 1 over flat/ocean pixels. Shared by both the
- * PASTA-table and insp-formula texture builders. */
 function reliefMultiplier(
 	elevBuf: Float32Array,
 	W: number,

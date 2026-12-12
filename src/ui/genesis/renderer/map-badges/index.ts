@@ -1,17 +1,17 @@
 import * as THREE from "three"
 import { uiWeatherBadges as style } from "@/ui/components/tokens"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
-import { SCREEN_OVERLAY } from "@/ui/genesis/renderer/screen-overlay"
 import type {
 	DrawBadgeParams,
 	PlacedBadge,
-} from "@/ui/genesis/renderer/weather-badges/types"
-import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
+} from "@/ui/genesis/renderer/map-badges/types"
+import { SCREEN_OVERLAY } from "@/ui/genesis/renderer/screen-overlay"
+import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 
 const COPIES = [-1, 0, 1]
 
-function priority(province: number): number {
-	return Math.imul(province + 1, 2654435761) >>> 0
+function priority(id: number): number {
+	return Math.imul(id + 1, 2654435761) >>> 0
 }
 
 function overlaps(a: PlacedBadge, b: PlacedBadge): boolean {
@@ -23,13 +23,13 @@ function overlaps(a: PlacedBadge, b: PlacedBadge): boolean {
 	)
 }
 
-function badgeWidth(textWidth: number): number {
+function badgeWidth(textWidth: number, hasIcon: boolean): number {
 	return (
 		style.paddingPx * 2 +
 		style.swatchPx +
-		style.gapPx * 2 +
+		style.gapPx +
 		textWidth +
-		style.iconPx
+		(hasIcon ? style.gapPx + style.iconPx : 0)
 	)
 }
 
@@ -37,8 +37,9 @@ function create(ctx: GenesisContext) {
 	const overlay = SCREEN_OVERLAY.create(ctx)
 	const paths = new Map<string, Path2D>()
 	const widths = new Map<string, number>()
-	let source: WeatherBadge[] | null = null
-	let ordered: WeatherBadge[] = []
+	let sourceWeather: MapBadge[] | null = null
+	let sourceHazard: MapBadge[] | null = null
+	let ordered: MapBadge[] = []
 
 	function path(d: string): Path2D {
 		let shape = paths.get(d)
@@ -56,7 +57,7 @@ function create(ctx: GenesisContext) {
 		top,
 		textWidth,
 	}: DrawBadgeParams) {
-		const width = badgeWidth(textWidth)
+		const width = badgeWidth(textWidth, badge.icon !== null)
 		const middle = top + style.heightPx / 2
 		context.beginPath()
 		context.roundRect(left, top, width, style.heightPx, style.radiusPx)
@@ -74,7 +75,8 @@ function create(ctx: GenesisContext) {
 		)
 		x += style.swatchPx + style.gapPx
 		context.fillStyle = style.text
-		context.fillText(badge.temperature, x, middle)
+		context.fillText(badge.text, x, middle)
+		if (badge.icon === null || badge.iconColor === null) return
 		x += textWidth + style.gapPx
 		context.save()
 		context.translate(x, middle - style.iconPx / 2)
@@ -86,13 +88,15 @@ function create(ctx: GenesisContext) {
 
 	function draw() {
 		const frame = overlay.begin()
-		const badges = ctx.weatherBadges
-		if (!frame || !badges?.length) return
+		const weather = ctx.weatherBadges
+		const hazard = ctx.hazardBadges
+		if (!frame || (!weather?.length && !hazard?.length)) return
 		const { context, width, height, map, project } = frame
-		if (source !== badges) {
-			source = badges
-			ordered = [...badges].sort(
-				(a, b) => priority(a.province) - priority(b.province),
+		if (sourceWeather !== weather || sourceHazard !== hazard) {
+			sourceWeather = weather
+			sourceHazard = hazard
+			ordered = [...(weather ?? []), ...(hazard ?? [])].sort(
+				(a, b) => priority(a.id) - priority(b.id),
 			)
 		}
 		context.font = style.font
@@ -102,10 +106,10 @@ function create(ctx: GenesisContext) {
 		const placed: PlacedBadge[] = []
 		const point = new THREE.Vector3()
 		for (const badge of ordered) {
-			let textWidth = widths.get(badge.temperature)
+			let textWidth = widths.get(badge.text)
 			if (textWidth === undefined) {
-				textWidth = context.measureText(badge.temperature).width
-				widths.set(badge.temperature, textWidth)
+				textWidth = context.measureText(badge.text).width
+				widths.set(badge.text, textWidth)
 			}
 			const lat = THREE.MathUtils.degToRad(badge.latitude)
 			const lon = THREE.MathUtils.degToRad(badge.longitude)
@@ -117,7 +121,7 @@ function create(ctx: GenesisContext) {
 				)
 				const screen = project({ point, copy })
 				if (!screen) continue
-				const w = badgeWidth(textWidth)
+				const w = badgeWidth(textWidth, badge.icon !== null)
 				const rect = {
 					left: screen.x - w / 2,
 					top: screen.y - style.heightPx / 2,
@@ -141,4 +145,4 @@ function create(ctx: GenesisContext) {
 	return { draw, dispose: overlay.dispose }
 }
 
-export const WEATHER_BADGES = { create }
+export const MAP_BADGES = { create }

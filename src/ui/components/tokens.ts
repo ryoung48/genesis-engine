@@ -96,6 +96,11 @@ export const uiSiteSymbols = {
 	mapDepth: 0.0032,
 } as const
 
+export const uiHazardBadges = {
+	volcanoSeverity: ["#fde047", "#fb923c", "#f97316", "#ef4444", "#b91c1c"],
+	quakeSeverity: ["#c4b5fd", "#a78bfa", "#e879f9", "#f472b6", "#db2777"],
+} as const
+
 export const uiChartPalette = {
 	moon: ["#0ea5e9", "#8b5cf6", "#10b981"] as const,
 	solar: "#f59e0b",

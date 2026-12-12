@@ -195,7 +195,7 @@ export function buildTerrainSliders(state: {
 			display: (() => {
 				const offsetKm = SEA_LEVEL.computeSeaLevelOffsetKm({
 					seaLevel: state.seaLevel,
-					maxDepthKm: UNITS.getMaxOceanDepthKm(UNITS.defaultPlanetRadiusKm),
+					maxDepthKm: UNITS.getMaxOceanDepthKm(),
 				})
 				const sign = offsetKm > 0 ? "+" : offsetKm < 0 ? "−" : ""
 				if (state.unitSystem === "imperial") {

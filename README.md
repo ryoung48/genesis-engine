@@ -120,6 +120,8 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 Work this project draws on directly. Add an entry here whenever a committed change is built on a clear outside source.
 
+- **Nikolai Hersfeldt, [Koppenpasta](https://github.com/hersfeldtn/koppenpasta)**. The PASTA land and ocean true-color tables in [koppenpasta.py](https://github.com/hersfeldtn/koppenpasta/blob/main/koppenpasta.py), used by the Satellite vegetation view.
+
 - **[IANA time zone database](https://www.iana.org/time-zones)** and **[Natural Earth](https://www.naturalearthdata.com/)**. Real standard offsets and country centroid longitudes behind the timezone map's eastward bias calibration table; see [timezones](docs/terrestrial/politics/timezones.md).
 
 - **Papale, "Global time-size distribution of volcanic eruptions on Earth"** ([Scientific Reports, 2018](https://www.nature.com/articles/s41598-018-25286-y)), **Rougier et al., "The global magnitude-frequency relationship for large explosive volcanic eruptions"** ([EPSL, 2018](https://ui.adsabs.harvard.edu/abs/2018E&PSL.482..621R/abstract)), and the **[Volcanic explosivity index](https://en.wikipedia.org/wiki/Volcanic_explosivity_index)**. The global annual rates of VEI 4 to 8 eruptions, their exponential return times and the VEI labels behind the eruption history; see [eruptions](docs/terrestrial/eruptions.md).

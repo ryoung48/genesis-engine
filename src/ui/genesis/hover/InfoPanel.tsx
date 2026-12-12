@@ -1,6 +1,6 @@
 import React from "react"
+import { COLOR } from "@/model/history/earth/color"
 import { TEXT } from "@/model/shared/text"
-import type { SerializedRoutes } from "@/model/society/infrastructure/transport/types"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
@@ -34,8 +34,6 @@ import {
 	tempColor,
 } from "@/ui/genesis/hover/info-panel-format"
 import {
-	buildHoverPortLabel,
-	buildHoverRouteLabel,
 	buildSummary,
 	computeLakeAverageAnnualPrecipitation,
 	windSpeedColorCss,
@@ -56,7 +54,6 @@ import {
 	buildHoverVolcanoes,
 	buildMarketDisplayData,
 	buildPastaMonthlyData,
-	buildProvinceName,
 	buildTerrainFeatureSwatches,
 	buildTopographySwatchColor,
 	buildTradeGoodSwatchColor,
@@ -76,7 +73,6 @@ import {
 	tornadoLandColor,
 	volcanicLandColor,
 } from "@/ui/genesis/shared/colors"
-import { daylightColor } from "@/ui/genesis/shared/colors/misc"
 import { monthLabels } from "@/ui/genesis/shared/constants"
 import {
 	type DataVariant,
@@ -85,11 +81,20 @@ import {
 } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import {
-	getMapModePrimary,
+	isClimateColorMode,
+	isHazardColorMode,
+	isTitlesNationMode,
+	type NationMapMode,
 	type SocietyMapMode,
+	terrainViewOf,
+	zoneSubModeOf,
 } from "@/ui/genesis/shared/map-modes"
 import { supportsOceanClimate } from "@/ui/genesis/shared/ocean-climate"
 import { getRainfallSeasonality } from "@/ui/genesis/shared/rainfall-seasonality"
+import { getHeadcounts } from "@/ui/genesis/shared/region-colors"
+import { basinColor } from "@/ui/genesis/shared/region-colors/palette"
+import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
+import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 import {
 	formatCompactNumber,
 	formatDistance,
@@ -105,17 +110,11 @@ import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
 
 const MONTH_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
 
-interface DemographicEntry {
-	label: string
-	value: string
-	color: string | null
-}
-
 interface InfoPanelProps {
-	hoverInfo: HoverInfo | null
+	hoverInfo: HoverInfo
 	hoverElevationKm: number | null
 	hoverTopography: string | null
-	hoverCoordinates: string | null
+	hoverCoordinates: string
 	hoverTimezone: string | null
 	hoverLandmark: HoverLandmark | null
 	hoverTemperatureDelta: number | null
@@ -143,9 +142,6 @@ interface InfoPanelProps {
 		color: string
 		rebel: boolean
 	} | null
-	hoverOceanDist: number | null
-	hoverDistCoast: number | null
-	hoverDistCoastKm: number | null
 	hoverHazards: HoverHazards | null
 	hoverHotspot: HoverHotspot | null
 	hoverRiver: HoverRiver | null
@@ -155,12 +151,11 @@ interface InfoPanelProps {
 	hoverWaveHeightM: number | null
 	hoverWindDir: string | null
 	hoverWindMonthly: Array<{ speedMs: number; dir: string }> | null
-	showWindArrows?: boolean
 	showRivers?: boolean
-	showOceanCurrentOverlay?: boolean
 	colorMode: ColorMode
-	dangerSubMode: "earthquake" | "volcanic" | "cyclone" | "tornado" | "tidal"
+	nationMode: NationMapMode
 	populationMode: SocietyMapMode
+	provinceNation: Int32Array | null
 	dataVariant: DataVariant
 	selectedTimeMs: number | null
 	displayMonth: number
@@ -168,17 +163,17 @@ interface InfoPanelProps {
 	clockMonth: number
 	unitSystem: UnitSystem
 	depositsView: DepositsView
+	tradeGoodsView: TradeGoodsView
 	world: SerializedGenesisWorld | null
-	routes?: SerializedRoutes | null
 	hoverCardRef: React.RefObject<HTMLDivElement | null>
 	getProvinceName?: (provinceId: number) => string
 	getLeaderName?: (nationId: number, timeMs: number) => string
 	getDynastyName?: (dynastyId: number) => string
 	getCultureName: (cultureId: number) => string
-	getHeritageName: (heritageId: number) => string
 	getReligionName: (religionId: number) => string
 	getLandmarkName: (landmarkId: number) => string
 	getRiverName: (riverId: number) => string
+	getOrganizationName: (orgId: string) => string
 	/** Overrides the Nation/Government/Culture/Religion rows with real
 	 * history for the currently-scrubbed date. Resolved by the caller
 	 * (GenesisView); undefined when earth-history isn't active
@@ -187,6 +182,8 @@ interface InfoPanelProps {
 	historyHoverOverride?: {
 		nationName: string | null
 		nationColor: string | null
+		dynasty: string | null
+		organizationIds: string[]
 		governmentLabel: string | null
 		governmentColor: string | null
 		cultureName: string | null
@@ -196,13 +193,6 @@ interface InfoPanelProps {
 		/** Real EU4 province name (geo-explorer's political.json), overrides
 		 * the generic "Province N" placeholder from procedural naming. */
 		provinceName: string | null
-		/** EU4 area/region/superregion names (geo-explorer's
-		 * area.json/region.json/superregion.json), shown in place of the
-		 * procedural landmark/ocean/continent row when hovering an Earth
-		 * import in geography map mode. */
-		area: string | null
-		region: string | null
-		superregion: string | null
 		titleLabel: string | null
 		liegeLabel: string | null
 		realmLabel: string | null
@@ -237,9 +227,6 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	hoverIceSummary,
 	hoverBiome,
 	hoverProvince,
-	hoverOceanDist,
-	hoverDistCoast,
-	hoverDistCoastKm,
 	hoverHazards,
 	hoverRiver,
 	hoverTerrainFeature,
@@ -248,64 +235,74 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	hoverWaveHeightM,
 	hoverWindDir,
 	hoverWindMonthly,
-	showWindArrows = false,
 	showRivers = false,
-	showOceanCurrentOverlay = false,
 	colorMode,
-	dangerSubMode,
+	nationMode,
 	populationMode,
+	provinceNation,
 	dataVariant,
 	displayMonth,
 	clockMonthMode,
 	clockMonth,
 	unitSystem,
 	depositsView,
+	tradeGoodsView,
 	selectedTimeMs,
 	world,
-	routes,
 	hoverCardRef,
 	getProvinceName,
 	getCultureName,
-	getHeritageName,
 	getReligionName,
 	getLandmarkName,
 	getRiverName,
+	getOrganizationName,
 	historyHoverOverride,
 }) => {
 	const activeBarIndex =
 		clockMonthMode === "monthly" ? clockMonth : displayMonth - 1
-	const activePrimary = getMapModePrimary(colorMode)
-	const showRawMaterials = colorMode === "rawMaterials"
-	const showGeography = activePrimary === "geography" || showRawMaterials
-	const showSociety = activePrimary === "society" && !showRawMaterials
-	const hoverRegion = hoverInfo?.region ?? null
+	const baseMode = getBaseMapMode(colorMode)
+	const terrainView = terrainViewOf(colorMode)
+	const zoneMode = zoneSubModeOf(colorMode)
+	const showElevation = terrainView === "elevation"
+	const showVegetation = terrainView === "vegetation"
+	const showPopulation = baseMode === "population"
+	const showPolitics = colorMode === "nations"
+	const showTitles = showPolitics && isTitlesNationMode(nationMode)
+	const showNation =
+		showPolitics &&
+		(nationMode === "borders" ||
+			nationMode === "borderShadow" ||
+			nationMode === "subjects")
+	const showCurrents = colorMode === "oceanCurrents"
+	const showBasin = colorMode === "basins"
+	const hoverRegion = hoverInfo.region
+	const basinId = showBasin ? (world?.rivers?.basinId?.[hoverRegion] ?? -1) : -1
 	const chartData =
-		showGeography && hoverInfo
-			? buildHoverChartData(hoverInfo, hoverElevationKm, world)
+		isClimateColorMode(colorMode) || showCurrents || (showBasin && showRivers)
+			? buildHoverChartData({ hoverInfo, world })
 			: null
 	const showObservedPasta = getDataVariant(colorMode) === "observed"
 	const activePastaDebug = showObservedPasta
 		? world?.realPastaDebug
 		: world?.pastaDebug
 	const pastaMonthlyData =
-		showGeography && hoverInfo
+		colorMode === "gdd" || colorMode === "gint"
 			? buildPastaMonthlyData(hoverInfo, world, showObservedPasta)
 			: null
 	const landmarkShare =
 		hoverLandmark?.size != null && world?.mesh.numRegions
 			? (hoverLandmark.size / world.mesh.numRegions) * 100
 			: null
-	const annualTemp =
-		hoverRegion !== null
-			? (world?.climate?.temperature_avg?.[hoverRegion] ?? null)
-			: null
+	const annualTemp = world?.climate?.temperature_avg?.[hoverRegion]
 	const annualPrecip = chartData
 		? chartData.precip.reduce((sum, value) => sum + value, 0)
 		: null
-	const lakeAverageAnnualPrecip = showGeography
-		? computeLakeAverageAnnualPrecipitation(hoverLandmark, world)
-		: null
+	const lakeAverageAnnualPrecip =
+		colorMode === "precipitation"
+			? computeLakeAverageAnnualPrecipitation(hoverLandmark, world)
+			: null
 	const showPrecipChart =
+		!!world?.rainfall &&
 		!!chartData &&
 		(!!chartData.isLand || !!chartData.isLake || supportsOceanClimate(world))
 	const activeDtrSeries =
@@ -316,30 +313,37 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 				: colorMode === "dtrDiff"
 					? hoverDtrDiff
 					: null
-	const climateColor = showGeography
+	const climateColor = zoneMode
 		? buildClimateSwatchColor(hoverRegion, world, colorMode)
 		: null
-	const vegetationSwatch = showGeography
-		? buildVegetationSwatchColor(hoverRegion, world, colorMode)
+	const vegetationSwatch = showVegetation
+		? buildVegetationSwatchColor({
+				hoverRegion,
+				world,
+				colorMode,
+			})
 		: null
-	const topographySwatch = showGeography
-		? buildTopographySwatchColor(hoverRegion, world)
-		: null
+	const topographySwatch =
+		colorMode === "topography"
+			? buildTopographySwatchColor(hoverRegion, world)
+			: null
 	const timezoneSwatch =
-		hoverRegion !== null && world
+		colorMode === "timezone" && world
 			? rgbToCss(TIMEZONE.regionColor({ world, region: hoverRegion }))
 			: null
-	const terrainFeatureSwatches = showGeography
-		? buildTerrainFeatureSwatches(hoverTerrainFeature)
-		: []
+	const terrainFeatureSwatches =
+		colorMode === "terrainFeatures"
+			? buildTerrainFeatureSwatches(hoverTerrainFeature)
+			: []
 	const slopeScoreByRegion = world?.slopeScore ?? null
 	const hoverSlopePercent =
-		showGeography && hoverRegion !== null && slopeScoreByRegion
+		colorMode === "topography" && slopeScoreByRegion
 			? slopeScoreByRegion[hoverRegion] * 100
 			: null
-	const hoverGeology = showGeography
-		? buildHoverGeology({ world, region: hoverRegion })
-		: null
+	const hoverGeology =
+		colorMode === "rock" || colorMode === "soil"
+			? buildHoverGeology({ world, region: hoverRegion })
+			: null
 	const hoverGroundwater = [
 		...buildHoverGroundwater({
 			world,
@@ -368,647 +372,449 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 		...buildHoverSeabed({
 			world,
 			region: hoverRegion,
-			colorMode,
+			colorMode: baseMode,
 		}),
 		...buildHoverVolcanoes({
 			world,
 			region: hoverRegion,
 			colorMode,
-			dangerSubMode,
 		}),
 		...buildHoverQuakes({
 			world,
 			region: hoverRegion,
 			colorMode,
-			dangerSubMode,
 		}),
 	]
-	const hoverLakeKind = showGeography
-		? buildHoverLakeKind({ world, region: hoverRegion })
-		: null
-	const hoverRouteLabel = showGeography
-		? buildHoverRouteLabel(hoverRegion, routes ?? null)
-		: null
+	const hoverLakeKind =
+		colorMode === "topography" || showBasin
+			? buildHoverLakeKind({ world, region: hoverRegion })
+			: null
 	const hasCurrentImpact =
-		showGeography &&
+		showCurrents &&
 		dataVariant !== "observed" &&
 		hoverOceanCurrents !== null &&
 		hoverOceanCurrents.monthlySst.some((value) => Math.abs(value) > 0.01)
 	const hasSstAnomaly =
-		showGeography &&
+		showCurrents &&
 		dataVariant === "observed" &&
 		hoverOceanCurrents !== null &&
 		hoverOceanCurrents.sstAnomalyMonthly !== null
-	const provinceName = buildProvinceName({ hoverProvince, world })
-	const hoverProvinceDisplayId =
-		world?.isEarthImport &&
-		hoverProvince !== null &&
-		hoverProvince >= 0 &&
-		world.provinces?.realIds &&
-		hoverProvince < world.provinces.realIds.length
-			? world.provinces.realIds[hoverProvince]
-			: hoverProvince
-	const demographicModes: SocietyMapMode[] = [
-		"density",
-		"urban",
-		"development",
-		"techLevel",
-		"culture",
-		"religion",
-		...(populationMode === "migration" ? (["migration"] as const) : []),
-	]
-	const hoverTradeGood = showGeography
-		? getHoverTradeGood(hoverInfo, world)
-		: null
-	const demographicDisplays = showSociety
-		? demographicModes.flatMap((mode) => {
-				const display = buildDemographicDisplayData({
-					populationMode: mode,
+	const nationHeadcount =
+		React.useMemo(
+			() =>
+				showPopulation && populationMode === "nationTotal" && world
+					? getHeadcounts({
+							world,
+							populationMode,
+							variant: getDataVariant(colorMode),
+							provinceNation,
+						})
+					: null,
+			[showPopulation, populationMode, world, colorMode, provinceNation],
+		)?.values[hoverProvince ?? -1] ?? null
+	const hoverTradeGood =
+		colorMode === "rawMaterials" ? getHoverTradeGood(hoverInfo, world) : null
+	const tradeGoodFilter = TRADE_GOODS_VIEW.filterIndex(tradeGoodsView)
+	const demographicDisplay =
+		showPopulation && !historyHoverOverride?.landStatus?.uninhabited
+			? buildDemographicDisplayData({
+					populationMode,
 					colorMode,
 					hoverProvince,
 					world,
 					unitSystem,
 					getCultureName,
-					getHeritageName,
 					getReligionName,
+					historyHoverOverride,
+					nationHeadcount,
 				})
-				return display ? [display] : []
-			})
-		: []
-	const farmingDisplays = showSociety
-		? buildFarmingDisplayData({
-				populationMode,
-				hoverProvince,
-				world,
-				timeMs: selectedTimeMs,
-				getProvinceName: (id) => getProvinceName?.(id) ?? `Province ${id}`,
-			})
-		: []
-	const urbanPopulation =
-		showSociety &&
-		hoverProvince !== null &&
-		hoverProvince >= 0 &&
-		(populationMode === "urban"
-			? world?.realUrbanPopulation?.population
-			: world?.urbanPopulation) &&
-		world?.provinces &&
-		hoverProvince <
-			(populationMode === "urban"
-				? (world.realUrbanPopulation?.population.length ?? 0)
-				: world.urbanPopulation.length) &&
-		hoverProvince < world.provinces.desolate.length &&
-		!world.provinces.desolate[hoverProvince]
-			? Math.round(
-					populationMode === "urban"
-						? (world.realUrbanPopulation?.population[hoverProvince] ?? 0)
-						: (world.urbanPopulation[hoverProvince] ?? 0),
-				)
 			: null
-	const hoverPortLabel = showSociety
-		? buildHoverPortLabel(hoverProvince, world, getLandmarkName)
-		: null
-	const demographicEntries: DemographicEntry[] = [
-		...demographicDisplays,
-		...farmingDisplays,
-	]
-	if (urbanPopulation !== null && urbanPopulation > 0) {
-		demographicEntries.push({
-			label: "Urban Pop",
-			value: formatCompactNumber(urbanPopulation),
-			color: null,
-		})
-	}
-	if (hoverPortLabel) {
-		demographicEntries.push({
-			label: "Port",
-			value: hoverPortLabel,
-			color: null,
-		})
-	}
-	const settlementName =
-		showSociety && hoverProvince !== null && hoverProvince >= 0
-			? (world?.realSettlement?.names[hoverProvince] ?? null)
-			: null
-	const settlementPopulation =
-		world?.realSettlement?.population[hoverProvince ?? -1]
-	if (settlementName && settlementPopulation && settlementPopulation > 0) {
-		demographicEntries.push({
-			label: "Settlement",
-			value: `${settlementName} · ${formatCompactNumber(settlementPopulation)}`,
-			color: null,
-		})
-	}
-	const demographicEntryMap = new Map(
-		demographicEntries.map((entry) => [entry.label, entry] as const),
-	)
-	// When earth-history is active, it always wins over the procedural
-	// Culture/Religion entries computed above (via buildDemographicDisplayData
-	// off world.cultures/religions) -- including suppressing them entirely
-	// for a province with no real owner/culture/religion data, rather than
-	// silently falling back to generation-time procedural values.
-	if (historyHoverOverride) {
-		if (historyHoverOverride.cultureName) {
-			demographicEntryMap.set("Culture", {
-				label: "Culture",
-				value: historyHoverOverride.cultureName,
-				color: historyHoverOverride.cultureColor,
-			})
-		} else {
-			demographicEntryMap.delete("Culture")
-		}
-		if (historyHoverOverride.religionName) {
-			demographicEntryMap.set("Religion", {
-				label: "Religion",
-				value: historyHoverOverride.religionName,
-				color: historyHoverOverride.religionColor,
-			})
-		} else {
-			demographicEntryMap.delete("Religion")
-		}
-		if (historyHoverOverride.landStatus?.uninhabited)
-			for (const label of [
-				"Culture",
-				"Religion",
-				"Development",
-				"Tech level",
-				"Population",
-				"Population (Real)",
-				"Population Δ",
-				"Urban Pop",
-			])
-				demographicEntryMap.delete(label)
-	}
-	const orderedSocietyEntries = [
-		...(populationMode === "markets" &&
-		getBaseMapMode(colorMode) === "population"
+	const provinceNameForDisplay = (id: number) =>
+		getProvinceName?.(id) ?? `Province ${id}`
+	const societyEntries = !showPopulation
+		? []
+		: populationMode === "markets"
 			? buildMarketDisplayData({
 					world,
 					hoverProvince,
-					getProvinceName: (id) => getProvinceName?.(id) ?? `Province ${id}`,
+					getProvinceName: provinceNameForDisplay,
 				})
-			: []),
-		demographicEntryMap.get("Culture"),
-		demographicEntryMap.get("Religion"),
-		demographicEntryMap.get("Development"),
-		demographicEntryMap.get("Tech level"),
-		demographicEntryMap.get("Migration arrival"),
-		demographicEntryMap.get("Farming arrival"),
-		demographicEntryMap.get("Farming hearth"),
-		demographicEntryMap.get("Way of life"),
-		demographicEntryMap.get("Population") ??
-			demographicEntryMap.get("Population (Real)") ??
-			demographicEntryMap.get("Population Δ"),
-		demographicEntryMap.get("Urban Pop"),
-		demographicEntryMap.get("Settlement"),
-		demographicEntryMap.get("Port"),
-	].filter((entry): entry is DemographicEntry => entry !== undefined)
+			: populationMode === "farming" || populationMode === "wayOfLife"
+				? buildFarmingDisplayData({
+						populationMode,
+						hoverProvince,
+						world,
+						timeMs: selectedTimeMs,
+						getProvinceName: provinceNameForDisplay,
+					})
+				: demographicDisplay
+					? [demographicDisplay]
+					: []
 	return (
 		<FloatingPanel
 			className="absolute top-3 right-3 z-20 w-64 px-3 py-2"
 			padding="sm"
 		>
 			<div ref={hoverCardRef} className="space-y-0.5">
-				{hoverCoordinates && <Row label="Coords" value={hoverCoordinates} />}
-				{hoverRegion !== null && (
-					<Row label="Region" value={`${hoverRegion}`} />
+				<Row label="Coords" value={hoverCoordinates} />
+				{showElevation && hoverLandmark && (
+					<Row
+						label={
+							hoverLandmark.type
+								? TEXT.titleCase(hoverLandmark.type)
+								: "Landmark"
+						}
+						value={`${getLandmarkName(hoverLandmark.id)}${landmarkShare !== null ? ` (${landmarkShare.toFixed(1)}%)` : ""}`}
+					/>
 				)}
-				{showGeography && (
-					<>
-						{world?.isEarthImport && historyHoverOverride ? (
-							<>
-								{historyHoverOverride.superregion && (
-									<Row
-										label="Superregion"
-										value={historyHoverOverride.superregion}
-									/>
-								)}
-								{historyHoverOverride.region && (
-									<Row label="Region" value={historyHoverOverride.region} />
-								)}
-								{historyHoverOverride.area && (
-									<Row label="Area" value={historyHoverOverride.area} />
-								)}
-							</>
-						) : (
-							hoverLandmark && (
-								<Row
-									label={
-										hoverLandmark.type
-											? TEXT.titleCase(hoverLandmark.type)
-											: "Landmark"
-									}
-									value={`${getLandmarkName(hoverLandmark.id)}${landmarkShare !== null ? ` (${landmarkShare.toFixed(1)}%)` : ""}`}
+				{showElevation && hoverElevationKm !== null && (
+					<Row
+						label="Elev"
+						value={formatElevation(hoverElevationKm, unitSystem)}
+					/>
+				)}
+				{basinId >= 0 && (
+					<SwatchRow
+						label="Basin"
+						value={`#${basinId}`}
+						color={rgbToCss(basinColor(basinId))}
+					/>
+				)}
+				{hoverGeology && colorMode === "rock" && (
+					<SwatchRow
+						label="Rock"
+						value={hoverGeology.rock}
+						color={hoverGeology.rockColor}
+					/>
+				)}
+				{hoverGeology && colorMode === "soil" && (
+					<SwatchRow
+						label="Soil"
+						value={hoverGeology.soil}
+						color={hoverGeology.soilColor}
+					/>
+				)}
+				{hoverGroundwater.map((row, index) => (
+					<SwatchRow
+						key={`${row.label}-${index}`}
+						label={row.label}
+						value={row.value}
+						color={row.color}
+					/>
+				))}
+				{colorMode === "temperatureDelta" && hoverTemperatureDelta !== null && (
+					<Row
+						label="Seasonality"
+						value={formatTemperatureDelta(hoverTemperatureDelta, unitSystem)}
+					/>
+				)}
+				{colorMode === "realTemperature" && hoverRealTemperature && (
+					<Row
+						label="Observed"
+						value={formatTemperature(hoverRealTemperature.value, unitSystem, 1)}
+					/>
+				)}
+				{colorMode === "temperatureDiff" && hoverTemperatureDiff && (
+					<Row
+						label="EBM - Real"
+						value={formatTemperatureDelta(
+							hoverTemperatureDiff.value,
+							unitSystem,
+							1,
+						)}
+					/>
+				)}
+				{colorMode === "realDtr" && hoverRealDtr && (
+					<Row
+						label="Observed DTR"
+						value={formatTemperatureDelta(hoverRealDtr.value, unitSystem, 1)}
+					/>
+				)}
+				{colorMode === "dtrDiff" && hoverDtrDiff && (
+					<Row
+						label="DTR Diff"
+						value={`${hoverDtrDiff.value >= 0 ? "+" : ""}${formatTemperatureDelta(
+							hoverDtrDiff.value,
+							unitSystem,
+							1,
+						)}`}
+					/>
+				)}
+				{colorMode === "humidity" && hoverHumidity && (
+					<Row label="Humidity" value={`${hoverHumidity.value.toFixed(0)}%`} />
+				)}
+				{colorMode === "realHumidity" && hoverRealHumidity && (
+					<Row
+						label="Observed RH"
+						value={`${hoverRealHumidity.value.toFixed(0)}%`}
+					/>
+				)}
+				{colorMode === "humidityDiff" && hoverHumidityDiff && (
+					<Row
+						label="RH Diff"
+						value={`${hoverHumidityDiff.value >= 0 ? "+" : ""}${hoverHumidityDiff.value.toFixed(0)}%`}
+					/>
+				)}
+				{colorMode === "wind" &&
+					!hoverWindMonthly &&
+					hoverWindSpeed !== null &&
+					hoverWindDir !== null && (
+						<Row
+							label="Wind"
+							value={`${hoverWindDir} ${unitSystem === "imperial" ? `${(hoverWindSpeed * 2.237).toFixed(1)} mph` : `${hoverWindSpeed.toFixed(1)} m/s`}`}
+						/>
+					)}
+				{colorMode === "waves" && hoverWaveHeightM !== null && (
+					<Row
+						label="Waves"
+						value={WEATHER_DISPLAY.waveReading({
+							heightM: hoverWaveHeightM,
+							unitSystem,
+						})}
+					/>
+				)}
+				{zoneMode === "pasta" && hoverIceSummary && (
+					<Row label="Ice" value={hoverIceSummary} />
+				)}
+				{colorMode === "ar" && chartData?.isLand && (
+					<Row
+						label="AR"
+						value={(activePastaDebug?.ar[hoverRegion] ?? 0).toFixed(2)}
+					/>
+				)}
+				{colorMode === "grs" && chartData?.isLand && (
+					<Row
+						label="GrS"
+						value={(activePastaDebug?.grs[hoverRegion] ?? 0).toFixed(2)}
+					/>
+				)}
+				{colorMode === "gar" && chartData?.isLand && (
+					<Row
+						label="GAR"
+						value={(activePastaDebug?.gar[hoverRegion] ?? 0).toFixed(2)}
+					/>
+				)}
+				{colorMode === "terrainFeatures" &&
+					terrainFeatureSwatches.length > 0 && (
+						<MultiSwatchRow label="Features" values={terrainFeatureSwatches} />
+					)}
+				{isHazardColorMode(colorMode) &&
+					hoverHazards &&
+					(() => {
+						if (colorMode === "cyclone") {
+							return (
+								<SwatchRow
+									label="Cyclone"
+									value={`${Math.round(hoverHazards.cyclone * 100)}%`}
+									color={rgbToCss(cycloneLandColor(hoverHazards.cyclone))}
 								/>
 							)
-						)}
-						<Row
-							label="Elev"
-							value={`${formatElevation(hoverElevationKm, unitSystem)}${hoverSlopePercent !== null ? ` (${hoverSlopePercent.toFixed(1)}%)` : ""}`}
-						/>
-						{hoverGeology && (
-							<>
+						}
+						if (colorMode === "tornado") {
+							return (
 								<SwatchRow
-									label="Rock"
-									value={hoverGeology.rock}
-									color={hoverGeology.rockColor}
+									label="Tornado"
+									value={`${Math.round(hoverHazards.tornado * 100)}%`}
+									color={rgbToCss(tornadoLandColor(hoverHazards.tornado))}
 								/>
+							)
+						}
+						if (colorMode === "tidalRange") {
+							const tidalM = hoverHazards.tidal
+							const tidalDisplay =
+								unitSystem === "imperial"
+									? `${(tidalM * 3.28084).toFixed(1)} ft`
+									: `${tidalM.toFixed(1)} m`
+							const swatchRgb = tidalTierColor(tidalM)
+							return (
 								<SwatchRow
-									label="Soil"
-									value={hoverGeology.soil}
-									color={hoverGeology.soilColor}
+									label="Tidal Range"
+									value={tidalDisplay}
+									color={rgbToCss(swatchRgb)}
 								/>
-							</>
-						)}
-						{hoverGroundwater.map((row, index) => (
+							)
+						}
+						if (colorMode === "volcanic") {
+							return (
+								<SwatchRow
+									label="Volcanic"
+									value={`${Math.round(hoverHazards.volcano * 100)}%`}
+									color={rgbToCss(volcanicLandColor(hoverHazards.volcano))}
+								/>
+							)
+						}
+						return (
 							<SwatchRow
-								key={`${row.label}-${index}`}
-								label={row.label}
-								value={row.value}
-								color={row.color}
+								label="Earthquake"
+								value={`${Math.round(hoverHazards.earthquake * 100)}%`}
+								color={rgbToCss(dangerColor(hoverHazards.danger))}
 							/>
-						))}
-						{hoverRouteLabel && <Row label="Route" value={hoverRouteLabel} />}
-						{colorMode === "temperatureDelta" &&
-							hoverTemperatureDelta !== null && (
-								<Row
-									label="Seasonality"
-									value={formatTemperatureDelta(
-										hoverTemperatureDelta,
-										unitSystem,
-									)}
-								/>
-							)}
-						{colorMode === "realTemperature" && hoverRealTemperature && (
-							<Row
-								label="Observed"
-								value={formatTemperature(
-									hoverRealTemperature.value,
-									unitSystem,
-									1,
-								)}
-							/>
-						)}
-						{colorMode === "temperatureDiff" && hoverTemperatureDiff && (
-							<Row
-								label="EBM - Real"
-								value={formatTemperatureDelta(
-									hoverTemperatureDiff.value,
-									unitSystem,
-									1,
-								)}
-							/>
-						)}
-						{colorMode === "realDtr" && hoverRealDtr && (
-							<Row
-								label="Observed DTR"
-								value={formatTemperatureDelta(
-									hoverRealDtr.value,
-									unitSystem,
-									1,
-								)}
-							/>
-						)}
-						{colorMode === "dtrDiff" && hoverDtrDiff && (
-							<Row
-								label="DTR Diff"
-								value={`${hoverDtrDiff.value >= 0 ? "+" : ""}${formatTemperatureDelta(
-									hoverDtrDiff.value,
-									unitSystem,
-									1,
-								)}`}
-							/>
-						)}
-						{colorMode === "humidity" && hoverHumidity && (
-							<Row
-								label="Humidity"
-								value={`${hoverHumidity.value.toFixed(0)}%`}
-							/>
-						)}
-						{colorMode === "realHumidity" && hoverRealHumidity && (
-							<Row
-								label="Observed RH"
-								value={`${hoverRealHumidity.value.toFixed(0)}%`}
-							/>
-						)}
-						{colorMode === "humidityDiff" && hoverHumidityDiff && (
-							<Row
-								label="RH Diff"
-								value={`${hoverHumidityDiff.value >= 0 ? "+" : ""}${hoverHumidityDiff.value.toFixed(0)}%`}
-							/>
-						)}
-						{!hoverWindMonthly &&
-							hoverWindSpeed !== null &&
-							hoverWindDir !== null && (
-								<Row
-									label="Wind"
-									value={`${hoverWindDir} ${unitSystem === "imperial" ? `${(hoverWindSpeed * 2.237).toFixed(1)} mph` : `${hoverWindSpeed.toFixed(1)} m/s`}`}
-								/>
-							)}
-						{colorMode === "waves" && hoverWaveHeightM !== null && (
-							<Row
-								label="Waves"
-								value={WEATHER_DISPLAY.waveReading({
-									heightM: hoverWaveHeightM,
-									unitSystem,
-								})}
-							/>
-						)}
-						{colorMode === "pastaClimate" && hoverIceSummary && (
-							<Row label="Ice" value={hoverIceSummary} />
-						)}
-						{colorMode === "ar" &&
-							hoverRegion !== null &&
-							chartData?.isLand && (
-								<Row
-									label="AR"
-									value={(activePastaDebug?.ar[hoverRegion] ?? 0).toFixed(2)}
-								/>
-							)}
-						{colorMode === "grs" &&
-							hoverRegion !== null &&
-							chartData?.isLand && (
-								<Row
-									label="GrS"
-									value={(activePastaDebug?.grs[hoverRegion] ?? 0).toFixed(2)}
-								/>
-							)}
-						{colorMode === "gar" &&
-							hoverRegion !== null &&
-							chartData?.isLand && (
-								<Row
-									label="GAR"
-									value={(activePastaDebug?.gar[hoverRegion] ?? 0).toFixed(2)}
-								/>
-							)}
-						{colorMode === "terrainFeatures" &&
-							terrainFeatureSwatches.length > 0 && (
-								<MultiSwatchRow
-									label="Features"
-									values={terrainFeatureSwatches}
-								/>
-							)}
-						{colorMode === "dangerZones" &&
-							hoverHazards &&
-							(() => {
-								if (dangerSubMode === "cyclone") {
-									return (
-										<SwatchRow
-											label="Cyclone"
-											value={`${Math.round(hoverHazards.cyclone * 100)}%`}
-											color={rgbToCss(cycloneLandColor(hoverHazards.cyclone))}
-										/>
-									)
-								}
-								if (dangerSubMode === "tornado") {
-									return (
-										<SwatchRow
-											label="Tornado"
-											value={`${Math.round(hoverHazards.tornado * 100)}%`}
-											color={rgbToCss(tornadoLandColor(hoverHazards.tornado))}
-										/>
-									)
-								}
-								if (dangerSubMode === "tidal") {
-									const tidalM = hoverHazards.tidal
-									const tidalDisplay =
-										unitSystem === "imperial"
-											? `${(tidalM * 3.28084).toFixed(1)} ft`
-											: `${tidalM.toFixed(1)} m`
-									const swatchRgb = tidalTierColor(tidalM)
-									return (
-										<SwatchRow
-											label="Tidal Range"
-											value={tidalDisplay}
-											color={rgbToCss(swatchRgb)}
-										/>
-									)
-								}
-								if (dangerSubMode === "volcanic") {
-									return (
-										<SwatchRow
-											label="Volcanic"
-											value={`${Math.round(hoverHazards.volcano * 100)}%`}
-											color={rgbToCss(volcanicLandColor(hoverHazards.volcano))}
-										/>
-									)
-								}
-								if (dangerSubMode === "earthquake") {
-									return (
-										<SwatchRow
-											label="Earthquake"
-											value={`${Math.round(hoverHazards.earthquake * 100)}%`}
-											color={rgbToCss(dangerColor(hoverHazards.danger))}
-										/>
-									)
-								}
-								// Show the combined danger score for the default case
-								return (
-									<SwatchRow
-										label="Danger"
-										value={`${Math.round(hoverHazards.danger * 100)}%`}
-										color={rgbToCss(dangerColor(hoverHazards.danger))}
-									/>
-								)
-							})()}
-						{hoverTopography && (
-							<SwatchRow
-								label="Topography"
-								value={hoverTopography}
-								color={topographySwatch}
-							/>
-						)}
-						{hoverClimateDisplay && (
-							<SwatchRow
-								label="Climate"
-								value={hoverClimateDisplay}
-								color={climateColor}
-							/>
-						)}
-						{hoverBiome && (
-							<SwatchRow
-								label="Veg"
-								value={hoverBiome}
-								color={vegetationSwatch}
-							/>
-						)}
-						{hoverLakeKind && (
-							<Row label="Lake type" value={TEXT.titleCase(hoverLakeKind)} />
-						)}
-						{lakeAverageAnnualPrecip !== null && (
-							<Row
-								label="Lake Avg Rain"
-								value={formatPrecipitation(
-									lakeAverageAnnualPrecip,
-									unitSystem,
-									0,
-								)}
-							/>
-						)}
-						{colorMode === "rainfallSeasonality" &&
-							hoverRegion !== null &&
-							world?.rainfall &&
-							showPrecipChart && (
-								<Row
-									label="Rain Δ"
-									value={formatPrecipitation(
-										getRainfallSeasonality({
-											monthly: world.rainfall.monthly,
-											numRegions: world.mesh.numRegions,
-											region: hoverRegion,
-										}),
-										unitSystem,
-										0,
-									)}
-								/>
-							)}
-						{colorMode === "precipitation" && hoverRainfall !== null && (
-							<Row
-								label="Rain"
-								value={formatPrecipitation(hoverRainfall, unitSystem, 0)}
-							/>
-						)}
-						{colorMode === "cloudCover" && hoverCloudCover && (
-							<Row
-								label="Cloud Cover"
-								value={`${(hoverCloudCover.value * 100).toFixed(0)}%`}
-							/>
-						)}
-						{colorMode === "realPrecipitation" && hoverRealRainfall && (
-							<Row
-								label="Observed Rain"
-								value={formatPrecipitation(
-									hoverRealRainfall.value,
-									unitSystem,
-									0,
-								)}
-							/>
-						)}
-						{colorMode === "realCloudCover" && hoverRealCloudCover && (
-							<Row
-								label="Observed Clouds"
-								value={`${(hoverRealCloudCover.value * 100).toFixed(0)}%`}
-							/>
-						)}
-						{colorMode === "precipitationDiff" && hoverRainfallDiff && (
-							<Row
-								label="Rain Diff"
-								value={`${hoverRainfallDiff.value >= 0 ? "+" : ""}${formatPrecipitation(
-									hoverRainfallDiff.value,
-									unitSystem,
-									0,
-								)}`}
-							/>
-						)}
-						{hoverTradeGood && (
-							<SwatchRow
-								label="Trade Good"
-								value={hoverTradeGood.name}
-								color={buildTradeGoodSwatchColor(hoverTradeGood.materialIndex)}
-							/>
-						)}
-						{hoverOceanDist !== null && hoverOceanDist > 0 && (
-							<Row
-								label="Ocean dist"
-								value={formatDistance(hoverOceanDist, unitSystem)}
-							/>
-						)}
-						{hoverDistCoast !== null && (
-							<Row
-								label="Coast dist"
-								value={
-									hoverDistCoastKm === Infinity
-										? "∞"
-										: hoverDistCoastKm !== null
-											? formatDistance(hoverDistCoastKm, unitSystem)
-											: "—"
-								}
-							/>
-						)}
-					</>
+						)
+					})()}
+				{colorMode === "topography" && hoverTopography && (
+					<SwatchRow
+						label="Topography"
+						value={
+							hoverSlopePercent === null
+								? hoverTopography
+								: `${hoverTopography} (${hoverSlopePercent.toFixed(1)}% slope)`
+						}
+						color={topographySwatch}
+					/>
 				)}
-				{showSociety && hoverTimezone && (
+				{zoneMode && hoverClimateDisplay && (
+					<SwatchRow
+						label="Climate"
+						value={hoverClimateDisplay}
+						color={climateColor}
+					/>
+				)}
+				{showVegetation && hoverBiome && (
+					<SwatchRow label="Veg" value={hoverBiome} color={vegetationSwatch} />
+				)}
+				{hoverLakeKind && (
+					<Row label="Lake type" value={TEXT.titleCase(hoverLakeKind)} />
+				)}
+				{lakeAverageAnnualPrecip !== null && (
+					<Row
+						label="Lake Avg Rain"
+						value={formatPrecipitation(lakeAverageAnnualPrecip, unitSystem, 0)}
+					/>
+				)}
+				{colorMode === "rainfallSeasonality" &&
+					world?.rainfall &&
+					showPrecipChart && (
+						<Row
+							label="Seasonality"
+							value={formatPrecipitation(
+								getRainfallSeasonality({
+									monthly: world.rainfall.monthly,
+									numRegions: world.mesh.numRegions,
+									region: hoverRegion,
+								}),
+								unitSystem,
+								0,
+							)}
+						/>
+					)}
+				{colorMode === "precipitation" && hoverRainfall !== null && (
+					<Row
+						label="Rain"
+						value={formatPrecipitation(hoverRainfall, unitSystem, 0)}
+					/>
+				)}
+				{colorMode === "cloudCover" && hoverCloudCover && (
+					<Row
+						label="Cloud Cover"
+						value={`${(hoverCloudCover.value * 100).toFixed(0)}%`}
+					/>
+				)}
+				{colorMode === "realPrecipitation" && hoverRealRainfall && (
+					<Row
+						label="Observed Rain"
+						value={formatPrecipitation(hoverRealRainfall.value, unitSystem, 0)}
+					/>
+				)}
+				{colorMode === "realCloudCover" && hoverRealCloudCover && (
+					<Row
+						label="Observed Clouds"
+						value={`${(hoverRealCloudCover.value * 100).toFixed(0)}%`}
+					/>
+				)}
+				{colorMode === "precipitationDiff" && hoverRainfallDiff && (
+					<Row
+						label="Rain Diff"
+						value={`${hoverRainfallDiff.value >= 0 ? "+" : ""}${formatPrecipitation(
+							hoverRainfallDiff.value,
+							unitSystem,
+							0,
+						)}`}
+					/>
+				)}
+				{hoverTradeGood &&
+					(tradeGoodFilter === null ||
+						tradeGoodFilter === hoverTradeGood.materialIndex) && (
+						<SwatchRow
+							label="Trade Good"
+							value={hoverTradeGood.name}
+							color={buildTradeGoodSwatchColor(hoverTradeGood.materialIndex)}
+						/>
+					)}
+				{colorMode === "timezone" && hoverTimezone && (
 					<SwatchRow
 						label="Timezone"
 						value={hoverTimezone}
 						color={timezoneSwatch}
 					/>
 				)}
-				{showSociety && hoverProvince !== null && hoverProvince >= 0 && (
+				{hoverProvince !== null && hoverProvince >= 0 && (
 					<>
-						{(historyHoverOverride?.provinceName ?? provinceName) && (
-							<SwatchRow
-								label="Province"
-								value={`#${hoverProvinceDisplayId} ${historyHoverOverride?.provinceName ?? provinceName ?? ""}`}
-								color={null}
-							/>
-						)}
-						{historyHoverOverride?.landStatus && (
+						{showNation && historyHoverOverride?.landStatus && (
 							<Row label="Land" value={historyHoverOverride.landStatus.label} />
 						)}
-						{historyHoverOverride?.nationName && (
+						{showNation && historyHoverOverride?.nationName && (
 							<SwatchRow
 								label="Nation"
 								value={historyHoverOverride.nationName}
 								color={historyHoverOverride.nationColor}
 							/>
 						)}
-						{historyHoverOverride?.governmentLabel && (
-							<SwatchRow
-								label="Government"
-								value={historyHoverOverride.governmentLabel}
-								color={historyHoverOverride.governmentColor}
-							/>
-						)}
-						{historyHoverOverride?.titleLabel && (
+						{showPolitics &&
+							nationMode === "government" &&
+							historyHoverOverride?.governmentLabel && (
+								<SwatchRow
+									label="Government"
+									value={historyHoverOverride.governmentLabel}
+									color={historyHoverOverride.governmentColor}
+								/>
+							)}
+						{showPolitics &&
+							nationMode === "dynasty" &&
+							historyHoverOverride?.dynasty && (
+								<SwatchRow
+									label="Dynasty"
+									value={historyHoverOverride.dynasty}
+									color={rgbToCss(
+										COLOR.dynastyColor(historyHoverOverride.dynasty),
+									)}
+								/>
+							)}
+						{showPolitics &&
+							nationMode === "organizations" &&
+							!!historyHoverOverride?.organizationIds.length && (
+								<Row
+									label="Organizations"
+									value={historyHoverOverride.organizationIds
+										.map(getOrganizationName)
+										.join(", ")}
+								/>
+							)}
+						{showTitles && historyHoverOverride?.titleLabel && (
 							<Row label="Title" value={historyHoverOverride.titleLabel} />
 						)}
-						{historyHoverOverride?.liegeLabel && (
-							<Row label="Liege" value={historyHoverOverride.liegeLabel} />
-						)}
-						{historyHoverOverride?.realmLabel && (
+						{(showTitles || (showPolitics && nationMode === "subjects")) &&
+							historyHoverOverride?.liegeLabel && (
+								<Row label="Liege" value={historyHoverOverride.liegeLabel} />
+							)}
+						{showTitles && historyHoverOverride?.realmLabel && (
 							<Row label="Realm" value={historyHoverOverride.realmLabel} />
 						)}
 					</>
 				)}
-				{showSociety && (
-					<>
-						{orderedSocietyEntries.map((item) =>
-							item.color ? (
-								<SwatchRow
-									key={item.label}
-									label={item.label}
-									value={item.value}
-									color={item.color}
-								/>
-							) : (
-								<Row key={item.label} label={item.label} value={item.value} />
-							),
-						)}
-					</>
-				)}
-				{showGeography && chartData && world?.climate && (
-					<div className="space-y-2 border-t border-white/5 pt-1">
-						<SeriesBars
-							values={chartData.daylight}
-							labels={MONTH_SHORT}
-							label="Daylight"
-							colorForValue={(value) => rgbToCss(daylightColor(value))}
-							activeIndex={activeBarIndex}
-							summary={buildSummary(
-								chartData.daylight.reduce((sum, value) => sum + value, 0) /
-									chartData.daylight.length,
-								{
-									prefix: "AVG",
-									unit: "h",
-									formatValue: (value) => value.toFixed(1),
-								},
-							)}
-							formatValue={(value) => value.toFixed(0)}
-							tooltipLabel={({ index, value }) =>
-								`${monthLabels[index + 1]}: ${value.toFixed(0)} h`
-							}
-							showValues
+				{societyEntries.map((item) =>
+					item.color ? (
+						<SwatchRow
+							key={item.label}
+							label={item.label}
+							value={item.value}
+							color={item.color}
 						/>
+					) : (
+						<Row key={item.label} label={item.label} value={item.value} />
+					),
+				)}
+				{chartData && world?.climate && (
+					<div className="space-y-2 border-t border-white/5 pt-1 empty:hidden">
 						{activeDtrSeries &&
 						(colorMode === "dtr" ||
 							colorMode === "realDtr" ||
@@ -1113,7 +919,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 								}
 								showValues
 							/>
-						) : dataVariant === "observed" &&
+						) : colorMode === "realTemperature" &&
 							hoverRealTemperature &&
 							hoverRealTemperature.monthly.length === 12 ? (
 							<SeriesBars
@@ -1166,34 +972,37 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 								showValues
 							/>
 						) : (
-							<SeriesBars
-								values={chartData.temps}
-								labels={MONTH_SHORT}
-								label={
-									!chartData.isLand && supportsOceanClimate(world)
-										? "SST"
-										: "Temp"
-								}
-								colorForValue={(value) => tempColor(value)}
-								activeIndex={activeBarIndex}
-								summary={buildSummary(annualTemp ?? undefined, {
-									prefix: "AVG",
-									formatValue: (value) =>
-										formatTemperature(value, unitSystem, 1),
-								})}
-								formatValue={(value) =>
-									formatTemperature(value, unitSystem, 1).replace(
-										/ ?°[CF]$/,
-										"",
-									)
-								}
-								tooltipLabel={({ index, value }) =>
-									`${monthLabels[index + 1]}: ${formatTemperature(value, unitSystem, 1)}`
-								}
-								showValues
-							/>
+							(colorMode === "temperature" ||
+								colorMode === "temperatureDelta") && (
+								<SeriesBars
+									values={chartData.temps}
+									labels={MONTH_SHORT}
+									label={
+										!chartData.isLand && supportsOceanClimate(world)
+											? "SST"
+											: "Temp"
+									}
+									colorForValue={(value) => tempColor(value)}
+									activeIndex={activeBarIndex}
+									summary={buildSummary(annualTemp ?? undefined, {
+										prefix: "AVG",
+										formatValue: (value) =>
+											formatTemperature(value, unitSystem, 1),
+									})}
+									formatValue={(value) =>
+										formatTemperature(value, unitSystem, 1).replace(
+											/ ?°[CF]$/,
+											"",
+										)
+									}
+									tooltipLabel={({ index, value }) =>
+										`${monthLabels[index + 1]}: ${formatTemperature(value, unitSystem, 1)}`
+									}
+									showValues
+								/>
+							)
 						)}
-						{hoverRegion !== null &&
+						{colorMode === "temperatureDelta" &&
 							activePastaDebug?.minT &&
 							activePastaDebug?.maxT && (
 								<div className="flex justify-between font-mono text-[9px] text-slate-400">
@@ -1324,6 +1133,8 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 								showValues
 							/>
 						) : (
+							(colorMode === "precipitation" ||
+								colorMode === "rainfallSeasonality") &&
 							showPrecipChart && (
 								<SeriesBars
 									values={chartData.precip}
@@ -1454,33 +1265,30 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									showValues
 								/>
 							)}
-						{(colorMode === "oceanCurrents" || showOceanCurrentOverlay) &&
-							hasCurrentImpact &&
-							hoverOceanCurrents !== null && (
-								<div className="space-y-1 border-t border-white/5 pt-1">
-									<SeriesBars
-										values={hoverOceanCurrents.monthlySst}
-										labels={MONTH_SHORT}
-										label="Modeled SST Anomaly"
-										colorForValue={(value) => currentImpactColor(value)}
-										activeIndex={activeBarIndex}
-										formatValue={(value) =>
-											`${value >= 0 ? "+" : ""}${formatTemperatureDelta(value, unitSystem, 1).replace(/ ?°[CF]$/, "")}`
-										}
-										summary={buildSummary(hoverOceanCurrents.sst, {
-											prefix: "avg",
-											formatValue: (value) =>
-												`${value >= 0 ? "+" : ""}${formatTemperatureDelta(value, unitSystem, 1)}`,
-										})}
-										tooltipLabel={({ index, value }) =>
-											`${monthLabels[index + 1]}: ${value >= 0 ? "+" : ""}${formatTemperatureDelta(value, unitSystem, 1)}`
-										}
-										showValues
-									/>
-								</div>
-							)}
-						{(colorMode === "oceanCurrents" || showOceanCurrentOverlay) &&
-							hasSstAnomaly &&
+						{hasCurrentImpact && hoverOceanCurrents !== null && (
+							<div className="space-y-1 border-t border-white/5 pt-1">
+								<SeriesBars
+									values={hoverOceanCurrents.monthlySst}
+									labels={MONTH_SHORT}
+									label="Modeled SST Anomaly"
+									colorForValue={(value) => currentImpactColor(value)}
+									activeIndex={activeBarIndex}
+									formatValue={(value) =>
+										`${value >= 0 ? "+" : ""}${formatTemperatureDelta(value, unitSystem, 1).replace(/ ?°[CF]$/, "")}`
+									}
+									summary={buildSummary(hoverOceanCurrents.sst, {
+										prefix: "avg",
+										formatValue: (value) =>
+											`${value >= 0 ? "+" : ""}${formatTemperatureDelta(value, unitSystem, 1)}`,
+									})}
+									tooltipLabel={({ index, value }) =>
+										`${monthLabels[index + 1]}: ${value >= 0 ? "+" : ""}${formatTemperatureDelta(value, unitSystem, 1)}`
+									}
+									showValues
+								/>
+							</div>
+						)}
+						{hasSstAnomaly &&
 							hoverOceanCurrents !== null &&
 							hoverOceanCurrents.sstAnomalyMonthly !== null && (
 								<div className="space-y-1 border-t border-white/5 pt-1">
@@ -1508,7 +1316,8 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									/>
 								</div>
 							)}
-						{showRivers &&
+						{showBasin &&
+							showRivers &&
 							hoverRiver &&
 							hoverRiver.flow_monthly.length === 12 && (
 								<SeriesBars
@@ -1538,12 +1347,15 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									showValues
 								/>
 							)}
-						{showRivers && hoverRiver && hoverRiver.lengthKm > 0 && (
-							<div className="-mt-1 font-mono text-[9px] text-slate-500">
-								Length {formatDistance(hoverRiver.lengthKm, unitSystem)}
-							</div>
-						)}
-						{(showWindArrows || colorMode === "wind") &&
+						{showBasin &&
+							showRivers &&
+							hoverRiver &&
+							hoverRiver.lengthKm > 0 && (
+								<div className="-mt-1 font-mono text-[9px] text-slate-500">
+									Length {formatDistance(hoverRiver.lengthKm, unitSystem)}
+								</div>
+							)}
+						{colorMode === "wind" &&
 							hoverWindMonthly &&
 							(() => {
 								const speedFmt = (v: number) =>

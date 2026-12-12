@@ -3,7 +3,7 @@ import { cx } from "@/ui/components/lib"
 import { uiTokens } from "@/ui/components/tokens"
 
 type IconButtonTone = "panel" | "overlay" | "borderless"
-type IconButtonSize = "sm" | "md" | "xs"
+type IconButtonSize = "xs" | "compact" | "sm" | "md"
 type IconButtonShape = "rounded" | "pill"
 
 const toneClassName: Record<IconButtonTone, { active: string; idle: string }> =
@@ -24,6 +24,7 @@ const toneClassName: Record<IconButtonTone, { active: string; idle: string }> =
 
 const sizeClassName: Record<IconButtonSize, string> = {
 	xs: "h-3.5 w-3.5",
+	compact: "size-6",
 	sm: "h-8 w-8",
 	md: "h-9 w-9",
 }

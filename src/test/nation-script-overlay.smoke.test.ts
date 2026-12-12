@@ -48,7 +48,6 @@ it("positions scripts loaded after the first frame without moving the camera", (
 		new Map([[0, SCRIPT.spawn({ languageSeed: 1 })]]),
 		cache,
 		queue,
-		camera,
 		createNationScriptPools().globe,
 		true,
 	)

@@ -2,8 +2,14 @@ import * as THREE from "three"
 import { Line2 } from "three/examples/jsm/lines/Line2.js"
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js"
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js"
-import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
-import type { GenesisViewMode } from "@/ui/genesis/renderer/types"
+import {
+	createMapProjection,
+	MAP_LONGITUDE_COPY_OFFSETS,
+} from "@/ui/genesis/renderer/map-projection"
+import type {
+	GenesisViewMode,
+	MapMeasurementLabelParams,
+} from "@/ui/genesis/renderer/types"
 
 const MEASURE_ARC_RADIUS = 1.02
 const MEASURE_LINE_COLOR = 0x000000
@@ -14,6 +20,23 @@ type XYZ = [number, number, number]
 interface LonLatPoint {
 	lon: number
 	lat: number
+}
+
+export function projectMapMeasurementLabel({
+	anchors,
+	project,
+	width,
+	height,
+}: MapMeasurementLabelParams): [number, number] | null {
+	for (const anchor of anchors) {
+		for (const offset of MAP_LONGITUDE_COPY_OFFSETS) {
+			const position = project(anchor, offset)
+			if (!position) continue
+			const [x, y] = position
+			if (x >= 0 && x <= width && y >= 0 && y <= height) return position
+		}
+	}
+	return null
 }
 
 function createDotMaterial() {

@@ -24,6 +24,7 @@ import { uiWeatherBadges } from "@/ui/components/tokens"
 import { formatClockTimeDisplay } from "@/ui/genesis/shared/clock"
 import { temperatureColor } from "@/ui/genesis/shared/colors/temperature"
 import { monthLabels } from "@/ui/genesis/shared/constants"
+import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import {
 	compassLabel,
 	formatDurationHours,
@@ -42,7 +43,6 @@ import type {
 	PresentSeaParams,
 	PresentSkyParams,
 	PresentWeatherParams,
-	WeatherBadge,
 	WeatherHourlyDisplay,
 	WeatherMonthlySeries,
 	WeatherMoonPhaseDisplay,
@@ -655,15 +655,15 @@ function sea({
 	}
 }
 
-function badges({ cells, unitSystem }: PresentBadgesParams): WeatherBadge[] {
+function badges({ cells, unitSystem }: PresentBadgesParams): MapBadge[] {
 	return cells.map(({ province, latitude, longitude, values }) => {
 		const icon = conditionIcon(values)
 		const [r, g, b] = temperatureColor(values.temperatureC)
 		return {
-			province,
+			id: province,
 			latitude,
 			longitude,
-			temperature: formatTemperature(values.temperatureC, unitSystem, 0, {
+			text: formatTemperature(values.temperatureC, unitSystem, 0, {
 				compact: true,
 			}),
 			swatch: `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`,

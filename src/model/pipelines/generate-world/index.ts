@@ -198,7 +198,7 @@ function runActivePath({
 				seed: params.seed,
 				planetRadiusKm: params.planetRadiusKm,
 				maxElevKm: (params.maxElevation ?? 6000) / 1000,
-				maxDepthKm: UNITS.getMaxOceanDepthKm(params.planetRadiusKm),
+				maxDepthKm: UNITS.getMaxOceanDepthKm(),
 				arcCrust: arcRun.crust,
 				timing: elevationTiming,
 			}),
@@ -375,7 +375,7 @@ function* generateGenesisSteps({
 	})
 
 	const maxElevKm = (params.maxElevation ?? 6000) / 1000
-	const maxDepthKm = UNITS.getMaxOceanDepthKm(params.planetRadiusKm)
+	const maxDepthKm = UNITS.getMaxOceanDepthKm()
 	const volcanoStamp = TIMING.measure({
 		stage: "volcano-edifices",
 		timings: pipelineTiming,

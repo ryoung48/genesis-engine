@@ -71,21 +71,23 @@ import { WindParticleCanvas } from "@/ui/genesis/particles/WindParticleCanvas"
 import { createGenesisScene, type GenesisScene } from "@/ui/genesis/renderer"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import { SINGLE_PROVINCE_FOCUS_DISTANCE_SCALE } from "@/ui/genesis/renderer/focus"
+import { projectMapMeasurementLabel } from "@/ui/genesis/renderer/measurement-overlay"
 import { buildCaveSymbolData } from "@/ui/genesis/renderer/overlay-builders/cave-symbols"
-import { buildQuakeSymbolData } from "@/ui/genesis/renderer/overlay-builders/quake-symbols"
-import { buildVolcanoSymbolData } from "@/ui/genesis/renderer/overlay-builders/volcano-symbols"
+import { buildQuakeBadges } from "@/ui/genesis/renderer/overlay-builders/quake-symbols"
+import { buildVolcanoBadges } from "@/ui/genesis/renderer/overlay-builders/volcano-symbols"
 import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/water-symbols"
 import { buildWindArrowData } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
 import { scaleClockDialHourToDayLength } from "@/ui/genesis/shared/clock"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 import {
-	isDebugNationMode,
+	DEFAULT_MAP_MODE,
 	isElevationColorMode,
 	isPopulationSocietyMode,
 	isTitlesNationMode,
 	normalizeGeographyColorMode,
 	normalizeNationMapMode,
 	type TitleBorderTier,
+	visibleLabelMode,
 } from "@/ui/genesis/shared/map-modes"
 import { canHandlePlanetClick } from "@/ui/genesis/shared/measurement-click"
 import { computePlanetStats } from "@/ui/genesis/shared/planet-stats"
@@ -180,7 +182,7 @@ export const GenesisView: React.FC<{
 		StageTiming[] | null
 	>(null)
 	const {
-		climateSubMode,
+		zoneSubMode,
 		clockCurrent,
 		clockDay,
 		clockHour,
@@ -190,12 +192,12 @@ export const GenesisView: React.FC<{
 		colorMode,
 		dangerSubMode,
 		dataVariant,
-		debugMapModes,
 		draftMapProjectionLatitude,
 		elevationSubMode,
+		geologySubMode,
+		oceanSubMode,
 		exportCenterLongitude,
-		geographyMode,
-		lastSocietyColorMode,
+		lastClimateColorMode,
 		lastEconomyMode,
 		handleSetDataVariant,
 		labelMode,
@@ -207,7 +209,7 @@ export const GenesisView: React.FC<{
 		pathfindingSea,
 		societyMode,
 		religionMode,
-		setClimateSubMode,
+		setZoneSubMode,
 		setClockCurrent,
 		setClockDay,
 		setClockHour,
@@ -216,12 +218,12 @@ export const GenesisView: React.FC<{
 		setClockUseMeridiem,
 		setColorMode,
 		setDangerSubMode,
-		setDebugMapModes,
 		setDraftMapProjectionLatitude,
 		setElevationSubMode,
+		setGeologySubMode,
+		setOceanSubMode,
 		setExportCenterLongitude,
 		setGeographyColorMode,
-		setGeographyMode,
 		setLabelMode,
 		setMapProjectionLatitude,
 		setMeasureModeState,
@@ -236,7 +238,6 @@ export const GenesisView: React.FC<{
 		setShowDaylight,
 		setShowElevation,
 		setShowGrid,
-		setShowCoordinateTicks,
 		setShowWeatherBadges,
 		setShowInfrastructure,
 		setShowMigrationRoutes,
@@ -257,11 +258,12 @@ export const GenesisView: React.FC<{
 		setShowWaterSymbols,
 		setShowCaves,
 		setDepositsView,
+		setShowEruptions,
+		setShowQuakes,
 		setTradeGoodsView,
-		setShowWireframe,
 		setSolarSystemControlsExpanded,
 		setSolarSystemViewActive,
-		setTopographySubMode,
+		setTerrainView,
 		setUnitSystem,
 		setVegetationSubMode,
 		setViewMode,
@@ -270,7 +272,6 @@ export const GenesisView: React.FC<{
 		showDaylight,
 		showElevation,
 		showGrid,
-		showCoordinateTicks,
 		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
@@ -293,11 +294,12 @@ export const GenesisView: React.FC<{
 		showWaterSymbols,
 		showCaves,
 		depositsView,
+		showEruptions,
+		showQuakes,
 		tradeGoodsView,
-		showWireframe,
 		solarSystemControlsExpanded,
 		solarSystemViewActive,
-		topographySubMode,
+		terrainView,
 		unitSystem,
 		vegetationSubMode,
 		viewMode,
@@ -364,20 +366,15 @@ export const GenesisView: React.FC<{
 		initialGenerationSession !== null,
 	)
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
-	const handleSetWireframe = useCallback((next: boolean) => {
-		setShowWireframe(next)
-		sceneRef.current?.setWireframeVisible(next)
-	}, [])
-	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	const handleSetElevation = useCallback(
 		(next: boolean) => {
 			setShowElevation(next)
 			sceneRef.current?.setElevationVisible(next)
 			if (!next && isElevationColorMode(colorMode)) {
-				setColorMode(geographyMode)
+				setColorMode(DEFAULT_MAP_MODE)
 			}
 		},
-		[colorMode, geographyMode],
+		[colorMode],
 	)
 
 	const {
@@ -680,6 +677,9 @@ export const GenesisView: React.FC<{
 		const normalizedColorMode = normalizeGeographyColorMode({
 			colorMode,
 			hasHazards: !!world?.hazards,
+			hasCycloneRisk: !!world?.cycloneRisk,
+			hasTornadoRisk: !!world?.tornadoRisk,
+			hasTidalRange: !!world?.tidalRange,
 			hasRock: !!world?.rock,
 			hasGroundwater: !!world?.groundwater,
 			hasShore: !!world?.shore,
@@ -688,7 +688,6 @@ export const GenesisView: React.FC<{
 		})
 		if (normalizedColorMode !== colorMode) {
 			setColorMode(normalizedColorMode)
-			setGeographyMode(normalizedColorMode)
 		}
 	}, [
 		colorMode,
@@ -710,14 +709,6 @@ export const GenesisView: React.FC<{
 		)
 		if (normalizedNationMode !== nationMode) setNationMode(normalizedNationMode)
 	}, [nationMode, world?.isEarthImport, world])
-
-	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
-	useEffect(() => {
-		if (debugMapModes) return
-		if (colorMode === "nations" && isDebugNationMode(nationMode)) {
-			setNationMode("borders")
-		}
-	}, [colorMode, debugMapModes, nationMode])
 
 	const worldForDisplay = useMemo(() => {
 		const displayWorld = world
@@ -948,10 +939,10 @@ export const GenesisView: React.FC<{
 		getCultureName,
 		getDynastyName,
 		getGlobeCameraDir,
-		getHeritageName,
 		getReligionName,
 		getLandmarkName,
 		getLeaderName,
+		getOrganizationName,
 		getProvinceColor,
 		getProvinceName,
 		getRiverName,
@@ -959,8 +950,6 @@ export const GenesisView: React.FC<{
 		hoverClimateDisplay,
 		hoverCloudCover,
 		hoverCoordinates,
-		hoverDistCoast,
-		hoverDistCoastKm,
 		hoverDtr,
 		hoverDtrDiff,
 		hoverElevationKm,
@@ -973,7 +962,6 @@ export const GenesisView: React.FC<{
 		hoverMisery,
 		hoverOccupation,
 		hoverOceanCurrents,
-		hoverOceanDist,
 		hoverRainfall,
 		hoverRainfallDiff,
 		hoverRealDtr,
@@ -1229,7 +1217,6 @@ export const GenesisView: React.FC<{
 		tradeGoodsView,
 		viewMode,
 		showElevation,
-		dangerSubMode,
 		selectedWikiOrganizationId,
 		windVectors,
 		temperatureMonth,
@@ -1262,7 +1249,7 @@ export const GenesisView: React.FC<{
 						isTitlesNationMode(nationMode)))
 				? occupationOverlay
 				: getBaseMapMode(colorMode) === "population" &&
-						["culture", "heritage", "religion"].includes(populationMode)
+						["culture", "religion"].includes(populationMode)
 					? cultureBlendOverlay
 					: null,
 		)
@@ -1357,22 +1344,29 @@ export const GenesisView: React.FC<{
 	const siteSymbolData = useMemo(() => {
 		if (showCaves && colorMode === "karst" && world?.caveSites)
 			return buildCaveSymbolData(world.caveSites)
-		if (colorMode === "dangerZones" && dangerSubMode === "volcanic" && world)
-			return buildVolcanoSymbolData({
-				eruptions: world.volcanism.eruptions,
-				r_xyz: world.mesh.r_xyz,
-			})
-		if (colorMode === "dangerZones" && dangerSubMode === "earthquake" && world)
-			return buildQuakeSymbolData({
-				quakes: world.seismicity.quakes,
-				r_xyz: world.mesh.r_xyz,
-			})
 		return null
-	}, [showCaves, colorMode, dangerSubMode, world])
+	}, [showCaves, colorMode, world])
 
 	useEffect(() => {
 		sceneRef.current?.setSiteSymbols(siteSymbolData)
 	}, [siteSymbolData])
+
+	const hazardBadges = useMemo(() => {
+		if (!world) return null
+		if (colorMode === "volcanic" && showEruptions)
+			return buildVolcanoBadges({
+				eruptions: world.volcanism.eruptions,
+				r_xyz: world.mesh.r_xyz,
+				startYear: world.population?.startYear,
+			})
+		if (colorMode === "earthquake" && showQuakes)
+			return buildQuakeBadges({
+				quakes: world.seismicity.quakes,
+				r_xyz: world.mesh.r_xyz,
+				startYear: world.population?.startYear,
+			})
+		return null
+	}, [colorMode, world, showEruptions, showQuakes])
 
 	useEffect(() => {
 		sceneRef.current?.setRivers(
@@ -1592,7 +1586,7 @@ export const GenesisView: React.FC<{
 		worldForDisplay,
 		history,
 		dataVariant,
-		climateSubMode,
+		zoneSubMode,
 	})
 
 	const measureDistanceKm = useMemo(() => {
@@ -1664,14 +1658,26 @@ export const GenesisView: React.FC<{
 			(s[1] + e[1]) / 2,
 			(s[2] + e[2]) / 2,
 		]
+		const anchors = [mid, e, s]
 		let rafId = 0
 		function tick() {
-			setMeasureLabelPos(sceneRef.current?.projectToScreen(mid) ?? null)
+			const scene = sceneRef.current
+			const canvas = canvasRef.current
+			setMeasureLabelPos(
+				viewMode === "map" && scene && canvas
+					? projectMapMeasurementLabel({
+							anchors,
+							project: scene.projectToScreen,
+							width: canvas.clientWidth,
+							height: canvas.clientHeight,
+						})
+					: (scene?.projectToScreen(mid) ?? null),
+			)
 			rafId = requestAnimationFrame(tick)
 		}
 		rafId = requestAnimationFrame(tick)
 		return () => cancelAnimationFrame(rafId)
-	}, [measureStart, measureEnd, world])
+	}, [measureStart, measureEnd, viewMode, world])
 
 	const sceneFrame = useThrottledValue({
 		value: history.query?.frame ?? null,
@@ -1686,16 +1692,18 @@ export const GenesisView: React.FC<{
 		[colorMode, nationMode, titleBorderTiers],
 	)
 
-	const tidalContours =
-		colorMode === "dangerZones" &&
-		dangerSubMode === "tidal" &&
-		!!sceneWorld?.tidalRange
+	const tidalContours = colorMode === "tidalRange" && !!sceneWorld?.tidalRange
 	const contours = useMemo<ContourDisplay>(
 		() =>
 			tidalContours
 				? { visible: true, field: "tidal" }
 				: { visible: showContours, field: "elevation" },
 		[tidalContours, showContours],
+	)
+
+	const shownLabelMode = useMemo(
+		() => visibleLabelMode({ labelMode, colorMode, nationMode, societyMode }),
+		[labelMode, colorMode, nationMode, societyMode],
 	)
 
 	useGenesisSceneSync({
@@ -1715,17 +1723,16 @@ export const GenesisView: React.FC<{
 		showDistrictBorders,
 		titleBorderTiers: activeTitleBorderTiers,
 		sceneFrame,
-		showWireframe,
 		contours,
 		showCoastlines,
 		showGrid,
-		showCoordinateTicks,
 		weatherBadges,
+		hazardBadges,
 		showInfrastructure,
 		showMigrationRoutes,
 		showElevation,
 		eu4GhslSettlements,
-		labelMode,
+		labelMode: shownLabelMode,
 		sampledNationLabelsArray,
 		sampledDynastyLabelsArray,
 		sampledSettlementLabelsArray,
@@ -1947,7 +1954,7 @@ export const GenesisView: React.FC<{
 		world,
 		worldForDisplay,
 		history,
-		climateSubMode,
+		zoneSubMode,
 		showObservedDistributions,
 		planetName,
 		getProvinceColor,
@@ -2344,10 +2351,13 @@ export const GenesisView: React.FC<{
 					/>
 
 					<>
-						{hoverInfo && hoverElevationKm !== null ? (
+						{hoverInfo &&
+						hoverCoordinates !== null &&
+						!solarSystemViewActive ? (
 							<InfoPanel
 								hoverInfo={hoverInfo}
 								depositsView={depositsView}
+								tradeGoodsView={tradeGoodsView}
 								hoverElevationKm={hoverElevationKm}
 								hoverTopography={hoverTopography}
 								hoverCoordinates={hoverCoordinates}
@@ -2373,9 +2383,6 @@ export const GenesisView: React.FC<{
 								hoverBiome={hoverBiome}
 								hoverProvince={hoverProvince}
 								hoverOccupation={hoverOccupation}
-								hoverOceanDist={hoverOceanDist}
-								hoverDistCoast={hoverDistCoast}
-								hoverDistCoastKm={hoverDistCoastKm}
 								hoverHazards={hoverHazards}
 								hoverHotspot={hoverHotspot}
 								hoverRiver={hoverRiver}
@@ -2385,12 +2392,15 @@ export const GenesisView: React.FC<{
 								hoverWaveHeightM={hoverWaveHeightM}
 								hoverWindDir={hoverWindDir}
 								hoverWindMonthly={hoverWindMonthly}
-								showWindArrows={showWindArrows}
 								showRivers={showRivers}
-								showOceanCurrentOverlay={showOceanCurrents}
 								colorMode={colorMode}
-								dangerSubMode={dangerSubMode}
 								populationMode={populationMode}
+								nationMode={nationMode}
+								provinceNation={
+									history.query?.frame.provinceNation ??
+									worldForDisplay?.nations?.assignment ??
+									null
+								}
 								dataVariant={dataVariant}
 								selectedTimeMs={selectedTimeMs}
 								displayMonth={displayMonth}
@@ -2398,16 +2408,15 @@ export const GenesisView: React.FC<{
 								clockMonth={clockMonth}
 								unitSystem={unitSystem}
 								world={worldForDisplay}
-								routes={worldForDisplay?.routes ?? null}
 								hoverCardRef={hoverCardRef}
 								getProvinceName={getProvinceName}
 								getLeaderName={getLeaderName}
 								getDynastyName={getDynastyName}
 								getCultureName={getCultureName}
-								getHeritageName={getHeritageName}
 								getReligionName={getReligionName}
 								getLandmarkName={getLandmarkName}
 								getRiverName={getRiverName}
+								getOrganizationName={getOrganizationName}
 								historyHoverOverride={historyHoverOverride}
 							/>
 						) : null}
@@ -2479,8 +2488,6 @@ export const GenesisView: React.FC<{
 								pathfindingSea={pathfindingSea}
 								setPathfindingSea={setPathfindingSea}
 								pathfindingResult={pathfindingResult}
-								showWireframe={showWireframe}
-								setShowWireframe={handleSetWireframe}
 								showRivers={showRivers}
 								setShowRivers={setShowRivers}
 								showClouds={showClouds}
@@ -2496,6 +2503,7 @@ export const GenesisView: React.FC<{
 								hasGroundwater={!!world?.groundwater}
 								hasShore={!!world?.shore}
 								hasKarst={!!world?.karst}
+								hasRock={!!world?.rock}
 								showCaves={showCaves}
 								setShowCaves={setShowCaves}
 								hasDeposits={world?.deposits !== undefined}
@@ -2506,8 +2514,6 @@ export const GenesisView: React.FC<{
 								showOceanCurrents={showOceanCurrents}
 								setShowOceanCurrents={setShowOceanCurrents}
 								showGrid={showGrid}
-								showCoordinateTicks={showCoordinateTicks}
-								setShowCoordinateTicks={setShowCoordinateTicks}
 								showWeatherBadges={showWeatherBadges}
 								setShowWeatherBadges={setShowWeatherBadges}
 								setShowGrid={setShowGrid}
@@ -2540,8 +2546,6 @@ export const GenesisView: React.FC<{
 								draftMapProjectionLatitude={draftMapProjectionLatitude}
 								setDraftMapProjectionLatitude={setDraftMapProjectionLatitude}
 								setMapProjectionLatitude={setMapProjectionLatitude}
-								debugMapModes={debugMapModes}
-								setDebugMapModes={setDebugMapModes}
 								colorMode={colorMode}
 								setColorMode={setGeographyColorMode}
 								dataVariant={dataVariant}
@@ -2566,17 +2570,25 @@ export const GenesisView: React.FC<{
 								daysPerYear={effectiveDaysPerYear}
 								vegetationSubMode={vegetationSubMode}
 								setVegetationSubMode={setVegetationSubMode}
-								climateSubMode={climateSubMode}
-								setClimateSubMode={setClimateSubMode}
+								zoneSubMode={zoneSubMode}
+								setZoneSubMode={setZoneSubMode}
 								elevationSubMode={elevationSubMode}
 								setElevationSubMode={setElevationSubMode}
-								topographySubMode={topographySubMode}
-								setTopographySubMode={setTopographySubMode}
+								setTerrainView={setTerrainView}
+								geologySubMode={geologySubMode}
+								setGeologySubMode={setGeologySubMode}
+								oceanSubMode={oceanSubMode}
+								setOceanSubMode={setOceanSubMode}
 								dangerSubMode={dangerSubMode}
 								setDangerSubMode={setDangerSubMode}
 								hasCycloneRisk={!!world?.cycloneRisk}
 								hasTornadoRisk={!!world?.tornadoRisk}
 								hasTidalRisk={!!world?.tidalRange}
+								hasHazards={!!world?.hazards}
+								showEruptions={showEruptions}
+								setShowEruptions={setShowEruptions}
+								showQuakes={showQuakes}
+								setShowQuakes={setShowQuakes}
 								exportWidthPreset={exportWidthPreset}
 								setExportWidthPreset={setExportWidthPreset}
 								exportCenterLongitude={exportCenterLongitude}
@@ -2592,8 +2604,6 @@ export const GenesisView: React.FC<{
 									setViewMode("globe")
 									setUnitSystem("metric")
 									setShowGrid(true)
-									setShowCoordinateTicks(true)
-									setShowWireframe(false)
 									setShowRivers(false)
 									setShowNationBorders(false)
 									setShowDistrictBorders(false)
@@ -2615,7 +2625,6 @@ export const GenesisView: React.FC<{
 									setMeasureMode("off")
 									setPathfindingLand(true)
 									setPathfindingSea(true)
-									setDebugMapModes(false)
 									setShowDaylight(false)
 									setClockHour(12)
 									setExportCenterLongitude(0)
@@ -2636,7 +2645,10 @@ export const GenesisView: React.FC<{
 								className="pointer-events-none absolute z-20 px-2.5 py-1"
 								style={{
 									left: measureLabelPos[0],
-									top: measureLabelPos[1] - 32,
+									top:
+										viewMode === "map"
+											? Math.max(0, measureLabelPos[1] - 32)
+											: measureLabelPos[1] - 32,
 									transform: "translateX(-50%)",
 								}}
 							>
@@ -2696,9 +2708,7 @@ export const GenesisView: React.FC<{
 									<ModeBar
 										colorMode={colorMode}
 										setColorMode={setGeographyColorMode}
-										geographyMode={geographyMode}
-										setGeographyMode={setGeographyMode}
-										lastSocietyColorMode={lastSocietyColorMode}
+										lastClimateColorMode={lastClimateColorMode}
 										lastEconomyMode={lastEconomyMode}
 										nationMode={nationMode}
 										setNationMode={setNationMode}
@@ -2706,11 +2716,12 @@ export const GenesisView: React.FC<{
 										setSocietyMode={setSocietyMode}
 										hasMarkets={hasMarketData(worldForDisplay)}
 										hasTimezones={timezoneAvailable}
-										debugMapModes={debugMapModes}
 										vegetationSubMode={vegetationSubMode}
-										climateSubMode={climateSubMode}
 										elevationSubMode={elevationSubMode}
-										topographySubMode={topographySubMode}
+										geologySubMode={geologySubMode}
+										oceanSubMode={oceanSubMode}
+										dangerSubMode={dangerSubMode}
+										terrainView={terrainView}
 										isEarthImport={worldForDisplay?.isEarthImport ?? false}
 									/>
 								</div>

@@ -27,7 +27,7 @@ export interface ViewStateControllerDeps {
 
 /** Thin scene-wide state setters that don't have a large enough overlay of
  * their own to warrant a dedicated controller: view mode (globe/map),
- * wireframe/grid toggles, elevation display, the earth-history nation
+ * the grid toggle, elevation display, the earth-history nation
  * override and organization-highlight overrides that drive nation border/
  * label rebuilds, and screen-space projection for hover/UI anchoring. See
  * plans/genesis-scene-controller-split.md. */
@@ -83,12 +83,6 @@ export function createViewStateController(
 		if (ctx.mapSolarTerminator) ctx.mapSolarTerminator.visible = isMap
 		deps.updateOverlayVisibility()
 		deps.syncAnimationState()
-	}
-
-	function setWireframeVisible(visible: boolean) {
-		if (ctx.wireframeVisible === visible) return
-		ctx.wireframeVisible = visible
-		deps.rebuildOverlays()
 	}
 
 	function setGridVisible(visible: boolean) {
@@ -149,7 +143,6 @@ export function createViewStateController(
 		setEarthHistoryNationOverride,
 		setOrganizationHighlight,
 		setViewMode,
-		setWireframeVisible,
 		setGridVisible,
 		setElevationVisible,
 		projectToScreen,

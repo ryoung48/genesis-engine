@@ -28,12 +28,11 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		showDistrictBorders,
 		titleBorderTiers,
 		sceneFrame,
-		showWireframe,
 		contours,
 		showCoastlines,
 		showGrid,
-		showCoordinateTicks,
 		weatherBadges,
+		hazardBadges,
 		showInfrastructure,
 		showMarkets,
 		showMigrationRoutes,
@@ -101,10 +100,6 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 	}, [mapProjectionLatitude])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
-		sceneRef.current?.setWireframeVisible(showWireframe)
-	}, [showWireframe])
-	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
-	useEffect(() => {
 		sceneRef.current?.setCoastlineOverlayVisible(showCoastlines)
 	}, [showCoastlines])
 	useEffect(() => {
@@ -115,11 +110,11 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		sceneRef.current?.setGridVisible(showGrid)
 	}, [showGrid])
 	useEffect(() => {
-		sceneRef.current?.setCoordinateTicksVisible(showCoordinateTicks)
-	}, [sceneRef, showCoordinateTicks])
-	useEffect(() => {
 		sceneRef.current?.setWeatherBadges(weatherBadges)
 	}, [sceneRef, weatherBadges])
+	useEffect(() => {
+		sceneRef.current?.setHazardBadges(hazardBadges)
+	}, [sceneRef, hazardBadges])
 	// Real (EU4-import) settlements replace the procedural province settlement
 	// dots and trade-route "roads" entirely -- both share the Infrastructure
 	// toggle, but only one of the two marker sets is ever shown at once.

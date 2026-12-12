@@ -1,56 +1,42 @@
 import React from "react"
-import { SegmentedControl } from "@/ui/components/primitives/SegmentedControl"
 import { ModeButtonGroup } from "@/ui/genesis/controls/mode-controls"
 import type {
 	ModeBarProps,
 	ResolveSubModeParams,
 } from "@/ui/genesis/controls/types"
-import { type ColorMode, isClimateLayerMode } from "@/ui/genesis/shared/colors"
+import type { ColorMode } from "@/ui/genesis/shared/colors"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
-import type {
-	MapModePrimary,
-	SocietyMapOption,
-} from "@/ui/genesis/shared/map-modes"
+import type { MapModeOption } from "@/ui/genesis/shared/map-modes"
 import {
-	ELEVATION_SUB_MODE_COLOR_MODE,
-	getMapModePrimary,
-	getVisibleGeographyModeOptions,
-	getVisibleSocietyModeOptions,
+	getVisibleMapModeOptions,
+	isClimateColorMode,
 	isEconomyMapMode,
-	isGeologyColorMode,
 	isPoliticalChildNationMode,
 	isPopulationSocietyMode,
-	isWeatherColorMode,
-	PRIMARY_MAP_MODE_OPTIONS,
+	terrainColorMode,
+	terrainViewOf,
 } from "@/ui/genesis/shared/map-modes"
 
 function resolveSubMode({
 	baseMode,
 	vegetationSubMode,
-	climateSubMode,
 	elevationSubMode,
-	topographySubMode,
+	geologySubMode,
+	oceanSubMode,
+	dangerSubMode,
+	terrainView,
+	lastClimateColorMode,
 }: ResolveSubModeParams): ColorMode {
-	if (baseMode === "vegetation") {
-		if (vegetationSubMode === "maps") return "vegetationMaps"
-		if (vegetationSubMode === "satellite") return "vegetationSatellite"
-		return "vegetation"
-	}
-	if (baseMode === "climate") {
-		if (isClimateLayerMode(climateSubMode)) return climateSubMode
-		if (climateSubMode === "pasta") return "pastaClimate"
-		if (climateSubMode === "koppen") return "koppenClimate"
-		return "climate"
-	}
+	if (isClimateColorMode(baseMode)) return lastClimateColorMode
 	if (baseMode === "terrain") {
-		return ELEVATION_SUB_MODE_COLOR_MODE[elevationSubMode]
-	}
-	if (baseMode === "topography") {
-		if (topographySubMode === "slope") return "slope"
-		if (topographySubMode === "waterTable") return "waterTable"
-		if (topographySubMode === "wetlands") return "wetlands"
-		if (topographySubMode === "shore") return "shore"
-		return "topography"
+		return terrainColorMode({
+			terrainView,
+			elevationSubMode,
+			geologySubMode,
+			oceanSubMode,
+			dangerSubMode,
+			vegetationSubMode,
+		})
 	}
 	return baseMode
 }
@@ -61,9 +47,7 @@ const TRAY =
 export const ModeBar: React.FC<ModeBarProps> = ({
 	colorMode,
 	setColorMode,
-	geographyMode,
-	setGeographyMode,
-	lastSocietyColorMode,
+	lastClimateColorMode,
 	lastEconomyMode,
 	nationMode,
 	setNationMode,
@@ -71,152 +55,82 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 	setSocietyMode,
 	hasMarkets,
 	hasTimezones,
-	debugMapModes,
 	vegetationSubMode,
-	climateSubMode,
 	elevationSubMode,
-	topographySubMode,
+	geologySubMode,
+	oceanSubMode,
+	dangerSubMode,
+	terrainView,
 	isEarthImport = false,
 }) => {
-	const activePrimary = getMapModePrimary(colorMode)
-	const geographyOptions = getVisibleGeographyModeOptions(debugMapModes).filter(
-		([mode]) =>
-			mode !== "realTemperature" &&
-			mode !== "temperatureDiff" &&
-			mode !== "realDtr" &&
-			mode !== "dtrDiff" &&
-			mode !== "realPrecipitation" &&
-			mode !== "precipitationDiff" &&
-			mode !== "cloudCover" &&
-			mode !== "realCloudCover" &&
-			(!isEarthImport || (mode !== "dangerZones" && mode !== "rock")),
-	)
 	const economyVisible = hasMarkets || !isEarthImport
-	const isEconomy = isEconomyMapMode({ colorMode, societyMode })
-	const societyOptions = getVisibleSocietyModeOptions(
-		debugMapModes,
-		isEarthImport,
-	).filter(
+	const options = getVisibleMapModeOptions().filter(
 		([mode]) =>
 			(mode !== "economy" || economyVisible) &&
 			(mode !== "timezone" || hasTimezones),
 	)
 
-	const submodeControl =
-		activePrimary === "geography" ? (
-			<ModeButtonGroup
-				options={geographyOptions}
-				value={
-					isWeatherColorMode(geographyMode)
-						? "precipitation"
-						: isGeologyColorMode(geographyMode)
-							? "rock"
-							: geographyMode
-				}
-				onChange={(mode) => {
-					if (mode === "precipitation") {
-						setColorMode(
-							isWeatherColorMode(colorMode) ? colorMode : "temperature",
-						)
-					} else {
-						setColorMode(
-							resolveSubMode({
-								baseMode: mode,
-								vegetationSubMode,
-								climateSubMode,
-								elevationSubMode,
-								topographySubMode,
-							}),
-						)
-					}
-					setGeographyMode(mode)
-				}}
-				buttonClassName="px-1.5"
-			/>
-		) : (
-			<ModeButtonGroup<SocietyMapOption>
-				options={societyOptions}
-				value={
-					isEconomy
-						? "economy"
-						: getBaseMapMode(colorMode) === "population"
-							? isPopulationSocietyMode(societyMode)
-								? "density"
-								: societyMode
-							: colorMode === "timezone"
-								? "timezone"
-								: isPoliticalChildNationMode(nationMode)
-									? "borders"
-									: nationMode
-				}
-				onChange={(mode) => {
-					if (mode === "timezone") {
-						setColorMode("timezone")
-						return
-					}
-					if (mode === "economy") {
-						if (lastEconomyMode === "markets" && hasMarkets) {
-							setColorMode("population")
-							setSocietyMode("markets")
-						} else {
-							setColorMode("rawMaterials")
-						}
-						return
-					}
-					if (
-						isPopulationSocietyMode(mode) ||
-						mode === "urban" ||
-						mode === "markets" ||
-						mode === "culture" ||
-						mode === "heritage" ||
-						mode === "religion"
-					) {
-						setColorMode("population")
-						if (mode !== "density" || !isPopulationSocietyMode(societyMode))
-							setSocietyMode(mode)
-						return
-					}
-					setColorMode("nations")
-					if (mode === "borders" && isPoliticalChildNationMode(nationMode))
-						return
-					setNationMode(mode)
-				}}
-				buttonClassName="px-1.5"
-			/>
-		)
+	const activeMode = (): MapModeOption => {
+		if (terrainViewOf(colorMode)) return "terrain"
+		if (isClimateColorMode(colorMode)) return "temperature"
+		if (isEconomyMapMode({ colorMode, societyMode })) return "economy"
+		if (getBaseMapMode(colorMode) === "population") {
+			return isPopulationSocietyMode(societyMode) ? "density" : societyMode
+		}
+		if (colorMode === "nations") {
+			return isPoliticalChildNationMode(nationMode) ? "borders" : nationMode
+		}
+		return colorMode
+	}
+
+	const selectMode = (mode: MapModeOption) => {
+		if (mode === "terrain" || mode === "temperature") {
+			setColorMode(
+				resolveSubMode({
+					baseMode: mode,
+					vegetationSubMode,
+					elevationSubMode,
+					geologySubMode,
+					oceanSubMode,
+					dangerSubMode,
+					terrainView,
+					lastClimateColorMode,
+				}),
+			)
+			return
+		}
+		if (mode === "timezone") {
+			setColorMode("timezone")
+			return
+		}
+		if (mode === "economy") {
+			if (lastEconomyMode === "markets" && hasMarkets) {
+				setColorMode("population")
+				setSocietyMode("markets")
+			} else {
+				setColorMode("rawMaterials")
+			}
+			return
+		}
+		if (isPopulationSocietyMode(mode) || mode === "markets") {
+			setColorMode("population")
+			if (mode !== "density" || !isPopulationSocietyMode(societyMode))
+				setSocietyMode(mode)
+			return
+		}
+		setColorMode("nations")
+		if (mode === "borders" && isPoliticalChildNationMode(nationMode)) return
+		setNationMode(mode as Parameters<typeof setNationMode>[0])
+	}
 
 	return (
-		<div className="flex flex-col items-center gap-1.5">
-			<div className={TRAY}>{submodeControl}</div>
-			<div className="inline-flex">
-				<SegmentedControl
-					options={PRIMARY_MAP_MODE_OPTIONS.map(([value, label]) => ({
-						value,
-						label,
-					}))}
-					value={activePrimary}
-					onChange={(primary: MapModePrimary) => {
-						if (primary === "geography") {
-							setColorMode(
-								resolveSubMode({
-									baseMode: geographyMode,
-									vegetationSubMode,
-									climateSubMode,
-									elevationSubMode,
-									topographySubMode,
-								}),
-							)
-							return
-						}
-						if (primary === "society") {
-							setColorMode(lastSocietyColorMode)
-						}
-					}}
-					tone="overlay"
-					size="sm"
-					buttonClassName="px-2"
-				/>
-			</div>
+		<div className={TRAY}>
+			<ModeButtonGroup<MapModeOption>
+				options={options}
+				value={activeMode()}
+				onChange={selectMode}
+				buttonClassName="px-1.5"
+			/>
 		</div>
 	)
 }

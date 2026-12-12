@@ -181,13 +181,3 @@ export interface PresentBadgesParams {
 	cells: WeatherFieldCell[]
 	unitSystem: UnitSystem
 }
-
-export interface WeatherBadge {
-	province: number
-	latitude: number
-	longitude: number
-	temperature: string
-	swatch: string
-	icon: string
-	iconColor: string
-}

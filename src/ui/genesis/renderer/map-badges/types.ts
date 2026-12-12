@@ -1,4 +1,4 @@
-import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
+import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 
 export interface PlacedBadge {
 	left: number
@@ -9,7 +9,7 @@ export interface PlacedBadge {
 
 export interface DrawBadgeParams {
 	context: CanvasRenderingContext2D
-	badge: WeatherBadge
+	badge: MapBadge
 	left: number
 	top: number
 	textWidth: number

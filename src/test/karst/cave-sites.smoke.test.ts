@@ -19,7 +19,7 @@ let openWater: Uint8Array
 
 function potentials(fill: (type: number, region: number) => number) {
 	return CAVES.types.map((_, t) =>
-		Float32Array.from({ length: mesh.numRegions }, (_v, r) => fill(t, r)),
+		Float32Array.from(new Array(mesh.numRegions).keys(), (r) => fill(t, r)),
 	)
 }
 

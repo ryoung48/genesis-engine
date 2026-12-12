@@ -38,8 +38,6 @@ export function createDisposeController(
 		ctx.renderer.dispose()
 		disposeObject3D(ctx.globeGroup, ctx.terrainMesh)
 		disposeObject3D(ctx.scene, ctx.mapMesh)
-		disposeObject3D(ctx.globeGroup, ctx.terrainWireframe)
-		disposeObject3D(ctx.scene, ctx.mapWireframe)
 		disposeObject3D(ctx.globeGroup, ctx.globeGrid)
 		ctx.globeGroup.remove(ctx.clouds.globe)
 		ctx.mapCloudMesh?.removeFromParent()

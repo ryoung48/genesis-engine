@@ -73,7 +73,6 @@ export function useMapColoring(input: MapColoringInput) {
 		depositsView,
 		tradeGoodsView,
 		viewMode,
-		dangerSubMode,
 		selectedWikiOrganizationId,
 		windVectors,
 		hoverProvince,
@@ -387,14 +386,16 @@ export function useMapColoring(input: MapColoringInput) {
 		const baseColors = computeRegionColors({
 			world: worldForDisplay,
 			colorMode,
-			nationMode,
 			populationMode,
 			temperatureMonth,
 			rainfallMonth,
 			dtrMonth,
 			currentMonth,
+			provinceNation:
+				historyFrame?.provinceNation ??
+				worldForDisplay.nations?.assignment ??
+				null,
 			viewMode,
-			dangerSubMode,
 			religionMode,
 			depositsView,
 			tradeGoodsView,
@@ -429,7 +430,6 @@ export function useMapColoring(input: MapColoringInput) {
 		currentMonth,
 		worldForDisplay,
 		windVectors,
-		dangerSubMode,
 		historyReligionColorById,
 		historyCultureColorById,
 		historyFrame,
@@ -610,6 +610,8 @@ export function useMapColoring(input: MapColoringInput) {
 		return {
 			nationName,
 			nationColor,
+			dynasty: nation?.ruler?.dynasty ?? null,
+			organizationIds: nation?.organizations.map((entry) => entry.orgId) ?? [],
 			governmentLabel,
 			governmentColor,
 			cultureName,

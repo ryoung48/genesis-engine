@@ -21,14 +21,17 @@ import { SHORE_RELIEF } from "@/model/geography/terrain/shore/relief"
 import { SHORE_SETTING } from "@/model/geography/terrain/shore/setting"
 import { SOILS } from "@/model/geography/terrain/soils"
 import { DATE } from "@/model/history/earth/date"
-import { TIME } from "@/model/shared/time"
 import type { WayOfLifeShares } from "@/model/society/farming/types"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { HoverInfo, HoverTerrainFeature } from "@/ui/genesis/hover/hover"
-import type { MarketHoverParams } from "@/ui/genesis/hover/types"
+import type {
+	HoverChartInput,
+	HoverDemographicHistory,
+	MarketHoverParams,
+} from "@/ui/genesis/hover/types"
 import {
 	getReligionColorForProvince,
 	getReligionIndexForProvince,
@@ -44,10 +47,11 @@ import {
 	climateTempColor,
 	temperatureDifferenceColor,
 } from "@/ui/genesis/shared/colors/temperature"
+import type { VegetationSwatchInput } from "@/ui/genesis/shared/colors/types"
 import {
+	satelliteRegionColors,
 	vegetationColor,
 	vegetationMapColor,
-	vegetationSatelliteColor,
 } from "@/ui/genesis/shared/colors/vegetation"
 import {
 	getBaseMapMode,
@@ -100,14 +104,10 @@ interface HoverChartData {
 	realTemps: number[]
 	tempDiffs: number[]
 	precip: number[]
-	daylight: number[]
 	pet: number[]
 	aet: number[]
 	isLand: number | undefined
 	isLake: number | undefined
-	iceThickness: number
-	iceMin: number
-	iceMax: number
 }
 
 interface HoverPastaMonthlyData {
@@ -128,25 +128,19 @@ function formatPopulationValue(value: number): string {
 	return Math.round(value).toLocaleString()
 }
 
-export function buildHoverChartData(
-	hoverInfo: HoverInfo | null,
-	hoverElevationKm: number | null,
-	world: SerializedGenesisWorld | null,
-): HoverChartData | null {
-	if (!hoverInfo || hoverElevationKm === null || !world) return null
+export function buildHoverChartData({
+	hoverInfo,
+	world,
+}: HoverChartInput): HoverChartData | null {
+	if (!world) return null
 	const region = hoverInfo.region
 	const regionCount = world.mesh.numRegions
 	const temps: number[] = []
 	const realTemps: number[] = []
 	const tempDiffs: number[] = []
 	const precip: number[] = []
-	const daylight: number[] = []
 	const pet: number[] = []
 	const aet: number[] = []
-	const daylightScale =
-		world.params?.tideLock?.type === "solar" && world.params.hoursPerDay > 0
-			? TIME.constants.hoursPerDay / world.params.hoursPerDay
-			: 1
 	for (let month = 0; month < 12; month++) {
 		temps.push(
 			world.climate
@@ -166,12 +160,6 @@ export function buildHoverChartData(
 		precip.push(
 			world.rainfall ? world.rainfall.monthly[month * regionCount + region] : 0,
 		)
-		daylight.push(
-			world.climate?.daylight_hours_monthly
-				? world.climate.daylight_hours_monthly[month * regionCount + region] *
-						daylightScale
-				: 0,
-		)
 		pet.push(
 			world.climate?.pet_monthly
 				? world.climate.pet_monthly[month * regionCount + region]
@@ -188,7 +176,6 @@ export function buildHoverChartData(
 		realTemps,
 		tempDiffs,
 		precip,
-		daylight,
 		pet,
 		aet,
 		isLand: world.isLand?.[region],
@@ -199,9 +186,6 @@ export function buildHoverChartData(
 				LANDMARKS.landmarkTypeLake
 				? 1
 				: undefined,
-		iceThickness: world.iceThickness?.[region] ?? 0,
-		iceMin: world.iceMinMonthly?.[region] ?? 0,
-		iceMax: world.iceMaxMonthly?.[region] ?? 0,
 	}
 }
 
@@ -248,19 +232,6 @@ export function buildTerrainFeatureSwatches(
 	})
 }
 
-export function buildProvinceName(params: {
-	hoverProvince: number | null
-	world: SerializedGenesisWorld | null
-}): string | null {
-	const { hoverProvince, world } = params
-	return hoverProvince !== null &&
-		hoverProvince >= 0 &&
-		world?.provinces?.names &&
-		hoverProvince < world.provinces.names.length
-		? world.provinces.names[hoverProvince]
-		: null
-}
-
 export function buildClimateSwatchColor(
 	hoverRegion: number | null,
 	world: SerializedGenesisWorld | null,
@@ -302,57 +273,35 @@ export function buildClimateSwatchColor(
 	)
 }
 
-export function buildVegetationSwatchColor(
-	hoverRegion: number | null,
-	world: SerializedGenesisWorld | null,
-	colorMode: ColorMode,
-): string | null {
+export function buildVegetationSwatchColor({
+	hoverRegion,
+	world,
+	colorMode,
+}: VegetationSwatchInput): string | null {
+	if (hoverRegion === null || !world) return null
 	if (
-		hoverRegion === null ||
-		!world ||
-		(colorMode === "vegetationSatellite" ||
+		colorMode === "vegetationSatellite" ||
 		colorMode === "realVegetationSatellite"
-			? !(colorMode === "realVegetationSatellite"
-					? world.realPastaClimate
-					: world.pastaClimate)
-			: !(colorMode === "realVegetation" || colorMode === "realVegetationMaps"
-					? world.realVegetation
-					: world.vegetation))
 	) {
-		return null
+		const satelliteColor = satelliteRegionColors({
+			world,
+			observed: colorMode === "realVegetationSatellite",
+		})
+		return satelliteColor ? rgbToCss(satelliteColor(hoverRegion)) : null
 	}
 	const vegetation =
 		colorMode === "realVegetation" || colorMode === "realVegetationMaps"
 			? world.realVegetation
 			: world.vegetation
-	const satellitePastaClimate =
-		colorMode === "realVegetationSatellite"
-			? world.realPastaClimate
-			: world.pastaClimate
-	const color =
-		(colorMode === "vegetationSatellite" ||
-			colorMode === "realVegetationSatellite") &&
-		satellitePastaClimate
-			? vegetationSatelliteColor(
-					world.isLand[hoverRegion] !== 0,
-					(colorMode === "realVegetationSatellite"
-						? (world.climate.real_temperature_avg ??
-							world.climate.temperature_avg)
-						: world.climate.temperature_avg)[hoverRegion],
-					(colorMode === "realVegetationSatellite"
-						? (world.rainfall.real_annual ?? world.rainfall.annual)
-						: world.rainfall.annual)[hoverRegion],
+	if (!vegetation) return null
+	const color = !world.isLand?.[hoverRegion]
+		? VEGETATION_WATER_BLUE
+		: colorMode === "vegetationMaps" || colorMode === "realVegetationMaps"
+			? vegetationMapColor(
+					vegetation[hoverRegion],
+					world.climateZones?.[hoverRegion],
 				)
-			: !world.isLand?.[hoverRegion]
-				? VEGETATION_WATER_BLUE
-				: (colorMode === "vegetationMaps" ||
-							colorMode === "realVegetationMaps") &&
-						vegetation
-					? vegetationMapColor(
-							vegetation[hoverRegion],
-							world.climateZones?.[hoverRegion],
-						)
-					: vegetationColor(vegetation?.[hoverRegion] ?? 0)
+			: vegetationColor(vegetation[hoverRegion])
 	return rgbToCss(color)
 }
 
@@ -408,15 +357,20 @@ export function buildFarmingDisplayData(params: {
 					`${way[0].toUpperCase()}${way.slice(1)} ${Math.round(100 * shares[way])}%`,
 			)
 			.join(" · ")
-	const field = getWayOfLife({ world, year: at.year })
-	const people = field
-		? describeMix({
-				forage: field.forage[hoverProvince],
-				farm: field.farm[hoverProvince],
-				herd: field.herd[hoverProvince],
-			})
-		: ""
+	if (populationMode === "wayOfLife") {
+		const field = getWayOfLife({ world, year: at.year })
+		const people = field
+			? describeMix({
+					forage: field.forage[hoverProvince],
+					farm: field.farm[hoverProvince],
+					herd: field.herd[hoverProvince],
+				})
+			: ""
 
+		return [
+			{ label: "Way of life", value: people || "Uninhabited", color: null },
+		]
+	}
 	return [
 		{
 			label: "Farming arrival",
@@ -431,11 +385,6 @@ export function buildFarmingDisplayData(params: {
 					: source === hoverProvince
 						? "Own hearth"
 						: getProvinceName(source),
-			color: null,
-		},
-		{
-			label: "Way of life",
-			value: people || "Uninhabited",
 			color: null,
 		},
 	]
@@ -471,8 +420,9 @@ export function buildDemographicDisplayData(params: {
 	world: SerializedGenesisWorld | null
 	unitSystem: UnitSystem
 	getCultureName: (cultureId: number) => string
-	getHeritageName: (heritageId: number) => string
 	getReligionName: (religionId: number) => string
+	nationHeadcount: number | null
+	historyHoverOverride: HoverDemographicHistory | undefined
 }): HoverDemographicDisplayData | null {
 	const {
 		populationMode,
@@ -481,8 +431,9 @@ export function buildDemographicDisplayData(params: {
 		world,
 		unitSystem,
 		getCultureName,
-		getHeritageName,
 		getReligionName,
+		nationHeadcount,
+		historyHoverOverride,
 	} = params
 	if (
 		hoverProvince === null ||
@@ -499,37 +450,43 @@ export function buildDemographicDisplayData(params: {
 			? getDataVariant(colorMode)
 			: "generated"
 
-	if (populationMode === "density") {
-		const densitySource =
+	if (
+		populationMode === "density" ||
+		populationMode === "provinceTotal" ||
+		populationMode === "nationTotal"
+	) {
+		const source =
 			populationVariant === "observed"
-				? (world.realPopulation?.population?.[province] ?? 0)
+				? world.realPopulation?.population
 				: populationVariant === "diff"
-					? (world.realPopulation?.difference?.[province] ?? 0)
-					: (world.population?.population?.[province] ?? 0)
-		if (isDesolate || !Number.isFinite(densitySource)) return null
-		if (populationVariant !== "diff" && densitySource <= 0) return null
-		const density = getProvincePopulationDensity(world, province, densitySource)
-		const densityText =
-			populationVariant === "diff"
-				? `${density >= 0 ? "+" : ""}${formatDensity(Math.abs(density), unitSystem)}`
-				: formatDensity(density, unitSystem)
+					? world.realPopulation?.difference
+					: world.population?.population
+		const headcount =
+			populationMode === "nationTotal" ? nationHeadcount : source?.[province]
+		if (isDesolate || headcount == null || !Number.isFinite(headcount))
+			return null
 		const populationText =
 			populationVariant === "diff"
-				? `${densitySource >= 0 ? "+" : ""}${formatPopulationValue(Math.abs(densitySource))}`
-				: formatPopulationValue(densitySource)
+				? `${headcount >= 0 ? "+" : "-"}${formatPopulationValue(Math.abs(headcount))}`
+				: formatPopulationValue(headcount)
+		if (populationMode !== "density") {
+			return {
+				label:
+					populationMode === "nationTotal"
+						? "Nation population"
+						: "Province population",
+				value: populationText,
+				color: null,
+			}
+		}
+		const density = getProvincePopulationDensity(world, province, headcount)
+		const densityText =
+			populationVariant === "diff"
+				? `${density >= 0 ? "+" : "-"}${formatDensity(Math.abs(density), unitSystem)}`
+				: formatDensity(density, unitSystem)
 		return {
 			label: "Population",
 			value: `${densityText} · ${populationText}`,
-			color: null,
-		}
-	}
-
-	if (populationMode === "development") {
-		const values = world.development
-		if (isDesolate || !values) return null
-		return {
-			label: "Development",
-			value: values[province].toFixed(2),
 			color: null,
 		}
 	}
@@ -543,17 +500,6 @@ export function buildDemographicDisplayData(params: {
 		return {
 			label: "Tech level",
 			value: `TL ${techLevel.toFixed(2)} · ${TECH_LEVEL.describe({ techLevel })}`,
-			color: null,
-		}
-	}
-
-	if (populationMode === "urban") {
-		const urbanPopulation =
-			world.realUrbanPopulation?.population?.[province] ?? 0
-		if (isDesolate || urbanPopulation <= 0) return null
-		return {
-			label: "Urban Pop",
-			value: formatPopulationValue(urbanPopulation),
 			color: null,
 		}
 	}
@@ -573,10 +519,18 @@ export function buildDemographicDisplayData(params: {
 	}
 
 	const cultureIdx = world.cultures?.assignment[province] ?? -1
-	const heritageIdx =
-		cultureIdx >= 0 ? (world.heritages?.assignment[cultureIdx] ?? -1) : -1
 
 	if (populationMode === "culture") {
+		if (historyHoverOverride) {
+			const name = historyHoverOverride.cultureName
+			return name
+				? {
+						label: "Culture",
+						value: name,
+						color: historyHoverOverride.cultureColor,
+					}
+				: null
+		}
 		if (!world.cultures || cultureIdx < 0) return null
 		return {
 			label: "Culture",
@@ -592,23 +546,17 @@ export function buildDemographicDisplayData(params: {
 		}
 	}
 
-	if (populationMode === "heritage") {
-		if (!world.heritages || heritageIdx < 0) return null
-		return {
-			label: "Heritage",
-			value: getHeritageName(heritageIdx),
-			color:
-				heritageIdx * 3 + 2 < world.heritages.colors.length
-					? rgbToCss([
-							world.heritages.colors[heritageIdx * 3],
-							world.heritages.colors[heritageIdx * 3 + 1],
-							world.heritages.colors[heritageIdx * 3 + 2],
-						])
-					: null,
-		}
-	}
-
 	if (populationMode === "religion") {
+		if (historyHoverOverride) {
+			const name = historyHoverOverride.religionName
+			return name
+				? {
+						label: "Religion",
+						value: name,
+						color: historyHoverOverride.religionColor,
+					}
+				: null
+		}
 		const religionIdx = getReligionIndexForProvince(world, hoverProvince)
 		const religionColor = getReligionColorForProvince(world, hoverProvince)
 		if (religionIdx < 0 || !religionColor) return null
@@ -857,20 +805,12 @@ export function buildHoverVolcanoes({
 	world,
 	region,
 	colorMode,
-	dangerSubMode,
 }: {
 	world: SerializedGenesisWorld | null
 	region: number | null
 	colorMode: ColorMode
-	dangerSubMode: string
 }): HoverGroundwaterRow[] {
-	if (
-		!world ||
-		region === null ||
-		colorMode !== "dangerZones" ||
-		dangerSubMode !== "volcanic"
-	)
-		return []
+	if (!world || region === null || colorMode !== "volcanic") return []
 	return world.volcanism.eruptions
 		.filter((eruption) => eruption.region === region)
 		.flatMap((eruption) => [
@@ -897,20 +837,12 @@ export function buildHoverQuakes({
 	world,
 	region,
 	colorMode,
-	dangerSubMode,
 }: {
 	world: SerializedGenesisWorld | null
 	region: number | null
 	colorMode: ColorMode
-	dangerSubMode: string
 }): HoverGroundwaterRow[] {
-	if (
-		!world ||
-		region === null ||
-		colorMode !== "dangerZones" ||
-		dangerSubMode !== "earthquake"
-	)
-		return []
+	if (!world || region === null || colorMode !== "earthquake") return []
 	return world.seismicity.quakes
 		.filter((quake) => quake.region === region)
 		.flatMap((quake) => [

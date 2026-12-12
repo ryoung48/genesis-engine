@@ -22,14 +22,13 @@ it("colours the tech level map from the frame TL when a census exists and from t
 	} as unknown as SerializedGenesisWorld
 	const input = {
 		colorMode: "population",
-		nationMode: "borders",
 		populationMode: "techLevel",
 		temperatureMonth: -1,
 		rainfallMonth: -1,
 		dtrMonth: -1,
 		currentMonth: -1,
+		provinceNation: null as Int32Array | null,
 		viewMode: "globe",
-		dangerSubMode: "earthquake",
 		religionMode: "religions",
 		depositsView: "commodities",
 		tradeGoodsView: "all",

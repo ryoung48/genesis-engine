@@ -720,7 +720,7 @@ function runPostElevationPipeline(
 			elevation,
 			elevationKm: elevation_km,
 			maxElevKm: (params.maxElevation ?? 6000) / 1000,
-			maxDepthKm: UNITS.getMaxOceanDepthKm(params.planetRadiusKm),
+			maxDepthKm: UNITS.getMaxOceanDepthKm(),
 			discharge: rivers.flow,
 			erosion: surface.erosion,
 			koppen: koppenClimate,
@@ -790,7 +790,7 @@ function runPostElevationPipeline(
 			planetRadiusKm: params.planetRadiusKm,
 			secondsPerYear: UNITS.secondsPerYear(params),
 			maxElevKm: (params.maxElevation ?? 6000) / 1000,
-			maxDepthKm: UNITS.getMaxOceanDepthKm(params.planetRadiusKm),
+			maxDepthKm: UNITS.getMaxOceanDepthKm(),
 		})
 		groundwaterLayers = groundwater.layers
 		groundwaterStats = groundwater.stats

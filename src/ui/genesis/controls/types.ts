@@ -1,20 +1,25 @@
 import type {
-	ClimateSubMode,
-	TopographySubMode,
+	DangerSubMode,
 	VegetationSubMode,
-} from "@/ui/genesis/controls/OverlayControls"
+} from "@/ui/genesis/controls/OverlayControls/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type {
 	EconomyMapMode,
 	ElevationSubMode,
+	GeologySubMode,
+	OceanSubMode,
+	TerrainView,
 } from "@/ui/genesis/shared/map-modes"
 
 export interface ResolveSubModeParams {
+	lastClimateColorMode: ColorMode
 	baseMode: ColorMode
 	vegetationSubMode: VegetationSubMode
-	climateSubMode: ClimateSubMode
 	elevationSubMode: ElevationSubMode
-	topographySubMode: TopographySubMode
+	geologySubMode: GeologySubMode
+	oceanSubMode: OceanSubMode
+	dangerSubMode: DangerSubMode
+	terrainView: TerrainView
 }
 
 import type {
@@ -24,9 +29,7 @@ import type {
 export interface ModeBarProps {
 	colorMode: ColorMode
 	setColorMode: (v: ColorMode) => void
-	geographyMode: ColorMode
-	setGeographyMode: (v: ColorMode) => void
-	lastSocietyColorMode: ColorMode
+	lastClimateColorMode: ColorMode
 	lastEconomyMode: EconomyMapMode
 	nationMode: NationMapMode
 	setNationMode: (v: NationMapMode) => void
@@ -34,11 +37,12 @@ export interface ModeBarProps {
 	setSocietyMode: (v: SocietyMapMode) => void
 	hasMarkets: boolean
 	hasTimezones: boolean
-	debugMapModes: boolean
 	vegetationSubMode: VegetationSubMode
-	climateSubMode: ClimateSubMode
 	elevationSubMode: ElevationSubMode
-	topographySubMode: TopographySubMode
+	geologySubMode: GeologySubMode
+	oceanSubMode: OceanSubMode
+	dangerSubMode: DangerSubMode
+	terrainView: TerrainView
 	// [JUSTIFICATION] Non-Earth callers use the procedural options.
 	isEarthImport?: boolean
 }

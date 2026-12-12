@@ -203,12 +203,7 @@ export function useSolarSystemView(input: SolarSystemViewInput) {
 	// The main world's real simulated terrain/vegetation, rendered as its
 	// solar-system-view surface texture -- for every main world except a real
 	// Earth import, which keeps the curated Earth photo (its "real" surface
-	// already has an authentic-looking texture; a satellite render of a real
-	// Earth import would also be redundant with the observed/real color modes
-	// the flat wiki map already exposes for it). Reuses the exact same
-	// DataTexture the wiki 2D map's "Satellite" color mode builds (and its
-	// own WeakMap-keyed cache), so switching to/from the solar-system view
-	// costs nothing extra once that map's been viewed once.
+	// already has an authentic-looking texture).
 	const mainWorldSatelliteTexture = useMemo(() => {
 		// A seed edit immediately rebuilds the solar-system bodies, while the
 		// previous world's terrain remains in state until the next generation
@@ -221,7 +216,7 @@ export function useSolarSystemView(input: SolarSystemViewInput) {
 		if (!solarSystemViewActive) return null
 		const cachedSphereTexture = sphereSatelliteTextures.get(world)
 		if (cachedSphereTexture) return cachedSphereTexture
-		const texture = getSatelliteTexture(world, "vegetationSatellite")
+		const texture = getSatelliteTexture(world)
 		if (!texture) return null
 		// getSatelliteTexture's DataTexture defaults to flipY=false, matching
 		// the wiki 2D map mesh's own UV setup (row 0 = north, sampled directly).

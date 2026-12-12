@@ -32,13 +32,6 @@ export function createOverlayVisibilityController(
 			if (ctx.mapMesh)
 				ctx.mapCoastlineOverlay.position.copy(ctx.mapMesh.position)
 		}
-		if (ctx.terrainWireframe)
-			ctx.terrainWireframe.visible =
-				ctx.wireframeVisible && ctx.currentViewMode === "globe"
-		if (ctx.mapWireframe) {
-			ctx.mapWireframe.visible = ctx.wireframeVisible && showMap
-			if (ctx.mapMesh) ctx.mapWireframe.position.copy(ctx.mapMesh.position)
-		}
 		if (ctx.globeNationFill)
 			ctx.globeNationFill.visible = ctx.currentViewMode === "globe"
 		if (ctx.mapNationFill) {

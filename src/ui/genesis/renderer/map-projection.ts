@@ -5,6 +5,11 @@ import type {
 } from "@/ui/genesis/renderer/types"
 
 const MAP_X_SCALE = 2 / Math.PI
+export const MAP_LONGITUDE_COPY_OFFSETS = [
+	0,
+	-2 * Math.PI,
+	2 * Math.PI,
+] as const
 
 export function splitMapPoints({
 	points,

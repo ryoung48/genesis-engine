@@ -51,10 +51,10 @@ function bandedElevationToColor({
 	return hex(band.color)
 }
 
-export function altElevationToColor(km: number): [number, number, number] {
+export function atlasElevationToColor(km: number): [number, number, number] {
 	return bandedElevationToColor({
 		km,
-		bands: altLandBands,
+		bands: atlasLandBands,
 		oceanStops: oceanColorStops,
 	})
 }
@@ -80,7 +80,7 @@ export function grayscaleColor(
 	return [t, t, t]
 }
 
-const altLandBands: { maxMeters: number; color: number }[] = [
+const atlasLandBands: { maxMeters: number; color: number }[] = [
 	{ maxMeters: 100, color: 0x017476 },
 	{ maxMeters: 200, color: 0x3a8e86 },
 	{ maxMeters: 500, color: 0x74a996 },

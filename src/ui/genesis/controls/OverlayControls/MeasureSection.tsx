@@ -34,8 +34,6 @@ function formatTravelRateLabel(
 }
 
 export interface MeasureSectionProps {
-	measureMode: MeasureMode
-	setMeasureMode: (v: MeasureMode) => void
 	pathfindingLand: boolean
 	setPathfindingLand: (v: boolean) => void
 	pathfindingSea: boolean
@@ -49,9 +47,39 @@ export interface MeasureSectionProps {
 	unitSystem: UnitSystem
 }
 
-export const MeasureSection: React.FC<MeasureSectionProps> = ({
+interface MeasureToggleProps {
+	measureMode: MeasureMode
+	setMeasureMode: (v: MeasureMode) => void
+}
+
+export const MeasureToggle: React.FC<MeasureToggleProps> = ({
 	measureMode,
 	setMeasureMode,
+}) => (
+	<SegmentedControl
+		options={[
+			{
+				value: "ruler",
+				label: <RulerIcon className="size-3" />,
+				title: "Ruler",
+				ariaLabel: "Ruler",
+			},
+			{
+				value: "pathfinding",
+				label: <MapMarkerPathIcon className="size-3" />,
+				title: "Pathfinder",
+				ariaLabel: "Pathfinder",
+			},
+		]}
+		value={measureMode}
+		onChange={(mode) => setMeasureMode(mode === measureMode ? "off" : mode)}
+		tone="overlay"
+		size="xs"
+		className="justify-self-center"
+	/>
+)
+
+export const MeasureSection: React.FC<MeasureSectionProps> = ({
 	pathfindingLand,
 	setPathfindingLand,
 	pathfindingSea,
@@ -61,71 +89,38 @@ export const MeasureSection: React.FC<MeasureSectionProps> = ({
 }) => {
 	return (
 		<div className="space-y-1.5">
-			<div className="flex items-center justify-between gap-3">
-				<span className="text-[11px] font-medium text-slate-200">Measure</span>
-				<SegmentedControl
-					options={[
-						{
-							value: "ruler",
-							label: <RulerIcon className="h-4 w-4" />,
-							title: "Ruler",
-							ariaLabel: "Ruler",
-						},
-						{
-							value: "pathfinding",
-							label: <MapMarkerPathIcon className="h-4 w-4" />,
-							title: "Pathfinder",
-							ariaLabel: "Pathfinder",
-						},
-					]}
-					value={measureMode}
-					onChange={(mode) =>
-						setMeasureMode(mode === measureMode ? "off" : mode)
-					}
-					tone="overlay"
-					size="sm"
-					buttonClassName="px-1.5"
-				/>
-			</div>
-			{measureMode === "pathfinding" && (
-				<div className="space-y-1.5">
-					<ToggleRow
-						label={
-							<>
-								Land Travel{" "}
-								{formatTravelRateLabel(LAND_TRAVEL_KM_PER_DAY, unitSystem)}
-							</>
-						}
-						checked={pathfindingLand}
-						onChange={setPathfindingLand}
-					/>
-					<ToggleRow
-						label={
-							<>
-								Sea Travel{" "}
-								{formatTravelRateLabel(SEA_TRAVEL_KM_PER_DAY, unitSystem)}
-							</>
-						}
-						checked={pathfindingSea}
-						onChange={setPathfindingSea}
-					/>
-					{pathfindingResult && (
-						<div className="rounded bg-white/5 px-2 py-1.5 font-mono text-[10px] text-slate-300">
-							<div>
-								Distance:{" "}
-								{formatDistance(pathfindingResult.distanceKm, unitSystem)}
-							</div>
-							<div>
-								Land: {formatDistance(pathfindingResult.landKm, unitSystem)}
-							</div>
-							<div>
-								Sea: {formatDistance(pathfindingResult.seaKm, unitSystem)}
-							</div>
-							<div>
-								Travel time: ~{formatTravelTime(pathfindingResult.travelDays)}
-							</div>
-						</div>
-					)}
+			<ToggleRow
+				label={
+					<>
+						Land Travel{" "}
+						{formatTravelRateLabel(LAND_TRAVEL_KM_PER_DAY, unitSystem)}
+					</>
+				}
+				checked={pathfindingLand}
+				onChange={setPathfindingLand}
+			/>
+			<ToggleRow
+				label={
+					<>
+						Sea Travel{" "}
+						{formatTravelRateLabel(SEA_TRAVEL_KM_PER_DAY, unitSystem)}
+					</>
+				}
+				checked={pathfindingSea}
+				onChange={setPathfindingSea}
+			/>
+			{pathfindingResult && (
+				<div className="rounded bg-white/5 px-2 py-1.5 font-mono text-[10px] text-slate-300">
+					<div>
+						Distance: {formatDistance(pathfindingResult.distanceKm, unitSystem)}
+					</div>
+					<div>
+						Land: {formatDistance(pathfindingResult.landKm, unitSystem)}
+					</div>
+					<div>Sea: {formatDistance(pathfindingResult.seaKm, unitSystem)}</div>
+					<div>
+						Travel time: ~{formatTravelTime(pathfindingResult.travelDays)}
+					</div>
 				</div>
 			)}
 		</div>

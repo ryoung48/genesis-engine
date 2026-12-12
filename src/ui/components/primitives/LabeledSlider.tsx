@@ -13,6 +13,8 @@ interface LabeledSliderProps {
 	onChange: (value: number) => void
 	disabled?: boolean
 	className?: string
+	// [JUSTIFICATION] Individual sliders can require a more compact label.
+	labelClassName?: string
 	sliderClassName?: string
 	onPointerUp?: React.PointerEventHandler<HTMLInputElement>
 	onKeyUp?: React.KeyboardEventHandler<HTMLInputElement>
@@ -31,6 +33,7 @@ export const LabeledSlider: React.FC<LabeledSliderProps> = ({
 	onChange,
 	disabled,
 	className,
+	labelClassName,
 	sliderClassName,
 	onPointerUp,
 	onKeyUp,
@@ -42,9 +45,10 @@ export const LabeledSlider: React.FC<LabeledSliderProps> = ({
 			label={label}
 			value={value}
 			labelClassName={
-				tone === "panel"
+				labelClassName ??
+				(tone === "panel"
 					? uiTokens.slider.panelLabel
-					: "text-[11px] font-medium text-slate-300"
+					: "text-[11px] font-medium text-slate-300")
 			}
 			valueClassName={
 				tone === "panel"

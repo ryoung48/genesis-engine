@@ -1,5 +1,4 @@
 import React from "react"
-import { CollapsibleSectionHeader } from "@/ui/components/composites/CollapsibleSectionHeader"
 import { RadioGroup } from "@/ui/components/primitives/RadioGroup"
 import {
 	ECONOMY_MAP_MODE_OPTIONS,
@@ -14,8 +13,6 @@ export const EconomyModeSection: React.FC<EconomyModeSectionProps> = ({
 	populationMode,
 	setPopulationMode,
 	setColorMode,
-	economyExpanded,
-	setEconomyExpanded,
 	hasMarkets,
 	isEarthImport,
 	tradeGoodsView,
@@ -26,35 +23,26 @@ export const EconomyModeSection: React.FC<EconomyModeSectionProps> = ({
 		value === "markets" ? hasMarkets : !isEarthImport,
 	).map(([value, label]) => ({ value, label }))
 	return (
-		<div>
-			<CollapsibleSectionHeader
-				title="Economy"
-				expanded={economyExpanded}
-				onToggle={() => setEconomyExpanded((v) => !v)}
+		<div className="space-y-1.5">
+			<RadioGroup<EconomyMapMode>
+				label="Economy mode"
+				orientation="horizontal"
+				options={options}
+				value={colorMode === "rawMaterials" ? "rawMaterials" : "markets"}
+				onChange={(mode) => {
+					if (mode === "rawMaterials") {
+						setColorMode("rawMaterials")
+						return
+					}
+					setColorMode("population")
+					setPopulationMode("markets")
+				}}
 			/>
-			{economyExpanded && (
-				<div className="mt-1.5 space-y-1.5">
-					<RadioGroup<EconomyMapMode>
-						label="Economy mode"
-						orientation="horizontal"
-						options={options}
-						value={colorMode === "rawMaterials" ? "rawMaterials" : "markets"}
-						onChange={(mode) => {
-							if (mode === "rawMaterials") {
-								setColorMode("rawMaterials")
-								return
-							}
-							setColorMode("population")
-							setPopulationMode("markets")
-						}}
-					/>
-					{colorMode === "rawMaterials" && (
-						<RawMaterialsModeSection
-							tradeGoodsView={tradeGoodsView}
-							setTradeGoodsView={setTradeGoodsView}
-						/>
-					)}
-				</div>
+			{colorMode === "rawMaterials" && (
+				<RawMaterialsModeSection
+					tradeGoodsView={tradeGoodsView}
+					setTradeGoodsView={setTradeGoodsView}
+				/>
 			)}
 		</div>
 	)

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef } from "react"
 import type { FlowGrid } from "@/model/climate/weather/wind/types"
+import { MAP_LONGITUDE_COPY_OFFSETS } from "@/ui/genesis/renderer/map-projection"
 
 const DEG2RAD = Math.PI / 180
 const PARTICLE_HALF = 1
@@ -272,7 +273,7 @@ export const FlowParticleCanvas: React.FC<FlowParticleCanvasProps> = ({
 				ctx.globalAlpha = Math.min(1, Math.min(t / 0.08, (1 - t) / 0.08)) * 0.85
 				ctx.fillStyle = getColorRef.current(sample)
 
-				const offsets = isMap ? [0, -2 * Math.PI, 2 * Math.PI] : [0]
+				const offsets = isMap ? MAP_LONGITUDE_COPY_OFFSETS : [0]
 				for (const offset of offsets) {
 					const pos = project(xyz, offset || undefined)
 					if (!pos) continue

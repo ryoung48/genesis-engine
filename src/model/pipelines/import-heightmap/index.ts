@@ -338,7 +338,7 @@ function importGenesisWorld({
 	}
 
 	const maxElevKm = (genesisParams.maxElevation ?? 6000) / 1000
-	const maxDepthKm = UNITS.getMaxOceanDepthKm(genesisParams.planetRadiusKm)
+	const maxDepthKm = UNITS.getMaxOceanDepthKm()
 	const baseElevation = elevation.slice()
 	const { elevation: finalElevation, elevation_km } =
 		SEA_LEVEL.applySeaLevelToElevation({

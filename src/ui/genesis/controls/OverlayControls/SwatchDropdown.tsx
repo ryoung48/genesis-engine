@@ -51,7 +51,7 @@ export function SwatchDropdown<T extends string>({
 			{open ? (
 				<ul
 					role="listbox"
-					className="absolute z-20 mt-0.5 max-h-48 w-full overflow-y-auto rounded border border-slate-700 bg-slate-900"
+					className="mt-0.5 max-h-32 w-full overflow-y-auto rounded border border-slate-700 bg-slate-900"
 				>
 					{options.map((option) => (
 						<li

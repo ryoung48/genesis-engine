@@ -1,23 +1,25 @@
 import type {
-	ClimateSubMode,
 	DangerSubMode,
 	LabelMode,
 	MeasureMode,
-	TopographySubMode,
 	VegetationSubMode,
+	ZoneSubMode,
 } from "@/ui/genesis/controls/OverlayControls"
 import type { GenesisViewMode } from "@/ui/genesis/renderer"
 import { CLOCK_DIAL_HOURS } from "@/ui/genesis/shared/clock"
-import { type ColorMode, isClimateLayerMode } from "@/ui/genesis/shared/colors"
+import type { ColorMode } from "@/ui/genesis/shared/colors"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import {
-	DEFAULT_GEOGRAPHY_MODE,
+	DEFAULT_MAP_MODE,
 	type ElevationSubMode,
-	getMapModePrimary,
+	type GeologySubMode,
+	isClimateColorMode,
 	type NationMapMode,
+	type OceanSubMode,
 	type ReligionMapMode,
 	type SocietyMapMode,
+	type TerrainView,
 	TITLE_BORDER_TIERS,
 	type TitleBorderTier,
 } from "@/ui/genesis/shared/map-modes"
@@ -32,8 +34,7 @@ import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 
 export interface StoredViewPrefs {
 	colorMode: ColorMode
-	geographyMode: ColorMode
-	lastSocietyColorMode: ColorMode
+	lastClimateColorMode: ColorMode
 	nationMode: NationMapMode
 	societyMode: SocietyMapMode
 	religionMode: ReligionMapMode
@@ -48,9 +49,7 @@ export interface StoredViewPrefs {
 	showSolarSystemBodyNames: boolean
 	showSolarSystemBodyMarkers: boolean
 	solarSystemTrailDegrees: number
-	showWireframe: boolean
 	showGrid: boolean
-	showCoordinateTicks: boolean
 	showWeatherBadges: boolean
 	showNationBorders: boolean
 	showDistrictBorders: boolean
@@ -63,6 +62,8 @@ export interface StoredViewPrefs {
 	showWindArrows: boolean
 	showWaterSymbols: boolean
 	showCaves: boolean
+	showEruptions: boolean
+	showQuakes: boolean
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
 	showOceanCurrents: boolean
@@ -73,7 +74,6 @@ export interface StoredViewPrefs {
 	unitSystem: UnitSystem
 	mapProjectionLatitude: number
 	exportCenterLongitude: number
-	debugMapModes: boolean
 	measureMode: MeasureMode
 	pathfindingLand: boolean
 	pathfindingSea: boolean
@@ -85,9 +85,11 @@ export interface StoredViewPrefs {
 	clockMonthMode: "annual" | "monthly"
 	clockMonth: number
 	vegetationSubMode: VegetationSubMode
-	climateSubMode: ClimateSubMode
+	zoneSubMode: ZoneSubMode
 	elevationSubMode: ElevationSubMode
-	topographySubMode: TopographySubMode
+	geologySubMode: GeologySubMode
+	oceanSubMode: OceanSubMode
+	terrainView: TerrainView
 	dangerSubMode: DangerSubMode
 }
 
@@ -121,10 +123,9 @@ export function copySolarSystemOverlayPrefs({
 const COLOR_MODES = new Set<ColorMode>([
 	"waves",
 	"terrain",
-	"terrainAlt",
+	"terrainAtlas",
 	"terrainRed",
 	"landHeightmap",
-	"slope",
 	"waterTable",
 	"wetlands",
 	"shore",
@@ -161,12 +162,20 @@ const COLOR_MODES = new Set<ColorMode>([
 	"gar",
 	"grs",
 	"oceanCurrents",
-	"dangerZones",
+	"cloudCover",
+	"realCloudCover",
+	"waves",
+	"realPastaClimate",
+	"realKoppenClimate",
+	"earthquake",
+	"volcanic",
+	"cyclone",
+	"tornado",
+	"tidalRange",
 	"nations",
 	"population",
 	"realPopulation",
 	"populationDiff",
-	"provinces",
 	"basins",
 	"terrainFeatures",
 	"dtr",
@@ -183,8 +192,6 @@ const COLOR_MODES = new Set<ColorMode>([
 const NATION_MAP_MODES = new Set<NationMapMode>([
 	"borders",
 	"borderShadow",
-	"provinces",
-	"earthProvinces",
 	"dynasty",
 	"government",
 	"subjects",
@@ -200,11 +207,10 @@ const NATION_MAP_MODES = new Set<NationMapMode>([
 const SOCIETY_MAP_MODES = new Set<SocietyMapMode>([
 	"markets",
 	"density",
-	"urban",
-	"development",
+	"provinceTotal",
+	"nationTotal",
 	"techLevel",
 	"culture",
-	"heritage",
 	"religion",
 	"migration",
 	"farming",
@@ -215,9 +221,8 @@ const VIEW_MODES = new Set<GenesisViewMode>(["globe", "map"])
 const UNIT_SYSTEMS = new Set<UnitSystem>(["metric", "imperial"])
 const MEASURE_MODES = new Set<MeasureMode>(["off", "ruler", "pathfinding"])
 export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
-	colorMode: DEFAULT_GEOGRAPHY_MODE,
-	geographyMode: DEFAULT_GEOGRAPHY_MODE,
-	lastSocietyColorMode: "nations",
+	colorMode: DEFAULT_MAP_MODE,
+	lastClimateColorMode: "temperature",
 	nationMode: "borders",
 	societyMode: "density",
 	religionMode: "religions",
@@ -232,9 +237,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showSolarSystemBodyNames: true,
 	showSolarSystemBodyMarkers: true,
 	solarSystemTrailDegrees: 180,
-	showWireframe: false,
 	showGrid: true,
-	showCoordinateTicks: true,
 	showWeatherBadges: false,
 	showNationBorders: false,
 	showDistrictBorders: false,
@@ -257,6 +260,8 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showWindArrows: false,
 	showWaterSymbols: false,
 	showCaves: true,
+	showEruptions: false,
+	showQuakes: false,
 	depositsView: DEPOSITS_VIEW.defaultView,
 	tradeGoodsView: TRADE_GOODS_VIEW.defaultView,
 	showOceanCurrents: false,
@@ -267,7 +272,6 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	unitSystem: "metric",
 	mapProjectionLatitude: 0,
 	exportCenterLongitude: 0,
-	debugMapModes: false,
 	measureMode: "off",
 	pathfindingLand: true,
 	pathfindingSea: true,
@@ -278,10 +282,12 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	clockUseMeridiem: false,
 	clockMonthMode: "monthly",
 	clockMonth: 0,
-	vegetationSubMode: "base",
-	climateSubMode: "basic",
-	elevationSubMode: "colored",
-	topographySubMode: "classification",
+	vegetationSubMode: "natural",
+	zoneSubMode: "pasta",
+	elevationSubMode: "natural",
+	geologySubMode: "rock",
+	oceanSubMode: "oceanCurrents",
+	terrainView: "elevation",
 	dangerSubMode: "earthquake",
 }
 
@@ -355,14 +361,11 @@ export function parseStoredViewPrefs(
 			colorMode: isColorMode(parsed.colorMode)
 				? parsed.colorMode
 				: DEFAULT_VIEW_PREFS.colorMode,
-			geographyMode: isColorMode(parsed.geographyMode)
-				? parsed.geographyMode
-				: DEFAULT_VIEW_PREFS.geographyMode,
-			lastSocietyColorMode:
-				isColorMode(parsed.lastSocietyColorMode) &&
-				getMapModePrimary(parsed.lastSocietyColorMode) === "society"
-					? parsed.lastSocietyColorMode
-					: DEFAULT_VIEW_PREFS.lastSocietyColorMode,
+			lastClimateColorMode:
+				isColorMode(parsed.lastClimateColorMode) &&
+				isClimateColorMode(parsed.lastClimateColorMode)
+					? parsed.lastClimateColorMode
+					: DEFAULT_VIEW_PREFS.lastClimateColorMode,
 			nationMode: isNationMapMode(parsed.nationMode)
 				? parsed.nationMode
 				: DEFAULT_VIEW_PREFS.nationMode,
@@ -418,15 +421,7 @@ export function parseStoredViewPrefs(
 				0,
 				360,
 			),
-			showWireframe: readBoolean(
-				parsed.showWireframe,
-				DEFAULT_VIEW_PREFS.showWireframe,
-			),
 			showGrid: readBoolean(parsed.showGrid, DEFAULT_VIEW_PREFS.showGrid),
-			showCoordinateTicks: readBoolean(
-				parsed.showCoordinateTicks,
-				DEFAULT_VIEW_PREFS.showCoordinateTicks,
-			),
 			showWeatherBadges: readBoolean(
 				parsed.showWeatherBadges,
 				DEFAULT_VIEW_PREFS.showWeatherBadges,
@@ -463,6 +458,11 @@ export function parseStoredViewPrefs(
 				DEFAULT_VIEW_PREFS.showWaterSymbols,
 			),
 			showCaves: readBoolean(parsed.showCaves, DEFAULT_VIEW_PREFS.showCaves),
+			showEruptions: readBoolean(
+				parsed.showEruptions,
+				DEFAULT_VIEW_PREFS.showEruptions,
+			),
+			showQuakes: readBoolean(parsed.showQuakes, DEFAULT_VIEW_PREFS.showQuakes),
 			depositsView: DEPOSITS_VIEW.isView(parsed.depositsView)
 				? parsed.depositsView
 				: DEFAULT_VIEW_PREFS.depositsView,
@@ -500,10 +500,6 @@ export function parseStoredViewPrefs(
 				DEFAULT_VIEW_PREFS.exportCenterLongitude,
 				-180,
 				180,
-			),
-			debugMapModes: readBoolean(
-				parsed.debugMapModes,
-				DEFAULT_VIEW_PREFS.debugMapModes,
 			),
 			measureMode: isMeasureMode(parsed.measureMode)
 				? parsed.measureMode
@@ -547,44 +543,51 @@ export function parseStoredViewPrefs(
 				11,
 			),
 			vegetationSubMode:
-				parsed.vegetationSubMode === "base" ||
+				parsed.vegetationSubMode === "natural" ||
 				parsed.vegetationSubMode === "maps" ||
 				parsed.vegetationSubMode === "satellite"
 					? parsed.vegetationSubMode
 					: DEFAULT_VIEW_PREFS.vegetationSubMode,
-			climateSubMode:
-				parsed.climateSubMode === "basic" ||
-				parsed.climateSubMode === "pasta" ||
-				parsed.climateSubMode === "koppen" ||
-				parsed.climateSubMode === "eu5" ||
-				(typeof parsed.climateSubMode === "string" &&
-					isClimateLayerMode(parsed.climateSubMode))
-					? parsed.climateSubMode
-					: DEFAULT_VIEW_PREFS.climateSubMode,
+			zoneSubMode:
+				parsed.zoneSubMode === "basic" ||
+				parsed.zoneSubMode === "pasta" ||
+				parsed.zoneSubMode === "koppen"
+					? parsed.zoneSubMode
+					: DEFAULT_VIEW_PREFS.zoneSubMode,
+			oceanSubMode:
+				parsed.oceanSubMode === "oceanCurrents" ||
+				parsed.oceanSubMode === "waves" ||
+				parsed.oceanSubMode === "tidalRange"
+					? parsed.oceanSubMode
+					: DEFAULT_VIEW_PREFS.oceanSubMode,
+			geologySubMode:
+				parsed.geologySubMode === "rock" ||
+				parsed.geologySubMode === "soil" ||
+				parsed.geologySubMode === "karst" ||
+				parsed.geologySubMode === "deposits"
+					? parsed.geologySubMode
+					: DEFAULT_VIEW_PREFS.geologySubMode,
 			elevationSubMode:
-				parsed.elevationSubMode === "colored" ||
+				parsed.elevationSubMode === "natural" ||
 				parsed.elevationSubMode === "grayscale" ||
-				parsed.elevationSubMode === "alt" ||
-				parsed.elevationSubMode === "red" ||
-				parsed.elevationSubMode === "features" ||
-				parsed.elevationSubMode === "basins"
+				parsed.elevationSubMode === "atlas" ||
+				parsed.elevationSubMode === "red"
 					? parsed.elevationSubMode
 					: DEFAULT_VIEW_PREFS.elevationSubMode,
-			topographySubMode:
-				parsed.topographySubMode === "classification" ||
-				parsed.topographySubMode === "slope" ||
-				parsed.topographySubMode === "waterTable" ||
-				parsed.topographySubMode === "wetlands" ||
-				parsed.topographySubMode === "shore" ||
-				parsed.topographySubMode === "eu5"
-					? parsed.topographySubMode
-					: DEFAULT_VIEW_PREFS.topographySubMode,
+			terrainView:
+				parsed.terrainView === "elevation" ||
+				parsed.terrainView === "landforms" ||
+				parsed.terrainView === "features" ||
+				parsed.terrainView === "basins" ||
+				parsed.terrainView === "waterTable" ||
+				parsed.terrainView === "wetlands" ||
+				parsed.terrainView === "shore" ||
+				parsed.terrainView === "vegetation"
+					? parsed.terrainView
+					: DEFAULT_VIEW_PREFS.terrainView,
 			dangerSubMode:
 				parsed.dangerSubMode === "earthquake" ||
-				parsed.dangerSubMode === "volcanic" ||
-				parsed.dangerSubMode === "cyclone" ||
-				parsed.dangerSubMode === "tornado" ||
-				parsed.dangerSubMode === "tidal"
+				parsed.dangerSubMode === "volcanic"
 					? parsed.dangerSubMode
 					: DEFAULT_VIEW_PREFS.dangerSubMode,
 		}

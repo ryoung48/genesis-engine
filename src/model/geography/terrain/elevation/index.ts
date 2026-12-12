@@ -321,7 +321,7 @@ function _computePullApartBfs({
 		halfWidth: pullApartHalfWidth,
 		adjOffset,
 		adjList,
-		canVisit: (nr, _r) => !r_isOcean[nr],
+		canVisit: (nr) => !r_isOcean[nr],
 	})
 	return { pullApartDist, pullApartHalfWidth }
 }
@@ -351,7 +351,7 @@ function _computeRidgeBfs({
 		halfWidth: ridgeHalfWidth,
 		adjOffset,
 		adjList,
-		canVisit: (nr, _r) => !!r_isOcean[nr],
+		canVisit: (nr) => !!r_isOcean[nr],
 	})
 	return { ridgeDist, ridgeHalfWidth }
 }
@@ -381,7 +381,7 @@ function _computeFractureBfs({
 		halfWidth: fractureHalfWidth,
 		adjOffset,
 		adjList,
-		canVisit: (nr, _r) => !!r_isOcean[nr],
+		canVisit: (nr) => !!r_isOcean[nr],
 	})
 	return { fractureDist, fractureHalfWidth }
 }

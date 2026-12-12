@@ -1,5 +1,6 @@
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import {
+	HEADCOUNT_MODE_OPTIONS,
 	POPULATION_MAP_MODE_OPTIONS,
 	type SocietyMapMode,
 } from "@/ui/genesis/shared/map-modes"
@@ -15,7 +16,6 @@ function hasPopulationModeData(params: {
 }): boolean {
 	const { world, mode } = params
 	if (mode === "migration") return getArrivalYears(world) !== undefined
-	if (mode === "development") return world.development !== undefined
 	if (mode === "techLevel")
 		return (
 			world.techLevel !== undefined ||
@@ -28,7 +28,7 @@ function hasPopulationModeData(params: {
 export function getAvailablePopulationModes(
 	world: SerializedGenesisWorld | null | undefined,
 ): ReadonlyArray<SocietyMapMode> {
-	return POPULATION_MAP_MODE_OPTIONS.map(([mode]) => mode).filter(
-		(mode) => !!world && hasPopulationModeData({ world, mode }),
-	)
+	return [...HEADCOUNT_MODE_OPTIONS.slice(1), ...POPULATION_MAP_MODE_OPTIONS]
+		.map(([mode]) => mode)
+		.filter((mode) => !!world && hasPopulationModeData({ world, mode }))
 }

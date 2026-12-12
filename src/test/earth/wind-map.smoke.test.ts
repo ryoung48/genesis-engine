@@ -7,7 +7,7 @@ import {
 	buildWindArrowData,
 } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
 import { windSpeedColor } from "@/ui/genesis/shared/colors"
-import { getVisibleGeographyModeOptions } from "@/ui/genesis/shared/map-modes"
+import { getVisibleMapModeOptions } from "@/ui/genesis/shared/map-modes"
 
 const eastward: WindArrowData = {
 	lat: Float32Array.of(0),
@@ -18,10 +18,10 @@ const eastward: WindArrowData = {
 }
 
 describe("wind map", () => {
-	it("exposes a weather group with the reference mint-to-cyan wind speed scale", () => {
-		expect(getVisibleGeographyModeOptions(false)).toContainEqual([
-			"precipitation",
-			"Weather",
+	it("exposes a climate group with the reference mint-to-cyan wind speed scale", () => {
+		expect(getVisibleMapModeOptions()).toContainEqual([
+			"temperature",
+			"Climate",
 		])
 		expect(windSpeedColor(0)).toEqual([232 / 255, 1, 241 / 255])
 		expect(windSpeedColor(20)).toEqual([0, 207 / 255, 232 / 255])

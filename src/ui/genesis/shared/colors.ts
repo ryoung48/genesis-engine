@@ -4,7 +4,7 @@ import { COLOR_PALETTES } from "@/model/shared/color/color-palettes"
 import type { WayOfLife, WayOfLifeShares } from "@/model/society/farming/types"
 import { uiWindMap } from "@/ui/components/tokens"
 import {
-	altElevationToColor,
+	atlasElevationToColor,
 	elevationToColor,
 	grayscaleColor,
 	hex,
@@ -20,10 +20,9 @@ export { OCEAN_LIGHT_BLUE } from "@/ui/genesis/shared/colors/misc"
 
 export type ColorMode =
 	| "terrain"
-	| "terrainAlt"
+	| "terrainAtlas"
 	| "terrainRed"
 	| "landHeightmap"
-	| "slope"
 	| "waterTable"
 	| "wetlands"
 	| "shore"
@@ -58,13 +57,15 @@ export type ColorMode =
 	| "realPastaClimate"
 	| "realKoppenClimate"
 	| "oceanCurrents"
-	| "dangerZones"
+	| "earthquake"
+	| "volcanic"
+	| "cyclone"
+	| "tornado"
+	| "tidalRange"
 	| "nations"
 	| "population"
 	| "realPopulation"
 	| "populationDiff"
-	| "provinces"
-	| "earthProvinces"
 	| "basins"
 	| "terrainFeatures"
 	| "dtr"
@@ -288,13 +289,6 @@ const DANGER_BASIS_STOPS: RgbColor[] = [
 	"#f97316",
 	"#dc2626",
 	"#fff7ed",
-].map(COLOR_INTERPOLATION.cssColorToRgb)
-const SLOPE_BASIS_STOPS: RgbColor[] = [
-	"#f8fafc",
-	"#d9f99d",
-	"#facc15",
-	"#f97316",
-	"#7f1d1d",
 ].map(COLOR_INTERPOLATION.cssColorToRgb)
 const TORNADO_LAND_STOPS: RgbColor[] = [
 	"#ffffff", // no risk — pure white
@@ -545,15 +539,6 @@ export function migrationColor(
 	return [last.r, last.g, last.b]
 }
 
-export function developmentColor(t: number): [number, number, number] {
-	return COLOR_INTERPOLATION.quantizeRgb(
-		COLOR_INTERPOLATION.sampleColorStops({
-			stops: COLOR_PALETTES.bupuStops,
-			t: Math.pow(Math.max(0, Math.min(1, t)), 0.9),
-		}),
-	)
-}
-
 const dtrStops: { v: number; r: number; g: number; b: number }[] = [
 	{ v: 0, r: 0.0, g: 0.016, b: 0.812 }, // #0004cf
 	{ v: 5, r: 0.012, g: 0.373, b: 0.871 }, // #035fde
@@ -703,15 +688,6 @@ export function miseryColor(apparentTempC: number): [number, number, number] {
 	return [last.r, last.g, last.b]
 }
 
-export function slopeColor(normalizedSlope: number): [number, number, number] {
-	return COLOR_INTERPOLATION.quantizeRgb(
-		COLOR_INTERPOLATION.sampleBasisColorStops({
-			stops: SLOPE_BASIS_STOPS,
-			t: Math.pow(Math.max(0, Math.min(1, normalizedSlope)), 0.7),
-		}),
-	)
-}
-
 export function windSpeedColor(speedMs: number): [number, number, number] {
 	const t = Math.max(0, Math.min(1, speedMs / uiWindMap.maxSpeedMs))
 	return COLOR_INTERPOLATION.sampleColorStops({
@@ -721,7 +697,7 @@ export function windSpeedColor(speedMs: number): [number, number, number] {
 }
 
 export function isColoredTerrainMode(mode: ColorMode): boolean {
-	return mode === "terrain" || mode === "terrainAlt" || mode === "terrainRed"
+	return mode === "terrain" || mode === "terrainAtlas" || mode === "terrainRed"
 }
 
 export function getColor(
@@ -732,10 +708,8 @@ export function getColor(
 	switch (mode) {
 		case "landHeightmap":
 			return grayscaleColor(km, maxElevKm)
-		case "slope":
-			return slopeColor(Math.max(0, Math.min(1, km)))
-		case "terrainAlt":
-			return altElevationToColor(km)
+		case "terrainAtlas":
+			return atlasElevationToColor(km)
 		case "terrainRed":
 			return redElevationToColor(km)
 		default:

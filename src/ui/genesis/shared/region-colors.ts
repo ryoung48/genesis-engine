@@ -28,7 +28,6 @@ import {
 	climateLayerColor,
 	cloudCoverColor,
 	cycloneLandColor,
-	developmentColor,
 	dtrColor,
 	dtrDifferenceColor,
 	EU5_CLIMATE_COLORS,
@@ -43,7 +42,6 @@ import {
 	OCEAN_LIGHT_BLUE,
 	populationColor,
 	populationDifferenceColor,
-	slopeColor,
 	TIDAL_LAND_COLOR,
 	tidalTierColor,
 	tornadoLandColor,
@@ -71,9 +69,9 @@ import {
 	temperatureDifferenceColor,
 } from "@/ui/genesis/shared/colors/temperature"
 import {
+	satelliteRegionColors,
 	vegetationColor,
 	vegetationMapColor,
-	vegetationSatelliteColor,
 } from "@/ui/genesis/shared/colors/vegetation"
 import {
 	getBaseMapMode,
@@ -82,6 +80,10 @@ import {
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import { getFarming, getWayOfLife } from "@/ui/genesis/shared/farming-display"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
+import {
+	isHazardColorMode,
+	isHeadcountMode,
+} from "@/ui/genesis/shared/map-modes"
 import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
 import {
 	getArrivalRampYears,
@@ -109,17 +111,17 @@ import {
 	topographySeabedColor,
 	vegetationSeabedColor,
 } from "@/ui/genesis/shared/region-colors/seabed"
-import type { RegionColorsInput } from "@/ui/genesis/shared/region-colors/types"
+import type {
+	HeadcountParams,
+	Headcounts,
+	RegionColorsInput,
+} from "@/ui/genesis/shared/region-colors/types"
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 
 const CULTURE_ELEVATION_BUMP_SCALE = 1.6
 
 function hasPartitionElevationBump(populationMode: SocietyMapMode): boolean {
-	return (
-		populationMode === "culture" ||
-		populationMode === "heritage" ||
-		populationMode === "religion"
-	)
+	return populationMode === "culture" || populationMode === "religion"
 }
 
 function darkenPartitionAtElevation(
@@ -132,17 +134,53 @@ function darkenPartitionAtElevation(
 	)
 }
 
+export function getHeadcounts({
+	world,
+	populationMode,
+	variant,
+	provinceNation,
+}: HeadcountParams): Headcounts | null {
+	const source =
+		variant === "diff"
+			? world.realPopulation?.difference
+			: variant === "observed"
+				? world.realPopulation?.population
+				: world.population?.population
+	if (!source || !world.provinces) return null
+	const { count, desolate } = world.provinces
+	const totals = new Map<number, number>()
+	if (populationMode === "nationTotal" && provinceNation) {
+		for (let p = 0; p < count; p++) {
+			const nation = provinceNation[p]
+			if (nation < 0 || desolate[p]) continue
+			totals.set(nation, (totals.get(nation) ?? 0) + source[p])
+		}
+	}
+	const values = new Float64Array(count)
+	let max = 0
+	for (let p = 0; p < count; p++) {
+		if (desolate[p]) continue
+		values[p] =
+			populationMode === "density"
+				? getProvincePopulationDensity(world, p, source[p])
+				: populationMode === "provinceTotal"
+					? source[p]
+					: (totals.get(provinceNation?.[p] ?? -1) ?? Number.NaN)
+		if (Math.abs(values[p]) > max) max = Math.abs(values[p])
+	}
+	return { values, scale: max > 0 ? 1 / max : 0 }
+}
+
 export function computeRegionColors({
 	world,
 	colorMode,
-	nationMode,
 	populationMode,
 	temperatureMonth,
 	rainfallMonth,
 	dtrMonth,
 	currentMonth,
+	provinceNation,
 	viewMode,
-	dangerSubMode,
 	religionMode,
 	depositsView,
 	tradeGoodsView,
@@ -218,24 +256,6 @@ export function computeRegionColors({
 			rgb[3 * r] = cr
 			rgb[3 * r + 1] = cg
 			rgb[3 * r + 2] = cb
-		}
-		return rgb
-	}
-
-	if (colorMode === "slope") {
-		const slopeScoreByRegion = world.slopeScore
-		for (let r = 0; r < N; r++) {
-			const slopeScore = slopeScoreByRegion?.[r] ?? 0
-			const [cr, cg, cb] = slopeColor(slopeScore)
-			if (isLandRegion(r)) {
-				rgb[3 * r] = cr
-				rgb[3 * r + 1] = cg
-				rgb[3 * r + 2] = cb
-			} else {
-				rgb[3 * r] = cr * 0.45
-				rgb[3 * r + 1] = cg * 0.55
-				rgb[3 * r + 2] = Math.min(1, cb * 0.8 + 0.18)
-			}
 		}
 		return rgb
 	}
@@ -640,33 +660,17 @@ export function computeRegionColors({
 		return rgb
 	}
 
-	const satellitePastaClimate =
+	const satelliteColor =
+		colorMode === "vegetationSatellite" ||
 		colorMode === "realVegetationSatellite"
-			? world.realPastaClimate
-			: world.pastaClimate
-	const satelliteTemperature =
-		colorMode === "realVegetationSatellite"
-			? (world.climate.real_temperature_avg ?? world.climate.temperature_avg)
-			: world.climate.temperature_avg
-	const satelliteRainfall =
-		colorMode === "realVegetationSatellite"
-			? (world.rainfall.real_annual ?? world.rainfall.annual)
-			: world.rainfall.annual
-	if (
-		(colorMode === "vegetationSatellite" ||
-			colorMode === "realVegetationSatellite") &&
-		satellitePastaClimate
-	) {
+			? satelliteRegionColors({
+					world,
+					observed: colorMode === "realVegetationSatellite",
+				})
+			: null
+	if (satelliteColor) {
 		for (let r = 0; r < N; r++) {
-			const [cr, cg, cb] = vegetationSeabedColor({
-				seabed: world.seabed,
-				region: r,
-				base: vegetationSatelliteColor(
-					world.isLand[r] !== 0,
-					satelliteTemperature[r],
-					satelliteRainfall[r],
-				),
-			})
+			const [cr, cg, cb] = satelliteColor(r)
 			rgb[3 * r] = cr
 			rgb[3 * r + 1] = cg
 			rgb[3 * r + 2] = cb
@@ -907,11 +911,7 @@ export function computeRegionColors({
 		return rgb
 	}
 
-	if (
-		colorMode === "dangerZones" &&
-		dangerSubMode === "tidal" &&
-		world.tidalRange
-	) {
+	if (colorMode === "tidalRange" && world.tidalRange) {
 		for (let r = 0; r < N; r++) {
 			const [cr, cg, cb] = isLandRegion(r)
 				? TIDAL_LAND_COLOR
@@ -923,12 +923,12 @@ export function computeRegionColors({
 		return rgb
 	}
 
-	if (colorMode === "dangerZones" && world.hazards) {
+	if (isHazardColorMode(colorMode) && world.hazards) {
 		const isOcean = (r: number) => isOceanRegion(r)
 		for (let r = 0; r < N; r++) {
 			if (isOcean(r)) {
 				const [cr, cg, cb] =
-					dangerSubMode === "volcanic"
+					colorMode === "volcanic"
 						? volcanicOceanColor(world.hazards.volcano[r] ?? 0)
 						: OCEAN_LIGHT_BLUE
 				rgb[3 * r] = cr
@@ -937,13 +937,13 @@ export function computeRegionColors({
 				continue
 			}
 			let landColor: [number, number, number]
-			if (dangerSubMode === "cyclone") {
+			if (colorMode === "cyclone") {
 				const risk = world.cycloneRisk?.[r] ?? 0
 				landColor = cycloneLandColor(risk)
-			} else if (dangerSubMode === "tornado") {
+			} else if (colorMode === "tornado") {
 				const risk = world.tornadoRisk?.[r] ?? 0
 				landColor = tornadoLandColor(risk)
-			} else if (dangerSubMode === "volcanic") {
+			} else if (colorMode === "volcanic") {
 				const score = world.hazards.volcano[r] ?? 0
 				landColor = volcanicLandColor(score)
 			} else {
@@ -961,63 +961,6 @@ export function computeRegionColors({
 		return rgb
 	}
 
-	if (colorMode === "nations" && world.provinces) {
-		if (nationMode === "provinces" || nationMode === "earthProvinces") {
-			const { regionProvince, colors: provColors, desolate } = world.provinces
-			for (let r = 0; r < N; r++) {
-				const p = regionProvince[r]
-				if (p < 0) {
-					const [cr, cg, cb] = oceanRgb(r)
-					rgb[3 * r] = cr
-					rgb[3 * r + 1] = cg
-					rgb[3 * r + 2] = cb
-				} else if (desolate[p]) {
-					rgb[3 * r] = 0.35
-					rgb[3 * r + 1] = 0.33
-					rgb[3 * r + 2] = 0.32
-				} else {
-					const [cr, cg, cb] = darkenPoliticalAtElevation(
-						[provColors[3 * p], provColors[3 * p + 1], provColors[3 * p + 2]],
-						world.elevation_km[r],
-					)
-					rgb[3 * r] = cr
-					rgb[3 * r + 1] = cg
-					rgb[3 * r + 2] = cb
-				}
-			}
-			return rgb
-		}
-	}
-
-	if (
-		(colorMode === "provinces" || colorMode === "earthProvinces") &&
-		world.provinces
-	) {
-		const { regionProvince, colors: provColors, desolate } = world.provinces
-		for (let r = 0; r < N; r++) {
-			const p = regionProvince[r]
-			if (p < 0) {
-				const [cr, cg, cb] = oceanRgb(r)
-				rgb[3 * r] = cr
-				rgb[3 * r + 1] = cg
-				rgb[3 * r + 2] = cb
-			} else if (desolate[p]) {
-				rgb[3 * r] = 0.35
-				rgb[3 * r + 1] = 0.33
-				rgb[3 * r + 2] = 0.32
-			} else {
-				const [cr, cg, cb] = darkenPoliticalAtElevation(
-					[provColors[3 * p], provColors[3 * p + 1], provColors[3 * p + 2]],
-					world.elevation_km[r],
-				)
-				rgb[3 * r] = cr
-				rgb[3 * r + 1] = cg
-				rgb[3 * r + 2] = cb
-			}
-		}
-		return rgb
-	}
-
 	if (
 		(colorMode === "population" ||
 			colorMode === "realPopulation" ||
@@ -1026,53 +969,18 @@ export function computeRegionColors({
 	) {
 		const { regionProvince, desolate } = world.provinces
 		const populationVariant = getDataVariant(colorMode)
-		const pop =
-			populationMode === "density"
-				? populationVariant === "observed"
-					? world.realPopulation?.population
-					: world.population?.population
-				: world.population?.population
-		const urbanPop = world.realUrbanPopulation?.population
-		let maxAbsDensityDiff = 0
-		if (
-			populationMode === "density" &&
-			populationVariant === "diff" &&
-			world.realPopulation?.difference
-		) {
-			for (let i = 0; i < world.provinces.count; i++) {
-				if (!desolate[i]) {
-					const d = getProvincePopulationDensity(
-						world,
-						i,
-						world.realPopulation.difference[i],
-					)
-					const absD = Math.abs(d)
-					if (absD > maxAbsDensityDiff) maxAbsDensityDiff = absD
-				}
-			}
-		}
-		const developmentValues = world.development
-		let minDevelopment = 0
-		let maxDevelopment = 0
-		if (populationMode === "development" && developmentValues) {
-			for (let i = 0; i < world.provinces.count; i++) {
-				if (desolate[i]) continue
-				minDevelopment = Math.min(minDevelopment, developmentValues[i])
-				maxDevelopment = Math.max(maxDevelopment, developmentValues[i])
-			}
-		}
+		const headcounts = isHeadcountMode(populationMode)
+			? getHeadcounts({
+					world,
+					populationMode,
+					variant: populationVariant,
+					provinceNation,
+				})
+			: null
 		const techLevels =
 			populationMode === "techLevel"
 				? (world.techLevel ?? world.population?.techLevel)
 				: undefined
-		let maxUrbanPopulation = 0
-		if (populationMode === "urban" && urbanPop) {
-			for (let i = 0; i < world.provinces.count; i++) {
-				if (!desolate[i] && urbanPop[i] > maxUrbanPopulation) {
-					maxUrbanPopulation = urbanPop[i]
-				}
-			}
-		}
 		const arrivalYears =
 			populationMode === "migration" ? getArrivalRampYears(world) : undefined
 		const farming =
@@ -1089,10 +997,6 @@ export function computeRegionColors({
 				? getArrivalScale({ years: farming.farmingYear, desolate })
 				: { min: 0, span: 0 }
 		const neutralArrival = [0.35, 0.33, 0.32]
-		const invAbsDiffMax = maxAbsDensityDiff > 0 ? 1 / maxAbsDensityDiff : 0
-		const developmentRange = maxDevelopment - minDevelopment
-		const invDevelopmentRange = developmentRange > 0 ? 1 / developmentRange : 0
-		const invUrbanMax = maxUrbanPopulation > 0 ? 1 / maxUrbanPopulation : 0
 		for (let r = 0; r < N; r++) {
 			const p = regionProvince[r]
 			if (p < 0) {
@@ -1111,41 +1015,15 @@ export function computeRegionColors({
 				rgb[3 * r + 1] = cg
 				rgb[3 * r + 2] = cb
 			} else {
-				if (
-					populationMode === "density" &&
-					populationVariant !== "diff" &&
-					pop
-				) {
-					const [cr, cg, cb] = populationDensityColor(
-						getProvincePopulationDensity(world, p, pop[p]),
-					)
-					rgb[3 * r] = cr
-					rgb[3 * r + 1] = cg
-					rgb[3 * r + 2] = cb
-				} else if (
-					populationMode === "density" &&
-					populationVariant === "diff" &&
-					world.realPopulation?.difference
-				) {
-					const [cr, cg, cb] = populationDifferenceColor(
-						getProvincePopulationDensity(
-							world,
-							p,
-							world.realPopulation.difference[p],
-						) * invAbsDiffMax,
-					)
-					rgb[3 * r] = cr
-					rgb[3 * r + 1] = cg
-					rgb[3 * r + 2] = cb
-				} else if (populationMode === "urban" && urbanPop) {
-					const [cr, cg, cb] = populationColor(urbanPop[p] * invUrbanMax)
-					rgb[3 * r] = cr
-					rgb[3 * r + 1] = cg
-					rgb[3 * r + 2] = cb
-				} else if (populationMode === "development" && developmentValues) {
-					const [cr, cg, cb] = developmentColor(
-						(developmentValues[p] - minDevelopment) * invDevelopmentRange,
-					)
+				if (headcounts) {
+					const value = headcounts.values[p]
+					const [cr, cg, cb] = !Number.isFinite(value)
+						? [0.35, 0.33, 0.32]
+						: populationVariant === "diff"
+							? populationDifferenceColor(value * headcounts.scale)
+							: populationMode === "density"
+								? populationDensityColor(value)
+								: populationColor(value * headcounts.scale)
 					rgb[3 * r] = cr
 					rgb[3 * r + 1] = cg
 					rgb[3 * r + 2] = cb
@@ -1218,33 +1096,6 @@ export function computeRegionColors({
 								world.cultures.colors[3 * cultureIdx],
 								world.cultures.colors[3 * cultureIdx + 1],
 								world.cultures.colors[3 * cultureIdx + 2],
-							],
-							world.elevation_km[r],
-						)
-						rgb[3 * r] = cr
-						rgb[3 * r + 1] = cg
-						rgb[3 * r + 2] = cb
-					}
-				} else if (populationMode === "heritage") {
-					const cultureIdx = world.cultures?.assignment[p] ?? -1
-					const heritageIdx =
-						cultureIdx >= 0
-							? (world.heritages?.assignment[cultureIdx] ?? -1)
-							: -1
-					if (heritageIdx < 0 || !world.heritages) {
-						const [cr, cg, cb] = darkenPartitionAtElevation(
-							[0.35, 0.33, 0.32],
-							world.elevation_km[r],
-						)
-						rgb[3 * r] = cr
-						rgb[3 * r + 1] = cg
-						rgb[3 * r + 2] = cb
-					} else {
-						const [cr, cg, cb] = darkenPartitionAtElevation(
-							[
-								world.heritages.colors[3 * heritageIdx],
-								world.heritages.colors[3 * heritageIdx + 1],
-								world.heritages.colors[3 * heritageIdx + 2],
 							],
 							world.elevation_km[r],
 						)

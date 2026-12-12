@@ -1,46 +1,25 @@
 import type { GenesisViewMode } from "@/ui/genesis/renderer"
-import type { ClimateLayerMode, ColorMode } from "@/ui/genesis/shared/colors"
+import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import type {
 	ElevationSubMode,
+	GeologySubMode,
 	NationMapMode,
+	OceanSubMode,
 	ReligionMapMode,
 	SocietyMapMode,
+	TerrainView,
 	TitleBorderTier,
 } from "@/ui/genesis/shared/map-modes"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 
 export type MeasureMode = "off" | "ruler" | "pathfinding"
-export type DangerSubMode =
-	| "earthquake"
-	| "volcanic"
-	| "cyclone"
-	| "tornado"
-	| "tidal"
-export type VegetationSubMode = "base" | "maps" | "satellite"
-export type ClimateSubMode =
-	| "basic"
-	| "pasta"
-	| "koppen"
-	| "eu5"
-	| ClimateLayerMode
-export type TopographySubMode =
-	| "classification"
-	| "slope"
-	| "waterTable"
-	| "wetlands"
-	| "shore"
-	| "eu5"
-export type ExportWidthPreset =
-	| "4096"
-	| "8192"
-	| "16384"
-	| "32768"
-	| "webgcm"
-	| "webgcm-native"
-	| "terran"
+export type DangerSubMode = "earthquake" | "volcanic"
+export type VegetationSubMode = "natural" | "maps" | "satellite"
+export type ZoneSubMode = "basic" | "pasta" | "koppen"
+export type ExportWidthPreset = "4096" | "8192" | "16384" | "32768"
 export interface LabelMode {
 	nations: boolean
 	dynasty: boolean
@@ -52,6 +31,8 @@ export interface LabelMode {
 	script: boolean
 	heraldry: boolean
 }
+
+export type SettingsSection = "none" | "layers" | "clock" | "data" | "export"
 
 export interface OverlayControlsProps {
 	overlaysExpanded: boolean
@@ -68,8 +49,6 @@ export interface OverlayControlsProps {
 		seaKm: number
 		travelDays: number
 	} | null
-	showWireframe: boolean
-	setShowWireframe: (v: boolean) => void
 	showRivers: boolean
 	setShowRivers: (v: boolean) => void
 	showClouds: boolean
@@ -85,6 +64,7 @@ export interface OverlayControlsProps {
 	hasGroundwater: boolean
 	hasShore: boolean
 	hasKarst: boolean
+	hasRock: boolean
 	showCaves: boolean
 	setShowCaves: (v: boolean) => void
 	hasDeposits: boolean
@@ -95,8 +75,6 @@ export interface OverlayControlsProps {
 	showOceanCurrents: boolean
 	setShowOceanCurrents: (v: boolean) => void
 	showGrid: boolean
-	showCoordinateTicks: boolean
-	setShowCoordinateTicks: (v: boolean) => void
 	showWeatherBadges: boolean
 	setShowWeatherBadges: (v: boolean) => void
 	setShowGrid: (v: boolean) => void
@@ -129,8 +107,6 @@ export interface OverlayControlsProps {
 	draftMapProjectionLatitude: number
 	setDraftMapProjectionLatitude: (v: number) => void
 	setMapProjectionLatitude: (v: number) => void
-	debugMapModes: boolean
-	setDebugMapModes: (v: boolean) => void
 	colorMode: ColorMode
 	setColorMode: (v: ColorMode) => void
 	dataVariant: DataVariant
@@ -152,19 +128,25 @@ export interface OverlayControlsProps {
 	daysPerYear: number
 	vegetationSubMode: VegetationSubMode
 	setVegetationSubMode: (v: VegetationSubMode) => void
-	climateSubMode: ClimateSubMode
-	setClimateSubMode: (v: ClimateSubMode) => void
+	zoneSubMode: ZoneSubMode
+	setZoneSubMode: (v: ZoneSubMode) => void
 	elevationSubMode: ElevationSubMode
 	setElevationSubMode: (v: ElevationSubMode) => void
-	topographySubMode: TopographySubMode
-	setTopographySubMode: (v: TopographySubMode) => void
+	setTerrainView: (v: TerrainView) => void
+	geologySubMode: GeologySubMode
+	setGeologySubMode: (v: GeologySubMode) => void
+	oceanSubMode: OceanSubMode
+	setOceanSubMode: (v: OceanSubMode) => void
 	dangerSubMode: DangerSubMode
 	setDangerSubMode: (v: DangerSubMode) => void
 	hasCycloneRisk: boolean
 	hasTornadoRisk: boolean
 	hasTidalRisk: boolean
-	exportExpanded?: boolean
-	setExportExpanded?: (v: boolean | ((prev: boolean) => boolean)) => void
+	hasHazards: boolean
+	showEruptions: boolean
+	setShowEruptions: (v: boolean) => void
+	showQuakes: boolean
+	setShowQuakes: (v: boolean) => void
 	exportWidthPreset: ExportWidthPreset
 	setExportWidthPreset: (v: ExportWidthPreset) => void
 	exportCenterLongitude: number
@@ -189,10 +171,6 @@ export interface EconomyModeSectionProps {
 	populationMode: SocietyMapMode
 	setPopulationMode: (value: SocietyMapMode) => void
 	setColorMode: (value: ColorMode) => void
-	economyExpanded: boolean
-	setEconomyExpanded: (
-		value: boolean | ((previous: boolean) => boolean),
-	) => void
 	hasMarkets: boolean
 	isEarthImport: boolean
 	tradeGoodsView: TradeGoodsView
@@ -219,4 +197,8 @@ export interface PopulationModeSectionProps {
 	availableModes: ReadonlyArray<SocietyMapMode>
 	showMigrationRoutes: boolean
 	setShowMigrationRoutes: (value: boolean) => void
+	religionMode: ReligionMapMode
+	setReligionMode: (value: ReligionMapMode) => void
+	labelMode: LabelMode
+	setLabelMode: (value: LabelMode) => void
 }

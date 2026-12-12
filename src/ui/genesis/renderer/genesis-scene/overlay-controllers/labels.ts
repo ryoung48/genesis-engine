@@ -271,7 +271,6 @@ export function createLabelsController(
 				scripts,
 				ctx.nationScriptTextureCache,
 				ctx.pendingNationScriptTextureQueue,
-				ctx.camera,
 				nationScriptPools.globe,
 				labelCullingEnabled,
 				ctx.elevationVisible,

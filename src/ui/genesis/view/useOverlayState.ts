@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react"
 import type {
-	ClimateSubMode,
+	DangerSubMode,
 	LabelMode,
 	MeasureMode,
-	TopographySubMode,
 	VegetationSubMode,
+	ZoneSubMode,
 } from "@/ui/genesis/controls/OverlayControls"
 import { VIEW_PREFS_STORAGE_KEY } from "@/ui/genesis/generation/defaults"
 import {
@@ -24,15 +24,17 @@ import {
 } from "@/ui/genesis/shared/data-variant"
 import type {
 	ElevationSubMode,
+	GeologySubMode,
 	NationMapMode,
+	OceanSubMode,
 	ReligionMapMode,
 	SocietyMapMode,
+	TerrainView,
 } from "@/ui/genesis/shared/map-modes"
 import {
 	type EconomyMapMode,
-	getMapModePrimary,
+	isClimateColorMode,
 	isEconomyMapMode,
-	syncLabelModeToMapMode,
 } from "@/ui/genesis/shared/map-modes"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 import type { OverlayStateInput } from "@/ui/genesis/view/types"
@@ -57,15 +59,11 @@ export function useOverlayState(input: OverlayStateInput) {
 		setDataVariant(next)
 		setColorMode((current) => applyDataVariant(getBaseMapMode(current), next))
 	}, [])
-	const [geographyMode, setGeographyMode] = useState<ColorMode>(
-		initialViewPrefs.geographyMode,
-	)
-	const [lastSocietyColorMode, setLastSocietyColorMode] = useState<ColorMode>(
-		initialViewPrefs.lastSocietyColorMode,
+	const [lastClimateColorMode, setLastClimateColorMode] = useState<ColorMode>(
+		initialViewPrefs.lastClimateColorMode,
 	)
 	useEffect(() => {
-		if (getMapModePrimary(colorMode) === "society")
-			setLastSocietyColorMode(colorMode)
+		if (isClimateColorMode(colorMode)) setLastClimateColorMode(colorMode)
 	}, [colorMode])
 	const [nationMode, setNationMode] = useState<NationMapMode>(
 		initialViewPrefs.nationMode,
@@ -130,13 +128,7 @@ export function useOverlayState(input: OverlayStateInput) {
 	)
 
 	// Overlay state
-	const [showWireframe, setShowWireframe] = useState(
-		initialViewPrefs.showWireframe,
-	)
 	const [showGrid, setShowGrid] = useState(initialViewPrefs.showGrid)
-	const [showCoordinateTicks, setShowCoordinateTicks] = useState(
-		initialViewPrefs.showCoordinateTicks,
-	)
 	const [showWeatherBadges, setShowWeatherBadges] = useState(
 		initialViewPrefs.showWeatherBadges,
 	)
@@ -163,6 +155,10 @@ export function useOverlayState(input: OverlayStateInput) {
 		initialViewPrefs.showWaterSymbols,
 	)
 	const [showCaves, setShowCaves] = useState(initialViewPrefs.showCaves)
+	const [showEruptions, setShowEruptions] = useState(
+		initialViewPrefs.showEruptions,
+	)
+	const [showQuakes, setShowQuakes] = useState(initialViewPrefs.showQuakes)
 	const [depositsView, setDepositsView] = useState(
 		initialViewPrefs.depositsView,
 	)
@@ -182,16 +178,6 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [labelMode, setLabelMode] = useState<LabelMode>(
 		initialViewPrefs.labelMode,
 	)
-	useEffect(() => {
-		setLabelMode((prev) =>
-			syncLabelModeToMapMode({
-				labelMode: prev,
-				colorMode,
-				nationMode,
-				societyMode,
-			}),
-		)
-	}, [nationMode, colorMode, societyMode])
 	useEffect(() => {
 		setLabelMode((prev) =>
 			prev.settlements === showInfrastructure
@@ -223,20 +209,23 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [vegetationSubMode, setVegetationSubMode] = useState<VegetationSubMode>(
 		initialViewPrefs.vegetationSubMode,
 	)
-	const [climateSubMode, setClimateSubMode] = useState<ClimateSubMode>(
-		initialViewPrefs.climateSubMode,
+	const [zoneSubMode, setZoneSubMode] = useState<ZoneSubMode>(
+		initialViewPrefs.zoneSubMode,
+	)
+	const [geologySubMode, setGeologySubMode] = useState<GeologySubMode>(
+		initialViewPrefs.geologySubMode,
 	)
 	const [elevationSubMode, setElevationSubMode] = useState<ElevationSubMode>(
 		initialViewPrefs.elevationSubMode,
 	)
-	const [topographySubMode, setTopographySubMode] = useState<TopographySubMode>(
-		initialViewPrefs.topographySubMode,
+	const [terrainView, setTerrainView] = useState<TerrainView>(
+		initialViewPrefs.terrainView,
 	)
-	const [dangerSubMode, setDangerSubMode] = useState<
-		"earthquake" | "volcanic" | "cyclone" | "tornado" | "tidal"
-	>(initialViewPrefs.dangerSubMode)
-	const [debugMapModes, setDebugMapModes] = useState(
-		initialViewPrefs.debugMapModes,
+	const [dangerSubMode, setDangerSubMode] = useState<DangerSubMode>(
+		initialViewPrefs.dangerSubMode,
+	)
+	const [oceanSubMode, setOceanSubMode] = useState<OceanSubMode>(
+		initialViewPrefs.oceanSubMode,
 	)
 
 	const [measureMode, setMeasureModeState] = useState<MeasureMode>(
@@ -254,8 +243,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		if (typeof window === "undefined") return
 		const prefs: StoredViewPrefs = {
 			colorMode,
-			geographyMode,
-			lastSocietyColorMode,
+			lastClimateColorMode,
 			nationMode,
 			societyMode,
 			religionMode,
@@ -270,9 +258,7 @@ export function useOverlayState(input: OverlayStateInput) {
 			showSolarSystemBodyNames,
 			showSolarSystemBodyMarkers,
 			solarSystemTrailDegrees,
-			showWireframe,
 			showGrid,
-			showCoordinateTicks,
 			showWeatherBadges,
 			showNationBorders,
 			showDistrictBorders,
@@ -285,6 +271,8 @@ export function useOverlayState(input: OverlayStateInput) {
 			showWindArrows,
 			showWaterSymbols,
 			showCaves,
+			showEruptions,
+			showQuakes,
 			depositsView,
 			tradeGoodsView,
 			showOceanCurrents,
@@ -295,7 +283,6 @@ export function useOverlayState(input: OverlayStateInput) {
 			unitSystem,
 			mapProjectionLatitude,
 			exportCenterLongitude,
-			debugMapModes,
 			measureMode,
 			pathfindingLand,
 			pathfindingSea,
@@ -307,9 +294,11 @@ export function useOverlayState(input: OverlayStateInput) {
 			clockMonthMode,
 			clockMonth,
 			vegetationSubMode,
-			climateSubMode,
+			zoneSubMode,
 			elevationSubMode,
-			topographySubMode,
+			geologySubMode,
+			oceanSubMode,
+			terrainView,
 			dangerSubMode,
 		}
 		window.localStorage.setItem(
@@ -350,20 +339,19 @@ export function useOverlayState(input: OverlayStateInput) {
 		clockMonthMode,
 		clockMonth,
 		vegetationSubMode,
-		climateSubMode,
+		zoneSubMode,
 		elevationSubMode,
-		topographySubMode,
+		geologySubMode,
+		oceanSubMode,
+		terrainView,
 		dangerSubMode,
-		debugMapModes,
-		geographyMode,
-		lastSocietyColorMode,
+		lastClimateColorMode,
 		mapProjectionLatitude,
 		nationMode,
 		overlaysExpanded,
 		societyMode,
 		religionMode,
 		showGrid,
-		showCoordinateTicks,
 		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
@@ -379,10 +367,11 @@ export function useOverlayState(input: OverlayStateInput) {
 		showWindArrows,
 		showWaterSymbols,
 		showCaves,
+		showEruptions,
+		showQuakes,
 		depositsView,
 		tradeGoodsView,
 		showOceanCurrents,
-		showWireframe,
 		unitSystem,
 		viewMode,
 		measureMode,
@@ -393,7 +382,7 @@ export function useOverlayState(input: OverlayStateInput) {
 	])
 
 	return {
-		climateSubMode,
+		zoneSubMode,
 		clockCurrent,
 		clockDay,
 		clockHour,
@@ -403,12 +392,12 @@ export function useOverlayState(input: OverlayStateInput) {
 		colorMode,
 		dangerSubMode,
 		dataVariant,
-		debugMapModes,
 		draftMapProjectionLatitude,
 		elevationSubMode,
+		geologySubMode,
+		oceanSubMode,
 		exportCenterLongitude,
-		geographyMode,
-		lastSocietyColorMode,
+		lastClimateColorMode,
 		lastEconomyMode,
 		handleSetDataVariant,
 		labelMode,
@@ -420,7 +409,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		pathfindingSea,
 		societyMode,
 		religionMode,
-		setClimateSubMode,
+		setZoneSubMode,
 		setClockCurrent,
 		setClockDay,
 		setClockHour,
@@ -430,12 +419,12 @@ export function useOverlayState(input: OverlayStateInput) {
 		setColorMode,
 		setDangerSubMode,
 		setDataVariant,
-		setDebugMapModes,
 		setDraftMapProjectionLatitude,
 		setElevationSubMode,
+		setGeologySubMode,
+		setOceanSubMode,
 		setExportCenterLongitude,
 		setGeographyColorMode,
-		setGeographyMode,
 		setLabelMode,
 		setMapProjectionLatitude,
 		setMeasureModeState,
@@ -451,7 +440,6 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowDaylight,
 		setShowElevation,
 		setShowGrid,
-		setShowCoordinateTicks,
 		setShowWeatherBadges,
 		setShowInfrastructure,
 		setShowMigrationRoutes,
@@ -470,13 +458,14 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowWindArrows,
 		setShowWaterSymbols,
 		setShowCaves,
+		setShowEruptions,
+		setShowQuakes,
 		setDepositsView,
 		setTradeGoodsView,
-		setShowWireframe,
 		setSolarSystemControlsExpanded,
 		setSolarSystemTrailDegrees,
 		setSolarSystemViewActive,
-		setTopographySubMode,
+		setTerrainView,
 		setUnitSystem,
 		setVegetationSubMode,
 		setViewMode,
@@ -486,7 +475,6 @@ export function useOverlayState(input: OverlayStateInput) {
 		showDaylight,
 		showElevation,
 		showGrid,
-		showCoordinateTicks,
 		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
@@ -505,13 +493,14 @@ export function useOverlayState(input: OverlayStateInput) {
 		showWindArrows,
 		showWaterSymbols,
 		showCaves,
+		showEruptions,
+		showQuakes,
 		depositsView,
 		tradeGoodsView,
-		showWireframe,
 		solarSystemControlsExpanded,
 		solarSystemTrailDegrees,
 		solarSystemViewActive,
-		topographySubMode,
+		terrainView,
 		unitSystem,
 		vegetationSubMode,
 		viewMode,

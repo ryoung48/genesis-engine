@@ -81,16 +81,16 @@ function applyMainWorldViewToMoon(
 	originalMoon: MoonBody,
 ): MoonBody {
 	const {
-		orbitalDistanceAU: _orbitalDistanceAU,
-		gravityG: _gravityG,
-		moons: _moons,
-		seed: _seed,
-		rings: _rings,
+		orbitalDistanceAU,
+		gravityG,
+		moons,
+		seed,
+		rings,
 		// orbitalPeriodDays/zone on the view are star-relative (see
 		// updateBodyOrbitalDistance); a moon's own are planet-relative -- keep
 		// the moon's rather than writing the view's projection back.
-		orbitalPeriodDays: _orbitalPeriodDays,
-		zone: _zone,
+		orbitalPeriodDays,
+		zone,
 		...moonFields
 	} = updatedView
 	return { ...originalMoon, ...moonFields }

@@ -24,7 +24,7 @@ import type { CloudDisplay } from "@/ui/genesis/renderer/clouds/types"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
-import type { WeatherBadge } from "@/ui/genesis/shared/weather-display/types"
+import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type {
 	OrbitAddress,
 	SolarSystemOverlayParams,
@@ -270,6 +270,13 @@ export interface RealmBordersSpec {
 	layers: RealmBorderLayer[]
 }
 
+export interface MapMeasurementLabelParams {
+	anchors: [number, number, number][]
+	project: GenesisScene["projectToScreen"]
+	width: number
+	height: number
+}
+
 export interface GenesisScene {
 	showTerrainPreview(geometry: PreparedGeometry): void
 	dispose(): void
@@ -298,10 +305,9 @@ export interface GenesisScene {
 	/** Pass null to clear the highlight (e.g. no org wiki page open). */
 	setOrganizationHighlight(spec: OrgHighlightSpec | null): void
 	setViewMode(mode: GenesisViewMode): void
-	setWireframeVisible(visible: boolean): void
 	setGridVisible(visible: boolean): void
-	setCoordinateTicksVisible(visible: boolean): void
-	setWeatherBadges(badges: WeatherBadge[] | null): void
+	setWeatherBadges(badges: MapBadge[] | null): void
+	setHazardBadges(badges: MapBadge[] | null): void
 	setMapCenterLongitude(longitudeDeg: number): void
 	setMapProjectionLatitude(latitudeDeg: number): void
 	commitMapCenterLongitude(): void
@@ -545,14 +551,6 @@ export interface BuildEu4OccupationStripesMapParams {
 	viewMode: GenesisViewMode
 	visible: boolean
 	z: number
-}
-
-export interface BuildMapWireframeParams {
-	world: SerializedGenesisWorld
-	centerLongitudeDeg: number
-	projectionLatitudeDeg: number
-	wireframeVisible: boolean
-	viewMode: GenesisViewMode
 }
 
 export interface CollectNationBorderMapPositionsParams {
