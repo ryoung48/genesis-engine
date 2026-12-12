@@ -41,7 +41,7 @@ export function createLightingController(
 	}
 
 	function applyGlobeOrientation(subSolarLatRad: number, spinAngle: number) {
-		// Obliquity: north pole tips toward sun (+X) by subSolarLatRad → Y rotation
+		// Obliquity: north pole tips toward sun (+X) by subSolarLatRad  Y rotation
 		const obliquityQ = new THREE.Quaternion().setFromAxisAngle(
 			Y_AXIS,
 			subSolarLatRad,
@@ -72,7 +72,7 @@ export function createLightingController(
 		const oblRad = (obliquityDeg * Math.PI) / 180
 		const subSolarLat =
 			month === 0 ? 0 : oblRad * Math.sin((2 * Math.PI * (month - 4)) / 12)
-		// Spin angle: offset by π so noon (timeOfDay=hoursPerDay/2) faces +X (sun)
+		// Spin angle: offset by � so noon (timeOfDay=hoursPerDay/2) faces +X (sun)
 		const spinAngle = Math.PI + 2 * Math.PI * (timeOfDay / (hoursPerDay || 24))
 		ctx.currentSunHoursPerDay = hoursPerDay || 24
 		applyGlobeOrientation(subSolarLat, spinAngle)

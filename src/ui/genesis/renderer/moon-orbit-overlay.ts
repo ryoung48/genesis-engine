@@ -75,13 +75,13 @@ export function mod2pi(angle: number): number {
 /**
  * Builds perifocal unit vectors P and Q in the equatorial frame.
  *
- * The globe uses Z-up geography: x = r·cos(lat)·cos(lon),
- * y = r·cos(lat)·sin(lon), z = r·sin(lat).  North pole = +Z,
+ * The globe uses Z-up geography: x = r�cos(lat)�cos(lon),
+ * y = r�cos(lat)�sin(lon), z = r�sin(lat).  North pole = +Z,
  * equatorial plane = XY.  This matches the standard orbital mechanics
  * convention (Z-up), so we use the textbook rotation directly:
- *   R_z(Î©) · R_x(i) · R_z(Ï‰)
+ *   R_z(Ic) � R_x(i) � R_z(I%)
  *
- * P points toward periapsis; Q is 90° ahead in the orbit direction.
+ * P points toward periapsis; Q is 90� ahead in the orbit direction.
  */
 export function perifocalBasis(
 	OmegaRad: number,
@@ -127,7 +127,7 @@ export function orbitPoint(
 
 /**
  * Builds a moon sphere with optional lat/lon grid lines.
- * `tiltAxis` orients the axial tilt — anchored to the ascending node (not
+ * `tiltAxis` orients the axial tilt - anchored to the ascending node (not
  * periapsis), so it stays fixed as the moon's own periapsis is varied.
  */
 function buildMoonMesh(
@@ -198,12 +198,12 @@ function buildMoonMesh(
 		cloudsMesh.renderOrder = 2
 		mesh.add(cloudsMesh)
 	}
-	// SphereGeometry's poles sit on ±Y, but this scene's equatorial plane is
-	// XY (Z-north) — same quarter-turn the terrestrial/gas-giant meshes get
+	// SphereGeometry's poles sit on �Y, but this scene's equatorial plane is
+	// XY (Z-north) - same quarter-turn the terrestrial/gas-giant meshes get
 	// elsewhere in this renderer. Composed as a quaternion (pole correction
 	// first, tilt on top) rather than baked into the geometry, so the spin
-	// axis below — which spins in the mesh's local (pre-pole-correction) Y,
-	// matching the same convention setSpinHours uses for planets — still
+	// axis below - which spins in the mesh's local (pre-pole-correction) Y,
+	// matching the same convention setSpinHours uses for planets - still
 	// lines up with the true polar axis.
 	const poleQuat = new THREE.Quaternion().setFromAxisAngle(
 		new THREE.Vector3(1, 0, 0),
@@ -290,9 +290,9 @@ export interface MoonOrbitState {
 	 * full turn derived from `hours` and that moon's own rotation period. */
 	setSpinHours?(hours: number): void
 	/** Index of the moon whose mesh is (or contains) `object`, e.g. for
-	 * resolving a raycast hit back to a moon — null if no match. */
+	 * resolving a raycast hit back to a moon - null if no match. */
 	getMoonIndexForMesh?(object: THREE.Object3D): number | null
-	/** Re-billboards every visible moon name label to face the camera — see
+	/** Re-billboards every visible moon name label to face the camera - see
 	 * the same method on SolarSystemOverlayState for why this needs its own
 	 * per-frame hook. */
 	updateLabelOrientations?(camera: THREE.PerspectiveCamera): void
@@ -318,11 +318,11 @@ export function buildMoonOrbitOverlay(
 	showMoonNames: boolean = false,
 	showRealNames: boolean = false,
 	/** Real-name fallback for the first moon (index 0) when it has no
-	 * `name` of its own — e.g. "Luna" for the main world's default single
+	 * `name` of its own - e.g. "Luna" for the main world's default single
 	 * moon, which may still be unnamed in non-Sol procedural systems. */
 	firstMoonFallbackRealName?: string,
 	/** Whether to show a moon's own (procedurally generated or real) `name`
-	 * at all — unlike showRealNames (Sol-only real-name spoiler gate), this
+	 * at all - unlike showRealNames (Sol-only real-name spoiler gate), this
 	 * is true for any generated moon name, Sol or not. */
 	namesEnabled: boolean = false,
 	/** True in a procedurally generated system -- a classified, untextured
@@ -424,7 +424,7 @@ export function buildMoonOrbitOverlay(
 		const M0 = (moon.meanAnomalyAtEpochDeg * Math.PI) / 180
 
 		const { P, Q } = perifocalBasis(Omega, inc, omega)
-		// The tilt axis is deliberately NOT derived from omega (periapsis) —
+		// The tilt axis is deliberately NOT derived from omega (periapsis) -
 		// using the periapsis-relative Q here would lock the tilt direction
 		// to periapsis, so moving periapsis would drag the tilt axis along
 		// with it and the two could never be phased against each other (e.g.
@@ -511,7 +511,7 @@ export function buildMoonOrbitOverlay(
 			moonAtmosphereShells.push(moonAtmosphere)
 		}
 
-		// Name label — a translate-only anchor (not the moonMesh itself, which
+		// Name label - a translate-only anchor (not the moonMesh itself, which
 		// rotates via axial tilt + spin) so the label/leader don't inherit
 		// that rotation. Its position is kept in sync with moonMesh in setDay.
 		let nameLabelAnchor: THREE.Group | undefined
@@ -620,7 +620,7 @@ export function buildMoonOrbitOverlay(
 
 	function dispose() {
 		// troika Text's own dispose() releases its SDF glyph atlas/font
-		// ref-count too — the generic Mesh handling below only disposes the
+		// ref-count too - the generic Mesh handling below only disposes the
 		// geometry/material, which isn't enough for it.
 		for (const d of moonData) {
 			d.nameLabel?.dispose()
@@ -744,7 +744,7 @@ export function buildMoonOrbitOverlay(
 					}) / groupScale
 				: 0
 			// `group` carries the parent planet's axial tilt (premultiplied in
-			// once by the caller) — passing its quaternion here cancels that
+			// once by the caller) - passing its quaternion here cancels that
 			// rotation so the label still points toward the camera's own
 			// on-screen "up" rather than the tilted orbital plane's.
 			updateLabelPlacement(
