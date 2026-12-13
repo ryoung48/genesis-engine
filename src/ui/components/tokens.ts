@@ -209,6 +209,22 @@ export const uiTokens = {
 		body: "font-mono text-[9px] leading-relaxed text-slate-700",
 		note: "font-mono text-[8px] leading-relaxed text-slate-400",
 		page: "space-y-2 overflow-x-hidden",
+		featureHeader: "border-t-2",
+		headerMeta:
+			"flex min-w-0 flex-wrap items-baseline gap-x-2 [&_button:hover]:text-white [&_button:focus-visible]:text-white",
+		headerBack:
+			"inline-flex max-w-full items-center gap-1 hover:text-white focus-visible:text-white",
+		detailRows: "divide-y divide-slate-200/80 border-t border-slate-200/80",
+		detailRow:
+			"grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-baseline gap-x-2 py-0.5 [overflow-wrap:anywhere]",
+		detailTerm: "text-[11px] leading-tight text-slate-600",
+		detailValue: "font-mono text-[11px] leading-tight text-slate-900",
+		inlineGroup:
+			"grid grid-cols-[minmax(0,1fr)_minmax(0,3fr)] items-baseline gap-x-2 [overflow-wrap:anywhere]",
+		variantMark:
+			"inline-block size-1.5 rounded-full bg-indigo-600 align-middle",
+		entityList:
+			"flex flex-wrap gap-x-2.5 text-[11px] text-slate-700 [overflow-wrap:anywhere] [&>li]:max-w-full [&>li>button]:min-h-5",
 		stats: "mt-3 grid grid-cols-2 gap-x-3 gap-y-1",
 		rows: "space-y-1",
 		row: "flex items-baseline justify-between gap-2",
@@ -344,7 +360,9 @@ export const uiTokens = {
 		value: "font-mono text-[11px]",
 		valueSm: "font-mono text-[10px]",
 		title: "text-sm font-semibold tracking-tight",
+		titleSm: "text-[11px] font-semibold leading-tight",
 		hero: "text-[30px] leading-snug [font-family:var(--font-jedar)]",
+		heroCompact: "text-[22px] leading-tight [font-family:var(--font-jedar)]",
 	},
 } as const
 

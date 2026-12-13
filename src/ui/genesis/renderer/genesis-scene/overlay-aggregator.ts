@@ -24,6 +24,7 @@ export interface OverlayAggregatorControllerDeps {
 	rebuildEu4SettlementOverlay: () => void
 	rebuildTradeRouteOverlay: () => void
 	rebuildMigrationRoutes: () => void
+	rebuildTradeFlows: () => void
 	rebuildNationLabels: () => void
 	updateOverlayVisibility: () => void
 }
@@ -56,6 +57,8 @@ export function createOverlayAggregatorController(
 		disposeGroup(ctx.scene, ctx.mapInfrastructure)
 		disposeGroup(ctx.globeGroup, ctx.globeMigrationRoutes)
 		disposeGroup(ctx.scene, ctx.mapMigrationRoutes)
+		disposeGroup(ctx.globeGroup, ctx.globeTradeFlows)
+		disposeGroup(ctx.scene, ctx.mapTradeFlows)
 		disposeGroup(ctx.globeGroup, ctx.globeNationLabels)
 		disposeGroup(ctx.scene, ctx.mapNationLabels)
 		if (ctx.globeNationScripts) ctx.globeGroup.remove(ctx.globeNationScripts)
@@ -86,6 +89,9 @@ export function createOverlayAggregatorController(
 		ctx.mapInfrastructure = null
 		ctx.globeMigrationRoutes = null
 		ctx.mapMigrationRoutes = null
+		ctx.globeTradeFlows = null
+		ctx.mapTradeFlows = null
+		ctx.tradeFlowMaterials = []
 		ctx.globeNationLabels = null
 		ctx.mapNationLabels = null
 		ctx.globeNationScripts = null
@@ -126,6 +132,7 @@ export function createOverlayAggregatorController(
 		deps.rebuildEu4SettlementOverlay()
 		deps.rebuildTradeRouteOverlay()
 		deps.rebuildMigrationRoutes()
+		deps.rebuildTradeFlows()
 		deps.rebuildNationLabels()
 		deps.updateOverlayVisibility()
 	}

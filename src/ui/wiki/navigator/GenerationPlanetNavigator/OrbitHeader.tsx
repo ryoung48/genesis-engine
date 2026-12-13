@@ -51,7 +51,7 @@ export function OrbitHeader({
 					{headerAction}
 					{onClose ? (
 						<IconButton
-							tone="borderless"
+							tone="overlay"
 							size="xs"
 							onClick={onClose}
 							title="Hide generation panel"
@@ -83,10 +83,7 @@ export function OrbitHeader({
 								{breadcrumbs.map((crumb, index) => (
 									<React.Fragment key={`${crumb.label}-${index}`}>
 										{index > 0 ? <span>/</span> : null}
-										<InlineTextButton
-											onClick={crumb.onClick}
-											className="text-slate-500"
-										>
+										<InlineTextButton onClick={crumb.onClick}>
 											{crumb.label}
 										</InlineTextButton>
 									</React.Fragment>
@@ -154,7 +151,7 @@ export function OrbitHeader({
 								</span>
 							</div>
 							<IconButton
-								tone="borderless"
+								tone="overlay"
 								size="xs"
 								onClick={onSeedRandomize}
 								title="Randomize seed"
@@ -163,7 +160,7 @@ export function OrbitHeader({
 								<DiceMultipleOutlineIcon className="h-4 w-4" />
 							</IconButton>
 							<IconButton
-								tone="borderless"
+								tone="overlay"
 								size="xs"
 								onClick={onSeedSetEarth}
 								title="Set seed to Earth (Sol system)"

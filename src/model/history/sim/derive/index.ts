@@ -1,7 +1,9 @@
 import { CULTURE } from "@/model/history/sim/culture"
 import type {
 	DerivedSociety,
+	DeriveReligionMetadataParams,
 	DeriveSocietyParams,
+	ReligionMetadata,
 } from "@/model/history/sim/derive/types"
 import { GENDER_SYSTEM } from "@/model/history/sim/gender-system"
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
@@ -24,8 +26,7 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 	let heritages: DerivedSociety["heritages"]
 	let religions: DerivedSociety["religions"]
 	let religionFamilies: DerivedSociety["religionFamilies"]
-	let religionGender: DerivedSociety["religionGender"]
-	let religionTypes: DerivedSociety["religionTypes"]
+	let religionFamilySources: DerivedSociety["religionFamilySources"]
 	let nations: DerivedSociety["nations"]
 
 	const hasNations = TECH_LEVEL.hasNations({ leaderLevel: params.leaderLevel })
@@ -139,31 +140,11 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 					seed: params.seed,
 				})
 				religionFamilies = families.assignment
-				religionTypes = RELIGION.assignReligionTypes({
-					religionCount: religions!.count,
-					religionFamilies,
-					religionFamilyCount: families.count,
-					cultureToReligion: religions!.assignment,
-					cultureCount: cultures!.count,
-					provinceCount,
-					cultureAssignment: cultures!.assignment,
-					migrationWave: params.population?.migrationWave,
-					leaderLevel: params.leaderLevel,
-					seed: params.seed,
-				})
-				if (!params.isEarthImport)
-					religionGender = RELIGION_GENDER.assign({
-						religionTypes,
-						religionFamilies,
-						familyCount: families.count,
-						seed: params.seed,
-					})
-				cultures!.genderSystems = GENDER_SYSTEM.restrict({
-					systems: cultures!.genderSystems!,
-					cultureToReligion: religions!.assignment,
-					religionGender,
-					seed: params.seed,
-				})
+				const religionSources = religions.seeds
+				const cultureSources = cultures.seeds
+				religionFamilySources = families.seeds.map(
+					(religion) => cultureSources[religionSources[religion]],
+				)
 				religions!.colors = GRAPH_PARTITION.deriveChildColors({
 					childCount: religions!.count,
 					childToParent: religionFamilies,
@@ -196,11 +177,63 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 		heritages,
 		religions,
 		religionFamilies,
-		religionTypes,
-		religionGender,
+		religionFamilySources,
 	}
+}
+
+function deriveReligionMetadata({
+	society,
+	population,
+	urbanPopulation,
+	agrarianShare,
+	isEarthImport,
+	seed,
+}: DeriveReligionMetadataParams): ReligionMetadata {
+	const { cultures, religions, religionFamilies, religionFamilySources } =
+		society
+	if (!cultures || !religions || !religionFamilies || !religionFamilySources)
+		return { religionTypes: undefined, religionGender: undefined }
+	const sources = religionFamilySources.slice()
+	if (urbanPopulation) {
+		const largestUrbanPopulation = new Float32Array(sources.length)
+		for (let province = 0; province < urbanPopulation.length; province++) {
+			const urban = urbanPopulation[province]
+			if (urban <= 0) continue
+			const culture = cultures.assignment[province]
+			const family = religionFamilies[religions.assignment[culture]]
+			if (family >= 0 && urban > largestUrbanPopulation[family]) {
+				largestUrbanPopulation[family] = urban
+				sources[family] = province
+			}
+		}
+	}
+	const religionTypes = RELIGION.assignReligionTypes({
+		religionFamilies,
+		familySourceProvinces: sources,
+		provincePopulation: population?.population,
+		provinceTechLevel: population?.techLevel,
+		agrarianShare,
+		seed,
+	})
+	const religionGender = isEarthImport
+		? undefined
+		: RELIGION_GENDER.assign({
+				religionTypes,
+				religionFamilies,
+				familyCount: religionFamilySources.length,
+				seed,
+			})
+	if (cultures.genderSystems)
+		cultures.genderSystems = GENDER_SYSTEM.restrict({
+			systems: cultures.genderSystems,
+			cultureToReligion: religions.assignment,
+			religionGender,
+			seed,
+		})
+	return { religionTypes, religionGender }
 }
 
 export const SIM_DERIVE = {
 	deriveSociety,
+	deriveReligionMetadata,
 }

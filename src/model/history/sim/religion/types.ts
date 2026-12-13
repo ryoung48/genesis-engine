@@ -11,19 +11,14 @@ export interface ComputeReligionFamiliesParams {
 }
 
 export interface AssignReligionTypesParams {
-	religionCount: number
 	religionFamilies: Int32Array
-	religionFamilyCount: number
-	cultureToReligion: Int32Array
-	cultureCount: number
-	provinceCount: number
-	cultureAssignment: Int32Array
-	// [JUSTIFICATION] Population migration is not computed for every world-generation path.
-	migrationWave?: Float32Array
-	leaderLevel: number
+	familySourceProvinces: Int32Array
+	provincePopulation: Float32Array | undefined
+	agrarianShare: Float32Array | undefined
+	provinceTechLevel: Float32Array | undefined
 	seed: number
 }
 
 export interface TypeWeightsParams {
-	leaderLevel: number
+	techLevel: number
 }

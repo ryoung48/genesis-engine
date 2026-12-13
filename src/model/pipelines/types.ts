@@ -53,6 +53,7 @@ import type { GenesisVolcanism } from "@/model/geography/terrain/volcano-edifice
 import type { SphereMesh } from "@/model/mesh/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type { StageTiming } from "@/model/shared/timing/types"
+import type { Manufactures } from "@/model/society/economy/manufactures/types"
 import type { FarmingResult } from "@/model/society/farming/types"
 import type { RouteComputation } from "@/model/society/infrastructure/trade/routing/types"
 import type { LocationTradeGoods } from "@/model/society/infrastructure/trade/trade-goods/types"
@@ -138,6 +139,8 @@ export interface GenesisParams {
 
 export interface GenesisWorld {
 	routes: RouteComputation | null
+	manufactures: Manufactures | null
+	markets: Int32Array | null
 	farming: FarmingResult | null
 	mesh: SphereMesh
 	plates: TectonicPlate[]

@@ -1,6 +1,5 @@
 import { ROCK_KEY } from "@/model/geography/terrain/groundwater/rock-key"
 import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
-import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { SHORE_EXPOSURE } from "@/model/geography/terrain/shore/exposure"
 import { SHORE_MATERIAL } from "@/model/geography/terrain/shore/material"
 import { SHORE_RELIEF } from "@/model/geography/terrain/shore/relief"
@@ -146,11 +145,8 @@ function statistics({ layers, stageMs }: ShoreStatsParams): ShoreStats {
 }
 
 function classify({
-	mesh,
-	isLand,
-	openWater,
-	elevationKm,
-	planetRadiusKm,
+	coastal,
+	relief,
 	exposure,
 	rock,
 	youngKind,
@@ -162,16 +158,7 @@ function classify({
 	volcano,
 }: ShoreClassifyParams): ShoreResult {
 	const startedAt = performance.now()
-	const N = mesh.numRegions
-	const coastal = LANDMARKS.coastalLandMask({ mesh, isLand, openWater })
-	const relief = SHORE_RELIEF.classify({
-		mesh,
-		elevationKm,
-		isLand,
-		openWater,
-		coastal,
-		planetRadiusKm,
-	})
+	const N = coastal.length
 	const { material, volcanicSand } = SHORE_MATERIAL.classify({
 		coastal,
 		keyCode: ROCK_KEY.codes({ rock, youngKind }),

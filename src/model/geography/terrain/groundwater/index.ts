@@ -80,7 +80,7 @@ function compute(params: GroundwaterComputeParams): GroundwaterResult {
 		elevationKm,
 		isLand,
 		lakeKind,
-		openWater,
+		shoreRelief,
 		pastaClimate,
 		rivers,
 		surface,
@@ -132,7 +132,6 @@ function compute(params: GroundwaterComputeParams): GroundwaterResult {
 		planetRadiusKm,
 	})
 	const reliefM = new Float32Array(N)
-	const touchesSea = new Uint8Array(N)
 	const touchesLake = new Uint8Array(N)
 	const touchesSalt = new Uint8Array(N)
 	const shore = new Uint8Array(N)
@@ -151,7 +150,6 @@ function compute(params: GroundwaterComputeParams): GroundwaterResult {
 					touchesLake[r] = 1
 					if (lakeKind[nb] === LAKES.kindCode.salt) touchesSalt[r] = 1
 				}
-				if (openWater[nb]) touchesSea[r] = 1
 			} else if (pan[nb]) {
 				touchesLake[r] = 1
 				touchesSalt[r] = 1
@@ -320,7 +318,7 @@ function compute(params: GroundwaterComputeParams): GroundwaterResult {
 		slope,
 		tidalRange: params.tidalRange,
 		shelter: params.shelter,
-		touchesSea,
+		shoreRelief,
 		touchesLake,
 		touchesSalt,
 		seepShare: table.seepShare,

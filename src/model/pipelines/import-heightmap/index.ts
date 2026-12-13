@@ -5,6 +5,7 @@ import { COAST_DENSITY } from "@/model/geography/terrain/coast-density"
 import { EROSION } from "@/model/geography/terrain/erosion"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
+import { SIM_DERIVE } from "@/model/history/sim/derive"
 import { MESH } from "@/model/mesh"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import { REAL_EARTH_DATA } from "@/model/pipelines/import-heightmap/real-earth-data"
@@ -601,6 +602,14 @@ function importGenesisWorld({
 		post,
 		isLand,
 	})
+	const religionMetadata = SIM_DERIVE.deriveReligionMetadata({
+		society: provinceSociety,
+		population: post.population,
+		urbanPopulation: undefined,
+		agrarianShare: post.agrarianShare,
+		isEarthImport: true,
+		seed: genesisParams.seed,
+	})
 	TIMING.record({ stage: "Imported province society", startedAt: t0, timings })
 	TIMING.attach({
 		timings,
@@ -712,8 +721,7 @@ function importGenesisWorld({
 		heritages: provinceSociety.heritages,
 		religions: provinceSociety.religions,
 		religionFamilies: provinceSociety.religionFamilies,
-		religionTypes: provinceSociety.religionTypes,
-		religionGender: provinceSociety.religionGender,
+		...religionMetadata,
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
 		farming: post.farming,
@@ -722,6 +730,8 @@ function importGenesisWorld({
 		settlementWaterLandmarks: provinceSociety.settlementWaterLandmarks,
 		settlementPortRegions: provinceSociety.settlementPortRegions,
 		oceanCurrents: post.oceanCurrents,
+		manufactures: null,
+		markets: null,
 		continentCount: STATS.countContinents({ mesh, isLand }),
 		timings,
 	}

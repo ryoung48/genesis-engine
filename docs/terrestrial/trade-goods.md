@@ -106,10 +106,11 @@ Some goods only appear once the world's leading provinces reach a tech level (`G
 | copper, tin | 1 | copper smelting and bronze (Copper Age) |
 | iron | 2 | Iron Age |
 | coal | 2 | burnt as fuel in Han China |
-| saltpeter | 3 | gunpowder, Tang China (Early Middle Ages) |
 | oil and gas | 5 | first commercial wells, 1850s (Industrial Revolution) |
 
-Ages are the tech-level scale's descriptors (`society/tech-level`). Measured on seed 14963991 (2026-11-27): at the default target, no oil and gas and coal 0.85% of locations; at target 6, oil and gas 0.76% and coal 0.85%; at target 0.8, none of the six gated goods.
+Ages are the tech-level scale's descriptors (`society/tech-level`). Measured on seed 14963991 (2026-11-27): at the default target, no oil and gas and coal 0.85% of locations; at target 6, oil and gas 0.76% and coal 0.85%; at target 0.8, none of the gated goods.
+
+Mercury and saltpeter were dropped from the labels and every row after the table was built (2026-12-12): no made good in the [manufactures catalogue](economy/manufactures.md) uses them, and neither has direct demand. Their weight in a row goes to the row's other goods in proportion.
 
 ## Draw
 

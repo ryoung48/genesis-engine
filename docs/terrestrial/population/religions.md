@@ -1,14 +1,27 @@
 # Religions
 
-Scope: `:history`. Religion metadata is fixed at world generation. Its one simulation effect is the gender preference, which constrains culture gender systems.
+Scope: `:history`. Religion type is fixed at world generation and informs doctrine generation and the religious gender preference used to constrain culture gender systems.
 
 ## Placement and types
 
 Religions partition the culture adjacency graph, targeting six active cultures per religion. Families partition the religion adjacency graph, targeting three active religions per family. These partitions do not depend on the gender preference.
 
-Every family has one type: Animistic, Polytheistic, Dualistic, Monotheistic or Non-theistic. All its religions share that type. The leading TL selects a five-weight row by interpolating between eight anchor rows (leading TL 0.5, 0.84, 1.47, 2.26, 3.15, 4.4, 5.4, 7.8); the family's mean migration wave tilts late-settled families toward Animistic and early-settled families toward Monotheistic and Polytheistic. Government is not an input. A seed hash chooses the type without consuming engine randomness.
+Every family has one type. All its religions share that type. Its source is the province with the largest urban population in the family at the start date. When the family has no urban population, the generator follows the family's seed religion to its seed culture and then to that culture's seed province. A populated source where more than half the residents forage at the start date always produces an Animistic family. Foraging is the complement of farming plus herding.
 
-The rows in `src/model/history/sim/religion/index.ts` average the previous government priors over each anchor's government mix and multipliers, drop Non-religious and renormalize. Migration thresholds and multipliers retain the previous implementation's values.
+For other sources, the province's starting TL sets the odds by interpolation. A source with no tech value uses the first row. A seed hash draws from these percentages without consuming engine randomness.
+
+| Source TL | Animistic | Polytheistic | Dualistic | Monotheistic | Non-theistic |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.5 | 60 | 34 | 1 | 4 | 1 |
+| 1.0 | 35 | 52 | 2 | 9 | 2 |
+| 1.5 | 22 | 55 | 3 | 16 | 4 |
+| 2.0 | 14 | 52 | 4 | 23 | 7 |
+| 3.0 | 8 | 33 | 4 | 42 | 13 |
+| 4.0 | 5 | 21 | 4 | 49 | 21 |
+| 5.0 | 0 | 17 | 3 | 46 | 34 |
+| 7.8 | 0 | 8 | 2 | 45 | 45 |
+
+Family type is assigned at initialization and remains fixed as tech advances. A province inherits the type of its assigned family, so the foraging rule applies to the source province.
 
 ## Gender preference
 

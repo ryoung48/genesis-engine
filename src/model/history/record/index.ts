@@ -22,7 +22,6 @@ import type {
 	WarRecord,
 } from "@/model/history/record/types"
 import { FRAME } from "@/model/history/world-frame"
-import { MARKETS } from "@/model/history/world-frame/markets"
 import type {
 	NationFrame,
 	OrganizationFrame,
@@ -30,6 +29,7 @@ import type {
 	WarFrame,
 	WorldFrame,
 } from "@/model/history/world-frame/types"
+import { MARKETS } from "@/model/society/economy/markets"
 
 const MS_PER_DAY = 86_400_000
 

@@ -2,9 +2,7 @@ import { ChipGroup } from "@/ui/components/composites/ChipGroup"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
-import { InlineTextButton } from "@/ui/components/primitives/InlineTextButton"
 import { Surface } from "@/ui/components/primitives/Surface"
-import { Swatch } from "@/ui/components/primitives/Swatch"
 import { uiPalette, uiTokens } from "@/ui/components/tokens"
 import { renderStatGrid } from "@/ui/wiki/shared/ui-atoms"
 import {
@@ -125,21 +123,14 @@ const NO_COUNT_HISTORY: WikiCountHistoryPoint[] = []
 export function WarWikiPage({ war }: { war: WarWikiData }) {
 	return (
 		<div className="space-y-2 overflow-x-hidden">
+			<WikiPageHeader
+				title={war.name}
+				accent={uiPalette.war}
+				back={{ label: war.planetTitle, onClick: war.onBack }}
+				meta={war.dateRangeLabel}
+			/>
 			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<WikiPageHeader
-					title={war.name}
-					meta={
-						<>
-							<Swatch color={uiPalette.war} />
-							<span>{war.dateRangeLabel}</span>
-							<span>·</span>
-							<InlineTextButton onClick={war.onBack} className="text-slate-500">
-								{war.planetTitle}
-							</InlineTextButton>
-						</>
-					}
-				/>
-				<div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
+				<div className="grid grid-cols-2 gap-x-3 gap-y-1">
 					{renderStatGrid(war.stats)}
 				</div>
 			</Surface>

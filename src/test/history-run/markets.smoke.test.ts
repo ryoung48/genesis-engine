@@ -1,6 +1,6 @@
 import { PerspectiveCamera } from "three"
 import { expect, it } from "vitest"
-import { MARKETS } from "@/model/history/world-frame/markets"
+import { MARKETS } from "@/model/society/economy/markets"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import {
 	LABEL_FONT_SIZE_GLOBE,

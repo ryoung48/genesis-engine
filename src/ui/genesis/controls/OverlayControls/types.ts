@@ -3,6 +3,10 @@ import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import type {
+	ManufacturesView,
+	ManufacturesViewOption,
+} from "@/ui/genesis/shared/manufactures-view/types"
+import type {
 	ElevationSubMode,
 	GeologySubMode,
 	NationMapMode,
@@ -12,6 +16,7 @@ import type {
 	TerrainView,
 	TitleBorderTier,
 } from "@/ui/genesis/shared/map-modes"
+import type { TradeFlowsView } from "@/ui/genesis/shared/trade-flows/types"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 
@@ -71,7 +76,13 @@ export interface OverlayControlsProps {
 	depositsView: DepositsView
 	setDepositsView: (v: DepositsView) => void
 	tradeGoodsView: TradeGoodsView
+	manufacturesView: ManufacturesView
 	setTradeGoodsView: (v: TradeGoodsView) => void
+	setManufacturesView: (v: ManufacturesView) => void
+	tradeFlowsView: ManufacturesView
+	setTradeFlowsView: (v: ManufacturesView) => void
+	tradeFlowsMode: TradeFlowsView
+	setTradeFlowsMode: (v: TradeFlowsView) => void
 	showOceanCurrents: boolean
 	setShowOceanCurrents: (v: boolean) => void
 	showGrid: boolean
@@ -164,6 +175,9 @@ export interface OverlayControlsProps {
 	onEnterSolarSystem?: () => void
 	isEarthImport?: boolean
 	hasMarkets: boolean
+	hasManufactures: boolean
+	manufacturesOptions: ManufacturesViewOption[]
+	tradeFlowsOptions: ManufacturesViewOption[]
 }
 
 export interface EconomyModeSectionProps {
@@ -172,9 +186,18 @@ export interface EconomyModeSectionProps {
 	setPopulationMode: (value: SocietyMapMode) => void
 	setColorMode: (value: ColorMode) => void
 	hasMarkets: boolean
+	hasManufactures: boolean
 	isEarthImport: boolean
 	tradeGoodsView: TradeGoodsView
+	manufacturesView: ManufacturesView
 	setTradeGoodsView: (value: TradeGoodsView) => void
+	setManufacturesView: (value: ManufacturesView) => void
+	manufacturesOptions: ManufacturesViewOption[]
+	tradeFlowsView: ManufacturesView
+	setTradeFlowsView: (value: ManufacturesView) => void
+	tradeFlowsMode: TradeFlowsView
+	setTradeFlowsMode: (value: TradeFlowsView) => void
+	tradeFlowsOptions: ManufacturesViewOption[]
 }
 
 export interface SwatchDropdownOption<T extends string> {
@@ -201,4 +224,11 @@ export interface PopulationModeSectionProps {
 	setReligionMode: (value: ReligionMapMode) => void
 	labelMode: LabelMode
 	setLabelMode: (value: LabelMode) => void
+}
+
+export interface ManufacturesModeSectionProps {
+	label: string
+	manufacturesView: ManufacturesView
+	setManufacturesView: (value: ManufacturesView) => void
+	options: ManufacturesViewOption[]
 }

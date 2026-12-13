@@ -2,6 +2,7 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
+import type { ManufacturesView } from "@/ui/genesis/shared/manufactures-view/types"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 
@@ -18,6 +19,7 @@ export interface RegionColorsInput {
 	religionMode: "religions" | "types"
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
+	manufacturesView: ManufacturesView
 	year: number
 }
 

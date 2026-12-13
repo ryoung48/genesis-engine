@@ -31,6 +31,7 @@ import { ROCKS } from "@/model/geography/terrain/rocks"
 import type { GenesisSurface } from "@/model/geography/terrain/rocks/types"
 import { SHORE_EXPOSURE } from "@/model/geography/terrain/shore/exposure"
 import type { ShoreExposure } from "@/model/geography/terrain/shore/exposure/types"
+import { SHORE_RELIEF } from "@/model/geography/terrain/shore/relief"
 import { SOILS } from "@/model/geography/terrain/soils"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
@@ -766,6 +767,15 @@ function runPostElevationPipeline(
 			iceMaxMonthly,
 			planetRadiusKm: params.planetRadiusKm,
 		})
+		const coastal = LANDMARKS.coastalLandMask({ mesh, isLand, openWater })
+		const shoreRelief = SHORE_RELIEF.classify({
+			mesh,
+			elevationKm: elevation_km,
+			isLand,
+			openWater,
+			coastal,
+			planetRadiusKm: params.planetRadiusKm,
+		})
 		TIMING.record({ stage: "Post: shore exposure", startedAt: t0, timings })
 		onProgress?.("Post: shore exposure", 69)
 
@@ -775,7 +785,7 @@ function runPostElevationPipeline(
 			elevationKm: elevation_km,
 			isLand,
 			lakeKind: rivers.lakeKind,
-			openWater,
+			shoreRelief,
 			pastaClimate,
 			climate,
 			rainfall,
@@ -822,11 +832,8 @@ function runPostElevationPipeline(
 				sand: groundwater.layers.sand,
 			},
 			shore: {
-				mesh,
-				isLand,
-				openWater,
-				elevationKm: elevation_km,
-				planetRadiusKm: params.planetRadiusKm,
+				coastal,
+				relief: shoreRelief,
 				exposure: shoreExposure,
 				rock: surfaceFields.rock,
 				youngKind: surfaceFields.youngKind,

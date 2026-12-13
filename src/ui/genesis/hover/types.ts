@@ -1,6 +1,7 @@
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { HoverInfo } from "@/ui/genesis/hover/hover"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
+import type { ManufacturesView } from "@/ui/genesis/shared/manufactures-view/types"
 
 export interface MarketHoverParams {
 	world: SerializedGenesisWorld | null
@@ -59,6 +60,10 @@ export interface GetHoverClimateDisplayParams {
 export interface HoverChartInput {
 	hoverInfo: HoverInfo
 	world: SerializedGenesisWorld | null
+}
+
+export interface ManufacturesHoverParams extends HoverChartInput {
+	manufacturesView: ManufacturesView
 }
 
 export interface HoverDemographicHistory {

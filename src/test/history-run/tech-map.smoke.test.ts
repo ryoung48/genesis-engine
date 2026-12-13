@@ -32,6 +32,7 @@ it("colours the tech level map from the frame TL when a census exists and from t
 		religionMode: "religions",
 		depositsView: "commodities",
 		tradeGoodsView: "all",
+		manufacturesView: "all",
 		year: 0,
 	} as const
 	const frame = computeRegionColors({ ...input, world })

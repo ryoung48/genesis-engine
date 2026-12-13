@@ -1,6 +1,7 @@
 import type { Eu4ProvinceFillGeometry } from "@/model/history/earth/data-source/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
+import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 
 export interface ResolvePickedProvinceParams {
 	world: SerializedGenesisWorld | null
@@ -14,6 +15,8 @@ export interface ProvinceClickTargetParams {
 	province: number | null
 	owner: number | null
 	colorMode: ColorMode
+	populationMode: SocietyMapMode
+	market: number | null
 	toolActive: boolean
 }
 
@@ -25,7 +28,7 @@ export interface UnprojectMapPointParams {
 }
 
 export interface ProvinceClickTarget {
-	kind: "none" | "province" | "nation"
+	kind: "none" | "province" | "nation" | "market"
 	id: number | null
 }
 

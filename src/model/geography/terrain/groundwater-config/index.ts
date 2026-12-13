@@ -156,6 +156,7 @@ export const GROUNDWATER_CONFIG = {
 	floodMaxShare: 0.8,
 	sMin: 1e-4,
 	shoreSlopeMin: 1e-3,
+	shelteredShoreSlope: 5e-4,
 	coastSurgeM: 1,
 	lakeHM: 0.5,
 	wellM: 30,

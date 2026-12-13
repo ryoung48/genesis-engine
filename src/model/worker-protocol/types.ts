@@ -34,6 +34,7 @@ import type {
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
 import type { GenesisParams, TerrainSnapshot } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
+import type { Manufactures } from "@/model/society/economy/manufactures/types"
 import type { FarmingResult } from "@/model/society/farming/types"
 import type { SerializedRoutes } from "@/model/society/infrastructure/transport/types"
 import type {
@@ -95,8 +96,10 @@ type SerializedNationHierarchy = GenesisNationHierarchy
 
 export interface SerializedGenesisWorld {
 	routes: SerializedRoutes | null
-	// [JUSTIFICATION] Only the display world with a detailed history frame has market data.
+	// [JUSTIFICATION] Generated worlds and history frames carry markets; Earth imports and heightmap imports have none.
 	markets?: Int32Array
+	// [JUSTIFICATION] Start-year economy exists only on generated worlds with provinces, nations and trade goods.
+	manufactures?: Manufactures
 	network: SerializedNetwork | null
 	farming: FarmingResult | null
 	mesh: SerializedSphereMesh

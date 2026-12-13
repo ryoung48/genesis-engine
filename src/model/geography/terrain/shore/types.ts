@@ -6,7 +6,6 @@ import type {
 import type { ShoreMaterial } from "@/model/geography/terrain/shore/material/types"
 import type { ShoreRelief } from "@/model/geography/terrain/shore/relief/types"
 import type { ShoreSetting } from "@/model/geography/terrain/shore/setting/types"
-import type { SphereMesh } from "@/model/mesh/types"
 
 export type ShoreHabitat = "none" | "mangrove" | "saltMarsh" | "tidalFlat"
 
@@ -55,11 +54,8 @@ export interface ShoreResult {
 }
 
 export interface ShoreClassifyParams {
-	mesh: SphereMesh
-	isLand: Uint8Array
-	openWater: Uint8Array
-	elevationKm: Float32Array
-	planetRadiusKm: number
+	coastal: Uint8Array
+	relief: Uint8Array
 	exposure: ShoreExposure
 	rock: Uint8Array
 	youngKind: Uint8Array

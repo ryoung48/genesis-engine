@@ -3,6 +3,7 @@ import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import type { WetlandKindParams } from "@/model/geography/terrain/groundwater/wetlands/types"
 import { GROUNDWATER_CONFIG } from "@/model/geography/terrain/groundwater-config"
+import { SHORE_RELIEF } from "@/model/geography/terrain/shore/relief"
 
 const C = GROUNDWATER_CONFIG
 const SURFACE_CLASS = C.depthClassesM.indexOf(C.wetDepthM)
@@ -120,12 +121,12 @@ describe("wetlands", () => {
 	function classify({
 		width,
 		clayShallow,
-		coast = 0,
+		shoreRelief,
 		shelter = 1,
 	}: {
 		width: number
 		clayShallow: number
-		coast?: number
+		shoreRelief: number
 		shelter?: number
 	}) {
 		const shallowShare = new Uint8Array(C.depthClassesM.length)
@@ -137,7 +138,7 @@ describe("wetlands", () => {
 			slope: Float32Array.of(0.001),
 			tidalRange: Float32Array.of(0),
 			shelter: Float32Array.of(shelter),
-			touchesSea: Uint8Array.of(coast),
+			shoreRelief: Uint8Array.of(shoreRelief),
 			touchesLake: Uint8Array.of(0),
 			touchesSalt: Uint8Array.of(0),
 			seepShare: Float32Array.of(0),
@@ -151,29 +152,52 @@ describe("wetlands", () => {
 	}
 
 	it("coast share scales with one over region width", () => {
-		const narrow = classify({ width: 20000, clayShallow: 0, coast: 1 })
-		const wide = classify({ width: 40000, clayShallow: 0, coast: 1 })
+		const input = { clayShallow: 0, shoreRelief: SHORE_RELIEF.code.low }
+		const narrow = classify({ ...input, width: 20000 })
+		const wide = classify({ ...input, width: 40000 })
 		expect(narrow.wetCoast[0]).toBeCloseTo(2 * wide.wetCoast[0], 6)
 	})
 
 	it("the coast cause is multiplied by shelter and the other causes are not", () => {
-		const open = classify({ width: 20000, clayShallow: 0.5, coast: 1 })
-		const half = classify({
+		const input = {
 			width: 20000,
 			clayShallow: 0.5,
-			coast: 1,
+			shoreRelief: SHORE_RELIEF.code.sloping,
+		}
+		const open = classify(input)
+		const half = classify({
+			...input,
 			shelter: 0.5,
 		})
 		const none = classify({
-			width: 20000,
-			clayShallow: 0.5,
-			coast: 1,
+			...input,
 			shelter: 0,
 		})
 		expect(half.wetCoast[0]).toBeCloseTo(0.5 * open.wetCoast[0], 6)
 		expect(none.wetCoast[0]).toBe(0)
 		expect(half.wetGw[0]).toBe(open.wetGw[0])
 		expect(none.wetGw[0]).toBe(open.wetGw[0])
+	})
+
+	it("widens low coastal wetlands in proportion to shelter", () => {
+		const input = {
+			width: 50000,
+			clayShallow: 0,
+			shoreRelief: SHORE_RELIEF.code.low,
+		}
+		const sheltered = classify(input)
+		const partial = classify({ ...input, shelter: 0.5 })
+		const exposed = classify({ ...input, shelter: 0 })
+		const sloping = classify({
+			...input,
+			shoreRelief: SHORE_RELIEF.code.sloping,
+		})
+		const inland = classify({ ...input, shoreRelief: SHORE_RELIEF.code.none })
+		expect(sheltered.wetCoast[0]).toBeCloseTo(0.04, 6)
+		expect(partial.wetCoast[0]).toBeCloseTo(0.5 / 37.5, 6)
+		expect(exposed.wetCoast[0]).toBe(0)
+		expect(sloping.wetCoast[0]).toBeCloseTo(0.02, 6)
+		expect(inland.wetCoast[0]).toBe(0)
 	})
 
 	it("inactive regions carry no wetland", () => {
@@ -184,7 +208,7 @@ describe("wetlands", () => {
 			slope: Float32Array.of(0.001),
 			tidalRange: Float32Array.of(0),
 			shelter: Float32Array.of(1),
-			touchesSea: Uint8Array.of(1),
+			shoreRelief: Uint8Array.of(SHORE_RELIEF.code.low),
 			touchesLake: Uint8Array.of(0),
 			touchesSalt: Uint8Array.of(0),
 			seepShare: Float32Array.of(0),

@@ -12,6 +12,7 @@ import {
 	formatLatLon,
 	rgbToCss,
 } from "@/ui/genesis/shared/ui-format"
+import { PROVINCE_ECONOMY } from "@/ui/genesis/wiki-bridge/province/economy"
 import type {
 	DescribeProvinceParams,
 	ProvinceDescription,
@@ -166,6 +167,12 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 		onBack: input.onBack,
 		onFocus: input.onFocus,
 		onSelectNation: input.onSelectNation,
+		economy: PROVINCE_ECONOMY.describe({
+			world,
+			province,
+			getProvinceName: input.getProvinceName,
+			onSelectMarket: input.onSelectMarket,
+		}),
 	}
 }
 

@@ -21,15 +21,21 @@ import { SHORE_RELIEF } from "@/model/geography/terrain/shore/relief"
 import { SHORE_SETTING } from "@/model/geography/terrain/shore/setting"
 import { SOILS } from "@/model/geography/terrain/soils"
 import { DATE } from "@/model/history/earth/date"
+import { GOODS } from "@/model/society/economy/goods"
 import type { WayOfLifeShares } from "@/model/society/farming/types"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
-import type { HoverInfo, HoverTerrainFeature } from "@/ui/genesis/hover/hover"
+import {
+	getHoverProvince,
+	type HoverInfo,
+	type HoverTerrainFeature,
+} from "@/ui/genesis/hover/hover"
 import type {
 	HoverChartInput,
 	HoverDemographicHistory,
+	ManufacturesHoverParams,
 	MarketHoverParams,
 } from "@/ui/genesis/hover/types"
 import {
@@ -64,6 +70,7 @@ import {
 	getFarming,
 	getWayOfLife,
 } from "@/ui/genesis/shared/farming-display"
+import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
 	getArrivalRampYears,
@@ -98,6 +105,7 @@ import {
 	rgbToCss,
 	type UnitSystem,
 } from "@/ui/genesis/shared/ui-format"
+import { MARKET_WIKI } from "@/ui/genesis/wiki-bridge/market"
 
 interface HoverChartData {
 	temps: number[]
@@ -390,6 +398,30 @@ export function buildFarmingDisplayData(params: {
 	]
 }
 
+export function buildManufacturesSwatches({
+	hoverInfo,
+	world,
+	manufacturesView,
+}: ManufacturesHoverParams) {
+	const manufactures = world?.manufactures
+	const province = getHoverProvince(hoverInfo, world)
+	if (!manufactures || !hoverInfo || province == null || province < 0) return []
+	const location = world?.locations?.regionLocation[hoverInfo.region] ?? -1
+	if (!MANUFACTURES_VIEW.isTown({ manufactures, province, location })) return []
+
+	const filter = MANUFACTURES_VIEW.filterIndex(manufacturesView)
+	const { maxSlots, slotGood } = manufactures
+	const start = province * maxSlots
+	const goods =
+		filter === null
+			? new Set(slotGood.subarray(start, start + maxSlots))
+			: [MANUFACTURES_VIEW.provinceGood({ manufactures, province, filter })]
+	return Array.from(goods).flatMap((index) => {
+		const good = GOODS.all[index]
+		return good ? [{ label: good.name, color: rgbToCss(good.color) }] : []
+	})
+}
+
 export function buildMarketDisplayData({
 	world,
 	hoverProvince,
@@ -403,6 +435,12 @@ export function buildMarketDisplayData({
 		hoverProvince >= world.provinces.count
 	)
 		return []
+	if (world.manufactures)
+		return MARKET_WIKI.hover({
+			world,
+			province: hoverProvince,
+			getProvinceName,
+		})
 	const center = world.markets[hoverProvince] ?? -1
 	return [
 		{
@@ -410,6 +448,19 @@ export function buildMarketDisplayData({
 			value: center < 0 ? "Unserved" : getProvinceName(center),
 			color: null,
 		},
+	]
+}
+
+export function buildTradeFlowsDisplayData(
+	params: MarketHoverParams,
+): HoverDemographicDisplayData[] {
+	return [
+		...buildMarketDisplayData(params),
+		...MARKET_WIKI.tradeHover({
+			world: params.world,
+			province: params.hoverProvince,
+			getProvinceName: params.getProvinceName,
+		}),
 	]
 }
 

@@ -36,6 +36,23 @@ export interface DerivedSociety {
 	religions: GenesisPartition | undefined
 	// [JUSTIFICATION] follows religions.
 	religionFamilies: Int32Array | undefined
+	// [JUSTIFICATION] Only derived when religion families exist.
+	religionFamilySources: Int32Array | undefined
+}
+
+export interface DeriveReligionMetadataParams {
+	society: Pick<
+		DerivedSociety,
+		"cultures" | "religions" | "religionFamilies" | "religionFamilySources"
+	>
+	population: ProvincePopulation | undefined
+	urbanPopulation: Float32Array | undefined
+	agrarianShare: Float32Array | undefined
+	isEarthImport: boolean
+	seed: number
+}
+
+export interface ReligionMetadata {
 	// [JUSTIFICATION] follows religions.
 	religionTypes: Uint8Array | undefined
 	// [JUSTIFICATION] Earth imports and worlds without religions have no gender preference.

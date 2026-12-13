@@ -1,6 +1,6 @@
 # Market regions
 
-In detailed history, state-held land is divided into markets, each built around an urban center on a roughly kingdom-sized scale. Markets cross title and realm boundaries but don't spread into stateless land.
+In detailed history and in generated worlds, state-held land is divided into markets, each built around an urban center on a roughly kingdom-sized scale. Markets cross title and realm boundaries but don't spread into stateless land.
 
 ## Centers and territory
 
@@ -14,8 +14,8 @@ The core size is not a limit on market size. A market is smaller where centers c
 
 ## History
 
-Each detailed-history frame rebuilds markets from state ownership at its selected date and the latest recorded census. Boundaries move when land gains or loses a state, and centers move when a census changes which urban centers are largest. Earth imports and fast-history frames have no market assignment.
+Each detailed-history frame rebuilds markets from state ownership at its selected date and the latest recorded census. Boundaries move when land gains or loses a state, and centers move when a census changes which urban centers are largest. Generated worlds also build markets once, from start-date ownership; these feed [manufactures and market trade](../economy/README.md). Earth imports and fast-history frames have no market assignment.
 
 ## Map and wiki
 
-Select **Society → Markets** on the map or globe. Each market has one color. With **Labels** enabled, the map shows the center's settlement name. Hovering any province in the market shows one line naming its market after the center. The planet wiki’s **Social** section shows the market count at the selected date. Map exports include the market colors and visible center labels.
+Select **Economy → Markets** on the map or globe. Each market has one color. With **Labels** enabled, the map shows the center's settlement name. Hovering any province in the market shows one line naming its market after the center. The planet wiki’s **Social** section shows the market count at the selected date. Map exports include the market colors and visible center labels.

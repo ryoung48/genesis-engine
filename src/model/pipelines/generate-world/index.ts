@@ -16,6 +16,7 @@ import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { HAZARDS } from "@/model/geography/terrain/hazards"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
+import { SIM_DERIVE } from "@/model/history/sim/derive"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
@@ -43,6 +44,7 @@ import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
+import { MANUFACTURES } from "@/model/society/economy/manufactures"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
@@ -624,7 +626,7 @@ function* generateGenesisSteps({
 		stage: "urbanization",
 		timings: infrastructureTiming,
 		fn: () => {
-			if (!provinces || !nations || !population)
+			if (!provinces || !population)
 				return {
 					urbanPopulation: new Float32Array(provinces?.count ?? 0),
 					development: new Float32Array(provinces?.count ?? 0),
@@ -648,39 +650,47 @@ function* generateGenesisSteps({
 				...population,
 				techLevel: new Float32Array(provinces.count).fill(leaderLevel),
 			}
-			const ungoverned: GenesisNationHierarchy = {
+			const ungoverned: GenesisNationHierarchy | undefined = nations && {
 				...nations,
 				governmentType: undefined,
 			}
-			const relative = URBANIZATION.computeUrbanization({
-				leaderLevel,
-				provinces,
-				nations: ungoverned,
-				population: even,
-				techLevel: URBANIZATION.cityLimits({
-					nations: ungoverned,
-					population: even,
-				}),
-				foraging,
-			})
+			const relative = ungoverned
+				? URBANIZATION.computeUrbanization({
+						leaderLevel,
+						provinces,
+						nations: ungoverned,
+						population: even,
+						techLevel: URBANIZATION.cityLimits({
+							nations: ungoverned,
+							population: even,
+						}),
+						foraging,
+					})
+				: {
+						urbanPopulation: new Float32Array(provinces.count),
+						development: new Float32Array(provinces.count),
+					}
+			const sovereign =
+				nations?.sovereign ?? new Int32Array(provinces.count).fill(-1)
 			population.techLevel.set(
 				TECH_LEVEL.assign({
 					provinces,
 					population: population.population,
 					development: URBANIZATION.stateDevelopment({
 						provinces,
-						sovereign: nations.sovereign,
+						sovereign,
 						development: relative.development,
 						urbanPopulation: relative.urbanPopulation,
 						migrationWave: population.migrationWave,
 					}),
 					urbanPopulation: relative.urbanPopulation,
-					sovereign: nations.sovereign,
+					sovereign,
 					farming: post.farming,
 					year: population.startYear,
 					leaderLevel,
 				}),
 			)
+			if (!nations) return relative
 			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
 			const colonyRoot = new Int32Array(nations.count).fill(-1)
 			const government = {
@@ -733,6 +743,14 @@ function* generateGenesisSteps({
 			})
 		},
 	})
+	const religionMetadata = SIM_DERIVE.deriveReligionMetadata({
+		society: provinceSociety,
+		population,
+		urbanPopulation: urbanization.urbanPopulation,
+		agrarianShare: post.agrarianShare,
+		isEarthImport: false,
+		seed: params.seed,
+	})
 	onProgress?.("urbanization", 80)
 
 	const routes =
@@ -760,6 +778,27 @@ function* generateGenesisSteps({
 								settlementPortRegions: provinceSociety.settlementPortRegions,
 								timings: infrastructureTiming,
 							},
+						}),
+				})
+			: null
+	const { locations, tradeGoods } = post
+	const economy =
+		provinces && nations && population && locations && tradeGoods
+			? TIMING.measure({
+					stage: "manufactures",
+					timings: infrastructureTiming,
+					fn: () =>
+						MANUFACTURES.build({
+							provinces,
+							locations,
+							mesh,
+							sovereign: nations.sovereign,
+							urbanPopulation: urbanization.urbanPopulation,
+							ruralPopulation: population.population,
+							techLevel: population.techLevel,
+							material: tradeGoods.material,
+							settlementRegions: provinceSociety.settlementRegions ?? null,
+							planetRadiusKm: params.planetRadiusKm,
 						}),
 				})
 			: null
@@ -905,8 +944,7 @@ function* generateGenesisSteps({
 		heritages: provinceSociety.heritages,
 		religions: provinceSociety.religions,
 		religionFamilies: provinceSociety.religionFamilies,
-		religionTypes: provinceSociety.religionTypes,
-		religionGender: provinceSociety.religionGender,
+		...religionMetadata,
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
 		farming: post.farming,
@@ -915,6 +953,8 @@ function* generateGenesisSteps({
 		settlementWaterLandmarks: provinceSociety.settlementWaterLandmarks,
 		settlementPortRegions: provinceSociety.settlementPortRegions,
 		routes,
+		manufactures: economy?.manufactures ?? null,
+		markets: economy?.provinceMarket ?? null,
 		urbanPopulation: urbanization.urbanPopulation,
 		development: urbanization.development,
 		oceanCurrents: post.oceanCurrents,

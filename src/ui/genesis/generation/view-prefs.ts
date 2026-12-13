@@ -10,6 +10,8 @@ import { CLOCK_DIAL_HOURS } from "@/ui/genesis/shared/clock"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
+import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
+import type { ManufacturesView } from "@/ui/genesis/shared/manufactures-view/types"
 import {
 	DEFAULT_MAP_MODE,
 	type ElevationSubMode,
@@ -28,6 +30,8 @@ import {
 	readNumber,
 	readNumberInRange,
 } from "@/ui/genesis/shared/stored-prefs"
+import { TRADE_FLOWS } from "@/ui/genesis/shared/trade-flows"
+import type { TradeFlowsView } from "@/ui/genesis/shared/trade-flows/types"
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
@@ -66,6 +70,9 @@ export interface StoredViewPrefs {
 	showQuakes: boolean
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
+	manufacturesView: ManufacturesView
+	tradeFlowsView: ManufacturesView
+	tradeFlowsMode: TradeFlowsView
 	showOceanCurrents: boolean
 	showRivers: boolean
 	showInfrastructure: boolean
@@ -183,6 +190,7 @@ const COLOR_MODES = new Set<ColorMode>([
 	"realHumidity",
 	"humidityDiff",
 	"rawMaterials",
+	"manufactures",
 	"timezone",
 	"wind",
 	"misery",
@@ -206,6 +214,9 @@ const NATION_MAP_MODES = new Set<NationMapMode>([
 
 const SOCIETY_MAP_MODES = new Set<SocietyMapMode>([
 	"markets",
+	"tradeFlows",
+	"tradeBalance",
+	"needsMet",
 	"density",
 	"provinceTotal",
 	"nationTotal",
@@ -264,6 +275,9 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showQuakes: false,
 	depositsView: DEPOSITS_VIEW.defaultView,
 	tradeGoodsView: TRADE_GOODS_VIEW.defaultView,
+	manufacturesView: MANUFACTURES_VIEW.defaultView,
+	tradeFlowsView: MANUFACTURES_VIEW.defaultView,
+	tradeFlowsMode: "routes",
 	showOceanCurrents: false,
 	showRivers: false,
 	showInfrastructure: false,
@@ -469,6 +483,15 @@ export function parseStoredViewPrefs(
 			tradeGoodsView: TRADE_GOODS_VIEW.isView(parsed.tradeGoodsView)
 				? parsed.tradeGoodsView
 				: DEFAULT_VIEW_PREFS.tradeGoodsView,
+			manufacturesView: MANUFACTURES_VIEW.isView(parsed.manufacturesView)
+				? parsed.manufacturesView
+				: DEFAULT_VIEW_PREFS.manufacturesView,
+			tradeFlowsView: TRADE_FLOWS.isView(parsed.tradeFlowsView)
+				? parsed.tradeFlowsView
+				: DEFAULT_VIEW_PREFS.tradeFlowsView,
+			tradeFlowsMode: TRADE_FLOWS.isMode(parsed.tradeFlowsMode)
+				? parsed.tradeFlowsMode
+				: DEFAULT_VIEW_PREFS.tradeFlowsMode,
 			showOceanCurrents: readBoolean(
 				parsed.showOceanCurrents,
 				DEFAULT_VIEW_PREFS.showOceanCurrents,

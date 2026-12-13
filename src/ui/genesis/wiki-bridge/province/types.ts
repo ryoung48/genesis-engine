@@ -13,6 +13,7 @@ export interface DescribeProvinceParams {
 	onBack: () => void
 	onFocus: () => void
 	onSelectNation: (id: number) => void
+	onSelectMarket: (market: number) => void
 }
 
 export interface ProvinceFrameIndexParams {

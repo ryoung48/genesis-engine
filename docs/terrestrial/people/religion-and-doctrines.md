@@ -6,9 +6,7 @@ Doctrines are generated lazily, outside the history simulation, from the world's
 
 Religions partition the culture adjacency graph, targeting six active cultures per religion. Families partition the religion adjacency graph, targeting three active religions per family. These partitions do not depend on doctrines.
 
-Every family has one type: Animistic, Polytheistic, Dualistic, Monotheistic or Non-theistic. All its religions share that type. The leading TL selects a five-weight row by interpolating between eight anchor rows (leading TL 0.5, 0.84, 1.47, 2.26, 3.15, 4.4, 5.4, 7.8); the family's mean migration wave tilts late-settled families toward Animistic and early-settled families toward Monotheistic and Polytheistic. Government is not an input. A seed hash chooses the type without consuming engine randomness.
-
-The rows in `src/model/history/sim/religion/index.ts` average the previous government priors over each anchor's government mix and multipliers, drop Non-religious and renormalize. Migration thresholds and multipliers retain the previous implementation's values.
+Every family has one type: Animistic, Polytheistic, Dualistic, Monotheistic or Non-theistic. All its religions share that type. Forager-majority sources always produce Animistic families. Other sources draw using the source province's starting tech level. See [religion type assignment](../population/religions.md#placement-and-types) for the weights and deterministic draw.
 
 ## Family doctrines and religion variation
 

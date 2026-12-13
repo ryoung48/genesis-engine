@@ -297,6 +297,8 @@ function serializeWorld(
 		observedWind: world.observedWind,
 		observedCurrent: world.observedCurrent,
 		tradeGoods: world.tradeGoods?.material,
+		...(world.markets ? { markets: world.markets } : {}),
+		...(world.manufactures ? { manufactures: world.manufactures } : {}),
 		settlementRegions: world.settlementRegions,
 		settlementWaterLandmarks: world.settlementWaterLandmarks,
 		settlementPortRegions: world.settlementPortRegions,

@@ -38,6 +38,7 @@ import type {
 } from "@/ui/genesis/renderer/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { TradeFlow } from "@/ui/genesis/shared/trade-flows/types"
 import type {
 	OrbitAddress,
 	SolarSystemOverlayState,
@@ -166,6 +167,11 @@ export interface GenesisContext {
 	globeMigrationRoutes: THREE.Group | null
 	mapMigrationRoutes: THREE.Group | null
 	migrationRoutesData: MigrationRoutes | null
+
+	globeTradeFlows: THREE.Group | null
+	mapTradeFlows: THREE.Group | null
+	tradeFlowsData: TradeFlow[] | null
+	tradeFlowMaterials: LineMaterial[]
 
 	globeWindArrows: THREE.LineSegments | null
 	mapWindArrows: THREE.LineSegments | null

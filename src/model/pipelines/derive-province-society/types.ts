@@ -33,8 +33,7 @@ export interface DerivedProvinceSociety {
 	heritages: DerivedSociety["heritages"]
 	religions: DerivedSociety["religions"]
 	religionFamilies: DerivedSociety["religionFamilies"]
-	religionTypes: DerivedSociety["religionTypes"]
-	religionGender: DerivedSociety["religionGender"]
+	religionFamilySources: DerivedSociety["religionFamilySources"]
 	landmarks: GenesisLandmarks
 	settlementRegions: Int32Array
 	settlementWaterLandmarks: Int32Array

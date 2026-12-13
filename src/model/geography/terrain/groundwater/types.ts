@@ -106,7 +106,7 @@ export interface GroundwaterComputeParams {
 	elevationKm: Float32Array
 	isLand: Uint8Array
 	lakeKind: Uint8Array
-	openWater: Uint8Array
+	shoreRelief: Uint8Array
 	pastaClimate: Uint8Array
 	climate: Pick<
 		GenesisClimate,

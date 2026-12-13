@@ -52,10 +52,12 @@ import {
 	buildHoverSeabed,
 	buildHoverShore,
 	buildHoverVolcanoes,
+	buildManufacturesSwatches,
 	buildMarketDisplayData,
 	buildPastaMonthlyData,
 	buildTerrainFeatureSwatches,
 	buildTopographySwatchColor,
+	buildTradeFlowsDisplayData,
 	buildTradeGoodSwatchColor,
 	buildVegetationSwatchColor,
 } from "@/ui/genesis/hover/info-panel-model"
@@ -80,6 +82,7 @@ import {
 	getDataVariant,
 } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
+import type { ManufacturesView } from "@/ui/genesis/shared/manufactures-view/types"
 import {
 	isClimateColorMode,
 	isHazardColorMode,
@@ -107,6 +110,7 @@ import {
 	type UnitSystem,
 } from "@/ui/genesis/shared/ui-format"
 import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
+import { PROVINCE_ECONOMY } from "@/ui/genesis/wiki-bridge/province/economy"
 
 const MONTH_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
 
@@ -164,6 +168,7 @@ interface InfoPanelProps {
 	unitSystem: UnitSystem
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
+	manufacturesView: ManufacturesView
 	world: SerializedGenesisWorld | null
 	hoverCardRef: React.RefObject<HTMLDivElement | null>
 	getProvinceName?: (provinceId: number) => string
@@ -247,6 +252,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	unitSystem,
 	depositsView,
 	tradeGoodsView,
+	manufacturesView,
 	selectedTimeMs,
 	world,
 	hoverCardRef,
@@ -415,6 +421,10 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	const hoverTradeGood =
 		colorMode === "rawMaterials" ? getHoverTradeGood(hoverInfo, world) : null
 	const tradeGoodFilter = TRADE_GOODS_VIEW.filterIndex(tradeGoodsView)
+	const manufacturesSwatches =
+		colorMode === "manufactures"
+			? buildManufacturesSwatches({ hoverInfo, world, manufacturesView })
+			: []
 	const demographicDisplay =
 		showPopulation && !historyHoverOverride?.landStatus?.uninhabited
 			? buildDemographicDisplayData({
@@ -431,25 +441,53 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 			: null
 	const provinceNameForDisplay = (id: number) =>
 		getProvinceName?.(id) ?? `Province ${id}`
-	const societyEntries = !showPopulation
-		? []
-		: populationMode === "markets"
-			? buildMarketDisplayData({
-					world,
-					hoverProvince,
-					getProvinceName: provinceNameForDisplay,
-				})
-			: populationMode === "farming" || populationMode === "wayOfLife"
-				? buildFarmingDisplayData({
-						populationMode,
-						hoverProvince,
+	const economyMode =
+		colorMode === "manufactures"
+			? "manufactures"
+			: showPopulation &&
+					(populationMode === "tradeBalance" || populationMode === "needsMet")
+				? populationMode
+				: null
+	const societyEntries = economyMode
+		? PROVINCE_ECONOMY.hover({
+				world,
+				province: hoverProvince,
+				mode: economyMode,
+				getProvinceName: provinceNameForDisplay,
+			})
+		: !showPopulation
+			? []
+			: populationMode === "markets"
+				? buildMarketDisplayData({
 						world,
-						timeMs: selectedTimeMs,
+						hoverProvince,
 						getProvinceName: provinceNameForDisplay,
 					})
-				: demographicDisplay
-					? [demographicDisplay]
-					: []
+				: populationMode === "tradeFlows"
+					? buildTradeFlowsDisplayData({
+							world,
+							hoverProvince,
+							getProvinceName: provinceNameForDisplay,
+						})
+					: populationMode === "farming" || populationMode === "wayOfLife"
+						? buildFarmingDisplayData({
+								populationMode,
+								hoverProvince,
+								world,
+								timeMs: selectedTimeMs,
+								getProvinceName: provinceNameForDisplay,
+							})
+						: demographicDisplay
+							? [demographicDisplay]
+							: []
+	const marketIndex =
+		hoverProvince !== null && hoverProvince >= 0
+			? (world?.manufactures?.marketOfProvince[hoverProvince] ?? -1)
+			: -1
+	const marketBalance =
+		world && marketIndex >= 0 && economyMode === "tradeBalance"
+			? world.manufactures?.tradeBalance[marketIndex]
+			: undefined
 	return (
 		<FloatingPanel
 			className="absolute top-3 right-3 z-20 w-64 px-3 py-2"
@@ -740,6 +778,9 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 							color={buildTradeGoodSwatchColor(hoverTradeGood.materialIndex)}
 						/>
 					)}
+				{manufacturesSwatches.length > 0 && (
+					<MultiSwatchRow label="Manufactures" values={manufacturesSwatches} />
+				)}
 				{colorMode === "timezone" && hoverTimezone && (
 					<SwatchRow
 						label="Timezone"
@@ -812,6 +853,16 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 					) : (
 						<Row key={item.label} label={item.label} value={item.value} />
 					),
+				)}
+				{marketBalance !== undefined && (
+					<Row
+						label="Market balance"
+						value={
+							Number.isFinite(marketBalance)
+								? `${(marketBalance * 100).toFixed(0)}%`
+								: "No data"
+						}
+					/>
 				)}
 				{chartData && world?.climate && (
 					<div className="space-y-2 border-t border-white/5 pt-1 empty:hidden">

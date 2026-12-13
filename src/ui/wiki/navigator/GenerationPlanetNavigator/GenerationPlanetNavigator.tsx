@@ -1407,24 +1407,24 @@ export function GenerationPlanetNavigator({
 
 	return (
 		<div className="space-y-3 overflow-x-hidden">
+			<OrbitHeader
+				title={viewModel.title}
+				typeLabel={viewModel.typeLabel}
+				breadcrumbs={viewModel.breadcrumbs}
+				seedInput={seedInput}
+				recentSeeds={recentSeeds}
+				onFocus={viewModel.onFocus}
+				onClose={onClose}
+				headerAction={viewModel.headerAction}
+				showSeedControls={isMainWorldTarget(selection)}
+				onSeedInputChange={setSeedInput}
+				onSeedApply={applySeedInput}
+				onRecentSeedSelect={applyRootSeed}
+				onSeedRandomize={randomizeSeed}
+				onSeedSetEarth={applyEarthSeed}
+			/>
 			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<OrbitHeader
-					title={viewModel.title}
-					typeLabel={viewModel.typeLabel}
-					breadcrumbs={viewModel.breadcrumbs}
-					seedInput={seedInput}
-					recentSeeds={recentSeeds}
-					onFocus={viewModel.onFocus}
-					onClose={onClose}
-					headerAction={viewModel.headerAction}
-					showSeedControls={isMainWorldTarget(selection)}
-					onSeedInputChange={setSeedInput}
-					onSeedApply={applySeedInput}
-					onRecentSeedSelect={applyRootSeed}
-					onSeedRandomize={randomizeSeed}
-					onSeedSetEarth={applyEarthSeed}
-				/>
-				<div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
+				<div className="grid grid-cols-2 gap-x-3 gap-y-1">
 					{viewModel.stats.length > 0 ? (
 						renderStatGrid(viewModel.stats)
 					) : (

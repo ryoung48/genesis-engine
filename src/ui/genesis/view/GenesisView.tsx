@@ -79,6 +79,7 @@ import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/wat
 import { buildWindArrowData } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
 import { scaleClockDialHourToDayLength } from "@/ui/genesis/shared/clock"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
+import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import {
 	DEFAULT_MAP_MODE,
 	isElevationColorMode,
@@ -93,9 +94,11 @@ import { canHandlePlanetClick } from "@/ui/genesis/shared/measurement-click"
 import { computePlanetStats } from "@/ui/genesis/shared/planet-stats"
 import {
 	getAvailablePopulationModes,
+	hasManufacturesData,
 	hasMarketData,
 } from "@/ui/genesis/shared/population-mode-availability"
 import { PROVINCE_SELECTION } from "@/ui/genesis/shared/province-selection"
+import { TRADE_FLOWS } from "@/ui/genesis/shared/trade-flows"
 import { formatDistance } from "@/ui/genesis/shared/ui-format"
 import {
 	SCENE_REBUILD_THROTTLE_MS,
@@ -118,6 +121,7 @@ import { useMapExport } from "@/ui/genesis/view/useMapExport"
 import { useOverlayState } from "@/ui/genesis/view/useOverlayState"
 import { useWorldDisplayData } from "@/ui/genesis/view/useWorldDisplayData"
 import { PROVINCE_WIKI } from "@/ui/genesis/wiki-bridge/province"
+import { useMarketWikiData } from "@/ui/genesis/wiki-bridge/useMarketWikiData"
 import { useNationWikiData } from "@/ui/genesis/wiki-bridge/useNationWikiData"
 import { useOrganizationWikiData } from "@/ui/genesis/wiki-bridge/useOrganizationWikiData"
 import { usePersonWikiData } from "@/ui/genesis/wiki-bridge/usePersonWikiData"
@@ -261,6 +265,9 @@ export const GenesisView: React.FC<{
 		setShowEruptions,
 		setShowQuakes,
 		setTradeGoodsView,
+		setManufacturesView,
+		setTradeFlowsView,
+		setTradeFlowsMode,
 		setSolarSystemControlsExpanded,
 		setSolarSystemViewActive,
 		setTerrainView,
@@ -297,6 +304,9 @@ export const GenesisView: React.FC<{
 		showEruptions,
 		showQuakes,
 		tradeGoodsView,
+		manufacturesView,
+		tradeFlowsView,
+		tradeFlowsMode,
 		solarSystemControlsExpanded,
 		solarSystemViewActive,
 		terrainView,
@@ -338,6 +348,8 @@ export const GenesisView: React.FC<{
 		selectedWikiPerson,
 		selectedWikiReligionId,
 		selectedWikiProvince,
+		selectedWikiMarketId,
+		setSelectedWikiMarketId,
 		setSelectedWikiNationId,
 		setSelectedWikiOrganizationId,
 		setSelectedWikiWarId,
@@ -353,6 +365,13 @@ export const GenesisView: React.FC<{
 			if (province !== null) setGenerationPanelOpen(true)
 		},
 		[setSelectedWikiProvince],
+	)
+	const openMarket = useCallback(
+		(market: number | null) => {
+			setSelectedWikiMarketId(market)
+			if (market !== null) setGenerationPanelOpen(true)
+		},
+		[setSelectedWikiMarketId],
 	)
 	const wikiWorld = useRef(world)
 	useEffect(() => {
@@ -855,6 +874,15 @@ export const GenesisView: React.FC<{
 		history.query,
 		showInfrastructure,
 	])
+	const hasManufactures = hasManufacturesData(worldForDisplay ?? null)
+	const manufacturesOptions = useMemo(
+		() => MANUFACTURES_VIEW.options(worldForDisplay?.manufactures),
+		[worldForDisplay?.manufactures],
+	)
+	const tradeFlowsOptions = useMemo(
+		() => TRADE_FLOWS.options(worldForDisplay?.manufactures),
+		[worldForDisplay?.manufactures],
+	)
 	useEffect(() => {
 		let cancelled = false
 		if (!worldForDisplay?.isEarthImport) {
@@ -1215,6 +1243,7 @@ export const GenesisView: React.FC<{
 		religionMode,
 		depositsView,
 		tradeGoodsView,
+		manufacturesView,
 		viewMode,
 		showElevation,
 		selectedWikiOrganizationId,
@@ -1508,9 +1537,16 @@ export const GenesisView: React.FC<{
 					province,
 					owner,
 					colorMode,
+					populationMode,
+					market:
+						province === null
+							? null
+							: (worldForDisplay?.manufactures?.marketOfProvince[province] ??
+								null),
 					toolActive: false,
 				})
 				if (target.kind === "province") openProvince(target.id)
+				if (target.kind === "market") openMarket(target.id)
 				if (target.kind === "nation") {
 					setSelectedWikiNationId(target.id)
 					setGenerationPanelOpen(true)
@@ -1559,7 +1595,9 @@ export const GenesisView: React.FC<{
 		eu4HoverFillGeometry,
 		setSelectedWikiNationId,
 		colorMode,
+		populationMode,
 		openProvince,
+		openMarket,
 		history,
 	])
 
@@ -1706,10 +1744,26 @@ export const GenesisView: React.FC<{
 		[labelMode, colorMode, nationMode, societyMode],
 	)
 
+	const showTradeFlows =
+		getBaseMapMode(colorMode) === "population" && societyMode === "tradeFlows"
+	const tradeFlows = useMemo(
+		() =>
+			showTradeFlows && sceneWorld
+				? TRADE_FLOWS.compute({
+						world: sceneWorld,
+						good: TRADE_FLOWS.filterIndex(tradeFlowsView),
+						view: tradeFlowsMode,
+					})
+				: null,
+		[showTradeFlows, sceneWorld, tradeFlowsView, tradeFlowsMode],
+	)
+
 	useGenesisSceneSync({
 		getProvinceName,
 		showMarkets:
-			getBaseMapMode(colorMode) === "population" && societyMode === "markets",
+			getBaseMapMode(colorMode) === "population" &&
+			(societyMode === "markets" || societyMode === "tradeFlows"),
+		tradeFlows,
 		sceneRef,
 		worldForDisplay: sceneWorld,
 		history,
@@ -1947,6 +2001,17 @@ export const GenesisView: React.FC<{
 				})
 		},
 		onSelectNation: setSelectedWikiNationId,
+		onSelectMarket: openMarket,
+	})
+
+	const marketWikiData = useMarketWikiData({
+		world: worldForDisplay,
+		selectedWikiMarketId,
+		planetName,
+		onBack: clearWiki,
+		getProvinceName,
+		onSelectMarket: openMarket,
+		onSelectProvince: openProvince,
 	})
 
 	const nationWikiData = useNationWikiData({
@@ -2322,6 +2387,7 @@ export const GenesisView: React.FC<{
 						warWiki={warWikiData}
 						personWiki={personWikiData}
 						religionWiki={religionWikiData}
+						marketWiki={marketWikiData}
 					/>
 				)}
 
@@ -2358,6 +2424,7 @@ export const GenesisView: React.FC<{
 								hoverInfo={hoverInfo}
 								depositsView={depositsView}
 								tradeGoodsView={tradeGoodsView}
+								manufacturesView={manufacturesView}
 								hoverElevationKm={hoverElevationKm}
 								hoverTopography={hoverTopography}
 								hoverCoordinates={hoverCoordinates}
@@ -2478,6 +2545,13 @@ export const GenesisView: React.FC<{
 							<OverlayControls
 								isEarthImport={worldForDisplay?.isEarthImport ?? false}
 								hasMarkets={hasMarketData(worldForDisplay)}
+								hasManufactures={hasManufactures}
+								manufacturesOptions={manufacturesOptions}
+								tradeFlowsView={tradeFlowsView}
+								setTradeFlowsView={setTradeFlowsView}
+								tradeFlowsMode={tradeFlowsMode}
+								setTradeFlowsMode={setTradeFlowsMode}
+								tradeFlowsOptions={tradeFlowsOptions}
 								onEnterSolarSystem={handleEnterSolarSystem}
 								overlaysExpanded={overlaysExpanded}
 								setOverlaysExpanded={setOverlaysExpanded}
@@ -2510,7 +2584,9 @@ export const GenesisView: React.FC<{
 								depositsView={depositsView}
 								setDepositsView={setDepositsView}
 								tradeGoodsView={tradeGoodsView}
+								manufacturesView={manufacturesView}
 								setTradeGoodsView={setTradeGoodsView}
+								setManufacturesView={setManufacturesView}
 								showOceanCurrents={showOceanCurrents}
 								setShowOceanCurrents={setShowOceanCurrents}
 								showGrid={showGrid}
@@ -2715,6 +2791,7 @@ export const GenesisView: React.FC<{
 										societyMode={societyMode}
 										setSocietyMode={setSocietyMode}
 										hasMarkets={hasMarketData(worldForDisplay)}
+										hasManufactures={hasManufactures}
 										hasTimezones={timezoneAvailable}
 										vegetationSubMode={vegetationSubMode}
 										elevationSubMode={elevationSubMode}

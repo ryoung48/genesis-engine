@@ -1,11 +1,10 @@
-import { Fragment, type ReactNode, useState } from "react"
+import { type ReactNode, useState } from "react"
 import { ChipGroup } from "@/ui/components/composites/ChipGroup"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
 import { DisclosureButton } from "@/ui/components/primitives/DisclosureButton"
 import { EmptyState } from "@/ui/components/primitives/EmptyState"
-import { InlineTextButton } from "@/ui/components/primitives/InlineTextButton"
 import { DropIcon } from "@/ui/components/primitives/icons/DropIcon"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { uiPalette } from "@/ui/components/tokens"
@@ -181,31 +180,21 @@ const IGNORE = (): void => undefined
 
 export function PersonWikiPage({ person }: { person: PersonWikiData }) {
 	const groups = person.groups.filter((group) => group.chips.length > 0)
-	const subtitle = [
-		{ key: "title", node: <span>{person.title}</span> },
-		{ key: "life", node: <span>{person.life}</span> },
-		{
-			key: "back",
-			node: (
-				<InlineTextButton onClick={person.onBack} className="text-slate-500">
-					{person.planetTitle}
-				</InlineTextButton>
-			),
-		},
-	]
 	return (
 		<div className="space-y-2 overflow-x-hidden">
+			<WikiPageHeader
+				title={person.name}
+				back={{ label: person.planetTitle, onClick: person.onBack }}
+				meta={
+					<>
+						<span>{person.title}</span>
+						<span>·</span>
+						<span>{person.life}</span>
+					</>
+				}
+			/>
 			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<WikiPageHeader
-					title={person.name}
-					meta={subtitle.map((part, index) => (
-						<Fragment key={part.key}>
-							{index > 0 ? <span>·</span> : null}
-							{part.node}
-						</Fragment>
-					))}
-				/>
-				<div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
+				<div className="grid grid-cols-2 gap-x-3 gap-y-1">
 					{renderStatGrid(person.stats)}
 					<TraitRow label="Personality" traits={person.personality} />
 					<TraitRow label="Physical" traits={person.physical} />

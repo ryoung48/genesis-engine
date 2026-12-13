@@ -76,7 +76,13 @@ export function useOverlayState(input: OverlayStateInput) {
 	useEffect(() => {
 		if (isEconomyMapMode({ colorMode, societyMode }))
 			setLastEconomyMode(
-				colorMode === "rawMaterials" ? "rawMaterials" : "markets",
+				colorMode === "rawMaterials" || colorMode === "manufactures"
+					? colorMode
+					: societyMode === "tradeFlows" ||
+							societyMode === "tradeBalance" ||
+							societyMode === "needsMet"
+						? societyMode
+						: "markets",
 			)
 	}, [colorMode, societyMode])
 	const [religionMode, setReligionMode] = useState<ReligionMapMode>(
@@ -164,6 +170,15 @@ export function useOverlayState(input: OverlayStateInput) {
 	)
 	const [tradeGoodsView, setTradeGoodsView] = useState(
 		initialViewPrefs.tradeGoodsView,
+	)
+	const [manufacturesView, setManufacturesView] = useState(
+		initialViewPrefs.manufacturesView,
+	)
+	const [tradeFlowsView, setTradeFlowsView] = useState(
+		initialViewPrefs.tradeFlowsView,
+	)
+	const [tradeFlowsMode, setTradeFlowsMode] = useState(
+		initialViewPrefs.tradeFlowsMode,
 	)
 	const [showOceanCurrents, setShowOceanCurrents] = useState(
 		initialViewPrefs.showOceanCurrents,
@@ -275,6 +290,9 @@ export function useOverlayState(input: OverlayStateInput) {
 			showQuakes,
 			depositsView,
 			tradeGoodsView,
+			manufacturesView,
+			tradeFlowsView,
+			tradeFlowsMode,
 			showOceanCurrents,
 			showRivers,
 			showInfrastructure,
@@ -371,6 +389,9 @@ export function useOverlayState(input: OverlayStateInput) {
 		showQuakes,
 		depositsView,
 		tradeGoodsView,
+		manufacturesView,
+		tradeFlowsView,
+		tradeFlowsMode,
 		showOceanCurrents,
 		unitSystem,
 		viewMode,
@@ -462,6 +483,9 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowQuakes,
 		setDepositsView,
 		setTradeGoodsView,
+		setManufacturesView,
+		setTradeFlowsView,
+		setTradeFlowsMode,
 		setSolarSystemControlsExpanded,
 		setSolarSystemTrailDegrees,
 		setSolarSystemViewActive,
@@ -497,6 +521,9 @@ export function useOverlayState(input: OverlayStateInput) {
 		showQuakes,
 		depositsView,
 		tradeGoodsView,
+		manufacturesView,
+		tradeFlowsView,
+		tradeFlowsMode,
 		solarSystemControlsExpanded,
 		solarSystemTrailDegrees,
 		solarSystemViewActive,

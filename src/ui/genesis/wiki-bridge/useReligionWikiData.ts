@@ -8,7 +8,28 @@ import {
 	religionOptionLabel,
 } from "@/ui/genesis/wiki-bridge/religion-labels"
 import { rgb255ToCss } from "@/ui/wiki/nation/timeline-formatting"
-import type { ReligionWikiData } from "@/ui/wiki/religion/types"
+import type {
+	ReligionWikiData,
+	ReligionWikiDoctrine,
+} from "@/ui/wiki/religion/types"
+
+const DOCTRINE_TOPICS: Readonly<Record<string, string | undefined>> = {
+	marriage_type: "Marriage & kinship",
+	divorce: "Marriage & kinship",
+	bastardry: "Marriage & kinship",
+	consanguinity: "Marriage & kinship",
+	homosexuality: "Conduct & social roles",
+	adultery: "Conduct & social roles",
+	witchcraft: "Conduct & social roles",
+	kinslaying: "Conduct & social roles",
+	gender: "Conduct & social roles",
+	pluralism: "Authority & tolerance",
+	head_of_faith: "Authority & tolerance",
+	theocracy: "Authority & tolerance",
+	pilgrimage: "Rites & religious life",
+	funeral: "Rites & religious life",
+	monasticism: "Rites & religious life",
+}
 
 export function useReligionWikiData(
 	input: ReligionWikiDataInput,
@@ -42,6 +63,22 @@ export function useReligionWikiData(
 		const siblings = frame.religions
 			.filter((entry) => world.religionFamilies?.[entry.id] === family)
 			.sort((a, b) => a.id - b.id)
+		const doctrinesByTopic = new Map<string, ReligionWikiDoctrine[]>()
+		for (const [index, group] of RELIGION_DOCTRINE.groups.entries()) {
+			const topic = DOCTRINE_TOPICS[group.name] ?? "Other doctrines"
+			const doctrines = doctrinesByTopic.get(topic) ?? []
+			const option = doctrine.options[id * width + index]
+			doctrines.push({
+				label: religionGroupLabel(group.name),
+				value: religionOptionLabel({
+					group: group.name,
+					option: group.options[option],
+				}),
+				differsFromFamily:
+					option !== doctrine.familyOptions[family * width + index],
+			})
+			doctrinesByTopic.set(topic, doctrines)
+		}
 		const holdings = new Map<number, number>()
 		for (let province = 0; province < frame.provinceReligion.length; province++)
 			if (frame.provinceReligion[province] === id) {
@@ -65,20 +102,10 @@ export function useReligionWikiData(
 					title: sibling.name,
 					onClick: () => setSelectedWikiReligionId(sibling.id),
 				})),
-			stats: RELIGION_DOCTRINE.groups.map((group, index) => {
-				const option = religionOptionLabel({
-					group: group.name,
-					option: group.options[doctrine.options[id * width + index]],
-				})
-				const differs =
-					doctrine.options[id * width + index] !==
-					doctrine.familyOptions[family * width + index]
-				return {
-					label: religionGroupLabel(group.name),
-					value: differs ? `${option} · differs` : option,
-					valueHelp: differs ? "Differs from the family's doctrine" : undefined,
-				}
-			}),
+			doctrineGroups: Array.from(doctrinesByTopic, ([title, doctrines]) => ({
+				title,
+				doctrines,
+			})),
 			virtues: doctrine.virtues[id].map((trait) => TEXT.titleCase(trait)),
 			sins: doctrine.sins[id].map((trait) => TEXT.titleCase(trait)),
 			nations: [...holdings]

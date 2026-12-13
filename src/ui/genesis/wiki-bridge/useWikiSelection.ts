@@ -29,6 +29,11 @@ export function useWikiSelection() {
 			setSelection(id === null ? null : { kind: "religion", id }),
 		[],
 	)
+	const setSelectedWikiMarketId = useCallback(
+		(id: number | null) =>
+			setSelection(id === null ? null : { kind: "market", id }),
+		[],
+	)
 	const setSelectedWikiProvince = useCallback(
 		(id: number | null) =>
 			setSelection((current) =>
@@ -65,12 +70,14 @@ export function useWikiSelection() {
 		selectedWikiPerson: selection?.kind === "person" ? selection.id : null,
 		selectedWikiReligionId:
 			selection?.kind === "religion" ? selection.id : null,
+		selectedWikiMarketId: selection?.kind === "market" ? selection.id : null,
 		selectedWikiProvince: selection?.kind === "province" ? selection.id : null,
 		setSelectedWikiNationId,
 		setSelectedWikiOrganizationId,
 		setSelectedWikiWarId,
 		setSelectedWikiPerson,
 		setSelectedWikiReligionId,
+		setSelectedWikiMarketId,
 		setSelectedWikiProvince,
 		provinceBack,
 		clearWiki,

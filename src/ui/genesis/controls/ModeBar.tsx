@@ -54,6 +54,7 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 	societyMode,
 	setSocietyMode,
 	hasMarkets,
+	hasManufactures,
 	hasTimezones,
 	vegetationSubMode,
 	elevationSubMode,
@@ -104,9 +105,17 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 			return
 		}
 		if (mode === "economy") {
-			if (lastEconomyMode === "markets" && hasMarkets) {
+			if (
+				(lastEconomyMode === "markets" ||
+					lastEconomyMode === "tradeFlows" ||
+					lastEconomyMode === "tradeBalance" ||
+					lastEconomyMode === "needsMet") &&
+				hasMarkets
+			) {
 				setColorMode("population")
-				setSocietyMode("markets")
+				setSocietyMode(lastEconomyMode)
+			} else if (lastEconomyMode === "manufactures" && hasManufactures) {
+				setColorMode("manufactures")
 			} else {
 				setColorMode("rawMaterials")
 			}

@@ -1,81 +1,130 @@
-import { ChipGroup } from "@/ui/components/composites/ChipGroup"
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
 import { EmptyState } from "@/ui/components/primitives/EmptyState"
-import { InlineTextButton } from "@/ui/components/primitives/InlineTextButton"
 import { Surface } from "@/ui/components/primitives/Surface"
-import { Swatch } from "@/ui/components/primitives/Swatch"
-import type { ReligionWikiPageProps } from "@/ui/wiki/religion/types"
-import { renderStatGrid } from "@/ui/wiki/shared/ui-atoms"
+import { uiPalette, uiTokens } from "@/ui/components/tokens"
+import type {
+	ReligionWikiDirectoryProps,
+	ReligionWikiPageProps,
+} from "@/ui/wiki/religion/types"
+import { WikiSection } from "@/ui/wiki/shared/WikiTimeline"
+
+function ReligionWikiDirectory({
+	title,
+	entries,
+	emptyMessage,
+}: ReligionWikiDirectoryProps) {
+	return (
+		<WikiSection title={title} meta={entries.length || undefined}>
+			{entries.length > 0 ? (
+				<ul className={uiTokens.wiki.entityList}>
+					{entries.map(({ key, ...entry }) => (
+						<li key={key}>
+							<EntityChip {...entry} />
+						</li>
+					))}
+				</ul>
+			) : (
+				<EmptyState message={emptyMessage} centered={false} />
+			)}
+		</WikiSection>
+	)
+}
 
 export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
+	const hasFamilyVariants = religion.doctrineGroups.some(({ doctrines }) =>
+		doctrines.some((doctrine) => doctrine.differsFromFamily),
+	)
 	return (
-		<div className="space-y-2 overflow-x-hidden">
-			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<WikiPageHeader
-					title={religion.name}
-					meta={
-						<>
-							<Swatch color={religion.color} />
-							<span>{religion.typeName}</span>
-							<span>·</span>
-							<InlineTextButton
-								onClick={religion.onBack}
-								className="text-slate-500"
-							>
-								{religion.planetTitle}
-							</InlineTextButton>
-						</>
-					}
-				/>
-				<div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
-					{renderStatGrid(religion.stats)}
+		<article className={uiTokens.wiki.page}>
+			<WikiPageHeader
+				title={religion.name}
+				accent={religion.color}
+				back={{ label: religion.planetTitle, onClick: religion.onBack }}
+				meta={
+					<>
+						<span className={uiTokens.type.label}>{religion.typeName}</span>
+						<span>{religion.familyName}</span>
+					</>
+				}
+			/>
+
+			<Surface tone="panelMuted" radius="xl" padding="sm">
+				<div className="space-y-0.5">
+					{[
+						{
+							label: "Virtues",
+							traits: religion.virtues,
+							color: uiPalette.person.trait.virtue,
+						},
+						{
+							label: "Sins",
+							traits: religion.sins,
+							color: uiPalette.person.trait.vice,
+						},
+					].map(({ label, traits, color }) => (
+						<section key={label} className={uiTokens.wiki.inlineGroup}>
+							<h2 className={uiTokens.type.titleSm}>{label}</h2>
+							<ul className={uiTokens.wiki.entityList}>
+								{traits.map((trait) => (
+									<li key={trait}>
+										<EntityChip name={trait} color={color} />
+									</li>
+								))}
+							</ul>
+						</section>
+					))}
 				</div>
 			</Surface>
-			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<ChipGroup label={religion.familyName} count={religion.siblings.length}>
-					{religion.siblings.length ? (
-						religion.siblings.map(({ key, ...chip }) => (
-							<EntityChip key={key} {...chip} />
-						))
-					) : (
-						<EmptyState message="No sibling religions" centered={false} />
-					)}
-				</ChipGroup>
-			</Surface>
-			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				{[
-					{ label: "Virtues", traits: religion.virtues },
-					{ label: "Sins", traits: religion.sins },
-				].map((group) => (
-					<ChipGroup
-						key={group.label}
-						label={group.label}
-						count={group.traits.length}
-					>
-						{group.traits.map((trait) => (
-							<EntityChip key={trait} name={trait} color={religion.color} />
-						))}
-					</ChipGroup>
-				))}
-			</Surface>
-			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<ChipGroup
-					label="Nations holding this religion"
-					count={religion.nations.length}
-				>
-					{religion.nations.length ? (
-						religion.nations.map(({ key, ...chip }) => (
-							<EntityChip key={key} {...chip} />
-						))
-					) : (
-						<EmptyState
-							message="No nations hold this religion at the viewed date"
-							centered={false}
-						/>
-					)}
-				</ChipGroup>
-			</Surface>
-		</div>
+			<WikiSection
+				title="Doctrines"
+				meta={
+					hasFamilyVariants ? (
+						<>
+							<span className={uiTokens.wiki.variantMark} aria-hidden="true" />{" "}
+							Family variant
+						</>
+					) : null
+				}
+			>
+				<div className="space-y-1.5">
+					{religion.doctrineGroups.map(({ title, doctrines }) => (
+						<section key={title}>
+							<h2 className={`mb-0.5 ${uiTokens.type.titleSm}`}>{title}</h2>
+							<dl className={uiTokens.wiki.detailRows}>
+								{doctrines.map(({ label, value, differsFromFamily }) => (
+									<div key={label} className={uiTokens.wiki.detailRow}>
+										<dt className={uiTokens.wiki.detailTerm}>{label}</dt>
+										<dd className={uiTokens.wiki.detailValue}>
+											{value}
+											{differsFromFamily ? (
+												<span className="ml-1.5 inline-block">
+													<span
+														className={uiTokens.wiki.variantMark}
+														title="Differs from the family's doctrine"
+														aria-hidden="true"
+													/>
+													<span className="sr-only"> (Family variant)</span>
+												</span>
+											) : null}
+										</dd>
+									</div>
+								))}
+							</dl>
+						</section>
+					))}
+				</div>
+			</WikiSection>
+			<ReligionWikiDirectory
+				title="Related religions"
+				entries={religion.siblings}
+				emptyMessage="No sibling religions"
+			/>
+			<ReligionWikiDirectory
+				title="Nations"
+				entries={religion.nations}
+				emptyMessage="No nations hold this religion at the viewed date"
+			/>
+		</article>
 	)
 }

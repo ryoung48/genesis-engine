@@ -24,31 +24,32 @@ const religionTypeColors: readonly (readonly [number, number, number])[] = [
 	[0.908, 0.848, 0.652], // 4: non-theistic
 ]
 
-const TYPE_WEIGHT_LEVELS = [0.5, 0.84, 1.472, 2.263, 3.15, 4.404, 5.403, 7.8]
+const TYPE_WEIGHT_LEVELS = [0.5, 1, 1.5, 2, 3, 4, 5, 7.8]
 
 const TYPE_WEIGHTS = [
-	[84.0, 9.7, 0.7, 5.4, 0.3],
-	[79.8, 10.1, 0.9, 8.7, 0.5],
-	[59.6, 10.3, 1.5, 24.5, 4.1],
-	[50.0, 10.0, 1.8, 30.9, 7.3],
-	[34.7, 9.3, 2.2, 40.5, 13.2],
-	[34.4, 8.9, 2.1, 40.6, 14.0],
-	[9.6, 6.3, 2.0, 50.0, 32.1],
-	[4.55, 4.31, 1.43, 45.1, 44.61],
+	[60, 34, 1, 4, 1],
+	[35, 52, 2, 9, 2],
+	[22, 55, 3, 16, 4],
+	[14, 52, 4, 23, 7],
+	[8, 33, 4, 42, 13],
+	[5, 21, 4, 49, 21],
+	[0, 17, 3, 46, 34],
+	[0, 8, 2, 45, 45],
 ]
 
-function typeWeights({ leaderLevel }: TypeWeightsParams): number[] {
+function typeWeights({ techLevel }: TypeWeightsParams): number[] {
 	return TYPE_WEIGHTS[0].map((_, type) =>
 		MATH.piecewise({
 			domain: TYPE_WEIGHT_LEVELS,
 			range: TYPE_WEIGHTS.map((row) => row[type]),
-			x: leaderLevel,
+			x: techLevel,
 		}),
 	)
 }
 
 const CULTURES_PER_RELIGION = 6
 const RELIGIONS_PER_FAMILY = 3
+const ANIMISTIC = religionTypeNames.indexOf("Animistic")
 
 function computeReligions({
 	cultures,
@@ -101,85 +102,45 @@ function computeReligionFamilies({
 
 function assignReligionTypes(params: AssignReligionTypesParams): Uint8Array {
 	const {
-		religionCount,
 		religionFamilies,
-		religionFamilyCount,
-		cultureToReligion,
-		cultureCount,
-		provinceCount,
-		cultureAssignment,
-		leaderLevel,
-		migrationWave,
+		familySourceProvinces,
+		provincePopulation,
+		agrarianShare,
+		provinceTechLevel,
 		seed,
 	} = params
+	const familyTypes = Uint8Array.from(
+		familySourceProvinces,
+		(source, family) => {
+			if (
+				(provincePopulation?.[source] ?? 0) > 0 &&
+				(agrarianShare?.[source] ?? 0.5) < 0.5
+			)
+				return ANIMISTIC
+			const sourceTech = provinceTechLevel?.[source] ?? Number.NaN
+			const weights = Number.isFinite(sourceTech)
+				? typeWeights({ techLevel: sourceTech })
+				: TYPE_WEIGHTS[0]
 
-	const familyMigSum = new Float32Array(religionFamilyCount)
-	const familyProvCount = new Int32Array(religionFamilyCount)
+			let familySeed = ((seed + 9337) ^ (family * 2654435761)) >>> 0
+			familySeed ^= familySeed >>> 16
+			familySeed = Math.imul(familySeed, 0x45d9f3b)
+			familySeed ^= familySeed >>> 16
+			const r = ((familySeed >>> 0) / 0x100000000) * 100
 
-	for (let p = 0; p < provinceCount; p++) {
-		const culture = cultureAssignment[p]
-		if (culture < 0 || culture >= cultureCount) continue
-		const religion = cultureToReligion[culture]
-		if (religion < 0 || religion >= religionCount) continue
-		const family = religionFamilies[religion]
-		if (family < 0 || family >= religionFamilyCount) continue
-		familyMigSum[family] += migrationWave?.[p] ?? 0.5
-		familyProvCount[family]++
-	}
-
-	const result = new Uint8Array(religionCount)
-	const familyTypes = new Uint8Array(religionFamilyCount)
-	const prior = new Float32Array(religionTypeNames.length)
-
-	for (let family = 0; family < religionFamilyCount; family++) {
-		const count = familyProvCount[family]
-		const avgMig = count > 0 ? familyMigSum[family] / count : 0.5
-
-		prior.set(typeWeights({ leaderLevel }))
-		if (avgMig > 0.55) {
-			const s = (avgMig - 0.55) / 0.45
-			prior[0] *= 1 + s * 2.0
-			prior[3] *= Math.max(0.3, 1 - s)
-		} else if (avgMig < 0.25) {
-			const s = (0.25 - avgMig) / 0.25
-			prior[3] *= 1 + s * 0.8
-			prior[1] *= 1 + s * 0.5
-			prior[0] *= Math.max(0.4, 1 - s * 0.5)
-		}
-
-		let total = 0
-		for (let type = 0; type < religionTypeNames.length; type++) {
-			total += prior[type]
-		}
-		if (total <= 0) total = 1
-
-		let familySeed = ((seed + 9337) ^ (family * 2654435761)) >>> 0
-		familySeed ^= familySeed >>> 16
-		familySeed = Math.imul(familySeed, 0x45d9f3b)
-		familySeed ^= familySeed >>> 16
-		const r = ((familySeed >>> 0) / 0xffffffff) * total
-
-		let cumulative = 0
-		let chosen = 0
-		for (let type = 0; type < religionTypeNames.length; type++) {
-			cumulative += prior[type]
-			if (r < cumulative) {
-				chosen = type
-				break
+			let cumulative = 0
+			for (let type = 0; type < weights.length; type++) {
+				cumulative += weights[type]
+				if (r < cumulative) return type
 			}
-			chosen = type
-		}
-		familyTypes[family] = chosen
-	}
+			return weights.length - 1
+		},
+	)
 
-	for (let religion = 0; religion < religionCount; religion++) {
-		const family = religionFamilies[religion]
-		if (family >= 0 && family < religionFamilyCount) {
-			result[religion] = familyTypes[family]
-		}
-	}
-
-	return result
+	return Uint8Array.from(
+		religionFamilies,
+		(family) => familyTypes[family] ?? ANIMISTIC,
+	)
 }
 
 export const RELIGION = {

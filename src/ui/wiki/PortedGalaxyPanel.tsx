@@ -1243,13 +1243,13 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 		<div className="w-full xl:w-[460px] xl:max-w-[36vw] shrink-0 h-auto xl:h-full flex flex-col border-b xl:border-b-0 xl:border-r border-slate-200 bg-white/95 backdrop-blur-sm">
 			<div className="flex-1 min-h-0 overflow-y-auto space-y-3">
 				<div className="flex flex-col gap-3 rounded-2xl bg-slate-50 px-3 py-3">
-					<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
+					<div className="space-y-2">
 						<WikiPageHeader
 							title={name}
 							action={
 								onClose ? (
 									<IconButton
-										tone="borderless"
+										tone="overlay"
 										size="xs"
 										onClick={onClose}
 										title="Hide generation panel"
@@ -1289,7 +1289,7 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 										className="w-20 rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-700 outline-none transition-colors focus:border-slate-400"
 									/>
 									<IconButton
-										tone="borderless"
+										tone="overlay"
 										size="xs"
 										onClick={randomizeSeed}
 										title="Randomize seed"
@@ -1300,10 +1300,12 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 								</div>
 							}
 						/>
-						<div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
-							{renderStatGrid(stats)}
-						</div>
-					</Surface>
+						<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
+							<div className="grid grid-cols-2 gap-x-3 gap-y-1">
+								{renderStatGrid(stats)}
+							</div>
+						</Surface>
+					</div>
 
 					<div className="flex items-center justify-between gap-2 px-0.5">
 						<label className="flex items-center gap-1.5 text-[10px] text-slate-500">

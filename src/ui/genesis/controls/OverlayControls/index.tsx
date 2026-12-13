@@ -70,7 +70,13 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	depositsView,
 	setDepositsView,
 	tradeGoodsView,
+	manufacturesView,
 	setTradeGoodsView,
+	setManufacturesView,
+	tradeFlowsView,
+	setTradeFlowsView,
+	tradeFlowsMode,
+	setTradeFlowsMode,
 	showOceanCurrents,
 	setShowOceanCurrents,
 	showGrid,
@@ -163,6 +169,9 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	onEnterSolarSystem,
 	isEarthImport = false,
 	hasMarkets,
+	hasManufactures,
+	manufacturesOptions,
+	tradeFlowsOptions,
 }) => {
 	const [settingsSection, setSettingsSection] =
 		React.useState<SettingsSection>("layers")
@@ -388,9 +397,18 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											setPopulationMode={setPopulationMode}
 											setColorMode={setColorMode}
 											hasMarkets={hasMarkets}
+											hasManufactures={hasManufactures}
 											isEarthImport={isEarthImport}
 											tradeGoodsView={tradeGoodsView}
+											manufacturesView={manufacturesView}
 											setTradeGoodsView={setTradeGoodsView}
+											setManufacturesView={setManufacturesView}
+											manufacturesOptions={manufacturesOptions}
+											tradeFlowsView={tradeFlowsView}
+											setTradeFlowsView={setTradeFlowsView}
+											tradeFlowsMode={tradeFlowsMode}
+											setTradeFlowsMode={setTradeFlowsMode}
+											tradeFlowsOptions={tradeFlowsOptions}
 										/>
 									</>
 								)}

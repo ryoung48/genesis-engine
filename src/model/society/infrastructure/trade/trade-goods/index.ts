@@ -137,15 +137,13 @@ const REGIONAL = ["tobacco", "cocoa", "tea", "coffee"]
 // Lowest leader tech level a good appears at, on the tech-level scale's ages
 // (society/tech-level DESCRIPTORS): copper and tin with copper smelting and
 // bronze (TL 1, Copper Age); iron with the Iron Age (TL 2); coal at TL 2 too,
-// burnt as fuel in Han China; saltpeter with gunpowder (TL 3, Tang China, Early
-// Middle Ages); oil and gas with the first commercial wells of the 1850s (TL 5,
-// Industrial Revolution).
+// burnt as fuel in Han China; oil and gas with the first commercial wells of
+// the 1850s (TL 5, Industrial Revolution).
 const GOOD_MIN_TECH_LEVEL: Readonly<Record<string, number>> = {
 	copper: 1,
 	tin: 1,
 	iron: 2,
 	coal: 2,
-	saltpeter: 3,
 	oil_and_gas: 5,
 }
 // Wild goods keep full weight in forager land and fall to this share of it in
@@ -490,13 +488,11 @@ const TRADE_GOOD_COLORS: Readonly<Record<string, [number, number, number]>> = {
 	lumber: [0.71, 0.541, 0.369], // #B58A5E
 	marble: [0.49, 0.478, 0.549], // #7D7A8C
 	medicaments: [0.247, 0.627, 0.627], // #3FA0A0
-	mercury: [0.561, 0.69, 0.741], // #8FB0BD
 	none: [0.549, 0.549, 0.549], // #8C8C8C
 	oil_and_gas: [0.118, 0.588, 0.392], // #1E9664, the deposits map colour
 	olives: [0.369, 0.478, 0.173], // #5E7A2C
 	pearls: [0.71, 0.486, 0.557], // #B57C8E
 	salt: [0.353, 0.561, 0.769], // #5A8FC4
-	saltpeter: [0.62, 0.604, 0.306], // #9E9A4E
 	sand: [0.722, 0.604, 0.369], // #B89A5E
 	silk: [0.643, 0.141, 0.231], // #A4243B
 	silver: [0.604, 0.639, 0.671], // #9AA3AB
@@ -511,7 +507,12 @@ const TRADE_GOOD_COLORS: Readonly<Record<string, [number, number, number]>> = {
 	wool: [0.663, 0.627, 0.549], // #A9A08C
 }
 
+function minTechLevel(label: string): number {
+	return GOOD_MIN_TECH_LEVEL[label] ?? 0
+}
+
 export const TRADE_GOODS = {
+	minTechLevel,
 	tradeGoodDisplayName,
 	computeTradeGoods,
 	tradeGoodColor,

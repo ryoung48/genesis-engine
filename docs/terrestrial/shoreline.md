@@ -12,7 +12,7 @@ A *coastal land region* is a land region adjacent to open water (`LANDMARKS.open
 
 Two stages in `pipelines/post-elevation`:
 
-1. `Post: shore exposure` runs right before `Post: groundwater`. Wetlands read its sheltered-face index as a shelter factor.
+1. `Post: shore exposure` computes exposure and coastal relief right before `Post: groundwater`. Wetlands use the shelter factor and low relief to estimate the coastal wetland strip.
 2. `Post: shoreline` runs after `Post: hazards`, because black sand needs `hazards.volcano`. It reads exposure, rock, young tag, glaciated mask, ice, rivers, tidal range, the groundwater layers (sand share, wetland kind, coast flag, `wetCoast`) and the hazards.
 
 The world gains optional `shore` layers and `shoreStats`; both go to the UI through the worker transfer list. Nothing else in the world changes except coastal wetland area (see [wetlands](groundwater/wetlands.md#shelter)).

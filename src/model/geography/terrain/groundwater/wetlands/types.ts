@@ -27,7 +27,7 @@ export interface WetlandsParams {
 	slope: Float32Array
 	tidalRange: Float32Array
 	shelter: Float32Array
-	touchesSea: Uint8Array
+	shoreRelief: Uint8Array
 	touchesLake: Uint8Array
 	touchesSalt: Uint8Array
 	seepShare: Float32Array

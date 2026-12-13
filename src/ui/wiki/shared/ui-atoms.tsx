@@ -14,7 +14,7 @@ import { uiTokens } from "@/ui/components/tokens"
 export function GpsFocusButton({ onClick }: { onClick: () => void }) {
 	return (
 		<IconButton
-			tone="borderless"
+			tone="overlay"
 			size="xs"
 			onClick={(event) => {
 				event.preventDefault()

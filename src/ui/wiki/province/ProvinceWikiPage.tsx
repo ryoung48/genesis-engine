@@ -1,10 +1,10 @@
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WeatherSummary } from "@/ui/components/composites/WeatherSummary"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
-import { InlineTextButton } from "@/ui/components/primitives/InlineTextButton"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { uiTokens } from "@/ui/components/tokens"
 import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
+import { ProvinceEconomySection } from "@/ui/wiki/province/ProvinceEconomySection"
 import type { ProvinceWikiPageProps } from "@/ui/wiki/province/types"
 import { GpsFocusButton, renderStatGrid } from "@/ui/wiki/shared/ui-atoms"
 import { WikiSection } from "@/ui/wiki/shared/WikiTimeline"
@@ -21,34 +21,28 @@ export function ProvinceWikiPage({ province, weather }: ProvinceWikiPageProps) {
 			: null
 	return (
 		<div className={uiTokens.wiki.page}>
+			<WikiPageHeader
+				title={province.title}
+				back={{ label: province.planetTitle, onClick: province.onBack }}
+				meta={
+					<>
+						<span>Province {province.sourceId ?? province.province}</span>
+						<span>·</span>
+						{owner ? (
+							<EntityChip
+								name={owner.name}
+								color={owner.color}
+								onClick={() => province.onSelectNation(owner.id)}
+							/>
+						) : (
+							<span>Unowned</span>
+						)}
+					</>
+				}
+				metaAction={<GpsFocusButton onClick={province.onFocus} />}
+			/>
 			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<WikiPageHeader
-					title={province.title}
-					meta={
-						<>
-							<span>Province {province.sourceId ?? province.province}</span>
-							<span>·</span>
-							<InlineTextButton
-								onClick={province.onBack}
-								className={uiTokens.text.muted}
-							>
-								{province.planetTitle}
-							</InlineTextButton>
-							<span>·</span>
-							{owner ? (
-								<EntityChip
-									name={owner.name}
-									color={owner.color}
-									onClick={() => province.onSelectNation(owner.id)}
-								/>
-							) : (
-								<span>Unowned</span>
-							)}
-						</>
-					}
-					metaAction={<GpsFocusButton onClick={province.onFocus} />}
-				/>
-				<div className={uiTokens.wiki.stats}>
+				<div className="grid grid-cols-2 gap-x-3 gap-y-1">
 					{renderStatGrid(province.stats)}
 				</div>
 			</Surface>
@@ -63,6 +57,11 @@ export function ProvinceWikiPage({ province, weather }: ProvinceWikiPageProps) {
 					</p>
 				)}
 			</WikiSection>
+			{province.economy ? (
+				<WikiSection title="Economy" meta="per year">
+					<ProvinceEconomySection economy={province.economy} />
+				</WikiSection>
+			) : null}
 			<WikiSection
 				title="Weather"
 				meta={weatherDisplay?.time ?? weather.dateLabel}

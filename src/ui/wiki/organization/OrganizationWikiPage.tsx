@@ -5,9 +5,7 @@ import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
 import { EmptyState } from "@/ui/components/primitives/EmptyState"
-import { InlineTextButton } from "@/ui/components/primitives/InlineTextButton"
 import { Surface } from "@/ui/components/primitives/Surface"
-import { Swatch } from "@/ui/components/primitives/Swatch"
 import { renderStatGrid } from "@/ui/wiki/shared/ui-atoms"
 import {
 	type WikiCountHistoryPoint,
@@ -176,24 +174,14 @@ export function OrganizationWikiPage({
 	const { groups, uncategorized } = groupMembersByCategory(organization.members)
 	return (
 		<div className="space-y-2 overflow-x-hidden">
+			<WikiPageHeader
+				title={organization.name}
+				accent={organization.color}
+				back={{ label: organization.planetTitle, onClick: organization.onBack }}
+				meta="Organization"
+			/>
 			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<WikiPageHeader
-					title={organization.name}
-					meta={
-						<>
-							<Swatch color={organization.color} />
-							<span>Organization</span>
-							<span>·</span>
-							<InlineTextButton
-								onClick={organization.onBack}
-								className="text-slate-500"
-							>
-								{organization.planetTitle}
-							</InlineTextButton>
-						</>
-					}
-				/>
-				<div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
+				<div className="grid grid-cols-2 gap-x-3 gap-y-1">
 					{renderStatGrid(organization.stats)}
 				</div>
 			</Surface>

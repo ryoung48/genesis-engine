@@ -67,9 +67,19 @@ function clickTarget({
 	province,
 	owner,
 	colorMode,
+	populationMode,
+	market,
 	toolActive,
 }: ProvinceClickTargetParams): ProvinceClickTarget {
 	if (toolActive || province === null) return { kind: "none", id: null }
+	if (
+		market !== null &&
+		market >= 0 &&
+		(colorMode === "manufactures" ||
+			(colorMode === "population" &&
+				(populationMode === "markets" || populationMode === "tradeFlows")))
+	)
+		return { kind: "market", id: market }
 	if (colorMode === "nations" && owner !== null && owner >= 0)
 		return { kind: "nation", id: owner }
 	return { kind: "province", id: province }

@@ -4,7 +4,6 @@ import { DistributionChart } from "@/ui/components/composites/DistributionChart"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
-import { InlineTextButton } from "@/ui/components/primitives/InlineTextButton"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { Swatch } from "@/ui/components/primitives/Swatch"
 import { uiPalette } from "@/ui/components/tokens"
@@ -88,33 +87,26 @@ export interface NationWikiData {
 export function NationWikiPage({ nation }: { nation: NationWikiData }) {
 	return (
 		<div className="space-y-2 overflow-x-hidden">
-			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
-				<WikiPageHeader
-					title={nation.title}
-					meta={
-						<>
+			<WikiPageHeader
+				title={nation.title}
+				accent={nation.color}
+				back={{ label: nation.planetTitle, onClick: nation.onBack }}
+				meta={
+					<>
+						{nation.territoryBasis === "controlled" ? (
 							<Swatch
-								color={
-									nation.territoryBasis === "controlled"
-										? uiPalette.rebel
-										: nation.color
-								}
-								striped={nation.territoryBasis === "controlled"}
+								color={uiPalette.rebel}
+								striped
 								stripeBackground="transparent"
 							/>
-							<span>{nation.tierLabel}</span>
-							<span>·</span>
-							<InlineTextButton
-								onClick={nation.onBack}
-								className="text-slate-500"
-							>
-								{nation.planetTitle}
-							</InlineTextButton>
-						</>
-					}
-					metaAction={<GpsFocusButton onClick={nation.onFocusNation} />}
-				/>
-				<div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1">
+						) : null}
+						<span>{nation.tierLabel}</span>
+					</>
+				}
+				metaAction={<GpsFocusButton onClick={nation.onFocusNation} />}
+			/>
+			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
+				<div className="grid grid-cols-2 gap-x-3 gap-y-1">
 					{renderStatGrid(nation.stats)}
 					{nation.dependencies.map((group) => (
 						<React.Fragment key={group.label}>

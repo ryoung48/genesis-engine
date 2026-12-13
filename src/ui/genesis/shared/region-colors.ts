@@ -10,6 +10,7 @@ import { ROCKS } from "@/model/geography/terrain/rocks"
 import { SHORE } from "@/model/geography/terrain/shore"
 import { RELIGION } from "@/model/history/sim/religion"
 import { MESH } from "@/model/mesh"
+import { GOODS } from "@/model/society/economy/goods"
 import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
 import { TIMEZONE } from "@/model/society/timezone"
@@ -79,6 +80,7 @@ import {
 } from "@/ui/genesis/shared/data-variant"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import { getFarming, getWayOfLife } from "@/ui/genesis/shared/farming-display"
+import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
 	isHazardColorMode,
@@ -119,6 +121,7 @@ import type {
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 
 const CULTURE_ELEVATION_BUMP_SCALE = 1.6
+const TRADE_FLOWS_BASE_DIM = 0.5
 
 function hasPartitionElevationBump(populationMode: SocietyMapMode): boolean {
 	return populationMode === "culture" || populationMode === "religion"
@@ -184,6 +187,7 @@ export function computeRegionColors({
 	religionMode,
 	depositsView,
 	tradeGoodsView,
+	manufacturesView,
 	year,
 }: RegionColorsInput): Float32Array | null {
 	if (colorMode === "landHeightmap") return null
@@ -213,16 +217,36 @@ export function computeRegionColors({
 		)
 
 	if (
-		populationMode === "markets" &&
+		(populationMode === "markets" ||
+			populationMode === "tradeFlows" ||
+			populationMode === "tradeBalance" ||
+			populationMode === "needsMet") &&
 		getBaseMapMode(colorMode) === "population"
 	) {
 		const colors = MARKET_DISPLAY.colors(world)
+		const showsMarkets =
+			populationMode === "markets" || populationMode === "tradeFlows"
+		const marketDim = populationMode === "tradeFlows" ? TRADE_FLOWS_BASE_DIM : 1
+		const metrics = showsMarkets ? null : MARKET_DISPLAY.metrics(world)
 		for (let region = 0; region < N; region++) {
 			const province = world.provinces?.regionProvince[region] ?? -1
+			const market = world.manufactures?.marketOfProvince[province] ?? -1
+			const value =
+				market >= 0 && metrics
+					? populationMode === "tradeBalance"
+						? (world.manufactures.tradeBalance[market] + 1) / 2
+						: metrics.needs[province]
+					: Number.NaN
 			rgb.set(
 				isOceanRegion(region)
 					? oceanRgb(region)
-					: (colors[province] ?? UNOWNED_GRAY),
+					: showsMarkets
+						? (colors[province] ?? UNOWNED_GRAY).map(
+								(channel) => channel * marketDim,
+							)
+						: Number.isFinite(value)
+							? techLevelColor(value * 7.8)
+							: UNOWNED_GRAY,
 				region * 3,
 			)
 		}
@@ -1208,6 +1232,46 @@ export function computeRegionColors({
 			rgb[3 * r] = base[0] * 0.2 + accent[0] * 0.8
 			rgb[3 * r + 1] = base[1] * 0.2 + accent[1] * 0.8
 			rgb[3 * r + 2] = base[2] * 0.2 + accent[2] * 0.8
+		}
+		return rgb
+	}
+
+	if (
+		colorMode === "manufactures" &&
+		world.manufactures &&
+		world.provinces &&
+		world.locations
+	) {
+		const { manufactures } = world
+		const { regionProvince } = world.provinces
+		const { regionLocation } = world.locations
+		const filter = MANUFACTURES_VIEW.filterIndex(manufacturesView)
+		const provinceColor = Array.from(
+			{ length: world.provinces.count },
+			(_, p) => {
+				const good = MANUFACTURES_VIEW.provinceGood({
+					manufactures,
+					province: p,
+					filter,
+				})
+				return good >= 0 ? GOODS.all[good].color : UNOWNED_GRAY
+			},
+		)
+		for (let r = 0; r < N; r++) {
+			const p = regionProvince[r]
+			const [cr, cg, cb] = isOceanRegion(r)
+				? oceanRgb(r)
+				: p >= 0 &&
+						MANUFACTURES_VIEW.isTown({
+							manufactures,
+							province: p,
+							location: regionLocation[r],
+						})
+					? provinceColor[p]
+					: UNOWNED_GRAY
+			rgb[3 * r] = cr
+			rgb[3 * r + 1] = cg
+			rgb[3 * r + 2] = cb
 		}
 		return rgb
 	}

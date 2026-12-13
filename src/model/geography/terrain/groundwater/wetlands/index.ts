@@ -8,6 +8,7 @@ import type {
 	WetlandsParams,
 } from "@/model/geography/terrain/groundwater/wetlands/types"
 import { GROUNDWATER_CONFIG } from "@/model/geography/terrain/groundwater-config"
+import { SHORE_RELIEF } from "@/model/geography/terrain/shore/relief"
 import { MATH } from "@/model/shared/math/core"
 
 const C = GROUNDWATER_CONFIG
@@ -94,7 +95,7 @@ function classify({
 	slope,
 	tidalRange,
 	shelter,
-	touchesSea,
+	shoreRelief,
 	touchesLake,
 	touchesSalt,
 	seepShare,
@@ -116,6 +117,14 @@ function classify({
 	for (let r = 0; r < n; r++) {
 		if (!active[r]) continue
 		const gradient = Math.max(slope[r], C.shoreSlopeMin)
+		const coastGradient =
+			shoreRelief[r] === SHORE_RELIEF.code.low
+				? MATH.lerp({
+						start: gradient,
+						end: C.shelteredShoreSlope,
+						position: shelter[r],
+					})
+				: gradient
 		const causes: WetlandCauses = {
 			groundwater:
 				shallowShare[r * C.depthClassesM.length + SURFACE_CLASS] / BYTE,
@@ -131,12 +140,13 @@ function classify({
 							x: slope[r],
 						})
 					: 0,
-			coast: touchesSea[r]
-				? Math.min(
-						1,
-						(C.coastSurgeM + tidalRange[r]) / (gradient * widthM[r]),
-					) * shelter[r]
-				: 0,
+			coast:
+				shoreRelief[r] !== SHORE_RELIEF.code.none
+					? Math.min(
+							1,
+							(C.coastSurgeM + tidalRange[r]) / (coastGradient * widthM[r]),
+						) * shelter[r]
+					: 0,
 			lake: touchesLake[r] ? Math.min(1, C.lakeHM / (gradient * widthM[r])) : 0,
 		}
 		wetGw[r] = causes.groundwater

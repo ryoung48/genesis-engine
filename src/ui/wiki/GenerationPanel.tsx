@@ -33,6 +33,8 @@ import { formatDistance, type UnitSystem } from "@/ui/genesis/shared/ui-format"
 import type { WeatherSummaryProps } from "@/ui/genesis/shared/weather-display/types"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay"
 import { DrillDownBreadcrumbHeader } from "@/ui/wiki/DrillDownBreadcrumbHeader"
+import { MarketWikiPage } from "@/ui/wiki/market/MarketWikiPage"
+import type { MarketWikiData } from "@/ui/wiki/market/types"
 import {
 	type NationWikiData,
 	NationWikiPage,
@@ -148,6 +150,7 @@ interface GenerationPanelProps {
 	warWiki: WarWikiData | null
 	personWiki: PersonWikiData | null
 	religionWiki: ReligionWikiData | null
+	marketWiki: MarketWikiData | null
 }
 
 export const GenerationPanel: React.FC<GenerationPanelProps> = ({
@@ -211,6 +214,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	warWiki,
 	personWiki,
 	religionWiki,
+	marketWiki,
 }) => {
 	const [societySubtab, setSocietySubtab] = useState<"era" | "runes">("era")
 	const activePreset = TECH_PRESETS.activeOf({ leaderLevel: targetTechLevel })
@@ -433,6 +437,8 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 						<PersonWikiPage person={personWiki} />
 					) : religionWiki ? (
 						<ReligionWikiPage religion={religionWiki} />
+					) : marketWiki ? (
+						<MarketWikiPage market={marketWiki} />
 					) : (
 						<>
 							<GenerationPlanetNavigator
