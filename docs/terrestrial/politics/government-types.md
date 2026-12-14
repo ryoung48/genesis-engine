@@ -190,10 +190,21 @@ Seed placement uses a reproducible weighted draw over active, unclaimed province
 
 No colonies exist yet; they are chosen after province tech.
 
-1. Apportion non-colonial family shares to whole realms. Draw the tribal quota by seeded weighted sampling without replacement. Assign eligible theocracies in seed-shuffled order and eligible republics by capital water access. Monarchies take the remaining realms.
+1. Apportion non-colonial family shares to whole realms. Draw the tribal quota by seeded weighted sampling without replacement. Choose the eligible theocracy-quota realms in seed-shuffled order and give them a provisional monarchy type from the monarchy shares, flagged pending (`pendingTheocracy`; theocracy is placed later, see below) and eligible republics by capital water access. Monarchies take the remaining realms.
 
    A realm's tribal weight is `0.198 + 0.55 × prior + 0.8 w² − 0.35 (1 − w)²`, at least 0.01. `w` is the rank of its capital's settlement wave among the candidates, from 0 (earliest) to 1 (latest); without settlement data the two `w` terms are dropped. The prior by province count is 0.72 for 1, 0.55 for 2–4, 0.28 for 5–9, 0.10 for 10–24, 0.03 for 25–49, 0.01 for 50–99 and 0 beyond. These are the tribal terms of the earlier late medieval size prior and settlement modifiers, so small and frontier realms are likelier to be tribal without a hard line between core and frontier. The weights decide who receives the quota, not how large it is.
 2. Apportion the types within each family. Fill the eligible monastic quota first. Each remaining realm takes the eligible type with the largest unfilled quota, or the largest eligible table share after those quotas run out. The seed plus 7919 determines shuffle order.
+
+### Theocracy placement
+
+The first pass reserves the theocracy quota as pending realms; each holds a provisional monarchy type, and `settle`, the colonial pass and `fix` run on those types unchanged. The pending flag follows the realm (the nation index), not the type, and a pending realm that becomes a colony loses it. After religions and their holy sites exist (see [religions](../population/religions.md#religious-seats)), `GOVERNMENT.placeTheocracies` places the theocracies:
+
+1. **Targets** are the sovereign, non-colonial realms whose capital is a spiritual head's seat, larger religion first (by province count), then the lower religion index. Temporal heads and plain holy sites are not targets.
+2. **Pairing.** A target that is itself pending just becomes a theocracy. Otherwise the target must be no larger than the largest pending realm (the size cap, so theocracies never exceed the largest realm the table's random draw reserved) and eligible for a theocracy-family type, and it needs a pending realm of any size that could hold the target's current type (size limits, capital tech minimum and the tribal bounds, `allowsAnchoredType`). The pending realm closest in size is used, the smaller and then the lower nation index on ties. The two exchange types and the pending flag clears.
+3. **Type.** The matched targets share the theocracy table (`theocracy`, `imperial_cult`, `monastic_state`) by apportioned quota, as in the first pass, respecting each type's size and tech limits.
+4. **Leftovers.** A pending realm with no matching target keeps its provisional monarchy type.
+
+The theocracy count is therefore the smaller of the table quota and the matched heads, every theocracy capital is a spiritual head's seat, and no other realm holds a theocracy type. Realm sizes and non-theocracy family counts are unchanged.
 
 ### Colonies
 

@@ -30,7 +30,6 @@ function assign({ type, seed }: { type: number; seed: number }): Uint8Array {
 					{ length: RELIGIONS },
 					(_, index) => index,
 				),
-				familyCount: RELIGIONS,
 				seed: seed + world * 1013,
 			}),
 			world * RELIGIONS,
@@ -58,7 +57,6 @@ it("keeps the religions of one family together except for the flipped ones", () 
 		const result = RELIGION_GENDER.assign({
 			religionTypes: new Uint8Array(RELIGIONS).fill(0),
 			religionFamilies: new Int32Array(RELIGIONS).fill(0),
-			familyCount: 1,
 			seed: 5 + world * 1013,
 		})
 		const counts = [0, 0]
@@ -116,4 +114,31 @@ it("leaves the systems alone without a religion preference", () => {
 			seed: 1,
 		}),
 	).toBe(systems)
+})
+
+it("shares one baseline across a mixed family", () => {
+	const religionTypes = new Uint8Array([3, 3, 0, 0, 1])
+	const religionFamilies = Int32Array.of(0, 0, 1, 1, 1)
+	let shared = 0
+	for (let seed = 0; seed < WORLDS; seed++) {
+		const result = RELIGION_GENDER.assign({
+			religionTypes,
+			religionFamilies,
+			seed,
+		})
+		expect(
+			Array.from(
+				RELIGION_GENDER.assign({ religionTypes, religionFamilies, seed }),
+			),
+		).toEqual(Array.from(result))
+		const single = RELIGION_GENDER.assign({
+			religionTypes: new Uint8Array([3, 3]),
+			religionFamilies: Int32Array.of(0, 0),
+			seed,
+		})
+		expect(result[0]).toBe(single[0])
+		expect(result[1]).toBe(single[1])
+		if (result[2] === result[4]) shared++
+	}
+	expect(shared / WORLDS).toBeGreaterThan(1 - 2 * FLIP_RATE - 0.03)
 })

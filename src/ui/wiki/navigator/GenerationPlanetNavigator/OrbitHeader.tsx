@@ -1,4 +1,5 @@
 import React from "react"
+import { WikiCloseButton } from "@/ui/components/composites/WikiCloseButton"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
 import { IconButton } from "@/ui/components/primitives/IconButton"
 import { InlineTextButton } from "@/ui/components/primitives/InlineTextButton"
@@ -49,28 +50,7 @@ export function OrbitHeader({
 			action={
 				<>
 					{headerAction}
-					{onClose ? (
-						<IconButton
-							tone="overlay"
-							size="xs"
-							onClick={onClose}
-							title="Hide generation panel"
-							aria-label="Hide generation panel"
-						>
-							<svg
-								width="12"
-								height="12"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								strokeLinecap="round"
-							>
-								<line x1="18" y1="6" x2="6" y2="18" />
-								<line x1="6" y1="6" x2="18" y2="18" />
-							</svg>
-						</IconButton>
-					) : null}
+					{onClose ? <WikiCloseButton onClick={onClose} /> : null}
 				</>
 			}
 			meta={

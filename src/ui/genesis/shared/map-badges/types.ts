@@ -6,4 +6,5 @@ export interface MapBadge {
 	swatch: string
 	icon: string | null
 	iconColor: string | null
+	rank: number
 }

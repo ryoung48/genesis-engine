@@ -1,4 +1,4 @@
-import type { GenesisProvinces } from "@/model/society/types"
+import type { GenesisPartition, GenesisProvinces } from "@/model/society/types"
 
 export interface ComputeCulturesParams {
 	provinces: Pick<
@@ -8,4 +8,11 @@ export interface ComputeCulturesParams {
 	seed: number
 	settledMask?: Uint8Array
 	inhabited: Uint8Array
+}
+
+export interface CultureTraitsParams {
+	partition: GenesisPartition
+	provinces: Pick<GenesisProvinces, "count" | "adjOffset" | "adjList">
+	inhabited: Uint8Array
+	seed: number
 }

@@ -5,6 +5,7 @@ export interface SunDiscPaintParams {
 	design: FlagDesign
 	width: number
 	height: number
+	centerY: number
 }
 
 export interface PolarParams {

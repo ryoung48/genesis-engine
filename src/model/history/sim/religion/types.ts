@@ -22,3 +22,8 @@ export interface AssignReligionTypesParams {
 export interface TypeWeightsParams {
 	techLevel: number
 }
+
+export interface DrawTypeParams {
+	techLevel: number
+	unit: number
+}

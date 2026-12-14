@@ -3,9 +3,11 @@ import type {
 	AssignReligionTypesParams,
 	ComputeReligionFamiliesParams,
 	ComputeReligionsParams,
+	DrawTypeParams,
 	TypeWeightsParams,
 } from "@/model/history/sim/religion/types"
 import { MATH } from "@/model/shared/math/core"
+import { WEIGHTED_SAMPLING } from "@/model/shared/random/weighted-sampling"
 import type { GenesisPartition } from "@/model/society/types"
 
 const religionTypeNames = [
@@ -45,6 +47,15 @@ function typeWeights({ techLevel }: TypeWeightsParams): number[] {
 			x: techLevel,
 		}),
 	)
+}
+
+function drawType({ techLevel, unit }: DrawTypeParams): number {
+	return WEIGHTED_SAMPLING.pick({
+		weights: Number.isFinite(techLevel)
+			? typeWeights({ techLevel })
+			: TYPE_WEIGHTS[0],
+		roll: unit,
+	})
 }
 
 const CULTURES_PER_RELIGION = 6
@@ -117,23 +128,14 @@ function assignReligionTypes(params: AssignReligionTypesParams): Uint8Array {
 				(agrarianShare?.[source] ?? 0.5) < 0.5
 			)
 				return ANIMISTIC
-			const sourceTech = provinceTechLevel?.[source] ?? Number.NaN
-			const weights = Number.isFinite(sourceTech)
-				? typeWeights({ techLevel: sourceTech })
-				: TYPE_WEIGHTS[0]
-
 			let familySeed = ((seed + 9337) ^ (family * 2654435761)) >>> 0
 			familySeed ^= familySeed >>> 16
 			familySeed = Math.imul(familySeed, 0x45d9f3b)
 			familySeed ^= familySeed >>> 16
-			const r = ((familySeed >>> 0) / 0x100000000) * 100
-
-			let cumulative = 0
-			for (let type = 0; type < weights.length; type++) {
-				cumulative += weights[type]
-				if (r < cumulative) return type
-			}
-			return weights.length - 1
+			return drawType({
+				techLevel: provinceTechLevel?.[source] ?? Number.NaN,
+				unit: (familySeed >>> 0) / 0x100000000,
+			})
 		},
 	)
 
@@ -149,4 +151,6 @@ export const RELIGION = {
 	computeReligions,
 	computeReligionFamilies,
 	assignReligionTypes,
+	drawType,
+	typeWeights,
 }

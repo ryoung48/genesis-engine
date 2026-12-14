@@ -357,6 +357,7 @@ function runPostElevationPipeline(
 			basinTerminal: rivers.basinTerminal,
 			basinInflow: rivers.basinInflow,
 			basinEvaporation: rivers.basinEvaporation,
+			flow: rivers.flow,
 			lakeKind: rivers.lakeKind,
 			isLand,
 			emergedLand,

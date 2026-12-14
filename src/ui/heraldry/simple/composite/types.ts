@@ -5,5 +5,6 @@ export interface CompositePaintParams {
 	design: FlagDesign
 	width: number
 	height: number
+	centerY: number
 	circle: (params: FlagCircle) => void
 }

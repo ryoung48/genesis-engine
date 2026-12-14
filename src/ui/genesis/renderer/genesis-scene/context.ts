@@ -329,7 +329,7 @@ export interface GenesisContext {
 	mapGrid: THREE.LineSegments | null
 	gridVisible: boolean
 	weatherBadges: MapBadge[] | null
-	hazardBadges: MapBadge[] | null
+	pointBadges: MapBadge[] | null
 	globeSolarTerminator: THREE.Group | null
 	mapSolarTerminator: THREE.Group | null
 	solarTerminatorVisible: boolean

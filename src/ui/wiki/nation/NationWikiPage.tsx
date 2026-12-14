@@ -6,7 +6,7 @@ import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { Swatch } from "@/ui/components/primitives/Swatch"
-import { uiPalette } from "@/ui/components/tokens"
+import { uiPalette, uiTokens } from "@/ui/components/tokens"
 import { GpsFocusButton, renderStatGrid } from "@/ui/wiki/shared/ui-atoms"
 import {
 	type WikiCountHistoryPoint,
@@ -21,6 +21,8 @@ export interface NationWikiData {
 	tierLabel: string
 	/** Same deterministic per-tag color the map fill/hover swatches use. */
 	color: string
+	/** Data URL of the arms drawn on the map; null when no canvas is available. */
+	armsUrl: string | null
 	planetTitle: string
 	stats: StatEntry[]
 	/** Political ties (overlord/vassals/union/allies) -- one row per
@@ -90,6 +92,15 @@ export function NationWikiPage({ nation }: { nation: NationWikiData }) {
 			<WikiPageHeader
 				title={nation.title}
 				accent={nation.color}
+				crest={
+					nation.armsUrl ? (
+						<img
+							src={nation.armsUrl}
+							alt={`Arms of ${nation.title}`}
+							className={uiTokens.wiki.headerArms}
+						/>
+					) : null
+				}
 				back={{ label: nation.planetTitle, onClick: nation.onBack }}
 				meta={
 					<>

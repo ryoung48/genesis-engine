@@ -17,12 +17,12 @@ function polar({ angle, radius }: PolarParams): FlagPoint {
 	return [Math.cos(angle) * radius, Math.sin(angle) * radius]
 }
 
-function paint({ ctx, design, width, height }: SunDiscPaintParams) {
+function paint({ ctx, design, width, height, centerY }: SunDiscPaintParams) {
 	const aspect = width / height
 	switch (design.pattern) {
 		case "inti-sun": {
 			ctx.save()
-			ctx.translate(0.5, 0.46)
+			ctx.translate(0.5, centerY)
 			ctx.scale(1, aspect)
 			for (let ray = 0; ray < SUN_RAYS; ray++) {
 				const angle = (ray * Math.PI * 2) / SUN_RAYS

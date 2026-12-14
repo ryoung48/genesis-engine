@@ -31,3 +31,29 @@ export interface WikiTableData {
 export interface WikiTableProps {
 	table: WikiTableData
 }
+
+export interface WikiDirectoryChip {
+	key: string
+	name: string
+	color: string
+	dimmed: boolean
+	title: string
+	onClick: () => void
+}
+
+export interface WikiDirectoryProps {
+	title: string
+	entries: WikiDirectoryChip[]
+	emptyMessage: string
+}
+
+export interface WikiHelpTerm {
+	label: string
+	description: string
+	color: string
+}
+
+export interface WikiHelpTermRowProps {
+	title: string
+	terms: WikiHelpTerm[]
+}

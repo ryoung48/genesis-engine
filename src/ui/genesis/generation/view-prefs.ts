@@ -31,7 +31,6 @@ import {
 	readNumberInRange,
 } from "@/ui/genesis/shared/stored-prefs"
 import { TRADE_FLOWS } from "@/ui/genesis/shared/trade-flows"
-import type { TradeFlowsView } from "@/ui/genesis/shared/trade-flows/types"
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
@@ -68,11 +67,11 @@ export interface StoredViewPrefs {
 	showCaves: boolean
 	showEruptions: boolean
 	showQuakes: boolean
+	showHolySites: boolean
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
 	manufacturesView: ManufacturesView
 	tradeFlowsView: ManufacturesView
-	tradeFlowsMode: TradeFlowsView
 	showOceanCurrents: boolean
 	showRivers: boolean
 	showInfrastructure: boolean
@@ -215,8 +214,6 @@ const NATION_MAP_MODES = new Set<NationMapMode>([
 const SOCIETY_MAP_MODES = new Set<SocietyMapMode>([
 	"markets",
 	"tradeFlows",
-	"tradeBalance",
-	"needsMet",
 	"density",
 	"provinceTotal",
 	"nationTotal",
@@ -273,11 +270,11 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showCaves: true,
 	showEruptions: false,
 	showQuakes: false,
+	showHolySites: false,
 	depositsView: DEPOSITS_VIEW.defaultView,
 	tradeGoodsView: TRADE_GOODS_VIEW.defaultView,
 	manufacturesView: MANUFACTURES_VIEW.defaultView,
 	tradeFlowsView: MANUFACTURES_VIEW.defaultView,
-	tradeFlowsMode: "routes",
 	showOceanCurrents: false,
 	showRivers: false,
 	showInfrastructure: false,
@@ -477,6 +474,10 @@ export function parseStoredViewPrefs(
 				DEFAULT_VIEW_PREFS.showEruptions,
 			),
 			showQuakes: readBoolean(parsed.showQuakes, DEFAULT_VIEW_PREFS.showQuakes),
+			showHolySites: readBoolean(
+				parsed.showHolySites,
+				DEFAULT_VIEW_PREFS.showHolySites,
+			),
 			depositsView: DEPOSITS_VIEW.isView(parsed.depositsView)
 				? parsed.depositsView
 				: DEFAULT_VIEW_PREFS.depositsView,
@@ -489,9 +490,6 @@ export function parseStoredViewPrefs(
 			tradeFlowsView: TRADE_FLOWS.isView(parsed.tradeFlowsView)
 				? parsed.tradeFlowsView
 				: DEFAULT_VIEW_PREFS.tradeFlowsView,
-			tradeFlowsMode: TRADE_FLOWS.isMode(parsed.tradeFlowsMode)
-				? parsed.tradeFlowsMode
-				: DEFAULT_VIEW_PREFS.tradeFlowsMode,
 			showOceanCurrents: readBoolean(
 				parsed.showOceanCurrents,
 				DEFAULT_VIEW_PREFS.showOceanCurrents,

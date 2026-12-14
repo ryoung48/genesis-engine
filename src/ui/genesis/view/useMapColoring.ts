@@ -709,12 +709,10 @@ export function useMapColoring(input: MapColoringInput) {
 
 	const occupationStripeColorForRawId = useMemo<null>(() => null, [])
 
-	// Earth-imported worlds swap in the real historical culture/religion
-	// partitions and have no per-province blend data of their own. Procedural
-	// worlds carry a static border-bleed pass (computePartitionBorderBlend, run
-	// once at generation time in CULTURE.computeCultures / RELIGION.computeReligions)
-	// that approximates the old per-tick culture-spread simulation's visible
-	// stripes.
+	// Earth-imported worlds swap in the real historical culture partition and
+	// have no per-province blend data of their own. Procedural worlds carry a
+	// static border-bleed pass (computePartitionBorderBlend, run once at
+	// generation time for cultures and religions).
 	const cultureBlendOverlay = useMemo(() => {
 		if (worldForDisplay?.isEarthImport || !worldForDisplay?.provinces) {
 			return null
@@ -743,58 +741,36 @@ export function useMapColoring(input: MapColoringInput) {
 		}
 
 		if (populationMode === "religion") {
-			const { cultures, religions, religionTypes } = worldForDisplay
+			const { religions, religionTypes } = worldForDisplay
 			if (
-				!cultures?.blendSecondary ||
-				!religions ||
+				!religions?.blendSecondary ||
 				(religionMode === "types" && !religionTypes)
 			) {
 				return null
 			}
-			// Religion has no border-bleed pass of its own -- it rides the same
-			// province-level culture bleed (cultures.blendSecondary) and just
-			// looks up the bled-to culture's religion, so religion stripes
-			// appear on exactly the same provinces as culture stripes rather
-			// than bleeding over an entire (much coarser) religion region.
-			// Religions use the bled-to religion's individual color; the Types
-			// submode substitutes its family's shared type palette color.
+			const { colors, blendSecondary } = religions
 			const overlay = new Float32Array(N * 4)
 			let hasAny = false
 			for (let r = 0; r < N; r++) {
 				const p = regionProvince[r]
 				if (p < 0 || desolate[p]) continue
-				const primaryCulture = cultures.assignment[p]
-				if (primaryCulture < 0) continue
-				const secondaryCulture = cultures.blendSecondary[p]
-				if (secondaryCulture < 0) continue
-				const secondaryReligion = religions.assignment[secondaryCulture]
-				if (secondaryReligion < 0) continue
-				// Skip the stripe when the bled-to culture practices the same
-				// religion as the province's own culture -- nothing would be
-				// visually different from the base fill.
-				const primaryReligion = religions.assignment[primaryCulture]
-				const typeIdx = religionTypes?.[secondaryReligion] ?? -1
+				const secondary = blendSecondary[p]
+				if (secondary < 0) continue
+				const typeIdx = religionTypes?.[secondary] ?? -1
 				if (
-					primaryReligion === secondaryReligion ||
-					(religionMode === "types" &&
-						typeIdx >= 0 &&
-						religionTypes?.[primaryReligion] === typeIdx)
-				) {
+					religionMode === "types" &&
+					typeIdx === religionTypes?.[religions.assignment[p]]
+				)
 					continue
-				}
-				const colorBase = secondaryReligion * 3
 				const color =
 					religionMode === "types" && typeIdx >= 0
 						? (RELIGION.religionTypeColors[typeIdx] ??
 							RELIGION.religionTypeColors[0])
-						: colorBase + 2 < religions.colors.length
-							? [
-									religions.colors[colorBase],
-									religions.colors[colorBase + 1],
-									religions.colors[colorBase + 2],
-								]
-							: null
-				if (!color) continue
+						: [
+								colors[3 * secondary],
+								colors[3 * secondary + 1],
+								colors[3 * secondary + 2],
+							]
 				const base = r * 4
 				overlay[base] = color[0]
 				overlay[base + 1] = color[1]

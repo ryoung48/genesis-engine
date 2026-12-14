@@ -6,9 +6,9 @@ Every sovereign spends part of its readiness budget on a fleet of whole ships. F
 
 ## Ports and reach
 
-A province is a **port** when `provinceWaterBody[p] ≥ 0`: the largest water body (sea or lake) its coast touches, taken from the generated `settlementWaterLandmarks`. Earth imports carry no such data, so they have no ports and no navies.
+A province is a **port** when its coast touches an ocean: `provinceWaterBody[p] ≥ 0` holds that ocean, taken from the generated `settlementWaterLandmarks`. Lakes and enclosed seas make no ports, so a realm without an ocean coast keeps no navy. Earth imports carry no such data, so they have no ports and no navies.
 
-A realm's ships **reach** a water body when it owns at least one port on it. Ships belong to the realm and are committed to wars, never to a province or sea. An engagement or blockade uses only committed ships of realms that reach the water body concerned. A lake fleet reaches only its lake.
+A realm's ships **reach** an ocean when it owns at least one port on it. Ships belong to the realm and are committed to wars, never to a province or ocean. An engagement or blockade uses only committed ships of realms that reach the ocean concerned.
 
 ## Naval share and whole-ship targets
 

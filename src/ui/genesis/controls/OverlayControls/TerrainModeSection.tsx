@@ -1,5 +1,4 @@
 import React from "react"
-import { RadioGroup } from "@/ui/components/primitives/RadioGroup"
 import { ToggleRow } from "@/ui/components/primitives/ToggleRow"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import {
@@ -15,8 +14,6 @@ import {
 	type GeologySubMode,
 	OCEAN_MAP_MODE_OPTIONS,
 	type OceanSubMode,
-	type TerrainView,
-	terrainColorMode,
 	terrainViewOf,
 	VEGETATION_SUB_MODE_COLOR_MODE,
 } from "@/ui/genesis/shared/map-modes"
@@ -48,20 +45,14 @@ export interface TerrainModeSectionProps {
 	setElevationSubMode: (v: ElevationSubMode) => void
 	vegetationSubMode: VegetationSubMode
 	setVegetationSubMode: (v: VegetationSubMode) => void
-	setTerrainView: (v: TerrainView) => void
-	geologySubMode: GeologySubMode
 	setGeologySubMode: (v: GeologySubMode) => void
-	oceanSubMode: OceanSubMode
 	setOceanSubMode: (v: OceanSubMode) => void
-	dangerSubMode: DangerSubMode
 	setDangerSubMode: (v: DangerSubMode) => void
-	hasHazards: boolean
 	hasTidalRange: boolean
 	showEruptions: boolean
 	setShowEruptions: (v: boolean) => void
 	showQuakes: boolean
 	setShowQuakes: (v: boolean) => void
-	hasRock: boolean
 	hasKarst: boolean
 	hasDeposits: boolean
 	showCaves: boolean
@@ -69,7 +60,6 @@ export interface TerrainModeSectionProps {
 	depositsView: DepositsView
 	setDepositsView: (v: DepositsView) => void
 	hasGroundwater: boolean
-	hasShore: boolean
 	showWaterSymbols: boolean
 	setShowWaterSymbols: (v: boolean) => void
 	showRivers: boolean
@@ -91,16 +81,10 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 	setElevationSubMode,
 	vegetationSubMode,
 	setVegetationSubMode,
-	setTerrainView,
 	hasGroundwater,
-	geologySubMode,
 	setGeologySubMode,
-	hasRock,
-	oceanSubMode,
 	setOceanSubMode,
-	dangerSubMode,
 	setDangerSubMode,
-	hasHazards,
 	hasTidalRange,
 	showEruptions,
 	setShowEruptions,
@@ -112,7 +96,6 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 	setShowCaves,
 	depositsView,
 	setDepositsView,
-	hasShore,
 	showWaterSymbols,
 	setShowWaterSymbols,
 	showRivers,
@@ -129,25 +112,6 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 	const activeView = terrainViewOf(colorMode)
 	if (!activeView) return null
 
-	const viewOptions: Array<{ value: TerrainView; label: string }> = [
-		{ value: "elevation", label: "Elevation" },
-		{ value: "landforms", label: "Landforms" },
-		{ value: "vegetation", label: "Vegetation" },
-	]
-	if (hasGroundwater) {
-		viewOptions.push({ value: "wetlands", label: "Wetlands" })
-	}
-	viewOptions.push({ value: "ocean", label: "Ocean" })
-	if (hasShore) viewOptions.push({ value: "shore", label: "Shoreline" })
-	if (hasRock) viewOptions.push({ value: "geology", label: "Geology" })
-	if (hasHazards) viewOptions.push({ value: "danger", label: "Danger" })
-	if (hasGroundwater) {
-		viewOptions.push({ value: "waterTable", label: "Water table" })
-	}
-	viewOptions.push(
-		{ value: "features", label: "Features" },
-		{ value: "basins", label: "Basins" },
-	)
 	const groundwaterView =
 		activeView === "waterTable" || activeView === "wetlands"
 	const geologyOptions = GEOLOGY_MAP_MODE_OPTIONS.filter(
@@ -180,25 +144,6 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 
 	return (
 		<div className="space-y-1.5">
-			<RadioGroup
-				label="Terrain view"
-				orientation="horizontal"
-				options={viewOptions}
-				value={activeView}
-				onChange={(v) => {
-					setTerrainView(v)
-					setColorMode(
-						terrainColorMode({
-							terrainView: v,
-							elevationSubMode,
-							vegetationSubMode,
-							geologySubMode,
-							oceanSubMode,
-							dangerSubMode,
-						}),
-					)
-				}}
-			/>
 			{activeView === "elevation" && (
 				<SwatchDropdown
 					label="Elevation"

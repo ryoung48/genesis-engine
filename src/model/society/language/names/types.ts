@@ -15,6 +15,11 @@ export interface SpawnSeededLanguageParams {
 	namespace: string
 }
 
+export interface GetAreaLanguageParams {
+	context: LanguageNameContext
+	areaIdx: number
+}
+
 export interface GetHeritageLanguageParams {
 	context: LanguageNameContext
 	heritageIdx: number

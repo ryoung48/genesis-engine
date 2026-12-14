@@ -70,6 +70,7 @@ import {
 	getFarming,
 	getWayOfLife,
 } from "@/ui/genesis/shared/farming-display"
+import { HOLY_SITE_DISPLAY } from "@/ui/genesis/shared/holy-site-display"
 import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
@@ -105,7 +106,7 @@ import {
 	rgbToCss,
 	type UnitSystem,
 } from "@/ui/genesis/shared/ui-format"
-import { MARKET_WIKI } from "@/ui/genesis/wiki-bridge/market"
+import { PROVINCE_ECONOMY } from "@/ui/genesis/wiki-bridge/province/economy"
 
 interface HoverChartData {
 	temps: number[]
@@ -134,6 +135,20 @@ function formatPopulationValue(value: number): string {
 	if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`
 	if (value >= 1_000) return `${(value / 1_000).toFixed(0)}K`
 	return Math.round(value).toLocaleString()
+}
+
+export function buildHolySiteDisplayData(params: {
+	world: SerializedGenesisWorld | null
+	hoverProvince: number | null
+	getReligionName: (religionId: number) => string
+}): HoverDemographicDisplayData[] {
+	const { world, hoverProvince, getReligionName } = params
+	if (hoverProvince === null || hoverProvince < 0) return []
+	return HOLY_SITE_DISPLAY.rows({
+		world,
+		province: hoverProvince,
+		getReligionName,
+	}).map((row): HoverDemographicDisplayData => ({ ...row, color: null }))
 }
 
 export function buildHoverChartData({
@@ -403,20 +418,19 @@ export function buildManufacturesSwatches({
 	world,
 	manufacturesView,
 }: ManufacturesHoverParams) {
-	const manufactures = world?.manufactures
+	const profiles = world?.tradeProfiles
 	const province = getHoverProvince(hoverInfo, world)
-	if (!manufactures || !hoverInfo || province == null || province < 0) return []
-	const location = world?.locations?.regionLocation[hoverInfo.region] ?? -1
-	if (!MANUFACTURES_VIEW.isTown({ manufactures, province, location })) return []
+	if (!world || !profiles || !hoverInfo || province == null || province < 0)
+		return []
+	const location = world.locations?.regionLocation[hoverInfo.region] ?? -1
+	if (!MANUFACTURES_VIEW.isTown({ world, province, location })) return []
 
 	const filter = MANUFACTURES_VIEW.filterIndex(manufacturesView)
-	const { maxSlots, slotGood } = manufactures
-	const start = province * maxSlots
 	const goods =
 		filter === null
-			? new Set(slotGood.subarray(start, start + maxSlots))
-			: [MANUFACTURES_VIEW.provinceGood({ manufactures, province, filter })]
-	return Array.from(goods).flatMap((index) => {
+			? MANUFACTURES_VIEW.crafts({ profiles, province })
+			: [MANUFACTURES_VIEW.provinceGood({ profiles, province, filter })]
+	return goods.flatMap((index) => {
 		const good = GOODS.all[index]
 		return good ? [{ label: good.name, color: rgbToCss(good.color) }] : []
 	})
@@ -435,12 +449,6 @@ export function buildMarketDisplayData({
 		hoverProvince >= world.provinces.count
 	)
 		return []
-	if (world.manufactures)
-		return MARKET_WIKI.hover({
-			world,
-			province: hoverProvince,
-			getProvinceName,
-		})
 	const center = world.markets[hoverProvince] ?? -1
 	return [
 		{
@@ -456,11 +464,12 @@ export function buildTradeFlowsDisplayData(
 ): HoverDemographicDisplayData[] {
 	return [
 		...buildMarketDisplayData(params),
-		...MARKET_WIKI.tradeHover({
+		...PROVINCE_ECONOMY.hover({
 			world: params.world,
 			province: params.hoverProvince,
+			mode: "trade",
 			getProvinceName: params.getProvinceName,
-		}),
+		}).filter((line) => line.label !== "Market"),
 	]
 }
 

@@ -17,7 +17,6 @@ it("traces civilization religion in 0uhxys", () => {
 		},
 	})
 	const {
-		cultures,
 		religions,
 		religionFamilies,
 		religionTypes,
@@ -28,7 +27,6 @@ it("traces civilization religion in 0uhxys", () => {
 		nations,
 	} = world
 	if (
-		!cultures ||
 		!religions ||
 		!religionFamilies ||
 		!religionTypes ||
@@ -39,15 +37,21 @@ it("traces civilization religion in 0uhxys", () => {
 		!nations
 	)
 		throw new Error("Missing society")
-	const families = RELIGION.computeReligionFamilies({ religions, seed })
-	const currentSources = families.seeds.map(
-		(religion) => cultures.seeds[religions.seeds[religion]],
+	const familyCount = religionFamilies.reduce(
+		(count, family) => Math.max(count, family + 1),
+		0,
+	)
+	const familySeeds = Int32Array.from({ length: familyCount }, (_, family) =>
+		religionFamilies.indexOf(family),
+	)
+	const currentSources = familySeeds.map(
+		(religion) => religions.seeds[religion],
 	)
 	const alternateSources = currentSources.slice()
-	const bestUrban = new Float32Array(families.count)
-	const people = new Float64Array(families.count)
-	const statePeople = new Float64Array(families.count)
-	const stateProvinces = new Int32Array(families.count)
+	const bestUrban = new Float32Array(familyCount)
+	const people = new Float64Array(familyCount)
+	const statePeople = new Float64Array(familyCount)
+	const stateProvinces = new Int32Array(familyCount)
 	const way = FARMING_WAY_OF_LIFE.wayOfLife({
 		farming,
 		graph: provinces,
@@ -55,8 +59,9 @@ it("traces civilization religion in 0uhxys", () => {
 		leaderLevel: 3.15,
 	})
 	for (let province = 0; province < provinces.count; province++) {
-		const culture = cultures.assignment[province]
-		const family = religionFamilies[religions.assignment[culture]]
+		const religion = religions.assignment[province]
+		if (religion < 0) continue
+		const family = religionFamilies[religion]
 		if (family === undefined || family < 0) continue
 		const residents =
 			population.population[province] + urbanPopulation[province]
@@ -88,7 +93,7 @@ it("traces civilization religion in 0uhxys", () => {
 		...args,
 		familySourceProvinces: alternateSources,
 	})
-	const rows = Array.from(families.seeds, (religion, family) => ({
+	const rows = Array.from(familySeeds, (religion, family) => ({
 		family,
 		statePeople: Math.round(statePeople[family]),
 		stateProvinces: stateProvinces[family],

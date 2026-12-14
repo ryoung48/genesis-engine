@@ -86,8 +86,6 @@ function configuration(params: IdenticonConfigParams): JdenticonConfig {
 function paint({ ctx, seed, width, height, hue }: HeraldryPaintParams) {
 	const config = configuration({ name: seed, forcedHue: hue })
 	ctx.save()
-	ctx.fillStyle = config.backColor ?? "#ffffff"
-	ctx.fillRect(0, 0, width, height)
 	ctx.scale(
 		width / HERALDRY_SHIELD.fieldWidth,
 		height / HERALDRY_SHIELD.fieldHeight,
@@ -95,6 +93,12 @@ function paint({ ctx, seed, width, height, hue }: HeraldryPaintParams) {
 	ctx.translate(0.4, 1)
 	ctx.scale(0.04, 0.04)
 	drawIcon(ctx, seed, 100, config)
+	ctx.restore()
+	ctx.save()
+	// jdenticon clears its square first, leaving see-through seams at its edges.
+	ctx.globalCompositeOperation = "destination-over"
+	ctx.fillStyle = config.backColor ?? "#ffffff"
+	ctx.fillRect(0, 0, width, height)
 	ctx.restore()
 }
 

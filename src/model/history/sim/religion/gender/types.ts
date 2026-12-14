@@ -11,6 +11,5 @@ export interface PickParams {
 export interface AssignGenderParams {
 	religionTypes: Uint8Array
 	religionFamilies: Int32Array
-	familyCount: number
 	seed: number
 }

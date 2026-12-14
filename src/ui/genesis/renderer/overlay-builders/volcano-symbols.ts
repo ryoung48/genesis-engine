@@ -28,6 +28,9 @@ export function buildVolcanoBadges({
 			region: eruption.region,
 			text: `VEI ${eruption.vei} · ${HAZARD_BADGES.formatYear({ yearsAgo: eruption.years, startYear })}`,
 			swatch: uiHazardBadges.volcanoSeverity[veiBin(eruption.vei)],
+			icon: null,
+			iconColor: null,
+			rank: 0,
 		}),
 	)
 }

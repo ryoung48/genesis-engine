@@ -35,12 +35,12 @@ function strand({ ctx, color, phase, gap }: StrandParams) {
 	ctx.stroke()
 }
 
-function paint({ ctx, design, width, height }: OrnamentalPaintParams) {
+function paint({ ctx, design, width, height, centerY }: OrnamentalPaintParams) {
 	const aspect = width / height
 	switch (design.pattern) {
 		case "octagram": {
 			ctx.save()
-			ctx.translate(0.5, 0.46)
+			ctx.translate(0.5, centerY)
 			ctx.scale(1, aspect)
 			ctx.lineJoin = "miter"
 			for (const turn of [0, Math.PI / 4]) {
@@ -72,7 +72,7 @@ function paint({ ctx, design, width, height }: OrnamentalPaintParams) {
 		}
 		case "lotus": {
 			ctx.save()
-			ctx.translate(0.5, 0.46)
+			ctx.translate(0.5, centerY)
 			ctx.scale(1, aspect)
 			const petals = [
 				{ length: LOTUS_OUTER, offset: 0, color: design.colors[1] },
@@ -125,7 +125,7 @@ function paint({ ctx, design, width, height }: OrnamentalPaintParams) {
 		}
 		case "arabesque-band": {
 			ctx.save()
-			ctx.translate(0.5, 0.46)
+			ctx.translate(0.5, centerY)
 			ctx.scale(1, aspect)
 			ctx.rotate(Math.atan2(1 / aspect, 1))
 			ctx.fillStyle = design.colors[1]

@@ -5,6 +5,7 @@ import { Surface } from "@/ui/components/primitives/Surface"
 import { uiTokens } from "@/ui/components/tokens"
 import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
 import { ProvinceEconomySection } from "@/ui/wiki/province/ProvinceEconomySection"
+import { ProvinceLinkRow } from "@/ui/wiki/province/ProvinceLinkRow"
 import type { ProvinceWikiPageProps } from "@/ui/wiki/province/types"
 import { GpsFocusButton, renderStatGrid } from "@/ui/wiki/shared/ui-atoms"
 import { WikiSection } from "@/ui/wiki/shared/WikiTimeline"
@@ -41,7 +42,7 @@ export function ProvinceWikiPage({ province, weather }: ProvinceWikiPageProps) {
 				}
 				metaAction={<GpsFocusButton onClick={province.onFocus} />}
 			/>
-			<Surface tone="panelMuted" radius="xl" className="px-3 py-3">
+			<Surface tone="panelMuted" radius="xl" className="px-3 py-2">
 				<div className="grid grid-cols-2 gap-x-3 gap-y-1">
 					{renderStatGrid(province.stats)}
 				</div>
@@ -50,6 +51,9 @@ export function ProvinceWikiPage({ province, weather }: ProvinceWikiPageProps) {
 				{province.societyAvailable ? (
 					<div className={uiTokens.wiki.stats}>
 						{renderStatGrid(province.societyStats)}
+						{province.societyLinks.map((link) => (
+							<ProvinceLinkRow key={link.label} {...link} />
+						))}
 					</div>
 				) : (
 					<p className={uiTokens.wiki.note}>
@@ -58,7 +62,7 @@ export function ProvinceWikiPage({ province, weather }: ProvinceWikiPageProps) {
 				)}
 			</WikiSection>
 			{province.economy ? (
-				<WikiSection title="Economy" meta="per year">
+				<WikiSection title="Economy">
 					<ProvinceEconomySection economy={province.economy} />
 				</WikiSection>
 			) : null}

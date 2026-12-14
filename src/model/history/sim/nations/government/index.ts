@@ -1,15 +1,24 @@
 import type {
+	AssignEligibilityParams,
+	AssignedGovernments,
 	AssignGovernmentParams,
 	AssignTypesParams,
 	FamilyEligibilityParams,
+	FindPartnerParams,
 	FixGovernmentParams,
 	GovernmentInputs,
 	GovernmentRealm,
 	GovernmentSwapParams,
+	HoldsTheocracyParams,
+	NationTypesParams,
+	PlaceTheocraciesParams,
 	ProvinceGovernmentsParams,
 	RerollGovernmentParams,
 	SeatEligibilityParams,
 	SettleGovernmentParams,
+	SovereignRealmsParams,
+	TheocracyCapitalsParams,
+	TheocracyPlacement,
 	TribalDrawParams,
 	TribalWeightParams,
 	TypeEligibilityParams,
@@ -127,14 +136,22 @@ function allowsCapitalType({
 	)
 }
 
+function realmsOf({
+	seeds,
+	size,
+	waterAccess,
+}: Omit<GovernmentInputs, "seed">): GovernmentRealm[] {
+	return Array.from(seeds, (capital, nation) => ({
+		nation,
+		capital,
+		size: size[nation],
+		waterAccess: waterAccess[capital],
+	}))
+}
+
 function shuffledRealms({ seeds, size, waterAccess, seed }: GovernmentInputs) {
 	return RNG.createRng({ seed: seed + GOVERNMENT_SEED_OFFSET }).shuffle(
-		Array.from(seeds, (capital, nation) => ({
-			nation,
-			capital,
-			size: size[nation],
-			waterAccess: waterAccess[capital],
-		})),
+		realmsOf({ seeds, size, waterAccess }),
 	)
 }
 
@@ -143,6 +160,7 @@ function assignTypes({
 	family,
 	leadingTechLevel,
 	result,
+	allows,
 }: AssignTypesParams): void {
 	const shares = GOVERNMENT_TABLES.typeShares({ family, leadingTechLevel })
 	const quotas = MATH.apportion({
@@ -155,7 +173,7 @@ function assignTypes({
 		if (i < 0) continue
 		for (const realm of remaining) {
 			if (quotas[i] <= 0) break
-			if (!allowsType({ realm, type, techLevel: leadingTechLevel })) continue
+			if (!allows({ realm, type })) continue
 			result[realm.nation] = GOVERNMENT_CATALOG.indexOf(type)
 			quotas[i]--
 			remaining.delete(realm)
@@ -164,8 +182,7 @@ function assignTypes({
 	for (const realm of remaining) {
 		let best = -1
 		for (const [i, { column }] of shares.entries()) {
-			if (!allowsType({ realm, type: column, techLevel: leadingTechLevel }))
-				continue
+			if (!allows({ realm, type: column })) continue
 			if (
 				best < 0 ||
 				quotas[i] > quotas[best] ||
@@ -180,7 +197,12 @@ function assignTypes({
 	}
 }
 
-function assign(params: AssignGovernmentParams): Uint8Array {
+function allowsAtLeadingLevel(leadingTechLevel: number) {
+	return ({ realm, type }: AssignEligibilityParams) =>
+		allowsType({ realm, type, techLevel: leadingTechLevel })
+}
+
+function assign(params: AssignGovernmentParams): AssignedGovernments {
 	const { leadingTechLevel, migrationWave } = params
 	const realms = shuffledRealms(params)
 	const remaining = new Set(realms)
@@ -190,6 +212,7 @@ function assign(params: AssignGovernmentParams): Uint8Array {
 		total: remaining.size,
 	})
 	const result = new Uint8Array(realms.length)
+	const pending = new Uint8Array(realms.length)
 	const order: GovernmentFamily[] = [
 		"tribal",
 		"theocracy",
@@ -215,15 +238,19 @@ function assign(params: AssignGovernmentParams): Uint8Array {
 					? eligible
 					: eligible.slice(0, quota),
 		)
+		const members = realms.filter((realm) => group.has(realm))
+		const deferred = family === "theocracy"
 		assignTypes({
-			realms: realms.filter((realm) => group.has(realm)),
-			family,
+			realms: members,
+			family: deferred ? "monarchy" : family,
 			leadingTechLevel,
 			result,
+			allows: allowsAtLeadingLevel(leadingTechLevel),
 		})
+		if (deferred) for (const { nation } of members) pending[nation] = 1
 		for (const realm of group) remaining.delete(realm)
 	}
-	return result
+	return { types: result, pending }
 }
 
 function swap({
@@ -410,6 +437,7 @@ function fix({
 		family: "colonial",
 		leadingTechLevel,
 		result: types,
+		allows: allowsAtLeadingLevel(leadingTechLevel),
 	})
 	const rng = RNG.createRng({ seed: seed + GOVERNMENT_SEED_OFFSET })
 	for (const realm of colonies.sort(
@@ -440,6 +468,198 @@ function fix({
 	writeProvinceTypes({ assignment, nationTypes: types, governmentType })
 }
 
+function allowsAnchoredType({
+	realm,
+	type,
+	techLevel,
+}: TypeEligibilityParams): boolean {
+	const tribal = GOVERNMENT_CATALOG.entries[type].family === "tribal"
+	return (
+		(techLevel < TRIBAL_FLOOR
+			? tribal
+			: techLevel < TRIBAL_CEILING || !tribal) &&
+		allowsCapitalType({ realm, type, techLevel })
+	)
+}
+
+function holdsTheocracy({
+	realm,
+	techLevel,
+	leadingTechLevel,
+}: HoldsTheocracyParams): boolean {
+	return GOVERNMENT_TABLES.typeShares({
+		family: "theocracy",
+		leadingTechLevel,
+	}).some(({ column }) =>
+		allowsAnchoredType({ realm, type: column, techLevel }),
+	)
+}
+
+function findPartner({
+	target,
+	partners,
+	types,
+	techLevel,
+}: FindPartnerParams): GovernmentRealm | undefined {
+	let best: GovernmentRealm | undefined
+	for (const partner of partners) {
+		if (
+			partner.nation === target.nation ||
+			!allowsAnchoredType({
+				realm: partner,
+				type: GOVERNMENT_CATALOG.types[types[target.nation]],
+				techLevel: techLevel[partner.capital],
+			})
+		)
+			continue
+		if (
+			!best ||
+			Math.abs(partner.size - target.size) < Math.abs(best.size - target.size)
+		)
+			best = partner
+	}
+	return best
+}
+
+function sizeCap(partners: GovernmentRealm[]): number {
+	return partners.reduce((cap, { size }) => Math.max(cap, size), 0)
+}
+
+function sovereignRealms({
+	nations,
+	waterAccess,
+}: SovereignRealmsParams): GovernmentRealm[] {
+	const { seeds, size, nationColonizer } = nations
+	return realmsOf({ seeds, size, waterAccess }).filter(
+		({ nation }) => (nationColonizer?.[nation] ?? -1) < 0,
+	)
+}
+
+function pendingPartners({
+	nations,
+	waterAccess,
+}: SovereignRealmsParams): GovernmentRealm[] {
+	return sovereignRealms({ nations, waterAccess })
+		.filter(({ nation }) => nations.pendingTheocracy[nation])
+		.sort((a, b) => a.size - b.size || a.nation - b.nation)
+}
+
+function nationTypes({ nations }: NationTypesParams): Uint8Array {
+	return Uint8Array.from(
+		nations.seeds,
+		(capital) => nations.governmentType[capital],
+	)
+}
+
+function theocracyCapitals({
+	nations,
+	techLevel,
+	waterAccess,
+	leadingTechLevel,
+}: TheocracyCapitalsParams): Set<number> {
+	const types = nationTypes({ nations })
+	const partners = pendingPartners({ nations, waterAccess })
+	const cap = sizeCap(partners)
+	return new Set(
+		sovereignRealms({ nations, waterAccess })
+			.filter(
+				(realm) =>
+					realm.size <= cap &&
+					holdsTheocracy({
+						realm,
+						techLevel: techLevel[realm.capital],
+						leadingTechLevel,
+					}) &&
+					(nations.pendingTheocracy[realm.nation] ||
+						findPartner({ target: realm, partners, types, techLevel })),
+			)
+			.map(({ capital }) => capital),
+	)
+}
+
+function placeTheocracies({
+	nations,
+	techLevel,
+	waterAccess,
+	leadingTechLevel,
+	seatProvinces,
+}: PlaceTheocraciesParams): TheocracyPlacement {
+	const { assignment, governmentType, pendingTheocracy: pending } = nations
+	const types = nationTypes({ nations })
+	const byCapital = new Map(
+		sovereignRealms({ nations, waterAccess }).map((realm) => [
+			realm.capital,
+			realm,
+		]),
+	)
+	for (let nation = 0; nation < pending.length; nation++)
+		if ((nations.nationColonizer?.[nation] ?? -1) >= 0) pending[nation] = 0
+	const targets = Array.from(new Set(seatProvinces)).flatMap(
+		(seat): GovernmentRealm[] => {
+			const realm = byCapital.get(seat)
+			return realm ? [realm] : []
+		},
+	)
+	const cap = sizeCap(pendingPartners({ nations, waterAccess }))
+	const holds = (realm: GovernmentRealm) =>
+		realm.size <= cap &&
+		holdsTheocracy({
+			realm,
+			techLevel: techLevel[realm.capital],
+			leadingTechLevel,
+		})
+	const direct = new Set(
+		targets
+			.filter((realm) => pending[realm.nation] && holds(realm))
+			.map(({ nation }) => nation),
+	)
+	const partners = pendingPartners({ nations, waterAccess }).filter(
+		({ nation }) => !direct.has(nation),
+	)
+	const partnerOf = new Map<number, number>()
+	const skipped: number[] = []
+	for (const target of targets) {
+		if (direct.has(target.nation)) continue
+		const partner = holds(target)
+			? findPartner({ target, partners, types, techLevel })
+			: undefined
+		if (!partner) {
+			skipped.push(target.nation)
+			continue
+		}
+		partnerOf.set(target.nation, partner.nation)
+		partners.splice(partners.indexOf(partner), 1)
+	}
+	const matched = targets.filter(
+		({ nation }) => direct.has(nation) || partnerOf.has(nation),
+	)
+	const previous = Uint8Array.from(matched, ({ nation }) => types[nation])
+	assignTypes({
+		realms: matched,
+		family: "theocracy",
+		leadingTechLevel,
+		result: types,
+		allows: ({ realm, type }) =>
+			allowsAnchoredType({ realm, type, techLevel: techLevel[realm.capital] }),
+	})
+	matched.forEach(({ nation }, index) => {
+		pending[nation] = 0
+		const partner = partnerOf.get(nation)
+		if (partner === undefined) return
+		types[partner] = previous[index]
+		pending[partner] = 0
+	})
+	writeProvinceTypes({ assignment, nationTypes: types, governmentType })
+	return {
+		matched: Int32Array.from(matched, ({ nation }) => nation),
+		skipped: Int32Array.from(skipped),
+		unmatched: Int32Array.from(
+			pendingPartners({ nations, waterAccess }),
+			({ nation }) => nation,
+		),
+	}
+}
+
 function writeProvinceTypes({
 	assignment,
 	nationTypes,
@@ -451,4 +671,12 @@ function writeProvinceTypes({
 	}
 }
 
-export const GOVERNMENT = { assign, settle, fix, writeProvinceTypes }
+export const GOVERNMENT = {
+	assign,
+	settle,
+	fix,
+	placeTheocracies,
+	theocracyCapitals,
+	writeProvinceTypes,
+	tribalFloor: TRIBAL_FLOOR,
+}

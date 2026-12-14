@@ -14,8 +14,8 @@ The core size is not a limit on market size. A market is smaller where centers c
 
 ## History
 
-Each detailed-history frame rebuilds markets from state ownership at its selected date and the latest recorded census. Boundaries move when land gains or loses a state, and centers move when a census changes which urban centers are largest. Generated worlds also build markets once, from start-date ownership; these feed [manufactures and market trade](../economy/README.md). Earth imports and fast-history frames have no market assignment.
+Each detailed-history frame rebuilds markets from state ownership at its selected date and the latest recorded census. Boundaries move when land gains or loses a state, and centers move when a census changes which urban centers are largest. Generated worlds also build markets once, from start-date ownership. They are the sourcing areas of [trade profiles](../economy/trade-profiles.md): a settlement takes a good from anywhere in its own market before looking further. Earth imports and fast-history frames have no market assignment.
 
 ## Map and wiki
 
-Select **Economy → Markets** on the map or globe. Each market has one color. With **Labels** enabled, the map shows the center's settlement name. Hovering any province in the market shows one line naming its market after the center. The planet wiki’s **Social** section shows the market count at the selected date. Map exports include the market colors and visible center labels.
+Select **Economy → Markets** on the map or globe. Each market has one color. With **Labels** enabled, the map shows the center's settlement name. Hovering any province in the market shows one line naming its market after the center. Clicking a province opens its province page, whose market chip opens the center's page. The planet wiki’s **Social** section shows the market count at the selected date. Map exports include the market colors and visible center labels.

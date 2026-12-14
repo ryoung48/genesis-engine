@@ -125,8 +125,7 @@ function buildProceduralRecord(
 		}
 		const culture = cultures ? (cultures.assignment[province] ?? -1) : -1
 		provinceCulture[province] = culture
-		provinceReligion[province] =
-			culture >= 0 && religions ? (religions.assignment[culture] ?? -1) : -1
+		provinceReligion[province] = religions?.assignment[province] ?? -1
 	}
 	const provinceCultureBlendSecondary =
 		cultures?.blendSecondary?.slice() ?? new Int32Array(provinceCount).fill(-1)

@@ -37,3 +37,14 @@ export interface Battlefield {
 	water: boolean
 	defense: number
 }
+
+export interface TerrainCodes {
+	topography: number
+	vegetation: number
+}
+
+export interface TerrainLabels {
+	topography: TopographyLabel
+	vegetation: VegetationLabel
+	water: boolean
+}

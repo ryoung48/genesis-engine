@@ -1,12 +1,10 @@
 import React from "react"
-import { RadioGroup } from "@/ui/components/primitives/RadioGroup"
 import { ToggleRow } from "@/ui/components/primitives/ToggleRow"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 import {
 	HEADCOUNT_MODE_OPTIONS,
 	isHeadcountMode,
 	isPopulationSocietyMode,
-	POPULATION_MAP_MODE_OPTIONS,
 	type ReligionMapMode,
 	type SocietyMapMode,
 } from "@/ui/genesis/shared/map-modes"
@@ -42,6 +40,8 @@ export const PopulationModeSection: React.FC<PopulationModeSectionProps> = ({
 	setReligionMode,
 	labelMode,
 	setLabelMode,
+	showHolySites,
+	setShowHolySites,
 }) => {
 	if (
 		getBaseMapMode(colorMode) !== "population" ||
@@ -50,24 +50,6 @@ export const PopulationModeSection: React.FC<PopulationModeSectionProps> = ({
 		return null
 	return (
 		<div className="space-y-1.5">
-			<RadioGroup
-				label="Demographics mode"
-				orientation="horizontal"
-				options={POPULATION_MAP_MODE_OPTIONS.filter(
-					([value]) => value !== "farming" && availableModes.includes(value),
-				).map(([value, label]) => ({
-					value,
-					label,
-				}))}
-				value={
-					isHeadcountMode(societyMode)
-						? "density"
-						: societyMode === "farming"
-							? "migration"
-							: societyMode
-				}
-				onChange={setSocietyMode}
-			/>
 			{isHeadcountMode(societyMode) && (
 				<SwatchDropdown
 					label="Population"
@@ -102,6 +84,11 @@ export const PopulationModeSection: React.FC<PopulationModeSectionProps> = ({
 						options={RELIGION_VIEW_OPTIONS}
 						value={religionMode}
 						onChange={setReligionMode}
+					/>
+					<ToggleRow
+						label="Holy sites"
+						checked={showHolySites}
+						onChange={setShowHolySites}
 					/>
 					<ToggleRow
 						label="Religion names"

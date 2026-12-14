@@ -10,7 +10,7 @@ export type GoodCoverage = Readonly<Partial<Record<NeedCategory, number>>>
 export interface RawGoodSpec {
 	key: string
 	value: number
-	carriage: number
+	transportCost: number
 	unit: string
 	coverage: GoodCoverage
 	minTechLevel: number
@@ -41,27 +41,16 @@ export interface Good {
 	name: string
 	placementLabel: number
 	value: number
-	carriage: number
+	transportCost: number
 	unit: string
 	coverage: Float64Array
 	minTechLevel: number
 	depositTechLevel: number
 	recipes: readonly Int32Array[]
-	recipeInputs: readonly Float64Array[]
 	recipeTechLevel: Float64Array
-	recipeEu5Share: Float64Array
 	coastal: boolean
+	local: boolean
 	tasteRural: number
 	tasteUrban: number
 	color: [number, number, number]
-}
-
-export interface FormatQuantityParams {
-	good: Good
-	amount: number
-}
-
-export interface Eu5ShareParams {
-	input: RecipeInputSpec
-	output: string
 }

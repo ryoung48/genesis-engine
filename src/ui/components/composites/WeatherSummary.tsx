@@ -19,6 +19,7 @@ import type {
 const styles = uiTokens.weather
 const tabs: { value: WeatherTab; label: string }[] = [
 	{ value: "current", label: "Current" },
+	{ value: "sky", label: "Sky & sea" },
 	{ value: "hourly", label: "Hourly" },
 	{ value: "monthly", label: "Monthly" },
 ]
@@ -231,6 +232,13 @@ export function WeatherSummary({
 							<WeatherTileCard key={tile.label} tile={tile} />
 						))}
 					</div>
+				</>
+			)}
+			{tab === "sky" && (
+				<>
+					{!sky && !seaDisplay && (
+						<div className={uiTokens.wiki.note}>Sky data unavailable</div>
+					)}
 					{sky && <WeatherSkyRows label="Sun and moon" rows={sky.rows} />}
 					{sky && sky.eclipses.length > 0 && (
 						<WeatherSkyRows label="Eclipses" rows={sky.eclipses} />

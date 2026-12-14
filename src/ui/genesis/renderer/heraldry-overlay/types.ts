@@ -11,11 +11,6 @@ export interface HeraldryOverlayUpdate {
 	showScript: boolean
 }
 
-export interface NationHueParams {
-	colors: Float32Array | null
-	index: number
-}
-
 export interface TextureParams {
 	name: string
 	hue: number | null

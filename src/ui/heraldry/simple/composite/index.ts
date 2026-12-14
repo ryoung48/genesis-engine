@@ -2,7 +2,14 @@ import type { CompositePaintParams } from "@/ui/heraldry/simple/composite/types"
 import { FLAG_STRIPES } from "@/ui/heraldry/simple/stripes"
 import type { FlagCircle } from "@/ui/heraldry/simple/types"
 
-function paint({ ctx, design, width, height, circle }: CompositePaintParams) {
+function paint({
+	ctx,
+	design,
+	width,
+	height,
+	centerY,
+	circle,
+}: CompositePaintParams) {
 	const cross = ({ x, y, radius }: FlagCircle) => {
 		const verticalRadius = (radius * width) / height
 		ctx.fillRect(
@@ -31,7 +38,7 @@ function paint({ ctx, design, width, height, circle }: CompositePaintParams) {
 				height: 1,
 			})
 			ctx.fillStyle = design.colors[2]
-			for (const y of [0.28, 0.65]) {
+			for (const y of [centerY - 0.18, centerY + 0.19]) {
 				const draw = design.pattern === "split-stripes-crosses" ? cross : circle
 				draw({ x: 0.73, y, radius: 0.115 })
 			}
@@ -81,9 +88,9 @@ function paint({ ctx, design, width, height, circle }: CompositePaintParams) {
 				height: 1,
 			})
 			ctx.fillStyle = design.colors[0]
-			circle({ x: 0.5, y: 0.46, radius: design.roundelRadius + 0.04 })
+			circle({ x: 0.5, y: centerY, radius: design.roundelRadius + 0.04 })
 			ctx.fillStyle = design.colors[2]
-			circle({ x: 0.5, y: 0.46, radius: design.roundelRadius })
+			circle({ x: 0.5, y: centerY, radius: design.roundelRadius })
 			break
 		case "striped-cross":
 			FLAG_STRIPES.draw({
@@ -97,10 +104,10 @@ function paint({ ctx, design, width, height, circle }: CompositePaintParams) {
 			})
 			ctx.fillStyle = design.colors[0]
 			ctx.fillRect(0.35, 0, 0.3, 1)
-			ctx.fillRect(0, 0.33, 1, 0.26)
+			ctx.fillRect(0, centerY - 0.13, 1, 0.26)
 			ctx.fillStyle = design.colors[2]
 			ctx.fillRect(0.41, 0, 0.18, 1)
-			ctx.fillRect(0, 0.39, 1, 0.14)
+			ctx.fillRect(0, centerY - 0.07, 1, 0.14)
 			break
 		case "striped-crosses":
 			FLAG_STRIPES.draw({
@@ -115,7 +122,8 @@ function paint({ ctx, design, width, height, circle }: CompositePaintParams) {
 			ctx.fillStyle = design.colors[0]
 			ctx.fillRect(0.33, 0, 0.34, 1)
 			ctx.fillStyle = design.colors[2]
-			for (const y of [0.22, 0.46, 0.7]) cross({ x: 0.5, y, radius: 0.1 })
+			for (const dy of [-0.24, 0, 0.24])
+				cross({ x: 0.5, y: centerY + dy, radius: 0.1 })
 			break
 	}
 }

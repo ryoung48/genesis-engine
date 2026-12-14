@@ -23,6 +23,7 @@ import { RECOVERY } from "@/model/history/sim/engine/military/recovery"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import type { NavalBattleResult } from "@/model/history/sim/engine/military/types"
+import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
 import { MATH } from "@/model/shared/math/core"
@@ -810,5 +811,39 @@ describe("FR8 threat", () => {
 		expect(preview.rebelShips).toBe(rebelShips)
 		expect(preview.crownShips + preview.rebelShips).toBe(12)
 		state.shipsCurrent[crown] = 0
+	})
+})
+
+describe("landlocked realms", () => {
+	it("hold no navy at the start or after five years", () => {
+		const { engine } = HISTORY_RUN.createEngine({
+			seed: 14963991,
+			leaderLevel: 3.15,
+			numPoints: 30000,
+		})
+		const census = () => {
+			const sovereigns = Array.from({ length: engine.P }, (_, p) => p).filter(
+				(p) => !engine.desolate[p] && STATE.isSovereign({ state: engine, p }),
+			)
+			const landlocked = sovereigns.filter((root) =>
+				STATE.getNationProvinces({ state: engine, root }).every(
+					(p) => engine.waterAccess[p] !== 2,
+				),
+			)
+			const navies = sovereigns.filter(
+				(nation) => NAVY.ships({ state: engine, nation }) > 0,
+			)
+			expect(landlocked.length).toBeGreaterThan(0)
+			expect(navies.length).toBeGreaterThan(0)
+			expect(navies.filter((nation) => landlocked.includes(nation))).toEqual([])
+		}
+		census()
+		SIM_ENGINE.simulateUntil({
+			state: engine,
+			targetTimeMs: engine.time + STATE.deltaYear(5),
+			rng: HISTORY_RNG.createHistoryRng(1),
+			validate: false,
+		})
+		census()
 	})
 })

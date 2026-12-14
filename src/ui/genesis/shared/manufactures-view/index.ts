@@ -1,14 +1,15 @@
 import { GOODS } from "@/model/society/economy/goods"
-import type { Manufactures } from "@/model/society/economy/manufactures/types"
+import { TRADE_PROFILE } from "@/model/society/economy/trade-profile"
+import type { TradeProfiles } from "@/model/society/economy/trade-profile/types"
 import type {
 	ManufacturesView,
 	ManufacturesViewOption,
+	ProvinceCraftsParams,
 	ProvinceGoodParams,
 	TownLocationCheckParams,
 } from "@/ui/genesis/shared/manufactures-view/types"
 
 const PREFIX = "good:"
-const EMPTY_GOOD = 255
 const MADE_KEYS = GOODS.all
 	.filter((good) => good.recipes.length > 0)
 	.map((good) => good.key)
@@ -27,43 +28,38 @@ function filterIndex(view: ManufacturesView): number | null {
 	return GOODS.all.findIndex((good) => good.key === view.slice(PREFIX.length))
 }
 
+function crafts({ profiles, province }: ProvinceCraftsParams): number[] {
+	return TRADE_PROFILE.crafts({ profiles, province })
+}
+
 function provinceGood({
-	manufactures,
+	profiles,
 	province,
 	filter,
 }: ProvinceGoodParams): number {
-	const { maxSlots, slotGood, slotWorkers } = manufactures
-	let best = -1
-	let bestWorkers = 0
-	for (let s = province * maxSlots; s < (province + 1) * maxSlots; s++) {
-		const g = slotGood[s]
-		if (g === EMPTY_GOOD) continue
-		if (filter !== null) {
-			if (g === filter) return g
-			continue
-		}
-		if (slotWorkers[s] > bestWorkers) {
-			bestWorkers = slotWorkers[s]
-			best = g
-		}
-	}
-	return best
+	const made = crafts({ profiles, province })
+	if (filter === null) return made[0] ?? -1
+	return made.includes(filter) ? filter : -1
 }
 
 function isTown({
-	manufactures,
+	world,
 	province,
 	location,
 }: TownLocationCheckParams): boolean {
-	return location >= 0 && manufactures.settlementLocation[province] === location
+	const region = world.settlementRegions?.[province] ?? -1
+	return (
+		location >= 0 &&
+		region >= 0 &&
+		world.locations?.regionLocation[region] === location
+	)
 }
 
 function options(
-	manufactures: Manufactures | undefined,
+	profiles: TradeProfiles | undefined,
 ): ManufacturesViewOption[] {
 	const made = new Set<number>()
-	if (manufactures)
-		for (const g of manufactures.slotGood) if (g !== EMPTY_GOOD) made.add(g)
+	if (profiles) for (const g of profiles.craftGood) made.add(g)
 	return [
 		{ value: "all", label: "All", rgb: null },
 		...[...made]
@@ -80,6 +76,7 @@ export const MANUFACTURES_VIEW = {
 	defaultView: "all" as ManufacturesView,
 	isView,
 	filterIndex,
+	crafts,
 	provinceGood,
 	isTown,
 	options,

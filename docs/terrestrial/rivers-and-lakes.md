@@ -16,6 +16,8 @@ Rivers build `basinId` first: connected land regions with `waterLevel > elevatio
 
 A basin that is not terminal is handled as before. Basins whose mean rain is under 250 mm a year hold no lake. Otherwise a lake of `ceil(inflow / 1200 mm)` regions is grown over the basin's low ground (`selectConnectedLakeCells`) and its cells become water (`isLand` 0) at one surface level. Every such lake has `lakeKind` 1, fresh. Lake cells that were emerged land above sea level stay land.
 
+Inland water below sea level that is not dry enough to become land has no basin, since routing treats it as an outlet. Its inflow is the river flow reaching its regions and its evaporation is their summed `A · deficit`; the same salinity rule as other open lakes makes it fresh, brackish or salt.
+
 ## Terminal basins
 
 Water leaves a basin by its outlets: the basin regions whose `drainTarget` is outside the basin. The basin is terminal when annual inflow `Q` at its outlets is below the evaporation a full lake would lose:

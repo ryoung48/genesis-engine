@@ -9,7 +9,7 @@ export interface DoctrineGroup {
 
 export interface ReligionDoctrine {
 	options: Uint8Array
-	familyOptions: Uint8Array
+	baselineOptions: Uint8Array
 	virtues: PersonalityTrait[][]
 	sins: PersonalityTrait[][]
 }
@@ -17,32 +17,31 @@ export interface ReligionDoctrine {
 export interface AssignDoctrinesParams {
 	religionTypes: Uint8Array
 	religionFamilies: Int32Array
-	familyCount: number
+	forager: Uint8Array
 	seed: number
 }
 
 export interface DoctrineOfParams {
 	religionTypes: Uint8Array
 	religionFamilies: Int32Array
+	forager: Uint8Array
 	seed: number
 }
 
-export interface MarriageTypeParams {
+export interface ReligionDoctrineParams {
 	doctrine: ReligionDoctrine
 	religion: number
-}
-
-export interface PickParams {
-	weights: readonly number[]
-	roll: number
-}
-
-export interface WeightsParams {
-	counts: readonly (readonly number[])[]
-	type: number
 }
 
 export interface DoctrineProbabilityParams {
 	group: number
 	type: number
+}
+
+export interface SteerHeadsParams {
+	options: Uint8Array
+	religionTypes: Uint8Array
+	probabilities: number[][][]
+	conditionalClergy: number[][]
+	seed: number
 }

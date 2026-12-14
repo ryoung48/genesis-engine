@@ -16,6 +16,7 @@ import type { StageTiming } from "@/model/shared/timing/types"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
+import { ChildModeBar } from "@/ui/genesis/controls/ChildModeBar"
 import { HISTORY_SCALE } from "@/ui/genesis/controls/history-scale"
 import { ModeBar } from "@/ui/genesis/controls/ModeBar"
 import {
@@ -79,6 +80,7 @@ import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/wat
 import { buildWindArrowData } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
 import { scaleClockDialHourToDayLength } from "@/ui/genesis/shared/clock"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
+import { HOLY_SITE_DISPLAY } from "@/ui/genesis/shared/holy-site-display"
 import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import {
 	DEFAULT_MAP_MODE,
@@ -121,7 +123,7 @@ import { useMapExport } from "@/ui/genesis/view/useMapExport"
 import { useOverlayState } from "@/ui/genesis/view/useOverlayState"
 import { useWorldDisplayData } from "@/ui/genesis/view/useWorldDisplayData"
 import { PROVINCE_WIKI } from "@/ui/genesis/wiki-bridge/province"
-import { useMarketWikiData } from "@/ui/genesis/wiki-bridge/useMarketWikiData"
+import { useCultureWikiData } from "@/ui/genesis/wiki-bridge/useCultureWikiData"
 import { useNationWikiData } from "@/ui/genesis/wiki-bridge/useNationWikiData"
 import { useOrganizationWikiData } from "@/ui/genesis/wiki-bridge/useOrganizationWikiData"
 import { usePersonWikiData } from "@/ui/genesis/wiki-bridge/usePersonWikiData"
@@ -263,11 +265,11 @@ export const GenesisView: React.FC<{
 		setShowCaves,
 		setDepositsView,
 		setShowEruptions,
+		setShowHolySites,
 		setShowQuakes,
 		setTradeGoodsView,
 		setManufacturesView,
 		setTradeFlowsView,
-		setTradeFlowsMode,
 		setSolarSystemControlsExpanded,
 		setSolarSystemViewActive,
 		setTerrainView,
@@ -302,11 +304,11 @@ export const GenesisView: React.FC<{
 		showCaves,
 		depositsView,
 		showEruptions,
+		showHolySites,
 		showQuakes,
 		tradeGoodsView,
 		manufacturesView,
 		tradeFlowsView,
-		tradeFlowsMode,
 		solarSystemControlsExpanded,
 		solarSystemViewActive,
 		terrainView,
@@ -347,14 +349,14 @@ export const GenesisView: React.FC<{
 		selectedWikiWarId,
 		selectedWikiPerson,
 		selectedWikiReligionId,
+		selectedWikiCultureId,
 		selectedWikiProvince,
-		selectedWikiMarketId,
-		setSelectedWikiMarketId,
 		setSelectedWikiNationId,
 		setSelectedWikiOrganizationId,
 		setSelectedWikiWarId,
 		setSelectedWikiPerson,
 		setSelectedWikiReligionId,
+		setSelectedWikiCultureId,
 		setSelectedWikiProvince,
 		provinceBack,
 		clearWiki,
@@ -365,13 +367,6 @@ export const GenesisView: React.FC<{
 			if (province !== null) setGenerationPanelOpen(true)
 		},
 		[setSelectedWikiProvince],
-	)
-	const openMarket = useCallback(
-		(market: number | null) => {
-			setSelectedWikiMarketId(market)
-			if (market !== null) setGenerationPanelOpen(true)
-		},
-		[setSelectedWikiMarketId],
 	)
 	const wikiWorld = useRef(world)
 	useEffect(() => {
@@ -876,12 +871,12 @@ export const GenesisView: React.FC<{
 	])
 	const hasManufactures = hasManufacturesData(worldForDisplay ?? null)
 	const manufacturesOptions = useMemo(
-		() => MANUFACTURES_VIEW.options(worldForDisplay?.manufactures),
-		[worldForDisplay?.manufactures],
+		() => MANUFACTURES_VIEW.options(worldForDisplay?.tradeProfiles),
+		[worldForDisplay?.tradeProfiles],
 	)
 	const tradeFlowsOptions = useMemo(
-		() => TRADE_FLOWS.options(worldForDisplay?.manufactures),
-		[worldForDisplay?.manufactures],
+		() => TRADE_FLOWS.options(worldForDisplay?.tradeProfiles),
+		[worldForDisplay?.tradeProfiles],
 	)
 	useEffect(() => {
 		let cancelled = false
@@ -965,6 +960,7 @@ export const GenesisView: React.FC<{
 	// --- Hover computations ---
 	const {
 		getCultureName,
+		getHeritageName,
 		getDynastyName,
 		getGlobeCameraDir,
 		getReligionName,
@@ -1380,22 +1376,35 @@ export const GenesisView: React.FC<{
 		sceneRef.current?.setSiteSymbols(siteSymbolData)
 	}, [siteSymbolData])
 
-	const hazardBadges = useMemo(() => {
+	const pointBadges = useMemo(() => {
 		if (!world) return null
-		if (colorMode === "volcanic" && showEruptions)
-			return buildVolcanoBadges({
-				eruptions: world.volcanism.eruptions,
-				r_xyz: world.mesh.r_xyz,
-				startYear: world.population?.startYear,
-			})
-		if (colorMode === "earthquake" && showQuakes)
-			return buildQuakeBadges({
-				quakes: world.seismicity.quakes,
-				r_xyz: world.mesh.r_xyz,
-				startYear: world.population?.startYear,
-			})
-		return null
-	}, [colorMode, world, showEruptions, showQuakes])
+		const hazardBadges =
+			colorMode === "volcanic" && showEruptions
+				? buildVolcanoBadges({
+						eruptions: world.volcanism.eruptions,
+						r_xyz: world.mesh.r_xyz,
+						startYear: world.population?.startYear,
+					})
+				: colorMode === "earthquake" && showQuakes
+					? buildQuakeBadges({
+							quakes: world.seismicity.quakes,
+							r_xyz: world.mesh.r_xyz,
+							startYear: world.population?.startYear,
+						})
+					: null
+		if (!showHolySites) return hazardBadges
+		return [
+			...(hazardBadges ?? []),
+			...HOLY_SITE_DISPLAY.badges({ world, getReligionName }),
+		]
+	}, [
+		colorMode,
+		world,
+		showEruptions,
+		showQuakes,
+		showHolySites,
+		getReligionName,
+	])
 
 	useEffect(() => {
 		sceneRef.current?.setRivers(
@@ -1533,22 +1542,34 @@ export const GenesisView: React.FC<{
 					compact === null
 						? null
 						: (history.query?.frame.provinceNation[compact] ?? null)
+				const religion =
+					compact === null || !worldForDisplay?.religionTypes
+						? null
+						: (history.query?.frame.provinceReligion[compact] ?? null)
+				const culture =
+					compact === null || !worldForDisplay?.cultureTraditions
+						? null
+						: (history.query?.frame.provinceCulture[compact] ?? null)
 				const target = PROVINCE_SELECTION.clickTarget({
 					province,
 					owner,
+					religion,
+					culture,
 					colorMode,
-					populationMode,
-					market:
-						province === null
-							? null
-							: (worldForDisplay?.manufactures?.marketOfProvince[province] ??
-								null),
+					societyMode: populationMode,
 					toolActive: false,
 				})
 				if (target.kind === "province") openProvince(target.id)
-				if (target.kind === "market") openMarket(target.id)
 				if (target.kind === "nation") {
 					setSelectedWikiNationId(target.id)
+					setGenerationPanelOpen(true)
+				}
+				if (target.kind === "religion") {
+					setSelectedWikiReligionId(target.id)
+					setGenerationPanelOpen(true)
+				}
+				if (target.kind === "culture") {
+					setSelectedWikiCultureId(target.id)
 					setGenerationPanelOpen(true)
 				}
 				return
@@ -1594,10 +1615,11 @@ export const GenesisView: React.FC<{
 		history.query,
 		eu4HoverFillGeometry,
 		setSelectedWikiNationId,
+		setSelectedWikiReligionId,
+		setSelectedWikiCultureId,
 		colorMode,
 		populationMode,
 		openProvince,
-		openMarket,
 		history,
 	])
 
@@ -1752,10 +1774,9 @@ export const GenesisView: React.FC<{
 				? TRADE_FLOWS.compute({
 						world: sceneWorld,
 						good: TRADE_FLOWS.filterIndex(tradeFlowsView),
-						view: tradeFlowsMode,
 					})
 				: null,
-		[showTradeFlows, sceneWorld, tradeFlowsView, tradeFlowsMode],
+		[showTradeFlows, sceneWorld, tradeFlowsView],
 	)
 
 	useGenesisSceneSync({
@@ -1781,7 +1802,7 @@ export const GenesisView: React.FC<{
 		showCoastlines,
 		showGrid,
 		weatherBadges,
-		hazardBadges,
+		pointBadges,
 		showInfrastructure,
 		showMigrationRoutes,
 		showElevation,
@@ -2001,16 +2022,8 @@ export const GenesisView: React.FC<{
 				})
 		},
 		onSelectNation: setSelectedWikiNationId,
-		onSelectMarket: openMarket,
-	})
-
-	const marketWikiData = useMarketWikiData({
-		world: worldForDisplay,
-		selectedWikiMarketId,
-		planetName,
-		onBack: clearWiki,
-		getProvinceName,
-		onSelectMarket: openMarket,
+		onSelectCulture: setSelectedWikiCultureId,
+		onSelectReligion: setSelectedWikiReligionId,
 		onSelectProvince: openProvince,
 	})
 
@@ -2077,6 +2090,15 @@ export const GenesisView: React.FC<{
 		setSelectedWikiPerson,
 		setSelectedWikiReligionId,
 		setSelectedWikiProvince: openProvince,
+	})
+
+	const cultureWikiData = useCultureWikiData({
+		selectedWikiCultureId,
+		setSelectedWikiCultureId,
+		getHeritageName,
+		world,
+		history,
+		planetName,
 	})
 
 	const personWikiData = usePersonWikiData({
@@ -2387,7 +2409,7 @@ export const GenesisView: React.FC<{
 						warWiki={warWikiData}
 						personWiki={personWikiData}
 						religionWiki={religionWikiData}
-						marketWiki={marketWikiData}
+						cultureWiki={cultureWikiData}
 					/>
 				)}
 
@@ -2460,6 +2482,7 @@ export const GenesisView: React.FC<{
 								hoverWindDir={hoverWindDir}
 								hoverWindMonthly={hoverWindMonthly}
 								showRivers={showRivers}
+								showHolySites={showHolySites}
 								colorMode={colorMode}
 								populationMode={populationMode}
 								nationMode={nationMode}
@@ -2544,13 +2567,9 @@ export const GenesisView: React.FC<{
 						) : (
 							<OverlayControls
 								isEarthImport={worldForDisplay?.isEarthImport ?? false}
-								hasMarkets={hasMarketData(worldForDisplay)}
-								hasManufactures={hasManufactures}
 								manufacturesOptions={manufacturesOptions}
 								tradeFlowsView={tradeFlowsView}
 								setTradeFlowsView={setTradeFlowsView}
-								tradeFlowsMode={tradeFlowsMode}
-								setTradeFlowsMode={setTradeFlowsMode}
 								tradeFlowsOptions={tradeFlowsOptions}
 								onEnterSolarSystem={handleEnterSolarSystem}
 								overlaysExpanded={overlaysExpanded}
@@ -2575,9 +2594,7 @@ export const GenesisView: React.FC<{
 								showWaterSymbols={showWaterSymbols}
 								setShowWaterSymbols={setShowWaterSymbols}
 								hasGroundwater={!!world?.groundwater}
-								hasShore={!!world?.shore}
 								hasKarst={!!world?.karst}
-								hasRock={!!world?.rock}
 								showCaves={showCaves}
 								setShowCaves={setShowCaves}
 								hasDeposits={world?.deposits !== undefined}
@@ -2646,25 +2663,21 @@ export const GenesisView: React.FC<{
 								daysPerYear={effectiveDaysPerYear}
 								vegetationSubMode={vegetationSubMode}
 								setVegetationSubMode={setVegetationSubMode}
-								zoneSubMode={zoneSubMode}
 								setZoneSubMode={setZoneSubMode}
 								elevationSubMode={elevationSubMode}
 								setElevationSubMode={setElevationSubMode}
-								setTerrainView={setTerrainView}
-								geologySubMode={geologySubMode}
 								setGeologySubMode={setGeologySubMode}
-								oceanSubMode={oceanSubMode}
 								setOceanSubMode={setOceanSubMode}
-								dangerSubMode={dangerSubMode}
 								setDangerSubMode={setDangerSubMode}
 								hasCycloneRisk={!!world?.cycloneRisk}
 								hasTornadoRisk={!!world?.tornadoRisk}
 								hasTidalRisk={!!world?.tidalRange}
-								hasHazards={!!world?.hazards}
 								showEruptions={showEruptions}
 								setShowEruptions={setShowEruptions}
 								showQuakes={showQuakes}
 								setShowQuakes={setShowQuakes}
+								showHolySites={showHolySites}
+								setShowHolySites={setShowHolySites}
 								exportWidthPreset={exportWidthPreset}
 								setExportWidthPreset={setExportWidthPreset}
 								exportCenterLongitude={exportCenterLongitude}
@@ -2780,6 +2793,33 @@ export const GenesisView: React.FC<{
 						) : null}
 						{!solarSystemViewActive && (
 							<div className="absolute bottom-0 left-0 right-0 z-10 flex flex-col items-center gap-1.5 pb-3 pointer-events-none">
+								<div className="pointer-events-auto">
+									<ChildModeBar
+										colorMode={colorMode}
+										setColorMode={setGeographyColorMode}
+										nationMode={nationMode}
+										setNationMode={setNationMode}
+										societyMode={societyMode}
+										setSocietyMode={setSocietyMode}
+										availablePopulationModes={availablePopulationModes}
+										setTerrainView={setTerrainView}
+										elevationSubMode={elevationSubMode}
+										vegetationSubMode={vegetationSubMode}
+										geologySubMode={geologySubMode}
+										oceanSubMode={oceanSubMode}
+										dangerSubMode={dangerSubMode}
+										zoneSubMode={zoneSubMode}
+										hasGroundwater={!!world?.groundwater}
+										hasShore={!!world?.shore}
+										hasRock={!!world?.rock}
+										hasHazards={!!world?.hazards}
+										hasCycloneRisk={!!world?.cycloneRisk}
+										hasTornadoRisk={!!world?.tornadoRisk}
+										hasMarkets={hasMarketData(worldForDisplay)}
+										hasManufactures={hasManufactures}
+										isEarthImport={worldForDisplay?.isEarthImport ?? false}
+									/>
+								</div>
 								<div className="pointer-events-auto">
 									<ModeBar
 										colorMode={colorMode}

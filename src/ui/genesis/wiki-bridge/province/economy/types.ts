@@ -1,10 +1,6 @@
-import type { Manufactures } from "@/model/society/economy/manufactures/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 
-export type ProvinceEconomyHoverMode =
-	| "manufactures"
-	| "tradeBalance"
-	| "needsMet"
+export type ProvinceEconomyHoverMode = "manufactures" | "trade"
 
 export interface ProvinceEconomyParams {
 	world: SerializedGenesisWorld | null
@@ -13,7 +9,7 @@ export interface ProvinceEconomyParams {
 
 export interface ProvinceEconomyDescribeParams extends ProvinceEconomyParams {
 	getProvinceName: (province: number) => string
-	onSelectMarket: (market: number) => void
+	onSelectProvince: (province: number) => void
 }
 
 export interface ProvinceEconomyHoverParams extends ProvinceEconomyParams {
@@ -27,51 +23,29 @@ export interface ProvinceEconomyHoverLine {
 	color: string | null
 }
 
-export interface ProvinceGoodAmount {
+export interface ProvinceTradeGood {
 	good: number
-	amount: number
-	value: number
-}
-
-export interface ProvinceNeedShare {
-	category: string
-	share: number
-}
-
-export interface ProvinceNeeds {
-	overall: number | null
-	categories: ProvinceNeedShare[]
-}
-
-export interface GoodChipParams {
-	good: number
-	price: number
+	partners: number[]
+	inMarket: boolean
+	note: string
 }
 
 export interface ProvinceEconomy {
-	market: number
-	prices: ArrayLike<number>
-	marketCenter: number
 	tier: number
-	income: number
-	savings: number
-	needs: ProvinceNeeds
-	makes: ProvinceGoodAmount[]
-	sells: ProvinceGoodAmount[]
-	buys: ProvinceGoodAmount[]
+	marketCenter: number
+	exports: ProvinceTradeGood[]
+	imports: ProvinceTradeGood[]
+	crafts: ProvinceTradeGood[]
+	industries: ProvinceTradeGood[]
 }
 
-export interface ProvinceNeedsParams {
-	manufactures: Manufactures
-	province: number
+export type TradeDirection = "export" | "import" | "industry"
+
+export interface PartnerNamesParams {
+	good: ProvinceTradeGood
+	getProvinceName: (province: number) => string
 }
 
-export interface TopGoodsParams {
-	entries: ProvinceGoodAmount[]
-	limit: number
-}
-
-export interface ProvinceLocationsLookupParams {
-	world: SerializedGenesisWorld
-	manufactures: Manufactures
+export interface GoodChipParams extends PartnerNamesParams {
+	direction: TradeDirection
 }

@@ -1,9 +1,6 @@
-import { ECONOMY_TUNING } from "@/model/society/economy/economy-tuning"
 import { TASTE } from "@/model/society/economy/goods/taste"
 import type {
 	CatalogueSpec,
-	Eu5ShareParams,
-	FormatQuantityParams,
 	Good,
 	MadeGoodSpec,
 	NeedCategory,
@@ -21,9 +18,9 @@ const NEED_CATEGORIES: readonly NeedCategory[] = [
 ]
 
 // FMG src/data/goods.ts (MIT) through plans/market-economy-port.md DP2: value,
-// carriage, unit and demand coverage per placed label; minTechLevel is FMG's
+// transport cost, unit and demand coverage per placed label; minTechLevel is FMG's
 // development converted to TL. Tin is lowered to TL 1 (Bronze Age anchor).
-// Values and carriage are FMG value units, converted to ducats when built.
+// Values and transport cost are FMG value units, converted to ducats when built.
 // Oil and gas waits for TL 5: commercial oil wells began in the 1850s. Raw
 // goods have no recipes. Iron is bought directly for nails and fittings in
 // building: construction 1.4 gives it 8.7% of construction spending at value
@@ -34,7 +31,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "alum",
 		value: 4.5,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "bag",
 		coverage: {},
 		minTechLevel: 1.333,
@@ -42,7 +39,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "honey",
 		value: 2,
-		carriage: 0.3,
+		transportCost: 0.3,
 		unit: "barrel",
 		coverage: { food: 0.6 },
 		minTechLevel: 0,
@@ -50,7 +47,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "clay",
 		value: 1.5,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "wain",
 		coverage: { construction: 1 },
 		minTechLevel: 0,
@@ -58,7 +55,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "coal",
 		value: 8,
-		carriage: 0.6,
+		transportCost: 0.6,
 		unit: "wain",
 		coverage: { utilities: 0.55 },
 		minTechLevel: 1,
@@ -66,7 +63,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "cocoa",
 		value: 7,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "bag",
 		coverage: { luxury: 1 },
 		minTechLevel: 2.333,
@@ -74,7 +71,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "coffee",
 		value: 7,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "bag",
 		coverage: { luxury: 1 },
 		minTechLevel: 2.333,
@@ -82,7 +79,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "copper",
 		value: 4,
-		carriage: 0.7,
+		transportCost: 0.7,
 		unit: "wagon",
 		coverage: {},
 		minTechLevel: 1,
@@ -90,7 +87,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "cotton",
 		value: 2,
-		carriage: 0.4,
+		transportCost: 0.4,
 		unit: "bale",
 		coverage: {},
 		minTechLevel: 1,
@@ -98,7 +95,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "dyes",
 		value: 4.5,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "bag",
 		coverage: {},
 		minTechLevel: 1.333,
@@ -106,7 +103,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "fiber_crops",
 		value: 0.5,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "wain",
 		coverage: {},
 		minTechLevel: 0.625,
@@ -114,7 +111,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "fish",
 		value: 1.5,
-		carriage: 0.6,
+		transportCost: 0.6,
 		unit: "wain",
 		coverage: { food: 0.75 },
 		minTechLevel: 0,
@@ -122,7 +119,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "fruit",
 		value: 2,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "wain",
 		coverage: { food: 1 },
 		minTechLevel: 0.625,
@@ -130,7 +127,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "fur",
 		value: 3,
-		carriage: 0.3,
+		transportCost: 0.3,
 		unit: "pelt",
 		coverage: { utilities: 0.25, luxury: 0.75 },
 		minTechLevel: 0,
@@ -138,7 +135,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "gems",
 		value: 16,
-		carriage: 0.8,
+		transportCost: 0.8,
 		unit: "gem",
 		coverage: { luxury: 0.5 },
 		minTechLevel: 0.625,
@@ -146,7 +143,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "goods_gold",
 		value: 13,
-		carriage: 0.8,
+		transportCost: 0.8,
 		unit: "bullion",
 		coverage: {},
 		minTechLevel: 1,
@@ -154,7 +151,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "grain",
 		value: 1.5,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "wain",
 		coverage: { food: 0.4 },
 		minTechLevel: 0.625,
@@ -162,7 +159,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "horses",
 		value: 3,
-		carriage: 0.4,
+		transportCost: 0.4,
 		unit: "head",
 		coverage: { utilities: 0.45, military: 0.9 },
 		minTechLevel: 1.333,
@@ -170,7 +167,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "incense",
 		value: 11,
-		carriage: 0.8,
+		transportCost: 0.8,
 		unit: "chest",
 		coverage: { luxury: 1 },
 		minTechLevel: 1.333,
@@ -178,7 +175,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "iron",
 		value: 3,
-		carriage: 0.7,
+		transportCost: 0.7,
 		unit: "wagon",
 		coverage: { construction: 1.4 },
 		minTechLevel: 2,
@@ -186,7 +183,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "ivory",
 		value: 15,
-		carriage: 0.3,
+		transportCost: 0.3,
 		unit: "tusk",
 		coverage: { luxury: 0.55 },
 		minTechLevel: 0,
@@ -194,7 +191,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "lead",
 		value: 4.5,
-		carriage: 0.7,
+		transportCost: 0.7,
 		unit: "wagon",
 		coverage: { construction: 0.75 },
 		minTechLevel: 1.333,
@@ -202,7 +199,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "legumes",
 		value: 1.5,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "wain",
 		coverage: { food: 0.4 },
 		minTechLevel: 0.625,
@@ -210,7 +207,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "livestock",
 		value: 2,
-		carriage: 0.3,
+		transportCost: 0.3,
 		unit: "head",
 		coverage: { food: 1 },
 		minTechLevel: 0.625,
@@ -218,7 +215,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "lumber",
 		value: 1,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "pile",
 		coverage: { utilities: 0.4, construction: 0.8 },
 		minTechLevel: 0,
@@ -226,7 +223,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "marble",
 		value: 4.5,
-		carriage: 1,
+		transportCost: 1,
 		unit: "pallet",
 		coverage: { construction: 0.75, luxury: 0.6 },
 		minTechLevel: 1.333,
@@ -234,7 +231,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "medicaments",
 		value: 11,
-		carriage: 0.8,
+		transportCost: 0.8,
 		unit: "chest",
 		coverage: { luxury: 1 },
 		minTechLevel: 1.333,
@@ -242,7 +239,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "oil_and_gas",
 		value: 8,
-		carriage: 0.7,
+		transportCost: 0.7,
 		unit: "barrel",
 		coverage: { utilities: 0.65 },
 		minTechLevel: 5,
@@ -250,7 +247,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "olives",
 		value: 1.5,
-		carriage: 0.3,
+		transportCost: 0.3,
 		unit: "barrel",
 		coverage: { food: 0.4 },
 		minTechLevel: 1,
@@ -258,7 +255,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "pearls",
 		value: 15,
-		carriage: 0.6,
+		transportCost: 0.6,
 		unit: "pearl",
 		coverage: { luxury: 0.6 },
 		minTechLevel: 0.625,
@@ -266,7 +263,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "salt",
 		value: 2,
-		carriage: 0.4,
+		transportCost: 0.4,
 		unit: "bag",
 		coverage: { utilities: 1 },
 		minTechLevel: 0.625,
@@ -274,7 +271,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "sand",
 		value: 1,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "wain",
 		coverage: {},
 		minTechLevel: 0,
@@ -282,7 +279,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "silk",
 		value: 9,
-		carriage: 0.4,
+		transportCost: 0.4,
 		unit: "bolt",
 		coverage: { luxury: 1 },
 		minTechLevel: 1,
@@ -290,7 +287,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "silver",
 		value: 7,
-		carriage: 0.7,
+		transportCost: 0.7,
 		unit: "bullion",
 		coverage: {},
 		minTechLevel: 1,
@@ -298,7 +295,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "spices",
 		value: 17,
-		carriage: 1,
+		transportCost: 1,
 		unit: "chest",
 		coverage: { luxury: 1 },
 		minTechLevel: 1.667,
@@ -306,7 +303,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "stone",
 		value: 1.5,
-		carriage: 1,
+		transportCost: 1,
 		unit: "pallet",
 		coverage: { construction: 1 },
 		minTechLevel: 0,
@@ -314,7 +311,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "sugar",
 		value: 4,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "bag",
 		coverage: { food: 0.3, luxury: 0.7 },
 		minTechLevel: 1.333,
@@ -322,7 +319,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "tea",
 		value: 7,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "bag",
 		coverage: { luxury: 1 },
 		minTechLevel: 2.333,
@@ -330,7 +327,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "tin",
 		value: 4.5,
-		carriage: 0.7,
+		transportCost: 0.7,
 		unit: "wagon",
 		coverage: {},
 		minTechLevel: 1,
@@ -338,7 +335,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "tobacco",
 		value: 3,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "bag",
 		coverage: { luxury: 1 },
 		minTechLevel: 0.625,
@@ -346,7 +343,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "wild_game",
 		value: 2,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "wain",
 		coverage: { food: 1 },
 		minTechLevel: 0,
@@ -354,7 +351,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "wine",
 		value: 8,
-		carriage: 0.3,
+		transportCost: 0.3,
 		unit: "barrel",
 		coverage: { food: 1, luxury: 0.5 },
 		minTechLevel: 0.625,
@@ -362,7 +359,7 @@ const RAW: readonly RawGoodSpec[] = [
 	{
 		key: "wool",
 		value: 2,
-		carriage: 0.4,
+		transportCost: 0.4,
 		unit: "bale",
 		coverage: {},
 		minTechLevel: 1,
@@ -374,7 +371,7 @@ const RAW: readonly RawGoodSpec[] = [
 // labels: wheat, maize, sturdy grains, rice and potato are grain; beeswax is
 // honey. Amber and mercury recipes, the gold and silver refining rows and the
 // apothecary medicaments rows are dropped, so no good is both raw and made.
-// Goods carried over from FMG keep FMG value, carriage, coverage and TL
+// Goods carried over from FMG keep FMG value, transport cost, coverage and TL
 // (garments → fine cloth, ceramics → pottery, sails → naval supplies, arms →
 // weaponry); new goods take 3× their EU5 default price, the fine cloth to
 // garments ratio. Stone tools and stone-tipped weapons need no metal, so tools
@@ -382,16 +379,14 @@ const RAW: readonly RawGoodSpec[] = [
 // gunpowder at TL 3.231 (Tang China). Each recipe keeps its EU5 input amounts;
 // a recipe that became a duplicate keeps the first row's (wheat's for grain).
 // Recipe gates, on the tech-level ages: copper tools at the Copper Age (1),
-// bronze at the Bronze Age (1.333), iron and charcoal-fired smithing at the
-// Iron Age (2); printed books with movable metal type at the Renaissance (4,
+// bronze at the Bronze Age (1.333), iron smithing at the Iron Age (2); printed books with movable metal type at the Renaissance (4,
 // Gutenberg c. 1450); coal-fired glass at the Age of Discovery (4.167, English
 // glasshouses from the 1610s); lead crystal at the Scientific Revolution
 // (4.333, Ravenscroft 1676); wood-pulp paper at the Industrial Revolution (5,
 // Keller 1844). Steel is left out: iron goes straight into tools and weaponry.
-// Charcoal (TL 1, from lumber with tar's amounts at coal's EU5 price) fuels
-// smithing until coke: raw coal's sulphur spoils iron, so EU5's coal-fired
-// tools and weaponry wait for coke smelting (4.5, Darby 1709) and each has a
-// charcoal twin with the same amounts. Artillery has no EU5 production method
+// Smithing fuel before coke is implicit: raw coal's sulphur spoils iron, so
+// EU5's coal-fired tools and weaponry wait for coke smelting (4.5, Darby 1709)
+// and each has an Iron Age twin with the coal dropped. Artillery has no EU5 production method
 // (EU5 1.3 lists cannons only as an input to coastal forts and naval
 // batteries), so its amounts are ours; each recipe has a cost share near 0.80,
 // inside the 0.74-0.83 band of the EU5 recipes. Gates on the tech-level ages:
@@ -400,66 +395,13 @@ const RAW: readonly RawGoodSpec[] = [
 // forged from iron bars); cast iron at the Age of Discovery (4.167, Ralph
 // Hogge's first English iron guns, 1543); coke-fired cast iron with coke
 // smelting (4.5, Darby 1709). Lumber stands for gun carriages.
-// EU5 default prices (plans/deferred/market-demand-model.md, EU5 1.3 Goods
-// table) of every good in a recipe; grain is wheat, honey beeswax. They turn
-// each recipe's EU5 input amounts into a cost share of its output.
-const EU5_PRICE: Readonly<Record<string, number>> = {
-	alum: 3,
-	artillery: 4,
-	beer: 2,
-	books: 3,
-	clay: 0.5,
-	cloth: 3,
-	charcoal: 2,
-	coal: 2,
-	copper: 3,
-	cotton: 3,
-	dyes: 4,
-	fiber_crops: 2,
-	fine_cloth: 6,
-	fruit: 1,
-	fur: 2,
-	furniture: 3,
-	gems: 4,
-	glass: 3,
-	goods_gold: 8,
-	grain: 1,
-	honey: 2,
-	iron: 3,
-	ivory: 4,
-	jewelry: 5,
-	lacquerware: 5,
-	lead: 2,
-	leather: 3,
-	liquor: 2.5,
-	livestock: 1.5,
-	lumber: 1.5,
-	masonry: 1,
-	naval_supplies: 3,
-	paper: 2,
-	pearls: 4,
-	porcelain: 3,
-	pottery: 1,
-	sand: 0.5,
-	silk: 4,
-	silver: 6,
-	stone: 1,
-	sugar: 3,
-	tar: 2,
-	tin: 2,
-	tools: 3,
-	weaponry: 3,
-	wild_game: 1,
-	wine: 2,
-	wool: 2.5,
-}
 
 const MADE: readonly MadeGoodSpec[] = [
 	{
 		key: "tar",
 		name: "Tar",
 		value: 3,
-		carriage: 0.6,
+		transportCost: 0.6,
 		unit: "barrel",
 		coverage: { utilities: 0.1 },
 		minTechLevel: 0,
@@ -467,32 +409,14 @@ const MADE: readonly MadeGoodSpec[] = [
 		hex: "#727272",
 	},
 	{
-		key: "charcoal",
-		name: "Charcoal",
-		value: 8,
-		carriage: 0.6,
-		unit: "wain",
-		coverage: {},
-		minTechLevel: 1,
-		recipes: [{ inputs: [["lumber", 1.111]], minTechLevel: 0 }],
-		hex: "#3b3b3b",
-	},
-	{
 		key: "tools",
 		name: "Tools",
 		value: 16,
-		carriage: 1.2,
+		transportCost: 1.2,
 		unit: "set",
 		coverage: { utilities: 0.6 },
 		minTechLevel: 0,
 		recipes: [
-			{
-				inputs: [
-					["charcoal", 0.159],
-					["iron", 0.635],
-				],
-				minTechLevel: 2,
-			},
 			{
 				inputs: [
 					["coal", 0.159],
@@ -517,7 +441,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "pottery",
 		name: "Pottery",
 		value: 3,
-		carriage: 1,
+		transportCost: 1,
 		unit: "crate",
 		coverage: { utilities: 0.8, construction: 0.3 },
 		minTechLevel: 0,
@@ -537,7 +461,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "masonry",
 		name: "Masonry",
 		value: 3,
-		carriage: 1,
+		transportCost: 1,
 		unit: "pallet",
 		coverage: { construction: 1 },
 		minTechLevel: 0,
@@ -558,7 +482,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "leather",
 		name: "Leather",
 		value: 6,
-		carriage: 0.4,
+		transportCost: 0.4,
 		unit: "roll",
 		coverage: { utilities: 0.6, military: 0.4 },
 		minTechLevel: 0,
@@ -588,7 +512,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "cloth",
 		name: "Cloth",
 		value: 6,
-		carriage: 0.3,
+		transportCost: 0.3,
 		unit: "bolt",
 		coverage: { utilities: 0.6 },
 		minTechLevel: 0.625,
@@ -624,7 +548,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "fine_cloth",
 		name: "Fine Cloth",
 		value: 18,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "bolt",
 		coverage: { utilities: 0.5, luxury: 0.7 },
 		minTechLevel: 1.333,
@@ -702,7 +626,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "furniture",
 		name: "Furniture",
 		value: 9,
-		carriage: 1,
+		transportCost: 1,
 		unit: "piece",
 		coverage: { utilities: 0.5, luxury: 0.4 },
 		minTechLevel: 1,
@@ -722,7 +646,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "lacquerware",
 		name: "Lacquerware",
 		value: 15,
-		carriage: 0.5,
+		transportCost: 0.5,
 		unit: "piece",
 		coverage: { luxury: 1 },
 		minTechLevel: 2,
@@ -742,7 +666,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "glass",
 		name: "Glass",
 		value: 5,
-		carriage: 1,
+		transportCost: 1,
 		unit: "wain",
 		coverage: { construction: 0.3, luxury: 0.5 },
 		minTechLevel: 2.667,
@@ -783,7 +707,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "porcelain",
 		name: "Porcelain",
 		value: 9,
-		carriage: 0.8,
+		transportCost: 0.8,
 		unit: "crate",
 		coverage: { luxury: 1 },
 		minTechLevel: 3.231,
@@ -803,7 +727,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "paper",
 		name: "Paper",
 		value: 4,
-		carriage: 0.3,
+		transportCost: 0.3,
 		unit: "ream",
 		coverage: { utilities: 0.3 },
 		minTechLevel: 2.333,
@@ -853,7 +777,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "books",
 		name: "Books",
 		value: 21,
-		carriage: 0.6,
+		transportCost: 0.6,
 		unit: "volume",
 		coverage: { luxury: 0.7 },
 		minTechLevel: 2.333,
@@ -882,7 +806,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "naval_supplies",
 		name: "Naval Supplies",
 		value: 11,
-		carriage: 1,
+		transportCost: 1,
 		unit: "load",
 		coverage: { military: 1 },
 		minTechLevel: 1.333,
@@ -903,14 +827,13 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "weaponry",
 		name: "Weaponry",
 		value: 21,
-		carriage: 1.6,
+		transportCost: 1.6,
 		unit: "set",
 		coverage: { military: 2 },
 		minTechLevel: 0,
 		recipes: [
 			{
 				inputs: [
-					["charcoal", 0.278],
 					["iron", 0.222],
 					["lumber", 0.278],
 					["tools", 0.222],
@@ -928,7 +851,6 @@ const MADE: readonly MadeGoodSpec[] = [
 			},
 			{
 				inputs: [
-					["charcoal", 0.303],
 					["lumber", 0.252],
 					["tools", 0.505],
 				],
@@ -964,7 +886,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "artillery",
 		name: "Artillery",
 		value: 12,
-		carriage: 1.8,
+		transportCost: 1.8,
 		unit: "gun",
 		coverage: { military: 1.15 },
 		minTechLevel: 3.692,
@@ -973,7 +895,6 @@ const MADE: readonly MadeGoodSpec[] = [
 				inputs: [
 					["copper", 0.6],
 					["tin", 0.25],
-					["charcoal", 0.3],
 					["lumber", 0.2],
 				],
 				minTechLevel: 3.692,
@@ -981,7 +902,6 @@ const MADE: readonly MadeGoodSpec[] = [
 			{
 				inputs: [
 					["iron", 0.6],
-					["charcoal", 0.4],
 					["lumber", 0.2],
 					["tools", 0.1],
 				],
@@ -990,7 +910,6 @@ const MADE: readonly MadeGoodSpec[] = [
 			{
 				inputs: [
 					["iron", 0.7],
-					["charcoal", 0.4],
 					["lumber", 0.2],
 				],
 				minTechLevel: 4.167,
@@ -1010,7 +929,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "jewelry",
 		name: "Jewelry",
 		value: 31,
-		carriage: 1.4,
+		transportCost: 1.4,
 		unit: "piece",
 		coverage: { luxury: 1.2 },
 		minTechLevel: 1,
@@ -1085,7 +1004,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "beer",
 		name: "Beer",
 		value: 9,
-		carriage: 0.6,
+		transportCost: 0.6,
 		unit: "barrel",
 		coverage: { food: 1.2 },
 		minTechLevel: 0.625,
@@ -1129,7 +1048,7 @@ const MADE: readonly MadeGoodSpec[] = [
 		key: "liquor",
 		name: "Liquor",
 		value: 14,
-		carriage: 0.6,
+		transportCost: 0.6,
 		unit: "vessel",
 		coverage: { luxury: 1 },
 		minTechLevel: 3.231,
@@ -1175,21 +1094,24 @@ const MADE: readonly MadeGoodSpec[] = [
 // make them.
 const COASTAL_GOODS: ReadonlySet<string> = new Set(["naval_supplies"])
 
-const MASS_UNITS: ReadonlySet<string> = new Set(["head", "bullion"])
+// Cheap, bulky goods dug or made where they are used: never traded between
+// provinces.
+const LOCAL_GOODS: ReadonlySet<string> = new Set([
+	"stone",
+	"sand",
+	"clay",
+	"masonry",
+	"pottery",
+])
+
+// 1 ducat is 50 kg of silver (docs/terrestrial/population/output-and-taxation.md):
+// a rural point of 1,000 people yields 1,000 × 300 g = 6 ducats a year, which
+// fixes FMG's 67.9 value units per point at 6 ÷ 67.9 ducats per unit.
+const DUCATS_PER_FMG_VALUE = 6 / 67.9
 
 function hexColor(hex: string): [number, number, number] {
 	const n = Number.parseInt(hex.slice(1), 16)
 	return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
-}
-
-function eu5Price(key: string): number {
-	const price = EU5_PRICE[key]
-	if (price === undefined) throw new Error(`No EU5 price for ${key}`)
-	return price
-}
-
-function eu5Share(params: Eu5ShareParams): number {
-	return (params.input[1] * eu5Price(params.input[0])) / eu5Price(params.output)
 }
 
 function buildCatalogue(): readonly Good[] {
@@ -1211,17 +1133,6 @@ function buildCatalogue(): readonly Good[] {
 		if (index === undefined) throw new Error(`Unknown recipe ingredient ${key}`)
 		return index
 	}
-	const shares = MADE.flatMap((spec) =>
-		spec.recipes.map((recipe) =>
-			recipe.inputs.reduce(
-				(sum, input) => sum + eu5Share({ input, output: spec.key }),
-				0,
-			),
-		),
-	)
-	const scale =
-		(ECONOMY_TUNING.materialsShare * shares.length) /
-		shares.reduce((sum, share) => sum + share, 0)
 	const tasteGoods = specs.map((spec) => ({
 		key: spec.key,
 		luxuryCoverage: spec.coverage.luxury ?? 0,
@@ -1239,8 +1150,8 @@ function buildCatalogue(): readonly Good[] {
 			key: spec.key,
 			name: spec.name,
 			placementLabel,
-			value: spec.value * ECONOMY_TUNING.ducatsPerFmgValue,
-			carriage: spec.carriage * ECONOMY_TUNING.ducatsPerFmgValue,
+			value: spec.value * DUCATS_PER_FMG_VALUE,
+			transportCost: spec.transportCost * DUCATS_PER_FMG_VALUE,
 			unit: spec.unit,
 			coverage,
 			minTechLevel: spec.minTechLevel,
@@ -1251,24 +1162,11 @@ function buildCatalogue(): readonly Good[] {
 			recipes: spec.recipes.map((recipe) =>
 				Int32Array.from(recipe.inputs, ([key]) => ingredientIndex(key)),
 			),
-			recipeInputs: spec.recipes.map((recipe) =>
-				Float64Array.from(
-					recipe.inputs,
-					(input) =>
-						(scale * eu5Share({ input, output: spec.key }) * spec.value) /
-						specs[ingredientIndex(input[0])].value,
-				),
-			),
 			recipeTechLevel: Float64Array.from(spec.recipes, (recipe) =>
 				Math.max(spec.minTechLevel, recipe.minTechLevel),
 			),
-			recipeEu5Share: Float64Array.from(spec.recipes, (recipe) =>
-				recipe.inputs.reduce(
-					(sum, input) => sum + eu5Share({ input, output: spec.key }),
-					0,
-				),
-			),
 			coastal: COASTAL_GOODS.has(spec.key),
+			local: LOCAL_GOODS.has(spec.key),
 			tasteRural: tasteRural[index],
 			tasteUrban: tasteUrban[index],
 			color: spec.color,
@@ -1309,29 +1207,9 @@ const BY_LABEL: Int32Array = (() => {
 	return byLabel
 })()
 
-function formatAmount(amount: number): string {
-	if (amount !== 0 && Math.abs(amount) < 0.01)
-		return amount > 0 ? "<0.01" : "−<0.01"
-	if (Math.abs(amount) < 1)
-		return amount.toLocaleString("en-US", { maximumSignificantDigits: 2 })
-	const digits = Math.abs(amount) >= 100 ? 0 : Math.abs(amount) >= 10 ? 1 : 2
-	return amount.toLocaleString("en-US", {
-		maximumFractionDigits: digits,
-		minimumFractionDigits: 0,
-	})
-}
-
-function formatQuantity({ good, amount }: FormatQuantityParams): string {
-	const plural =
-		amount === 1 || MASS_UNITS.has(good.unit) ? good.unit : `${good.unit}s`
-	return `${formatAmount(amount)} ${plural} of ${good.name.toLowerCase()}`
-}
-
 export const GOODS = {
 	all: ALL,
 	order: ORDER,
 	categories: NEED_CATEGORIES,
 	byLabel: BY_LABEL,
-	formatQuantity,
-	formatAmount,
 }

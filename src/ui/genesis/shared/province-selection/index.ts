@@ -1,6 +1,7 @@
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { findEu4ProvinceForLonLat } from "@/ui/genesis/political/eu4-hover-province"
 import { buildEu4ProvinceRingGroups } from "@/ui/genesis/renderer/eu4-province-geometry"
+import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 import type {
 	ProvinceClickTarget,
 	ProvinceClickTargetParams,
@@ -66,22 +67,29 @@ function representatives({ world, geometry }: ProvinceRepresentativesParams) {
 function clickTarget({
 	province,
 	owner,
+	religion,
+	culture,
 	colorMode,
-	populationMode,
-	market,
+	societyMode,
 	toolActive,
 }: ProvinceClickTargetParams): ProvinceClickTarget {
 	if (toolActive || province === null) return { kind: "none", id: null }
-	if (
-		market !== null &&
-		market >= 0 &&
-		(colorMode === "manufactures" ||
-			(colorMode === "population" &&
-				(populationMode === "markets" || populationMode === "tradeFlows")))
-	)
-		return { kind: "market", id: market }
 	if (colorMode === "nations" && owner !== null && owner >= 0)
 		return { kind: "nation", id: owner }
+	if (
+		getBaseMapMode(colorMode) === "population" &&
+		societyMode === "religion" &&
+		religion !== null &&
+		religion >= 0
+	)
+		return { kind: "religion", id: religion }
+	if (
+		getBaseMapMode(colorMode) === "population" &&
+		societyMode === "culture" &&
+		culture !== null &&
+		culture >= 0
+	)
+		return { kind: "culture", id: culture }
 	return { kind: "province", id: province }
 }
 

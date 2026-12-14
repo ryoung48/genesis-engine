@@ -7,7 +7,8 @@ export interface ProvinceWikiNation {
 	color: string | null
 }
 
-export interface ProvinceEconomyMarket {
+export interface ProvinceWikiLink {
+	label: string
 	name: string
 	color: string
 	title: string
@@ -18,13 +19,8 @@ export interface ProvinceEconomyGood {
 	key: string
 	name: string
 	color: string
-	price: string
+	detail: string
 	title: string
-}
-
-export interface ProvinceEconomyMeter {
-	label: string
-	percent: number
 }
 
 export interface ProvinceEconomyFlow {
@@ -34,10 +30,8 @@ export interface ProvinceEconomyFlow {
 
 export interface ProvinceEconomyData {
 	settlement: string
-	market: ProvinceEconomyMarket
+	market: ProvinceWikiLink | null
 	stats: StatEntry[]
-	needsMet: ProvinceEconomyMeter | null
-	needs: ProvinceEconomyMeter[]
 	flows: ProvinceEconomyFlow[]
 }
 
@@ -48,6 +42,7 @@ export interface ProvinceWikiData {
 	sourceId: number | null
 	stats: StatEntry[]
 	societyStats: StatEntry[]
+	societyLinks: ProvinceWikiLink[]
 	owner: ProvinceWikiNation | null
 	controller: ProvinceWikiNation | null
 	societyAvailable: boolean

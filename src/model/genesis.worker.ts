@@ -264,10 +264,14 @@ function serializeWorld(
 		nations: world.nations,
 		cultures: world.cultures,
 		heritages: world.heritages,
+		languages: world.languages,
 		religions: world.religions,
 		religionFamilies: world.religionFamilies,
 		religionTypes: world.religionTypes,
 		religionGender: world.religionGender,
+		holySites: world.holySites,
+		religionTenets: world.religionTenets,
+		cultureTraditions: world.cultureTraditions,
 		landmarks: world.landmarks
 			? {
 					regionLandmark: world.landmarks.regionLandmark,
@@ -298,7 +302,7 @@ function serializeWorld(
 		observedCurrent: world.observedCurrent,
 		tradeGoods: world.tradeGoods?.material,
 		...(world.markets ? { markets: world.markets } : {}),
-		...(world.manufactures ? { manufactures: world.manufactures } : {}),
+		...(world.tradeProfiles ? { tradeProfiles: world.tradeProfiles } : {}),
 		settlementRegions: world.settlementRegions,
 		settlementWaterLandmarks: world.settlementWaterLandmarks,
 		settlementPortRegions: world.settlementPortRegions,
@@ -621,10 +625,32 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 	if (world.leaderBirthYear) add(world.leaderBirthYear.buffer)
 	if (world.cultures) add(...partitionBuffers(world.cultures))
 	if (world.heritages) add(...partitionBuffers(world.heritages))
+	if (world.languages) add(...partitionBuffers(world.languages))
 	if (world.religions) add(...partitionBuffers(world.religions))
 	if (world.religionFamilies) add(world.religionFamilies.buffer)
 	if (world.religionTypes) add(world.religionTypes.buffer)
 	if (world.religionGender) add(world.religionGender.buffer)
+	if (world.holySites)
+		add(
+			world.holySites.sites.buffer,
+			world.holySites.eminent.buffer,
+			world.holySites.wild.buffer,
+			world.holySites.religiousSeat.buffer,
+			world.holySites.headRealm.buffer,
+			world.holySites.headKind.buffer,
+			world.holySites.landed.buffer,
+			world.holySites.forager.buffer,
+		)
+	if (world.religionTenets)
+		add(
+			world.religionTenets.tenets.buffer,
+			world.religionTenets.syncretism.buffer,
+		)
+	if (world.cultureTraditions)
+		add(
+			world.cultureTraditions.ethos.buffer,
+			world.cultureTraditions.traditions.buffer,
+		)
 	if (world.landmarks) {
 		add(
 			world.landmarks.regionLandmark.buffer,

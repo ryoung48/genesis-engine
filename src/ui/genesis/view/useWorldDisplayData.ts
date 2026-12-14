@@ -258,6 +258,11 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 			worldNames?.culture(cultureId) ?? `Culture #${cultureId}`,
 		[worldNames],
 	)
+	const getHeritageName = useCallback(
+		(heritageId: number) =>
+			worldNames?.heritage(heritageId) ?? `Heritage #${heritageId}`,
+		[worldNames],
+	)
 	const getReligionName = useCallback(
 		(religionId: number) =>
 			worldNames?.religion(religionId) ?? `Religion #${religionId}`,
@@ -452,6 +457,7 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 
 	return {
 		getCultureName,
+		getHeritageName,
 		getDynastyName,
 		getGlobeCameraDir,
 		getReligionName,

@@ -40,6 +40,7 @@ import type {
 	SettlementLabelData,
 } from "@/ui/genesis/renderer/types"
 import { RELIGION_SIGILS } from "@/ui/genesis/shared/religion-sigils"
+import { HERALDRY_NATION } from "@/ui/heraldry/nation"
 
 export function stringArraysEqual(
 	a: readonly (string | null)[] | null,
@@ -301,7 +302,7 @@ export function createLabelsController(
 				ctx.earthHistoryNationOverride?.colors ??
 				ctx.currentWorld?.nations?.colors ??
 				null,
-			shape: HERALDRY_OVERLAY.shapeForTechLevel(
+			shape: HERALDRY_NATION.shapeForTechLevel(
 				ctx.currentWorld?.params.targetTechLevel,
 			),
 			showHeraldry: ctx.labelMode.heraldry,
@@ -453,12 +454,7 @@ export function createLabelsController(
 			: ctx.currentWorld.religions!.count
 		const getPartition = earthReligion
 			? (p: number) => earthReligion.assignment[p] ?? -1
-			: (p: number) => {
-					const culture = ctx.currentWorld!.cultures?.assignment[p] ?? -1
-					return culture >= 0
-						? (ctx.currentWorld!.religions!.assignment[culture] ?? -1)
-						: -1
-				}
+			: (p: number) => ctx.currentWorld!.religions!.assignment[p] ?? -1
 		const scaleCurve = earthReligion
 			? EARTH_HISTORY_LABEL_SCALE_CURVE
 			: undefined

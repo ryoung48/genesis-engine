@@ -1,3 +1,4 @@
+import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { PROVINCE_STATUS } from "@/model/history/record/status"
 import { DERIVE } from "@/model/history/sim/engine/derive"
 import { TREASURY_BUDGET } from "@/model/history/sim/engine/economy/treasury-budget"
@@ -964,7 +965,9 @@ function createHistoryState({
 		},
 		provinceWaterBody:
 			provinceWaterBody?.length === P
-				? provinceWaterBody.slice()
+				? provinceWaterBody.map((body) =>
+						landmarks?.type[body] === LANDMARKS.landmarkTypeOcean ? body : -1,
+					)
 				: new Int32Array(P).fill(-1),
 		relationVersion: 0,
 		militaryAssignments: new Map(),

@@ -144,6 +144,8 @@ const MAP_PATTERNS: ReadonlySet<FlagPattern> = new Set([
 
 const EMBLEM_ZOOM = 1.3
 
+const SHIELD_CENTER_Y = 0.46
+
 const EMBLEM_PATTERNS: ReadonlySet<FlagPattern> = new Set([
 	"cross-pattee",
 	"cross-engrailed",
@@ -160,10 +162,10 @@ const EMBLEM_PATTERNS: ReadonlySet<FlagPattern> = new Set([
 	"sunburst",
 ])
 
-const TRIAD_CENTERS: readonly FlagPoint[] = [
-	[0.3, 0.3],
-	[0.7, 0.3],
-	[0.5, 0.62],
+const TRIAD_OFFSETS: readonly FlagPoint[] = [
+	[0.3, -0.16],
+	[0.7, -0.16],
+	[0.5, 0.16],
 ]
 
 const QUARTER_PATTERNS: readonly FlagPattern[] = [
@@ -271,7 +273,7 @@ function sample(params: FlagSampleParams): FlagDesign {
 	})
 }
 
-function paint({ ctx, design, width, height }: FlagPaintParams) {
+function paint({ ctx, design, width, height, centerY }: FlagPaintParams) {
 	let extent: FlagSize = { width, height }
 	ctx.save()
 	ctx.fillStyle = design.colors[0]
@@ -360,31 +362,31 @@ function paint({ ctx, design, width, height }: FlagPaintParams) {
 			case "chief-rings":
 			case "label":
 			case "gyronny":
-				TRADITIONAL_HERALDRY.paint({ ctx, design, ...extent })
+				TRADITIONAL_HERALDRY.paint({ ctx, design, centerY, ...extent })
 				break
 			case "cross-pattee":
 			case "cross-engrailed":
-				TRADITIONAL_HERALDRY.paint({ ctx, design, ...extent })
+				TRADITIONAL_HERALDRY.paint({ ctx, design, centerY, ...extent })
 				break
 			case "tomoe":
-				EAST_ASIAN_HERALDRY.paint({ ctx, design, ...extent })
+				EAST_ASIAN_HERALDRY.paint({ ctx, design, centerY, ...extent })
 				break
 			case "rising-sun":
 			case "trigram-bars":
-				EAST_ASIAN_HERALDRY.paint({ ctx, design, ...extent })
+				EAST_ASIAN_HERALDRY.paint({ ctx, design, centerY, ...extent })
 				break
 			case "kente-bands":
 				AFRICAN_HERALDRY.paint({ ctx, design })
 				break
 			case "octagram":
 			case "lotus":
-				ORNAMENTAL_HERALDRY.paint({ ctx, design, ...extent })
+				ORNAMENTAL_HERALDRY.paint({ ctx, design, centerY, ...extent })
 				break
 			case "arabesque-band":
-				ORNAMENTAL_HERALDRY.paint({ ctx, design, ...extent })
+				ORNAMENTAL_HERALDRY.paint({ ctx, design, centerY, ...extent })
 				break
 			case "inti-sun":
-				SUN_DISC_HERALDRY.paint({ ctx, design, ...extent })
+				SUN_DISC_HERALDRY.paint({ ctx, design, centerY, ...extent })
 				break
 			case "identicon":
 				fieldAtSquareScale(() =>
@@ -417,7 +419,7 @@ function paint({ ctx, design, width, height }: FlagPaintParams) {
 					ctx.rect(0, 0, 0.5, 0.5)
 					ctx.clip()
 					ctx.scale(0.5, 0.5)
-					paint({ ctx, design: child, width, height })
+					paint({ ctx, design: child, width, height, centerY })
 					ctx.restore()
 				}
 				break
@@ -429,26 +431,26 @@ function paint({ ctx, design, width, height }: FlagPaintParams) {
 			case "vertical-striped-roundel":
 			case "striped-cross":
 			case "striped-crosses":
-				COMPOSITE_HERALDRY.paint({ ctx, design, ...extent, circle })
+				COMPOSITE_HERALDRY.paint({ ctx, design, centerY, ...extent, circle })
 				break
 			case "roundel":
 				circle({
 					x: 0.5,
-					y: 0.46,
+					y: centerY,
 					radius: design.roundelRadius,
 				})
 				break
 			case "ring":
-				circle({ x: 0.5, y: 0.46, radius: design.roundelRadius })
+				circle({ x: 0.5, y: centerY, radius: design.roundelRadius })
 				ctx.fillStyle = design.colors[0]
-				circle({ x: 0.5, y: 0.46, radius: design.roundelRadius * 0.64 })
+				circle({ x: 0.5, y: centerY, radius: design.roundelRadius * 0.64 })
 				break
 			case "three-roundels":
 			case "three-rings": {
 				const draw = design.pattern === "three-rings" ? ring : circle
-				for (const [index, [x, y]] of TRIAD_CENTERS.entries()) {
+				for (const [index, [x, dy]] of TRIAD_OFFSETS.entries()) {
 					ctx.fillStyle = design.colors[index === 2 ? 2 : 1]
-					draw({ x, y, radius: 0.13 })
+					draw({ x, y: centerY + dy, radius: 0.13 })
 				}
 				break
 			}
@@ -456,7 +458,6 @@ function paint({ ctx, design, width, height }: FlagPaintParams) {
 				const radius = 0.22
 				const left = 0.36
 				const right = 0.64
-				const centerY = 0.46
 				ring({ x: left, y: centerY, radius })
 				ctx.fillStyle = design.colors[2]
 				ring({ x: right, y: centerY, radius })
@@ -498,31 +499,31 @@ function paint({ ctx, design, width, height }: FlagPaintParams) {
 						ctx.fillStyle = design.colors[1 + ((row + col) % 2)]
 						circle({
 							x: 0.23 + col * 0.27,
-							y: 0.22 + row * 0.23,
+							y: centerY + (row - 1) * 0.23,
 							radius: 0.065,
 						})
 					}
 				}
 				break
 			case "crescent":
-				circle({ x: 0.5, y: 0.46, radius: design.roundelRadius })
+				circle({ x: 0.5, y: centerY, radius: design.roundelRadius })
 				ctx.fillStyle = design.colors[0]
 				circle({
 					x: 0.5 + design.roundelRadius * 0.45,
-					y: 0.43,
+					y: centerY - 0.03,
 					radius: design.roundelRadius * 0.88,
 				})
 				break
 			case "sunburst": {
 				star({
 					x: 0.5,
-					y: 0.46,
+					y: centerY,
 					radius: design.roundelRadius * 1.3,
 					points: 12,
 					innerRatio: 0.8 / 1.3,
 				})
 				ctx.fillStyle = design.colors[2]
-				circle({ x: 0.5, y: 0.46, radius: design.roundelRadius * 0.55 })
+				circle({ x: 0.5, y: centerY, radius: design.roundelRadius * 0.55 })
 				break
 			}
 			case "horizontal-bicolor":
@@ -569,10 +570,10 @@ function paint({ ctx, design, width, height }: FlagPaintParams) {
 			case "nordic-cross": {
 				const center = design.pattern === "cross" ? 0.5 : 0.35
 				ctx.fillRect(center - 0.14, 0, 0.28, 1)
-				ctx.fillRect(0, 0.33, 1, 0.24)
+				ctx.fillRect(0, centerY - 0.12, 1, 0.24)
 				ctx.fillStyle = design.colors[2]
 				ctx.fillRect(center - 0.07, 0, 0.14, 1)
-				ctx.fillRect(0, 0.39, 1, 0.12)
+				ctx.fillRect(0, centerY - 0.06, 1, 0.12)
 				break
 			}
 			case "saltire":
@@ -622,7 +623,11 @@ function paint({ ctx, design, width, height }: FlagPaintParams) {
 				ctx.fillRect(0.5, 0.5, 0.5, 0.5)
 				break
 			case "chevron":
-				TRADITIONAL_HERALDRY.chevron({ ctx, apex: 0.18, thickness: 0.28 })
+				TRADITIONAL_HERALDRY.chevron({
+					ctx,
+					apex: centerY - 0.28,
+					thickness: 0.28,
+				})
 				break
 			case "bend":
 				polygon([
@@ -648,18 +653,18 @@ function paint({ ctx, design, width, height }: FlagPaintParams) {
 			case "lozenge":
 			case "outlined-lozenge":
 				polygon([
-					[0.5, 0.12],
-					[0.88, 0.47],
-					[0.5, 0.82],
-					[0.12, 0.47],
+					[0.5, centerY - 0.35],
+					[0.88, centerY],
+					[0.5, centerY + 0.35],
+					[0.12, centerY],
 				])
 				if (design.pattern === "outlined-lozenge") {
 					ctx.fillStyle = design.colors[0]
 					polygon([
-						[0.5, 0.23],
-						[0.76, 0.47],
-						[0.5, 0.71],
-						[0.24, 0.47],
+						[0.5, centerY - 0.24],
+						[0.76, centerY],
+						[0.5, centerY + 0.24],
+						[0.24, centerY],
 					])
 				}
 				break
@@ -709,7 +714,8 @@ function render({
 		field: design.colors[0],
 		paint: ({ ctx, width, height }) => {
 			ctx.scale(width, height)
-			paint({ ctx, design, width, height })
+			const centerY = shape === "flag" ? 0.5 : SHIELD_CENTER_Y
+			paint({ ctx, design, width, height, centerY })
 		},
 	})
 }

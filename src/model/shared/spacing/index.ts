@@ -1,4 +1,8 @@
-import type { SelectSpacedParams } from "@/model/shared/spacing/types"
+import { VEC3 } from "@/model/shared/math/vec3"
+import type {
+	GreedySpacedParams,
+	SelectSpacedParams,
+} from "@/model/shared/spacing/types"
 
 const CELL_BASE = 4096
 const MIN_CELL = 1e-3
@@ -64,4 +68,26 @@ function select({
 	return accepted
 }
 
-export const SPACING = { select }
+function greedy<T>({
+	ordered,
+	existing,
+	position,
+	spacingKm,
+	forced,
+	radiusKm,
+}: GreedySpacedParams<T>): boolean[] {
+	const accepted = existing.map(position)
+	return ordered.map((item) => {
+		const at = position(item)
+		const limit = spacingKm(item)
+		const retained =
+			forced(item) ||
+			!accepted.some(
+				(other) => VEC3.greatCircleKm({ a: at, b: other, radiusKm }) < limit,
+			)
+		if (retained) accepted.push(at)
+		return retained
+	})
+}
+
+export const SPACING = { select, greedy }

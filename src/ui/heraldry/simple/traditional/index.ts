@@ -16,7 +16,13 @@ function chevron({ ctx, apex, thickness }: ChevronPaintParams) {
 	ctx.fill()
 }
 
-function paint({ ctx, design, width, height }: TraditionalPaintParams) {
+function paint({
+	ctx,
+	design,
+	width,
+	height,
+	centerY,
+}: TraditionalPaintParams) {
 	const polygon = (points: readonly FlagPoint[]) => {
 		ctx.beginPath()
 		for (const [index, [x, y]] of points.entries()) {
@@ -28,8 +34,8 @@ function paint({ ctx, design, width, height }: TraditionalPaintParams) {
 	}
 	switch (design.pattern) {
 		case "double-chevron":
-			chevron({ ctx, apex: 0.06, thickness: 0.14 })
-			chevron({ ctx, apex: 0.4, thickness: 0.14 })
+			chevron({ ctx, apex: centerY - 0.4, thickness: 0.14 })
+			chevron({ ctx, apex: centerY - 0.06, thickness: 0.14 })
 			break
 		case "chief":
 			ctx.fillRect(0, 0, 1, 0.25)
@@ -61,16 +67,16 @@ function paint({ ctx, design, width, height }: TraditionalPaintParams) {
 				const start = (wedge * Math.PI) / 4
 				const end = ((wedge + 1) * Math.PI) / 4
 				polygon([
-					[0.5, 0.46],
-					[0.5 + Math.cos(start) * 2, 0.46 + Math.sin(start) * 2],
-					[0.5 + Math.cos(end) * 2, 0.46 + Math.sin(end) * 2],
+					[0.5, centerY],
+					[0.5 + Math.cos(start) * 2, centerY + Math.sin(start) * 2],
+					[0.5 + Math.cos(end) * 2, centerY + Math.sin(end) * 2],
 				])
 			}
 			break
 		case "cross-pattee":
 		case "cross-engrailed":
 			ctx.save()
-			ctx.translate(0.5, 0.46)
+			ctx.translate(0.5, centerY)
 			ctx.scale(1, width / height)
 			if (design.pattern === "cross-pattee") {
 				for (let arm = 0; arm < 4; arm++) {

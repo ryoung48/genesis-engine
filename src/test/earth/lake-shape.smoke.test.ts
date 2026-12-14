@@ -31,6 +31,7 @@ it("trims a narrow salt flat while keeping its cells on land", () => {
 		basinTerminal: Uint8Array.of(1),
 		basinInflow: new Float32Array(1),
 		basinEvaporation: new Float32Array(1),
+		flow: new Float32Array(n),
 		lakeKind,
 		isLand,
 	})
@@ -52,7 +53,8 @@ it("trims branching freshwater and salt lakes on seed loylrj", () => {
 		const id = world.landmarks.regionLandmark[r]
 		if (id < 0 || world.landmarks.type[id] !== LANDMARKS.landmarkTypeLake)
 			continue
-		if (kind === LAKES.kindCode.fresh) sizes.set(id, (sizes.get(id) ?? 0) + 1)
+		if (kind === LAKES.kindCode.fresh && world.rivers.basinId[r] >= 0)
+			sizes.set(id, (sizes.get(id) ?? 0) + 1)
 		if (kind === LAKES.kindCode.salt && world.rivers.basinId[r] === 451)
 			saltSizes.set(id, (saltSizes.get(id) ?? 0) + 1)
 	}

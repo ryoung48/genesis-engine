@@ -43,7 +43,7 @@ export interface WeatherTile {
 	wide: boolean
 }
 
-export type WeatherTab = "current" | "hourly" | "monthly"
+export type WeatherTab = "current" | "sky" | "hourly" | "monthly"
 
 export interface PresentHourlyParams {
 	outlook: WeatherOutlook

@@ -31,10 +31,13 @@ import type {
 	ShoreLayers,
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
+import type { CultureTraditions } from "@/model/history/sim/culture/traditions/types"
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
+import type { HolySites } from "@/model/history/sim/religion/holy-sites/types"
+import type { ReligionTenets } from "@/model/history/sim/religion/tenets/types"
 import type { GenesisParams, TerrainSnapshot } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
-import type { Manufactures } from "@/model/society/economy/manufactures/types"
+import type { TradeProfiles } from "@/model/society/economy/trade-profile/types"
 import type { FarmingResult } from "@/model/society/farming/types"
 import type { SerializedRoutes } from "@/model/society/infrastructure/transport/types"
 import type {
@@ -98,8 +101,8 @@ export interface SerializedGenesisWorld {
 	routes: SerializedRoutes | null
 	// [JUSTIFICATION] Generated worlds and history frames carry markets; Earth imports and heightmap imports have none.
 	markets?: Int32Array
-	// [JUSTIFICATION] Start-year economy exists only on generated worlds with provinces, nations and trade goods.
-	manufactures?: Manufactures
+	// [JUSTIFICATION] Trade profiles exist only on generated worlds with provinces, nations and trade goods.
+	tradeProfiles?: TradeProfiles
 	network: SerializedNetwork | null
 	farming: FarmingResult | null
 	mesh: SerializedSphereMesh
@@ -274,12 +277,20 @@ export interface SerializedGenesisWorld {
 	leaderBirthYear?: Float32Array
 	cultures?: SerializedPartition
 	heritages?: SerializedPartition
+	// [JUSTIFICATION] Earth imports and worlds without migration contact dates have no language areas.
+	languages?: SerializedPartition
 	religions?: SerializedPartition
 	/** [JUSTIFICATION] Religion families are absent from worlds without procedural society generation. */
 	religionFamilies?: Int32Array
 	religionTypes?: Uint8Array
 	// [JUSTIFICATION] Earth imports and worlds without religions have no gender preference.
 	religionGender?: Uint8Array
+	// [JUSTIFICATION] Earth imports and worlds without procedural religions have no holy sites.
+	holySites?: HolySites
+	// [JUSTIFICATION] Earth imports and worlds without procedural religions have no tenets.
+	religionTenets?: ReligionTenets
+	// [JUSTIFICATION] Earth imports and worlds without procedural cultures and religions have no ethos or traditions.
+	cultureTraditions?: CultureTraditions
 	landmarks?: {
 		regionLandmark: Int32Array
 		type: Uint8Array

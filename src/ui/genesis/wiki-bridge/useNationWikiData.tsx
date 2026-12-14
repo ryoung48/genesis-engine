@@ -58,6 +58,7 @@ import { religionSelection } from "@/ui/genesis/wiki-bridge/religion-selection"
 import { SIEGE_TIMELINE } from "@/ui/genesis/wiki-bridge/siege-timeline"
 import { TITLE_SUMMARY } from "@/ui/genesis/wiki-bridge/title-summary"
 import { TITLE_TIMELINE } from "@/ui/genesis/wiki-bridge/title-timeline"
+import { HERALDRY_NATION } from "@/ui/heraldry/nation"
 import type { NationWikiData } from "@/ui/wiki/nation/NationWikiPage"
 import {
 	compareTimelineDayThenType,
@@ -77,6 +78,8 @@ import {
 	buildStringIdDistributionForProvinces,
 } from "@/ui/wiki/stats/nation/nation-distributions"
 import { buildNationWikiStats } from "@/ui/wiki/stats/nation/nation-stats"
+
+const ARMS_WIDTH = 128
 
 export function useNationWikiData(
 	input: NationWikiDataInput,
@@ -200,6 +203,16 @@ export function useNationWikiData(
 		}
 		const title = resolveNationName(nationId)
 		const color = resolveNationColor(nationId)
+		const rgb = (frame.nations.get(nationId) ?? nationList[nationId]).color
+		const arms = HERALDRY_NATION.render({
+			name: title,
+			hue: HERALDRY_NATION.hue({
+				colors: Float32Array.from(rgb, (channel) => channel / 255),
+				index: 0,
+			}),
+			shape: HERALDRY_NATION.shapeForTechLevel(world.params.targetTechLevel),
+			width: ARMS_WIDTH,
+		})
 		const governmentSubtype = GOVERNMENT.formatHistoryGovernmentLabel({
 			governmentType: nationState?.government ?? null,
 			governmentReform: nationState?.governmentReform,
@@ -1655,6 +1668,7 @@ export function useNationWikiData(
 			title,
 			territoryBasis,
 			color,
+			armsUrl: arms?.toDataURL() ?? null,
 			planetTitle: planetName,
 			stats,
 			tierLabel: titleSummary.tier,

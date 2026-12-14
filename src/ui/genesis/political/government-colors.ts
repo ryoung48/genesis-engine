@@ -26,7 +26,7 @@ export const GOVERNMENT_COLORS_BY_TYPE: Record<
 	imperial_cult: [0.82, 0.18, 0.58],
 	// republic extensions
 	military_junta: [0.3, 0.46, 0.16],
-	one_party_state: [0.06, 0.4, 0.18],
+	one_party_state: [0.48, 0.58, 0.49],
 	// colonial
 	chartered_company: [0.961, 0.549, 0.502],
 	semi_constitutional_monarchy: [0.3, 0.55, 0.8],

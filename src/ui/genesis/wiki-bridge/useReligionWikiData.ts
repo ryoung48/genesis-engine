@@ -1,8 +1,10 @@
 import { useMemo } from "react"
 import { RELIGION } from "@/model/history/sim/religion"
+import { RELIGION_TENETS } from "@/model/history/sim/religion/tenets"
 import { RELIGION_DOCTRINE } from "@/model/people/doctrine"
 import { TEXT } from "@/model/shared/text"
 import type { ReligionWikiDataInput } from "@/ui/genesis/view/types"
+import { CATALOG_SWATCH } from "@/ui/genesis/wiki-bridge/catalog-swatch"
 import {
 	religionGroupLabel,
 	religionOptionLabel,
@@ -48,12 +50,14 @@ export function useReligionWikiData(
 			!frame ||
 			id === null ||
 			!world?.religionTypes ||
-			!world.religionFamilies
+			!world.religionFamilies ||
+			!world.holySites
 		)
 			return null
 		const doctrine = RELIGION_DOCTRINE.of({
 			religionTypes: world.religionTypes,
 			religionFamilies: world.religionFamilies,
+			forager: world.holySites.forager,
 			seed: world.params.seed,
 		})
 		const width = RELIGION_DOCTRINE.groups.length
@@ -75,10 +79,32 @@ export function useReligionWikiData(
 					option: group.options[option],
 				}),
 				differsFromFamily:
-					option !== doctrine.familyOptions[family * width + index],
+					option !== doctrine.baselineOptions[id * width + index],
 			})
 			doctrinesByTopic.set(topic, doctrines)
 		}
+		const familyName = (target: number) => {
+			const first = frame.religions
+				.filter((entry) => world.religionFamilies?.[entry.id] === target)
+				.sort((a, b) => a.id - b.id)[0]
+			return first ? `${first.name} family` : ""
+		}
+		const religionTenets = world.religionTenets
+		const tenets = religionTenets
+			? Array.from({ length: RELIGION_TENETS.perReligion }, (_, slot) => {
+					const index =
+						religionTenets.tenets[id * RELIGION_TENETS.perReligion + slot]
+					const target = familyName(religionTenets.syncretism[id])
+					return {
+						label: RELIGION_TENETS.label({ index, family: target }),
+						color: CATALOG_SWATCH.color({ catalog: "tenet", index }),
+						description: RELIGION_TENETS.description({
+							index,
+							family: target,
+						}),
+					}
+				})
+			: []
 		const holdings = new Map<number, number>()
 		for (let province = 0; province < frame.provinceReligion.length; province++)
 			if (frame.provinceReligion[province] === id) {
@@ -106,6 +132,7 @@ export function useReligionWikiData(
 				title,
 				doctrines,
 			})),
+			tenets,
 			virtues: doctrine.virtues[id].map((trait) => TEXT.titleCase(trait)),
 			sins: doctrine.sins[id].map((trait) => TEXT.titleCase(trait)),
 			nations: [...holdings]

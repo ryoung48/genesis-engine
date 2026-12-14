@@ -22,10 +22,11 @@ function of({ world, state }: ContextParams): PeopleContext {
 					})
 				: null,
 		doctrine:
-			world?.religionTypes && world.religionFamilies
+			world?.religionTypes && world.religionFamilies && world.holySites
 				? RELIGION_DOCTRINE.of({
 						religionTypes: world.religionTypes,
 						religionFamilies: world.religionFamilies,
+						forager: world.holySites.forager,
 						seed: world.params.seed,
 					})
 				: null,

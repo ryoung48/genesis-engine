@@ -7,6 +7,7 @@ import type {
 	BuildNamedGroupSlotParams,
 	BuildNationSlotParams,
 	DynastyNameParams,
+	GetAreaLanguageParams,
 	GetCultureLanguageParams,
 	GetHeritageLanguageParams,
 	GetLanguageParams,
@@ -35,6 +36,8 @@ export interface LanguageNameCulture {
 	languageSeed?: number
 	nameSeed?: number
 	heritage?: number
+	// [JUSTIFICATION] Earth imports and worlds without contact dates have no language areas.
+	area?: number
 	genderSystem?: CultureGenderSystem
 	traditions?: readonly string[]
 }
@@ -45,7 +48,14 @@ export interface LanguageNameHeritage {
 	nameSeed?: number
 }
 
+export interface LanguageNameArea {
+	language: Language | null
+	languageSeed: number | undefined
+	heritage: number
+}
+
 export interface LanguageNameReligion {
+	culture: number
 	language: Language | null
 	languageSeed: number | undefined
 	nameSeed: number | undefined
@@ -89,6 +99,8 @@ export interface LanguageNameContext {
 	provinces: readonly LanguageNameProvince[]
 	cultures: readonly LanguageNameCulture[]
 	heritages?: readonly LanguageNameHeritage[]
+	// [JUSTIFICATION] Earth imports and worlds without contact dates have no language areas.
+	languageAreas?: readonly LanguageNameArea[]
 	religions: readonly LanguageNameReligion[]
 	landmarks?: readonly LanguageNameLandmark[]
 	rivers?: readonly LanguageNameRiver[]
@@ -147,6 +159,22 @@ function getHeritageLanguage({
 	return heritage.language
 }
 
+function getAreaLanguage({
+	context,
+	areaIdx,
+}: GetAreaLanguageParams): Language | null {
+	const area = context.languageAreas?.[areaIdx]
+	if (!area || area.languageSeed == null) return null
+	if (area.language) return area.language
+	const heritageLanguage = getHeritageLanguage({
+		context,
+		heritageIdx: area.heritage,
+	})
+	if (!heritageLanguage) return null
+	area.language = LANGUAGE.dialect(heritageLanguage, area.languageSeed)
+	return area.language
+}
+
 function getCultureLanguage({
 	context,
 	cultureIdx,
@@ -159,10 +187,15 @@ function getCultureLanguage({
 	if (seed == null) return null
 
 	const heritageIdx = culture.heritage ?? -1
-	const heritageLanguage =
-		heritageIdx >= 0 ? getHeritageLanguage({ context, heritageIdx }) : null
-	culture.language = heritageLanguage
-		? LANGUAGE.dialect(heritageLanguage, seed)
+	const areaIdx = culture.area ?? -1
+	const parentLanguage =
+		heritageIdx < 0
+			? null
+			: areaIdx >= 0
+				? getAreaLanguage({ context, areaIdx })
+				: getHeritageLanguage({ context, heritageIdx })
+	culture.language = parentLanguage
+		? LANGUAGE.dialect(parentLanguage, seed)
 		: spawnSeededLanguage({ seed, namespace: "culture" })
 	return culture.language
 }
@@ -175,10 +208,16 @@ function getReligionLanguage({
 	if (!religion) return null
 	if (religion.language) return religion.language
 	if (religion.languageSeed == null) return null
-	religion.language = spawnSeededLanguage({
-		seed: religion.languageSeed,
-		namespace: "religion",
-	})
+	const cultureLanguage =
+		religion.culture >= 0
+			? getCultureLanguage({ context, cultureIdx: religion.culture })
+			: null
+	religion.language = cultureLanguage
+		? LANGUAGE.dialect(cultureLanguage, religion.languageSeed)
+		: spawnSeededLanguage({
+				seed: religion.languageSeed,
+				namespace: "religion",
+			})
 	return religion.language
 }
 
@@ -600,6 +639,7 @@ function createWorldNames(
 			| "provinces"
 			| "cultures"
 			| "heritages"
+			| "languages"
 			| "religions"
 			| "landmarks"
 			| "nations"
@@ -618,6 +658,7 @@ function createWorldNames(
 			languageSeed: world.cultures?.languageSeeds?.[cultureIdx],
 			nameSeed: world.cultures?.nameSeeds?.[cultureIdx],
 			heritage: world.heritages?.assignment[cultureIdx] ?? -1,
+			area: world.languages?.assignment[cultureIdx] ?? -1,
 			genderSystem:
 				world.cultures?.genderSystems &&
 				cultureIdx < world.cultures.genderSystems.length
@@ -635,9 +676,22 @@ function createWorldNames(
 			nameSeed: world.heritages?.nameSeeds?.[heritageIdx],
 		}),
 	)
+	const languageAreas: LanguageNameArea[] = Array.from(
+		{ length: world.languages?.count ?? 0 },
+		(_, areaIdx): LanguageNameArea => ({
+			language: null,
+			languageSeed: world.languages?.languageSeeds?.[areaIdx],
+			heritage:
+				world.heritages?.assignment[world.languages?.seeds[areaIdx] ?? -1] ??
+				-1,
+		}),
+	)
 	const religions: LanguageNameReligion[] = Array.from(
 		{ length: religionCount },
 		(_, religionIdx): LanguageNameReligion => ({
+			culture:
+				world.cultures?.assignment[world.religions?.seeds[religionIdx] ?? -1] ??
+				-1,
 			language: null,
 			languageSeed: world.religions?.languageSeeds?.[religionIdx],
 			nameSeed: world.religions?.nameSeeds?.[religionIdx],
@@ -710,6 +764,7 @@ function createWorldNames(
 		provinces,
 		cultures,
 		heritages,
+		languageAreas,
 		religions,
 		landmarks,
 		rivers,

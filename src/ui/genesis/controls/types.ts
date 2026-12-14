@@ -1,6 +1,7 @@
 import type {
 	DangerSubMode,
 	VegetationSubMode,
+	ZoneSubMode,
 } from "@/ui/genesis/controls/OverlayControls/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type {
@@ -46,6 +47,38 @@ export interface ModeBarProps {
 	terrainView: TerrainView
 	// [JUSTIFICATION] Non-Earth callers use the procedural options.
 	isEarthImport?: boolean
+}
+
+export interface ChildModeRowProps<T extends string> {
+	options: ReadonlyArray<readonly [T, string]>
+	value: T
+	onChange: (value: T) => void
+}
+
+export interface ChildModeBarProps {
+	colorMode: ColorMode
+	setColorMode: (v: ColorMode) => void
+	nationMode: NationMapMode
+	setNationMode: (v: NationMapMode) => void
+	societyMode: SocietyMapMode
+	setSocietyMode: (v: SocietyMapMode) => void
+	availablePopulationModes: ReadonlyArray<SocietyMapMode>
+	setTerrainView: (v: TerrainView) => void
+	elevationSubMode: ElevationSubMode
+	vegetationSubMode: VegetationSubMode
+	geologySubMode: GeologySubMode
+	oceanSubMode: OceanSubMode
+	dangerSubMode: DangerSubMode
+	zoneSubMode: ZoneSubMode
+	hasGroundwater: boolean
+	hasShore: boolean
+	hasRock: boolean
+	hasHazards: boolean
+	hasCycloneRisk: boolean
+	hasTornadoRisk: boolean
+	hasMarkets: boolean
+	hasManufactures: boolean
+	isEarthImport: boolean
 }
 
 import type React from "react"

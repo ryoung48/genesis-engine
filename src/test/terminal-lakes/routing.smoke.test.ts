@@ -194,20 +194,22 @@ describe("terminal basin lakes", () => {
 	function lakes({
 		runoffMmPerMonth,
 		outflowShare,
+		terrain = world,
 	}: {
 		runoffMmPerMonth: number
 		outflowShare?: number
+		terrain?: World
 	}) {
-		const { rivers, inputs } = run({ world, runoffMmPerMonth })
+		const { rivers, inputs } = run({ world: terrain, runoffMmPerMonth })
 		if (outflowShare !== undefined) {
 			const bowl = rivers.basinId[world.bowlRegion]
 			rivers.basinEvaporation[bowl] =
 				rivers.basinInflow[bowl] * (1 - outflowShare)
 		}
-		const isLand = Uint8Array.from(world.isLand)
-		const elevation = Float32Array.from(world.elevation)
+		const isLand = Uint8Array.from(terrain.isLand)
+		const elevation = Float32Array.from(terrain.elevation)
 		LAKES.computeLakes({
-			mesh: world.mesh,
+			mesh: terrain.mesh,
 			planetRadiusKm: PLANET_RADIUS_KM,
 			secondsPerYear: UNITS.secondsPerYear({
 				daysPerYear: 365,
@@ -221,6 +223,7 @@ describe("terminal basin lakes", () => {
 			basinTerminal: rivers.basinTerminal,
 			basinInflow: rivers.basinInflow,
 			basinEvaporation: rivers.basinEvaporation,
+			flow: rivers.flow,
 			lakeKind: rivers.lakeKind,
 			isLand,
 		})
@@ -260,5 +263,25 @@ describe("terminal basin lakes", () => {
 			if (rivers.basinId[r] === bid && rivers.lakeKind[r] > 0)
 				kinds.add(LAKES.kinds[rivers.lakeKind[r]])
 		expect([...kinds]).toEqual([kind])
+	})
+
+	it.each([
+		{ runoffMmPerMonth: 30, kind: "fresh" },
+		{ runoffMmPerMonth: 0, kind: "salt" },
+	] as const)("an inland sea-level pocket fed $runoffMmPerMonth mm a month is $kind", ({
+		runoffMmPerMonth,
+		kind,
+	}) => {
+		const region = world.bowlRegion
+		const terrain = {
+			...world,
+			isLand: Uint8Array.from(world.isLand),
+			elevation: Float32Array.from(world.elevation),
+		}
+		terrain.isLand[region] = 0
+		terrain.elevation[region] = -0.1
+		const { rivers } = lakes({ runoffMmPerMonth, terrain })
+		expect(rivers.basinId[region]).toBe(-1)
+		expect(LAKES.kinds[rivers.lakeKind[region]]).toBe(kind)
 	})
 })

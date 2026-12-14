@@ -1,3 +1,4 @@
+import { RELIGION_BASELINE } from "@/model/history/sim/religion/baseline"
 import { CHARACTER } from "@/model/people/character"
 import type { PersonalityTrait } from "@/model/people/character/types"
 import type {
@@ -6,12 +7,13 @@ import type {
 	DoctrineOfParams,
 	DoctrineProbabilityParams,
 	MarriageType,
-	MarriageTypeParams,
-	PickParams,
 	ReligionDoctrine,
-	WeightsParams,
+	ReligionDoctrineParams,
+	SteerHeadsParams,
 } from "@/model/people/doctrine/types"
+import { HASH } from "@/model/shared/random/hash"
 import { RNG } from "@/model/shared/random/rng"
+import { WEIGHTED_SAMPLING } from "@/model/shared/random/weighted-sampling"
 
 const groups: readonly DoctrineGroup[] = [
 	{ name: "marriage_type", options: ["monogamy", "polygamy", "concubines"] },
@@ -192,47 +194,87 @@ const SIN_COUNTS: Partial<Record<PersonalityTrait, number[]>> = {
 const CONDUCT = new Set(["adultery", "homosexuality", "witchcraft"])
 const HEAD = groups.findIndex((group) => group.name === "head_of_faith")
 const CLERGY = groups.findIndex((group) => group.name === "theocracy")
-function weights({ counts, type }: WeightsParams): number[] {
-	const totals = counts.reduce((sum, row) => sum + row[type], 0)
-	const pooledTotal = counts.reduce(
-		(sum, row) => sum + row.reduce((a, b) => a + b, 0),
-		0,
-	)
-	return counts.map(
-		(row) =>
-			(row[type] + row.reduce((a, b) => a + b, 0) / pooledTotal) / (totals + 1),
-	)
-}
-function pick({ weights, roll }: PickParams): number {
-	const total = weights.reduce((a, b) => a + b, 0)
-	if (total === 0)
-		return Math.min(weights.length - 1, Math.floor(roll * weights.length))
-	let remaining = roll * total
-	for (let index = 0; index < weights.length; index++) {
-		remaining -= weights[index]
-		if (remaining < 0) return index
+const MONASTICISM = groups.findIndex((group) => group.name === "monasticism")
+const MONASTICISM_ABSENT = groups[MONASTICISM].options.indexOf("absent")
+const VOWS_OPTIONS = new Set(["encouraged", "accepted"])
+const HEAD_SHARE = 0.22
+const HEAD_TIE_CHANNEL = 7417
+const HEAD_KIND_CHANNEL = 7419
+const CLERGY_CHANNEL = 7423
+const TEMPORAL_HEAD = 2
+const LAY_CLERGY = 1
+
+function steerHeads({
+	options,
+	religionTypes,
+	probabilities,
+	conditionalClergy,
+	seed,
+}: SteerHeadsParams): void {
+	const width = groups.length
+	const count = religionTypes.length
+	const headWeight = (religion: number) => {
+		const [, spiritual, temporal] = probabilities[religionTypes[religion]][HEAD]
+		return { spiritual, temporal, total: spiritual + temporal }
 	}
-	return weights.length - 1
+	const ranked = Array.from({ length: count }, (_, religion) => ({
+		religion,
+		weight: headWeight(religion).total,
+		rolled: options[religion * width + HEAD] === 0 ? 0 : 1,
+		tie: HASH.unit({ seed, channel: HEAD_TIE_CHANNEL, salt: religion }),
+	})).sort(
+		(a, b) =>
+			b.weight - a.weight ||
+			b.rolled - a.rolled ||
+			b.tie - a.tie ||
+			a.religion - b.religion,
+	)
+	const headed = Math.round(HEAD_SHARE * count)
+	ranked.forEach(({ religion }, rank) => {
+		const slot = religion * width + HEAD
+		const wasTemporal = options[slot] === TEMPORAL_HEAD
+		if (rank >= headed) options[slot] = 0
+		else if (options[slot] === 0) {
+			const { spiritual, temporal } = headWeight(religion)
+			options[slot] =
+				1 +
+				WEIGHTED_SAMPLING.pick({
+					weights: [spiritual, temporal],
+					roll: HASH.unit({ seed, channel: HEAD_KIND_CHANNEL, salt: religion }),
+				})
+		}
+		const isTemporal = options[slot] === TEMPORAL_HEAD
+		if (isTemporal) options[religion * width + CLERGY] = LAY_CLERGY
+		else if (wasTemporal)
+			options[religion * width + CLERGY] = WEIGHTED_SAMPLING.pick({
+				weights: conditionalClergy[religionTypes[religion]],
+				roll: HASH.unit({ seed, channel: CLERGY_CHANNEL, salt: religion }),
+			})
+	})
 }
 function assign({
 	religionTypes,
 	religionFamilies,
-	familyCount,
+	forager,
 	seed,
 }: AssignDoctrinesParams): ReligionDoctrine {
 	const width = groups.length
-	const familyOptions = new Uint8Array(familyCount * width)
+	const familyTypes = RELIGION_BASELINE.familyTypes({
+		religionTypes,
+		religionFamilies,
+	})
+	const groupOptions = new Uint8Array(familyTypes.length * width)
+	const baselineOptions = new Uint8Array(religionTypes.length * width)
 	const options = new Uint8Array(religionTypes.length * width)
-	const familyVirtues: PersonalityTrait[][] = []
-	const familySins: PersonalityTrait[][] = []
-	const familyTypes = new Uint8Array(familyCount)
-	for (let religion = 0; religion < religionTypes.length; religion++)
-		familyTypes[religionFamilies[religion]] = religionTypes[religion]
+	const groupVirtues: PersonalityTrait[][] = []
+	const groupSins: PersonalityTrait[][] = []
 	const probabilities = Array.from({ length: 5 }, (_, type) =>
-		DOCTRINE_COUNTS.map((counts) => weights({ counts, type })),
+		DOCTRINE_COUNTS.map((counts) =>
+			WEIGHTED_SAMPLING.weights({ counts, type }),
+		),
 	)
 	const conditionalClergy = Array.from({ length: 5 }, (_, type) =>
-		weights({
+		WEIGHTED_SAMPLING.weights({
 			counts: [
 				[38, 7, 12, 25, 7],
 				[1, 0, 0, 5, 1],
@@ -247,28 +289,32 @@ function assign({
 			...virtueTraits.flatMap((trait) => CHARACTER.opposites({ trait })),
 		]),
 	]
-	for (let family = 0; family < familyCount; family++) {
-		const type = familyTypes[family]
-		const rng = RNG.createRng({ seed: seed + 7411 + family * 8191 })
+	for (let group = 0; group < familyTypes.length; group++) {
+		const type = familyTypes[group]
+		const rng = RNG.createRng({ seed: seed + 7411 + group * 8191 })
 		const shared = rng.random()
-		for (let group = 0; group < width; group++) {
+		for (let option = 0; option < width; option++) {
 			const own = rng.random(),
 				coin = rng.random()
-			const roll = CONDUCT.has(groups[group].name) && coin < 0.55 ? shared : own
-			const temporal = familyOptions[family * width + HEAD] === 2
-			familyOptions[family * width + group] =
-				group === CLERGY
+			const roll =
+				CONDUCT.has(groups[option].name) && coin < 0.55 ? shared : own
+			const temporal = groupOptions[group * width + HEAD] === 2
+			groupOptions[group * width + option] =
+				option === CLERGY
 					? temporal
 						? 1
-						: pick({ weights: conditionalClergy[type], roll })
-					: pick({ weights: probabilities[type][group], roll })
+						: WEIGHTED_SAMPLING.pick({ weights: conditionalClergy[type], roll })
+					: WEIGHTED_SAMPLING.pick({
+							weights: probabilities[type][option],
+							roll,
+						})
 		}
-		const traitRng = RNG.createRng({ seed: seed + 7413 + family * 8191 })
-		const virtueWeights = weights({
+		const traitRng = RNG.createRng({ seed: seed + 7413 + group * 8191 })
+		const virtueWeights = WEIGHTED_SAMPLING.weights({
 			counts: virtueTraits.map((trait) => VIRTUE_COUNTS[trait]!),
 			type,
 		})
-		const sinWeights = weights({
+		const sinWeights = WEIGHTED_SAMPLING.weights({
 			counts: sinTraits.map((trait) => SIN_COUNTS[trait] ?? [0, 0, 0, 0, 0]),
 			type,
 		})
@@ -285,7 +331,7 @@ function assign({
 			)
 			virtues.push(
 				eligible[
-					pick({
+					WEIGHTED_SAMPLING.pick({
 						weights: eligible.map(
 							(trait) => virtueWeights[virtueTraits.indexOf(trait)],
 						),
@@ -306,7 +352,7 @@ function assign({
 			const candidates = coin < 0.82 && opposites.length ? opposites : eligible
 			sins.push(
 				candidates[
-					pick({
+					WEIGHTED_SAMPLING.pick({
 						weights: candidates.map(
 							(trait) => sinWeights[sinTraits.indexOf(trait)],
 						),
@@ -315,39 +361,51 @@ function assign({
 				],
 			)
 		}
-		familyVirtues.push(virtues)
-		familySins.push(sins)
+		groupVirtues.push(virtues)
+		groupSins.push(sins)
 	}
 	const virtues: PersonalityTrait[][] = [],
 		sins: PersonalityTrait[][] = []
 	for (let religion = 0; religion < religionTypes.length; religion++) {
-		const family = religionFamilies[religion],
+		const group = religionFamilies[religion],
 			type = religionTypes[religion]
 		const rng = RNG.createRng({ seed: seed + 7412 + religion * 8191 })
-		for (let group = 0; group < width; group++) {
-			const attempt = rng.random() < FLIP_RATE[group],
+		for (let option = 0; option < width; option++) {
+			const attempt = rng.random() < FLIP_RATE[option],
 				roll = rng.random()
-			const original = familyOptions[family * width + group]
+			const original = groupOptions[group * width + option]
+			baselineOptions[religion * width + option] = original
 			const temporal = options[religion * width + HEAD] === 2
-			options[religion * width + group] =
-				group === CLERGY && temporal
+			options[religion * width + option] =
+				option === CLERGY && temporal
 					? 1
 					: attempt
-						? pick({
-								weights: probabilities[type][group].map((weight, index) =>
+						? WEIGHTED_SAMPLING.pick({
+								weights: probabilities[type][option].map((weight, index) =>
 									index === original ? 0 : weight,
 								),
 								roll,
 							})
 						: original
 		}
-		virtues.push(familyVirtues[family])
-		sins.push(familySins[family])
+		if (forager[religion]) {
+			baselineOptions[religion * width + MONASTICISM] = MONASTICISM_ABSENT
+			options[religion * width + MONASTICISM] = MONASTICISM_ABSENT
+		}
+		virtues.push(groupVirtues[group])
+		sins.push(groupSins[group])
 	}
-	return { options, familyOptions, virtues, sins }
+	steerHeads({
+		options,
+		religionTypes,
+		probabilities,
+		conditionalClergy,
+		seed,
+	})
+	return { options, baselineOptions, virtues, sins }
 }
 function probabilities({ group, type }: DoctrineProbabilityParams): number[] {
-	return weights({ counts: DOCTRINE_COUNTS[group], type })
+	return WEIGHTED_SAMPLING.weights({ counts: DOCTRINE_COUNTS[group], type })
 }
 
 const MARRIAGE_GROUP = groups.findIndex(
@@ -366,7 +424,7 @@ const cache = new WeakMap<Uint8Array, ReligionDoctrine>()
 function marriageType({
 	doctrine,
 	religion,
-}: MarriageTypeParams): MarriageType {
+}: ReligionDoctrineParams): MarriageType {
 	if (religion < 0 || religion * groups.length >= doctrine.options.length)
 		return "monogamy"
 	return MARRIAGE_TYPES[
@@ -377,27 +435,30 @@ function marriageType({
 function of({
 	religionTypes,
 	religionFamilies,
+	forager,
 	seed,
 }: DoctrineOfParams): ReligionDoctrine {
 	const cached = cache.get(religionTypes)
 	if (cached) return cached
-	let familyCount = 0
-	for (const family of religionFamilies)
-		familyCount = Math.max(familyCount, family + 1)
-	const doctrine = assign({
-		religionTypes,
-		religionFamilies,
-		familyCount,
-		seed,
-	})
+	const doctrine = assign({ religionTypes, religionFamilies, forager, seed })
 	cache.set(religionTypes, doctrine)
 	return doctrine
 }
 
-function consanguinity({ doctrine, religion }: MarriageTypeParams): number {
+function consanguinity({ doctrine, religion }: ReligionDoctrineParams): number {
 	if (religion < 0 || religion * groups.length >= doctrine.options.length)
 		return 0
 	return doctrine.options[religion * groups.length + CONSANGUINITY_GROUP]
+}
+
+function takesVows({ doctrine, religion }: ReligionDoctrineParams): boolean {
+	const width = groups.length
+	if (religion < 0 || religion * width >= doctrine.options.length) return false
+	return VOWS_OPTIONS.has(
+		groups[MONASTICISM].options[
+			doctrine.options[religion * width + MONASTICISM]
+		],
+	)
 }
 
 export const RELIGION_DOCTRINE = {
@@ -407,4 +468,5 @@ export const RELIGION_DOCTRINE = {
 	probabilities,
 	marriageType,
 	consanguinity,
+	takesVows,
 }

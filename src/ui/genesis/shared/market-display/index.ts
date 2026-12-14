@@ -42,19 +42,10 @@ function color(center: number): string {
 	return rgbToCss(basinColor(center))
 }
 
-function metrics(
-	world: SerializedGenesisWorld,
-): { needs: Float64Array } | null {
-	const data = world.manufactures
-	if (!data) return null
-	return { needs: Float64Array.from(data.needsMetOverall) }
-}
-
 export const MARKET_DISPLAY = {
 	locations,
 	names,
 	colors,
 	color,
 	provinceCounts,
-	metrics,
 }

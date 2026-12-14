@@ -14,9 +14,10 @@ export interface ResolvePickedProvinceParams {
 export interface ProvinceClickTargetParams {
 	province: number | null
 	owner: number | null
+	religion: number | null
+	culture: number | null
 	colorMode: ColorMode
-	populationMode: SocietyMapMode
-	market: number | null
+	societyMode: SocietyMapMode
 	toolActive: boolean
 }
 
@@ -28,7 +29,7 @@ export interface UnprojectMapPointParams {
 }
 
 export interface ProvinceClickTarget {
-	kind: "none" | "province" | "nation" | "market"
+	kind: "none" | "province" | "nation" | "religion" | "culture"
 	id: number | null
 }
 

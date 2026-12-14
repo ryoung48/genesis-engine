@@ -42,6 +42,7 @@ import {
 	buildClimateSwatchColor,
 	buildDemographicDisplayData,
 	buildFarmingDisplayData,
+	buildHolySiteDisplayData,
 	buildHoverChartData,
 	buildHoverDeposits,
 	buildHoverGeology,
@@ -156,6 +157,7 @@ interface InfoPanelProps {
 	hoverWindDir: string | null
 	hoverWindMonthly: Array<{ speedMs: number; dir: string }> | null
 	showRivers?: boolean
+	showHolySites: boolean
 	colorMode: ColorMode
 	nationMode: NationMapMode
 	populationMode: SocietyMapMode
@@ -241,6 +243,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	hoverWindDir,
 	hoverWindMonthly,
 	showRivers = false,
+	showHolySites,
 	colorMode,
 	nationMode,
 	populationMode,
@@ -439,16 +442,13 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 					nationHeadcount,
 				})
 			: null
+	const holySiteRows = showHolySites
+		? buildHolySiteDisplayData({ world, hoverProvince, getReligionName })
+		: []
 	const provinceNameForDisplay = (id: number) =>
 		getProvinceName?.(id) ?? `Province ${id}`
-	const economyMode =
-		colorMode === "manufactures"
-			? "manufactures"
-			: showPopulation &&
-					(populationMode === "tradeBalance" || populationMode === "needsMet")
-				? populationMode
-				: null
-	const societyEntries = economyMode
+	const economyMode = colorMode === "manufactures" ? "manufactures" : null
+	const modeEntries = economyMode
 		? PROVINCE_ECONOMY.hover({
 				world,
 				province: hoverProvince,
@@ -480,14 +480,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 						: demographicDisplay
 							? [demographicDisplay]
 							: []
-	const marketIndex =
-		hoverProvince !== null && hoverProvince >= 0
-			? (world?.manufactures?.marketOfProvince[hoverProvince] ?? -1)
-			: -1
-	const marketBalance =
-		world && marketIndex >= 0 && economyMode === "tradeBalance"
-			? world.manufactures?.tradeBalance[marketIndex]
-			: undefined
+	const societyEntries = [...modeEntries, ...holySiteRows]
 	return (
 		<FloatingPanel
 			className="absolute top-3 right-3 z-20 w-64 px-3 py-2"
@@ -779,7 +772,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 						/>
 					)}
 				{manufacturesSwatches.length > 0 && (
-					<MultiSwatchRow label="Manufactures" values={manufacturesSwatches} />
+					<MultiSwatchRow label="Crafts" values={manufacturesSwatches} />
 				)}
 				{colorMode === "timezone" && hoverTimezone && (
 					<SwatchRow
@@ -853,16 +846,6 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 					) : (
 						<Row key={item.label} label={item.label} value={item.value} />
 					),
-				)}
-				{marketBalance !== undefined && (
-					<Row
-						label="Market balance"
-						value={
-							Number.isFinite(marketBalance)
-								? `${(marketBalance * 100).toFixed(0)}%`
-								: "No data"
-						}
-					/>
 				)}
 				{chartData && world?.climate && (
 					<div className="space-y-2 border-t border-white/5 pt-1 empty:hidden">

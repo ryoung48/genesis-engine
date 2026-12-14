@@ -106,10 +106,7 @@ export const ModeBar: React.FC<ModeBarProps> = ({
 		}
 		if (mode === "economy") {
 			if (
-				(lastEconomyMode === "markets" ||
-					lastEconomyMode === "tradeFlows" ||
-					lastEconomyMode === "tradeBalance" ||
-					lastEconomyMode === "needsMet") &&
+				(lastEconomyMode === "markets" || lastEconomyMode === "tradeFlows") &&
 				hasMarkets
 			) {
 				setColorMode("population")

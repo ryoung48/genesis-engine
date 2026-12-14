@@ -13,6 +13,7 @@ import { SLIDER_RANGES } from "@/model/pipelines/genesis-params/ranges"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_PRESETS } from "@/model/society/tech-level/presets"
+import { WikiCloseContext } from "@/ui/components/composites/WikiCloseButton"
 import { Button } from "@/ui/components/primitives/Button"
 import { DisclosureButton } from "@/ui/components/primitives/DisclosureButton"
 import { LabeledSlider } from "@/ui/components/primitives/LabeledSlider"
@@ -32,9 +33,9 @@ import type { SliderDef } from "@/ui/genesis/generation/sliders"
 import { formatDistance, type UnitSystem } from "@/ui/genesis/shared/ui-format"
 import type { WeatherSummaryProps } from "@/ui/genesis/shared/weather-display/types"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay"
+import { CultureWikiPage } from "@/ui/wiki/culture/CultureWikiPage"
+import type { CultureWikiData } from "@/ui/wiki/culture/types"
 import { DrillDownBreadcrumbHeader } from "@/ui/wiki/DrillDownBreadcrumbHeader"
-import { MarketWikiPage } from "@/ui/wiki/market/MarketWikiPage"
-import type { MarketWikiData } from "@/ui/wiki/market/types"
 import {
 	type NationWikiData,
 	NationWikiPage,
@@ -150,7 +151,7 @@ interface GenerationPanelProps {
 	warWiki: WarWikiData | null
 	personWiki: PersonWikiData | null
 	religionWiki: ReligionWikiData | null
-	marketWiki: MarketWikiData | null
+	cultureWiki: CultureWikiData | null
 }
 
 export const GenerationPanel: React.FC<GenerationPanelProps> = ({
@@ -214,7 +215,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	warWiki,
 	personWiki,
 	religionWiki,
-	marketWiki,
+	cultureWiki,
 }) => {
 	const [societySubtab, setSocietySubtab] = useState<"era" | "runes">("era")
 	const activePreset = TECH_PRESETS.activeOf({ leaderLevel: targetTechLevel })
@@ -228,7 +229,6 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	void worldTab
 	void setWorldTab
 	void resetWorldDefaults
-	void onClose
 	const [timingPath, setTimingPath] = useState<string[]>([])
 	const generationTimingSummary = useMemo(
 		() => getGenerationTimingSummary({ timings: generationTimings, path: [] }),
@@ -422,88 +422,104 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 		<div className="w-full xl:w-[460px] xl:max-w-[36vw] shrink-0 h-auto xl:h-full flex flex-col border-b xl:border-b-0 xl:border-r border-slate-200 bg-white/95 backdrop-blur-sm">
 			<div className="flex-1 min-h-0 overflow-y-auto space-y-3">
 				<div className="rounded-2xl bg-slate-50 px-3 py-3 space-y-3">
-					{provinceWiki ? (
-						<ProvinceWikiPage
-							province={provinceWiki}
-							weather={provinceWeather}
-						/>
-					) : nationWiki ? (
-						<NationWikiPage nation={nationWiki} />
-					) : organizationWiki ? (
-						<OrganizationWikiPage organization={organizationWiki} />
-					) : warWiki ? (
-						<WarWikiPage war={warWiki} />
-					) : personWiki ? (
-						<PersonWikiPage person={personWiki} />
-					) : religionWiki ? (
-						<ReligionWikiPage religion={religionWiki} />
-					) : marketWiki ? (
-						<MarketWikiPage market={marketWiki} />
-					) : (
-						<>
-							<GenerationPlanetNavigator
-								fromGalaxy={fromGalaxy}
-								orbitBodies={orbitBodies}
-								systemBodies={systemBodies}
-								companionStars={companionStars}
-								binaryOrbits={binaryOrbits}
-								hostStar={hostStar}
-								onFocusBody={onFocusBody}
-								currentFocus={currentFocus}
-								mainWorldSystemBody={mainWorldSystemBody}
-								updateMainWorldBody={updateMainWorldBody}
-								surfaceTidesM={surfaceTidesM}
-								setTideLock={setTideLock}
-								setHoursPerDay={setHoursPerDay}
-								radiusSlider={radiusSlider}
-								orbitalDistanceSlider={orbitalDistanceSlider}
-								dayLengthSlider={dayLengthSlider}
-								substellarLonSlider={substellarLonSlider}
-								pressureSlider={pressureSlider}
-								techLevelEditor={techLevelEditor}
-								eccentricitySlider={eccentricitySlider}
-								perihelionSlider={perihelionSlider}
-								axialTiltSlider={axialTiltSlider}
-								isRetrograde={isRetrograde}
-								onToggleSpin={onToggleSpin}
-								planetRadiusKm={planetRadiusKm}
-								seed={seed}
-								starName={starName}
-								daysPerYear={daysPerYear}
-								surfaceStats={surfaceStats}
-								orbitalDistanceAU={orbitalDistanceAU}
-								eccentricity={eccentricity}
-								perihelion={perihelion}
-								axialTiltDisplay={axialTiltDisplay}
-								landCoverage={landCoverage}
-								showRealSolNames={showRealSolNames && seed === SOL_DATA.solSeed}
-								spectralClass={spectralClass}
-								setSpectralClass={setSpectralClass}
-								starSubtype={starSubtype}
-								setStarSubtype={setStarSubtype}
-								setStarAgeGyr={setStarAgeGyr}
-								starAgeGyr={starAgeGyr}
-								setSeed={setSeed}
-								resetMainWorldToEarth={resetMainWorldToEarth}
-								setObliquity={setObliquity}
-								tidalSchedulePreview={tidalSchedulePreview}
-								unitSystem={unitSystem}
-								onClose={onClose}
-								generateContent={generateContent}
-								previewContainer={previewSlot}
+					<WikiCloseContext
+						value={
+							provinceWiki ||
+							nationWiki ||
+							organizationWiki ||
+							warWiki ||
+							personWiki ||
+							religionWiki ||
+							cultureWiki
+								? (onClose ?? null)
+								: null
+						}
+					>
+						{provinceWiki ? (
+							<ProvinceWikiPage
+								province={provinceWiki}
+								weather={provinceWeather}
 							/>
+						) : nationWiki ? (
+							<NationWikiPage nation={nationWiki} />
+						) : organizationWiki ? (
+							<OrganizationWikiPage organization={organizationWiki} />
+						) : warWiki ? (
+							<WarWikiPage war={warWiki} />
+						) : personWiki ? (
+							<PersonWikiPage person={personWiki} />
+						) : religionWiki ? (
+							<ReligionWikiPage religion={religionWiki} />
+						) : cultureWiki ? (
+							<CultureWikiPage culture={cultureWiki} />
+						) : (
+							<>
+								<GenerationPlanetNavigator
+									fromGalaxy={fromGalaxy}
+									orbitBodies={orbitBodies}
+									systemBodies={systemBodies}
+									companionStars={companionStars}
+									binaryOrbits={binaryOrbits}
+									hostStar={hostStar}
+									onFocusBody={onFocusBody}
+									currentFocus={currentFocus}
+									mainWorldSystemBody={mainWorldSystemBody}
+									updateMainWorldBody={updateMainWorldBody}
+									surfaceTidesM={surfaceTidesM}
+									setTideLock={setTideLock}
+									setHoursPerDay={setHoursPerDay}
+									radiusSlider={radiusSlider}
+									orbitalDistanceSlider={orbitalDistanceSlider}
+									dayLengthSlider={dayLengthSlider}
+									substellarLonSlider={substellarLonSlider}
+									pressureSlider={pressureSlider}
+									techLevelEditor={techLevelEditor}
+									eccentricitySlider={eccentricitySlider}
+									perihelionSlider={perihelionSlider}
+									axialTiltSlider={axialTiltSlider}
+									isRetrograde={isRetrograde}
+									onToggleSpin={onToggleSpin}
+									planetRadiusKm={planetRadiusKm}
+									seed={seed}
+									starName={starName}
+									daysPerYear={daysPerYear}
+									surfaceStats={surfaceStats}
+									orbitalDistanceAU={orbitalDistanceAU}
+									eccentricity={eccentricity}
+									perihelion={perihelion}
+									axialTiltDisplay={axialTiltDisplay}
+									landCoverage={landCoverage}
+									showRealSolNames={
+										showRealSolNames && seed === SOL_DATA.solSeed
+									}
+									spectralClass={spectralClass}
+									setSpectralClass={setSpectralClass}
+									starSubtype={starSubtype}
+									setStarSubtype={setStarSubtype}
+									setStarAgeGyr={setStarAgeGyr}
+									starAgeGyr={starAgeGyr}
+									setSeed={setSeed}
+									resetMainWorldToEarth={resetMainWorldToEarth}
+									setObliquity={setObliquity}
+									tidalSchedulePreview={tidalSchedulePreview}
+									unitSystem={unitSystem}
+									onClose={onClose}
+									generateContent={generateContent}
+									previewContainer={previewSlot}
+								/>
 
-							<WorldDetails
-								{...worldDetails}
-								openSections={openWorldSections}
-								onSectionToggle={(section) =>
-									setOpenWorldSections((prev) => toggleSection(prev, section))
-								}
-							/>
+								<WorldDetails
+									{...worldDetails}
+									openSections={openWorldSections}
+									onSectionToggle={(section) =>
+										setOpenWorldSections((prev) => toggleSection(prev, section))
+									}
+								/>
 
-							<div ref={setPreviewSlot} />
-						</>
-					)}
+								<div ref={setPreviewSlot} />
+							</>
+						)}
+					</WikiCloseContext>
 				</div>
 
 				<div className="hidden" aria-hidden="true">

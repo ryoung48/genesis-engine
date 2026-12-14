@@ -93,6 +93,15 @@ export type OrganizationWikiDataInput = Omit<
 	buildOrgCategorizer: OrgCategorizerBuilder
 }
 
+export type CultureWikiDataInput = {
+	selectedWikiCultureId: number | null
+	setSelectedWikiCultureId: (id: number | null) => void
+	getHeritageName: (heritageId: number) => string
+	world: SerializedGenesisWorld | null
+	history: HistoryTimeline
+	planetName: string
+}
+
 export type ReligionWikiDataInput = WikiSelectionSetters & {
 	selectedWikiReligionId: number | null
 	world: SerializedGenesisWorld | null
@@ -354,7 +363,7 @@ export type GenesisSceneSyncInput = {
 	showCoastlines: boolean
 	showGrid: boolean
 	weatherBadges: MapBadge[] | null
-	hazardBadges: MapBadge[] | null
+	pointBadges: MapBadge[] | null
 	showInfrastructure: boolean
 	showMigrationRoutes: boolean
 	showElevation: boolean

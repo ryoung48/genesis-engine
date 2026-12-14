@@ -75,6 +75,10 @@ export class PriorityHeap<T> {
 		}
 	}
 
+	peekKey(): number | undefined {
+		return this._keys[0]
+	}
+
 	pop(): { key: number; value: T } | undefined {
 		const n = this._keys.length
 		if (n === 0) return undefined

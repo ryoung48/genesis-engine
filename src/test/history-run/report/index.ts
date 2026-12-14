@@ -221,7 +221,10 @@ function runSeed({
 	const diagnostics = {
 		religionGenderSystems: RELIGION_REPORT.genderSystems({
 			systems: engine.cultureGenderSystems,
-			cultureToReligion: engine.religion,
+			cultureToReligion: Int32Array.from(
+				generated.cultures?.seeds ?? [],
+				(province) => engine.religion[province],
+			),
 			religionGender: generated.religionGender,
 			techLevel: options.leaderLevel,
 		}),

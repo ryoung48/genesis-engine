@@ -601,14 +601,18 @@ function importGenesisWorld({
 		params: genesisParams,
 		post,
 		isLand,
+		wayOfLife: null,
 	})
 	const religionMetadata = SIM_DERIVE.deriveReligionMetadata({
 		society: provinceSociety,
 		population: post.population,
-		urbanPopulation: undefined,
 		agrarianShare: post.agrarianShare,
-		isEarthImport: true,
 		seed: genesisParams.seed,
+	})
+	const provinceReligions = SIM_DERIVE.projectReligions({
+		society: provinceSociety,
+		provinces: post.provinces,
+		population: post.population,
 	})
 	TIMING.record({ stage: "Imported province society", startedAt: t0, timings })
 	TIMING.attach({
@@ -719,8 +723,7 @@ function importGenesisWorld({
 		nations: provinceSociety.nations,
 		cultures: provinceSociety.cultures,
 		heritages: provinceSociety.heritages,
-		religions: provinceSociety.religions,
-		religionFamilies: provinceSociety.religionFamilies,
+		...provinceReligions,
 		...religionMetadata,
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
@@ -730,7 +733,7 @@ function importGenesisWorld({
 		settlementWaterLandmarks: provinceSociety.settlementWaterLandmarks,
 		settlementPortRegions: provinceSociety.settlementPortRegions,
 		oceanCurrents: post.oceanCurrents,
-		manufactures: null,
+		tradeProfiles: null,
 		markets: null,
 		continentCount: STATS.countContinents({ mesh, isLand }),
 		timings,

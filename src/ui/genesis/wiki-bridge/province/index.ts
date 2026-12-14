@@ -18,6 +18,7 @@ import type {
 	ProvinceDescription,
 	ProvinceFrameIndexParams,
 } from "@/ui/genesis/wiki-bridge/province/types"
+import type { ProvinceWikiLink } from "@/ui/wiki/province/types"
 
 function frameIndex({
 	world,
@@ -118,6 +119,12 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 		swatchColor: rgbToCss(climateZoneColor(world.climateZones[region])),
 	})
 	const societyStats: StatEntry[] = []
+	const societyLinks: ProvinceWikiLink[] = []
+	const hasReligionWiki = !!(
+		world.religionTypes &&
+		world.religionFamilies &&
+		world.holySites
+	)
 	if (frame && index !== null) {
 		const culture = frame.cultures.find(
 			(entry) => entry.id === frame.provinceCulture[index],
@@ -138,17 +145,31 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 					frame.provincePopulationUrban[index] ?? 0,
 				).toLocaleString(),
 			},
-			{
-				label: "Culture",
-				value: culture?.name ?? "Unavailable",
-				swatchColor: culture ? `rgb(${culture.color.join(", ")})` : null,
-			},
+		)
+		for (const { label, entry, onSelect } of [
+			{ label: "Culture", entry: culture, onSelect: input.onSelectCulture },
 			{
 				label: "Religion",
-				value: religion?.name ?? "Unavailable",
-				swatchColor: religion ? `rgb(${religion.color.join(", ")})` : null,
+				entry: religion,
+				onSelect: hasReligionWiki ? input.onSelectReligion : null,
 			},
-		)
+		]) {
+			const color = entry ? `rgb(${entry.color.join(", ")})` : null
+			if (entry && color && onSelect)
+				societyLinks.push({
+					label,
+					name: entry.name,
+					color,
+					title: entry.name,
+					onClick: () => onSelect(entry.id),
+				})
+			else
+				societyStats.push({
+					label,
+					value: entry?.name ?? "Unavailable",
+					swatchColor: color,
+				})
+		}
 	}
 	return {
 		province,
@@ -160,6 +181,7 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 		sourceId: world.provinces.realIds?.[province] ?? null,
 		stats,
 		societyStats,
+		societyLinks,
 		owner: frame && index !== null ? nation(frame.provinceNation[index]) : null,
 		controller:
 			frame && index !== null ? nation(frame.provinceController[index]) : null,
@@ -171,7 +193,7 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 			world,
 			province,
 			getProvinceName: input.getProvinceName,
-			onSelectMarket: input.onSelectMarket,
+			onSelectProvince: input.onSelectProvince,
 		}),
 	}
 }

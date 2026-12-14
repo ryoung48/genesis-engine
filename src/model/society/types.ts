@@ -148,6 +148,8 @@ export interface GenesisNationHierarchy extends GenesisPartition {
 	governmentType?: Uint8Array
 	/** Per-nation colonizer index (-1 = sovereign, ≥0 = index of colonizing nation) */
 	nationColonizer?: Int32Array
+	// [JUSTIFICATION] Only the procedural nation build defers theocracy quota realms to the holy-sites stage; imported and empty nation sets have none.
+	pendingTheocracy?: Uint8Array
 	/** Active rebel wars — attacker is the overlord, defender is the rebel nation */
 	activeRebelWars?: ReadonlyArray<{ attacker: number; defender: number }>
 	/** Procedurally generated organizations (e.g. an Imperial Patchwork). */

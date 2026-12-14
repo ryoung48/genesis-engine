@@ -41,6 +41,7 @@ export interface ComputeLakesParams {
 	basinTerminal: Uint8Array
 	basinInflow: Float32Array
 	basinEvaporation: Float32Array
+	flow: Float32Array
 	lakeKind: Uint8Array
 	isLand: Uint8Array
 	emergedLand?: Uint8Array
@@ -54,6 +55,10 @@ export interface TypeEnclosedWaterParams {
 	basinId: Int32Array
 	basinInflow: Float32Array
 	basinEvaporation: Float32Array
+	flow: Float32Array
+	deficitMm: Float32Array
+	areaM2: Float64Array
+	secondsPerYear: number
 }
 
 export interface ComputeSubgraphNeighborCountParams {

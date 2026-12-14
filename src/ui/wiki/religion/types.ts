@@ -1,11 +1,4 @@
-export interface ReligionWikiChip {
-	key: string
-	name: string
-	color: string
-	dimmed: boolean
-	title: string
-	onClick: () => void
-}
+import type { WikiDirectoryChip, WikiHelpTerm } from "@/ui/wiki/shared/types"
 
 export interface ReligionWikiDoctrine {
 	label: string
@@ -18,22 +11,17 @@ export interface ReligionWikiDoctrineGroup {
 	doctrines: ReligionWikiDoctrine[]
 }
 
-export interface ReligionWikiDirectoryProps {
-	title: string
-	entries: ReligionWikiChip[]
-	emptyMessage: string
-}
-
 export interface ReligionWikiData {
 	name: string
 	color: string
 	typeName: string
 	familyName: string
-	siblings: ReligionWikiChip[]
+	siblings: WikiDirectoryChip[]
+	tenets: WikiHelpTerm[]
 	virtues: string[]
 	sins: string[]
 	doctrineGroups: ReligionWikiDoctrineGroup[]
-	nations: ReligionWikiChip[]
+	nations: WikiDirectoryChip[]
 	onBack: () => void
 	planetTitle: string
 }

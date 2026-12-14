@@ -78,9 +78,7 @@ export function useOverlayState(input: OverlayStateInput) {
 			setLastEconomyMode(
 				colorMode === "rawMaterials" || colorMode === "manufactures"
 					? colorMode
-					: societyMode === "tradeFlows" ||
-							societyMode === "tradeBalance" ||
-							societyMode === "needsMet"
+					: societyMode === "tradeFlows"
 						? societyMode
 						: "markets",
 			)
@@ -165,6 +163,9 @@ export function useOverlayState(input: OverlayStateInput) {
 		initialViewPrefs.showEruptions,
 	)
 	const [showQuakes, setShowQuakes] = useState(initialViewPrefs.showQuakes)
+	const [showHolySites, setShowHolySites] = useState(
+		initialViewPrefs.showHolySites,
+	)
 	const [depositsView, setDepositsView] = useState(
 		initialViewPrefs.depositsView,
 	)
@@ -176,9 +177,6 @@ export function useOverlayState(input: OverlayStateInput) {
 	)
 	const [tradeFlowsView, setTradeFlowsView] = useState(
 		initialViewPrefs.tradeFlowsView,
-	)
-	const [tradeFlowsMode, setTradeFlowsMode] = useState(
-		initialViewPrefs.tradeFlowsMode,
 	)
 	const [showOceanCurrents, setShowOceanCurrents] = useState(
 		initialViewPrefs.showOceanCurrents,
@@ -287,12 +285,12 @@ export function useOverlayState(input: OverlayStateInput) {
 			showWaterSymbols,
 			showCaves,
 			showEruptions,
+			showHolySites,
 			showQuakes,
 			depositsView,
 			tradeGoodsView,
 			manufacturesView,
 			tradeFlowsView,
-			tradeFlowsMode,
 			showOceanCurrents,
 			showRivers,
 			showInfrastructure,
@@ -386,12 +384,12 @@ export function useOverlayState(input: OverlayStateInput) {
 		showWaterSymbols,
 		showCaves,
 		showEruptions,
+		showHolySites,
 		showQuakes,
 		depositsView,
 		tradeGoodsView,
 		manufacturesView,
 		tradeFlowsView,
-		tradeFlowsMode,
 		showOceanCurrents,
 		unitSystem,
 		viewMode,
@@ -480,12 +478,12 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowWaterSymbols,
 		setShowCaves,
 		setShowEruptions,
+		setShowHolySites,
 		setShowQuakes,
 		setDepositsView,
 		setTradeGoodsView,
 		setManufacturesView,
 		setTradeFlowsView,
-		setTradeFlowsMode,
 		setSolarSystemControlsExpanded,
 		setSolarSystemTrailDegrees,
 		setSolarSystemViewActive,
@@ -518,12 +516,12 @@ export function useOverlayState(input: OverlayStateInput) {
 		showWaterSymbols,
 		showCaves,
 		showEruptions,
+		showHolySites,
 		showQuakes,
 		depositsView,
 		tradeGoodsView,
 		manufacturesView,
 		tradeFlowsView,
-		tradeFlowsMode,
 		solarSystemControlsExpanded,
 		solarSystemTrailDegrees,
 		solarSystemViewActive,

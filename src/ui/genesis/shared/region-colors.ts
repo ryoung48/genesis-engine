@@ -217,36 +217,19 @@ export function computeRegionColors({
 		)
 
 	if (
-		(populationMode === "markets" ||
-			populationMode === "tradeFlows" ||
-			populationMode === "tradeBalance" ||
-			populationMode === "needsMet") &&
+		(populationMode === "markets" || populationMode === "tradeFlows") &&
 		getBaseMapMode(colorMode) === "population"
 	) {
 		const colors = MARKET_DISPLAY.colors(world)
-		const showsMarkets =
-			populationMode === "markets" || populationMode === "tradeFlows"
 		const marketDim = populationMode === "tradeFlows" ? TRADE_FLOWS_BASE_DIM : 1
-		const metrics = showsMarkets ? null : MARKET_DISPLAY.metrics(world)
 		for (let region = 0; region < N; region++) {
 			const province = world.provinces?.regionProvince[region] ?? -1
-			const market = world.manufactures?.marketOfProvince[province] ?? -1
-			const value =
-				market >= 0 && metrics
-					? populationMode === "tradeBalance"
-						? (world.manufactures.tradeBalance[market] + 1) / 2
-						: metrics.needs[province]
-					: Number.NaN
 			rgb.set(
 				isOceanRegion(region)
 					? oceanRgb(region)
-					: showsMarkets
-						? (colors[province] ?? UNOWNED_GRAY).map(
-								(channel) => channel * marketDim,
-							)
-						: Number.isFinite(value)
-							? techLevelColor(value * 7.8)
-							: UNOWNED_GRAY,
+					: (colors[province] ?? UNOWNED_GRAY).map(
+							(channel) => channel * marketDim,
+						),
 				region * 3,
 			)
 		}
@@ -1238,11 +1221,11 @@ export function computeRegionColors({
 
 	if (
 		colorMode === "manufactures" &&
-		world.manufactures &&
+		world.tradeProfiles &&
 		world.provinces &&
 		world.locations
 	) {
-		const { manufactures } = world
+		const profiles = world.tradeProfiles
 		const { regionProvince } = world.provinces
 		const { regionLocation } = world.locations
 		const filter = MANUFACTURES_VIEW.filterIndex(manufacturesView)
@@ -1250,7 +1233,7 @@ export function computeRegionColors({
 			{ length: world.provinces.count },
 			(_, p) => {
 				const good = MANUFACTURES_VIEW.provinceGood({
-					manufactures,
+					profiles,
 					province: p,
 					filter,
 				})
@@ -1263,7 +1246,7 @@ export function computeRegionColors({
 				? oceanRgb(r)
 				: p >= 0 &&
 						MANUFACTURES_VIEW.isTown({
-							manufactures,
+							world,
 							province: p,
 							location: regionLocation[r],
 						})

@@ -10,8 +10,6 @@ import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 export type SocietyMapMode =
 	| "markets"
 	| "tradeFlows"
-	| "tradeBalance"
-	| "needsMet"
 	| "density"
 	| "provinceTotal"
 	| "nationTotal"
@@ -83,8 +81,6 @@ export type MapModeOption = ColorMode | SocietyMapOption
 export type EconomyMapMode =
 	| "markets"
 	| "tradeFlows"
-	| "tradeBalance"
-	| "needsMet"
 	| "rawMaterials"
 	| "manufactures"
 
@@ -93,10 +89,8 @@ export const ECONOMY_MAP_MODE_OPTIONS: ReadonlyArray<
 > = [
 	["markets", "Markets"],
 	["tradeFlows", "Trade flows"],
-	["tradeBalance", "Trade balance"],
-	["needsMet", "Needs met"],
 	["rawMaterials", "Raw Materials"],
-	["manufactures", "Manufactures"],
+	["manufactures", "Crafts"],
 ]
 
 export type ElevationSubMode = "natural" | "grayscale" | "atlas" | "red"
@@ -212,6 +206,28 @@ export const RAIN_MAP_MODE_OPTIONS: ReadonlyArray<
 	["cloudCover", "Clouds"],
 ]
 
+export function stormModeOptions({
+	hasCycloneRisk,
+	hasTornadoRisk,
+}: {
+	hasCycloneRisk: boolean
+	hasTornadoRisk: boolean
+}): ReadonlyArray<readonly [ColorMode, string]> {
+	return STORM_MAP_MODE_OPTIONS.filter(([mode]) =>
+		mode === "cyclone" ? hasCycloneRisk : hasTornadoRisk,
+	)
+}
+
+export const POLITICAL_MAP_MODE_OPTIONS: ReadonlyArray<
+	readonly [NationMapMode, string]
+> = [
+	["borders", "Nations"],
+	["government", "Government"],
+	["subjects", "Subjects"],
+	["dynasty", "Dynasty"],
+	["titlesDuchy", "Titles"],
+]
+
 export const TEMPERATURE_MAP_MODE_OPTIONS: ReadonlyArray<
 	readonly [ColorMode, string]
 > = [
@@ -225,6 +241,10 @@ export const ZONE_SUB_MODE_COLOR_MODE: Record<ZoneSubMode, ColorMode> = {
 	basic: "climate",
 	pasta: "pastaClimate",
 	koppen: "koppenClimate",
+}
+
+export function zoneColorMode(zone: ZoneSubMode): ColorMode {
+	return ZONE_SUB_MODE_COLOR_MODE[zone]
 }
 
 export const ZONE_SUB_MODE_OPTIONS: ReadonlyArray<
@@ -423,10 +443,7 @@ export function isEconomyMapMode({
 		colorMode === "rawMaterials" ||
 		colorMode === "manufactures" ||
 		(colorMode === "population" &&
-			(societyMode === "markets" ||
-				societyMode === "tradeFlows" ||
-				societyMode === "tradeBalance" ||
-				societyMode === "needsMet"))
+			(societyMode === "markets" || societyMode === "tradeFlows"))
 	)
 }
 

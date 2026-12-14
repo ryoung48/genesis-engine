@@ -1,6 +1,10 @@
 import type { GenesisLandmarks } from "@/model/geography/terrain/landmarks/types"
 import type { NATIONS } from "@/model/history/sim/nations"
 import type { StageTiming } from "@/model/shared/timing/types"
+import type {
+	FarmingResult,
+	WayOfLifeArrays,
+} from "@/model/society/farming/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
 import type { GenesisPartition, GenesisProvinces } from "@/model/society/types"
 
@@ -13,6 +17,10 @@ export interface DeriveSocietyParams {
 	waterAccess: Uint8Array
 	riverVisible: Uint8Array
 	r_xyz: Float32Array
+	topography: Uint8Array | null
+	vegetation: Uint8Array | null
+	farming: FarmingResult | null
+	wayOfLife: WayOfLifeArrays | null
 	seed: number
 	planetRadiusKm: number
 	leaderLevel: number
@@ -32,29 +40,52 @@ export interface DerivedSociety {
 	cultures: GenesisPartition | undefined
 	// [JUSTIFICATION] follows cultures.
 	heritages: GenesisPartition | undefined
+	// [JUSTIFICATION] Earth imports and worlds without farming have no language families.
 	// [JUSTIFICATION] follows cultures.
-	religions: GenesisPartition | undefined
-	// [JUSTIFICATION] follows religions.
-	religionFamilies: Int32Array | undefined
+	cultureReligions: GenesisPartition | undefined
+	// [JUSTIFICATION] follows cultureReligions.
+	cultureReligionFamilies: Int32Array | undefined
 	// [JUSTIFICATION] Only derived when religion families exist.
-	religionFamilySources: Int32Array | undefined
+	cultureReligionFamilySources: Int32Array | undefined
 }
 
 export interface DeriveReligionMetadataParams {
 	society: Pick<
 		DerivedSociety,
-		"cultures" | "religions" | "religionFamilies" | "religionFamilySources"
+		| "cultures"
+		| "cultureReligions"
+		| "cultureReligionFamilies"
+		| "cultureReligionFamilySources"
 	>
 	population: ProvincePopulation | undefined
-	urbanPopulation: Float32Array | undefined
 	agrarianShare: Float32Array | undefined
-	isEarthImport: boolean
 	seed: number
 }
 
 export interface ReligionMetadata {
 	// [JUSTIFICATION] follows religions.
 	religionTypes: Uint8Array | undefined
-	// [JUSTIFICATION] Earth imports and worlds without religions have no gender preference.
+}
+
+export interface ProjectReligionsParams {
+	society: Pick<
+		DerivedSociety,
+		"cultures" | "cultureReligions" | "cultureReligionFamilies"
+	>
+	provinces: GenesisProvinces | undefined
+	population: ProvincePopulation | undefined
+}
+
+export interface ProvinceReligions {
+	// [JUSTIFICATION] worlds without culture-derived religions have no province religions.
+	religions: GenesisPartition | undefined
+	// [JUSTIFICATION] follows religions.
+	religionFamilies: Int32Array | undefined
+}
+
+export interface RestrictGenderSystemsParams {
+	cultures: GenesisPartition | undefined
+	religions: GenesisPartition | undefined
 	religionGender: Uint8Array | undefined
+	seed: number
 }

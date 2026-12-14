@@ -369,7 +369,7 @@ export function buildGenesisSceneSetup(
 		globeSolarTerminator: null,
 		mapSolarTerminator: null,
 		solarTerminatorVisible: false,
-		hazardBadges: null,
+		pointBadges: null,
 		solarTerminatorUseMeridiem: false,
 		currentSunDirection: new THREE.Vector3(1, 0, 0),
 		currentLocalSunDirection: new THREE.Vector3(1, 0, 0),

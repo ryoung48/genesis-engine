@@ -50,10 +50,16 @@ import type {
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
 import type { GenesisVolcanism } from "@/model/geography/terrain/volcano-edifices/types"
+import type { CultureTraditions } from "@/model/history/sim/culture/traditions/types"
+import type { LanguageShiftDiagnostics } from "@/model/history/sim/language-shift/types"
+import type { TheocracyPlacement } from "@/model/history/sim/nations/government/types"
+import type { HolySites } from "@/model/history/sim/religion/holy-sites/types"
+import type { ReligionPlacementDiagnostics } from "@/model/history/sim/religion/placement/types"
+import type { ReligionTenets } from "@/model/history/sim/religion/tenets/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type { StageTiming } from "@/model/shared/timing/types"
-import type { Manufactures } from "@/model/society/economy/manufactures/types"
+import type { TradeProfiles } from "@/model/society/economy/trade-profile/types"
 import type { FarmingResult } from "@/model/society/farming/types"
 import type { RouteComputation } from "@/model/society/infrastructure/trade/routing/types"
 import type { LocationTradeGoods } from "@/model/society/infrastructure/trade/trade-goods/types"
@@ -139,7 +145,7 @@ export interface GenesisParams {
 
 export interface GenesisWorld {
 	routes: RouteComputation | null
-	manufactures: Manufactures | null
+	tradeProfiles: TradeProfiles | null
 	markets: Int32Array | null
 	farming: FarmingResult | null
 	mesh: SphereMesh
@@ -279,12 +285,26 @@ export interface GenesisWorld {
 	nations?: GenesisNationHierarchy
 	cultures?: GenesisPartition
 	heritages?: GenesisPartition
+	// [JUSTIFICATION] Earth imports and worlds without migration contact dates have no language areas.
+	languages?: GenesisPartition
+	// [JUSTIFICATION] Only procedural worlds shift cultures between language areas; the diagnostics stay on the generating thread.
+	languageShift?: LanguageShiftDiagnostics
 	religions?: GenesisPartition
 	/** [JUSTIFICATION] Religion families are only generated after province society is derived. */
 	religionFamilies?: Int32Array
 	religionTypes?: Uint8Array
 	// [JUSTIFICATION] Earth imports and worlds without religions have no gender preference.
 	religionGender?: Uint8Array
+	// [JUSTIFICATION] Only procedural worlds place religions from founding candidates; the diagnostics stay on the generating thread.
+	religionPlacement?: ReligionPlacementDiagnostics
+	// [JUSTIFICATION] Earth imports and worlds without procedural religions have no holy sites.
+	holySites?: HolySites
+	// [JUSTIFICATION] Earth imports and worlds without procedural religions have no tenets.
+	religionTenets?: ReligionTenets
+	// [JUSTIFICATION] Earth imports and worlds without procedural cultures and religions have no ethos or traditions.
+	cultureTraditions?: CultureTraditions
+	// [JUSTIFICATION] Only procedural worlds place theocracies on spiritual seats; the diagnostics stay on the generating thread.
+	theocracyPlacement?: TheocracyPlacement
 	landmarks?: GenesisLandmarks
 	population?: ProvincePopulation
 	tradeGoods?: LocationTradeGoods

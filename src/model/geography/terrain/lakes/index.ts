@@ -370,6 +370,7 @@ function computeLakes({
 	basinTerminal,
 	basinInflow,
 	basinEvaporation,
+	flow,
 	lakeKind,
 	isLand,
 	emergedLand,
@@ -381,7 +382,6 @@ function computeLakes({
 
 	const layout = ENDORHEIC.layout({ basinId, elevation })
 	const nextBasin = layout.cells.length
-	if (nextBasin === 0) return
 
 	const basinCells = layout.cells
 	const basinRain = new Float32Array(nextBasin)
@@ -494,6 +494,10 @@ function computeLakes({
 		basinId,
 		basinInflow,
 		basinEvaporation,
+		flow,
+		deficitMm,
+		areaM2,
+		secondsPerYear,
 	})
 }
 
@@ -521,6 +525,10 @@ function typeEnclosedWater({
 	basinId,
 	basinInflow,
 	basinEvaporation,
+	flow,
+	deficitMm,
+	areaM2,
+	secondsPerYear,
 }: TypeEnclosedWaterParams): void {
 	const landmarks = LANDMARKS.computeLandmarks({ mesh, isLand })
 	const pockets: number[][] = Array.from(
@@ -534,12 +542,24 @@ function typeEnclosedWater({
 		pockets[id].push(r)
 	}
 	for (const cells of pockets) {
+		if (cells.length === 0) continue
 		const bid = dominantBasin(cells, basinId)
-		if (bid < 0) continue
-		const kind = ENDORHEIC.openLakeKind({
-			inflowM3s: basinInflow[bid],
-			evaporationM3s: basinEvaporation[bid],
-		})
+		let inflowM3s = 0
+		let evaporationM3s = 0
+		if (bid >= 0) {
+			inflowM3s = basinInflow[bid]
+			evaporationM3s = basinEvaporation[bid]
+		} else {
+			for (const r of cells) inflowM3s += flow[r]
+			evaporationM3s = ENDORHEIC.verdict({
+				inflowM3s,
+				cells,
+				deficitMm,
+				areaM2,
+				secondsPerYear,
+			}).evaporationM3s
+		}
+		const kind = ENDORHEIC.openLakeKind({ inflowM3s, evaporationM3s })
 		for (const r of cells) lakeKind[r] = lakeKindCode[kind]
 	}
 }

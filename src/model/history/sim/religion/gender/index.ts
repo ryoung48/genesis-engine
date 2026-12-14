@@ -1,3 +1,4 @@
+import { RELIGION_BASELINE } from "@/model/history/sim/religion/baseline"
 import type {
 	AssignGenderParams,
 	PickParams,
@@ -46,21 +47,21 @@ function pick({ weights, roll }: PickParams): number {
 function assign({
 	religionTypes,
 	religionFamilies,
-	familyCount,
 	seed,
 }: AssignGenderParams): Uint8Array {
 	const probabilities = Array.from({ length: 5 }, (_, type) =>
 		weights({ counts: GENDER_COUNTS, type }),
 	)
-	const familyTypes = new Uint8Array(familyCount)
-	for (let religion = 0; religion < religionTypes.length; religion++)
-		familyTypes[religionFamilies[religion]] = religionTypes[religion]
-	const familyPreference = new Uint8Array(familyCount)
-	for (let family = 0; family < familyCount; family++)
-		familyPreference[family] = pick({
-			weights: probabilities[familyTypes[family]],
+	const familyTypes = RELIGION_BASELINE.familyTypes({
+		religionTypes,
+		religionFamilies,
+	})
+	const familyPreference = Uint8Array.from(familyTypes, (type, family) =>
+		pick({
+			weights: probabilities[type],
 			roll: HASH.unit({ seed, channel: FAMILY_CHANNEL, salt: family }),
-		})
+		}),
+	)
 	const result = new Uint8Array(religionTypes.length)
 	for (let religion = 0; religion < religionTypes.length; religion++) {
 		const attempt =

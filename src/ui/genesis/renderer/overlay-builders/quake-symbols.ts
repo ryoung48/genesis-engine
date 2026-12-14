@@ -27,6 +27,9 @@ export function buildQuakeBadges({
 			region: quake.region,
 			text: `M${quake.magnitude.toFixed(1)} · ${HAZARD_BADGES.formatYear({ yearsAgo: quake.years, startYear })}`,
 			swatch: uiHazardBadges.quakeSeverity[quakeBin(quake.magnitude)],
+			icon: null,
+			iconColor: null,
+			rank: 0,
 		}),
 	)
 }

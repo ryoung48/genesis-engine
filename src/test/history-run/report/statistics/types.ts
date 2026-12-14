@@ -18,3 +18,15 @@ export interface WeightedPercentileParams {
 	weights: number[]
 	fraction: number
 }
+
+export interface SizeDistributionParams {
+	sizes: number[]
+}
+
+export interface SizeDistribution {
+	count: number
+	mean: number
+	median: number
+	p10: number
+	p90: number
+}

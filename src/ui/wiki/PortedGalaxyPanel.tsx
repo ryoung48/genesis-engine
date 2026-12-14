@@ -8,6 +8,7 @@ import type { SystemBody } from "@/model/celestial/system/types"
 import { DistributionChart } from "@/ui/components/composites/DistributionChart"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { Popover } from "@/ui/components/composites/Popover"
+import { WikiCloseButton } from "@/ui/components/composites/WikiCloseButton"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
 import { Button } from "@/ui/components/primitives/Button"
 import { DisclosureButton } from "@/ui/components/primitives/DisclosureButton"
@@ -1247,28 +1248,7 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 						<WikiPageHeader
 							title={name}
 							action={
-								onClose ? (
-									<IconButton
-										tone="overlay"
-										size="xs"
-										onClick={onClose}
-										title="Hide generation panel"
-										aria-label="Hide generation panel"
-									>
-										<svg
-											width="12"
-											height="12"
-											viewBox="0 0 24 24"
-											fill="none"
-											stroke="currentColor"
-											strokeWidth="2"
-											strokeLinecap="round"
-										>
-											<line x1="18" y1="6" x2="6" y2="18" />
-											<line x1="6" y1="6" x2="18" y2="18" />
-										</svg>
-									</IconButton>
-								) : undefined
+								onClose ? <WikiCloseButton onClick={onClose} /> : undefined
 							}
 							meta={<span>{generating ? "Generating…" : "Galaxy"}</span>}
 							metaAction={

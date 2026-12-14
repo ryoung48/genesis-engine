@@ -1,4 +1,5 @@
-import type { Manufactures } from "@/model/society/economy/manufactures/types"
+import type { TradeProfiles } from "@/model/society/economy/trade-profile/types"
+import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 
 export type ManufacturesView = "all" | `good:${string}`
 
@@ -8,14 +9,19 @@ export interface ManufacturesViewOption {
 	rgb: [number, number, number] | null
 }
 
+export interface ProvinceCraftsParams {
+	profiles: TradeProfiles
+	province: number
+}
+
 export interface ProvinceGoodParams {
-	manufactures: Manufactures
+	profiles: TradeProfiles
 	province: number
 	filter: number | null
 }
 
 export interface TownLocationCheckParams {
-	manufactures: Manufactures
+	world: SerializedGenesisWorld
 	province: number
 	location: number
 }

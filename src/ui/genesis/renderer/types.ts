@@ -331,7 +331,7 @@ export interface GenesisScene {
 	setViewMode(mode: GenesisViewMode): void
 	setGridVisible(visible: boolean): void
 	setWeatherBadges(badges: MapBadge[] | null): void
-	setHazardBadges(badges: MapBadge[] | null): void
+	setPointBadges(badges: MapBadge[] | null): void
 	setMapCenterLongitude(longitudeDeg: number): void
 	setMapProjectionLatitude(latitudeDeg: number): void
 	commitMapCenterLongitude(): void

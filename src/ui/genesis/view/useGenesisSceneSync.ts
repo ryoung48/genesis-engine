@@ -32,7 +32,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		showCoastlines,
 		showGrid,
 		weatherBadges,
-		hazardBadges,
+		pointBadges,
 		showInfrastructure,
 		showMarkets,
 		showMigrationRoutes,
@@ -114,8 +114,8 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		sceneRef.current?.setWeatherBadges(weatherBadges)
 	}, [sceneRef, weatherBadges])
 	useEffect(() => {
-		sceneRef.current?.setHazardBadges(hazardBadges)
-	}, [sceneRef, hazardBadges])
+		sceneRef.current?.setPointBadges(pointBadges)
+	}, [sceneRef, pointBadges])
 	// Real (EU4-import) settlements replace the procedural province settlement
 	// dots and trade-route "roads" entirely -- both share the Infrastructure
 	// toggle, but only one of the two marker sets is ever shown at once.

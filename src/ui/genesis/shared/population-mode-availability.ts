@@ -13,7 +13,7 @@ export function hasMarketData(world: SerializedGenesisWorld | null): boolean {
 export function hasManufacturesData(
 	world: SerializedGenesisWorld | null,
 ): boolean {
-	return world?.manufactures !== undefined
+	return world?.tradeProfiles !== undefined
 }
 
 function hasPopulationModeData(params: {

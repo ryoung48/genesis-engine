@@ -20,6 +20,9 @@ function badge({
 	region,
 	text,
 	swatch,
+	icon,
+	iconColor,
+	rank,
 }: HazardBadgeInput): MapBadge {
 	const x = r_xyz[3 * region]
 	const y = r_xyz[3 * region + 1]
@@ -30,8 +33,9 @@ function badge({
 		longitude: Math.atan2(y, x) * RAD_TO_DEG,
 		text,
 		swatch,
-		icon: null,
-		iconColor: null,
+		icon,
+		iconColor,
+		rank,
 	}
 }
 

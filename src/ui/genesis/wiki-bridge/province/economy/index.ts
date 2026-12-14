@@ -1,131 +1,75 @@
 import { TEXT } from "@/model/shared/text"
 import { GOODS } from "@/model/society/economy/goods"
-import { MANUFACTURES } from "@/model/society/economy/manufactures"
-import { SETTLEMENT_TRADE } from "@/model/society/economy/manufactures/settlement-trade"
-import type { Manufactures } from "@/model/society/economy/manufactures/types"
-import type { ProvinceLocationIndex } from "@/model/society/economy/production/types"
 import { SETTLEMENT_TIER } from "@/model/society/economy/settlement-tier"
-import { GOOD_PRICE } from "@/ui/genesis/shared/good-price"
+import { TRADE_PROFILE } from "@/model/society/economy/trade-profile"
+import type { ImportReason } from "@/model/society/economy/trade-profile/imports/types"
+import type { ExportEntry } from "@/model/society/economy/trade-profile/types"
 import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
 import { rgbToCss } from "@/ui/genesis/shared/ui-format"
 import type {
 	GoodChipParams,
+	PartnerNamesParams,
 	ProvinceEconomy,
 	ProvinceEconomyDescribeParams,
 	ProvinceEconomyHoverLine,
 	ProvinceEconomyHoverParams,
 	ProvinceEconomyParams,
-	ProvinceGoodAmount,
-	ProvinceLocationsLookupParams,
-	ProvinceNeedShare,
-	ProvinceNeeds,
-	ProvinceNeedsParams,
-	TopGoodsParams,
+	ProvinceTradeGood,
 } from "@/ui/genesis/wiki-bridge/province/economy/types"
 import type {
 	ProvinceEconomyData,
 	ProvinceEconomyGood,
-	ProvinceEconomyMeter,
 } from "@/ui/wiki/province/types"
 
-const TOP_MAKES = 4
-const TOP_TRADED = 3
-const WEAKEST_NEEDS = 2
 const COUNTRYSIDE = "Countryside"
-const locationIndexCache = new WeakMap<Manufactures, ProvinceLocationIndex>()
-
-function locationIndex({
-	world,
-	manufactures,
-}: ProvinceLocationsLookupParams): ProvinceLocationIndex {
-	let index = locationIndexCache.get(manufactures)
-	if (!index) {
-		index = MANUFACTURES.provinceLocations({
-			provinces: { count: world.provinces?.count ?? 0 },
-			locations: world.locations ?? {
-				count: 0,
-				locationProvince: new Int32Array(0),
-			},
-		})
-		locationIndexCache.set(manufactures, index)
-	}
-	return index
-}
-
-function topGoods({ entries, limit }: TopGoodsParams): ProvinceGoodAmount[] {
-	return entries
-		.filter((entry) => entry.amount > 0)
-		.sort((a, b) => b.value - a.value)
-		.slice(0, limit)
-}
-
-function needsMet({
-	manufactures: mf,
-	province,
-}: ProvinceNeedsParams): ProvinceNeeds {
-	const C = mf.categoryCount
-	const categories: ProvinceNeedShare[] = []
-	for (let c = 0; c < C; c++) {
-		const share = mf.needsMet[province * C + c]
-		if (!Number.isNaN(share))
-			categories.push({ category: GOODS.categories[c], share })
-	}
-	const overall = mf.needsMetOverall[province]
-	return { overall: Number.isNaN(overall) ? null : overall, categories }
+const HOVER_GOODS = 4
+const PARTNER_NAMES = 2
+const IMPORT_NOTES: Record<ImportReason, string> = {
+	food: "food",
+	need: "need",
+	luxury: "luxury",
+	ingredient: "craft input",
 }
 
 function summarize({
 	world,
 	province,
 }: ProvinceEconomyParams): ProvinceEconomy | null {
-	const mf = world?.manufactures
-	if (!world || !mf || province === null) return null
-	if (province < 0 || province >= mf.marketOfProvince.length) return null
-	const market = mf.marketOfProvince[province]
-	if (market < 0) return null
-	const G = mf.goodCount
-	const tier = mf.tier[province]
-	const index = locationIndex({ world, manufactures: mf })
-	const nets = SETTLEMENT_TRADE.nets({
-		manufactures: mf,
-		province,
-		locationIndex: index,
-	})
-	const makes = topGoods({
-		entries: Array.from({ length: G }, (_, good) => {
-			const amount = nets.urbanProduced[good] + nets.ruralProduced[good]
-			return { good, amount, value: amount * mf.price[market * G + good] }
+	const profiles = world?.tradeProfiles
+	if (!world || !profiles || province === null) return null
+	if (province < 0 || province >= profiles.tier.length) return null
+	const marketCenter = world.markets?.[province] ?? -1
+	const exports = TRADE_PROFILE.exports({ profiles, province }).map(
+		(entry: ExportEntry): ProvinceTradeGood => ({
+			good: entry.good,
+			partners: entry.buyers,
+			inMarket: false,
+			note: entry.source === "craft" ? "crafted" : "raw",
 		}),
-		limit: TOP_MAKES,
-	})
-	const rows =
-		tier >= 1
-			? SETTLEMENT_TRADE.rows({
-					manufactures: mf,
-					province,
-					locationIndex: index,
-				})
-			: []
-	const traded = (amount: (row: (typeof rows)[number]) => number) =>
-		topGoods({
-			entries: rows.map((row) => ({
-				good: row.good,
-				amount: amount(row),
-				value: amount(row) * mf.price[market * G + row.good],
-			})),
-			limit: TOP_TRADED,
-		})
+	)
+	const imports = TRADE_PROFILE.imports({ profiles, province }).map(
+		(entry): ProvinceTradeGood => ({
+			good: entry.good,
+			partners: [entry.partner],
+			inMarket: entry.scope === "market",
+			note: IMPORT_NOTES[entry.reason],
+		}),
+	)
+	const crafts = TRADE_PROFILE.crafts({ profiles, province }).map(
+		(good): ProvinceTradeGood => ({
+			good,
+			partners: [],
+			inMarket: false,
+			note: "made for local use",
+		}),
+	)
 	return {
-		market,
-		prices: mf.price.subarray(market * G, (market + 1) * G),
-		marketCenter: mf.marketCenter[market],
-		tier,
-		income: mf.income[province] + mf.ruralIncome[province],
-		savings: mf.savings[province],
-		needs: needsMet({ manufactures: mf, province }),
-		makes,
-		sells: traded((row) => row.exported),
-		buys: traded((row) => row.imported),
+		tier: profiles.tier[province],
+		marketCenter,
+		exports,
+		imports,
+		crafts,
+		industries: crafts.filter(({ good }) => GOODS.all[good].local),
 	}
 }
 
@@ -133,19 +77,39 @@ function settlementLabel(tier: number): string {
 	return tier >= 1 ? TEXT.titleCase(SETTLEMENT_TIER.name(tier)) : COUNTRYSIDE
 }
 
-function percent(share: number): number {
-	return Math.round(share * 100)
+function partnerNames({ good, getProvinceName }: PartnerNamesParams): string {
+	const names = good.partners.slice(0, PARTNER_NAMES).map(getProvinceName)
+	const more = good.partners.length - names.length
+	return more > 0 ? `${names.join(", ")} +${more}` : names.join(", ")
 }
 
-function goodChip({ good, price }: GoodChipParams): ProvinceEconomyGood {
-	const spec = GOODS.all[good]
-	const text = GOOD_PRICE.format({ good, price })
+function goodChip({
+	good,
+	direction,
+	getProvinceName,
+}: GoodChipParams): ProvinceEconomyGood {
+	const spec = GOODS.all[good.good]
+	const partners = partnerNames({ good, getProvinceName })
+	if (direction === "industry")
+		return {
+			key: spec.key,
+			name: spec.name,
+			color: rgbToCss(spec.color),
+			detail: "",
+			title: `${spec.name}: ${good.note}`,
+		}
+	const arrow = direction === "export" ? "→" : "←"
+	const verb = direction === "export" ? "sold to" : "bought from"
+	const all = good.partners.map(getProvinceName).join(", ")
+	const scope = good.inMarket ? ", same market" : ""
 	return {
 		key: spec.key,
 		name: spec.name,
 		color: rgbToCss(spec.color),
-		price: text,
-		title: `${spec.name}: ${text}`,
+		detail: partners ? `${arrow} ${partners}` : "",
+		title: all
+			? `${spec.name} (${good.note}): ${verb} ${all}${scope}`
+			: `${spec.name} (${good.note}): no settlement buys it`,
 	}
 }
 
@@ -153,54 +117,52 @@ function describe({
 	world,
 	province,
 	getProvinceName,
-	onSelectMarket,
+	onSelectProvince,
 }: ProvinceEconomyDescribeParams): ProvinceEconomyData | null {
 	const economy = summarize({ world, province })
 	if (!economy) return null
-	const name = getProvinceName(economy.marketCenter)
-	const meters: ProvinceEconomyMeter[] = economy.needs.categories.map(
-		({ category, share }) => ({ label: category, percent: percent(share) }),
-	)
+	const name =
+		economy.marketCenter >= 0 ? getProvinceName(economy.marketCenter) : null
 	const flows = [
-		{ label: "Makes", goods: economy.makes },
-		{ label: "Sells", goods: economy.sells },
-		{ label: "Buys", goods: economy.buys },
+		{ label: "Exports", goods: economy.exports, direction: "export" as const },
+		{ label: "Imports", goods: economy.imports, direction: "import" as const },
+		{
+			label: "Industries",
+			goods: economy.industries,
+			direction: "industry" as const,
+		},
 	]
 		.filter(({ goods }) => goods.length > 0)
-		.map(({ label, goods }) => ({
+		.map(({ label, goods, direction }) => ({
 			label,
-			goods: goods.map(({ good }) =>
-				goodChip({
-					good,
-					price: economy.prices[good],
-				}),
+			goods: goods.map((good) =>
+				goodChip({ good, direction, getProvinceName }),
 			),
 		}))
 	return {
 		settlement: settlementLabel(economy.tier),
-		market: {
-			name,
-			color: MARKET_DISPLAY.color(economy.marketCenter),
-			title: `Market of ${name}`,
-			onClick: () => onSelectMarket(economy.market),
-		},
-		stats: [
-			{ label: "Income", value: GOOD_PRICE.ducats(economy.income) },
-			...(economy.tier >= 1
-				? [{ label: "Savings", value: GOOD_PRICE.ducats(economy.savings) }]
-				: []),
-		],
-		needsMet:
-			economy.needs.overall === null
+		market:
+			name === null
 				? null
-				: { label: "Needs met", percent: percent(economy.needs.overall) },
-		needs: meters,
+				: {
+						label: "Market",
+						name,
+						color: MARKET_DISPLAY.color(economy.marketCenter),
+						title: `Market of ${name}`,
+						onClick: () => onSelectProvince(economy.marketCenter),
+					},
+		stats: [],
 		flows,
 	}
 }
 
-function goodNames(goods: ProvinceGoodAmount[]): string {
-	return goods.map(({ good }) => GOODS.all[good].name).join(", ")
+function goodNames(goods: ProvinceTradeGood[]): string {
+	const names = goods
+		.slice(0, HOVER_GOODS)
+		.map(({ good }) => GOODS.all[good].name)
+	return goods.length > HOVER_GOODS
+		? `${names.join(", ")} +${goods.length - HOVER_GOODS}`
+		: names.join(", ")
 }
 
 function hover({
@@ -210,43 +172,25 @@ function hover({
 	getProvinceName,
 }: ProvinceEconomyHoverParams): ProvinceEconomyHoverLine[] {
 	const economy = summarize({ world, province })
-	if (!economy) return [{ label: "Market", value: "No market", color: null }]
+	if (!economy) return []
 	const lines: ProvinceEconomyHoverLine[] = [
 		{ label: "Settlement", value: settlementLabel(economy.tier), color: null },
 	]
-	const goods: Array<[string, ProvinceGoodAmount[]]> =
+	const goods: Array<[string, ProvinceTradeGood[]]> =
 		mode === "manufactures"
-			? [["Makes", economy.makes]]
-			: mode === "tradeBalance"
-				? [
-						["Sells", economy.sells],
-						["Buys", economy.buys],
-					]
-				: []
+			? [["Crafts", economy.crafts]]
+			: [
+					["Exports", economy.exports],
+					["Imports", economy.imports],
+				]
 	for (const [label, list] of goods)
 		if (list.length > 0)
 			lines.push({ label, value: goodNames(list), color: null })
-	lines.push({
-		label: "Market",
-		value: getProvinceName(economy.marketCenter),
-		color: MARKET_DISPLAY.color(economy.marketCenter),
-	})
-	const { overall, categories } = economy.needs
-	if (mode !== "tradeBalance" && overall !== null)
+	if (economy.marketCenter >= 0)
 		lines.push({
-			label: "Needs met",
-			value: `${percent(overall)}%`,
-			color: null,
-		})
-	if (mode === "needsMet" && categories.length > 0)
-		lines.push({
-			label: "Weakest",
-			value: [...categories]
-				.sort((a, b) => a.share - b.share)
-				.slice(0, WEAKEST_NEEDS)
-				.map(({ category, share }) => `${category} ${percent(share)}%`)
-				.join(" · "),
-			color: null,
+			label: "Market",
+			value: getProvinceName(economy.marketCenter),
+			color: MARKET_DISPLAY.color(economy.marketCenter),
 		})
 	return lines
 }

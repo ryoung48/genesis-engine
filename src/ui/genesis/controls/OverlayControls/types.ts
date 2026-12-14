@@ -13,10 +13,8 @@ import type {
 	OceanSubMode,
 	ReligionMapMode,
 	SocietyMapMode,
-	TerrainView,
 	TitleBorderTier,
 } from "@/ui/genesis/shared/map-modes"
-import type { TradeFlowsView } from "@/ui/genesis/shared/trade-flows/types"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 
@@ -67,9 +65,7 @@ export interface OverlayControlsProps {
 	showWaterSymbols: boolean
 	setShowWaterSymbols: (v: boolean) => void
 	hasGroundwater: boolean
-	hasShore: boolean
 	hasKarst: boolean
-	hasRock: boolean
 	showCaves: boolean
 	setShowCaves: (v: boolean) => void
 	hasDeposits: boolean
@@ -81,8 +77,6 @@ export interface OverlayControlsProps {
 	setManufacturesView: (v: ManufacturesView) => void
 	tradeFlowsView: ManufacturesView
 	setTradeFlowsView: (v: ManufacturesView) => void
-	tradeFlowsMode: TradeFlowsView
-	setTradeFlowsMode: (v: TradeFlowsView) => void
 	showOceanCurrents: boolean
 	setShowOceanCurrents: (v: boolean) => void
 	showGrid: boolean
@@ -139,25 +133,21 @@ export interface OverlayControlsProps {
 	daysPerYear: number
 	vegetationSubMode: VegetationSubMode
 	setVegetationSubMode: (v: VegetationSubMode) => void
-	zoneSubMode: ZoneSubMode
 	setZoneSubMode: (v: ZoneSubMode) => void
 	elevationSubMode: ElevationSubMode
 	setElevationSubMode: (v: ElevationSubMode) => void
-	setTerrainView: (v: TerrainView) => void
-	geologySubMode: GeologySubMode
 	setGeologySubMode: (v: GeologySubMode) => void
-	oceanSubMode: OceanSubMode
 	setOceanSubMode: (v: OceanSubMode) => void
-	dangerSubMode: DangerSubMode
 	setDangerSubMode: (v: DangerSubMode) => void
 	hasCycloneRisk: boolean
 	hasTornadoRisk: boolean
 	hasTidalRisk: boolean
-	hasHazards: boolean
 	showEruptions: boolean
 	setShowEruptions: (v: boolean) => void
 	showQuakes: boolean
 	setShowQuakes: (v: boolean) => void
+	showHolySites: boolean
+	setShowHolySites: (v: boolean) => void
 	exportWidthPreset: ExportWidthPreset
 	setExportWidthPreset: (v: ExportWidthPreset) => void
 	exportCenterLongitude: number
@@ -174,8 +164,6 @@ export interface OverlayControlsProps {
 	setShowDaylight?: (v: boolean) => void
 	onEnterSolarSystem?: () => void
 	isEarthImport?: boolean
-	hasMarkets: boolean
-	hasManufactures: boolean
 	manufacturesOptions: ManufacturesViewOption[]
 	tradeFlowsOptions: ManufacturesViewOption[]
 }
@@ -183,11 +171,6 @@ export interface OverlayControlsProps {
 export interface EconomyModeSectionProps {
 	colorMode: ColorMode
 	populationMode: SocietyMapMode
-	setPopulationMode: (value: SocietyMapMode) => void
-	setColorMode: (value: ColorMode) => void
-	hasMarkets: boolean
-	hasManufactures: boolean
-	isEarthImport: boolean
 	tradeGoodsView: TradeGoodsView
 	manufacturesView: ManufacturesView
 	setTradeGoodsView: (value: TradeGoodsView) => void
@@ -195,8 +178,6 @@ export interface EconomyModeSectionProps {
 	manufacturesOptions: ManufacturesViewOption[]
 	tradeFlowsView: ManufacturesView
 	setTradeFlowsView: (value: ManufacturesView) => void
-	tradeFlowsMode: TradeFlowsView
-	setTradeFlowsMode: (value: TradeFlowsView) => void
 	tradeFlowsOptions: ManufacturesViewOption[]
 }
 
@@ -224,6 +205,8 @@ export interface PopulationModeSectionProps {
 	setReligionMode: (value: ReligionMapMode) => void
 	labelMode: LabelMode
 	setLabelMode: (value: LabelMode) => void
+	showHolySites: boolean
+	setShowHolySites: (value: boolean) => void
 }
 
 export interface ManufacturesModeSectionProps {

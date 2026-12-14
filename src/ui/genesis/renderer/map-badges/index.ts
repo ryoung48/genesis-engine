@@ -14,6 +14,12 @@ function priority(id: number): number {
 	return Math.imul(id + 1, 2654435761) >>> 0
 }
 
+function order(badges: MapBadge[]): MapBadge[] {
+	return badges
+		.slice()
+		.sort((a, b) => a.rank - b.rank || priority(a.id) - priority(b.id))
+}
+
 function overlaps(a: PlacedBadge, b: PlacedBadge): boolean {
 	return (
 		a.left < b.right + style.spacingPx &&
@@ -38,7 +44,7 @@ function create(ctx: GenesisContext) {
 	const paths = new Map<string, Path2D>()
 	const widths = new Map<string, number>()
 	let sourceWeather: MapBadge[] | null = null
-	let sourceHazard: MapBadge[] | null = null
+	let sourcePoint: MapBadge[] | null = null
 	let ordered: MapBadge[] = []
 
 	function path(d: string): Path2D {
@@ -89,15 +95,13 @@ function create(ctx: GenesisContext) {
 	function draw() {
 		const frame = overlay.begin()
 		const weather = ctx.weatherBadges
-		const hazard = ctx.hazardBadges
-		if (!frame || (!weather?.length && !hazard?.length)) return
+		const placedBadges = ctx.pointBadges
+		if (!frame || (!weather?.length && !placedBadges?.length)) return
 		const { context, width, height, map, project } = frame
-		if (sourceWeather !== weather || sourceHazard !== hazard) {
+		if (sourceWeather !== weather || sourcePoint !== placedBadges) {
 			sourceWeather = weather
-			sourceHazard = hazard
-			ordered = [...(weather ?? []), ...(hazard ?? [])].sort(
-				(a, b) => priority(a.id) - priority(b.id),
-			)
+			sourcePoint = placedBadges
+			ordered = order([...(weather ?? []), ...(placedBadges ?? [])])
 		}
 		context.font = style.font
 		context.textAlign = "left"
@@ -145,4 +149,4 @@ function create(ctx: GenesisContext) {
 	return { draw, dispose: overlay.dispose }
 }
 
-export const MAP_BADGES = { create }
+export const MAP_BADGES = { create, order }

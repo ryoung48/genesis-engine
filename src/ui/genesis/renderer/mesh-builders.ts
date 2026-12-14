@@ -109,9 +109,16 @@ export function buildTerrainMesh(
 			if (vOccMask > 0.5) {
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
-				float stripe = fract((lon + lat) * 100.0);
-				if (stripe > 0.25 && stripe < 0.75) {
-					diffuseColor.rgb = vOccColor;
+				if (vOccMask > 1.5) {
+					vec2 cell = fract(vec2(lon, lat) * 80.0) - 0.5;
+					if (dot(cell, cell) < 0.09) {
+						diffuseColor.rgb = vOccColor;
+					}
+				} else {
+					float stripe = fract((lon + lat) * 100.0);
+					if (stripe > 0.25 && stripe < 0.75) {
+						diffuseColor.rgb = vOccColor;
+					}
 				}
 			}`,
 		)
@@ -222,7 +229,12 @@ export function buildMapMesh(
 				vec3 light = surfaceLight(sunlightAt(surfaceNormal));
 				vec3 baseColor = vColor;
 				vec3 finalColor = baseColor * light;
-				if (vOccMask > 0.5) {
+				if (vOccMask > 1.5) {
+					vec2 cell = fract(vWorldPos * 120.0) - 0.5;
+					if (dot(cell, cell) < 0.09) {
+						finalColor = vOccColor * light;
+					}
+				} else if (vOccMask > 0.5) {
 					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
 					if (stripe > 0.25 && stripe < 0.75) {
 						finalColor = vOccColor * light;
@@ -294,7 +306,8 @@ function applyOccupationOverlayColors(
 		const maskBase = face * 3
 		if (occupationOverlay) {
 			const overlayBase = region * 4
-			const mask = occupationOverlay[overlayBase + 3] > 0.5 ? 1 : 0
+			const alpha = occupationOverlay[overlayBase + 3]
+			const mask = alpha > 1.5 ? 2 : alpha > 0.5 ? 1 : 0
 			const or = occupationOverlay[overlayBase]
 			const og = occupationOverlay[overlayBase + 1]
 			const ob = occupationOverlay[overlayBase + 2]

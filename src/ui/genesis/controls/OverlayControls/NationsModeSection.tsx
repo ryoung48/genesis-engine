@@ -1,9 +1,7 @@
 import React from "react"
-import { RadioGroup } from "@/ui/components/primitives/RadioGroup"
 import { ToggleRow } from "@/ui/components/primitives/ToggleRow"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import {
-	DEFAULT_TITLES_MODE,
 	isTitlesNationMode,
 	type NationMapMode,
 	TITLE_BORDER_TIERS,
@@ -29,17 +27,6 @@ export interface NationsModeSectionProps {
 	setLabelMode: (v: LabelMode) => void
 	isEarthImport: boolean
 }
-
-const POLITICAL_MODE_OPTIONS: ReadonlyArray<{
-	value: NationMapMode
-	label: string
-}> = [
-	{ value: "borders", label: "Nations" },
-	{ value: "government", label: "Government" },
-	{ value: "subjects", label: "Subjects" },
-	{ value: "dynasty", label: "Dynasty" },
-	{ value: DEFAULT_TITLES_MODE, label: "Titles" },
-]
 
 const TITLE_MODE_OPTIONS: ReadonlyArray<{
 	value: TitlesNationMode
@@ -91,15 +78,6 @@ export const NationsModeSection: React.FC<NationsModeSectionProps> = ({
 		return null
 	return (
 		<div className="space-y-1.5">
-			<RadioGroup
-				label="Political mode"
-				orientation="horizontal"
-				options={POLITICAL_MODE_OPTIONS}
-				value={
-					isTitlesNationMode(nationMode) ? DEFAULT_TITLES_MODE : nationMode
-				}
-				onChange={setNationMode}
-			/>
 			{isTitlesNationMode(nationMode) && (
 				<>
 					<SwatchDropdown

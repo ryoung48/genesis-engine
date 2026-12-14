@@ -101,6 +101,11 @@ export const uiHazardBadges = {
 	quakeSeverity: ["#c4b5fd", "#a78bfa", "#e879f9", "#f472b6", "#db2777"],
 } as const
 
+export const uiHolySiteBadges = {
+	eminent: "#ffffff",
+	minor: "#94a3b8",
+} as const
+
 export const uiChartPalette = {
 	moon: ["#0ea5e9", "#8b5cf6", "#10b981"] as const,
 	solar: "#f59e0b",
@@ -156,6 +161,8 @@ export const uiChartPalette = {
 	},
 } as const
 
+const helpTerm = "cursor-help border-b border-dotted border-slate-300"
+
 export const uiTokens = {
 	slider: {
 		panelLabel: "text-slate-500",
@@ -210,10 +217,10 @@ export const uiTokens = {
 		note: "font-mono text-[8px] leading-relaxed text-slate-400",
 		page: "space-y-2 overflow-x-hidden",
 		featureHeader: "border-t-2",
+		headerArms: "h-10 w-auto shrink-0",
 		headerMeta:
 			"flex min-w-0 flex-wrap items-baseline gap-x-2 [&_button:hover]:text-white [&_button:focus-visible]:text-white",
-		headerBack:
-			"inline-flex max-w-full items-center gap-1 hover:text-white focus-visible:text-white",
+		headerBack: "max-w-full hover:text-white focus-visible:text-white",
 		detailRows: "divide-y divide-slate-200/80 border-t border-slate-200/80",
 		detailRow:
 			"grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-baseline gap-x-2 py-0.5 [overflow-wrap:anywhere]",
@@ -221,6 +228,9 @@ export const uiTokens = {
 		detailValue: "font-mono text-[11px] leading-tight text-slate-900",
 		inlineGroup:
 			"grid grid-cols-[minmax(0,1fr)_minmax(0,3fr)] items-baseline gap-x-2 [overflow-wrap:anywhere]",
+		helpTerm,
+		helpTooltip: "block max-w-44 whitespace-normal",
+		adoptedMark: "text-[12px] font-bold leading-none",
 		variantMark:
 			"inline-block size-1.5 rounded-full bg-indigo-600 align-middle",
 		entityList:
@@ -292,7 +302,7 @@ export const uiTokens = {
 		tileText: "min-w-0 space-y-px",
 		tileLabel:
 			"font-mono text-[8px] uppercase tracking-[0.08em] text-slate-400",
-		tileHelp: "cursor-help border-b border-dotted border-slate-300",
+		tileHelp: helpTerm,
 		tileValue: "font-mono text-[9px] leading-snug text-slate-700",
 		tone: {
 			sun: "text-amber-500",

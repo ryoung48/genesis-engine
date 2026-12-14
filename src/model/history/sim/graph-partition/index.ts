@@ -1,11 +1,19 @@
 import type {
+	AllocateSeedsParams,
+	ComponentsParams,
 	GeneratePartitionColorsParams,
 	GraphPartitionParams,
 	HslToRgbParams,
 	PartitionAdjacency,
 	PartitionAdjacencyParams,
+	QueueEntry,
 	RgbToHslParams,
+	ShuffleActiveParams,
+	SpacedSeedsParams,
+	WeightedPartition,
+	WeightedPartitionParams,
 } from "@/model/history/sim/graph-partition/types"
+import { PriorityHeap } from "@/model/shared/min-heap"
 import { IDENTITY_SEEDS } from "@/model/shared/random/identity-seeds"
 import { RNG } from "@/model/shared/random/rng"
 import type { GenesisPartition } from "@/model/society/types"
@@ -25,52 +33,16 @@ function computeGraphPartition({
 	const rng = RNG.createRng({ seed })
 	const desiredCount = Math.max(1, Math.min(activeCount, targetCount))
 	const nodesPerPartition = Math.max(1, activeCount / desiredCount)
-	// Maximum spacing where the hex exclusion ball (1 + 3s(s+1) nodes) still
-	// fits within nodesPerPartition, so seed placement can always reach targetCount.
-	const spacing = Math.max(
-		0,
-		Math.floor((-3 + Math.sqrt(12 * nodesPerPartition - 3)) / 6),
-	)
-
-	const activeNodes = new Int32Array(activeCount)
-	let wi = 0
-	for (let i = 0; i < nodeCount; i++) if (active[i]) activeNodes[wi++] = i
-	for (let i = activeCount - 1; i > 0; i--) {
-		const j = rng.randint(0, i)
-		const tmp = activeNodes[i]
-		activeNodes[i] = activeNodes[j]
-		activeNodes[j] = tmp
-	}
-
-	const claimed = new Uint8Array(nodeCount)
-	const bfsDist = new Int32Array(nodeCount)
-	const bfsQueue: number[] = []
-	const seeds: number[] = []
-
-	for (let i = 0; i < activeCount; i++) {
-		const node = activeNodes[i]
-		if (claimed[node]) continue
-		seeds.push(node)
-		if (seeds.length >= desiredCount) break
-
-		bfsQueue.length = 0
-		bfsQueue.push(node)
-		claimed[node] = 1
-		bfsDist[node] = 0
-		let head = 0
-		while (head < bfsQueue.length) {
-			const curr = bfsQueue[head++]
-			if (bfsDist[curr] >= spacing) continue
-			for (let j = adjOffset[curr], jEnd = adjOffset[curr + 1]; j < jEnd; j++) {
-				const nb = adjList[j]
-				if (!active[nb] || claimed[nb]) continue
-				claimed[nb] = 1
-				bfsDist[nb] = bfsDist[curr] + 1
-				bfsQueue.push(nb)
-			}
-		}
-		for (let j = 0; j < bfsQueue.length; j++) bfsDist[bfsQueue[j]] = 0
-	}
+	const activeNodes = shuffleActive({ rng, nodeCount, active, activeCount })
+	const seeds = spacedSeeds({
+		nodes: activeNodes,
+		nodeCount,
+		adjOffset,
+		adjList,
+		active,
+		desiredCount,
+		spacing: hexSpacing(nodesPerPartition),
+	})
 
 	if (seeds.length === 0) {
 		for (let i = 0; i < activeCount; i++) {
@@ -145,6 +117,288 @@ function computeGraphPartition({
 		size,
 		colors: generatePartitionColors({ count, rng }),
 	}
+}
+
+function hexSpacing(nodesPerPartition: number): number {
+	// Maximum spacing where the hex exclusion ball (1 + 3s(s+1) nodes) still
+	// fits within nodesPerPartition, so seed placement can always reach targetCount.
+	return Math.max(
+		0,
+		Math.floor((-3 + Math.sqrt(12 * nodesPerPartition - 3)) / 6),
+	)
+}
+
+function shuffleActive({
+	rng,
+	nodeCount,
+	active,
+	activeCount,
+}: ShuffleActiveParams): Int32Array {
+	const activeNodes = new Int32Array(activeCount)
+	let wi = 0
+	for (let i = 0; i < nodeCount; i++) if (active[i]) activeNodes[wi++] = i
+	for (let i = activeCount - 1; i > 0; i--) {
+		const j = rng.randint(0, i)
+		const tmp = activeNodes[i]
+		activeNodes[i] = activeNodes[j]
+		activeNodes[j] = tmp
+	}
+	return activeNodes
+}
+
+function spacedSeeds({
+	nodes,
+	nodeCount,
+	adjOffset,
+	adjList,
+	active,
+	desiredCount,
+	spacing,
+}: SpacedSeedsParams): number[] {
+	const claimed = new Uint8Array(nodeCount)
+	const bfsDist = new Int32Array(nodeCount)
+	const bfsQueue: number[] = []
+	const seeds: number[] = []
+
+	for (let i = 0; i < nodes.length; i++) {
+		const node = nodes[i]
+		if (claimed[node]) continue
+		seeds.push(node)
+		if (seeds.length >= desiredCount) break
+
+		bfsQueue.length = 0
+		bfsQueue.push(node)
+		claimed[node] = 1
+		bfsDist[node] = 0
+		let head = 0
+		while (head < bfsQueue.length) {
+			const curr = bfsQueue[head++]
+			if (bfsDist[curr] >= spacing) continue
+			for (let j = adjOffset[curr], jEnd = adjOffset[curr + 1]; j < jEnd; j++) {
+				const nb = adjList[j]
+				if (!active[nb] || claimed[nb]) continue
+				claimed[nb] = 1
+				bfsDist[nb] = bfsDist[curr] + 1
+				bfsQueue.push(nb)
+			}
+		}
+		for (let j = 0; j < bfsQueue.length; j++) bfsDist[bfsQueue[j]] = 0
+	}
+	return seeds
+}
+
+const STRENGTH_SIGMA = 0.45
+const STRENGTH_SEED_OFFSET = 104729
+
+function gaussian(rng: { random(): number }): number {
+	const u = 1 - rng.random()
+	const v = rng.random()
+	return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)
+}
+
+function activeComponents({
+	nodeCount,
+	adjOffset,
+	adjList,
+	active,
+}: ComponentsParams): Int32Array {
+	const component = new Int32Array(nodeCount).fill(-1)
+	const stack: number[] = []
+	let count = 0
+	for (let start = 0; start < nodeCount; start++) {
+		if (!active[start] || component[start] >= 0) continue
+		component[start] = count
+		stack.push(start)
+		while (stack.length > 0) {
+			const node = stack.pop() as number
+			for (let j = adjOffset[node]; j < adjOffset[node + 1]; j++) {
+				const nb = adjList[j]
+				if (!active[nb] || component[nb] >= 0) continue
+				component[nb] = count
+				stack.push(nb)
+			}
+		}
+		count++
+	}
+	return component
+}
+
+function allocateSeeds({
+	weights,
+	capacity,
+	total,
+}: AllocateSeedsParams): Int32Array {
+	const count = weights.length
+	const alloc = new Int32Array(count)
+	let remaining = total
+	while (remaining > 0) {
+		let openWeight = 0
+		for (let c = 0; c < count; c++)
+			if (alloc[c] < capacity[c]) openWeight += weights[c]
+		if (!(openWeight > 0)) break
+		const fraction = new Float64Array(count)
+		let given = 0
+		for (let c = 0; c < count; c++) {
+			if (alloc[c] >= capacity[c] || weights[c] <= 0) continue
+			const quota = (remaining * weights[c]) / openWeight
+			const base = Math.min(Math.floor(quota), capacity[c] - alloc[c])
+			alloc[c] += base
+			given += base
+			fraction[c] = quota - Math.floor(quota)
+		}
+		let leftover = remaining - given
+		const order: number[] = []
+		for (let c = 0; c < count; c++)
+			if (alloc[c] < capacity[c] && weights[c] > 0) order.push(c)
+		order.sort((a, b) => fraction[b] - fraction[a] || a - b)
+		for (const c of order) {
+			if (leftover <= 0) break
+			alloc[c]++
+			leftover--
+			given++
+		}
+		if (given === 0) break
+		remaining -= given
+	}
+	return alloc
+}
+
+function targetSeeds(params: WeightedPartitionParams): number[] {
+	const { nodeCount, active, seeding } = params
+	if (seeding.kind !== "target") return Array.from(seeding.seeds)
+	const { transit } = params
+	let activeCount = 0
+	for (let i = 0; i < nodeCount; i++)
+		if (active[i] && !transit?.[i]) activeCount++
+	if (activeCount === 0) return []
+	const component = activeComponents(params)
+	let componentCount = 0
+	for (let i = 0; i < nodeCount; i++)
+		componentCount = Math.max(componentCount, component[i] + 1)
+	const capacity = new Int32Array(componentCount)
+	const weights = new Float64Array(componentCount)
+	for (let i = 0; i < nodeCount; i++) {
+		const c = component[i]
+		if (c < 0 || transit?.[i]) continue
+		capacity[c]++
+		weights[c] += seeding.nodeWeight ? seeding.nodeWeight[i] : 1
+	}
+	const desiredCount = Math.max(1, Math.min(activeCount, seeding.targetCount))
+	const alloc = allocateSeeds({ weights, capacity, total: desiredCount })
+	const rng = RNG.createRng({ seed: params.seed })
+	const claimable = active.map((on, i) => (on && !transit?.[i] ? 1 : 0))
+	const shuffled = shuffleActive({
+		rng,
+		nodeCount,
+		active: claimable,
+		activeCount,
+	})
+	const byComponent: number[][] = Array.from(
+		{ length: componentCount },
+		(): number[] => [],
+	)
+	for (const node of shuffled) byComponent[component[node]].push(node)
+	const seeds: number[] = []
+	for (let c = 0; c < componentCount; c++) {
+		if (alloc[c] === 0) continue
+		const nodes = Int32Array.from(byComponent[c])
+		const chosen =
+			seeding.spacing === "hex"
+				? spacedSeeds({
+						nodes,
+						nodeCount,
+						adjOffset: params.adjOffset,
+						adjList: params.adjList,
+						active,
+						desiredCount: alloc[c],
+						spacing: hexSpacing(Math.max(1, capacity[c] / alloc[c])),
+					})
+				: []
+		const taken = new Set(chosen)
+		for (let i = 0; chosen.length < alloc[c] && i < nodes.length; i++) {
+			if (taken.has(nodes[i])) continue
+			chosen.push(nodes[i])
+		}
+		seeds.push(...chosen)
+	}
+	return seeds
+}
+
+function beforeEntry(a: QueueEntry, b: QueueEntry): boolean {
+	if (a.owner !== b.owner) return a.owner < b.owner
+	return a.node < b.node
+}
+
+function computeWeightedPartition(
+	params: WeightedPartitionParams,
+): WeightedPartition {
+	const { nodeCount, adjOffset, adjList, edgeCost, active, transit, maxCost } =
+		params
+	const seedNodes = targetSeeds(params)
+	const count = seedNodes.length
+	const strength = new Float64Array(count).fill(1)
+	if (params.strength === "random") {
+		const rng = RNG.createRng({ seed: params.seed + STRENGTH_SEED_OFFSET })
+		for (let g = 0; g < count; g++)
+			strength[g] = Math.exp(STRENGTH_SIGMA * gaussian(rng))
+	}
+
+	const assignment = new Int32Array(nodeCount).fill(-1)
+	const cost = new Float64Array(nodeCount).fill(Number.POSITIVE_INFINITY)
+	const transitSettled = new Set<number>()
+	const heap = new PriorityHeap<QueueEntry>()
+
+	const expand = (entry: QueueEntry) => {
+		const { node, owner } = entry
+		for (let j = adjOffset[node]; j < adjOffset[node + 1]; j++) {
+			const nb = adjList[j]
+			if (!active[nb]) continue
+			if (transit?.[nb]) {
+				if (transitSettled.has(nb * count + owner)) continue
+			} else if (assignment[nb] >= 0) continue
+			const next = entry.cost + edgeCost[j] / strength[owner]
+			if (next > maxCost) continue
+			heap.push(next, { cost: next, node: nb, owner })
+		}
+	}
+	const live = (entry: QueueEntry) =>
+		transit?.[entry.node]
+			? !transitSettled.has(entry.node * count + entry.owner)
+			: assignment[entry.node] < 0
+
+	const origins: QueueEntry[] = []
+	for (let g = 0; g < count; g++) {
+		const node = seedNodes[g]
+		if (!active[node] || transit?.[node] || assignment[node] >= 0) continue
+		assignment[node] = g
+		cost[node] = 0
+		origins.push({ cost: 0, node, owner: g })
+	}
+	for (const origin of origins) expand(origin)
+
+	for (;;) {
+		const first = heap.pop()
+		if (!first) break
+		if (!live(first.value)) continue
+		const tied = [first.value]
+		while (heap.peekKey() === first.key) {
+			const next = (heap.pop() as { value: QueueEntry }).value
+			if (live(next)) tied.push(next)
+		}
+		let best = tied[0]
+		for (const entry of tied) if (beforeEntry(entry, best)) best = entry
+		for (const entry of tied) if (entry !== best) heap.push(entry.cost, entry)
+		if (transit?.[best.node]) {
+			transitSettled.add(best.node * count + best.owner)
+			if (best.cost < cost[best.node]) cost[best.node] = best.cost
+		} else {
+			assignment[best.node] = best.owner
+			cost[best.node] = best.cost
+		}
+		expand(best)
+	}
+
+	return { assignment, seeds: Int32Array.from(seedNodes), cost, count }
 }
 
 function deriveChildColors(params: {
@@ -335,6 +589,7 @@ function partitionAdjacency({
 export const GRAPH_PARTITION = {
 	partitionAdjacency,
 	computeGraphPartition,
+	computeWeightedPartition,
 	deriveChildColors,
 	generatePartitionColors,
 	hslToRgb,

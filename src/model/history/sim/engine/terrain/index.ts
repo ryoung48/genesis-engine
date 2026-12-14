@@ -6,6 +6,8 @@ import type {
 	ProvinceCodesParams,
 	ProvinceTerrain,
 	ProvinceTerrainParams,
+	TerrainCodes,
+	TerrainLabels,
 	TopographyLabel,
 	VegetationLabel,
 } from "@/model/history/sim/engine/terrain/types"
@@ -79,19 +81,27 @@ function provinceTerrain({
 	}
 }
 
-function battlefield({ state, p }: BattlefieldParams): Battlefield {
-	const rawTopography =
-		TOPOGRAPHY_LABELS[state.provinceTopography[p]] ?? NEUTRAL_TOPOGRAPHY
-	const rawVegetation =
-		VEGETATION_LABELS[state.provinceVegetation[p]] ?? NEUTRAL_VEGETATION
+function labels({ topography, vegetation }: TerrainCodes): TerrainLabels {
+	const rawTopography = TOPOGRAPHY_LABELS[topography] ?? NEUTRAL_TOPOGRAPHY
+	const rawVegetation = VEGETATION_LABELS[vegetation] ?? NEUTRAL_VEGETATION
 	const waterTopography = WATER_TOPOGRAPHY.has(rawTopography)
 	const waterVegetation = WATER_VEGETATION.has(rawVegetation)
-	const topography = waterTopography ? NEUTRAL_TOPOGRAPHY : rawTopography
-	const vegetation = waterVegetation ? NEUTRAL_VEGETATION : rawVegetation
+	return {
+		topography: waterTopography ? NEUTRAL_TOPOGRAPHY : rawTopography,
+		vegetation: waterVegetation ? NEUTRAL_VEGETATION : rawVegetation,
+		water: waterTopography || waterVegetation,
+	}
+}
+
+function battlefield({ state, p }: BattlefieldParams): Battlefield {
+	const { topography, vegetation, water } = labels({
+		topography: state.provinceTopography[p],
+		vegetation: state.provinceVegetation[p],
+	})
 	return {
 		topography,
 		vegetation,
-		water: waterTopography || waterVegetation,
+		water,
 		defense:
 			1 + TOPOGRAPHY_DEFENSE[topography] + VEGETATION_DEFENSE[vegetation],
 	}
@@ -99,6 +109,7 @@ function battlefield({ state, p }: BattlefieldParams): Battlefield {
 
 export const TERRAIN = {
 	provinceTerrain,
+	labels,
 	battlefield,
 	hasRiver: ({ state, p }: BattlefieldParams) => state.riverByProvince[p] !== 0,
 }

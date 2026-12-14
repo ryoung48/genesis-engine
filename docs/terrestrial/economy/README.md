@@ -1,8 +1,8 @@
 # Economy
 
-Generated worlds get one economy pass after roads are built. It divides state-held land into [markets](../population/market-regions.md), links neighbouring markets, and runs a fixed two-pass calculation: settlements produce, goods are routed between markets, markets set prices, workshops re-pick what they make once at those prices, goods are routed and priced again, and needs met are read off the result. Nothing iterates to convergence.
+Generated worlds get one trade-profile stage after roads are built. It divides state-held land into [markets](../population/market-regions.md) and gives every settlement a short list of exports and imports by fixed rules: raw goods from its own deposits, crafts chosen for local ingredients and distinctness from neighbours, and imports for food, needs, luxury and ingredients, each with a named partner. There are no prices, quantities or iterations.
 
-- [Manufactures](manufactures.md): the goods catalogue, settlement tiers and slots, how workers choose goods, and the Manufactures map mode
-- [Market trade](market-trade.md): links, prices, flows, demand and the stats used to judge the trade network
+- [Goods and crafts](manufactures.md): the goods catalogue, settlement tiers and slots, and the Crafts map mode
+- [Trade profiles](trade-profiles.md): sourcing, the supply graph, crafts, imports, partners, the Trade flows map and the stats
 
-Earth imports have no economy pass.
+Earth imports have no trade profiles.

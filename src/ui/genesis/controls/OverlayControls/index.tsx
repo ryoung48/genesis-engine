@@ -61,9 +61,7 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	showWaterSymbols,
 	setShowWaterSymbols,
 	hasGroundwater,
-	hasShore,
 	hasKarst,
-	hasRock,
 	showCaves,
 	setShowCaves,
 	hasDeposits,
@@ -75,8 +73,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setManufacturesView,
 	tradeFlowsView,
 	setTradeFlowsView,
-	tradeFlowsMode,
-	setTradeFlowsMode,
 	showOceanCurrents,
 	setShowOceanCurrents,
 	showGrid,
@@ -133,23 +129,19 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	daysPerYear,
 	vegetationSubMode,
 	setVegetationSubMode,
-	zoneSubMode,
 	setZoneSubMode,
 	elevationSubMode,
 	setElevationSubMode,
-	setTerrainView,
-	geologySubMode,
 	setGeologySubMode,
-	oceanSubMode,
 	setOceanSubMode,
-	dangerSubMode,
 	setDangerSubMode,
 	hasCycloneRisk,
 	hasTornadoRisk,
 	hasTidalRisk,
-	hasHazards,
 	showEruptions,
+	showHolySites,
 	setShowEruptions,
+	setShowHolySites,
 	showQuakes,
 	setShowQuakes,
 	exportWidthPreset,
@@ -168,8 +160,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setShowDaylight,
 	onEnterSolarSystem,
 	isEarthImport = false,
-	hasMarkets,
-	hasManufactures,
 	manufacturesOptions,
 	tradeFlowsOptions,
 }) => {
@@ -313,20 +303,14 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											setElevationSubMode={setElevationSubMode}
 											vegetationSubMode={vegetationSubMode}
 											setVegetationSubMode={setVegetationSubMode}
-											setTerrainView={setTerrainView}
-											geologySubMode={geologySubMode}
 											setGeologySubMode={setGeologySubMode}
-											oceanSubMode={oceanSubMode}
 											setOceanSubMode={setOceanSubMode}
-											dangerSubMode={dangerSubMode}
 											setDangerSubMode={setDangerSubMode}
 											showEruptions={showEruptions}
 											setShowEruptions={setShowEruptions}
 											showQuakes={showQuakes}
 											setShowQuakes={setShowQuakes}
-											hasHazards={hasHazards}
 											hasTidalRange={hasTidalRisk}
-											hasRock={hasRock}
 											hasKarst={hasKarst}
 											hasDeposits={hasDeposits}
 											showCaves={showCaves}
@@ -334,7 +318,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											depositsView={depositsView}
 											setDepositsView={setDepositsView}
 											hasGroundwater={hasGroundwater}
-											hasShore={hasShore}
 											showWaterSymbols={showWaterSymbols}
 											setShowWaterSymbols={setShowWaterSymbols}
 											showRivers={showRivers}
@@ -350,7 +333,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 										/>
 										<ClimateSection
 											colorMode={colorMode}
-											zoneSubMode={zoneSubMode}
 											setZoneSubMode={setZoneSubMode}
 											hasCycloneRisk={hasCycloneRisk}
 											hasTornadoRisk={hasTornadoRisk}
@@ -390,15 +372,12 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											setReligionMode={setReligionMode}
 											labelMode={labelMode}
 											setLabelMode={setLabelMode}
+											showHolySites={showHolySites}
+											setShowHolySites={setShowHolySites}
 										/>
 										<EconomyModeSection
 											colorMode={colorMode}
 											populationMode={populationMode}
-											setPopulationMode={setPopulationMode}
-											setColorMode={setColorMode}
-											hasMarkets={hasMarkets}
-											hasManufactures={hasManufactures}
-											isEarthImport={isEarthImport}
 											tradeGoodsView={tradeGoodsView}
 											manufacturesView={manufacturesView}
 											setTradeGoodsView={setTradeGoodsView}
@@ -406,8 +385,6 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											manufacturesOptions={manufacturesOptions}
 											tradeFlowsView={tradeFlowsView}
 											setTradeFlowsView={setTradeFlowsView}
-											tradeFlowsMode={tradeFlowsMode}
-											setTradeFlowsMode={setTradeFlowsMode}
 											tradeFlowsOptions={tradeFlowsOptions}
 										/>
 									</>

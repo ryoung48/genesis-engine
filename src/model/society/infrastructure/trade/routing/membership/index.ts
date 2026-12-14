@@ -142,4 +142,4 @@ function advance({
 	}
 	return { land, sea, count: changes }
 }
-export const ROUTE_MEMBERSHIP = { advance }
+export const ROUTE_MEMBERSHIP = { advance, spacingKm }

@@ -14,7 +14,7 @@ const TRIGRAM_BAR = 0.12
 const TRIGRAM_GAP = 0.08
 const TRIGRAM_BREAK = 0.11
 
-function paint({ ctx, design, width, height }: EastAsianPaintParams) {
+function paint({ ctx, design, width, height, centerY }: EastAsianPaintParams) {
 	const aspect = width / height
 	const polygon = (points: readonly FlagPoint[]) => {
 		ctx.beginPath()
@@ -33,7 +33,7 @@ function paint({ ctx, design, width, height }: EastAsianPaintParams) {
 	switch (design.pattern) {
 		case "tomoe":
 			ctx.save()
-			ctx.translate(0.5, 0.46)
+			ctx.translate(0.5, centerY)
 			ctx.scale(1, aspect)
 			for (let index = 0; index < TOMOE_COUNT; index++) {
 				const start = (index * Math.PI * 2) / TOMOE_COUNT - Math.PI / 2
@@ -85,7 +85,7 @@ function paint({ ctx, design, width, height }: EastAsianPaintParams) {
 			const total = 3 * TRIGRAM_BAR + 2 * TRIGRAM_GAP
 			const left = 0.5 - TRIGRAM_WIDTH / 2
 			for (let bar = 0; bar < 3; bar++) {
-				const y = 0.46 - total / 2 + bar * (TRIGRAM_BAR + TRIGRAM_GAP)
+				const y = centerY - total / 2 + bar * (TRIGRAM_BAR + TRIGRAM_GAP)
 				if (HASH.unit({ seed: hash, channel: bar, salt: 0 }) < 0.5) {
 					ctx.fillRect(left, y, TRIGRAM_WIDTH, TRIGRAM_BAR)
 					continue

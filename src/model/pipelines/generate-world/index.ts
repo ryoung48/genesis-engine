@@ -16,11 +16,19 @@ import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { HAZARDS } from "@/model/geography/terrain/hazards"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
+import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { SIM_DERIVE } from "@/model/history/sim/derive"
+import { LANGUAGE_AREA } from "@/model/history/sim/language-area"
+import { LANGUAGE_SHIFT } from "@/model/history/sim/language-shift"
 import { COLONIAL } from "@/model/history/sim/nations/colonial"
 import { GOVERNMENT } from "@/model/history/sim/nations/government"
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
+import { RELIGION_GENDER } from "@/model/history/sim/religion/gender"
+import { HOLY_SITES } from "@/model/history/sim/religion/holy-sites"
+import { RELIGION_PLACEMENT } from "@/model/history/sim/religion/placement"
+import { RELIGION_TENETS } from "@/model/history/sim/religion/tenets"
 import { MESH } from "@/model/mesh"
+import { RELIGION_DOCTRINE } from "@/model/people/doctrine"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import type {
 	ApplyPeakCompressionParams,
@@ -44,7 +52,7 @@ import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
-import { MANUFACTURES } from "@/model/society/economy/manufactures"
+import { TRADE_PROFILE } from "@/model/society/economy/trade-profile"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
@@ -603,6 +611,17 @@ function* generateGenesisSteps({
 		finalLand: isLand,
 	})
 
+	const { provinces, population } = post
+	const leaderLevel = params.targetTechLevel
+	const wayOfLife =
+		provinces && population && post.farming
+			? FARMING_WAY_OF_LIFE.wayOfLife({
+					farming: post.farming,
+					graph: provinces,
+					year: population.startYear,
+					leaderLevel,
+				})
+			: null
 	const societyStart = performance.now()
 	const provinceSociety = DERIVE_PROVINCE_SOCIETY.deriveProvinceSociety({
 		isEarthImport: false,
@@ -610,6 +629,7 @@ function* generateGenesisSteps({
 		params,
 		post,
 		isLand,
+		wayOfLife,
 	})
 	const societyMs = performance.now() - societyStart
 	onProgress?.("cultures", 77)
@@ -619,9 +639,7 @@ function* generateGenesisSteps({
 	// of geography, hierarchy and settlement size, so they run here instead.
 	const infrastructureStart = performance.now()
 	const infrastructureTiming: StageTiming[] = []
-	const { provinces, population } = post
 	const { nations, landmarks } = provinceSociety
-	const leaderLevel = params.targetTechLevel
 	const urbanization = TIMING.measure({
 		stage: "urbanization",
 		timings: infrastructureTiming,
@@ -631,15 +649,6 @@ function* generateGenesisSteps({
 					urbanPopulation: new Float32Array(provinces?.count ?? 0),
 					development: new Float32Array(provinces?.count ?? 0),
 				}
-			const farming = post.farming
-			const wayOfLife = farming
-				? FARMING_WAY_OF_LIFE.wayOfLife({
-						farming,
-						graph: provinces,
-						year: population.startYear,
-						leaderLevel,
-					})
-				: null
 			const foraging = Uint8Array.from({ length: provinces.count }, (_, p) =>
 				wayOfLife &&
 				FARMING_WAY_OF_LIFE.foraging({ field: wayOfLife, province: p })
@@ -743,14 +752,6 @@ function* generateGenesisSteps({
 			})
 		},
 	})
-	const religionMetadata = SIM_DERIVE.deriveReligionMetadata({
-		society: provinceSociety,
-		population,
-		urbanPopulation: urbanization.urbanPopulation,
-		agrarianShare: post.agrarianShare,
-		isEarthImport: false,
-		seed: params.seed,
-	})
 	onProgress?.("urbanization", 80)
 
 	const routes =
@@ -781,14 +782,207 @@ function* generateGenesisSteps({
 						}),
 				})
 			: null
+	const contactYear = population?.contactYear
+	const languageShift =
+		provinces &&
+		population &&
+		contactYear &&
+		provinceSociety.cultures &&
+		provinceSociety.heritages
+			? TIMING.measure({
+					stage: "language areas",
+					timings: infrastructureTiming,
+					fn: () => {
+						const areaParams = {
+							travel: {
+								provinces,
+								r_xyz: mesh.r_xyz,
+								radiusKm: params.planetRadiusKm,
+								topography: post.topography,
+								vegetation: post.vegetation,
+								coastal: post.coastal,
+								riverVisible: post.rivers.visible,
+								wayOfLife: wayOfLife ?? undefined,
+							},
+							routes: routes?.routes ?? [],
+							inhabited: Uint8Array.from(population.population, (people) =>
+								people > 0 ? 1 : 0,
+							),
+							cultures: provinceSociety.cultures!,
+							heritages: provinceSociety.heritages!,
+							population: population.population,
+							contactYear,
+							startYear: population.startYear,
+							seed: params.seed,
+						}
+						return LANGUAGE_SHIFT.apply({
+							params: areaParams,
+							areas: LANGUAGE_AREA.compute(areaParams),
+						})
+					},
+				})
+			: undefined
+	const languages = languageShift?.languages
+	const religionPlacement =
+		provinces &&
+		population &&
+		wayOfLife &&
+		provinceSociety.cultures &&
+		provinceSociety.heritages
+			? TIMING.measure({
+					stage: "religions",
+					timings: infrastructureTiming,
+					fn: () =>
+						RELIGION_PLACEMENT.place({
+							provinces,
+							population,
+							urbanPopulation: urbanization.urbanPopulation,
+							wayOfLife,
+							cultures: provinceSociety.cultures!,
+							heritages: provinceSociety.heritages!,
+							routes: routes?.routes ?? [],
+							topography: post.topography,
+							vegetation: post.vegetation,
+							coastal: post.coastal,
+							riverVisible: post.rivers.visible,
+							r_xyz: mesh.r_xyz,
+							planetRadiusKm: params.planetRadiusKm,
+							leaderLevel,
+							seed: params.seed,
+						}),
+				})
+			: null
+	const holySiteStage =
+		provinces && population && wayOfLife && nations && religionPlacement
+			? TIMING.measure({
+					stage: "holy sites",
+					timings: infrastructureTiming,
+					fn: () => {
+						const { governmentType, pendingTheocracy } = nations
+						const deferred =
+							governmentType && pendingTheocracy
+								? {
+										nations: { ...nations, governmentType, pendingTheocracy },
+										techLevel: population.techLevel,
+										waterAccess:
+											post.waterAccess ?? new Uint8Array(provinces.count),
+										leadingTechLevel: params.targetTechLevel,
+									}
+								: undefined
+						const placed = HOLY_SITES.place({
+							placement: religionPlacement,
+							provinces,
+							population,
+							urbanPopulation: urbanization.urbanPopulation,
+							wayOfLife,
+							nations,
+							elevationKm: elevation_km,
+							r_xyz: mesh.r_xyz,
+							planetRadiusKm: params.planetRadiusKm,
+							theocracyCapitals: deferred
+								? GOVERNMENT.theocracyCapitals(deferred)
+								: new Set(),
+							seed: params.seed,
+						})
+						const theocracyPlacement = deferred
+							? GOVERNMENT.placeTheocracies({
+									...deferred,
+									seatProvinces: HOLY_SITES.seatOrder({
+										holySites: placed,
+										placement: religionPlacement,
+									}),
+								})
+							: undefined
+						return {
+							holySites: deferred
+								? {
+										...placed,
+										landed: HOLY_SITES.landed({
+											holySites: placed,
+											nations: deferred.nations,
+										}),
+									}
+								: placed,
+							theocracyPlacement,
+						}
+					},
+				})
+			: null
+	const religionTenets =
+		provinces && population && wayOfLife && religionPlacement && holySiteStage
+			? TIMING.measure({
+					stage: "tenets",
+					timings: infrastructureTiming,
+					fn: () =>
+						RELIGION_TENETS.assign({
+							religions: religionPlacement.religions,
+							religionTypes: religionPlacement.religionTypes,
+							religionFamilies: religionPlacement.religionFamilies,
+							doctrine: RELIGION_DOCTRINE.of({
+								religionTypes: religionPlacement.religionTypes,
+								religionFamilies: religionPlacement.religionFamilies,
+								forager: holySiteStage.holySites.forager,
+								seed: params.seed,
+							}),
+							holySites: holySiteStage.holySites,
+							provinces,
+							population,
+							wayOfLife,
+							seed: params.seed,
+						}),
+				})
+			: undefined
+	const cultureTraditions =
+		provinces &&
+		population &&
+		wayOfLife &&
+		religionPlacement &&
+		holySiteStage &&
+		provinceSociety.cultures
+			? TIMING.measure({
+					stage: "traditions",
+					timings: infrastructureTiming,
+					fn: () =>
+						CULTURE_TRADITIONS.assign({
+							cultures: provinceSociety.cultures!,
+							religions: religionPlacement.religions,
+							doctrine: RELIGION_DOCTRINE.of({
+								religionTypes: religionPlacement.religionTypes,
+								religionFamilies: religionPlacement.religionFamilies,
+								forager: holySiteStage.holySites.forager,
+								seed: params.seed,
+							}),
+							provinces,
+							population,
+							wayOfLife,
+							topography: post.topography ?? null,
+							vegetation: post.vegetation ?? null,
+							koppenClimate: post.koppenClimate ?? null,
+							seed: params.seed,
+						}),
+				})
+			: undefined
+	const religionGender = religionPlacement
+		? RELIGION_GENDER.assign({
+				religionTypes: religionPlacement.religionTypes,
+				religionFamilies: religionPlacement.religionFamilies,
+				seed: params.seed,
+			})
+		: undefined
+	SIM_DERIVE.restrictGenderSystems({
+		cultures: provinceSociety.cultures,
+		religions: religionPlacement?.religions,
+		religionGender,
+		seed: params.seed,
+	})
 	const { locations, tradeGoods } = post
 	const economy =
 		provinces && nations && population && locations && tradeGoods
 			? TIMING.measure({
-					stage: "manufactures",
+					stage: "trade-profiles",
 					timings: infrastructureTiming,
 					fn: () =>
-						MANUFACTURES.build({
+						TRADE_PROFILE.build({
 							provinces,
 							locations,
 							mesh,
@@ -798,6 +992,7 @@ function* generateGenesisSteps({
 							techLevel: population.techLevel,
 							material: tradeGoods.material,
 							settlementRegions: provinceSociety.settlementRegions ?? null,
+							routes: routes?.routes ?? [],
 							planetRadiusKm: params.planetRadiusKm,
 						}),
 				})
@@ -942,9 +1137,17 @@ function* generateGenesisSteps({
 		nations: provinceSociety.nations,
 		cultures: provinceSociety.cultures,
 		heritages: provinceSociety.heritages,
-		religions: provinceSociety.religions,
-		religionFamilies: provinceSociety.religionFamilies,
-		...religionMetadata,
+		languages,
+		languageShift: languageShift?.diagnostics,
+		religions: religionPlacement?.religions,
+		religionFamilies: religionPlacement?.religionFamilies,
+		religionTypes: religionPlacement?.religionTypes,
+		religionGender,
+		religionPlacement: religionPlacement?.diagnostics,
+		holySites: holySiteStage?.holySites,
+		religionTenets,
+		cultureTraditions,
+		theocracyPlacement: holySiteStage?.theocracyPlacement,
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
 		farming: post.farming,
@@ -953,8 +1156,8 @@ function* generateGenesisSteps({
 		settlementWaterLandmarks: provinceSociety.settlementWaterLandmarks,
 		settlementPortRegions: provinceSociety.settlementPortRegions,
 		routes,
-		manufactures: economy?.manufactures ?? null,
-		markets: economy?.provinceMarket ?? null,
+		tradeProfiles: economy?.tradeProfiles ?? null,
+		markets: economy?.markets ?? null,
 		urbanPopulation: urbanization.urbanPopulation,
 		development: urbanization.development,
 		oceanCurrents: post.oceanCurrents,

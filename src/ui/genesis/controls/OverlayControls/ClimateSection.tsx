@@ -1,5 +1,4 @@
 import React from "react"
-import { RadioGroup } from "@/ui/components/primitives/RadioGroup"
 import { ToggleRow } from "@/ui/components/primitives/ToggleRow"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import {
@@ -7,8 +6,6 @@ import {
 	getDataVariant,
 } from "@/ui/genesis/shared/data-variant"
 import {
-	CLIMATE_MAP_MODE_OPTIONS,
-	climateGroupMode,
 	GROWING_SEASON_MAP_MODE_OPTIONS,
 	isClimateColorMode,
 	isGrowingSeasonColorMode,
@@ -17,11 +14,11 @@ import {
 	isTemperatureColorMode,
 	isWaterBalanceColorMode,
 	RAIN_MAP_MODE_OPTIONS,
-	STORM_MAP_MODE_OPTIONS,
+	stormModeOptions,
 	TEMPERATURE_MAP_MODE_OPTIONS,
 	WATER_BALANCE_MAP_MODE_OPTIONS,
-	ZONE_SUB_MODE_COLOR_MODE,
 	ZONE_SUB_MODE_OPTIONS,
+	zoneColorMode,
 	zoneSubModeOf,
 } from "@/ui/genesis/shared/map-modes"
 import { SwatchDropdown } from "./SwatchDropdown"
@@ -47,7 +44,6 @@ const WATER_BALANCE_OPTIONS = toSwatchOptions(WATER_BALANCE_MAP_MODE_OPTIONS)
 
 export interface ClimateSectionProps {
 	colorMode: ColorMode
-	zoneSubMode: ZoneSubMode
 	setZoneSubMode: (v: ZoneSubMode) => void
 	hasCycloneRisk: boolean
 	hasTornadoRisk: boolean
@@ -63,7 +59,6 @@ export interface ClimateSectionProps {
 
 export const ClimateSection: React.FC<ClimateSectionProps> = ({
 	colorMode,
-	zoneSubMode,
 	setZoneSubMode,
 	hasCycloneRisk,
 	hasTornadoRisk,
@@ -77,37 +72,16 @@ export const ClimateSection: React.FC<ClimateSectionProps> = ({
 	setShowClouds,
 }) => {
 	if (!isClimateColorMode(colorMode)) return null
-	const stormOptions = toSwatchOptions(STORM_MAP_MODE_OPTIONS).filter(
-		({ value }) => (value === "cyclone" ? hasCycloneRisk : hasTornadoRisk),
+	const stormOptions = toSwatchOptions(
+		stormModeOptions({ hasCycloneRisk, hasTornadoRisk }),
 	)
 	const activeZone = zoneSubModeOf(baseColorMode)
 	const showZone = (zone: ZoneSubMode) =>
 		setColorMode(
-			applyDataVariant(
-				ZONE_SUB_MODE_COLOR_MODE[zone],
-				getDataVariant(colorMode),
-			),
+			applyDataVariant(zoneColorMode(zone), getDataVariant(colorMode)),
 		)
 	return (
 		<div className="space-y-1.5">
-			<RadioGroup
-				label="Climate mode"
-				orientation="horizontal"
-				options={CLIMATE_MAP_MODE_OPTIONS.filter(
-					([value]) => value !== "cyclone" || stormOptions.length > 0,
-				).map(([value, label]) => ({
-					value,
-					label,
-				}))}
-				value={climateGroupMode(baseColorMode)}
-				onChange={(mode) => {
-					if (mode === "pastaClimate") {
-						showZone(zoneSubMode)
-						return
-					}
-					setColorMode(mode === "cyclone" ? stormOptions[0].value : mode)
-				}}
-			/>
 			{isRainColorMode(baseColorMode) && (
 				<SwatchDropdown
 					label="Rain view"

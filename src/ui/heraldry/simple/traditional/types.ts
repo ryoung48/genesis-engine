@@ -5,6 +5,7 @@ export interface TraditionalPaintParams {
 	design: FlagDesign
 	width: number
 	height: number
+	centerY: number
 }
 
 export interface ChevronPaintParams {

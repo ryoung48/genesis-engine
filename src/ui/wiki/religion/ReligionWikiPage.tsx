@@ -1,35 +1,11 @@
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
-import { EmptyState } from "@/ui/components/primitives/EmptyState"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { uiPalette, uiTokens } from "@/ui/components/tokens"
-import type {
-	ReligionWikiDirectoryProps,
-	ReligionWikiPageProps,
-} from "@/ui/wiki/religion/types"
+import type { ReligionWikiPageProps } from "@/ui/wiki/religion/types"
+import { WikiDirectory } from "@/ui/wiki/shared/WikiDirectory"
+import { WikiHelpTermRow } from "@/ui/wiki/shared/WikiHelpTermRow"
 import { WikiSection } from "@/ui/wiki/shared/WikiTimeline"
-
-function ReligionWikiDirectory({
-	title,
-	entries,
-	emptyMessage,
-}: ReligionWikiDirectoryProps) {
-	return (
-		<WikiSection title={title} meta={entries.length || undefined}>
-			{entries.length > 0 ? (
-				<ul className={uiTokens.wiki.entityList}>
-					{entries.map(({ key, ...entry }) => (
-						<li key={key}>
-							<EntityChip {...entry} />
-						</li>
-					))}
-				</ul>
-			) : (
-				<EmptyState message={emptyMessage} centered={false} />
-			)}
-		</WikiSection>
-	)
-}
 
 export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
 	const hasFamilyVariants = religion.doctrineGroups.some(({ doctrines }) =>
@@ -51,6 +27,7 @@ export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
 
 			<Surface tone="panelMuted" radius="xl" padding="sm">
 				<div className="space-y-0.5">
+					<WikiHelpTermRow title="Tenets" terms={religion.tenets} />
 					{[
 						{
 							label: "Virtues",
@@ -115,12 +92,12 @@ export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
 					))}
 				</div>
 			</WikiSection>
-			<ReligionWikiDirectory
+			<WikiDirectory
 				title="Related religions"
 				entries={religion.siblings}
 				emptyMessage="No sibling religions"
 			/>
-			<ReligionWikiDirectory
+			<WikiDirectory
 				title="Nations"
 				entries={religion.nations}
 				emptyMessage="No nations hold this religion at the viewed date"

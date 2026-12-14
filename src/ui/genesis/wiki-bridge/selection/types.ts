@@ -6,6 +6,6 @@ export type WikiSelection =
 	| { kind: "war"; id: number }
 	| { kind: "person"; id: PersonKey }
 	| { kind: "religion"; id: number }
-	| { kind: "market"; id: number }
+	| { kind: "culture"; id: number }
 	| { kind: "province"; id: number; originNation: number | null }
 	| null

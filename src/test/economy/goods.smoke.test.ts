@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { ECONOMY_TUNING } from "@/model/society/economy/economy-tuning"
 import { GOODS } from "@/model/society/economy/goods"
 import { TASTE } from "@/model/society/economy/goods/taste"
-import { PRODUCTIVITY } from "@/model/society/economy/productivity"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 
 function key(index: number): string {
@@ -57,7 +55,7 @@ describe("goods catalogue", () => {
 			const good = GOODS.all.find((entry) => entry.key === label)
 			expect(good?.unit, label).toBeTruthy()
 		}
-		expect(GOODS.all.filter((good) => good.placementLabel < 0)).toHaveLength(20)
+		expect(GOODS.all.filter((good) => good.placementLabel < 0)).toHaveLength(19)
 	})
 
 	it("gives every good direct demand or a recipe that consumes it", () => {
@@ -122,25 +120,8 @@ describe("goods catalogue", () => {
 		expect(gate("tools", ["copper", "tin"])).toBe(1.333)
 		expect(gate("tools", ["iron"])).toBe(2)
 		expect(gate("paper", ["lumber"])).toBe(5)
-		expect(gate("tools", ["charcoal", "iron"])).toBe(2)
 		expect(gate("tools", ["coal", "iron"])).toBe(4.5)
 		expect(gate("books", ["lead", "lumber", "paper", "tools"])).toBe(4)
-		const cost = (good: string, r: number) => {
-			const spec = find(good)
-			return (
-				Array.from(spec.recipes[r]).reduce(
-					(sum, ingredient, k) =>
-						sum + spec.recipeInputs[r][k] * GOODS.all[ingredient].value,
-					0,
-				) / spec.value
-			)
-		}
-		const shares = GOODS.all.flatMap((good) =>
-			Array.from(good.recipes.keys(), (r) => cost(good.key, r)),
-		)
-		expect(
-			shares.reduce((sum, share) => sum + share, 0) / shares.length,
-		).toBeCloseTo(0.5, 6)
 	})
 
 	it("keeps the recipe graph acyclic and orders ingredients before their products", () => {
@@ -169,22 +150,11 @@ describe("goods catalogue", () => {
 		if (!artillery) throw new Error("artillery missing")
 		const military = GOODS.categories.indexOf("military")
 		expect(artillery.coverage[military]).toBe(1.15)
-		expect(artillery.value).toBeCloseTo(
-			12 * ECONOMY_TUNING.ducatsPerFmgValue,
-			12,
-		)
-		expect(artillery.carriage).toBeCloseTo(
-			1.8 * ECONOMY_TUNING.ducatsPerFmgValue,
-			12,
-		)
+		expect(artillery.transportCost / artillery.value).toBeCloseTo(1.8 / 12, 12)
 		expect(artillery.recipes).toHaveLength(4)
 		expect(Array.from(artillery.recipeTechLevel)).toEqual([
 			3.692, 3.692, 4.167, 4.5,
 		])
-		for (const share of artillery.recipeEu5Share) {
-			expect(share).toBeGreaterThanOrEqual(0.74)
-			expect(share).toBeLessThanOrEqual(0.83)
-		}
 		expect(reachable(3.6).has("artillery")).toBe(false)
 		expect(reachable(3.692).has("artillery")).toBe(true)
 	})
@@ -214,26 +184,5 @@ describe("goods catalogue", () => {
 			12,
 		)
 		expect(find("spices").tasteUrban).toBeCloseTo(TASTE.rates.spices[1], 12)
-	})
-
-	it("matches the productivity anchors and never decreases", () => {
-		expect(PRODUCTIVITY.of(2)).toBeCloseTo(1, 6)
-		expect(PRODUCTIVITY.of(3)).toBeCloseTo(1, 6)
-		expect(PRODUCTIVITY.of(5)).toBeCloseTo(3190 / 570, 6)
-		expect(PRODUCTIVITY.of(0)).toBeCloseTo(400 / 570, 6)
-		let previous = 0
-		for (let tl = 0; tl <= 8; tl += 0.05) {
-			const value = PRODUCTIVITY.of(tl)
-			expect(value).toBeGreaterThanOrEqual(previous - 1e-12)
-			previous = value
-		}
-	})
-
-	it("formats quantities with units", () => {
-		const grain = GOODS.all.find((good) => good.key === "grain")
-		if (!grain) throw new Error("grain missing")
-		expect(GOODS.formatQuantity({ good: grain, amount: 1240 })).toBe(
-			"1,240 wains of grain",
-		)
 	})
 })

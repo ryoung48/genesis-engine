@@ -669,6 +669,7 @@ function badges({ cells, unitSystem }: PresentBadgesParams): MapBadge[] {
 			swatch: `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`,
 			icon: WEATHER_ICON_PATHS[icon],
 			iconColor: uiWeatherBadges.tone[iconTones[icon]],
+			rank: 0,
 		}
 	})
 }

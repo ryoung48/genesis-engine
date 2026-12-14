@@ -3,7 +3,6 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 export interface TradeFlowGood {
 	good: number
 	value: number
-	price: number
 }
 
 export interface TradeFlow {
@@ -16,12 +15,14 @@ export interface TradeFlow {
 	goods: TradeFlowGood[]
 }
 
-export type TradeFlowsView = "routes" | "links"
-
 export interface TradeFlowsParams {
 	world: SerializedGenesisWorld
 	good: number | null
-	view: TradeFlowsView
+}
+
+export interface AnchorParams {
+	world: SerializedGenesisWorld
+	province: number
 }
 
 export interface TradeFlowLine {
@@ -52,10 +53,4 @@ export interface TradeFlowArrowParams {
 	points: readonly number[]
 	tipIndex: number
 	size: number
-}
-
-export interface TradeFlowPair {
-	market: number
-	neighbour: number
-	link: number
 }

@@ -54,7 +54,7 @@ it("fills the apportioned family and type quotas when every realm is eligible", 
 		...Object.values(types).flatMap((table) => table.anchors),
 	])
 	for (const leadingTechLevel of techLevels) {
-		const assigned = GOVERNMENT.assign({
+		const { types: assigned, pending } = GOVERNMENT.assign({
 			leadingTechLevel,
 			seed: SEEDS[0],
 			seeds,
@@ -70,8 +70,21 @@ it("fills the apportioned family and type quotas when every realm is eligible", 
 		const quotas = new Map<GovernmentFamily, number>(
 			familyShares.map(({ column }, i) => [column, familyCounts[i]]),
 		)
+		expect(pending.reduce((sum, flag) => sum + flag, 0)).toBe(
+			quotas.get("theocracy"),
+		)
+		expect(
+			assigned.filter(
+				(index) => GOVERNMENT_CATALOG.familyOfIndex(index) === "theocracy",
+			),
+		).toHaveLength(0)
 		for (const [family, total] of quotas) {
-			if (family === "tribal" || family === "monarchy") continue
+			if (
+				family === "tribal" ||
+				family === "monarchy" ||
+				family === "theocracy"
+			)
+				continue
 			const shares = GOVERNMENT_TABLES.typeShares({ family, leadingTechLevel })
 			const expected = MATH.apportion({
 				shares: shares.map(({ share }) => share),
@@ -484,7 +497,7 @@ it("enforces the capital tech bounds across generated worlds", () => {
 			if (!nations || !population || !waterAccess)
 				throw new Error("Missing generated society")
 			expect(nations.count).toBeGreaterThan(0)
-			const first = GOVERNMENT.assign({
+			const { types: first } = GOVERNMENT.assign({
 				leadingTechLevel: targetTechLevel,
 				seed,
 				seeds: nations.seeds,

@@ -1,4 +1,7 @@
-import type { ComputeCulturesParams } from "@/model/history/sim/culture/types"
+import type {
+	ComputeCulturesParams,
+	CultureTraitsParams,
+} from "@/model/history/sim/culture/types"
 import { GENDER_SYSTEM } from "@/model/history/sim/gender-system"
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import { computePartitionBorderBlend } from "@/model/history/sim/partition-blend"
@@ -26,6 +29,15 @@ function computeCultures({
 		targetCount: Math.max(1, Math.floor(activeCount / 17)),
 		seed: seed + 4101,
 	})
+	return withCultureTraits({ partition, provinces, inhabited, seed })
+}
+
+function withCultureTraits({
+	partition,
+	provinces,
+	inhabited,
+	seed,
+}: CultureTraitsParams): GenesisPartition {
 	// Border-bleed stripes: a static approximation of the old per-tick
 	// culture-spread simulation (removed with the old history sim), computed
 	// once here at generation time directly over province adjacency.
@@ -52,4 +64,5 @@ function computeCultures({
 
 export const CULTURE = {
 	computeCultures,
+	withCultureTraits,
 }

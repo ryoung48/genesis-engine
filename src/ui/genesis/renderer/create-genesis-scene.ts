@@ -348,8 +348,8 @@ export function createGenesisScene(
 		context.weatherBadges = badges
 		requestRender()
 	}
-	function setHazardBadges(badges: MapBadge[] | null) {
-		context.hazardBadges = badges
+	function setPointBadges(badges: MapBadge[] | null) {
+		context.pointBadges = badges
 		requestRender()
 	}
 
@@ -472,7 +472,7 @@ export function createGenesisScene(
 		setViewMode,
 		setGridVisible,
 		setWeatherBadges,
-		setHazardBadges,
+		setPointBadges,
 		setMapCenterLongitude,
 		setMapProjectionLatitude,
 		commitMapCenterLongitude,

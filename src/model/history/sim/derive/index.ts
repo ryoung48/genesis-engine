@@ -3,14 +3,17 @@ import type {
 	DerivedSociety,
 	DeriveReligionMetadataParams,
 	DeriveSocietyParams,
+	ProjectReligionsParams,
+	ProvinceReligions,
 	ReligionMetadata,
+	RestrictGenderSystemsParams,
 } from "@/model/history/sim/derive/types"
 import { GENDER_SYSTEM } from "@/model/history/sim/gender-system"
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import { HERITAGE } from "@/model/history/sim/heritage"
 import { NATIONS } from "@/model/history/sim/nations"
+import { PEOPLES } from "@/model/history/sim/peoples"
 import { RELIGION } from "@/model/history/sim/religion"
-import { RELIGION_GENDER } from "@/model/history/sim/religion/gender"
 import { MATH } from "@/model/shared/math/core"
 import { TIMING } from "@/model/shared/timing"
 import { TECH_LEVEL } from "@/model/society/tech-level"
@@ -24,9 +27,9 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 	const { timings } = params
 	let cultures: DerivedSociety["cultures"]
 	let heritages: DerivedSociety["heritages"]
-	let religions: DerivedSociety["religions"]
-	let religionFamilies: DerivedSociety["religionFamilies"]
-	let religionFamilySources: DerivedSociety["religionFamilySources"]
+	let cultureReligions: DerivedSociety["cultureReligions"]
+	let cultureReligionFamilies: DerivedSociety["cultureReligionFamilies"]
+	let cultureReligionFamilySources: DerivedSociety["cultureReligionFamilySources"]
 	let nations: DerivedSociety["nations"]
 
 	const hasNations = TECH_LEVEL.hasNations({ leaderLevel: params.leaderLevel })
@@ -121,36 +124,60 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 							people > 0 ? 1 : 0,
 						)
 					: settledMask
-				cultures = CULTURE.computeCultures({
-					provinces: params.provinces!,
-					seed: params.seed,
-					settledMask,
-					inhabited,
-				})
-				heritages = HERITAGE.computeHeritages({
-					cultures: cultures!,
-					seed: params.seed,
-				})
-				religions = RELIGION.computeReligions({
-					cultures: cultures!,
-					seed: params.seed,
-				})
-				const families = RELIGION.computeReligionFamilies({
-					religions: religions!,
-					seed: params.seed,
-				})
-				religionFamilies = families.assignment
-				const religionSources = religions.seeds
-				const cultureSources = cultures.seeds
-				religionFamilySources = families.seeds.map(
-					(religion) => cultureSources[religionSources[religion]],
-				)
-				religions!.colors = GRAPH_PARTITION.deriveChildColors({
-					childCount: religions!.count,
-					childToParent: religionFamilies,
-					parentColors: families.colors,
-					seed: params.seed + 6281,
-				})
+				const { population } = params
+				if (!params.isEarthImport && population) {
+					const peoples = PEOPLES.derive({
+						travel: {
+							provinces: params.provinces!,
+							r_xyz: params.r_xyz,
+							radiusKm: params.planetRadiusKm,
+							topography: params.topography,
+							vegetation: params.vegetation,
+							coastal: params.coastal,
+							riverVisible: params.riverVisible,
+							wayOfLife: params.wayOfLife ?? undefined,
+						},
+						active: settledMask,
+						inhabited,
+						population,
+						seed: params.seed,
+					})
+					cultures = peoples.cultures
+					heritages = peoples.heritages
+				} else {
+					cultures = CULTURE.computeCultures({
+						provinces: params.provinces!,
+						seed: params.seed,
+						settledMask,
+						inhabited,
+					})
+					heritages = HERITAGE.computeHeritages({
+						cultures: cultures!,
+						seed: params.seed,
+					})
+				}
+				if (params.isEarthImport) {
+					cultureReligions = RELIGION.computeReligions({
+						cultures: cultures!,
+						seed: params.seed,
+					})
+					const families = RELIGION.computeReligionFamilies({
+						religions: cultureReligions!,
+						seed: params.seed,
+					})
+					cultureReligionFamilies = families.assignment
+					const religionSources = cultureReligions.seeds
+					const cultureSources = cultures.seeds
+					cultureReligionFamilySources = families.seeds.map(
+						(religion) => cultureSources[religionSources[religion]],
+					)
+					cultureReligions!.colors = GRAPH_PARTITION.deriveChildColors({
+						childCount: cultureReligions!.count,
+						childToParent: cultureReligionFamilies,
+						parentColors: families.colors,
+						seed: params.seed + 6281,
+					})
+				}
 				cultures!.colors = GRAPH_PARTITION.deriveChildColors({
 					childCount: cultures!.count,
 					childToParent: heritages!.assignment,
@@ -175,65 +202,105 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 		nations,
 		cultures,
 		heritages,
-		religions,
-		religionFamilies,
-		religionFamilySources,
+		cultureReligions,
+		cultureReligionFamilies,
+		cultureReligionFamilySources,
 	}
 }
 
 function deriveReligionMetadata({
 	society,
 	population,
-	urbanPopulation,
 	agrarianShare,
-	isEarthImport,
 	seed,
 }: DeriveReligionMetadataParams): ReligionMetadata {
-	const { cultures, religions, religionFamilies, religionFamilySources } =
-		society
-	if (!cultures || !religions || !religionFamilies || !religionFamilySources)
-		return { religionTypes: undefined, religionGender: undefined }
-	const sources = religionFamilySources.slice()
-	if (urbanPopulation) {
-		const largestUrbanPopulation = new Float32Array(sources.length)
-		for (let province = 0; province < urbanPopulation.length; province++) {
-			const urban = urbanPopulation[province]
-			if (urban <= 0) continue
-			const culture = cultures.assignment[province]
-			const family = religionFamilies[religions.assignment[culture]]
-			if (family >= 0 && urban > largestUrbanPopulation[family]) {
-				largestUrbanPopulation[family] = urban
-				sources[family] = province
-			}
-		}
-	}
+	const {
+		cultures,
+		cultureReligions,
+		cultureReligionFamilies,
+		cultureReligionFamilySources,
+	} = society
+	if (
+		!cultures ||
+		!cultureReligions ||
+		!cultureReligionFamilies ||
+		!cultureReligionFamilySources
+	)
+		return { religionTypes: undefined }
 	const religionTypes = RELIGION.assignReligionTypes({
-		religionFamilies,
-		familySourceProvinces: sources,
+		religionFamilies: cultureReligionFamilies,
+		familySourceProvinces: cultureReligionFamilySources,
 		provincePopulation: population?.population,
 		provinceTechLevel: population?.techLevel,
 		agrarianShare,
 		seed,
 	})
-	const religionGender = isEarthImport
-		? undefined
-		: RELIGION_GENDER.assign({
-				religionTypes,
-				religionFamilies,
-				familyCount: religionFamilySources.length,
-				seed,
-			})
-	if (cultures.genderSystems)
-		cultures.genderSystems = GENDER_SYSTEM.restrict({
-			systems: cultures.genderSystems,
-			cultureToReligion: religions.assignment,
-			religionGender,
-			seed,
-		})
-	return { religionTypes, religionGender }
+	return { religionTypes }
+}
+
+function projectReligions({
+	society,
+	provinces,
+	population,
+}: ProjectReligionsParams): ProvinceReligions {
+	const { cultures, cultureReligions, cultureReligionFamilies } = society
+	if (!provinces || !cultures || !cultureReligions || !cultureReligionFamilies)
+		return { religions: undefined, religionFamilies: undefined }
+	const assignment = new Int32Array(provinces.count).fill(-1)
+	for (let province = 0; province < provinces.count; province++) {
+		if (population && !(population.population[province] > 0)) continue
+		const culture = cultures.assignment[province]
+		if (culture >= 0)
+			assignment[province] = cultureReligions.assignment[culture]
+	}
+	const size = new Int32Array(cultureReligions.count)
+	for (const religion of assignment) if (religion >= 0) size[religion]++
+	const { adjOffset, adjList } = GRAPH_PARTITION.partitionAdjacency({
+		count: cultureReligions.count,
+		assignment,
+		adjOffset: provinces.adjOffset,
+		adjList: provinces.adjList,
+	})
+	return {
+		religions: {
+			assignment,
+			seeds: Int32Array.from(
+				cultureReligions.seeds,
+				(culture) => cultures.seeds[culture],
+			),
+			languageSeeds: cultureReligions.languageSeeds,
+			nameSeeds: cultureReligions.nameSeeds,
+			count: cultureReligions.count,
+			adjOffset,
+			adjList,
+			size,
+			colors: cultureReligions.colors,
+		},
+		religionFamilies: cultureReligionFamilies,
+	}
+}
+
+function restrictGenderSystems({
+	cultures,
+	religions,
+	religionGender,
+	seed,
+}: RestrictGenderSystemsParams): void {
+	if (!cultures?.genderSystems || !religions) return
+	cultures.genderSystems = GENDER_SYSTEM.restrict({
+		systems: cultures.genderSystems,
+		cultureToReligion: Int32Array.from(
+			cultures.seeds,
+			(province) => religions.assignment[province],
+		),
+		religionGender,
+		seed,
+	})
 }
 
 export const SIM_DERIVE = {
 	deriveSociety,
 	deriveReligionMetadata,
+	projectReligions,
+	restrictGenderSystems,
 }

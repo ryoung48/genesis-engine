@@ -1,6 +1,8 @@
 import type {
 	Distribution,
 	PercentileParams,
+	SizeDistribution,
+	SizeDistributionParams,
 	SpearmanParams,
 	WeightedPercentileParams,
 } from "@/test/history-run/report/statistics/types"
@@ -53,6 +55,18 @@ function weightedPercentile({
 	return values[order[order.length - 1]]
 }
 
+function sizeDistribution({ sizes }: SizeDistributionParams): SizeDistribution {
+	const at = (fraction: number) =>
+		REPORT_STATISTICS.percentile({ values: sizes, fraction })
+	return {
+		count: sizes.length,
+		mean: sizes.reduce((a, b) => a + b, 0) / Math.max(1, sizes.length),
+		median: at(0.5),
+		p10: at(0.1),
+		p90: at(0.9),
+	}
+}
+
 export const REPORT_STATISTICS = {
 	percentile({ values, fraction }: PercentileParams): number {
 		if (values.length === 0) return 0
@@ -67,4 +81,5 @@ export const REPORT_STATISTICS = {
 	},
 	spearman,
 	weightedPercentile,
+	sizeDistribution,
 }

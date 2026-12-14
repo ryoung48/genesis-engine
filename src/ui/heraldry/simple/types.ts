@@ -82,6 +82,7 @@ export interface FlagPaintParams {
 	design: FlagDesign
 	width: number
 	height: number
+	centerY: number
 }
 
 export interface FlagSize {

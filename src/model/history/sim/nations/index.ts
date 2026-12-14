@@ -217,7 +217,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 	const governmentType = new Uint8Array(provinceCount)
 	const nationColonizer = new Int32Array(nationCount).fill(-1)
 	const { leadingTechLevel } = params
-	const nationTypes = GOVERNMENT.assign({
+	const { types: nationTypes, pending: pendingTheocracy } = GOVERNMENT.assign({
 		seeds,
 		size,
 		leadingTechLevel,
@@ -255,6 +255,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		titles,
 		governmentType,
 		nationColonizer,
+		pendingTheocracy,
 	}
 }
 
