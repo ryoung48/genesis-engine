@@ -1,6 +1,7 @@
 import * as THREE from "three"
 import type { SpectralClass } from "@/model/celestial/star/types"
 import type { StarGlowMaterialInput } from "@/ui/genesis/renderer/types"
+import { loadBodyTexture } from "@/ui/genesis/solar-system/overlay/textures"
 
 // Hand-authored photosphere palette per spectral class: the fbm mixes
 // between `hot` (its brightest granules) and `mid`, then toward `deep` (its
@@ -125,10 +126,12 @@ export type StarSurfaceLayers = {
 }
 
 const STAR_VERTEX_SHADER = `
+	varying vec2 vSurfaceUv;
 	varying vec3 vNormalView;
 	varying vec3 vPosition;
 	varying vec3 vObjectPosition;
 	void main() {
+		vSurfaceUv = uv;
 		vNormalView = normalize(normalMatrix * normal);
 		// The article's own vNormalModel, under a clearer name: the fragment's
 		// place on the unrotated sphere. The surface shader samples its noise
@@ -300,8 +303,15 @@ export function buildStarSurfaceLayers(
 					),
 				)
 
+	const granules = cellularSurface
+		? null
+		: loadBodyTexture(
+				`${import.meta.env.BASE_URL}textures/celestial/generated/star-0.webp`,
+			)
+	if (granules) granules.wrapS = THREE.RepeatWrapping
 	const surface = new THREE.ShaderMaterial({
 		uniforms: {
+			granules: { value: granules },
 			time,
 			hotColor: { value: hotColor },
 			midColor: { value: midColor },
@@ -312,6 +322,8 @@ export function buildStarSurfaceLayers(
 		},
 		vertexShader: STAR_VERTEX_SHADER,
 		fragmentShader: `
+			uniform sampler2D granules;
+			varying vec2 vSurfaceUv;
 			uniform float time;
 			uniform vec3 hotColor;
 			uniform vec3 midColor;
@@ -346,10 +358,14 @@ export function buildStarSurfaceLayers(
 
 				float n = starFbm(st + q + vec3(1.82, 1.32, 1.09), noiseScale);
 
-				vec3 color = mix(midColor, hotColor, n * n);
-				color = mix(color, deepColor, q * 0.7);
-
-				gl_FragColor = vec4(gain * color, 1.);
+				vec2 drift = (q.xy - 0.4) * 0.028;
+				float grain = texture2D(granules, vSurfaceUv + drift).r;
+				float heat = 0.55 * grain + 0.85 * n;
+				vec3 color = mix(deepColor, midColor, smoothstep(0.24, 0.57, heat));
+				color = mix(color, hotColor, smoothstep(0.58, 0.94, heat));
+				float mu = max(0.0, dot(normalize(vNormalView), -normalize(vPosition)));
+				float limb = 0.48 + 0.52 * sqrt(mu);
+				gl_FragColor = vec4(gain * color * limb, 1.);
 			}
 		`,
 	})

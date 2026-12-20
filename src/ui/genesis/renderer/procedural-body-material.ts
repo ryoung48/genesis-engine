@@ -1,18 +1,15 @@
-import type * as THREE from "three"
+import * as THREE from "three"
 import type {
 	AtmosphereProfile,
 	OrbitBody,
 } from "@/model/celestial/orbit-body/types"
-import {
-	buildCloudBandMaterial,
-	swatchCloudBandPalette,
-} from "@/ui/genesis/renderer/cloud-band-material"
+import { HASH } from "@/model/shared/random/hash"
 import { DEFERRED_SHADERS } from "@/ui/genesis/renderer/deferred-shaders"
 import { buildRockyBodyLayers } from "@/ui/genesis/renderer/rocky-body"
-import type { RockyBodyStyle } from "@/ui/genesis/renderer/rocky-body/types"
 import { buildTectonicPlanetLayers } from "@/ui/genesis/renderer/tectonic-planet"
 import { tectonicBodyPlanetInput } from "@/ui/genesis/renderer/tectonic-planet/settings"
 import type { TectonicBodyAttributes } from "@/ui/genesis/renderer/tectonic-planet/types"
+import { loadBodyTexture } from "@/ui/genesis/solar-system/overlay/textures"
 
 // Map bodies are usually a few hundred pixels across at most, so a 512 face
 // (about 0.003 rad a texel) keeps them sharp at a quarter of the 1024 face's
@@ -28,7 +25,8 @@ const TECTONIC_SHADER_CLASSES: ReadonlySet<string> = new Set([
 
 export interface ProceduralBodyMaterialInput {
 	seed: number
-	body: Pick<OrbitBody, "classification"> & TectonicBodyAttributes
+	body: Pick<OrbitBody, "classification" | "diameterKm"> &
+		TectonicBodyAttributes
 	swatchHex: number
 }
 
@@ -43,9 +41,16 @@ function hasThinAtmosphere(
 export function buildProceduralBodyMaterial(
 	input: ProceduralBodyMaterialInput,
 ): THREE.MeshStandardMaterial {
-	const material = TECTONIC_SHADER_CLASSES.has(input.body.classification ?? "")
-		? buildTectonicBody(input)
-		: selectProceduralBodyMaterial(input)
+	const classification = input.body.classification ?? ""
+	if (
+		!TECTONIC_SHADER_CLASSES.has(classification) &&
+		classification !== "meltball"
+	)
+		return buildMappedBody(input)
+	const material =
+		classification !== "meltball"
+			? buildTectonicBody(input)
+			: buildMoltenBody(input)
 	DEFERRED_SHADERS.mark({
 		material,
 		deferral: { kind: "stand-in", color: input.swatchHex, lit: true },
@@ -73,41 +78,66 @@ function buildTectonicBody(
 	return layers.surface
 }
 
-function selectProceduralBodyMaterial(
+function buildMoltenBody(
 	input: ProceduralBodyMaterialInput,
 ): THREE.MeshStandardMaterial {
-	const { seed, swatchHex } = input
-	const { classification, atmosphere } = input.body
-	const cloudy = (style: "cloudy" | "banded" | "venusian") =>
-		buildCloudBandMaterial({
-			seed,
-			style,
-			palette: swatchCloudBandPalette({ hex: swatchHex }),
-		})
-	const cratered = (style: RockyBodyStyle) => {
-		const layers = buildRockyBodyLayers({
-			style,
-			seed,
-			hex: swatchHex,
-			terrainMapSize: MAP_ROCKY_MAP_SIZE,
-		})
-		DEFERRED_SHADERS.markPrepare({
-			material: layers.surface,
-			prepare: layers.bake,
-		})
-		return layers.surface
-	}
+	const layers = buildRockyBodyLayers({
+		style: "molten",
+		seed: input.seed,
+		hex: input.swatchHex,
+		terrainMapSize: MAP_ROCKY_MAP_SIZE,
+	})
+	DEFERRED_SHADERS.markPrepare({
+		material: layers.surface,
+		prepare: layers.bake,
+	})
+	return layers.surface
+}
 
-	// Panthalassic is always a full ocean world regardless of atmosphere, so
-	// it always keeps the cloudy look -- helian is not (a thin/trace/vacuum
-	// atmosphere reads as a bare rock, same as any other classification), so
-	// it falls through to the shared atmosphere check below instead.
-	if (classification === "panthalassic") return cloudy("cloudy")
-	if (classification === "jovian") return cloudy("banded")
-	if (classification === "telluric") return cloudy("venusian")
-	if (classification === "meltball") return cratered("molten")
-	if (classification === "rockball") return cratered("cratered")
-	if (classification === "snowball" && hasThinAtmosphere(atmosphere))
-		return cratered("icy")
-	return hasThinAtmosphere(atmosphere) ? cratered("martian") : cloudy("cloudy")
+const variantCounts = { giant: 20, ice: 10, rock: 10, dust: 10, cloud: 5 }
+
+function surfaceKind({
+	classification,
+	atmosphere,
+}: ProceduralBodyMaterialInput["body"]) {
+	if (classification === "jovian") return "giant"
+	if (classification === "rockball" || classification === "asteroid")
+		return "rock"
+	if (classification === "snowball") return "ice"
+	if (
+		classification === "panthalassic" ||
+		classification === "telluric" ||
+		!hasThinAtmosphere(atmosphere)
+	)
+		return "cloud"
+	return "dust"
+}
+
+function buildMappedBody({
+	body,
+	seed,
+	swatchHex,
+}: ProceduralBodyMaterialInput): THREE.MeshStandardMaterial {
+	const kind = surfaceKind(body)
+	const channel = Math.round(body.diameterKm * 1000)
+	const variant = Math.floor(
+		HASH.unit({ seed, channel, salt: 0 }) * variantCounts[kind],
+	)
+	const map = loadBodyTexture(
+		`${import.meta.env.BASE_URL}textures/celestial/generated/${kind}-${variant}.webp`,
+	)
+	map.wrapS = THREE.RepeatWrapping
+	const color = new THREE.Color(swatchHex).lerp(
+		new THREE.Color(0xffffff),
+		kind === "giant" ? 0.32 : 0.62,
+	)
+	color.offsetHSL((HASH.unit({ seed, channel, salt: 1 }) - 0.5) * 0.08, 0, 0)
+	const solid = kind !== "giant" && kind !== "cloud"
+	return new THREE.MeshStandardMaterial({
+		map,
+		color,
+		roughness: 1,
+		bumpMap: solid ? map : null,
+		bumpScale: kind === "ice" ? 0.0015 : 0.003,
+	})
 }

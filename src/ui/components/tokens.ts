@@ -217,7 +217,13 @@ export const uiTokens = {
 		note: "font-mono text-[8px] leading-relaxed text-slate-400",
 		page: "space-y-2 overflow-x-hidden",
 		featureHeader: "border-t-2",
+		jumpControl:
+			"relative inline-flex w-fit items-center text-[9px] text-slate-600 underline decoration-dotted underline-offset-2 hover:text-slate-900 focus-within:outline",
 		headerArms: "h-10 w-auto shrink-0",
+		inlineEmblem: "size-5 shrink-0",
+		relatedEmblem: "size-3.5 shrink-0",
+		valueIcon:
+			"inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-current/10 align-middle ring-1 ring-inset ring-current/30 [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:fill-[color-mix(in_srgb,currentColor_75%,black)]",
 		headerMeta:
 			"flex min-w-0 flex-wrap items-baseline gap-x-2 [&_button:hover]:text-white [&_button:focus-visible]:text-white",
 		headerBack: "max-w-full hover:text-white focus-visible:text-white",

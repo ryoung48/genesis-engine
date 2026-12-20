@@ -675,61 +675,28 @@ export function buildSolarSystemOverlay(
 					? FULL_OCEAN_COLOR
 					: (CLASSIFICATION_COLOR[body.classification] ??
 						(body.isMainWorld ? MAIN_WORLD_COLOR : ROCKY_SIBLING_COLOR))
-		// Bodies without authored photos use shaders in Sol too.
-		const usesProceduralMaterial =
-			isHelian || isPanthalassic || proceduralSystem || !texturePath
-		const material = usesProceduralMaterial
-			? buildProceduralBodyMaterial({
+		const authoredMap =
+			!proceduralSystem && !isHelian && !isPanthalassic && texturePath
+				? loadBodyTexture(texturePath)
+				: null
+		const surfaceMap = mainWorldSatelliteMap ?? authoredMap
+		const material = surfaceMap
+			? new THREE.MeshStandardMaterial({ map: surfaceMap, roughness: 1 })
+			: buildProceduralBodyMaterial({
 					seed: body.idx,
 					body,
 					swatchHex: bodySwatchHex,
 				})
-			: mainWorldSatelliteMap
-				? new THREE.MeshStandardMaterial({
-						map: mainWorldSatelliteMap,
-						roughness: 1,
-						metalness: 0,
-					})
-				: texturePath
-					? new THREE.MeshStandardMaterial({
-							map: loadBodyTexture(texturePath),
-							roughness: 1,
-							metalness: 0,
-						})
-					: isGasGiant
-						? new THREE.MeshStandardMaterial({
-								map: loadBodyTexture(
-									"/textures/celestial/sol/jupiter/2k_jupiter.jpg",
-								),
-								roughness: 1,
-								metalness: 0,
-							})
-						: new THREE.MeshStandardMaterial({
-								color: bodySwatchHex,
-								roughness: 0.9,
-								metalness: 0,
-							})
 		const mesh = new THREE.Mesh(bodyGeometryForTier(0), material)
-		// SphereGeometry's poles sit on �Y, but this scene's equatorial plane is
-		// XY (Z-north) - a body needs this quarter-turn to bring its geometry
-		// pole (and texture "north") onto world +Z. Every downstream rotation
-		// system assumes it: the sidereal spin axis (bodySpinAxis = local Y,
-		// applied after baseQuaternion), the axial-tilt axis (an in-plane
-		// perifocal vector), and solarLockedSpinAngle (which works in the
-		// geometry-local frame via inverseBaseQuat). Cloud-band meshes band
-		// their noise about object-space Y, so this same turn also carries
-		// those bands onto north - they stay latitudinal, just correctly
-		// oriented. Untextured solid-color rocky spheres have no visible poles
-		// and no locked face to show, so they're left alone.
-		if (isGasGiant || texturePath || usesProceduralMaterial)
-			mesh.rotation.x = Math.PI / 2
+		// SphereGeometry uses Y north while the orbital plane uses Z north.
+		mesh.rotation.x = Math.PI / 2
 		mesh.scale.setScalar(sceneRadius)
 		bodyGroup.add(mesh)
 		let cloudsMesh: THREE.Mesh | undefined
 		// The procedural cloud-band mesh already bakes its own banding into the
 		// surface -- a separate translucent cloud-texture shell on top of it
 		// just muddies that, so it's skipped whenever the body renders one.
-		if (body.cloudsTexturePath && !usesProceduralMaterial) {
+		if (body.cloudsTexturePath && surfaceMap) {
 			const cloudsTexture = loadBodyTexture(body.cloudsTexturePath)
 			// boostCloudAlphaMap below flips its V sample to match a texture
 			// stored north-row-first (see cloud-material.ts); loadBodyTexture

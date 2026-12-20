@@ -6,22 +6,20 @@ interface EntityChipProps {
 	name: string
 	color: string | null
 	onClick?: () => void
-	/** Marks an associate/non-genuine mention (e.g. a nation merely holding
-	 * enclave territory of an organization) with a striped swatch instead of
-	 * a solid one. */
+
+	// [JUSTIFICATION] Stripes mark indirect associations.
 	striped?: boolean
-	/** Visually de-emphasizes a chip that isn't currently active/relevant
-	 * (e.g. a war participant who hasn't joined yet at the selected date). */
+
+	// [JUSTIFICATION] Inactive entries are dimmed.
 	dimmed?: boolean
 	// [JUSTIFICATION] Only lead entities in a list are emphasized.
 	emphasized?: boolean
 	title?: string
+	// [JUSTIFICATION] Emblems replace the swatch on related wiki entries.
+	leading?: React.ReactNode
 	trailing?: React.ReactNode
 }
 
-/** Swatch + name chip, optionally clickable -- the shared shape behind every
- * nation/culture/religion/org/war "link" rendered across the wiki pages and
- * timeline text. */
 export const EntityChip: React.FC<EntityChipProps> = ({
 	name,
 	color,
@@ -30,16 +28,19 @@ export const EntityChip: React.FC<EntityChipProps> = ({
 	dimmed,
 	emphasized,
 	title,
+	leading,
 	trailing,
 }) => {
 	const content = (
 		<>
-			<Swatch
-				color={color}
-				striped={striped}
-				stripeBackground="transparent"
-				className="shrink-0"
-			/>
+			{leading ?? (
+				<Swatch
+					color={color}
+					striped={striped}
+					stripeBackground="transparent"
+					className="shrink-0"
+				/>
+			)}
 			<span className={emphasized ? "font-semibold" : undefined}>{name}</span>
 			{trailing}
 		</>

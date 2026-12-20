@@ -102,4 +102,4 @@ function paint({ ctx, seed, width, height, hue }: HeraldryPaintParams) {
 	ctx.restore()
 }
 
-export const IDENTICON_HERALDRY = { paint, style, color }
+export const IDENTICON_HERALDRY = { paint, style, color, configuration }

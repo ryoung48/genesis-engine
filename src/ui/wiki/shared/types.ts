@@ -1,3 +1,9 @@
+import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
+
+export interface TechLevelJumpProps {
+	editor: NonNullable<StatEntry["editor"]>
+}
+
 export interface WikiTableCell {
 	text: string
 	sortValue: number | string
@@ -42,6 +48,8 @@ export interface WikiDirectoryChip {
 }
 
 export interface WikiDirectoryProps {
+	// [JUSTIFICATION] Only cultures and religions have directory emblems.
+	emblem?: "culture" | "religion"
 	title: string
 	entries: WikiDirectoryChip[]
 	emptyMessage: string
@@ -51,6 +59,17 @@ export interface WikiHelpTerm {
 	label: string
 	description: string
 	color: string
+}
+
+export interface WikiValueIconProps {
+	label: string
+	color: string
+}
+export interface WikiEmblemProps {
+	color: string
+	size: "header" | "inline"
+	kind: "culture" | "religion" | "language"
+	name: string
 }
 
 export interface WikiHelpTermRowProps {

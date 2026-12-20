@@ -1,11 +1,12 @@
-import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { uiPalette, uiTokens } from "@/ui/components/tokens"
 import type { ReligionWikiPageProps } from "@/ui/wiki/religion/types"
 import { WikiDirectory } from "@/ui/wiki/shared/WikiDirectory"
+import { WikiEmblem } from "@/ui/wiki/shared/WikiEmblem"
 import { WikiHelpTermRow } from "@/ui/wiki/shared/WikiHelpTermRow"
 import { WikiSection } from "@/ui/wiki/shared/WikiTimeline"
+import { WikiValueIcon } from "@/ui/wiki/shared/WikiValueIcon"
 
 export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
 	const hasFamilyVariants = religion.doctrineGroups.some(({ doctrines }) =>
@@ -16,6 +17,14 @@ export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
 			<WikiPageHeader
 				title={religion.name}
 				accent={religion.color}
+				crest={
+					<WikiEmblem
+						kind="religion"
+						size="header"
+						color={religion.color}
+						name={religion.name}
+					/>
+				}
 				back={{ label: religion.planetTitle, onClick: religion.onBack }}
 				meta={
 					<>
@@ -45,7 +54,10 @@ export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
 							<ul className={uiTokens.wiki.entityList}>
 								{traits.map((trait) => (
 									<li key={trait}>
-										<EntityChip name={trait} color={color} />
+										<span className="inline-flex items-center gap-1">
+											<WikiValueIcon label={trait} color={color} />
+											{trait}
+										</span>
 									</li>
 								))}
 							</ul>
@@ -73,6 +85,7 @@ export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
 									<div key={label} className={uiTokens.wiki.detailRow}>
 										<dt className={uiTokens.wiki.detailTerm}>{label}</dt>
 										<dd className={uiTokens.wiki.detailValue}>
+											<WikiValueIcon label={value} color={religion.color} />{" "}
 											{value}
 											{differsFromFamily ? (
 												<span className="ml-1.5 inline-block">
@@ -93,6 +106,7 @@ export function ReligionWikiPage({ religion }: ReligionWikiPageProps) {
 				</div>
 			</WikiSection>
 			<WikiDirectory
+				emblem="religion"
 				title="Related religions"
 				entries={religion.siblings}
 				emptyMessage="No sibling religions"

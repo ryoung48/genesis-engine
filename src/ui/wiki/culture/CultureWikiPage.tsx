@@ -1,10 +1,10 @@
 import { FloatingTooltip } from "@/ui/components/composites/FloatingTooltip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
 import { Surface } from "@/ui/components/primitives/Surface"
-import { Swatch } from "@/ui/components/primitives/Swatch"
 import { uiTokens } from "@/ui/components/tokens"
 import type { CultureWikiPageProps } from "@/ui/wiki/culture/types"
 import { WikiDirectory } from "@/ui/wiki/shared/WikiDirectory"
+import { WikiEmblem } from "@/ui/wiki/shared/WikiEmblem"
 import { WikiHelpTermRow } from "@/ui/wiki/shared/WikiHelpTermRow"
 
 export function CultureWikiPage({ culture }: CultureWikiPageProps) {
@@ -14,6 +14,14 @@ export function CultureWikiPage({ culture }: CultureWikiPageProps) {
 			<WikiPageHeader
 				title={culture.name}
 				accent={culture.color}
+				crest={
+					<WikiEmblem
+						kind="culture"
+						size="header"
+						color={culture.color}
+						name={culture.name}
+					/>
+				}
 				back={{ label: culture.planetTitle, onClick: culture.onBack }}
 				meta={<span>{culture.heritageName}</span>}
 			/>
@@ -25,6 +33,12 @@ export function CultureWikiPage({ culture }: CultureWikiPageProps) {
 							<h2 className={uiTokens.type.titleSm}>Language</h2>
 							<p className={uiTokens.wiki.entityList}>
 								<span className="inline-flex items-center gap-1">
+									<WikiEmblem
+										kind="language"
+										size="inline"
+										name={language.name}
+										color={language.color}
+									/>
 									{language.adopted ? (
 										<FloatingTooltip
 											content={
@@ -43,9 +57,7 @@ export function CultureWikiPage({ culture }: CultureWikiPageProps) {
 												≠
 											</span>
 										</FloatingTooltip>
-									) : (
-										<Swatch color={language.color} className="shrink-0" />
-									)}
+									) : null}
 									{language.name}
 								</span>
 							</p>
@@ -55,6 +67,7 @@ export function CultureWikiPage({ culture }: CultureWikiPageProps) {
 				</div>
 			</Surface>
 			<WikiDirectory
+				emblem="culture"
 				title="Related cultures"
 				entries={culture.siblings}
 				emptyMessage="No sibling cultures"

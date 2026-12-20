@@ -1,7 +1,7 @@
 import { FloatingTooltip } from "@/ui/components/composites/FloatingTooltip"
-import { Swatch } from "@/ui/components/primitives/Swatch"
 import { uiTokens } from "@/ui/components/tokens"
 import type { WikiHelpTermRowProps } from "@/ui/wiki/shared/types"
+import { WikiValueIcon } from "@/ui/wiki/shared/WikiValueIcon"
 
 export function WikiHelpTermRow({ title, terms }: WikiHelpTermRowProps) {
 	if (terms.length === 0) return null
@@ -17,7 +17,7 @@ export function WikiHelpTermRow({ title, terms }: WikiHelpTermRowProps) {
 							}
 						>
 							<span className="inline-flex items-center gap-1">
-								<Swatch color={color} className="shrink-0" />
+								<WikiValueIcon label={label} color={color} />
 								<span className={uiTokens.wiki.helpTerm}>{label}</span>
 							</span>
 						</FloatingTooltip>

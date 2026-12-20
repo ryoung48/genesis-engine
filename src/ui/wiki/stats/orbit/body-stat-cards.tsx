@@ -14,7 +14,6 @@ import type {
 } from "@/model/celestial/planet/environment/temperature/types"
 import type { SystemBody } from "@/model/celestial/system/types"
 import type { SurfaceTidesBreakdown } from "@/model/climate/ocean/tides/tidal-schedule/types"
-import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { TraceTooltipContent } from "@/ui/components/composites/TraceTooltipContent"
 import { Slider } from "@/ui/components/primitives/Slider"
@@ -73,6 +72,7 @@ import {
 	massColor,
 	orbitalPeriodColor,
 } from "@/ui/wiki/stats/orbit/stat-colors"
+import { TechLevelJump } from "@/ui/wiki/stats/orbit/TechLevelJump"
 import {
 	buildDayLengthStats,
 	buildDirectionalAngleEditorConfig,
@@ -596,7 +596,8 @@ function buildBodyStats({
 						label: "Tech Level",
 						valuePrefix: techLevelEditor.value.toFixed(2),
 						swatchColor: rgbToCss(techLevelColor(techLevelEditor.value)),
-						value: ` · ${TECH_LEVEL.describe({ techLevel: techLevelEditor.value })}`,
+						value: "",
+						valueAction: <TechLevelJump editor={techLevelEditor} />,
 						editor: techLevelEditor,
 					},
 				]
