@@ -45,3 +45,8 @@ export interface ExportRendererLike {
 		buffer: Uint8Array,
 	) => void
 }
+
+export interface SameFloatsParams {
+	a: Float32Array | null
+	b: Float32Array | null
+}

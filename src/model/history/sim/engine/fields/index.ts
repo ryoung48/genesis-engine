@@ -1,4 +1,5 @@
 import { PROVINCE_STATUS } from "@/model/history/record/status"
+import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { RELATION_CODE } from "@/model/history/sim/engine/fields/relation-code"
 import type {
 	DispSetParams,
@@ -9,7 +10,6 @@ import type {
 	RelSetParams,
 } from "@/model/history/sim/engine/fields/types"
 import { JOURNAL } from "@/model/history/sim/engine/journal"
-import { MILITARY } from "@/model/history/sim/engine/military"
 import type {
 	Disposition,
 	Relation,
@@ -42,8 +42,8 @@ const prov = {
 				)
 			}
 			if (state.parentCurrent[p] !== value) {
-				MILITARY.beforeProvinceMutation({ state, p })
-				if (value >= 0) MILITARY.beforeProvinceMutation({ state, p: value })
+				ECONOMY.invalidate({ state, p })
+				if (value >= 0) ECONOMY.invalidate({ state, p: value })
 				JOURNAL.parent({
 					state,
 					province: p,
@@ -52,7 +52,6 @@ const prov = {
 				})
 				state.parentCurrent[p] = value
 				state.hierarchyDirty = true
-				MILITARY.afterMutation({ state })
 			}
 		},
 	},
@@ -66,12 +65,11 @@ const prov = {
 		set: ({ state, p, value }: ProvSetParams) => {
 			const before = prov.status.get({ state, p })
 			if (before === value) return
-			MILITARY.beforeProvinceMutation({ state, p })
+			ECONOMY.invalidate({ state, p })
 			JOURNAL.status({ state, province: p, before, after: value })
 			state.uninhabited[p] = value === PROVINCE_STATUS.code.uninhabited ? 1 : 0
 			state.stateless[p] = value === PROVINCE_STATUS.code.state ? 0 : 1
 			state.hierarchyDirty = true
-			MILITARY.afterMutation({ state })
 		},
 	},
 	assignment: {
@@ -84,51 +82,42 @@ const prov = {
 		rural: {
 			get: ({ state, p }: ProvGetParams) => state.popRuralCurrent[p],
 			set: ({ state, p, value }: ProvSetParams) => {
-				MILITARY.beforeProvinceMutation({ state, p })
+				ECONOMY.invalidate({ state, p })
 				state.popRuralCurrent[p] = value
-				MILITARY.afterMutation({ state })
 			},
 		},
 		urban: {
 			get: ({ state, p }: ProvGetParams) => state.popUrbanCurrent[p],
 			set: ({ state, p, value }: ProvSetParams) => {
-				MILITARY.beforeProvinceMutation({ state, p })
+				ECONOMY.invalidate({ state, p })
 				state.popUrbanCurrent[p] = value
-				MILITARY.afterMutation({ state })
 			},
 		},
 	},
 	development: {
 		get: ({ state, p }: ProvGetParams) => state.developmentCurrent[p],
 		set: ({ state, p, value }: ProvSetParams) => {
-			MILITARY.beforeProvinceMutation({ state, p })
 			state.developmentCurrent[p] = value
-			MILITARY.afterMutation({ state })
 		},
 	},
 	techLevel: {
 		get: ({ state, p }: ProvGetParams) => state.techLevelCurrent[p],
 		set: ({ state, p, value }: ProvSetParams) => {
-			MILITARY.beforeProvinceMutation({ state, p })
+			ECONOMY.invalidate({ state, p })
 			state.techLevelCurrent[p] = value
-			MILITARY.afterMutation({ state })
 		},
 	},
 	treasury: {
 		get: ({ state, p }: ProvGetParams) => state.treasuryCurrent[p],
 		set: ({ state, p, value }: ProvSetParams) => {
-			MILITARY.beforeMutation({ state, nation: p })
 			state.treasuryCurrent[p] = value
-			MILITARY.afterMutation({ state })
 		},
 	},
 	government: {
 		get: ({ state, p }: ProvGetParams) => state.governmentType[p],
 		set: ({ state, p, value }: ProvSetParams) => {
-			MILITARY.beforeMutation({ state, nation: p })
 			state.governmentType[p] = value
-			state.realmCache.clear()
-			MILITARY.afterMutation({ state })
+			ECONOMY.invalidate({ state, p })
 		},
 	},
 	revenue: {
@@ -247,45 +236,38 @@ const rel = {
 	get: ({ state, a, b }: RelGetParams): Relation =>
 		decodeRelation(state.relationsCurrent[a * state.P + b]),
 	set: ({ state, a, b, rel }: RelSetParams): void => {
-		MILITARY.mutate({
-			state,
-			action: () => {
-				const forwardKey = relationKey({ state, a, b })
-				const backwardKey = relationKey({ state, a: b, b: a })
-				const flipped = flipRelation(rel)
-				if (state.relationsCurrent[forwardKey] !== RELATION_CODE[flipped])
-					JOURNAL.relation({
-						state,
-						x: a,
-						y: b,
-						before: state.relationsCurrent[forwardKey],
-						after: RELATION_CODE[flipped],
-					})
-				if (state.relationsCurrent[backwardKey] !== RELATION_CODE[rel])
-					JOURNAL.relation({
-						state,
-						x: b,
-						y: a,
-						before: state.relationsCurrent[backwardKey],
-						after: RELATION_CODE[rel],
-					})
-				state.militaryDiplomacyDirty = true
-				state.relationVersion++
-				state.militaryDiplomacyNations.add(a).add(b)
-				state.relationsCurrent[forwardKey] = RELATION_CODE[flipped]
-				state.relationsCurrent[backwardKey] = RELATION_CODE[rel]
-				const held =
-					rel !== "NONE" ||
-					state.dispositionsCurrent[forwardKey] !== DISPOSITION_CODE.NEUTRAL
-				if (held) {
-					state.relationColumns[a].add(b)
-					state.relationColumns[b].add(a)
-				} else {
-					state.relationColumns[a].delete(b)
-					state.relationColumns[b].delete(a)
-				}
-			},
-		})
+		const forwardKey = relationKey({ state, a, b })
+		const backwardKey = relationKey({ state, a: b, b: a })
+		const flipped = flipRelation(rel)
+		if (state.relationsCurrent[forwardKey] !== RELATION_CODE[flipped])
+			JOURNAL.relation({
+				state,
+				x: a,
+				y: b,
+				before: state.relationsCurrent[forwardKey],
+				after: RELATION_CODE[flipped],
+			})
+		if (state.relationsCurrent[backwardKey] !== RELATION_CODE[rel])
+			JOURNAL.relation({
+				state,
+				x: b,
+				y: a,
+				before: state.relationsCurrent[backwardKey],
+				after: RELATION_CODE[rel],
+			})
+		state.relationVersion++
+		state.relationsCurrent[forwardKey] = RELATION_CODE[flipped]
+		state.relationsCurrent[backwardKey] = RELATION_CODE[rel]
+		const held =
+			rel !== "NONE" ||
+			state.dispositionsCurrent[forwardKey] !== DISPOSITION_CODE.NEUTRAL
+		if (held) {
+			state.relationColumns[a].add(b)
+			state.relationColumns[b].add(a)
+		} else {
+			state.relationColumns[a].delete(b)
+			state.relationColumns[b].delete(a)
+		}
 	},
 } as const
 
@@ -293,34 +275,27 @@ const disp = {
 	get: ({ state, a, b }: RelGetParams): Disposition =>
 		decodeDisposition(state.dispositionsCurrent[relationKey({ state, a, b })]),
 	set: ({ state, a, b, disposition, cause }: DispSetParams): void => {
-		MILITARY.mutate({
-			state,
-			action: () => {
-				const forward = relationKey({ state, a, b })
-				const backward = relationKey({ state, a: b, b: a })
-				const before = decodeDisposition(state.dispositionsCurrent[forward])
-				if (before === disposition) return
-				state.militaryDiplomacyDirty = true
-				state.militaryDiplomacyNations.add(a).add(b)
-				const code = DISPOSITION_CODE[disposition]
-				state.dispositionsCurrent[forward] = code
-				state.dispositionsCurrent[backward] = code
-				const held =
-					code !== DISPOSITION_CODE.NEUTRAL ||
-					state.relationsCurrent[forward] !== RELATION_CODE.NONE
-				if (held) {
-					state.relationColumns[a].add(b)
-					state.relationColumns[b].add(a)
-				} else {
-					state.relationColumns[a].delete(b)
-					state.relationColumns[b].delete(a)
-				}
-				state.events.push({
-					tag: "disposition changed",
-					time: state.time,
-					data: { a, b, before, after: disposition, cause },
-				})
-			},
+		const forward = relationKey({ state, a, b })
+		const backward = relationKey({ state, a: b, b: a })
+		const before = decodeDisposition(state.dispositionsCurrent[forward])
+		if (before === disposition) return
+		const code = DISPOSITION_CODE[disposition]
+		state.dispositionsCurrent[forward] = code
+		state.dispositionsCurrent[backward] = code
+		const held =
+			code !== DISPOSITION_CODE.NEUTRAL ||
+			state.relationsCurrent[forward] !== RELATION_CODE.NONE
+		if (held) {
+			state.relationColumns[a].add(b)
+			state.relationColumns[b].add(a)
+		} else {
+			state.relationColumns[a].delete(b)
+			state.relationColumns[b].delete(a)
+		}
+		state.events.push({
+			tag: "disposition changed",
+			time: state.time,
+			data: { a, b, before, after: disposition, cause },
 		})
 	},
 } as const

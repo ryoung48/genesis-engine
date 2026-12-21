@@ -8,7 +8,6 @@ import type {
 	UrbanizationParams,
 } from "@/model/history/sim/engine/events/population/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
-import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
 import { TECH_CENSUS } from "@/model/history/sim/engine/tech-census"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
@@ -162,7 +161,6 @@ function initPopulation({
 
 function runPopulation({ state, previousTime }: RunPopulationParams): void {
 	state.censusVersion++
-	MILITARY.beforeCensus({ state })
 	const yearFraction = (state.time - previousTime) / STATE.yearMs
 
 	settle({ state })
@@ -196,9 +194,5 @@ function runPopulation({ state, previousTime }: RunPopulationParams): void {
 
 export const POPULATION = {
 	initPopulation,
-	runPopulation: (params: RunPopulationParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => runPopulation(params),
-		}),
+	runPopulation,
 }

@@ -28,6 +28,13 @@ export interface NextBattleTimeParams {
 	rng: SharedRng
 }
 
+export interface ArrivalParams {
+	state: HistoryState
+	war: War
+	attacker: number
+	province: number
+}
+
 export interface FindInvasionTargetParams {
 	state: HistoryState
 	war: War

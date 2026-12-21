@@ -3,12 +3,16 @@ import { CONQUEST } from "@/model/history/sim/engine/events/battle/conquest"
 import { BATTLE_KIND } from "@/model/history/sim/engine/events/battle/kind"
 import { PEACE } from "@/model/history/sim/engine/events/peace"
 import { SIEGE } from "@/model/history/sim/engine/events/siege"
+import { SIEGE_TROOPS } from "@/model/history/sim/engine/events/siege/troops"
 import type { Siege } from "@/model/history/sim/engine/events/siege/types"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
+import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import type { ClashResult } from "@/model/history/sim/engine/military/types"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { SIEGE_FIXTURE } from "@/test/history-run/fixtures/siege"
 
 let state: HistoryState
@@ -18,8 +22,7 @@ function fixture(): void {
 	;({ state, war, caps } = SIEGE_FIXTURE.create())
 }
 function start(): Siege {
-	const siege = SIEGE.prepare({ state, war, attacker: 0, province: 1 })
-	if (!siege) throw new Error("ineligible fixture")
+	const siege = SIEGE_FIXTURE.regulars({ state, war, attacker: 0, province: 1 })
 	SIEGE.begin({ state, war, siege })
 	return siege
 }
@@ -71,14 +74,41 @@ describe("siege phases", () => {
 	}) => {
 		const siege = start()
 		phase([0.99, (roll - 0.5) / 20])
-		expect(siege.garrison[1].levy).toBeCloseTo(garrison)
-		expect(war.deployed[0].levy).toBeCloseTo(camp)
+		expect(siege.garrison[1]).toBeCloseTo(garrison)
+		expect(state.armyCurrent[0]).toBeCloseTo(camp)
 		const note = state.events.find((n) => n.data.beat === beat)
 		expect(note).toBeDefined()
 		expect(note?.data.deployedTroops).toEqual([
-			war.deployed[0].levy,
-			war.deployed[1].levy,
+			state.armyCurrent[0],
+			state.armyCurrent[1],
 		])
+	})
+	it.each([
+		{ lead: 1, edge: 3 },
+		{ lead: 0.4, edge: 1 },
+		{ lead: 0, edge: 0 },
+		{ lead: -0.5, edge: -1 },
+		{ lead: -1, edge: -3 },
+		{ lead: 4, edge: 3 },
+	])("gives a besieger $lead TL ahead of the walls an edge of $edge", ({
+		lead,
+		edge,
+	}) => {
+		expect(TECH_EFFECTS.siegeEdge({ besieger: 3 + lead, site: 3 })).toBe(edge)
+	})
+	it("adds the edge over the defending realm's TL to the phase roll", () => {
+		const siege = start()
+		caps = [caps[0], caps[0] - 1]
+		phase([0.99, (13 - 0.5) / 20])
+		expect(siege.breaches).toBe(1)
+		expect(siege.shortages).toEqual([])
+	})
+	it("moves the war's front to the besieged province", () => {
+		expect(war.front).toBe(-1)
+		state.time += 86400000
+		start()
+		expect(war.front).toBe(1)
+		expect(war.frontTime).toBe(state.time)
 	})
 	it("does not repeat a shortage and counts unlogged stalemate phases", () => {
 		const siege = start()
@@ -106,7 +136,7 @@ describe("siege phases", () => {
 	])("resolves an empty garrison before gates, shortage=%s", (shortage) => {
 		const siege = start()
 		if (shortage) siege.shortages.push("food")
-		war.deployed[1] = { levy: 0, regular: 0 }
+		state.armyCurrent[1] = 0
 		const rng = scripted([])
 		const random = vi.spyOn(rng, "random")
 		SIEGE.tick({ state, warIdx: 0, rng })
@@ -115,29 +145,26 @@ describe("siege phases", () => {
 	})
 	it("lifts when both sides are empty", () => {
 		start()
-		war.deployed[0].levy = 0
-		war.deployed[1].levy = 0
+		state.armyCurrent[0] = 0
+		state.armyCurrent[1] = 0
 		phase([])
 		expect(result()?.reason).toBe("besiegers spent")
 	})
-	it("clamps and drops garrison members after allocation and membership changes", () => {
+	it("clamps and drops garrison members after army and membership changes", () => {
 		const siege = start()
-		siege.garrison[5] = { levy: 100, regular: 10 }
-		war.deployed[1] = { levy: 40, regular: 0 }
+		siege.garrison[5] = 110
+		state.armyCurrent[1] = 40
 		phase([0.99, 0])
-		expect(siege.garrison).toEqual({ 1: { levy: 40, regular: 0 } })
+		expect(siege.garrison).toEqual({ 1: 40 })
 	})
-	it("charges losses to the garrison's mix, holdings, totals and population", () => {
+	it("charges garrison losses to holdings, totals and population", () => {
 		const siege = start()
-		siege.garrison[1] = { levy: 0, regular: 100 }
-		war.deployed[1] = { levy: 1000, regular: 100 }
-		state.levyCurrent[1] = 1000
-		state.regularCurrent[1] = 100
+		state.armyCurrent[1] = 1100
 		phase([0.99, 0.475])
-		expect(siege.garrison[1]).toEqual({ levy: 0, regular: 97 })
-		expect(war.deployed[1]).toEqual({ levy: 1000, regular: 97 })
-		expect(state.regularCurrent[1]).toBe(97)
-		expect(state.militaryTotals.casualties.regular).toBe(3)
+		expect(siege.garrison[1]).toBe(97)
+		expect(state.armyCurrent[1]).toBe(1097)
+		expect(state.armyCurrent[0]).toBe(198)
+		expect(state.militaryTotals.casualties).toBe(5)
 		expect(state.popRuralCurrent[1]).toBe(999997)
 	})
 	it("sorties use only the parties and repair a breach", () => {
@@ -146,10 +173,16 @@ describe("siege phases", () => {
 		const clash = vi.spyOn(MILITARY, "clash").mockReturnValue(clashResult())
 		phase([0.99, 0, 0.15])
 		const call = clash.mock.calls[0][0]
-		expect(call.attackers[0].levy).toBe(20)
-		expect(call.defenders[0].levy).toBeCloseTo(39.6)
+		expect(call.attackers[0].soldiers).toBe(20)
+		expect(call.attackers[0].force).toBeCloseTo(
+			RECRUITMENT.force({ state, nation: 1, soldiers: 20 }),
+		)
+		expect(call.defenders[0].soldiers).toBeCloseTo(39.6)
+		expect(call.defenders[0].force).toBeCloseTo(
+			RECRUITMENT.force({ state, nation: 0, soldiers: 39.6 }),
+		)
 		expect(call.attackerMultiplier).toBe(1.3)
-		expect(siege.garrison[1].levy).toBe(95)
+		expect(siege.garrison[1]).toBe(95)
 		expect(siege.breaches).toBe(0)
 		expect(
 			state.events.find((n) => n.data.beat === "sortie")?.data.effect,
@@ -162,11 +195,10 @@ describe("siege phases", () => {
 		expect(
 			state.events.find((n) => n.data.beat === "sortie")?.data.effect,
 		).toBe("works burned")
-		expect(war.deployed[0].levy).toBeCloseTo((198 - 10) * 0.97)
+		expect(state.armyCurrent[0]).toBeCloseTo((198 - 10) * 0.97)
 	})
 	it("does not sortie at a ratio of three or more", () => {
-		war.deployed[0].levy = 1000
-		state.levyCurrent[0] = 1000
+		state.armyCurrent[0] = 1000
 		start()
 		const clash = vi.spyOn(MILITARY, "clash")
 		phase([0.99, 0, 0.99, 0.99])
@@ -215,13 +247,12 @@ describe("siege phases", () => {
 			attackerWon: won,
 		})
 		phase([0.99, 0, 0.99, 0.99, 0])
-		expect(war.siege?.garrison[1].levy ?? 100).toBe(100)
-		expect(war.deployed[1].levy).toBe(195)
+		expect(war.siege?.garrison[1] ?? 100).toBe(100)
+		expect(state.armyCurrent[1]).toBe(195)
 		expect(result()?.outcome).toBe(won ? "relieved" : undefined)
 	})
 	it("keeps the lead's own field force after excluding the physical garrison", () => {
-		war.deployed[1].levy = 10000
-		state.levyCurrent[1] = 10000
+		state.armyCurrent[1] = 10000
 		caps[1] = 1000
 		const siege = start()
 		expect(siege.startGarrison).toBe(100)
@@ -231,7 +262,7 @@ describe("siege phases", () => {
 				war,
 				side: "defender",
 				excluded: siege.garrison,
-			}).members[0].levy,
+			}).members[0].soldiers,
 		).toBe(9900)
 		const physical = MILITARY.deploymentData({
 			state,
@@ -242,13 +273,54 @@ describe("siege phases", () => {
 		MILITARY.mobilize({ state, war })
 		expect(state.events.at(-1)?.data.deployedTroops).toEqual([200, 10000])
 	})
+	it("arms a tenth of an invaded town beside its regular garrison", () => {
+		state.armyCurrent[0] = 5000
+		const siege = SIEGE.prepare({ state, war, attacker: 0, province: 1 })!
+		expect(siege.garrison).toEqual({ 1: 100 })
+		expect(siege.militia).toBe(500)
+		expect(siege.startGarrison).toBe(600)
+		expect(
+			MILITARY.totalForce(SIEGE_TROOPS.garrisonOf({ state, war, siege })),
+		).toBeCloseTo(
+			RECRUITMENT.force({ state, nation: 1, soldiers: 100 }) +
+				ARMY_STRENGTH.of({ soldiers: 500, share: 0 }),
+		)
+		SIEGE.begin({ state, war, siege })
+		expect(state.events.at(-1)?.data).toMatchObject({
+			garrisonTroops: 600,
+			garrisonMilitia: 500,
+			fieldTroops: 100,
+		})
+	})
+	it("charges militia losses to the town and regular losses to the army", () => {
+		state.armyCurrent[0] = 5000
+		const siege = SIEGE.prepare({ state, war, attacker: 0, province: 1 })!
+		const lost = SIEGE_TROOPS.lose({
+			state,
+			war,
+			siege,
+			members: SIEGE_TROOPS.party({
+				members: SIEGE_TROOPS.garrisonOf({ state, war, siege }),
+				share: 0.2,
+			}),
+			losses: 60,
+			garrison: true,
+		})
+		expect(lost).toBeCloseTo(60)
+		expect(siege.militia).toBeCloseTo(450)
+		expect(siege.garrison[1]).toBeCloseTo(90)
+		expect(state.popUrbanCurrent[1]).toBeCloseTo(4950)
+		expect(state.armyCurrent[1]).toBeCloseTo(190)
+		expect(state.popRuralCurrent[1]).toBeCloseTo(999990)
+		expect(state.militaryTotals.casualties).toBeCloseTo(10)
+	})
 	it("orders restoration snapshots with the besieging defender first", () => {
-		war.deployed[1].levy = 1000
-		state.levyCurrent[1] = 1000
+		state.armyCurrent[1] = 1000
 		state.occupationCurrent[1] = 0
 		war.occupied.push(1)
 		const siege = SIEGE.prepare({ state, war, attacker: 1, province: 1 })!
 		expect(siege.besiegerSide).toBe("defender")
+		expect(siege.militia).toBe(0)
 		SIEGE.begin({ state, war, siege })
 		expect(state.events[0].data.deployedNations).toEqual([1, 0])
 		phase([0])
@@ -395,7 +467,7 @@ describe("battle kinds and shared resolver", () => {
 			}
 	})
 	it("lets either equal-force ambusher win within the calibrated band", () => {
-		const members = [{ nation: 0, levy: 100, regular: 0, force: 75 }]
+		const members = [{ nation: 0, soldiers: 100, force: 75 }]
 		for (const ambusher of ["attacker", "defender"] as const) {
 			const rng = HISTORY_RNG.createHistoryRng(2025)
 			let wins = 0
@@ -480,7 +552,7 @@ describe("battle kinds and shared resolver", () => {
 			side: "defender",
 			excluded: {},
 		})
-		const before = structuredClone(war.deployed)
+		const before = state.armyCurrent.slice()
 		const pure = MILITARY.clash({
 			attackers: attackers.members,
 			defenders: defenders.members,
@@ -491,7 +563,7 @@ describe("battle kinds and shared resolver", () => {
 			...MILITARY.landEngagement,
 			rng: HISTORY_RNG.createHistoryRng(2025),
 		})
-		expect(war.deployed).toEqual(before)
+		expect(state.armyCurrent).toEqual(before)
 		const fight = MILITARY.fight({
 			state,
 			war,
@@ -503,6 +575,6 @@ describe("battle kinds and shared resolver", () => {
 		expect(fight.outcome).toBe(pure.outcome)
 		expect(fight.powerShare).toBe(pure.powerShare)
 		expect(fight.attackerLossShare).toBe(pure.attackerLosses / 200)
-		expect(war.deployed[0].levy).toBeCloseTo(200 - pure.attackerLosses)
+		expect(state.armyCurrent[0]).toBeCloseTo(200 - pure.attackerLosses)
 	})
 })

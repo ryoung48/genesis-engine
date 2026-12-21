@@ -18,14 +18,18 @@ import { FIELDS } from "@/model/history/sim/engine/fields"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { JOURNAL } from "@/model/history/sim/engine/journal"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
+import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
 import { RECOVERY } from "@/model/history/sim/engine/military/recovery"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
+import type { RecruitmentTargets } from "@/model/history/sim/engine/military/recruitment/types"
 import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import type { NavalBattleResult } from "@/model/history/sim/engine/military/types"
 import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MATH } from "@/model/shared/math/core"
 import { HISTORY_RUN } from "@/test/history-run"
 import { SIEGE_FIXTURE } from "@/test/history-run/fixtures/siege"
@@ -34,6 +38,8 @@ import { SIEGE_TIMELINE } from "@/ui/genesis/wiki-bridge/siege-timeline"
 
 let state: HistoryState
 let nations: number[]
+let seafarer: number
+let start: number
 
 const STALEMATE = [0.99, (7 - 0.5) / 20]
 
@@ -59,8 +65,7 @@ beforeAll(() => {
 			transferred: [],
 			receiver: state.wars[idx].attacker,
 		})
-	nations = [...state.militaryIntervals.keys()]
-		.filter((nation) => STATE.isSovereign({ state, p: nation }))
+	nations = sovereigns()
 		.sort(
 			(a, b) =>
 				MILITARY.armySize({ state, nation: b }) -
@@ -70,16 +75,53 @@ beforeAll(() => {
 	for (const nation of nations)
 		for (const other of [...state.relationColumns[nation]])
 			STATE.setRelation({ state, a: nation, b: other, rel: STATE.rel.NONE })
+	seafarer = sovereigns().sort(
+		(a, b) =>
+			RECRUITMENT.realmTargets({ state, nation: b }).ships -
+			RECRUITMENT.realmTargets({ state, nation: a }).ships,
+	)[0]
+	start = state.time
 }, 120000)
 
 afterEach(() => vi.restoreAllMocks())
 
+function sovereigns(): number[] {
+	return Array.from({ length: state.P }, (_, p) => p).filter(
+		(p) => !state.desolate[p] && STATE.isSovereign({ state, p }),
+	)
+}
+
 function fleet({ nation, ships }: { nation: number; ships: number }): void {
-	NAVY.initialize({
+	state.shipsCurrent[nation] = ships
+}
+
+function declare({
+	attacker,
+	defender,
+}: {
+	attacker: number
+	defender: number
+}): War {
+	const war = STATE.createActiveWar({
 		state,
-		nation,
-		target: { ships, home: 10, campaign: 30 },
+		attacker,
+		defender,
+		rng: HISTORY_RNG.createHistoryRng(5),
 	})
+	COALITION.refresh({ state, war })
+	return war
+}
+
+function rewind(nation: number): void {
+	state.time = start
+	state.armySettledAt[nation] = start
+	state.campaignYears[nation] = 0
+}
+
+function regularOutlay(targets: RecruitmentTargets): number {
+	return (
+		targets.uncapped * targets.professionalShare * 200 * ECONOMY.ducatsPerGram
+	)
 }
 
 function port({ nation, body }: { nation: number; body: number }): void {
@@ -120,10 +162,7 @@ describe("FR1 naval budget", () => {
 		expect(navy.ships).toBeGreaterThan(0)
 		expect(navy.fleetCost).toBeLessThanOrEqual(money)
 		expect(navy.fleetCost).toBeGreaterThan(money - navy.shipHome)
-		expectClose(
-			navy.uncapped.regular * navy.home.regular + navy.fleetCost,
-			none.uncapped.regular * none.home.regular,
-		)
+		expectClose(regularOutlay(navy) + navy.fleetCost, regularOutlay(none))
 	})
 
 	it("crews ships only from 1% of coastal manpower and gives the rest to the army", () => {
@@ -134,23 +173,22 @@ describe("FR1 naval budget", () => {
 			navalShare: 0.2,
 		})
 		expect(navy.ships).toBe(Math.floor(10_000 / navy.crew))
-		expectClose(
-			navy.uncapped.regular * navy.home.regular + navy.fleetCost,
-			none.uncapped.regular * none.home.regular,
-		)
+		expectClose(regularOutlay(navy) + navy.fleetCost, regularOutlay(none))
 	})
 
 	it("prices a ship at its crew's regular pay plus an equal hull upkeep", () => {
 		const target = RECRUITMENT.targets({ ...BASE, navalShare: 0.2 })
-		expectClose(target.shipHome, 2 * target.crew * target.home.regular)
-		expectClose(target.shipCampaign, 2 * target.crew * target.campaign.regular)
+		const price = ECONOMY.ducatsPerGram
+		expectClose(target.shipHome, 2 * target.crew * 200 * price)
+		expectClose(target.shipCampaign, 2 * target.crew * 625 * price)
 	})
 
 	it("sends a budget too small for one ship to the army", () => {
 		const small = RECRUITMENT.targets({ ...BASE, surplus: 10, navalShare: 0.2 })
 		const none = RECRUITMENT.targets({ ...BASE, surplus: 10, navalShare: 0 })
 		expect(small.ships).toBe(0)
-		expect(small.uncapped.regular).toBe(none.uncapped.regular)
+		expect(small.uncapped).toBe(none.uncapped)
+		expect(small.professionalShare).toBe(none.professionalShare)
 	})
 
 	it("counts only unrelated and warring neighbours as hostile", () => {
@@ -179,70 +217,106 @@ describe("FR2 fleet holdings", () => {
 	it("interpolates the crew curve", () => {
 		for (const [techLevel, crew] of [
 			[0, 12],
-			[2.5, 200],
-			[3.15, 65],
+			[2.5, 130],
+			[3.15, 130],
 			[4.1, 200],
-			[5, 850],
-			[2.825, 132.5],
+			[5, 800],
+			[6.1, 800],
+			[7.8, 2730],
+			[3.625, 165],
 		])
 			expectClose(NAVY.crew({ techLevel }), crew)
 	})
 
-	it("delivers a one-ship target after about two and a half years and bills whole ships", () => {
-		const nation = nations[0]
-		fleet({ nation, ships: 1 })
-		state.shipsCurrent[nation] = 0
-		const start = state.time
-		state.time = start + STATE.deltaYear(2.3)
-		NAVY.advance({ state, nation })
-		expect(NAVY.ships({ state, nation })).toBe(0)
-		expect(NAVY.pending({ state, nation })).toBe(0)
-		state.time = start + STATE.deltaYear(2.5)
-		NAVY.advance({ state, nation })
-		expect(NAVY.ships({ state, nation })).toBe(1)
-		const crossing = Math.log(2) / -Math.log1p(-0.25)
-		expectClose(NAVY.pending({ state, nation }), 10 * (2.5 - crossing))
-		state.time = start
-	})
-
-	it("recovers at a quarter of the shortfall a year", () => {
-		const nation = nations[0]
-		fleet({ nation, ships: 4 })
-		state.shipsCurrent[nation] = 0
-		const start = state.time
+	it("fills a quarter of the shortfall a year at settlement", () => {
+		const nation = seafarer
+		const target = RECRUITMENT.realmTargets({ state, nation }).ships
+		expect(target).toBeGreaterThanOrEqual(2)
+		fleet({ nation, ships: 0 })
 		state.time = start + STATE.deltaYear(1)
-		NAVY.advance({ state, nation })
+		const bill = RECRUITMENT.settle({ state, nation })
 		expectClose(
 			state.shipsCurrent[nation],
-			RECOVERY.recover({ holdings: 0, target: 4, rate: 0.25, years: 1 })
-				.holdings,
+			RECOVERY.recover({ holdings: 0, target, rate: 0.25, years: 1 }).holdings,
 		)
-		expectClose(state.shipsCurrent[nation], 1)
-		state.time = start
+		expectClose(state.shipsCurrent[nation], target / 4)
+		expect(bill.naval).toBe(0)
+		rewind(nation)
+		fleet({ nation, ships: 0 })
+		state.time = start + STATE.deltaYear(2.5)
+		RECRUITMENT.settle({ state, nation })
+		expectClose(state.shipsCurrent[nation], target * (1 - 0.75 ** 2.5))
+		rewind(nation)
 	})
 
-	it("decommissions at once when the target falls", () => {
-		const nation = nations[0]
-		fleet({ nation, ships: 5 })
+	it("bills the whole ships held since the last settlement at the home price", () => {
+		const nation = seafarer
+		const targets = RECRUITMENT.realmTargets({ state, nation })
+		for (const [held, whole] of [
+			[1.6, 2],
+			[0.4, 0],
+		]) {
+			fleet({ nation, ships: held })
+			state.time = start + STATE.deltaYear(0.5)
+			const preview = RECRUITMENT.accrued({ state, nation })
+			expect(state.shipsCurrent[nation]).toBe(held)
+			const bill = RECRUITMENT.settle({ state, nation })
+			expectClose(bill.naval, whole * 0.5 * targets.shipHome)
+			expect(preview).toEqual(bill)
+			expect(RECRUITMENT.accrued({ state, nation }).naval).toBe(0)
+			rewind(nation)
+		}
+	})
+
+	it("bills war time at the campaign price", () => {
+		const nation = seafarer
+		const targets = RECRUITMENT.realmTargets({ state, nation })
+		fleet({ nation, ships: 2 })
+		const war = declare({ attacker: nation, defender: nations[3] })
+		state.time = start + STATE.deltaYear(0.5)
+		STATE.resolveWar({ state, war, transferred: [], receiver: nation })
+		state.time = start + STATE.deltaYear(1)
+		expectClose(
+			RECRUITMENT.settle({ state, nation }).naval,
+			2 * (targets.shipHome + (targets.shipCampaign - targets.shipHome) * 0.5),
+		)
+		rewind(nation)
+		rewind(nations[3])
+	})
+
+	it("decommissions ships above the target at settlement", () => {
+		const nation = seafarer
+		const target = RECRUITMENT.realmTargets({ state, nation }).ships
+		fleet({ nation, ships: target + 3 })
 		const before = state.navalTotals.decommissions
-		NAVY.refresh({
-			state,
-			nation,
-			target: { ships: 2, home: 10, campaign: 30 },
-			wars: [],
-		})
-		expect(NAVY.ships({ state, nation })).toBe(2)
+		state.time = start + STATE.deltaYear(0.1)
+		RECRUITMENT.settle({ state, nation })
+		expect(NAVY.ships({ state, nation })).toBe(target)
 		expect(state.navalTotals.decommissions - before).toBe(3)
+		rewind(nation)
 	})
 
-	it("charges committed ships the campaign price", () => {
+	it("previews a fleet at the campaign price while its realm is at war", () => {
 		const nation = nations[0]
+		const targets = RECRUITMENT.realmTargets({ state, nation })
 		fleet({ nation, ships: 3 })
-		expect(NAVY.upkeep({ state, nation })).toBe(30)
-		const war = { allocation: { [nation]: 1 }, ships: {} } as unknown as War
-		NAVY.commit({ state, nation, wars: [war] })
-		expect(war.ships[nation]).toBe(3)
-		expect(NAVY.upkeep({ state, nation })).toBe(90)
+		expectClose(
+			RECRUITMENT.upkeep({ state, nation }).naval,
+			3 * targets.shipHome,
+		)
+		const war = declare({ attacker: nation, defender: nations[1] })
+		expect(COMMITMENT.ships({ state, nation, war })).toBe(3)
+		expectClose(
+			RECRUITMENT.upkeep({ state, nation }).naval,
+			3 * targets.shipCampaign,
+		)
+		STATE.resolveWar({ state, war, transferred: [], receiver: nation })
+		expectClose(
+			RECRUITMENT.upkeep({ state, nation }).naval,
+			3 * targets.shipHome,
+		)
+		rewind(nation)
+		rewind(nations[1])
 	})
 })
 
@@ -250,13 +324,22 @@ describe("FR3 war commitment", () => {
 	it("commits whole ships by largest remainder across wars", () => {
 		const nation = nations[0]
 		fleet({ nation, ships: 7 })
-		const wars = [0.6, 0.4].map(
-			(share) =>
-				({ allocation: { [nation]: share }, ships: {} }) as unknown as War,
+		const wars = [nations[1], nations[2]].map((defender) =>
+			declare({ attacker: nation, defender }),
 		)
-		NAVY.commit({ state, nation, wars })
-		expect(wars.map((war) => war.ships[nation])).toEqual([4, 3])
+		const ships = wars.map((war) => COMMITMENT.ships({ state, nation, war }))
+		expect(ships).toEqual(
+			MATH.apportion({
+				shares: wars.map((war) => COMMITMENT.fraction({ state, nation, war })),
+				total: 7,
+			}),
+		)
+		expect(ships[0] + ships[1]).toBe(7)
+		expect(Math.min(...ships)).toBeGreaterThanOrEqual(1)
 		expect(MATH.apportion({ shares: [1, 1, 1], total: 4 })).toEqual([2, 1, 1])
+		for (const war of wars)
+			STATE.resolveWar({ state, war, transferred: [], receiver: nation })
+		for (const member of nations) rewind(member)
 	})
 })
 
@@ -266,25 +349,38 @@ describe("FR4 naval engagement", () => {
 		port({ nation: a, body: 900 })
 		port({ nation: b, body: 900 })
 		port({ nation: c, body: 901 })
-		const war = { ships: { [a]: 3, [b]: 4, [c]: 5 } } as unknown as War
-		const there = NAVY.coalition({
+		fleet({ nation: a, ships: 3 })
+		fleet({ nation: b, ships: 4 })
+		fleet({ nation: c, ships: 5 })
+		STATE.setRelation({ state, a: b, b: c, rel: STATE.rel.ALLY })
+		state.treasuryCurrent[c] = 1e12 * ECONOMY.ducatsPerGram
+		const war = declare({ attacker: a, defender: b })
+		expect(COALITION.sideMembers({ war, side: "defender" })).toEqual([b, c])
+		const reaching = (side: "attacker" | "defender", waterBody: number) =>
+			MILITARY.reachingShips({ state, war, side, waterBody })
+		expect(reaching("attacker", 900)).toBe(3)
+		expect(reaching("defender", 900)).toBe(4)
+		expect(reaching("defender", 901)).toBe(5)
+		expect(reaching("attacker", 902) + reaching("defender", 902)).toBe(0)
+		const result = MILITARY.fightNaval({
 			state,
 			war,
-			nations: [a, b, c],
+			eventAttacker: a,
 			waterBody: 900,
+			rng: HISTORY_RNG.createHistoryRng(7),
 		})
-		expect(there.members.map((member) => member.nation)).toEqual([a, b])
-		expect(there.ships).toBe(7)
-		expect(
-			NAVY.coalition({ state, war, nations: [a, b, c], waterBody: 902 }).ships,
-		).toBe(0)
+		expect(result?.deployedNations).toEqual([a, b])
+		expect(result?.deployedShips).toEqual([3, 4])
+		expect(NAVY.ships({ state, nation: c })).toBe(5)
+		STATE.resolveWar({ state, war, transferred: [], receiver: a })
+		STATE.setRelation({ state, a: b, b: c, rel: STATE.rel.NONE })
+		for (const member of nations) rewind(member)
 	})
 
 	it("loses whole ships, kills 40% of their crews and occupies nothing", () => {
 		const [a, b] = nations
 		port({ nation: a, body: 900 })
 		port({ nation: b, body: 900 })
-		vi.spyOn(NAVY, "refresh").mockReturnValue(undefined)
 		const rng = HISTORY_RNG.createHistoryRng(7)
 		for (let run = 0; run < 40; run++) {
 			const war = STATE.createActiveWar({
@@ -293,10 +389,9 @@ describe("FR4 naval engagement", () => {
 				defender: b,
 				rng,
 			})
-			war.participants = { [a]: "attacker", [b]: "defender" }
+			COALITION.refresh({ state, war })
 			fleet({ nation: a, ships: 20 })
 			fleet({ nation: b, ships: 20 })
-			war.ships = { [a]: 20, [b]: 20 }
 			const deaths = state.navalTotals.crewDeaths
 			const ruralBefore = rural([a, b])
 			const result = MILITARY.fightNaval({
@@ -331,14 +426,9 @@ describe("FR4 naval engagement", () => {
 		const [a, b] = nations
 		port({ nation: a, body: 900 })
 		port({ nation: b, body: 901 })
-		const war = STATE.createActiveWar({
-			state,
-			attacker: a,
-			defender: b,
-			rng: HISTORY_RNG.createHistoryRng(1),
-		})
-		war.participants = { [a]: "attacker", [b]: "defender" }
-		war.ships = { [a]: 3, [b]: 3 }
+		const war = declare({ attacker: a, defender: b })
+		fleet({ nation: a, ships: 3 })
+		fleet({ nation: b, ships: 3 })
 		const before = state.navalTotals.reachViolations
 		expect(
 			MILITARY.fightNaval({
@@ -357,7 +447,7 @@ describe("FR4 naval engagement", () => {
 		const rng = HISTORY_RNG.createHistoryRng(3)
 		rng.random = () => 0.5
 		rng.uniform = (lo, hi) => (lo + hi) / 2
-		const side = [{ nation: 0, levy: 0, regular: 1000, force: 1000 }]
+		const side = [{ nation: 0, soldiers: 1000, force: 1000 }]
 		const run = (params: {
 			lossScale: number
 			pursuit: { min: number; max: number }
@@ -393,7 +483,7 @@ describe("FR4 naval engagement", () => {
 				defender: b,
 				rng,
 			})
-			war.participants = { [a]: "attacker", [b]: "defender" }
+			COALITION.refresh({ state, war })
 			CONQUEST.apply({
 				state,
 				war,
@@ -437,13 +527,12 @@ describe("FR5 sea supply and blockade", () => {
 		)
 	}
 	function begin(): Siege {
-		const siege = SIEGE.prepare({
+		const siege = SIEGE_FIXTURE.regulars({
 			state: siegeState,
 			war: siegeWar,
 			attacker: 0,
 			province: 1,
 		})
-		if (!siege) throw new Error("ineligible fixture")
 		SIEGE.begin({ state: siegeState, war: siegeWar, siege })
 		return siege
 	}
@@ -621,7 +710,7 @@ describe("FR6 realm changes", () => {
 	})
 
 	it("divides a realm's ships among it and a released district by port provinces", () => {
-		const crown = [...state.militaryIntervals.keys()]
+		const crown = sovereigns()
 			.filter((p) => STATE.getChildren({ state, p }).length >= 1)
 			.sort(
 				(a, b) =>
@@ -647,17 +736,14 @@ describe("FR6 realm changes", () => {
 	it("clears the fleet and its commitments when a realm is annexed", () => {
 		const nation = nations[3]
 		fleet({ nation, ships: 6 })
-		const war = STATE.createActiveWar({
-			state,
-			attacker: nation,
-			defender: nations[2],
-			rng: HISTORY_RNG.createHistoryRng(5),
-		})
-		war.participants = { [nation]: "attacker", [nations[2]]: "defender" }
-		war.ships = { [nation]: 6 }
+		const war = declare({ attacker: nation, defender: nations[2] })
+		expect(COMMITMENT.ships({ state, nation, war })).toBe(6)
+		COALITION.drop({ state, nation })
 		RECRUITMENT.disband({ state, nation })
 		expect(NAVY.ships({ state, nation })).toBe(0)
-		expect(war.ships[nation]).toBeUndefined()
+		expect(COMMITMENT.ships({ state, nation, war })).toBe(0)
+		expect(war.participants[nation]).toBeUndefined()
+		STATE.resolveWar({ state, war, transferred: [], receiver: nations[2] })
 	})
 })
 
@@ -754,19 +840,23 @@ describe("FR7 record and display", () => {
 describe("FR8 threat", () => {
 	it("adds whole ships times crew to each side's attended troop force", () => {
 		const [a, b] = nations
-		for (const nation of [a, b]) {
-			state.levyCurrent[nation] = 100
-			state.regularCurrent[nation] = 100
+		const [attacking, defending] = [a, b].map((nation) => {
+			state.armyCurrent[nation] = 200
 			fleet({ nation, ships: 0 })
-		}
-		state.shipsCurrent[a] = 0
-		state.shipsCurrent[b] = 0
-		const troops = ARMY_STRENGTH.of({ levy: 100, regular: 100 })
+			return ARMY_STRENGTH.of({
+				soldiers: 200,
+				share: RECRUITMENT.realmTargets({ state, nation }).professionalShare,
+			})
+		})
+		const quality = (nation: number) =>
+			TECH_EFFECTS.battleQuality({
+				techLevel: ECONOMY.realmTechLevel({ state, p: nation }),
+			})
 		const share = (x: number, y: number) =>
 			1 / (1 + Math.exp(3 * (Math.log(x) - Math.log(y))))
 		expectClose(
 			MILITARY.threat({ state, attacker: a, defender: b }),
-			share(troops, troops),
+			share(quality(a) * attacking, quality(b) * defending),
 		)
 		state.shipsCurrent[a] = 3
 		const crew = NAVY.crew({
@@ -774,13 +864,13 @@ describe("FR8 threat", () => {
 		})
 		expectClose(
 			MILITARY.threat({ state, attacker: a, defender: b }),
-			share(troops + 3 * crew, troops),
+			share(quality(a) * (attacking + 3 * crew), quality(b) * defending),
 		)
 		state.shipsCurrent[a] = 0
 	})
 
 	it("gives each side of a rebellion its port share of the old realm's ships", () => {
-		const crown = [...state.militaryIntervals.keys()]
+		const crown = sovereigns()
 			.filter((p) => STATE.getChildren({ state, p }).length >= 2)
 			.sort(
 				(a, b) =>

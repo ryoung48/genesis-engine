@@ -71,7 +71,7 @@ function sample({ engine, tracker: current }: NavySampleParams): void {
 			result.ships.push(ships)
 			result.withShips++
 		}
-		result.upkeep += NAVY.upkeep({ state: engine, nation })
+		result.upkeep += RECRUITMENT.upkeep({ state: engine, nation }).naval
 		result.revenue += ECONOMY.revenue({ state: engine, p: nation })
 		const targets = RECRUITMENT.realmTargets({ state: engine, nation })
 		const spend = targets.fleetCost + targets.funding * targets.budget

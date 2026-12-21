@@ -1,5 +1,4 @@
-import type { WarSide } from "@/model/history/sim/engine/military/deployments/types"
-import type { Troops } from "@/model/history/sim/engine/military/recruitment/types"
+import type { WarSide } from "@/model/history/sim/engine/military/coalition/types"
 import type { BattleOutcome } from "@/model/history/sim/engine/military/types"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
 import type { SharedRng } from "@/model/shared/random/rng"
@@ -24,7 +23,10 @@ export interface Siege {
 	besieger: number
 	besiegerSide: WarSide
 	startBesiegerStrength: number
-	garrison: Record<number, Troops>
+	// Soldiers each defending member holds inside the walls.
+	garrison: Record<number, number>
+	// Armed townsfolk of the defending realm, outside any commitment.
+	militia: number
 	startGarrison: number
 	shortages: Shortage[]
 	breaches: number

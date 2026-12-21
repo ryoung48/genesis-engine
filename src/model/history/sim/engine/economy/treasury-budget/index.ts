@@ -12,8 +12,6 @@ function get({ state, p }: TreasuryBudgetLookupParams): TreasuryBudget {
 			indemnity: 0,
 			stateMaintenance: 0,
 			armyExpenses: 0,
-			levyExpenses: 0,
-			regularExpenses: 0,
 			navalExpenses: 0,
 			treasuryLeakage: 0,
 			annualBalance: 0,

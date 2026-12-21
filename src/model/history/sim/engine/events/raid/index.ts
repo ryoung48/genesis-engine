@@ -125,6 +125,5 @@ function runRaid({ state, nation, rng }: RunRaidParams): void {
 
 export const RAID = {
 	initRaid,
-	runRaid: (params: RunRaidParams) =>
-		MILITARY.mutate({ state: params.state, action: () => runRaid(params) }),
+	runRaid,
 }

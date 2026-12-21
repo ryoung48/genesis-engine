@@ -125,8 +125,6 @@ function recruit({ state, war, rng }: RecruitParams): void {
 			continue
 		if (rng.random() >= chance) continue
 		war.backers.push(nation)
-		state.militaryDiplomacyDirty = true
-		state.militaryDiplomacyNations.add(war.attacker)
 		chance *= BACKING_DECAY
 		state.events.push({
 			tag: "rebels backed",
@@ -218,7 +216,6 @@ function repay({ state, war, outcome, rng }: RepayParams): void {
 }
 
 export const BACKING = {
-	recruit: (params: RecruitParams) =>
-		MILITARY.mutate({ state: params.state, action: () => recruit(params) }),
+	recruit,
 	repay,
 }

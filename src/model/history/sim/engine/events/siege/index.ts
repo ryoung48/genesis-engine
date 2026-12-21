@@ -1,3 +1,4 @@
+import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { EVENT_HEAP } from "@/model/history/sim/engine/event-heap"
 import { CONQUEST } from "@/model/history/sim/engine/events/battle/conquest"
 import { BATTLE_KIND } from "@/model/history/sim/engine/events/battle/kind"
@@ -14,8 +15,10 @@ import type {
 } from "@/model/history/sim/engine/events/siege/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
-import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
+import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { STATE } from "@/model/history/sim/engine/state"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { TERRAIN } from "@/model/history/sim/engine/terrain"
 
 const SIEGE_PHASE_DAYS = 30
@@ -50,7 +53,7 @@ function snapshot(params: SiegeParams) {
 		war: war.idx,
 		province: siege.province,
 		besiegers: MILITARY.totalTroops(SIEGE_TROOPS.besiegersOf(params)),
-		garrisonTroops: MILITARY.totalTroops(SIEGE_TROOPS.garrisonOf(siege)),
+		garrisonTroops: MILITARY.totalTroops(SIEGE_TROOPS.garrisonOf(params)),
 		...MILITARY.deploymentData({
 			state,
 			war,
@@ -84,10 +87,11 @@ function queue({ state, war }: SiegeParams): void {
 function begin(params: SiegeParams): void {
 	const { state, war, siege } = params
 	war.siege = siege
+	war.front = siege.province
+	war.frontTime = state.time
 	const fleet = fleets(params)
 	siege.seaSupplied =
 		fleet.waterBody >= 0 && !(fleet.besiegers > 0 && fleet.defenders === 0)
-	MILITARY.logCoalition({ state })
 	state.events.push({
 		tag: "siege started",
 		time: state.time,
@@ -99,6 +103,15 @@ function begin(params: SiegeParams): void {
 			reachingDefenders: fleet.defenders,
 			besieger: siege.besieger,
 			defender: SIEGE_TROOPS.defenderOf(params),
+			garrisonMilitia: siege.militia,
+			fieldTroops: MILITARY.totalTroops(
+				MILITARY.coalition({
+					state,
+					war,
+					side: siege.besiegerSide === "attacker" ? "defender" : "attacker",
+					excluded: siege.garrison,
+				}).members,
+			),
 		},
 	})
 	queue(params)
@@ -106,7 +119,6 @@ function begin(params: SiegeParams): void {
 function end({ state, war, outcome, reason }: EndParams): void {
 	const siege = war.siege
 	if (siege === null) return
-	MILITARY.logCoalition({ state })
 	state.events.push({
 		tag: "siege ended",
 		time: state.time,
@@ -120,6 +132,7 @@ function end({ state, war, outcome, reason }: EndParams): void {
 		},
 	})
 	war.siege = null
+	war.frontTime = state.time
 }
 function finish(params: FinishParams): void {
 	const { state, war, siege, outcome, reason, rng } = params
@@ -156,7 +169,6 @@ function logBeat({
 	besiegerLosses,
 	garrisonLosses,
 }: LogBeatParams): void {
-	MILITARY.logCoalition({ state })
 	state.events.push({
 		tag: "siege beat",
 		time: state.time,
@@ -194,10 +206,9 @@ function tick({ state, warIdx, rng }: TickParams): void {
 		finish({ ...params, outcome: "lifted", reason: "invalid", rng })
 		return
 	}
-	MILITARY.logCoalition({ state })
+	COALITION.refresh({ state, war })
 	const defendingMembers = new Set(
-		DEPLOYMENTS.sideMembers({
-			state,
+		COALITION.sideMembers({
 			war,
 			side: restoration ? "attacker" : "defender",
 		}),
@@ -207,11 +218,10 @@ function tick({ state, warIdx, rng }: TickParams): void {
 			delete siege.garrison[id]
 			continue
 		}
-		for (const type of ["levy", "regular"] as const)
-			siege.garrison[id][type] = Math.min(
-				siege.garrison[id][type],
-				war.deployed[id]?.[type] ?? 0,
-			)
+		siege.garrison[id] = Math.min(
+			siege.garrison[id],
+			COMMITMENT.soldiers({ state, nation: id, war }),
+		)
 	}
 	if (siege.phase >= SIEGE_MAX_PHASES) {
 		finish({ ...params, outcome: "lifted", reason: "besiegers spent", rng })
@@ -237,7 +247,7 @@ function tick({ state, warIdx, rng }: TickParams): void {
 			rng,
 		})
 	besiegers = SIEGE_TROOPS.besiegersOf(params)
-	let garrison = SIEGE_TROOPS.garrisonOf(siege)
+	let garrison = SIEGE_TROOPS.garrisonOf(params)
 	if (SIEGE_TROOPS.empty(besiegers)) {
 		finish({ ...params, outcome: "lifted", reason: "besiegers spent", rng })
 		return
@@ -265,7 +275,14 @@ function tick({ state, warIdx, rng }: TickParams): void {
 		(ratio < 1.25 ? -2 : ratio < 2 ? 0 : ratio < 3 ? 1 : ratio < 6 ? 2 : 3) +
 		2 * siege.breaches +
 		siege.shortages.length +
-		Math.floor((siege.phase - 1) / SIEGE_WEARING_PHASES)
+		Math.floor((siege.phase - 1) / SIEGE_WEARING_PHASES) +
+		TECH_EFFECTS.siegeEdge({
+			besieger: ECONOMY.realmTechLevel({ state, p: siege.besieger }),
+			site: ECONOMY.realmTechLevel({
+				state,
+				p: STATE.getSovereign({ state, p: siege.province }),
+			}),
+		})
 	const roll = Math.floor(rng.random() * 20) + 1 + modifier
 	if (roll >= 20) {
 		logBeat({
@@ -341,14 +358,14 @@ function tick({ state, warIdx, rng }: TickParams): void {
 		})
 		troopsMoved = true
 	}
-	if (SIEGE_TROOPS.empty(SIEGE_TROOPS.garrisonOf(siege))) {
+	if (SIEGE_TROOPS.empty(SIEGE_TROOPS.garrisonOf(params))) {
 		capitulate()
 		return
 	}
 	const terrain = TERRAIN.battlefield({ state, p: siege.province })
 	if (troopsMoved) besiegers = SIEGE_TROOPS.besiegersOf(params)
 	troopsMoved = false
-	garrison = SIEGE_TROOPS.garrisonOf(siege)
+	garrison = SIEGE_TROOPS.garrisonOf(params)
 	ratio = MILITARY.totalForce(besiegers) / MILITARY.totalForce(garrison)
 	if (
 		ratio < SORTIE_MAX_RATIO &&
@@ -420,13 +437,13 @@ function tick({ state, warIdx, rng }: TickParams): void {
 			garrisonLosses,
 		})
 		troopsMoved = true
-		if (SIEGE_TROOPS.empty(SIEGE_TROOPS.garrisonOf(siege))) {
+		if (SIEGE_TROOPS.empty(SIEGE_TROOPS.garrisonOf(params))) {
 			capitulate()
 			return
 		}
 	}
 	if (troopsMoved) besiegers = SIEGE_TROOPS.besiegersOf(params)
-	garrison = SIEGE_TROOPS.garrisonOf(siege)
+	garrison = SIEGE_TROOPS.garrisonOf(params)
 	ratio = MILITARY.totalForce(besiegers) / MILITARY.totalForce(garrison)
 	if (
 		ratio >= ASSAULT_MIN_RATIO &&
@@ -465,7 +482,7 @@ function tick({ state, warIdx, rng }: TickParams): void {
 			garrison: true,
 		})
 		const effect =
-			SIEGE_TROOPS.empty(SIEGE_TROOPS.garrisonOf(siege)) ||
+			SIEGE_TROOPS.empty(SIEGE_TROOPS.garrisonOf(params)) ||
 			(fight.attackerWon && fight.outcome !== "inconclusive")
 				? "stormed"
 				: !fight.attackerWon
@@ -600,9 +617,5 @@ export const SIEGE = {
 	prepare: SIEGE_TROOPS.prepare,
 	begin,
 	end,
-	tick: (params: TickParams) => {
-		const war = params.state.wars[params.warIdx]
-		if (war.endTime !== undefined || war.siege === null) return
-		MILITARY.mutate({ state: params.state, action: () => tick(params) })
-	},
+	tick,
 }

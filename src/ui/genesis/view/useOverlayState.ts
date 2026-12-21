@@ -188,6 +188,7 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [showMigrationRoutes, setShowMigrationRoutes] = useState(
 		initialViewPrefs.showMigrationRoutes,
 	)
+	const [showArmies, setShowArmies] = useState(initialViewPrefs.showArmies)
 	const [labelMode, setLabelMode] = useState<LabelMode>(
 		initialViewPrefs.labelMode,
 	)
@@ -295,6 +296,7 @@ export function useOverlayState(input: OverlayStateInput) {
 			showRivers,
 			showInfrastructure,
 			showMigrationRoutes,
+			showArmies,
 			overlaysExpanded,
 			unitSystem,
 			mapProjectionLatitude,
@@ -371,6 +373,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
+		showArmies,
 		showNationBorders,
 		showDistrictBorders,
 		titleBorderTiers,
@@ -462,6 +465,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowWeatherBadges,
 		setShowInfrastructure,
 		setShowMigrationRoutes,
+		setShowArmies,
 		setShowNationBorders,
 		setShowDistrictBorders,
 		setTitleBorderTiers,
@@ -500,6 +504,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
+		showArmies,
 		showNationBorders,
 		showDistrictBorders,
 		titleBorderTiers,

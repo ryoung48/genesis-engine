@@ -1,16 +1,7 @@
-import type {
-	RecruitmentLimits,
-	Troops,
-} from "@/model/history/sim/engine/military/recruitment/types"
+import type { RecruitmentLimits } from "@/model/history/sim/engine/military/recruitment/types"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
 
-export type ObservationSource =
-	| "initial"
-	| "mobilization"
-	| "refresh"
-	| "allocation"
-	| "annual"
-	| "battle"
+export type ObservationSource = "initial" | "mobilization" | "annual" | "battle"
 
 export interface RebelLogisticsObservation {
 	time: number
@@ -22,10 +13,11 @@ export interface RebelLogisticsObservation {
 	population: number
 	techLevel: number
 	surplus: number
-	uncappedTargets: Troops
-	targets: Troops
-	enrolled: Troops
-	deployed: Troops
+	uncappedTargets: number
+	targets: number
+	professionalShare: number
+	enrolled: number
+	deployed: number
 	knee: number
 	targetLimited: boolean
 	limits: RecruitmentLimits

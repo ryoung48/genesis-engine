@@ -116,6 +116,13 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 - **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The prepared hosting configuration and manual deployment workflow use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
 
+- **John H. Pryor and Elizabeth M. Jeffreys, *The Age of the Dromon: The Byzantine Navy ca 500–1204*** (Brill, 2006), read through its reviews, including [The Medieval Review](https://scholarworks.iu.edu/journals/index.php/tmr/article/view/16327). The 120–160 crew of the standard dromon checks the fitted navy crew value at tech level 3.15.
+
+- **Ian Knight, *Zulu Rising: The Epic Story of iSandlwana and Rorke's Drift*** (Macmillan, 2010). Force sizes at Isandlwana and Rorke's Drift bracket the battle quality base (strength doubles per tech level) in the history simulation.
+
+- **Steven Runciman, *The Fall of Constantinople 1453*** (Cambridge University Press, 1965), for Sphrantzes' count of the city's defenders ([summary](https://en.wikipedia.org/wiki/Fall_of_Constantinople)), and **Giovanni Villani, *Nuova Cronica*** XII.94, for Florence's 1338 count of men fit to bear arms ([summary](https://en.wikipedia.org/wiki/Giovanni_Villani)). They set the 10% town militia of a besieged garrison; see [armies and wars](docs/terrestrial/politics/armies-and-wars.md#garrison-and-field-forces).
+- **US Army Heritage and Education Center, [Marching Rates](https://www.armyheritage.org/wp-content/uploads/ref-bibs/subjects/Marching/Marching%20Rates.pdf)** (reference bibliography). Its foot and armored division march rates anchor the history simulation's mobility curve.
+
 - **Microsoft, [TypeScript native compiler](https://github.com/microsoft/typescript-go)**. The compiler provided by `@typescript/native-preview`, used by `pnpm typecheck` and `pnpm build`.
 
 - **Watabou, [Sigil Generator](https://watabou.itch.io/sigil-generator)**. The original motif inventory, normalized shape geometry, root/extension weights, per-shape assembly and symmetry rules, and seeded random sequence inspected in the shipped [Celestial.js](https://html-classic.itch.zone/html/4401192/bin/Celestial.js); used by the sigil experiment and its source-derived regression fixtures at `/experiments/sigils`. The expanded catalog adds 10 original motifs using the same attachment system. See [sigil generator](docs/development/sigil-generator.md).

@@ -8,7 +8,7 @@ import { CORONATION_COUNTERS } from "@/model/history/sim/engine/events/successio
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { JOURNAL } from "@/model/history/sim/engine/journal"
-import { MILITARY } from "@/model/history/sim/engine/military"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
@@ -68,8 +68,6 @@ import type {
 	ResolveWarParams,
 	SeatRulerParams,
 	SeedRulersParams,
-	SetDispositionParams,
-	SetRelationParams,
 	SettleCutOffParams,
 	ShareRulerParams,
 	StartWarParams,
@@ -362,15 +360,6 @@ function repartitionNation({
 	nation,
 	subjects,
 }: RepartitionNationParams): void {
-	for (const root of new Set([
-		nation,
-		...subjects.map((p) => getSovereign({ state, p })),
-	]))
-		if (root >= 0) {
-			MILITARY.beforeMutation({ state, nation: root })
-			if (state.militaryReady)
-				RECRUITMENT.settleOwnership({ state, nation: root })
-		}
 	const absorbed = subjects.filter(
 		(p) => p !== nation && isSovereign({ state, p }),
 	)
@@ -383,7 +372,10 @@ function repartitionNation({
 	)
 	if (members.length === 0) return
 	for (const root of absorbed)
-		if (state.militaryReady) RECRUITMENT.disband({ state, nation: root })
+		if (state.militaryReady) {
+			COALITION.drop({ state, nation: root })
+			RECRUITMENT.disband({ state, nation: root })
+		}
 	// Depose leaders of absorbed sovereigns before parents are rewritten
 	for (const p of subjects) {
 		if (p === nation || !isSovereign({ state, p })) continue
@@ -666,13 +658,10 @@ function createActiveWar({
 		claimantRuler:
 			options.goal === "claim" ? state.leaderRuntime.rulerId[attacker] : -1,
 		siege: null,
-		deployed: {},
-		ships: {},
+		front: -1,
+		frontTime: startTime,
 		participants: {},
-		candidates: { attacker: [], defender: [] },
-		callable: { attacker: [], defender: [] },
-		candidatesHierarchyVersion: -1,
-		allocation: {},
+		entry: {},
 		occupied: [],
 		battleScore: 0,
 		dealConsidered: false,
@@ -680,7 +669,6 @@ function createActiveWar({
 	}
 	state.wars.push(war)
 	state.activeWarIds.add(war.idx)
-	state.militaryDiplomacyDirty = true
 	state.provinceWars[attacker].push(war.idx)
 	state.provinceWars[defender].push(war.idx)
 	setRelation({
@@ -753,17 +741,9 @@ function resolveWar({
 	receiver,
 }: ResolveWarParams): void {
 	SIEGE.end({ state, war, outcome: "lifted", reason: "war ended" })
-	for (const nation of Object.keys(war.participants).map(Number)) {
-		MILITARY.beforeMutation({ state, nation })
-		state.militaryAllocationDirty.add(nation)
-	}
+	COALITION.close({ state, war })
 	war.endTime = state.time
 	state.activeWarIds.delete(war.idx)
-	state.militaryDiplomacyDirty = true
-	war.participants = {}
-	war.deployed = {}
-	war.ships = {}
-	war.allocation = {}
 
 	for (const p of war.occupied) {
 		if (state.occupationCurrent[p] === war.idx) {
@@ -799,6 +779,11 @@ function provinceDistanceSq({ state, a, b }: ProvinceDistanceSqParams): number {
 	const dy = state.province_xyz[aBase + 1] - state.province_xyz[bBase + 1]
 	const dz = state.province_xyz[aBase + 2] - state.province_xyz[bBase + 2]
 	return dx * dx + dy * dy + dz * dz
+}
+
+function provinceDistanceKm({ state, a, b }: ProvinceDistanceSqParams): number {
+	const chord = Math.sqrt(provinceDistanceSq({ state, a, b }))
+	return 2 * state.planetRadiusKm * Math.asin(Math.min(1, chord / 2))
 }
 
 function createHistoryState({
@@ -946,17 +931,19 @@ function createHistoryState({
 		realmCache: new Map(),
 		provinceEconomyCache: {
 			capital: new Int32Array(P).fill(-1),
+			mobility: new Float64Array(P),
 			distanceMultiplier: new Float64Array(P),
 			techLevel: new Float64Array(P).fill(Number.NaN),
 			techFactor: new Float64Array(P),
 		},
 		treasuryCurrent: new Float64Array(P),
 		treasuryBudgetCurrent: new Map(),
-		levyCurrent: new Float64Array(P),
-		regularCurrent: new Float64Array(P),
-		militaryIntervals: new Map(),
+		armyCurrent: new Float64Array(P),
+		armySettledAt: new Float64Array(P).fill(Number.NaN),
+		campaignSince: new Float64Array(P).fill(Number.NaN),
+		campaignYears: new Float64Array(P),
+		warsByMember: new Map(),
 		shipsCurrent: new Float64Array(P),
-		navalIntervals: new Map(),
 		navalTotals: {
 			decommissions: 0,
 			shipsLost: 0,
@@ -970,26 +957,14 @@ function createHistoryState({
 					)
 				: new Int32Array(P).fill(-1),
 		relationVersion: 0,
-		militaryAssignments: new Map(),
 		militaryTotals: {
-			recruited: { levy: 0, regular: 0 },
-			casualties: { levy: 0, regular: 0 },
-			demobilized: { levy: 0, regular: 0 },
-			settled: { levy: 0, regular: 0 },
-			levyReplacementsAtWar: 0,
+			recruited: 0,
+			casualties: 0,
+			demobilized: 0,
+			settled: 0,
 			fiscalDiscrepancy: 0,
 		},
-		militaryDirty: new Set(),
-		militaryAllocationDirty: new Set(),
-		militaryStrengthDirty: new Set(),
 		militaryReady: false,
-		militaryDepth: 0,
-		militaryTouched: new Set(),
-		militaryWarIndex: new Map(),
-		militaryWarIndexStale: true,
-		militaryDiplomacyDirty: false,
-		militaryDiplomacyNations: new Set(),
-		militaryCandidatesRefresh: { hierarchyVersion: -1, wars: 0 },
 		armySizeCurrent: new Float64Array(P),
 		revenueCurrent: new Float64Array(P),
 		plunderedUntil: new Float64Array(P).fill(Number.NEGATIVE_INFINITY),
@@ -1504,13 +1479,8 @@ export const STATE = {
 	validateLiveHierarchy,
 	getRelation,
 	getDisposition,
-	setRelation: (params: SetRelationParams) =>
-		MILITARY.mutate({ state: params.state, action: () => setRelation(params) }),
-	setDisposition: (params: SetDispositionParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => setDisposition(params),
-		}),
+	setRelation,
+	setDisposition,
 	canAlly,
 	diplomaticOverlord,
 	getRulerRelation,
@@ -1525,64 +1495,25 @@ export const STATE = {
 	getNationPopulation,
 	getNationNeighbors,
 	getProvinceNeighbors,
-	releaseProvince: (params: ReleaseProvinceParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => releaseProvince(params),
-		}),
-	releaseFactions: (params: ReleaseFactionsParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => releaseFactions(params),
-		}),
-	releaseFaction: (params: ReleaseFactionParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => releaseFaction(params),
-		}),
+	releaseProvince,
+	releaseFactions,
+	releaseFaction,
 	isConnectedToParent: isProvinceConnectedToParent,
-	fixConnections: (params: FixConnectionsParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => fixConnections(params),
-		}),
-	settleCutOff: (params: SettleCutOffParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => settleCutOff(params),
-		}),
-	startWar: (params: StartWarParams) =>
-		MILITARY.mutate({ state: params.state, action: () => startWar(params) }),
+	fixConnections,
+	settleCutOff,
+	startWar,
 	warSides,
 	queueBattleEvent,
-	createActiveWar: (params: CreateActiveWarParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => createActiveWar(params),
-		}),
-	resolveWar: (params: ResolveWarParams) =>
-		MILITARY.mutate({ state: params.state, action: () => resolveWar(params) }),
-	repartitionNation: (params: RepartitionNationParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => repartitionNation(params),
-		}),
-	releaseSubjectRelations: (params: ReleaseSubjectRelationsParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => releaseSubjectRelations(params),
-		}),
+	createActiveWar,
+	resolveWar,
+	repartitionNation,
+	releaseSubjectRelations,
 	provinceDistanceSq,
+	provinceDistanceKm,
 	createHistoryState,
-	seatRuler: (params: SeatRulerParams) =>
-		MILITARY.mutate({ state: params.state, action: () => seatRuler(params) }),
-	foundRuler: (params: FoundRulerParams) =>
-		MILITARY.mutate({ state: params.state, action: () => foundRuler(params) }),
-	claimStateless: (params: ClaimStatelessParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => claimStateless(params),
-		}),
+	seatRuler,
+	foundRuler,
+	claimStateless,
 	newHouse: NEW_HOUSE,
 	founderClaim: FOUNDER_CLAIM,
 	canUnite,
@@ -1592,6 +1523,5 @@ export const STATE = {
 	isUnionJunior,
 	juniorsOf,
 	seniorOf,
-	unite: (params: UniteParams) =>
-		MILITARY.mutate({ state: params.state, action: () => unite(params) }),
+	unite,
 }

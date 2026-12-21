@@ -11,8 +11,6 @@ export interface TreasuryBudget {
 	indemnity: number
 	stateMaintenance: number
 	armyExpenses: number
-	levyExpenses: number
-	regularExpenses: number
 	navalExpenses: number
 	treasuryLeakage: number
 	annualBalance: number

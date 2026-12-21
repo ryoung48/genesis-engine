@@ -24,14 +24,13 @@ function record({
 		threshold,
 		roll,
 		decision,
-		leagueLevy: preview.league.levy,
-		leagueRegular: preview.league.regular,
+		leagueArmy: preview.league.army,
+		leagueForce: preview.league.force,
 		existingWars: preview.existingWars,
 		crownStrength: preview.crownStrength,
 		rebelStrength: preview.rebelStrength,
 		threat: preview.threat,
-		crownEnrolledLevy: state.levyCurrent[overlord],
-		crownEnrolledRegular: state.regularCurrent[overlord],
+		crownEnrolled: state.armyCurrent[overlord],
 	}
 	for (const side of ["crown", "rebel"] as const) {
 		const target = preview[side]
@@ -43,12 +42,11 @@ function record({
 		data[side + "BudgetLimited"] = target.limits.budget
 		data[side + "PopulationLimited"] = target.limits.population
 		data[side + "LogisticsLimited"] = target.limits.logistics
-		for (const type of ["levy", "regular"] as const) {
-			data[side + "Target" + type] = target[type]
-			data[side + "Uncapped" + type] = target.uncapped[type]
-			data[side + "HomePrice" + type] = target.home[type]
-			data[side + "CampaignPrice" + type] = target.campaign[type]
-		}
+		data[side + "Target"] = target.army
+		data[side + "ProfessionalShare"] = target.professionalShare
+		data[side + "Uncapped"] = target.uncapped
+		data[side + "HomePrice"] = target.home
+		data[side + "CampaignPrice"] = target.campaign
 	}
 	state.events.push({ tag: "rebellion evaluated", time: state.time, data })
 }

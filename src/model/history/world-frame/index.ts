@@ -8,6 +8,8 @@ import type {
 	NationRelations,
 	OrgForeignHoldersParams,
 	OrgMemberProvincesParams,
+	SameValueParams,
+	StabilizeParams,
 	ToRenderInputsParams,
 	WorldFrame,
 } from "@/model/history/world-frame/types"
@@ -47,16 +49,22 @@ function nationEconomy({
 	nationId,
 }: NationFrameParams): NationEconomy | null {
 	if (!frame.economy) return null
-	const { nations, treasury, revenue, levy, regular, army, ships, budgets } =
-		frame.economy
+	const {
+		nations,
+		treasury,
+		revenue,
+		army,
+		professionalShare,
+		ships,
+		budgets,
+	} = frame.economy
 	for (let index = 0; index < nations.length; index++) {
 		if (nations[index] === nationId) {
 			return {
 				treasury: treasury[index],
 				revenue: revenue[index],
-				levy: levy[index],
-				regular: regular[index],
 				army: army[index],
+				professionalShare: professionalShare[index],
 				ships: ships[index],
 				budget: budgets[index],
 				treasurySafe: budgets[index]?.treasurySafe ?? 0,
@@ -196,7 +204,44 @@ function marketCount(frame: WorldFrame): number | null {
 	return count
 }
 
+function sameValue({ a, b }: SameValueParams): boolean {
+	if (a === b) return true
+	if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false
+	if (ArrayBuffer.isView(a) || Array.isArray(a)) {
+		const x = a as ArrayLike<unknown>
+		const y = b as ArrayLike<unknown>
+		if (x.length !== y.length) return false
+		for (let i = 0; i < x.length; i++)
+			if (!sameValue({ a: x[i], b: y[i] })) return false
+		return true
+	}
+	if (a instanceof Map) {
+		if (!(b instanceof Map) || a.size !== b.size) return false
+		for (const [key, value] of a)
+			if (!b.has(key) || !sameValue({ a: value, b: b.get(key) })) return false
+		return true
+	}
+	const x = a as Record<string, unknown>
+	const y = b as Record<string, unknown>
+	const keys = Object.keys(x)
+	if (keys.length !== Object.keys(y).length) return false
+	return keys.every((key) => sameValue({ a: x[key], b: y[key] }))
+}
+
+function stabilize({ previous, next }: StabilizeParams): WorldFrame {
+	const kept: Record<string, unknown> = { ...next }
+	const before = previous as unknown as Record<string, unknown>
+	let changed = false
+	for (const key of Object.keys(kept)) {
+		if (key === "timeMs") continue
+		if (sameValue({ a: before[key], b: kept[key] })) kept[key] = before[key]
+		else changed = true
+	}
+	return changed ? (kept as unknown as WorldFrame) : previous
+}
+
 export const FRAME = {
+	stabilize,
 	marketCount,
 	nationEconomy,
 	emptyRelations,

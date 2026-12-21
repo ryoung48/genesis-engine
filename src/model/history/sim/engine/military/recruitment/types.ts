@@ -1,11 +1,5 @@
+import type { RecoveryResult } from "@/model/history/sim/engine/military/recovery/types"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
-
-export type RecruitmentType = "levy" | "regular"
-
-export interface Troops {
-	levy: number
-	regular: number
-}
 
 export interface RecruitmentLimits {
 	budget: boolean
@@ -18,17 +12,21 @@ export interface ShipLimits {
 	sailors: number
 }
 
-export interface RecruitmentTargets extends Troops {
+export interface RecruitmentTargets {
+	army: number
+	// Share of the army that is paid professionals; the rest are levies.
+	professionalShare: number
 	safety: number
 	knee: number
 	limits: RecruitmentLimits
-	uncapped: Troops
+	uncapped: number
 	levyEligibility: number
 	funding: number
 	budget: number
 	remainingBudget: number
-	home: Troops
-	campaign: Troops
+	// Yearly price of one soldier at home and on campaign.
+	home: number
+	campaign: number
 	ships: number
 	shipLimits: ShipLimits
 	crew: number
@@ -43,19 +41,16 @@ export interface RealmTargetCacheEntry {
 	targets: RecruitmentTargets
 }
 
-export interface MilitaryInterval {
-	time: number
-	targets: Troops
-	rates: Troops
-	home: Troops
-	campaign: Troops
-	mobilized: Troops
-	pending: Troops
-	reference: Troops
-	recruited: Troops
-	casualties: Troops
-	demobilized: Troops
-	settled: Troops
+export interface Upkeep {
+	army: number
+	naval: number
+}
+
+export interface Bill {
+	targets: RecruitmentTargets
+	army: RecoveryResult
+	ships: RecoveryResult
+	expense: Upkeep
 }
 
 export interface NationParams {
@@ -63,8 +58,12 @@ export interface NationParams {
 	nation: number
 }
 
-export interface InitializeTroopsParams extends NationParams {
-	target: RecruitmentTargets
+export interface DecommissionParams extends NationParams {
+	targets: RecruitmentTargets
+}
+
+export interface ForceParams extends NationParams {
+	soldiers: number
 }
 
 export interface TargetParams {
@@ -78,8 +77,14 @@ export interface TargetParams {
 }
 
 export interface ReconcileParams {
-	holdings: Troops
+	holdings: number
 	targets: RecruitmentTargets
+}
+
+export interface RefillParams {
+	share: number
+	peace: number
+	war: number
 }
 
 export interface TerritoryTargetParams extends NationParams {
@@ -91,10 +96,9 @@ export interface StateParams {
 }
 
 export interface MilitaryTotals {
-	recruited: Troops
-	casualties: Troops
-	demobilized: Troops
-	settled: Troops
-	levyReplacementsAtWar: number
+	recruited: number
+	casualties: number
+	demobilized: number
+	settled: number
 	fiscalDiscrepancy: number
 }

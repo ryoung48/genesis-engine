@@ -86,9 +86,10 @@ An earlier version split the count by whether a landmass held a cradle (EU4's 91
 
 ## Natural brakes on consolidation
 
-Without a brake the realm-size distribution collapses into a few mega-realms (101+ provinces hold 87% of state-held land at 1067 against about 37% in CK3 at 1066). Two mechanisms act on the war and rebellion rules themselves:
+Without a brake the realm-size distribution collapses into a few mega-realms (101+ provinces hold 87% of state-held land at 1067 against about 37% in CK3 at 1066). Three mechanisms act on the war and rebellion rules themselves:
 
 - **Reach.** The chance of declaring a war is multiplied by `exp(−max(0, d − R) / R)`, with `d` the distance from the attacker's capital to the target's nearest province and `R` the reach, 400 km by default (`HISTORY_REACH_KM`). Premodern armies could only supply and hold land within a few marches (a march of 15 to 20 miles a day, Hall, medieval travel speed), and expansion erodes cohesion at the frontier (Turchin, *Historical Dynamics*).
+- **Front.** A war advances from the province of its last engagement to a bordering province (see [battle resolution](armies-and-wars.md#battle-resolution)), so the land one war occupies and cedes follows a single line of advance instead of scattered border provinces.
 - **Cohesion.** A rebellion test adds `c × (max(0, log2(size / 25)) + log2(distinct cultures))` laxity for the overlord's realm, with step `c = 0.1` (`HISTORY_COHESION_STEP`) and 25 provinces the kingdom-sized reference. Larger and more culturally mixed realms lose solidarity.
 
 The constants are design values chosen from a single-seed sweep over reach 200, 400 and 800 km and step 0.05, 0.1 and 0.2: the mean distance from target fell from 34.5 points (no brakes) to 20.1. Reach had the larger effect; cohesion mostly raised rebellions. They do not reach the profile: the first century still overshoots, with the 101+ bucket near 60% at 1067.

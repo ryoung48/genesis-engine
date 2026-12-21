@@ -10,12 +10,14 @@ import { CLIMATEV2_LOCKED_ORBIT } from "@/model/climatev2/orbit/locked"
 import { DATA_SOURCE } from "@/model/history/earth/data-source"
 import type { Eu4ProvinceFillGeometry } from "@/model/history/earth/data-source/types"
 import { DATE } from "@/model/history/earth/date"
+import { CAMPAIGN } from "@/model/history/record/campaign"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { FRAME } from "@/model/history/world-frame"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
+import { uiArmyMarkers } from "@/ui/components/tokens"
 import { ChildModeBar } from "@/ui/genesis/controls/ChildModeBar"
 import { HISTORY_SCALE } from "@/ui/genesis/controls/history-scale"
 import { ModeBar } from "@/ui/genesis/controls/ModeBar"
@@ -247,6 +249,7 @@ export const GenesisView: React.FC<{
 		setShowWeatherBadges,
 		setShowInfrastructure,
 		setShowMigrationRoutes,
+		setShowArmies,
 		setShowNationBorders,
 		setShowDistrictBorders,
 		setTitleBorderTiers,
@@ -284,6 +287,7 @@ export const GenesisView: React.FC<{
 		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
+		showArmies,
 		showNationBorders,
 		showDistrictBorders,
 		titleBorderTiers,
@@ -724,38 +728,58 @@ export const GenesisView: React.FC<{
 		if (normalizedNationMode !== nationMode) setNationMode(normalizedNationMode)
 	}, [nationMode, world?.isEarthImport, world])
 
+	const displayFrame =
+		world && !world.isEarthImport && world.population ? historyFrame : null
+	const displayRoutes = displayFrame?.routes
+	const displayRural = displayFrame?.provincePopulation
+	const displayUrban = displayFrame?.provincePopulationUrban
+	const displayMarkets = displayFrame?.markets
+	const displayDevelopment = displayFrame?.provinceDevelopment
+	const displayTechLevel = displayFrame?.provinceTechLevel
+	const proceduralDisplayWorld = useMemo(() => {
+		if (
+			!world?.population ||
+			!displayRoutes ||
+			!displayRural ||
+			!displayUrban ||
+			!displayDevelopment ||
+			!displayTechLevel
+		)
+			return null
+		const population = new Float32Array(displayRural.length)
+		let totalPopulation = 0
+		for (let province = 0; province < population.length; province++) {
+			population[province] = displayRural[province] + displayUrban[province]
+			totalPopulation += population[province]
+		}
+		return {
+			...world,
+			population: { ...world.population, population, totalPopulation },
+			...ROAD_DISPLAY.of({
+				world,
+				routes: displayRoutes,
+				urbanPopulation: displayUrban,
+				visible: showInfrastructure,
+			}),
+			urbanPopulation: displayUrban,
+			...(displayMarkets ? { markets: displayMarkets } : {}),
+			development: displayDevelopment,
+			techLevel: displayTechLevel,
+		}
+	}, [
+		world,
+		displayRoutes,
+		displayRural,
+		displayUrban,
+		displayMarkets,
+		displayDevelopment,
+		displayTechLevel,
+		showInfrastructure,
+	])
 	const worldForDisplay = useMemo(() => {
 		const displayWorld = world
 		if (!displayWorld) return null
-		if (
-			!displayWorld.isEarthImport &&
-			history.query &&
-			displayWorld.population
-		) {
-			const frame = history.query.frame
-			const population = new Float32Array(frame.provinceCount)
-			for (let province = 0; province < frame.provinceCount; province++)
-				population[province] =
-					frame.provincePopulation[province] +
-					frame.provincePopulationUrban[province]
-			return {
-				...displayWorld,
-				population: {
-					...displayWorld.population,
-					population,
-					totalPopulation: frame.totalPopulation,
-				},
-				...ROAD_DISPLAY.of({
-					world: displayWorld,
-					frame,
-					visible: showInfrastructure,
-				}),
-				urbanPopulation: frame.provincePopulationUrban,
-				...(frame.markets ? { markets: frame.markets } : {}),
-				development: frame.provinceDevelopment,
-				techLevel: frame.provinceTechLevel,
-			}
-		}
+		if (proceduralDisplayWorld) return proceduralDisplayWorld
 		const displayProvinces = attachEarthProvinceAreas({
 			provinces: displayWorld.provinces,
 			asset: earthRealPopulation,
@@ -867,7 +891,7 @@ export const GenesisView: React.FC<{
 		eu4ProvinceSettlements,
 		history.selectedTimeMs,
 		history.query,
-		showInfrastructure,
+		proceduralDisplayWorld,
 	])
 	const hasManufactures = hasManufacturesData(worldForDisplay ?? null)
 	const manufacturesOptions = useMemo(
@@ -1375,6 +1399,40 @@ export const GenesisView: React.FC<{
 	useEffect(() => {
 		sceneRef.current?.setSiteSymbols(siteSymbolData)
 	}, [siteSymbolData])
+
+	const armiesShown = showArmies && !!world && !world.isEarthImport
+	const campaignGeometry = useMemo(
+		() =>
+			armiesShown && world
+				? CAMPAIGN.geometry({
+						world,
+						planetRadiusKm: world.params.planetRadiusKm,
+					})
+				: null,
+		[armiesShown, world],
+	)
+	const armyOverlayData = useMemo(() => {
+		if (!campaignGeometry || !history.state || !history.query) return null
+		const frame = history.query.frame
+		return {
+			armies: CAMPAIGN.armiesAt({
+				wars: history.state.record.events.wars,
+				frame,
+				timeMs: history.selectedTimeMs,
+				geometry: campaignGeometry,
+			}),
+			colors: new Map(
+				[...frame.nations].map(([id, nation]) => [id, nation.color]),
+			),
+		}
+	}, [campaignGeometry, history.state, history.query, history.selectedTimeMs])
+
+	useEffect(() => {
+		sceneRef.current?.setArmies(armyOverlayData)
+	}, [armyOverlayData])
+	const historyStepMs = armiesShown
+		? uiArmyMarkers.stepDays * STATE_CLOCK.dayMs
+		: STATE_CLOCK.yearMs
 
 	const pointBadges = useMemo(() => {
 		if (!world) return null
@@ -1908,24 +1966,29 @@ export const GenesisView: React.FC<{
 	const [proceduralReplayPlaying, setProceduralReplayPlaying] = useState(false)
 	useEffect(() => {
 		if (!proceduralReplayPlaying || world?.isEarthImport) return
-		const timer = window.setInterval(() => {
-			const next = HISTORY_SCALE.step({
-				timeMs: history.selectedTimeMs,
-				direction: 1,
-				stepMs: STATE_CLOCK.yearMs,
-				minTimeMs: history.minTimeMs,
-				maxTimeMs: history.maxTimeMs,
-			})
-			history.setSelectedTimeMs(next)
-			if (next >= history.maxTimeMs) {
-				setProceduralReplayPlaying(false)
-				if (!proceduralHistoryPlaying) handleToggleProceduralHistoryPlayback()
-			}
-		}, 1000)
+		const timer = window.setInterval(
+			() => {
+				const next = HISTORY_SCALE.step({
+					timeMs: history.selectedTimeMs,
+					direction: 1,
+					stepMs: historyStepMs,
+					minTimeMs: history.minTimeMs,
+					maxTimeMs: history.maxTimeMs,
+				})
+				history.setSelectedTimeMs(next)
+				if (next >= history.maxTimeMs) {
+					setProceduralReplayPlaying(false)
+					if (!proceduralHistoryPlaying) handleToggleProceduralHistoryPlayback()
+				}
+			},
+			armiesShown ? uiArmyMarkers.playbackTickMs : 1000,
+		)
 		return () => window.clearInterval(timer)
 	}, [
 		proceduralReplayPlaying,
 		world?.isEarthImport,
+		historyStepMs,
+		armiesShown,
 		history.selectedTimeMs,
 		history.maxTimeMs,
 		history.setSelectedTimeMs,
@@ -2631,6 +2694,8 @@ export const GenesisView: React.FC<{
 								setShowInfrastructure={setShowInfrastructure}
 								showMigrationRoutes={showMigrationRoutes}
 								setShowMigrationRoutes={setShowMigrationRoutes}
+								showArmies={showArmies}
+								setShowArmies={setShowArmies}
 								viewMode={viewMode}
 								setViewMode={setViewMode}
 								unitSystem={unitSystem}
@@ -2711,6 +2776,7 @@ export const GenesisView: React.FC<{
 									setShowElevation(false)
 									setShowInfrastructure(false)
 									setShowMigrationRoutes(false)
+									setShowArmies(false)
 									setMeasureMode("off")
 									setPathfindingLand(true)
 									setPathfindingSea(true)
@@ -2768,10 +2834,10 @@ export const GenesisView: React.FC<{
 														history.selectedTimeMs >= history.maxTimeMs)
 										}
 										formatLabel={historyFormatLabel}
-										stepValue={365 * 86_400_000}
+										stepValue={historyStepMs}
 										stepLabels={{
-											previous: "Previous year",
-											next: "Next year",
+											previous: armiesShown ? "Back 10 days" : "Previous year",
+											next: armiesShown ? "Forward 10 days" : "Next year",
 											slider: "History year",
 										}}
 										playPauseLabels={{

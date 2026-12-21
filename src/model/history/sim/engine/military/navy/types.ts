@@ -1,5 +1,4 @@
-import type { CoalitionMember } from "@/model/history/sim/engine/military/types"
-import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
+import type { HistoryState } from "@/model/history/sim/engine/state/types"
 
 export interface NavalExposure {
 	ports: number
@@ -10,22 +9,6 @@ export interface NavalExposureCacheEntry {
 	hierarchyVersion: number
 	relationVersion: number
 	exposure: NavalExposure
-}
-
-export interface FleetTarget {
-	ships: number
-	home: number
-	campaign: number
-}
-
-export interface NavalInterval {
-	time: number
-	target: number
-	home: number
-	campaign: number
-	committed: number
-	pending: number
-	settled: number
 }
 
 export interface NavalTotals {
@@ -52,18 +35,6 @@ export interface CrewParams {
 	techLevel: number
 }
 
-export interface InitializeParams extends NationParams {
-	target: FleetTarget
-}
-
-export interface CommitParams extends NationParams {
-	wars: War[]
-}
-
-export interface RefreshParams extends InitializeParams {
-	wars: War[]
-}
-
 export interface PortCountParams {
 	state: HistoryState
 	provinces: number[]
@@ -71,25 +42,6 @@ export interface PortCountParams {
 
 export interface ReachParams extends NationParams {
 	waterBody: number
-}
-
-export interface NavalCoalitionParams {
-	state: HistoryState
-	war: War
-	nations: number[]
-	waterBody: number
-}
-
-export interface NavalCoalition {
-	members: CoalitionMember[]
-	ships: number
-}
-
-export interface LoseParams {
-	state: HistoryState
-	war: War
-	nation: number
-	ships: number
 }
 
 export interface SplitParams {
@@ -101,12 +53,4 @@ export interface ReleaseParams {
 	state: HistoryState
 	from: number
 	to: number[]
-}
-
-export interface ShipYearsParams {
-	before: number
-	after: number
-	target: number
-	rate: number
-	years: number
 }

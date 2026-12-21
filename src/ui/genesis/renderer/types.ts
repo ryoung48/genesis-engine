@@ -8,6 +8,7 @@ import type {
 	Eu4ProvinceBorderGeometry,
 	Eu4ProvinceFillGeometry,
 } from "@/model/history/earth/data-source/types"
+import type { ArmyFrame } from "@/model/history/record/campaign/types"
 import type { SerializedRouteKind } from "@/model/society/infrastructure/transport/types"
 import type { MigrationRoutes } from "@/model/society/migration/types"
 import type {
@@ -132,6 +133,11 @@ export interface TrunkAnchor {
 	globe: THREE.Vector3
 	map: THREE.Vector3
 	halfWidth: number
+}
+
+export interface ArmyOverlayData {
+	armies: ArmyFrame[]
+	colors: Map<number, readonly [number, number, number]>
 }
 
 export interface MigrationRoutesOverlay {
@@ -384,6 +390,7 @@ export interface GenesisScene {
 	setInfrastructure(edges: SerializedNetwork | null): void
 	setInfrastructureVisible(visible: boolean): void
 	setMigrationRoutes(routes: MigrationRoutes | null): void
+	setArmies(data: ArmyOverlayData | null): void
 	setTradeFlows(flows: TradeFlow[] | null): void
 	setLabelMode(mode: LabelMode): void
 	setNationNames(names: string[] | null): void

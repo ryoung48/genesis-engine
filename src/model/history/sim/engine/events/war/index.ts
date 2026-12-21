@@ -27,12 +27,14 @@ import type {
 } from "@/model/history/sim/engine/events/war/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
 import type {
 	Disposition,
 	StartWarParams,
 } from "@/model/history/sim/engine/state/types"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import type { SharedRng } from "@/model/shared/random/rng"
 
 const INTERSTATE_WAR_SEED_FRACTION = 0.025
@@ -233,7 +235,7 @@ function seedWarStage({
 	})
 	if (STATE.isRebelGoal({ goal: war.goal }))
 		BACKING.recruit({ state, war, rng })
-	MILITARY.reconcile({ state })
+	COALITION.refresh({ state, war })
 	for (const nation of [attacker, defender]) {
 		const fraction = rng.uniform(0.5, 0.9) * (lateStage ? 0.7 : 1)
 		MILITARY.applyLosses({
@@ -243,14 +245,12 @@ function seedWarStage({
 				{
 					nation,
 					force: MILITARY.armySize({ state, nation }),
-					levy: state.levyCurrent[nation],
-					regular: state.regularCurrent[nation],
+					soldiers: MILITARY.armySize({ state, nation }),
 				},
 			],
 			losses: MILITARY.armySize({ state, nation }) * (1 - fraction),
 		})
 	}
-	MILITARY.reconcile({ state })
 	MILITARY.mobilize({ state, war })
 }
 
@@ -414,7 +414,6 @@ function start(params: StartWarParams): void {
 	if (war) {
 		if (STATE.isRebelGoal({ goal: war.goal }))
 			BACKING.recruit({ state: params.state, war, rng: params.rng })
-		MILITARY.reconcile({ state: params.state })
 		MILITARY.mobilize({ state: params.state, war })
 	}
 }
@@ -488,10 +487,15 @@ function rebel({
 }
 
 // reachKm defaults to a month's march at 15 to 20 miles a day (Hall, medieval travel speed).
-function reachFactor({ state, distanceSq }: ReachFactorParams): number {
+function reachFactor({ state, nation, distanceSq }: ReachFactorParams): number {
 	const km =
 		2 * state.planetRadiusKm * Math.asin(Math.min(1, Math.sqrt(distanceSq) / 2))
-	return Math.exp(-Math.max(0, km - state.land.reachKm) / state.land.reachKm)
+	const reachKm =
+		state.land.reachKm *
+		TECH_EFFECTS.mobility({
+			techLevel: ECONOMY.realmTechLevel({ state, p: nation }),
+		})
+	return Math.exp(-Math.max(0, km - reachKm) / reachKm)
 }
 
 function cohesionLaxity({ state, realm }: CohesionLaxityParams): number {
@@ -506,12 +510,13 @@ function cohesionLaxity({ state, realm }: CohesionLaxityParams): number {
 
 function startsWarChance({
 	state,
+	nation,
 	threat,
 	distanceSq,
 }: StartsWarChanceParams): number {
 	return Math.min(
 		1,
-		(1 - threat) * WAR_CHANCE * reachFactor({ state, distanceSq }),
+		(1 - threat) * WAR_CHANCE * reachFactor({ state, nation, distanceSq }),
 	)
 }
 
@@ -547,6 +552,7 @@ function pressClaim({
 		rng.random() >=
 			startsWarChance({
 				state,
+				nation: attacker,
 				threat: target.w,
 				distanceSq: target.d,
 			})
@@ -571,6 +577,7 @@ function runWar({ state, nation, rng }: RunWarParams): void {
 				rng.random() <
 					startsWarChance({
 						state,
+						nation,
 						threat: closest.w,
 						distanceSq: closest.d,
 					}) &&
@@ -631,14 +638,9 @@ function runWar({ state, nation, rng }: RunWarParams): void {
 
 export const WAR = {
 	candidates: listWarCandidates,
-	start: (params: StartWarParams) =>
-		MILITARY.mutate({ state: params.state, action: () => start(params) }),
-	initWar: (params: InitWarParams) =>
-		MILITARY.mutate({ state: params.state, action: () => initWar(params) }),
-	runWar: (params: RunWarParams) =>
-		MILITARY.mutate({ state: params.state, action: () => runWar(params) }),
-	pressClaim: (params: PressClaimParams) =>
-		MILITARY.mutate({ state: params.state, action: () => pressClaim(params) }),
-	rebel: (params: RebelParams) =>
-		MILITARY.mutate({ state: params.state, action: () => rebel(params) }),
+	start,
+	initWar,
+	runWar,
+	pressClaim,
+	rebel,
 }

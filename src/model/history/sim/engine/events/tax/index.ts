@@ -13,8 +13,6 @@ import type {
 	Settlement,
 } from "@/model/history/sim/engine/events/tax/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
-import { MILITARY } from "@/model/history/sim/engine/military"
-import { NAVY } from "@/model/history/sim/engine/military/navy"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 
@@ -65,13 +63,11 @@ function settle({
 		? RECRUITMENT.settle({ state, nation })
 		: RECRUITMENT.upkeep({ state, nation })
 	if (!settled) {
-		expense.levy *= yearFraction
-		expense.regular *= yearFraction
+		expense.army *= yearFraction
+		expense.naval *= yearFraction
 	}
-	const navalPaid = settled
-		? NAVY.settle({ state, nation })
-		: NAVY.upkeep({ state, nation }) * yearFraction
-	const upkeep = expense.levy + expense.regular
+	const navalPaid = expense.naval
+	const upkeep = expense.army
 	const opening = FIELDS.prov.treasury.get({ state, p: nation })
 	const cash = opening + revenue - tribute - indemnity
 	const maintenancePaid = maintenance
@@ -95,8 +91,6 @@ function settle({
 	budget.stateMaintenance = -maintenancePaid
 	budget.armyExpenses = armyPaid > 0 ? -armyPaid : 0
 	budget.navalExpenses = navalPaid > 0 ? -navalPaid : 0
-	budget.levyExpenses = expense.levy > 0 ? -expense.levy : 0
-	budget.regularExpenses = expense.regular > 0 ? -expense.regular : 0
 	budget.treasuryLeakage = -leakage
 	budget.annualBalance =
 		revenue -
@@ -191,6 +185,5 @@ function runTax({ state, nation, previousTime }: RunTaxParams): void {
 export const TAX = {
 	initTax,
 	previewBudget,
-	runTax: (params: RunTaxParams) =>
-		MILITARY.mutate({ state: params.state, action: () => runTax(params) }),
+	runTax,
 }

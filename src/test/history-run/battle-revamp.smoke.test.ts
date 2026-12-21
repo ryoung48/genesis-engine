@@ -1,9 +1,15 @@
 import { beforeAll, describe, expect, it, vi } from "vitest"
+import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { BATTLE } from "@/model/history/sim/engine/events/battle"
+import { CONQUEST } from "@/model/history/sim/engine/events/battle/conquest"
 import { BATTLE_KIND } from "@/model/history/sim/engine/events/battle/kind"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
+import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
+import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import { STATE } from "@/model/history/sim/engine/state"
+import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { TERRAIN } from "@/model/history/sim/engine/terrain"
@@ -13,7 +19,7 @@ import { HISTORY_RUN } from "@/test/history-run"
 
 let engine: HistoryState
 let war: War
-let levies: Float64Array
+let armies: Float64Array
 let rural: Float32Array
 
 function isolated(p: number): boolean {
@@ -64,33 +70,41 @@ function setup(): void {
 		defender,
 		rng: HISTORY_RNG.createHistoryRng(1),
 	})
-	levies = engine.levyCurrent.slice()
+	COALITION.refresh({ state: engine, war })
+	war.frontTime = engine.time - STATE_CLOCK.yearMs
+	armies = engine.armyCurrent.slice()
 	rural = engine.popRuralCurrent.slice()
 }
 
 beforeAll(setup)
 
 function reset({ attack, defend }: { attack: number; defend: number }): void {
-	engine.levyCurrent.set(levies)
+	engine.armyCurrent.set(armies)
 	engine.popRuralCurrent.set(rural)
-	engine.levyCurrent[war.attacker] = attack
-	engine.levyCurrent[war.defender] = defend
-	war.deployed[war.attacker] = { levy: attack, regular: 0 }
-	war.deployed[war.defender] = { levy: defend, regular: 0 }
-	for (const nation of [war.attacker, war.defender]) {
-		engine.regularCurrent[nation] = 0
-		const interval = engine.militaryIntervals.get(nation)
-		if (!interval) throw new Error("missing interval")
-		interval.time = engine.time
-		interval.reference = { levy: engine.levyCurrent[nation], regular: 0 }
-		war.allocation[nation] = 1
-		war.participants[nation] = nation === war.attacker ? "attacker" : "defender"
-	}
-	engine.militaryDirty.clear()
+	ECONOMY.invalidateRealm({
+		state: engine,
+		provinces: [war.attacker, war.defender],
+	})
+	engine.armyCurrent[war.attacker] = attack
+	engine.armyCurrent[war.defender] = defend
+	war.entry[war.attacker] = attack
+	war.entry[war.defender] = defend
 	engine.occupationCurrent.fill(-1)
 	war.occupied.length = 0
 	war.endTime = undefined
 	engine.activeWarIds.add(war.idx)
+}
+
+function quality(nation: number): number {
+	return RECRUITMENT.force({ state: engine, nation, soldiers: 1 })
+}
+
+function matched({ ratio }: { ratio: number }): number {
+	reset({ attack: 0, defend: 1000 })
+	const attack = (1000 * ratio * quality(war.defender)) / quality(war.attacker)
+	engine.armyCurrent[war.attacker] = attack
+	war.entry[war.attacker] = attack
+	return attack
 }
 
 function sequenceRng(values: number[]): SharedRng {
@@ -100,15 +114,77 @@ function sequenceRng(values: number[]): SharedRng {
 	return rng
 }
 
-describe("battle odds", () => {
-	it("weights levies at 0.75 and regulars at 1 while reporting soldier counts", () => {
-		reset({ attack: 100, defend: 0 })
-		engine.regularCurrent[war.defender] = 100
-		war.deployed[war.defender] = { levy: 0, regular: 100 }
-		engine.militaryIntervals.get(war.defender)!.reference = {
-			levy: 0,
-			regular: 100,
+describe("battle tech level", () => {
+	it.each([
+		[3, 4],
+		[6, 7],
+	])("doubles a soldier's strength from TL %d to TL %d", (low, high) => {
+		reset({ attack: 100, defend: 100 })
+		const level = vi.spyOn(ECONOMY, "realmTechLevel")
+		const at = (techLevel: number) => {
+			level.mockReturnValue(techLevel)
+			return RECRUITMENT.force({
+				state: engine,
+				nation: war.attacker,
+				soldiers: 100,
+			})
 		}
+		expect(at(high) / at(low)).toBeCloseTo(2, 9)
+		level.mockRestore()
+	})
+
+	it("rises with every step of TL", () => {
+		let previous = TECH_EFFECTS.battleQuality({ techLevel: 0 })
+		expect(previous).toBe(1)
+		for (let step = 1; step <= 156; step++) {
+			const value = TECH_EFFECTS.battleQuality({ techLevel: step * 0.05 })
+			expect(value).toBeGreaterThan(previous)
+			previous = value
+		}
+	})
+
+	it("gives the side one TL behind a one-in-nine share of the threat", () => {
+		reset({ attack: 100, defend: 100 })
+		const blend = (nation: number) =>
+			ARMY_STRENGTH.of({
+				soldiers: 100,
+				share: RECRUITMENT.realmTargets({ state: engine, nation })
+					.professionalShare,
+			})
+		const level = vi
+			.spyOn(ECONOMY, "realmTechLevel")
+			.mockImplementation(({ p }) => (p === war.attacker ? 4 : 3))
+		const ahead = 2 * blend(war.attacker)
+		const behind = blend(war.defender)
+		expect(
+			RECRUITMENT.strength({ state: engine, nation: war.attacker }) /
+				RECRUITMENT.strength({ state: engine, nation: war.defender }),
+		).toBeCloseTo(ahead / behind, 9)
+		level.mockRestore()
+	})
+})
+
+describe("battle odds", () => {
+	it("weights soldiers by their realm's professional share while reporting soldier counts", () => {
+		reset({ attack: 100, defend: 100 })
+		const [attack, defend] = [war.attacker, war.defender].map((nation) => {
+			const share = RECRUITMENT.realmTargets({
+				state: engine,
+				nation,
+			}).professionalShare
+			expect(share).toBeGreaterThan(0)
+			expect(share).toBeLessThan(1)
+			const blend = ARMY_STRENGTH.of({ soldiers: 100, share })
+			expect(blend).toBeCloseTo(75 + 25 * share, 12)
+			const force =
+				blend *
+				TECH_EFFECTS.battleQuality({
+					techLevel: ECONOMY.realmTechLevel({ state: engine, p: nation }),
+				})
+			expect(RECRUITMENT.strength({ state: engine, nation })).toBe(force)
+			return force
+		})
+		expect(attack).not.toBe(defend)
 		const result = MILITARY.fight({
 			state: engine,
 			war,
@@ -120,14 +196,14 @@ describe("battle odds", () => {
 		expect(result.attackerArmy).toBe(100)
 		expect(result.defenderArmy).toBe(100)
 		expect(result.preBattleWinProbability).toBeCloseTo(
-			0.75 ** 3 / (1 + 0.75 ** 3),
+			attack ** 3 / (attack ** 3 + defend ** 3),
 			12,
 		)
-		expect(engine.levyCurrent[war.attacker]).toBeCloseTo(
+		expect(engine.armyCurrent[war.attacker]).toBeCloseTo(
 			100 * (1 - result.attackerLossShare),
 			9,
 		)
-		expect(engine.regularCurrent[war.defender]).toBeCloseTo(
+		expect(engine.armyCurrent[war.defender]).toBeCloseTo(
 			100 * (1 - result.defenderLossShare),
 			9,
 		)
@@ -135,10 +211,10 @@ describe("battle odds", () => {
 
 	it("never reduces the lead's own troops and gives allies diminishing returns beyond them", () => {
 		reset({ attack: 1000, defend: 1000 })
-		const ally = [...engine.militaryIntervals.keys()].find(
-			(nation) => nation !== war.attacker && nation !== war.defender,
-		)
-		if (ally === undefined) throw new Error("missing ally fixture")
+		let ally = -1
+		for (let p = 0; p < engine.P && ally < 0; p++)
+			if (p !== war.attacker && p !== war.defender && isolated(p)) ally = p
+		if (ally < 0) throw new Error("missing ally fixture")
 		const limit = vi.spyOn(TECH_EFFECTS, "fieldArmyKnee").mockReturnValue(500)
 		const fight = () =>
 			MILITARY.fight({
@@ -153,19 +229,18 @@ describe("battle odds", () => {
 			const alone = fight()
 			expect(alone.attackerArmy).toBe(1000)
 			reset({ attack: 1000, defend: 1000 })
-			engine.levyCurrent[ally] = 1000
-			engine.regularCurrent[ally] = 0
-			war.deployed[ally] = { levy: 1000, regular: 0 }
-			war.allocation[ally] = 1
+			engine.armyCurrent[ally] = 1000
 			war.participants[ally] = "attacker"
+			war.entry[ally] = 1000
+			engine.warsByMember.set(ally, [war.idx])
 			const allied = fight()
 			expect(allied.attackerArmy).toBeCloseTo(1000 * Math.sqrt(2), 9)
 			expect(allied.defenderArmy).toBe(1000)
 		} finally {
 			limit.mockRestore()
 			delete war.participants[ally]
-			delete war.deployed[ally]
-			delete war.allocation[ally]
+			delete war.entry[ally]
+			engine.warsByMember.delete(ally)
 		}
 	})
 
@@ -181,7 +256,7 @@ describe("battle odds", () => {
 			let wins = 0
 			const trials = 4000
 			for (let t = 0; t < trials; t++) {
-				reset({ attack: 1000 * ratio, defend: 1000 })
+				const attack = matched({ ratio })
 				const result = MILITARY.fight({
 					state: engine,
 					war,
@@ -190,7 +265,7 @@ describe("battle odds", () => {
 					defenderMultiplier: 1,
 					rng,
 				})
-				expect(result.attackerArmy).toBeCloseTo(1000 * ratio, 6)
+				expect(result.attackerArmy).toBeCloseTo(attack, 6)
 				expect(result.preBattleWinProbability).toBeCloseTo(probability, 3)
 				if (result.attackerWon) wins++
 			}
@@ -201,6 +276,9 @@ describe("battle odds", () => {
 	it("applies the terrain defense to strength, not to troop counts", () => {
 		const rng = HISTORY_RNG.createHistoryRng(3)
 		reset({ attack: 3000, defend: 1200 })
+		const strength =
+			((3000 * quality(war.attacker)) / (1200 * quality(war.defender) * 1.3)) **
+			3
 		const result = MILITARY.fight({
 			state: engine,
 			war,
@@ -211,7 +289,6 @@ describe("battle odds", () => {
 		})
 		expect(result.attackerArmy).toBeCloseTo(3000, 6)
 		expect(result.defenderArmy).toBeCloseTo(1200, 6)
-		const strength = (3000 / (1200 * 1.3)) ** 3
 		expect(result.preBattleWinProbability).toBeCloseTo(
 			strength / (1 + strength),
 			9,
@@ -224,7 +301,7 @@ describe("battle odds", () => {
 		let decisive = 0
 		const trials = 8000
 		for (let t = 0; t < trials; t++) {
-			reset({ attack: 1000, defend: 1000 })
+			matched({ ratio: 1 })
 			const result = MILITARY.fight({
 				state: engine,
 				war,
@@ -243,12 +320,12 @@ describe("battle odds", () => {
 
 	it("routs losers at the rate the rout curve predicts", () => {
 		const rng = HISTORY_RNG.createHistoryRng(13)
-		for (const attack of [1000, 4000]) {
+		for (const ratio of [1, 4]) {
 			let routs = 0
 			let expected = 0
 			const trials = 6000
 			for (let t = 0; t < trials; t++) {
-				reset({ attack, defend: 1000 })
+				matched({ ratio })
 				const result = MILITARY.fight({
 					state: engine,
 					war,
@@ -268,7 +345,7 @@ describe("battle odds", () => {
 	})
 
 	it("uses one roll for winner and casualties and pursues the routed loser", () => {
-		reset({ attack: 1000, defend: 1000 })
+		matched({ ratio: 1 })
 		const held = MILITARY.fight({
 			state: engine,
 			war,
@@ -283,7 +360,7 @@ describe("battle odds", () => {
 		expect(held.attackerLossShare).toBeCloseTo(0.2 * (1 - balance) ** 1.5, 9)
 		expect(held.defenderLossShare).toBeCloseTo(0.2 * balance ** 1.5, 9)
 
-		reset({ attack: 1000, defend: 1000 })
+		matched({ ratio: 1 })
 		const rng = sequenceRng([0.55, 0])
 		rng.uniform = () => 0.1
 		const routed = MILITARY.fight({
@@ -370,7 +447,7 @@ describe("battle progress", () => {
 
 	function battleWith(values: number[]) {
 		setup()
-		reset({ attack: 1000, defend: 1000 })
+		matched({ ratio: 1 })
 		engine.provinceTopography.fill(0)
 		engine.provinceVegetation.fill(3)
 		const kind = vi.spyOn(BATTLE_KIND, "choose").mockReturnValue({
@@ -410,6 +487,121 @@ describe("battle progress", () => {
 		const won = battleWith([0.9999, 0.9999, 0.5])
 		expect(won.battle?.data.initialResult).toBe("decisive")
 		expect(won.progressed).toBe(true)
+	}, 120_000)
+})
+
+describe("campaign front", () => {
+	function candidates(): number[] {
+		const own = new Set(
+			STATE.getNationProvinces({ state: engine, root: war.attacker }),
+		)
+		return STATE.getNationProvinces({
+			state: engine,
+			root: war.defender,
+		}).filter((p) =>
+			STATE.getProvinceNeighbors({ state: engine, p }).some((nb) =>
+				own.has(nb),
+			),
+		)
+	}
+
+	function fought(seed: number): number | undefined {
+		const kind = vi.spyOn(BATTLE_KIND, "choose").mockReturnValue({
+			kind: "open",
+			ambusher: "none",
+		})
+		const apply = vi.spyOn(CONQUEST, "apply").mockReturnValue(undefined)
+		BATTLE.runBattle({
+			state: engine,
+			warIdx: war.idx,
+			eventAttacker: war.attacker,
+			rng: HISTORY_RNG.createHistoryRng(seed),
+		})
+		const province = apply.mock.calls[0]?.[0].province
+		kind.mockRestore()
+		apply.mockRestore()
+		return province
+	}
+
+	function arrived(front: number): void {
+		reset({ attack: 1000, defend: 1000 })
+		war.front = front
+		war.frontTime = engine.time - STATE_CLOCK.yearMs
+	}
+
+	it("converts distance and mobility to march days", () => {
+		expect(
+			TECH_EFFECTS.marchDays({ distanceKm: 1800, techLevel: 5 }),
+		).toBeCloseTo(60, 9)
+		expect(
+			TECH_EFFECTS.marchDays({ distanceKm: 1800, techLevel: 6.1 }),
+		).toBeCloseTo(60 / 9, 9)
+	})
+
+	it("attacks beside the front when a neighbouring target exists", () => {
+		setup()
+		const held = new Set(
+			STATE.getNationProvinces({ state: engine, root: war.defender }),
+		)
+		const inland = (p: number) =>
+			STATE.getProvinceNeighbors({ state: engine, p }).filter(
+				(nb) => held.has(nb) && nb !== war.defender,
+			)
+		const front = candidates().find(
+			(p) => p !== war.defender && inland(p).length > 0,
+		)
+		if (front === undefined) throw new Error("defender has no depth")
+		const beside = inland(front)
+		for (let seed = 1; seed <= 12; seed++) {
+			arrived(front)
+			engine.occupationCurrent[front] = war.idx
+			war.occupied.push(front)
+			const target = fought(seed)
+			expect(beside).toContain(target)
+			expect(war.front).toBe(target)
+			expect(war.frontTime).toBe(engine.time)
+		}
+	}, 120_000)
+
+	it("takes the nearest target when none borders the front", () => {
+		setup()
+		const border = candidates()
+		const front = war.attacker
+		expect(
+			STATE.getProvinceNeighbors({ state: engine, p: front }).some((p) =>
+				border.includes(p),
+			),
+		).toBe(false)
+		const nearest = [...border].sort(
+			(a, b) =>
+				STATE.provinceDistanceSq({ state: engine, a: front, b: a }) -
+				STATE.provinceDistanceSq({ state: engine, a: front, b: b }),
+		)[0]
+		for (let seed = 1; seed <= 4; seed++) {
+			arrived(front)
+			expect(fought(seed)).toBe(nearest)
+		}
+	}, 120_000)
+
+	it("postpones a battle until the army could have marched there", () => {
+		setup()
+		reset({ attack: 1000, defend: 1000 })
+		war.front = -1
+		war.frontTime = engine.time
+		const march = vi.spyOn(TECH_EFFECTS, "marchDays").mockReturnValue(60)
+		const queue = vi.spyOn(STATE, "queueBattleEvent").mockReturnValue(undefined)
+		expect(fought(1)).toBeUndefined()
+		expect(queue).toHaveBeenCalledWith({
+			state: engine,
+			warIdx: war.idx,
+			attacker: war.attacker,
+			time: engine.time + 60 * STATE_CLOCK.dayMs,
+		})
+		expect(war.front).toBe(-1)
+		march.mockReturnValue(0)
+		expect(fought(1)).toBeDefined()
+		march.mockRestore()
+		queue.mockRestore()
 	}, 120_000)
 })
 

@@ -8,19 +8,6 @@ export interface NationParams extends StateParams {
 	nation: number
 }
 
-export interface NationsParams extends StateParams {
-	nations: Set<number>
-}
-
-export interface WarsParams extends StateParams {
-	wars: Set<number>
-}
-
-export interface SameListParams<T> {
-	a: T[]
-	b: T[]
-}
-
 export interface CallParams extends NationParams {
 	leader: number
 	target: number
@@ -44,14 +31,17 @@ export interface CandidateSideParams extends StateParams {
 	war: War | null
 }
 
-export interface SideParams extends StateParams {
+export interface SideParams {
 	war: War
 	side: WarSide
 }
 
-export interface Assignment {
+export interface WarParams extends StateParams {
 	war: War
-	opponent: number
+}
+
+export interface MembersParams extends WarParams {
+	members: Record<number, WarSide>
 }
 
 export type WarSide = "attacker" | "defender"

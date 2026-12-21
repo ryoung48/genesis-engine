@@ -24,6 +24,7 @@ import type {
 	ScriptTextureCacheEntry,
 } from "@/ui/genesis/renderer/nation-script-overlay"
 import type {
+	ArmyOverlayData,
 	DotSymbolData,
 	EarthHistoryNationOverride,
 	GenesisHoverInfo,
@@ -167,6 +168,7 @@ export interface GenesisContext {
 	globeMigrationRoutes: THREE.Group | null
 	mapMigrationRoutes: THREE.Group | null
 	migrationRoutesData: MigrationRoutes | null
+	armiesData: ArmyOverlayData | null
 
 	globeTradeFlows: THREE.Group | null
 	mapTradeFlows: THREE.Group | null

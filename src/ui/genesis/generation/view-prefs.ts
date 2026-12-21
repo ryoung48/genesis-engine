@@ -76,6 +76,7 @@ export interface StoredViewPrefs {
 	showRivers: boolean
 	showInfrastructure: boolean
 	showMigrationRoutes: boolean
+	showArmies: boolean
 	overlaysExpanded: boolean
 	unitSystem: UnitSystem
 	mapProjectionLatitude: number
@@ -279,6 +280,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showRivers: false,
 	showInfrastructure: false,
 	showMigrationRoutes: false,
+	showArmies: false,
 	overlaysExpanded: false,
 	unitSystem: "metric",
 	mapProjectionLatitude: 0,
@@ -503,6 +505,7 @@ export function parseStoredViewPrefs(
 				parsed.showMigrationRoutes,
 				DEFAULT_VIEW_PREFS.showMigrationRoutes,
 			),
+			showArmies: readBoolean(parsed.showArmies, DEFAULT_VIEW_PREFS.showArmies),
 			overlaysExpanded: readBoolean(
 				parsed.overlaysExpanded,
 				DEFAULT_VIEW_PREFS.overlaysExpanded,

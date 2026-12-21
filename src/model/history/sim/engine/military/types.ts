@@ -1,8 +1,5 @@
-import type { WarSide } from "@/model/history/sim/engine/military/deployments/types"
-import type {
-	RecruitmentTargets,
-	Troops,
-} from "@/model/history/sim/engine/military/recruitment/types"
+import type { WarSide } from "@/model/history/sim/engine/military/coalition/types"
+import type { RecruitmentTargets } from "@/model/history/sim/engine/military/recruitment/types"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
 import type { SharedRng } from "@/model/shared/random/rng"
 
@@ -39,10 +36,15 @@ export interface RebellionThreatParams {
 	subject: number
 }
 
+export interface LeagueStrength {
+	army: number
+	force: number
+}
+
 export interface RebellionPreview {
 	crown: RecruitmentTargets
 	rebel: RecruitmentTargets
-	league: Troops
+	league: LeagueStrength
 	existingWars: number
 	crownShips: number
 	rebelShips: number
@@ -55,23 +57,31 @@ export interface CoalitionParams {
 	state: HistoryState
 	war: War
 	side: WarSide
-	excluded: Record<number, Troops>
+	// Soldiers of each member that are held out of the field.
+	excluded: Record<number, number>
 }
 
 export interface CoalitionMember {
-	levy: number
-	regular: number
 	nation: number
+	soldiers: number
 	force: number
+}
+
+export interface NavalCoalition {
+	members: CoalitionMember[]
+	// Ships each member commits, in member order.
+	fleets: number[]
+	ships: number
 }
 
 export interface Coalition {
 	members: CoalitionMember[]
-	// Missing share of the allocated participation-episode reference strength.
+	// Missing share of the strength its members entered the war with.
 	shortfall: number
 }
 
 export interface MemberDeploymentsParams {
+	state: HistoryState
 	war: War
 	nations: number[]
 }
@@ -180,21 +190,6 @@ export interface RaidResult {
 	victimLosses: number
 }
 
-export interface MutationParams<T> {
-	state: HistoryState
-	action: () => T
-}
-
-export interface ProvinceMutationParams {
-	state: HistoryState
-	p: number
-}
-
-export interface RealmMutationParams {
-	state: HistoryState
-	provinces: number[]
-}
-
 export interface CasualtiesParams {
 	members: CoalitionMember[]
 	losses: number
@@ -202,7 +197,7 @@ export interface CasualtiesParams {
 export interface ApplyTroopLossesParams {
 	state: HistoryState
 	war: War | null
-	losses: Record<number, Troops>
+	losses: Record<number, number>
 }
 export interface DeploymentDataParams {
 	state: HistoryState

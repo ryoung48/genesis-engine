@@ -1,5 +1,7 @@
 import type {
 	LogisticsScaleParams,
+	MarchDaysParams,
+	SiegeEdgeParams,
 	TechEffectParams,
 } from "@/model/history/sim/engine/tech-effects/types"
 import { MATH } from "@/model/shared/math/core"
@@ -22,18 +24,18 @@ const PRODUCTIVITY_CURVE = {
 const EXTRACTION_CURVE = {
 	domain: LEADER_LEVELS,
 	range: [
-		0.015, 0.015, 0.02, 0.03, 0.05, 0.02, 0.03, 0.1, 0.13, 0.3, 0.32, 0.34,
+		0.015, 0.015, 0.02, 0.03, 0.033, 0.033, 0.033, 0.1, 0.13, 0.3, 0.32, 0.34,
 	],
 }
 
 const FUNDING_CURVE = {
 	domain: LEADER_LEVELS,
-	range: [0.1, 0.1, 0.2, 0.6, 1, 0.3, 0.3, 0.9, 0.6, 0.4, 0.35, 0.16],
+	range: [0.1, 0.1, 0.2, 0.55, 0.55, 0.55, 0.55, 0.9, 0.6, 0.4, 0.35, 0.16],
 }
 
 const CREW_CURVE = {
 	domain: LEADER_LEVELS,
-	range: [12, 25, 50, 100, 200, 65, 200, 850, 750, 2800, 2800, 2600],
+	range: [12, 25, 50, 100, 130, 130, 200, 800, 800, 2730, 2730, 2730],
 }
 
 // Foraging area grows with army size, so the distance a foraging army can
@@ -49,6 +51,20 @@ const FIELD_ARMY_CURVE = {
 		1_250_000, 1_250_000, 1_250_000,
 	],
 }
+
+// Overland strategic speed relative to marching: walking pace to TL 5.0,
+// then rail (Moscow to Liaodong in about a month, 1904).
+const MOBILITY_CURVE = {
+	domain: LEADER_LEVELS,
+	range: [1, 1, 1, 1, 1, 1, 1, 1, 9, 9, 9, 9],
+}
+
+// A full TL lead over the walls is worth the largest force-ratio modifier.
+const BATTLE_QUALITY_BASE = 2
+const MARCH_KM_PER_DAY = 30
+const SIEGE_EDGE_PER_LEVEL = 3
+
+const SIEGE_EDGE_CAP = 3
 
 function growthRate({ techLevel }: TechEffectParams): number {
 	return MATH.piecewise({
@@ -90,6 +106,26 @@ function crew({ techLevel }: TechEffectParams): number {
 	return MATH.piecewise({ ...CREW_CURVE, x: techLevel })
 }
 
+function mobility({ techLevel }: TechEffectParams): number {
+	return MATH.piecewise({ ...MOBILITY_CURVE, x: techLevel })
+}
+
+function marchDays({ distanceKm, techLevel }: MarchDaysParams): number {
+	return distanceKm / (MARCH_KM_PER_DAY * mobility({ techLevel }))
+}
+
+function battleQuality({ techLevel }: TechEffectParams): number {
+	return BATTLE_QUALITY_BASE ** techLevel
+}
+
+function siegeEdge({ besieger, site }: SiegeEdgeParams): number {
+	return MATH.clamp({
+		value: Math.round(SIEGE_EDGE_PER_LEVEL * (besieger - site)),
+		lo: -SIEGE_EDGE_CAP,
+		hi: SIEGE_EDGE_CAP,
+	})
+}
+
 function logisticsScale({ knee, troops }: LogisticsScaleParams): number {
 	if (troops <= knee) return 1
 	return (knee / troops) ** (1 - FIELD_ARMY_RETURNS)
@@ -103,4 +139,8 @@ export const TECH_EFFECTS = {
 	logisticsScale,
 	funding,
 	crew,
+	mobility,
+	siegeEdge,
+	battleQuality,
+	marchDays,
 }

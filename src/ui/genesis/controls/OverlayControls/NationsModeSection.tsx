@@ -23,6 +23,8 @@ export interface NationsModeSectionProps {
 	setShowDistrictBorders: (v: boolean) => void
 	showInfrastructure: boolean
 	setShowInfrastructure: (v: boolean) => void
+	showArmies: boolean
+	setShowArmies: (v: boolean) => void
 	labelMode: LabelMode
 	setLabelMode: (v: LabelMode) => void
 	isEarthImport: boolean
@@ -63,6 +65,8 @@ export const NationsModeSection: React.FC<NationsModeSectionProps> = ({
 	setShowDistrictBorders,
 	showInfrastructure,
 	setShowInfrastructure,
+	showArmies,
+	setShowArmies,
 	labelMode,
 	setLabelMode,
 	isEarthImport,
@@ -126,6 +130,13 @@ export const NationsModeSection: React.FC<NationsModeSectionProps> = ({
 				checked={showInfrastructure}
 				onChange={setShowInfrastructure}
 			/>
+			{!isEarthImport && (
+				<ToggleRow
+					label="Armies"
+					checked={showArmies}
+					onChange={setShowArmies}
+				/>
+			)}
 			{nationMode === "borders" && (
 				<ToggleRow
 					label="Nation names"

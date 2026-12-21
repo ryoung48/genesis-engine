@@ -25,6 +25,18 @@ Two baseline and two final runs used seed 14963991, lateMedieval, 20,000 points 
 
 End-to-end timing and garbage collection varied on the shared machine. These samples demonstrate lower retained-data requirements and a faster isolated hierarchy path, but do not establish a reliable overall speedup. The default 204,000-point workload was not benchmarked. JSON measurements and raw local diagnostics are in `verification/history-optimization/` in this worktree.
 
+With the Armies layer on, the procedural timeline steps 10 days. Measured on a 204,000-point world at year 150 of a run, in the dev build:
+
+| Part of a step | Before | After |
+| --- | ---: | ---: |
+| React render | 10 ms | 10 ms |
+| Terrain recolour for region colours | 86 ms | skipped unless a colour changed |
+| Terrain recolour for occupation stripes | 85 ms | 85 ms, only when an occupation changed |
+| Borders and settlement labels | 64 ms | skipped unless population, roads or markets changed |
+| Playback | 22 days per second | 50 days per second |
+
+Three rules give the "after" column. `FRAME.stabilize` keeps every part of the previous frame whose content did not change, so anything keyed on that part sees the same object. The display world is rebuilt only when the frame parts it reads change. `setDisplayColors` and `setOccupationOverlay` compare the new colours with the current ones and return when they are equal. Deriving the armies takes about 0.1 ms per step. The remaining cost is the full-mesh recolour whenever any province changes controller, which happened in roughly 40% of steps.
+
 To repeat the generation workload in PowerShell:
 
 ```powershell
@@ -51,7 +63,7 @@ The targeted history tests, `pnpm lint` and `pnpm typecheck` passed.
 
 ## Remaining opportunities
 
-The CPU profile attributes substantial simulation work to repeated military deployment/alliance calculations during budget previews. Those modules overlap the other agent's active military changes, so this branch leaves them alone.
+The CPU profile attributed substantial simulation work to repeated military deployment and alliance calculations, because every event reconciled every touched realm and war twice. That reconciliation no longer exists: armies settle once a year at tax, a war's membership refreshes only at its own battles and siege phases, and commitments are computed on read (see [armies and wars](../politics/armies-and-wars.md#commitments-and-coalition-strength)). On the 204k procedural world over 100 years (seed 14963991, one run each, per-event timings from `pnpm report:history`), simulation time fell from 38.3 s to 24.7 s: siege phases 965 → 430 µs each, battles 680 → 522 µs, and the per-province tax and raid events 3.7 → 1.7 µs. The census is now the largest single cost at about 10 s (100 ms per census), ahead of all war, battle and siege events together.
 
 Census keyframes and complete records still grow with history length. Lossless compression could reduce their storage while retaining every recorded value; thinning would change historical query fidelity.
 

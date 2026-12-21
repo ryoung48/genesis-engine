@@ -1,3 +1,5 @@
-import type { Troops } from "@/model/history/sim/engine/military/recruitment/types"
-
-export type StrengthParams = Troops
+export interface StrengthParams {
+	soldiers: number
+	// Share of the soldiers that are professional; the rest are levies.
+	share: number
+}

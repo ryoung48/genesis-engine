@@ -45,11 +45,15 @@ All sim tech curves share one anchor row set, keyed by the leading TL and dated 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Year | −50000 | −10000 | −3000 | −1000 | 1 | 900 | 1500 | 1800 | 1900 | 1950 | 1963 | 2025 |
 | Growth, per year | 0.00045 | 0.00045 | 0.0005 | 0.0005 | 0.0005 | 0.0009 | 0.0012 | 0.0040 | 0.0055 | 0.0150 | 0.0230 | 0.0100 |
-| Extraction | 0.015 | 0.015 | 0.02 | 0.03 | 0.05 | 0.02 | 0.03 | 0.10 | 0.13 | 0.30 | 0.32 | 0.34 |
-| Funding | 0.10 | 0.10 | 0.20 | 0.60 | 1.0 | 0.30 | 0.30 | 0.90 | 0.60 | 0.40 | 0.35 | 0.16 |
+| Extraction | 0.015 | 0.015 | 0.02 | 0.03 | 0.033 | 0.033 | 0.033 | 0.10 | 0.13 | 0.30 | 0.32 | 0.34 |
+| Funding | 0.10 | 0.10 | 0.20 | 0.55 | 0.55 | 0.55 | 0.55 | 0.90 | 0.60 | 0.40 | 0.35 | 0.16 |
 | Field-army knee | 500 | 2,000 | 10,000 | 20,000 | 40,000 | 40,000 | 40,000 | 170,000 | 600,000 | 1,250,000 | 1,250,000 | 1,250,000 |
-| Navy crew | 12 | 25 | 50 | 100 | 200 | 65 | 200 | 850 | 750 | 2,800 | 2,800 | 2,600 |
+| Navy crew | 12 | 25 | 50 | 100 | 130 | 130 | 200 | 800 | 800 | 2,730 | 2,730 | 2,730 |
+| Mobility | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 9 | 9 | 9 | 9 |
+| Battle quality | 1 | 1.4 | 2.6 | 4 | 5.7 | 8.9 | 17 | 32 | 69 | 128 | 142 | 223 |
 | Productivity | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1.79 | 4.3 | 6.5 | 8.6 | 23.7 |
+
+Battle quality is not interpolated: it is `2 ^ TL` at any TL, and only the ratio between two realms is used (see [field combat](../politics/armies-and-wars.md#field-combat)). The base is a design value bracketed by Isandlwana (about 20,000 against 1,800, a win for the larger side) and Rorke's Drift (about 150 holding against 3,000 to 4,000) at a gap of about 3.9 TL, from Ian Knight, *Zulu Rising* (2010); Omdurman (1898) gives 0.77 for the modern side, the right direction but less lopsided than the event. No pre-gunpowder evidence was used.
 
 Values between anchors are linear; outside the table the nearest endpoint applies. Province output is population × 300 g per head × productivity (300 g is a design value: the middle of the earlier 150–700 g range, so a rural province at TL 4.1 and below keeps about its earlier output). Development no longer scales output or sets a floor. Route spacing is `60 × √2^(TL − 2.93)` km, held at its TL 7.8 value above that.
 
@@ -118,10 +122,13 @@ Sources, retrieved this session: Wikipedia, [List of regions by past GDP (PPP) p
 - Verdict: the old 3 % at 1758 sits below the 5–10 % that Karaman and Pamuk give for the late 18th century; old 10 % at 1891 was in range; the old 15 % cap was under half the 28–34 % of 1960–2022.
 - *Design*: 0.015 at TL 0–0.5 (kept from the old floor), 0.02 at TL 1.4, 0.03 at 2.0 and 0.02 at 3.15 (no source for early or post-Roman medieval states; the step down from Rome at TL 3.15 is deliberate). TL 9 and 12 hold the OECD figure.
 
+- **Monotone fit (2026-12-20).** The table values are the closest non-decreasing sequence to the anchor values above (isotonic regression: a value lower than the one before it is averaged with it until the sequence no longer falls). TL 2.5, 3.15 and 4.1 pool to `(0.05 + 0.02 + 0.03) / 3 = 0.033`. Rome's 5% becomes 3.3%; the fitted value stays under the 16th-century 5% bound. The anchors above are kept as the data record.
+
 **FUNDING (share of civilian surplus to the military budget).** The military budget is `funding × 0.75 × surplus`, and surplus is revenue less maintenance of about 35 % at the capital and slightly more elsewhere. So military budget ≈ 0.45 × funding × revenue (the 0.45 is read from the code, not tested).
 - Data: Roman army about 80 % of the imperial budget c.150 CE and not under 60 % (Wikipedia, Economics of the Roman army, a secondary source); early modern states gave the lion's share to war (Oxford and Cambridge sources via search, no percentage); SIPRI 2024: 7.1 % of government expenditure worldwide; Wikipedia, Military budget of the United States: 14.8 % of federal budgeted expenditures in FY2017; Economics of the Roman army: 3.8 % of US GDP and 18 % of the federal budget in 2006.
 - Values: 1.0 at TL 2.5 (the cap, for 60–80 %); 0.90 at TL 5.0 (old value, consistent with "lion's share" but not checkable to a number); 0.16 from TL 7.8 (7.1 % ÷ 0.45).
-- *Design*: 0.10 at TL 0–0.5 (old floor); 0.20 at 1.4 and 0.60 at 2.0 (ramp to Rome); 0.30 at TL 3.15 and 4.1 (no standing-army budget share found for the medieval or 1500 leaders; the old curve's 0.25–0.55 for those dates is kept at its low end); 0.60, 0.40, 0.35 at TL 6.1, 7.0, 7.15 (linear fall toward 2025; no 1900 or 1950 share retrieved). The drop after Rome is regime-driven, not tech-driven: with a TL key only, a realm between TL 2.5 and 3.15 loses funding as it advances. Government-type rules should carry that regime effect. Treat this row as the least certain after productivity.
+- *Design*: 0.10 at TL 0–0.5 (old floor); 0.20 at 1.4 and 0.60 at 2.0 (ramp to Rome); 0.30 at TL 3.15 and 4.1 (no standing-army budget share found for the medieval or 1500 leaders; the old curve's 0.25–0.55 for those dates is kept at its low end); 0.60, 0.40, 0.35 at TL 6.1, 7.0, 7.15 (linear fall toward 2025; no 1900 or 1950 share retrieved). Treat this row as the least certain after productivity.
+- **Monotone fit (2026-12-20).** The table values are the closest non-decreasing sequence to the anchor values above (isotonic regression: a value lower than the one before it is averaged with it until the sequence no longer falls). The fit covers TL 0 to 5.0; the sourced fall after TL 5.0 is kept. TL 2.0 to 4.1 pool to `(0.60 + 1.0 + 0.30 + 0.30) / 4 = 0.55`, so Rome's 60–80% army share is read as 55% and no realm loses funding by advancing toward TL 5.0. A regime effect such as a crown that cannot tax its vassals is not modelled; it belongs with government structure, not TL.
 
 **FIELD_ARMY knee (size beyond which supply returns fall to the square root).** Old: 25 k near 207, 40 k near 1445, 120 k near 1758, 250 k near 1891, 600 k near 1966.
 - Data: a typical Roman consular pair, four legions of 4,000 foot and 200 horse plus equal allied infantry, is about 38 k (Wikipedia, Battle of Cannae, TL 2.39); Cannae itself, an emergency double force, had about 86 k. Byzantine army at Manzikert (TL 3.42): halves of about 20 k, so about 40 k. Malplaquet (TL 4.73): French 75–90 k, Allies 86–110 k. 1812 (TL 5.13): over 450 k crossed the Niemen (685 k including later waves); Leipzig 1813: French 198–225 k. 1870 (TL 5.77): three Prussian armies 50 k, 134 k and 120 k, about 304 k. Barbarossa (TL 6.84): over 3.8 M Axis troops in three army groups, about 1.27 M each. Kadesh (TL 1.92): the Egyptian chariot force could not have been under 2,000 vehicles.
@@ -129,9 +136,15 @@ Sources, retrieved this session: Wikipedia, [List of regions by past GDP (PPP) p
 - Verdict: the old curve was within 1.3× of data to about 1891, then 2× below one 1941 army group at TL 6.9.
 - *Design*: 500, 2,000 and 10,000 at TL 0, 0.5 and 1.4 (band and early-state warfare; no source); 20,000 at 2.0 (Kadesh's chariot count, order of magnitude only).
 
+**MOBILITY (overland strategic speed relative to marching).** Scales state reach (`ECONOMY.travelDays`) and war reach (`reachKm`).
+- Data: foot travel 30 km a day (ORBIS; Hall, 15–20 miles a day); an infantry division on foot averaged 12–15 miles a day and an armored division 100 miles a day (US Army Staff Officers' Field Manual, via the Army Heritage Center "Marching Rates" bibliography); in 1904 Russian troops took roughly a month from Moscow to Liaodong, about 8,000 km on the single-track Trans-Siberian line, about 270 km a day (popular-history source; the least certain figure here).
+- Values: 1 through TL 5.0 (walking pace); 9 at TL 6.1 (270 / 30, an army-scale figure on a poor line, so a floor for a rail-era leader).
+- *Design*: 9 held from TL 7.0. The armored-division road rate is below the rail figure and no army-scale air or sea figure was retrieved; later eras are at least as fast as rail.
+
 **Navy CREW (crew per capital warship).** Old: 60, 200, 250, 375 for about 867, 1445, 1650 and 1800.
 - Data: Skuldelev 2 longship, crew 65–70 (Wikipedia, Longship, TL 3.37); Athenian trireme about 200, of which 170 rowers (Wikipedia, Trireme, TL 2.26); HMS Victory about 850 (Wikipedia, HMS Victory, TL 5.05); HMS Dreadnought 700 in 1907 and 810 in 1916 (TL 6.23 and 6.39); USS Iowa 2,788 in WWII (TL 6.87); Gerald R. Ford class about 2,600 (TL 7.71). The Nimitz class figure of 5,000–5,200 includes the air wing and is not used.
 - Values: 200 at TL 2.5 (trireme); 65 at TL 3.15 (Skuldelev 2); 850 at TL 5.0 (Victory); 750 at 6.1 (between Victory and Dreadnought); 2,800 at 7.0 and 7.15 (Iowa); 2,600 from 7.8 (Ford).
+- **Monotone fit (2026-12-20).** The table values are the closest non-decreasing sequence to the anchor values above (isotonic regression: a value lower than the one before it is averaged with it until the sequence no longer falls). Three pools: TL 2.5 and 3.15 give 132.5, rounded to 130; TL 5.0 and 6.1 give 800; TL 7.0 to 7.8 give 2,733, rounded to 2,730. Check: 130 at TL 3.15 matches the standard Byzantine dromon, the capital warship of that leader, at 120–160 crew (Pryor and Jeffreys, *The Age of the Dromon*, 2006, via its reviews); the longship is a smaller vessel.
 - Verdict: the old 375 at 1800 is under half of Victory's 850; it holds only as a fleet average with frigates (no 74-gun figure retrieved). The old 60 and 200 agree with the Viking and trireme figures.
 - *Design*: 12, 25, 50 and 100 at TL 0, 0.5, 1.4 and 2.0 (boat size from canoe to Bronze Age galley; no source retrieved); 200 at TL 4.1 (old value, unverified, no carrack or galleon figure found); the dip from the trireme to the longship at TL 3.15 is a deliberate non-monotone step.
 

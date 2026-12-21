@@ -5,6 +5,7 @@ import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
 import { disposeObject3D } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { DEFAULT_WATER_SPECULAR } from "@/ui/genesis/renderer/genesis-scene/scene-setup"
+import type { SameFloatsParams } from "@/ui/genesis/renderer/genesis-scene/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
@@ -52,6 +53,13 @@ export interface TerrainControllerDeps {
 	 * (nation-script-overlay.ts's pools) whenever the world object changes. */
 	resetWorldChangeScriptState: () => void
 	resetHoveredRegion: () => void
+}
+
+function sameFloats({ a, b }: SameFloatsParams): boolean {
+	if (a === b) return true
+	if (!a || !b || a.length !== b.length) return false
+	for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false
+	return true
 }
 
 function reapplyMeshOverlayState(params: {
@@ -336,7 +344,10 @@ export function createTerrainController(
 	}
 
 	function setDisplayColors(mode: ColorMode, colors: Float32Array | null) {
-		if (mode === ctx.currentColorMode && ctx.currentRegionColors === colors)
+		if (
+			mode === ctx.currentColorMode &&
+			sameFloats({ a: ctx.currentRegionColors, b: colors })
+		)
 			return
 		ctx.currentColorMode = mode
 		ctx.currentRegionColors = colors
@@ -345,7 +356,7 @@ export function createTerrainController(
 	}
 
 	function setOccupationOverlay(overlay: Float32Array | null) {
-		if (ctx.currentOccupationOverlay === overlay) return
+		if (sameFloats({ a: ctx.currentOccupationOverlay, b: overlay })) return
 		ctx.currentOccupationOverlay = overlay
 		if (!recolorMeshesInPlace()) {
 			rebuildTerrain()

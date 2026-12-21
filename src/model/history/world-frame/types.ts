@@ -73,9 +73,8 @@ export interface TitleFrame {
 export interface NationEconomy {
 	treasury: number
 	revenue: number
-	levy: number
-	regular: number
 	army: number
+	professionalShare: number
 	ships: number
 	budget: TreasuryBudget | null
 	treasurySafe: number
@@ -163,4 +162,14 @@ export interface RenderInputs {
 
 export interface ToRenderInputsParams {
 	frame: WorldFrame
+}
+
+export interface SameValueParams {
+	a: unknown
+	b: unknown
+}
+
+export interface StabilizeParams {
+	previous: WorldFrame
+	next: WorldFrame
 }

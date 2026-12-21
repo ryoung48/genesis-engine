@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest"
 import { EventHeap } from "@/model/history/sim/engine/event-heap"
 import { SIEGE } from "@/model/history/sim/engine/events/siege"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
+import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
 import { SIEGE_FIXTURE } from "@/test/history-run/fixtures/siege"
 import type { SiegeCalibrationScenario } from "@/test/history-run/types"
@@ -37,19 +38,23 @@ it("calibrates the production siege loop across ratios, relief and logistics cap
 						const army = 100 * ratio
 						const outside = army * field
 						caps = [army, outside]
-						war.deployed[0].levy = army * multiple
-						war.deployed[1].levy = 100 + outside * multiple
-						state.levyCurrent[0] = war.deployed[0].levy
-						state.levyCurrent[1] = war.deployed[1].levy
+						state.armyCurrent[0] = army * multiple
+						state.armyCurrent[1] = 100 + outside * multiple
+						war.entry = { 0: state.armyCurrent[0], 1: state.armyCurrent[1] }
 						war.siege = {
 							province: 1,
 							startTime: 0,
 							phase: 0,
 							besieger: 0,
 							besiegerSide: "attacker",
-							startBesiegerStrength: army * 0.75,
-							garrison: { 1: { levy: 100, regular: 0 } },
+							startBesiegerStrength: RECRUITMENT.force({
+								state,
+								nation: 0,
+								soldiers: army,
+							}),
+							garrison: { 1: 100 },
 							startGarrison: 100,
+							militia: 0,
 							seaSupplied: false,
 							shortages: [],
 							breaches: 0,

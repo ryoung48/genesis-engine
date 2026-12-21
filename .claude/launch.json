@@ -6,6 +6,23 @@
 			"runtimeExecutable": "pnpm",
 			"runtimeArgs": ["dev", "--port", "5173"],
 			"port": 5173
+		},
+		{
+			"name": "starreach",
+			"runtimeExecutable": "node",
+			"runtimeArgs": [
+				"node_modules/vite/bin/vite.js",
+				".claude/worktrees/stellaris-browser-game-plan-d60d22",
+				"--port",
+				"5190"
+			],
+			"port": 5190
+		},
+		{
+			"name": "dev-armies",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": ["dev", "--port", "5184"],
+			"port": 5184
 		}
 	]
 }

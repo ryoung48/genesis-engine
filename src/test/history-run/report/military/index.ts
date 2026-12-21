@@ -5,6 +5,7 @@ import { PEACE } from "@/model/history/sim/engine/events/peace"
 import type { PeaceOutcome } from "@/model/history/sim/engine/events/peace/types"
 import { TAX } from "@/model/history/sim/engine/events/tax"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { EngineNote } from "@/model/history/sim/engine/state/types"
@@ -37,7 +38,7 @@ function family({ state, p }: EconomyLookupParams): GovernmentFamily {
 
 function targetStrength({ state, p }: EconomyLookupParams): number {
 	const target = RECRUITMENT.realmTargets({ state, nation: p })
-	return target.levy + target.regular
+	return target.army
 }
 
 const FAMILIES: GovernmentFamily[] = [
@@ -578,10 +579,8 @@ function sample({ engine, tracker, relations }: SampleParams): void {
 		if (atWar) {
 			window.atWarYears[government]++
 			let deployed = 0
-			for (const idx of engine.activeWarIds)
-				deployed +=
-					(engine.wars[idx].deployed[nation]?.levy ?? 0) +
-					(engine.wars[idx].deployed[nation]?.regular ?? 0)
+			for (const war of COMMITMENT.warsOf({ state: engine, nation }))
+				deployed += COMMITMENT.soldiers({ state: engine, nation, war })
 			window.deployed[government].push(deployed)
 		}
 		const treasury = engine.treasuryCurrent[nation]

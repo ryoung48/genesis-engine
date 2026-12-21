@@ -189,7 +189,6 @@ function initHistory(params: InitHistoryParams): HistoryState {
 	STATE.seedUnions({ state, rng })
 	ROYAL_MARRIAGE.seed({ state, rng })
 	ROYAL_MARRIAGE.review({ state })
-	MILITARY.reconcile({ state })
 	MILITARY.recordArmies({ state })
 	HEIR_PLAN.reconcile(state)
 	JOURNAL.flush({ state, noteCursor: 0, census: true, initial: true })
@@ -217,13 +216,6 @@ function processEventsUntil({
 		const time2 = state.heap.peekTime2()
 		state.heap.dequeue()
 
-		if (type === EVENT_HEAP.evt.BATTLE || type === EVENT_HEAP.evt.SIEGE)
-			MILITARY.touch({ state, nation: state.wars[dataBuf[0]].attacker })
-		else if (type === EVENT_HEAP.evt.CENSUS || type === EVENT_HEAP.evt.YEAR)
-			MILITARY.touchAll({ state })
-		else MILITARY.touch({ state, nation: dataBuf[0] })
-		MILITARY.reconcile({ state })
-		state.militaryDepth++
 		switch (type) {
 			case EVENT_HEAP.evt.WAR:
 				WAR.runWar({ state, nation: dataBuf[0], rng })
@@ -286,8 +278,6 @@ function processEventsUntil({
 				})
 				break
 		}
-		state.militaryDepth--
-		MILITARY.reconcile({ state })
 		HEIR_PLAN.reconcile(state)
 		JOURNAL.flush({
 			state,

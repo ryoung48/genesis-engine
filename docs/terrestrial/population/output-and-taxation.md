@@ -20,6 +20,6 @@ For example, 100,000 residents at TL 4.1 produce `100,000 × 0.006 × 1 = 600` d
 
 ## State maintenance
 
-Every government collects provincial output times the realm's TL-based extraction rate. Administration costs 35% of each province's collected revenue multiplied by `1 + 0.15 × (travel days / 30)^0.7`. Travel days are great-circle distance from the capital divided by 30 km/day. Civilian surplus is revenue less state maintenance.
+Every government collects provincial output times the realm's TL-based extraction rate. Administration costs 35% of each province's collected revenue multiplied by `1 + 0.15 × (travel days / 30)^0.7`. Travel days are great-circle distance from the capital divided by `30 km/day × mobility`, where mobility is read at the capital's TL: 1 through TL 5.0 and 9 from TL 6.1 (rail; see the [TL tables](growth-cities-and-tech.md#tables)). At TL 6.1 the distance surcharge is about a fifth of its walking-pace value. Civilian surplus is revenue less state maintenance.
 
 Army upkeep, fiscal exhaustion, one-off expenses and cash leakage are described in [army budgets](../politics/armies-and-wars.md#state-maintenance-and-treasury). Coronation prices belong to [government and succession](../politics/government-and-succession.md#coronation).

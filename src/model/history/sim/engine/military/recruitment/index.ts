@@ -1,20 +1,22 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { TREASURY_BUDGET } from "@/model/history/sim/engine/economy/treasury-budget"
-import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
-import type { FleetTarget } from "@/model/history/sim/engine/military/navy/types"
 import { RECOVERY } from "@/model/history/sim/engine/military/recovery"
 import type {
-	InitializeTroopsParams,
+	Bill,
+	DecommissionParams,
+	ForceParams,
 	NationParams,
 	RealmTargetCacheEntry,
 	ReconcileParams,
 	RecruitmentTargets,
+	RefillParams,
 	StateParams,
 	TargetParams,
 	TerritoryTargetParams,
-	Troops,
+	Upkeep,
 } from "@/model/history/sim/engine/military/recruitment/types"
+import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
@@ -23,6 +25,12 @@ import { GOVERNMENT_CATALOG } from "@/model/society/government"
 const SAILOR_SHARE = 0.01
 
 const HULL_UPKEEP = 1
+
+const LEVY = { home: 20, campaign: 62.5, refill: 0.1 }
+
+const REGULAR = { home: 200, campaign: 625, refill: 0.75 }
+
+const NO_UPKEEP: Upkeep = { army: 0, naval: 0 }
 
 function targets({
 	manpower,
@@ -37,8 +45,6 @@ function targets({
 		Number.isFinite(outputPerHead) && outputPerHead > 0
 			? Math.sqrt(outputPerHead / 450) * ECONOMY.ducatsPerGram
 			: 0
-	const home = { levy: 20 * price, regular: 200 * price }
-	const campaign = { levy: 62.5 * price, regular: 625 * price }
 	const readiness = Number.isFinite(surplus) ? 0.75 * Math.max(0, surplus) : 0
 	const living = Number.isFinite(manpower) ? Math.max(0, manpower) : 0
 	const levyEligibility = tribal ? 0.05 : 0.02
@@ -46,9 +52,9 @@ function targets({
 	const level = Number.isFinite(techLevel) ? techLevel : 0
 	const knee = TECH_EFFECTS.fieldArmyKnee({ techLevel: level })
 	const funding = TECH_EFFECTS.funding({ techLevel: level })
-	const levy = home.levy > 0 ? living * levyEligibility : 0
+	const levy = price > 0 ? living * levyEligibility : 0
 	const crew = NAVY.crew({ techLevel: level })
-	const shipHome = crew * 200 * price * (1 + HULL_UPKEEP)
+	const shipHome = crew * REGULAR.home * price * (1 + HULL_UPKEEP)
 	const sailors = Number.isFinite(coastalManpower)
 		? Math.max(0, coastalManpower) * SAILOR_SHARE
 		: 0
@@ -62,9 +68,10 @@ function targets({
 	const ships = Math.min(shipLimits.budget, shipLimits.sailors)
 	const fleetCost = ships * shipHome
 	const budget = funding > 0 ? readiness - fleetCost / funding : readiness
-	const regular = home.regular > 0 ? (funding * budget) / home.regular : 0
+	const regular = price > 0 ? (funding * budget) / (REGULAR.home * price) : 0
 	const total = levy + regular
-	const expense = levy * home.levy + regular * home.regular
+	const professionalShare = total > 0 ? regular / total : 0
+	const expense = (levy * LEVY.home + regular * REGULAR.home) * price
 	const budgetScale = expense > 0 ? Math.min(1, budget / expense) : 1
 	const populationScale = total > 0 ? Math.min(1, safety / total) : 1
 	const capScale = Math.min(budgetScale, populationScale)
@@ -76,11 +83,11 @@ function targets({
 	const remainingBudget = Math.max(0, budget - expense * scale)
 
 	return {
-		levy: levy * scale,
-		regular: regular * scale,
+		army: total * scale,
+		professionalShare,
 		safety,
 		knee,
-		uncapped: { levy, regular },
+		uncapped: total,
 		limits: {
 			budget: budgetScale < 1 && budgetScale === capScale,
 			population: populationScale < 1 && populationScale === capScale,
@@ -90,13 +97,18 @@ function targets({
 		funding,
 		budget,
 		remainingBudget,
-		home,
-		campaign,
+		home:
+			(LEVY.home * (1 - professionalShare) + REGULAR.home * professionalShare) *
+			price,
+		campaign:
+			(LEVY.campaign * (1 - professionalShare) +
+				REGULAR.campaign * professionalShare) *
+			price,
 		ships,
 		shipLimits,
 		crew,
 		shipHome,
-		shipCampaign: crew * 625 * price * (1 + HULL_UPKEEP),
+		shipCampaign: crew * REGULAR.campaign * price * (1 + HULL_UPKEEP),
 		fleetCost,
 		militaryBudget: funding * readiness,
 	}
@@ -155,279 +167,207 @@ function territoryTargets({
 	})
 }
 
-function reconcile({ holdings, targets }: ReconcileParams): Troops {
-	const levy = Math.min(
-		targets.levy,
-		Number.isFinite(holdings.levy) ? Math.max(0, holdings.levy) : 0,
+function reconcile({ holdings, targets }: ReconcileParams): number {
+	return Math.min(
+		targets.army,
+		targets.safety,
+		Number.isFinite(holdings) ? Math.max(0, holdings) : 0,
 	)
-	const regular = Math.min(
-		targets.regular,
-		Number.isFinite(holdings.regular) ? Math.max(0, holdings.regular) : 0,
+}
+
+function force({ state, nation, soldiers }: ForceParams): number {
+	if (!(soldiers > 0)) return 0
+	return (
+		ARMY_STRENGTH.of({
+			soldiers,
+			share: realmTargets({ state, nation }).professionalShare,
+		}) *
+		TECH_EFFECTS.battleQuality({
+			techLevel: ECONOMY.realmTechLevel({ state, p: nation }),
+		})
 	)
-	const total = levy + regular
-	const scale = total > 0 ? Math.min(1, targets.safety / total) : 1
-	return { levy: levy * scale, regular: regular * scale }
 }
 
-function fleetOf(target: RecruitmentTargets): FleetTarget {
-	return {
-		ships: target.ships,
-		home: target.shipHome,
-		campaign: target.shipCampaign,
-	}
+function strength({ state, nation }: NationParams): number {
+	return force({ state, nation, soldiers: state.armyCurrent[nation] })
 }
 
-function initializeTroops({
-	state,
-	nation,
-	target,
-}: InitializeTroopsParams): void {
-	state.levyCurrent[nation] = target.levy
-	state.regularCurrent[nation] = target.regular
-	state.militaryIntervals.set(nation, {
-		time: state.time,
-		targets: { levy: target.levy, regular: target.regular },
-		rates: { levy: 0.1, regular: 0.75 },
-		home: target.home,
-		campaign: target.campaign,
-		mobilized: { levy: 0, regular: 0 },
-		pending: { levy: 0, regular: 0 },
-		reference: { levy: 0, regular: 0 },
-		recruited: { levy: 0, regular: 0 },
-		casualties: { levy: 0, regular: 0 },
-		demobilized: { levy: 0, regular: 0 },
-		settled: { levy: 0, regular: 0 },
-	})
+function refillRate({ share, peace, war }: RefillParams): number {
+	const years = peace + war
+	if (years <= 0) return 0
+	return (
+		(peace * (LEVY.refill * (1 - share) + REGULAR.refill * share) +
+			war * REGULAR.refill * share) /
+		years
+	)
 }
 
-function initializeRealm({ state, nation }: NationParams): void {
-	const target = realmTargets({ state, nation })
-	initializeTroops({ state, nation, target })
-	NAVY.initialize({ state, nation, target: fleetOf(target) })
+function resetClock({ state, nation }: NationParams): void {
+	state.armySettledAt[nation] = state.time
+	state.campaignSince[nation] = Number.NaN
+	state.campaignYears[nation] = 0
 }
 
 function initialize({ state }: StateParams): void {
 	for (let nation = 0; nation < state.P; nation++) {
 		if (state.desolate[nation] || !STATE.isSovereign({ state, p: nation }))
 			continue
-		initializeRealm({ state, nation })
+		const target = realmTargets({ state, nation })
+		state.armyCurrent[nation] = target.army
+		state.shipsCurrent[nation] = target.ships
+		resetClock({ state, nation })
 	}
 }
 
-function advance({ state, nation }: NationParams): void {
-	NAVY.advance({ state, nation })
-	const interval = state.militaryIntervals.get(nation)
-	if (!interval || state.time <= interval.time) return
-	const years = (state.time - interval.time) / STATE.yearMs
-	const assigned = DEPLOYMENTS.assignments({ state, nation })
-	for (const type of ["levy", "regular"] as const) {
-		const column = type === "levy" ? state.levyCurrent : state.regularCurrent
-		const before = column[nation]
-		const result = RECOVERY.recover({
-			holdings: before,
-			target: interval.targets[type],
-			rate: interval.rates[type],
-			years,
-		})
-		if (type === "levy" && assigned.length > 0 && result.replacements > 0)
-			throw new Error(`Wartime levy replacement in realm ${nation}`)
-		column[nation] = result.holdings
-		interval.recruited[type] += result.replacements
-		state.militaryTotals.recruited[type] += result.replacements
-		interval.pending[type] +=
-			result.soldierYears *
-			((1 - interval.mobilized[type]) * interval.home[type] +
-				interval.mobilized[type] * interval.campaign[type])
-		for (const { war } of assigned) {
-			const commitment = war.deployed[nation]
-			if (commitment)
-				commitment[type] +=
-					result.replacements *
-					(before > 0
-						? commitment[type] / before
-						: (war.allocation[nation] ?? 0) * interval.mobilized[type])
-		}
-		interval.reference[type] =
-			assigned.length > 0
-				? Math.max(interval.reference[type], result.holdings)
-				: 0
-	}
-	interval.time = state.time
+function enterWar({ state, nation }: NationParams): void {
+	state.campaignSince[nation] = state.time
 }
 
-function refresh({ state, nation }: NationParams): void {
-	const interval = state.militaryIntervals.get(nation)
-	if (!interval) return
-	advance({ state, nation })
-	const target = realmTargets({ state, nation })
-	const assigned = DEPLOYMENTS.assignments({ state, nation })
-	const holdings = reconcile({
-		holdings: {
-			levy: state.levyCurrent[nation],
-			regular: state.regularCurrent[nation],
+function campaignYears({ state, nation }: NationParams): number {
+	const since = state.campaignSince[nation]
+	const settled = state.armySettledAt[nation]
+	if (Number.isNaN(since) || Number.isNaN(settled))
+		return state.campaignYears[nation]
+	return (
+		state.campaignYears[nation] +
+		Math.max(0, state.time - Math.max(since, settled)) / STATE.yearMs
+	)
+}
+
+function leaveWar({ state, nation }: NationParams): void {
+	state.campaignYears[nation] = campaignYears({ state, nation })
+	state.campaignSince[nation] = Number.NaN
+}
+
+function bill({ state, nation }: NationParams): Bill | null {
+	const years = (state.time - state.armySettledAt[nation]) / STATE.yearMs
+	if (!(years > 0)) return null
+	const targets = realmTargets({ state, nation })
+	const war = Math.min(years, campaignYears({ state, nation }))
+	const campaignShare = war / years
+	const army = RECOVERY.recover({
+		holdings: state.armyCurrent[nation],
+		target: targets.army,
+		rate: refillRate({
+			share: targets.professionalShare,
+			peace: years - war,
+			war,
+		}),
+		years,
+	})
+	const ships = RECOVERY.recover({
+		holdings: state.shipsCurrent[nation],
+		target: targets.ships,
+		rate: NAVY.buildRate,
+		years,
+	})
+	return {
+		targets,
+		army,
+		ships,
+		expense: {
+			army:
+				army.soldierYears *
+				(targets.home + (targets.campaign - targets.home) * campaignShare),
+			naval:
+				NAVY.ships({ state, nation }) *
+				years *
+				(targets.shipHome +
+					(targets.shipCampaign - targets.shipHome) * campaignShare),
 		},
-		targets: target,
-	})
-	for (const type of ["levy", "regular"] as const) {
-		const column = type === "levy" ? state.levyCurrent : state.regularCurrent
-		const removed = column[nation] - holdings[type]
-		if (removed > 0) {
-			state.militaryStrengthDirty.add(nation)
-			interval.demobilized[type] += removed
-			state.militaryTotals.demobilized[type] += removed
-			state.events.push({
-				tag: "troops demobilized",
-				time: state.time,
-				data: { nation, type, troops: removed, cause: "recruitment ceiling" },
-			})
-		}
-		column[nation] = holdings[type]
-		const committed = assigned.reduce(
-			(sum, { war }) => sum + (war.deployed[nation]?.[type] ?? 0),
-			0,
-		)
-		if (committed > holdings[type])
-			for (const { war } of assigned)
-				if (war.deployed[nation])
-					war.deployed[nation][type] *= holdings[type] / committed
-		interval.mobilized[type] =
-			holdings[type] > 0
-				? Math.min(1, committed / holdings[type])
-				: assigned.length > 0
-					? 1
-					: 0
 	}
-	interval.targets = { levy: target.levy, regular: target.regular }
-	interval.rates = { levy: assigned.length > 0 ? 0 : 0.1, regular: 0.75 }
-	interval.home = target.home
-	interval.campaign = target.campaign
-	interval.time = state.time
-	NAVY.refresh({
-		state,
-		nation,
-		target: fleetOf(target),
-		wars: assigned.map(({ war }) => war),
+}
+
+function accrued(params: NationParams): Upkeep {
+	return bill(params)?.expense ?? NO_UPKEEP
+}
+
+function settle({ state, nation }: NationParams): Upkeep {
+	const due = bill({ state, nation })
+	if (!due) return { ...NO_UPKEEP }
+	const totals = state.militaryTotals
+	const holdings = reconcile({
+		holdings: due.army.holdings,
+		targets: due.targets,
 	})
+	const removed = due.army.holdings - holdings
+	totals.recruited += due.army.replacements
+	totals.settled += due.expense.army
+	if (removed > 0) {
+		totals.demobilized += removed
+		state.events.push({
+			tag: "troops demobilized",
+			time: state.time,
+			data: { nation, troops: removed, cause: "recruitment ceiling" },
+		})
+	}
+	state.armyCurrent[nation] = holdings
+	state.shipsCurrent[nation] = due.ships.holdings
+	decommission({ state, nation, targets: due.targets })
+	state.armySettledAt[nation] = state.time
+	state.campaignYears[nation] = 0
+	return { ...due.expense }
 }
 
-function upkeep({ state, nation }: NationParams): Troops {
-	const interval = state.militaryIntervals.get(nation)
-	const expense = { levy: 0, regular: 0 }
-	if (!interval) return expense
-	for (const type of ["levy", "regular"] as const)
-		expense[type] =
-			(type === "levy"
-				? state.levyCurrent[nation]
-				: state.regularCurrent[nation]) *
-			((1 - interval.mobilized[type]) * interval.home[type] +
-				interval.mobilized[type] * interval.campaign[type])
-	return expense
+function decommission({ state, nation, targets }: DecommissionParams): void {
+	const whole = NAVY.ships({ state, nation })
+	if (targets.ships >= whole) return
+	state.navalTotals.decommissions += whole - targets.ships
+	state.shipsCurrent[nation] = targets.ships
 }
 
-function settle({ state, nation }: NationParams): Troops {
-	advance({ state, nation })
-	const interval = state.militaryIntervals.get(nation)
-	if (!interval) return { levy: 0, regular: 0 }
-	const expense = { ...interval.pending }
-	interval.pending = { levy: 0, regular: 0 }
-	state.militaryTotals.settled.levy += expense.levy
-	state.militaryTotals.settled.regular += expense.regular
-	interval.settled.levy += expense.levy
-	interval.settled.regular += expense.regular
-	return expense
+function upkeep({ state, nation }: NationParams): Upkeep {
+	const targets = realmTargets({ state, nation })
+	const atWar = !Number.isNaN(state.campaignSince[nation])
+	return {
+		army: state.armyCurrent[nation] * (atWar ? targets.campaign : targets.home),
+		naval:
+			NAVY.ships({ state, nation }) *
+			(atWar ? targets.shipCampaign : targets.shipHome),
+	}
 }
 
 function settleOwnership({ state, nation }: NationParams): void {
 	const expense = settle({ state, nation })
-	const total = expense.levy + expense.regular
-	const naval = NAVY.settle({ state, nation })
-	state.treasuryCurrent[nation] -= total + naval
+	state.treasuryCurrent[nation] -= expense.army + expense.naval
 	const budget = TREASURY_BUDGET.get({ state, p: nation })
-	budget.armyExpenses -= total
-	budget.levyExpenses -= expense.levy
-	budget.regularExpenses -= expense.regular
-	budget.navalExpenses -= naval
-	budget.annualBalance -= total + naval
+	budget.armyExpenses -= expense.army
+	budget.navalExpenses -= expense.naval
+	budget.annualBalance -= expense.army + expense.naval
 	budget.settled = true
 }
 
 function reconstitute({ state, nation }: NationParams): void {
-	const previous = state.militaryIntervals.get(nation)
-	const before = {
-		levy: state.levyCurrent[nation],
-		regular: state.regularCurrent[nation],
-	}
-	const target = realmTargets({ state, nation })
-	initializeTroops({ state, nation, target })
-	NAVY.reconstitute({ state, nation, target: fleetOf(target) })
-	const interval = state.militaryIntervals.get(nation)!
-	if (previous) {
-		interval.pending = previous.pending
-		interval.recruited = previous.recruited
-		interval.casualties = previous.casualties
-		interval.demobilized = previous.demobilized
-		interval.settled = previous.settled
-	}
-	for (const type of ["levy", "regular"] as const) {
-		const current =
-			type === "levy" ? state.levyCurrent[nation] : state.regularCurrent[nation]
-		const added = Math.max(0, current - before[type])
-		const removed = Math.max(0, before[type] - current)
-		interval.recruited[type] += added
-		state.militaryTotals.recruited[type] += added
-		interval.demobilized[type] += removed
-		state.militaryTotals.demobilized[type] += removed
-	}
+	const before = state.armyCurrent[nation]
+	if (Number.isNaN(state.armySettledAt[nation])) resetClock({ state, nation })
+	else settleOwnership({ state, nation })
+	const targets = realmTargets({ state, nation })
+	state.militaryTotals.recruited += Math.max(0, targets.army - before)
+	state.militaryTotals.demobilized += Math.max(0, before - targets.army)
+	state.armyCurrent[nation] = targets.army
+	decommission({ state, nation, targets })
 	state.events.push({
 		tag: "army reconstituted",
 		time: state.time,
-		data: {
-			nation,
-			beforeLevy: before.levy,
-			beforeRegular: before.regular,
-			levy: state.levyCurrent[nation],
-			regular: state.regularCurrent[nation],
-		},
+		data: { nation, before, army: targets.army },
 	})
-	state.militaryDirty.add(nation)
-	state.militaryAllocationDirty.add(nation)
-	state.militaryStrengthDirty.add(nation)
 }
 
 function disband({ state, nation }: NationParams): void {
 	settleOwnership({ state, nation })
+	const troops = state.armyCurrent[nation]
+	if (troops > 0)
+		state.events.push({
+			tag: "troops demobilized",
+			time: state.time,
+			data: { nation, troops, cause: "sovereign destruction" },
+		})
+	state.militaryTotals.demobilized += troops
+	state.armyCurrent[nation] = 0
 	NAVY.clear({ state, nation })
-	const interval = state.militaryIntervals.get(nation)
-	if (interval) {
-		for (const type of ["levy", "regular"] as const) {
-			const troops =
-				type === "levy"
-					? state.levyCurrent[nation]
-					: state.regularCurrent[nation]
-			if (troops > 0)
-				state.events.push({
-					tag: "troops demobilized",
-					time: state.time,
-					data: { nation, type, troops, cause: "sovereign destruction" },
-				})
-		}
-		state.militaryTotals.demobilized.levy += state.levyCurrent[nation]
-		state.militaryTotals.demobilized.regular += state.regularCurrent[nation]
-		interval.demobilized.levy += state.levyCurrent[nation]
-		interval.demobilized.regular += state.regularCurrent[nation]
-		interval.reference = { levy: 0, regular: 0 }
-		interval.targets = { levy: 0, regular: 0 }
-		interval.rates = { levy: 0, regular: 0 }
-	}
-	state.levyCurrent[nation] = 0
-	state.regularCurrent[nation] = 0
-	for (const idx of state.activeWarIds) {
-		delete state.wars[idx].deployed[nation]
-		delete state.wars[idx].allocation[nation]
-	}
-	state.militaryDirty.add(nation)
-	state.militaryAllocationDirty.add(nation)
-	state.militaryStrengthDirty.add(nation)
+	state.armySettledAt[nation] = Number.NaN
+	state.campaignSince[nation] = Number.NaN
+	state.campaignYears[nation] = 0
 }
 
 export const RECRUITMENT = {
@@ -435,9 +375,12 @@ export const RECRUITMENT = {
 	realmTargets,
 	territoryTargets,
 	reconcile,
+	force,
+	strength,
 	initialize,
-	advance,
-	refresh,
+	enterWar,
+	leaveWar,
+	accrued,
 	upkeep,
 	settle,
 	settleOwnership,

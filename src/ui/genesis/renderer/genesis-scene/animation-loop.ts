@@ -1,4 +1,5 @@
 import * as THREE from "three"
+import { ARMY_BADGES } from "@/ui/genesis/renderer/army-badges"
 import { CLOUD_FRAME_MS } from "@/ui/genesis/renderer/clouds/overlay"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { MAP_BADGES } from "@/ui/genesis/renderer/map-badges"
@@ -55,6 +56,7 @@ export function createAnimationLoopController(
 ) {
 	let cloudFrame: number | null = null
 	const weatherBadges = MAP_BADGES.create(ctx)
+	const armyBadges = ARMY_BADGES.create(ctx)
 	const previousCameraPosition = new THREE.Vector3()
 	function updateSettlements({
 		camera,
@@ -124,6 +126,7 @@ export function createAnimationLoopController(
 
 			if (ctx.solarSystemActive) {
 				weatherBadges.draw()
+				armyBadges.draw()
 				if (
 					ctx.globeControlsInteracting ||
 					ctx.globeControlActivityFrames > 0
@@ -214,6 +217,7 @@ export function createAnimationLoopController(
 				syncTradeRouteDetail(ctx.mapCamera)
 				ctx.renderer.render(ctx.scene, ctx.mapCamera)
 				weatherBadges.draw()
+				armyBadges.draw()
 				return keepAnimating
 			}
 
@@ -317,6 +321,7 @@ export function createAnimationLoopController(
 			syncTradeRouteDetail(ctx.camera)
 			ctx.renderer.render(ctx.scene, ctx.camera)
 			weatherBadges.draw()
+			armyBadges.draw()
 			return keepAnimating
 		},
 	})
@@ -333,6 +338,7 @@ export function createAnimationLoopController(
 
 	function dispose() {
 		weatherBadges.dispose()
+		armyBadges.dispose()
 		if (cloudFrame !== null) window.clearTimeout(cloudFrame)
 		renderScheduler.dispose()
 	}

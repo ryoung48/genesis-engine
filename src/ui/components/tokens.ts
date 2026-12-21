@@ -440,3 +440,19 @@ export const uiSigils = {
 	paddingFraction: 0.08,
 	outlineWidthMultiplier: 2.1,
 } as const
+
+export const uiArmyMarkers = {
+	fallbackColor: [128, 128, 128],
+	stepDays: 10,
+	playbackTickMs: 100,
+	rowGapPx: 2,
+	sideGapPx: 3,
+	centerPx: 22,
+	clashIconPx: 16,
+	clashColor: "#f87171",
+	lossText: "#fca5a5",
+	iconPx: 12,
+	rebelSwatch: "#000000",
+	swatchGapPx: 2,
+	maxSwatches: 3,
+} as const

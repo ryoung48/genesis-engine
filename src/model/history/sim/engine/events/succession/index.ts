@@ -15,7 +15,6 @@ import type {
 	WeakCrownParams,
 } from "@/model/history/sim/engine/events/succession/types"
 import { WAR } from "@/model/history/sim/engine/events/war"
-import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import { HEIR_PLAN } from "@/model/history/sim/engine/state/rulers/heirs"
@@ -322,11 +321,6 @@ function runYear({ state, rng }: RunYearParams): void {
 }
 
 export const SUCCESSION = {
-	runSuccession: (params: RunSuccessionParams) =>
-		MILITARY.mutate({
-			state: params.state,
-			action: () => runSuccession(params),
-		}),
-	runYear: (params: RunYearParams) =>
-		MILITARY.mutate({ state: params.state, action: () => runYear(params) }),
+	runSuccession,
+	runYear,
 }

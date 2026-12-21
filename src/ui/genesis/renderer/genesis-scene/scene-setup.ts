@@ -262,6 +262,7 @@ export function buildGenesisSceneSetup(
 		infrastructureVisible: false,
 		globeMigrationRoutes: null,
 		mapMigrationRoutes: null,
+		armiesData: null,
 		migrationRoutesData: null,
 		globeTradeFlows: null,
 		mapTradeFlows: null,

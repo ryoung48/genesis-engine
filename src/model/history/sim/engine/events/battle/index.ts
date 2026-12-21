@@ -1,6 +1,8 @@
+import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { CONQUEST } from "@/model/history/sim/engine/events/battle/conquest"
 import { BATTLE_KIND } from "@/model/history/sim/engine/events/battle/kind"
 import type {
+	ArrivalParams,
 	BattleTarget,
 	FindInvasionTargetParams,
 	FindReconquestTargetParams,
@@ -11,8 +13,11 @@ import type {
 import { PEACE } from "@/model/history/sim/engine/events/peace"
 import { SIEGE } from "@/model/history/sim/engine/events/siege"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
 import { STATE } from "@/model/history/sim/engine/state"
+import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
+import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { TERRAIN } from "@/model/history/sim/engine/terrain"
 
 function findInvasionTarget({
@@ -39,7 +44,32 @@ function findInvasionTarget({
 	})
 
 	if (candidates.length === 0) return null
-	return rng.shuffle(candidates)[0]
+	if (war.front < 0) return rng.shuffle(candidates)[0]
+	const beside = new Set(STATE.getProvinceNeighbors({ state, p: war.front }))
+	const adjacent = candidates.filter((p) => beside.has(p))
+	if (adjacent.length > 0) return rng.shuffle(adjacent)[0]
+	let nearest = candidates[0]
+	let best = Number.POSITIVE_INFINITY
+	for (const p of candidates) {
+		const distance = STATE.provinceDistanceSq({ state, a: war.front, b: p })
+		if (distance < best) {
+			best = distance
+			nearest = p
+		}
+	}
+	return nearest
+}
+
+function arrival({ state, war, attacker, province }: ArrivalParams): number {
+	const days = TECH_EFFECTS.marchDays({
+		distanceKm: STATE.provinceDistanceKm({
+			state,
+			a: war.front < 0 ? attacker : war.front,
+			b: province,
+		}),
+		techLevel: ECONOMY.realmTechLevel({ state, p: attacker }),
+	})
+	return war.frontTime + days * STATE_CLOCK.dayMs
 }
 
 // The defender goes for the seat: a child retaken under a held seat would stay
@@ -152,8 +182,6 @@ function runNaval({
 					crewDeaths: Math.round(result.crewDeaths),
 					deployedNations: result.deployedNations,
 					deployedTroops: result.deployedShips,
-					deployedLevies: result.deployedShips.map(() => 0),
-					deployedRegulars: result.deployedShips,
 					deployedRelations: result.deployedRelations,
 					deployedRoles: result.deployedRoles,
 					attackerLosses: 100 * result.attackerLossShare,
@@ -189,7 +217,17 @@ function runBattle({
 		return
 	}
 	const { attacker, defender, province: target } = battle
-	MILITARY.logCoalition({ state })
+	const arrives = arrival({ state, war, attacker, province: target })
+	if (state.time < arrives) {
+		STATE.queueBattleEvent({
+			state,
+			warIdx,
+			attacker: eventAttacker,
+			time: arrives,
+		})
+		return
+	}
+	COALITION.refresh({ state, war })
 
 	const siege = SIEGE.prepare({ state, war, attacker, province: target })
 	const waterBody = state.provinceWaterBody[target]
@@ -230,6 +268,8 @@ function runBattle({
 		PEACE.conclude({ state, war, rng, reason: "no troops" })
 		return
 	}
+	war.front = target
+	war.frontTime = state.time
 	CONQUEST.apply({
 		state,
 		war,
@@ -284,6 +324,5 @@ function runBattle({
 }
 
 export const BATTLE = {
-	runBattle: (params: RunBattleParams) =>
-		MILITARY.mutate({ state: params.state, action: () => runBattle(params) }),
+	runBattle,
 }

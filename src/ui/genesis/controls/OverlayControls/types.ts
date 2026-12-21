@@ -104,6 +104,8 @@ export interface OverlayControlsProps {
 	setShowInfrastructure: (v: boolean) => void
 	showMigrationRoutes: boolean
 	setShowMigrationRoutes: (v: boolean) => void
+	showArmies: boolean
+	setShowArmies: (v: boolean) => void
 	viewMode: GenesisViewMode
 	setViewMode: (v: GenesisViewMode) => void
 	unitSystem: UnitSystem

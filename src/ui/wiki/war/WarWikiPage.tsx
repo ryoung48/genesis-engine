@@ -2,6 +2,7 @@ import { ChipGroup } from "@/ui/components/composites/ChipGroup"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
+import { formatCount } from "@/ui/components/format-count"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { uiPalette, uiTokens } from "@/ui/components/tokens"
 import { renderStatGrid } from "@/ui/wiki/shared/ui-atoms"
@@ -10,7 +11,6 @@ import {
 	type WikiTimelineEvent,
 	WikiTimelineSection,
 } from "@/ui/wiki/shared/WikiTimeline"
-import { formatCount } from "@/ui/wiki/stats/nation/nation-stats"
 
 interface WarWikiNationMention {
 	tag: string

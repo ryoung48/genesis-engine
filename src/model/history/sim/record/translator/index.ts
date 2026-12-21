@@ -472,8 +472,6 @@ function contributions({
 	return (data.deployedNations as number[]).map((nation, index) => ({
 		countryId: translator.identityByRoot.get(nation) ?? -1,
 		troops: (data.deployedTroops as number[])[index],
-		levy: (data.deployedLevies as number[])[index],
-		regular: (data.deployedRegulars as number[])[index],
 		role:
 			(data.deployedRoles as (ParticipantRole | null)[] | undefined)?.[index] ??
 			ROLE_BY_RELATION[(data.deployedRelations as number[])[index]] ??
@@ -706,6 +704,8 @@ function appendNote({
 				defender: translator.identityByRoot.get(data.defender as number) ?? -1,
 				besiegers: data.besiegers as number,
 				garrisonTroops: data.garrisonTroops as number,
+				garrisonMilitia: data.garrisonMilitia as number,
+				fieldTroops: data.fieldTroops as number,
 				seaSupplied: data.seaSupplied as boolean,
 				contributions: troops,
 				beats: [],

@@ -100,6 +100,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setShowInfrastructure,
 	showMigrationRoutes,
 	setShowMigrationRoutes,
+	showArmies,
+	setShowArmies,
 	viewMode,
 	setViewMode,
 	unitSystem,
@@ -357,6 +359,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											setShowDistrictBorders={setShowDistrictBorders}
 											showInfrastructure={showInfrastructure}
 											setShowInfrastructure={setShowInfrastructure}
+											showArmies={showArmies}
+											setShowArmies={setShowArmies}
 											labelMode={labelMode}
 											setLabelMode={setLabelMode}
 											isEarthImport={isEarthImport}

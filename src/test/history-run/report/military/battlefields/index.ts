@@ -1,6 +1,7 @@
 import { BATTLE_KIND } from "@/model/history/sim/engine/events/battle/kind"
 import { SIEGE } from "@/model/history/sim/engine/events/siege"
-import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
+import { SIEGE_TROOPS } from "@/model/history/sim/engine/events/siege/troops"
+import { MILITARY } from "@/model/history/sim/engine/military"
 import { STATE } from "@/model/history/sim/engine/state"
 import { TERRAIN } from "@/model/history/sim/engine/terrain"
 import type { BattlefieldReportParams } from "@/test/history-run/report/military/battlefields/types"
@@ -27,9 +28,8 @@ function initial({ engine }: BattlefieldReportParams) {
 				province,
 			})
 			if (siege === null) continue
-			const garrison = Object.values(siege.garrison).reduce(
-				(sum, men) => sum + ARMY_STRENGTH.of(men),
-				0,
+			const garrison = MILITARY.totalForce(
+				SIEGE_TROOPS.garrisonOf({ state: engine, war, siege }),
 			)
 			ratios.push(siege.startBesiegerStrength / garrison)
 		}

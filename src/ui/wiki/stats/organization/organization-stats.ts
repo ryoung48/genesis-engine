@@ -1,7 +1,7 @@
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
+import { formatCount } from "@/ui/components/format-count"
 import {
 	formatAreaKm2,
-	formatCount,
 	formatDensity,
 } from "@/ui/wiki/stats/nation/nation-stats"
 

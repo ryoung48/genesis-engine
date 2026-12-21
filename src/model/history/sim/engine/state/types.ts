@@ -6,19 +6,9 @@ import type {
 	JournalTransaction,
 	PendingJournal,
 } from "@/model/history/sim/engine/journal/types"
-import type {
-	Assignment,
-	WarSide,
-} from "@/model/history/sim/engine/military/deployments/types"
-import type {
-	NavalInterval,
-	NavalTotals,
-} from "@/model/history/sim/engine/military/navy/types"
-import type {
-	MilitaryInterval,
-	MilitaryTotals,
-	Troops,
-} from "@/model/history/sim/engine/military/recruitment/types"
+import type { WarSide } from "@/model/history/sim/engine/military/coalition/types"
+import type { NavalTotals } from "@/model/history/sim/engine/military/navy/types"
+import type { MilitaryTotals } from "@/model/history/sim/engine/military/recruitment/types"
 import type {
 	HeirPlan,
 	HeirPlanStats,
@@ -87,15 +77,9 @@ export interface War {
 	// when the war has no such ruler.
 	originalCrownRuler: number
 	claimantRuler: number
-	deployed: Record<number, Troops>
-	ships: Record<number, number>
 	participants: Record<number, WarSide>
-	candidates: Record<WarSide, number[]>
-	// Whether each candidate passes the diplomatic part of a call to arms;
-	// refreshed with candidates.
-	callable: Record<WarSide, boolean[]>
-	candidatesHierarchyVersion: number
-	allocation: Record<number, number>
+	// Soldiers each member held when it joined.
+	entry: Record<number, number>
 	occupied: number[]
 	battleScore: number
 	// Whether the one negotiated peace this war gets has been tried.
@@ -103,6 +87,10 @@ export interface War {
 	// Allies in the war's last logged coalition; they stay until exhausted,
 	// while newcomers must also be out of debt to join.
 	allies: Set<number>
+	// Province of the war's last land battle or siege, -1 before the first,
+	// and when the armies were last there.
+	front: number
+	frontTime: number
 }
 
 export interface Indemnity {
@@ -155,7 +143,6 @@ export interface RealmCacheEntry {
 	manpower: number
 	// Manpower of the realm's port provinces, the pool its navy crews come from.
 	coastalManpower: number
-	hierarchyVersion: number
 	censusVersion: number
 	techLevel: number
 	revenue: number
@@ -167,14 +154,10 @@ export interface RealmCacheEntry {
 // Per-province memo of economy terms, each keyed by the inputs it was computed from.
 export interface ProvinceEconomyCache {
 	capital: Int32Array
+	mobility: Float64Array
 	distanceMultiplier: Float64Array
 	techLevel: Float64Array
 	techFactor: Float64Array
-}
-
-export interface CandidatesRefresh {
-	hierarchyVersion: number
-	wars: number
 }
 
 export interface LandCounters {
@@ -272,41 +255,31 @@ export interface HistoryState {
 	startLeader: number
 	farming: FarmingResult | null
 	migrationWave: Float32Array | null
-	// Bumped at each census; with hierarchyVersion it keys realmCache.
+	// Bumped at each census; realmCache entries from an older census are stale.
 	censusVersion: number
 	realmCache: Map<number, RealmCacheEntry>
 	provinceEconomyCache: ProvinceEconomyCache
-	// Ducats and enrolled troops; meaningful only on sovereign roots.
+	// Ducats and enrolled soldiers; meaningful only on sovereign roots.
 	treasuryCurrent: Float64Array
 	treasuryBudgetCurrent: Map<number, TreasuryBudget>
-	levyCurrent: Float64Array
-	regularCurrent: Float64Array
-	militaryIntervals: Map<number, MilitaryInterval>
+	armyCurrent: Float64Array
+	// When the realm's army and fleet were last recruited and billed; NaN while it is not sovereign.
+	armySettledAt: Float64Array
+	// When the realm's current spell at war began; NaN at peace.
+	campaignSince: Float64Array
+	// War time from spells that ended since the last settlement.
+	campaignYears: Float64Array
+	// Active wars each realm is a member of, by ascending war index.
+	warsByMember: Map<number, number[]>
 	// Fractional build progress; the fleet that exists is its rounded value.
 	shipsCurrent: Float64Array
-	navalIntervals: Map<number, NavalInterval>
 	navalTotals: NavalTotals
 	// Port province: the water body its coast touches, or -1.
 	provinceWaterBody: Int32Array
 	// Bumped whenever a relation changes; keys the naval exposure cache.
 	relationVersion: number
-	militaryAssignments: Map<number, Assignment[]>
 	militaryTotals: MilitaryTotals
-	militaryDirty: Set<number>
-	militaryAllocationDirty: Set<number>
-	militaryStrengthDirty: Set<number>
 	militaryReady: boolean
-	militaryDepth: number
-	// Nations an event concerns; reconcile revisits only the wars they are in.
-	militaryTouched: Set<number>
-	// Active wars each nation leads, joins or may be called into.
-	militaryWarIndex: Map<number, number[]>
-	militaryWarIndexStale: boolean
-	militaryDiplomacyDirty: boolean
-	// Nations whose ties changed since candidates were last refreshed; only wars they lead need a refresh.
-	militaryDiplomacyNations: Set<number>
-	// Hierarchy version and war count at which every active war's candidates were last refreshed.
-	militaryCandidatesRefresh: CandidatesRefresh
 	// Field army size at the last census; the live value is MILITARY.armySize.
 	armySizeCurrent: Float64Array
 	revenueCurrent: Float64Array

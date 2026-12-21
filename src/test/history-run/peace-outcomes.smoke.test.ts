@@ -12,6 +12,8 @@ import { WAR } from "@/model/history/sim/engine/events/war"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
+import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
 import { STATE } from "@/model/history/sim/engine/state"
@@ -77,14 +79,10 @@ function setupThrone() {
 it("closes a siege exactly once at peace and consumes its queued tick without effects", () => {
 	const { state, war, rng } = setup()
 	state.heap = new EventHeap()
-	const garrison = structuredClone(war.deployed)
-	for (const nation of Object.keys(garrison).map(Number)) {
-		if (war.participants[nation] !== "defender") delete garrison[nation]
-		else {
-			garrison[nation].levy *= 0.1
-			garrison[nation].regular *= 0.1
-		}
-	}
+	COALITION.refresh({ state, war })
+	const garrison: Record<number, number> = {}
+	for (const nation of COALITION.sideMembers({ war, side: "defender" }))
+		garrison[nation] = COMMITMENT.soldiers({ state, nation, war }) * 0.1
 	SIEGE.begin({
 		state,
 		war,
@@ -97,6 +95,7 @@ it("closes a siege exactly once at peace and consumes its queued tick without ef
 			startBesiegerStrength: 1000,
 			garrison,
 			startGarrison: 100,
+			militia: 0,
 			seaSupplied: false,
 			shortages: [],
 			breaches: 0,
@@ -121,7 +120,7 @@ it("closes a siege exactly once at peace and consumes its queued tick without ef
 		reason: "war ended",
 		phases: 0,
 	})
-	const casualties = structuredClone(state.militaryTotals.casualties)
+	const casualties = state.militaryTotals.casualties
 	const occupation = state.occupationCurrent.slice()
 	const random = vi.spyOn(rng, "random")
 	random.mockImplementation(() => {
@@ -135,7 +134,7 @@ it("closes a siege exactly once at peace and consumes its queued tick without ef
 	})
 	expect(state.heap.size).toBe(0)
 	expect(random).not.toHaveBeenCalled()
-	expect(state.militaryTotals.casualties).toEqual(casualties)
+	expect(state.militaryTotals.casualties).toBe(casualties)
 	expect(state.occupationCurrent).toEqual(occupation)
 	expect(
 		state.events.filter(
@@ -193,10 +192,8 @@ it("joins supporting districts and recalculates both armies independently", () =
 		(sum, seat) => sum + STATE.getNationPopulation({ state, root: seat }),
 		0,
 	)
-	const levies = state.levyCurrent[crown]
-	const regulars = state.regularCurrent[crown]
-	const demobilized = { ...state.militaryIntervals.get(crown)!.demobilized }
-	const recruited = { ...state.militaryIntervals.get(crown)!.recruited }
+	const army = state.armyCurrent[crown]
+	const { demobilized, recruited } = state.militaryTotals
 	const choose = vi.spyOn(SUCCESSION_SYSTEMS, "choose").mockReturnValue({
 		system: "single_heir",
 		house: "same",
@@ -222,33 +219,19 @@ it("joins supporting districts and recalculates both armies independently", () =
 	expect(STATE.getNationPopulation({ state, root: contest.seat })).toBeCloseTo(
 		supportingPopulation,
 	)
-	const released = state.militaryIntervals.get(contest.seat)!
-	const retained = state.militaryIntervals.get(crown)!
 	expect(
-		state.levyCurrent[contest.seat] +
-			state.levyCurrent[crown] +
-			released.demobilized.levy +
-			retained.demobilized.levy -
-			demobilized.levy -
-			released.recruited.levy -
-			retained.recruited.levy +
-			recruited.levy,
-	).toBeCloseTo(levies, 5)
-	expect(
-		state.regularCurrent[contest.seat] +
-			state.regularCurrent[crown] +
-			released.demobilized.regular +
-			retained.demobilized.regular -
-			demobilized.regular -
-			released.recruited.regular -
-			retained.recruited.regular +
-			recruited.regular,
-	).toBeCloseTo(regulars, 5)
-	for (const nation of [crown, contest.seat]) {
-		const target = RECRUITMENT.realmTargets({ state, nation })
-		expect(state.levyCurrent[nation]).toBeCloseTo(target.levy, 7)
-		expect(state.regularCurrent[nation]).toBeCloseTo(target.regular, 7)
-	}
+		state.armyCurrent[contest.seat] +
+			state.armyCurrent[crown] +
+			state.militaryTotals.demobilized -
+			demobilized -
+			state.militaryTotals.recruited +
+			recruited,
+	).toBeCloseTo(army, 5)
+	for (const nation of [crown, contest.seat])
+		expect(state.armyCurrent[nation]).toBeCloseTo(
+			RECRUITMENT.realmTargets({ state, nation }).army,
+			7,
+		)
 	const war = state.wars.at(-1)
 	if (!war) throw new Error("no throne war")
 	PEACE.conclude({ state, war, rng, reason: "offensive spent" })

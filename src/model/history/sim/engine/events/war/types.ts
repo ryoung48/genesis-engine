@@ -87,12 +87,14 @@ export interface PressClaimParams {
 
 export interface StartsWarChanceParams {
 	state: HistoryState
+	nation: number
 	threat: number
 	distanceSq: number
 }
 
 export interface ReachFactorParams {
 	state: HistoryState
+	nation: number
 	distanceSq: number
 }
 

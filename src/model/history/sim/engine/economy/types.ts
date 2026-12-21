@@ -15,6 +15,11 @@ export interface InitEconomyParams {
 	state: HistoryState
 }
 
+export interface InvalidateRealmParams {
+	state: HistoryState
+	provinces: number[]
+}
+
 export interface TerritoryParams extends EconomyLookupParams {
 	provinces: number[]
 }

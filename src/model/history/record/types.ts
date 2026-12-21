@@ -94,8 +94,6 @@ export type ParticipantRole =
 	| "backer"
 
 export interface BattleContribution {
-	levy: number
-	regular: number
 	countryId: number
 	troops: number
 	// Relation to the side's lead; null for the lead and for Earth wars.
@@ -192,8 +190,6 @@ export interface CensusKeyframe {
 }
 
 export interface CensusDeployment {
-	levy: number
-	regular: number
 	warId: number
 	troops: number
 }
@@ -202,9 +198,9 @@ export interface CensusEconomy {
 	nations: Int32Array
 	treasury: Float32Array
 	revenue: Float32Array
-	levy: Float32Array
-	regular: Float32Array
 	army: Float32Array
+	// Share of each army that is paid professionals; the rest are levies.
+	professionalShare: Float32Array
 	ships: Float32Array
 	// Each realm's deployed troops per active war.
 	deployments: CensusDeployment[][]
@@ -372,6 +368,8 @@ export interface SiegeRecord {
 	defender: number
 	besiegers: number
 	garrisonTroops: number
+	garrisonMilitia: number
+	fieldTroops: number
 	seaSupplied: boolean
 	contributions: BattleContribution[]
 	beats: SiegeBeat[]

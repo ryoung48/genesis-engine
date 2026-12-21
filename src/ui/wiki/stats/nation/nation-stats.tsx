@@ -1,6 +1,7 @@
 import type { NationEconomy } from "@/model/history/world-frame/types"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { TraceTooltipContent } from "@/ui/components/composites/TraceTooltipContent"
+import { formatCount } from "@/ui/components/format-count"
 import { uiPalette } from "@/ui/components/tokens"
 import type {
 	ArmyStatParams,
@@ -18,6 +19,8 @@ function treasuryHealthColor(economy: NationEconomy): string {
 }
 
 function militaryStat({ economy, yearLabel }: ArmyStatParams): StatEntry {
+	const professionals = economy.army * economy.professionalShare
+	const levies = economy.army - professionals
 	const share = (troops: number) =>
 		economy.army > 0 ? (100 * troops) / economy.army : 0
 	return {
@@ -30,12 +33,12 @@ function militaryStat({ economy, yearLabel }: ArmyStatParams): StatEntry {
 				title={`${yearLabel} field army composition`}
 				trace={[
 					{
-						value: economy.levy,
-						description: `Levies (${share(economy.levy).toFixed(1)}%)`,
+						value: levies,
+						description: `Levies (${share(levies).toFixed(1)}%)`,
 					},
 					{
-						value: economy.regular,
-						description: `Regulars (${share(economy.regular).toFixed(1)}%)`,
+						value: professionals,
+						description: `Professionals (${share(professionals).toFixed(1)}%)`,
 					},
 				]}
 				formatValue={formatCount}
@@ -44,20 +47,6 @@ function militaryStat({ economy, yearLabel }: ArmyStatParams): StatEntry {
 			/>
 		),
 	}
-}
-
-export function formatCount(value: number): string {
-	if (!Number.isFinite(value) || value <= 0) return "0"
-	if (value >= 1_000_000_000) {
-		return `${(value / 1_000_000_000).toFixed(value >= 10_000_000_000 ? 0 : 1).replace(/\.0$/, "")}B`
-	}
-	if (value >= 1_000_000) {
-		return `${(value / 1_000_000).toFixed(value >= 10_000_000 ? 0 : 1).replace(/\.0$/, "")}M`
-	}
-	if (value >= 1_000) {
-		return `${(value / 1_000).toFixed(value >= 10_000 ? 0 : 1).replace(/\.0$/, "")}K`
-	}
-	return Math.round(value).toLocaleString()
 }
 
 export function formatDucats(value: number): string {

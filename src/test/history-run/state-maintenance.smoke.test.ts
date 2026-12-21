@@ -39,8 +39,10 @@ function twoPointState(days: number): HistoryState {
 			0,
 		]),
 		planetRadiusKm: UNITS.defaultPlanetRadiusKm,
+		techLevelCurrent: new Float32Array(2),
 		provinceEconomyCache: {
 			capital: new Int32Array(2).fill(-1),
+			mobility: new Float64Array(2),
 			distanceMultiplier: new Float64Array(2),
 		},
 	} as HistoryState
@@ -107,6 +109,42 @@ describe("state maintenance", () => {
 		).toBeCloseTo(0.575, 2)
 	})
 
+	it("shortens travel ninefold once the capital has rail", () => {
+		const state = twoPointState(240)
+		state.techLevelCurrent[0] = 5
+		expect(ECONOMY.travelDays({ state, capital: 0, p: 1 })).toBeCloseTo(240, 1)
+		const walking = ECONOMY.distanceMultiplier({ state, capital: 0, p: 1 })
+		state.techLevelCurrent[0] = 6.1
+		expect(ECONOMY.travelDays({ state, capital: 0, p: 1 })).toBeCloseTo(
+			240 / 9,
+			1,
+		)
+		expect(ECONOMY.distanceMultiplier({ state, capital: 0, p: 1 })).toBeCloseTo(
+			1 + (walking - 1) * 9 ** -0.7,
+			6,
+		)
+		expect(TECH_EFFECTS.mobility({ techLevel: 2 })).toBe(1)
+		expect(TECH_EFFECTS.mobility({ techLevel: 7.8 })).toBe(9)
+	})
+
+	it.each([
+		{ name: "extraction", curve: TECH_EFFECTS.extractionRate },
+		{ name: "funding", curve: TECH_EFFECTS.funding },
+		{ name: "crew", curve: TECH_EFFECTS.crew },
+		{ name: "mobility", curve: TECH_EFFECTS.mobility },
+	])("never lets $name fall and then rise again as TL increases", ({
+		curve,
+	}) => {
+		let fell = false
+		let previous = curve({ techLevel: 0 })
+		for (let step = 1; step <= 156; step++) {
+			const value = curve({ techLevel: step * 0.05 })
+			if (value < previous - 1e-12) fell = true
+			expect(fell && value > previous + 1e-12).toBe(false)
+			previous = value
+		}
+	})
+
 	it("sums provincial revenue to the realm line and charges 35-65% of it", () => {
 		for (const nation of sovereigns()) {
 			const provinces = STATE.getNationProvinces({
@@ -135,15 +173,28 @@ describe("state maintenance", () => {
 })
 
 describe("army maintenance", () => {
-	it("prices both recruitment types from output per resident", () => {
+	it("prices the army from output per resident and its professional share", () => {
 		for (const grams of [150, 250, 450, 700]) {
 			const nation = withOutputPerHead(grams)
 			const targets = RECRUITMENT.realmTargets({ state: engine, nation })
 			const adjustment = Math.sqrt(grams / 450) * ECONOMY.ducatsPerGram
-			expect(targets.home.levy).toBeCloseTo(20 * adjustment, 12)
-			expect(targets.home.regular).toBeCloseTo(200 * adjustment, 12)
-			expect(targets.campaign.levy).toBeCloseTo(62.5 * adjustment, 12)
-			expect(targets.campaign.regular).toBeCloseTo(625 * adjustment, 12)
+			const share = targets.professionalShare
+			expect(targets.home).toBeCloseTo(
+				(20 * (1 - share) + 200 * share) * adjustment,
+				12,
+			)
+			expect(targets.campaign).toBeCloseTo(
+				(62.5 * (1 - share) + 625 * share) * adjustment,
+				12,
+			)
+			expect(targets.shipHome).toBeCloseTo(
+				targets.crew * 200 * adjustment * 2,
+				12,
+			)
+			expect(targets.shipCampaign).toBeCloseTo(
+				targets.crew * 625 * adjustment * 2,
+				12,
+			)
 			engine.realmCache.delete(nation)
 		}
 	})
@@ -220,6 +271,8 @@ describe("treasury leakage", () => {
 	})
 
 	it("charges tribal and steppe realms the full expense and permits debt", () => {
+		engine.time += STATE.yearMs
+		let charged = 0
 		for (const nation of sovereigns()) {
 			if (
 				GOVERNMENT_CATALOG.familyOfIndex(engine.governmentType[nation]) !==
@@ -227,20 +280,22 @@ describe("treasury leakage", () => {
 			)
 				continue
 			engine.treasuryCurrent[nation] = -1000000
-			const interval = engine.militaryIntervals.get(nation)!
-			interval.pending = { levy: 7, regular: 11 }
+			const due = RECRUITMENT.accrued({ state: engine, nation })
+			charged += due.army
 			TAX.runTax({
 				state: engine,
 				nation,
 				previousTime: engine.time - STATE.yearMs,
 			})
 			const budget = TREASURY_BUDGET.get({ state: engine, p: nation })
-			expect(budget.armyExpenses).toBe(-18)
+			expect(budget.armyExpenses).toBeCloseTo(-due.army, 9)
+			expect(budget.navalExpenses).toBeCloseTo(-due.naval, 9)
 			expect(engine.treasuryCurrent[nation]).toBeCloseTo(
 				-1000000 + budget.annualBalance,
 				9,
 			)
 			expect(engine.treasuryCurrent[nation]).toBeLessThan(0)
 		}
+		expect(charged).toBeGreaterThan(0)
 	})
 })

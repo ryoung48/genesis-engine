@@ -13,6 +13,16 @@ export interface TechEffectParams {
 	techLevel: number
 }
 
+export interface MarchDaysParams {
+	distanceKm: number
+	techLevel: number
+}
+
+export interface SiegeEdgeParams {
+	besieger: number
+	site: number
+}
+
 export interface LogisticsScaleParams {
 	knee: number
 	troops: number

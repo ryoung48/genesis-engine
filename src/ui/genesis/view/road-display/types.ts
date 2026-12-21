@@ -1,7 +1,8 @@
-import type { WorldFrame } from "@/model/history/world-frame/types"
+import type { Route } from "@/model/society/infrastructure/transport/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 export interface RoadDisplayParams {
 	world: SerializedGenesisWorld
-	frame: WorldFrame
+	routes: Route[]
+	urbanPopulation: Float32Array
 	visible: boolean
 }

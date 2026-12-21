@@ -1,16 +1,13 @@
-import type {
-	MilitaryTotals,
-	Troops,
-} from "@/model/history/sim/engine/military/recruitment/types"
+import type { MilitaryTotals } from "@/model/history/sim/engine/military/recruitment/types"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 
 export interface RecruitmentCohort {
 	realms: number
 	population: number
-	enrolled: Troops
-	deployed: Troops
-	regularShare: number
-	medianRegularShare: number
+	enrolled: number
+	deployed: number
+	professionalShare: number
+	medianProfessionalShare: number
 	actualLevyPopulationShare: number
 	levyEligibility: number
 	fundingCommitment: number
@@ -26,16 +23,17 @@ export interface RecruitmentRealm {
 	techLevel: number
 	population: number
 	surplus: number
-	enrolled: Troops
-	deployed: Troops
-	targets: Troops
-	uncappedTargets: Troops
+	enrolled: number
+	deployed: number
+	targets: number
+	professionalShare: number
+	uncappedTargets: number
 	knee: number
 	levyEligibility: number
 	funding: number
 	remainingBudget: number
 	treasury: number
-	pending: Troops
+	pending: number
 	safetyBinding: boolean
 	logisticsLimited: boolean
 }
@@ -43,7 +41,7 @@ export interface RecruitmentRealm {
 export interface RecruitmentSnapshot {
 	year: number
 	totals: MilitaryTotals
-	pending: Troops
+	pending: number
 	world: RecruitmentCohort
 	cohorts: Record<string, RecruitmentCohort>
 	top: RecruitmentRealm[]

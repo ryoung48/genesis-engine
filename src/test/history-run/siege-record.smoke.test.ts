@@ -1,10 +1,14 @@
 import { expect, it, vi } from "vitest"
+import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { CONQUEST } from "@/model/history/sim/engine/events/battle/conquest"
 import { SIEGE } from "@/model/history/sim/engine/events/siege"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { JOURNAL } from "@/model/history/sim/engine/journal"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
+import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
+import { STATE } from "@/model/history/sim/engine/state"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { TRANSLATOR } from "@/model/history/sim/record/translator"
@@ -24,37 +28,55 @@ it("translates every siege snapshot and synchronizes coalition changes at siege 
 	})
 	const translator = SIM_RECORD.createTranslator({ state: recordState, world })
 	SIM_RECORD.appendJournal({ translator, transactions: engine.journal })
-	const war = engine.wars[[...engine.activeWarIds][0]]
+	const war = [...engine.activeWarIds]
+		.map((id) => engine.wars[id])
+		.find((candidate) =>
+			[candidate.attacker, candidate.defender].every(
+				(lead) => engine.warsByMember.get(lead)?.length === 1,
+			),
+		)!
 	const ally = [...translator.identityByRoot.keys()].find(
-		(nation) => nation !== war.attacker && nation !== war.defender,
+		(nation) =>
+			nation !== war.attacker &&
+			nation !== war.defender &&
+			STATE.isSovereign({ state: engine, p: nation }) &&
+			!engine.warsByMember.has(nation) &&
+			STATE.getRelation({ state: engine, a: war.attacker, b: nation }) ===
+				STATE.rel.NONE,
 	)!
 	const record = recordState.record.events.wars[war.idx]
-	engine.militaryReady = false
-	war.participants = { [war.attacker]: "attacker", [war.defender]: "defender" }
-	war.deployed = {
-		[war.attacker]: { levy: 200, regular: 0 },
-		[war.defender]: { levy: 200, regular: 0 },
-	}
-	for (const nation of [war.attacker, war.defender, ally]) {
-		engine.levyCurrent[nation] = 200
-		engine.regularCurrent[nation] = 0
-	}
-	engine.popUrbanCurrent[war.defender] = 5000
+	let called: number[] = []
+	vi.spyOn(STATE, "getWarAllies").mockImplementation(({ nation }) =>
+		nation === war.attacker ? called : [],
+	)
+	COALITION.refresh({ state: engine, war })
+	expect(war.participants).toEqual({
+		[war.attacker]: "attacker",
+		[war.defender]: "defender",
+	})
+	const quality = (nation: number) =>
+		RECRUITMENT.force({ state: engine, nation, soldiers: 1 })
+	const allied = RECRUITMENT.realmTargets({ state: engine, nation: ally }).army
+	engine.armyCurrent[ally] = allied
+	engine.treasuryCurrent[ally] = 1e9
+	const garrison = (2 * allied * quality(ally)) / quality(war.defender)
+	engine.armyCurrent[war.defender] = 2 * garrison
+	engine.popUrbanCurrent[war.defender] =
+		(2 * garrison) /
+		RECRUITMENT.realmTargets({ state: engine, nation: war.defender })
+			.levyEligibility
+	ECONOMY.invalidate({ state: engine, p: war.defender })
+	const militia = 0.1 * engine.popUrbanCurrent[war.defender]
+	const militiaForce =
+		ARMY_STRENGTH.of({ soldiers: militia, share: 0 }) *
+		TECH_EFFECTS.battleQuality({
+			techLevel: ECONOMY.realmTechLevel({ state: engine, p: war.defender }),
+		})
+	engine.armyCurrent[war.attacker] =
+		(2.2 * (garrison * quality(war.defender) + militiaForce)) /
+		quality(war.attacker)
 	engine.provinceTopography[war.defender] = 0
 	engine.provinceVegetation[war.defender] = 3
-	vi.spyOn(RECRUITMENT, "advance").mockReturnValue(undefined)
-	vi.spyOn(RECRUITMENT, "realmTargets").mockReturnValue(
-		RECRUITMENT.targets({
-			manpower: 100000,
-			coastalManpower: 100000,
-			tribal: false,
-			techLevel: 1,
-			surplus: 100,
-			outputPerHead: 450,
-			navalShare: 0,
-		}),
-	)
-	vi.spyOn(TECH_EFFECTS, "fieldArmyKnee").mockReturnValue(1000)
 	vi.spyOn(MILITARY, "clash").mockReturnValue({
 		attackerWon: true,
 		outcome: "inconclusive",
@@ -66,6 +88,7 @@ it("translates every siege snapshot and synchronizes coalition changes at siege 
 		loserShortfall: 0,
 	})
 	vi.spyOn(CONQUEST, "apply").mockReturnValue(undefined)
+	vi.spyOn(TECH_EFFECTS, "siegeEdge").mockReturnValue(0)
 	const siege = SIEGE.prepare({
 		state: engine,
 		war,
@@ -91,23 +114,26 @@ it("translates every siege snapshot and synchronizes coalition changes at siege 
 		phases: null,
 		reason: null,
 	})
-	siege.breaches = 2
-	war.participants[ally] = "attacker"
-	war.deployed[ally] = { levy: 50, regular: 0 }
-	engine.time += 30 * 86400000
-	JOURNAL.coalition({
-		state: engine,
-		warId: war.idx,
-		goal: war.goal,
-		attackers: [war.attacker, ally],
-		defenders: [war.defender],
+	expect(siege.garrison).toEqual({ [war.defender]: garrison })
+	expect(siege.militia).toBeCloseTo(militia)
+	expect(record.sieges.at(-1)).toMatchObject({
+		garrisonMilitia: siege.militia,
+		fieldTroops: engine.events.findLast((note) => note.tag === "siege started")
+			?.data.fieldTroops,
 	})
+	expect(record.sieges.at(-1)?.fieldTroops).toBeCloseTo(garrison)
+	siege.breaches = 2
+	called = [ally]
+	engine.time += 30 * 86400000
 	const rng = HISTORY_RNG.createHistoryRng(2025)
 	let i = 0
 	const values = [0.99, 0.5, 0, 0, 0.99]
 	rng.random = () => values[i++] ?? 0.99
 	cursor = engine.events.length
 	SIEGE.tick({ state: engine, warIdx: war.idx, rng })
+	expect(war.participants[ally]).toBe("attacker")
+	expect(war.entry[ally]).toBe(allied)
+	expect(engine.warsByMember.get(ally)).toEqual([war.idx])
 	const notes = engine.events
 		.slice(cursor)
 		.filter((note) => note.tag === "siege beat")
@@ -150,18 +176,12 @@ it("translates every siege snapshot and synchronizes coalition changes at siege 
 	expect(totals[2]).toBeLessThan(totals[1])
 	expect(recorded.outcome).toBeNull()
 	engine.time += 30 * 86400000
-	delete war.participants[ally]
-	delete war.deployed[ally]
-	JOURNAL.coalition({
-		state: engine,
-		warId: war.idx,
-		goal: war.goal,
-		attackers: [war.attacker],
-		defenders: [war.defender],
-	})
+	called = []
 	cursor = engine.events.length
 	rng.random = () => 0
 	SIEGE.tick({ state: engine, warIdx: war.idx, rng })
+	expect(war.participants[ally]).toBeUndefined()
+	expect(engine.warsByMember.has(ally)).toBe(false)
 	JOURNAL.flush({
 		state: engine,
 		noteCursor: cursor,

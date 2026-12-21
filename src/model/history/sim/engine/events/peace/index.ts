@@ -373,8 +373,7 @@ function conclude({ state, war, reason, rng }: ConcludeParams): PeaceTerms {
 }
 
 export const PEACE = {
-	conclude: (params: ConcludeParams) =>
-		MILITARY.mutate({ state: params.state, action: () => conclude(params) }),
+	conclude,
 	terms,
 	buyoff,
 	acceptBuyoff,

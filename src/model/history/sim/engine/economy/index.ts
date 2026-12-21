@@ -2,6 +2,7 @@ import { DERIVE } from "@/model/history/sim/engine/derive"
 import type {
 	EconomyLookupParams,
 	InitEconomyParams,
+	InvalidateRealmParams,
 	TerritoryParams,
 	TravelDaysParams,
 } from "@/model/history/sim/engine/economy/types"
@@ -16,8 +17,6 @@ const DUCATS_PER_GRAM = 1 / 50_000
 const OUTPUT_PER_HEAD = 300 * DUCATS_PER_GRAM
 
 const STATE_MAINTENANCE_SHARE = 0.35
-
-const TRAVEL_KM_PER_DAY = 30
 
 const DISTANCE_REFERENCE_DAYS = 30
 
@@ -64,21 +63,26 @@ function provinceOutput({ state, p }: EconomyLookupParams): number {
 }
 
 function travelDays({ state, capital, p }: TravelDaysParams): number {
-	const chord = Math.sqrt(STATE.provinceDistanceSq({ state, a: capital, b: p }))
-	const distanceKm =
-		2 * state.planetRadiusKm * Math.asin(Math.min(1, chord / 2))
-	return distanceKm / TRAVEL_KM_PER_DAY
+	return TECH_EFFECTS.marchDays({
+		distanceKm: STATE.provinceDistanceKm({ state, a: capital, b: p }),
+		techLevel: state.techLevelCurrent[capital],
+	})
 }
 
 function distanceMultiplier({ state, capital, p }: TravelDaysParams): number {
 	const cache = state.provinceEconomyCache
-	if (cache.capital[p] === capital) return cache.distanceMultiplier[p]
+	const mobility = TECH_EFFECTS.mobility({
+		techLevel: state.techLevelCurrent[capital],
+	})
+	if (cache.capital[p] === capital && cache.mobility[p] === mobility)
+		return cache.distanceMultiplier[p]
 	const multiplier =
 		1 +
 		DISTANCE_COST *
 			(travelDays({ state, capital, p }) / DISTANCE_REFERENCE_DAYS) **
 				DISTANCE_EXPONENT
 	cache.capital[p] = capital
+	cache.mobility[p] = mobility
 	cache.distanceMultiplier[p] = multiplier
 	return multiplier
 }
@@ -86,15 +90,7 @@ function distanceMultiplier({ state, capital, p }: TravelDaysParams): number {
 function realm({ state, p }: EconomyLookupParams): RealmCacheEntry {
 	DERIVE.ensureHierarchyClean(state)
 	const cached = state.realmCache.get(p)
-	if (
-		cached &&
-		cached.censusVersion === state.censusVersion &&
-		// Once the military is running, every parent change drops the entries
-		// of both affected chains, so an unrelated hierarchy change elsewhere
-		// leaves this one valid.
-		(state.militaryReady || cached.hierarchyVersion === state.hierarchyVersion)
-	)
-		return cached
+	if (cached && cached.censusVersion === state.censusVersion) return cached
 	const entry = territory({ state, p, provinces: realmProvinces({ state, p }) })
 	state.realmCache.set(p, entry)
 	return entry
@@ -135,13 +131,24 @@ function territory({ state, p, provinces }: TerritoryParams): RealmCacheEntry {
 		population,
 		manpower,
 		coastalManpower,
-		hierarchyVersion: state.hierarchyVersion,
 		censusVersion: state.censusVersion,
 		techLevel,
 		revenue,
 		stateMaintenance,
 		outputPerHead: population > 0 ? output / population / DUCATS_PER_GRAM : 0,
 	}
+}
+
+function invalidate({ state, p }: EconomyLookupParams): void {
+	let current = p
+	while (current >= 0) {
+		state.realmCache.delete(current)
+		current = state.parentCurrent[current]
+	}
+}
+
+function invalidateRealm({ state, provinces }: InvalidateRealmParams): void {
+	for (const p of provinces) state.realmCache.delete(p)
 }
 
 function realmPopulation({ state, p }: EconomyLookupParams): number {
@@ -198,6 +205,8 @@ function initEconomy({ state }: InitEconomyParams): void {
 export const ECONOMY = {
 	realm,
 	territory,
+	invalidate,
+	invalidateRealm,
 	ducatsPerGram: DUCATS_PER_GRAM,
 	provinceOutput,
 	realmPopulation,

@@ -33,7 +33,7 @@ import { createViewStateController } from "@/ui/genesis/renderer/genesis-scene/v
 import { createNationLabelPools } from "@/ui/genesis/renderer/nation-label-overlay/pool"
 import { disposeScriptTextureCache } from "@/ui/genesis/renderer/nation-script-overlay"
 import { sizeNebulaBackground } from "@/ui/genesis/renderer/nebula-background"
-import type { GenesisScene } from "@/ui/genesis/renderer/types"
+import type { ArmyOverlayData, GenesisScene } from "@/ui/genesis/renderer/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 
 const CONTROL_SETTLE_FRAMES = 2
@@ -285,6 +285,11 @@ export function createGenesisScene(
 	})
 	const { setMigrationRoutes } = migrationRoutesController
 
+	function setArmies(data: ArmyOverlayData | null) {
+		context.armiesData = data
+		requestRender()
+	}
+
 	const tradeFlowsController = createTradeFlowsController(context, {
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 		requestRender: () => requestRender(),
@@ -506,6 +511,7 @@ export function createGenesisScene(
 		setInfrastructure,
 		setInfrastructureVisible,
 		setMigrationRoutes,
+		setArmies,
 		setTradeFlows,
 		setLabelMode,
 		setNationNames,

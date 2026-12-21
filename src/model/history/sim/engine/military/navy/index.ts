@@ -1,24 +1,16 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
 import type {
-	CommitParams,
 	CrewParams,
 	ExposureOfParams,
-	InitializeParams,
-	LoseParams,
 	NationParams,
-	NavalCoalition,
-	NavalCoalitionParams,
 	NavalExposure,
 	NavalExposureCacheEntry,
 	PortCountParams,
 	ReachParams,
-	RefreshParams,
 	ReleaseParams,
 	ShareParams,
-	ShipYearsParams,
 	SplitParams,
 } from "@/model/history/sim/engine/military/navy/types"
-import { RECOVERY } from "@/model/history/sim/engine/military/recovery"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
@@ -122,180 +114,8 @@ function strength({ state, nation }: NationParams): number {
 	)
 }
 
-function coalition({
-	state,
-	war,
-	nations,
-	waterBody,
-}: NavalCoalitionParams): NavalCoalition {
-	const members: NavalCoalition["members"] = []
-	let total = 0
-	for (const nation of nations) {
-		const committed = war.ships[nation] ?? 0
-		if (committed <= 0 || !reaches({ state, nation, waterBody })) continue
-		const force =
-			committed *
-			crew({ techLevel: ECONOMY.realmTechLevel({ state, p: nation }) })
-		members.push({ nation, levy: 0, regular: force, force })
-		total += committed
-	}
-	return { members, ships: total }
-}
-
-function wholeShipYears({
-	before,
-	after,
-	target,
-	rate,
-	years,
-}: ShipYearsParams): number {
-	const first = Math.round(before)
-	const last = Math.round(after)
-	const total = first * years
-	if (last === first) return total
-	const k = -Math.log1p(-rate)
-	const gap = target - before
-	let built = 0
-	for (let m = first; m < last; m++) {
-		const crossing = -Math.log1p(-(m + 0.5 - before) / gap) / k
-		built += years - Math.min(years, Math.max(0, crossing))
-	}
-	return total + built
-}
-
-function initialize({ state, nation, target }: InitializeParams): void {
-	state.shipsCurrent[nation] = target.ships
-	state.navalIntervals.set(nation, {
-		time: state.time,
-		target: target.ships,
-		home: target.home,
-		campaign: target.campaign,
-		committed: 0,
-		pending: 0,
-		settled: 0,
-	})
-}
-
-function advance({ state, nation }: NationParams): void {
-	const interval = state.navalIntervals.get(nation)
-	if (!interval || state.time <= interval.time) return
-	const years = (state.time - interval.time) / STATE.yearMs
-	const before = state.shipsCurrent[nation]
-	const { holdings } = RECOVERY.recover({
-		holdings: before,
-		target: interval.target,
-		rate: BUILD_RATE,
-		years,
-	})
-	state.shipsCurrent[nation] = holdings
-	const shipYears = wholeShipYears({
-		before,
-		after: holdings,
-		target: interval.target,
-		rate: BUILD_RATE,
-		years,
-	})
-	const committed = Math.min(interval.committed, Math.round(before))
-	interval.pending +=
-		shipYears * interval.home +
-		committed * years * (interval.campaign - interval.home)
-	interval.time = state.time
-}
-
-function decommission({ state, nation }: NationParams): void {
-	const interval = state.navalIntervals.get(nation)
-	if (!interval) return
-	const whole = ships({ state, nation })
-	if (interval.target >= whole) return
-	state.navalTotals.decommissions += whole - interval.target
-	state.shipsCurrent[nation] = interval.target
-}
-
-function commit({ state, nation, wars }: CommitParams): void {
-	const interval = state.navalIntervals.get(nation)
-	if (!interval) return
-	const counts = MATH.apportion({
-		shares: wars.map((war) => war.allocation[nation] ?? 0),
-		total: ships({ state, nation }),
-	})
-	for (const [i, war] of wars.entries()) war.ships[nation] = counts[i]
-	interval.committed = counts.reduce((sum, count) => sum + count, 0)
-}
-
-function refresh({ state, nation, target, wars }: RefreshParams): void {
-	advance({ state, nation })
-	const interval = state.navalIntervals.get(nation)
-	if (!interval) return
-	interval.target = target.ships
-	interval.home = target.home
-	interval.campaign = target.campaign
-	decommission({ state, nation })
-	commit({ state, nation, wars })
-	interval.time = state.time
-}
-
-function reconstitute({ state, nation, target }: InitializeParams): void {
-	const previous = state.navalIntervals.get(nation)
-	state.navalIntervals.set(nation, {
-		time: state.time,
-		target: target.ships,
-		home: target.home,
-		campaign: target.campaign,
-		committed: 0,
-		pending: previous?.pending ?? 0,
-		settled: previous?.settled ?? 0,
-	})
-	decommission({ state, nation })
-}
-
-function upkeep({ state, nation }: NationParams): number {
-	const interval = state.navalIntervals.get(nation)
-	if (!interval) return 0
-	const whole = ships({ state, nation })
-	return (
-		whole * interval.home +
-		Math.min(interval.committed, whole) * (interval.campaign - interval.home)
-	)
-}
-
-function pending({ state, nation }: NationParams): number {
-	return state.navalIntervals.get(nation)?.pending ?? 0
-}
-
-function settle({ state, nation }: NationParams): number {
-	advance({ state, nation })
-	const interval = state.navalIntervals.get(nation)
-	if (!interval) return 0
-	const expense = interval.pending
-	interval.pending = 0
-	interval.settled += expense
-	return expense
-}
-
-function lose({ state, war, nation, ships: requested }: LoseParams): number {
-	advance({ state, nation })
-	const interval = state.navalIntervals.get(nation)
-	const lost = Math.min(
-		requested,
-		war.ships[nation] ?? 0,
-		ships({ state, nation }),
-	)
-	if (lost <= 0) return 0
-	state.shipsCurrent[nation] -= lost
-	war.ships[nation] -= lost
-	if (interval) interval.committed = Math.max(0, interval.committed - lost)
-	state.navalTotals.shipsLost += lost
-	return lost
-}
-
 function clear({ state, nation }: NationParams): void {
 	state.shipsCurrent[nation] = 0
-	const interval = state.navalIntervals.get(nation)
-	if (interval) {
-		interval.target = 0
-		interval.committed = 0
-	}
-	for (const idx of state.activeWarIds) delete state.wars[idx].ships[nation]
 }
 
 function split({ ships: whole, ports }: SplitParams): number[] {
@@ -316,11 +136,15 @@ function release({ state, from, to }: ReleaseParams): void {
 	})
 	for (const [i, nation] of to.entries()) {
 		state.shipsCurrent[nation] = counts[i + 1]
-		state.shipsCurrent[from] -= counts[i + 1]
+		state.shipsCurrent[from] = Math.max(
+			0,
+			state.shipsCurrent[from] - counts[i + 1],
+		)
 	}
 }
 
 export const NAVY = {
+	buildRate: BUILD_RATE,
 	exposure,
 	exposureOf,
 	share,
@@ -328,17 +152,8 @@ export const NAVY = {
 	ships,
 	strength,
 	portCount,
-	coalition,
-	initialize,
-	advance,
-	refresh,
-	reconstitute,
-	commit,
-	lose,
+	reaches,
 	clear,
 	split,
 	release,
-	upkeep,
-	pending,
-	settle,
 }

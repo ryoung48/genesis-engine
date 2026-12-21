@@ -21,14 +21,14 @@ crownTarget = recruitment targets for the remaining crown territory
 rebelTarget = recruitment targets for the departing district
 league      = sum of independent recruitment targets for other eligible districts
 
-crown  = (0.75 * crownTarget.levy + crownTarget.regular) / (1 + existing crown wars)
-estimate = 0.9 * (rebelTarget + 0.25 * league), computed per troop type
-scale = (max(rebel knee, rebelTarget total) / total estimated soldiers)^0.5, at most 1
-rebels = scale * (0.75 * estimate.levy + estimate.regular)
+crown  = strength(crownTarget) / (1 + existing crown wars)
+soldiers = 0.9 * (rebelTarget.army + 0.25 * league.army)
+scale = (max(rebel knee, rebelTarget.army) / soldiers)^0.5, at most 1
+rebels = scale * 0.9 * (strength(rebelTarget) + 0.25 * league strength)
 threat = rebels^3 / (crown^3 + rebels^3)
 ```
 
-Other districts count at 25% because they may join; actual supporters are selected after the threat test. The preview is read-only. Actual release recalculates each army to full independent targets after territorial reassignment, including any supporters that actually join. Neither levies nor regulars transfer from the parent. Existing accrued expenses settle first; army increases and reductions are recorded as recruitment and demobilization. The release explicitly resets earlier depletion, while ordinary recruitment afterward retains the wartime levy restriction. The rule is shared across governments.
+`strength(target)` is the target army at its own professional share, `army × (0.75 + 0.25 × s)`, and the league strength sums that over the other districts. Other districts count at 25% because they may join; actual supporters are selected after the threat test. The preview is read-only. Actual release recalculates each army to full independent targets after territorial reassignment, including any supporters that actually join. No soldiers transfer from the parent. Existing accrued expenses settle first; army increases and reductions are recorded as recruitment and demobilization. The release explicitly resets earlier depletion; afterwards both armies follow the ordinary yearly army step. The rule is shared across governments.
 
 Strength-tested candidates emit a `rebellion evaluated` diagnostic note before any release. It records both independent requests/targets, actual limiting constraints, crown enrollment, potential support, existing wars, final estimated strengths, threat, threshold/laxity, seeded/succession context, and acceptance or threshold/random rejection. A roll of `-1` means the existing short-circuit decision consumed no random draw. These notes do not change recruitment or decision rules. Pretender revolts that bypass the strength test are not strength-tested candidates.
 
@@ -50,7 +50,7 @@ A **weak crown** is a realm under a regency council, governing for a ruler under
 Districts can follow a pretender, while foreign realms can fight beside the rebels.
 
 - **District backing.** The most populous district of the realm leads a pretender revolt. Each other district joins it with the support chance in [government](government-and-succession.md#succession) (0.59 after an inheritance, 0.30 after an election) and, with its land and share of the crown's enrolled troops and treasury, becomes part of the rebel realm.
-- **Sibling districts in the threat.** The crown's other districts add 25% of their levy to the rebels' side of the threat formula. This estimate applies before a vote or breakaway; in a throne war, districts that actually back the claimant join the rebellion.
+- **Sibling districts in the threat.** The crown's other districts add 25% of their target army to the rebels' side of the threat formula. This estimate applies before a vote or breakaway; in a throne war, districts that actually back the claimant join the rebellion.
 - **Foreign backers.** At the start of either rebel war, sovereign enemies of the crown or its direct diplomatic overlord may join the rebels. Rival dispositions and active wars make enemies. A disloyal overlord may back a throne claimant against its vassal, and a Rival vassal may back rebels against its overlord. A candidate needs a nonnegative treasury, must not be exhausted, in truce with the realm it opposes, at war with the rebels, or protected by a formal tie to the crown (apart from those two disloyal subject cases). Candidates roll in random order: the first has a 50% chance, and every successful backer halves the chance for the next. Backers join the rebel coalition through mobilization and battles, subject to exhaustion and debt checks. If the rebels remain sovereign, backers are repaid largest first. Existing subject bonds become Trusted. For a new bond, a 50% formation roll applies: on success a realm under half the backer's revenue may become its vassal, otherwise they form an alliance when allowed; without a new formal bond the pair becomes Trusted. A successful throne claimant owes this debt as the crown's new ruler. Crushed rebels owe nothing.
 
 ## Breakaway

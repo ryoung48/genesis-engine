@@ -26,6 +26,8 @@ import type {
 	RecordRulerParams,
 	RulerDeparture,
 } from "@/model/history/sim/engine/journal/types"
+import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
+import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import type {
 	EngineNote,
@@ -169,22 +171,17 @@ function censusEconomy(state: HistoryState): CensusEconomy {
 		nations: Int32Array.from(roots),
 		treasury: Float32Array.from(roots, (p) => state.treasuryCurrent[p]),
 		revenue: Float32Array.from(roots, (p) => state.revenueCurrent[p]),
-		levy: Float32Array.from(roots, (p) => state.levyCurrent[p]),
-		regular: Float32Array.from(roots, (p) => state.regularCurrent[p]),
-		army: Float32Array.from(
+		army: Float32Array.from(roots, (p) => state.armyCurrent[p]),
+		professionalShare: Float32Array.from(
 			roots,
-			(p) => state.levyCurrent[p] + state.regularCurrent[p],
+			(p) => RECRUITMENT.realmTargets({ state, nation: p }).professionalShare,
 		),
 		ships: Float32Array.from(roots, (p) => Math.round(state.shipsCurrent[p])),
 		deployments: roots.map((p) => {
 			const rows: CensusDeployment[] = []
-			for (const warId of state.activeWarIds) {
-				const enrolled = state.wars[warId].deployed[p] ?? {
-					levy: 0,
-					regular: 0,
-				}
-				const troops = enrolled.levy + enrolled.regular
-				if (troops > 0) rows.push({ warId, troops, ...enrolled })
+			for (const war of COMMITMENT.warsOf({ state, nation: p })) {
+				const troops = COMMITMENT.soldiers({ state, nation: p, war })
+				if (troops > 0) rows.push({ warId: war.idx, troops })
 			}
 			return rows
 		}),

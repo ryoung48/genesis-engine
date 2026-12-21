@@ -1,6 +1,7 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
 import { MILITARY } from "@/model/history/sim/engine/military"
-import { DEPLOYMENTS } from "@/model/history/sim/engine/military/deployments"
+import { COALITION } from "@/model/history/sim/engine/military/coalition"
+import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
@@ -21,24 +22,14 @@ function observation({
 	const { crown, rebels } = STATE.warSides({ war })
 	const side = war.participants[nation]
 	const leader = side === "attacker" ? war.attacker : war.defender
-	const coalitionDeployed = DEPLOYMENTS.sideMembers({
-		state: engine,
-		war,
-		side,
-	}).reduce(
+	const coalitionDeployed = COALITION.sideMembers({ war, side }).reduce(
 		(sum, participant) =>
-			sum +
-			(war.deployed[participant]?.levy ?? 0) +
-			(war.deployed[participant]?.regular ?? 0),
+			sum + COMMITMENT.soldiers({ state: engine, nation: participant, war }),
 		0,
 	)
 	const fieldKnee = TECH_EFFECTS.fieldArmyKnee({
 		techLevel: ECONOMY.realmTechLevel({ state: engine, p: leader }),
 	})
-	const enrolled = {
-		levy: engine.levyCurrent[nation],
-		regular: engine.regularCurrent[nation],
-	}
 	return {
 		time: engine.time / STATE.yearMs,
 		war: war.idx,
@@ -50,9 +41,10 @@ function observation({
 		techLevel: ECONOMY.realmTechLevel({ state: engine, p: nation }),
 		surplus: ECONOMY.surplus({ state: engine, p: nation }),
 		uncappedTargets: target.uncapped,
-		targets: { levy: target.levy, regular: target.regular },
-		enrolled,
-		deployed: { ...(war.deployed[nation] ?? { levy: 0, regular: 0 }) },
+		targets: target.army,
+		professionalShare: target.professionalShare,
+		enrolled: engine.armyCurrent[nation],
+		deployed: COMMITMENT.soldiers({ state: engine, nation, war }),
 		knee: target.knee,
 		targetLimited: target.limits.logistics,
 		limits: target.limits,
@@ -81,21 +73,6 @@ function attach({ engine, record }: AttachParams): AttachedDiagnostics {
 				observe({ engine, war, nation, source })
 		}
 	}
-	const refresh = RECRUITMENT.refresh
-	RECRUITMENT.refresh = (params) => {
-		refresh(params)
-		if (params.state !== engine) return
-		for (const { war } of DEPLOYMENTS.assignments(params))
-			observe({ engine, war, nation: params.nation, source: "refresh" })
-	}
-	const rebalance = DEPLOYMENTS.rebalance
-	DEPLOYMENTS.rebalance = (params) => {
-		rebalance(params)
-		if (params.state !== engine) return
-		for (const { war } of DEPLOYMENTS.assignments(params))
-			for (const nation of Object.keys(war.participants).map(Number))
-				observe({ engine, war, nation, source: "allocation" })
-	}
 	const mobilize = MILITARY.mobilize
 	MILITARY.mobilize = (params) => {
 		mobilize(params)
@@ -106,7 +83,6 @@ function attach({ engine, record }: AttachParams): AttachedDiagnostics {
 	const fight = MILITARY.fight
 	MILITARY.fight = (params) => {
 		if (params.state === engine) {
-			MILITARY.reconcile({ state: engine })
 			for (const nation of Object.keys(params.war.participants).map(Number))
 				observe({ engine, war: params.war, nation, source: "battle" })
 		}
@@ -116,8 +92,6 @@ function attach({ engine, record }: AttachParams): AttachedDiagnostics {
 	return {
 		sample,
 		detach: () => {
-			RECRUITMENT.refresh = refresh
-			DEPLOYMENTS.rebalance = rebalance
 			MILITARY.mobilize = mobilize
 			MILITARY.fight = fight
 		},

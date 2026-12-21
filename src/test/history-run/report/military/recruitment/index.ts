@@ -1,4 +1,5 @@
 import { ECONOMY } from "@/model/history/sim/engine/economy"
+import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE } from "@/model/history/sim/engine/state"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
@@ -14,10 +15,10 @@ function cohort({ realms }: CohortParams): RecruitmentCohort {
 	const result: RecruitmentCohort = {
 		realms: realms.length,
 		population: 0,
-		enrolled: { levy: 0, regular: 0 },
-		deployed: { levy: 0, regular: 0 },
-		regularShare: 0,
-		medianRegularShare: 0,
+		enrolled: 0,
+		deployed: 0,
+		professionalShare: 0,
+		medianProfessionalShare: 0,
 		actualLevyPopulationShare: 0,
 		levyEligibility: 0,
 		fundingCommitment: 0,
@@ -27,30 +28,27 @@ function cohort({ realms }: CohortParams): RecruitmentCohort {
 		treasuryDebt: 0,
 	}
 	const shares: number[] = []
+	let professionals = 0
 	for (const realm of realms) {
 		result.population += realm.population
-		result.enrolled.levy += realm.enrolled.levy
-		result.enrolled.regular += realm.enrolled.regular
-		result.deployed.levy += realm.deployed.levy
-		result.deployed.regular += realm.deployed.regular
+		result.enrolled += realm.enrolled
+		result.deployed += realm.deployed
+		professionals += realm.enrolled * realm.professionalShare
 		result.levyEligibility += realm.levyEligibility * realm.population
 		result.fundingCommitment += realm.funding * realm.population
 		result.remainingReadinessBudget += realm.remainingBudget
 		result.ceilingBindings += Number(realm.safetyBinding)
 		result.logisticsLimitedRealms += Number(realm.logisticsLimited)
 		result.treasuryDebt += Math.max(0, -realm.treasury)
-		const total = realm.enrolled.levy + realm.enrolled.regular
-		shares.push(total > 0 ? realm.enrolled.regular / total : 0)
+		shares.push(realm.professionalShare)
 	}
 	result.levyEligibility /= Math.max(1, result.population)
 	result.fundingCommitment /= Math.max(1, result.population)
 	result.actualLevyPopulationShare =
-		result.enrolled.levy / Math.max(1, result.population)
-	result.regularShare =
-		result.enrolled.regular /
-		Math.max(1, result.enrolled.levy + result.enrolled.regular)
+		(result.enrolled - professionals) / Math.max(1, result.population)
+	result.professionalShare = professionals / Math.max(1, result.enrolled)
 	shares.sort((a, b) => a - b)
-	result.medianRegularShare =
+	result.medianProfessionalShare =
 		shares.length > 0
 			? (shares[Math.floor((shares.length - 1) / 2)] +
 					shares[Math.floor(shares.length / 2)]) /
@@ -64,11 +62,7 @@ function snapshot({
 	lateTechLevelBand,
 }: SnapshotParams): RecruitmentSnapshot {
 	const realms: RecruitmentRealm[] = []
-	const pending = { levy: 0, regular: 0 }
-	for (const interval of engine.militaryIntervals.values()) {
-		pending.levy += interval.pending.levy
-		pending.regular += interval.pending.regular
-	}
+	let pending = 0
 	for (let nation = 0; nation < engine.P; nation++) {
 		if (
 			engine.desolate[nation] ||
@@ -77,15 +71,12 @@ function snapshot({
 		)
 			continue
 		const targets = RECRUITMENT.realmTargets({ state: engine, nation })
-		const enrolled = {
-			levy: engine.levyCurrent[nation],
-			regular: engine.regularCurrent[nation],
-		}
-		const deployed = { levy: 0, regular: 0 }
-		for (const idx of engine.activeWarIds) {
-			deployed.levy += engine.wars[idx].deployed[nation]?.levy ?? 0
-			deployed.regular += engine.wars[idx].deployed[nation]?.regular ?? 0
-		}
+		const enrolled = engine.armyCurrent[nation]
+		let deployed = 0
+		for (const war of COMMITMENT.warsOf({ state: engine, nation }))
+			deployed += COMMITMENT.soldiers({ state: engine, nation, war })
+		const accrued = RECRUITMENT.accrued({ state: engine, nation }).army
+		pending += accrued
 		realms.push({
 			nation,
 			government: GOVERNMENT_CATALOG.familyOfIndex(
@@ -96,22 +87,17 @@ function snapshot({
 			surplus: ECONOMY.surplus({ state: engine, p: nation }),
 			enrolled,
 			deployed,
-			targets: { levy: targets.levy, regular: targets.regular },
+			targets: targets.army,
+			professionalShare: targets.professionalShare,
 			uncappedTargets: targets.uncapped,
 			knee: targets.knee,
 			levyEligibility: targets.levyEligibility,
 			funding: targets.funding,
 			remainingBudget: targets.remainingBudget,
 			treasury: engine.treasuryCurrent[nation],
-			pending: {
-				...(engine.militaryIntervals.get(nation)?.pending ?? {
-					levy: 0,
-					regular: 0,
-				}),
-			},
+			pending: accrued,
 			safetyBinding:
-				enrolled.levy + enrolled.regular >= targets.safety * (1 - 1e-9) &&
-				targets.safety > 0,
+				enrolled >= targets.safety * (1 - 1e-9) && targets.safety > 0,
 			logisticsLimited: targets.limits.logistics,
 		})
 	}

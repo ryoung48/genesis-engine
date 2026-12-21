@@ -8,7 +8,7 @@ import { FRAME } from "@/model/history/world-frame"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_RUN } from "@/test/history-run"
 
-it("preserves recruitment composition and combined maintenance at historical census dates", () => {
+it("preserves army size, professional share and maintenance at historical census dates", () => {
 	const { generated, engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
 		leaderLevel: 3.15,
@@ -37,16 +37,16 @@ it("preserves recruitment composition and combined maintenance at historical cen
 				nationId: source.nations[index],
 			})
 			if (!economy) throw new Error("Missing historical army economy")
-			expect(economy.levy).toBe(source.levy[index])
-			expect(economy.regular).toBe(source.regular[index])
-			expect(
-				Math.abs(economy.army - economy.levy - economy.regular),
-			).toBeLessThan(Math.max(1, economy.army) * 1e-6)
-			if (economy.budget)
-				expect(economy.budget.armyExpenses).toBeCloseTo(
-					economy.budget.levyExpenses + economy.budget.regularExpenses,
-					8,
-				)
+			expect(economy.army).toBe(source.army[index])
+			expect(economy.professionalShare).toBe(source.professionalShare[index])
+			expect(economy.army).toBeGreaterThanOrEqual(0)
+			expect(economy.professionalShare).toBeGreaterThanOrEqual(0)
+			expect(economy.professionalShare).toBeLessThanOrEqual(1)
+			expect(economy.budget).toBe(source.budgets[index])
+			if (economy.budget) {
+				expect(economy.budget.armyExpenses).toBeLessThanOrEqual(0)
+				expect(economy.budget.navalExpenses).toBeLessThanOrEqual(0)
+			}
 		}
 	}
 }, 120000)

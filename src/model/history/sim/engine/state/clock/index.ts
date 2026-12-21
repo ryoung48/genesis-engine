@@ -25,6 +25,7 @@ function diffYears({ a, b }: DiffYearsParams): number {
 }
 
 export const STATE_CLOCK = {
+	dayMs: DAY_MS,
 	yearMs,
 	deltaYear,
 	deltaMonth,

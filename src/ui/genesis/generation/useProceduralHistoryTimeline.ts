@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { DATE } from "@/model/history/earth/date"
 import { HISTORY } from "@/model/history/record"
+import type { HistoryState } from "@/model/history/record/types"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { RELIGION } from "@/model/history/sim/religion"
 import { FRAME } from "@/model/history/world-frame"
-import type { PartitionRow } from "@/model/history/world-frame/types"
+import type {
+	PartitionRow,
+	WorldFrame,
+} from "@/model/history/world-frame/types"
 import { INGEST } from "@/model/people/cast/ingest"
 import type { HistoryTimelineInput } from "@/ui/genesis/generation/types"
 import { PEOPLE_CONTEXT } from "@/ui/genesis/shared/people-context"
@@ -83,11 +87,28 @@ export function useProceduralHistoryTimeline({
 		if (state) setSelectedTimeMs(state.record.minTimeMs)
 	}, [state])
 
+	// Each step reuses every part of the previous frame that did not change, so memos and scene setters keyed on a part skip the step.
+	const shown = useRef<{
+		state: HistoryState
+		query: {
+			frame: WorldFrame
+			renderInputs: ReturnType<typeof FRAME.toRenderInputs>
+		}
+	} | null>(null)
 	// biome-ignore lint/correctness/useExhaustiveDependencies: recordVersion signals in-place record appends that frameAt cannot observe.
 	const query = useMemo(() => {
 		if (!state) return null
-		const frame = HISTORY.frameAt({ state, timeMs: selectedTimeMs })
-		return { frame, renderInputs: FRAME.toRenderInputs({ frame }) }
+		const built = HISTORY.frameAt({ state, timeMs: selectedTimeMs })
+		const previous = shown.current?.state === state ? shown.current.query : null
+		const frame = previous
+			? FRAME.stabilize({ previous: previous.frame, next: built })
+			: built
+		if (previous && frame === previous.frame) return previous
+		shown.current = {
+			state,
+			query: { frame, renderInputs: FRAME.toRenderInputs({ frame }) },
+		}
+		return shown.current.query
 	}, [state, selectedTimeMs, recordVersion])
 
 	const cultureNameById = useMemo(

@@ -10,11 +10,9 @@ import { WAR_TROOP_SNAPSHOTS } from "@/ui/genesis/wiki-bridge/war-troop-snapshot
 
 const DAY_MS = 86400000
 const initial: BattleContribution[] = [
-	{ levy: 100, regular: 0, countryId: 0, troops: 100, role: null },
+	{ countryId: 0, troops: 100, role: null },
 ]
-const reduced: BattleContribution[] = [
-	{ levy: 80, regular: 0, countryId: 0, troops: 80, role: null },
-]
+const reduced: BattleContribution[] = [{ countryId: 0, troops: 80, role: null }]
 function record(): SiegeRecord {
 	return {
 		timeMs: 0,
@@ -23,6 +21,8 @@ function record(): SiegeRecord {
 		defender: 1,
 		besiegers: 100,
 		garrisonTroops: 100,
+		garrisonMilitia: 0,
+		fieldTroops: 0,
 		seaSupplied: false,
 		contributions: initial,
 		beats: [],
