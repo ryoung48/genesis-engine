@@ -1,0 +1,538 @@
+{
+  "foundation": "Principles",
+  "categories": {
+    "computing": "Logic Lattice",
+    "field_manipulation": "Field Theory",
+    "industry": "Works Doctrine",
+    "materials": "Alloy Science",
+    "military_theory": "Warcraft",
+    "new_worlds": "Frontier Craft",
+    "particles": "Particle Study",
+    "propulsion": "Drive Theory",
+    "statecraft": "Statecraft",
+    "voidcraft": "Hull Craft",
+    "biology": "Life Science",
+    "psionics": "Mind Study",
+    "physics": "Natural Law",
+    "archaeostudies": "Relic Study"
+  },
+  "unlocks": {
+    "building": "Works:",
+    "district": "Districts:",
+    "zone-slot": "Quarters:",
+    "zone": "Zoning:",
+    "capital-tier": "Seat:",
+    "blocker": "Clearing:",
+    "hull": "Hulls:",
+    "section": "Hull Sections:",
+    "weapon": "Armament:",
+    "utility": "Modules:",
+    "craft": "Hangar Wings:",
+    "aura": "Station Fields:",
+    "computer": "Targeting:",
+    "platform": "Platform Garrison:",
+    "starbase-level": "Station Rank:",
+    "starbase-module": "Station Pods:",
+    "starbase-building": "Station Works:",
+    "army": "Ground Forces:",
+    "modding": "Gene Craft:",
+    "robot-stage": "Machine Labor:",
+    "conversion": "Transformation:",
+    "megastructure": "Megaworks:",
+    "terraform": "Worldshaping:"
+  },
+  "modifiers": {
+    "empire-size:pops": [
+      "Mind Economy",
+      "Pop Strain Relief"
+    ],
+    "amenities": [
+      "Comfort Engineering",
+      "Amenity Design"
+    ],
+    "anomaly-chance": [
+      "Anomaly Sensors",
+      "Curio Detection"
+    ],
+    "anomaly-research-speed": [
+      "Archive Analysis",
+      "Anomaly Cataloguing"
+    ],
+    "excavation-skill": [
+      "Field Archaeology",
+      "Stratigraphic Analysis"
+    ],
+    "excavation-speed": [
+      "Rapid Excavation",
+      "Automated Trenching"
+    ],
+    "army-damage": [
+      "Assault Drill",
+      "Shock Doctrine"
+    ],
+    "army-damage:attack": [
+      "Assault Tactics",
+      "Breach Doctrine"
+    ],
+    "army-damage:defense": [
+      "Bastion Drill",
+      "Garrison Doctrine"
+    ],
+    "army-health": [
+      "Field Plating",
+      "Trench Medicine"
+    ],
+    "army-morale": [
+      "Subdermal Stimulation"
+    ],
+    "army-morale-damage": [
+      "Shock Tactics",
+      "Breakthrough Doctrine"
+    ],
+    "ascension-slots": [
+      "Ascent Doctrine",
+      "Apex Studies"
+    ],
+    "assembly-speed": [
+      "Rapid Assembly Lines",
+      "Fabrication Surge"
+    ],
+    "bombard-damage": [
+      "Orbital Barrage",
+      "Siege Fire"
+    ],
+    "building-cost": [
+      "Lean Construction",
+      "Frugal Masonry"
+    ],
+    "building-speed": [
+      "Rapid Assembly",
+      "Swift Foundations"
+    ],
+    "civic-points": [
+      "Civic Synthesis",
+      "Charter Craft"
+    ],
+    "command-limit": [
+      "Fleet Coordination",
+      "Grand Staffwork"
+    ],
+    "crime-mult": [
+      "Neighbourhood Watch",
+      "Community Policing"
+    ],
+    "deviancy-mult": [
+      "Signal Hygiene",
+      "Conformity Protocols"
+    ],
+    "diplomatic-weight": [
+      "Diplomatic Prestige",
+      "Embassy Craft"
+    ],
+    "district-housing:city": [
+      "Stacked Habitation",
+      "Vertical Residences"
+    ],
+    "edict-capacity": [
+      "Decree Reserves",
+      "Mandate Funding"
+    ],
+    "envoys": [
+      "Envoy Corps",
+      "Emissary Training"
+    ],
+    "faction-output": [
+      "Civic Participation",
+      "Public Assembly"
+    ],
+    "habitability": [
+      "Adaptive Habitation",
+      "Climate Tolerance"
+    ],
+    "habitability:tomb": [
+      "Necropolis Settlement",
+      "Ruin Adaptation"
+    ],
+    "habitat-district-cap": [
+      "Habitat Expansion",
+      "Orbital Districts"
+    ],
+    "happiness": [
+      "Public Contentment",
+      "Pleasant Living"
+    ],
+    "intel-decryption": [
+      "Cipher Breaking",
+      "Signal Cracking"
+    ],
+    "intel-encryption": [
+      "Cipher Shielding",
+      "Signal Veils"
+    ],
+    "job-output:all": [
+      "Universal Efficiency",
+      "Grand Productivity"
+    ],
+    "job-output:artisan": [
+      "Fine Crafting",
+      "Master Artisanry"
+    ],
+    "job-output:farmer": [
+      "Deep Furrow Farming",
+      "Verdant Yield"
+    ],
+    "job-output:metallurgist": [
+      "Furnace Mastery",
+      "Alloy Smelting"
+    ],
+    "job-output:miner": [
+      "Deep Lattice Mining",
+      "Seam Extraction"
+    ],
+    "job-output:researcher": [
+      "Collaborative Study",
+      "Scholar Networks"
+    ],
+    "job-output:specialist": [
+      "Expert Training",
+      "Guild Mastery"
+    ],
+    "job-output:technician": [
+      "Grid Optimization",
+      "Dynamo Tuning"
+    ],
+    "job-output:trade": [
+      "Market Craft",
+      "Exchange Practice"
+    ],
+    "job-output:worker": [
+      "Labor Rhythm",
+      "Shift Engineering"
+    ],
+    "leader-cap:commander": [
+      "Command Seats",
+      "War College Seats"
+    ],
+    "leader-cap:official": [
+      "Office Expansion",
+      "Bureau Seats"
+    ],
+    "leader-cap:scientist": [
+      "Academy Seats",
+      "Laboratory Chairs"
+    ],
+    "leader-lifespan": [
+      "Longevity Therapy",
+      "Vitality Regimen"
+    ],
+    "megastructure-limit": [
+      "Colossal Works",
+      "Megaproject Planning"
+    ],
+    "migration": [
+      "Open Passage",
+      "Settler Corridors"
+    ],
+    "stockpile-cap": [
+      "Bulk Storage",
+      "Vault Logistics"
+    ],
+    "naval-cap": [
+      "Fleet Provisioning",
+      "Armada Logistics"
+    ],
+    "platform-hull": [
+      "Platform Bracing",
+      "Picket Hulls"
+    ],
+    "pop-growth": [
+      "Population Surge",
+      "Cradle Programs"
+    ],
+    "refugee-attraction": [
+      "Haven Policy",
+      "Asylum Craft"
+    ],
+    "research-speed:all": [
+      "Research Synergy",
+      "Unified Inquiry"
+    ],
+    "research-speed:engineering": [
+      "Applied Inquiry",
+      "Engineering Drive"
+    ],
+    "research-speed:physics": [
+      "Physical Inquiry",
+      "Natural Philosophy Drive"
+    ],
+    "research-speed:society": [
+      "Social Inquiry",
+      "Life Philosophy Drive"
+    ],
+    "robot-output": [
+      "Automaton Tuning",
+      "Servo Efficiency"
+    ],
+    "ship-armor": [
+      "Hardened Plating",
+      "Layered Armor"
+    ],
+    "ship-build-speed:battleship": [
+      "Battleship Slipway Drills",
+      "Capital Yard Practice"
+    ],
+    "ship-build-speed:corvette": [
+      "Corvette Slipway Drills",
+      "Picket Yard Practice"
+    ],
+    "ship-build-speed:cruiser": [
+      "Cruiser Slipway Drills",
+      "Line Yard Practice"
+    ],
+    "ship-build-speed:destroyer": [
+      "Destroyer Slipway Drills",
+      "Escort Yard Practice"
+    ],
+    "capture-amount": [
+      "Snare Lattice Extension",
+      "Multi-Catch Rigging"
+    ],
+    "mutation-slots": [
+      "Controlled Mutations",
+      "Directed Mutation Lattice"
+    ],
+    "capture-chance": [
+      "Snare Lattice Tuning",
+      "Tether Calibration"
+    ],
+    "vivarium-capacity-mult": [
+      "Vivarium Densification",
+      "Tank Stacking Practice"
+    ],
+    "ship-build-speed:harbinger-1": [
+      "Harbinger Brood Quickening",
+      "Carrier Nursery Practice"
+    ],
+    "ship-build-speed:mauler-1": [
+      "Mauler Brood Quickening",
+      "Swarm Nursery Practice"
+    ],
+    "ship-build-speed:stinger-1": [
+      "Stinger Brood Quickening",
+      "Gunship Nursery Practice"
+    ],
+    "ship-build-speed:weaver-1": [
+      "Weaver Brood Quickening",
+      "Support Nursery Practice"
+    ],
+    "ship-build-speed:titan": [
+      "Titan Slipway Drills",
+      "Flagship Yard Practice"
+    ],
+    "ship-cost:battleship": [
+      "Battleship Cost Engineering",
+      "Capital Fabrication Savings"
+    ],
+    "ship-cost:corvette": [
+      "Corvette Cost Engineering",
+      "Picket Fabrication Savings"
+    ],
+    "ship-cost:cruiser": [
+      "Cruiser Cost Engineering",
+      "Line Fabrication Savings"
+    ],
+    "ship-cost:destroyer": [
+      "Destroyer Cost Engineering",
+      "Escort Fabrication Savings"
+    ],
+    "ship-cost:titan": [
+      "Titan Cost Engineering",
+      "Flagship Fabrication Savings"
+    ],
+    "ship-fire-rate": [
+      "Rapid Cycling",
+      "Loader Automation"
+    ],
+    "ship-hull": [
+      "Hull Reinforcement",
+      "Bulkhead Science"
+    ],
+    "ship-hull:battleship": [
+      "Battleship Hull Plating",
+      "Capital Bulkhead Science"
+    ],
+    "ship-hull:corvette": [
+      "Corvette Hull Plating",
+      "Picket Bulkhead Science"
+    ],
+    "ship-hull:cruiser": [
+      "Cruiser Hull Plating",
+      "Line Bulkhead Science"
+    ],
+    "ship-hull:destroyer": [
+      "Destroyer Hull Plating",
+      "Escort Bulkhead Science"
+    ],
+    "ship-hull:titan": [
+      "Titan Hull Plating",
+      "Flagship Bulkhead Science"
+    ],
+    "ship-build-speed": [
+      "Slipway Automation",
+      "Yard Throughput"
+    ],
+    "ship-shield": [
+      "Shield Harmonics",
+      "Barrier Tuning"
+    ],
+    "ship-speed": [
+      "Drive Efficiency",
+      "Thruster Tuning"
+    ],
+    "spy-network-daily": [
+      "Network Growth",
+      "Informant Rings"
+    ],
+    "stability": [
+      "Civil Order",
+      "Social Harmony"
+    ],
+    "starbase-building-cost": [
+      "Lean Station Works",
+      "Frugal Bulkheads"
+    ],
+    "starbase-capacity": [
+      "Outpost Governance",
+      "Station Administration"
+    ],
+    "starbase-module-cost": [
+      "Modular Engineering",
+      "Pod Standardization"
+    ],
+    "starbase-upgrade-cost": [
+      "Modular Foundations",
+      "Station Retrofit"
+    ],
+    "starbase-upgrade-speed": [
+      "Rapid Retrofit",
+      "Station Surge"
+    ],
+    "station-damage": [
+      "Bastion Batteries",
+      "Fortress Gunnery"
+    ],
+    "station-hull": [
+      "Bastion Plating",
+      "Fortress Hulls"
+    ],
+    "station-output:mining": [
+      "Orbital Extraction",
+      "Deep Platform Mining"
+    ],
+    "station-output:research": [
+      "Remote Laboratories",
+      "Orbital Study"
+    ],
+    "survey-speed": [
+      "Automated Survey",
+      "Rapid Mapping"
+    ],
+    "tech-alternatives": [
+      "Broad Curricula",
+      "Research Options"
+    ],
+    "tech-cost": [
+      "Efficient Study",
+      "Streamlined Research"
+    ],
+    "arc-furnace-limit": [
+      "Slag Smelting Charter",
+      "Furnace Works Licence"
+    ],
+    "swarm-limit": [
+      "Orbital Foundry Quotas",
+      "Swarm Charter"
+    ],
+    "citadel-limit": [
+      "Bastion Doctrine",
+      "Fortress Charter"
+    ],
+    "terraform-speed": [
+      "Cryogenic Worldshaping",
+      "Rapid Terraforming"
+    ],
+    "trade-output": [
+      "Trade Routes",
+      "Merchant Fleets"
+    ],
+    "trait-points": [
+      "Genetic Latitude",
+      "Trait Mastery"
+    ],
+    "trait-points:machine": [
+      "Machine Genotype",
+      "Circuit Plasticity"
+    ],
+    "trait-points:robot": [
+      "Cybernetic Latitude",
+      "Machine Plasticity",
+      "Droid Redesign"
+    ],
+    "unity-output": [
+      "Cultural Cohesion",
+      "Shared Purpose"
+    ],
+    "war-exhaustion": [
+      "War Weariness Relief",
+      "Home Front Morale"
+    ],
+    "weapon-damage": [
+      "Kinetic Overdrive",
+      "Slug Velocity"
+    ],
+    "weapon-damage:energy": [
+      "Beam Focusing",
+      "Coherence Tuning"
+    ],
+    "weapon-damage:explosive": [
+      "Warhead Chemistry",
+      "Shaped Charge Craft"
+    ],
+    "weapon-damage:kinetic": [
+      "Kinetic Overdrive",
+      "Slug Velocity"
+    ],
+    "weapon-damage:strike-craft": [
+      "Wing Ordnance",
+      "Sortie Armament"
+    ],
+    "weapon-fire-rate:energy": [
+      "Capacitor Cycling",
+      "Pulse Discipline"
+    ],
+    "weapon-fire-rate:explosive": [
+      "Magazine Automation",
+      "Salvo Drill"
+    ],
+    "weapon-fire-rate:kinetic": [
+      "Rapid Cycling",
+      "Loader Automation"
+    ],
+    "weapon-fire-rate:strike-craft": [
+      "Sortie Turnaround",
+      "Hangar Cycling"
+    ],
+    "restored-node-skill": [
+      "Node Reformatting",
+      "Node Restoration"
+    ],
+    "claim-cost": [
+      "Claim Surveying",
+      "Frontier Cadastre"
+    ],
+    "colony-development-speed": [
+      "Colony Cryostasis",
+      "Settler Acclimation"
+    ]
+  }
+}

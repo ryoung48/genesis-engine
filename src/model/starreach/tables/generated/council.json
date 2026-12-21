@@ -1,0 +1,5195 @@
+{
+ "councilors": [
+  {
+   "id": "ancient-caches-of-technology",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "ancient-caches-of-technology"
+   },
+   "modifiers": [
+    {
+     "key": "weapon-damage",
+     "value": 0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "anglers",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "anglers"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": 0.02
+    },
+    {
+     "key": "job-output:artisan",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "ascensionists",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "ascensionists"
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "barbaric-despoilers",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "barbaric-despoilers"
+   },
+   "modifiers": [
+    {
+     "key": "bombard-damage",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "beacon-of-liberty",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "beacon-of-liberty"
+   },
+   "modifiers": [
+    {
+     "key": "ethic-attraction:equality",
+     "value": 0.075
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "brand-loyalty",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "brand-loyalty"
+   },
+   "modifiers": [
+    {
+     "key": "branch-office-value",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "byzantine-bureaucracy",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "byzantine-bureaucracy"
+   },
+   "modifiers": [
+    {
+     "key": "job-upkeep:bureaucrat",
+     "value": -0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "catalytic-processing",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "catalytic-processing"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "citizen-service",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "citizen-service"
+   },
+   "modifiers": [
+    {
+     "key": "army-cost",
+     "value": -0.015
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "corporate-ascensionists",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "corporate-ascensionists"
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "corporate-crafters",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "corporate-crafters"
+   },
+   "modifiers": [
+    {
+     "key": "ship-armor",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "corporate-relentless-industrialists",
+   "classes": [
+    "commander",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "corporate-relentless-industrialists"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "corvee-system",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "corvee-system"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "crafters",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "crafters"
+   },
+   "modifiers": [
+    {
+     "key": "ship-armor",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "crusader-spirit",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "crusader-spirit"
+   },
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": 0.01
+    },
+    {
+     "key": "army-damage",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "crusader-spirit-corporate",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "crusader-spirit-corporate"
+   },
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "cutthroat-politics",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "cutthroat-politics"
+   },
+   "modifiers": [
+    {
+     "key": "faction-output",
+     "value": 0.03
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "defense",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "ship-upkeep",
+     "value": -0.02
+    },
+    {
+     "key": "army-cost",
+     "value": -0.02
+    },
+    {
+     "key": "starbase-upkeep",
+     "value": -0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "defense-nomadic",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "nomadic",
+      "value": true
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "ship-upkeep",
+     "value": -0.02
+    },
+    {
+     "key": "army-cost",
+     "value": -0.02
+    },
+    {
+     "key": "ship-speed",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "diadochi",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "diadochi"
+   },
+   "modifiers": [
+    {
+     "key": "war-exhaustion",
+     "value": -0.025
+    },
+    {
+     "key": "claim-cost",
+     "value": -0.025
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "diplomatic-corps",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "diplomatic-corps"
+   },
+   "modifiers": [
+    {
+     "key": "trust-cap",
+     "value": 5
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "distinguished-admiralty",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "distinguished-admiralty"
+   },
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "dystopian-society",
+   "classes": [
+    "official",
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "dystopian-society"
+   },
+   "modifiers": [
+    {
+     "key": "happiness:ruler",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "eager-explorers",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "eager-explorers"
+   },
+   "modifiers": [
+    {
+     "key": "anomaly-research-speed",
+     "value": 0.05
+    },
+    {
+     "key": "excavation-speed",
+     "value": 0.05
+    },
+    {
+     "key": "jumpdrive-range",
+     "value": 0.03
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "efficient-bureaucracy",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "efficient-bureaucracy"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "environmentalist",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "environmentalist"
+   },
+   "modifiers": [
+    {
+     "key": "amenities-use",
+     "value": -0.015
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "exalted-priesthood",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "exalted-priesthood"
+   },
+   "modifiers": [
+    {
+     "key": "job-upkeep:bureaucrat",
+     "value": -0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "fanatic-purifiers",
+   "classes": [
+    "commander",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "fanatic-purifiers"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "franchising",
+   "classes": [
+    "commander",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "franchising"
+   },
+   "modifiers": [
+    {
+     "key": "branch-office-empire-size",
+     "value": -0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "free-haven",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "free-haven"
+   },
+   "modifiers": [
+    {
+     "key": "empire-size:districts",
+     "value": -0.035
+    },
+    {
+     "key": "job-upkeep:district",
+     "value": -0.03
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "functional-architecture",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "functional-architecture"
+   },
+   "modifiers": [
+    {
+     "key": "building-speed",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "galactic-sovereign",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "galactic-sovereign"
+   },
+   "modifiers": [
+    {
+     "key": "spy-network-daily",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "galactic-sovereign-megacorp",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "galactic-sovereign-megacorp"
+   },
+   "modifiers": [
+    {
+     "key": "spy-network-daily",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "gestalt-cognitive",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "gestalt",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.02
+    }
+   ],
+   "node": true,
+   "extra": false,
+   "nodeSubclass": "subclass-scientist-councilor"
+  },
+  {
+   "id": "gestalt-growth",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "gestalt",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.03
+    },
+    {
+     "key": "assembly-speed",
+     "value": 0.03
+    }
+   ],
+   "node": true,
+   "extra": true,
+   "nodeSubclass": "subclass-official-economy-councilor"
+  },
+  {
+   "id": "gestalt-legion",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "gestalt",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "influence-income",
+     "value": 0.1
+    }
+   ],
+   "node": true,
+   "extra": false,
+   "nodeSubclass": "subclass-commander-councilor"
+  },
+  {
+   "id": "gestalt-regulatory",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "gestalt",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "deviancy",
+     "value": -3
+    }
+   ],
+   "node": true,
+   "extra": false,
+   "nodeSubclass": "subclass-official-diplomacy-councilor"
+  },
+  {
+   "id": "guided-sapience",
+   "classes": [
+    "scientist",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "guided-sapience"
+   },
+   "modifiers": [
+    {
+     "key": "research-category:biology",
+     "value": 0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "guided-sapience-corperate",
+   "classes": [
+    "scientist",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "corporate-guided-sapience"
+   },
+   "modifiers": [
+    {
+     "key": "research-category:biology",
+     "value": 0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "head-flight-operations",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "flight-schools"
+   },
+   "modifiers": [
+    {
+     "key": "ship-windup",
+     "value": -0.03
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "heroic-tales",
+   "classes": [
+    "commander",
+    "official",
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "heroic-tales"
+   },
+   "modifiers": [
+    {
+     "key": "government-ethic-attraction",
+     "value": 0.02
+    },
+    {
+     "key": "leader-xp",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "idealistic-foundation",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "idealistic-foundation"
+   },
+   "modifiers": [
+    {
+     "key": "amenities-use",
+     "value": -0.015
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "imperial-cult",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "imperial-cult"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "inwards-perfection",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "inwards-perfection"
+   },
+   "modifiers": [
+    {
+     "key": "station-damage",
+     "value": 0.03
+    },
+    {
+     "key": "station-hull",
+     "value": 0.03
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "machine-anglers",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "machine-anglers"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": 0.02
+    },
+    {
+     "key": "job-output:artisan",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "media-conglomerate",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "media-conglomerate"
+   },
+   "modifiers": [
+    {
+     "key": "government-ethic-attraction",
+     "value": 0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "memorialist",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "memorialist"
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "memory-vault-corporate",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "memory-vault-corporate"
+   },
+   "modifiers": [
+    {
+     "key": "leader-upkeep",
+     "value": -0.02
+    },
+    {
+     "key": "leader-cost",
+     "value": -0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "memory-vaults",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "memory-vault"
+   },
+   "modifiers": [
+    {
+     "key": "leader-upkeep",
+     "value": -0.02
+    },
+    {
+     "key": "leader-cost",
+     "value": -0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "meritocracy",
+   "classes": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "meritocracy"
+   },
+   "modifiers": [
+    {
+     "key": "leader-xp",
+     "value": 0.025
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "nationalistic-zeal",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "nationalistic-zeal"
+   },
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 0.015
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "naval-contractors",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "naval-contractors"
+   },
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "parliamentary-system",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "parliamentary-system"
+   },
+   "modifiers": [
+    {
+     "key": "agenda-progress",
+     "value": 0.03
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "permanent-employment",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "permanent-employment"
+   },
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "philosopher-king",
+   "classes": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "philosopher-king"
+   },
+   "modifiers": [
+    {
+     "key": "councilor-xp",
+     "value": 0.03
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "pleasure-seekers",
+   "classes": [
+    "commander",
+    "scientist",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "pleasure-seekers"
+   },
+   "modifiers": [
+    {
+     "key": "happiness:ruler",
+     "value": 0.04
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "police-state",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "police-state"
+   },
+   "modifiers": [
+    {
+     "key": "government-ethic-attraction",
+     "value": 0.02
+    },
+    {
+     "key": "job-output:enforcer",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "pompous-purists",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "pompous-purists"
+   },
+   "modifiers": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.025
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "private-healthcare-corporate",
+   "classes": [
+    "official",
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "private-healthcare-corporate"
+   },
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.01
+    },
+    {
+     "key": "habitability",
+     "value": 0.01
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "private-prospectors",
+   "classes": [
+    "commander",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "private-prospectors"
+   },
+   "modifiers": [
+    {
+     "key": "outpost-cost",
+     "value": -0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "privatized-exploration",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "privatized-exploration"
+   },
+   "modifiers": [
+    {
+     "key": "starbase-module-cost",
+     "value": -0.025
+    },
+    {
+     "key": "starbase-building-cost",
+     "value": -0.025
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "public-relations-specialists",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "public-relations-specialists"
+   },
+   "modifiers": [
+    {
+     "key": "envoy-improve",
+     "value": 0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "relentless-industrialists",
+   "classes": [
+    "commander",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "relentless-industrialists"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "research",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "research-nomadic",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "nomadic",
+      "value": true
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "revanchist-fervor",
+   "classes": [
+    "commander"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "revanchist-fervor"
+   },
+   "modifiers": [
+    {
+     "key": "war-exhaustion",
+     "value": -0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "ruthless-competition",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "ruthless-competition"
+   },
+   "modifiers": [
+    {
+     "key": "leader-upkeep",
+     "value": -0.02
+    },
+    {
+     "key": "leader-cost",
+     "value": -0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "shared-burden",
+   "classes": [
+    "commander",
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "shared-burden"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "state",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "gestalt",
+         "value": true
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "inwards-perfection"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "envoy-improve",
+     "value": 0.02
+    },
+    {
+     "key": "spy-network-daily",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "state-nomadic",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "gestalt",
+         "value": true
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "inwards-perfection"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "nomadic",
+      "value": true
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "envoy-improve",
+     "value": 0.02
+    },
+    {
+     "key": "spy-network-daily",
+     "value": 0.02
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "task-delegation-corporate",
+   "classes": [
+    "official"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "task-delegation-corporate"
+   },
+   "modifiers": [
+    {
+     "key": "happiness:specialist",
+     "value": 0.01
+    },
+    {
+     "key": "political-power:specialist",
+     "value": 0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  },
+  {
+   "id": "technocracy",
+   "classes": [
+    "scientist"
+   ],
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "technocracy"
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:researcher:society:physics",
+     "value": 0.05
+    },
+    {
+     "key": "job-extra:researcher:engineering:society",
+     "value": 0.05
+    },
+    {
+     "key": "job-extra:researcher:physics:engineering",
+     "value": 0.05
+    }
+   ],
+   "node": false,
+   "extra": false,
+   "nodeSubclass": ""
+  }
+ ],
+ "rulers": [
+  {
+   "id": "autocrat",
+   "modifiers": [
+    {
+     "key": "amenities-use",
+     "value": -0.02
+    },
+    {
+     "key": "edict-capacity",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "id": "corporate",
+   "modifiers": [
+    {
+     "key": "branch-office-value",
+     "value": 0.02
+    },
+    {
+     "key": "edict-capacity",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "council",
+   "modifiers": [
+    {
+     "key": "councilor-xp",
+     "value": 0.05
+    },
+    {
+     "key": "edict-capacity",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "dynastic",
+   "modifiers": [
+    {
+     "key": "edict-capacity",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "elected",
+   "modifiers": [
+    {
+     "key": "faction-output",
+     "value": 0.02
+    },
+    {
+     "key": "edict-capacity",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "hive",
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.02
+    },
+    {
+     "key": "edict-capacity",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "machine-mind",
+   "modifiers": [
+    {
+     "key": "empire-size:pops",
+     "value": -0.01
+    },
+    {
+     "key": "edict-capacity",
+     "value": 5
+    }
+   ]
+  }
+ ],
+ "agendas": [
+  {
+   "id": "agenda-a-higher-purpose",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "devout"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-devout"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "happiness",
+     "value": 0.05
+    },
+    {
+     "key": "ethic-attraction:devout",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "happiness",
+     "value": 0.05
+    },
+    {
+     "key": "ethic-attraction:devout",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-build-relations",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "hive-devouring-swarm"
+      }
+     ]
+    }
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "diplomacy-adopt"
+   },
+   "active": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-chart-the-unknown",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "discovery-adopt"
+   },
+   "active": [
+    {
+     "key": "survey-speed",
+     "value": 0.25
+    },
+    {
+     "key": "anomaly-chance",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "survey-speed",
+     "value": 1
+    },
+    {
+     "key": "anomaly-chance",
+     "value": 0.05
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-civil-exclusion",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "domination-adopt"
+   },
+   "active": [
+    {
+     "key": "job-output:worker",
+     "value": 0.05
+    },
+    {
+     "key": "crime",
+     "value": 10
+    }
+   ],
+   "finish": [
+    {
+     "key": "crime",
+     "value": 10
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-cloning-replication",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "cloning-adopt"
+   },
+   "active": [
+    {
+     "key": "pop-growth",
+     "value": 0.25
+    }
+   ],
+   "finish": [
+    {
+     "key": "pop-growth",
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-confidence-in-variance",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "domination-adopt"
+   },
+   "active": [
+    {
+     "key": "deviancy",
+     "value": 10
+    }
+   ],
+   "finish": [
+    {
+     "key": "deviancy",
+     "value": 10
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-conquer-nature",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "adaptability-adopt"
+   },
+   "active": [
+    {
+     "key": "habitability",
+     "value": 0.05
+    },
+    {
+     "key": "terraform-speed",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "habitability",
+     "value": 0.2
+    },
+    {
+     "key": "terraform-speed",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-cybernetic-advantage",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "cybernetics-adopt"
+   },
+   "active": [
+    {
+     "key": "pop-growth",
+     "value": 0.025
+    }
+   ],
+   "finish": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-cybernetic-advantage-assimilator",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-civic",
+      "value": "machine-assimilator"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "cybernetics-assimilator-adopt"
+   },
+   "active": [
+    {
+     "key": "pop-growth",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "pop-growth",
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-departmental-efficiency",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "statecraft-adopt"
+   },
+   "active": [
+    {
+     "key": "councilor-xp",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "councilor-xp",
+     "value": 0.2
+    },
+    {
+     "key": "councilor-skill",
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-display-of-power",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "martial"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-martial"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "war-exhaustion",
+     "value": -0.05
+    },
+    {
+     "key": "ethic-attraction:martial",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "war-exhaustion",
+     "value": -0.2
+    },
+    {
+     "key": "ethic-attraction:martial",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-engineered-evolution",
+   "cost": 3500,
+   "cooldown": 1080,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "genome-mapping"
+        },
+        {
+         "op": "has-technology",
+         "value": "gene-tailoring"
+        },
+        {
+         "op": "has-technology",
+         "value": "glandular-acclimation"
+        },
+        {
+         "op": "has-technology",
+         "value": "gene-expressions"
+        },
+        {
+         "op": "has-technology",
+         "value": "gene-seed-purification"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-ascension-perk",
+    "value": "engineered-evolution"
+   },
+   "active": [],
+   "finish": [],
+   "awards": [
+    "genome-mapping",
+    "gene-tailoring",
+    "glandular-acclimation",
+    "gene-expressions",
+    "gene-seed-purification"
+   ],
+   "awardProgress": 0.25,
+   "rewards": [
+    {
+     "resource": "society",
+     "mult": 24,
+     "min": 500,
+     "max": 1000000
+    }
+   ],
+   "restores": [],
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-evolving-society",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "active": [
+    {
+     "key": "unity-output",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "unity-output",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-favored-society",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "prosperity-adopt"
+   },
+   "active": [
+    {
+     "key": "job-output:specialist",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "job-output:specialist",
+     "value": 0.05
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-finding-the-voice",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "active": [
+    {
+     "key": "unity-output",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "unity-output",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-flesh-is-weak",
+   "cost": 3500,
+   "cooldown": 1080,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "powered-exoskeletons"
+        },
+        {
+         "op": "has-technology",
+         "value": "integrated-cybernetics"
+        },
+        {
+         "op": "has-technology",
+         "value": "neuro-quantum-links"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "the-flesh-is-weak"
+     },
+     {
+      "op": "has-origin",
+      "value": "cybernetic-creed"
+     }
+    ]
+   },
+   "active": [],
+   "finish": [],
+   "awards": [
+    "powered-exoskeletons",
+    "integrated-cybernetics",
+    "neuro-quantum-links"
+   ],
+   "awardProgress": 0.25,
+   "rewards": [
+    {
+     "resource": "engineering",
+     "mult": 24,
+     "min": 500,
+     "max": 1000000
+    }
+   ],
+   "restores": [],
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-gestalt-boost-cognitive",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "synchronicity-adopt"
+   },
+   "active": [
+    {
+     "key": "councilor-xp:gestalt-cognitive",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-cognitive",
+     "value": 1.0
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-gestalt-boost-growth",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "synchronicity-adopt"
+   },
+   "active": [
+    {
+     "key": "councilor-xp:gestalt-growth",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-growth",
+     "value": 1.0
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-gestalt-boost-legion",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "synchronicity-adopt"
+   },
+   "active": [
+    {
+     "key": "councilor-xp:gestalt-legion",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-legion",
+     "value": 1.0
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-gestalt-boost-regulatory",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "synchronicity-adopt"
+   },
+   "active": [
+    {
+     "key": "councilor-xp:gestalt-regulatory",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-regulatory",
+     "value": 1.0
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-gestalt-purge-traits",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "leader-negative-traits",
+     "value": -2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-give-and-take",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "equality"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-equality"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "faction-approval",
+     "value": 0.1
+    },
+    {
+     "key": "ethic-attraction:equality",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "faction-approval",
+     "value": 0.25
+    },
+    {
+     "key": "faction-output",
+     "value": 0.25
+    },
+    {
+     "key": "ethic-attraction:equality",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-hive-restore-cognitive",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "hive-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-technology",
+    "value": "node-culling-1"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-cognitive",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [
+    "gestalt-cognitive"
+   ],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-hive-restore-growth",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "hive-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-technology",
+    "value": "node-culling-1"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-growth",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [
+    "gestalt-growth"
+   ],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-hive-restore-legion",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "hive-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-technology",
+    "value": "node-culling-1"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-legion",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [
+    "gestalt-legion"
+   ],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-hive-restore-regulatory",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "hive-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-technology",
+    "value": "node-culling-1"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-regulatory",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [
+    "gestalt-regulatory"
+   ],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-impenetrable-border",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "unyielding-adopt"
+   },
+   "active": [
+    {
+     "key": "starbase-upgrade-cost",
+     "value": -0.05
+    },
+    {
+     "key": "war-exhaustion",
+     "value": -0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "starbase-upgrade-cost",
+     "value": -0.2
+    },
+    {
+     "key": "war-exhaustion",
+     "value": -0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-infinite-opportunities",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "active": [
+    {
+     "key": "happiness",
+     "value": 0.04
+    }
+   ],
+   "finish": [
+    {
+     "key": "happiness",
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-inner-stability",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "harmony-adopt"
+   },
+   "active": [
+    {
+     "key": "stability",
+     "value": 5
+    }
+   ],
+   "finish": [
+    {
+     "key": "stability",
+     "value": 5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-leadership-conditioning",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "aptitude-adopt"
+   },
+   "active": [
+    {
+     "key": "leader-xp",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "leader-xp",
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-machine-restore-cognitive",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "machine-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-technology",
+    "value": "node-reformatting-1"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-cognitive",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [
+    "gestalt-cognitive"
+   ],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-machine-restore-growth",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "machine-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-technology",
+    "value": "node-reformatting-1"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-growth",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [
+    "gestalt-growth"
+   ],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-machine-restore-legion",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "machine-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-technology",
+    "value": "node-reformatting-1"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-legion",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [
+    "gestalt-legion"
+   ],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-machine-restore-regulatory",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "machine-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-technology",
+    "value": "node-reformatting-1"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "councilor-xp:gestalt-regulatory",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [
+    "gestalt-regulatory"
+   ],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-military-buildup",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "supremacy-adopt"
+   },
+   "active": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.1
+    },
+    {
+     "key": "claim-cost",
+     "value": -0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.2
+    },
+    {
+     "key": "claim-cost",
+     "value": -0.1
+    },
+    {
+     "key": "war-exhaustion",
+     "value": -0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-military-buildup-nomads",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "nomadic",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "supremacy-adopt"
+   },
+   "active": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.1
+    },
+    {
+     "key": "naval-cap",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.2
+    },
+    {
+     "key": "naval-cap",
+     "value": 0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-mind-over-matter",
+   "cost": 3500,
+   "cooldown": 1080,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "psionic-theory"
+        },
+        {
+         "op": "has-technology",
+         "value": "telepathy"
+        },
+        {
+         "op": "has-technology",
+         "value": "thought-enforcement"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-origin",
+       "value": "endbringers"
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "mind-over-matter"
+     },
+     {
+      "op": "has-origin",
+      "value": "shroudwalker-apprentice"
+     },
+     {
+      "op": "has-origin",
+      "value": "endbringers"
+     }
+    ]
+   },
+   "active": [],
+   "finish": [],
+   "awards": [
+    "psionic-theory",
+    "telepathy",
+    "thought-enforcement"
+   ],
+   "awardProgress": 0.25,
+   "rewards": [
+    {
+     "resource": "society",
+     "mult": 24,
+     "min": 500,
+     "max": 1000000
+    }
+   ],
+   "restores": [],
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-modularity-reshape-form",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "modularity-adopt"
+   },
+   "active": [
+    {
+     "key": "robot-upkeep",
+     "value": -0.05
+    },
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 100
+    }
+   ],
+   "finish": [
+    {
+     "key": "robot-upkeep",
+     "value": -0.1
+    },
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 200
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-mutation-divergence",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-origin",
+         "value": "evolutionary-predators"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "mutation-adopt"
+   },
+   "active": [
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 200
+    }
+   ],
+   "finish": [
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 400
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-mutation-divergence-evo-pred",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "has-origin",
+    "value": "evolutionary-predators"
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "mutation-adopt"
+   },
+   "active": [
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 200
+    }
+   ],
+   "finish": [
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 400
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-open-arms",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "open"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-open"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "migration-pull",
+     "value": 0.1
+    },
+    {
+     "key": "ethic-attraction:open",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "migration-pull",
+     "value": 0.4
+    },
+    {
+     "key": "trade-output",
+     "value": 0.1
+    },
+    {
+     "key": "external-leader-pool",
+     "value": 2
+    },
+    {
+     "key": "ethic-attraction:open",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-open-arms-nomads",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "nomadic",
+      "value": true
+     }
+    ]
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "open"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-open"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "ethic-attraction:open",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "trade-output",
+     "value": 0.1
+    },
+    {
+     "key": "external-leader-pool",
+     "value": 2
+    },
+    {
+     "key": "ethic-attraction:open",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-open-markets-criminal-heritage",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "criminal-heritage"
+     }
+    ]
+   },
+   "allow": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "mercantile-adopt"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "criminal-heritage"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "branch-office-holding-crime",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "branch-office-holding-crime",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-organo-machine-interfacing",
+   "cost": 3500,
+   "cooldown": 1080,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "powered-exoskeletons"
+        },
+        {
+         "op": "has-technology",
+         "value": "integrated-cybernetics"
+        },
+        {
+         "op": "has-technology",
+         "value": "neuro-quantum-links"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-ascension-perk",
+    "value": "organo-machine-interfacing"
+   },
+   "active": [],
+   "finish": [],
+   "awards": [
+    "powered-exoskeletons",
+    "integrated-cybernetics",
+    "neuro-quantum-links"
+   ],
+   "awardProgress": 0.25,
+   "rewards": [
+    {
+     "resource": "engineering",
+     "mult": 24,
+     "min": 500,
+     "max": 1000000
+    }
+   ],
+   "restores": [],
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-organo-machine-interfacing-assimilator",
+   "cost": 3500,
+   "cooldown": 1080,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-civic",
+      "value": "machine-assimilator"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "powered-exoskeletons"
+        },
+        {
+         "op": "has-technology",
+         "value": "integrated-cybernetics"
+        },
+        {
+         "op": "has-technology",
+         "value": "neuro-quantum-links"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-ascension-perk",
+    "value": "organo-machine-interfacing-assimilator"
+   },
+   "active": [],
+   "finish": [],
+   "awards": [
+    "powered-exoskeletons",
+    "integrated-cybernetics",
+    "neuro-quantum-links"
+   ],
+   "awardProgress": 0.25,
+   "rewards": [
+    {
+     "resource": "engineering",
+     "mult": 24,
+     "min": 500,
+     "max": 1000000
+    }
+   ],
+   "restores": [],
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-preserve-the-order",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "order"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-order"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "job-output:worker",
+     "value": 0.05
+    },
+    {
+     "key": "ethic-attraction:order",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "job-output:worker",
+     "value": 0.1
+    },
+    {
+     "key": "political-power:worker",
+     "value": -0.25
+    },
+    {
+     "key": "ethic-attraction:order",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-progressive-growth",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "rational"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-rational"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "assembly-speed",
+     "value": 0.1
+    },
+    {
+     "key": "ethic-attraction:rational",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "assembly-speed",
+     "value": 0.2
+    },
+    {
+     "key": "ethic-attraction:rational",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-psionic-supremacy-shroud",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-ascension-perk",
+       "value": "the-flesh-is-weak"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "organo-machine-interfacing"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "organo-machine-interfacing-assimilator"
+      },
+      {
+       "op": "has-origin",
+       "value": "cybernetic-creed"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "augmentation-bazaars"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "engineered-evolution"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "synthetic-evolution"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "synthetic-age"
+      },
+      {
+       "op": "has-origin",
+       "value": "synthetic-fertility"
+      },
+      {
+       "op": "has-civic",
+       "value": "natural-design"
+      }
+     ]
+    }
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "psionics-shroud-adopt"
+   },
+   "active": [
+    {
+     "key": "research-category:psionics",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "research-category:psionics",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-purity-perfection",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        },
+        {
+         "op": "has-origin",
+         "value": "evolutionary-predators"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "purity-adopt"
+   },
+   "active": [
+    {
+     "key": "pop-growth",
+     "value": 0.025
+    }
+   ],
+   "finish": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-rightful-claims",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "statecraft-inspiring-agendas"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "claim-cost",
+     "value": -0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-rightful-claims-nomads",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "nomadic",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "statecraft-inspiring-agendas"
+   },
+   "active": [],
+   "finish": [
+    {
+     "key": "waystation-influence-cost",
+     "value": -0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-second-strike",
+   "cost": 3500,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-valid-civic",
+       "value": "machine-assimilator"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     ]
+    }
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "enmity-adopt"
+   },
+   "active": [
+    {
+     "key": "ship-speed",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "ship-speed",
+     "value": 0.25
+    },
+    {
+     "key": "ship-disengage-opportunities",
+     "value": 1
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-self-maintenance",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "machine-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "versatility-adopt"
+   },
+   "active": [
+    {
+     "key": "assembly-speed",
+     "value": 0.025
+    },
+    {
+     "key": "amenities-use",
+     "value": -0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "assembly-speed",
+     "value": 0.1
+    },
+    {
+     "key": "amenities-use",
+     "value": -0.2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-strong-on-our-own",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "insular"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-insular"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "pop-growth",
+     "value": 0.05
+    },
+    {
+     "key": "ethic-attraction:insular",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    },
+    {
+     "key": "stability",
+     "value": 3
+    },
+    {
+     "key": "intel-encryption",
+     "value": 2
+    },
+    {
+     "key": "trade-output",
+     "value": -0.1
+    },
+    {
+     "key": "ethic-attraction:insular",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-superior-colonies",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "expansion-adopt"
+   },
+   "active": [
+    {
+     "key": "colony-development-speed",
+     "value": 0.25
+    }
+   ],
+   "finish": [
+    {
+     "key": "colony-development-speed",
+     "value": 0.5
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-synthetic-age",
+   "cost": 3500,
+   "cooldown": 1080,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-ascension-perk",
+    "value": "synthetic-age"
+   },
+   "active": [],
+   "finish": [],
+   "awards": [
+    "powered-exoskeletons",
+    "robomodding-m",
+    "binary-motivators",
+    "nanite-assemblers",
+    "mega-assembly"
+   ],
+   "awardProgress": 0.25,
+   "rewards": [
+    {
+     "resource": "engineering",
+     "mult": 24,
+     "min": 500,
+     "max": 1000000
+    }
+   ],
+   "restores": [],
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-synthetic-evolution",
+   "cost": 3500,
+   "cooldown": 1080,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "powered-exoskeletons"
+        },
+        {
+         "op": "has-technology",
+         "value": "robotic-workers"
+        },
+        {
+         "op": "has-technology",
+         "value": "droid-workers"
+        },
+        {
+         "op": "has-technology",
+         "value": "synthetic-workers"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "synthetic-evolution"
+     },
+     {
+      "op": "has-origin",
+      "value": "synthetic-fertility"
+     }
+    ]
+   },
+   "active": [],
+   "finish": [],
+   "awards": [
+    "powered-exoskeletons",
+    "robotic-workers",
+    "droid-workers",
+    "synthetic-workers"
+   ],
+   "awardProgress": 0.25,
+   "rewards": [
+    {
+     "resource": "engineering",
+     "mult": 24,
+     "min": 500,
+     "max": 1000000
+    }
+   ],
+   "restores": [],
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-uncover-secrets",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "subterfuge-adopt"
+   },
+   "active": [
+    {
+     "key": "intel-decryption",
+     "value": 2
+    }
+   ],
+   "finish": [
+    {
+     "key": "intel-decryption",
+     "value": 2
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-virtuality-optimized-network",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "has-tradition",
+    "value": "virtuality-adopt"
+   },
+   "active": [
+    {
+     "key": "job-output:all",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "intel-decryption",
+     "value": 1
+    },
+    {
+     "key": "intel-encryption",
+     "value": 1
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-we-come-in-peace",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "peaceful"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-peaceful"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "border-friction",
+     "value": -0.1
+    },
+    {
+     "key": "trust-cap",
+     "value": 25
+    },
+    {
+     "key": "naval-cap",
+     "value": -0.25
+    },
+    {
+     "key": "ethic-attraction:peaceful",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "border-friction",
+     "value": -0.5
+    },
+    {
+     "key": "trust-cap",
+     "value": 25
+    },
+    {
+     "key": "naval-cap",
+     "value": -0.25
+    },
+    {
+     "key": "ethic-attraction:peaceful",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "agenda-we-come-in-peace-nomads",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "nomadic",
+      "value": true
+     }
+    ]
+   },
+   "allow": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "peaceful"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-peaceful"
+     }
+    ]
+   },
+   "active": [
+    {
+     "key": "trust-cap",
+     "value": 25
+    },
+    {
+     "key": "naval-cap",
+     "value": -0.1
+    },
+    {
+     "key": "ethic-attraction:peaceful",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "trust-cap",
+     "value": 25
+    },
+    {
+     "key": "naval-cap",
+     "value": -0.1
+    },
+    {
+     "key": "ethic-attraction:peaceful",
+     "value": 0.4
+    }
+   ],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "delusional-tyrant",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "active": [
+    {
+     "key": "happiness",
+     "value": -0.05
+    },
+    {
+     "key": "ethic-attraction:equality",
+     "value": -0.1
+    }
+   ],
+   "finish": [],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "legendary-leader",
+   "cost": 7000,
+   "cooldown": 10800,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "active": [
+    {
+     "key": "happiness",
+     "value": 0.05
+    },
+    {
+     "key": "agenda-progress",
+     "value": 0.2
+    }
+   ],
+   "finish": [],
+   "awards": [],
+   "awardProgress": 0.0,
+   "rewards": [],
+   "restores": [],
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  }
+ ],
+ "constants": [
+  {
+   "councilAgendaBaseCouncilorMonthlyProgress": 10.0,
+   "councilAgendaCouncilorProgressPerSkill": 0.5,
+   "councilAgendaCooldown": 10800,
+   "councilAgendaFinishModifierDuration": 3600,
+   "councilCohesionEdictFundMaxMult": 0.5,
+   "councilCohesionTrendFactor": 0.01,
+   "councilCohesionScoreFanaticEthic": 1.5,
+   "councilCohesionScoreEthic": 1.0,
+   "councilSeats": 4
+  }
+ ]
+}

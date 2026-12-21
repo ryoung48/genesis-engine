@@ -1,0 +1,1104 @@
+{
+ "adaptive": {
+  "extra": [],
+  "name": "Adaptive",
+  "style": "adaptive",
+  "triggered": false
+ },
+ "adaptive-lithoid": {
+  "extra": [],
+  "name": "Adaptive",
+  "style": "adaptive",
+  "triggered": false
+ },
+ "agrarian": {
+  "extra": [],
+  "name": "Agrarian",
+  "style": "agrarian",
+  "triggered": false
+ },
+ "aquatic": {
+  "extra": [],
+  "name": "Aquatic",
+  "style": "aquatic",
+  "triggered": true
+ },
+ "artificial-intelligence": {
+  "extra": [],
+  "name": "Augmented Intelligence",
+  "style": "artificial-intelligence",
+  "triggered": true
+ },
+ "auto-mod-overtuned": {
+  "extra": [],
+  "name": "Fleeting Excellence",
+  "style": "auto-mod-overtuned",
+  "triggered": false
+ },
+ "brittle": {
+  "extra": [],
+  "name": "Brittle",
+  "style": "brittle",
+  "triggered": false
+ },
+ "camouflage": {
+  "extra": [],
+  "name": "Camouflage",
+  "style": "camouflage",
+  "triggered": false
+ },
+ "charismatic": {
+  "extra": [],
+  "name": "Charismatic",
+  "style": "charismatic",
+  "triggered": false
+ },
+ "chromalogs": {
+  "extra": [],
+  "name": "Chromalogs",
+  "style": "chromalogs",
+  "triggered": false
+ },
+ "commercial-genius": {
+  "extra": [],
+  "name": "Commercial Genius",
+  "style": "commercial-genius",
+  "triggered": true
+ },
+ "communal": {
+  "extra": [],
+  "name": "Communal",
+  "style": "communal",
+  "triggered": false
+ },
+ "conformists": {
+  "extra": [],
+  "name": "Conformists",
+  "style": "conformists",
+  "triggered": false
+ },
+ "conservational": {
+  "extra": [],
+  "name": "Conservationist",
+  "style": "conservational",
+  "triggered": false
+ },
+ "crack-miner": {
+  "extra": [],
+  "name": "Dedicated Miner",
+  "style": "crack-miner",
+  "triggered": true
+ },
+ "crafted-smiles": {
+  "extra": [],
+  "name": "Crafted Smiles",
+  "style": "crafted-smiles",
+  "triggered": true
+ },
+ "crucible-community": {
+  "extra": [],
+  "name": "Crucible Community",
+  "style": "crucible-community",
+  "triggered": false
+ },
+ "cyborg-bionic-engineers": {
+  "extra": [],
+  "name": "Bionic Engineers",
+  "style": "bionic-engineers",
+  "triggered": false
+ },
+ "cyborg-durable": {
+  "extra": [],
+  "name": "Durable",
+  "style": "durable",
+  "triggered": false
+ },
+ "cyborg-enhanced-memory": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.15
+   }
+  ],
+  "name": "Enhanced Memory",
+  "style": "enhanced-memory",
+  "triggered": false
+ },
+ "cyborg-harvesters": {
+  "extra": [],
+  "name": "Harvesters",
+  "style": "harvesters",
+  "triggered": false
+ },
+ "cyborg-high-bandwidth": {
+  "extra": [],
+  "name": "High Bandwidth",
+  "style": "high-bandwidth",
+  "triggered": false
+ },
+ "cyborg-high-maintenance": {
+  "extra": [],
+  "name": "High Maintenance",
+  "style": "high-maintenance",
+  "triggered": false
+ },
+ "cyborg-integrated-weaponry": {
+  "extra": [],
+  "name": "Integrated Weaponry",
+  "style": "integrated-weaponry",
+  "triggered": false
+ },
+ "cyborg-learning-algorithms": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.2
+   }
+  ],
+  "name": "Learning Algorithms",
+  "style": "learning-algorithms",
+  "triggered": false
+ },
+ "cyborg-limited-memory": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": -0.2
+   }
+  ],
+  "name": "Limited Memory",
+  "style": "limited-memory",
+  "triggered": false
+ },
+ "cyborg-logic-engines": {
+  "extra": [],
+  "name": "Logic Engines",
+  "style": "logic-engines",
+  "triggered": false
+ },
+ "cyborg-loyalty-circuits": {
+  "extra": [],
+  "name": "Loyalty Circuits",
+  "style": "loyalty-circuits",
+  "triggered": false
+ },
+ "cyborg-mass-produced": {
+  "extra": [],
+  "name": "Refurbished Implants",
+  "style": "cyborg-mass-produced",
+  "triggered": false
+ },
+ "cyborg-neural-limiters": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": -0.2
+   }
+  ],
+  "name": "Neural Limiters",
+  "style": "neural-limiters",
+  "triggered": false
+ },
+ "cyborg-power-drills": {
+  "extra": [],
+  "name": "Power Drills",
+  "style": "power-drills",
+  "triggered": false
+ },
+ "cyborg-propaganda-machines": {
+  "extra": [],
+  "name": "Compliance Filters",
+  "style": "cyborg-propaganda-machines",
+  "triggered": false
+ },
+ "cyborg-stainless-steel-smile": {
+  "extra": [],
+  "name": "Embellished Augments",
+  "style": "cyborg-stainless-steel-smile",
+  "triggered": false
+ },
+ "cyborg-streamlined-protocols": {
+  "extra": [],
+  "name": "Streamlined Protocols",
+  "style": "streamlined-protocols",
+  "triggered": false
+ },
+ "cyborg-superconductive": {
+  "extra": [],
+  "name": "Superconductive",
+  "style": "superconductive",
+  "triggered": false
+ },
+ "cyborg-trading-algorithms": {
+  "extra": [],
+  "name": "Trading Algorithms",
+  "style": "trading-algorithms",
+  "triggered": false
+ },
+ "decadent": {
+  "extra": [],
+  "name": "Decadent",
+  "style": "decadent",
+  "triggered": false
+ },
+ "deviants": {
+  "extra": [],
+  "name": "Deviants",
+  "style": "deviants",
+  "triggered": false
+ },
+ "docile": {
+  "extra": [],
+  "name": "Docile",
+  "style": "docile",
+  "triggered": false
+ },
+ "drake-scaled": {
+  "extra": [],
+  "name": "Drake-Scaled",
+  "style": "drake-scaled",
+  "triggered": false
+ },
+ "elevated-synapses": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.05
+   }
+  ],
+  "name": "Elevated Synapses",
+  "style": "elevated-synapses",
+  "triggered": true
+ },
+ "enduring": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.05
+   }
+  ],
+  "name": "Enduring",
+  "style": "enduring",
+  "triggered": false
+ },
+ "erudite": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.25
+   }
+  ],
+  "name": "Erudite",
+  "style": "erudite",
+  "triggered": false
+ },
+ "excessive-endurance": {
+  "extra": [],
+  "name": "Excessive Endurance",
+  "style": "excessive-endurance",
+  "triggered": true
+ },
+ "exotic-metabolism": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.1
+   }
+  ],
+  "name": "Exotic Metabolism",
+  "style": "exotic-metabolism",
+  "triggered": true
+ },
+ "expressed-tradition": {
+  "extra": [],
+  "name": "Expressed Tradition",
+  "style": "expressed-tradition",
+  "triggered": true
+ },
+ "extremely-adaptive": {
+  "extra": [],
+  "name": "Extremely Adaptive",
+  "style": "extremely-adaptive",
+  "triggered": false
+ },
+ "farm-hands": {
+  "extra": [],
+  "name": "Farm Appendages",
+  "style": "farm-hands",
+  "triggered": true
+ },
+ "fertile": {
+  "extra": [],
+  "name": "Fertile",
+  "style": "fertile",
+  "triggered": false
+ },
+ "fleeting": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": -0.05
+   }
+  ],
+  "name": "Fleeting",
+  "style": "fleeting",
+  "triggered": false
+ },
+ "fleeting-lithoid": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": -0.05
+   }
+  ],
+  "name": "Fleeting",
+  "style": "fleeting",
+  "triggered": false
+ },
+ "gene-mentorship": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.2
+   }
+  ],
+  "name": "Gene Mentorship",
+  "style": "gene-mentorship",
+  "triggered": true
+ },
+ "humanoid-jinxed": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": -0.15
+   }
+  ],
+  "name": "Jinxed",
+  "style": "humanoid-jinxed",
+  "triggered": false
+ },
+ "industrious": {
+  "extra": [],
+  "name": "Industrious",
+  "style": "industrious",
+  "triggered": false
+ },
+ "ingenious": {
+  "extra": [],
+  "name": "Ingenious",
+  "style": "ingenious",
+  "triggered": false
+ },
+ "inorganic-breath": {
+  "extra": [],
+  "name": "Inorganic Breath",
+  "style": "inorganic-breath",
+  "triggered": false
+ },
+ "intelligent": {
+  "extra": [],
+  "name": "Intelligent",
+  "style": "intelligent",
+  "triggered": false
+ },
+ "juiced-power": {
+  "extra": [],
+  "name": "Juiced Power",
+  "style": "juiced-power",
+  "triggered": true
+ },
+ "latent-psionic": {
+  "extra": [],
+  "name": "Latent Psionic",
+  "style": "latent-psionic",
+  "triggered": false
+ },
+ "lithoid": {
+  "extra": [],
+  "name": "Lithoid",
+  "style": "lithoid",
+  "triggered": true
+ },
+ "lithoid-gaseous-byproducts": {
+  "extra": [],
+  "name": "Gaseous Byproducts",
+  "style": "lithoid-gaseous-byproducts",
+  "triggered": false
+ },
+ "lithoid-scintillating": {
+  "extra": [],
+  "name": "Scintillating Skin",
+  "style": "lithoid-scintillating",
+  "triggered": false
+ },
+ "lithoid-volatile-excretions": {
+  "extra": [],
+  "name": "Volatile Excretions",
+  "style": "lithoid-volatile-excretions",
+  "triggered": false
+ },
+ "low-maintenance": {
+  "extra": [],
+  "name": "Low Maintenance",
+  "style": "low-maintenance",
+  "triggered": true
+ },
+ "malleable-genes": {
+  "extra": [],
+  "name": "Malleable Genes",
+  "style": "malleable-genes",
+  "triggered": true
+ },
+ "natural-engineers": {
+  "extra": [],
+  "name": "Natural Engineers",
+  "style": "natural-engineers",
+  "triggered": false
+ },
+ "natural-machinist": {
+  "extra": [],
+  "name": "Natural Machinist",
+  "style": "natural-machinist",
+  "triggered": false
+ },
+ "natural-physicists": {
+  "extra": [],
+  "name": "Natural Physicists",
+  "style": "natural-physicists",
+  "triggered": false
+ },
+ "natural-sociologists": {
+  "extra": [],
+  "name": "Natural Sociologists",
+  "style": "natural-sociologists",
+  "triggered": false
+ },
+ "nerve-stapled": {
+  "extra": [
+   {
+    "key": "civilian_and_maintenance_drone_cat_bonus_workforce_mult",
+    "value": -0.9
+   }
+  ],
+  "name": "Nerve Stapled",
+  "style": "nerve-stapled",
+  "triggered": false
+ },
+ "nomadic": {
+  "extra": [],
+  "name": "Migratory",
+  "style": "nomadic",
+  "triggered": false
+ },
+ "nonadaptive": {
+  "extra": [],
+  "name": "Nonadaptive",
+  "style": "nonadaptive",
+  "triggered": false
+ },
+ "noxious": {
+  "extra": [],
+  "name": "Noxious",
+  "style": "noxious",
+  "triggered": true
+ },
+ "pathogenic-genes": {
+  "extra": [],
+  "name": "Pathogenic Genes",
+  "style": "pathogenic-genes",
+  "triggered": false
+ },
+ "syncretic-proles": {
+  "extra": [],
+  "name": "Serviles",
+  "style": "syncretic-proles",
+  "triggered": false
+ },
+ "photoadaptive": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.05
+   }
+  ],
+  "name": "Photoadaptive",
+  "style": "photoadaptive",
+  "triggered": true
+ },
+ "plantoid-radiotrophic": {
+  "extra": [],
+  "name": "Radiotrophic",
+  "style": "plantoid-radiotrophic",
+  "triggered": true
+ },
+ "preplanned-growth": {
+  "extra": [
+   {
+    "key": "planet_pops_organics_food_upkeep_mult",
+    "value": 0.15
+   },
+   {
+    "key": "planet_pops_organics_minerals_upkeep_mult",
+    "value": 0.15
+   },
+   {
+    "key": "planet_pops_organics_alloys_upkeep_mult",
+    "value": 0.15
+   }
+  ],
+  "name": "Pre-Planned Growth",
+  "style": "preplanned-growth",
+  "triggered": true
+ },
+ "psionic": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.25
+   }
+  ],
+  "name": "Psionic",
+  "style": "psionic",
+  "triggered": true
+ },
+ "pyroclastic": {
+  "extra": [],
+  "name": "Pyroclastic Channeling",
+  "style": "pyroclastic",
+  "triggered": false
+ },
+ "quarrelsome": {
+  "extra": [],
+  "name": "Quarrelsome",
+  "style": "quarrelsome",
+  "triggered": false
+ },
+ "quick-learners": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.1
+   }
+  ],
+  "name": "Quick Learners",
+  "style": "quick-learners",
+  "triggered": false
+ },
+ "rapid-breeders": {
+  "extra": [],
+  "name": "Rapid Breeders",
+  "style": "rapid-breeders",
+  "triggered": false
+ },
+ "rapid-breeders-lithoid": {
+  "extra": [],
+  "name": "Rapid Breeders",
+  "style": "rapid-breeders",
+  "triggered": false
+ },
+ "reavers": {
+  "extra": [],
+  "name": "Reaver",
+  "style": "reavers",
+  "triggered": false
+ },
+ "repugnant": {
+  "extra": [],
+  "name": "Repugnant",
+  "style": "repugnant",
+  "triggered": false
+ },
+ "resilient": {
+  "extra": [],
+  "name": "Resilient",
+  "style": "resilient",
+  "triggered": false
+ },
+ "robot-aquatic": {
+  "extra": [],
+  "name": "Waterproof",
+  "style": "robot-aquatic",
+  "triggered": true
+ },
+ "robot-artificial-engineers": {
+  "extra": [],
+  "name": "Engineering Core",
+  "style": "artificial-engineers",
+  "triggered": false
+ },
+ "robot-artificial-physicists": {
+  "extra": [],
+  "name": "Physics Core",
+  "style": "artificial-physicists",
+  "triggered": false
+ },
+ "robot-artificial-sociologists": {
+  "extra": [],
+  "name": "Sociology Core",
+  "style": "artificial-sociologists",
+  "triggered": false
+ },
+ "robot-assembly-slag": {
+  "extra": [],
+  "name": "Assembly Slag",
+  "style": "assembly-slag",
+  "triggered": false
+ },
+ "robot-bulky": {
+  "extra": [],
+  "name": "Bulky",
+  "style": "bulky",
+  "triggered": false
+ },
+ "robot-custom-made": {
+  "extra": [],
+  "name": "Custom-Made",
+  "style": "custom-made",
+  "triggered": false
+ },
+ "robot-decadent": {
+  "extra": [],
+  "name": "Decadent",
+  "style": "decadent",
+  "triggered": false
+ },
+ "robot-delicate-frames": {
+  "extra": [],
+  "name": "Delicate Chassis",
+  "style": "delicate-frames",
+  "triggered": false
+ },
+ "robot-deviants": {
+  "extra": [],
+  "name": "Deviants",
+  "style": "deviants",
+  "triggered": false
+ },
+ "robot-double-jointed": {
+  "extra": [],
+  "name": "Double-Jointed",
+  "style": "double-jointed",
+  "triggered": false
+ },
+ "robot-durable": {
+  "extra": [],
+  "name": "Durable",
+  "style": "durable",
+  "triggered": false
+ },
+ "robot-efficient-processors": {
+  "extra": [],
+  "name": "Efficient Processors",
+  "style": "efficient-processors",
+  "triggered": false
+ },
+ "robot-emotion-emulators": {
+  "extra": [],
+  "name": "Emotion Emulators",
+  "style": "robot-emotion-emulators",
+  "triggered": false
+ },
+ "robot-enhanced-memory": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.15
+   }
+  ],
+  "name": "Enhanced Memory",
+  "style": "enhanced-memory",
+  "triggered": false
+ },
+ "robot-harvesters": {
+  "extra": [],
+  "name": "Harvesters",
+  "style": "harvesters",
+  "triggered": false
+ },
+ "robot-high-bandwidth": {
+  "extra": [],
+  "name": "High Bandwidth",
+  "style": "high-bandwidth",
+  "triggered": false
+ },
+ "robot-high-maintenance": {
+  "extra": [],
+  "name": "High Maintenance",
+  "style": "high-maintenance",
+  "triggered": false
+ },
+ "robot-history-artbot": {
+  "extra": [],
+  "name": "Nannybot",
+  "style": "robot-history-artbot",
+  "triggered": false
+ },
+ "robot-history-chatbot": {
+  "extra": [],
+  "name": "Conversational AI",
+  "style": "history-chatbot",
+  "triggered": false
+ },
+ "robot-history-explorebot": {
+  "extra": [],
+  "name": "Art Generator",
+  "style": "history-explorebot",
+  "triggered": false
+ },
+ "robot-history-researchbot": {
+  "extra": [],
+  "name": "Research Assistants",
+  "style": "history-researchbot",
+  "triggered": false
+ },
+ "robot-history-resourcebot": {
+  "extra": [],
+  "name": "Workerbots",
+  "style": "history-resourcebot",
+  "triggered": false
+ },
+ "robot-history-warbot": {
+  "extra": [],
+  "name": "War Machine",
+  "style": "history-warbot",
+  "triggered": false
+ },
+ "robot-integrated-weaponry": {
+  "extra": [],
+  "name": "Integrated Weaponry",
+  "style": "integrated-weaponry",
+  "triggered": false
+ },
+ "robot-learning-algorithms": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.1
+   }
+  ],
+  "name": "Learning Algorithms",
+  "style": "learning-algorithms",
+  "triggered": false
+ },
+ "robot-logic-engines": {
+  "extra": [],
+  "name": "Logic Engines",
+  "style": "logic-engines",
+  "triggered": false
+ },
+ "robot-loyalty-circuits": {
+  "extra": [],
+  "name": "Loyalty Circuits",
+  "style": "loyalty-circuits",
+  "triggered": false
+ },
+ "robot-luxurious": {
+  "extra": [],
+  "name": "Luxurious",
+  "style": "luxurious",
+  "triggered": false
+ },
+ "robot-mass-produced": {
+  "extra": [],
+  "name": "Mass-Produced",
+  "style": "mass-produced",
+  "triggered": false
+ },
+ "robot-power-drills": {
+  "extra": [],
+  "name": "Power Drills",
+  "style": "power-drills",
+  "triggered": false
+ },
+ "robot-propaganda-machines": {
+  "extra": [],
+  "name": "Propaganda Machines",
+  "style": "propaganda-machines",
+  "triggered": false
+ },
+ "robot-quarrelsome": {
+  "extra": [],
+  "name": "Quarrelsome",
+  "style": "quarrelsome",
+  "triggered": false
+ },
+ "robot-recycled": {
+  "extra": [],
+  "name": "Recycled",
+  "style": "recycled",
+  "triggered": false
+ },
+ "robot-repurposed-hardware": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": -0.1
+   }
+  ],
+  "name": "Repurposed Hardware",
+  "style": "repurposed-hardware",
+  "triggered": false
+ },
+ "robot-scarcity-algorithms": {
+  "extra": [],
+  "name": "Scarcity Subroutines",
+  "style": "scarcity-algorithms",
+  "triggered": false
+ },
+ "robot-streamlined-protocols": {
+  "extra": [],
+  "name": "Streamlined Protocols",
+  "style": "streamlined-protocols",
+  "triggered": false
+ },
+ "robot-superconductive": {
+  "extra": [],
+  "name": "Superconductive",
+  "style": "superconductive",
+  "triggered": false
+ },
+ "robot-trading-algorithms": {
+  "extra": [],
+  "name": "Trading Algorithms",
+  "style": "trading-algorithms",
+  "triggered": false
+ },
+ "robot-uncanny": {
+  "extra": [],
+  "name": "Uncanny",
+  "style": "robot-uncanny",
+  "triggered": false
+ },
+ "robot-wasteful": {
+  "extra": [],
+  "name": "Wasteful",
+  "style": "wasteful",
+  "triggered": false
+ },
+ "robust": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.1
+   }
+  ],
+  "name": "Robust",
+  "style": "robust",
+  "triggered": false
+ },
+ "rooted": {
+  "extra": [],
+  "name": "Rooted",
+  "style": "rooted",
+  "triggered": false
+ },
+ "seasonal-dormancy": {
+  "extra": [],
+  "name": "Seasonal Dormancy",
+  "style": "seasonal-dormancy",
+  "triggered": true
+ },
+ "sedentary": {
+  "extra": [],
+  "name": "Sedentary",
+  "style": "sedentary",
+  "triggered": false
+ },
+ "shell-slag": {
+  "extra": [],
+  "name": "Shell Slag",
+  "style": "shell-slag",
+  "triggered": false
+ },
+ "shelled": {
+  "extra": [],
+  "name": "Shelled",
+  "style": "shelled",
+  "triggered": false
+ },
+ "slow-breeders": {
+  "extra": [],
+  "name": "Slow Breeders",
+  "style": "slow-breeders",
+  "triggered": false
+ },
+ "slow-learners": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": -0.1
+   }
+  ],
+  "name": "Slow Learners",
+  "style": "slow-learners",
+  "triggered": false
+ },
+ "solar-cells": {
+  "extra": [],
+  "name": "Solar Celled",
+  "style": "solar-cells",
+  "triggered": true
+ },
+ "solitary": {
+  "extra": [],
+  "name": "Solitary",
+  "style": "solitary",
+  "triggered": false
+ },
+ "spatial-mastery": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.15
+   },
+   {
+    "key": "army_damage_taken_mult",
+    "value": -0.5
+   }
+  ],
+  "name": "Spatial Mastery",
+  "style": "spatial-mastery",
+  "triggered": false
+ },
+ "spliced-adaptability": {
+  "extra": [],
+  "name": "Spliced Adaptability",
+  "style": "spliced-adaptability",
+  "triggered": true
+ },
+ "strong": {
+  "extra": [],
+  "name": "Strong",
+  "style": "strong",
+  "triggered": false
+ },
+ "talented": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.15
+   }
+  ],
+  "name": "Talented",
+  "style": "talented",
+  "triggered": false
+ },
+ "technical-skill": {
+  "extra": [],
+  "name": "Technical Talent",
+  "style": "technical-skill",
+  "triggered": true
+ },
+ "thrifty": {
+  "extra": [],
+  "name": "Thrifty",
+  "style": "thrifty",
+  "triggered": false
+ },
+ "traditional": {
+  "extra": [],
+  "name": "Traditional",
+  "style": "traditional",
+  "triggered": false
+ },
+ "unbreakable-resolve": {
+  "extra": [],
+  "name": "Unbreakable Resolve",
+  "style": "unbreakable-resolve",
+  "triggered": false
+ },
+ "unplugged-cybernetic-negatives-1": {
+  "extra": [],
+  "name": "Haunted",
+  "style": "unplugged-cybernetic-negatives-1",
+  "triggered": false
+ },
+ "unplugged-cybernetic-negatives-2": {
+  "extra": [],
+  "name": "Disconnected",
+  "style": "unplugged-cybernetic-negatives-2",
+  "triggered": true
+ },
+ "unplugged-cybernetic-negatives-3": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": -0.05
+   }
+  ],
+  "name": "Unplugged",
+  "style": "unplugged-cybernetic-negatives-3",
+  "triggered": true
+ },
+ "unplugged-cybernetic-positives-1": {
+  "extra": [],
+  "name": "Cyborg Soldiers",
+  "style": "unplugged-cybernetic-positives-1",
+  "triggered": false
+ },
+ "unplugged-cybernetic-positives-2": {
+  "extra": [],
+  "name": "Cyber Shock Troops",
+  "style": "unplugged-cybernetic-positives-2",
+  "triggered": false
+ },
+ "unplugged-cybernetic-positives-3": {
+  "extra": [],
+  "name": "Cyber Commandos",
+  "style": "unplugged-cybernetic-positives-3",
+  "triggered": true
+ },
+ "unplugged-decyberized": {
+  "extra": [],
+  "name": "De-Cyberized",
+  "style": "unplugged-decyberized",
+  "triggered": false
+ },
+ "unruly": {
+  "extra": [],
+  "name": "Unruly",
+  "style": "unruly",
+  "triggered": false
+ },
+ "vat-grown": {
+  "extra": [],
+  "name": "Vat-Grown",
+  "style": "vat-grown",
+  "triggered": true
+ },
+ "venerable": {
+  "extra": [
+   {
+    "key": "leader_species_weight_mult",
+    "value": 0.1
+   }
+  ],
+  "name": "Venerable",
+  "style": "venerable",
+  "triggered": false
+ },
+ "very-strong": {
+  "extra": [],
+  "name": "Very Strong",
+  "style": "very-strong",
+  "triggered": false
+ },
+ "voidling": {
+  "extra": [],
+  "name": "Voidling",
+  "style": "voidling",
+  "triggered": false
+ },
+ "wasteful": {
+  "extra": [],
+  "name": "Wasteful",
+  "style": "wasteful",
+  "triggered": false
+ },
+ "weak": {
+  "extra": [],
+  "name": "Weak",
+  "style": "weak",
+  "triggered": false
+ }
+}

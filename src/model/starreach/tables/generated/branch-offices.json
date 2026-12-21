@@ -1,0 +1,3629 @@
+{
+ "buildings": [
+  {
+   "id": "amusement-megaplex",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 50
+   },
+   "upkeep": {},
+   "produces": [
+    {
+     "resource": "energy",
+     "amount": 10,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "entertainer": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:entertainer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:entertainer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hedonism"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:entertainer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hyperspace-specialty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:entertainer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "storm-callers-megacorp"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hedonism"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hyperspace-specialty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "storm-callers-megacorp"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "underground-clubs",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    },
+    {
+     "kind": "origin",
+     "origin": "toxic-knights",
+     "value": false
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "illegal",
+   "aiWeight": 2,
+   "aiJobTag": "",
+   "aiIncome": [
+    {
+     "resource": "energy",
+     "atLeast": 50,
+     "factor": 0.5
+    }
+   ]
+  },
+  {
+   "id": "bio-reprocessing-facilities",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 40
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "food",
+     "amount": 10,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "farmer": 100,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:farmer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:farmer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "permanent-employment"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:farmer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-deep-sleep"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "permanent-employment"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-deep-sleep"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "food-conglomerate",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [
+    "hive",
+    "machine",
+    "relic"
+   ],
+   "destroyedBy": "legit",
+   "aiWeight": 1,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "carceral-test-facility",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": [
+    {
+     "resource": "physics",
+     "amount": 1,
+     "scaled": false
+    },
+    {
+     "resource": "engineering",
+     "amount": 1,
+     "scaled": false
+    },
+    {
+     "resource": "society",
+     "amount": 1,
+     "scaled": false
+    }
+   ],
+   "jobs": {
+    "enforcer": 100
+   },
+   "hostModifiers": [],
+   "ownerModifiers": [],
+   "crime": [],
+   "crimeFloor": [],
+   "convertTo": "",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "civic",
+     "civics": [
+      "twisted-experimenters-corporate"
+     ]
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "",
+   "aiWeight": 10,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "commercial-forum",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 50
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": [],
+   "jobs": {
+    "trader": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "trading-posts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "franchising"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "memory-vault-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "caravan-masters-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "trading-posts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "franchising"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "memory-vault-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "caravan-masters-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "smuggling-rings",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "illegal",
+   "aiWeight": 50,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "corporate-clinics",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 50
+   },
+   "upkeep": {
+    "consumer-goods": 1
+   },
+   "produces": [
+    {
+     "resource": "energy",
+     "amount": 8,
+     "scaled": true
+    },
+    {
+     "resource": "unity",
+     "amount": 2,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "healthcare": 100,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:healthcare:trade",
+     "value": 2,
+     "scaled": false,
+     "needs": []
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-healthcare-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-toxic-baths",
+        "corporate-toxic-baths-individual-machine"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      },
+      {
+       "kind": "legit",
+       "value": false
+      }
+     ]
+    }
+   ],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      },
+      {
+       "kind": "legit",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "civic",
+     "civics": [
+      "private-healthcare-corporate",
+      "corporate-toxic-baths",
+      "corporate-toxic-baths-individual-machine"
+     ]
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "",
+   "aiWeight": 120,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "corporate-embassy",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 50
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": [],
+   "jobs": {
+    "politician": 100,
+    "bureaucrat": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "brand-loyalty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-guided-sapience"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "worker-coop"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "secret-societies-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.2,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-open-stars-sovereignty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.2,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "social-concord-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "worker-coop"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "brand-loyalty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-guided-sapience"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "secret-societies-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-open-stars-sovereignty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "social-concord-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "disinformation-center",
+   "prerequisites": [
+    "xeno-diplomacy"
+   ],
+   "minPops": 0,
+   "needsMajorCapital": true,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "illegal",
+   "aiWeight": 50,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "disinformation-center",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 60
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": [],
+   "jobs": {
+    "politician": 100,
+    "bureaucrat": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "government-ethic-attraction",
+     "value": -0.25,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "brand-loyalty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-guided-sapience"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "secret-societies-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.2,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "social-concord-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.2,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "social-concord-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "brand-loyalty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-guided-sapience"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "secret-societies-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-open-stars-sovereignty"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "social-concord-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "corporate-embassy",
+   "prerequisites": [
+    "xeno-diplomacy"
+   ],
+   "minPops": 0,
+   "needsMajorCapital": true,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "legit",
+   "aiWeight": 50,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "food-conglomerate",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 20
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "food",
+     "amount": 10,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "farmer": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:farmer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:farmer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-machine-anglers",
+        "corporate-anglers"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:farmer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "permanent-employment"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:farmer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-beastmasters"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:farmer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-deep-sleep"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-machine-anglers",
+        "corporate-anglers"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "permanent-employment"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-beastmasters"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-deep-sleep"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "bio-reprocessing-facilities",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [
+    "hive",
+    "machine",
+    "relic"
+   ],
+   "destroyedBy": "illegal",
+   "aiWeight": 1,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "illicit-research-labs",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 60
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": [
+    {
+     "resource": "physics",
+     "amount": 5,
+     "scaled": true
+    },
+    {
+     "resource": "engineering",
+     "amount": 5,
+     "scaled": true
+    },
+    {
+     "resource": "society",
+     "amount": 5,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "researcher:physics": 30,
+    "researcher:society": 30,
+    "researcher:engineering": 30,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:researcher:physics:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:researcher:society:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:researcher:engineering:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:researcher:physics:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-dark-consortium"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:society:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-dark-consortium"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:engineering:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-dark-consortium"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:physics:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "memory-vault-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:society:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "memory-vault-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:engineering:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "memory-vault-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-dark-consortium"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "memory-vault-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "private-research-initiative",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "legit",
+   "aiWeight": 10,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "imperial-concession-port",
+   "buildDays": 600,
+   "cost": {
+    "minerals": 1000,
+    "influence": 50
+   },
+   "upkeep": {},
+   "produces": [
+    {
+     "resource": "energy",
+     "amount": 8,
+     "scaled": false
+    },
+    {
+     "resource": "trade",
+     "amount": 20,
+     "scaled": false
+    }
+   ],
+   "jobs": {
+    "politician": 100,
+    "bureaucrat": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:politician:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": []
+    }
+   ],
+   "ownerModifiers": [],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "civic-or-charter",
+     "civics": [
+      "galactic-sovereign-megacorp"
+     ]
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "",
+   "aiWeight": 100,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "military-contractors",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 20
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [],
+   "jobs": {
+    "soldier": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:soldier:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:soldier:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-military-companies"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:soldier:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "crusader-spirit-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:soldier:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hired-guns"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "naval-cap",
+     "value": 5,
+     "scaled": true,
+     "needs": []
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-military-companies"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "crusader-spirit-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hired-guns"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "pirate-haven",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "illegal",
+   "aiWeight": 10,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "pirate-haven",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 40
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [],
+   "jobs": {
+    "criminal": 100,
+    "soldier": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:soldier:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:soldier:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-military-companies"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:soldier:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "crusader-spirit-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:soldier:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hired-guns"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "naval-cap",
+     "value": 5,
+     "scaled": true,
+     "needs": []
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-military-companies"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "crusader-spirit-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hired-guns"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "military-contractors",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "legit",
+   "aiWeight": 15,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "private-mining-consortium",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 20
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "minerals",
+     "amount": 10,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "miner": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:miner:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:miner:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "privatized-exploration"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:miner:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-prospectors"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:miner:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "megacity-architects-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "privatized-exploration"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-prospectors"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "megacity-architects-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "wildcat-miners",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [
+    "hive",
+    "machine",
+    "ecumenopolis"
+   ],
+   "hostNotArtificial": true,
+   "destroyedBy": "illegal",
+   "aiWeight": 1,
+   "aiJobTag": "minerals",
+   "aiIncome": []
+  },
+  {
+   "id": "private-research-initiative",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 50
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": [
+    {
+     "resource": "physics",
+     "amount": 5,
+     "scaled": true
+    },
+    {
+     "resource": "engineering",
+     "amount": 5,
+     "scaled": true
+    },
+    {
+     "resource": "society",
+     "amount": 5,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "researcher:physics": 60,
+    "researcher:society": 60,
+    "researcher:engineering": 60
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:researcher:physics:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:researcher:society:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:researcher:engineering:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:researcher:physics:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-dark-consortium"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:society:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-dark-consortium"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:engineering:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-dark-consortium"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:physics:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-crowdsourcing"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:society:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-crowdsourcing"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:engineering:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-crowdsourcing"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:physics:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "astrometeorology-megacorp"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:society:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "astrometeorology-megacorp"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:researcher:engineering:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "astrometeorology-megacorp"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-dark-consortium"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-crowdsourcing"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "astrometeorology-megacorp"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "illicit-research-labs",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "illegal",
+   "aiWeight": 10,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "private-security",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 20
+   },
+   "upkeep": {},
+   "produces": [
+    {
+     "resource": "energy",
+     "amount": 10,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "enforcer": 200,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:enforcer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:criminal:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "illegal",
+       "value": true
+      }
+     ]
+    },
+    {
+     "key": "job-extra:enforcer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "indentured-assets"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:criminal:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "indentured-assets"
+       ]
+      },
+      {
+       "kind": "illegal",
+       "value": true
+      }
+     ]
+    },
+    {
+     "key": "job-extra:enforcer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-genetic-identification"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:criminal:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-genetic-identification"
+       ]
+      },
+      {
+       "kind": "illegal",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "indentured-assets"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-genetic-identification"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      },
+      {
+       "kind": "legit",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [],
+   "hostExcluded": [],
+   "destroyedBy": "",
+   "aiWeight": 10,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "private-shipyards",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 20
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "alloys",
+     "amount": 3,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "metallurgist": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "naval-contractors"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-catalytic-processing"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-flight-schools"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "warmongers-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "naval-contractors"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-catalytic-processing"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-flight-schools"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "warmongers-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "wrecking-yards",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "illegal",
+   "aiWeight": 1,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "public-relations-office",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 50
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": [
+    {
+     "resource": "unity",
+     "amount": 6,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "bureaucrat": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:bureaucrat:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:bureaucrat:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-ascensionists"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:bureaucrat:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "public-relations-specialists"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:bureaucrat:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-galactic-curators"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-ascensionists"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "public-relations-specialists"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-galactic-curators"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "syndicate-outreach-office",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "illegal",
+   "aiWeight": 2,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "smuggling-rings",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 60
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": [],
+   "jobs": {
+    "trader": 100,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "trading-posts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "franchising"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-output:trader",
+     "value": 0.00625,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "caravan-masters-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "trading-posts"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "franchising"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "caravan-masters-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "commercial-forum",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "legit",
+   "aiWeight": 100,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "subversive-shrine",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 60
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "unity",
+     "amount": 6,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "bureaucrat": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "ethic-attraction:devout",
+     "value": 0.25,
+     "scaled": false,
+     "needs": []
+    }
+   ],
+   "ownerModifiers": [],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "civic",
+     "civics": [
+      "gospel-of-the-masses"
+     ]
+    },
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "",
+   "aiWeight": 250,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "syndicate-outreach-office",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 60
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "unity",
+     "amount": 6,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "bureaucrat": 100,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:bureaucrat:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:bureaucrat:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-ascensionists"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:bureaucrat:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "public-relations-specialists"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-ascensionists"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "public-relations-specialists"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "public-relations-office",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "legit",
+   "aiWeight": 5,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "temple-of-prosperity",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 20
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "unity",
+     "amount": 6,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "bureaucrat": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "ethic-attraction:devout",
+     "value": 0.5,
+     "scaled": false,
+     "needs": []
+    }
+   ],
+   "ownerModifiers": [],
+   "crime": [],
+   "crimeFloor": [],
+   "convertTo": "",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "civic",
+     "civics": [
+      "gospel-of-the-masses"
+     ]
+    },
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "",
+   "aiWeight": 250,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "underground-chemists",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 40
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "consumer-goods",
+     "amount": 6,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "artisan": 100,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:artisan:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:artisan:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-crafters"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:artisan:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "media-conglomerate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:artisan:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "tankbound-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-crafters"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "media-conglomerate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "tankbound-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "virtual-entertainment-studios",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "legit",
+   "aiWeight": 3,
+   "aiJobTag": "",
+   "aiIncome": [
+    {
+     "resource": "consumer-goods",
+     "atLeast": 0,
+     "factor": 5
+    },
+    {
+     "resource": "consumer-goods",
+     "atLeast": 10,
+     "factor": 0.5
+    }
+   ]
+  },
+  {
+   "id": "underground-clubs",
+   "buildDays": 480,
+   "cost": {
+    "minerals": 800,
+    "influence": 60
+   },
+   "upkeep": {},
+   "produces": [
+    {
+     "resource": "energy",
+     "amount": 10,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "entertainer": 100,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:entertainer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:entertainer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hedonism"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:entertainer:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hyperspace-specialty"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hedonism"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-hyperspace-specialty"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "amusement-megaplex",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "legit",
+   "aiWeight": 5,
+   "aiJobTag": "",
+   "aiIncome": [
+    {
+     "resource": "energy",
+     "atLeast": 0,
+     "factor": 3
+    },
+    {
+     "resource": "energy",
+     "atLeast": 50,
+     "factor": 0.5
+    }
+   ]
+  },
+  {
+   "id": "virtual-entertainment-studios",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 20
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "consumer-goods",
+     "amount": 6,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "artisan": 200
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:artisan:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:artisan:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-crafters"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:artisan:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "media-conglomerate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:artisan:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "tankbound-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-crafters"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "media-conglomerate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "tankbound-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [],
+   "crimeFloor": [
+    {
+     "amount": 5,
+     "holdingScaled": false,
+     "needs": [
+      {
+       "kind": "syndicate",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "convertTo": "underground-chemists",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "legit",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "illegal",
+   "aiWeight": 3,
+   "aiJobTag": "",
+   "aiIncome": [
+    {
+     "resource": "consumer-goods",
+     "atLeast": 0,
+     "factor": 5
+    },
+    {
+     "resource": "consumer-goods",
+     "atLeast": 10,
+     "factor": 0.5
+    }
+   ]
+  },
+  {
+   "id": "wildcat-miners",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 40
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "minerals",
+     "amount": 10,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "miner": 100,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:miner:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:miner:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "privatized-exploration"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:miner:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-prospectors"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:miner:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "megacity-architects-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "privatized-exploration"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "private-prospectors"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "megacity-architects-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "private-mining-consortium",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [
+    "hive",
+    "machine",
+    "ecumenopolis"
+   ],
+   "hostNotArtificial": true,
+   "destroyedBy": "legit",
+   "aiWeight": 1,
+   "aiJobTag": "",
+   "aiIncome": []
+  },
+  {
+   "id": "wrecking-yards",
+   "buildDays": 360,
+   "cost": {
+    "minerals": 500,
+    "influence": 40
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": [
+    {
+     "resource": "alloys",
+     "amount": 3,
+     "scaled": true
+    }
+   ],
+   "jobs": {
+    "metallurgist": 100,
+    "criminal": 100
+   },
+   "hostModifiers": [
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": []
+    },
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "naval-contractors"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-catalytic-processing"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.1,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "caravan-masters-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-extra:metallurgist:trade",
+     "value": 0.15,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "warmongers-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "ownerModifiers": [
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "naval-contractors"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "corporate-catalytic-processing"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "caravan-masters-corporate"
+       ]
+      }
+     ]
+    },
+    {
+     "key": "job-slots:capital-trader",
+     "value": 200,
+     "scaled": false,
+     "needs": [
+      {
+       "kind": "civic",
+       "civics": [
+        "warmongers-corporate"
+       ]
+      }
+     ]
+    }
+   ],
+   "crime": [
+    {
+     "amount": 25,
+     "holdingScaled": true,
+     "needs": []
+    }
+   ],
+   "crimeFloor": [],
+   "convertTo": "private-shipyards",
+   "prerequisites": [],
+   "minPops": 0,
+   "needsMajorCapital": false,
+   "ownerNeeds": [
+    {
+     "kind": "illegal",
+     "value": true
+    }
+   ],
+   "hostExcluded": [],
+   "destroyedBy": "legit",
+   "aiWeight": 1,
+   "aiJobTag": "",
+   "aiIncome": []
+  }
+ ],
+ "capitalSlots": [
+  {
+   "id": "capital",
+   "slots": 1.0
+  },
+  {
+   "id": "major-capital",
+   "slots": 2.0
+  },
+  {
+   "id": "system-capital",
+   "slots": 4.0
+  },
+  {
+   "id": "hab-capital",
+   "slots": 1.0
+  },
+  {
+   "id": "hab-major-capital",
+   "slots": 2.0
+  },
+  {
+   "id": "hab-system-capital",
+   "slots": 4.0
+  },
+  {
+   "id": "resort-capital",
+   "slots": 1.0
+  },
+  {
+   "id": "resort-major-capital",
+   "slots": 2.0
+  },
+  {
+   "id": "slave-capital",
+   "slots": 1.0
+  },
+  {
+   "id": "slave-major-capital",
+   "slots": 2.0
+  },
+  {
+   "id": "imperial-capital",
+   "slots": 4.0
+  },
+  {
+   "id": "imperial-machine-capital",
+   "slots": 3.0
+  },
+  {
+   "id": "imperial-hive-capital",
+   "slots": 3.0
+  }
+ ],
+ "constants": [
+  {
+   "incomeScale": 0.5,
+   "influenceCostBase": 75,
+   "influenceCostPerJump": 5,
+   "influenceCostMax": 1000,
+   "baseSlots": 0,
+   "maxSlots": 4,
+   "syndicateHighCrimeMult": 0.75,
+   "syndicateLowCrimeMult": -0.5,
+   "maxCrime": 100,
+   "empireSizePerOffice": 5,
+   "aiMinWorth": 2.0,
+   "criminalHostCrime": 25,
+   "crimeCloseChance": 0.05,
+   "crimeCloseDays": 360,
+   "crimeCloseRandomDays": 40,
+   "criminalCooldownDays": 3600
+  }
+ ]
+}

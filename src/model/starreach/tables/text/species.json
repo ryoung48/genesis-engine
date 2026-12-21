@@ -1,0 +1,5 @@
+{
+	"appearances": ["plumed", "scaled", "furred", "chitinous", "slick", "crystalline", "stalked", "armored"],
+	"prefixes": ["Vor", "Kel", "Ith", "Zan", "Oru", "Mav", "Thel", "Sar", "Qui", "Dren", "Ael", "Bro"],
+	"suffixes": ["ani", "oth", "eri", "ul", "ix", "ara", "un", "esh", "ori", "ek"]
+}

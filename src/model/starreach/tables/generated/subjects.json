@@ -1,0 +1,6515 @@
+{
+ "presets": [
+  {
+   "id": "bulwark",
+   "parent": "",
+   "hidden": false,
+   "specialist": "bulwark",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": -0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_bulwark",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.2,
+      "kind": "has-rivals",
+      "value": ""
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 25,
+    "modifiers": [
+     {
+      "add": 50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "monthlyLoyalty": 0.1,
+   "termAcceptance": -25,
+   "ethicAcceptance": [
+    {
+     "ethic": "martial",
+     "value": 25
+    },
+    {
+     "ethic": "peaceful",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "bulwark-mean-01",
+   "parent": "bulwark",
+   "hidden": true,
+   "specialist": "bulwark",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_bulwark",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -45,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 125,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.2,
+      "kind": "has-rivals",
+      "value": ""
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -100,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "monthlyLoyalty": -3.0,
+   "termAcceptance": -225,
+   "ethicAcceptance": [
+    {
+     "ethic": "martial",
+     "value": 25
+    },
+    {
+     "ethic": "peaceful",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "bulwark-mean-02",
+   "parent": "bulwark",
+   "hidden": true,
+   "specialist": "bulwark",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_bulwark",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -60,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 150,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.2,
+      "kind": "has-rivals",
+      "value": ""
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -250,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "monthlyLoyalty": -3.5,
+   "termAcceptance": -300,
+   "ethicAcceptance": [
+    {
+     "ethic": "martial",
+     "value": 25
+    },
+    {
+     "ethic": "peaceful",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "none",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "bulwark-mean-03",
+   "parent": "bulwark",
+   "hidden": true,
+   "specialist": "bulwark",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 4,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_bulwark",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_4",
+     "loyalty": -50
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -95,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 175,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.2,
+      "kind": "has-rivals",
+      "value": ""
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -500,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "monthlyLoyalty": -6.5,
+   "termAcceptance": -475,
+   "ethicAcceptance": [
+    {
+     "ethic": "martial",
+     "value": 25
+    },
+    {
+     "ethic": "peaceful",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "none",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "bulwark-nice-01",
+   "parent": "bulwark",
+   "hidden": true,
+   "specialist": "bulwark",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_bulwark",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 75,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.2,
+      "kind": "has-rivals",
+      "value": ""
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "monthlyLoyalty": 0.6,
+   "termAcceptance": 25,
+   "ethicAcceptance": [
+    {
+     "ethic": "martial",
+     "value": 25
+    },
+    {
+     "ethic": "peaceful",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "bulwark-nice-02",
+   "parent": "bulwark",
+   "hidden": true,
+   "specialist": "bulwark",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": -0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": -0.3,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_bulwark",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 10,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "bulwark"
+     },
+     {
+      "add": 0,
+      "factor": 1.2,
+      "kind": "has-rivals",
+      "value": ""
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     }
+    ]
+   },
+   "monthlyLoyalty": 1.0,
+   "termAcceptance": 50,
+   "ethicAcceptance": [
+    {
+     "ethic": "martial",
+     "value": 25
+    },
+    {
+     "ethic": "peaceful",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "dominion",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "awakened",
+   "awakenedEthic": "devout",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 1.5,
+   "termAcceptance": 25,
+   "ethicAcceptance": [],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "none",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "herald",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "scripted",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_cannot_expand",
+     "loyalty": -15
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -30,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -2.5,
+   "termAcceptance": -150,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "cannot_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "nomad-tributary",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "scripted",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -10,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -1.0,
+   "termAcceptance": -50,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "nomadic-purger",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "scripted",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.5,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.5,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    },
+    {
+     "share": 0.5,
+     "resources": [
+      "physics",
+      "society",
+      "engineering"
+     ]
+    },
+    {
+     "share": 0.5,
+     "resources": [
+      "volatile-particulates",
+      "nebular-gas",
+      "lattice-crystals"
+     ]
+    },
+    {
+     "share": 0.5,
+     "resources": [
+      "unity"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_not_do_diplomacy",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_cannot_expand",
+     "loyalty": -15
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -65,
+   "firstCooldown": true,
+   "forcedLoyalty": 100,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -4.5,
+   "termAcceptance": -325,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "none",
+   "expand": "cannot_expand",
+   "diplomacy": "none",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "payback-subsidiary-balanced",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -15,
+   "firstCooldown": false,
+   "forcedLoyalty": -50,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -0.4,
+   "termAcceptance": -75,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "payback-subsidiary-benevolent",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": false,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 0.6,
+   "termAcceptance": 25,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "payback-subsidiary-oppressive",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.45,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.15,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -35,
+   "firstCooldown": false,
+   "forcedLoyalty": -100,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -2.4,
+   "termAcceptance": -175,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "political-client",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "awakened",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_not_do_diplomacy",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_cannot_expand",
+     "loyalty": -15
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -35,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -1.5,
+   "termAcceptance": -175,
+   "ethicAcceptance": [],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "none",
+   "expand": "cannot_expand",
+   "diplomacy": "none",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "prospectorium",
+   "parent": "",
+   "hidden": false,
+   "specialist": "prospectorium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": -0.3,
+     "resources": [
+      "physics",
+      "society",
+      "engineering"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_prospectorium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "prospectorium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "prospectorium"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "monthlyLoyalty": 0.1,
+   "termAcceptance": -25,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": 25
+    },
+    {
+     "ethic": "martial",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "prospectorium-mean-01",
+   "parent": "prospectorium",
+   "hidden": true,
+   "specialist": "prospectorium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.45,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.3,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_prospectorium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -45,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 125,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "prospectorium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "prospectorium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -100,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "monthlyLoyalty": -3.0,
+   "termAcceptance": -225,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": 25
+    },
+    {
+     "ethic": "martial",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "prospectorium-mean-02",
+   "parent": "prospectorium",
+   "hidden": true,
+   "specialist": "prospectorium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.6,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.45,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    },
+    {
+     "share": 0.3,
+     "resources": [
+      "volatile-particulates",
+      "nebular-gas",
+      "lattice-crystals"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_prospectorium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -45,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 150,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "prospectorium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "prospectorium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -250,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "monthlyLoyalty": -3.0,
+   "termAcceptance": -225,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": 25
+    },
+    {
+     "ethic": "martial",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "prospectorium-mean-03",
+   "parent": "prospectorium",
+   "hidden": true,
+   "specialist": "prospectorium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.75,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.6,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    },
+    {
+     "share": 0.45,
+     "resources": [
+      "volatile-particulates",
+      "nebular-gas",
+      "lattice-crystals"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 3,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_prospectorium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_3",
+     "loyalty": -30
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -60,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 175,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "prospectorium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "prospectorium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -500,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "monthlyLoyalty": -4.0,
+   "termAcceptance": -300,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": 25
+    },
+    {
+     "ethic": "martial",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "prospectorium-nice-01",
+   "parent": "prospectorium",
+   "hidden": true,
+   "specialist": "prospectorium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_prospectorium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 75,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "prospectorium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "prospectorium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "monthlyLoyalty": 0.6,
+   "termAcceptance": 25,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": 25
+    },
+    {
+     "ethic": "martial",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "prospectorium-nice-02",
+   "parent": "prospectorium",
+   "hidden": true,
+   "specialist": "prospectorium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": -0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": -0.3,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_prospectorium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 10,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "prospectorium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "prospectorium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "peaceful"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "martial"
+     }
+    ]
+   },
+   "monthlyLoyalty": 1.0,
+   "termAcceptance": 50,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": 25
+    },
+    {
+     "ethic": "martial",
+     "value": -100
+    },
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "protectorate",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 0.5,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_protectorate",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 10,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 200,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 1.5,
+   "termAcceptance": 50,
+   "ethicAcceptance": [],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "no-vote",
+   "protectorate": true,
+   "subjectModifiers": [
+    {
+     "key": "tech-cost",
+     "value": -0.8
+    }
+   ],
+   "overlordInfluence": 0.25
+  },
+  {
+   "id": "relic-satrapy",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "scripted",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "naval_capacity",
+     "value": "naval_cap_relic_satrapy",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -30,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "relic-satrapy",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -1.9,
+   "termAcceptance": -150,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "none",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "satellite",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "awakened",
+   "awakenedEthic": "rational",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "physics",
+      "society",
+      "engineering"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 1.5,
+   "termAcceptance": 25,
+   "ethicAcceptance": [],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "none",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "satrapy",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "scripted",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "naval_capacity",
+     "value": "naval_cap_satrapy",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_ideology",
+     "value": "subject_ideological_freedom",
+     "loyalty": 5
+    }
+   ],
+   "initialLoyaltyShift": -20,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "satrapy",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -1.0,
+   "termAcceptance": -125,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "none",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [
+    {
+     "key": "naval-cap",
+     "value": -0.3
+    }
+   ],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "scholarium",
+   "parent": "",
+   "hidden": false,
+   "specialist": "scholarium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_scholarium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "scholarium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "scholarium"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "monthlyLoyalty": 1.1,
+   "termAcceptance": 25,
+   "ethicAcceptance": [
+    {
+     "ethic": "rational",
+     "value": 25
+    },
+    {
+     "ethic": "devout",
+     "value": -100
+    }
+   ],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "scholarium-mean-01",
+   "parent": "scholarium",
+   "hidden": true,
+   "specialist": "scholarium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "physics",
+      "society",
+      "engineering"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_scholarium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -15,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 125,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "scholarium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "scholarium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -100,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "monthlyLoyalty": 0.0,
+   "termAcceptance": -75,
+   "ethicAcceptance": [
+    {
+     "ethic": "rational",
+     "value": 25
+    },
+    {
+     "ethic": "devout",
+     "value": -100
+    }
+   ],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "scholarium-mean-02",
+   "parent": "scholarium",
+   "hidden": true,
+   "specialist": "scholarium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.45,
+     "resources": [
+      "physics",
+      "society",
+      "engineering"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_scholarium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -15,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 150,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "scholarium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "scholarium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -250,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "monthlyLoyalty": 0.0,
+   "termAcceptance": -75,
+   "ethicAcceptance": [
+    {
+     "ethic": "rational",
+     "value": 25
+    },
+    {
+     "ethic": "devout",
+     "value": -100
+    }
+   ],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "scholarium-mean-03",
+   "parent": "scholarium",
+   "hidden": true,
+   "specialist": "scholarium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.6,
+     "resources": [
+      "physics",
+      "society",
+      "engineering"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 3,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_scholarium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_3",
+     "loyalty": -30
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -30,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 175,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "scholarium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "scholarium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": -500,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "monthlyLoyalty": -1.0,
+   "termAcceptance": -150,
+   "ethicAcceptance": [
+    {
+     "ethic": "rational",
+     "value": 25
+    },
+    {
+     "ethic": "devout",
+     "value": -100
+    }
+   ],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "scholarium-nice-01",
+   "parent": "scholarium",
+   "hidden": true,
+   "specialist": "scholarium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_scholarium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 15,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 75,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "scholarium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "scholarium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "monthlyLoyalty": 1.6,
+   "termAcceptance": 75,
+   "ethicAcceptance": [
+    {
+     "ethic": "rational",
+     "value": 25
+    },
+    {
+     "ethic": "devout",
+     "value": -100
+    }
+   ],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "scholarium-nice-02",
+   "parent": "scholarium",
+   "hidden": true,
+   "specialist": "scholarium",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": -0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": -0.3,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_scholarium",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 20,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 50,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": 0,
+      "factor": 0.5,
+      "kind": "holds-not-candidate",
+      "value": "scholarium"
+     },
+     {
+      "add": 0,
+      "factor": 1.5,
+      "kind": "candidate-specialist",
+      "value": "scholarium"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "subjectWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "add": 100,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "rational"
+     },
+     {
+      "add": -50,
+      "factor": 1,
+      "kind": "ethic",
+      "value": "devout"
+     }
+    ]
+   },
+   "monthlyLoyalty": 2.0,
+   "termAcceptance": 100,
+   "ethicAcceptance": [
+    {
+     "ethic": "rational",
+     "value": 25
+    },
+    {
+     "ethic": "devout",
+     "value": -100
+    }
+   ],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "scion",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "scripted",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "has_access",
+     "value": "no_access",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_sensors",
+     "value": "subject_does_not_get_sensors",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -30,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": false,
+   "sensors": false,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -1.5,
+   "termAcceptance": -130,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "none",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "signatory",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "awakened",
+   "awakenedEthic": "open",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_not_do_diplomacy",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 0,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 0.5,
+   "termAcceptance": 0,
+   "ethicAcceptance": [],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "none",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -15,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -0.4,
+   "termAcceptance": -75,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-balanced",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -15,
+   "firstCooldown": false,
+   "forcedLoyalty": -50,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -0.4,
+   "termAcceptance": -75,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-benevolent",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": false,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 0.6,
+   "termAcceptance": 25,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-mean-01",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -45,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 125,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": -100,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -3.0,
+   "termAcceptance": -225,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-mean-02",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.45,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.3,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -45,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 150,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": -250,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -3.0,
+   "termAcceptance": -225,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-mean-03",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.45,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.45,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    },
+    {
+     "share": 0.3,
+     "resources": [
+      "physics",
+      "society",
+      "engineering"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 3,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_3",
+     "loyalty": -30
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -60,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 175,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": -500,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -4.0,
+   "termAcceptance": -300,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-nice-01",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 75,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 0.6,
+   "termAcceptance": 25,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-nice-02",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 10,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 50,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 1.0,
+   "termAcceptance": 50,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-oppressive",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.45,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.15,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -35,
+   "firstCooldown": false,
+   "forcedLoyalty": -100,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -2.4,
+   "termAcceptance": -175,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "subsidiary-oppressive-ai",
+   "parent": "subsidiary",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "corporate",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.45,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_not_do_diplomacy",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_cannot_expand",
+     "loyalty": -15
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -55,
+   "firstCooldown": false,
+   "forcedLoyalty": -100,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -4.4,
+   "termAcceptance": -275,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "cannot_expand",
+   "diplomacy": "none",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "thrall",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "awakened",
+   "awakenedEthic": "insular",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_cannot_expand",
+     "loyalty": -15
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_none",
+     "loyalty": -10
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -15,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 0.0,
+   "termAcceptance": -75,
+   "ethicAcceptance": [],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "none",
+   "expand": "cannot_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "tributary",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": false,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_none",
+     "loyalty": 0
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 20,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 90,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 2.0,
+   "termAcceptance": 100,
+   "ethicAcceptance": [],
+   "joinsOverlordWars": "none",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal",
+   "parent": "",
+   "hidden": false,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -15,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 25,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -0.4,
+   "termAcceptance": -75,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-balanced",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -15,
+   "firstCooldown": false,
+   "forcedLoyalty": -50,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -0.4,
+   "termAcceptance": -75,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-benevolent",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": false,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 0.6,
+   "termAcceptance": 25,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-mean-01",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -45,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 125,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": -100,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -3.0,
+   "termAcceptance": -225,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-mean-02",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.3,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 2,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_2",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -45,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 150,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": -250,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -3.0,
+   "termAcceptance": -225,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-mean-03",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": 0.3,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    },
+    {
+     "share": 0.3,
+     "resources": [
+      "physics",
+      "society",
+      "engineering"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 3,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy_but_not_vote",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand_with_tithe",
+     "loyalty": -5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_3",
+     "loyalty": -30
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -60,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 175,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": -500,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -4.0,
+   "termAcceptance": -300,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand_with_tithe",
+   "diplomacy": "no-vote",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-nice-01",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 5,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 75,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 50,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 0.6,
+   "termAcceptance": 25,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-nice-02",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": -0.3,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    },
+    {
+     "share": -0.3,
+     "resources": [
+      "alloys",
+      "consumer-goods"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0.4,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 0,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_do_diplomacy",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_can_expand",
+     "loyalty": 5
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_defensive",
+     "loyalty": -10
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_0",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": 10,
+   "firstCooldown": true,
+   "forcedLoyalty": 0,
+   "hasForcedLoyalty": false,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 50,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "monthlyLoyalty": 1.0,
+   "termAcceptance": 50,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -50
+    }
+   ],
+   "joinsOverlordWars": "defensive",
+   "joinsSubjectWars": "defensive",
+   "expand": "can_expand",
+   "diplomacy": "full",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-oppressive",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_be_integrated",
+     "loyalty": -50
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_not_do_diplomacy",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_cannot_expand",
+     "loyalty": -15
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -110,
+   "firstCooldown": false,
+   "forcedLoyalty": -100,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -8.9,
+   "termAcceptance": -550,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "cannot_expand",
+   "diplomacy": "none",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  },
+  {
+   "id": "vassal-oppressive-ai",
+   "parent": "vassal",
+   "hidden": true,
+   "specialist": "",
+   "overlord": "regular",
+   "awakenedEthic": "",
+   "subsidies": [
+    {
+     "share": 0.15,
+     "resources": [
+      "energy",
+      "minerals",
+      "food"
+     ]
+    }
+   ],
+   "integrable": true,
+   "techRatioMin": 0,
+   "techRatioMax": 1000000,
+   "holdingsLimit": 1,
+   "terms": [
+    {
+     "term": "specialist_type",
+     "value": "specialist_none",
+     "loyalty": 0
+    },
+    {
+     "term": "subject_integration",
+     "value": "subject_can_not_be_integrated",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_diplomacy",
+     "value": "subject_can_not_do_diplomacy",
+     "loyalty": -15
+    },
+    {
+     "term": "subject_expand",
+     "value": "subject_cannot_expand",
+     "loyalty": -15
+    },
+    {
+     "term": "joins_overlord_wars",
+     "value": "joins_overlord_wars_all",
+     "loyalty": -30
+    },
+    {
+     "term": "joins_subject_wars",
+     "value": "joins_subject_wars_defensive",
+     "loyalty": 5
+    },
+    {
+     "term": "subject_holdings_limit",
+     "value": "subject_holdings_limit_1",
+     "loyalty": -5
+    },
+    {
+     "term": "subject_loyalty",
+     "value": "subject_loyalty_effects",
+     "loyalty": 0
+    },
+    {
+     "term": "protectorate",
+     "value": "subject_is_not_protectorate",
+     "loyalty": 0
+    }
+   ],
+   "initialLoyaltyShift": -55,
+   "firstCooldown": false,
+   "forcedLoyalty": -100,
+   "hasForcedLoyalty": true,
+   "access": true,
+   "sensors": true,
+   "navalCapacity": "unmodified",
+   "overlordWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "subjectWeight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "monthlyLoyalty": -4.4,
+   "termAcceptance": -275,
+   "ethicAcceptance": [
+    {
+     "ethic": "peaceful",
+     "value": -150
+    }
+   ],
+   "joinsOverlordWars": "all",
+   "joinsSubjectWars": "defensive",
+   "expand": "cannot_expand",
+   "diplomacy": "none",
+   "protectorate": false,
+   "subjectModifiers": [],
+   "overlordInfluence": 0
+  }
+ ],
+ "specialists": [
+  {
+   "id": "bulwark",
+   "preferredEthic": "martial",
+   "opposedEthic": "peaceful",
+   "conversionMonths": 30,
+   "levels": [
+    {
+     "experienceNeeded": 1200,
+     "mainModifiers": [
+      {
+       "key": "station-damage",
+       "value": 0.5
+      },
+      {
+       "key": "station-hull",
+       "value": 0.5
+      },
+      {
+       "key": "job-output:technician",
+       "value": -0.2
+      },
+      {
+       "key": "job-output:miner",
+       "value": -0.2
+      },
+      {
+       "key": "job-output:farmer",
+       "value": -0.2
+      }
+     ],
+     "extraModifiers": [],
+     "overlordModifiers": [
+      {
+       "key": "starbase-upgrade-cost",
+       "value": -0.2
+      },
+      {
+       "key": "starbase-upgrade-speed",
+       "value": 0.2
+      }
+     ]
+    },
+    {
+     "experienceNeeded": 3600,
+     "mainModifiers": [
+      {
+       "key": "station-damage",
+       "value": 0.75
+      },
+      {
+       "key": "station-hull",
+       "value": 0.75
+      },
+      {
+       "key": "job-output:technician",
+       "value": -0.35
+      },
+      {
+       "key": "job-output:miner",
+       "value": -0.35
+      },
+      {
+       "key": "job-output:farmer",
+       "value": -0.35
+      }
+     ],
+     "extraModifiers": [
+      {
+       "key": "leader-cap:commander",
+       "value": 1
+      },
+      {
+       "key": "leader-initial-skill:commander",
+       "value": 1
+      }
+     ],
+     "overlordModifiers": []
+    },
+    {
+     "experienceNeeded": 0,
+     "mainModifiers": [
+      {
+       "key": "station-damage",
+       "value": 1
+      },
+      {
+       "key": "station-hull",
+       "value": 1
+      },
+      {
+       "key": "job-output:technician",
+       "value": -0.5
+      },
+      {
+       "key": "job-output:miner",
+       "value": -0.5
+      },
+      {
+       "key": "job-output:farmer",
+       "value": -0.5
+      }
+     ],
+     "extraModifiers": [],
+     "overlordModifiers": []
+    }
+   ]
+  },
+  {
+   "id": "prospectorium",
+   "preferredEthic": "peaceful",
+   "opposedEthic": "martial",
+   "conversionMonths": 30,
+   "levels": [
+    {
+     "experienceNeeded": 1200,
+     "mainModifiers": [
+      {
+       "key": "job-output:technician",
+       "value": 0.1
+      },
+      {
+       "key": "job-output:miner",
+       "value": 0.1
+      },
+      {
+       "key": "job-output:metallurgist",
+       "value": 0.1
+      },
+      {
+       "key": "job-output:researcher:physics",
+       "value": -0.3
+      },
+      {
+       "key": "job-output:researcher:society",
+       "value": -0.3
+      },
+      {
+       "key": "job-output:researcher:engineering",
+       "value": -0.3
+      }
+     ],
+     "extraModifiers": [],
+     "overlordModifiers": []
+    },
+    {
+     "experienceNeeded": 3600,
+     "mainModifiers": [
+      {
+       "key": "job-output:technician",
+       "value": 0.2
+      },
+      {
+       "key": "job-output:miner",
+       "value": 0.2
+      },
+      {
+       "key": "job-output:metallurgist",
+       "value": 0.2
+      },
+      {
+       "key": "job-output:researcher:physics",
+       "value": -0.4
+      },
+      {
+       "key": "job-output:researcher:society",
+       "value": -0.4
+      },
+      {
+       "key": "job-output:researcher:engineering",
+       "value": -0.4
+      }
+     ],
+     "extraModifiers": [
+      {
+       "key": "leader-cap:official",
+       "value": 1
+      },
+      {
+       "key": "leader-initial-skill:official",
+       "value": 1
+      }
+     ],
+     "overlordModifiers": []
+    },
+    {
+     "experienceNeeded": 0,
+     "mainModifiers": [
+      {
+       "key": "job-output:technician",
+       "value": 0.3
+      },
+      {
+       "key": "job-output:miner",
+       "value": 0.3
+      },
+      {
+       "key": "job-output:metallurgist",
+       "value": 0.3
+      },
+      {
+       "key": "job-output:researcher:physics",
+       "value": -0.5
+      },
+      {
+       "key": "job-output:researcher:society",
+       "value": -0.5
+      },
+      {
+       "key": "job-output:researcher:engineering",
+       "value": -0.5
+      }
+     ],
+     "extraModifiers": [],
+     "overlordModifiers": []
+    }
+   ]
+  },
+  {
+   "id": "scholarium",
+   "preferredEthic": "rational",
+   "opposedEthic": "devout",
+   "conversionMonths": 30,
+   "levels": [
+    {
+     "experienceNeeded": 1200,
+     "mainModifiers": [
+      {
+       "key": "job-output:researcher:society",
+       "value": 0.2
+      },
+      {
+       "key": "job-output:researcher:physics",
+       "value": 0.2
+      },
+      {
+       "key": "job-output:researcher:engineering",
+       "value": 0.2
+      },
+      {
+       "key": "tech-alternatives",
+       "value": 1
+      },
+      {
+       "key": "naval-cap",
+       "value": -0.3
+      },
+      {
+       "key": "ship-cost",
+       "value": 0.3
+      }
+     ],
+     "extraModifiers": [],
+     "overlordModifiers": [
+      {
+       "key": "job-output:researcher:society",
+       "value": 0.1
+      },
+      {
+       "key": "job-output:researcher:physics",
+       "value": 0.1
+      },
+      {
+       "key": "job-output:researcher:engineering",
+       "value": 0.1
+      }
+     ]
+    },
+    {
+     "experienceNeeded": 3600,
+     "mainModifiers": [
+      {
+       "key": "job-output:researcher:society",
+       "value": 0.3
+      },
+      {
+       "key": "job-output:researcher:physics",
+       "value": 0.3
+      },
+      {
+       "key": "job-output:researcher:engineering",
+       "value": 0.3
+      },
+      {
+       "key": "tech-alternatives",
+       "value": 1
+      },
+      {
+       "key": "naval-cap",
+       "value": -0.4
+      },
+      {
+       "key": "ship-cost",
+       "value": 0.4
+      }
+     ],
+     "extraModifiers": [
+      {
+       "key": "leader-cap:scientist",
+       "value": 1
+      }
+     ],
+     "overlordModifiers": []
+    },
+    {
+     "experienceNeeded": 0,
+     "mainModifiers": [
+      {
+       "key": "job-output:researcher:society",
+       "value": 0.4
+      },
+      {
+       "key": "job-output:researcher:physics",
+       "value": 0.4
+      },
+      {
+       "key": "job-output:researcher:engineering",
+       "value": 0.4
+      },
+      {
+       "key": "tech-alternatives",
+       "value": 1
+      },
+      {
+       "key": "naval-cap",
+       "value": -0.5
+      },
+      {
+       "key": "ship-cost",
+       "value": 0.5
+      }
+     ],
+     "extraModifiers": [],
+     "overlordModifiers": []
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "integrateSubjectMinDays": 3600,
+   "subjectsIntegrationCap": 1,
+   "subjectIntegrationBaseProgress": 5,
+   "subjectIntegrationCostBase": 50,
+   "subjectIntegrationCostPerPop": 0.01,
+   "subjectIntegrationCostPerPlanet": 10,
+   "subjectLoyaltyRelationFactor": 50,
+   "subjectLoyaltyRelationSubtract": 150,
+   "subjectLoyaltyRelativePowerFactor": 25,
+   "subjectLoyaltyRelativePowerSubtract": 100,
+   "subjectMonthlyLoyaltyIntegration": -5,
+   "subjectMonthlyLoyaltyOpinionMultiplier": 0.01,
+   "subjectLoyaltyMax": 100,
+   "subjectLoyaltyMin": -100,
+   "subjectXpLoyaltyMultiplier": 0.1,
+   "subjectTypeConversionMatchesPreferredEthicSpeedFactor": 1.42,
+   "subjectTypeConversionMatchesFanaticPreferredEthicSpeedFactor": 2,
+   "subjectTypeConversionNoPreferredEthicSpeedFactor": 1,
+   "subjectTypeConversionOppositeEthicSpeedFactor": 0.67,
+   "subjectTypeConversionFanaticOppositeEthicSpeedFactor": 0.5,
+   "negotiateAgreementAcceptanceOpinionFactor": 0.333,
+   "vassalizationAcceptanceOverlord": -800,
+   "vassalizationAcceptanceProtectorateMult": 0.1,
+   "vassalizationAcceptanceProtectorateMax": 20,
+   "vassalizationAcceptanceNumPops": -0.0025,
+   "vassalizationAcceptancePowerDifferenceMin": 1.5,
+   "vassalizationAcceptancePowerDifferenceMult": 15,
+   "vassalizationAcceptancePowerDifferenceMax": 100,
+   "vassalizationAcceptanceAttitudeAlliance": 20,
+   "vassalizationAcceptanceAttitudeCoexist": 0,
+   "vassalizationAcceptanceAttitudeAttack": -1000,
+   "vassalizationAcceptanceOtherAttitude": -20,
+   "vassalizationAcceptanceDistanceMult": -0.5,
+   "agreementChangeCooldownMonths": 60,
+   "agreementLoyaltyDeltaMult": 5,
+   "agreementProposeInfluenceCost": 50,
+   "agreementDenyAsSubjectInfluenceCost": 50,
+   "agreementDenyAsOverlordInfluenceCost": 25,
+   "basePlanetSubjectHoldingBuildingSlots": 0,
+   "maxPlanetSubjectHoldingBuildingSlots": 4,
+   "aiMinHoldingWorthToBuild": 0.0,
+   "conversionUpkeepInfluence": 3,
+   "protectorateTechThreshold": 0.4,
+   "newlySubjugatedMonthlyLoyalty": -1.5,
+   "independencePowerRatio": 1.5,
+   "powerBandEdges": [
+    0.5,
+    1,
+    2,
+    4
+   ],
+   "newlySubjugatedYears": 5
+  }
+ ]
+}

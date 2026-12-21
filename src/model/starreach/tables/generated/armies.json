@@ -1,0 +1,741 @@
+{
+ "armyTypes": [
+  {
+   "id": "defense",
+   "defensive": true,
+   "health": 1.25,
+   "damage": 1.5,
+   "morale": 1.25,
+   "moraleDamage": 1.25,
+   "hasMorale": true,
+   "popSource": "free",
+   "available": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "collateralDamage": 0.0,
+   "warExhaustion": 0.0,
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "prerequisites": []
+  },
+  {
+   "id": "assault",
+   "defensive": false,
+   "health": 1.0,
+   "damage": 1.0,
+   "morale": 1.0,
+   "moraleDamage": 1.0,
+   "hasMorale": true,
+   "popSource": "free",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "machine-assimilator"
+     },
+     {
+      "op": "has-origin",
+      "value": "shroud-forged"
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "telepathy"
+        },
+        {
+         "op": "has-technology",
+         "value": "gene-seed-purification"
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "or",
+           "args": [
+            {
+             "op": "has-ethic",
+             "value": "martial"
+            },
+            {
+             "op": "has-ethic",
+             "value": "fanatic-martial"
+            }
+           ]
+          },
+          {
+           "op": "has-technology",
+           "value": "gene-banks"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.01,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "has-behaviour",
+           "value": "slaver"
+          },
+          {
+           "op": "has-technology",
+           "value": "neural-implants"
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "has-behaviour",
+           "value": "robot_liberator"
+          },
+          {
+           "op": "has-technology",
+           "value": "droid-workers"
+          }
+         ]
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "reanimated-armies"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "collateralDamage": 1.0,
+   "warExhaustion": 1.0,
+   "buildDays": 90,
+   "cost": {
+    "minerals": 100
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "prerequisites": [
+    "assault-armies"
+   ]
+  },
+  {
+   "id": "slave",
+   "defensive": false,
+   "health": 1.0,
+   "damage": 1.0,
+   "morale": 0.75,
+   "moraleDamage": 0.75,
+   "hasMorale": true,
+   "popSource": "slave",
+   "available": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-policy-flag",
+      "value": "slavery-allowed"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-behaviour",
+          "value": "slaver"
+         }
+        },
+        {
+         "op": "has-technology",
+         "value": "telepathy"
+        },
+        {
+         "op": "has-technology",
+         "value": "gene-seed-purification"
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "or",
+           "args": [
+            {
+             "op": "has-ethic",
+             "value": "martial"
+            },
+            {
+             "op": "has-ethic",
+             "value": "fanatic-martial"
+            }
+           ]
+          },
+          {
+           "op": "has-technology",
+           "value": "gene-banks"
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "has-behaviour",
+           "value": "robot_liberator"
+          },
+          {
+           "op": "has-technology",
+           "value": "droid-workers"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "collateralDamage": 1.5,
+   "warExhaustion": 0.5,
+   "buildDays": 60,
+   "cost": {
+    "minerals": 50
+   },
+   "upkeep": {
+    "energy": 0.5
+   },
+   "prerequisites": [
+    "neural-implants"
+   ]
+  },
+  {
+   "id": "clone",
+   "defensive": false,
+   "health": 1.0,
+   "damage": 1.0,
+   "morale": 1.0,
+   "moraleDamage": 1.0,
+   "hasMorale": true,
+   "popSource": "free",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "has-civic",
+      "value": "machine-assimilator"
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "telepathy"
+        },
+        {
+         "op": "has-technology",
+         "value": "gene-seed-purification"
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "and",
+          "args": [
+           {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-ethic",
+              "value": "martial"
+             },
+             {
+              "op": "has-ethic",
+              "value": "fanatic-martial"
+             }
+            ]
+           },
+           {
+            "op": "has-technology",
+            "value": "gene-banks"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-origin",
+       "value": "clone-army"
+      }
+     }
+    ]
+   },
+   "collateralDamage": 1.25,
+   "warExhaustion": 0.5,
+   "buildDays": 30,
+   "cost": {
+    "minerals": 75
+   },
+   "upkeep": {
+    "energy": 0.75
+   },
+   "prerequisites": [
+    "gene-banks"
+   ]
+  },
+  {
+   "id": "robotic",
+   "defensive": false,
+   "health": 2.0,
+   "damage": 1.0,
+   "morale": 1.0,
+   "moraleDamage": 1.0,
+   "hasMorale": false,
+   "popSource": "robot",
+   "available": {
+    "op": "not",
+    "arg": {
+     "op": "machine-empire",
+     "value": true
+    }
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-policy-flag",
+          "value": "robots-outlawed"
+         }
+        },
+        {
+         "op": "has-technology",
+         "value": "telepathy"
+        },
+        {
+         "op": "has-technology",
+         "value": "gene-seed-purification"
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "and",
+          "args": [
+           {
+            "op": "has-behaviour",
+            "value": "robot_liberator"
+           },
+           {
+            "op": "has-technology",
+            "value": "droid-workers"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "collateralDamage": 1.5,
+   "warExhaustion": 0.5,
+   "buildDays": 90,
+   "cost": {
+    "minerals": 150
+   },
+   "upkeep": {
+    "energy": 1.5
+   },
+   "prerequisites": [
+    "droid-workers"
+   ]
+  },
+  {
+   "id": "psionic",
+   "defensive": false,
+   "health": 1.75,
+   "damage": 2.0,
+   "morale": 2.5,
+   "moraleDamage": 1.5,
+   "hasMorale": true,
+   "popSource": "psionic",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "has-origin",
+      "value": "shroud-forged"
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-technology",
+          "value": "telepathy"
+         }
+        },
+        {
+         "op": "has-technology",
+         "value": "gene-seed-purification"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "collateralDamage": 0.5,
+   "warExhaustion": 3.0,
+   "buildDays": 120,
+   "cost": {
+    "minerals": 250
+   },
+   "upkeep": {
+    "energy": 2.5
+   },
+   "prerequisites": [
+    "telepathy"
+   ]
+  },
+  {
+   "id": "xenomorph",
+   "defensive": false,
+   "health": 2.0,
+   "damage": 2.0,
+   "morale": 1.0,
+   "moraleDamage": 2.0,
+   "hasMorale": false,
+   "popSource": "none",
+   "available": {
+    "op": "not",
+    "arg": {
+     "op": "machine-empire",
+     "value": true
+    }
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "collateralDamage": 5.0,
+   "warExhaustion": 0.25,
+   "buildDays": 100,
+   "cost": {
+    "minerals": 200
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "prerequisites": [
+    "morphogenetic-field-mastery"
+   ]
+  },
+  {
+   "id": "gene-warrior",
+   "defensive": false,
+   "health": 2.5,
+   "damage": 2.0,
+   "morale": 2.5,
+   "moraleDamage": 1.0,
+   "hasMorale": true,
+   "popSource": "free",
+   "available": {
+    "op": "not",
+    "arg": {
+     "op": "machine-empire",
+     "value": true
+    }
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "collateralDamage": 0.75,
+   "warExhaustion": 3.0,
+   "buildDays": 150,
+   "cost": {
+    "minerals": 300
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "prerequisites": [
+    "gene-seed-purification"
+   ]
+  },
+  {
+   "id": "imperial-legion",
+   "defensive": false,
+   "health": 3.0,
+   "damage": 2.5,
+   "morale": 3.0,
+   "moraleDamage": 1.0,
+   "hasMorale": true,
+   "popSource": "none",
+   "available": {
+    "op": "and",
+    "args": [
+     {
+      "op": "is-emperor",
+      "value": true
+     },
+     {
+      "op": "resolution-active",
+      "value": "emperor-imperial-legions"
+     }
+    ]
+   },
+   "weight": {
+    "base": 500,
+    "modifiers": []
+   },
+   "collateralDamage": 0.75,
+   "warExhaustion": 3.0,
+   "buildDays": 150,
+   "cost": {
+    "minerals": 300
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "prerequisites": []
+  }
+ ],
+ "stances": [
+  {
+   "id": "selective",
+   "planetDamage": 0.5,
+   "armyDamage": 1.0,
+   "stopWhenArmiesDead": true,
+   "stopWhenGroundCombat": true,
+   "killPopChance": 0.25,
+   "minPopsToKill": 2100,
+   "killPopMin": 0,
+   "killPopMax": 200
+  },
+  {
+   "id": "indiscriminate",
+   "planetDamage": 1.0,
+   "armyDamage": 1.5,
+   "stopWhenArmiesDead": false,
+   "stopWhenGroundCombat": false,
+   "killPopChance": 0.5,
+   "minPopsToKill": 1100,
+   "killPopMin": 0,
+   "killPopMax": 200
+  },
+  {
+   "id": "armageddon",
+   "planetDamage": 1.5,
+   "armyDamage": 2.0,
+   "stopWhenArmiesDead": false,
+   "stopWhenGroundCombat": false,
+   "killPopChance": 1.0,
+   "minPopsToKill": 0,
+   "killPopMin": 0,
+   "killPopMax": 200
+  },
+  {
+   "id": "voidworm-invasion",
+   "planetDamage": 1.0,
+   "armyDamage": 1.0,
+   "stopWhenArmiesDead": false,
+   "stopWhenGroundCombat": false,
+   "killPopChance": 0.5,
+   "minPopsToKill": 1000,
+   "killPopMin": 0,
+   "killPopMax": 200
+  },
+  {
+   "id": "voidworm-invasion-crisis",
+   "planetDamage": 2.0,
+   "armyDamage": 1.0,
+   "stopWhenArmiesDead": false,
+   "stopWhenGroundCombat": false,
+   "killPopChance": 0.5,
+   "minPopsToKill": 0,
+   "killPopMin": 0,
+   "killPopMax": 200
+  }
+ ],
+ "constants": [
+  {
+   "baseHealth": 200.0,
+   "baseMorale": 200.0,
+   "baseDamageMin": 1.5,
+   "baseDamageMax": 3.0,
+   "monthlyReinforce": 0.2,
+   "monthlyMoraleRegeneration": 1.0,
+   "moraleDamageMult": 1.0,
+   "brokenMoraleEffect": 0.25,
+   "lowMoraleThreshold": 0.5,
+   "lowMoraleEffect": 0.75,
+   "groundCombatLowHealthThreshold": 0.5,
+   "groundCombatLowHealthTargetingWeight": 2.0,
+   "armyMilitaryPowerScale": 0.25,
+   "armyMilitaryPowerExponent": 0.65,
+   "landingTimeDays": 10,
+   "warExhaustionArmyKilledMult": 0.25,
+   "planetHealthMax": 100,
+   "planetHealthRegen": 0.05,
+   "planetHealthRegenDelay": 60,
+   "planetHealthProtectPops": 0.75,
+   "planetHealthProtectArmies": 0.75,
+   "planetHealthIncreaseArmyDamage": 0.25,
+   "planetHealthArmyProtectedDamageMult": 0.5,
+   "planetHealthArmyIncreasedDamageMult": 2.0,
+   "orbitalBombardmentPlanetSizeFactor": 0.08,
+   "orbitalBombardmentArmyDmgScale": 0.1,
+   "orbitalBombardmentKillPopCooldown": 10,
+   "orbitalBombardmentPlanetDmgScale": 0.002,
+   "orbitalBombardmentFleetBaseSize": 100,
+   "orbitalBombardmentOverFleetFactor": 0.9,
+   "militaryPowerHealthWeight": 0.5,
+   "militaryPowerArmorWeight": 1.0,
+   "militaryPowerShieldWeight": 1.0,
+   "militaryPowerScale": 0.25,
+   "militaryPowerExponent": 0.65,
+   "planetCombatWidthBase": 5,
+   "planetCombatWidthFromSize": 0.2,
+   "planetCombatWidthMinimum": 2,
+   "collateralDamageChance": 0.2,
+   "collateralDamageBaseScale": 0.02,
+   "collateralDamageDefenderMult": 0.25,
+   "collateralDamageMaxPerDay": 0.5,
+   "collateralDamageKillPopChance": 0.1,
+   "extraPopKillMultiplierChance": 0.02,
+   "collateralDamageDestroyBuildingChance": 0.002,
+   "collateralDamageDestroyDistrictChance": 0.002,
+   "collateralDamageGroundCombatSafePops": 300,
+   "devastationModifiers": [
+    {
+     "key": "housing-mult",
+     "value": -1
+    },
+    {
+     "key": "amenities",
+     "value": -1
+    },
+    {
+     "key": "job-output:all",
+     "value": -1
+    },
+    {
+     "key": "job-upkeep:all",
+     "value": -1
+    },
+    {
+     "key": "pop-growth",
+     "value": -1
+    },
+    {
+     "key": "migration-pull",
+     "value": -1.0
+    }
+   ],
+   "transportSpeed": 160
+  }
+ ]
+}

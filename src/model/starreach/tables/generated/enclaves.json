@@ -1,0 +1,1033 @@
+{
+ "countries": [
+  {
+   "id": "artisan",
+   "ethic": "fanatic-open",
+   "authority": "elected",
+   "civic": "artist-collective"
+  },
+  {
+   "id": "curator",
+   "ethic": "fanatic-rational",
+   "authority": "council",
+   "civic": "ancient-preservers"
+  },
+  {
+   "id": "xuracorp",
+   "ethic": "fanatic-rational",
+   "authority": "council",
+   "civic": "trading-conglomerate"
+  },
+  {
+   "id": "riggan",
+   "ethic": "open",
+   "authority": "council",
+   "civic": "trading-conglomerate"
+  },
+  {
+   "id": "muutagan",
+   "ethic": "open",
+   "authority": "council",
+   "civic": "trading-conglomerate"
+  },
+  {
+   "id": "salvager",
+   "ethic": "fanatic-rational",
+   "authority": "council",
+   "civic": "salvager-enclave"
+  },
+  {
+   "id": "shroudwalker",
+   "ethic": "fanatic-devout",
+   "authority": "council",
+   "civic": "shroudwalker-enclave"
+  }
+ ],
+ "systems": [
+  {
+   "id": "artist-init-01",
+   "country": "artisan",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "artist-init-02",
+   "country": "artisan",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "artist-init-03",
+   "country": "artisan",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "curator-init-01",
+   "country": "curator",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "curator-init-02",
+   "country": "curator",
+   "star": {
+    "kind": "class",
+    "id": "black-hole"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "curator-init-03",
+   "country": "curator",
+   "star": {
+    "kind": "class",
+    "id": "pulsar"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "trader-init-01",
+   "country": "xuracorp",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "trader-init-02",
+   "country": "riggan",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "trader-init-03",
+   "country": "muutagan",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "salvager",
+   "country": "salvager",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  },
+  {
+   "id": "shroudwalker",
+   "country": "shroudwalker",
+   "star": {
+    "kind": "randomizer",
+    "id": "standard"
+   },
+   "maxInstances": 1
+  }
+ ],
+ "offers": [
+  {
+   "id": "artisan-patron",
+   "enclave": "artisan",
+   "trustGain": 20,
+   "minTrust": 0,
+   "aiWeight": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1000
+    },
+    {
+     "minPops": 6000,
+     "cost": 2000
+    },
+    {
+     "minPops": 12000,
+     "cost": 3000
+    },
+    {
+     "minPops": 18000,
+     "cost": 4000
+    },
+    {
+     "minPops": 24000,
+     "cost": 5000
+    }
+   ],
+   "resource": "energy",
+   "days": 3600,
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.1
+    }
+   ],
+   "flows": [],
+   "exclusive": false,
+   "yearlyTrust": 0,
+   "effect": ""
+  },
+  {
+   "id": "artisan-festival",
+   "enclave": "artisan",
+   "trustGain": 15,
+   "minTrust": 50,
+   "aiWeight": 1,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1000
+    }
+   ],
+   "resource": "energy",
+   "days": 1800,
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": 0.15
+    },
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ],
+   "flows": [],
+   "exclusive": false,
+   "yearlyTrust": 0,
+   "effect": ""
+  },
+  {
+   "id": "curator-insight",
+   "enclave": "curator",
+   "trustGain": 20,
+   "minTrust": 0,
+   "aiWeight": 3,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 500
+    }
+   ],
+   "resource": "energy",
+   "days": 3600,
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.05
+    },
+    {
+     "key": "job-upkeep:researcher",
+     "value": 0.05
+    }
+   ],
+   "flows": [],
+   "exclusive": false,
+   "yearlyTrust": 0,
+   "effect": ""
+  },
+  {
+   "id": "salvager-overdrive",
+   "enclave": "salvager",
+   "trustGain": 5,
+   "minTrust": 50,
+   "aiWeight": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 800
+    }
+   ],
+   "resource": "energy",
+   "days": 720,
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.1
+    },
+    {
+     "key": "starbase-building-speed",
+     "value": 0.4
+    },
+    {
+     "key": "starbase-module-speed",
+     "value": 0.4
+    }
+   ],
+   "flows": [],
+   "exclusive": false,
+   "yearlyTrust": 0,
+   "effect": ""
+  },
+  {
+   "id": "salvager-insight",
+   "enclave": "salvager",
+   "trustGain": 5,
+   "minTrust": 10,
+   "aiWeight": 3,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 150
+    },
+    {
+     "minPops": 2000,
+     "cost": 525
+    },
+    {
+     "minPops": 4000,
+     "cost": 900
+    },
+    {
+     "minPops": 6000,
+     "cost": 1275
+    },
+    {
+     "minPops": 8000,
+     "cost": 1650
+    },
+    {
+     "minPops": 10000,
+     "cost": 2025
+    },
+    {
+     "minPops": 12000,
+     "cost": 2400
+    },
+    {
+     "minPops": 14000,
+     "cost": 2775
+    },
+    {
+     "minPops": 16000,
+     "cost": 3150
+    }
+   ],
+   "resource": "energy",
+   "days": 1800,
+   "modifiers": [
+    {
+     "key": "research-speed:engineering",
+     "value": 0.075
+    }
+   ],
+   "flows": [],
+   "exclusive": false,
+   "yearlyTrust": 0,
+   "effect": ""
+  },
+  {
+   "id": "shroudwalker-psionic-theory",
+   "enclave": "shroudwalker",
+   "effect": "psionic-theory",
+   "days": 36000,
+   "trustGain": 0,
+   "minTrust": 90,
+   "aiWeight": 3,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1050
+    }
+   ],
+   "resource": "energy",
+   "modifiers": [],
+   "flows": [],
+   "exclusive": false,
+   "yearlyTrust": 0
+  },
+  {
+   "id": "shroudwalker-shroud-beacon",
+   "enclave": "shroudwalker",
+   "effect": "shroud-beacon",
+   "days": 36000,
+   "trustGain": 10,
+   "minTrust": 40,
+   "aiWeight": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 800
+    }
+   ],
+   "resource": "energy",
+   "modifiers": [],
+   "flows": [],
+   "exclusive": false,
+   "yearlyTrust": 0
+  },
+  {
+   "id": "shroudwalker-divination",
+   "enclave": "shroudwalker",
+   "effect": "divination",
+   "days": 180,
+   "trustGain": 10,
+   "minTrust": 0,
+   "aiWeight": 1,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 50
+    },
+    {
+     "minPops": 2000,
+     "cost": 350
+    },
+    {
+     "minPops": 4000,
+     "cost": 650
+    },
+    {
+     "minPops": 6000,
+     "cost": 950
+    },
+    {
+     "minPops": 8000,
+     "cost": 1250
+    },
+    {
+     "minPops": 10000,
+     "cost": 1550
+    },
+    {
+     "minPops": 12000,
+     "cost": 1850
+    },
+    {
+     "minPops": 14000,
+     "cost": 2150
+    },
+    {
+     "minPops": 16000,
+     "cost": 2450
+    },
+    {
+     "minPops": 18000,
+     "cost": 2750
+    },
+    {
+     "minPops": 20000,
+     "cost": 3050
+    },
+    {
+     "minPops": 22000,
+     "cost": 3350
+    },
+    {
+     "minPops": 24000,
+     "cost": 3650
+    },
+    {
+     "minPops": 26000,
+     "cost": 3950
+    },
+    {
+     "minPops": 28000,
+     "cost": 4250
+    },
+    {
+     "minPops": 30000,
+     "cost": 4550
+    }
+   ],
+   "resource": "energy",
+   "modifiers": [],
+   "flows": [],
+   "exclusive": false,
+   "yearlyTrust": 0
+  },
+  {
+   "id": "xuracorp-deal-1",
+   "enclave": "xuracorp",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 5,
+   "minTrust": 0,
+   "aiWeight": 1,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 1,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "nebular-gas",
+     "perMonth": 1
+    },
+    {
+     "resource": "energy",
+     "perMonth": -10
+    }
+   ]
+  },
+  {
+   "id": "xuracorp-deal-2",
+   "enclave": "xuracorp",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 10,
+   "minTrust": 0,
+   "aiWeight": 2,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 1,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1000
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "nebular-gas",
+     "perMonth": 2
+    },
+    {
+     "resource": "energy",
+     "perMonth": -20
+    }
+   ]
+  },
+  {
+   "id": "xuracorp-deal-3",
+   "enclave": "xuracorp",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 15,
+   "minTrust": 0,
+   "aiWeight": 3,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "nebular-gas",
+     "perMonth": 3
+    },
+    {
+     "resource": "energy",
+     "perMonth": -30
+    }
+   ]
+  },
+  {
+   "id": "xuracorp-deal-4",
+   "enclave": "xuracorp",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 20,
+   "minTrust": 0,
+   "aiWeight": 4,
+   "exclusive": true,
+   "effect": "",
+   "yearlyTrust": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 2000
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "nebular-gas",
+     "perMonth": 4
+    },
+    {
+     "resource": "energy",
+     "perMonth": -40
+    }
+   ]
+  },
+  {
+   "id": "xuracorp-deal-5",
+   "enclave": "xuracorp",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 25,
+   "minTrust": 0,
+   "aiWeight": 5,
+   "exclusive": true,
+   "effect": "",
+   "yearlyTrust": 3,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 2500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "nebular-gas",
+     "perMonth": 5
+    },
+    {
+     "resource": "energy",
+     "perMonth": -50
+    }
+   ]
+  },
+  {
+   "id": "riggan-deal-1",
+   "enclave": "riggan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 5,
+   "minTrust": 0,
+   "aiWeight": 1,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 1,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "volatile-particulates",
+     "perMonth": 1
+    },
+    {
+     "resource": "energy",
+     "perMonth": -10
+    }
+   ]
+  },
+  {
+   "id": "riggan-deal-2",
+   "enclave": "riggan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 10,
+   "minTrust": 0,
+   "aiWeight": 2,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 1,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1000
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "volatile-particulates",
+     "perMonth": 2
+    },
+    {
+     "resource": "energy",
+     "perMonth": -20
+    }
+   ]
+  },
+  {
+   "id": "riggan-deal-3",
+   "enclave": "riggan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 15,
+   "minTrust": 0,
+   "aiWeight": 3,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "volatile-particulates",
+     "perMonth": 3
+    },
+    {
+     "resource": "energy",
+     "perMonth": -30
+    }
+   ]
+  },
+  {
+   "id": "riggan-deal-4",
+   "enclave": "riggan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 20,
+   "minTrust": 0,
+   "aiWeight": 4,
+   "exclusive": true,
+   "effect": "",
+   "yearlyTrust": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 2000
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "volatile-particulates",
+     "perMonth": 4
+    },
+    {
+     "resource": "energy",
+     "perMonth": -40
+    }
+   ]
+  },
+  {
+   "id": "riggan-deal-5",
+   "enclave": "riggan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 25,
+   "minTrust": 0,
+   "aiWeight": 5,
+   "exclusive": true,
+   "effect": "",
+   "yearlyTrust": 3,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 2500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "volatile-particulates",
+     "perMonth": 5
+    },
+    {
+     "resource": "energy",
+     "perMonth": -50
+    }
+   ]
+  },
+  {
+   "id": "muutagan-deal-1",
+   "enclave": "muutagan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 5,
+   "minTrust": 0,
+   "aiWeight": 1,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 1,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "lattice-crystals",
+     "perMonth": 1
+    },
+    {
+     "resource": "energy",
+     "perMonth": -10
+    }
+   ]
+  },
+  {
+   "id": "muutagan-deal-2",
+   "enclave": "muutagan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 10,
+   "minTrust": 0,
+   "aiWeight": 2,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 1,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1000
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "lattice-crystals",
+     "perMonth": 2
+    },
+    {
+     "resource": "energy",
+     "perMonth": -20
+    }
+   ]
+  },
+  {
+   "id": "muutagan-deal-3",
+   "enclave": "muutagan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 15,
+   "minTrust": 0,
+   "aiWeight": 3,
+   "exclusive": false,
+   "effect": "",
+   "yearlyTrust": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 1500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "lattice-crystals",
+     "perMonth": 3
+    },
+    {
+     "resource": "energy",
+     "perMonth": -30
+    }
+   ]
+  },
+  {
+   "id": "muutagan-deal-4",
+   "enclave": "muutagan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 20,
+   "minTrust": 0,
+   "aiWeight": 4,
+   "exclusive": true,
+   "effect": "",
+   "yearlyTrust": 2,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 2000
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "lattice-crystals",
+     "perMonth": 4
+    },
+    {
+     "resource": "energy",
+     "perMonth": -40
+    }
+   ]
+  },
+  {
+   "id": "muutagan-deal-5",
+   "enclave": "muutagan",
+   "resource": "energy",
+   "days": 3600,
+   "trustGain": 25,
+   "minTrust": 0,
+   "aiWeight": 5,
+   "exclusive": true,
+   "effect": "",
+   "yearlyTrust": 3,
+   "costTiers": [
+    {
+     "minPops": 0,
+     "cost": 2500
+    }
+   ],
+   "modifiers": [],
+   "flows": [
+    {
+     "resource": "lattice-crystals",
+     "perMonth": 5
+    },
+    {
+     "resource": "energy",
+     "perMonth": -50
+    }
+   ]
+  }
+ ],
+ "hulls": [
+  {
+   "id": "corvette",
+   "weight": 4
+  },
+  {
+   "id": "destroyer",
+   "weight": 4
+  },
+  {
+   "id": "cruiser",
+   "weight": 2
+  },
+  {
+   "id": "battleship",
+   "weight": 1
+  }
+ ],
+ "founding": {
+  "fleetSize": 100,
+  "trust": 30,
+  "energy": 1500,
+  "alloys": 2000,
+  "influence": 100,
+  "aiDealBase": 10,
+  "aiDealFactors": [
+   {
+    "kind": "ethic",
+    "value": "fanatic-peaceful",
+    "factor": 0
+   },
+   {
+    "kind": "ethic",
+    "value": "peaceful",
+    "factor": 0.1
+   },
+   {
+    "kind": "ethic",
+    "value": "martial",
+    "factor": 5
+   },
+   {
+    "kind": "ethic",
+    "value": "fanatic-martial",
+    "factor": 10
+   },
+   {
+    "kind": "authority",
+    "value": "corporate",
+    "factor": 5
+   }
+  ],
+  "aiNoDealBase": 5,
+  "aiNoDealMilitaristFactor": 0.1,
+  "hireDelayDays": 360,
+  "capacity": [
+   {
+    "kind": "civic",
+    "id": "warrior-culture",
+    "value": 1
+   },
+   {
+    "kind": "civic",
+    "id": "barbaric-despoilers",
+    "value": 1
+   },
+   {
+    "kind": "civic",
+    "id": "machine-tactical-algorithms",
+    "value": 1
+   },
+   {
+    "kind": "civic",
+    "id": "naval-contractors",
+    "value": 2
+   },
+   {
+    "kind": "civic",
+    "id": "private-military-companies",
+    "value": 1
+   },
+   {
+    "kind": "civic",
+    "id": "crusader-spirit-corporate",
+    "value": 1
+   },
+   {
+    "kind": "civic",
+    "id": "corporate-hired-guns",
+    "value": 2
+   },
+   {
+    "kind": "perk",
+    "id": "lord-of-war",
+    "value": 1
+   }
+  ],
+  "country": {
+   "id": "mercenary",
+   "ethic": "fanatic-martial",
+   "authority": "council",
+   "civic": "mercenary-enclave"
+  }
+ },
+ "constants": [
+  {
+   "rentDays": 3600,
+   "prolongDays": 3600,
+   "canAffordFactor": 2.0,
+   "powerScoreFactor": 0.8,
+   "costScoreFactor": -0.2,
+   "remotenessScoreFactor": -5.0,
+   "chanceBase": 5,
+   "chanceWar": 80,
+   "chancePreparing": 20,
+   "powerToPrice": 0.5,
+   "trustPriceFactor": 0.5,
+   "trustThreshold": 0,
+   "landlordPriceFactor": 0.75,
+   "landlordThreshold": -300,
+   "prolongPowerToPrice": 0.25,
+   "prolongTrustPriceFactor": 0.5,
+   "prolongTrustThreshold": 0,
+   "prolongLandlordPriceFactor": 0.5,
+   "prolongLandlordThreshold": -300,
+   "capacityMax": 10,
+   "navalCapUsageMult": -0.4,
+   "energyUpkeepMult": 0.25,
+   "techTier": 1,
+   "offerShares": [
+    0.1,
+    0.2,
+    0.4
+   ],
+   "rebuildMonths": 12,
+   "prolongWindowDays": 360,
+   "minJumps": 4,
+   "foundingCheckMonths": 12
+  }
+ ]
+}

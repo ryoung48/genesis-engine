@@ -1,0 +1,7190 @@
+{
+	"anomaly": [
+		{
+			"id": "drifting-signal",
+			"kind": "anomaly",
+			"subject": "drifting-signal",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "buried-wreck",
+			"kind": "anomaly",
+			"subject": "buried-wreck",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "singing-crystals",
+			"kind": "anomaly",
+			"subject": "singing-crystals",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "tidal-ruin",
+			"kind": "anomaly",
+			"subject": "tidal-ruin",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ghost-lattice",
+			"kind": "anomaly",
+			"subject": "ghost-lattice",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "sunken-spire",
+			"kind": "anomaly",
+			"subject": "sunken-spire",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "physics"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "physics"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "physics"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "static-bloom",
+			"kind": "anomaly",
+			"subject": "static-bloom",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "society"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "society"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "broken-orbit",
+			"kind": "anomaly",
+			"subject": "broken-orbit",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "engineering"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "engineering"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "echo-cavern",
+			"kind": "anomaly",
+			"subject": "echo-cavern",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "iron-garden",
+			"kind": "anomaly",
+			"subject": "iron-garden",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "warm-vault",
+			"kind": "anomaly",
+			"subject": "warm-vault",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mirror-lake",
+			"kind": "anomaly",
+			"subject": "mirror-lake",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "silent-array",
+			"kind": "anomaly",
+			"subject": "silent-array",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cold-hum",
+			"kind": "anomaly",
+			"subject": "cold-hum",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "glass-storm",
+			"kind": "anomaly",
+			"subject": "glass-storm",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ember-seed",
+			"kind": "anomaly",
+			"subject": "ember-seed",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "physics"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "physics"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "hollow-moon",
+			"kind": "anomaly",
+			"subject": "hollow-moon",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "society"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "society"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "society"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "root-network",
+			"kind": "anomaly",
+			"subject": "root-network",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "engineering"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "engineering"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "engineering"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "lantern-field",
+			"kind": "anomaly",
+			"subject": "lantern-field",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "consumer-goods"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "bone-orchard",
+			"kind": "anomaly",
+			"subject": "bone-orchard",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"archaeology": [
+		{
+			"id": "stone-terraces",
+			"kind": "archaeology",
+			"subject": "stone-terraces",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ash-library",
+			"kind": "archaeology",
+			"subject": "ash-library",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "orbital-tombs",
+			"kind": "archaeology",
+			"subject": "orbital-tombs",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "physics"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "physics"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "physics"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "salt-causeway",
+			"kind": "archaeology",
+			"subject": "salt-causeway",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "engineering"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "engineering"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "engineering"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "carved-canyon",
+			"kind": "archaeology",
+			"subject": "carved-canyon",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ringed-foundry",
+			"kind": "archaeology",
+			"subject": "ringed-foundry",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "careful",
+							"ethics": {
+								"rational": 1,
+								"peaceful": 1,
+								"order": 1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 4,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": -1
+									}
+								}
+							]
+						},
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								}
+							]
+						},
+						{
+							"stance": "bold",
+							"ethics": {
+								"martial": 1,
+								"open": 1,
+								"rational": -1,
+								"peaceful": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "pop-growth",
+										"sign": -1
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "deposit"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "ship"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								}
+							]
+						},
+						{
+							"stance": "reverent",
+							"ethics": {
+								"devout": 1,
+								"rational": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "unity"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 2,
+									"reward": {
+										"kind": "leader"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 2,
+									"reward": {
+										"kind": "blocker"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"firstContact": [
+		{
+			"id": "distant-lights",
+			"kind": "first-contact",
+			"subject": "distant-lights",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "friendly",
+							"ethics": {
+								"open": 1,
+								"peaceful": 1,
+								"equality": 1,
+								"insular": -1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "cautious",
+							"ethics": {
+								"insular": 1,
+								"rational": 1,
+								"order": 1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "hostile",
+							"ethics": {
+								"martial": 1,
+								"insular": 1,
+								"peaceful": -1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "energy"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "research-speed:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "border-greeting",
+			"kind": "first-contact",
+			"subject": "border-greeting",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "friendly",
+							"ethics": {
+								"open": 1,
+								"peaceful": 1,
+								"equality": 1,
+								"insular": -1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "cautious",
+							"ethics": {
+								"insular": 1,
+								"rational": 1,
+								"order": 1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "hostile",
+							"ethics": {
+								"martial": 1,
+								"insular": 1,
+								"peaceful": -1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "alloys"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "unity-output",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "minerals"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "job-output:all",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "shared-channel",
+			"kind": "first-contact",
+			"subject": "shared-channel",
+			"steps": [
+				{
+					"options": [
+						{
+							"stance": "friendly",
+							"ethics": {
+								"open": 1,
+								"peaceful": 1,
+								"equality": 1,
+								"insular": -1,
+								"martial": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "cautious",
+							"ethics": {
+								"insular": 1,
+								"rational": 1,
+								"order": 1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "hostile",
+							"ethics": {
+								"martial": 1,
+								"insular": 1,
+								"peaceful": -1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"options": [
+						{
+							"stance": "share",
+							"ethics": {
+								"open": 1,
+								"equality": 1,
+								"insular": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "society"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 2,
+									"tier": 1,
+									"reward": {
+										"kind": "modifier",
+										"key": "building-speed",
+										"sign": 1
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								}
+							]
+						},
+						{
+							"stance": "guarded",
+							"ethics": {
+								"insular": 1,
+								"order": 1,
+								"open": -1
+							},
+							"outcomes": [
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "resources",
+										"resource": "food"
+									}
+								},
+								{
+									"weight": 3,
+									"tier": 0,
+									"reward": {
+										"kind": "nothing"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 1,
+									"reward": {
+										"kind": "tech"
+									}
+								},
+								{
+									"weight": 1,
+									"tier": 0,
+									"reward": {
+										"kind": "modifier",
+										"key": "ship-speed",
+										"sign": -1
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

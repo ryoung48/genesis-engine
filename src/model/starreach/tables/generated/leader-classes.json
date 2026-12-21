@@ -1,0 +1,85 @@
+{
+ "classes": [
+  {
+   "id": "commander",
+   "maxTraitPoints": 1,
+   "capacity": 3,
+   "assignments": [
+    "fleet",
+    "sector"
+   ]
+  },
+  {
+   "id": "official",
+   "maxTraitPoints": 1,
+   "capacity": 3,
+   "assignments": [
+    "sector"
+   ]
+  },
+  {
+   "id": "scientist",
+   "maxTraitPoints": 1,
+   "capacity": 3,
+   "assignments": [
+    "fleet",
+    "sector"
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "leaderPoolSize": 3,
+   "leaderPoolRefreshTime": 1800,
+   "leaderAgeMin": 25,
+   "leaderAgeMax": 45,
+   "leaderAgeHeirMin": 18,
+   "leaderAgeHeirMax": 26,
+   "leaderBaseSkillCap": 10,
+   "leaderExperienceRequirementBaseValue": 100,
+   "leaderExperienceRequirementScaleValue": 300,
+   "leaderAssignedMonthlyExperience": 5,
+   "leaderCouncilorMonthlyExperience": 5,
+   "leaderAdmiralFleetCombatBaseExperience": 5,
+   "leaderAdmiralFleetCombatExperienceScale": 0.5,
+   "leaderRulerExperience": 12.0,
+   "leaderHeirExperience": 1.0,
+   "leaderLifespanDeathChanceAge": 80,
+   "leaderLifespanDeathChanceInc": 0.002,
+   "leaderLifespanHighDeathChanceAge": 1.2,
+   "leaderLifespanHighDeathChanceInc": 0.02,
+   "leaderSubclassChoiceLevel": 4,
+   "leaderDestinyChoiceLevel": 8,
+   "numDestinyTraitOptions": 3,
+   "maxBasicTraits": 2,
+   "maxVeteranTraits": 3,
+   "electionSkillEffect": 0.1,
+   "minElectionCandidates": 4,
+   "leaderCapacityXpScale": 0.85,
+   "electionBaseSupport": 0.05,
+   "electionIndependentSupport": 0.2,
+   "nextElectionMessageDays": 180,
+   "leaderCostBase": 100,
+   "leaderCostSquared": 50,
+   "leaderCostLinear": 25,
+   "negativeAgeScale": 4,
+   "negativeEligibilityOffset": 8,
+   "negativeTierScale": 2,
+   "negativeChanceBase": 2,
+   "negativeChanceMax": 10,
+   "negativePendingWeights": [
+    1,
+    4,
+    20,
+    55,
+    20
+   ],
+   "researchPositions": [
+    "gestalt-cognitive",
+    "research",
+    "research-nomadic"
+   ],
+   "leaderUpkeepPerLevel": 2
+  }
+ ]
+}

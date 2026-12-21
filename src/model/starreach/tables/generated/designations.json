@@ -1,0 +1,2427 @@
+{
+ "designations": [
+  {
+   "id": "urban-hub",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "district-set",
+         "value": "ring-segment"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:trade",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "has-designation",
+       "value": "urban-hub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-zone",
+       "value": "trade"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "districts",
+      "id": "city",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "ore-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "district-set",
+         "value": "ring-segment"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "ore-world"
+      }
+     },
+     {
+      "add": -20,
+      "when": {
+       "op": "planet-size",
+       "cmp": ">",
+       "value": 13
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-zone",
+       "value": "minerals"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-feature",
+         "value": "debris-belt"
+        },
+        {
+         "op": "has-feature",
+         "value": "ore-rich"
+        },
+        {
+         "op": "has-feature",
+         "value": "ore-ultra-rich"
+        },
+        {
+         "op": "has-feature",
+         "value": "many-moons"
+        },
+        {
+         "op": "has-feature",
+         "value": "impact-rain"
+        },
+        {
+         "op": "has-feature",
+         "value": "carbon-world"
+        },
+        {
+         "op": "has-feature",
+         "value": "volcanic-ore-rich"
+        },
+        {
+         "op": "has-feature",
+         "value": "volcanic-ore-ultra-rich"
+        },
+        {
+         "op": "has-feature",
+         "value": "volcanic-deep-wildlife"
+        },
+        {
+         "op": "has-feature",
+         "value": "volcanic-impact-rain"
+        },
+        {
+         "op": "has-feature",
+         "value": "hollow-world"
+        },
+        {
+         "op": "has-feature",
+         "value": "lavafall"
+        }
+       ]
+      }
+     },
+     {
+      "add": -10,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-poor"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "districts",
+      "id": "mining",
+      "mult": 1
+     },
+     {
+      "kind": "free-districts",
+      "id": "mining",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "farm-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "district-set",
+         "value": "ring-segment"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "machine-world"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "farm-world"
+      }
+     },
+     {
+      "add": -20,
+      "when": {
+       "op": "planet-size",
+       "cmp": ">",
+       "value": 13
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-zone",
+       "value": "food"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "districts",
+      "id": "farming",
+      "mult": 1
+     },
+     {
+      "kind": "free-districts",
+      "id": "farming",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "power-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "district-set",
+         "value": "ring-segment"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:technician",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "power-world"
+      }
+     },
+     {
+      "add": -20,
+      "when": {
+       "op": "planet-size",
+       "cmp": ">",
+       "value": 13
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-zone",
+       "value": "energy"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-feature",
+         "value": "hazardous-weather"
+        },
+        {
+         "op": "has-feature",
+         "value": "strong-magnetosphere"
+        }
+       ]
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "districts",
+      "id": "generator",
+      "mult": 1
+     },
+     {
+      "kind": "free-districts",
+      "id": "generator",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "nest-hub",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ring-segment"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:trade",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "nest-hub"
+      }
+     }
+    ],
+    "counts": []
+   }
+  },
+  {
+   "id": "node-hub",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "machine-world"
+        },
+        {
+         "op": "district-set",
+         "value": "ring-segment"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:trade",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "node-hub"
+      }
+     }
+    ],
+    "counts": []
+   }
+  },
+  {
+   "id": "industry-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "machine-world"
+        },
+        {
+         "op": "district-set",
+         "value": "hive-world"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:artisan",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "industry-world"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-zone",
+         "value": "industrial"
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "has-zone",
+           "value": "foundry"
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "gestalt",
+            "value": true
+           }
+          },
+          {
+           "op": "has-zone",
+           "value": "factory"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "districts",
+      "id": "city",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "smelter-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "machine-world"
+        },
+        {
+         "op": "district-set",
+         "value": "hive-world"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "smelter-world"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-zone",
+         "value": "foundry"
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "and",
+          "args": [
+           {
+            "op": "not",
+            "arg": {
+             "op": "gestalt",
+             "value": true
+            }
+           },
+           {
+            "op": "has-zone",
+            "value": "factory"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "districts",
+      "id": "city",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "workshop-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "machine-world"
+        },
+        {
+         "op": "district-set",
+         "value": "hive-world"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:artisan",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "workshop-world"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-zone",
+          "value": "foundry"
+         }
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "gestalt",
+          "value": true
+         }
+        },
+        {
+         "op": "has-zone",
+         "value": "factory"
+        }
+       ]
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "districts",
+      "id": "city",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "admin-seat",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "devout"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-devout"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "admin-seat"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-zone",
+         "value": "unity"
+        },
+        {
+         "op": "has-zone",
+         "value": "research-unity"
+        }
+       ]
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "league-offices"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "buildings",
+      "id": "bureaucratic-1",
+      "mult": 1
+     },
+     {
+      "kind": "buildings",
+      "id": "bureaucratic-2",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "bureaucratic-3",
+      "mult": 3
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-administration-1",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-administration-2",
+      "mult": 4
+     },
+     {
+      "kind": "districts",
+      "id": "city",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "devotion-seat",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "devotion-seat"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-zone",
+         "value": "unity"
+        },
+        {
+         "op": "has-zone",
+         "value": "research-unity"
+        }
+       ]
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "league-offices"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-building",
+       "value": "amphitheater-of-the-mind"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-building",
+       "value": "battlement-of-steel"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-building",
+       "value": "sanctuary-of-toil"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-building",
+       "value": "forge-of-the-fellowship"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "the-sanctum-of-augmentation"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "amphitheater-of-the-mind"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "battlement-of-steel"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "sanctuary-of-toil"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "forge-of-the-fellowship"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-building",
+       "value": "the-united-sanctum-of-augmentation"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "buildings",
+      "id": "temple",
+      "mult": 1
+     },
+     {
+      "kind": "buildings",
+      "id": "holotemple",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "sacred-nexus",
+      "mult": 3
+     },
+     {
+      "kind": "buildings",
+      "id": "sacrificial-temple-1",
+      "mult": 1
+     },
+     {
+      "kind": "buildings",
+      "id": "sacrificial-temple-2",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "sacrificial-temple-3",
+      "mult": 3
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-temple-1",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-temple-2",
+      "mult": 4
+     },
+     {
+      "kind": "districts",
+      "id": "city",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "chorus-seat",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "chorus-seat"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-zone",
+         "value": "unity"
+        },
+        {
+         "op": "has-zone",
+         "value": "research-unity"
+        }
+       ]
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "league-offices"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "buildings",
+      "id": "hive-node",
+      "mult": 1
+     },
+     {
+      "kind": "buildings",
+      "id": "hive-cluster",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "hive-confluence",
+      "mult": 3
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-administration-hive-1",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-administration-hive-2",
+      "mult": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "logic-seat",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "machine-servitor"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "logic-seat"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-zone",
+         "value": "unity"
+        },
+        {
+         "op": "has-zone",
+         "value": "research-unity"
+        }
+       ]
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "has-building",
+       "value": "league-offices"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "buildings",
+      "id": "uplink-node",
+      "mult": 1
+     },
+     {
+      "kind": "buildings",
+      "id": "network-junction",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "system-conflux",
+      "mult": 3
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-administration-machine-1",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-administration-machine-2",
+      "mult": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "exchange-node",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "district-set",
+      "value": "machine-world"
+     },
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:trade",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "exchange-node"
+      }
+     }
+    ],
+    "counts": []
+   }
+  },
+  {
+   "id": "lab-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "district-set",
+         "value": "ring-segment"
+        },
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:researcher",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "lab-world"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-zone",
+         "value": "research"
+        },
+        {
+         "op": "has-zone",
+         "value": "research-unity"
+        },
+        {
+         "op": "has-zone",
+         "value": "research-physics"
+        },
+        {
+         "op": "has-zone",
+         "value": "research-society"
+        },
+        {
+         "op": "has-zone",
+         "value": "research-engineering"
+        }
+       ]
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-building",
+         "value": "supercomputer"
+        },
+        {
+         "op": "has-building",
+         "value": "institute"
+        }
+       ]
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-feature",
+         "value": "wild-storms"
+        },
+        {
+         "op": "has-feature",
+         "value": "titanic-life"
+        },
+        {
+         "op": "has-feature",
+         "value": "dreaming-air"
+        },
+        {
+         "op": "has-feature",
+         "value": "dangerous-wildlife"
+        },
+        {
+         "op": "has-feature",
+         "value": "unstable-tectonics"
+        }
+       ]
+      }
+     },
+     {
+      "add": 4,
+      "when": {
+       "op": "has-building",
+       "value": "master-archive"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-building",
+       "value": "amphitheater-of-the-mind"
+      }
+     },
+     {
+      "add": 2,
+      "when": {
+       "op": "has-building",
+       "value": "amphitheater-of-the-mind"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "buildings",
+      "id": "research-lab-1",
+      "mult": 1
+     },
+     {
+      "kind": "buildings",
+      "id": "research-lab-2",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "research-lab-3",
+      "mult": 3
+     },
+     {
+      "kind": "buildings",
+      "id": "astral-siphon-1",
+      "mult": 1
+     },
+     {
+      "kind": "buildings",
+      "id": "astral-siphon-2",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "astral-siphon-3",
+      "mult": 3
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-lab-1",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-lab-2",
+      "mult": 2
+     },
+     {
+      "kind": "districts",
+      "id": "city",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "bastion-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "district-set",
+         "value": "habitat"
+        },
+        {
+         "op": "district-set",
+         "value": "shaped-world"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-building",
+        "value": "order-keep"
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "not",
+          "arg": {
+           "op": "or",
+           "args": [
+            {
+             "op": "district-set",
+             "value": "ecumenopolis"
+            },
+            {
+             "op": "district-set",
+             "value": "ring-segment"
+            }
+           ]
+          }
+         },
+         {
+          "op": "not",
+          "arg": {
+           "op": "is-capital",
+           "value": true
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "bombard-damage",
+     "value": -0.1
+    },
+    {
+     "key": "army-damage:defense",
+     "value": 0.2
+    },
+    {
+     "key": "job-output:soldier",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "bastion-world"
+      }
+     },
+     {
+      "add": 1000,
+      "when": {
+       "op": "has-building",
+       "value": "order-keep"
+      }
+     },
+     {
+      "add": 100,
+      "when": {
+       "op": "has-zone",
+       "value": "fortress"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "buildings",
+      "id": "stronghold",
+      "mult": 2
+     },
+     {
+      "kind": "buildings",
+      "id": "fortress",
+      "mult": 4
+     },
+     {
+      "kind": "districts",
+      "id": "city",
+      "mult": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "capital-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "is-capital",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "amenities-flat",
+     "value": 1000
+    },
+    {
+     "key": "housing",
+     "value": 1000
+    },
+    {
+     "key": "government-ethic-attraction",
+     "value": 1
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 1000,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "capital-smelter",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "is-capital",
+      "value": true
+     },
+     {
+      "op": "years-passed",
+      "cmp": ">",
+      "value": 25
+     },
+     {
+      "op": "owned-planets",
+      "cmp": ">=",
+      "value": 5
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "housing",
+     "value": 1000
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "capital-workshop",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "is-capital",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "years-passed",
+      "cmp": ">",
+      "value": 25
+     },
+     {
+      "op": "owned-planets",
+      "cmp": ">=",
+      "value": 5
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "housing",
+     "value": 1000
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:artisan",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "capital-exchange",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "is-capital",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "years-passed",
+      "cmp": ">",
+      "value": 25
+     },
+     {
+      "op": "owned-planets",
+      "cmp": ">=",
+      "value": 5
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "amenities-flat",
+     "value": 1000
+    },
+    {
+     "key": "housing",
+     "value": 1000
+    },
+    {
+     "key": "government-ethic-attraction",
+     "value": 1
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:trade",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "capital-quarry",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "is-capital",
+      "value": true
+     },
+     {
+      "op": "years-passed",
+      "cmp": ">",
+      "value": 25
+     },
+     {
+      "op": "owned-planets",
+      "cmp": ">=",
+      "value": 5
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "housing",
+     "value": 1000
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:worker",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "capital-nest",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "is-capital",
+      "value": true
+     },
+     {
+      "op": "hive-empire",
+      "value": true
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "housing",
+     "value": 1000
+    },
+    {
+     "key": "deviancy",
+     "value": -20
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 1000,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "capital-core",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "is-capital",
+      "value": true
+     },
+     {
+      "op": "machine-empire",
+      "value": true
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "housing",
+     "value": 1000
+    },
+    {
+     "key": "deviancy",
+     "value": -20
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 1000,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "sanctuary-world",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "machine-servitor"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "district-set",
+       "value": "habitat"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "has-designation",
+       "value": "sanctuary-world"
+      }
+     }
+    ],
+    "counts": [
+     {
+      "kind": "buildings",
+      "id": "organic-sanctuary",
+      "mult": 10
+     },
+     {
+      "kind": "buildings",
+      "id": "organic-paradise",
+      "mult": 20
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-sky-dome",
+      "mult": 20
+     },
+     {
+      "kind": "buildings",
+      "id": "fe-dome",
+      "mult": 50
+     }
+    ]
+   }
+  },
+  {
+   "id": "resort-world",
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "resort-colony"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:entertainer",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 1000,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "penal-world",
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "penal-colony"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.15
+    },
+    {
+     "key": "job-slots:enforcer",
+     "value": 200
+    }
+   ],
+   "weight": {
+    "base": 1000,
+    "modifiers": [],
+    "counts": []
+   }
+  },
+  {
+   "id": "thrall-world",
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "slave-colony"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 1000,
+    "modifiers": [],
+    "counts": []
+   }
+  }
+ ],
+ "constants": [
+  {
+   "stickiness": 10,
+   "stickinessLow": 3,
+   "zoneRural": 10,
+   "zoneUrban": 100,
+   "ruralMaxSize": 13,
+   "ruralOverMaxSize": -20
+  }
+ ]
+}

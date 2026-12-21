@@ -1,0 +1,862 @@
+{
+ "stages": [
+  {
+   "id": "red-giant-stage-1",
+   "modifiers": [
+    {
+     "key": "habitability-ceil",
+     "value": -0.1
+    },
+    {
+     "key": "habitability",
+     "value": -0.1
+    },
+    {
+     "key": "habitability-floor",
+     "value": -0.1
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "red-giant-stage-2",
+   "modifiers": [
+    {
+     "key": "habitability-ceil",
+     "value": -0.2
+    },
+    {
+     "key": "habitability",
+     "value": -0.2
+    },
+    {
+     "key": "habitability-floor",
+     "value": -0.2
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.2
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "red-giant-stage-3",
+   "modifiers": [
+    {
+     "key": "habitability-ceil",
+     "value": -0.3
+    },
+    {
+     "key": "habitability",
+     "value": -0.3
+    },
+    {
+     "key": "habitability-floor",
+     "value": -0.3
+    },
+    {
+     "key": "job-upkeep:all",
+     "value": 0.2
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.3
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "red-giant-stage-4",
+   "modifiers": [
+    {
+     "key": "habitability-ceil",
+     "value": -0.5
+    },
+    {
+     "key": "habitability",
+     "value": -0.5
+    },
+    {
+     "key": "habitability-floor",
+     "value": -0.5
+    },
+    {
+     "key": "job-upkeep:all",
+     "value": 0.4
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 1.0
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "red-giant-stage-5",
+   "modifiers": [
+    {
+     "key": "habitability-ceil",
+     "value": -0.7
+    },
+    {
+     "key": "habitability",
+     "value": -0.7
+    },
+    {
+     "key": "habitability-floor",
+     "value": -0.7
+    },
+    {
+     "key": "job-upkeep:all",
+     "value": 0.8
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 2.0
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.4
+    }
+   ]
+  },
+  {
+   "id": "red-giant-protect-mod",
+   "modifiers": [
+    {
+     "key": "habitability-ceil",
+     "value": 0.3
+    },
+    {
+     "key": "habitability",
+     "value": 0.3
+    },
+    {
+     "key": "habitability-floor",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "red-giant-exploit-mod",
+   "modifiers": [
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.3
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "red-giant-exploded",
+   "modifiers": [
+    {
+     "key": "habitability-ceil",
+     "value": -0.8
+    },
+    {
+     "key": "habitability",
+     "value": -0.8
+    },
+    {
+     "key": "habitability-floor",
+     "value": -0.8
+    },
+    {
+     "key": "job-upkeep:all",
+     "value": 0.8
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 2.0
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "red-giant-exploded-mitigated",
+   "modifiers": [
+    {
+     "key": "habitability-ceil",
+     "value": -0.4
+    },
+    {
+     "key": "habitability",
+     "value": -0.4
+    },
+    {
+     "key": "habitability-floor",
+     "value": -0.4
+    },
+    {
+     "key": "job-upkeep:all",
+     "value": 0.4
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 1.5
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "red-giant-calmed-mod",
+   "modifiers": [
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.25
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "crisis-conduit-buff",
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": 0.05
+    },
+    {
+     "key": "unity-output",
+     "value": 0.2
+    },
+    {
+     "key": "amenities",
+     "value": 0.05
+    },
+    {
+     "key": "unity-output",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "entropy-crystals-deficit",
+   "modifiers": [
+    {
+     "key": "weapon-damage",
+     "value": -0.5
+    },
+    {
+     "key": "ship-fire-rate",
+     "value": -0.5
+    },
+    {
+     "key": "ship-shield",
+     "value": -0.5
+    },
+    {
+     "key": "job-output:researcher",
+     "value": -0.5
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "infernals.2520",
+   "ops": [
+    {
+     "op": "income",
+     "resource": "unity",
+     "mult": 12,
+     "min": 150,
+     "max": 100000
+    },
+    {
+     "op": "place-anomaly",
+     "category": "cosmic-dawn-sleepers-category",
+     "flag": "has_inf_cd_anomaly",
+     "excluded": [
+      "gas-giant",
+      "molten",
+      "toxic",
+      "volcanic"
+     ],
+     "minSteps": 4,
+     "maxSteps": 8
+    }
+   ]
+  },
+  {
+   "id": "infernals.2121",
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "lusus_station_destroyed"
+    },
+    {
+     "op": "flag",
+     "flag": "situation_red_giant_expansion_approach3"
+    },
+    {
+     "op": "situation-approach",
+     "approach": "wait-and-see3"
+    },
+    {
+     "op": "situation-progress",
+     "steps": [
+      {
+       "below": 1290,
+       "amount": 200
+      },
+      {
+       "below": 1390,
+       "amount": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infernals.2122",
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "lusus_station_destroyed"
+    },
+    {
+     "op": "flag",
+     "flag": "situation_red_giant_expansion_approach3"
+    },
+    {
+     "op": "situation-approach",
+     "approach": "wait-and-see3"
+    }
+   ]
+  },
+  {
+   "id": "infernals.2151",
+   "ops": [
+    {
+     "op": "lusus-hostility",
+     "hostile": false
+    },
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "project",
+         "project": "inf-origin-red-giant-parlay"
+        },
+        {
+         "op": "project",
+         "project": "inf-origin-red-giant-board-station"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "lusus-hostility",
+         "hostile": false
+        },
+        {
+         "op": "project",
+         "project": "inf-origin-red-giant-board-station"
+        },
+        {
+         "op": "project",
+         "project": "inf-origin-red-giant-parlay"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "lusus-hostility",
+         "hostile": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infernals.2125",
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "engineering",
+         "mult": 18,
+         "min": 350,
+         "max": 100000
+        },
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "later",
+         "event": "infernals.2131",
+         "days": 30
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "alloys",
+         "amount": -200
+        },
+        {
+         "op": "income",
+         "resource": "engineering",
+         "mult": 24,
+         "min": 500,
+         "max": 1000000
+        },
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 18,
+         "min": 250,
+         "max": 1000000
+        },
+        {
+         "op": "later",
+         "event": "infernals.2131",
+         "days": 30
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "later",
+         "event": "infernals.2130",
+         "days": 30
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "later",
+         "event": "infernals.2130",
+         "days": 30
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "later",
+         "event": "infernals.2135",
+         "days": 30
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infernals.2130",
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "red_giant_controlled_lusus_station"
+    },
+    {
+     "op": "flag",
+     "flag": "situation_red_giant_expansion_approach4"
+    },
+    {
+     "op": "later",
+     "event": "infernals.2140",
+     "days": 720
+    },
+    {
+     "op": "situation-approach",
+     "approach": "stabilize-the-star4"
+    },
+    {
+     "op": "situation-approach",
+     "approach": "stabilize-the-star4"
+    }
+   ]
+  },
+  {
+   "id": "infernals.2140",
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "red_giant_prospect"
+    },
+    {
+     "op": "flag",
+     "flag": "situation_red_giant_stabilize_the_star"
+    },
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "situation_red_giant_stabilize_the_star"
+        },
+        {
+         "op": "situation-approach",
+         "approach": "stabilize-the-star4"
+        },
+        {
+         "op": "later",
+         "event": "infernals.2145",
+         "days": 30
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "situation_red_giant_continue_siphoning"
+        },
+        {
+         "op": "situation-approach",
+         "approach": "continue-siphoning4"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "situation_red_giant_reverse_inflation"
+        },
+        {
+         "op": "situation-approach",
+         "approach": "reverse-inflation4"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infernals.2145",
+   "ops": [
+    {
+     "op": "situation-approach",
+     "approach": "stabilize-the-star4"
+    },
+    {
+     "op": "flag",
+     "flag": "situation_red_giant_stabilize_the_star"
+    },
+    {
+     "op": "flag",
+     "flag": "lusus_contact_completed"
+    },
+    {
+     "op": "flag",
+     "flag": "situation_red_giant_ended"
+    },
+    {
+     "op": "later",
+     "event": "infernals.2160",
+     "days": 360
+    },
+    {
+     "op": "flag",
+     "flag": "starfire_cannon_unlocked"
+    },
+    {
+     "op": "research-option",
+     "tech": "starfire-cannon"
+    }
+   ]
+  },
+  {
+   "id": "infernals.2531",
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "create-ship",
+         "ship": "marauder-cruiser"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "create-ship",
+         "ship": "colonizer"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "pops",
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infernals.2160",
+   "ops": [
+    {
+     "op": "later",
+     "event": "infernals.2155",
+     "days": 360
+    },
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "red_giant_discovered_crystallized_entropy"
+        },
+        {
+         "op": "specimen",
+         "specimen": "infernal-burning-gem"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 12,
+         "min": 150,
+         "max": 100000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "entropy-crystals",
+         "mult": 12,
+         "min": 12,
+         "max": 12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "infernals.2155",
+   "ops": []
+  }
+ ],
+ "planets": [
+  {
+   "flag": "red_giant_innerplanet",
+   "class": "shattered"
+  },
+  {
+   "flag": "red_giant_second_innerplanet",
+   "class": "broken"
+  }
+ ],
+ "start": {
+  "star": "red-giant-unstable",
+  "inner": [
+   {
+    "flag": "red_giant_innerplanet",
+    "deposit": "minerals-10"
+   },
+   {
+    "flag": "red_giant_second_innerplanet",
+    "deposit": "alloys-5"
+   }
+  ]
+ },
+ "size": {
+  "divisor": 15,
+  "base": 50
+ },
+ "civicStart": [
+  {
+   "civics": [
+    "world-forgers",
+    "hive-world-forgers",
+    "machine-world-forgers",
+    "corporate-world-forgers"
+   ],
+   "ops": [
+    {
+     "op": "research-option",
+     "tech": "volcanic-forge"
+    }
+   ]
+  },
+  {
+   "civics": [
+    "galvanic-symbiosis",
+    "hive-galvanic-symbiosis",
+    "corporate-galvanic-symbiosis",
+    "machine-galvanic-symbiosis"
+   ],
+   "ops": [
+    {
+     "op": "grant-tech",
+     "tech": "mine-living-metal"
+    },
+    {
+     "op": "deposit",
+     "deposit": "galvanic-living-metal",
+     "add": true
+    }
+   ]
+  },
+  {
+   "civics": [
+    "pyrolatry"
+   ],
+   "ops": [
+    {
+     "op": "grant-tech",
+     "tech": "volcano"
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "redGiant": {
+    "dawnStartDays": 1,
+    "startDays": 45,
+    "findCauseInvestigation": 2,
+    "reassureInvestigation": 0.5
+   },
+   "traits": {
+    "pyroclastic": {
+     "class": "volcanic",
+     "growth": 0.1
+    },
+    "crucible": {
+     "edictFund": 0.0025
+    },
+    "unbreakable": {
+     "stability": 0.2,
+     "limit": 15
+    },
+    "slag": {
+     "resource": "living-metal",
+     "output": 0.005
+    }
+   },
+   "tunnelJobs": [
+    {
+     "flag": "cosmic_dawn_tunnel_foundry_flag",
+     "modifiers": [
+      {
+       "key": "job-output:metallurgist",
+       "value": 0.01
+      }
+     ]
+    },
+    {
+     "flag": "cosmic_dawn_tunnel_bureaucrat_flag",
+     "modifiers": [
+      {
+       "key": "job-output:bureaucrat",
+       "value": 0.01
+      }
+     ]
+    },
+    {
+     "flag": "cosmic_dawn_tunnel_researcher_flag",
+     "modifiers": [
+      {
+       "key": "job-output:researcher",
+       "value": 0.01
+      }
+     ]
+    },
+    {
+     "flag": "cosmic_dawn_tunnel_worker_flag",
+     "modifiers": [
+      {
+       "key": "job-output:worker",
+       "value": 0.01
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

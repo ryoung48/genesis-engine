@@ -1,3 +1,4 @@
+import { HSL } from "@/model/shared/color/hsl"
 import type { LonLat } from "@/model/history/earth/types"
 import type {
 	AttachNamesParams,
@@ -17,7 +18,6 @@ import type {
 	ProvinceMeta,
 	TitleBase,
 } from "@/model/history/record/types"
-import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import type { PartitionRow } from "@/model/history/world-frame/types"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { NAMES } from "@/model/society/language/names"
@@ -58,7 +58,7 @@ const GOLDEN_RATIO = 0.618033988749895
 function successorNationColor(params: {
 	id: number
 }): readonly [number, number, number] {
-	const [r, g, b] = GRAPH_PARTITION.hslToRgb({
+	const [r, g, b] = HSL.toRgb({
 		h: ((params.id * GOLDEN_RATIO) % 1) * 360,
 		s: 0.6,
 		l: 0.52,

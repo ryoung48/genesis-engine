@@ -2,6 +2,8 @@
 
 Reference data for how Stellaris distributes species, governments, ethics and civics across randomly generated empires. Intended as a calibration source if we ever want galaxy-sim nation generation to mirror Stellaris-style variety.
 
+The deposit rules below are used by [Starreach galaxy generation](../starreach/galaxy-generation.md), and the ethic, authority and civic weights by [Starreach society](../starreach/society.md).
+
 All values below are `random_weight` bases from the game files (used at empire generation), not `ai_weight` (which only governs mid-game AI civic picks). Assumes all DLC owned; several entries are DLC-gated via `playable`.
 
 ## Sources
@@ -146,6 +148,10 @@ All with a ×1.5 bonus on cold worlds — so arctic/tundra/alpine are the mining
 - Betharian stone (+4 mining, med-rare 1) and alien pets (med-rare 1, no volcanic): any habitable world.
 - Gaia-only +1s (buzzing plains, mineral striations, natural farmland) sit at 0.01 — effectively never randomly rolled.
 - Orbital strategic deposits (gases/motes 1.5/0.5, zro 5/1, dark matter 10/1, living metal fixed) are gated by *system* flags (nebula etc. in `02_sr_deposits.txt`), not planet class; tiers 3+ are weight 0, event/anomaly only. Uninhabitable rocks get the tiered energy/mineral/research orbital deposits instead (`01_orbital_deposits.txt`).
+
+### Natural blockers (`01_blocker_deposits.txt`)
+
+Blockers are deposits that remove city-district slots until cleared, rolled in the same pool as the district deposits on colonizable worlds. Nine have a random weight: 3 large (`d_mountain_range`, `d_active_volcano`, `d_dangerous_wildlife_blocker`: -2 districts, weight `@blocker_low = 5`, size 10 or more, cleared for 500-1000 energy in 270 days with a tier-2 society tech) and 6 small (`d_dense_jungle`, `d_toxic_kelp`, `d_deep_sinkhole`, `d_quicksand_basin`, `d_noxious_swamp`, `d_massive_glacier`: -1 district, weight `@blocker_high = 10`, gated by wet, dry or cold climate, 500 energy, 180 days, a tier-1 society tech). A weight is multiplied by 0 when fewer than 2 city-district slots would stay free. `MIN_BLOCKED_DEPOSITS = 1` and `MIN_UNBLOCKED_DEPOSITS = 3` top a planet up to at least one blocker and three other deposits. `d_lethal_ecosphere_blocker` (weight 0) and the event-only blockers are excluded.
 
 ### Uninhabitable objects and stars (`01_orbital_deposits.txt`)
 

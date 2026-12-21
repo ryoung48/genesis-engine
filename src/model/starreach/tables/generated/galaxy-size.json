@@ -1,0 +1,85 @@
+{
+ "scenario": [
+  {
+   "numStars": 1000,
+   "radius": 450,
+   "numEmpires": {
+    "min": 0,
+    "max": 30
+   },
+   "numEmpireDefault": 15,
+   "fallenEmpireDefault": 4,
+   "fallenEmpireMax": 6,
+   "marauderEmpireDefault": 3,
+   "marauderEmpireMax": 3,
+   "nomadEmpireDefault": 3,
+   "nomadEmpireMax": 10,
+   "advancedEmpireDefault": 4,
+   "colonizablePlanetOdds": 1.0,
+   "primitiveOdds": 1.0,
+   "crisisStrength": 1.5,
+   "extraCrisisStrength": [
+    10,
+    25
+   ],
+   "maxHyperlaneDistance": 50,
+   "homeSystemPartitions": {
+    "maxSystems": 15,
+    "minSystems": 8,
+    "minBridges": 2,
+    "maxBridges": 4,
+    "method": "breadth_first"
+   },
+   "openSpacePartitions": {
+    "maxSystems": 10,
+    "minSystems": 4,
+    "minBridges": 2,
+    "maxBridges": 4,
+    "method": "depth_first"
+   },
+   "numNebulas": 10,
+   "nebulaSize": 60,
+   "nebulaMinDist": 200,
+   "numWormholePairs": {
+    "min": 0,
+    "max": 5
+   },
+   "numWormholePairsDefault": 1,
+   "numGateways": {
+    "min": 0,
+    "max": 5
+   },
+   "numGatewaysDefault": 1,
+   "numHyperlanes": {
+    "min": 0.5,
+    "max": 3
+   },
+   "numHyperlanesDefault": 1
+  }
+ ],
+ "constants": [
+  {
+   "hyperlaneGenRemovePerc": 0.15,
+   "hyperlaneGenRemovedMaxDist": 20,
+   "hyperlaneGenRemoveTooManyEdges": 4,
+   "galaxyGenerationDefaultShape": "spiral_2",
+   "galaxyGenerationRelaxIterations": 1,
+   "galaxyGenerationCenterDummyPoints": 256,
+   "guaranteedColoniesDefault": 2,
+   "guaranteedColoniesMin": 0,
+   "guaranteedColoniesMax": 2
+  }
+ ],
+ "supportedShapes": [
+  "elliptical",
+  "spiral_2",
+  "spiral_3",
+  "spiral_4",
+  "spiral_6",
+  "ring",
+  "bar",
+  "starburst",
+  "cartwheel",
+  "spoked"
+ ]
+}

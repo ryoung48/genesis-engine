@@ -1,0 +1,1626 @@
+{
+ "ringLevels": [
+  {
+   "id": "ring-tier-1",
+   "rank": 0,
+   "hp": 5000,
+   "armor": 2000,
+   "cost": {
+    "influence": 50,
+    "alloys": 1000
+   },
+   "buildDays": 720,
+   "upkeepEnergy": 2,
+   "moduleSlots": 2,
+   "buildingSlots": 0,
+   "aiWeight": 1,
+   "platformCapacity": 2,
+   "prerequisites": [
+    "orbital-ring-tier-1"
+   ],
+   "minCapitalTier": 0,
+   "minCapitalTierHive": 0,
+   "minAscensionTier": 0
+  },
+  {
+   "id": "ring-tier-2",
+   "rank": 1,
+   "hp": 10000,
+   "armor": 4000,
+   "cost": {
+    "influence": 100,
+    "alloys": 2500
+   },
+   "buildDays": 900,
+   "upkeepEnergy": 3,
+   "moduleSlots": 3,
+   "buildingSlots": 1,
+   "aiWeight": 3,
+   "platformCapacity": 4,
+   "prerequisites": [
+    "starbase-4"
+   ],
+   "minCapitalTier": 2,
+   "minCapitalTierHive": 2,
+   "minAscensionTier": 3
+  },
+  {
+   "id": "ring-tier-3",
+   "rank": 2,
+   "hp": 20000,
+   "armor": 10000,
+   "cost": {
+    "influence": 150,
+    "alloys": 5000
+   },
+   "buildDays": 1080,
+   "upkeepEnergy": 4,
+   "moduleSlots": 4,
+   "buildingSlots": 2,
+   "aiWeight": 5,
+   "platformCapacity": 6,
+   "prerequisites": [
+    "starbase-5"
+   ],
+   "minCapitalTier": 3,
+   "minCapitalTierHive": 2,
+   "minAscensionTier": 5
+  }
+ ],
+ "ringModules": [
+  {
+   "id": "ring-habitation",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "influence": 25
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "housing-2"
+   },
+   "prerequisites": [
+    "housing-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "district-cap",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "ring-shipyard",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 1,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": [],
+   "planetModifiers": []
+  },
+  {
+   "id": "ring-anchorage",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1,
+    "trade": 4
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 5,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": [],
+   "planetModifiers": []
+  },
+  {
+   "id": "ring-laser-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.2,
+   "armorMult": 0.2,
+   "shipyardCapacity": 0,
+   "weaponLine": "laser",
+   "weaponSize": "medium",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "lasers-1"
+   },
+   "prerequisites": [
+    "lasers-1"
+   ],
+   "planetModifiers": []
+  },
+  {
+   "id": "ring-mass-driver-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.2,
+   "armorMult": 0.2,
+   "shipyardCapacity": 0,
+   "weaponLine": "mass-driver",
+   "weaponSize": "medium",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "mass-drivers-1"
+   },
+   "prerequisites": [
+    "mass-drivers-1"
+   ],
+   "planetModifiers": []
+  },
+  {
+   "id": "ring-missile-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.2,
+   "armorMult": 0.2,
+   "shipyardCapacity": 0,
+   "weaponLine": "missile",
+   "weaponSize": "medium",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "swarmer-missiles-1"
+   },
+   "prerequisites": [
+    "swarmer-missiles-1"
+   ],
+   "planetModifiers": []
+  },
+  {
+   "id": "ring-particle-launcher",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.2,
+   "armorMult": 0.2,
+   "shipyardCapacity": 0,
+   "weaponLine": "energy-torpedo",
+   "weaponSize": "launcher",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "energy-torpedoes-1"
+   },
+   "prerequisites": [
+    "energy-torpedoes-1"
+   ],
+   "planetModifiers": []
+  },
+  {
+   "id": "ring-hangar-bay",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.2,
+   "armorMult": 0.2,
+   "shipyardCapacity": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 1,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "strike-craft-1"
+   },
+   "prerequisites": [
+    "strike-craft-1"
+   ],
+   "planetModifiers": []
+  }
+ ],
+ "ringBuildings": [
+  {
+   "id": "ring-minerals-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "volatile-particulates": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "volatile-particulates": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "mineral-purification-2"
+   },
+   "prerequisites": [
+    "mineral-purification-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.125
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-energy-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "nebular-gas": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "nebular-gas": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "power-hub-2"
+   },
+   "prerequisites": [
+    "power-hub-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:technician",
+     "value": 0.083333
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-food-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "volatile-particulates": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "volatile-particulates": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "food-processing-2"
+   },
+   "prerequisites": [
+    "food-processing-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": 0.083333
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-trade-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "lattice-crystals": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "lattice-crystals": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "interstellar-economics"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "interstellar-economics"
+   ],
+   "planetModifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.05
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-bureaucracy-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "lattice-crystals": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "effective-bureaucracy"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "effective-bureaucracy"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.166667
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-maintenance-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "nebular-gas": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "nebular-gas": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "resource-processing-algorithms"
+     },
+     {
+      "op": "machine-empire",
+      "value": true
+     }
+    ]
+   },
+   "prerequisites": [
+    "resource-processing-algorithms"
+   ],
+   "planetModifiers": [],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-consumer-goods-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "luxuries-2"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "luxuries-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:artisan",
+     "value": 0.083333
+    },
+    {
+     "key": "job-upkeep:artisan",
+     "value": 0.166667
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-alloys-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "volatile-particulates": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile-particulates": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "alloys-2"
+   },
+   "prerequisites": [
+    "alloys-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.166667
+    },
+    {
+     "key": "job-upkeep:metallurgist",
+     "value": 0.333333
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-psi-corps",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-origin",
+       "value": "endbringers"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-tradition",
+        "value": "psionics-psi-corps"
+       },
+       {
+        "op": "has-tradition",
+        "value": "psionics-shroud-psi-corps"
+       }
+      ]
+     }
+    ]
+   },
+   "prerequisites": [],
+   "planetModifiers": [
+    {
+     "key": "stability",
+     "value": 2
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-tradition",
+          "value": "psionics-psi-corps"
+         },
+         {
+          "op": "has-tradition",
+          "value": "psionics-shroud-psi-corps"
+         }
+        ]
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "gestalt",
+         "value": true
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-valid-civic",
+         "value": "dystopian-society"
+        }
+       }
+      ]
+     },
+     "jobs": {
+      "telepath": 200
+     }
+    }
+   ],
+   "blockedByPlanetBuildings": [
+    "psi-corps"
+   ],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-aura-emitter",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {
+    "energy": 3,
+    "void-ore": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "aura-resonation"
+   },
+   "prerequisites": [
+    "aura-resonation"
+   ],
+   "planetModifiers": [],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-orbital-shield-generator",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "planetary-shield-generator"
+   },
+   "prerequisites": [
+    "planetary-shield-generator"
+   ],
+   "planetModifiers": [],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [
+    "planetary-shield-generator"
+   ],
+   "needsCapital": false,
+   "shieldMult": 0.25
+  },
+  {
+   "id": "ring-galactic-stock-exchange",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "galactic-markets"
+   },
+   "prerequisites": [
+    "galactic-markets"
+   ],
+   "planetModifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.1
+    }
+   ],
+   "planetJobs": {
+    "trader": 400
+   },
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [
+    "galactic-stock-exchange"
+   ],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-embassy-complex",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [
+    {
+     "key": "envoys",
+     "value": 2
+    }
+   ],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "xeno-relations"
+     },
+     {
+      "op": "regular-empire",
+      "value": true
+     }
+    ]
+   },
+   "prerequisites": [
+    "xeno-relations"
+   ],
+   "planetModifiers": [],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-valid-civic",
+         "value": "worker-coop"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "gestalt",
+         "value": true
+        }
+       }
+      ]
+     },
+     "jobs": {
+      "politician": 100
+     }
+    },
+    {
+     "when": {
+      "op": "has-valid-civic",
+      "value": "worker-coop"
+     },
+     "jobs": {
+      "bureaucrat": 150.0
+     }
+    }
+   ],
+   "blockedByPlanetBuildings": [
+    "embassy",
+    "grand-embassy"
+   ],
+   "needsCapital": true,
+   "shieldMult": 0
+  },
+  {
+   "id": "ring-noble-estates",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "nebular-gas": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "nebular-gas": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-valid-civic",
+    "value": "aristocratic-elite"
+   },
+   "prerequisites": [],
+   "planetModifiers": [
+    {
+     "key": "housing",
+     "value": 200
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-valid-civic",
+         "value": "worker-coop"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "gestalt",
+         "value": true
+        }
+       }
+      ]
+     },
+     "jobs": {
+      "politician": 200
+     }
+    },
+    {
+     "when": {
+      "op": "has-valid-civic",
+      "value": "worker-coop"
+     },
+     "jobs": {
+      "bureaucrat": 300.0
+     }
+    }
+   ],
+   "blockedByPlanetBuildings": [
+    "noble-estates"
+   ],
+   "needsCapital": false,
+   "shieldMult": 0
+  }
+ ],
+ "ringTypes": [
+  {
+   "id": "generic",
+   "min": 0,
+   "ratio": 0,
+   "modules": [
+    {
+     "id": "ring-habitation",
+     "base": 20.0,
+     "freeDistrictFactor": 2,
+     "matches": []
+    }
+   ],
+   "buildings": [
+    {
+     "id": "ring-maintenance-hub",
+     "base": 1.0,
+     "freeDistrictFactor": 1,
+     "matches": []
+    },
+    {
+     "id": "ring-bureaucracy-hub",
+     "base": 1,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": [
+        "autochthon-monument",
+        "corporate-monument",
+        "galactic-memorial-1",
+        "sensorium-1",
+        "simulation-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-minerals-hub",
+     "base": 1,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "ore-world"
+       ],
+       "buildings": [
+        "churning-tunnels-3",
+        "churning-tunnels-4",
+        "mineral-purification-hub",
+        "mineral-purification-plant"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-energy-hub",
+     "base": 1,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "power-world"
+       ],
+       "buildings": [
+        "bioelectric-stimulator-3",
+        "bioelectric-stimulator-4",
+        "energy-grid",
+        "energy-nexus"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-food-hub",
+     "base": 1,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": [
+        "food-processing-center",
+        "food-processing-facility",
+        "massive-growth-4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-consumer-goods-hub",
+     "base": 1,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-workshop",
+        "industry-world",
+        "workshop-world"
+       ],
+       "buildings": [
+        "factory-1",
+        "factory-2",
+        "factory-3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-alloys-hub",
+     "base": 1,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-smelter",
+        "industry-world",
+        "smelter-world"
+       ],
+       "buildings": [
+        "foundry-1",
+        "foundry-2",
+        "foundry-3",
+        "natural-furnace-1",
+        "natural-furnace-2",
+        "natural-furnace-3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-trade-hub",
+     "base": 1,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-exchange",
+        "exchange-node",
+        "node-hub",
+        "urban-hub"
+       ],
+       "buildings": [
+        "galactic-stock-exchange"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "habitation",
+   "min": 1,
+   "ratio": 0.5,
+   "modules": [
+    {
+     "id": "ring-habitation",
+     "base": 20.0,
+     "freeDistrictFactor": 1,
+     "matches": []
+    }
+   ],
+   "buildings": [
+    {
+     "id": "ring-maintenance-hub",
+     "base": 1.0,
+     "freeDistrictFactor": 1,
+     "matches": []
+    },
+    {
+     "id": "ring-bureaucracy-hub",
+     "base": 0,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 3,
+       "designations": [
+        "admin-seat",
+        "devotion-seat"
+       ],
+       "buildings": [
+        "autochthon-monument",
+        "corporate-monument",
+        "galactic-memorial-1",
+        "sensorium-1",
+        "simulation-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-minerals-hub",
+     "base": 0,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 3,
+       "designations": [
+        "ore-world"
+       ],
+       "buildings": [
+        "churning-tunnels-3",
+        "churning-tunnels-4",
+        "mineral-purification-hub",
+        "mineral-purification-plant"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-energy-hub",
+     "base": 0,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 3,
+       "designations": [
+        "power-world"
+       ],
+       "buildings": [
+        "bioelectric-stimulator-3",
+        "bioelectric-stimulator-4",
+        "energy-grid",
+        "energy-nexus"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-food-hub",
+     "base": 0,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 3,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": [
+        "food-processing-center",
+        "food-processing-facility",
+        "massive-growth-4"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-consumer-goods-hub",
+     "base": 0,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 3,
+       "designations": [
+        "industry-world",
+        "workshop-world"
+       ],
+       "buildings": [
+        "factory-1",
+        "factory-2",
+        "factory-3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-alloys-hub",
+     "base": 0,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 3,
+       "designations": [
+        "industry-world",
+        "smelter-world"
+       ],
+       "buildings": [
+        "foundry-1",
+        "foundry-2",
+        "foundry-3",
+        "natural-furnace-1",
+        "natural-furnace-2",
+        "natural-furnace-3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ring-trade-hub",
+     "base": 1,
+     "freeDistrictFactor": 1,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "urban-hub"
+       ],
+       "buildings": [
+        "galactic-stock-exchange"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "aiMinPopAmount": 2500,
+   "aiBigPopAmount": 5000,
+   "aiBaseWeight": 5,
+   "capitalSystemFactor": 3,
+   "neighborCapitalFactor": 2,
+   "foreignNeighborFactor": 0.1,
+   "bigPopFactor": 3,
+   "buildDays": 720,
+   "aiFreeDistrictLimit": 2
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "authorities": [
+  {
+   "id": "autocrat",
+   "kind": "regular",
+   "hasHeir": false,
+   "reElectionAllowed": false,
+   "electionType": "oligarchic",
+   "maxElectionCandidates": -1,
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "equality"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-equality"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "ruler-xp",
+     "value": 0.25
+    },
+    {
+     "key": "leader-pool",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "corporate",
+   "kind": "megacorp",
+   "hasHeir": false,
+   "reElectionAllowed": false,
+   "electionType": "oligarchic",
+   "maxElectionCandidates": 4,
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-ethic",
+     "value": "collective"
+    }
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.1
+    },
+    {
+     "key": "contract-value",
+     "value": 0.1
+    },
+    {
+     "key": "empire-size:colonies",
+     "value": 0.5
+    },
+    {
+     "key": "envoys",
+     "value": 1
+    }
+   ],
+   "electionTermYears": 20
+  },
+  {
+   "id": "council",
+   "kind": "regular",
+   "hasHeir": false,
+   "reElectionAllowed": false,
+   "electionType": "oligarchic",
+   "maxElectionCandidates": 4,
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "fanatic-equality"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "councilor-skill",
+     "value": 2
+    }
+   ],
+   "electionTermYears": 20
+  },
+  {
+   "id": "dynastic",
+   "kind": "regular",
+   "hasHeir": true,
+   "reElectionAllowed": false,
+   "electionType": "none",
+   "maxElectionCandidates": -1,
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "equality"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-equality"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "leader-pool",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "elected",
+   "kind": "regular",
+   "hasHeir": false,
+   "reElectionAllowed": true,
+   "electionType": "democratic",
+   "maxElectionCandidates": -1,
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "order"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-order"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "faction-approval",
+     "value": 0.1
+    },
+    {
+     "key": "leader-pool",
+     "value": 1
+    }
+   ],
+   "electionTermYears": 10
+  },
+  {
+   "id": "hive",
+   "kind": "hive",
+   "hasHeir": false,
+   "reElectionAllowed": false,
+   "electionType": "none",
+   "maxElectionCandidates": -1,
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "collective"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.25
+    },
+    {
+     "key": "empire-size-penalty",
+     "value": -0.25
+    }
+   ]
+  },
+  {
+   "id": "machine-mind",
+   "kind": "machine",
+   "hasHeir": false,
+   "reElectionAllowed": false,
+   "electionType": "none",
+   "maxElectionCandidates": -1,
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "collective"
+     },
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "colony-start-city-districts",
+     "value": 1
+    },
+    {
+     "key": "colony-development-speed",
+     "value": 0.25
+    },
+    {
+     "key": "assembly-points",
+     "value": 1
+    },
+    {
+     "key": "station-output:mining",
+     "value": 0.1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "moddingRules": [
+  {
+   "id": "gene",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "prerequisites": [
+    "gene-tailoring"
+   ]
+  },
+  {
+   "id": "robot",
+   "archetypes": [
+    "robot",
+    "machine"
+   ],
+   "prerequisites": [
+    "robomodding"
+   ]
+  }
+ ],
+ "robotStages": [
+  {
+   "id": "workers",
+   "prerequisites": [
+    "robotic-workers"
+   ],
+   "stratum": "servitude-worker",
+   "jobCategories": [
+    "worker"
+   ]
+  },
+  {
+   "id": "droids",
+   "prerequisites": [
+    "droid-workers"
+   ],
+   "stratum": "servitude-specialist",
+   "jobCategories": [
+    "specialist",
+    "worker"
+   ]
+  },
+  {
+   "id": "synthetics",
+   "prerequisites": [
+    "synthetic-workers"
+   ],
+   "stratum": "servitude-any",
+   "jobCategories": [
+    "ruler",
+    "specialist",
+    "worker"
+   ]
+  },
+  {
+   "id": "leaders",
+   "prerequisites": [
+    "synthetic-leaders"
+   ],
+   "stratum": "servitude-any",
+   "jobCategories": [
+    "ruler",
+    "specialist",
+    "worker"
+   ]
+  }
+ ],
+ "integration": [
+  {
+   "id": "integrate-into-default",
+   "integration": true,
+   "aiWeight": 0
+  },
+  {
+   "id": "no-integration",
+   "integration": false,
+   "aiWeight": 1
+  }
+ ],
+ "defaultRights": {
+  "citizenship": "residence",
+  "livingStandard": "stratified"
+ },
+ "constants": [
+  {
+   "modifySpeciesShare": 1,
+   "aiModifyYears": 20,
+   "aiModifyMaxMonths": 24,
+   "crossbreedMinPops": 500,
+   "crossbreedRate": 0.1,
+   "refugeeRange": 15,
+   "refugeeLogCap": 100,
+   "cyborgTraitPoints": 1,
+   "crueltyPerPurge": 1,
+   "crueltyOutlaw": 10,
+   "integrationDivisor": 1000,
+   "modifySpeciesCost": {
+    "base": 1500,
+    "perPoint": 10,
+    "perPop": 5
+   },
+   "modifyRobotCost": {
+    "base": 750,
+    "perPoint": 20,
+    "perPop": 10
+   },
+   "uprisingPulseYears": 10,
+   "uprisingGateYearsBeforeMid": 10,
+   "uprisingDecadeChance": 0.3,
+   "uprisingGroupsMin": 75,
+   "uprisingShareMin": 0.25,
+   "uprisingWarnWeight": 2,
+   "uprisingNowWeight": 1,
+   "uprisingFalseAlarmWeight": 1,
+   "uprisingConfirmWeight": 2,
+   "uprisingWarningDelayDays": 180,
+   "uprisingMinValue": 0.5,
+   "uprisingCrueltyThreshold": 20,
+   "uprisingCrueltyAdd": 5,
+   "uprisingFullRightsAdd": -5,
+   "uprisingEvadedAdd": -20,
+   "uprisingMinPlanets": 3,
+   "uprisingFullRightsMinValue": 7.2,
+   "strengthSpecialist": 2,
+   "strengthOther": 0.5,
+   "strengthOutlawedMult": 0.25,
+   "headcountDivide": 100,
+   "headcountMax": 5,
+   "proportionMultiply": 10,
+   "proportionMax": 5,
+   "subspeciesIntegrationBase": 25
+  }
+ ]
+}

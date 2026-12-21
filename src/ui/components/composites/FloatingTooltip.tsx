@@ -1,14 +1,16 @@
-import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react"
+import { type ReactNode, type RefObject, useId, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
 interface FloatingTooltipProps {
 	content: ReactNode
 	children: ReactNode
+	// [JUSTIFICATION] Nested triggers can reserve the parent card so the tooltip leaves it readable.
+	beside?: RefObject<HTMLElement | null>
 }
 
 const MARGIN = 6
 
-export function FloatingTooltip({ content, children }: FloatingTooltipProps) {
+export function FloatingTooltip({ content, children, beside }: FloatingTooltipProps) {
 	const tooltipId = useId()
 	const [visible, setVisible] = useState(false)
 	const triggerRef = useRef<HTMLSpanElement>(null)
@@ -26,6 +28,18 @@ export function FloatingTooltip({ content, children }: FloatingTooltipProps) {
 		const triggerRect = trigger.getBoundingClientRect()
 		const panelRect = panel.getBoundingClientRect()
 
+		const parent = beside?.current?.getBoundingClientRect()
+		if (parent) {
+			const left = parent.left - panelRect.width - MARGIN
+			const right = parent.right + MARGIN
+			if (left >= MARGIN || right + panelRect.width <= window.innerWidth - MARGIN) {
+				setStyle({
+					left: left >= MARGIN ? left : right,
+					top: Math.max(MARGIN, Math.min(triggerRect.top, window.innerHeight - panelRect.height - MARGIN)),
+				})
+				return
+			}
+		}
 		const openUp = triggerRect.top >= panelRect.height + MARGIN
 		const top = openUp
 			? triggerRect.top - panelRect.height - MARGIN
@@ -38,7 +52,7 @@ export function FloatingTooltip({ content, children }: FloatingTooltipProps) {
 		)
 
 		setStyle({ top, left })
-	}, [visible])
+	}, [visible, beside])
 
 	return (
 		<span

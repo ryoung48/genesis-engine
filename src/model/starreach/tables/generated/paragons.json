@@ -1,0 +1,8575 @@
+{
+ "constants": [
+  {
+   "baseWeight": 1,
+   "recruitmentOfficeWeight": 2,
+   "lowerChanceWeight": 3,
+   "cooldownDays": 7250,
+   "delayDays": 1,
+   "delayRandom": 360,
+   "pulseDays": 3600
+  }
+ ],
+ "renowned": [
+  {
+   "id": "renowned-xenophile1",
+   "flag": "renowned_xenophile1",
+   "ethic": "open",
+   "class": "commander",
+   "level": 4,
+   "age": 33,
+   "immortal": false,
+   "name": "Lysator Syng",
+   "event": "paragon.40100",
+   "traits": [
+    "subclass-commander-admiral",
+    "guerilla-tactics",
+    "slipshod",
+    "trickster",
+    "corsair"
+   ]
+  },
+  {
+   "id": "renowned-xenophile2",
+   "flag": "renowned_xenophile2",
+   "ethic": "open",
+   "class": "scientist",
+   "level": 4,
+   "age": 32,
+   "immortal": false,
+   "name": "Nona",
+   "event": "paragon.40200",
+   "traits": [
+    "subclass-scientist-explorer",
+    "adventurous-spirit-2",
+    "excessive",
+    "xeno-cataloger",
+    "prospector-2"
+   ]
+  },
+  {
+   "id": "renowned-militarist1",
+   "flag": "renowned_militarist1",
+   "ethic": "martial",
+   "class": "commander",
+   "level": 4,
+   "age": 45,
+   "immortal": false,
+   "name": "Baron Vyctor Jariden",
+   "event": "paragon.40300",
+   "traits": [
+    "subclass-commander-councilor",
+    "military-overseer",
+    "melancholic",
+    "fleet-organizer",
+    "artillerist"
+   ]
+  },
+  {
+   "id": "renowned-militarist2",
+   "flag": "renowned_militarist2",
+   "ethic": "martial",
+   "class": "commander",
+   "level": 4,
+   "age": 28,
+   "immortal": false,
+   "name": "Gia'Zumon",
+   "event": "paragon.40400",
+   "traits": [
+    "subclass-commander-general",
+    "tzrynn-tithe",
+    "disorganized",
+    "butcher",
+    "interrogator"
+   ]
+  },
+  {
+   "id": "renowned-xenophobe1",
+   "flag": "renowned_xenophobe1",
+   "ethic": "insular",
+   "class": "official",
+   "level": 4,
+   "age": 40,
+   "immortal": false,
+   "name": "Factorator Shuladun",
+   "event": "paragon.40500",
+   "traits": [
+    "subclass-official-governor",
+    "galvanizer",
+    "polluter",
+    "forge-focus",
+    "distribution-lines"
+   ]
+  },
+  {
+   "id": "renowned-xenophobe2",
+   "flag": "renowned_xenophobe2",
+   "ethic": "insular",
+   "class": "commander",
+   "level": 4,
+   "age": 0,
+   "immortal": true,
+   "name": "Aturion",
+   "event": "paragon.40600",
+   "traits": [
+    "subclass-commander-councilor",
+    "aturion-organizer",
+    "intolerant",
+    "ruler-logistic-understanding",
+    "ruler-recruiter",
+    "synthetic"
+   ]
+  },
+  {
+   "id": "renowned-egalitarian1",
+   "flag": "renowned_egalitarian1",
+   "ethic": "equality",
+   "class": "commander",
+   "level": 4,
+   "age": 30,
+   "immortal": false,
+   "name": "Jynn",
+   "event": "paragon.40700",
+   "traits": [
+    "subclass-commander-general",
+    "supreme-warrior",
+    "reclusive",
+    "guardian",
+    "heavy-hitter",
+    "cyborg"
+   ]
+  },
+  {
+   "id": "renowned-egalitarian2",
+   "flag": "renowned_egalitarian2",
+   "ethic": "equality",
+   "class": "scientist",
+   "level": 4,
+   "age": 22,
+   "immortal": false,
+   "name": "Zosira K'Tun",
+   "event": "paragon.40800",
+   "traits": [
+    "subclass-scientist-councilor",
+    "knowledge-for-the-masses",
+    "gullible",
+    "spark-of-genius",
+    "gorky"
+   ]
+  },
+  {
+   "id": "renowned-materialist1",
+   "flag": "renowned_materialist1",
+   "ethic": "rational",
+   "class": "commander",
+   "level": 4,
+   "age": 0,
+   "immortal": true,
+   "name": "Xondar",
+   "event": "paragon.40900",
+   "traits": [
+    "subclass-commander-admiral",
+    "destiny-engineer",
+    "micromanager",
+    "rocketry-specialization",
+    "scout",
+    "synthetic"
+   ]
+  },
+  {
+   "id": "renowned-materialist2",
+   "flag": "renowned_materialist2",
+   "ethic": "rational",
+   "class": "scientist",
+   "level": 5,
+   "age": 40,
+   "immortal": false,
+   "name": "Borin",
+   "event": "paragon.41000",
+   "traits": [
+    "subclass-scientist-councilor",
+    "brilliant-shipwright",
+    "substance-abuser",
+    "salvager",
+    "master-salvager",
+    "expertise-materials"
+   ]
+  },
+  {
+   "id": "renowned-pacifist1",
+   "flag": "renowned_pacifist1",
+   "ethic": "peaceful",
+   "class": "commander",
+   "level": 4,
+   "age": 65,
+   "immortal": false,
+   "name": "Judge Uld Dagr",
+   "event": "paragon.41100",
+   "traits": [
+    "subclass-commander-councilor",
+    "peacekeeper",
+    "lethargic",
+    "resilient",
+    "martinet"
+   ]
+  },
+  {
+   "id": "renowned-pacifist2",
+   "flag": "renowned_pacifist2",
+   "ethic": "peaceful",
+   "class": "official",
+   "level": 4,
+   "age": 30,
+   "immortal": false,
+   "name": "Vas the Gilded",
+   "event": "paragon.41200",
+   "traits": [
+    "subclass-official-diplomacy-councilor",
+    "master-diplomat",
+    "lavish-lifestyle",
+    "ruler-deep-connections",
+    "courtroom-training"
+   ]
+  },
+  {
+   "id": "renowned-authoritarian1",
+   "flag": "renowned_authoritarian1",
+   "ethic": "order",
+   "class": "official",
+   "level": 4,
+   "age": 36,
+   "immortal": false,
+   "name": "Kai-Sha",
+   "event": "paragon.41300",
+   "traits": [
+    "subclass-official-diplomacy-councilor",
+    "spymaster",
+    "tyrannical",
+    "spycraft",
+    "ruler-eye-for-talent"
+   ]
+  },
+  {
+   "id": "renowned-authoritarian2",
+   "flag": "renowned_authoritarian2",
+   "ethic": "order",
+   "class": "commander",
+   "level": 4,
+   "age": 39,
+   "immortal": false,
+   "name": "Q'la-Minder",
+   "event": "paragon.41400",
+   "traits": [
+    "subclass-commander-governor",
+    "arbiter",
+    "sadistic",
+    "iron-fist-2",
+    "private-mines-2"
+   ]
+  },
+  {
+   "id": "renowned-spiritualist1",
+   "flag": "renowned_spiritualist1",
+   "ethic": "devout",
+   "class": "official",
+   "level": 4,
+   "age": 48,
+   "immortal": false,
+   "name": "Ulastar",
+   "event": "paragon.41500",
+   "traits": [
+    "subclass-official-economy-councilor",
+    "shroud-preacher",
+    "irenic",
+    "cultural-focus",
+    "reformer",
+    "psionic"
+   ]
+  },
+  {
+   "id": "renowned-spiritualist2",
+   "flag": "renowned_spiritualist2",
+   "ethic": "devout",
+   "class": "scientist",
+   "level": 4,
+   "age": 80,
+   "immortal": false,
+   "name": "Nasuz Demetor",
+   "event": "paragon.41600",
+   "traits": [
+    "subclass-scientist-scholar",
+    "midas-touch",
+    "opinionated",
+    "archaeologist-2",
+    "academic-dig-site-expert",
+    "resilient"
+   ]
+  }
+ ],
+ "skrand": [
+  {
+   "leader": {
+    "name": "Skrand Sharpbeak",
+    "class": "commander",
+    "level": 8,
+    "ethic": "martial",
+    "traits": [
+     "carrier-specialization",
+     "engineer",
+     "subclass-commander-admiral",
+     "resilient",
+     "survivalist",
+     "unyielding"
+    ]
+   },
+   "gate": {
+    "hit": {
+     "base": 20,
+     "modifiers": [
+      {
+       "factor": 4,
+       "when": {
+        "op": "has-flag",
+        "value": "gateway_reactivated"
+       }
+      },
+      {
+       "factor": 2,
+       "when": {
+        "op": "has-origin",
+        "value": "galactic-doorstep"
+       }
+      }
+     ]
+    },
+    "miss": 80.0,
+    "delay": {
+     "days": 5,
+     "random": 0
+    }
+   },
+   "chain": [
+    {
+     "from": "paragon.3000",
+     "to": "paragon.3001",
+     "days": 10,
+     "random": 2
+    },
+    {
+     "from": "paragon.3001",
+     "to": "paragon.3002",
+     "days": 120,
+     "random": 120
+    },
+    {
+     "from": "paragon.3004",
+     "to": "paragon.3005",
+     "days": 60,
+     "random": 60
+    }
+   ],
+   "projects": {
+    "reach": 30,
+    "repair": 1800
+   },
+   "firstPulse": {
+    "from": "paragon.3005",
+    "to": "paragon.3095",
+    "days": 3600,
+    "random": 0
+   },
+   "repeatPulse": {
+    "from": "paragon.3095",
+    "to": "paragon.3095",
+    "days": 3600,
+    "random": 5400
+   },
+   "pulse": [
+    {
+     "event": "paragon.3010",
+     "weight": 1.0,
+     "starts": [
+      "situation-paragon-skrand-cure",
+      "situation-paragon-skrand-sickness"
+     ],
+     "startChance": 1.0
+    },
+    {
+     "event": "paragon.3020",
+     "weight": 3.0,
+     "starts": [],
+     "startChance": 0.0
+    },
+    {
+     "event": "paragon.3030",
+     "weight": 1.0,
+     "starts": [],
+     "startChance": 0.0
+    },
+    {
+     "event": "paragon.3040",
+     "weight": 1.0,
+     "starts": [
+      "situation-paragon-skrand-upgrade"
+     ],
+     "startChance": 0.5
+    },
+    {
+     "event": "paragon.3050",
+     "weight": 1.0,
+     "starts": [
+      "situation-paragon-skrand-crisis"
+     ],
+     "startChance": 0.5
+    },
+    {
+     "event": "paragon.3060",
+     "weight": 1.0,
+     "starts": [
+      "situation-paragon-skrand-study"
+     ],
+     "startChance": 0.5
+    },
+    {
+     "event": "paragon.3080",
+     "weight": 1.0,
+     "starts": [
+      "situation-paragon-skrand-species"
+     ],
+     "startChance": 0.5
+    },
+    {
+     "event": "paragon.3090",
+     "weight": 1.0,
+     "starts": [
+      "situation-paragon-skrand-story"
+     ],
+     "startChance": 0.5
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "paragon.1",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "sr_zro_found"
+      },
+      {
+       "op": "legend-hire",
+       "legend": "beholder"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-release",
+       "legend": "beholder"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "clear-flag",
+     "flag": "beholder_chain_owner"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.10",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "project",
+     "project": "whisper-temple-study"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.102",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.11",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.15",
+       "days": 20,
+       "random": 20
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.15",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "project",
+     "project": "whisper-temple-study"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.20",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.25",
+       "days": 20,
+       "random": 20
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.202",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "azaryn_chain_started"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.204",
+     "days": 120,
+     "random": 90
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "paragon.204",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "unknown-comms-project"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.206",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.208",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.208",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag-add",
+     "flag": "variable_azaryn_score",
+     "amount": 0
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "flag_azaryn_option_virus"
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.210",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "flag_azaryn_option_invaluable"
+      },
+      {
+       "op": "flag-add",
+       "flag": "variable_azaryn_score",
+       "amount": 1
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.210",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.210",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.212",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "clear-flag",
+     "flag": "flag_azaryn_option_virus"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "flag_azaryn_option_invaluable"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.212",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "clear-flag",
+     "flag": "flag_azaryn_option_intro_done"
+    },
+    {
+     "op": "project",
+     "project": "azaryns-bacteria-project"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.214",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "resource",
+       "resource": "society",
+       "amount": 2000
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.216",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.216",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "variable_azaryn_score",
+       "amount": 1
+      },
+      {
+       "op": "flag",
+       "flag": "flag_azaryn_option_take_life"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "variable_azaryn_score",
+       "amount": -1
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.218",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.218",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "azaryns-rafflesia-project"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.220",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "resource",
+       "resource": "society",
+       "amount": 5000
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.222",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.222",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "variable_azaryn_score",
+       "amount": 1
+      },
+      {
+       "op": "flag",
+       "flag": "flag_azaryn_option_sacrifice"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "variable_azaryn_score",
+       "amount": -1
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.224",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.224",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "variable_azaryn_score",
+       "amount": 1
+      },
+      {
+       "op": "flag",
+       "flag": "flag_azaryn_option_hesitate"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "variable_azaryn_score",
+       "amount": -1
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.226",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.226",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.228",
+     "days": 60,
+     "random": 0
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.228",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag-add",
+         "flag": "paragon_memory_vault",
+         "amount": 1
+        }
+       ],
+       "else": []
+      },
+      {
+       "op": "legend-hire",
+       "legend": "azaryn"
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.230",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-release",
+       "legend": "azaryn"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "clear-flag",
+     "flag": "flag_azaryn_what_is_astrocreation"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.230",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "when",
+     "test": {
+      "op": "flag-compare",
+      "flag": "variable_azaryn_score",
+      "cmp": ">=",
+      "value": 4
+     },
+     "then": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "citizen-happiness",
+         "value": 0.2
+        },
+        {
+         "key": "pop-growth",
+         "value": 0.2
+        },
+        {
+         "key": "job-output:worker",
+         "value": 0.2
+        },
+        {
+         "key": "job-output:researcher",
+         "value": 0.2
+        }
+       ],
+       "days": 999
+      }
+     ],
+     "else": [
+      {
+       "op": "when",
+       "test": {
+        "op": "and",
+        "args": [
+         {
+          "op": "flag-compare",
+          "flag": "variable_azaryn_score",
+          "cmp": "<",
+          "value": 4
+         },
+         {
+          "op": "flag-compare",
+          "flag": "variable_azaryn_score",
+          "cmp": ">=",
+          "value": 1
+         }
+        ]
+       },
+       "then": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "citizen-happiness",
+           "value": 0.1
+          },
+          {
+           "key": "pop-growth",
+           "value": 0.1
+          },
+          {
+           "key": "job-output:worker",
+           "value": 0.1
+          },
+          {
+           "key": "job-output:researcher",
+           "value": 0.1
+          }
+         ],
+         "days": 999
+        }
+       ],
+       "else": [
+        {
+         "op": "when",
+         "test": {
+          "op": "flag-compare",
+          "flag": "variable_azaryn_score",
+          "cmp": "<",
+          "value": 1
+         },
+         "then": [
+          {
+           "op": "modifier",
+           "modifiers": [
+            {
+             "key": "citizen-happiness",
+             "value": 0.05
+            },
+            {
+             "key": "pop-growth",
+             "value": 0.05
+            },
+            {
+             "key": "job-output:worker",
+             "value": 0.05
+            },
+            {
+             "key": "job-output:researcher",
+             "value": 0.05
+            }
+           ],
+           "days": 999
+          }
+         ],
+         "else": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.232",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.235",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.240",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "legend-release",
+     "legend": "azaryn"
+    },
+    {
+     "op": "flag",
+     "flag": "million_souls_achievement"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.241",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.241",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "azaryn_dead"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.25",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.26",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.26",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "whisper-temple-energy"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.260",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "nucleus-sample-stolen"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.261",
+       "days": 30,
+       "random": 30
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.261",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "citizen-happiness",
+         "value": 0.2
+        },
+        {
+         "key": "pop-growth",
+         "value": 0.2
+        },
+        {
+         "key": "job-output:worker",
+         "value": 0.2
+        },
+        {
+         "key": "job-output:researcher",
+         "value": 0.2
+        }
+       ],
+       "days": 999
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.265",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "chance",
+     "branches": [
+      {
+       "weight": {
+        "base": 25,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "paragon.270",
+         "days": 90,
+         "random": 90
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 75,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": []
+      }
+     ]
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "resource",
+     "resource": "society",
+     "amount": 5000
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.270",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "resource",
+       "resource": "society",
+       "amount": -1000
+      },
+      {
+       "op": "resource",
+       "resource": "alloys",
+       "amount": -500
+      },
+      {
+       "op": "resource",
+       "resource": "minerals",
+       "amount": -500
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.275",
+       "days": 10,
+       "random": 10
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.272",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.272",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.273",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.273",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "resource",
+         "resource": "energy",
+         "amount": -2500
+        }
+       ],
+       "else": [
+        {
+         "op": "resource",
+         "resource": "energy",
+         "amount": -2500
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.275",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "modifier",
+     "modifiers": [
+      {
+       "key": "citizen-happiness",
+       "value": -0.1
+      },
+      {
+       "key": "pop-growth",
+       "value": -0.1
+      },
+      {
+       "key": "job-output:worker",
+       "value": -0.1
+      },
+      {
+       "key": "job-output:researcher",
+       "value": -0.1
+      }
+     ],
+     "days": 360
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.280",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.280",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "resource",
+     "resource": "energy",
+     "amount": -1000
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.3",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.4",
+       "days": 20,
+       "random": 20
+      },
+      {
+       "op": "flag",
+       "flag": "beholder_chain_owner"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.30",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "clear-flag",
+       "flag": "beholder_chain_owner"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.3100",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "legendary-leader-first-project"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.3104",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "frozen_legendary_leader_found"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "legendary-leader-resuscitation"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3105",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "frozen_legendary_leader_found"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "legendary-leader-study-relic-project"
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.3114",
+       "days": 3600,
+       "random": 0
+      },
+      {
+       "op": "relic",
+       "relic": "wormhole-key-fragment-1"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "legendary-leader-study-relic-project"
+      },
+      {
+       "op": "relic",
+       "relic": "wormhole-key-fragment-1"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3110",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3114",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "leader_raised_xenophile"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-insular"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "leader_raised_xenophobe"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "leader_raised_pacifist"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "leader_raised_militarist"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "equality"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-equality"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "leader_raised_egalitarian"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "order"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-order"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "leader_raised_authoritarian"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "leader_raised_spiritualist"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "rational"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-rational"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag",
+       "flag": "leader_raised_materialist"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.3115",
+     "days": 3600,
+     "random": 0
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "paragon.3115",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.3116",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3116",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-hire",
+       "legend": "exakeides"
+      },
+      {
+       "op": "when",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag-add",
+         "flag": "paragon_memory_vault",
+         "amount": 1
+        }
+       ],
+       "else": []
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.3117",
+       "days": 60,
+       "random": 60
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-release",
+       "legend": "exakeides"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3117",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3120",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3121",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.3122",
+       "days": 0,
+       "random": 0
+      },
+      {
+       "op": "flag-add",
+       "flag": "planets_studied",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3122",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.3123",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "flag-compare",
+        "flag": "planets_studied",
+        "cmp": ">=",
+        "value": 3
+       },
+       "then": [
+        {
+         "op": "schedule",
+         "event": "paragon.3135",
+         "days": 0,
+         "random": 0
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3123",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "relic-upgrade",
+     "steps": [
+      {
+       "from": "wormhole-key-fragment-4",
+       "to": "wormhole-key"
+      },
+      {
+       "from": "wormhole-key-fragment-3",
+       "to": "wormhole-key-fragment-4"
+      },
+      {
+       "from": "wormhole-key-fragment-2",
+       "to": "wormhole-key-fragment-3"
+      },
+      {
+       "from": "wormhole-key-fragment-1",
+       "to": "wormhole-key-fragment-2"
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.3125",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3126",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.3127",
+       "days": 0,
+       "random": 0
+      },
+      {
+       "op": "flag-add",
+       "flag": "planets_studied",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3127",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.3123",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "flag-compare",
+        "flag": "planets_studied",
+        "cmp": ">=",
+        "value": 3
+       },
+       "then": [
+        {
+         "op": "schedule",
+         "event": "paragon.3135",
+         "days": 0,
+         "random": 0
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3130",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3131",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.3132",
+       "days": 0,
+       "random": 0
+      },
+      {
+       "op": "flag-add",
+       "flag": "planets_studied",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3132",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.3123",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "flag-compare",
+        "flag": "planets_studied",
+        "cmp": ">=",
+        "value": 3
+       },
+       "then": [
+        {
+         "op": "schedule",
+         "event": "paragon.3135",
+         "days": 0,
+         "random": 0
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3135",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "legendary-leader-open-wormhole-project"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3140",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.3123",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.3141",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3141",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "encountered_first_wormhole"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "not",
+        "arg": {
+         "op": "has-technology",
+         "value": "wormhole-stabilization"
+        }
+       },
+       "then": [
+        {
+         "op": "research-option",
+         "tech": "wormhole-stabilization"
+        },
+        {
+         "op": "tech",
+         "tech": "wormhole-stabilization",
+         "progress": 0.15,
+         "area": "physics"
+        }
+       ],
+       "else": [
+        {
+         "op": "resource",
+         "resource": "physics",
+         "amount": 6000
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3144",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.3145",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3145",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "legendary-leader-sabotage-fleet-project"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "relic-drop",
+       "relic": "wormhole-key"
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.3146",
+       "days": 0,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3146",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.3147",
+     "days": 15,
+     "random": 15
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "paragon.3147",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3148",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.3160",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-clean",
+       "legend": "exakeides"
+      },
+      {
+       "op": "legend-xp",
+       "legend": "exakeides",
+       "amount": 54000
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-xp",
+       "legend": "exakeides",
+       "amount": 54000
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-xp",
+       "legend": "exakeides",
+       "amount": 54000
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "legend-trait",
+     "legend": "exakeides",
+     "trait": "legendary-ancestors-knowledge",
+     "add": true
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "paragon.4",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "martial"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-martial"
+          }
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "insular"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-insular"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "befriending-beholder-presapients"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "devout"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-devout"
+        }
+       ]
+      }
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "chance",
+       "branches": [
+        {
+         "weight": {
+          "base": 60,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "schedule",
+           "event": "paragon.10",
+           "days": 20,
+           "random": 20
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 40,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "schedule",
+           "event": "paragon.11",
+           "days": 20,
+           "random": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "chance",
+       "branches": [
+        {
+         "weight": {
+          "base": 80,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "schedule",
+           "event": "paragon.10",
+           "days": 20,
+           "random": 20
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 20,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "schedule",
+           "event": "paragon.11",
+           "days": 20,
+           "random": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "peaceful"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-peaceful"
+          }
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "open"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-open"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.15",
+       "days": 20,
+       "random": 20
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "clear-flag",
+       "flag": "beholder_chain_owner"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.40110",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "nomadic",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "project",
+         "project": "lysator-pirate-treasure"
+        }
+       ],
+       "else": [
+        {
+         "op": "project",
+         "project": "lysator-pirate-treasure"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40111",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "alloys",
+       "mult": 18,
+       "min": 250,
+       "max": 5000
+      },
+      {
+       "op": "income",
+       "resource": "lattice-crystals",
+       "mult": 12,
+       "min": 150,
+       "max": 2000
+      },
+      {
+       "op": "income",
+       "resource": "nebular-gas",
+       "mult": 12,
+       "min": 150,
+       "max": 2000
+      },
+      {
+       "op": "income",
+       "resource": "volatile-particulates",
+       "mult": 12,
+       "min": 150,
+       "max": 2000
+      },
+      {
+       "op": "when",
+       "test": {
+        "op": "const",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "artifacts",
+         "rolls": [
+          {
+           "weight": 1,
+           "amount": 100
+          }
+         ]
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.40120",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-trait",
+       "legend": "renowned-xenophile1",
+       "trait": "stubborn-2",
+       "add": true
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40210",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "nomadic",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "project",
+         "project": "nona-lost-convoy"
+        }
+       ],
+       "else": [
+        {
+         "op": "project",
+         "project": "nona-lost-convoy"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40211",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "minerals",
+       "mult": 18,
+       "min": 250,
+       "max": 5000
+      },
+      {
+       "op": "income",
+       "resource": "consumer-goods",
+       "mult": 12,
+       "min": 150,
+       "max": 2000
+      },
+      {
+       "op": "income",
+       "resource": "alloys",
+       "mult": 12,
+       "min": 150,
+       "max": 2000
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.40220",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "minerals",
+       "mult": 18,
+       "min": 250,
+       "max": 5000
+      },
+      {
+       "op": "leader-grant",
+       "target": "keram_the_blorg",
+       "class": "official",
+       "level": 3,
+       "age": 42,
+       "immortal": false,
+       "traits": [
+        "mining-focus",
+        "substance-abuser",
+        "melancholic"
+       ]
+      },
+      {
+       "op": "leader-grant-traits",
+       "target": "keram_the_blorg",
+       "traits": [
+        "mining-focus",
+        "substance-abuser",
+        "melancholic"
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40310",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-clean",
+       "legend": "renowned-militarist1"
+      },
+      {
+       "op": "legend-xp",
+       "legend": "renowned-militarist1",
+       "amount": 5000
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40320",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "ship-fire-rate",
+         "value": 0.1
+        },
+        {
+         "key": "claim-cost",
+         "value": -0.2
+        }
+       ],
+       "days": 3600
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "ship-cost",
+         "value": -0.1
+        }
+       ],
+       "days": 3600
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40410",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-grant",
+       "target": "hask_guttra",
+       "class": "commander",
+       "level": 5,
+       "age": 55,
+       "immortal": false,
+       "traits": [
+        "subclass-commander-admiral",
+        "aggressive",
+        "demolisher-2",
+        "tyrannical",
+        "reckless",
+        "stubborn"
+       ]
+      },
+      {
+       "op": "leader-grant-traits",
+       "target": "hask_guttra",
+       "traits": [
+        "subclass-commander-admiral",
+        "aggressive",
+        "demolisher-2",
+        "tyrannical",
+        "reckless",
+        "stubborn"
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "weapon-damage",
+         "value": 0.05
+        }
+       ],
+       "days": 3600
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40420",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-xp",
+       "legend": "renowned-militarist2",
+       "amount": 5000
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40510",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "unity",
+       "mult": 24,
+       "min": 350,
+       "max": 1000000
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40520",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "kill-pop"
+      },
+      {
+       "op": "income",
+       "resource": "engineering",
+       "mult": 48,
+       "min": 1000,
+       "max": 1000000
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40610",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "job-output:all",
+         "value": 0.07
+        },
+        {
+         "key": "happiness",
+         "value": -0.15
+        }
+       ],
+       "days": 3600
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40620",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "crime-mult",
+         "value": -0.15
+        }
+       ],
+       "days": 7200
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.05
+        }
+       ],
+       "days": 7200
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40710",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-grant",
+       "target": "jynn_apprentice",
+       "class": "commander",
+       "level": 3,
+       "age": 19,
+       "immortal": false,
+       "traits": [
+        "supreme-warrior",
+        "warden"
+       ]
+      },
+      {
+       "op": "leader-grant-traits",
+       "target": "jynn_apprentice",
+       "traits": [
+        "supreme-warrior",
+        "warden"
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "army-health",
+         "value": 0.1
+        },
+        {
+         "key": "army-damage",
+         "value": 0.1
+        }
+       ],
+       "days": 14400
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40720",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "alloys",
+       "mult": 24,
+       "min": 350,
+       "max": 10000
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40810",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "chance",
+       "branches": [
+        {
+         "weight": {
+          "base": 30,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "physics",
+           "mult": 18,
+           "min": 350,
+           "max": 100000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 40,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "physics",
+           "mult": 24,
+           "min": 500,
+           "max": 1000000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 20,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "physics",
+           "mult": 48,
+           "min": 1000,
+           "max": 1000000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 10,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "research-option",
+           "tech": "science-nexus"
+          },
+          {
+           "op": "tech",
+           "tech": "science-nexus",
+           "progress": 0.05,
+           "area": "physics"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40820",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "legend-clean",
+       "legend": "renowned-egalitarian2"
+      },
+      {
+       "op": "legend-trait",
+       "legend": "renowned-egalitarian2",
+       "trait": "emotional-support-pet",
+       "add": true
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40910",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 48,
+         "min": 700,
+         "max": 2000000
+        }
+       ],
+       "else": [
+        {
+         "op": "when",
+         "test": {
+          "op": "has-technology",
+          "value": "synthetic-leaders"
+         },
+         "then": [
+          {
+           "op": "income",
+           "resource": "engineering",
+           "mult": 96,
+           "min": 2000,
+           "max": 2000000
+          }
+         ],
+         "else": [
+          {
+           "op": "when",
+           "test": {
+            "op": "and",
+            "args": [
+             {
+              "op": "has-technology",
+              "value": "sapient-ai"
+             },
+             {
+              "op": "has-technology",
+              "value": "droid-workers"
+             }
+            ]
+           },
+           "then": [
+            {
+             "op": "research-option",
+             "tech": "synthetic-leaders"
+            }
+           ],
+           "else": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-if",
+       "has": [],
+       "lacks": [
+        "maniacal-3"
+       ],
+       "then": [
+        {
+         "op": "legend-trait",
+         "legend": "renowned-materialist1",
+         "trait": "maniacal-3",
+         "add": true
+        }
+       ],
+       "else": [],
+       "legend": "renowned-materialist1"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40920",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.40921",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "deposit",
+       "deposit": "alloys-4",
+       "add": true
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.41010",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "chance",
+       "branches": [
+        {
+         "weight": {
+          "base": 30,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "engineering",
+           "mult": 18,
+           "min": 350,
+           "max": 100000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 40,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "engineering",
+           "mult": 24,
+           "min": 500,
+           "max": 1000000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 20,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "engineering",
+           "mult": 48,
+           "min": 1000,
+           "max": 1000000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 10,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "research-option",
+           "tech": "mega-engineering"
+          },
+          {
+           "op": "tech",
+           "tech": "mega-engineering",
+           "progress": 0.05,
+           "area": "engineering"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41020",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-grant",
+       "target": "beryllia",
+       "class": "commander",
+       "level": 3,
+       "age": 4,
+       "immortal": true,
+       "traits": [
+        "juryrigger",
+        "engineer"
+       ]
+      },
+      {
+       "op": "leader-grant-traits",
+       "target": "beryllia",
+       "traits": [
+        "juryrigger",
+        "engineer"
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41110",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "crime",
+         "value": -5
+        }
+       ],
+       "days": -1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41120",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "society",
+       "mult": 48,
+       "min": 1000,
+       "max": 1000000
+      },
+      {
+       "op": "income",
+       "resource": "unity",
+       "mult": 24,
+       "min": 350,
+       "max": 1000000
+      },
+      {
+       "op": "income",
+       "resource": "influence",
+       "mult": 18,
+       "min": 125,
+       "max": 250
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41210",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.04
+        },
+        {
+         "key": "stability",
+         "value": 2
+        }
+       ],
+       "days": -1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41220",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "unity",
+       "mult": 24,
+       "min": 350,
+       "max": 1000000
+      },
+      {
+       "op": "income",
+       "resource": "influence",
+       "mult": 18,
+       "min": 125,
+       "max": 250
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41310",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "unity",
+       "mult": 18,
+       "min": 250,
+       "max": 1000000
+      },
+      {
+       "op": "income",
+       "resource": "physics",
+       "mult": 24,
+       "min": 500,
+       "max": 1000000
+      },
+      {
+       "op": "income",
+       "resource": "society",
+       "mult": 24,
+       "min": 500,
+       "max": 1000000
+      },
+      {
+       "op": "income",
+       "resource": "engineering",
+       "mult": 24,
+       "min": 500,
+       "max": 1000000
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "unity",
+       "mult": 48,
+       "min": 700,
+       "max": 2000000
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41320",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-if",
+       "has": [
+        "shadow-broker"
+       ],
+       "lacks": [],
+       "then": [
+        {
+         "op": "legend-trait",
+         "legend": "renowned-authoritarian1",
+         "trait": "shadow-broker-2",
+         "add": true
+        }
+       ],
+       "else": [
+        {
+         "op": "leader-if",
+         "has": [
+          "shadow-broker-2"
+         ],
+         "lacks": [],
+         "then": [],
+         "else": [
+          {
+           "op": "legend-trait",
+           "legend": "renowned-authoritarian1",
+           "trait": "shadow-broker",
+           "add": true
+          }
+         ],
+         "legend": "renowned-authoritarian1"
+        }
+       ],
+       "legend": "renowned-authoritarian1"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41410",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41420",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "energy",
+       "mult": 48,
+       "min": 700,
+       "max": 30000
+      },
+      {
+       "op": "when",
+       "test": {
+        "op": "const",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "artifacts",
+         "rolls": [
+          {
+           "weight": 1,
+           "amount": 50
+          }
+         ]
+        }
+       ],
+       "else": []
+      },
+      {
+       "op": "leader-if",
+       "has": [],
+       "lacks": [
+        "embezzler"
+       ],
+       "then": [
+        {
+         "op": "legend-trait",
+         "legend": "renowned-authoritarian2",
+         "trait": "embezzler",
+         "add": true
+        }
+       ],
+       "else": [],
+       "legend": "renowned-authoritarian2"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41510",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "diplomatic-weight",
+         "value": 0.05
+        },
+        {
+         "key": "ethic-attraction:devout",
+         "value": 0.25
+        }
+       ],
+       "days": -1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41520",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-insular"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "unity",
+       "mult": 48,
+       "min": 700,
+       "max": 2000000
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41610",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "physics",
+       "mult": 96,
+       "min": 2000,
+       "max": 2000000
+      },
+      {
+       "op": "when",
+       "test": {
+        "op": "const",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "artifacts",
+         "rolls": [
+          {
+           "weight": 1,
+           "amount": 200
+          }
+         ]
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.41620",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "society",
+       "mult": 24,
+       "min": 500,
+       "max": 1000000
+      },
+      {
+       "op": "site",
+       "site": "site-ice-trauma",
+       "place": "here"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": true
+  },
+  {
+   "id": "paragon.5",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.25",
+       "days": 20,
+       "random": 20
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "resource",
+     "resource": "society",
+     "amount": 2000
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.5000",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "legend-trait",
+     "legend": "ruler",
+     "trait": "legendary-leader",
+     "add": true
+    },
+    {
+     "op": "schedule",
+     "event": "paragon.5004",
+     "days": 180,
+     "random": 360
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5004",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "situation",
+     "type": "paragon-origin-promise"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5005",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "first_colony"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "income",
+       "resource": "engineering",
+       "mult": 12,
+       "min": 250,
+       "max": 100000
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5008",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5020",
+     "days": 180,
+     "random": 360
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": -0.1
+        }
+       ],
+       "days": 1800
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_delusion_tier",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5009",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5020",
+     "days": 180,
+     "random": 360
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 1800
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5010",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "had_paragon_5010"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5011",
+       "days": 180,
+       "random": 180
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5013",
+       "days": 120,
+       "random": 60
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5011",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "unity-output",
+         "value": 0.05
+        }
+       ],
+       "days": -1
+      },
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 720
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5012",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "citizen-happiness",
+         "value": 0.05
+        },
+        {
+         "key": "unity-output",
+         "value": 0.1
+        }
+       ],
+       "days": -1
+      },
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 720
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5013",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "housing",
+         "value": 800
+        },
+        {
+         "key": "amenities-flat",
+         "value": 800
+        }
+       ],
+       "days": -1
+      },
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 720
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5014",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "paragon_origin_small_problems"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "agenda-progress",
+         "value": -0.35
+        }
+       ],
+       "days": -1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5020",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.5021",
+       "days": 90,
+       "random": 0
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5059",
+       "days": 3600,
+       "random": 3600
+      },
+      {
+       "op": "schedule",
+       "event": "paragon.5058",
+       "days": 7200,
+       "random": 3600
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5021",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5050",
+     "days": 1800,
+     "random": 3600
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "modifier",
+     "modifiers": [
+      {
+       "key": "happiness",
+       "value": 0.1
+      }
+     ],
+     "days": 360
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.5023",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "first_federation_event"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 180
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5024",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5025",
+     "days": 30,
+     "random": 30
+    },
+    {
+     "op": "flag",
+     "flag": "made_paragon_speech_vassal"
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5025",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 180
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5026",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5027",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5027",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "made_paragon_speech_win"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 180
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5028",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5029",
+     "days": 0,
+     "random": 0
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5029",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "made_paragon_speech_lost"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "chance",
+       "branches": [
+        {
+         "weight": {
+          "base": 10,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "modifier",
+           "modifiers": [
+            {
+             "key": "happiness",
+             "value": -0.1
+            }
+           ],
+           "days": 1200
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 90,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": []
+        }
+       ]
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": -2
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5032",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5033",
+     "days": 30,
+     "random": 30
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5033",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "made_paragon_speech_overlord"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": -3
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5034",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "made_paragon_speech_emperor"
+    },
+    {
+     "op": "schedule",
+     "event": "paragon.5039",
+     "days": 30,
+     "random": 30
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5037",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "made_paragon_speech_custodian"
+    },
+    {
+     "op": "schedule",
+     "event": "paragon.5038",
+     "days": 30,
+     "random": 30
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5038",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 180
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5039",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 720
+      },
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5050",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "situation",
+       "type": "paragon-origin-forgotten"
+      },
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "ethic-attraction:equality",
+         "value": 0.25
+        },
+        {
+         "key": "government-ethic-attraction",
+         "value": -0.1
+        }
+       ],
+       "days": -1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5058",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5059",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5060",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5061",
+     "days": 1800,
+     "random": 1800
+    },
+    {
+     "op": "schedule",
+     "event": "paragon.5058",
+     "days": 180,
+     "random": 360
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": -1
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "modifier",
+     "modifiers": [
+      {
+       "key": "happiness",
+       "value": 0.1
+      }
+     ],
+     "days": 180
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.5061",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag-add",
+     "flag": "paragon_origin_delusion_tier",
+     "amount": 1
+    },
+    {
+     "op": "flag",
+     "flag": "paragon_origin_purges"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5062",
+       "days": 30,
+       "random": 30
+      },
+      {
+       "op": "flag",
+       "flag": "paragon_origin_purges"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5062",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag-add",
+     "flag": "max_reformists_planets",
+     "amount": -1
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "situation",
+       "type": "paragon-origin-reformists-struggle"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5063",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5095",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5200",
+       "days": 15,
+       "random": 15
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5121",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 180
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5131",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 180
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5141",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 180
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5151",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.1
+        }
+       ],
+       "days": 180
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5200",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "clear-flag",
+     "flag": "paragon_origin_purges"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5210",
+       "days": 30,
+       "random": 90
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5201",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "luminary_ascension_path"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5202",
+       "days": 30,
+       "random": 0
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5202",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.6000",
+       "days": 30,
+       "random": 0
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5210",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "main_player_empire_"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "fanatic-purifiers"
+      }
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5220",
+       "days": 15,
+       "random": 30
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "took_reformists_side"
+      }
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "paragon.5221",
+       "days": 15,
+       "random": 15
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5211",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "won_with_1"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5213",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "clear-flag",
+     "flag": "main_player_empire_@this"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "rebel_empire_killed_@this"
+    },
+    {
+     "op": "flag",
+     "flag": "won_civil_war"
+    },
+    {
+     "op": "flag",
+     "flag": "equality_democracy_freedom_achievement"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "stability",
+         "value": 5
+        },
+        {
+         "key": "citizen-happiness",
+         "value": 0.05
+        },
+        {
+         "key": "migration",
+         "value": 0.1
+        },
+        {
+         "key": "envoys",
+         "value": 1
+        }
+       ],
+       "days": -1
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-insular"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "stability",
+         "value": 5
+        },
+        {
+         "key": "citizen-happiness",
+         "value": 0.05
+        },
+        {
+         "key": "pop-growth",
+         "value": 0.1
+        },
+        {
+         "key": "intel-encryption",
+         "value": 2
+        }
+       ],
+       "days": -1
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "stability",
+         "value": 5
+        },
+        {
+         "key": "citizen-happiness",
+         "value": 0.05
+        },
+        {
+         "key": "ship-fire-rate",
+         "value": 0.1
+        },
+        {
+         "key": "weapon-damage",
+         "value": 0.1
+        }
+       ],
+       "days": -1
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "stability",
+         "value": 5
+        },
+        {
+         "key": "citizen-happiness",
+         "value": 0.05
+        },
+        {
+         "key": "empire-size:pops",
+         "value": -0.1
+        },
+        {
+         "key": "ethic-attraction:equality",
+         "value": 0.75
+        }
+       ],
+       "days": -1
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "rational"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-rational"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "stability",
+         "value": 5
+        },
+        {
+         "key": "citizen-happiness",
+         "value": 0.05
+        },
+        {
+         "key": "job-output:all",
+         "value": 0.05
+        }
+       ],
+       "days": -1
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "stability",
+         "value": 5
+        },
+        {
+         "key": "citizen-happiness",
+         "value": 0.05
+        },
+        {
+         "key": "unity-output",
+         "value": 0.2
+        },
+        {
+         "key": "consumer-goods-upkeep",
+         "value": -0.1
+        }
+       ],
+       "days": -1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5220",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "paragon_origin_reformists_gone"
+    },
+    {
+     "op": "flag-add",
+     "flag": "paragon_origin_ascension",
+     "amount": 0
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "clear-flag",
+       "flag": "paragon_origin_reformists_war"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5221",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5222",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "paragon_origin_reformists_gone"
+    },
+    {
+     "op": "flag-add",
+     "flag": "paragon_origin_ascension",
+     "amount": 0
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 8
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5223",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "clear-flag",
+     "flag": "main_player_empire_@this"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "rebel_empire_killed_@this"
+    },
+    {
+     "op": "flag",
+     "flag": "paragon_origin_reformists_gone"
+    },
+    {
+     "op": "flag",
+     "flag": "won_civil_war"
+    },
+    {
+     "op": "flag-add",
+     "flag": "paragon_origin_ascension",
+     "amount": 0
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "ship-fire-rate",
+         "value": 0.05
+        },
+        {
+         "key": "weapon-damage",
+         "value": 0.05
+        }
+       ],
+       "days": -1
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5305",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "when",
+     "test": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "nomadic",
+         "value": true
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-technology",
+         "value": "terrestrial-sculpting"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "op": "research-option",
+       "tech": "terrestrial-sculpting"
+      },
+      {
+       "op": "tech",
+       "tech": "terrestrial-sculpting",
+       "progress": 0.05,
+       "area": "society"
+      }
+     ],
+     "else": [
+      {
+       "op": "when",
+       "test": {
+        "op": "nomadic",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 18,
+         "min": 350,
+         "max": 100000
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.5310",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5315",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "chance",
+     "branches": [
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "physics",
+         "mult": 9,
+         "min": 0,
+         "max": 1000000000.0
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 9,
+         "min": 0,
+         "max": 1000000000.0
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "engineering",
+         "mult": 9,
+         "min": 0,
+         "max": 1000000000.0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.5320",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5325",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5330",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "sr_living_metal_found"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5335",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "sr_dark_matter_found"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5340",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5345",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "deposit",
+     "deposit": "arcane-device",
+     "add": true
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.5360",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "when",
+     "test": {
+      "op": "const",
+      "value": true
+     },
+     "then": [
+      {
+       "op": "flag",
+       "flag": "strategic_resource_found"
+      }
+     ],
+     "else": []
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5370",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "paragon_origin_orbital_rings"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "when",
+     "test": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "nomadic",
+         "value": true
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-technology",
+         "value": "orbital-ring-tier-1"
+        }
+       }
+      ]
+     },
+     "then": [
+      {
+       "op": "research-option",
+       "tech": "orbital-ring-tier-1"
+      }
+     ],
+     "else": [
+      {
+       "op": "when",
+       "test": {
+        "op": "nomadic",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "income",
+         "resource": "engineering",
+         "mult": 18,
+         "min": 350,
+         "max": 100000
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.5900",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "flag",
+     "flag": "paragon_origin_reformists_gone"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "citizen-happiness",
+         "value": -0.15
+        }
+       ],
+       "days": 3600
+      },
+      {
+       "op": "clear-flag",
+       "flag": "increase_leader_upkeep"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5905",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5930",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5931",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5935",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5940",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5950",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5955",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5201",
+     "days": 1,
+     "random": 270
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.5960",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "schedule",
+     "event": "paragon.5201",
+     "days": 3600,
+     "random": 7200
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.6000",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.6005",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      },
+      {
+       "op": "legend-trait",
+       "legend": "ruler",
+       "trait": "the-apparatus-luminary",
+       "add": true
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.6035",
+     "days": 15,
+     "random": 30
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.6010",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      },
+      {
+       "op": "legend-trait",
+       "legend": "ruler",
+       "trait": "the-cybernetic-luminary",
+       "add": true
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.6035",
+     "days": 15,
+     "random": 30
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.6015",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      },
+      {
+       "op": "legend-trait",
+       "legend": "ruler",
+       "trait": "the-psionic-luminary",
+       "add": true
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.6035",
+     "days": 15,
+     "random": 30
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.6020",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      },
+      {
+       "op": "legend-trait",
+       "legend": "ruler",
+       "trait": "the-synth-luminary",
+       "add": true
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.6035",
+     "days": 15,
+     "random": 30
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.6025",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "flag-add",
+       "flag": "paragon_origin_story_ruling",
+       "amount": 1
+      },
+      {
+       "op": "legend-trait",
+       "legend": "ruler",
+       "trait": "the-genetic-luminary",
+       "add": true
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "schedule",
+     "event": "paragon.6035",
+     "days": 15,
+     "random": 30
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "paragon.6030",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "paragon.6035",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  }
+ ],
+ "projects": [
+  {
+   "id": "paragon-origin-spiritualist-project",
+   "shipRole": "",
+   "department": "engineering",
+   "cost": 4000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.5121",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "paragon-origin-authoritarian-project",
+   "shipRole": "",
+   "department": "engineering",
+   "cost": 1200,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.5131",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "paragon-origin-pacifist-project",
+   "shipRole": "",
+   "department": "society",
+   "cost": 1200,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.5141",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "paragon-origin-materialist-project",
+   "shipRole": "",
+   "department": "society",
+   "cost": 4000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.5151",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "legendary-leader-first-project",
+   "shipRole": "survey",
+   "department": "physics",
+   "cost": 0,
+   "days": 360,
+   "success": [
+    {
+     "event": "paragon.3104",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "legendary-leader-resuscitation",
+   "shipRole": "survey",
+   "department": "physics",
+   "cost": 0,
+   "days": 180,
+   "success": [
+    {
+     "event": "paragon.3105",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "legendary-leader-study-relic-project",
+   "shipRole": "",
+   "department": "engineering",
+   "cost": 2000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.3110",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "legendary-leader-volcano-planet-project",
+   "shipRole": "survey",
+   "department": "physics",
+   "cost": 0,
+   "days": 720,
+   "success": [
+    {
+     "event": "paragon.3121",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "legendary-leader-hostile-planet-project",
+   "shipRole": "survey",
+   "department": "physics",
+   "cost": 0,
+   "days": 720,
+   "success": [
+    {
+     "event": "paragon.3126",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "legendary-leader-ship-planet-project",
+   "shipRole": "survey",
+   "department": "physics",
+   "cost": 0,
+   "days": 720,
+   "success": [
+    {
+     "event": "paragon.3131",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "legendary-leader-open-wormhole-project",
+   "shipRole": "",
+   "department": "physics",
+   "cost": 4000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.3140",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "legendary-leader-sabotage-fleet-project",
+   "shipRole": "",
+   "department": "engineering",
+   "cost": 6000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.3148",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "befriending-beholder-presapients",
+   "shipRole": "survey",
+   "department": "society",
+   "cost": 1000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.5",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "whisper-temple-study",
+   "shipRole": "survey",
+   "department": "society",
+   "cost": 500,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.20",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "whisper-temple-energy",
+   "shipRole": "survey",
+   "department": "engineering",
+   "cost": 1000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.30",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "unknown-comms-project",
+   "shipRole": "",
+   "department": "physics",
+   "cost": 0,
+   "days": 180,
+   "success": [
+    {
+     "event": "paragon.206",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "azaryns-bacteria-project",
+   "shipRole": "",
+   "department": "society",
+   "cost": 1000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.214",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "azaryns-rafflesia-project",
+   "shipRole": "",
+   "department": "society",
+   "cost": 4000,
+   "days": 0,
+   "success": [
+    {
+     "event": "paragon.220",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "nucleus-sample-stolen",
+   "shipRole": "",
+   "department": "society",
+   "cost": 0,
+   "days": 720,
+   "success": [
+    {
+     "event": "paragon.265",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "lysator-pirate-treasure",
+   "shipRole": "",
+   "department": "physics",
+   "cost": 0,
+   "days": 180,
+   "success": [
+    {
+     "event": "paragon.40111",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "nona-lost-convoy",
+   "shipRole": "",
+   "department": "physics",
+   "cost": 0,
+   "days": 180,
+   "success": [
+    {
+     "event": "paragon.40211",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "xondar-valuable-alloys",
+   "shipRole": "",
+   "department": "physics",
+   "cost": 0,
+   "days": 180,
+   "success": [
+    {
+     "event": "paragon.40921",
+     "days": 0
+    }
+   ]
+  }
+ ],
+ "followups": [
+  {
+   "legend": "renowned-xenophile1",
+   "events": [
+    {
+     "event": "paragon.40110",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40120",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-xenophile2",
+   "events": [
+    {
+     "event": "paragon.40210",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40220",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-militarist1",
+   "events": [
+    {
+     "event": "paragon.40310",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40320",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-militarist2",
+   "events": [
+    {
+     "event": "paragon.40410",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40420",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-xenophobe1",
+   "events": [
+    {
+     "event": "paragon.40510",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40520",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-xenophobe2",
+   "events": [
+    {
+     "event": "paragon.40610",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40620",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-egalitarian1",
+   "events": [
+    {
+     "event": "paragon.40710",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40720",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-egalitarian2",
+   "events": [
+    {
+     "event": "paragon.40810",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40820",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-materialist1",
+   "events": [
+    {
+     "event": "paragon.40910",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.40920",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-materialist2",
+   "events": [
+    {
+     "event": "paragon.41010",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.41020",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-pacifist1",
+   "events": [
+    {
+     "event": "paragon.41110",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.41120",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-pacifist2",
+   "events": [
+    {
+     "event": "paragon.41210",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.41220",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-authoritarian1",
+   "events": [
+    {
+     "event": "paragon.41310",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.41320",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-authoritarian2",
+   "events": [
+    {
+     "event": "paragon.41410",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.41420",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-spiritualist1",
+   "events": [
+    {
+     "event": "paragon.41510",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.41520",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  },
+  {
+   "legend": "renowned-spiritualist2",
+   "events": [
+    {
+     "event": "paragon.41610",
+     "weight": 10.0
+    },
+    {
+     "event": "paragon.41620",
+     "weight": 10.0
+    }
+   ],
+   "idle": 80.0
+  }
+ ],
+ "legends": [
+  {
+   "id": "beholder",
+   "name": "The Beholder",
+   "class": "commander",
+   "level": 10,
+   "age": 0,
+   "immortal": true,
+   "ethic": "",
+   "traits": [
+    "scout",
+    "energy-weapon-specialist",
+    "cautious",
+    "psionic",
+    "subclass-commander-admiral"
+   ]
+  },
+  {
+   "id": "azaryn",
+   "name": "Astrocreator Azaryn",
+   "class": "scientist",
+   "level": 7,
+   "age": 229,
+   "immortal": true,
+   "ethic": "open",
+   "traits": [
+    "legendary-terraformation-nucleus-3-buds",
+    "xeno-cataloger",
+    "educator",
+    "spark-of-genius",
+    "subclass-scientist-scholar"
+   ]
+  },
+  {
+   "id": "exakeides",
+   "name": "Keides, Scion of Vagros",
+   "class": "scientist",
+   "level": 1,
+   "age": 20,
+   "immortal": false,
+   "ethic": "",
+   "traits": [
+    "legendary-far-from-home"
+   ]
+  }
+ ],
+ "hires": {
+  "renowned-xenophile1": [],
+  "renowned-xenophile2": [
+   {
+    "op": "when",
+    "test": {
+     "op": "const",
+     "value": true
+    },
+    "then": [
+     {
+      "op": "artifacts",
+      "rolls": [
+       {
+        "weight": 1,
+        "amount": 10
+       }
+      ]
+     }
+    ],
+    "else": []
+   }
+  ],
+  "renowned-militarist1": [],
+  "renowned-militarist2": [],
+  "renowned-xenophobe1": [],
+  "renowned-xenophobe2": [],
+  "renowned-egalitarian1": [],
+  "renowned-egalitarian2": [],
+  "renowned-materialist1": [],
+  "renowned-materialist2": [],
+  "renowned-pacifist1": [],
+  "renowned-pacifist2": [],
+  "renowned-authoritarian1": [],
+  "renowned-authoritarian2": [],
+  "renowned-spiritualist1": [],
+  "renowned-spiritualist2": []
+ }
+}

@@ -1,0 +1,541 @@
+{
+ "constants": [
+  {
+   "stageBase": 1000.0,
+   "choiceCount": 3,
+   "freshWeight": 10.0,
+   "exhaustedWeight": 1,
+   "incorporateMult": 1.5,
+   "purgePerJob": 0.002,
+   "purgePerPop": 0.01,
+   "consumeMult": 1.5,
+   "hiveMutationMult": 2.0,
+   "speciesWeight": 5.0,
+   "synthesizeMult": 1.5,
+   "democraticMutationMult": 2.0,
+   "councilWeight": 5.0,
+   "subjectWeight": 3.0,
+   "megacorpWeight": 10.0,
+   "megacorpMutationMult": 2.0,
+   "titheLoyalty": -5,
+   "titheMonthlyLoyalty": -0.25,
+   "agendaMult": 1.1,
+   "traditionMult": 1.25,
+   "fruitDaysPerSize": 360,
+   "smallShare": 0.05,
+   "mediumShare": 0.1,
+   "largeShare": 0.2
+  }
+ ],
+ "blockers": [
+  {
+   "id": "dangerous-wildlife-blocker",
+   "progress": 40.0
+  },
+  {
+   "id": "dense-jungle",
+   "progress": 40.0
+  },
+  {
+   "id": "fungoid-extermination",
+   "progress": 20.0
+  },
+  {
+   "id": "hibernating-lithoids",
+   "progress": 20.0
+  },
+  {
+   "id": "lethal-ecosphere-blocker",
+   "progress": 40.0
+  },
+  {
+   "id": "mass-graves",
+   "progress": 40.0
+  },
+  {
+   "id": "noxious-swamp",
+   "progress": 20.0
+  },
+  {
+   "id": "poisonous-algae",
+   "progress": 40.0
+  },
+  {
+   "id": "seed-bombing-fungoid-blocker",
+   "progress": 20.0
+  },
+  {
+   "id": "seed-bombing-plantoid-blocker",
+   "progress": 40.0
+  },
+  {
+   "id": "toxic-kelp",
+   "progress": 20.0
+  },
+  {
+   "id": "venomous-insects",
+   "progress": 20.0
+  }
+ ],
+ "choices": [
+  {
+   "id": "pop_growth_evopred",
+   "weight": 20.0,
+   "dnaBonus": 0.0,
+   "dna": ""
+  },
+  {
+   "id": "pop_output_evopred",
+   "weight": 20.0,
+   "dnaBonus": 0.0,
+   "dna": ""
+  },
+  {
+   "id": "leader_evopred",
+   "weight": 20.0,
+   "dnaBonus": 0.0,
+   "dna": ""
+  },
+  {
+   "id": "habitability_evopred",
+   "weight": 20.0,
+   "dnaBonus": 0.0,
+   "dna": ""
+  },
+  {
+   "id": "upkeep_evopred",
+   "weight": 20.0,
+   "dnaBonus": 0.0,
+   "dna": ""
+  },
+  {
+   "id": "humanoid_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "humanoid"
+  },
+  {
+   "id": "mammalian_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "mammalian"
+  },
+  {
+   "id": "reptilian_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "reptilian"
+  },
+  {
+   "id": "avian_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "avian"
+  },
+  {
+   "id": "arthropoid_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "arthropoid"
+  },
+  {
+   "id": "molluscoid_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "molluscoid"
+  },
+  {
+   "id": "fungoid_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "fungoid"
+  },
+  {
+   "id": "plantoid_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "plantoid"
+  },
+  {
+   "id": "lithoid_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "lithoid"
+  },
+  {
+   "id": "necroid_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "necroid"
+  },
+  {
+   "id": "aquatic_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "aquatic"
+  },
+  {
+   "id": "toxoid_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "toxoid"
+  },
+  {
+   "id": "infernal_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "infernal"
+  },
+  {
+   "id": "psionic_evopred",
+   "weight": 0.0,
+   "dnaBonus": 30.0,
+   "dna": "psionic"
+  },
+  {
+   "id": "plasmic_evopred",
+   "weight": 0.0,
+   "dnaBonus": 60.0,
+   "dna": "plasmic"
+  },
+  {
+   "id": "leviathan_evo_pred",
+   "weight": 0.0,
+   "dnaBonus": 60.0,
+   "dna": ""
+  }
+ ],
+ "tier3Research": {
+  "mult": 24.0,
+  "min": 500.0,
+  "max": 1000000.0
+ },
+ "tier4Research": {
+  "mult": 48.0,
+  "min": 1000.0,
+  "max": 1000000.0
+ },
+ "consumeAllowed": {
+  "op": "and",
+  "args": [
+   {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "order"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-order"
+     },
+     {
+      "op": "has-ethic",
+      "value": "insular"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-insular"
+     },
+     {
+      "op": "has-ethic",
+      "value": "collective"
+     }
+    ]
+   },
+   {
+    "op": "not",
+    "arg": {
+     "op": "has-origin",
+     "value": "broken-shackles"
+    }
+   }
+  ]
+ },
+ "canHarvest": {
+  "op": "and",
+  "args": [
+   {
+    "op": "not",
+    "arg": {
+     "op": "machine-empire",
+     "value": true
+    }
+   },
+   {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-ascension-perk",
+       "value": "the-flesh-is-weak"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "organo-machine-interfacing"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "organo-machine-interfacing-assimilator"
+      },
+      {
+       "op": "has-origin",
+       "value": "cybernetic-creed"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "augmentation-bazaars"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "mind-over-matter"
+      },
+      {
+       "op": "has-origin",
+       "value": "shroudwalker-apprentice"
+      },
+      {
+       "op": "has-origin",
+       "value": "endbringers"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "chosen"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "hive-chosen"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "machine-chosen"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "corporate-chosen"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "synthetic-evolution"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "synthetic-age"
+      },
+      {
+       "op": "has-origin",
+       "value": "synthetic-fertility"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "apex": [
+  {
+   "id": "humanoid",
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "mammalian",
+   "modifiers": [
+    {
+     "key": "founder-growth",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "reptilian",
+   "modifiers": []
+  },
+  {
+   "id": "avian",
+   "modifiers": []
+  },
+  {
+   "id": "arthropoid",
+   "modifiers": []
+  },
+  {
+   "id": "molluscoid",
+   "modifiers": [
+    {
+     "key": "ship-sensor-range",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "fungoid",
+   "modifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "plantoid",
+   "modifiers": [
+    {
+     "key": "job-output:technician",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "lithoid",
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "necroid",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": -10
+    }
+   ]
+  },
+  {
+   "id": "aquatic",
+   "modifiers": []
+  },
+  {
+   "id": "toxoid",
+   "modifiers": []
+  },
+  {
+   "id": "infernal",
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "machine",
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.05
+    }
+   ]
+  }
+ ],
+ "hiveLinks": [
+  {
+   "from": "dune",
+   "days": 3600
+  },
+  {
+   "from": "ecumenopolis",
+   "days": 3600
+  },
+  {
+   "from": "garden",
+   "days": 3600
+  },
+  {
+   "from": "glacial",
+   "days": 3600
+  },
+  {
+   "from": "grassland",
+   "days": 3600
+  },
+  {
+   "from": "highland",
+   "days": 3600
+  },
+  {
+   "from": "jungle",
+   "days": 3600
+  },
+  {
+   "from": "machine",
+   "days": 3600
+  },
+  {
+   "from": "oceanic",
+   "days": 3600
+  },
+  {
+   "from": "relic",
+   "days": 3600
+  },
+  {
+   "from": "scrub",
+   "days": 3600
+  },
+  {
+   "from": "taiga",
+   "days": 3600
+  },
+  {
+   "from": "temperate",
+   "days": 3600
+  },
+  {
+   "from": "tomb",
+   "days": 3600
+  },
+  {
+   "from": "volcanic",
+   "days": 3600
+  }
+ ],
+ "hivePeriod": 1800,
+ "naturalClasses": [
+  "dune",
+  "garden",
+  "glacial",
+  "grassland",
+  "highland",
+  "jungle",
+  "oceanic",
+  "scrub",
+  "taiga",
+  "temperate",
+  "volcanic"
+ ],
+ "advancedTraditions": [
+  "cloning-somatic-synthesization",
+  "genetics-enhanced-expression",
+  "mutation-unnatural-selection",
+  "purity-exemplary-genetics"
+ ],
+ "speciesTypes": [
+  "humanoid",
+  "mammalian",
+  "reptilian",
+  "avian",
+  "arthropoid",
+  "molluscoid",
+  "fungoid",
+  "plantoid",
+  "lithoid",
+  "necroid",
+  "aquatic",
+  "toxoid",
+  "psionic",
+  "infernal"
+ ],
+ "approaches": [
+  "consume",
+  "incorporate",
+  "synthesize"
+ ]
+}

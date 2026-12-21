@@ -1,0 +1,644 @@
+{
+ "classes": [
+  {
+   "id": "a",
+   "bodies": [
+    "star-a"
+   ],
+   "spawnOdds": 10,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "temperate": 0.4,
+    "dune": 0.4,
+    "jungle": 0.4,
+    "scrub": 0.4,
+    "oceanic": 0.4,
+    "taiga": 0.4,
+    "glacial": 0.4,
+    "highland": 0.4,
+    "grassland": 0.4
+   },
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "b",
+   "bodies": [
+    "star-b"
+   ],
+   "spawnOdds": 10,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "temperate": 0.4,
+    "dune": 0.4,
+    "jungle": 0.4,
+    "scrub": 0.4,
+    "oceanic": 0.4,
+    "taiga": 0.4,
+    "glacial": 0.4,
+    "highland": 0.4,
+    "grassland": 0.4
+   },
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "binary-1",
+   "bodies": [
+    "star-a",
+    "pulsar"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "dune": 0,
+    "jungle": 0,
+    "scrub": 0,
+    "temperate": 0,
+    "oceanic": 0,
+    "taiga": 0,
+    "glacial": 0,
+    "garden": 0,
+    "highland": 0,
+    "grassland": 0
+   },
+   "environmentalHazard": true,
+   "modifiers": [
+    {
+     "key": "ship-shield",
+     "value": -1.0
+    }
+   ]
+  },
+  {
+   "id": "binary-10",
+   "bodies": [
+    "star-a",
+    "star-brown-dwarf"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "binary-2",
+   "bodies": [
+    "star-b",
+    "neutron-star"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "dune": 0,
+    "jungle": 0,
+    "scrub": 0,
+    "temperate": 0,
+    "oceanic": 0,
+    "taiga": 0,
+    "glacial": 0,
+    "garden": 0,
+    "highland": 0,
+    "grassland": 0
+   },
+   "environmentalHazard": true,
+   "modifiers": [
+    {
+     "key": "ship-speed",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "binary-3",
+   "bodies": [
+    "star-red-giant",
+    "star-b"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "dune": 0,
+    "jungle": 0,
+    "scrub": 0,
+    "temperate": 0,
+    "oceanic": 0,
+    "taiga": 0,
+    "glacial": 0,
+    "garden": 0,
+    "highland": 0,
+    "grassland": 0
+   },
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "binary-4",
+   "bodies": [
+    "star-red-giant",
+    "star-f"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "dune": 0,
+    "jungle": 0,
+    "scrub": 0,
+    "temperate": 0,
+    "oceanic": 0,
+    "taiga": 0,
+    "glacial": 0,
+    "garden": 0,
+    "highland": 0,
+    "grassland": 0
+   },
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "binary-5",
+   "bodies": [
+    "star-b",
+    "star-b"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "binary-6",
+   "bodies": [
+    "star-m",
+    "star-g"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "binary-7",
+   "bodies": [
+    "star-k",
+    "star-f"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "binary-8",
+   "bodies": [
+    "star-g",
+    "star-f"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "binary-9",
+   "bodies": [
+    "star-a",
+    "star-f"
+   ],
+   "spawnOdds": 5,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "black-hole",
+   "bodies": [
+    "black-hole"
+   ],
+   "spawnOdds": 0.8,
+   "numPlanets": {
+    "min": 1,
+    "max": 4
+   },
+   "planetOdds": {
+    "gas-giant": 0,
+    "dune": 0,
+    "jungle": 0,
+    "scrub": 0,
+    "temperate": 0,
+    "oceanic": 0,
+    "taiga": 0,
+    "glacial": 0,
+    "garden": 0,
+    "highland": 0,
+    "grassland": 0
+   },
+   "environmentalHazard": true,
+   "modifiers": [
+    {
+     "key": "ship-disengage",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "brown-dwarf",
+   "bodies": [
+    "star-brown-dwarf"
+   ],
+   "spawnOdds": 10,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "temperate": 0.3,
+    "dune": 0.3,
+    "jungle": 0.3,
+    "scrub": 0.3,
+    "oceanic": 0.3,
+    "taiga": 0.3,
+    "glacial": 0.3,
+    "highland": 0.3,
+    "grassland": 0.3
+   },
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "f",
+   "bodies": [
+    "star-f"
+   ],
+   "spawnOdds": 15,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "g",
+   "bodies": [
+    "star-g"
+   ],
+   "spawnOdds": 30,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "k",
+   "bodies": [
+    "star-k"
+   ],
+   "spawnOdds": 20,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "m",
+   "bodies": [
+    "star-m"
+   ],
+   "spawnOdds": 20,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "temperate": 0.3,
+    "dune": 0.3,
+    "jungle": 0.3,
+    "scrub": 0.3,
+    "oceanic": 0.3,
+    "taiga": 0.3,
+    "glacial": 0.3,
+    "highland": 0.3,
+    "grassland": 0.3
+   },
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "neutron-star",
+   "bodies": [
+    "neutron-star"
+   ],
+   "spawnOdds": 0.4,
+   "numPlanets": {
+    "min": 1,
+    "max": 4
+   },
+   "planetOdds": {
+    "dune": 0,
+    "jungle": 0,
+    "scrub": 0,
+    "temperate": 0,
+    "oceanic": 0,
+    "taiga": 0,
+    "glacial": 0,
+    "garden": 0,
+    "highland": 0,
+    "grassland": 0
+   },
+   "environmentalHazard": true,
+   "modifiers": [
+    {
+     "key": "ship-speed",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "pulsar",
+   "bodies": [
+    "pulsar"
+   ],
+   "spawnOdds": 0.4,
+   "numPlanets": {
+    "min": 1,
+    "max": 4
+   },
+   "planetOdds": {
+    "dune": 0,
+    "jungle": 0,
+    "scrub": 0,
+    "temperate": 0,
+    "oceanic": 0,
+    "taiga": 0,
+    "glacial": 0,
+    "garden": 0,
+    "highland": 0,
+    "grassland": 0
+   },
+   "environmentalHazard": true,
+   "modifiers": [
+    {
+     "key": "ship-shield",
+     "value": -1.0
+    }
+   ]
+  },
+  {
+   "id": "quaternary-1",
+   "bodies": [
+    "star-f",
+    "star-f",
+    "star-f",
+    "star-g"
+   ],
+   "spawnOdds": 0,
+   "numPlanets": {
+    "min": 0,
+    "max": 0
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "red-giant",
+   "bodies": [
+    "star-red-giant"
+   ],
+   "spawnOdds": 20,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {
+    "temperate": 0.075,
+    "dune": 0.075,
+    "jungle": 0.075,
+    "scrub": 0.075,
+    "oceanic": 0.075,
+    "taiga": 0.075,
+    "glacial": 0.075,
+    "highland": 0.075,
+    "grassland": 0.075
+   },
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "trinary-1",
+   "bodies": [
+    "star-g",
+    "star-m",
+    "star-k"
+   ],
+   "spawnOdds": 30,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "trinary-2",
+   "bodies": [
+    "star-b",
+    "star-a",
+    "star-f"
+   ],
+   "spawnOdds": 30,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "trinary-3",
+   "bodies": [
+    "star-k",
+    "star-f",
+    "star-g"
+   ],
+   "spawnOdds": 30,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  },
+  {
+   "id": "trinary-4",
+   "bodies": [
+    "star-b",
+    "star-k",
+    "star-brown-dwarf"
+   ],
+   "spawnOdds": 30,
+   "numPlanets": {
+    "min": 4,
+    "max": 10
+   },
+   "planetOdds": {},
+   "environmentalHazard": false,
+   "modifiers": []
+  }
+ ],
+ "randomizers": [
+  {
+   "id": "all",
+   "stars": [
+    "a",
+    "b",
+    "f",
+    "g",
+    "k",
+    "m",
+    "red-giant",
+    "brown-dwarf",
+    "black-hole",
+    "neutron-star",
+    "pulsar"
+   ]
+  },
+  {
+   "id": "binary",
+   "stars": [
+    "binary-1",
+    "binary-2",
+    "binary-3",
+    "binary-4",
+    "binary-5",
+    "binary-6",
+    "binary-7",
+    "binary-8",
+    "binary-9",
+    "binary-10"
+   ]
+  },
+  {
+   "id": "binary-starting",
+   "stars": [
+    "binary-5",
+    "binary-6",
+    "binary-7",
+    "binary-8",
+    "binary-9",
+    "binary-10"
+   ]
+  },
+  {
+   "id": "dwarf",
+   "stars": [
+    "f",
+    "g",
+    "k",
+    "m",
+    "brown-dwarf"
+   ]
+  },
+  {
+   "id": "red",
+   "stars": [
+    "k",
+    "m",
+    "red-giant"
+   ]
+  },
+  {
+   "id": "special",
+   "stars": [
+    "black-hole",
+    "neutron-star",
+    "pulsar"
+   ]
+  },
+  {
+   "id": "standard",
+   "stars": [
+    "a",
+    "b",
+    "f",
+    "g",
+    "k",
+    "m",
+    "red-giant"
+   ]
+  },
+  {
+   "id": "starting",
+   "stars": [
+    "a",
+    "b",
+    "f",
+    "g",
+    "k",
+    "m"
+   ]
+  },
+  {
+   "id": "trinary",
+   "stars": [
+    "trinary-1",
+    "trinary-2",
+    "trinary-3",
+    "trinary-4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "shapes": [
+  {
+   "id": "bar",
+   "coreRadiusPerc": 0.22,
+   "numStarsCorePerc": 0.0,
+   "starsMinDist": 10.0,
+   "numArms": 2,
+   "countries": {
+    "idealSqDistBetween": 5625,
+    "minSqDistBetween": 2500
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 15625,
+    "minSqDistBetween": 5625
+   },
+   "arms": {
+    "tightnessWinding": 0.3,
+    "width": 100.0,
+    "fuzz": 30.0,
+    "separation": 180.0
+   }
+  },
+  {
+   "id": "cartwheel",
+   "coreRadiusPerc": 0.3,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 7.0,
+   "numArms": 3,
+   "countries": {
+    "idealSqDistBetween": 3600,
+    "minSqDistBetween": 1600
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 10000,
+    "minSqDistBetween": 3600
+   },
+   "arms": {
+    "tightnessWinding": 1.02,
+    "width": 45.0,
+    "fuzz": 20.0,
+    "separation": 120.0
+   },
+   "ring": {
+    "width": 0.5,
+    "offset": 0.32
+   }
+  },
+  {
+   "id": "elliptical",
+   "coreRadiusPerc": 0.25,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 10.0,
+   "countries": {
+    "idealSqDistBetween": 5625,
+    "minSqDistBetween": 2500
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 15625,
+    "minSqDistBetween": 5625
+   }
+  },
+  {
+   "id": "ring",
+   "coreRadiusPerc": 0.2,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 10.0,
+   "countries": {
+    "idealSqDistBetween": 5625,
+    "minSqDistBetween": 2500
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 15625,
+    "minSqDistBetween": 5625
+   },
+   "ring": {
+    "width": 0.5,
+    "offset": 0.4
+   }
+  },
+  {
+   "id": "spiral_2",
+   "coreRadiusPerc": 0.3,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 10.0,
+   "numArms": 2,
+   "countries": {
+    "idealSqDistBetween": 5625,
+    "minSqDistBetween": 2500
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 15625,
+    "minSqDistBetween": 5625
+   },
+   "arms": {
+    "tightnessWinding": 1.1,
+    "width": 80.0,
+    "fuzz": 25.0,
+    "separation": 180.0
+   }
+  },
+  {
+   "id": "spiral_3",
+   "coreRadiusPerc": 0.3,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 10.0,
+   "numArms": 3,
+   "countries": {
+    "idealSqDistBetween": 5625,
+    "minSqDistBetween": 2500
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 15625,
+    "minSqDistBetween": 5625
+   },
+   "arms": {
+    "tightnessWinding": 0.85,
+    "width": 60.0,
+    "fuzz": 15.0,
+    "separation": 120.0
+   }
+  },
+  {
+   "id": "spiral_4",
+   "coreRadiusPerc": 0.3,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 10.0,
+   "numArms": 4,
+   "countries": {
+    "idealSqDistBetween": 5625,
+    "minSqDistBetween": 2500
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 15625,
+    "minSqDistBetween": 5625
+   },
+   "arms": {
+    "tightnessWinding": 0.7,
+    "width": 40.0,
+    "fuzz": 10.0,
+    "separation": 90.0
+   }
+  },
+  {
+   "id": "spiral_6",
+   "coreRadiusPerc": 0.25,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 10.0,
+   "numArms": 6,
+   "countries": {
+    "idealSqDistBetween": 5625,
+    "minSqDistBetween": 2500
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 15625,
+    "minSqDistBetween": 5625
+   },
+   "arms": {
+    "tightnessWinding": 0.5,
+    "width": 20.0,
+    "fuzz": 7.0,
+    "separation": 60.0
+   }
+  },
+  {
+   "id": "spoked",
+   "coreRadiusPerc": 0.2,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 8.0,
+   "numArms": 7,
+   "countries": {
+    "idealSqDistBetween": 4225,
+    "minSqDistBetween": 2025
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 12100,
+    "minSqDistBetween": 4225
+   },
+   "arms": {
+    "tightnessWinding": 0.0,
+    "width": 22.0,
+    "fuzz": 10.0,
+    "separation": 51.4
+   }
+  },
+  {
+   "id": "starburst",
+   "coreRadiusPerc": 0.25,
+   "numStarsCorePerc": 0,
+   "starsMinDist": 8.5,
+   "numArms": 3,
+   "countries": {
+    "idealSqDistBetween": 4225,
+    "minSqDistBetween": 2025
+   },
+   "fallenEmpires": {
+    "idealSqDistBetween": 12100,
+    "minSqDistBetween": 4225
+   },
+   "arms": {
+    "tightnessWinding": 0.6,
+    "width": 35.0,
+    "fuzz": 12.0,
+    "separation": 80.0
+   }
+  }
+ ]
+}

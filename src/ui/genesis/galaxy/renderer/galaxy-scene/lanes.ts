@@ -20,7 +20,7 @@ const DENSE_LANE_MIN_WIDTH_PX = 1.5
  * density-based thickness scaling (see density-scale.ts) would otherwise be
  * invisible. */
 export function buildGalaxyLanes(
-	galaxy: Galaxy,
+	galaxy: Pick<Galaxy, "lanes" | "laneCount" | "r_xy" | "numSystems">,
 	resolution: readonly [number, number],
 ): LineSegments2 {
 	const { laneCount, lanes, r_xy, numSystems } = galaxy

@@ -1,0 +1,568 @@
+{
+ "civic:ancient-caches-of-technology": [
+  {
+   "key": "bonus_automated_workforce_mult",
+   "value": 5.0
+  }
+ ],
+ "civic:barbaric-despoilers": [
+  {
+   "condition": "Overlord",
+   "key": "country_enclave_capacity_add",
+   "value": 1
+  }
+ ],
+ "civic:beacon-of-liberty": [
+  {
+   "condition": "Biogenesis",
+   "key": "operation_smuggle_pops_difficulty_add",
+   "value": -1
+  }
+ ],
+ "civic:beastmasters": [
+  {
+   "key": "starbase_shipyard_artificial_build_cost_mult",
+   "value": 2.0
+  },
+  {
+   "key": "ship_military_artificial_upkeep_mult",
+   "value": 2.0
+  },
+  {
+   "key": "space_fauna_ship_cost_mult",
+   "value": -0.15
+  },
+  {
+   "key": "space_fauna_ship_upkeep_mult",
+   "value": -0.1
+  }
+ ],
+ "civic:byzantine-bureaucracy": [
+  {
+   "key": "planet_bureaucrats_stability_produces_add",
+   "value": 1
+  }
+ ],
+ "civic:corporate-beastmasters": [
+  {
+   "key": "starbase_shipyard_artificial_build_cost_mult",
+   "value": 2.0
+  },
+  {
+   "key": "ship_military_artificial_upkeep_mult",
+   "value": 2.0
+  },
+  {
+   "key": "space_fauna_ship_cost_mult",
+   "value": -0.15
+  },
+  {
+   "key": "space_fauna_ship_upkeep_mult",
+   "value": -0.1
+  }
+ ],
+ "civic:corporate-galvanic-symbiosis": [
+  {
+   "key": "planet_building_refund_mult",
+   "value": 0.75
+  }
+ ],
+ "civic:corporate-scavengers": [
+  {
+   "key": "planet_building_refund_mult",
+   "value": 0.1
+  },
+  {
+   "key": "megastructure_dismantle_refund_mult",
+   "value": 0.1
+  }
+ ],
+ "civic:crusader-spirit-corporate": [
+  {
+   "condition": "Overlord",
+   "key": "country_enclave_capacity_add",
+   "value": 1
+  }
+ ],
+ "civic:dystopian-society": [
+  {
+   "condition": "Force Of Will",
+   "key": "civic_dystopian_society_ideological_reach",
+   "value": 15
+  }
+ ],
+ "civic:eager-explorers": [
+  {
+   "condition": "Astral Planes",
+   "key": "country_astral_rift_speed_mult",
+   "value": 0.05
+  }
+ ],
+ "civic:fanatic-purifiers": [
+  {
+   "key": "planet_purge_jobs_unity_produces_add",
+   "value": 1
+  }
+ ],
+ "civic:feudal-realm": [
+  {
+   "key": "country_naval_capacity_contribution_from_subjects_mult",
+   "value": 0.05
+  },
+  {
+   "key": "divided_patrongage_max_subjects",
+   "value": 1
+  },
+  {
+   "key": "country_subject_acceptance_add",
+   "value": 25
+  }
+ ],
+ "civic:flight-schools": [
+  {
+   "key": "weapon_type_strike_craft_speed_mult",
+   "value": 0.1
+  }
+ ],
+ "civic:franchising": [
+  {
+   "key": "divided_patrongage_max_subjects",
+   "value": 1
+  },
+  {
+   "condition": "Overlord",
+   "key": "subject_holding_owner_max_buildings_add",
+   "value": 1
+  },
+  {
+   "condition": "Overlord",
+   "key": "specialist_subject_conversion_time_mult",
+   "value": -0.33
+  }
+ ],
+ "civic:galvanic-symbiosis": [
+  {
+   "key": "planet_building_refund_mult",
+   "value": 0.75
+  }
+ ],
+ "civic:great-khans-vision": [
+  {
+   "key": "ship_damage_reduction_mult",
+   "value": 0.1
+  },
+  {
+   "key": "ship_damage_against_starbases_mult",
+   "value": 0.5
+  }
+ ],
+ "civic:hive-beastmasters": [
+  {
+   "key": "starbase_shipyard_artificial_build_cost_mult",
+   "value": 2.0
+  },
+  {
+   "key": "ship_military_artificial_upkeep_mult",
+   "value": 2.0
+  },
+  {
+   "key": "space_fauna_ship_cost_mult",
+   "value": -0.15
+  },
+  {
+   "key": "space_fauna_ship_upkeep_mult",
+   "value": -0.1
+  }
+ ],
+ "civic:hive-bodysnatcher": [
+  {
+   "key": "operation_smuggle_pops_difficulty_add",
+   "value": -2
+  }
+ ],
+ "civic:hive-cordyceptic-drones": [
+  {
+   "key": "attached_space_fauna_component_damage_mult",
+   "value": 0.5
+  },
+  {
+   "key": "attached_space_fauna_component_fire_rate_mult",
+   "value": 0.5
+  },
+  {
+   "key": "space_fauna_ship_damage_mult",
+   "value": 0.1
+  }
+ ],
+ "civic:hive-devouring-swarm": [
+  {
+   "key": "planet_purge_jobs_society_research_produces_add",
+   "value": 1
+  }
+ ],
+ "civic:hive-familiar-face": [
+  {
+   "key": "espionage_operation_difficulty_add",
+   "value": -2
+  }
+ ],
+ "civic:hive-galvanic-symbiosis": [
+  {
+   "key": "planet_building_refund_mult",
+   "value": 0.75
+  }
+ ],
+ "civic:hive-natural-design": [
+  {
+   "condition": "Non-wilderness empire",
+   "key": "planet_pop_assemblers_society_research_produces_add",
+   "value": 0.5
+  },
+  {
+   "condition": "wilderness empire",
+   "key": "planet_pop_assemblers_society_research_produces_add",
+   "value": 0.75
+  }
+ ],
+ "civic:hive-natural-neural-network": [
+  {
+   "condition": "Non-wilderness empire",
+   "key": "planet_maintenance_drones_physics_research_produces_add",
+   "value": 0.1
+  },
+  {
+   "condition": "Non-wilderness empire",
+   "key": "planet_maintenance_drones_society_research_produces_add",
+   "value": 0.1
+  },
+  {
+   "condition": "Non-wilderness empire",
+   "key": "planet_maintenance_drones_engineering_research_produces_add",
+   "value": 0.1
+  },
+  {
+   "condition": "Non-wilderness empire",
+   "key": "planet_maintenance_drones_unity_produces_add",
+   "value": 0.1
+  },
+  {
+   "condition": "Non-wilderness empire",
+   "key": "planet_maintenance_drones_minerals_upkeep_add",
+   "value": 0.2
+  }
+ ],
+ "civic:hive-strength-of-legions": [
+  {
+   "key": "army_starting_experience_add",
+   "value": 100
+  }
+ ],
+ "civic:indentured-assets": [
+  {
+   "key": "pop_slave_bonus_workforce_mult",
+   "value": 0.15
+  }
+ ],
+ "civic:individual-machine-predictive-analysis": [
+  {
+   "key": "councilor_research_exp_gain",
+   "value": 0.1
+  }
+ ],
+ "civic:lethargic-leadership": [
+  {
+   "key": "country_civics_influence_upkeep_add",
+   "value": 1
+  }
+ ],
+ "civic:machine-astromining-drones": [
+  {
+   "condition": "Non-nomadic",
+   "key": "stations_cost_mult",
+   "value": -0.5
+  },
+  {
+   "condition": "nomadic",
+   "key": "starbase_collected_system_resources_mult",
+   "value": 0.5
+  },
+  {
+   "condition": "nomadic",
+   "key": "megastructure_waystation_megastructure_build_speed_mult",
+   "value": 0.5
+  }
+ ],
+ "civic:machine-beastmasters": [
+  {
+   "key": "artificial_ship_naval_cap_usage_mult",
+   "value": 2.0
+  },
+  {
+   "key": "space_fauna_ship_cost_mult",
+   "value": -0.15
+  },
+  {
+   "key": "space_fauna_ship_upkeep_mult",
+   "value": -0.1
+  }
+ ],
+ "civic:machine-exploration-protocol": [
+  {
+   "key": "station_observers_unity_produces_add",
+   "value": 3
+  }
+ ],
+ "civic:machine-galvanic-symbiosis": [
+  {
+   "key": "planet_building_refund_mult",
+   "value": 0.75
+  }
+ ],
+ "civic:machine-maintenance-protocols": [
+  {
+   "key": "planet_maintenance_drones_unity_produces_add",
+   "value": 1
+  }
+ ],
+ "civic:machine-obsessional-directive": [
+  {
+   "key": "pop_artisan_drone_bonus_workforce_mult",
+   "value": 0.15
+  }
+ ],
+ "civic:machine-stalwart-network": [
+  {
+   "key": "defensive_stations_tracking_add",
+   "value": 10
+  }
+ ],
+ "civic:machine-tactical-algorithms": [
+  {
+   "key": "add_base_country_intel",
+   "value": 20
+  },
+  {
+   "condition": "Overlord",
+   "key": "country_enclave_capacity_add",
+   "value": 1
+  }
+ ],
+ "civic:media-conglomerate": [
+  {
+   "key": "faction_demands_met_mult",
+   "value": 0.25
+  },
+  {
+   "key": "faction_demands_unmet_mult",
+   "value": 0.5
+  }
+ ],
+ "civic:nationalistic-zeal": [
+  {
+   "key": "diplo_weight_rivals_mult",
+   "value": 0.05
+  }
+ ],
+ "civic:naval-contractors": [
+  {
+   "condition": "Overlord",
+   "key": "country_enclave_capacity_add",
+   "value": 2
+  }
+ ],
+ "civic:parliamentary-system": [
+  {
+   "key": "faction_demands_unmet_mult",
+   "value": 0.5
+  }
+ ],
+ "civic:pompous-purists": [
+  {
+   "key": "diplo_weight_opposing_mult",
+   "value": 0.15
+  }
+ ],
+ "civic:private-military-companies": [
+  {
+   "key": "army_starting_experience_add",
+   "value": 100
+  },
+  {
+   "condition": "Overlord",
+   "key": "country_enclave_capacity_add",
+   "value": 1
+  }
+ ],
+ "civic:pyrolatry": [
+  {
+   "key": "low_habitability_bureaucrat_bonus_workforce_mult",
+   "value": 0.25
+  }
+ ],
+ "civic:scavengers": [
+  {
+   "key": "planet_building_refund_mult",
+   "value": 0.1
+  },
+  {
+   "key": "megastructure_dismantle_refund_mult",
+   "value": 0.1
+  }
+ ],
+ "civic:secret-societies": [
+  {
+   "key": "proxy_war_cost_mult",
+   "value": -0.25
+  }
+ ],
+ "civic:secret-societies-corporate": [
+  {
+   "key": "proxy_war_cost_mult",
+   "value": -0.25
+  }
+ ],
+ "civic:shadow-council": [
+  {
+   "key": "country_election_cost_mult",
+   "value": -0.75
+  }
+ ],
+ "civic:shared-burden": [
+  {
+   "condition": "Force Of Will",
+   "key": "civic_shared_burden_ideological_reach",
+   "value": 8
+  }
+ ],
+ "civic:slaver-guilds": [
+  {
+   "key": "pop_slave_bonus_workforce_mult",
+   "value": 0.15
+  }
+ ],
+ "civic:tankbound": [
+  {
+   "key": "planet_automated_jobs_upkeep_mult",
+   "value": -0.25
+  }
+ ],
+ "civic:tankbound-corporate": [
+  {
+   "key": "planet_automated_jobs_upkeep_mult",
+   "value": -0.25
+  }
+ ],
+ "civic:trading-posts": [
+  {
+   "key": "starbase_buildings_trade_produces_add",
+   "value": 2
+  }
+ ],
+ "civic:twisted-experimenters": [
+  {
+   "key": "crime_experiment_engineer_bonus_workforce_mult",
+   "value": 0.1
+  }
+ ],
+ "civic:twisted-experimenters-corporate": [
+  {
+   "key": "crime_experiment_engineer_bonus_workforce_mult",
+   "value": 0.1
+  }
+ ],
+ "civic:twisted-experimenters-hive-mind": [
+  {
+   "key": "crime_experiment_engineer_bonus_workforce_mult",
+   "value": 0.1
+  }
+ ],
+ "civic:warrior-culture": [
+  {
+   "condition": "Overlord",
+   "key": "country_enclave_capacity_add",
+   "value": 1
+  }
+ ],
+ "origin:default-nomads": [
+  {
+   "key": "arkship_action_speed",
+   "value": 0.2
+  },
+  {
+   "key": "megastructure_waystation_megastructure_build_speed_mult",
+   "value": 0.2
+  }
+ ],
+ "origin:mindwardens": [
+  {
+   "key": "damage_vs_psionic_empires_mult",
+   "value": 0.25
+  },
+  {
+   "key": "evasion_vs_psionic_empires_mult",
+   "value": 0.25
+  }
+ ],
+ "origin:payback": [
+  {
+   "key": "damage_vs_superior_empires_mult",
+   "value": 0.15
+  }
+ ],
+ "origin:primal-calling": [
+  {
+   "key": "ship_damage_against_space_fauna_mult",
+   "value": 0.15
+  },
+  {
+   "key": "space_fauna_ship_armor_mult",
+   "value": 0.15
+  },
+  {
+   "key": "space_fauna_ship_speed_mult",
+   "value": 0.1
+  },
+  {
+   "key": "gravity_snare_cooldown_mult",
+   "value": -0.25
+  }
+ ],
+ "origin:star-slingshot": [
+  {
+   "key": "catapult_spread_mult",
+   "value": 0.5
+  }
+ ],
+ "origin:subterranean": [
+  {
+   "key": "planet_storm_devastation_mult",
+   "value": -0.25
+  }
+ ],
+ "origin:subterranean-machines": [
+  {
+   "key": "planet_storm_devastation_mult",
+   "value": -0.25
+  }
+ ],
+ "origin:void-dwellers": [
+  {
+   "key": "habitat_districts_minor_add",
+   "value": 0.25
+  },
+  {
+   "key": "habitat_district_jobs_mult",
+   "value": 0.5
+  }
+ ],
+ "origin:void-machines": [
+  {
+   "key": "habitat_districts_minor_add",
+   "value": 0.25
+  },
+  {
+   "key": "habitat_district_jobs_mult",
+   "value": 0.5
+  }
+ ]
+}

@@ -1,0 +1,1394 @@
+{
+ "anomalyLevels": [
+  {
+   "id": 1,
+   "weight": 21
+  },
+  {
+   "id": 2,
+   "weight": 27
+  },
+  {
+   "id": 3,
+   "weight": 30
+  },
+  {
+   "id": 4,
+   "weight": 12
+  },
+  {
+   "id": 5,
+   "weight": 14
+  },
+  {
+   "id": 6,
+   "weight": 7
+  },
+  {
+   "id": 7,
+   "weight": 7
+  },
+  {
+   "id": 8,
+   "weight": 2
+  },
+  {
+   "id": 9,
+   "weight": 0
+  },
+  {
+   "id": 10,
+   "weight": 0
+  }
+ ],
+ "researchDays": [
+  {
+   "id": 9,
+   "days": 20
+  },
+  {
+   "id": 8,
+   "days": 24
+  },
+  {
+   "id": 7,
+   "days": 30
+  },
+  {
+   "id": 6,
+   "days": 35
+  },
+  {
+   "id": 5,
+   "days": 45
+  },
+  {
+   "id": 4,
+   "days": 55
+  },
+  {
+   "id": 3,
+   "days": 65
+  },
+  {
+   "id": 2,
+   "days": 80
+  },
+  {
+   "id": 1,
+   "days": 100
+  },
+  {
+   "id": 0,
+   "days": 120
+  },
+  {
+   "id": -1,
+   "days": 180
+  },
+  {
+   "id": -2,
+   "days": 300
+  },
+  {
+   "id": -3,
+   "days": 540
+  },
+  {
+   "id": -4,
+   "days": 720
+  },
+  {
+   "id": -5,
+   "days": 1080
+  },
+  {
+   "id": -6,
+   "days": 1440
+  },
+  {
+   "id": -7,
+   "days": 2160
+  },
+  {
+   "id": -8,
+   "days": 2880
+  },
+  {
+   "id": -9,
+   "days": 5760
+  }
+ ],
+ "sites": [
+  {
+   "id": "site-001",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-002",
+   "stages": 5,
+   "difficulties": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "site-003",
+   "stages": 5,
+   "difficulties": [
+    2,
+    4,
+    4,
+    6,
+    5
+   ]
+  },
+  {
+   "id": "site-004",
+   "stages": 5,
+   "difficulties": [
+    1,
+    2,
+    2,
+    5,
+    8
+   ]
+  },
+  {
+   "id": "site-005",
+   "stages": 4,
+   "difficulties": [
+    2,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "id": "site-006",
+   "stages": 5,
+   "difficulties": [
+    3,
+    3,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-007",
+   "stages": 5,
+   "difficulties": [
+    2.0,
+    3,
+    3.0,
+    4,
+    2
+   ]
+  },
+  {
+   "id": "site-008",
+   "stages": 5,
+   "difficulties": [
+    2.5,
+    3,
+    3,
+    5,
+    6.0
+   ]
+  },
+  {
+   "id": "site-009",
+   "stages": 4,
+   "difficulties": [
+    9,
+    8,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "site-010",
+   "stages": 5,
+   "difficulties": [
+    3,
+    3,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "site-011",
+   "stages": 3,
+   "difficulties": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "site-012",
+   "stages": 2,
+   "difficulties": [
+    2,
+    2
+   ]
+  },
+  {
+   "id": "site-013",
+   "stages": 2,
+   "difficulties": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "site-014",
+   "stages": 2,
+   "difficulties": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-015",
+   "stages": 3,
+   "difficulties": [
+    4,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-016",
+   "stages": 5,
+   "difficulties": [
+    4,
+    5,
+    5,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "site-017",
+   "stages": 2,
+   "difficulties": [
+    2,
+    2
+   ]
+  },
+  {
+   "id": "site-018",
+   "stages": 3,
+   "difficulties": [
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "site-019",
+   "stages": 4,
+   "difficulties": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "site-020",
+   "stages": 2,
+   "difficulties": [
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-021",
+   "stages": 4,
+   "difficulties": [
+    4,
+    5,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "site-022",
+   "stages": 4,
+   "difficulties": [
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-023",
+   "stages": 5,
+   "difficulties": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "site-024",
+   "stages": 6,
+   "difficulties": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "site-025",
+   "stages": 3,
+   "difficulties": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-026",
+   "stages": 4,
+   "difficulties": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "site-027",
+   "stages": 4,
+   "difficulties": [
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-028",
+   "stages": 3,
+   "difficulties": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-029",
+   "stages": 6,
+   "difficulties": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "site-030",
+   "stages": 2,
+   "difficulties": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-031",
+   "stages": 4,
+   "difficulties": [
+    2,
+    4,
+    4,
+    3
+   ]
+  },
+  {
+   "id": "site-032",
+   "stages": 3,
+   "difficulties": [
+    4,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "site-033",
+   "stages": 3,
+   "difficulties": [
+    5,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-034",
+   "stages": 3,
+   "difficulties": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "site-035",
+   "stages": 3,
+   "difficulties": [
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "site-036",
+   "stages": 2,
+   "difficulties": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-037",
+   "stages": 4,
+   "difficulties": [
+    3,
+    5,
+    3,
+    7
+   ]
+  },
+  {
+   "id": "site-038",
+   "stages": 3,
+   "difficulties": [
+    4,
+    5,
+    3
+   ]
+  },
+  {
+   "id": "site-039",
+   "stages": 3,
+   "difficulties": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "site-040",
+   "stages": 4,
+   "difficulties": [
+    4,
+    4,
+    5,
+    2
+   ]
+  },
+  {
+   "id": "site-041",
+   "stages": 6,
+   "difficulties": [
+    2,
+    4,
+    4,
+    5,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "site-042",
+   "stages": 3,
+   "difficulties": [
+    4,
+    5,
+    3
+   ]
+  },
+  {
+   "id": "site-043",
+   "stages": 3,
+   "difficulties": [
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "site-044",
+   "stages": 3,
+   "difficulties": [
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "site-045",
+   "stages": 2,
+   "difficulties": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "site-046",
+   "stages": 3,
+   "difficulties": [
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "site-047",
+   "stages": 3,
+   "difficulties": [
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "site-048",
+   "stages": 5,
+   "difficulties": [
+    2,
+    2,
+    3,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "site-049",
+   "stages": 2,
+   "difficulties": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "site-050",
+   "stages": 6,
+   "difficulties": [
+    3,
+    3,
+    4,
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-051",
+   "stages": 3,
+   "difficulties": [
+    4,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "site-052",
+   "stages": 2,
+   "difficulties": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "site-053",
+   "stages": 3,
+   "difficulties": [
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "site-054",
+   "stages": 3,
+   "difficulties": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "site-055",
+   "stages": 3,
+   "difficulties": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "site-056",
+   "stages": 3,
+   "difficulties": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "site-057",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "site-058",
+   "stages": 4,
+   "difficulties": [
+    3,
+    1,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "site-059",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "site-060",
+   "stages": 5,
+   "difficulties": [
+    2,
+    2,
+    3,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-061",
+   "stages": 5,
+   "difficulties": [
+    1,
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "id": "site-062",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    2,
+    6
+   ]
+  },
+  {
+   "id": "site-063",
+   "stages": 3,
+   "difficulties": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-064",
+   "stages": 5,
+   "difficulties": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "site-065",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "site-066",
+   "stages": 4,
+   "difficulties": [
+    3,
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "id": "site-067",
+   "stages": 3,
+   "difficulties": [
+    4,
+    2,
+    5
+   ]
+  },
+  {
+   "id": "site-068",
+   "stages": 4,
+   "difficulties": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "site-069",
+   "stages": 4,
+   "difficulties": [
+    -2,
+    1,
+    -1,
+    1
+   ]
+  },
+  {
+   "id": "site-070",
+   "stages": 4,
+   "difficulties": [
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "site-071",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "site-072",
+   "stages": 2,
+   "difficulties": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "site-073",
+   "stages": 4,
+   "difficulties": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "site-074",
+   "stages": 4,
+   "difficulties": [
+    1,
+    1,
+    -2,
+    1
+   ]
+  },
+  {
+   "id": "site-075",
+   "stages": 4,
+   "difficulties": [
+    1,
+    -1,
+    1,
+    -1
+   ]
+  },
+  {
+   "id": "site-076",
+   "stages": 2,
+   "difficulties": [
+    -1,
+    2
+   ]
+  },
+  {
+   "id": "site-077",
+   "stages": 2,
+   "difficulties": [
+    -1,
+    1
+   ]
+  },
+  {
+   "id": "site-078",
+   "stages": 4,
+   "difficulties": [
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-079",
+   "stages": 4,
+   "difficulties": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-080",
+   "stages": 2,
+   "difficulties": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "site-081",
+   "stages": 6,
+   "difficulties": [
+    1,
+    2,
+    2,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "site-082",
+   "stages": 3,
+   "difficulties": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-083",
+   "stages": 4,
+   "difficulties": [
+    4,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "id": "site-084",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "site-085",
+   "stages": 5,
+   "difficulties": [
+    1,
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "id": "site-086",
+   "stages": 4,
+   "difficulties": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "site-087",
+   "stages": 7,
+   "difficulties": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-088",
+   "stages": 4,
+   "difficulties": [
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "site-089",
+   "stages": 4,
+   "difficulties": [
+    4,
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-090",
+   "stages": 5,
+   "difficulties": [
+    4,
+    4,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-091",
+   "stages": 3,
+   "difficulties": [
+    4,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-092",
+   "stages": 3,
+   "difficulties": [
+    4,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-093",
+   "stages": 3,
+   "difficulties": [
+    4,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-094",
+   "stages": 4,
+   "difficulties": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-095",
+   "stages": 4,
+   "difficulties": [
+    7,
+    7,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "site-096",
+   "stages": 5,
+   "difficulties": [
+    4,
+    4,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-097",
+   "stages": 6,
+   "difficulties": [
+    4,
+    5,
+    5,
+    5,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "site-098",
+   "stages": 5,
+   "difficulties": [
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-099",
+   "stages": 6,
+   "difficulties": [
+    4,
+    5,
+    5,
+    5,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "site-100",
+   "stages": 6,
+   "difficulties": [
+    4,
+    5,
+    5,
+    5,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "site-101",
+   "stages": 6,
+   "difficulties": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "site-102",
+   "stages": 3,
+   "difficulties": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-103",
+   "stages": 5,
+   "difficulties": [
+    2,
+    2,
+    3,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "site-104",
+   "stages": 5,
+   "difficulties": [
+    2,
+    2,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "id": "site-105",
+   "stages": 3,
+   "difficulties": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "site-106",
+   "stages": 5,
+   "difficulties": [
+    1,
+    2,
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-107",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "site-108",
+   "stages": 5,
+   "difficulties": [
+    2,
+    3,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-109",
+   "stages": 5,
+   "difficulties": [
+    1,
+    2,
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-110",
+   "stages": 4,
+   "difficulties": [
+    2,
+    3,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "site-111",
+   "stages": 3,
+   "difficulties": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "id": "site-112",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "site-113",
+   "stages": 4,
+   "difficulties": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-114",
+   "stages": 5,
+   "difficulties": [
+    1,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "site-115",
+   "stages": 3,
+   "difficulties": [
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "id": "site-116",
+   "stages": 4,
+   "difficulties": [
+    4,
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-117",
+   "stages": 2,
+   "difficulties": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "site-118",
+   "stages": 4,
+   "difficulties": [
+    3,
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-119",
+   "stages": 4,
+   "difficulties": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "site-120",
+   "stages": 4,
+   "difficulties": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-121",
+   "stages": 4,
+   "difficulties": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "site-122",
+   "stages": 5,
+   "difficulties": [
+    3,
+    4,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "id": "site-123",
+   "stages": 3,
+   "difficulties": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "site-124",
+   "stages": 3,
+   "difficulties": [
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "spawnChance": 0.05,
+   "spawnIncrement": 0.0025,
+   "successExperience": 50,
+   "stageExperience": 75,
+   "diceMin": 1,
+   "diceMax": 10,
+   "digScore": 14,
+   "digDays": 90,
+   "contactDiceMin": 1,
+   "contactDiceMax": 10,
+   "contactScore": 10,
+   "contactDays": 110,
+   "insightOneScore": 0,
+   "insightTwoScore": 5,
+   "insightOneReward": 1,
+   "insightTwoReward": 2,
+   "specialStarMult": 3,
+   "failBase": 0.1,
+   "archaeologyChance": 0.005,
+   "clueOneScore": 6,
+   "clueTwoScore": 11,
+   "firstContactLevel": 3,
+   "finalStageLevelBonus": 3,
+   "levelTierBonus": 2,
+   "rewardMonthsMin": 3,
+   "rewardMonthsMax": 12,
+   "techShareMin": 0.1,
+   "techShareMax": 0.4,
+   "modifierYears": 10,
+   "modifierMin": 0.05,
+   "modifierMax": 0.2,
+   "incomeFloor": 10,
+   "shipAlloyMonths": 12,
+   "leaderLevelMin": 2,
+   "leaderLevelMax": 4,
+   "ethicStep": 0.5,
+   "ethicFloor": 0.1,
+   "riskAverseLossMult": 2,
+   "valueTechMonths": 24,
+   "valueDepositMonths": 24,
+   "valueBlockerMonths": 12,
+   "valueShipMonths": 12,
+   "valueLeaderMonths": 18,
+   "daysPerYear": 360
+  }
+ ]
+}

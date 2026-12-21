@@ -1,0 +1,257 @@
+{
+ "levels": [
+  {
+   "id": 0,
+   "min": 0,
+   "max": 9,
+   "government": 0,
+   "diplomacy": 0,
+   "economy": 0,
+   "technology": 0,
+   "military": 0
+  },
+  {
+   "id": 1,
+   "min": 10,
+   "max": 19,
+   "government": 1,
+   "diplomacy": 0,
+   "economy": 0,
+   "technology": 0,
+   "military": 0
+  },
+  {
+   "id": 2,
+   "min": 20,
+   "max": 29,
+   "government": 1,
+   "diplomacy": 1,
+   "economy": 0,
+   "technology": 0,
+   "military": 0
+  },
+  {
+   "id": 3,
+   "min": 30,
+   "max": 39,
+   "government": 1,
+   "diplomacy": 1,
+   "economy": 1,
+   "technology": 1,
+   "military": 1
+  },
+  {
+   "id": 4,
+   "min": 40,
+   "max": 49,
+   "government": 2,
+   "diplomacy": 1,
+   "economy": 1,
+   "technology": 1,
+   "military": 1
+  },
+  {
+   "id": 5,
+   "min": 50,
+   "max": 59,
+   "government": 2,
+   "diplomacy": 2,
+   "economy": 1,
+   "technology": 1,
+   "military": 1
+  },
+  {
+   "id": 6,
+   "min": 60,
+   "max": 69,
+   "government": 2,
+   "diplomacy": 2,
+   "economy": 2,
+   "technology": 2,
+   "military": 2
+  },
+  {
+   "id": 7,
+   "min": 70,
+   "max": 79,
+   "government": 3,
+   "diplomacy": 2,
+   "economy": 2,
+   "technology": 2,
+   "military": 2
+  },
+  {
+   "id": 8,
+   "min": 80,
+   "max": 89,
+   "government": 3,
+   "diplomacy": 3,
+   "economy": 2,
+   "technology": 2,
+   "military": 2
+  },
+  {
+   "id": 9,
+   "min": 90,
+   "max": 98,
+   "government": 3,
+   "diplomacy": 3,
+   "economy": 3,
+   "technology": 3,
+   "military": 3
+  },
+  {
+   "id": 10,
+   "min": 99,
+   "max": 100,
+   "government": 4,
+   "diplomacy": 4,
+   "economy": 4,
+   "technology": 4,
+   "military": 4
+  }
+ ],
+ "operations": [
+  {
+   "id": "diplomatic-incident",
+   "influence": 30,
+   "energy": 5,
+   "spyPower": 25,
+   "stages": 3,
+   "difficulty": 5
+  },
+  {
+   "id": "extort-favors",
+   "influence": 60,
+   "energy": 7,
+   "spyPower": 35,
+   "stages": 3,
+   "difficulty": 6
+  },
+  {
+   "id": "gather-information",
+   "influence": 20,
+   "energy": 4,
+   "spyPower": 10,
+   "stages": 1,
+   "difficulty": 4
+  },
+  {
+   "id": "procure-dna",
+   "influence": 45,
+   "energy": 6,
+   "spyPower": 30,
+   "stages": 3,
+   "difficulty": 5
+  },
+  {
+   "id": "sabotage-starbase",
+   "influence": 100,
+   "energy": 9,
+   "spyPower": 45,
+   "stages": 3,
+   "difficulty": 9
+  },
+  {
+   "id": "smear-campaign",
+   "influence": 60,
+   "energy": 7,
+   "spyPower": 35,
+   "stages": 3,
+   "difficulty": 7
+  },
+  {
+   "id": "spark-rebellion",
+   "influence": 250,
+   "energy": 14,
+   "spyPower": 70,
+   "stages": 5,
+   "difficulty": 11
+  },
+  {
+   "id": "steal-technology",
+   "influence": 80,
+   "energy": 8,
+   "spyPower": 40,
+   "stages": 3,
+   "difficulty": 8
+  },
+  {
+   "id": "target-seditionists",
+   "influence": 60,
+   "energy": 7,
+   "spyPower": 35,
+   "stages": 3,
+   "difficulty": 7
+  },
+  {
+   "id": "weaken-galactic-empire",
+   "influence": 60,
+   "energy": 7,
+   "spyPower": 35,
+   "stages": 3,
+   "difficulty": 7
+  }
+ ],
+ "constants": [
+  {
+   "espionageOperationBaseRollFrequency": 30.0,
+   "espionageOperationSuccessScore": 14.0,
+   "espionageOperationDiceRollMin": 1,
+   "espionageOperationDiceRollMax": 10,
+   "intelCap": 100,
+   "intelYearlyDecrease": 1.0,
+   "intelYearlyIncrease": 12.0,
+   "intelFromTrustMultiplier": 0.5,
+   "intelFromCommunications": 10.0,
+   "intelFromNonAggressionPact": 20.0,
+   "intelFromGalacticCommunity": 30.0,
+   "intelFromGalacticCustodian": 45.0,
+   "intelFromGalacticEmperor": 65.0,
+   "intelFromGalacticEmperorHeightenedSecurity": 80.0,
+   "intelFromCommercialPact": 20.0,
+   "intelFromMigrationPact": 30.0,
+   "intelFromGuarantee": 20.0,
+   "intelFromDefensivePact": 40.0,
+   "intelFromFederationAssociation": 40.0,
+   "intelFromResearchAgreement": 30.0,
+   "intelFromFederationCentralization": 10.0,
+   "intelFromEmbassy": 20.0,
+   "intelFromBeingSubject": 30.0,
+   "intelFromBeingOverlord": 40.0,
+   "intelFromSecretFealty": 20.0,
+   "intelFromWaystationPact": 20.0,
+   "spyNetworkLevels": 50,
+   "spyNetworkMaxLevels": 100,
+   "spyNetworkEncryptionDecryptionLevelsEffect": -10,
+   "spyNetworkEncryptionDecryptionLevelsMin": -50,
+   "spyNetworkEncryptionDecryptionLevelsMax": 50,
+   "spyNetworkMaxPower": 100,
+   "spyNetworkMaxEnvoysCount": 1,
+   "spyNetworkDailyEnvoyScore": 1.0,
+   "spyNetworkSprawlScoreScale": 400.0,
+   "spyNetworkBaseLevelScore": 5.0,
+   "spyNetworkPerLevelScore": 5.0,
+   "spyNetworkMonthlyDecay": 1.0,
+   "spyNetworkEncryptionDecryptionBonusMult": -0.1,
+   "spyNetworkEncryptionDecryptionBonusMin": -0.4,
+   "spyNetworkEncryptionDecryptionBonusMax": 0.4,
+   "spyNetworkMaximumAssignedAssets": 1,
+   "spyNetworkRelativeEncryptionDifficultyMult": 1,
+   "spyNetworkRelativeEncryptionDifficultyMin": -4,
+   "spyNetworkRelativeEncryptionDifficultyMax": 4,
+   "spyNetworkRelativeEncryptionMin": -4,
+   "spyNetworkRelativeEncryptionMax": 4,
+   "estimateError": 0.5,
+   "infiltrationDiceScale": 10,
+   "levelRollDivisor": 5,
+   "opIntelGain": 10,
+   "opStealTechShare": 0.25,
+   "opDetectionRoll": 1,
+   "opDetectionTrustLoss": 10,
+   "opExtortInfluence": 25,
+   "daysPerMonth": 30,
+   "daysPerYear": 360
+  }
+ ]
+}

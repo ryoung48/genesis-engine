@@ -1,0 +1,5170 @@
+{
+ "features": [
+  {
+   "id": "ancient-automation",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "ancient-factory",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "ancient-forgeworld",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "ancient-weapon",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "arc-furnace-1",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "station-output:mining",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "arc-furnace-2",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "station-output:mining",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "arc-furnace-3",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "station-output:mining",
+     "value": 0.75
+    }
+   ]
+  },
+  {
+   "id": "arc-furnace-4",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "station-output:mining",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "bleak",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "bleak"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "lush"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "rich-microflora"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.1
+    },
+    {
+     "key": "job-output:farmer",
+     "value": -0.166667
+    },
+    {
+     "key": "district-cap:farming",
+     "value": -4
+    }
+   ]
+  },
+  {
+   "id": "calamitous-quartile",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": -0.25
+    }
+   ]
+  },
+  {
+   "id": "carbon-world",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "barren"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "barren-cold"
+      }
+     },
+     {
+      "factor": 4,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "carbon-world"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-poor"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": []
+  },
+  {
+   "id": "crystal-lake",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "crystal-lake"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:miner:lattice-crystals",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "dangerous-wildlife",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "lush"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "dangerous-wildlife"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "docile-fauna"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "titanic-life"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.1
+    },
+    {
+     "key": "happiness",
+     "value": -0.05
+    },
+    {
+     "key": "job-output:researcher:society",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "debris-belt",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "molten"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "barren"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "barren-cold"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "toxic"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "frozen"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "debris-belt"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "deep-wildlife"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-moon",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "is-moon",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:miner:engineering",
+     "value": 1
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "deep-wildlife",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "colonizable",
+        "value": true
+       }
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "debris-belt"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "deep-wildlife"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-moon",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "is-moon",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "district-cap",
+     "value": 2
+    },
+    {
+     "key": "job-upkeep:structure",
+     "value": 0.2
+    },
+    {
+     "key": "job-extra:miner:society",
+     "value": 1
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "docile-fauna",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "climate",
+       "value": "wet"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "climate",
+       "value": "dry"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "climate",
+       "value": "cold"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "lush"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "dangerous-wildlife"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 0.1
+    },
+    {
+     "key": "happiness",
+     "value": 0.05
+    },
+    {
+     "key": "job-output:researcher:society",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "dreaming-air",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "dreaming-air"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:worker",
+     "value": -0.05
+    }
+   ]
+  },
+  {
+   "id": "dyson-swarm-1",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "station-output:mining",
+     "value": 5
+    },
+    {
+     "key": "station-output:research",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "dyson-swarm-2",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "station-output:mining",
+     "value": 15
+    },
+    {
+     "key": "station-output:research",
+     "value": 15
+    }
+   ]
+  },
+  {
+   "id": "dyson-swarm-3",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "station-output:mining",
+     "value": 30
+    },
+    {
+     "key": "station-output:research",
+     "value": 30
+    }
+   ]
+  },
+  {
+   "id": "ember-critters",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ember-critters"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:researcher:society",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "euphoric-air",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "euphoric-air"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 0.05
+    },
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    },
+    {
+     "key": "government-ethic-attraction",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "id": "favorable-trine",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.13
+    }
+   ]
+  },
+  {
+   "id": "frozen-terraforming-candidate",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "geothermal-abundance",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "strong-magnetosphere"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "weak-magnetosphere"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "strong-magnetosphere"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:technician:engineering",
+     "value": 1
+    },
+    {
+     "key": "district-cap:generator",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "geothermic-metallurgy",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:miner:alloys",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "harvested-resources-mining",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "station-output:mining",
+     "value": -0.75
+    }
+   ]
+  },
+  {
+   "id": "hazardous-weather",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "hazardous-weather"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.1
+    },
+    {
+     "key": "happiness",
+     "value": -0.05
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.2
+    },
+    {
+     "key": "district-cap:generator",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "high-gravity",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "tomb"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-size",
+         "cmp": ">",
+         "value": 19
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "dune"
+          },
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "glacial"
+          },
+          {
+           "op": "planet-class",
+           "value": "taiga"
+          },
+          {
+           "op": "planet-class",
+           "value": "scrub"
+          },
+          {
+           "op": "planet-class",
+           "value": "highland"
+          },
+          {
+           "op": "planet-class",
+           "value": "grassland"
+          },
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "planet-class",
+           "value": "volcanic"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-size",
+         "cmp": ">",
+         "value": 22
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "dune"
+          },
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "glacial"
+          },
+          {
+           "op": "planet-class",
+           "value": "taiga"
+          },
+          {
+           "op": "planet-class",
+           "value": "scrub"
+          },
+          {
+           "op": "planet-class",
+           "value": "highland"
+          },
+          {
+           "op": "planet-class",
+           "value": "grassland"
+          },
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "planet-class",
+           "value": "volcanic"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-size",
+         "cmp": "<",
+         "value": 16
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "dune"
+          },
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "glacial"
+          },
+          {
+           "op": "planet-class",
+           "value": "taiga"
+          },
+          {
+           "op": "planet-class",
+           "value": "scrub"
+          },
+          {
+           "op": "planet-class",
+           "value": "highland"
+          },
+          {
+           "op": "planet-class",
+           "value": "grassland"
+          },
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "planet-class",
+           "value": "volcanic"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-size",
+         "cmp": "<",
+         "value": 12
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "dune"
+          },
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "glacial"
+          },
+          {
+           "op": "planet-class",
+           "value": "taiga"
+          },
+          {
+           "op": "planet-class",
+           "value": "scrub"
+          },
+          {
+           "op": "planet-class",
+           "value": "highland"
+          },
+          {
+           "op": "planet-class",
+           "value": "grassland"
+          },
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "planet-class",
+           "value": "volcanic"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "building-cost",
+     "value": 0.1
+    },
+    {
+     "key": "habitability",
+     "value": -0.05
+    },
+    {
+     "key": "district-cap",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "hollow-world",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "hollow-world"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "district-cap:mining",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "hyper-ecosystem",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "climate",
+       "value": "wet"
+      }
+     },
+     {
+      "add": 20,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "lush"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "bleak"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": 0.333333
+    },
+    {
+     "key": "building-speed",
+     "value": -0.5
+    },
+    {
+     "key": "job-output:miner",
+     "value": -0.3
+    }
+   ]
+  },
+  {
+   "id": "hypertransmissible-virus",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": -0.13
+    },
+    {
+     "key": "pop-growth",
+     "value": -0.13
+    },
+    {
+     "key": "happiness",
+     "value": -0.13
+    },
+    {
+     "key": "migration-pull",
+     "value": -1
+    },
+    {
+     "key": "migration",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "hypertransmissible-virus-gestalt",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": -0.13
+    },
+    {
+     "key": "pop-growth",
+     "value": -0.13
+    },
+    {
+     "key": "stability",
+     "value": -0.07
+    },
+    {
+     "key": "migration-pull",
+     "value": -1
+    },
+    {
+     "key": "migration",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "impact-rain",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "impact-rain"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.05
+    },
+    {
+     "key": "job-output:miner",
+     "value": 0.05
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "lavafall",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "lavafall"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:miner:alloys",
+     "value": 0.2
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "low-gravity",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "tomb"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-size",
+         "cmp": "<",
+         "value": 14
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "dune"
+          },
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "glacial"
+          },
+          {
+           "op": "planet-class",
+           "value": "taiga"
+          },
+          {
+           "op": "planet-class",
+           "value": "scrub"
+          },
+          {
+           "op": "planet-class",
+           "value": "highland"
+          },
+          {
+           "op": "planet-class",
+           "value": "grassland"
+          },
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "planet-class",
+           "value": "volcanic"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-size",
+         "cmp": "<",
+         "value": 12
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "dune"
+          },
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "glacial"
+          },
+          {
+           "op": "planet-class",
+           "value": "taiga"
+          },
+          {
+           "op": "planet-class",
+           "value": "scrub"
+          },
+          {
+           "op": "planet-class",
+           "value": "highland"
+          },
+          {
+           "op": "planet-class",
+           "value": "grassland"
+          },
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "planet-class",
+           "value": "volcanic"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-size",
+         "cmp": "<",
+         "value": 7
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "dune"
+          },
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "glacial"
+          },
+          {
+           "op": "planet-class",
+           "value": "taiga"
+          },
+          {
+           "op": "planet-class",
+           "value": "scrub"
+          },
+          {
+           "op": "planet-class",
+           "value": "highland"
+          },
+          {
+           "op": "planet-class",
+           "value": "grassland"
+          },
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "planet-class",
+           "value": "volcanic"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-size",
+         "cmp": ">",
+         "value": 19
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "dune"
+          },
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "glacial"
+          },
+          {
+           "op": "planet-class",
+           "value": "taiga"
+          },
+          {
+           "op": "planet-class",
+           "value": "scrub"
+          },
+          {
+           "op": "planet-class",
+           "value": "highland"
+          },
+          {
+           "op": "planet-class",
+           "value": "grassland"
+          },
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "planet-class",
+           "value": "volcanic"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "building-cost",
+     "value": -0.1
+    },
+    {
+     "key": "habitability",
+     "value": -0.05
+    }
+   ]
+  },
+  {
+   "id": "lush",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 30,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-feature",
+         "value": "low-gravity"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "jungle"
+          },
+          {
+           "op": "planet-class",
+           "value": "temperate"
+          },
+          {
+           "op": "planet-class",
+           "value": "oceanic"
+          },
+          {
+           "op": "planet-class",
+           "value": "garden"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "bleak"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "lush"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "rich-microflora"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:farmer",
+     "value": 0.2
+    },
+    {
+     "key": "district-cap:farming",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "many-moons",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "gas-giant"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "num-moons",
+       "cmp": ">",
+       "value": 1
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "num-moons",
+       "cmp": ">",
+       "value": 2
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "many-moons"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "has-moon",
+        "value": true
+       }
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": []
+  },
+  {
+   "id": "mobile",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.75
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.75
+    },
+    {
+     "key": "job-output:researcher:society",
+     "value": 0.75
+    },
+    {
+     "key": "job-output:researcher:engineering",
+     "value": 0.75
+    },
+    {
+     "key": "job-output:technician",
+     "value": -0.75
+    },
+    {
+     "key": "job-output:miner",
+     "value": -0.75
+    },
+    {
+     "key": "job-output:farmer",
+     "value": -0.75
+    },
+    {
+     "key": "job-output:artisan",
+     "value": -0.75
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": -0.75
+    },
+    {
+     "key": "trade-output",
+     "value": -0.75
+    }
+   ]
+  },
+  {
+   "id": "natural-beauty",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 30,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "natural-beauty"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": 0.05
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "none",
+   "isNull": true,
+   "weight": {
+    "base": 275,
+    "modifiers": [
+     {
+      "factor": 3,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 2
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 0
+      }
+     }
+    ]
+   },
+   "modifiers": []
+  },
+  {
+   "id": "obsessional-directive",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "obsidian-lakes",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "climate",
+       "value": "dry"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "climate",
+       "value": "cold"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-poor"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "district-cap:mining",
+     "value": 2
+    },
+    {
+     "key": "job-extra:miner:lattice-crystals",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "obsidian-lakes-volcanic",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "obsidian-lakes-volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "district-cap:mining",
+     "value": 2
+    },
+    {
+     "key": "job-extra:miner:lattice-crystals",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "ore-poor",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "molten"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "barren"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "barren-cold"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "toxic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "frozen"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 4,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-poor"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-ultra-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "carbon-world"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "stripped-giant-core"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": -0.25
+    },
+    {
+     "key": "district-cap:mining",
+     "value": -3
+    }
+   ]
+  },
+  {
+   "id": "ore-rich",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "tomb"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 4,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-poor"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-ultra-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.15
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "ore-ultra-rich",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "tomb"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 8,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-poor"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-ultra-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.25
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": "payback-debris-field",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.3
+    },
+    {
+     "key": "building-cost",
+     "value": 0.15
+    },
+    {
+     "key": "job-upkeep:structure",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "radiant-luminary",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "job-output:technician",
+     "value": 0.33
+    }
+   ]
+  },
+  {
+   "id": "rich-microflora",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 30,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-feature",
+         "value": "low-gravity"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "climate",
+           "value": "wet"
+          },
+          {
+           "op": "planet-class",
+           "value": "garden"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "bleak"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "lush"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "rich-microflora"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "district-cap:farming",
+     "value": 4
+    },
+    {
+     "key": "job-extra:farmer:society",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "robot-workers",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "shroud-portal",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -0.1
+    },
+    {
+     "key": "pop-growth",
+     "value": -0.1
+    },
+    {
+     "key": "job-output:worker",
+     "value": -0.1
+    },
+    {
+     "key": "stability",
+     "value": -10
+    }
+   ]
+  },
+  {
+   "id": "shroud-portal-gestalt",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": -0.1
+    },
+    {
+     "key": "pop-growth",
+     "value": -0.1
+    },
+    {
+     "key": "job-output:worker",
+     "value": -0.1
+    },
+    {
+     "key": "stability",
+     "value": -10
+    }
+   ]
+  },
+  {
+   "id": "shroudfall",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "job-output:researcher:society",
+     "value": -0.15
+    },
+    {
+     "key": "job-upkeep:researcher",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "stationary",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "job-output:technician",
+     "value": 0.75
+    },
+    {
+     "key": "job-output:miner",
+     "value": 0.75
+    },
+    {
+     "key": "job-output:farmer",
+     "value": 0.75
+    },
+    {
+     "key": "job-output:artisan",
+     "value": 0.75
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.75
+    },
+    {
+     "key": "trade-output",
+     "value": 0.75
+    },
+    {
+     "key": "unity-output",
+     "value": -0.75
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": -0.75
+    },
+    {
+     "key": "job-output:researcher:society",
+     "value": -0.75
+    },
+    {
+     "key": "job-output:researcher:engineering",
+     "value": -0.75
+    }
+   ]
+  },
+  {
+   "id": "stratovents",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 15,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 15,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 15,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "lush"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 10,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:researcher:society",
+     "value": 0.05
+    },
+    {
+     "key": "job-output:researcher:engineering",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "stripped-giant-core",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 30,
+      "when": {
+       "op": "planet-class",
+       "value": "molten"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "stripped-giant-core"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "ore-poor"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": []
+  },
+  {
+   "id": "strong-magnetosphere",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "strong-magnetosphere"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "weak-magnetosphere"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "geothermal-abundance"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:technician:physics",
+     "value": 1
+    },
+    {
+     "key": "district-cap:generator",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "terraforming-candidate",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "tidal-lock",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "tidal-lock"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "is-moon",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "district-cap-mult",
+     "value": -0.3
+    },
+    {
+     "key": "district-cap:farming",
+     "value": -3
+    }
+   ]
+  },
+  {
+   "id": "titanic-life",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "lush"
+      }
+     },
+     {
+      "factor": 8,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "titanic-life"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "dangerous-wildlife"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:researcher:society",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "toxic-terraforming-candidate",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": []
+  },
+  {
+   "id": "unaligned-shields",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "ship-shield",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "unplugged-battlefield",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "amenities-use",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "unstable-tectonics",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 4,
+      "when": {
+       "op": "has-feature",
+       "value": "high-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "unstable-tectonics"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-deposit",
+       "value": "volcanic-stable-plateaus"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.1
+    },
+    {
+     "key": "happiness",
+     "value": -0.05
+    },
+    {
+     "key": "job-output:researcher:engineering",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "volcanic-debris-belt",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-debris-belt"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-moon",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "is-moon",
+       "value": true
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:miner:engineering",
+     "value": 1
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "volcanic-deep-wildlife",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-deep-wildlife"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "district-cap",
+     "value": 2
+    },
+    {
+     "key": "job-upkeep:structure",
+     "value": 0.2
+    },
+    {
+     "key": "job-extra:miner:society",
+     "value": 1
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "volcanic-impact-rain",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-impact-rain"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.05
+    },
+    {
+     "key": "job-output:miner",
+     "value": 0.05
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "volcanic-ore-poor",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-ultra-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-poor"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": -0.25
+    },
+    {
+     "key": "district-cap:mining",
+     "value": -3
+    }
+   ]
+  },
+  {
+   "id": "volcanic-ore-rich",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-ultra-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-poor"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.15
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "volcanic-ore-ultra-rich",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-ultra-rich"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "volcanic-ore-poor"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.25
+    },
+    {
+     "key": "district-cap:mining",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": "waning-luminary",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "job-output:technician",
+     "value": -0.33
+    }
+   ]
+  },
+  {
+   "id": "weak-magnetosphere",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-feature",
+       "value": "low-gravity"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "weak-magnetosphere"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "strong-magnetosphere"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.05
+    },
+    {
+     "key": "pop-growth",
+     "value": -0.05
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "wild-storms",
+   "isNull": false,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "jungle"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "scrub"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "temperate"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "glacial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "grassland"
+      }
+     },
+     {
+      "add": 0,
+      "when": {
+       "op": "planet-class",
+       "value": "garden"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "relic"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-feature",
+       "value": "wild-storms"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.05
+    },
+    {
+     "key": "happiness",
+     "value": -0.05
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.2
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "featureMax": 3,
+   "candidates": [
+    {
+     "modifier": "terraforming_candidate",
+     "feature": "terraforming-candidate"
+    },
+    {
+     "modifier": "frozen_terraforming_candidate",
+     "feature": "frozen-terraforming-candidate"
+    },
+    {
+     "modifier": "toxic_terraforming_candidate",
+     "feature": "toxic-terraforming-candidate"
+    }
+   ]
+  }
+ ]
+}

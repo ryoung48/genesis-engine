@@ -1,0 +1,164 @@
+{
+ "constants": [
+  {
+   "infectedDevastation": 5,
+   "nymphSpawnCount": 3,
+   "approachCooldownYears": 3,
+   "crisisRespawnHomeMax": 33,
+   "crisisMinYear": 3,
+   "crisisGrowthMult": 2,
+   "maxNavalCap": 100,
+   "huntingBuffDamage": 0.33,
+   "slayersDamage": 0.25,
+   "vaccineAdvancement": 100,
+   "vaccineDamage": 0.15,
+   "frontLineProgress": 0.5,
+   "progressPerPopKilled": 3,
+   "frenziedHostilityMin": -100,
+   "frenziedHostilityMax": 100,
+   "frenziedHostileThreshold": 60,
+   "frenziedPacifiedThreshold": -60,
+   "frenziedNothingProgress": 3,
+   "frenziedStirProgress": 6,
+   "frenziedFeedProgress": -1,
+   "minPopsToTarget": 1000,
+   "maxPopsToKill": 300,
+   "targetCooldownDays": 9000,
+   "exploringPercent": 10,
+   "wanderingPercent": 5,
+   "explorationMaxJumps": 25,
+   "aggressiveMaxShips": 1,
+   "crisisAggressiveMaxShips": 3,
+   "scaling": 1.0,
+   "navalCapPerFleet": 240,
+   "nestsPerSystem": 3,
+   "nestSpawnMinimum": 80,
+   "maxPopulationPerNest": 20,
+   "crisisPopulationMult": 2,
+   "initialSmall": 9,
+   "initialMedium": 9,
+   "initialLarge": 3,
+   "monthlyRespawnNymphs": 3,
+   "respawnMonthsNumerator": 9,
+   "monthsPerYear": 12,
+   "crisisRespawnSmall": 9,
+   "crisisRespawnMedium": 6,
+   "crisisRespawnLarge": 3,
+   "crisisRespawnTitans": 3,
+   "crisisRespawnDays": 360,
+   "crisisStartTitans": 3,
+   "crisisStartChanceCap": 50,
+   "surplusMult": 0.5,
+   "titanShipUnits": 3,
+   "killProgressPerShip": 2,
+   "postCrisisGrowth": -5,
+   "homeGrowth": 2,
+   "crisisCombatMult": 2,
+   "baseGrowth": 1,
+   "sabotageDelayYears": 5,
+   "frenzied": {
+    "waveMonths": 12,
+    "matureBase": 9,
+    "matureStrength": 2,
+    "juveniles": 1,
+    "nymphs": 4,
+    "startDelayDays": 180
+   },
+   "daysPerYear": 360
+  }
+ ],
+ "stages": [
+  {
+   "id": "voidworms-nymph",
+   "ageMin": 0,
+   "ageMax": 15,
+   "navalSize": 5,
+   "breedChance": 0,
+   "breedCooldown": 0,
+   "breedsAlone": false
+  },
+  {
+   "id": "voidworms-juvenile",
+   "ageMin": 15,
+   "ageMax": 60,
+   "navalSize": 10,
+   "breedChance": 0,
+   "breedCooldown": 0,
+   "breedsAlone": false
+  },
+  {
+   "id": "voidworms-mature",
+   "ageMin": 60,
+   "ageMax": 65,
+   "navalSize": 40,
+   "breedChance": 0,
+   "breedCooldown": 0,
+   "breedsAlone": false
+  },
+  {
+   "id": "voidworms-troika",
+   "ageMin": 65,
+   "ageMax": 0,
+   "navalSize": 80,
+   "breedChance": 3,
+   "breedCooldown": 3,
+   "breedsAlone": true
+  }
+ ],
+ "cutholoidStages": [
+  {
+   "id": "cutholoids-hatchling",
+   "ageMin": 0,
+   "ageMax": 30,
+   "navalSize": 10,
+   "breedChance": 0,
+   "breedCooldown": 0,
+   "breedsAlone": false
+  },
+  {
+   "id": "cutholoids-juvenile",
+   "ageMin": 30,
+   "ageMax": 80,
+   "navalSize": 20,
+   "breedChance": 0,
+   "breedCooldown": 0,
+   "breedsAlone": false
+  },
+  {
+   "id": "cutholoids",
+   "ageMin": 80,
+   "ageMax": 0,
+   "navalSize": 40,
+   "breedChance": 1,
+   "breedCooldown": 16,
+   "breedsAlone": false
+  }
+ ],
+ "nest": [
+  {
+   "id": "voidworms-starbase",
+   "navalSize": 250
+  }
+ ],
+ "cutholoids": [
+  {
+   "startFraction": 0.025,
+   "respawnBelow": 5,
+   "respawnCheckDays": 360,
+   "shipsPerSite": 1
+  }
+ ],
+ "designs": [
+  "voidworms-nymph",
+  "voidworms-juvenile",
+  "voidworms-mature",
+  "voidworms-troika",
+  "voidworms-starbase",
+  "cutholoids-hatchling",
+  "cutholoids-juvenile",
+  "cutholoids",
+  "frenzied-voidworms-nymph",
+  "frenzied-voidworms-juvenile",
+  "frenzied-voidworms-mature"
+ ]
+}

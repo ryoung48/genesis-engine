@@ -1,0 +1,1504 @@
+{
+ "types": [
+  {
+   "id": "eater",
+   "patron": "eater",
+   "levels": [
+    {
+     "end": 1000.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": 0.03
+         },
+         {
+          "key": "ship-disengage-chance",
+          "value": 0.15
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": 0.03
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "army-damage",
+          "value": -0.1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2000.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": 0.05
+         },
+         {
+          "key": "ship-disengage-chance",
+          "value": 0.25
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": 0.05
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "army-damage",
+          "value": -0.15
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2500.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": 0.07
+         },
+         {
+          "key": "ship-disengage-chance",
+          "value": 0.5
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": 0.07
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "army-damage",
+          "value": -0.2
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "scaled": []
+  },
+  {
+   "id": "cradle",
+   "patron": "cradle",
+   "levels": [
+    {
+     "end": 1000.0,
+     "owner": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": 1
+         },
+         {
+          "key": "unity-output",
+          "value": 0.05
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "unity-output",
+          "value": 0.05
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": -0.05
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": -2
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2000.0,
+     "owner": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": 3
+         },
+         {
+          "key": "unity-output",
+          "value": 0.1
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "unity-output",
+          "value": 0.1
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": -0.07
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": -4
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2500.0,
+     "owner": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": 4
+         },
+         {
+          "key": "unity-output",
+          "value": 0.15
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "unity-output",
+          "value": 0.15
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-fire-rate",
+          "value": -0.1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": -6
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "scaled": []
+  },
+  {
+   "id": "composer",
+   "patron": "composer",
+   "levels": [
+    {
+     "end": 1000.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": 0.05
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-growth",
+          "value": 0.06
+         },
+         {
+          "key": "assembly-speed",
+          "value": 0.03
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": 0.05
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-growth",
+          "value": 0.06
+         },
+         {
+          "key": "assembly-speed",
+          "value": 0.03
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": -0.05
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "building-speed",
+          "value": -0.15
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2000.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": 0.1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-growth",
+          "value": 0.1
+         },
+         {
+          "key": "assembly-speed",
+          "value": 0.05
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": 0.1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-growth",
+          "value": 0.1
+         },
+         {
+          "key": "assembly-speed",
+          "value": 0.05
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": -0.1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "building-speed",
+          "value": -0.3
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2500.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": 0.15
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-growth",
+          "value": 0.14
+         },
+         {
+          "key": "assembly-speed",
+          "value": 0.07
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": 0.15
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-growth",
+          "value": 0.14
+         },
+         {
+          "key": "assembly-speed",
+          "value": 0.07
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-speed",
+          "value": -0.15
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "building-speed",
+          "value": -0.45
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "scaled": []
+  },
+  {
+   "id": "instrument",
+   "patron": "instrument",
+   "levels": [
+    {
+     "end": 1000.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": 0.1
+         },
+         {
+          "key": "ship-armor",
+          "value": 0.1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "ascension-cost",
+          "value": -0.1
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": 0.05
+         },
+         {
+          "key": "ship-armor",
+          "value": 0.05
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": -0.05
+         },
+         {
+          "key": "ship-armor",
+          "value": -0.05
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-upkeep",
+          "value": 0.1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2000.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": 0.2
+         },
+         {
+          "key": "ship-armor",
+          "value": 0.2
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "ascension-cost",
+          "value": -0.2
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": 0.1
+         },
+         {
+          "key": "ship-armor",
+          "value": 0.1
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": -0.1
+         },
+         {
+          "key": "ship-armor",
+          "value": -0.1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-upkeep",
+          "value": 0.15
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2500.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": 0.3
+         },
+         {
+          "key": "ship-armor",
+          "value": 0.3
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "ascension-cost",
+          "value": -0.3
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": 0.15
+         },
+         {
+          "key": "ship-armor",
+          "value": 0.15
+         }
+        ]
+       }
+      ],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-hull",
+          "value": -0.15
+         },
+         {
+          "key": "ship-armor",
+          "value": -0.15
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "pop-upkeep",
+          "value": 0.2
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "scaled": []
+  },
+  {
+   "id": "whisperers",
+   "patron": "whisperers",
+   "levels": [
+    {
+     "end": 1000.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "cloaking-strength",
+          "value": 1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "job-upkeep:researcher",
+          "value": -0.1
+         },
+         {
+          "key": "station-output:research",
+          "value": 0.2
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "station-output:research",
+          "value": 0.1
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-evasion-mult",
+          "value": -0.1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "job-upkeep:researcher",
+          "value": 0.1
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2000.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "cloaking-strength",
+          "value": 2
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "job-upkeep:researcher",
+          "value": -0.15
+         },
+         {
+          "key": "station-output:research",
+          "value": 0.4
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "cloaking-strength",
+          "value": 1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "station-output:research",
+          "value": 0.2
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-evasion-mult",
+          "value": -0.15
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "job-upkeep:researcher",
+          "value": 0.15
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 2500.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "cloaking-strength",
+          "value": 2
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "job-upkeep:researcher",
+          "value": -0.2
+         },
+         {
+          "key": "station-output:research",
+          "value": 0.6
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "cloaking-strength",
+          "value": 1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "station-output:research",
+          "value": 0.3
+         }
+        ]
+       }
+      ]
+     },
+     "rival": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-evasion-mult",
+          "value": -0.2
+         }
+        ]
+       },
+       {
+        "modifiers": [
+         {
+          "key": "cloaking-strength",
+          "value": -1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "job-upkeep:researcher",
+          "value": 0.2
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "scaled": []
+  },
+  {
+   "id": "end-of-the-cycle",
+   "patron": "end-of-the-cycle",
+   "levels": [
+    {
+     "end": 200.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-upkeep",
+          "value": -0.1
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "station-output:research",
+          "value": 0.33
+         },
+         {
+          "key": "station-output:mining",
+          "value": 0.33
+         },
+         {
+          "key": "job-output:all",
+          "value": 0.33
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": -6
+         },
+         {
+          "key": "job-upkeep:all",
+          "value": 0.12
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 400.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-upkeep",
+          "value": -0.2
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "station-output:research",
+          "value": 0.66
+         },
+         {
+          "key": "station-output:mining",
+          "value": 0.66
+         },
+         {
+          "key": "job-output:all",
+          "value": 0.66
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": -12
+         },
+         {
+          "key": "job-upkeep:all",
+          "value": 0.24
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "end": 500.0,
+     "owner": {
+      "fleet": [
+       {
+        "modifiers": [
+         {
+          "key": "ship-upkeep",
+          "value": -0.3
+         }
+        ]
+       }
+      ],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "station-output:research",
+          "value": 1.0
+         },
+         {
+          "key": "station-output:mining",
+          "value": 1.0
+         },
+         {
+          "key": "job-output:all",
+          "value": 1.0
+         }
+        ]
+       }
+      ]
+     },
+     "neutral": {
+      "fleet": [],
+      "planet": []
+     },
+     "rival": {
+      "fleet": [],
+      "planet": [
+       {
+        "modifiers": [
+         {
+          "key": "stability",
+          "value": -18
+         },
+         {
+          "key": "job-upkeep:all",
+          "value": 0.36
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "scaled": [
+    {
+     "flag": "fractalization_accord_activation",
+     "modifiers": [
+      {
+       "key": "station-output:mining",
+       "value": 1.0
+      },
+      {
+       "key": "station-output:research",
+       "value": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wide": [
+  {
+   "side": "rival",
+   "target": "fleet",
+   "flag": "digest_accord_active",
+   "gestalt": "any",
+   "atWar": true,
+   "modifiers": [
+    {
+     "key": "ship-hull",
+     "value": -0.1
+    },
+    {
+     "key": "ship-armor",
+     "value": -0.1
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "planet",
+   "flag": "animator_of_clay_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "assembly-speed",
+     "value": 0.1
+    },
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "fleet",
+   "flag": "outsider_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "ship-shield",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "planet",
+   "flag": "endless_sands_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "building-speed",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "planet",
+   "flag": "pale_mountain_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "planet",
+   "flag": "golden_dream_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "amenities",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "planet",
+   "flag": "bladeless_sword_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "planet",
+   "flag": "throne_shadow_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "planet",
+   "flag": "throne_shadow_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "side": "owner",
+   "target": "fleet",
+   "flag": "black_river_accord",
+   "gestalt": "any",
+   "atWar": false,
+   "modifiers": [
+    {
+     "key": "ship-speed",
+     "value": 0.25
+    }
+   ]
+  }
+ ],
+ "surges": {
+  "whisperers": [
+   {
+    "op": "roll",
+    "branches": [
+     {
+      "weight": {
+       "base": 1,
+       "modifiers": []
+      },
+      "ops": [
+       {
+        "op": "story",
+        "story": {
+         "op": "income",
+         "resource": "physics",
+         "mult": 18,
+         "min": 350,
+         "max": 100000
+        }
+       }
+      ]
+     },
+     {
+      "weight": {
+       "base": 1,
+       "modifiers": []
+      },
+      "ops": [
+       {
+        "op": "story",
+        "story": {
+         "op": "income",
+         "resource": "society",
+         "mult": 18,
+         "min": 350,
+         "max": 100000
+        }
+       }
+      ]
+     },
+     {
+      "weight": {
+       "base": 1,
+       "modifiers": []
+      },
+      "ops": [
+       {
+        "op": "story",
+        "story": {
+         "op": "income",
+         "resource": "engineering",
+         "mult": 18,
+         "min": 350,
+         "max": 100000
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "constants": [
+  {
+   "clashLoserDecrease": 10,
+   "nonPsionicPop": 0.25,
+   "psionicPop": 0.5,
+   "happyThreshold": 0.5,
+   "happyIntensity": 0.2,
+   "neighborLevel2": 5,
+   "neighborLevel3": 10,
+   "sectorLeaderPerLevel": 0.5,
+   "shroudedPlanet": 10,
+   "emitter": 20,
+   "offices": 10,
+   "suppressorDecrease": -5,
+   "sealDecrease": -10,
+   "surgeDecrease": -1000,
+   "accordYears": 10,
+   "soulsTrust": 5,
+   "soulsFavors": 1,
+   "soulsFavorCap": 10,
+   "soulsLoyalty": 10,
+   "soulsCohesion": 10,
+   "soulsYears": 10,
+   "soulsCrime": -15,
+   "digestDevastation": 40,
+   "generationPops": 100,
+   "foresightProgress": 0.5,
+   "favorRewards": [
+    {
+     "resource": "unity",
+     "mult": 6,
+     "min": 100,
+     "max": 100000
+    },
+    {
+     "resource": "influence",
+     "mult": 6,
+     "min": 40,
+     "max": 100
+    }
+   ],
+   "disconnectedDecrease": 50,
+   "ascensionMax": 10,
+   "surgeReset": 2000,
+   "surgeFlagYears": 10,
+   "colonyFlagYears": 10,
+   "shroudstoneDeposits": 2,
+   "daysPerMonth": 30,
+   "newlySpawnedMonths": 6,
+   "popDivisor": 100,
+   "happinessMult": 100,
+   "jobWorkforce": 100,
+   "psionicLeaderTraits": [
+    "admiral-warform",
+    "chosen",
+    "composer-chosen",
+    "cradle-chosen",
+    "eater-chosen",
+    "instrument-chosen",
+    "psionic",
+    "shroudshaper",
+    "shroudwalker",
+    "the-psionic-luminary",
+    "whisperers-chosen"
+   ],
+   "sealNeighborTerms": 2,
+   "sealDisabledFlag": "shroud_seals_disabled",
+   "sealRelic": "the-lost-patron",
+   "sealRelicUnity": 25,
+   "sealRelicNavalCap": 10,
+   "sealAiNeighborHostile": 5,
+   "sealAiOwnHostile": 50,
+   "sealAiRush": 1000,
+   "sealAiRushBelow": 3,
+   "hindsightChoices": 4,
+   "hindsightAi": [
+    {
+     "max": 5000,
+     "factor": 2
+    },
+    {
+     "max": 2000,
+     "factor": 5
+    },
+    {
+     "max": 1000,
+     "factor": 10
+    }
+   ],
+   "hindsightExcluded": [
+    "relic",
+    "garden",
+    "ecumenopolis"
+   ],
+   "transformationClasses": [
+    "molten",
+    "barren",
+    "barren-cold",
+    "toxic",
+    "frozen"
+   ],
+   "artificialClasses": [
+    "habitat",
+    "ring-segment"
+   ],
+   "relicClass": "relic",
+   "gaiaClass": "garden",
+   "gaiaSize": 10,
+   "hyperlaneRange": 3
+  }
+ ]
+}

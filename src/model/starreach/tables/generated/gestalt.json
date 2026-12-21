@@ -1,0 +1,705 @@
+{
+ "jobs": [
+  {
+   "id": "agri-drone",
+   "mirrors": [
+    "farmer"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "food": 6
+     },
+     "upkeep": {}
+    },
+    "machine": {
+     "produces": {
+      "food": 6
+     },
+     "upkeep": {}
+    }
+   },
+   "amenities": 0.0,
+   "swaps": []
+  },
+  {
+   "id": "mining-drone",
+   "mirrors": [
+    "miner"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "minerals": 4
+     },
+     "upkeep": {}
+    },
+    "machine": {
+     "produces": {
+      "minerals": 4
+     },
+     "upkeep": {}
+    }
+   },
+   "amenities": 0.0,
+   "swaps": [
+    {
+     "id": "scrap-miner-drone",
+     "weight": 2,
+     "when": {
+      "op": "planet-class",
+      "value": "ring-shattered-habitable"
+     }
+    },
+    {
+     "id": "melt-extractor-drone",
+     "weight": 15,
+     "when": {
+      "op": "planet-class",
+      "value": "volcanic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "technician-drone",
+   "mirrors": [
+    "technician"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "energy": 6
+     },
+     "upkeep": {}
+    },
+    "machine": {
+     "produces": {
+      "energy": 6
+     },
+     "upkeep": {}
+    }
+   },
+   "amenities": 0.0,
+   "swaps": []
+  },
+  {
+   "id": "logistics-drone",
+   "mirrors": [
+    "clerk",
+    "trader"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "trade": 6
+     },
+     "upkeep": {
+      "minerals": 2
+     }
+    },
+    "machine": {
+     "produces": {
+      "trade": 6
+     },
+     "upkeep": {
+      "energy": 2
+     }
+    }
+   },
+   "amenities": 500.0,
+   "swaps": []
+  },
+  {
+   "id": "artisan-drone",
+   "mirrors": [
+    "artisan"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "consumer-goods": 10
+     },
+     "upkeep": {
+      "minerals": 10
+     }
+    },
+    "machine": {
+     "produces": {
+      "consumer-goods": 10
+     },
+     "upkeep": {
+      "minerals": 10
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": []
+  },
+  {
+   "id": "fabricator",
+   "mirrors": [
+    "metallurgist"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "alloys": 3
+     },
+     "upkeep": {
+      "minerals": 6
+     }
+    },
+    "machine": {
+     "produces": {
+      "alloys": 3
+     },
+     "upkeep": {
+      "minerals": 6
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": [
+    {
+     "id": "alloy-drone",
+     "weight": 2,
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "hive-empire",
+        "value": true
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-valid-civic",
+           "value": "catalytic-processing"
+          },
+          {
+           "op": "has-valid-civic",
+           "value": "corporate-catalytic-processing"
+          },
+          {
+           "op": "has-valid-civic",
+           "value": "hive-catalytic-processing"
+          },
+          {
+           "op": "has-valid-civic",
+           "value": "machine-catalytic-processing"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "catalytic-drone",
+     "weight": 3,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "catalytic-processing"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-catalytic-processing"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "hive-catalytic-processing"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-catalytic-processing"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "calculator-physicist",
+   "mirrors": [
+    "researcher:physics"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "physics": 3
+     },
+     "upkeep": {
+      "minerals": 4
+     }
+    },
+    "machine": {
+     "produces": {
+      "physics": 3
+     },
+     "upkeep": {
+      "energy": 3
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": [
+    {
+     "id": "astrometeorologist-machine",
+     "weight": 5,
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "machine-empire",
+        "value": true
+       },
+       {
+        "op": "has-building",
+        "value": "astrometeorology-observation-center"
+       }
+      ]
+     }
+    },
+    {
+     "id": "brain-drone-physicist",
+     "weight": 50,
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     }
+    },
+    {
+     "id": "astrometeorologist-hive",
+     "weight": 55,
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "hive-empire",
+        "value": true
+       },
+       {
+        "op": "has-building",
+        "value": "astrometeorology-observation-center"
+       }
+      ]
+     }
+    },
+    {
+     "id": "extradimensional-research-unit",
+     "weight": 100,
+     "when": {
+      "op": "has-building",
+      "value": "materiality-engine"
+     }
+    }
+   ]
+  },
+  {
+   "id": "calculator-biologist",
+   "mirrors": [
+    "researcher:society"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "society": 3
+     },
+     "upkeep": {
+      "minerals": 4
+     }
+    },
+    "machine": {
+     "produces": {
+      "society": 3
+     },
+     "upkeep": {
+      "energy": 3
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": [
+    {
+     "id": "brain-drone-biologist",
+     "weight": 2,
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     }
+    },
+    {
+     "id": "archaeo-drone",
+     "weight": 3,
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-building",
+        "value": "archaeostudies-faculty"
+       },
+       {
+        "op": "hive-empire",
+        "value": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "archaeo-unit",
+     "weight": 3,
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-building",
+        "value": "archaeostudies-faculty"
+       },
+       {
+        "op": "machine-empire",
+        "value": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "observator-drone",
+     "weight": 10,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-building",
+        "value": "shroud-observatory-1"
+       },
+       {
+        "op": "has-building",
+        "value": "shroud-observatory-2"
+       },
+       {
+        "op": "has-building",
+        "value": "shroud-observatory-3"
+       },
+       {
+        "op": "has-building",
+        "value": "zroni-equilibrator"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "calculator-engineer",
+   "mirrors": [
+    "researcher:engineering"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "engineering": 3
+     },
+     "upkeep": {
+      "minerals": 4
+     }
+    },
+    "machine": {
+     "produces": {
+      "engineering": 3
+     },
+     "upkeep": {
+      "energy": 3
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": [
+    {
+     "id": "brain-drone-engineer",
+     "weight": 2,
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     }
+    },
+    {
+     "id": "nanotech-research-unit",
+     "weight": 15,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-building",
+        "value": "nanolab-1"
+       },
+       {
+        "op": "has-building",
+        "value": "nanolab-2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coordinator",
+   "mirrors": [
+    "bureaucrat",
+    "politician"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "unity": 3
+     },
+     "upkeep": {}
+    },
+    "machine": {
+     "produces": {
+      "unity": 3
+     },
+     "upkeep": {
+      "energy": 4
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": [
+    {
+     "id": "synapse-drone",
+     "weight": 2,
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     }
+    },
+    {
+     "id": "chronicle-drone",
+     "weight": 3,
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "memorialist"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "hive-memorialist"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-memorialist"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "maintenance-drone",
+   "mirrors": [
+    "entertainer"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "trade": 1
+     },
+     "upkeep": {}
+    },
+    "machine": {
+     "produces": {
+      "trade": 1
+     },
+     "upkeep": {}
+    }
+   },
+   "amenities": 400.0,
+   "swaps": []
+  },
+  {
+   "id": "warrior-drone",
+   "mirrors": [
+    "soldier"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {},
+     "upkeep": {
+      "alloys": 1.0
+     }
+    },
+    "machine": {
+     "produces": {},
+     "upkeep": {
+      "alloys": 1.0
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": []
+  },
+  {
+   "id": "replicator",
+   "mirrors": [
+    "roboticist"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {},
+     "upkeep": {
+      "alloys": 1
+     }
+    },
+    "machine": {
+     "produces": {},
+     "upkeep": {
+      "alloys": 1
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": [
+    {
+     "id": "assembly-drone",
+     "weight": 5,
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "culture-worker-gestalt",
+   "mirrors": [
+    "culture-worker"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "unity": 3
+     },
+     "upkeep": {
+      "minerals": 6
+     }
+    },
+    "machine": {
+     "produces": {
+      "unity": 3
+     },
+     "upkeep": {
+      "energy": 6
+     }
+    }
+   },
+   "amenities": 0.0,
+   "swaps": []
+  },
+  {
+   "id": "patrol-drone",
+   "mirrors": [
+    "enforcer"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "unity": 0.5
+     },
+     "upkeep": {}
+    },
+    "machine": {
+     "produces": {
+      "unity": 0.5
+     },
+     "upkeep": {}
+    }
+   },
+   "amenities": 0.0,
+   "swaps": []
+  },
+  {
+   "id": "augmentor-drone",
+   "mirrors": [
+    "augmentor"
+   ],
+   "kinds": {
+    "hive": {
+     "produces": {
+      "society": 1.5,
+      "engineering": 1.5
+     },
+     "upkeep": {
+      "alloys": 1
+     }
+    },
+    "machine": {
+     "produces": {
+      "society": 1.5,
+      "engineering": 1.5
+     },
+     "upkeep": {
+      "alloys": 1
+     }
+    }
+   },
+   "amenities": 500.0,
+   "swaps": []
+  }
+ ],
+ "citizenship": [
+  {
+   "civic": "machine-servitor",
+   "source": "citizenship_organic_trophy",
+   "stratum": "trophy",
+   "purge": "normal"
+  },
+  {
+   "civic": "machine-assimilator",
+   "source": "citizenship_assimilation",
+   "stratum": "assimilation",
+   "purge": "normal"
+  },
+  {
+   "civic": "machine-terminator",
+   "source": "citizenship_purge_machine",
+   "stratum": "undesirable",
+   "purge": "normal"
+  },
+  {
+   "civic": "hive-devouring-swarm",
+   "source": "purge_processing",
+   "stratum": "undesirable",
+   "purge": "processing"
+  }
+ ],
+ "constants": [
+  {
+   "amenitiesLow": -50,
+   "amenitiesHigh": 20,
+   "housingLow": -20,
+   "outputLow": -0.5,
+   "outputHigh": 0.3,
+   "machineHabitabilityFloor": 0.5,
+   "machineWorldHabitability": 1,
+   "machineLeaderLifespan": 20,
+   "assemblyBase": 0,
+   "overcrowdingNoAssembly": 1.15,
+   "overcrowdingNoAssemblyAbsolute": 5,
+   "assemblyWhenOvercrowded": 0,
+   "authorityPoints": 1,
+   "replicatorPoints": 1,
+   "roboticistPoints": 2,
+   "processingResearchPerJob": 1,
+   "bioTrophyUnity": 1
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+	"givenStarts": ["Al", "Bre", "Cal", "Dor", "El", "Fen", "Gar", "Hal", "Il", "Jor", "Kas", "Lor", "Mir", "Nar", "Or", "Pel", "Quin", "Ras", "Sol", "Tav", "Ul", "Vel", "Wen", "Yar", "Zev"],
+	"givenEnds": ["a", "an", "en", "eth", "ia", "in", "is", "on", "or", "us", "yn"],
+	"familyStarts": ["Ash", "Brand", "Corv", "Dun", "Eld", "Frost", "Grey", "Hollow", "Iron", "Kest", "Lund", "Marsh", "North", "Orr", "Pike", "Rook", "Stone", "Thorn", "Vane", "Wick"],
+	"familyEnds": ["ar", "by", "den", "field", "ford", "ham", "ley", "man", "son", "ton", "wood"]
+}

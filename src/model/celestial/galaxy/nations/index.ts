@@ -2,8 +2,8 @@ import type {
 	BuildGalaxyNationsParams,
 	GalaxyNations,
 } from "@/model/celestial/galaxy/nations/types"
-import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import { RNG } from "@/model/shared/random/rng"
+import { NATION_COLORS } from "@/model/shared/color/nation-colors"
 
 // Same size-tier weights/ranges as the province-based medieval nation
 // distribution (see history/sim/nations/index.ts's NATION_PERCENTAGES and
@@ -296,17 +296,6 @@ function compactZeroSizeNations(
 	sizes.push(...newSizes)
 }
 
-// Same golden-ratio HSL palette the history sim uses for every partition
-// (cultures/heritages/religions -- see graph-partition/index.ts), so the
-// galaxy nations overlay and the galaxy cultures overlay read as one family
-// of colors rather than two unrelated schemes.
-function buildNationColors(count: number, seed: number): Float32Array {
-	return GRAPH_PARTITION.generatePartitionColors({
-		count,
-		rng: RNG.createRng({ seed: seed ^ 0x5bd1e995 }),
-	})
-}
-
 function emptyResult(numSystems: number): GalaxyNations {
 	return {
 		assignment: new Int32Array(numSystems).fill(-1),
@@ -471,7 +460,7 @@ function build({
 	}
 
 	compactZeroSizeNations(seeds, sizes, assignment)
-	const colors = buildNationColors(seeds.length, seed)
+	const colors = NATION_COLORS.build({ count: seeds.length, seed })
 
 	return {
 		assignment,

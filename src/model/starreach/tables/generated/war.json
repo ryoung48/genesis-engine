@@ -1,0 +1,1727 @@
+{
+ "casusBelli": [
+  {
+   "id": "ae-total-war",
+   "proxyCost": 200,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "claim",
+   "proxyCost": 120,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "colossus",
+   "proxyCost": 150,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "containment",
+   "proxyCost": 200,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "event",
+   "proxyCost": 0,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "existential-expulsion",
+   "proxyCost": 200,
+   "civics": [],
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "become-the-crisis"
+     },
+     {
+      "op": "has-technology",
+      "value": "existential-campaigns"
+     }
+    ]
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "expel-nomads",
+   "proxyCost": 100,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "fe-punishment",
+   "proxyCost": 100,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "galactic-empire",
+   "proxyCost": 150,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "humiliation",
+   "proxyCost": 100,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "hunger",
+   "proxyCost": 200,
+   "civics": [
+    "hive-devouring-swarm"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ideology",
+   "proxyCost": 100,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "imposed-inclusion",
+   "proxyCost": 200,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "independence",
+   "proxyCost": 150,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "nomad-raid",
+   "proxyCost": 150,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "nomad-raid-contract",
+   "proxyCost": 150,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "pirate-raid",
+   "proxyCost": 100,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "purification",
+   "proxyCost": 200,
+   "civics": [
+    "fanatic-purifiers",
+    "machine-terminator"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "stop-colossus",
+   "proxyCost": 150,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "subjugation",
+   "proxyCost": 200,
+   "civics": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "sublimation",
+   "proxyCost": 200,
+   "civics": [
+    "machine-assimilator"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "valid": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "trial-of-advancement",
+   "proxyCost": 100,
+   "civics": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-emperor",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-emperor",
+       "value": true
+      }
+     },
+     {
+      "op": "resolution-active",
+      "value": "emperor-trial-of-advancement"
+     },
+     {
+      "op": "community-member",
+      "value": true
+     },
+     {
+      "op": "global-flag",
+      "value": "galactic_council_formed"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "on-council",
+       "value": true
+      }
+     }
+    ]
+   },
+   "valid": {
+    "op": "and",
+    "args": [
+     {
+      "op": "community-member",
+      "value": true
+     },
+     {
+      "op": "on-council",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-emperor",
+       "value": true
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "warGoals": [
+  {
+   "id": "absorption",
+   "casusBelli": "hunger",
+   "defenderGoal": "end-threat-swarm",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "ae-domination",
+   "casusBelli": "subjugation",
+   "defenderGoal": "end-threat-vs-ae-subjugation",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "ae-total-war",
+   "casusBelli": "ae-total-war",
+   "defenderGoal": "end-threat",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "assimilation",
+   "casusBelli": "sublimation",
+   "defenderGoal": "end-threat-assimilators",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "bring-into-the-fold",
+   "casusBelli": "imposed-inclusion",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": true,
+   "surrenderAcceptance": -100,
+   "warExhaustion": 0.5,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.5,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": true,
+   "againstCustodian": true,
+   "againstDeclared": true,
+   "protectsMembers": true,
+   "claimsAll": true,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "become-the-crisis"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "megacorp",
+       "value": true
+      }
+     }
+    ]
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-behaviour",
+       "value": "wants_tribute"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "bring-into-the-fold-corporate",
+   "casusBelli": "imposed-inclusion",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": true,
+   "surrenderAcceptance": -100,
+   "warExhaustion": 0.5,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.5,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": true,
+   "againstCustodian": true,
+   "againstDeclared": true,
+   "protectsMembers": true,
+   "claimsAll": true,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "become-the-crisis"
+     },
+     {
+      "op": "megacorp",
+      "value": true
+     }
+    ]
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-behaviour",
+       "value": "wants_tribute"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "civil-war-loyalists",
+   "casusBelli": "event",
+   "defenderGoal": "civil-war-rebels",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 0.25,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "civil-war-rebels",
+   "casusBelli": "event",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 0.25,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "cleansing",
+   "casusBelli": "purification",
+   "defenderGoal": "end-threat",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "colossus",
+   "casusBelli": "colossus",
+   "defenderGoal": "end-threat-colossus",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "conquest",
+   "casusBelli": "claim",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 0.75,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": true,
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "declared-crisis",
+   "casusBelli": "event",
+   "defenderGoal": "declared-crisis",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 0.25,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "status-quo",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-threat",
+   "casusBelli": "containment",
+   "defenderGoal": "cleansing",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-threat-ae",
+   "casusBelli": "containment",
+   "defenderGoal": "ae-domination",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-threat-assimilators",
+   "casusBelli": "containment",
+   "defenderGoal": "absorption",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-threat-colossus",
+   "casusBelli": "stop-colossus",
+   "defenderGoal": "colossus",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-threat-crisis",
+   "casusBelli": "containment",
+   "defenderGoal": "wipe-them-out",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-threat-swarm",
+   "casusBelli": "containment",
+   "defenderGoal": "absorption",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-threat-vs-ae-subjugation",
+   "casusBelli": "containment",
+   "defenderGoal": "cleansing",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "expel-nomads",
+   "casusBelli": "expel-nomads",
+   "defenderGoal": "humiliation",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": true,
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "fe-cleanse-border-worlds",
+   "casusBelli": "fe-punishment",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 20,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "fe-humiliation",
+   "casusBelli": "fe-punishment",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "humiliation",
+   "casusBelli": "humiliation",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": true,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -25,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": true,
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "humiliation-imperium",
+   "casusBelli": "event",
+   "defenderGoal": "imperial-rebuke",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -50,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "ideology",
+   "casusBelli": "ideology",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": true,
+   "surrenderAcceptance": -100,
+   "warExhaustion": 0.75,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.1,
+   "threatOnStatusQuo": 0.1,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": true,
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "imperial-crusade",
+   "casusBelli": "event",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": true,
+   "surrenderAcceptance": -100,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "imperial-rebuke",
+   "casusBelli": "humiliation",
+   "defenderGoal": "humiliation-imperium",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -25,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "is-emperor",
+    "value": true
+   },
+   "target": {
+    "op": "community-member",
+    "value": true
+   },
+   "totalWarBlocked": true,
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "independence",
+   "casusBelli": "independence",
+   "defenderGoal": "overlordship",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "nomad-raid",
+   "casusBelli": "nomad-raid",
+   "defenderGoal": "nomad-raid",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -50,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "nomadic",
+    "value": true
+   },
+   "target": {
+    "op": "nomadic",
+    "value": true
+   },
+   "totalWarBlocked": true,
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "overlordship",
+   "casusBelli": "event",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "plunder-raid",
+   "casusBelli": "pirate-raid",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -25,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": true,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "raid-contract",
+   "casusBelli": "nomad-raid-contract",
+   "defenderGoal": "humiliation",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 2.5,
+   "threatMultiplier": 0.25,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "restore-the-community",
+   "casusBelli": "galactic-empire",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": 0,
+   "warExhaustion": 0.25,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "seize-council-seat",
+   "casusBelli": "trial-of-advancement",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -100,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "subjugation",
+   "casusBelli": "subjugation",
+   "defenderGoal": "",
+   "totalWar": false,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": true,
+   "surrenderAcceptance": -100,
+   "warExhaustion": 1.0,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.5,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [],
+   "paxGalactica": true,
+   "againstEmperor": true,
+   "againstCustodian": true,
+   "againstDeclared": true,
+   "protectsMembers": true,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": true,
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-behaviour",
+       "value": "wants_tribute"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-in-heaven",
+   "casusBelli": "event",
+   "defenderGoal": "war-in-heaven",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 0.25,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "wipe-them-out",
+   "casusBelli": "existential-expulsion",
+   "defenderGoal": "end-threat-crisis",
+   "totalWar": true,
+   "defenderDefault": false,
+   "releaseOccupiedOnStatusQuo": false,
+   "surrenderAcceptance": -1000,
+   "warExhaustion": 0.5,
+   "threatMultiplier": 1.0,
+   "threatOnAccept": 0.0,
+   "threatOnStatusQuo": 0.0,
+   "forbiddenPeaceOffers": [
+    "demand-surrender",
+    "surrender"
+   ],
+   "paxGalactica": false,
+   "againstEmperor": false,
+   "againstCustodian": false,
+   "againstDeclared": false,
+   "protectsMembers": false,
+   "claimsAll": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "target": {
+    "op": "const",
+    "value": true
+   },
+   "totalWarBlocked": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  }
+ ],
+ "constants": [
+  {
+   "warExhaustionArmyKilledMult": 0.25,
+   "surrenderAcceptanceLowest": -100,
+   "warExhaustionNavalCapAdd": 100,
+   "warExhaustionShipKilledMult": 2.0,
+   "warExhaustionPassiveWarSizeDiv": 0.1,
+   "warExhaustionPassiveGainCutoff": 1.0,
+   "warExhaustionFromUnitsCutoff": 1.0,
+   "warExhaustionHighThreshold": 1.0,
+   "warExhaustionFullOccupationAttrition": 0.01,
+   "enforceStatusQuoMonths": 24,
+   "occupationBaseValue": 5,
+   "occupationPlanetValue": 10,
+   "occupationPopValue": 0.001,
+   "occupationStarbaseValue": 10,
+   "peaceWarExhaustionFactor": 100,
+   "peaceOccupationFactor": 100,
+   "peaceStatusQuoFactor": -75,
+   "peaceHighWeStatusQuoFactor": 100,
+   "peaceStaleWarStatusQuoFactor": 75,
+   "staleWarTimer": 10,
+   "peaceDemandSurrenderFactor": -100,
+   "peaceDefendingClaimSystemFactor": -10,
+   "peaceDefendingClaimStarbaseFactor": -40,
+   "peaceDefendingClaimPlanetFactor": -100,
+   "peaceRelativeNavyStrengthFactor": 50,
+   "enemyFleetPowerMult": 1.2,
+   "enemyArmyPowerMult": 1.0,
+   "truceDays": 3600,
+   "passiveYearlyFit": 5.35,
+   "humiliatedDays": 3600,
+   "humiliationInfluence": 100,
+   "declaredWarOpinionDays": 360
+  }
+ ],
+ "humiliatedModifiers": [
+  {
+   "key": "influence-mult",
+   "value": -0.33
+  },
+  {
+   "key": "diplomatic-weight",
+   "value": -0.25
+  },
+  {
+   "key": "happiness",
+   "value": -0.1
+  }
+ ],
+ "hopelessModifiers": [
+  {
+   "key": "war-exhaustion",
+   "value": 0.05
+  }
+ ]
+}

@@ -1,0 +1,2544 @@
+{
+ "edicts": [
+  {
+   "id": "baryonic-insight",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "dark-consortium"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "corporate-dark-consortium"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "dark-flux": 1
+   },
+   "upkeep": {
+    "dark-flux": 1
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "bureau-of-espionage",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "decryption-1"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 20
+   },
+   "upkeep": {
+    "unity": 20
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 1
+    },
+    {
+     "key": "intel-decryption",
+     "value": 2
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "order"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "equality"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-equality"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "capacity-subsidies",
+   "potential": {
+    "op": "has-technology",
+    "value": "power-hub-1"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:technician",
+     "value": 0.2
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "centrifugal-siphoning",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "galvanic-symbiosis"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "hive-galvanic-symbiosis"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "corporate-galvanic-symbiosis"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "machine-galvanic-symbiosis"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 15
+   },
+   "upkeep": {
+    "unity": 5
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": -0.333333
+    },
+    {
+     "key": "job-extra:metallurgist:living-metal",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "clearing-motes",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "volatile-particulates",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "clearing-motes"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-volatile-motes"
+       },
+       {
+        "op": "has-technology",
+        "value": "volatile-motes"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "volatile-particulates": 0.5
+   },
+   "upkeep": {
+    "volatile-particulates": 0.5
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "blocker-speed",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "clearing-motes-nomad",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "volatile-particulates",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "clearing-motes-nomad"
+       }
+      ]
+     },
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-volatile-motes"
+       },
+       {
+        "op": "has-technology",
+        "value": "volatile-motes"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "volatile-particulates": 0.5
+   },
+   "upkeep": {
+    "volatile-particulates": 0.5
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "blocker-speed",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "covert-analysis-algorithm",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "has-technology",
+      "value": "decryption-1"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 20
+   },
+   "upkeep": {
+    "unity": 20
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 1
+    },
+    {
+     "key": "intel-decryption",
+     "value": 2
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "crystal-focus",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "lattice-crystals",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "crystal-focus"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-rare-crystals"
+       },
+       {
+        "op": "has-technology",
+        "value": "rare-crystals"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "lattice-crystals": 1
+   },
+   "upkeep": {
+    "lattice-crystals": 1
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "weapon-damage:energy",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 100,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "at-war",
+         "value": true
+        },
+        {
+         "op": "has-resource",
+         "resource": "rare_crystals",
+         "cmp": ">",
+         "value": 100
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "crystalline-sensors",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "lattice-crystals",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "crystalline-sensors"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-rare-crystals"
+       },
+       {
+        "op": "has-technology",
+        "value": "rare-crystals"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "lattice-crystals": 0.5
+   },
+   "upkeep": {
+    "lattice-crystals": 0.5
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "ship-sensor-range",
+     "value": 1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "dark-matter-forging",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "dark-consortium"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "corporate-dark-consortium"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "dark-flux": 3
+   },
+   "upkeep": {
+    "dark-flux": 3
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.05
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "decentralized-research",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "galactic-curators"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "hive-galactic-curators"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-galactic-curators"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-galactic-curators"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:researcher",
+     "value": -0.1
+    },
+    {
+     "key": "station-output:research",
+     "value": 1.0
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "decentralized-research-nomad",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "galactic-curators"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "hive-galactic-curators"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-galactic-curators"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-galactic-curators"
+       }
+      ]
+     },
+     {
+      "op": "nomadic",
+      "value": true
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:researcher",
+     "value": -0.05
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "diplomatic-grants",
+   "potential": {
+    "op": "has-tradition",
+    "value": "diplomacy-adopt"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 1
+    },
+    {
+     "key": "diplomatic-weight",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "education-campaign",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "planetary-unification"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "energy": 15
+   },
+   "upkeep": {
+    "energy": 15
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "leader-xp",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "enhanced-surveillance",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "domination-judgment-corps"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 20
+   },
+   "upkeep": {
+    "unity": 20
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "intel-encryption",
+     "value": 1
+    },
+    {
+     "key": "happiness",
+     "value": -0.1
+    },
+    {
+     "key": "ethic-attraction:order",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "order"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "equality"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-equality"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "entropy-harnessing",
+   "potential": {
+    "op": "has-flag",
+    "value": "menace_perk:menp_hyperthermia_harnessing"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 5
+   },
+   "upkeep": {
+    "unity": 5
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:technician",
+     "value": -0.416667
+    },
+    {
+     "key": "job-extra:technician:entropy-crystals",
+     "value": 0.4
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "expanded-breeding-program-servitor",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "machine-servitor"
+     },
+     {
+      "op": "has-technology",
+      "value": "gene-crops"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "extended-shifts",
+   "potential": {
+    "op": "has-tradition",
+    "value": "domination-workplace-motivators"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.1
+    },
+    {
+     "key": "happiness:worker",
+     "value": -0.15
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "has-ethic",
+       "value": "order"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "farming-subsidies",
+   "potential": {
+    "op": "has-technology",
+    "value": "food-processing-1"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": 0.2
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "machine-empire",
+       "value": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fleet-supremacy",
+   "potential": {
+    "op": "has-technology",
+    "value": "doctrine-fleet-size-1"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.1
+    },
+    {
+     "key": "diplomatic-weight:fleet",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "forge-subsidies",
+   "potential": {
+    "op": "has-technology",
+    "value": "global-production-strategy"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 3,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "fortify-the-border",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "starbase-upgrade-speed",
+     "value": 0.5
+    },
+    {
+     "key": "starbase-capacity",
+     "value": 2
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "any-peer",
+        "scope": "any-contact",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "country-type",
+           "value": "default"
+          },
+          {
+           "op": "country-type",
+           "value": "fallen_empire"
+          },
+          {
+           "op": "country-type",
+           "value": "awakened_fallen_empire"
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fuel-gases",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "nebular-gas",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "fuel-gases"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-exotic-gases"
+       },
+       {
+        "op": "has-technology",
+        "value": "exotic-gases"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "nebular-gas": 1
+   },
+   "upkeep": {
+    "nebular-gas": 1
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "ship-speed",
+     "value": 0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "at-war",
+         "value": true
+        },
+        {
+         "op": "has-resource",
+         "resource": "exotic_gases",
+         "cmp": ">",
+         "value": 100
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "greater-than-ourselves",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "community-member",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "resolution-active",
+        "value": "greatergood-greater-than-ourselves"
+       },
+       {
+        "op": "resolution-active",
+        "value": "greatergood-balance-in-the-middle"
+       },
+       {
+        "op": "resolution-active",
+        "value": "greatergood-universal-prosperity-mandate"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 20
+   },
+   "upkeep": {
+    "unity": 20
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "migration",
+     "value": 2.0
+    }
+   ],
+   "weight": {
+    "base": 3,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "industrial-maintenance",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "has-tradition",
+      "value": "synchronicity-finish"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:maintenance-drone",
+     "value": 1
+    }
+   ],
+   "weight": {
+    "base": 3,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "industrial-subsidies",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "global-production-strategy"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:artisan",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "information-quarantine",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "order"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-order"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "government-ethic-attraction",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 3,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "inner-focus",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "sovereign-guardianship"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "hive-sovereign-guardianship"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "machine-sovereign-guardianship"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "corporate-sovereign-guardianship"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "influence": 3
+   },
+   "upkeep": {
+    "influence": 3
+   },
+   "sized": false,
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "income",
+       "resource": "influence",
+       "cmp": ">",
+       "value": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "land-of-opportunity",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 20
+   },
+   "upkeep": {
+    "unity": 20
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "migration-pull",
+     "value": 0.5
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "machine-learning-campaign",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "has-technology",
+      "value": "planetary-unification"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "energy": 15
+   },
+   "upkeep": {
+    "energy": 15
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "leader-xp",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "map-the-stars",
+   "potential": {
+    "op": "has-tradition",
+    "value": "discovery-adopt"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "survey-speed",
+     "value": 0.25
+    },
+    {
+     "key": "anomaly-chance",
+     "value": 0.1
+    },
+    {
+     "key": "ship-hyperlane-range",
+     "value": 1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 100,
+      "when": {
+       "op": "years-passed",
+       "cmp": "<",
+       "value": 50
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mining-subsidies",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "mineral-purification-1"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": 0.2
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "mining-subsidies-nomadic",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "has-technology",
+      "value": "mineral-purification-1"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:ark_harvester",
+     "value": 0.2
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "motes-armor",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "volatile-particulates",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "motes-armor"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-volatile-motes"
+       },
+       {
+        "op": "has-technology",
+        "value": "volatile-motes"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "volatile-particulates": 1
+   },
+   "upkeep": {
+    "volatile-particulates": 1
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "ship-armor",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "at-war",
+         "value": true
+        },
+        {
+         "op": "has-resource",
+         "resource": "volatile_motes",
+         "cmp": ">",
+         "value": 100
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "motes-explosives",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "volatile-particulates",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "motes-explosives"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-volatile-motes"
+       },
+       {
+        "op": "has-technology",
+        "value": "volatile-motes"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "volatile-particulates": 1
+   },
+   "upkeep": {
+    "volatile-particulates": 1
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "weapon-damage:explosive",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "motes-kinetic",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "volatile-particulates",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "motes-kinetic"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-volatile-motes"
+       },
+       {
+        "op": "has-technology",
+        "value": "volatile-motes"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "volatile-particulates": 1
+   },
+   "upkeep": {
+    "volatile-particulates": 1
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "weapon-damage:kinetic",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 100,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "at-war",
+         "value": true
+        },
+        {
+         "op": "has-resource",
+         "resource": "volatile_motes",
+         "cmp": ">",
+         "value": 100
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "nanite-actuators",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-resource",
+      "resource": "nanites",
+      "cmp": ">",
+      "value": 0
+     },
+     {
+      "op": "has-edict",
+      "value": "nanite-actuators"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "nanites": 10
+   },
+   "upkeep": {
+    "nanites": 2
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.1
+    },
+    {
+     "key": "job-upkeep:researcher",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "nutritional-plenitude",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "gene-crops"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "nutritional-plenitude-hive",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "has-technology",
+      "value": "gene-crops"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "observation-instinct",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "has-technology",
+      "value": "decryption-1"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 1
+    },
+    {
+     "key": "intel-decryption",
+     "value": 2
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "peace-festivals",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "peaceful"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-peaceful"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": 0.05
+    },
+    {
+     "key": "ethic-attraction:peaceful",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "recycling-campaign",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "planetary-unification"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "energy": 15
+   },
+   "upkeep": {
+    "energy": 15
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "consumer-goods-upkeep",
+     "value": -0.1
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 3,
+      "when": {
+       "op": "income",
+       "resource": "consumer-goods",
+       "cmp": "<",
+       "value": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "research-subsidies",
+   "potential": {
+    "op": "has-tradition",
+    "value": "discovery-databank-uplinks"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:researcher",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "shadow-matrix",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "dark-consortium"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "corporate-dark-consortium"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "dark-flux": 1
+   },
+   "upkeep": {
+    "dark-flux": 1
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "intel-encryption",
+     "value": 1
+    },
+    {
+     "key": "intel-decryption",
+     "value": 1
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "shield-gases",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-resource",
+        "resource": "nebular-gas",
+        "cmp": ">",
+        "value": 0
+       },
+       {
+        "op": "has-edict",
+        "value": "shield-gases"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "mine-exotic-gases"
+       },
+       {
+        "op": "has-technology",
+        "value": "exotic-gases"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "nebular-gas": 1
+   },
+   "upkeep": {
+    "nebular-gas": 1
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "ship-shield",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "at-war",
+         "value": true
+        },
+        {
+         "op": "has-resource",
+         "resource": "exotic_gases",
+         "cmp": ">",
+         "value": 100
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "sight-beyond-sight",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "psionics-mind-readers"
+     },
+     {
+      "op": "has-tradition",
+      "value": "psionics-shroud-finish"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "void-ore": 0.5
+   },
+   "upkeep": {
+    "void-ore": 0.5
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "ship-sensor-range",
+     "value": 1
+    },
+    {
+     "key": "ship-windup",
+     "value": -0.15
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "synaptic-reinforcement",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "has-technology",
+      "value": "hive-cluster"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "job-output:maintenance-drone",
+     "value": 1
+    }
+   ],
+   "weight": {
+    "base": 3,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "terraforming-gas",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "terrestrial-sculpting"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "nebular-gas": 0.5
+   },
+   "upkeep": {
+    "nebular-gas": 0.5
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "terraform-speed",
+     "value": 0.5
+    }
+   ],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "thought-enforcement",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "thought-enforcement"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "intel-encryption",
+     "value": 1
+    },
+    {
+     "key": "happiness",
+     "value": -0.1
+    },
+    {
+     "key": "government-ethic-attraction",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "order"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "equality"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-equality"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tracking-implants",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "tracking-implants"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 30
+   },
+   "upkeep": {
+    "unity": 30
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "intel-encryption",
+     "value": 1
+    },
+    {
+     "key": "happiness",
+     "value": -0.1
+    },
+    {
+     "key": "crime",
+     "value": -10
+    },
+    {
+     "key": "ethic-attraction:order",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "order"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "equality"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-equality"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "veneration-of-saints",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "devout"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-devout"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {
+    "unity": 10
+   },
+   "upkeep": {
+    "unity": 10
+   },
+   "sized": true,
+   "modifiers": [
+    {
+     "key": "ethic-attraction:devout",
+     "value": 0.25
+    }
+   ],
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "zro-observators",
+   "potential": {
+    "op": "has-origin",
+    "value": "shroud-forged"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "cost": {},
+   "upkeep": {
+    "void-ore": 0.5
+   },
+   "sized": false,
+   "modifiers": [
+    {
+     "key": "job-output:researcher:society",
+     "value": 0.1
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  }
+ ],
+ "constants": [
+  {
+   "numTraditionsForEdicts": 49,
+   "edictSizeEffect": 0.01,
+   "edictFundBase": 10
+  }
+ ]
+}

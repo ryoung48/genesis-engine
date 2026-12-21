@@ -1,0 +1,327 @@
+{
+ "preferences": [
+  {
+   "id": "dune",
+   "idealClass": "dune",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "dune": 0.8,
+    "scrub": 0.6,
+    "grassland": 0.6,
+    "jungle": 0.2,
+    "temperate": 0.2,
+    "taiga": 0.2,
+    "glacial": 0.2,
+    "oceanic": 0.2,
+    "highland": 0.2
+   }
+  },
+  {
+   "id": "glacial",
+   "idealClass": "glacial",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "glacial": 0.8,
+    "taiga": 0.6,
+    "highland": 0.6,
+    "oceanic": 0.2,
+    "dune": 0.2,
+    "jungle": 0.2,
+    "temperate": 0.2,
+    "scrub": 0.2,
+    "grassland": 0.2
+   }
+  },
+  {
+   "id": "grassland",
+   "idealClass": "grassland",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "grassland": 0.8,
+    "dune": 0.6,
+    "scrub": 0.6,
+    "jungle": 0.2,
+    "temperate": 0.2,
+    "taiga": 0.2,
+    "glacial": 0.2,
+    "oceanic": 0.2,
+    "highland": 0.2
+   }
+  },
+  {
+   "id": "highland",
+   "idealClass": "highland",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "highland": 0.8,
+    "glacial": 0.6,
+    "taiga": 0.6,
+    "oceanic": 0.2,
+    "dune": 0.2,
+    "jungle": 0.2,
+    "temperate": 0.2,
+    "scrub": 0.2,
+    "grassland": 0.2
+   }
+  },
+  {
+   "id": "jungle",
+   "idealClass": "jungle",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "jungle": 0.8,
+    "temperate": 0.6,
+    "oceanic": 0.6,
+    "dune": 0.2,
+    "scrub": 0.2,
+    "taiga": 0.2,
+    "glacial": 0.2,
+    "highland": 0.2,
+    "grassland": 0.2
+   }
+  },
+  {
+   "id": "oceanic",
+   "idealClass": "oceanic",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "oceanic": 0.8,
+    "temperate": 0.6,
+    "jungle": 0.6,
+    "dune": 0.2,
+    "scrub": 0.2,
+    "taiga": 0.2,
+    "glacial": 0.2,
+    "highland": 0.2,
+    "grassland": 0.2
+   }
+  },
+  {
+   "id": "scrub",
+   "idealClass": "scrub",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "scrub": 0.8,
+    "dune": 0.6,
+    "grassland": 0.6,
+    "jungle": 0.2,
+    "temperate": 0.2,
+    "taiga": 0.2,
+    "glacial": 0.2,
+    "oceanic": 0.2,
+    "highland": 0.2
+   }
+  },
+  {
+   "id": "taiga",
+   "idealClass": "taiga",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "taiga": 0.8,
+    "glacial": 0.6,
+    "highland": 0.6,
+    "oceanic": 0.2,
+    "dune": 0.2,
+    "jungle": 0.2,
+    "temperate": 0.2,
+    "scrub": 0.2,
+    "grassland": 0.2
+   }
+  },
+  {
+   "id": "temperate",
+   "idealClass": "temperate",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "temperate": 0.8,
+    "jungle": 0.6,
+    "oceanic": 0.6,
+    "dune": 0.2,
+    "scrub": 0.2,
+    "taiga": 0.2,
+    "glacial": 0.2,
+    "highland": 0.2,
+    "grassland": 0.2
+   }
+  }
+ ],
+ "classPreferences": [
+  {
+   "id": "pc-volcanic-preference",
+   "idealClass": "volcanic",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "volcanic": 0.6,
+    "dune": 0.6,
+    "scrub": 0.6,
+    "grassland": 0.6,
+    "jungle": 0.2,
+    "temperate": 0.2,
+    "oceanic": 0.2
+   }
+  },
+  {
+   "id": "pc-nuked-preference",
+   "idealClass": "tomb",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "tomb": 0.8,
+    "dune": 0.6,
+    "jungle": 0.6,
+    "temperate": 0.6,
+    "oceanic": 0.6,
+    "glacial": 0.6,
+    "taiga": 0.6,
+    "scrub": 0.6,
+    "grassland": 0.6,
+    "highland": 0.6
+   }
+  },
+  {
+   "id": "pc-gaia-preference",
+   "idealClass": "garden",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "garden": 1.0
+   }
+  },
+  {
+   "id": "pc-machine-preference",
+   "idealClass": "machine",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "machine": 1.0
+   }
+  },
+  {
+   "id": "pc-hive-preference",
+   "idealClass": "hive",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "hive": 1.0
+   }
+  },
+  {
+   "id": "pc-city-preference",
+   "idealClass": "ecumenopolis",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {
+    "ecumenopolis": 0.8
+   }
+  },
+  {
+   "id": "machine-pc-gaia-preference",
+   "idealClass": "garden",
+   "archetypes": [
+    "robot",
+    "machine"
+   ],
+   "values": {
+    "garden": 1.0
+   }
+  },
+  {
+   "id": "machine-pc-machine-preference",
+   "idealClass": "machine",
+   "archetypes": [
+    "robot",
+    "machine"
+   ],
+   "values": {
+    "machine": 1.0
+   }
+  },
+  {
+   "id": "machine-pc-nuked-preference",
+   "idealClass": "tomb",
+   "archetypes": [
+    "robot",
+    "machine"
+   ],
+   "values": {
+    "tomb": 0.8,
+    "dune": 0.6,
+    "jungle": 0.6,
+    "temperate": 0.6,
+    "oceanic": 0.6,
+    "glacial": 0.6,
+    "taiga": 0.6,
+    "scrub": 0.6,
+    "grassland": 0.6,
+    "highland": 0.6
+   }
+  }
+ ],
+ "originPreferences": [
+  {
+   "id": "auto-pc-ringworld-habitable-preference",
+   "idealClass": "ring-shattered-habitable",
+   "archetypes": [
+    "biological",
+    "lithoid"
+   ],
+   "values": {}
+  }
+ ],
+ "constants": [
+  {
+   "habitabilityIdealPlanet": 1.0,
+   "homeworldHabitability": 0.3,
+   "habitabilityFloor": 0.0,
+   "habitabilityCeil": 1.0,
+   "minHabitability": 0.0,
+   "aiMinHabitabilityToColonize": 0.35,
+   "primary": 0.8,
+   "secondary": 0.6,
+   "tertiary": 0.2,
+   "machinePrimary": 0.75,
+   "machineSecondary": 0.5,
+   "machineTertiary": 0.25
+  }
+ ]
+}

@@ -1,0 +1,1661 @@
+{
+ "districts": [
+  {
+   "id": "city",
+   "variants": [
+    {
+     "when": {
+      "op": "regular-empire",
+      "value": true
+     },
+     "rules": [
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "owned-planets",
+          "cmp": "=",
+          "value": 1
+         }
+        ]
+       },
+       "name": "Space Age Industry"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "devout"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-devout"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Harmonious Enclave"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "foundry"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "devout"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-devout"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Anointed Foundry"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "factory"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "devout"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-devout"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Liturgical Crafthall"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "research"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-physics"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-society"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-engineering"
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "devout"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-devout"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Scriptorium Complex"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "fortress"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "devout"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-devout"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Holy Bastion"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "trade"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "devout"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-devout"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Pilgrim's Marketplace"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "devout"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-devout"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Theological Institute"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         }
+        ]
+       },
+       "name": "Metropolitan Core"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "foundry"
+         }
+        ]
+       },
+       "name": "Metallurgical Research Complex"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "factory"
+         }
+        ]
+       },
+       "name": "Civic Culture Institute"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "research"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-physics"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-society"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-engineering"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Research Directorate"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "fortress"
+         }
+        ]
+       },
+       "name": "Tactical Doctrine Center"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "unity"
+         }
+        ]
+       },
+       "name": "Policy Archives Complex"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "trade"
+         }
+        ]
+       },
+       "name": "Information Exchange"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "trade"
+         },
+         {
+          "op": "has-zone",
+          "value": "unity"
+         }
+        ]
+       },
+       "name": "Regulatory Exchange"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "fortress"
+         },
+         {
+          "op": "has-zone",
+          "value": "unity"
+         }
+        ]
+       },
+       "name": "Administrative Bastion"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "fortress"
+         },
+         {
+          "op": "has-zone",
+          "value": "trade"
+         }
+        ]
+       },
+       "name": "Arms Exchange"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "fortress"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "research"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-physics"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-society"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-engineering"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Military Development Center"
+      },
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "and",
+          "args": [
+           {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-zone",
+              "value": "research"
+             },
+             {
+              "op": "has-zone",
+              "value": "research-physics"
+             },
+             {
+              "op": "has-zone",
+              "value": "research-society"
+             },
+             {
+              "op": "has-zone",
+              "value": "research-engineering"
+             }
+            ]
+           },
+           {
+            "op": "has-zone",
+            "value": "unity"
+           }
+          ]
+         },
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         }
+        ]
+       },
+       "name": "Policy Research Campus"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "research"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-physics"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-society"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-engineering"
+           }
+          ]
+         },
+         {
+          "op": "has-zone",
+          "value": "trade"
+         }
+        ]
+       },
+       "name": "Tech Consortium"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "foundry"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "research"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-physics"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-society"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-engineering"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Experimental Foundries"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "foundry"
+         },
+         {
+          "op": "has-zone",
+          "value": "fortress"
+         }
+        ]
+       },
+       "name": "War Foundries"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "foundry"
+         },
+         {
+          "op": "has-zone",
+          "value": "unity"
+         }
+        ]
+       },
+       "name": "Strategic Operations Center"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "foundry"
+         },
+         {
+          "op": "has-zone",
+          "value": "trade"
+         }
+        ]
+       },
+       "name": "Industrial Trade Nexus"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "factory"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "research"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-physics"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-society"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-engineering"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Product Development Center"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "factory"
+         },
+         {
+          "op": "has-zone",
+          "value": "fortress"
+         }
+        ]
+       },
+       "name": "Supply Depot"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "factory"
+         },
+         {
+          "op": "has-zone",
+          "value": "unity"
+         }
+        ]
+       },
+       "name": "Civic Works"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "factory"
+         },
+         {
+          "op": "has-zone",
+          "value": "trade"
+         }
+        ]
+       },
+       "name": "Retail Complex"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "has-zone",
+          "value": "foundry"
+         }
+        ]
+       },
+       "name": "Heavy Industry"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "has-zone",
+          "value": "factory"
+         }
+        ]
+       },
+       "name": "Manufacturing Hub"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "research"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-physics"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-society"
+           },
+           {
+            "op": "has-zone",
+            "value": "research-engineering"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Research and Development"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "has-zone",
+          "value": "fortress"
+         }
+        ]
+       },
+       "name": "Military-Industrial Complex"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "has-zone",
+          "value": "unity"
+         }
+        ]
+       },
+       "name": "Administrative Works"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "has-zone",
+          "value": "trade"
+         }
+        ]
+       },
+       "name": "Commerce Sector"
+      },
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "and",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "foundry"
+           },
+           {
+            "op": "has-zone",
+            "value": "factory"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Urban Industry"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "foundry"
+       },
+       "name": "Urban Foundries"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "factory"
+       },
+       "name": "Urban Factories"
+      },
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-physics"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-society"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-engineering"
+         }
+        ]
+       },
+       "name": "Research Campus"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "fortress"
+       },
+       "name": "Fortified Cities"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "unity"
+       },
+       "name": "Administrative Quagmire"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "trade"
+       },
+       "name": "Center of Commerce"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "not",
+          "arg": {
+           "op": "is-capital",
+           "value": true
+          }
+         },
+         {
+          "op": "not",
+          "arg": {
+           "op": "capital-tier",
+           "cmp": ">=",
+           "value": 1
+          }
+         }
+        ]
+       },
+       "name": "Fledgling Colony"
+      },
+      {
+       "when": {
+        "op": "const",
+        "value": true
+       },
+       "name": "City District"
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     },
+     "rules": [
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "is-homeworld",
+          "value": true
+         },
+         {
+          "op": "is-capital",
+          "value": true
+         }
+        ]
+       },
+       "name": "The First Cluster"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "foundry"
+       },
+       "name": "Fabrication Nexus"
+      },
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-physics"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-society"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-engineering"
+         }
+        ]
+       },
+       "name": "Thought Gardens"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "unity"
+       },
+       "name": "Synaptic Anchor"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "fortress"
+       },
+       "name": "Fortified Bastions"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "trade"
+       },
+       "name": "Logistics Warren"
+      },
+      {
+       "when": {
+        "op": "not",
+        "arg": {
+         "op": "is-capital",
+         "value": true
+        }
+       },
+       "name": "Tenuous Grasp"
+      },
+      {
+       "when": {
+        "op": "const",
+        "value": true
+       },
+       "name": "Hive Cluster"
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "rules": [
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "is-homeworld",
+          "value": true
+         },
+         {
+          "op": "is-capital",
+          "value": true
+         }
+        ]
+       },
+       "name": "Central Processing"
+      },
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "industrial"
+         },
+         {
+          "op": "and",
+          "args": [
+           {
+            "op": "has-zone",
+            "value": "foundry"
+           },
+           {
+            "op": "has-zone",
+            "value": "factory"
+           }
+          ]
+         }
+        ]
+       },
+       "name": "Mixed Industry"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "foundry"
+       },
+       "name": "Heavy Industry"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "factory"
+       },
+       "name": "Civilian Industry"
+      },
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "research"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-unity"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-physics"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-society"
+         },
+         {
+          "op": "has-zone",
+          "value": "research-engineering"
+         }
+        ]
+       },
+       "name": "Cognitive Array"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "unity"
+       },
+       "name": "Introspection Core"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "fortress"
+       },
+       "name": "Strategic Containment Grid"
+      },
+      {
+       "when": {
+        "op": "has-zone",
+        "value": "trade"
+       },
+       "name": "Supply Chain Hub"
+      },
+      {
+       "when": {
+        "op": "not",
+        "arg": {
+         "op": "is-capital",
+         "value": true
+        }
+       },
+       "name": "Establishment Protocols Active"
+      },
+      {
+       "when": {
+        "op": "const",
+        "value": true
+       },
+       "name": "Central Nexus"
+      }
+     ]
+    }
+   ],
+   "name": "City District"
+  },
+  {
+   "id": "generator",
+   "variants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "rules": [
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-valid-civic",
+          "value": "tankbound"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "tankbound-corporate"
+         }
+        ]
+       },
+       "name": "Automated Generators"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "energy"
+         },
+         {
+          "op": "has-technology",
+          "value": "power-plant-4"
+         }
+        ]
+       },
+       "name": "Quantum Field Manipulators"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "energy"
+         },
+         {
+          "op": "has-technology",
+          "value": "power-plant-3"
+         }
+        ]
+       },
+       "name": "Entangled Generators"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "energy"
+         },
+         {
+          "op": "has-technology",
+          "value": "power-plant-2"
+         }
+        ]
+       },
+       "name": "Modulated Fields"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "energy"
+         },
+         {
+          "op": "has-technology",
+          "value": "power-plant-1"
+         }
+        ]
+       },
+       "name": "High-Energy Capacitors"
+      },
+      {
+       "when": {
+        "op": "const",
+        "value": true
+       },
+       "name": "Basic Generators"
+      }
+     ]
+    }
+   ],
+   "name": "Generator District"
+  },
+  {
+   "id": "mining",
+   "variants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "rules": [
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-valid-civic",
+          "value": "tankbound"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "tankbound-corporate"
+         }
+        ]
+       },
+       "name": "Automated Mines"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "minerals"
+         },
+         {
+          "op": "has-technology",
+          "value": "mining-3"
+         }
+        ]
+       },
+       "name": "Mineral Isolation Mining"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "minerals"
+         },
+         {
+          "op": "has-technology",
+          "value": "mining-2"
+         }
+        ]
+       },
+       "name": "Deep Core Mining"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "minerals"
+         },
+         {
+          "op": "has-technology",
+          "value": "mining-1"
+         }
+        ]
+       },
+       "name": "Geothermal Fracking"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "minerals"
+         },
+         {
+          "op": "has-technology",
+          "value": "powered-exoskeletons"
+         }
+        ]
+       },
+       "name": "Mechanized Mining"
+      },
+      {
+       "when": {
+        "op": "const",
+        "value": true
+       },
+       "name": "Basic Mines"
+      }
+     ]
+    }
+   ],
+   "name": "Mining District"
+  },
+  {
+   "id": "farming",
+   "variants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "rules": [
+      {
+       "when": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-valid-civic",
+          "value": "tankbound"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "tankbound-corporate"
+         }
+        ]
+       },
+       "name": "Automated Farms"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-valid-civic",
+            "value": "anglers"
+           },
+           {
+            "op": "has-valid-civic",
+            "value": "corporate-anglers"
+           },
+           {
+            "op": "has-valid-civic",
+            "value": "machine-anglers"
+           },
+           {
+            "op": "has-valid-civic",
+            "value": "corporate-machine-anglers"
+           }
+          ]
+         },
+         {
+          "op": "climate",
+          "value": "wet"
+         }
+        ]
+       },
+       "name": "Basic Fishing"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "food"
+         },
+         {
+          "op": "has-technology",
+          "value": "nano-vitality-crops"
+         }
+        ]
+       },
+       "name": "Nano-Vitality Crops"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "food"
+         },
+         {
+          "op": "has-technology",
+          "value": "gene-crops"
+         }
+        ]
+       },
+       "name": "Gene Crops"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "food"
+         },
+         {
+          "op": "has-technology",
+          "value": "eco-simulation"
+         }
+        ]
+       },
+       "name": "Eco Simulated Farms"
+      },
+      {
+       "when": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-zone",
+          "value": "food"
+         },
+         {
+          "op": "has-technology",
+          "value": "eco-simulation"
+         }
+        ]
+       },
+       "name": "Industrial Agriculture"
+      },
+      {
+       "when": {
+        "op": "const",
+        "value": true
+       },
+       "name": "Basic Farms"
+      }
+     ]
+    }
+   ],
+   "name": "Agriculture District"
+  }
+ ],
+ "zones": {
+  "default": "Government Zone",
+  "urban": "Urban Expansion",
+  "trade": "Commercial Nexus",
+  "fortress": "Military Defenses",
+  "industrial": "Mixed Industry",
+  "foundry": "Heavy Industry",
+  "factory": "Civilian Industry",
+  "research-unity": "Archives",
+  "research": "Research Enclave",
+  "research-physics": "Physics Research Specialization",
+  "research-society": "Society Research Specialization",
+  "research-engineering": "Engineering Research Specialization",
+  "unity": "Administrative Hub",
+  "minerals": "Mineral Extraction",
+  "energy": "Energy Generation",
+  "food": "Agricultural Focus"
+ },
+ "buildings": {
+  "robot-assembly-plant": "Robot Assembly Plants",
+  "robot-assembly-complex": "Robot Assembly Complex",
+  "machine-assembly-plant": "Machine Assembly Plants",
+  "clone-vats": "Clone Vats",
+  "automation-technician-1": "Automation Building: Technician",
+  "automation-technician-2": "Optimization Building: Technician",
+  "automation-miner-1": "Automation Building: Miner",
+  "automation-miner-2": "Optimization Building: Miner",
+  "automation-farmer-1": "Automation Building: Farmer",
+  "automation-farmer-2": "Optimization Building: Farmer",
+  "noble-estates": "Noble Estates",
+  "precinct-house": "Precinct Houses",
+  "hall-judgment": "Hall of Judgment",
+  "state-academy": "State Academy",
+  "center-of-guidance": "Center of Guidance",
+  "sentinel-posts": "Sentinel Posts",
+  "psi-corps": "Psi Corps",
+  "embassy": "Embassy Complex",
+  "grand-embassy": "Grand Embassy Complex",
+  "hydroponics-farm": "Hydroponics Farms",
+  "food-processing-facility": "Food Processing Facilities",
+  "food-processing-center": "Food Processing Centers",
+  "farming-districts-1": "Crop Development Hub",
+  "farming-districts-2": "Soil Reclamation Center",
+  "farming-districts-3": "Automated Agri-Complex",
+  "farming-districts-4": "Planetary Cultivation Grid",
+  "mine-generic": "Surface Quarry Depot",
+  "mining-districts-1": "Industrial Mining Site",
+  "mining-districts-2": "Core Drilling Array",
+  "mining-districts-3": "Seismic Tunneling Yard",
+  "mining-districts-4": "Deep Crust Extraction Grid",
+  "generator-generic": "Voltaic Production Yard",
+  "energy-grid": "Energy Grid",
+  "energy-nexus": "Energy Nexus",
+  "generator-districts-1": "Conductive Works Complex",
+  "generator-districts-2": "Substation Relay Complex",
+  "generator-districts-3": "Plasma Regulation Array",
+  "generator-districts-4": "Planetary Nexus",
+  "bio-reactor": "Bio-Reactor",
+  "bio-reactor-2": "Advanced Bio-Reactor",
+  "foundry-1": "Alloy Foundries",
+  "foundry-2": "Alloy Mega-Forges",
+  "foundry-3": "Alloy Nano-Plants",
+  "factory-1": "Civilian Industries",
+  "factory-2": "Civilian Fabricators",
+  "factory-3": "Civilian Repli-Complexes",
+  "refinery": "Exotic Gas Refineries",
+  "chemical-plant": "Chemical Plants",
+  "crystal-plant": "Synthetic Crystal Plants",
+  "nanite-transmuter": "Nanite Transmuter",
+  "ministry-production": "Ministry of Production",
+  "production-center": "Resource Processing Center",
+  "coordinated-fulfillment-center-1": "Coordinated Fulfillment Center",
+  "coordinated-fulfillment-center-2": "Universal Productivity Alignment Facility",
+  "archaeo-refinery": "Ancient Refinery",
+  "foundry-upkeep-1": "Alloy Reclamation Plant",
+  "foundry-efficiency-1": "Metallurgical Research Lab",
+  "factory-upkeep-1": "Recirculation Center",
+  "factory-efficiency-1": "Distributed Design Center",
+  "research-lab-1": "Research Labs",
+  "research-lab-2": "Research Complexes",
+  "research-lab-3": "Advanced Research Complexes",
+  "institute": "Research Institute",
+  "supercomputer": "Planetary Supercomputer",
+  "archaeostudies-faculty": "Faculty of Archaeostudies",
+  "physics-lab-1": "Field Dynamics Center",
+  "physics-lab-2": "Quantum Relations Annex",
+  "physics-lab-3": "Fundamental Research Nexus",
+  "biolab-1": "Xenobiological Lab",
+  "biolab-2": "Neurogenetics Institute",
+  "biolab-3": "Life Systems Complex",
+  "engineering-facility-1": "Materials Workshop",
+  "engineering-facility-2": "Applied Mechanics Institute",
+  "engineering-facility-3": "Advanced Engineering Complex",
+  "research-upkeep-1": "Research Supply Depot",
+  "research-efficiency-1": "Data-Driven Theorem Facility",
+  "commercial-zone": "Commercial Zones",
+  "commercial-megaplex": "Commerce Megaplexes",
+  "galactic-stock-exchange": "Galactic Stock Exchange",
+  "maintenance-depot": "Logistics Hub",
+  "luxury-residence": "Luxury Residences",
+  "paradise-dome": "Paradise Dome",
+  "communal-housing": "Communal Housing",
+  "communal-housing-large": "Utopian Communal Housing",
+  "drone-storage": "Drone Storage",
+  "hive-warren": "Hive Warren",
+  "expanded-warren": "Expanded Warren",
+  "holo-theatres": "Holo-Theatres",
+  "hyper-entertainment-forum": "Hyper-Entertainment Forums",
+  "medical-1": "Medical Center",
+  "medical-2": "Gene Clinics",
+  "medical-3": "Cyto-Revitalization Centers",
+  "autochthon-monument": "Autochthon Monument",
+  "heritage-site": "Heritage Site",
+  "hypercomms-forum": "Hypercomms Forum",
+  "bureaucratic-1": "Administrative Offices",
+  "bureaucratic-2": "Administrative Park",
+  "bureaucratic-3": "Administrative Complex",
+  "temple": "Temple",
+  "holotemple": "Holotemple",
+  "sacred-nexus": "Sacred Nexus",
+  "military-academy": "Military Academy",
+  "stronghold": "Stronghold",
+  "fortress": "Fortress",
+  "planetary-shield-generator": "Planetary Shield Generator",
+  "mote-harvesters": "Mote Harvesting Traps",
+  "gas-extractors": "Gas Extraction Wells",
+  "crystal-mines": "Crystal Mines",
+  "volcanic-gas-extractors": "Fumarole Capture Wells",
+  "augmentation-bazaars": "Augmentation Bazaar",
+  "transcendental-retreat": "Genomic Services Center",
+  "hive-transcendental-retreat": "Genomic Safeguard Warren",
+  "amphitheater-of-the-mind": "Amphitheater of the Mind",
+  "grand-concert-hall-of-the-mind": "The Grand Concert Hall of the Mind",
+  "battlement-of-steel": "Battlements of Steel",
+  "grand-battlements-of-steel": "The Grand Battlements of Steel",
+  "sanctuary-of-toil": "Sanctuary of Toil",
+  "grand-cathedral-of-toil": "Grand Cathedral of Toil",
+  "forge-of-the-fellowship": "Forge of the Fellowship",
+  "grand-forge-of-the-fellowship": "Grand Forge of the Fellowship",
+  "the-sanctum-of-augmentation": "Sanctum of Augmentation",
+  "the-united-sanctum-of-augmentation": "United Sanctum of Augmentation",
+  "identity-repository": "Identity Repository",
+  "augmentation-center": "Augmentation Center",
+  "cyberdome": "Cyberdome",
+  "identity-complex": "Identity Complex",
+  "nanolab-1": "Nanite Research Facility",
+  "nanolab-2": "Nanite Research Complex",
+  "nanotech-cauldron": "Nanotech Cauldron",
+  "pinniped-sanctuary": "Pinniped Sanctuary",
+  "cryovault": "Cryovault",
+  "bio-furnace": "Bio-Furnace",
+  "lifecrypt-1": "Leeching Tower",
+  "lifecrypt-2": "Soul Siphon",
+  "lifecrypt-3": "Essence Conduit",
+  "lifecrypt-machine-1": "Siphon Battery",
+  "lifecrypt-machine-2": "Battery Complex",
+  "lifecrypt-machine-3": "Battery Nexus",
+  "lifecrypt-hive-mind-1": "Leeching Tower",
+  "lifecrypt-hive-mind-2": "Soul Siphon",
+  "lifecrypt-hive-mind-3": "Essence Conduit",
+  "lifecrypt-corporate-1": "Synergy Headquarters",
+  "lifecrypt-corporate-2": "Synergy Administration",
+  "lifecrypt-corporate-3": "Synergy Nexus",
+  "cradle-sanctum": "Sanctum of the Cradle",
+  "psionic-suppressor": "Psionic Suppressor",
+  "ancient-ward-1": "Ancient Ward",
+  "ancient-ward-2": "Grand Ward",
+  "materiality-engine": "Materiality Engine",
+  "chamber-of-silence": "Chamber of Silence"
+ }
+}

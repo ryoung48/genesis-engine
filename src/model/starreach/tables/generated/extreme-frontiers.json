@@ -1,0 +1,7157 @@
+{
+ "categories": [
+  {
+   "id": "BACKWARDS-ORBIT",
+   "key": "BACKWARDS_ORBIT_CAT",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "toxic"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          },
+          {
+           "op": "planet-class",
+           "value": "molten"
+          },
+          {
+           "op": "planet-class",
+           "value": "frozen"
+          }
+         ]
+        },
+        {
+         "op": "system-planets",
+         "cmp": ">=",
+         "value": 3
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "research"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "mining"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "physics-5",
+     "add": true
+    },
+    {
+     "op": "income",
+     "resource": "physics",
+     "mult": 18,
+     "min": 350,
+     "max": 100000
+    }
+   ]
+  },
+  {
+   "id": "BLACK-CLOUDS",
+   "key": "BLACK_CLOUDS_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "toxic"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          }
+         ]
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "research"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "species-archetype",
+       "value": "machine"
+      },
+      {
+       "op": "species-archetype",
+       "value": "lithoid"
+      }
+     ]
+    }
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-station-deposit",
+          "value": "mining"
+         },
+         "then": [
+          {
+           "op": "clear-deposits"
+          }
+         ],
+         "else": []
+        },
+        {
+         "op": "deposit",
+         "deposit": "society-3",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "food",
+         "mult": 24,
+         "min": 350,
+         "max": 10000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CARBON-ALLOTROPES",
+   "key": "CARBON_ALLOTROPES_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          }
+         ]
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "num-features",
+       "cmp": ">",
+       "value": 1
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "income",
+     "resource": "engineering",
+     "mult": 18,
+     "min": 350,
+     "max": 100000
+    },
+    {
+     "op": "deposit",
+     "deposit": "minerals-4",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "CHTHONIAN-PRESERVATION",
+   "key": "CHTHONIAN_PRESERVATION_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "molten"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-valid-civic",
+       "value": "catalytic-processing"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "corporate-catalytic-processing"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "hive-catalytic-processing"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "machine-catalytic-processing"
+      }
+     ]
+    }
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "income",
+     "resource": "society",
+     "mult": 18,
+     "min": 350,
+     "max": 100000
+    },
+    {
+     "op": "income",
+     "resource": "nebular-gas",
+     "mult": 6,
+     "min": 100,
+     "max": 1000
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "deposit",
+     "deposit": "exotic-gases-2",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "alloys-4",
+     "add": true
+    },
+    {
+     "op": "project",
+     "project": "chthonian-petrification-project"
+    }
+   ]
+  },
+  {
+   "id": "CRYSTALLINE-PLAINS",
+   "key": "CRYSTALLINE_PLAINS_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "frozen"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "deposit",
+     "deposit": "rare-crystals-2",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "exotic-gases-1",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "DIAMOND-DUST",
+   "key": "DIAMOND_DUST_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "gas-giant"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "research"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "income",
+       "resource": "trade",
+       "mult": 18,
+       "min": 250,
+       "max": 5000
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-station-deposit",
+        "value": "mining"
+       },
+       "then": [
+        {
+         "op": "clear-deposits"
+        }
+       ],
+       "else": []
+      },
+      {
+       "op": "deposit",
+       "deposit": "physics-4",
+       "add": true
+      }
+     ]
+    },
+    {
+     "op": "project",
+     "project": "atmospheric-diamonds-project"
+    }
+   ]
+  },
+  {
+   "id": "ELECTRIC-WATERS",
+   "key": "ELECTRIC_WATERS_CAT",
+   "level": 4,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "frozen"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "income",
+     "resource": "energy",
+     "mult": 12,
+     "min": 150,
+     "max": 2000
+    },
+    {
+     "op": "deposit",
+     "deposit": "energy-5",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "EXPLODING-SKIES",
+   "key": "EXPLODING_SKIES_CAT",
+   "level": 6,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "toxic"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "deposit",
+     "deposit": "exotic-gases-2",
+     "add": true
+    },
+    {
+     "op": "income",
+     "resource": "engineering",
+     "mult": 18,
+     "min": 350,
+     "max": 100000
+    }
+   ]
+  },
+  {
+   "id": "FIBROUS-ATMOSPHERE",
+   "key": "FIBROUS_ATMOSPHERE_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "gas-giant"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "minerals-5",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "energy-5",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "FROZEN-INFERNO",
+   "key": "FROZEN_INFERNO_CAT",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "frozen"
+        },
+        {
+         "op": "deposit-count",
+         "cmp": "=",
+         "value": 0
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-feature",
+            "value": "frozen-terraforming-candidate"
+           },
+           {
+            "op": "has-station-deposit",
+            "value": "research"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "deposit",
+     "deposit": "volatile-motes-1",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "exotic-gases-1",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "GASEOUS-METALS",
+   "key": "GASEOUS_METALS_CAT",
+   "level": 6,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "toxic"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "income",
+     "resource": "alloys",
+     "mult": 6,
+     "min": 100,
+     "max": 1000
+    },
+    {
+     "op": "deposit",
+     "deposit": "alloys-2",
+     "add": true
+    },
+    {
+     "op": "project",
+     "project": "atmospheric-electroplating"
+    }
+   ]
+  },
+  {
+   "id": "GEOLOGICAL-TENSION",
+   "key": "GEOLOGICAL_TENSION_CAT",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "molten"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "project",
+         "project": "controlled-eruption-project"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "energy",
+         "mult": 12,
+         "min": 150,
+         "max": 2000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GLIMPSE-CORE",
+   "key": "GLIMPSE_CORE_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "gas-giant"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "research"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "project",
+         "project": "purify-core-project"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-station-deposit",
+          "value": "mining"
+         },
+         "then": [
+          {
+           "op": "clear-deposits"
+          }
+         ],
+         "else": []
+        },
+        {
+         "op": "deposit",
+         "deposit": "society-5",
+         "add": true
+        },
+        {
+         "op": "deposit",
+         "deposit": "physics-3",
+         "add": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GREAT-BLUE-SPOTS",
+   "key": "GREAT_BLUE_SPOTS_CAT",
+   "level": 2,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "gas-giant"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "minerals-3",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "energy-3",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "INFERNAL-TORNADOES",
+   "key": "INFERNAL_TORNADOES_CAT",
+   "level": 6,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "molten"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "deposit",
+     "deposit": "energy-5",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "exotic-gases-1",
+     "add": true
+    },
+    {
+     "op": "project",
+     "project": "infernal-catalysts-project"
+    }
+   ]
+  },
+  {
+   "id": "INVISIBLE-PLANET",
+   "key": "INVISIBLE_PLANET_CAT",
+   "level": 6,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          },
+          {
+           "op": "planet-class",
+           "value": "frozen"
+          },
+          {
+           "op": "planet-class",
+           "value": "molten"
+          }
+         ]
+        },
+        {
+         "op": "system-planets",
+         "cmp": ">=",
+         "value": 2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [],
+     "else": [
+      {
+       "op": "income",
+       "resource": "physics",
+       "mult": 24,
+       "min": 500,
+       "max": 1000000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LAYERED-ATMOSPHERE",
+   "key": "LAYERED_ATMOSPHERE_CAT",
+   "level": 6,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "gas-giant"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "deposit",
+     "deposit": "exotic-gases-2",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "alloys-2",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "energy-2",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "LIFE-IN-DARKNESS",
+   "key": "LIFE_IN_DARKNESS_CAT",
+   "level": 2,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          }
+         ]
+        },
+        {
+         "op": "deposit-count",
+         "cmp": "=",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-station-deposit",
+          "value": "mining"
+         },
+         "then": [
+          {
+           "op": "clear-deposits"
+          }
+         ],
+         "else": []
+        },
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 12,
+         "min": 250,
+         "max": 100000
+        },
+        {
+         "op": "deposit",
+         "deposit": "society-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-station-deposit",
+          "value": "research"
+         },
+         "then": [
+          {
+           "op": "clear-deposits"
+          }
+         ],
+         "else": []
+        },
+        {
+         "op": "income",
+         "resource": "food",
+         "mult": 6,
+         "min": 100,
+         "max": 1000
+        },
+        {
+         "op": "deposit",
+         "deposit": "food-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 18,
+         "min": 250,
+         "max": 1000000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MACHINE-LEGACY-CREATORS",
+   "key": "MACHINE_LEGACY_CREATORS_CAT",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "then": [
+      {
+       "op": "flag",
+       "flag": "unplugged_visible_site_@fromfrom"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "site",
+         "site": "machine-legacy-creators-site",
+         "place": "here"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 12,
+         "min": 250,
+         "max": 100000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "alloys",
+         "mult": 6,
+         "min": 100,
+         "max": 1000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MACHINE-LEGACY-MAKERS",
+   "key": "MACHINE_LEGACY_MAKERS_CAT",
+   "level": 1,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": []
+  },
+  {
+   "id": "MACHINE-LEGACY-MAKERS-UNPLUGGED",
+   "key": "MACHINE_LEGACY_MAKERS_UNPLUGGED_CAT",
+   "level": 1,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "unplugged_visible_site_@prev.from"
+    },
+    {
+     "op": "site",
+     "site": "machine-legacy-makers-site",
+     "place": "here"
+    }
+   ]
+  },
+  {
+   "id": "MACHINE-LEGACY-TAKEN",
+   "key": "MACHINE_LEGACY_TAKEN_CAT",
+   "level": 1,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "not",
+      "arg": {
+       "op": "has-station-deposit",
+       "value": "research"
+      }
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "society-4",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "MAGMA-MEGAFAUNA",
+   "key": "MAGMA_MEGAFAUNA_CAT",
+   "level": 4,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "molten"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "has-technology",
+    "value": "volatile-motes"
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "deposit",
+     "deposit": "minerals-6",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "volatile-motes-3",
+     "add": true
+    },
+    {
+     "op": "project",
+     "project": "lava-divers-project"
+    }
+   ]
+  },
+  {
+   "id": "MISSING-MASS",
+   "key": "MISSING_MASS_CAT",
+   "level": 4,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          }
+         ]
+        },
+        {
+         "op": "deposit-count",
+         "cmp": "=",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-station-deposit",
+          "value": "research"
+         },
+         "then": [
+          {
+           "op": "clear-deposits"
+          }
+         ],
+         "else": []
+        },
+        {
+         "op": "income",
+         "resource": "minerals",
+         "mult": 6,
+         "min": 100,
+         "max": 1000
+        },
+        {
+         "op": "deposit",
+         "deposit": "minerals-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-station-deposit",
+          "value": "mining"
+         },
+         "then": [
+          {
+           "op": "clear-deposits"
+          }
+         ],
+         "else": []
+        },
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 12,
+         "min": 250,
+         "max": 100000
+        },
+        {
+         "op": "deposit",
+         "deposit": "society-5",
+         "add": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MOLTEN-METAL-OCEAN",
+   "key": "MOLTEN_METAL_OCEAN_CAT",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "molten"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "minerals-2",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "alloys-2",
+     "add": true
+    },
+    {
+     "op": "income",
+     "resource": "society",
+     "mult": 12,
+     "min": 250,
+     "max": 100000
+    }
+   ]
+  },
+  {
+   "id": "OBSIDIAN-PLANET",
+   "key": "OBSIDIAN_PLANET_CAT",
+   "level": 4,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "barren"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "income",
+     "resource": "minerals",
+     "mult": 6,
+     "min": 100,
+     "max": 1000
+    },
+    {
+     "op": "deposit",
+     "deposit": "minerals-6",
+     "add": true
+    },
+    {
+     "op": "deposit",
+     "deposit": "exotic-gases-2",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "OPTICAL-PHENOMENA",
+   "key": "OPTICAL_PHENOMENA_CAT",
+   "level": 6,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "frozen"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "flag",
+     "flag": "strategic_resource_found"
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "const",
+        "value": false
+       },
+       "then": [
+        {
+         "op": "flag",
+         "flag": "sr_zro_found"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "const",
+          "value": false
+         },
+         "then": [
+          {
+           "op": "flag",
+           "flag": "sr_zro_found"
+          },
+          {
+           "op": "tech",
+           "tech": "mine-zro",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-resource",
+            "resource": "lattice-crystals",
+            "cmp": ">",
+            "value": 0
+           },
+           "then": [
+            {
+             "op": "flag",
+             "flag": "rare_crystals_found"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-resource",
+              "resource": "nebular-gas",
+              "cmp": ">",
+              "value": 0
+             },
+             "then": [
+              {
+               "op": "flag",
+               "flag": "exotic_gases_found"
+              }
+             ],
+             "else": [
+              {
+               "op": "if",
+               "test": {
+                "op": "has-resource",
+                "resource": "volatile-particulates",
+                "cmp": ">",
+                "value": 0
+               },
+               "then": [
+                {
+                 "op": "flag",
+                 "flag": "volatile_motes_found"
+                }
+               ],
+               "else": [
+                {
+                 "op": "if",
+                 "test": {
+                  "op": "has-resource",
+                  "resource": "void-ore",
+                  "cmp": ">",
+                  "value": 0
+                 },
+                 "then": [
+                  {
+                   "op": "flag",
+                   "flag": "sr_zro_found"
+                  }
+                 ],
+                 "else": [
+                  {
+                   "op": "if",
+                   "test": {
+                    "op": "has-resource",
+                    "resource": "dark-flux",
+                    "cmp": ">",
+                    "value": 0
+                   },
+                   "then": [
+                    {
+                     "op": "flag",
+                     "flag": "sr_dark_matter_found"
+                    }
+                   ],
+                   "else": [
+                    {
+                     "op": "if",
+                     "test": {
+                      "op": "const",
+                      "value": false
+                     },
+                     "then": [
+                      {
+                       "op": "flag",
+                       "flag": "sr_living_metal_found"
+                      }
+                     ],
+                     "else": [
+                      {
+                       "op": "if",
+                       "test": {
+                        "op": "const",
+                        "value": false
+                       },
+                       "then": [
+                        {
+                         "op": "flag",
+                         "flag": "astral_threads_found"
+                        }
+                       ],
+                       "else": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "deposit",
+       "deposit": "minerals-6",
+       "add": true
+      },
+      {
+       "op": "deposit",
+       "deposit": "rare-crystals-3",
+       "add": true
+      }
+     ],
+     "else": [
+      {
+       "op": "deposit",
+       "deposit": "minerals-5",
+       "add": true
+      },
+      {
+       "op": "deposit",
+       "deposit": "rare-crystals-2",
+       "add": true
+      },
+      {
+       "op": "flag",
+       "flag": "can_exhibit_prismatic_ice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ORBITAL-RESONANCE",
+   "key": "ORBITAL_RESONANCE_CAT",
+   "level": 2,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          },
+          {
+           "op": "planet-class",
+           "value": "frozen"
+          },
+          {
+           "op": "planet-class",
+           "value": "molten"
+          },
+          {
+           "op": "planet-class",
+           "value": "gas-giant"
+          },
+          {
+           "op": "planet-class",
+           "value": "toxic"
+          }
+         ]
+        },
+        {
+         "op": "system-planets",
+         "cmp": ">=",
+         "value": 3
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "research"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "income",
+     "resource": "physics",
+     "mult": 12,
+     "min": 250,
+     "max": 100000
+    },
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "mining"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "physics-4",
+     "add": true
+    },
+    {
+     "op": "project",
+     "project": "gravity-assist-project"
+    }
+   ]
+  },
+  {
+   "id": "PLANET-THRUSTERS",
+   "key": "PLANET_THRUSTERS_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "gas-giant"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "alloys",
+         "mult": 18,
+         "min": 250,
+         "max": 5000
+        },
+        {
+         "op": "tech",
+         "tech": "fusion-power",
+         "progress": 0.5,
+         "area": "physics"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "tech",
+         "tech": "fusion-power",
+         "progress": 0.5,
+         "area": "physics"
+        },
+        {
+         "op": "project",
+         "project": "repurpose-thrusters-project"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PLASMA-TRAILS",
+   "key": "PLASMA_TRAILS_CAT",
+   "level": 5,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "frozen"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "energy-10",
+     "add": true
+    },
+    {
+     "op": "income",
+     "resource": "energy",
+     "mult": 6,
+     "min": 100,
+     "max": 1000
+    }
+   ]
+  },
+  {
+   "id": "PLASMA-VOLCANO",
+   "key": "PLASMA_VOLCANO_CAT",
+   "level": 6,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "molten"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "research"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "has-technology",
+    "value": "lasers-2"
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "mining"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "physics-4",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "POISONED-ATMOSPHERE",
+   "key": "POISONED_ATMOSPHERE_CAT",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "planet-class",
+       "value": "toxic"
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 18,
+         "min": 350,
+         "max": 100000
+        },
+        {
+         "op": "project",
+         "project": "detoxification-gland-project"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "trade",
+         "mult": 12,
+         "min": 150,
+         "max": 2000
+        },
+        {
+         "op": "deposit",
+         "deposit": "trade-value-3",
+         "add": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PULSATING-OBJECT-TOXIC",
+   "key": "PULSATING_OBJECT_TOXIC_CAT",
+   "level": 2,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "toxic"
+          },
+          {
+           "op": "planet-class",
+           "value": "gas-giant"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          },
+          {
+           "op": "planet-class",
+           "value": "frozen"
+          },
+          {
+           "op": "planet-class",
+           "value": "molten"
+          }
+         ]
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-strategic-deposit",
+          "value": true
+         }
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-station-deposit",
+          "value": "mining"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "mining"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "society-2",
+     "add": true
+    },
+    {
+     "op": "income",
+     "resource": "society",
+     "mult": 18,
+     "min": 350,
+     "max": 100000
+    }
+   ]
+  },
+  {
+   "id": "RAINBOW-RIVERS",
+   "key": "RAINBOW_RIVERS_CAT",
+   "level": 4,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "toxic"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "research"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "mining"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "income",
+     "resource": "society",
+     "mult": 12,
+     "min": 250,
+     "max": 100000
+    },
+    {
+     "op": "deposit",
+     "deposit": "society-7",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "SHEARING-FORCE",
+   "key": "SHEARING_FORCE_CAT",
+   "level": 6,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "gas-giant"
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "mining"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": true,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "research"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "income",
+     "resource": "engineering",
+     "mult": 18,
+     "min": 350,
+     "max": 100000
+    },
+    {
+     "op": "deposit",
+     "deposit": "energy-10",
+     "add": true
+    }
+   ]
+  },
+  {
+   "id": "SUBGLACIAL-VIBRATIONS",
+   "key": "SUBGLACIAL_VIBRATIONS_CAT",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "frozen"
+        },
+        {
+         "op": "deposit-count",
+         "cmp": "=",
+         "value": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": false
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": true,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-station-deposit",
+          "value": "mining"
+         },
+         "then": [
+          {
+           "op": "clear-deposits"
+          }
+         ],
+         "else": []
+        },
+        {
+         "op": "flag",
+         "flag": "found_subglacial_pinnipeds"
+        },
+        {
+         "op": "deposit",
+         "deposit": "society-2",
+         "add": true
+        },
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 12,
+         "min": 250,
+         "max": 100000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-station-deposit",
+          "value": "research"
+         },
+         "then": [
+          {
+           "op": "clear-deposits"
+          }
+         ],
+         "else": []
+        },
+        {
+         "op": "income",
+         "resource": "food",
+         "mult": 6,
+         "min": 100,
+         "max": 1000
+        },
+        {
+         "op": "deposit",
+         "deposit": "food-6",
+         "add": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SUPERMASSIVE-GIANT",
+   "key": "SUPERMASSIVE_GIANT_CAT",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "planet-class",
+       "value": "gas-giant"
+      }
+     },
+     {
+      "factor": "trigger:num_moons",
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "income",
+     "resource": "alloys",
+     "mult": 12,
+     "min": 150,
+     "max": 2000
+    }
+   ]
+  },
+  {
+   "id": "SURVIVAL-POD-WARM",
+   "key": "SURVIVAL_POD_WARM_CAT",
+   "level": 8,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "barren"
+        },
+        {
+         "op": "planet-class",
+         "value": "barren-cold"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": true,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 12,
+         "min": 250,
+         "max": 100000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "alloys",
+         "amount": -15
+        },
+        {
+         "op": "resource",
+         "resource": "food",
+         "amount": -15
+        },
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 12,
+         "min": 150,
+         "max": 100000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 12,
+         "min": 250,
+         "max": 100000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 12,
+         "min": 150,
+         "max": 100000
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VAPOR-PLUMES",
+   "key": "VAPOR_PLUMES_CAT",
+   "level": 2,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 3,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          },
+          {
+           "op": "planet-class",
+           "value": "frozen"
+          }
+         ]
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-station-deposit",
+           "value": "research"
+          },
+          {
+           "op": "deposit-count",
+           "cmp": "=",
+           "value": 0
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-station-deposit",
+      "value": "mining"
+     },
+     "then": [
+      {
+       "op": "clear-deposits"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "deposit",
+     "deposit": "physics-4",
+     "add": true
+    },
+    {
+     "op": "income",
+     "resource": "physics",
+     "mult": 12,
+     "min": 250,
+     "max": 100000
+    }
+   ]
+  },
+  {
+   "id": "bioadaptive-flora-category",
+   "key": "bioadaptive_flora_category",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": []
+  },
+  {
+   "id": "cosmic-dawn-sleepers-category",
+   "key": "cosmic_dawn_sleepers_category",
+   "level": 2,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": true,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 12,
+         "min": 150,
+         "max": 100000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "minerals",
+         "mult": 12,
+         "min": 150,
+         "max": 2000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 6,
+         "min": 100,
+         "max": 100000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "place-anomaly",
+     "category": "cosmic-dawn-sleepers2-category",
+     "flag": "has_inf_cd_anomaly",
+     "excluded": [
+      "gas-giant",
+      "molten",
+      "toxic",
+      "volcanic"
+     ],
+     "minSteps": 4,
+     "maxSteps": 10
+    }
+   ]
+  },
+  {
+   "id": "cosmic-dawn-sleepers2-category",
+   "key": "cosmic_dawn_sleepers2_category",
+   "level": 2,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": true,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "alloys",
+         "amount": -150
+        },
+        {
+         "op": "later",
+         "event": "infernals.2531",
+         "days": 720
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "pops",
+         "amount": 1
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "pops",
+         "amount": 1
+        },
+        {
+         "op": "pops",
+         "amount": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "place-anomaly",
+     "category": "cosmic-dawn-sleepers3-category",
+     "flag": "has_inf_cd_anomaly",
+     "excluded": [
+      "gas-giant",
+      "molten",
+      "toxic",
+      "volcanic"
+     ],
+     "minSteps": 4,
+     "maxSteps": 15
+    }
+   ]
+  },
+  {
+   "id": "cosmic-dawn-sleepers3-category",
+   "key": "cosmic_dawn_sleepers3_category",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": true,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "society",
+         "mult": 24,
+         "min": 500,
+         "max": 1000000
+        },
+        {
+         "op": "specimen",
+         "specimen": "infernal-stasispod"
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "unity",
+         "mult": 18,
+         "min": 250,
+         "max": 1000000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "alloys",
+         "mult": 18,
+         "min": 250,
+         "max": 5000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "clear-anomaly-flags",
+     "flag": "has_inf_cd_anomaly",
+     "count": 3,
+     "minSteps": 4,
+     "maxSteps": 15
+    }
+   ]
+  },
+  {
+   "id": "crystal-lava-lakes-category",
+   "key": "crystal_lava_lakes_category",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": []
+  },
+  {
+   "id": "fractalized-entropy-category",
+   "key": "fractalized_entropy_category",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "asteroid",
+         "value": true
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-strategic-deposit",
+          "value": true
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": []
+  },
+  {
+   "id": "infernal-oasis-category",
+   "key": "infernal_oasis_category",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": true,
+   "ops": []
+  },
+  {
+   "id": "lava-whirlpool-category",
+   "key": "lava_whirlpool_category",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": []
+  },
+  {
+   "id": "mysterious-ringing-category",
+   "key": "mysterious_ringing_category",
+   "level": 4,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "engineering",
+         "mult": 24,
+         "min": 500,
+         "max": 1000000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "planetary_workshift_ready"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outgassing-category",
+   "key": "outgassing_category",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-strategic-deposit",
+          "value": true
+         }
+        },
+        {
+         "op": "planet-class",
+         "value": "molten"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": []
+  },
+  {
+   "id": "spires-of-light-category",
+   "key": "spires_of_light_category",
+   "level": 3,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-strategic-deposit",
+          "value": true
+         }
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "barren"
+          },
+          {
+           "op": "planet-class",
+           "value": "barren-cold"
+          },
+          {
+           "op": "planet-class",
+           "value": "frozen"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "income",
+         "resource": "energy",
+         "mult": 12,
+         "min": 150,
+         "max": 2000
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "experience",
+         "amount": 500
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tectonic-icebreaker-category",
+   "key": "tectonic_icebreaker_category",
+   "level": 4,
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "gate": {
+    "op": "const",
+    "value": true
+   },
+   "maxOnce": false,
+   "maxOnceGlobal": false,
+   "ops": []
+  }
+ ],
+ "toxify": {
+  "constants": [
+   {
+    "aiWeight": 5,
+    "recentDays": 180,
+    "cycleProgress": 20,
+    "displacement": "georadiation-displacement",
+    "technology": "georadiation-terraforming",
+    "targetClass": "toxic"
+   }
+  ],
+  "climates": [
+   {
+    "climate": "dry",
+    "income": {
+     "op": "income",
+     "resource": "alloys",
+     "mult": 2,
+     "min": 100,
+     "max": 250
+    },
+    "deposit": "alloys-4"
+   },
+   {
+    "climate": "wet",
+    "income": {
+     "op": "income",
+     "resource": "energy",
+     "mult": 2,
+     "min": 100,
+     "max": 500
+    },
+    "deposit": "energy-8"
+   },
+   {
+    "climate": "cold",
+    "income": {
+     "op": "income",
+     "resource": "minerals",
+     "mult": 2,
+     "min": 100,
+     "max": 500
+    },
+    "deposit": "minerals-8"
+   }
+  ],
+  "classes": [
+   {
+    "class": "dune",
+    "income": {
+     "op": "income",
+     "resource": "exotic_gases",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "exotic-gases-2"
+   },
+   {
+    "class": "oceanic",
+    "income": {
+     "op": "income",
+     "resource": "exotic_gases",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "exotic-gases-2"
+   },
+   {
+    "class": "taiga",
+    "income": {
+     "op": "income",
+     "resource": "exotic_gases",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "exotic-gases-2"
+   },
+   {
+    "class": "scrub",
+    "income": {
+     "op": "income",
+     "resource": "rare_crystals",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "rare-crystals-2"
+   },
+   {
+    "class": "temperate",
+    "income": {
+     "op": "income",
+     "resource": "rare_crystals",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "rare-crystals-2"
+   },
+   {
+    "class": "glacial",
+    "income": {
+     "op": "income",
+     "resource": "rare_crystals",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "rare-crystals-2"
+   },
+   {
+    "class": "grassland",
+    "income": {
+     "op": "income",
+     "resource": "volatile_motes",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "volatile-motes-2"
+   },
+   {
+    "class": "jungle",
+    "income": {
+     "op": "income",
+     "resource": "volatile_motes",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "volatile-motes-2"
+   },
+   {
+    "class": "highland",
+    "income": {
+     "op": "income",
+     "resource": "volatile_motes",
+     "mult": 2,
+     "min": 10,
+     "max": 75
+    },
+    "deposit": "volatile-motes-2"
+   }
+  ],
+  "random": [
+   {
+    "op": "random",
+    "branches": [
+     {
+      "weight": 10,
+      "ops": [
+       {
+        "op": "income",
+        "resource": "minerals",
+        "mult": 2,
+        "min": 100,
+        "max": 500
+       }
+      ]
+     },
+     {
+      "weight": 10,
+      "ops": [
+       {
+        "op": "income",
+        "resource": "alloys",
+        "mult": 2,
+        "min": 100,
+        "max": 250
+       }
+      ]
+     },
+     {
+      "weight": 10,
+      "ops": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "mult": 2,
+        "min": 100,
+        "max": 500
+       }
+      ]
+     },
+     {
+      "weight": 10,
+      "ops": [
+       {
+        "op": "income",
+        "resource": "food",
+        "mult": 2,
+        "min": 100,
+        "max": 500
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "unplugged": {
+  "aftermath": {
+   "queue": {
+    "none": 2,
+    "events": 1,
+    "days": 30,
+    "random": 30
+   },
+   "events": [
+    {
+     "id": "unplugged.5001",
+     "flag": "unplugged_5001_triggered",
+     "immediate": [],
+     "options": [
+      {
+       "id": "a",
+       "requires": [],
+       "costs": [],
+       "country": {
+        "modifier": "unplugged-rerouted-medical-resources",
+        "days": 1080
+       },
+       "home": null,
+       "killPositive": 1,
+       "killChance": 0.3333333333333333,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      },
+      {
+       "id": "b",
+       "requires": [
+        {
+         "resource": "nanites",
+         "amount": 100
+        }
+       ],
+       "costs": [],
+       "country": null,
+       "home": {
+        "modifier": "planet-new-colony-egalitarian-attraction",
+        "days": 1080
+       },
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      },
+      {
+       "id": "c",
+       "requires": [],
+       "costs": [],
+       "country": null,
+       "home": null,
+       "killPositive": 3,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      }
+     ]
+    },
+    {
+     "id": "unplugged.5002",
+     "flag": "unplugged_5002_triggered",
+     "immediate": [],
+     "options": [
+      {
+       "id": "a",
+       "requires": [
+        {
+         "resource": "alloys",
+         "amount": 100
+        },
+        {
+         "resource": "minerals",
+         "amount": 500
+        }
+       ],
+       "costs": [
+        {
+         "resource": "alloys",
+         "amount": 100
+        },
+        {
+         "resource": "minerals",
+         "amount": 500
+        }
+       ],
+       "country": null,
+       "home": null,
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      },
+      {
+       "id": "b",
+       "requires": [],
+       "costs": [],
+       "country": null,
+       "home": null,
+       "killPositive": 1,
+       "killChance": 1.0,
+       "devastation": 25,
+       "stations": false,
+       "ethics": []
+      },
+      {
+       "id": "c",
+       "requires": [],
+       "costs": [],
+       "country": null,
+       "home": {
+        "modifier": "unplugged-widespread-riots",
+        "days": 1800
+       },
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      }
+     ]
+    },
+    {
+     "id": "unplugged.5003",
+     "flag": "unplugged_5003_triggered",
+     "immediate": [],
+     "options": [
+      {
+       "id": "a",
+       "requires": [],
+       "costs": [],
+       "country": null,
+       "home": {
+        "modifier": "unplugged-building-new-planetary-interface",
+        "days": 1080
+       },
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      },
+      {
+       "id": "b",
+       "requires": [
+        {
+         "resource": "energy",
+         "amount": 2500
+        }
+       ],
+       "costs": [
+        {
+         "resource": "energy",
+         "amount": 2500
+        }
+       ],
+       "country": null,
+       "home": null,
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      },
+      {
+       "id": "c",
+       "requires": [
+        {
+         "resource": "influence",
+         "amount": 50
+        }
+       ],
+       "costs": [
+        {
+         "resource": "influence",
+         "amount": 50
+        }
+       ],
+       "country": null,
+       "home": null,
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": true,
+       "ethics": []
+      },
+      {
+       "id": "d",
+       "requires": [],
+       "costs": [],
+       "country": {
+        "modifier": "unplugged-partial-system-access",
+        "days": 1800
+       },
+       "home": null,
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      }
+     ]
+    },
+    {
+     "id": "unplugged.5004",
+     "flag": "unplugged_5004_triggered",
+     "immediate": [
+      {
+       "op": "add",
+       "ethic": "martial",
+       "pops": 10
+      }
+     ],
+     "options": [
+      {
+       "id": "a",
+       "requires": [
+        {
+         "resource": "unity",
+         "amount": 50
+        }
+       ],
+       "costs": [
+        {
+         "resource": "unity",
+         "amount": 50
+        }
+       ],
+       "country": null,
+       "home": null,
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": [
+        {
+         "op": "add",
+         "ethic": "equality",
+         "pops": 5
+        }
+       ]
+      },
+      {
+       "id": "b",
+       "requires": [],
+       "costs": [],
+       "country": null,
+       "home": null,
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": [
+        {
+         "op": "transfer",
+         "from": "martial",
+         "ethic": "order",
+         "pops": 5
+        }
+       ]
+      },
+      {
+       "id": "c",
+       "requires": [],
+       "costs": [],
+       "country": {
+        "modifier": "unplugged-free-speech-encouraged",
+        "days": 1800
+       },
+       "home": null,
+       "killPositive": 0,
+       "killChance": 1.0,
+       "devastation": 0,
+       "stations": false,
+       "ethics": []
+      }
+     ]
+    }
+   ]
+  },
+  "modifiers": [
+   {
+    "id": "unplugged-rerouted-medical-resources",
+    "modifiers": [
+     {
+      "key": "job-output:researcher:society",
+      "value": -0.1
+     }
+    ]
+   },
+   {
+    "id": "unplugged-partial-system-access",
+    "modifiers": [
+     {
+      "key": "ship-build-speed",
+      "value": -0.5
+     }
+    ]
+   },
+   {
+    "id": "unplugged-free-speech-encouraged",
+    "modifiers": []
+   }
+  ],
+  "constants": [
+   {
+    "origin": "unplugged",
+    "situation": "situation-unplugged-identity",
+    "tombSystems": 4,
+    "tombClass": "tomb",
+    "ringWeights": [
+     8,
+     4,
+     2,
+     1
+    ],
+    "categories": [
+     "MACHINE-LEGACY-MAKERS-UNPLUGGED",
+     "MACHINE-LEGACY-TAKEN",
+     "MACHINE-LEGACY-CREATORS",
+     "MACHINE-LEGACY-MAKERS"
+    ]
+   }
+  ],
+  "identity": {
+   "startBenefits": 3,
+   "startNegatives": 3,
+   "factionChange": 4,
+   "embraceFactions": [
+    "supremacist",
+    "technologist",
+    "imperialist"
+   ],
+   "resistFactions": [
+    "prosperity",
+    "traditionalist",
+    "xenoist",
+    "progressive",
+    "isolationist"
+   ],
+   "statusQuoFaction": "totalitarian",
+   "statusQuoLow": 45,
+   "statusQuoHigh": 55,
+   "perkBonus": 6,
+   "perks": [
+    "the-flesh-is-weak",
+    "synthetic-evolution"
+   ],
+   "settledLow": [
+    5,
+    15,
+    -2
+   ],
+   "settledHigh": [
+    85,
+    95,
+    2
+   ],
+   "floorBelow": 5,
+   "ceilingAbove": 95,
+   "eventsDecay": 0.9,
+   "eventsZeroBand": 0.2,
+   "stageEventDays": 1800,
+   "stageEventRandom": 120,
+   "sameStageMonths": 48,
+   "differentStageSwitches": 2,
+   "changeTrendInfluence": 25,
+   "unityReward": {
+    "resource": "unity",
+    "mult": 6,
+    "min": 100,
+    "max": 100000
+   },
+   "stageOneEvents": [
+    "unplugged.3105",
+    "unplugged.3106",
+    "unplugged.3107"
+   ],
+   "stageThreeEvents": [
+    "unplugged.3110",
+    "unplugged.3111",
+    "unplugged.3112"
+   ],
+   "stageTwoEvents": [
+    "unplugged.3115",
+    "unplugged.3116",
+    "unplugged.3117"
+   ],
+   "traitFamilies": [
+    "positives",
+    "negatives"
+   ],
+   "traitPrefix": "unplugged-cybernetic-",
+   "decyberized": "unplugged-decyberized"
+  },
+  "legacy": {
+   "coreArcs": [
+    {
+     "connect": 1,
+     "min": 210,
+     "max": 330
+    },
+    {
+     "connect": 2,
+     "min": 330,
+     "max": 90
+    },
+    {
+     "connect": 3,
+     "min": 90,
+     "max": 210
+    }
+   ],
+   "coreDistance": 15,
+   "peripheryAngles": [
+    90,
+    210,
+    330
+   ],
+   "peripheryDistance": 6,
+   "coreWeights": {
+    "base": 1,
+    "ownNear": {
+     "factor": 1000000,
+     "min": 3,
+     "max": 4
+    },
+    "otherNear": {
+     "factor": 0.5,
+     "min": 1,
+     "max": 3
+    },
+    "crowded": {
+     "factor": 2,
+     "above": 2
+    }
+   },
+   "special": [
+    {
+     "initializer": "legacy-tomb-1",
+     "ring": 3
+    },
+    {
+     "initializer": "legacy-tomb-2",
+     "ring": 3
+    },
+    {
+     "initializer": "legacy-tomb-3",
+     "ring": 1
+    },
+    {
+     "initializer": "legacy-tomb-4",
+     "ring": 2
+    }
+   ],
+   "specialDistance": {
+    "min": 10,
+    "max": 15
+   },
+   "backupInitializers": [
+    "legacy-tomb-1",
+    "legacy-tomb-2",
+    "legacy-tomb-3",
+    "legacy-tomb-4"
+   ],
+   "backupDistance": {
+    "min": 10,
+    "max": 30
+   },
+   "coreInitializer": "legacy-core",
+   "peripheryInitializer": "legacy-periphery",
+   "borderRolls": [
+    {
+     "ring": 3,
+     "rolls": [
+      [
+       55,
+       4
+      ],
+      [
+       30,
+       3
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       5,
+       7
+      ]
+     ]
+    },
+    {
+     "ring": 2,
+     "rolls": [
+      [
+       50,
+       11
+      ],
+      [
+       25,
+       14
+      ],
+      [
+       15,
+       17
+      ],
+      [
+       10,
+       21
+      ]
+     ]
+    },
+    {
+     "ring": 1,
+     "rolls": [
+      [
+       50,
+       25
+      ],
+      [
+       25,
+       28
+      ],
+      [
+       15,
+       33
+      ],
+      [
+       10,
+       35
+      ]
+     ]
+    }
+   ],
+   "otherBorderLevel": 5,
+   "peripheryRolls": [
+    [
+     50,
+     37
+    ],
+    [
+     35,
+     42
+    ],
+    [
+     15,
+     44
+    ]
+   ],
+   "makerLevel": 7,
+   "takenLevel": 10,
+   "unpluggedLevel": 15,
+   "preFtlLevel": 3,
+   "fleet": {
+    "corvetteCap": 7,
+    "destroyerEvery": 7,
+    "cruiserEvery": 11,
+    "battleshipEvery": 17,
+    "difficultyMult": 1
+   },
+   "designs": {
+    "corvette": "unplugged-machine-legacy-corvette",
+    "destroyer": "unplugged-machine-legacy-destroyer",
+    "cruiser": "unplugged-machine-legacy-cruiser",
+    "battleship": "unplugged-machine-legacy-battleship",
+    "sentinel": "opus-sentinel"
+   },
+   "countries": {
+    "assimilator": "unplugged_assimilator",
+    "sentinel": "guardian_opus_sentinel"
+   },
+   "carrierFlag": "unplugged_machine_legacy_carrier_flag",
+   "preFtlCarrierFlag": "unplugged_pre_ftl_carrier_flag",
+   "creatorsDeposits": [
+    [
+     "mineral-fields",
+     "tempestous-mountain",
+     "bomb-crater",
+     "bomb-crater",
+     "radioactive-wasteland",
+     "radioactive-wasteland",
+     "radioactive-wasteland"
+    ],
+    [
+     "mineral-fields",
+     "searing-desert",
+     "bomb-crater",
+     "bomb-crater",
+     "bomb-crater",
+     "radioactive-wasteland"
+    ],
+    [
+     "ore-rich-caverns",
+     "dust-caverns",
+     "bomb-crater",
+     "bomb-crater",
+     "radioactive-wasteland",
+     "radioactive-wasteland"
+    ],
+    [
+     "ore-rich-caverns",
+     "searing-desert",
+     "bomb-crater",
+     "bomb-crater",
+     "radioactive-wasteland"
+    ]
+   ],
+   "makerDeposit": "fallen-orbital-shipyard",
+   "startFleetShips": 3,
+   "armies": 10
+  }
+ }
+}

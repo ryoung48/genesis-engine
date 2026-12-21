@@ -1,0 +1,381 @@
+{
+	"placeStarts": [
+		"Ar",
+		"Bel",
+		"Cor",
+		"Dal",
+		"Esh",
+		"Fen",
+		"Gal",
+		"Hor",
+		"Ith",
+		"Jun",
+		"Kel",
+		"Lum",
+		"Mor",
+		"Nem",
+		"Ost",
+		"Pyr",
+		"Quo",
+		"Rin",
+		"Sal",
+		"Tur",
+		"Ulm",
+		"Vex",
+		"Wyn",
+		"Zar"
+	],
+	"placeEnds": [
+		"a Reach",
+		"a Verge",
+		"on Deep",
+		"is Gate",
+		"or Hollow",
+		"u Drift",
+		"en Shoal",
+		"an Mark",
+		"ia Veil",
+		"os Span"
+	],
+	"starNames": {
+		"a": "white",
+		"b": "blue-white",
+		"f": "yellow-white",
+		"g": "yellow",
+		"k": "orange",
+		"m": "red",
+		"red-giant": "swollen red",
+		"brown-dwarf": "dim brown",
+		"black-hole": "black hole",
+		"neutron-star": "neutron",
+		"pulsar": "pulsing"
+	},
+	"projectOpenings": [
+		"{scientist} starts the {noun} set up near {place}.",
+		"At {place}, {scientist} turns the survey team to {article} {noun}.",
+		"{empire} commits {scientist} to {article} {noun} that took shape around {place}."
+	],
+	"anomalyOpenings": [
+		"{scientist} reports that the survey of {place} turned up {article} {noun} on {bodyArticle} {body}.",
+		"While charting {place}, near its {star} star, {scientist} logged {article} {noun} on {bodyArticle} {body}.",
+		"A sweep of {place} by {empire}'s survey ship noted {article} {noun} on {bodyArticle} {body}."
+	],
+	"siteOpenings": [
+		"{scientist} reports that diggers at {place} have reached {article} {noun} on {bodyArticle} {body}.",
+		"{empire}'s teams at {place} found {article} {noun} on {bodyArticle} {body}, worth a long dig.",
+		"Old traces on {bodyArticle} {body} at {place} point to {article} {noun}."
+	],
+	"contactOpenings": [
+		"{empire}'s ships met {other}'s near {place}; {article} {noun} {detail}.",
+		"Near {place}, {empire} first met {other}; {article} {noun} {detail}.",
+		"At {place}, the {species} of {empire} found {other} watching; {article} {noun} {detail}."
+	],
+	"stageNotes": [
+		"The dig at {place} reached its next layer, where {article} {noun} {detail}.",
+		"Another season at {place} opened a new chamber: {article} {noun} {detail}."
+	],
+	"finalNotes": [
+		"The last layer of {article} {noun} at {place} lies open.",
+		"The deepest chamber of {article} {noun} at {place} is finally reached."
+	],
+	"followUps": [
+		"Further study at {place} shows more: {article} {noun} {detail}.",
+		"A second look at the {noun} on {place} raises a new question."
+	],
+	"contactFollowUps": [
+		"Talks with {other} reach a second round at {place}.",
+		"{other} sends a longer message, and {empire} must decide how much to share."
+	],
+	"questions": [
+		"How should {empire} proceed?",
+		"The council weighs its options.",
+		"Command awaits a decision.",
+		"The team asks for orders."
+	],
+	"failures": [
+		"The research at {place} failed, and the {noun} was lost to the survey.",
+		"{scientist} could not make sense of the {noun} at {place}, and the trail went cold."
+	],
+	"stances": {
+		"careful": [
+			"Study it from a safe distance",
+			"Send in sealed probes first",
+			"Record everything before touching anything"
+		],
+		"bold": [
+			"Go in with the full team",
+			"Take samples at once",
+			"Open it up and see"
+		],
+		"reverent": [
+			"Treat it as a place of reverence",
+			"Hold a ceremony before work begins",
+			"Seal the area and honor it"
+		],
+		"share": [
+			"Publish the findings widely",
+			"Invite every lab to study it",
+			"Share the data freely"
+		],
+		"guarded": [
+			"Classify the findings",
+			"Lock the site and tell no one",
+			"Keep the discovery quiet"
+		],
+		"friendly": [
+			"Greet them openly",
+			"Answer with a warm message",
+			"Offer a welcome"
+		],
+		"cautious": [
+			"Watch and reply only briefly",
+			"Answer with a plain, guarded note",
+			"Observe before answering"
+		],
+		"hostile": [
+			"Warn them off",
+			"Meet them with weapons ready",
+			"Demand they leave"
+		]
+	},
+	"rewards": {
+		"resources": [
+			"The work yields {amount} {resource}.",
+			"{empire} gains {amount} {resource} from the find.",
+			"Salvage and trade from the site bring in {amount} {resource}."
+		],
+		"tech": [
+			"The findings carry research {percent}% of the way toward {tech}.",
+			"Analysts credit the data with {percent}% of the road to {tech}.",
+			"Notes from the site speed work on {tech} by {percent}%."
+		],
+		"modifier-up": [
+			"For {years} years, {modifier} improves by {percent}%.",
+			"The discovery lifts {modifier} by {percent}% for {years} years."
+		],
+		"modifier-down": [
+			"For {years} years, {modifier} suffers a {percent}% setback.",
+			"The mishap drags {modifier} down by {percent}% for {years} years."
+		],
+		"deposit": [
+			"Surveyors confirm a new {deposit} deposit on the {body}.",
+			"A {deposit} deposit is mapped on the {body}."
+		],
+		"blocker": [
+			"The obstruction on the {body} is cleared away.",
+			"Crews clear the {blocker} that blocked the {body}."
+		],
+		"ship": [
+			"A {hull} joins {empire}'s fleet at the home port.",
+			"{empire} commissions a {hull} from the proceeds."
+		],
+		"leader": [
+			"{name}, a level {level} {class}, joins {empire}'s service.",
+			"{empire} recruits {name}, a {class} of level {level}."
+		],
+		"story": [
+			"The dig at {place} turns up {found}.",
+			"{scientist} reports from {place}: {found}."
+		],
+		"nothing": [
+			"The find yields nothing of use.",
+			"Nothing comes of it in the end."
+		],
+		"opinion-warm": [
+			"{other} takes the greeting warmly.",
+			"{other} answers in kind."
+		],
+		"opinion-hostile": [
+			"{other} reads the reply as a threat.",
+			"{other} will remember the warning."
+		],
+		"opinion-none": [
+			"{other} notes the reserve and says little.",
+			"{other} watches and waits."
+		],
+		"fallback": [
+			"The haul proves to be plain stores: {amount} {resource}."
+		]
+	},
+	"resourceNames": {
+		"energy": "energy",
+		"minerals": "minerals",
+		"food": "food",
+		"alloys": "alloys",
+		"consumer-goods": "consumer goods",
+		"unity": "unity",
+		"physics": "physics research",
+		"society": "society research",
+		"engineering": "engineering research"
+	},
+	"modifierNames": {
+		"job-output:all": "worker output",
+		"research-speed:all": "research speed",
+		"unity-output": "unity output",
+		"pop-growth": "population growth",
+		"building-speed": "construction speed",
+		"ship-speed": "ship speed"
+	},
+	"subjects": [
+		{
+			"id": "drifting-signal",
+			"noun": "drifting signal",
+			"detail": "repeats a pattern no natural source would hold"
+		},
+		{
+			"id": "buried-wreck",
+			"noun": "buried wreck",
+			"detail": "lies half sunk under a crust of old dust"
+		},
+		{
+			"id": "singing-crystals",
+			"noun": "field of singing crystals",
+			"detail": "rings softly whenever the stellar wind rises"
+		},
+		{
+			"id": "tidal-ruin",
+			"noun": "tide-worn ruin",
+			"detail": "shows tool marks beneath ages of erosion"
+		},
+		{
+			"id": "ghost-lattice",
+			"noun": "ghost lattice",
+			"detail": "flickers in and out of the sensor sweep"
+		},
+		{
+			"id": "sunken-spire",
+			"noun": "sunken spire",
+			"detail": "points up through a thick shroud of cloud"
+		},
+		{
+			"id": "static-bloom",
+			"noun": "static bloom",
+			"detail": "builds charge in slow, regular pulses"
+		},
+		{
+			"id": "broken-orbit",
+			"noun": "broken orbit",
+			"detail": "swings a dense body along a path that makes no sense"
+		},
+		{
+			"id": "echo-cavern",
+			"noun": "echo cavern",
+			"detail": "returns every probe pulse a half beat late"
+		},
+		{
+			"id": "iron-garden",
+			"noun": "iron garden",
+			"detail": "grows in rows of branching metal"
+		},
+		{
+			"id": "warm-vault",
+			"noun": "warm vault",
+			"detail": "holds a steady heat far below the surface"
+		},
+		{
+			"id": "mirror-lake",
+			"noun": "mirror lake",
+			"detail": "reflects the sky a little wrong"
+		},
+		{
+			"id": "silent-array",
+			"noun": "silent array",
+			"detail": "faces the dark in perfect order and answers nothing"
+		},
+		{
+			"id": "cold-hum",
+			"noun": "cold hum",
+			"detail": "carries through the hull plates of the survey ship"
+		},
+		{
+			"id": "glass-storm",
+			"noun": "glass storm",
+			"detail": "scours the ground into smooth bright plains"
+		},
+		{
+			"id": "ember-seed",
+			"noun": "ember seed",
+			"detail": "glows in a pit no natural heat should feed"
+		},
+		{
+			"id": "hollow-moon",
+			"noun": "hollow moon",
+			"detail": "rings like a bell when probes strike it"
+		},
+		{
+			"id": "root-network",
+			"noun": "root network",
+			"detail": "links every hill with threads finer than hair"
+		},
+		{
+			"id": "lantern-field",
+			"noun": "lantern field",
+			"detail": "lights its low hills at the same hour each night"
+		},
+		{
+			"id": "bone-orchard",
+			"noun": "bone orchard",
+			"detail": "stands in ordered rows of pale spars"
+		},
+		{
+			"id": "stone-terraces",
+			"noun": "terraced ruin",
+			"detail": "climbs a valley wall in carved steps"
+		},
+		{
+			"id": "ash-library",
+			"noun": "ash-buried archive",
+			"detail": "keeps rows of fused tablets beneath the cinders"
+		},
+		{
+			"id": "orbital-tombs",
+			"noun": "orbiting tomb ring",
+			"detail": "circles the world in sealed, silent segments"
+		},
+		{
+			"id": "salt-causeway",
+			"noun": "salt causeway",
+			"detail": "runs straight across an old sea bed to nowhere"
+		},
+		{
+			"id": "carved-canyon",
+			"noun": "carved canyon",
+			"detail": "bears faces and glyphs along both walls"
+		},
+		{
+			"id": "ringed-foundry",
+			"noun": "ringed foundry",
+			"detail": "surrounds a dead furnace with collapsed halls"
+		},
+		{
+			"id": "distant-lights",
+			"noun": "cluster of distant lights",
+			"detail": "moved against the star field in clear formation"
+		},
+		{
+			"id": "border-greeting",
+			"noun": "border greeting",
+			"detail": "arrived as a short, repeated tone on an open channel"
+		},
+		{
+			"id": "shared-channel",
+			"noun": "shared channel",
+			"detail": "opened between the two survey fleets without warning"
+		},
+		{
+			"id": "physics-project",
+			"noun": "physics project",
+			"detail": "tests an idea the survey team turned up"
+		},
+		{
+			"id": "society-project",
+			"noun": "society project",
+			"detail": "studies a finding the survey team turned up"
+		},
+		{
+			"id": "engineering-project",
+			"noun": "engineering project",
+			"detail": "builds on a find the survey team turned up"
+		}
+	]
+}

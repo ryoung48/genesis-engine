@@ -45,6 +45,12 @@ const SigilGenerator = lazy(() =>
 	})),
 )
 
+const StarreachView = lazy(() =>
+	import("@/ui/starreach/StarreachView").then((module) => ({
+		default: module.StarreachView,
+	})),
+)
+
 function App() {
 	return (
 		<div className="relative h-screen w-screen overflow-hidden bg-white font-sans text-slate-900 selection:bg-slate-900 selection:text-white">
@@ -100,6 +106,14 @@ function App() {
 					path={APP_PATHS.galaxy}
 					element={
 						<GenesisView sessionNamespace="galaxy" initialGalaxyModeActive />
+					}
+				/>
+				<Route
+					path={APP_PATHS.starreach}
+					element={
+						<Suspense fallback={<div role="status">Loading Starreach…</div>}>
+							<StarreachView />
+						</Suspense>
 					}
 				/>
 				<Route

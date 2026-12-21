@@ -1,0 +1,1137 @@
+{
+ "constants": [
+  {
+   "launchDays": [
+    9000,
+    14400
+   ],
+   "fleetsSpawned": 2,
+   "dealDecayDays": 4800,
+   "recentVisitDays": 540,
+   "reofferDays": 360,
+   "resetDays": 3600,
+   "tourThresholds": [
+    29,
+    14,
+    11,
+    8,
+    5
+   ],
+   "tourCounts": [
+    10,
+    5,
+    4,
+    6,
+    2
+   ],
+   "destroyers": 10,
+   "cruisers": 6,
+   "aiMinEnergy": 10000,
+   "aiMaxCoinz": 50000,
+   "aiMinEnergyIncome": 50,
+   "aiCoinzForCasino": 3000,
+   "slotCost": 2783.92,
+   "boxCost": 6194.21,
+   "boxEnergyStart": 8450,
+   "boxEnergyGrowth": 1.05,
+   "boxesBeforeEnergy": 5,
+   "lootboxCooldownDays": 500,
+   "coinzPackages": [
+    {
+     "energy": 2600,
+     "coinz": 8000
+    },
+    {
+     "energy": 3900,
+     "coinz": 12000
+    },
+    {
+     "energy": 8450,
+     "coinz": 26000
+    }
+   ],
+   "lootboxOdds": {
+    "galatron": 1,
+    "empty": 59,
+    "regular": 140
+   },
+   "galatronOdds": 1,
+   "galatronRelicInfluence": 3,
+   "aiChance": {
+    "slots": 1,
+    "lootbox": 10,
+    "coinz": 5
+   },
+   "aiPackageChance": [
+    1,
+    2,
+    3
+   ],
+   "aiSlotsMinCoinz": 3000,
+   "aiLootboxMinCoinz": 7000
+  }
+ ],
+ "fleets": [
+  {
+   "id": 1,
+   "costs": [
+    {
+     "id": "fleet1dealcost1",
+     "weight": 1,
+     "rules": [
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "gestalt",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "atoms": [
+      {
+       "kind": "kill-pops",
+       "count": 1,
+       "gestaltWorkers": false
+      }
+     ]
+    },
+    {
+     "id": "fleet1dealcost2",
+     "weight": 1,
+     "rules": [],
+     "atoms": [
+      {
+       "kind": "resource",
+       "resource": "alloys",
+       "amount": -1200
+      }
+     ]
+    },
+    {
+     "id": "fleet1dealcost3",
+     "weight": 1,
+     "rules": [],
+     "atoms": [
+      {
+       "kind": "resource",
+       "resource": "unity",
+       "amount": -500
+      }
+     ]
+    },
+    {
+     "id": "fleet1dealcost4",
+     "weight": 1,
+     "rules": [
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "modifier",
+         "name": "6monthsocietycost",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "atoms": [
+      {
+       "kind": "modifier",
+       "name": "6monthsocietycost",
+       "days": 180
+      }
+     ]
+    },
+    {
+     "id": "fleet1dealcost6",
+     "weight": 0,
+     "rules": [
+      {
+       "add": 1,
+       "needs": [
+        {
+         "kind": "gestalt",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "atoms": [
+      {
+       "kind": "kill-pops",
+       "count": 1,
+       "gestaltWorkers": true
+      }
+     ]
+    }
+   ],
+   "products": [
+    {
+     "id": "fleet1dealproduct3",
+     "weight": 1,
+     "rules": [
+      {
+       "mult": 0.1,
+       "needs": [
+        {
+         "kind": "flag",
+         "name": "atmospheric_deodorizer_ready",
+         "value": true
+        }
+       ]
+      },
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "gestalt",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "atoms": [
+      {
+       "kind": "flag",
+       "name": "atmospheric_deodorizer_ready"
+      }
+     ]
+    },
+    {
+     "id": "fleet1dealproduct4",
+     "weight": 1,
+     "rules": [
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "machine",
+         "value": true
+        },
+        {
+         "kind": "servitor",
+         "value": false
+        }
+       ]
+      }
+     ],
+     "atoms": [
+      {
+       "kind": "resource",
+       "resource": "consumer-goods",
+       "amount": 1000
+      }
+     ]
+    },
+    {
+     "id": "fleet1dealproduct5",
+     "weight": 1,
+     "rules": [
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "gestalt",
+         "value": true
+        }
+       ]
+      },
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "modifier",
+         "name": "vengralian_sales_contingent",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "atoms": [
+      {
+       "kind": "modifier",
+       "name": "vengralian_sales_contingent",
+       "days": 28800
+      }
+     ]
+    },
+    {
+     "id": "fleet1dealproduct6",
+     "weight": 0,
+     "rules": [
+      {
+       "add": 1,
+       "needs": [
+        {
+         "kind": "hive",
+         "value": true
+        }
+       ]
+      },
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "modifier",
+         "name": "spawn_pool_stimulants",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "atoms": [
+      {
+       "kind": "modifier",
+       "name": "spawn_pool_stimulants",
+       "days": 3600
+      }
+     ]
+    },
+    {
+     "id": "fleet1dealproduct7",
+     "weight": 0,
+     "rules": [
+      {
+       "add": 1,
+       "needs": [
+        {
+         "kind": "gestalt",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "atoms": [
+      {
+       "kind": "resource",
+       "resource": "energy",
+       "amount": 2000
+      }
+     ]
+    }
+   ],
+   "boost": {
+    "product": "fleet1dealproduct7",
+    "cost": "fleet1dealcost6",
+    "factor": 100
+   }
+  },
+  {
+   "id": 2,
+   "deals": [
+    {
+     "id": "fleet2deal11.a",
+     "weight": 1,
+     "rules": [],
+     "costs": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "energy",
+         "amount": -2500
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "flag",
+         "name": "bought_numistic_cruiser"
+        },
+        {
+         "kind": "ship",
+         "design": "caravaneer-cruiser"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fleet2deal11.b",
+     "weight": 1,
+     "rules": [],
+     "costs": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "energy",
+         "amount": -1700
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "nebular-gas",
+         "amount": 200
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fleet2deal11.c",
+     "weight": 1,
+     "rules": [],
+     "costs": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "alloys",
+         "amount": -500
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "energy",
+         "amount": 3000
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fleet2deal12",
+     "weight": 100,
+     "rules": [],
+     "costs": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "alloys",
+         "amount": -300
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "minor-artifacts",
+         "amount": 750
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fleet2deal4",
+     "weight": 100,
+     "rules": [
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "gestalt",
+         "value": true
+        }
+       ]
+      },
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "tech",
+         "name": "prescient-data-modeling",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "costs": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "energy",
+         "amount": -3500
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "tech",
+         "tech": "prescient-data-modeling"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fleet2deal6",
+     "weight": 100,
+     "rules": [
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "gestalt",
+         "value": true
+        }
+       ]
+      },
+      {
+       "mult": 0.005,
+       "needs": [
+        {
+         "kind": "flag",
+         "name": "sold_pops_for_crystals",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "costs": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "kill-pops",
+         "count": 1,
+         "gestaltWorkers": false
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "lattice-crystals",
+         "amount": 200
+        },
+        {
+         "kind": "flag",
+         "name": "sold_pops_for_crystals"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fleet2deal7",
+     "weight": 100,
+     "rules": [
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "flag",
+         "name": "bought_numistic_cruiser",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "costs": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "energy",
+         "amount": -2500
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "flag",
+         "name": "bought_numistic_cruiser"
+        },
+        {
+         "kind": "ship",
+         "design": "caravaneer-cruiser"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "deals": [
+    {
+     "id": "fleet3deal1",
+     "weight": 1,
+     "rules": [
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "machine",
+         "value": true
+        },
+        {
+         "kind": "servitor",
+         "value": false
+        }
+       ]
+      }
+     ],
+     "variants": [
+      {
+       "cost": [
+        {
+         "kind": "resource",
+         "resource": "food",
+         "amount": -200
+        }
+       ],
+       "product": [
+        {
+         "kind": "resource",
+         "resource": "minerals",
+         "amount": 200
+        }
+       ],
+       "fromYear": 0,
+       "toYear": 49
+      },
+      {
+       "cost": [
+        {
+         "kind": "resource",
+         "resource": "food",
+         "amount": -1000
+        }
+       ],
+       "product": [
+        {
+         "kind": "resource",
+         "resource": "minerals",
+         "amount": 500
+        }
+       ],
+       "fromYear": 50,
+       "toYear": 149
+      },
+      {
+       "cost": [
+        {
+         "kind": "resource",
+         "resource": "food",
+         "amount": -4000
+        }
+       ],
+       "product": [
+        {
+         "kind": "resource",
+         "resource": "minerals",
+         "amount": 2000
+        }
+       ],
+       "fromYear": 150,
+       "toYear": null
+      }
+     ]
+    },
+    {
+     "id": "fleet3deal4",
+     "weight": 1,
+     "rules": [],
+     "costs": [
+      {
+       "id": "fleet3deal4cost1",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "dark-flux",
+         "amount": -15
+        }
+       ]
+      },
+      {
+       "id": "fleet3deal4cost2",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "lattice-crystals",
+         "amount": -55
+        }
+       ]
+      },
+      {
+       "id": "fleet3deal4cost3",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "void-ore",
+         "amount": -15
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "fleet3deal4product1",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "alloys",
+         "amount": 2000
+        }
+       ]
+      },
+      {
+       "id": "fleet3deal4product2",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "nebular-gas",
+         "amount": 150
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fleet3deal9",
+     "weight": 1,
+     "rules": [
+      {
+       "mult": 2,
+       "needs": [
+        {
+         "kind": "yearsBelow",
+         "value": 50
+        }
+       ]
+      },
+      {
+       "zero": true,
+       "needs": [
+        {
+         "kind": "ship",
+         "name": "caravaneer-destroyer",
+         "value": true
+        }
+       ]
+      }
+     ],
+     "costs": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "resource",
+         "resource": "minerals",
+         "amount": -2000
+        }
+       ]
+      }
+     ],
+     "products": [
+      {
+       "id": "only",
+       "weight": 1,
+       "atoms": [
+        {
+         "kind": "ship",
+         "design": "caravaneer-destroyer"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "atmospheric-deodorizer",
+   "flag": "atmospheric_deodorizer_ready",
+   "modifier": "atmospheric_deodorizer_deployed",
+   "days": 28800
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "6monthsocietycost",
+   "modifiers": [
+    {
+     "key": "job-output:researcher:society",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "ancient_trade_route",
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "atmospheric_deodorizer_deployed",
+   "modifiers": [
+    {
+     "key": "migration-pull",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "galatron_modifier",
+   "modifiers": [
+    {
+     "key": "influence-income",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "spawn_pool_stimulants",
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "vengralian_sales_contingent",
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.15
+    }
+   ]
+  }
+ ],
+ "payouts": [
+  {
+   "id": "extended_payout_goodest",
+   "energy": 40,
+   "minerals": 40
+  },
+  {
+   "id": "extended_payout_good",
+   "energy": 6,
+   "minerals": 6
+  }
+ ],
+ "slots": [
+  {
+   "id": "bad1",
+   "weight": 70,
+   "coinz": 0,
+   "income": [],
+   "flat": [],
+   "modifier": "",
+   "days": 0
+  },
+  {
+   "id": "bad2",
+   "weight": 15,
+   "coinz": 500,
+   "income": [],
+   "flat": [],
+   "modifier": "",
+   "days": 0
+  },
+  {
+   "id": "good1a",
+   "weight": 4,
+   "coinz": 0,
+   "income": [],
+   "flat": [
+    {
+     "resource": "energy",
+     "amount": 1000
+    }
+   ],
+   "modifier": "",
+   "days": 0
+  },
+  {
+   "id": "good1b",
+   "weight": 4,
+   "coinz": 0,
+   "income": [],
+   "flat": [
+    {
+     "resource": "minerals",
+     "amount": 1000
+    }
+   ],
+   "modifier": "",
+   "days": 0
+  },
+  {
+   "id": "good1c",
+   "weight": 4,
+   "coinz": 3000,
+   "income": [],
+   "flat": [],
+   "modifier": "",
+   "days": 0
+  },
+  {
+   "id": "good2a",
+   "weight": 1,
+   "coinz": 0,
+   "income": [
+    {
+     "resource": "minerals",
+     "mult": 120,
+     "min": 1000,
+     "max": 10000
+    }
+   ],
+   "flat": [],
+   "modifier": "",
+   "days": 0
+  },
+  {
+   "id": "good2b",
+   "weight": 1,
+   "coinz": 0,
+   "income": [
+    {
+     "resource": "energy",
+     "mult": 120,
+     "min": 1000,
+     "max": 10000
+    }
+   ],
+   "flat": [],
+   "modifier": "",
+   "days": 0
+  },
+  {
+   "id": "good3",
+   "weight": 1,
+   "coinz": 0,
+   "income": [],
+   "flat": [],
+   "modifier": "extended_payout_goodest",
+   "days": 18000
+  }
+ ],
+ "lootbox": [
+  {
+   "id": "a",
+   "weight": 100,
+   "income": [],
+   "flat": [],
+   "modifier": "ancient_trade_route"
+  },
+  {
+   "id": "b",
+   "weight": 100,
+   "income": [
+    {
+     "resource": "consumer-goods",
+     "mult": 6,
+     "min": 100,
+     "max": 1000000000.0
+    }
+   ],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "c",
+   "weight": 100,
+   "income": [],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "d",
+   "weight": 100,
+   "income": [
+    {
+     "resource": "society",
+     "mult": 24,
+     "min": 2000,
+     "max": 1000000000.0
+    }
+   ],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "e",
+   "weight": 100,
+   "income": [],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "f",
+   "weight": 100,
+   "income": [
+    {
+     "resource": "food",
+     "mult": 24,
+     "min": 2000,
+     "max": 1000000000.0
+    }
+   ],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "g",
+   "weight": 100,
+   "income": [],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "h",
+   "weight": 100,
+   "income": [
+    {
+     "resource": "consumer-goods",
+     "mult": 8,
+     "min": 2000,
+     "max": 1000000000.0
+    }
+   ],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "i",
+   "weight": 100,
+   "income": [],
+   "flat": [
+    {
+     "resource": "energy",
+     "amount": 4000
+    },
+    {
+     "resource": "minerals",
+     "amount": 4000
+    }
+   ],
+   "modifier": ""
+  },
+  {
+   "id": "j",
+   "weight": 100,
+   "income": [
+    {
+     "resource": "engineering",
+     "mult": 25,
+     "min": 2000,
+     "max": 2000
+    }
+   ],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "k",
+   "weight": 100,
+   "income": [
+    {
+     "resource": "society",
+     "mult": 25,
+     "min": 1000,
+     "max": 1000
+    }
+   ],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "l",
+   "weight": 1,
+   "income": [],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "m",
+   "weight": 100,
+   "income": [
+    {
+     "resource": "physics",
+     "mult": 24,
+     "min": 2000,
+     "max": 1000000000.0
+    }
+   ],
+   "flat": [],
+   "modifier": ""
+  },
+  {
+   "id": "n",
+   "weight": 100,
+   "income": [
+    {
+     "resource": "alloys",
+     "mult": 24,
+     "min": 2000,
+     "max": 1000000000.0
+    }
+   ],
+   "flat": [],
+   "modifier": ""
+  }
+ ]
+}

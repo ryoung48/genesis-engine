@@ -10,6 +10,10 @@ function titleCase(value: string): string {
 		.join(" ")
 }
 
+function words(value: string): string {
+	return value.replaceAll("-", " ")
+}
+
 const ROMAN_NUMERALS: readonly (readonly [number, string])[] = [
 	[10, "X"],
 	[9, "IX"],
@@ -32,5 +36,6 @@ function roman(value: number): string {
 export const TEXT = {
 	capitalize,
 	titleCase,
+	words,
 	roman,
 }

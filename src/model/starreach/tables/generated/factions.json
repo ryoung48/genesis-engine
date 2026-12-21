@@ -1,0 +1,2194 @@
+{
+ "factions": [
+  {
+   "id": "imperialist",
+   "ethic": "martial",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "attraction": 100,
+   "leader": {
+    "base": 100,
+    "classFactors": {}
+   },
+   "demands": [
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "martial"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-imperialist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-imperialist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-imperialist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-imperialist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "imperialist-benevolent-subjugation-policy",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "is-subject",
+         "value": true
+        }
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "benevolent-terms"
+       }
+      ]
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "benevolent-terms"
+      }
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -5,
+     "council": false
+    },
+    {
+     "id": "imperialist-oppressive-subjugation-policy",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "is-subject",
+         "value": true
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-policy-flag",
+         "value": "benevolent-terms"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "oppressive-terms"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "imperialist-unplugged-cyberize",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 5,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "martial"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "peaceful"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "peaceful"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "martial"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    },
+    {
+     "id": "strong-diplo-stance",
+     "potential": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-belligerent"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-supremacist"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-animosity"
+       }
+      ]
+     },
+     "trigger": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-belligerent"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-supremacist"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-animosity"
+       }
+      ]
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "supremacist-fanatic-purifiers",
+     "potential": {
+      "op": "has-valid-civic",
+      "value": "fanatic-purifiers"
+     },
+     "trigger": {
+      "op": "has-valid-civic",
+      "value": "fanatic-purifiers"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "weak-diplo-stance",
+     "potential": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-cooperative"
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "diplo-stance-cooperative"
+      }
+     },
+     "fulfilled": 0.01,
+     "unfulfilled": -10,
+     "council": false
+    }
+   ]
+  },
+  {
+   "id": "isolationist",
+   "ethic": "insular",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "attraction": 100,
+   "leader": {
+    "base": 100,
+    "classFactors": {}
+   },
+   "demands": [
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "insular"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-isolationist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-isolationist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-isolationist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-isolationist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "isolationist-diplo-stance",
+     "potential": {
+      "op": "not",
+      "arg": {
+       "op": "megacorp",
+       "value": true
+      }
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-isolationist"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "isolationist-repeal-proactive-first-contact-policy",
+     "potential": {
+      "op": "years-passed",
+      "cmp": "<=",
+      "value": 75
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "first-contact-proactive"
+      }
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "isolationist-unplugged-decyberize",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 5,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "insular"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "open"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "open"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "insular"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    }
+   ]
+  },
+  {
+   "id": "progressive",
+   "ethic": "equality",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "attraction": 150,
+   "leader": {
+    "base": 100,
+    "classFactors": {}
+   },
+   "demands": [
+    {
+     "id": "cooperative-diplo-stance",
+     "potential": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-cooperative"
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-cooperative"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "equality"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-progressive"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-progressive"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-progressive"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-progressive"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "progressive-benevolent-subjugation-policy",
+     "potential": {
+      "op": "not",
+      "arg": {
+       "op": "is-subject",
+       "value": true
+      }
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "benevolent-terms"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "progressive-no-auto",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-authority",
+         "value": "dynastic"
+        },
+        {
+         "op": "has-authority",
+         "value": "autocrat"
+        }
+       ]
+      }
+     },
+     "fulfilled": 10,
+     "unfulfilled": -15,
+     "council": false
+    },
+    {
+     "id": "progressive-no-elitism",
+     "potential": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "selected-lineages"
+       },
+       {
+        "op": "has-technology",
+        "value": "capacity-boosters"
+       }
+      ]
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-policy-flag",
+         "value": "leader-enhancement-selected-lineages"
+        },
+        {
+         "op": "has-policy-flag",
+         "value": "leader-enhancement-capacity-boosters"
+        }
+       ]
+      }
+     },
+     "fulfilled": 5,
+     "unfulfilled": -5,
+     "council": false
+    },
+    {
+     "id": "progressive-reproductive-freedom",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "population-controls-allowed"
+      }
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": false
+    },
+    {
+     "id": "progressive-unplugged-decyberize",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 5,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "equality"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "order"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "order"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "equality"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    }
+   ]
+  },
+  {
+   "id": "prosperity",
+   "ethic": "peaceful",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "attraction": 100,
+   "leader": {
+    "base": 100,
+    "classFactors": {}
+   },
+   "demands": [
+    {
+     "id": "aggressive-diplo-stance",
+     "potential": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-belligerent"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-supremacist"
+       }
+      ]
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-policy-flag",
+         "value": "diplo-stance-belligerent"
+        },
+        {
+         "op": "has-policy-flag",
+         "value": "diplo-stance-supremacist"
+        }
+       ]
+      }
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "peaceful"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-prosperity"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-prosperity"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-prosperity"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-prosperity"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "mercantile-diplo-stance",
+     "potential": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-mercantile"
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-mercantile"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "prosperity-peace",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "at-war",
+       "value": true
+      }
+     },
+     "fulfilled": 5,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "prosperity-unplugged-decyberize",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 5,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "peaceful"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "martial"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "martial"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "peaceful"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    }
+   ]
+  },
+  {
+   "id": "supremacist",
+   "ethic": "insular",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-ethic",
+       "value": "peaceful"
+      },
+      {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     ]
+    }
+   },
+   "attraction": 100,
+   "leader": {
+    "base": 100,
+    "classFactors": {
+     "scientist": 0.5
+    }
+   },
+   "demands": [
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "insular"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-supremacist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-supremacist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-supremacist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-supremacist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "insular"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "open"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "open"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "insular"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    },
+    {
+     "id": "strong-diplo-stance",
+     "potential": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-belligerent"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-supremacist"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-animosity"
+       }
+      ]
+     },
+     "trigger": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-belligerent"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-supremacist"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "diplo-stance-animosity"
+       }
+      ]
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "supremacist-aggressive-first-contact-policy",
+     "potential": {
+      "op": "years-passed",
+      "cmp": "<=",
+      "value": 75
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "first-contact-attack-allowed"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -5,
+     "council": false
+    },
+    {
+     "id": "supremacist-fanatic-purifiers",
+     "potential": {
+      "op": "has-valid-civic",
+      "value": "fanatic-purifiers"
+     },
+     "trigger": {
+      "op": "has-valid-civic",
+      "value": "fanatic-purifiers"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "supremacist-oppressive-subjugation-policy",
+     "potential": {
+      "op": "not",
+      "arg": {
+       "op": "is-subject",
+       "value": true
+      }
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "oppressive-terms"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -5,
+     "council": false
+    },
+    {
+     "id": "supremacist-unplugged-cyberize",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 5,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "weak-diplo-stance",
+     "potential": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-cooperative"
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "diplo-stance-cooperative"
+      }
+     },
+     "fulfilled": 0.01,
+     "unfulfilled": -10,
+     "council": false
+    }
+   ]
+  },
+  {
+   "id": "technologist",
+   "ethic": "rational",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "attraction": 150,
+   "leader": {
+    "base": 100,
+    "classFactors": {}
+   },
+   "demands": [
+    {
+     "id": "cooperative-diplo-stance",
+     "potential": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-cooperative"
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-cooperative"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "rational"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-technologist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-technologist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-technologist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-technologist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "rational"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "devout"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "devout"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "rational"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    },
+    {
+     "id": "technologist-no-restrictions",
+     "potential": {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "research-restriction-dangerous-encouraged"
+      }
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "research-restriction-no-restriction"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "technologist-refactored-restrictions",
+     "potential": {
+      "op": "has-policy-flag",
+      "value": "research-restriction-dangerous-encouraged"
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "research-restriction-dangerous-encouraged"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "technologist-robots-allowed",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-policy-flag",
+         "value": "robots-outlawed"
+        },
+        {
+         "op": "has-policy-flag",
+         "value": "ai-outlawed"
+        }
+       ]
+      }
+     },
+     "fulfilled": 10,
+     "unfulfilled": -30,
+     "council": false
+    },
+    {
+     "id": "technologist-unplugged-cyberize",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 10,
+     "unfulfilled": -20,
+     "council": false
+    }
+   ]
+  },
+  {
+   "id": "totalitarian",
+   "ethic": "order",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "attraction": 150,
+   "leader": {
+    "base": 100,
+    "classFactors": {}
+   },
+   "demands": [
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "order"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-totalitarian"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-totalitarian"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-totalitarian"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-totalitarian"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "order"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "equality"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "equality"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "order"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    },
+    {
+     "id": "totalitarian-autocracy",
+     "potential": {
+      "op": "not",
+      "arg": {
+       "op": "has-authority",
+       "value": "elected"
+      }
+     },
+     "trigger": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-authority",
+        "value": "dynastic"
+       },
+       {
+        "op": "has-authority",
+        "value": "autocrat"
+       }
+      ]
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "totalitarian-benevolent-subjugation-policy",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "is-subject",
+         "value": true
+        }
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "benevolent-terms"
+       }
+      ]
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "benevolent-terms"
+      }
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "totalitarian-democracy",
+     "potential": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-authority",
+         "value": "dynastic"
+        },
+        {
+         "op": "has-authority",
+         "value": "autocrat"
+        }
+       ]
+      }
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "has-authority",
+       "value": "elected"
+      }
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -25,
+     "council": false
+    },
+    {
+     "id": "totalitarian-elitism",
+     "potential": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "selected-lineages"
+       },
+       {
+        "op": "has-technology",
+        "value": "capacity-boosters"
+       }
+      ]
+     },
+     "trigger": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-policy-flag",
+        "value": "leader-enhancement-selected-lineages"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "leader-enhancement-capacity-boosters"
+       }
+      ]
+     },
+     "fulfilled": 5,
+     "unfulfilled": -5,
+     "council": false
+    },
+    {
+     "id": "totalitarian-oppressive-subjugation-policy",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "is-subject",
+         "value": true
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-policy-flag",
+         "value": "benevolent-terms"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "oppressive-terms"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "totalitarian-underling",
+     "potential": {
+      "op": "is-subject",
+      "value": true
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "is-subject",
+       "value": true
+      }
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "totalitarian-unplugged-status-quo",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -20,
+     "council": false
+    }
+   ]
+  },
+  {
+   "id": "traditionalist",
+   "ethic": "devout",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-origin",
+       "value": "cybernetic-creed"
+      },
+      {
+       "op": "has-civic",
+       "value": "pyrolatry"
+      }
+     ]
+    }
+   },
+   "attraction": 150,
+   "leader": {
+    "base": 100,
+    "classFactors": {}
+   },
+   "demands": [
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "devout"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-traditionalist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-traditionalist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-traditionalist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-traditionalist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "devout"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "rational"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "rational"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "devout"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    },
+    {
+     "id": "traditionalist-flesh-is-strong",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-ascension-perk",
+        "value": "the-flesh-is-weak"
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-policy-flag",
+           "value": "cyberization-standards-limited"
+          },
+          {
+           "op": "has-origin",
+           "value": "cybernetic-creed"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -15,
+     "council": false
+    },
+    {
+     "id": "traditionalist-flesh-is-strong",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-ascension-perk",
+        "value": "the-flesh-is-weak"
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "cyberization-standards-limited"
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -5,
+     "council": false
+    },
+    {
+     "id": "traditionalist-no-robots",
+     "potential": {
+      "op": "not",
+      "arg": {
+       "op": "has-origin",
+       "value": "cybernetic-creed"
+      }
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "robots-outlawed"
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -5,
+     "council": false
+    },
+    {
+     "id": "traditionalist-psionic-teachings",
+     "potential": {
+      "op": "has-origin",
+      "value": "shroudwalker-apprentice"
+     },
+     "trigger": {
+      "op": "has-technology",
+      "value": "psionic-theory"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "traditionalist-spiritualist-government",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     "fulfilled": 5,
+     "unfulfilled": -5,
+     "council": false
+    },
+    {
+     "id": "traditionalist-unplugged-decyberize",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 10,
+     "unfulfilled": -20,
+     "council": false
+    }
+   ]
+  },
+  {
+   "id": "xenoist",
+   "ethic": "open",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "attraction": 150,
+   "leader": {
+    "base": 100,
+    "classFactors": {
+     "scientist": 0.5
+    }
+   },
+   "demands": [
+    {
+     "id": "cooperative-diplo-stance",
+     "potential": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-cooperative"
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "diplo-stance-cooperative"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "council-representation",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "council-ethic",
+      "value": "open"
+     },
+     "fulfilled": 5,
+     "unfulfilled": -20,
+     "council": true
+    },
+    {
+     "id": "faction-outraged-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "anti-xenoist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "anti-xenoist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "faction-pleased-gc",
+     "potential": {
+      "op": "resolution-flag",
+      "value": "pro-xenoist"
+     },
+     "trigger": {
+      "op": "resolution-flag",
+      "value": "pro-xenoist"
+     },
+     "fulfilled": -20,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "ruler-diverges",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "open"
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "ruler-ethic",
+         "value": "insular"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "ruler-in-empire",
+      "value": true
+     },
+     "fulfilled": 0,
+     "unfulfilled": -15,
+     "council": true
+    },
+    {
+     "id": "ruler-opposed-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "insular"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 0,
+     "unfulfilled": -30,
+     "council": true
+    },
+    {
+     "id": "ruler-shares-ethic",
+     "potential": {
+      "op": "ruler-ethic",
+      "value": "open"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 15,
+     "unfulfilled": 0,
+     "council": true
+    },
+    {
+     "id": "xenoist-aggressive-first-contact-policy",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-policy-flag",
+        "value": "first-contact-attack-allowed"
+       },
+       {
+        "op": "years-passed",
+        "cmp": "<=",
+        "value": 75
+       }
+      ]
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "first-contact-attack-allowed"
+      }
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "xenoist-benevolent-subjugation-policy",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "is-subject",
+         "value": true
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-policy-flag",
+         "value": "oppressive-terms"
+        }
+       }
+      ]
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "benevolent-terms"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "xenoist-no-purge",
+     "potential": {
+      "op": "const",
+      "value": true
+     },
+     "trigger": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-policy-flag",
+         "value": "purge-displacement-only"
+        },
+        {
+         "op": "has-policy-flag",
+         "value": "purge-allowed"
+        }
+       ]
+      }
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -25,
+     "council": false
+    },
+    {
+     "id": "xenoist-oppressive-subjugation-policy",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "is-subject",
+         "value": true
+        }
+       },
+       {
+        "op": "has-policy-flag",
+        "value": "oppressive-terms"
+       }
+      ]
+     },
+     "trigger": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "is-subject",
+         "value": true
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-policy-flag",
+         "value": "oppressive-terms"
+        }
+       }
+      ]
+     },
+     "fulfilled": 0.001,
+     "unfulfilled": -10,
+     "council": false
+    },
+    {
+     "id": "xenoist-proactive-first-contact-policy",
+     "potential": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-policy-flag",
+         "value": "first-contact-attack-allowed"
+        }
+       },
+       {
+        "op": "years-passed",
+        "cmp": "<=",
+        "value": 75
+       }
+      ]
+     },
+     "trigger": {
+      "op": "has-policy-flag",
+      "value": "first-contact-proactive"
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "xenoist-recent-uplift",
+     "potential": {
+      "op": "has-technology",
+      "value": "epigenetic-triggers"
+     },
+     "trigger": {
+      "op": "const",
+      "value": false
+     },
+     "fulfilled": 10,
+     "unfulfilled": -0.001,
+     "council": false
+    },
+    {
+     "id": "xenoist-unplugged-decyberize",
+     "potential": {
+      "op": "has-origin",
+      "value": "unplugged"
+     },
+     "trigger": {
+      "op": "const",
+      "value": true
+     },
+     "fulfilled": 5,
+     "unfulfilled": -10,
+     "council": false
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "factionBaseOutput": 0.1,
+   "mediaConglomerateMultiplier": 3,
+   "promoteSuppressFactionUnityCost": 1000,
+   "factionPromotedAttractionMult": 1.5,
+   "factionSuppressedAttractionMult": 0.5,
+   "fanaticFactionSuppressedAttractionMult": 0.35,
+   "promoteSuppressFactionAiUnityReserve": 3000,
+   "popFactionApprovalVeryLow": 0.2,
+   "popFactionApprovalLow": 0.4,
+   "popFactionApprovalBase": 0.5,
+   "popFactionApprovalHigh": 0.6,
+   "popFactionApprovalVeryHigh": 0.8,
+   "lowHappiness": 0.4,
+   "highHappiness": 0.6,
+   "popFactionMinPotentialMembers": 500,
+   "popFactionMinPotentialMembersFraction": 0.03,
+   "popFactionCreationCooldown": 180,
+   "popFactionDestructionDelay": 180,
+   "popEthosMinAttraction": 2.1,
+   "basePoliticalPower": 0.01,
+   "approvalVeryLowHappiness": -0.4,
+   "approvalLowHappiness": -0.1,
+   "approvalHighHappiness": 0.05,
+   "approvalVeryHighHappiness": 0.1,
+   "governmentAttraction": 0.5,
+   "promotedAttraction": 1,
+   "suppressedAttraction": -0.75,
+   "suppressedApproval": -0.5,
+   "gameStartOutput": -0.5,
+   "demandScale": 100,
+   "aiSuppressSupport": 0.25,
+   "outputPopsUnit": 7,
+   "gameStartDays": 3600,
+   "ethicsDrift": 0.00625
+  }
+ ]
+}

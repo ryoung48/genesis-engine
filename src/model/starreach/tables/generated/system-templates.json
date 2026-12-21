@@ -1,0 +1,10129 @@
+{
+ "templates": [
+  {
+   "id": "basic-01",
+   "group": "basic",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 20,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "basic-02",
+   "group": "basic",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 20,
+    "modifiers": []
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 95
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 30
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 4
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "basic-03",
+   "group": "basic",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 10,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 10,
+      "max": 10
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 60,
+      "max": 60
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 25,
+      "max": 25
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 4
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 6,
+        "max": 6
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 8,
+        "max": 20
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 20
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "basic-04",
+   "group": "basic",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 10,
+    "modifiers": []
+   },
+   "belts": [
+    {
+     "type": "icy",
+     "radius": 120
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 120
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 6
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": -80
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 80
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 40,
+      "max": 40
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "basic-05",
+   "group": "basic",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 6,
+    "modifiers": []
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 130
+    },
+    {
+     "type": "icy",
+     "radius": 240
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 130
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 6
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 70,
+      "max": 120
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 110
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 6
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 70,
+      "max": 120
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": -210
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 30,
+      "max": 30
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 40,
+      "max": 40
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 40,
+      "max": 40
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "basic-06",
+   "group": "basic",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": []
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 130
+    },
+    {
+     "type": "rocky",
+     "radius": 240
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 130
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 6
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 70,
+      "max": 120
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 110
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 6
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 70,
+      "max": 120
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": -210
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 30,
+      "max": 30
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 40,
+      "max": 40
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 40,
+      "max": 40
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "asteroid-01",
+   "group": "basic",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 2,
+    "modifiers": []
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 60
+    },
+    {
+     "type": "icy",
+     "radius": 120
+    },
+    {
+     "type": "rocky",
+     "radius": 180
+    },
+    {
+     "type": "icy",
+     "radius": 240
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 60
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 60
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 3
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 60
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 4
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 60
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 4,
+      "max": 5
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "binary-01",
+   "group": "basic",
+   "randomizer": "binary",
+   "usageOdds": {
+    "base": 6,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 30,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 15,
+      "max": 25
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "binary-02",
+   "group": "basic",
+   "randomizer": "binary",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 30,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 240,
+      "max": 240
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 360
+     },
+     "size": {
+      "min": 15,
+      "max": 25
+     },
+     "hasRing": false,
+     "satelliteOffset": 25,
+     "satellites": [
+      {
+       "kind": "planet",
+       "count": {
+        "min": 2,
+        "max": 3
+       },
+       "class": "list",
+       "classList": [
+        "gas-giant",
+        "molten",
+        "barren",
+        "barren-cold",
+        "toxic",
+        "frozen"
+       ],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 14,
+        "max": 24
+       },
+       "satelliteOffset": 10,
+       "satellites": [
+        {
+         "kind": "moon",
+         "count": {
+          "min": 0,
+          "max": 1
+         },
+         "class": "random",
+         "classList": [],
+         "orbitDistance": {
+          "min": 3,
+          "max": 3
+         },
+         "orbitAngle": {
+          "min": 90,
+          "max": 270
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": -210
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 3,
+        "max": 3
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trinary-01",
+   "group": "basic",
+   "randomizer": "trinary",
+   "usageOdds": {
+    "base": 3,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 25,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 120,
+      "max": 120
+     },
+     "size": {
+      "min": 25,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 120,
+      "max": 120
+     },
+     "size": {
+      "min": 25,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trinary-02",
+   "group": "basic",
+   "randomizer": "trinary",
+   "usageOdds": {
+    "base": 3,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 30,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 220,
+      "max": 220
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 30,
+     "satellites": [
+      {
+       "kind": "planet",
+       "count": {
+        "min": 2,
+        "max": 4
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 10,
+       "satellites": [
+        {
+         "kind": "moon",
+         "count": {
+          "min": 0,
+          "max": 1
+         },
+         "class": "random",
+         "classList": [],
+         "orbitDistance": {
+          "min": 3,
+          "max": 3
+         },
+         "orbitAngle": {
+          "min": 90,
+          "max": 270
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 15,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 25,
+     "satellites": [
+      {
+       "kind": "planet",
+       "count": {
+        "min": 1,
+        "max": 4
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 10,
+       "satellites": [
+        {
+         "kind": "moon",
+         "count": {
+          "min": 0,
+          "max": 1
+         },
+         "class": "random",
+         "classList": [],
+         "orbitDistance": {
+          "min": 3,
+          "max": 3
+         },
+         "orbitAngle": {
+          "min": 90,
+          "max": 270
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": -200
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 4
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 3,
+        "max": 3
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special-black-hole",
+   "group": "special-star",
+   "star": "black-hole",
+   "usageOdds": {
+    "base": 2,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 60
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 1
+     },
+     "class": "broken",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 10,
+      "max": 15
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 30
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 1
+     },
+     "class": "barren-cold",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 10,
+      "max": 20
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "special-neutron-star",
+   "group": "special-star",
+   "star": "neutron-star",
+   "usageOdds": {
+    "base": 2,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 6
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "special-pulsar",
+   "group": "special-star",
+   "star": "pulsar",
+   "usageOdds": {
+    "base": 2,
+    "modifiers": []
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 6
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "home-01",
+   "group": "home",
+   "randomizer": "starting",
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 50
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 50
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 40,
+      "max": 100
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 18,
+      "max": 21
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 4
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 3
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "home-02",
+   "group": "home",
+   "randomizer": "starting",
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 115
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 50
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 18,
+      "max": 21
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 3
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 40,
+      "max": 110
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 4
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 3
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "home-03",
+   "group": "home",
+   "randomizer": "starting",
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 85
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 40
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 120,
+      "max": 300
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 25,
+      "max": 25
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 4,
+        "max": 4
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      },
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "ideal",
+       "classList": [],
+       "orbitDistance": {
+        "min": 10,
+        "max": 10
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 18,
+        "max": 21
+       },
+       "homePlanet": true,
+       "depositBlockers": "none",
+       "features": "none"
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 3
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 1
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "home-04",
+   "group": "home",
+   "randomizer": "starting",
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 18,
+      "max": 21
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 3
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 1
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "home-05",
+   "group": "home",
+   "randomizer": "trinary",
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 30,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 230,
+      "max": 230
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 30,
+     "satellites": [
+      {
+       "kind": "planet",
+       "count": {
+        "min": 2,
+        "max": 3
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 10,
+       "satellites": [
+        {
+         "kind": "moon",
+         "count": {
+          "min": 0,
+          "max": 1
+         },
+         "class": "random-non-colonizable",
+         "classList": [],
+         "orbitDistance": {
+          "min": 5,
+          "max": 5
+         },
+         "orbitAngle": {
+          "min": 90,
+          "max": 270
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 15,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 30,
+     "satellites": [
+      {
+       "kind": "planet",
+       "count": {
+        "min": 2,
+        "max": 4
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 10,
+       "satellites": []
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": -210
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal",
+     "classList": [],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 18,
+      "max": 21
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 2
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "home-06",
+   "group": "home",
+   "randomizer": "binary-starting",
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 30,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 15,
+      "max": 25
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 18,
+      "max": 21
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 3
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 1
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "neighbor-1",
+   "group": "neighbor",
+   "randomizer": "standard",
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-2-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "neighbor-1-colony",
+   "group": "neighbor",
+   "randomizer": "standard",
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal-design",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 12,
+      "max": 18
+     },
+     "features": "none",
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       }
+      }
+     ]
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-2",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "neighbor-2",
+   "group": "neighbor",
+   "randomizer": "standard",
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 70
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 45,
+      "max": 45
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 15,
+      "max": 110
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neighbor-2-colony",
+   "group": "neighbor",
+   "randomizer": "standard",
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal-design",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 14,
+      "max": 24
+     },
+     "features": "none",
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "neighbor_t1_first_inf_colony",
+   "group": "neighbor",
+   "randomizer": "standard",
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "volcanic",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 12,
+      "max": 18
+     },
+     "features": "none",
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       }
+      }
+     ]
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-2",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "hostile-01",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "broken",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 12,
+      "max": 16
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "large-crystal-entity-blue",
+     "count": 7
+    },
+    {
+     "design": "medium-crystal-entity-blue",
+     "count": 9
+    },
+    {
+     "design": "small-crystal-entity-blue",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "hostile-02",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "medium-crystal-entity-blue",
+     "count": 6
+    },
+    {
+     "design": "small-crystal-entity-blue",
+     "count": 26
+    }
+   ]
+  },
+  {
+   "id": "hostile-03",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "large-crystal-entity-green",
+     "count": 1
+    },
+    {
+     "design": "medium-crystal-entity-green",
+     "count": 2
+    },
+    {
+     "design": "small-crystal-entity-green",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "hostile-04",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 3
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": [
+    {
+     "design": "medium-crystal-entity-green",
+     "count": 9
+    },
+    {
+     "design": "small-crystal-entity-green",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "id": "hostile-05",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 4,
+      "max": 8
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "large-crystal-entity-red",
+     "count": 6
+    },
+    {
+     "design": "medium-crystal-entity-red",
+     "count": 4
+    },
+    {
+     "design": "small-crystal-entity-red",
+     "count": 17
+    }
+   ]
+  },
+  {
+   "id": "hostile-06",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "garden",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 10,
+      "max": 25
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 6,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "large-crystal-entity-red",
+     "count": 13
+    },
+    {
+     "design": "medium-crystal-entity-red",
+     "count": 17
+    },
+    {
+     "design": "small-crystal-entity-red",
+     "count": 56
+    }
+   ]
+  },
+  {
+   "id": "hostile-07",
+   "group": "hostile",
+   "star": "pulsar",
+   "usageOdds": {
+    "base": 8,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "neighbor",
+     "template": "hostile_init_04",
+     "jumps": {
+      "min": 1,
+      "max": 1
+     }
+    },
+    {
+     "kind": "neighbor",
+     "template": "hostile_init_06",
+     "jumps": {
+      "min": 1,
+      "max": 1
+     }
+    }
+   ],
+   "monsters": [
+    {
+     "design": "crystal-nidus",
+     "count": 1
+    },
+    {
+     "design": "large-crystal-entity-blue-elite",
+     "count": 4
+    },
+    {
+     "design": "large-crystal-entity-green-elite",
+     "count": 6
+    },
+    {
+     "design": "large-crystal-entity-red-elite",
+     "count": 5
+    },
+    {
+     "design": "large-crystal-entity-yellow-elite",
+     "count": 2
+    },
+    {
+     "design": "medium-crystal-entity-blue-elite",
+     "count": 8
+    },
+    {
+     "design": "medium-crystal-entity-green-elite",
+     "count": 10
+    },
+    {
+     "design": "medium-crystal-entity-red-elite",
+     "count": 9
+    },
+    {
+     "design": "medium-crystal-entity-yellow-elite",
+     "count": 14
+    },
+    {
+     "design": "small-crystal-entity-blue-elite",
+     "count": 20
+    },
+    {
+     "design": "small-crystal-entity-green-elite",
+     "count": 16
+    },
+    {
+     "design": "small-crystal-entity-red-elite",
+     "count": 19
+    },
+    {
+     "design": "small-crystal-entity-yellow-elite",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "hostile-08",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 95
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 30
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 150
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 160,
+      "max": 330
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "cloud-entity",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "hostile-10",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "large-space-organism-zebra",
+     "count": 2
+    },
+    {
+     "design": "small-space-organism-zebra",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "hostile-10-small-amoeba-pack",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "large-space-organism-teal",
+     "count": 1
+    },
+    {
+     "design": "small-space-organism-teal",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "hostile-11",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "large-space-organism-orange",
+     "count": 1
+    },
+    {
+     "design": "small-space-organism-orange",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "hostile-12",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 95
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 30
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 150
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 160,
+      "max": 330
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "ancient-combat-drone",
+     "count": 4
+    },
+    {
+     "design": "ancient-mining-drone",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "hostile-12-mining-drones",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 95
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 30
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 150
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 160,
+      "max": 330
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "ancient-combat-drone",
+     "count": 4
+    },
+    {
+     "design": "ancient-destroyer",
+     "count": 2
+    },
+    {
+     "design": "ancient-mining-drone",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "hostile-12-drone-destroyer",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 95
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 30
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 150
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 160,
+      "max": 330
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 5
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "ancient-combat-drone",
+     "count": 7
+    },
+    {
+     "design": "ancient-destroyer",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "hostile-13",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 120
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 30,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 40,
+      "max": 40
+     },
+     "orbitAngle": {
+      "min": 15,
+      "max": 15
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 125,
+      "max": 125
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 120,
+      "max": 120
+     },
+     "satelliteOffset": 0,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 12,
+        "max": 12
+       },
+       "orbitAngle": {
+        "min": 40,
+        "max": 40
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 60,
+      "max": 60
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": -210,
+      "max": -210
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": -95,
+      "max": -95
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 285,
+      "max": 285
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": -80,
+      "max": -80
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 30,
+      "max": 30
+     },
+     "orbitAngle": {
+      "min": -160,
+      "max": -160
+     },
+     "size": {
+      "min": 35,
+      "max": 35
+     },
+     "satelliteOffset": 6,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "molten",
+       "classList": [],
+       "orbitDistance": {
+        "min": 10,
+        "max": 10
+       },
+       "orbitAngle": {
+        "min": 100,
+        "max": 100
+       },
+       "size": {
+        "min": 6,
+        "max": 6
+       }
+      },
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "frozen",
+       "classList": [],
+       "orbitDistance": {
+        "min": 2.5,
+        "max": 2.5
+       },
+       "orbitAngle": {
+        "min": 10,
+        "max": 10
+       },
+       "size": {
+        "min": 6,
+        "max": 6
+       },
+       "hasRing": false
+      },
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "frozen",
+       "classList": [],
+       "orbitDistance": {
+        "min": 2.5,
+        "max": 2.5
+       },
+       "orbitAngle": {
+        "min": 80,
+        "max": 80
+       },
+       "size": {
+        "min": 9,
+        "max": 9
+       },
+       "hasRing": false
+      },
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "frozen",
+       "classList": [],
+       "orbitDistance": {
+        "min": 2.5,
+        "max": 2.5
+       },
+       "orbitAngle": {
+        "min": -155,
+        "max": -155
+       },
+       "size": {
+        "min": 7,
+        "max": 7
+       },
+       "hasRing": false
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 170,
+      "max": 170
+     },
+     "size": {
+      "min": 30,
+      "max": 30
+     },
+     "hasRing": true,
+     "satelliteOffset": 7,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "frozen",
+       "classList": [],
+       "orbitDistance": {
+        "min": 12,
+        "max": 12
+       },
+       "orbitAngle": {
+        "min": 320,
+        "max": 320
+       },
+       "size": {
+        "min": 8,
+        "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 125,
+      "max": 125
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": -195,
+      "max": -195
+     },
+     "satelliteOffset": 4,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 0,
+        "max": 0
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "ancient-combat-drone",
+     "count": 3
+    },
+    {
+     "design": "ancient-mining-drone",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "hostile-14",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 8,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 90
+    },
+    {
+     "type": "rocky",
+     "radius": 120
+    },
+    {
+     "type": "rocky",
+     "radius": 150
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 120
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 3
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 30,
+      "max": 70
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 30
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 6,
+      "max": 6
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 30,
+      "max": 60
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": -60
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 6,
+      "max": 6
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 30,
+      "max": 60
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": -50
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "molten",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "neighbor",
+     "template": "hostile_init_12",
+     "jumps": {
+      "min": 1,
+      "max": 1
+     }
+    },
+    {
+     "kind": "neighbor",
+     "template": "hostile_init_12_drone_destroyer",
+     "jumps": {
+      "min": 1,
+      "max": 1
+     }
+    }
+   ],
+   "monsters": [
+    {
+     "design": "ancient-combat-drone",
+     "count": 5
+    },
+    {
+     "design": "ancient-destroyer",
+     "count": 10
+    },
+    {
+     "design": "ancient-mining-drone",
+     "count": 20
+    },
+    {
+     "design": "drone-home-base",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "hostile-15",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 10,
+      "max": 10
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 60,
+      "max": 60
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 25,
+      "max": 25
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 4
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 6,
+        "max": 6
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 8,
+        "max": 20
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 20
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": []
+  },
+  {
+   "id": "hostile-16",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 16,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 45,
+      "max": 45
+     },
+     "orbitAngle": {
+      "min": 35,
+      "max": 35
+     },
+     "size": {
+      "min": 30,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 85,
+      "max": 85
+     },
+     "size": {
+      "min": 25,
+      "max": 25
+     },
+     "hasRing": true,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 95,
+      "max": 95
+     },
+     "size": {
+      "min": 35,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 90
+     },
+     "size": {
+      "min": 31,
+      "max": 31
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren-cold",
+     "classList": [],
+     "orbitDistance": {
+      "min": 135,
+      "max": 135
+     },
+     "orbitAngle": {
+      "min": 145,
+      "max": 145
+     },
+     "size": {
+      "min": 22,
+      "max": 22
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "frozen",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 145,
+      "max": 145
+     },
+     "size": {
+      "min": 14,
+      "max": 14
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": []
+  },
+  {
+   "id": "hostile-18",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 16,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 95
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 95
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 150
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 160,
+      "max": 330
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": [
+    {
+     "design": "black-earl",
+     "count": 20
+    },
+    {
+     "design": "corsair",
+     "count": 6
+    },
+    {
+     "design": "last-created-design",
+     "count": 12
+    },
+    {
+     "design": "marauder",
+     "count": 10
+    },
+    {
+     "design": "pirate-galleon",
+     "count": 1
+    },
+    {
+     "design": "skull",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "hostile-20",
+   "group": "hostile",
+   "randomizer": "trinary",
+   "usageOdds": {
+    "base": 16,
+    "modifiers": []
+   },
+   "maxInstances": 1,
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 160
+    },
+    {
+     "type": "icy",
+     "radius": 280
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 36,
+      "max": 36
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 11,
+      "max": 11
+     },
+     "orbitAngle": {
+      "min": 120,
+      "max": 120
+     },
+     "size": {
+      "min": 29,
+      "max": 29
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 10,
+      "max": 10
+     },
+     "orbitAngle": {
+      "min": 110,
+      "max": 110
+     },
+     "size": {
+      "min": 26,
+      "max": 26
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "molten",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 90
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "molten",
+     "classList": [],
+     "orbitDistance": {
+      "min": 12,
+      "max": 12
+     },
+     "orbitAngle": {
+      "min": 98,
+      "max": 98
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "molten",
+     "classList": [],
+     "orbitDistance": {
+      "min": 12,
+      "max": 12
+     },
+     "orbitAngle": {
+      "min": 128,
+      "max": 128
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 29
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 95,
+      "max": 95
+     },
+     "size": {
+      "min": 5,
+      "max": 5
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 58,
+      "max": 58
+     },
+     "size": {
+      "min": 5,
+      "max": 5
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 137,
+      "max": 137
+     },
+     "size": {
+      "min": 5,
+      "max": 5
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 57,
+      "max": 57
+     },
+     "orbitAngle": {
+      "min": 110,
+      "max": 110
+     },
+     "size": {
+      "min": 42,
+      "max": 42
+     },
+     "hasRing": false,
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "barren-cold",
+       "classList": [],
+       "orbitDistance": {
+        "min": 10,
+        "max": 10
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 12,
+        "max": 12
+       }
+      },
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "barren-cold",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 9,
+        "max": 9
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 42
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 45,
+      "max": 45
+     },
+     "size": {
+      "min": 5,
+      "max": 5
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 133,
+      "max": 133
+     },
+     "size": {
+      "min": 5,
+      "max": 5
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 107,
+      "max": 107
+     },
+     "size": {
+      "min": 5,
+      "max": 5
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": []
+  },
+  {
+   "id": "hostile-21",
+   "group": "hostile",
+   "star": "red-giant",
+   "usageOdds": {
+    "base": 16,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "home-cluster",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [
+    {
+     "type": "icy",
+     "radius": 150
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren",
+     "classList": [],
+     "orbitDistance": {
+      "min": 50,
+      "max": 50
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 1,
+      "max": 1
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 100,
+      "max": 100
+     },
+     "orbitAngle": {
+      "min": 100,
+      "max": 100
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren",
+     "classList": [],
+     "orbitDistance": {
+      "min": 80,
+      "max": 80
+     },
+     "orbitAngle": {
+      "min": 300,
+      "max": 300
+     },
+     "size": {
+      "min": 25,
+      "max": 25
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": []
+  },
+  {
+   "id": "hostile-22",
+   "group": "hostile",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 8,
+    "modifiers": []
+   },
+   "maxInstances": 1,
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 60
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren",
+     "classList": [],
+     "orbitDistance": {
+      "min": 40,
+      "max": 50
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 30,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 10,
+        "max": 10
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       },
+       "size": {
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren",
+     "classList": [],
+     "orbitDistance": {
+      "min": 40,
+      "max": 50
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 30,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": [
+    {
+     "design": "ancient-destroyer",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "guardians-stellarites",
+   "group": "guardian",
+   "randomizer": "dwarf",
+   "usageOdds": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 10,
+      "max": 25
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 10,
+        "max": 14
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "frozen",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 15,
+      "max": 25
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 10,
+      "max": 25
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 10,
+        "max": 14
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "stellarite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "guardians-dragon",
+   "group": "guardian",
+   "star": "k",
+   "usageOdds": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 10
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 20,
+      "max": 20
+     },
+     "size": {
+      "min": 5,
+      "max": 5
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 15
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 4
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "grand-dragon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "guardians-horror",
+   "group": "guardian",
+   "star": "black-hole",
+   "usageOdds": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": [
+    {
+     "design": "dimensional-horror",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "guardians-dreadnought",
+   "group": "guardian",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 50
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 50
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 2
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 30
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "molten",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 85,
+      "max": 85
+     },
+     "size": {
+      "min": 15,
+      "max": 15
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "list",
+     "classList": [
+      "dune",
+      "jungle",
+      "scrub",
+      "oceanic",
+      "taiga",
+      "glacial",
+      "temperate",
+      "highland",
+      "grassland"
+     ],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 85,
+      "max": 85
+     },
+     "size": {
+      "min": 16,
+      "max": 16
+     },
+     "hasRing": false,
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "toxic",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "list",
+     "classList": [
+      "dune",
+      "jungle",
+      "scrub",
+      "oceanic",
+      "taiga",
+      "glacial",
+      "temperate",
+      "highland",
+      "grassland"
+     ],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 85,
+      "max": 85
+     },
+     "size": {
+      "min": 20,
+      "max": 20
+     },
+     "hasRing": true,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "barren-cold",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 30,
+      "max": 30
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 25,
+      "max": 25
+     },
+     "hasRing": true,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 30,
+      "max": 30
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 35,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 10,
+        "max": 10
+       },
+       "orbitAngle": {
+        "min": 115,
+        "max": 115
+       },
+       "size": {
+        "min": 6,
+        "max": 6
+       },
+       "hasRing": false
+      },
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 2.5,
+        "max": 2.5
+       },
+       "orbitAngle": {
+        "min": 35,
+        "max": 35
+       },
+       "size": {
+        "min": 6,
+        "max": 6
+       },
+       "hasRing": false
+      },
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 2.5,
+        "max": 2.5
+       },
+       "orbitAngle": {
+        "min": 270,
+        "max": 270
+       },
+       "size": {
+        "min": 9,
+        "max": 9
+       },
+       "hasRing": false
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "frozen",
+     "classList": [],
+     "orbitDistance": {
+      "min": 35,
+      "max": 35
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 8,
+      "max": 8
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": [
+    {
+     "design": "relic",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "guardians-hive",
+   "group": "guardian",
+   "randomizer": "standard",
+   "usageOdds": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [
+    {
+     "type": "other",
+     "radius": 160
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 160
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "hive-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 75,
+      "max": 75
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "hive-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 75,
+      "max": 75
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "hive-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 75,
+      "max": 75
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "hive-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 75,
+      "max": 75
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "hive-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 70,
+      "max": 70
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 40
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 35,
+      "max": 35
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": [
+    {
+     "design": "hive-asteroid",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "guardians-technosphere",
+   "group": "guardian",
+   "star": "black-hole",
+   "usageOdds": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 35,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ],
+   "monsters": [
+    {
+     "design": "infinity-machine",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "guardians-fortress",
+   "group": "guardian",
+   "star": "a",
+   "usageOdds": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 25
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 2
+     },
+     "class": "list",
+     "classList": [
+      "dune",
+      "jungle",
+      "scrub",
+      "oceanic",
+      "taiga",
+      "glacial",
+      "temperate",
+      "highland",
+      "grassland"
+     ],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 270,
+      "max": 359
+     },
+     "size": {
+      "min": 8,
+      "max": 20
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 5
+     },
+     "class": "list",
+     "classList": [
+      "gas-giant",
+      "molten",
+      "barren",
+      "barren-cold",
+      "toxic",
+      "frozen"
+     ],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "list",
+       "classList": [
+        "gas-giant",
+        "molten",
+        "barren",
+        "barren-cold",
+        "toxic",
+        "frozen"
+       ],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "ancient-defender",
+     "count": 4
+    },
+    {
+     "design": "ancient-guardian",
+     "count": 2
+    },
+    {
+     "design": "ancient-sentinel",
+     "count": 8
+    },
+    {
+     "design": "ancient-vault",
+     "count": 1
+    },
+    {
+     "design": "ancient-warden",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "guardians-wraith",
+   "group": "guardian",
+   "star": "pulsar",
+   "usageOdds": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxInstances": 1,
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 10
+     },
+     "class": "random",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    }
+   ],
+   "monsters": [
+    {
+     "design": "spectral-wraith-650thz",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "origin-ocean-paradise",
+   "group": "origin",
+   "star": "a",
+   "belts": [
+    {
+     "type": "icy",
+     "radius": 115
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 28,
+      "max": 28
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 60
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "oceanic",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": -45,
+      "max": -45
+     },
+     "size": {
+      "min": 30,
+      "max": 30
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "frozen",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": -17,
+      "max": -17
+     },
+     "size": {
+      "min": 9,
+      "max": 9
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 26
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 10,
+      "max": 10
+     },
+     "class": "ice-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 1
+     },
+     "orbitAngle": {
+      "min": 10,
+      "max": 36
+     },
+     "size": {
+      "min": 2,
+      "max": 4
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 3,
+      "max": 3
+     },
+     "class": "frozen",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 40
+     },
+     "orbitAngle": {
+      "min": 10,
+      "max": 36
+     },
+     "size": {
+      "min": 9,
+      "max": 20
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "origin-mindwarden",
+   "group": "origin",
+   "star": "a",
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 120
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 32,
+      "max": 32
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal",
+     "classList": [],
+     "orbitDistance": {
+      "min": 60,
+      "max": 60
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 18,
+      "max": 18
+     },
+     "hasRing": false,
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 9,
+      "max": 9
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 32
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 10,
+      "max": 10
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 1
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 2,
+      "max": 4
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 55,
+      "max": 55
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 30,
+      "max": 30
+     },
+     "hasRing": true,
+     "satelliteOffset": 0,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "barren-cold",
+       "classList": [],
+       "orbitDistance": {
+        "min": 20,
+        "max": 20
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       },
+       "size": {
+        "min": 7,
+        "max": 7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "frozen",
+     "classList": [],
+     "orbitDistance": {
+      "min": 35,
+      "max": 50
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 9,
+      "max": 20
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    }
+   ]
+  },
+  {
+   "id": "origin-cosmic-dawn",
+   "group": "origin",
+   "star": "a",
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 100
+    },
+    {
+     "type": "rocky",
+     "radius": 170
+    },
+    {
+     "type": "rocky",
+     "radius": 230
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 30,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 80
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "volcanic",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 14,
+      "max": 14
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 20
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 4,
+      "max": 4
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 65,
+      "max": 90
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 17
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 160,
+      "max": 160
+     },
+     "size": {
+      "min": 21,
+      "max": 21
+     },
+     "hasRing": true,
+     "satelliteOffset": 0,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "frozen",
+       "classList": [],
+       "orbitDistance": {
+        "min": 14,
+        "max": 14
+       },
+       "orbitAngle": {
+        "min": 0,
+        "max": 0
+       },
+       "size": {
+        "min": 12,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": 38
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 5,
+      "max": 5
+     },
+     "class": "crystal-asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 80,
+      "max": 135
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 15
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "broken",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 55,
+      "max": 55
+     },
+     "size": {
+      "min": 23,
+      "max": 23
+     },
+     "hasRing": true,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 46
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren-cold",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 170,
+      "max": 170
+     },
+     "size": {
+      "min": 20,
+      "max": 20
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "toxic",
+       "classList": [],
+       "orbitDistance": {
+        "min": 15,
+        "max": 15
+       },
+       "orbitAngle": {
+        "min": 180,
+        "max": 180
+       },
+       "size": {
+        "min": 13,
+        "max": 13
+       }
+      }
+     ]
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor_t1_first_inf_colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "origin-toxic-knights",
+   "group": "origin",
+   "randomizer": "starting",
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 50
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 1,
+      "max": 1
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 50
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 3
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 40,
+      "max": 100
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 0,
+      "max": 2
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 5,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "ideal",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 20,
+      "max": 20
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 5,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "habitat",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 6,
+        "max": 6
+       },
+       "depositBlockers": "none"
+      },
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "toxic",
+       "classList": [],
+       "orbitDistance": {
+        "min": 0,
+        "max": 0
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 8,
+        "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 2,
+      "max": 4
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 5,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 0,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "origin-red-giant",
+   "group": "origin",
+   "star": "red-giant",
+   "belts": [
+    {
+     "type": "rocky",
+     "radius": 60
+    },
+    {
+     "type": "rocky",
+     "radius": 65
+    },
+    {
+     "type": "rocky",
+     "radius": 155
+    }
+   ],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 50,
+      "max": 50
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 45
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "shattered",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 50,
+      "max": 50
+     },
+     "size": {
+      "min": 10,
+      "max": 10
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 20
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "broken",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 120,
+      "max": 120
+     },
+     "size": {
+      "min": 16,
+      "max": 16
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "volcanic",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 95,
+      "max": 95
+     },
+     "size": {
+      "min": 20,
+      "max": 20
+     },
+     "homePlanet": true,
+     "depositBlockers": "none",
+     "features": "none",
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "molten",
+     "classList": [],
+     "orbitDistance": {
+      "min": 25,
+      "max": 25
+     },
+     "orbitAngle": {
+      "min": 80,
+      "max": 80
+     },
+     "size": {
+      "min": 16,
+      "max": 16
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "change-orbit",
+     "value": 35
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 5,
+      "max": 5
+     },
+     "class": "asteroid",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 72,
+      "max": 72
+     },
+     "size": {
+      "min": 2,
+      "max": 4
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "barren",
+     "classList": [],
+     "orbitDistance": {
+      "min": 30,
+      "max": 45
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 90
+     },
+     "size": {
+      "min": 14,
+      "max": 20
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor_t1_first_inf_colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  },
+  {
+   "id": "origin-void-dweller",
+   "group": "origin",
+   "randomizer": "trinary",
+   "belts": [],
+   "sequence": [
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 0,
+      "max": 0
+     },
+     "size": {
+      "min": 30,
+      "max": 35
+     },
+     "hasRing": false,
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 240,
+      "max": 240
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 20,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 30,
+     "satellites": [
+      {
+       "kind": "planet",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 10,
+       "satellites": [
+        {
+         "kind": "moon",
+         "count": {
+          "min": 0,
+          "max": 1
+         },
+         "class": "random-non-colonizable",
+         "classList": [],
+         "orbitDistance": {
+          "min": 5,
+          "max": 5
+         },
+         "orbitAngle": {
+          "min": 90,
+          "max": 270
+         }
+        }
+       ]
+      },
+      {
+       "kind": "planet",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "barren-cold",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 16,
+        "max": 20
+       },
+       "hasRing": true,
+       "satelliteOffset": 0,
+       "satellites": []
+      },
+      {
+       "kind": "planet",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "gas-giant",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 10,
+       "satellites": [
+        {
+         "kind": "moon",
+         "count": {
+          "min": 0,
+          "max": 1
+         },
+         "class": "random-non-colonizable",
+         "classList": [],
+         "orbitDistance": {
+          "min": 5,
+          "max": 5
+         },
+         "orbitAngle": {
+          "min": 90,
+          "max": 270
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "star",
+     "classList": [],
+     "orbitDistance": {
+      "min": 0,
+      "max": 0
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 15,
+      "max": 30
+     },
+     "hasRing": false,
+     "satelliteOffset": 30,
+     "satellites": [
+      {
+       "kind": "planet",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 10,
+       "satellites": [
+        {
+         "kind": "moon",
+         "count": {
+          "min": 1,
+          "max": 1
+         },
+         "class": "random-non-colonizable",
+         "classList": [],
+         "orbitDistance": {
+          "min": 5,
+          "max": 5
+         },
+         "orbitAngle": {
+          "min": 90,
+          "max": 270
+         }
+        }
+       ]
+      },
+      {
+       "kind": "planet",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 10,
+       "satellites": [
+        {
+         "kind": "moon",
+         "count": {
+          "min": 1,
+          "max": 1
+         },
+         "class": "random-non-colonizable",
+         "classList": [],
+         "orbitDistance": {
+          "min": 5,
+          "max": 5
+         },
+         "orbitAngle": {
+          "min": 90,
+          "max": 270
+         }
+        }
+       ]
+      },
+      {
+       "kind": "planet",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "gas-giant",
+       "classList": [],
+       "orbitDistance": {
+        "min": 25,
+        "max": 25
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "satelliteOffset": 0,
+       "satellites": []
+      }
+     ]
+    },
+    {
+     "kind": "change-orbit",
+     "value": -210
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "molten",
+     "classList": [],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "random-non-colonizable",
+     "classList": [],
+     "orbitDistance": {
+      "min": 15,
+      "max": 15
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 0,
+     "satellites": []
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "shattered",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "size": {
+      "min": 16,
+      "max": 20
+     },
+     "satelliteOffset": 0,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 1
+       },
+       "class": "habitat",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       },
+       "size": {
+        "min": 6,
+        "max": 6
+       },
+       "homePlanet": true,
+       "depositBlockers": "none"
+      }
+     ]
+    },
+    {
+     "kind": "planet",
+     "count": {
+      "min": 1,
+      "max": 1
+     },
+     "class": "gas-giant",
+     "classList": [],
+     "orbitDistance": {
+      "min": 20,
+      "max": 20
+     },
+     "orbitAngle": {
+      "min": 90,
+      "max": 270
+     },
+     "satelliteOffset": 10,
+     "satellites": [
+      {
+       "kind": "moon",
+       "count": {
+        "min": 1,
+        "max": 2
+       },
+       "class": "random-non-colonizable",
+       "classList": [],
+       "orbitDistance": {
+        "min": 5,
+        "max": 5
+       },
+       "orbitAngle": {
+        "min": 90,
+        "max": 270
+       }
+      }
+     ]
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 2
+    },
+    {
+     "kind": "neighbor",
+     "template": "neighbor-1-colony",
+     "jumps": {
+      "min": 1,
+      "max": 3
+     },
+     "requiresGuaranteedColonies": 1
+    }
+   ]
+  }
+ ],
+ "homeResources": [
+  {
+   "count": 1,
+   "hosts": [
+    "primary-star"
+   ],
+   "mode": "random",
+   "deposits": [
+    {
+     "id": "energy-5",
+     "weight": 1,
+     "onHosts": []
+    }
+   ]
+  },
+  {
+   "count": 1,
+   "hosts": [
+    "star-a",
+    "star-b",
+    "star-f",
+    "star-g",
+    "star-k",
+    "star-m",
+    "molten",
+    "gas-giant",
+    "star-brown-dwarf"
+   ],
+   "mode": "random",
+   "deposits": [
+    {
+     "id": "energy-5",
+     "weight": 1,
+     "onHosts": []
+    }
+   ]
+  },
+  {
+   "count": 2,
+   "hosts": [
+    "asteroid",
+    "barren",
+    "barren-cold",
+    "toxic",
+    "frozen"
+   ],
+   "mode": "random",
+   "deposits": [
+    {
+     "id": "minerals-5",
+     "weight": 1,
+     "onHosts": []
+    }
+   ]
+  },
+  {
+   "count": 1,
+   "hosts": [
+    "star-a",
+    "star-b",
+    "star-f",
+    "star-g",
+    "star-k",
+    "star-m",
+    "molten",
+    "gas-giant",
+    "star-brown-dwarf"
+   ],
+   "mode": "random",
+   "deposits": [
+    {
+     "id": "energy-2",
+     "weight": 50,
+     "onHosts": []
+    },
+    {
+     "id": "energy-3",
+     "weight": 50,
+     "onHosts": []
+    }
+   ]
+  },
+  {
+   "count": 1,
+   "hosts": [
+    "asteroid",
+    "barren",
+    "barren-cold",
+    "toxic",
+    "frozen"
+   ],
+   "mode": "random",
+   "deposits": [
+    {
+     "id": "minerals-2",
+     "weight": 50,
+     "onHosts": []
+    },
+    {
+     "id": "minerals-3",
+     "weight": 50,
+     "onHosts": []
+    }
+   ]
+  },
+  {
+   "count": 1,
+   "hosts": [
+    "gas-giant",
+    "toxic",
+    "frozen",
+    "barren-cold",
+    "barren",
+    "star"
+   ],
+   "mode": "first-match",
+   "deposits": [
+    {
+     "id": "society-3",
+     "weight": 1,
+     "onHosts": [
+      "toxic"
+     ]
+    },
+    {
+     "id": "physics-3",
+     "weight": 1,
+     "onHosts": [
+      "barren",
+      "star"
+     ]
+    },
+    {
+     "id": "engineering-3",
+     "weight": 1,
+     "onHosts": []
+    }
+   ]
+  },
+  {
+   "count": 1,
+   "hosts": [
+    "gas-giant",
+    "toxic",
+    "frozen",
+    "barren-cold",
+    "barren",
+    "star"
+   ],
+   "mode": "first-match",
+   "deposits": [
+    {
+     "id": "society-2",
+     "weight": 1,
+     "onHosts": [
+      "toxic"
+     ]
+    },
+    {
+     "id": "physics-2",
+     "weight": 1,
+     "onHosts": [
+      "barren",
+      "star"
+     ]
+    },
+    {
+     "id": "engineering-2",
+     "weight": 1,
+     "onHosts": []
+    }
+   ]
+  }
+ ]
+}

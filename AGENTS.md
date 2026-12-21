@@ -92,7 +92,7 @@ Avoid barrel files. Import from the concrete module you need instead of adding o
 - Never run commands that change working-tree state or interrupt other agents: `git stash`, `git checkout`, `git switch`, `git restore`, `git reset`, `git clean`, or anything similar.
 
 # Simulation Scopes
-Work is tagged `:history`, `:climate` or `:galaxy`; the tag decides which implementation and tests you touch. If the request has no tag, infer the scope from the task, and ask if it is still ambiguous.
+Work is tagged `:history`, `:climate`, `:galaxy` or `:starreach`; the tag decides which implementation and tests you touch. If the request has no tag, infer the scope from the task, and ask if it is still ambiguous.
 
 - `:history` — historical simulation.
   - Model: `src/model/history`
@@ -103,5 +103,8 @@ Work is tagged `:history`, `:climate` or `:galaxy`; the tag decides which implem
 - `:galaxy` — galactic / celestial simulation.
   - Model: `src/model/celestial`
   - Tests: `src/test/celestial`
+- `:starreach` — the Starreach 4X browser game.
+  - Model: `src/model/starreach`
+  - Tests: `src/test/starreach`
 
 Do not edit code or tests from one scope while working on the other unless the task explicitly spans both.

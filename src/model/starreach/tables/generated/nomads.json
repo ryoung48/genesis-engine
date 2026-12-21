@@ -1,0 +1,3289 @@
+{
+ "startGrants": [
+  {
+   "group": "always",
+   "resources": {
+    "energy": 1000,
+    "minerals": 40000,
+    "alloys": 500,
+    "trade": 2000,
+    "volatile-particulates": 100,
+    "nebular-gas": 100,
+    "lattice-crystals": 100
+   }
+  },
+  {
+   "group": "regular",
+   "resources": {
+    "consumer-goods": 1000
+   }
+  },
+  {
+   "group": "food",
+   "resources": {
+    "food": 2000
+   }
+  },
+  {
+   "group": "machine",
+   "resources": {
+    "energy": 2000
+   }
+  },
+  {
+   "group": "lithoid",
+   "resources": {
+    "minerals": 2000
+   }
+  },
+  {
+   "group": "infernal",
+   "resources": {
+    "minerals": 500,
+    "alloys": 500
+   }
+  }
+ ],
+ "arkshipLevels": [
+  {
+   "id": "arkship-civilian-1",
+   "kind": "civilian",
+   "rank": 0,
+   "hp": 2500,
+   "armor": 1250,
+   "shield": 1250,
+   "shieldRegen": 4.375,
+   "evasion": 5,
+   "cost": {},
+   "buildDays": 0,
+   "upkeepEnergy": 1.5,
+   "upkeepAlloys": 1.5,
+   "moduleSlots": 2,
+   "spinalSlots": 0,
+   "buildingSlots": 4,
+   "districts": 0,
+   "aiWeight": 1,
+   "innate": {
+    "harvest": 0.05
+   },
+   "collectionRate": 125,
+   "prerequisites": [
+    "civilian-arkship"
+   ]
+  },
+  {
+   "id": "arkship-civilian-2",
+   "kind": "civilian",
+   "rank": 1,
+   "hp": 5000,
+   "armor": 2500,
+   "shield": 2500,
+   "shieldRegen": 8.75,
+   "evasion": 5,
+   "cost": {
+    "alloys": 5000,
+    "influence": 250
+   },
+   "buildDays": 900,
+   "upkeepEnergy": 3,
+   "upkeepAlloys": 3,
+   "moduleSlots": 4,
+   "spinalSlots": 0,
+   "buildingSlots": 8,
+   "districts": 9,
+   "aiWeight": 3,
+   "innate": {
+    "harvest": 0.1
+   },
+   "collectionRate": 375,
+   "prerequisites": [
+    "arkship-tier-2"
+   ]
+  },
+  {
+   "id": "arkship-civilian-3",
+   "kind": "civilian",
+   "rank": 2,
+   "hp": 10000,
+   "armor": 5000,
+   "shield": 5000,
+   "shieldRegen": 17.5,
+   "evasion": 5,
+   "cost": {
+    "alloys": 5000,
+    "influence": 250
+   },
+   "buildDays": 1080,
+   "upkeepEnergy": 4.5,
+   "upkeepAlloys": 4.5,
+   "moduleSlots": 6,
+   "spinalSlots": 1,
+   "buildingSlots": 12,
+   "districts": 18,
+   "aiWeight": 5,
+   "innate": {
+    "harvest": 0.15
+   },
+   "collectionRate": 625,
+   "prerequisites": [
+    "arkship-tier-3"
+   ]
+  },
+  {
+   "id": "arkship-science-1",
+   "kind": "science",
+   "rank": 0,
+   "hp": 2500,
+   "armor": 1250,
+   "shield": 1250,
+   "shieldRegen": 4.375,
+   "evasion": 5,
+   "cost": {},
+   "buildDays": 0,
+   "upkeepEnergy": 1.5,
+   "upkeepAlloys": 1.5,
+   "moduleSlots": 2,
+   "spinalSlots": 0,
+   "buildingSlots": 4,
+   "districts": 0,
+   "aiWeight": 1,
+   "innate": {
+    "survey": 0.05
+   },
+   "collectionRate": 125,
+   "prerequisites": [
+    "science-arkship"
+   ]
+  },
+  {
+   "id": "arkship-science-2",
+   "kind": "science",
+   "rank": 1,
+   "hp": 5000,
+   "armor": 2500,
+   "shield": 2500,
+   "shieldRegen": 8.75,
+   "evasion": 5,
+   "cost": {
+    "alloys": 5000,
+    "influence": 250
+   },
+   "buildDays": 900,
+   "upkeepEnergy": 3,
+   "upkeepAlloys": 3,
+   "moduleSlots": 4,
+   "spinalSlots": 0,
+   "buildingSlots": 8,
+   "districts": 9,
+   "aiWeight": 3,
+   "innate": {
+    "survey": 0.1
+   },
+   "collectionRate": 375,
+   "prerequisites": [
+    "arkship-tier-2"
+   ]
+  },
+  {
+   "id": "arkship-science-3",
+   "kind": "science",
+   "rank": 2,
+   "hp": 10000,
+   "armor": 5000,
+   "shield": 5000,
+   "shieldRegen": 17.5,
+   "evasion": 5,
+   "cost": {
+    "alloys": 5000,
+    "influence": 250
+   },
+   "buildDays": 1080,
+   "upkeepEnergy": 4.5,
+   "upkeepAlloys": 4.5,
+   "moduleSlots": 6,
+   "spinalSlots": 1,
+   "buildingSlots": 12,
+   "districts": 18,
+   "aiWeight": 5,
+   "innate": {
+    "survey": 0.15
+   },
+   "collectionRate": 625,
+   "prerequisites": [
+    "arkship-tier-3"
+   ]
+  },
+  {
+   "id": "arkship-military-1",
+   "kind": "military",
+   "rank": 0,
+   "hp": 2500,
+   "armor": 1250,
+   "shield": 1250,
+   "shieldRegen": 4.375,
+   "evasion": 5,
+   "cost": {},
+   "buildDays": 0,
+   "upkeepEnergy": 1.5,
+   "upkeepAlloys": 1.5,
+   "moduleSlots": 2,
+   "spinalSlots": 0,
+   "buildingSlots": 4,
+   "districts": 0,
+   "aiWeight": 1,
+   "innate": {
+    "fireRate": 0.05,
+    "range": 0.05
+   },
+   "collectionRate": 125,
+   "prerequisites": [
+    "military-arkship"
+   ]
+  },
+  {
+   "id": "arkship-military-2",
+   "kind": "military",
+   "rank": 1,
+   "hp": 5000,
+   "armor": 2500,
+   "shield": 2500,
+   "shieldRegen": 8.75,
+   "evasion": 5,
+   "cost": {
+    "alloys": 5000,
+    "influence": 250
+   },
+   "buildDays": 900,
+   "upkeepEnergy": 3,
+   "upkeepAlloys": 3,
+   "moduleSlots": 4,
+   "spinalSlots": 0,
+   "buildingSlots": 8,
+   "districts": 9,
+   "aiWeight": 3,
+   "innate": {
+    "fireRate": 0.1,
+    "range": 0.1
+   },
+   "collectionRate": 375,
+   "prerequisites": [
+    "arkship-tier-2"
+   ]
+  },
+  {
+   "id": "arkship-military-3",
+   "kind": "military",
+   "rank": 2,
+   "hp": 10000,
+   "armor": 5000,
+   "shield": 5000,
+   "shieldRegen": 17.5,
+   "evasion": 5,
+   "cost": {
+    "alloys": 5000,
+    "influence": 250
+   },
+   "buildDays": 1080,
+   "upkeepEnergy": 4.5,
+   "upkeepAlloys": 4.5,
+   "moduleSlots": 6,
+   "spinalSlots": 1,
+   "buildingSlots": 12,
+   "districts": 18,
+   "aiWeight": 5,
+   "innate": {
+    "fireRate": 0.15,
+    "range": 0.15
+   },
+   "collectionRate": 625,
+   "prerequisites": [
+    "arkship-tier-3"
+   ]
+  }
+ ],
+ "arkshipModules": [
+  {
+   "id": "arkship-docking-bay",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1,
+    "trade": 4
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 5,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": [],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-habitation-module",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 200,
+    "influence": 25,
+    "nebular-gas": 25
+   },
+   "upkeep": {
+    "energy": 2,
+    "nebular-gas": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "housing-2"
+   },
+   "prerequisites": [
+    "housing-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "district-cap",
+     "value": 1
+    },
+    {
+     "key": "habitability",
+     "value": 0.05
+    }
+   ],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-mining-array",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100,
+    "volatile-particulates": 25
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "planetary-engineering"
+   },
+   "prerequisites": [
+    "planetary-engineering"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-engineering-bay",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "space-construction"
+   },
+   "prerequisites": [
+    "space-construction"
+   ],
+   "planetModifiers": [],
+   "shipyard": true
+  },
+  {
+   "id": "arkship-laser-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100,
+    "lattice-crystals": 45
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "laser",
+   "weaponSize": "medium",
+   "weaponCount": 4,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "lasers-1"
+   },
+   "prerequisites": [
+    "lasers-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-mass-driver-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100,
+    "volatile-particulates": 45
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "mass-driver",
+   "weaponSize": "medium",
+   "weaponCount": 4,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "mass-drivers-1"
+   },
+   "prerequisites": [
+    "mass-drivers-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-missile-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 65,
+    "volatile-particulates": 45
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "missile",
+   "weaponSize": "small",
+   "weaponCount": 8,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "missiles-1"
+   },
+   "prerequisites": [
+    "missiles-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-kinetic-artillery-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 175,
+    "volatile-particulates": 150
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "kinetic-artillery",
+   "weaponSize": "large",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "kinetic-artillery-1"
+   },
+   "prerequisites": [
+    "kinetic-artillery-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-lance-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 300,
+    "lattice-crystals": 150
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "lance",
+   "weaponSize": "extra-large",
+   "weaponCount": 1,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "energy-lance-1"
+   },
+   "prerequisites": [
+    "energy-lance-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-particle-launcher",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 500,
+    "nebular-gas": 250
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "energy-torpedo",
+   "weaponSize": "launcher",
+   "weaponCount": 4,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "energy-torpedoes-1"
+   },
+   "prerequisites": [
+    "energy-torpedoes-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-arc-emitter-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 300,
+    "lattice-crystals": 150
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "arc-emitter",
+   "weaponSize": "extra-large",
+   "weaponCount": 1,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "arc-emitter-1"
+   },
+   "prerequisites": [
+    "arc-emitter-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-mass-accelerator",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 300,
+    "volatile-particulates": 150
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "mass-accelerator",
+   "weaponSize": "extra-large",
+   "weaponCount": 1,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "mass-accelerator-1"
+   },
+   "prerequisites": [
+    "mass-accelerator-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-flak-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 85
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "flak",
+   "weaponSize": "point-defense",
+   "weaponCount": 8,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "flak-batteries-1"
+   },
+   "prerequisites": [
+    "flak-batteries-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  },
+  {
+   "id": "arkship-pd-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 85
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "shipyardCapacity": 0,
+   "weaponLine": "point-defense",
+   "weaponSize": "point-defense",
+   "weaponCount": 8,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "pd-tracking-1"
+   },
+   "prerequisites": [
+    "pd-tracking-1"
+   ],
+   "planetModifiers": [],
+   "shipyard": false
+  }
+ ],
+ "arkshipSpinal": [
+  {
+   "id": "arkship-devastator-mount",
+   "kind": "devastator",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 5000,
+    "lattice-crystals": 500,
+    "unity": 500
+   },
+   "upkeep": {},
+   "prerequisites": [
+    "arkship-tier-3",
+    "military-arkship"
+   ],
+   "harvestMult": 0,
+   "buildSpeedMult": 0,
+   "buildingCapacity": 0,
+   "sensorRange": 0,
+   "hyperlaneRange": 0,
+   "intel": 0
+  },
+  {
+   "id": "arkship-capital-shipyard",
+   "kind": "shipyard",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 5000,
+    "volatile-particulates": 500,
+    "unity": 500
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile-particulates": 2
+   },
+   "prerequisites": [
+    "arkship-tier-3"
+   ],
+   "harvestMult": 0,
+   "buildSpeedMult": 0.5,
+   "buildingCapacity": 4,
+   "sensorRange": 0,
+   "hyperlaneRange": 0,
+   "intel": 0
+  },
+  {
+   "id": "arkship-planetary-refinery",
+   "kind": "refinery",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 5000,
+    "volatile-particulates": 500,
+    "unity": 500
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile-particulates": 1
+   },
+   "prerequisites": [
+    "arkship-planetary-refinery"
+   ],
+   "harvestMult": 0.25,
+   "buildSpeedMult": 0,
+   "buildingCapacity": 0,
+   "sensorRange": 0,
+   "hyperlaneRange": 0,
+   "intel": 0
+  },
+  {
+   "id": "arkship-stellar-igniter",
+   "kind": "igniter",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 5000,
+    "nebular-gas": 500,
+    "unity": 500
+   },
+   "upkeep": {
+    "energy": 5,
+    "nebular-gas": 1
+   },
+   "prerequisites": [
+    "arkship-stellar-igniter"
+   ],
+   "harvestMult": 0,
+   "buildSpeedMult": 0,
+   "buildingCapacity": 0,
+   "sensorRange": 0,
+   "hyperlaneRange": 0,
+   "intel": 0
+  },
+  {
+   "id": "arkship-system-scanner",
+   "kind": "scanner",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 5000,
+    "nebular-gas": 500,
+    "unity": 500
+   },
+   "upkeep": {
+    "energy": 5,
+    "nebular-gas": 1
+   },
+   "prerequisites": [
+    "arkship-system-scanner"
+   ],
+   "harvestMult": 0,
+   "buildSpeedMult": 0,
+   "buildingCapacity": 0,
+   "sensorRange": 3,
+   "hyperlaneRange": 6,
+   "intel": 5
+  },
+  {
+   "id": "arkship-exodus-jump",
+   "kind": "exodus",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 5000,
+    "lattice-crystals": 500,
+    "influence": 250
+   },
+   "upkeep": {
+    "energy": 10,
+    "lattice-crystals": 2
+   },
+   "prerequisites": [
+    "arkship-exodus-jump"
+   ],
+   "harvestMult": 0,
+   "buildSpeedMult": 0,
+   "buildingCapacity": 0,
+   "sensorRange": 0,
+   "hyperlaneRange": 0,
+   "intel": 0
+  }
+ ],
+ "arkshipComponents": [
+  {
+   "id": "arkship-armor",
+   "kind": "armor",
+   "components": 3,
+   "buildDays": 180,
+   "cost": {
+    "alloys": 250
+   },
+   "prerequisites": [
+    "ship-armor-1"
+   ]
+  },
+  {
+   "id": "arkship-shield",
+   "kind": "shield",
+   "components": 3,
+   "buildDays": 180,
+   "cost": {
+    "alloys": 65,
+    "nebular-gas": 45
+   },
+   "prerequisites": [
+    "shields-1"
+   ]
+  }
+ ],
+ "arkshipBuildings": [
+  {
+   "id": "arkship-energy-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "nebular-gas": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "nebular-gas": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "power-hub-2"
+   },
+   "prerequisites": [
+    "power-hub-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:technician",
+     "value": 0.083333
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "arkship-food-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "volatile-particulates": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "volatile-particulates": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "food-processing-2"
+   },
+   "prerequisites": [
+    "food-processing-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": 0.083333
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "arkship-trade-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "lattice-crystals": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "lattice-crystals": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "interstellar-economics"
+   },
+   "prerequisites": [
+    "interstellar-economics"
+   ],
+   "planetModifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.05
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "arkship-bureaucracy-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "lattice-crystals": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "effective-bureaucracy"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "effective-bureaucracy"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.166667
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "arkship-maintenance-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "nebular-gas": 300
+   },
+   "upkeep": {
+    "energy": 2,
+    "nebular-gas": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "resource-processing-algorithms"
+     },
+     {
+      "op": "machine-empire",
+      "value": true
+     }
+    ]
+   },
+   "prerequisites": [
+    "resource-processing-algorithms"
+   ],
+   "planetModifiers": [],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "arkship-consumer-goods-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "luxuries-2"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "luxuries-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:artisan",
+     "value": 0.083333
+    },
+    {
+     "key": "job-upkeep:artisan",
+     "value": 0.166667
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "arkship-alloys-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "volatile-particulates": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile-particulates": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "alloys-2"
+   },
+   "prerequisites": [
+    "alloys-2"
+   ],
+   "planetModifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.166667
+    },
+    {
+     "key": "job-upkeep:metallurgist",
+     "value": 0.333333
+    }
+   ],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "arkship-shield-generator",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 200,
+    "lattice-crystals": 300
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "planetary-shield-generator"
+   },
+   "prerequisites": [
+    "planetary-shield-generator"
+   ],
+   "planetModifiers": [],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0.25
+  },
+  {
+   "id": "arkship-hydroponics-bay",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "nebular-gas": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "nebular-gas": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "hydroponics"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "hydroponics"
+   ],
+   "planetModifiers": [],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  },
+  {
+   "id": "arkship-harvest-processing-arrays",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100,
+    "volatile-particulates": 100
+   },
+   "upkeep": {
+    "energy": 2,
+    "volatile-particulates": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "space-mining-3"
+   },
+   "prerequisites": [
+    "space-mining-3"
+   ],
+   "planetModifiers": [],
+   "planetJobs": {},
+   "conditionalPlanetJobs": [],
+   "blockedByPlanetBuildings": [],
+   "needsCapital": false,
+   "shieldMult": 0
+  }
+ ],
+ "arkshipDesign": [
+  {
+   "id": "capital",
+   "items": [
+    {
+     "id": "arkship-engineering-bay",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-docking-bay",
+     "kind": "module",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-habitation-module",
+     "kind": "module",
+     "base": 2.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-mining-array",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-laser-battery",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-lance-battery",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-particle-launcher",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-arc-emitter-battery",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-mass-driver-battery",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-kinetic-artillery-battery",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-mass-accelerator",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-missile-battery",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-flak-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-pd-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-devastator-mount",
+     "kind": "spinal",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-capital-shipyard",
+     "kind": "spinal",
+     "base": 2.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-planetary-refinery",
+     "kind": "spinal",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-stellar-igniter",
+     "kind": "spinal",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-system-scanner",
+     "kind": "spinal",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-exodus-jump",
+     "kind": "spinal",
+     "base": 2.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-energy-hub",
+     "kind": "building",
+     "base": 2.0,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "power-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-food-hub",
+     "kind": "building",
+     "base": 2.0,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-hydroponics-bay",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-harvest-processing-arrays",
+     "kind": "building",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-trade-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-exchange",
+        "exchange-node",
+        "node-hub",
+        "urban-hub"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-bureaucracy-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-maintenance-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-consumer-goods-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-workshop",
+        "industry-world",
+        "workshop-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-alloys-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-smelter",
+        "industry-world",
+        "smelter-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-psi-corps",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-shield-generator",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-galactic-stock-exchange",
+     "kind": "building",
+     "base": 2.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-embassy-complex",
+     "kind": "building",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-noble-estates",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-slave-processing-facility",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-armor",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-shield",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    }
+   ]
+  },
+  {
+   "id": "civilian",
+   "items": [
+    {
+     "id": "arkship-engineering-bay",
+     "kind": "module",
+     "base": 1.25,
+     "matches": []
+    },
+    {
+     "id": "arkship-docking-bay",
+     "kind": "module",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-habitation-module",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-mining-array",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-laser-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-lance-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-particle-launcher",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-arc-emitter-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-mass-driver-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-kinetic-artillery-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-mass-accelerator",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-missile-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-flak-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-pd-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-devastator-mount",
+     "kind": "spinal",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-capital-shipyard",
+     "kind": "spinal",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-planetary-refinery",
+     "kind": "spinal",
+     "base": 2.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-stellar-igniter",
+     "kind": "spinal",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-system-scanner",
+     "kind": "spinal",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-exodus-jump",
+     "kind": "spinal",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-energy-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "power-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-food-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-hydroponics-bay",
+     "kind": "building",
+     "base": 2.0,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-harvest-processing-arrays",
+     "kind": "building",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-trade-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-exchange",
+        "exchange-node",
+        "node-hub",
+        "urban-hub"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-bureaucracy-hub",
+     "kind": "building",
+     "base": 1.25,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-maintenance-hub",
+     "kind": "building",
+     "base": 1.25,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-consumer-goods-hub",
+     "kind": "building",
+     "base": 1.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-workshop",
+        "industry-world",
+        "workshop-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-alloys-hub",
+     "kind": "building",
+     "base": 1.25,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-smelter",
+        "industry-world",
+        "smelter-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-psi-corps",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-shield-generator",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-galactic-stock-exchange",
+     "kind": "building",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-embassy-complex",
+     "kind": "building",
+     "base": 1.25,
+     "matches": []
+    },
+    {
+     "id": "arkship-noble-estates",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-slave-processing-facility",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-armor",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-shield",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "items": [
+    {
+     "id": "arkship-engineering-bay",
+     "kind": "module",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-docking-bay",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-habitation-module",
+     "kind": "module",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-mining-array",
+     "kind": "module",
+     "base": 1.25,
+     "matches": []
+    },
+    {
+     "id": "arkship-laser-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-lance-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-particle-launcher",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-arc-emitter-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-mass-driver-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-kinetic-artillery-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-mass-accelerator",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-missile-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-flak-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-pd-battery",
+     "kind": "module",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-devastator-mount",
+     "kind": "spinal",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-capital-shipyard",
+     "kind": "spinal",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-planetary-refinery",
+     "kind": "spinal",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-stellar-igniter",
+     "kind": "spinal",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-system-scanner",
+     "kind": "spinal",
+     "base": 2.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-exodus-jump",
+     "kind": "spinal",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-energy-hub",
+     "kind": "building",
+     "base": 1.0,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "power-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-food-hub",
+     "kind": "building",
+     "base": 0.75,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-hydroponics-bay",
+     "kind": "building",
+     "base": 0.75,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-harvest-processing-arrays",
+     "kind": "building",
+     "base": 1.25,
+     "matches": []
+    },
+    {
+     "id": "arkship-trade-hub",
+     "kind": "building",
+     "base": 0.75,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-exchange",
+        "exchange-node",
+        "node-hub",
+        "urban-hub"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-bureaucracy-hub",
+     "kind": "building",
+     "base": 0.75,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-maintenance-hub",
+     "kind": "building",
+     "base": 0.75,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-consumer-goods-hub",
+     "kind": "building",
+     "base": 1.0,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-workshop",
+        "industry-world",
+        "workshop-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-alloys-hub",
+     "kind": "building",
+     "base": 0.75,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-smelter",
+        "industry-world",
+        "smelter-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-psi-corps",
+     "kind": "building",
+     "base": 1.25,
+     "matches": []
+    },
+    {
+     "id": "arkship-shield-generator",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-galactic-stock-exchange",
+     "kind": "building",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-embassy-complex",
+     "kind": "building",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-noble-estates",
+     "kind": "building",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-slave-processing-facility",
+     "kind": "building",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-armor",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-shield",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    }
+   ]
+  },
+  {
+   "id": "military",
+   "items": [
+    {
+     "id": "arkship-engineering-bay",
+     "kind": "module",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-docking-bay",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-habitation-module",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-mining-array",
+     "kind": "module",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-laser-battery",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-lance-battery",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-particle-launcher",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-arc-emitter-battery",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-mass-driver-battery",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-kinetic-artillery-battery",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-mass-accelerator",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-missile-battery",
+     "kind": "module",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-flak-battery",
+     "kind": "module",
+     "base": 1.25,
+     "matches": []
+    },
+    {
+     "id": "arkship-pd-battery",
+     "kind": "module",
+     "base": 1.25,
+     "matches": []
+    },
+    {
+     "id": "arkship-devastator-mount",
+     "kind": "spinal",
+     "base": 2.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-capital-shipyard",
+     "kind": "spinal",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-planetary-refinery",
+     "kind": "spinal",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-stellar-igniter",
+     "kind": "spinal",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-system-scanner",
+     "kind": "spinal",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-exodus-jump",
+     "kind": "spinal",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-energy-hub",
+     "kind": "building",
+     "base": 1.0,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "power-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-food-hub",
+     "kind": "building",
+     "base": 0.75,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-hydroponics-bay",
+     "kind": "building",
+     "base": 0.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "farm-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-harvest-processing-arrays",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-trade-hub",
+     "kind": "building",
+     "base": 0.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-exchange",
+        "exchange-node",
+        "node-hub",
+        "urban-hub"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-bureaucracy-hub",
+     "kind": "building",
+     "base": 0.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-maintenance-hub",
+     "kind": "building",
+     "base": 0.75,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "admin-seat",
+        "chorus-seat",
+        "devotion-seat",
+        "logic-seat",
+        "sanctuary-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-consumer-goods-hub",
+     "kind": "building",
+     "base": 0.5,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-workshop",
+        "industry-world",
+        "workshop-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-alloys-hub",
+     "kind": "building",
+     "base": 2.0,
+     "matches": [
+      {
+       "add": 2,
+       "designations": [
+        "capital-smelter",
+        "industry-world",
+        "smelter-world"
+       ],
+       "buildings": []
+      }
+     ]
+    },
+    {
+     "id": "arkship-psi-corps",
+     "kind": "building",
+     "base": 1.0,
+     "matches": []
+    },
+    {
+     "id": "arkship-shield-generator",
+     "kind": "building",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-galactic-stock-exchange",
+     "kind": "building",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-embassy-complex",
+     "kind": "building",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-noble-estates",
+     "kind": "building",
+     "base": 0.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-slave-processing-facility",
+     "kind": "building",
+     "base": 0.75,
+     "matches": []
+    },
+    {
+     "id": "arkship-armor",
+     "kind": "building",
+     "base": 1.5,
+     "matches": []
+    },
+    {
+     "id": "arkship-shield",
+     "kind": "building",
+     "base": 1.5,
+     "matches": []
+    }
+   ]
+  }
+ ],
+ "waystationDesign": [
+  {
+   "id": "generic",
+   "base": 100,
+   "perDeposit": 0,
+   "items": [
+    {
+     "id": "waystation-energy-module",
+     "weight": 1.25,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-mining-module",
+     "weight": 1.25,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-refinery-module",
+     "weight": 1.25,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-research-module",
+     "weight": 1.25,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-trade-module",
+     "weight": 1.25,
+     "homicidalFactor": 0.1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-hydroponics-module",
+     "weight": 1.25,
+     "homicidalFactor": 1,
+     "needsFood": true,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-gravitational-centrifuge",
+     "weight": 2.0,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    }
+   ]
+  },
+  {
+   "id": "energy",
+   "base": 200,
+   "perDeposit": 50,
+   "items": [
+    {
+     "id": "waystation-energy-module",
+     "weight": 2.0,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-mining-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-refinery-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-research-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-trade-module",
+     "weight": 1.25,
+     "homicidalFactor": 0.1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-hydroponics-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": true,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-gravitational-centrifuge",
+     "weight": 2.0,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    }
+   ]
+  },
+  {
+   "id": "mining",
+   "base": 200,
+   "perDeposit": 50,
+   "items": [
+    {
+     "id": "waystation-energy-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-mining-module",
+     "weight": 2.0,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-refinery-module",
+     "weight": 1.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-research-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-trade-module",
+     "weight": 1.25,
+     "homicidalFactor": 0.1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-hydroponics-module",
+     "weight": 1.0,
+     "homicidalFactor": 1,
+     "needsFood": true,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-gravitational-centrifuge",
+     "weight": 2.0,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "base": 200,
+   "perDeposit": 50,
+   "items": [
+    {
+     "id": "waystation-energy-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-mining-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-refinery-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-research-module",
+     "weight": 2.0,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-trade-module",
+     "weight": 1.25,
+     "homicidalFactor": 0.1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-hydroponics-module",
+     "weight": 0.75,
+     "homicidalFactor": 1,
+     "needsFood": true,
+     "oncePerNetwork": false
+    },
+    {
+     "id": "waystation-gravitational-centrifuge",
+     "weight": 2.0,
+     "homicidalFactor": 1,
+     "needsFood": false,
+     "oncePerNetwork": false
+    }
+   ]
+  }
+ ],
+ "waystationLevels": [
+  {
+   "id": "waystation-1",
+   "rank": 0,
+   "hp": 5000,
+   "armor": 2000,
+   "cost": {},
+   "buildDays": 180,
+   "upkeepEnergy": 1,
+   "upkeepTrade": 2,
+   "stockpileCapacity": 500,
+   "collectedMult": -0.25,
+   "moduleSlots": 2,
+   "aiWeight": 1,
+   "prerequisites": [
+    "waystation-1"
+   ]
+  },
+  {
+   "id": "waystation-2",
+   "rank": 1,
+   "hp": 10000,
+   "armor": 5000,
+   "cost": {
+    "influence": 50,
+    "alloys": 250
+   },
+   "buildDays": 360,
+   "upkeepEnergy": 2,
+   "upkeepTrade": 4,
+   "stockpileCapacity": 1000,
+   "collectedMult": 0,
+   "moduleSlots": 4,
+   "aiWeight": 3,
+   "prerequisites": [
+    "waystation-2"
+   ]
+  },
+  {
+   "id": "waystation-3",
+   "rank": 2,
+   "hp": 20000,
+   "armor": 10000,
+   "cost": {
+    "influence": 50,
+    "alloys": 250
+   },
+   "buildDays": 360,
+   "upkeepEnergy": 4,
+   "upkeepTrade": 8,
+   "stockpileCapacity": 2500,
+   "collectedMult": 0.25,
+   "moduleSlots": 6,
+   "aiWeight": 5,
+   "prerequisites": [
+    "waystation-3"
+   ]
+  }
+ ],
+ "waystationModules": [
+  {
+   "id": "waystation-energy-module",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeepTrade": 2,
+   "collects": [
+    "energy"
+   ],
+   "stockpile": {
+    "energy": 500
+   },
+   "prerequisites": [
+    "solar-panel-network"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "sites": []
+  },
+  {
+   "id": "waystation-mining-module",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeepTrade": 2,
+   "collects": [
+    "minerals",
+    "food",
+    "consumer-goods",
+    "alloys"
+   ],
+   "stockpile": {
+    "minerals": 500,
+    "food": 500,
+    "consumer-goods": 250,
+    "alloys": 250
+   },
+   "prerequisites": [
+    "basic-industry"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "sites": []
+  },
+  {
+   "id": "waystation-hydroponics-module",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeepTrade": 2,
+   "collects": [
+    "food"
+   ],
+   "stockpile": {
+    "food": 500
+   },
+   "prerequisites": [
+    "hydroponics"
+   ],
+   "potential": {
+    "op": "has-technology",
+    "value": "hydroponics"
+   },
+   "sites": []
+  },
+  {
+   "id": "waystation-refinery-module",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeepTrade": 2,
+   "collects": [
+    "nebular-gas",
+    "volatile-particulates",
+    "lattice-crystals"
+   ],
+   "stockpile": {
+    "nebular-gas": 125,
+    "lattice-crystals": 125,
+    "volatile-particulates": 125
+   },
+   "prerequisites": [
+    "nomads-mechanized-mining"
+   ],
+   "potential": {
+    "op": "has-technology",
+    "value": "nomads-mechanized-mining"
+   },
+   "sites": []
+  },
+  {
+   "id": "waystation-research-module",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeepTrade": 2,
+   "collects": [
+    "physics",
+    "society",
+    "engineering",
+    "unity",
+    "minor-artifacts",
+    "dark-flux",
+    "living-metal",
+    "void-ore",
+    "nanites"
+   ],
+   "stockpile": {
+    "physics": 375,
+    "society": 375,
+    "engineering": 375,
+    "unity": 375,
+    "dark-flux": 75,
+    "living-metal": 75,
+    "nanites": 75,
+    "void-ore": 75
+   },
+   "prerequisites": [
+    "space-exploration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "sites": []
+  },
+  {
+   "id": "waystation-trade-module",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeepTrade": 0,
+   "collects": [
+    "trade"
+   ],
+   "stockpile": {
+    "trade": 375
+   },
+   "prerequisites": [
+    "space-trading"
+   ],
+   "potential": {
+    "op": "has-technology",
+    "value": "space-trading"
+   },
+   "sites": []
+  },
+  {
+   "id": "waystation-gravitational-centrifuge",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeepTrade": 2,
+   "collects": [],
+   "stockpile": {},
+   "prerequisites": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "has-flag",
+      "value": "crisis_level:crisis_hyperthermia_level_1"
+     }
+    ]
+   },
+   "sites": [
+    "multiple-star-or-black-hole"
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "harvestRequiredProgress": 90,
+   "harvestDurationMonths": 120,
+   "harvestDurationFactor": 2,
+   "harvestScaling": 50,
+   "harvestNormalization": 120,
+   "harvestPlanetScaling": 25,
+   "innateHarvestMult": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "fallbackIntervalDays": 30,
+   "extraArkshipCost": {
+    "influence": 500,
+    "alloys": 10000
+   },
+   "extraArkshipBuildDays": 720,
+   "arkshipBuildCap": 8,
+   "scuttleRecovery": 0.1,
+   "waystationCost": {
+    "influence": 100,
+    "alloys": 250
+   },
+   "waystationBuildDays": 180,
+   "stockpileCollectionRate": 125.0,
+   "networkPenaltyMult": -0.25,
+   "capacityPenaltyScale": 100,
+   "maxContractsPerCarrier": 1,
+   "maxContractsPerSystem": 5,
+   "maxContractsPerSystemIssuer": 1,
+   "issuerCancelMinYears": 20,
+   "pickupContractChance": 0.033,
+   "abandonContractMinYears": 20,
+   "abandonContractMaxYears": 30,
+   "abandonContractChance": 0.00028,
+   "intelFromWaystationPact": 20.0,
+   "monthlyTrustWaystationPact": 0.25,
+   "occupationValue": 1.0,
+   "rareResourceBufferMonths": 60,
+   "contractTimeShort": 900,
+   "contractTimeBase": 1800,
+   "contractTimeLong": 2700,
+   "reservesInitial": 10000,
+   "reservesBase": 15000,
+   "reservesPerTier": [
+    5000,
+    7500,
+    10000
+   ],
+   "reservesCivilianPerTier": [
+    2500,
+    5000,
+    7500
+   ],
+   "stockpileCollectCooldown": 0,
+   "stockpileCollectDays": 30
+  }
+ ]
+}

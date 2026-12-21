@@ -1,0 +1,3983 @@
+{
+ "relics": [
+  {
+   "id": "celestial-chart-0",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 0,
+   "cooldownDays": 0,
+   "score": 0,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": false
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "celestial-chart-1",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 0,
+   "cooldownDays": 0,
+   "score": 50,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "survey-speed",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": false
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "celestial-chart-2",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 0,
+   "cooldownDays": 0,
+   "score": 100,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "survey-speed",
+       "value": 0.2
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": false
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "celestial-chart-3",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 0,
+   "cooldownDays": 0,
+   "score": 500,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "survey-speed",
+       "value": 0.3
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": false
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "celestial-chart-4",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 1800,
+   "cooldownDays": 1800,
+   "score": 2000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "survey-speed",
+       "value": 0.4
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "treasure-planet",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "treasure-planet",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "treasure-planet",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "treasure-planet",
+         "add": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "celestial-resonator",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "energy": 100
+   },
+   "durationDays": 1800,
+   "cooldownDays": 1800,
+   "score": 3000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "happiness",
+         "value": 0.01
+        },
+        {
+         "key": "diplomatic-weight",
+         "value": 0.02
+        }
+       ],
+       "days": 1800
+      }
+     ],
+     "else": []
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "cetanas-heart",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 5000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "ascension-cost",
+       "value": -0.5
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "not",
+      "arg": {
+       "op": "hive-empire",
+       "value": true
+      }
+     },
+     "then": [],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "hive-empire",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "stability",
+           "value": 10
+          },
+          {
+           "key": "research-speed:all",
+           "value": 0.2
+          }
+         ],
+         "days": 3600
+        }
+       ],
+       "else": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "cfl-trophy",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 200,
+   "stealable": false,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "diplomatic-weight:fleet",
+       "value": 0.3
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "tradition-cost",
+     "value": -1.0
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "contingency-core",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 5000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "hive-empire",
+       "value": true
+      }
+     },
+     "modifiers": [
+      {
+       "key": "assembly-speed",
+       "value": 1.0
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "job-output:researcher:engineering",
+       "value": 1.5
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "megastructure-build-speed",
+     "value": 3.0
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "core-of-the-reckoning",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 5000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "job-output:all",
+       "value": 0.25
+      },
+      {
+       "key": "station-output:mining",
+       "value": 0.25
+      },
+      {
+       "key": "station-output:research",
+       "value": 0.25
+      },
+      {
+       "key": "naval-cap",
+       "value": 0.25
+      },
+      {
+       "key": "ship-upkeep",
+       "value": -0.25
+      },
+      {
+       "key": "influence-income",
+       "value": 1
+      },
+      {
+       "key": "starbase-capacity",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "cryo-core",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 5000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "modifiers": [
+      {
+       "key": "colony-development-speed",
+       "value": 2
+      },
+      {
+       "key": "weapon-fire-rate:energy",
+       "value": 0.2
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "megastructure-build-speed",
+       "value": 0.5
+      },
+      {
+       "key": "weapon-fire-rate:energy",
+       "value": 0.2
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "ship-upkeep",
+     "value": -0.2
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "crystallinus-diffuser",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "job-output:all",
+       "value": 0.05
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "flag",
+       "flag": "crystallinus_diffuser_machine_empire_triumph"
+      }
+     ],
+     "else": []
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "crystallized-singularity",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1500,
+   "stealable": false,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:physics",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "weapon-damage:energy",
+     "value": 0.1
+    },
+    {
+     "key": "weapon-fire-rate:energy",
+     "value": 0.1
+    },
+    {
+     "key": "research-speed:engineering",
+     "value": 0.05
+    }
+   ],
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "relic_cs_trigger"
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "elder-blade",
+   "source": "archaeology",
+   "site": "site-hunting-ground",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 200,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "army-morale",
+       "value": 0.25
+      },
+      {
+       "key": "diplomatic-weight",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "ship-speed",
+     "value": 0.25
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "entangled-relay",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "starbase-capacity",
+       "value": 2
+      },
+      {
+       "key": "waystation-cost",
+       "value": -0.25
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "everchanging-stone",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "specimens-mult:xeno-geology",
+       "value": 0.3
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "specimens-mult:aesthetic-wonder",
+         "value": 0.03
+        },
+        {
+         "key": "specimens-mult:historical-item",
+         "value": 0.03
+        }
+       ],
+       "days": 3600
+      }
+     ],
+     "else": []
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "executus-compendium",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "councilor-skill",
+       "value": 1
+      },
+      {
+       "key": "agenda-progress",
+       "value": 0.25
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "flowmetal-alloy",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "robot-upkeep",
+       "value": -0.3
+      },
+      {
+       "key": "ship-build-speed",
+       "value": 0.15
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "pops",
+     "amount": 1
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "galatron",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 20000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "diplomatic-weight",
+       "value": 1.0
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "random",
+     "branches": [
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "alloys",
+         "amount": 5000
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "energy",
+         "amount": 8000
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "minerals",
+         "amount": 8000
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "food",
+         "amount": 8000
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "alloys",
+         "amount": 5000
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "artifacts",
+         "rolls": [
+          {
+           "weight": 1,
+           "amount": 300
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "lattice-crystals",
+         "amount": 500
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "volatile-particulates",
+         "amount": 500
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "consumer-goods",
+         "amount": 5000
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "resource",
+         "resource": "nebular-gas",
+         "amount": 500
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "gavel-of-the-tribunal",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "community-member",
+      "value": true
+     },
+     "then": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "diplomatic-weight",
+         "value": 0.5
+        }
+       ],
+       "days": 3600
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "nomadic",
+        "value": true
+       },
+       "then": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "waystation-cost",
+           "value": -0.25
+          }
+         ],
+         "days": 3600
+        }
+       ],
+       "else": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "claim-cost",
+           "value": -0.25
+          }
+         ],
+         "days": 3600
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "khans-throne",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "modifiers": [
+      {
+       "key": "claim-cost",
+       "value": -0.2
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "nomadic",
+        "value": true
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-origin",
+         "value": "heirs-of-the-khan"
+        }
+       }
+      ]
+     },
+     "modifiers": [
+      {
+       "key": "naval-cap",
+       "value": 200
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "has-origin",
+      "value": "heirs-of-the-khan"
+     },
+     "modifiers": [
+      {
+       "key": "naval-cap",
+       "value": 400
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "weapon-damage",
+     "value": 0.2
+    },
+    {
+     "key": "ethic-attraction:martial",
+     "value": 0.25
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "martial"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-martial"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "at-war",
+       "value": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mummified-crown",
+   "source": "archaeology",
+   "site": "site-zarqlan",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 200,
+   "stealable": true,
+   "passive": [],
+   "active": [
+    {
+     "key": "ethic-attraction:devout",
+     "value": 0.75
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "mutated-voidworm-nest",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "minerals": 5000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "vivarium-capacity-add",
+       "value": 25
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "omni-ledger",
+   "source": "archaeology",
+   "site": "omnirelic-site",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 500,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "trait-points",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "orrery-core",
+   "source": "archaeology",
+   "site": "site-minigalaxy-2",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 2000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:all",
+       "value": 0.05
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "random",
+     "branches": [
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "random-tech",
+         "area": "engineering",
+         "tier": 0,
+         "progress": 0.5
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "random-tech",
+         "area": "physics",
+         "tier": 0,
+         "progress": 0.5
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "random-tech",
+         "area": "society",
+         "tier": 0,
+         "progress": 0.5
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "rational"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-rational"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "pox-sample",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 5000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "leader-lifespan",
+       "value": 20
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "research-category:biology",
+     "value": 0.25
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "preservation-chamber",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 3600,
+   "cooldownDays": 1800,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "stockpile-cap",
+       "value": 25000
+      },
+      {
+       "key": "vivarium-capacity-add",
+       "value": 25
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "prethoryn-queen",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "food": 10000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 5000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:society",
+       "value": 0.5
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "prism-heart",
+   "source": "archaeology",
+   "site": "site-debris-belt",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [
+    {
+     "op": "income",
+     "resource": "energy",
+     "mult": 60,
+     "min": 0,
+     "max": 999999
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 50,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "propagandosphere",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "energy": 5000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "job-extra:soldier:unity",
+       "value": 2
+      },
+      {
+       "key": "government-ethic-attraction",
+       "value": 0.25
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "income",
+     "resource": "unity",
+     "mult": 48,
+     "min": 700,
+     "max": 2000000
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "prototype-vir-core",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "leader-cap:official",
+       "value": 1
+      },
+      {
+       "key": "leader-cap:commander",
+       "value": 1
+      },
+      {
+       "key": "leader-cap:scientist",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "councilor-skill",
+     "value": 4
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "pulsestone",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-category:field_manipulation",
+       "value": 0.25
+      },
+      {
+       "key": "draw-chance:field_manipulation",
+       "value": 0.5
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "happiness",
+     "value": -0.1
+    },
+    {
+     "key": "ship-disengage-chance",
+     "value": 0.25
+    },
+    {
+     "key": "weapon-damage:energy",
+     "value": 0.25
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "pyroglyphic-codex",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "energy": 10000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": false,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "unity-output",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "job-output:researcher",
+     "value": 0.1
+    }
+   ],
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "pyroglyphic_codex"
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "reality-perforator",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 5000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "amenities-use",
+       "value": -0.1
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "random",
+     "branches": [
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "weapon-damage",
+           "value": 0.4
+          }
+         ],
+         "days": 720
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-shield",
+           "value": 0.4
+          }
+         ],
+         "days": 720
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-armor",
+           "value": 0.4
+          }
+         ],
+         "days": 720
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-hull",
+           "value": 0.4
+          }
+         ],
+         "days": 720
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "weapon-damage",
+           "value": 0.4
+          }
+         ],
+         "days": 1080
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-shield",
+           "value": 0.4
+          }
+         ],
+         "days": 1080
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-armor",
+           "value": 0.4
+          }
+         ],
+         "days": 1080
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-hull",
+           "value": 0.4
+          }
+         ],
+         "days": 1080
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "weapon-damage",
+           "value": 0.4
+          }
+         ],
+         "days": 1440
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-shield",
+           "value": 0.4
+          }
+         ],
+         "days": 1440
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-armor",
+           "value": 0.4
+          }
+         ],
+         "days": 1440
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-hull",
+           "value": 0.4
+          }
+         ],
+         "days": 1440
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "weapon-damage",
+           "value": 0.4
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-shield",
+           "value": 0.4
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-armor",
+           "value": 0.4
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-hull",
+           "value": 0.4
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 5,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "weapon-damage",
+           "value": 0.4
+          }
+         ],
+         "days": 360
+        },
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-shield",
+           "value": 0.4
+          }
+         ],
+         "days": 360
+        },
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-armor",
+           "value": 0.4
+          }
+         ],
+         "days": 360
+        },
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "ship-hull",
+           "value": 0.4
+          }
+         ],
+         "days": 360
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "rubricator",
+   "source": "archaeology",
+   "site": "shard-destroyed-by-non-default-empire",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [
+    {
+     "op": "artifacts",
+     "rolls": [
+      {
+       "weight": 1,
+       "amount": 2000
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 150,
+    "modifiers": [
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "has-resource",
+       "resource": "minor_artifacts",
+       "cmp": ">",
+       "value": 300
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "surveyor",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "energy": 500
+   },
+   "durationDays": 3600,
+   "cooldownDays": 1800,
+   "score": 200,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "ship-sensor-range",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "random",
+     "branches": [
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "energy-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "energy-7",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "energy-9",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "minerals-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "minerals-7",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "minerals-9",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "physics-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "physics-7",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "physics-9",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "society-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "society-7",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "society-9",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "engineering-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "engineering-7",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "engineering-9",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "trade-value-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "trade-value-7",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "trade-value-9",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "alloys-3",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "alloys-4",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "alloys-5",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "exotic-gases-1",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "exotic-gases-2",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "exotic-gases-3",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "rare-crystals-1",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "rare-crystals-2",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "rare-crystals-3",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "volatile-motes-1",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "volatile-motes-2",
+         "add": true
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "ops": [
+        {
+         "op": "deposit",
+         "deposit": "volatile-motes-3",
+         "add": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "random",
+     "branches": [
+      {
+       "weight": 50,
+       "ops": [
+        {
+         "op": "random",
+         "branches": [
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "energy-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "energy-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "energy-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "minerals-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "minerals-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "minerals-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "physics-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "physics-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "physics-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "society-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "society-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "society-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "engineering-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "engineering-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "engineering-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "trade-value-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "trade-value-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "trade-value-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "alloys-3",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "alloys-4",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "alloys-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "exotic-gases-1",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "exotic-gases-2",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "exotic-gases-3",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "rare-crystals-1",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "rare-crystals-2",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "rare-crystals-3",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "volatile-motes-1",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "volatile-motes-2",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "volatile-motes-3",
+             "add": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 50,
+       "ops": []
+      }
+     ]
+    },
+    {
+     "op": "random",
+     "branches": [
+      {
+       "weight": 20,
+       "ops": [
+        {
+         "op": "random",
+         "branches": [
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "energy-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "energy-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "energy-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "minerals-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "minerals-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "minerals-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "physics-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "physics-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "physics-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "society-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "society-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "society-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "engineering-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "engineering-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "engineering-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "trade-value-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "trade-value-7",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "trade-value-9",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "alloys-3",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "alloys-4",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "alloys-5",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "exotic-gases-1",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "exotic-gases-2",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "exotic-gases-3",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "rare-crystals-1",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "rare-crystals-2",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "rare-crystals-3",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "volatile-motes-1",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "volatile-motes-2",
+             "add": true
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "deposit",
+             "deposit": "volatile-motes-3",
+             "add": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 80,
+       "ops": []
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 120,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "tarnished-cfl-trophy",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 200,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "diplomatic-weight:fleet",
+       "value": 0.25
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "tradition-cost",
+     "value": -0.9
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "the-defragmentor",
+   "source": "archaeology",
+   "site": "ferrophage-cure",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": true,
+   "passive": [],
+   "active": [
+    {
+     "key": "job-output:technician",
+     "value": 0.2
+    },
+    {
+     "key": "research-speed:engineering",
+     "value": 0.05
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 1.15,
+      "when": {
+       "op": "machine-empire",
+       "value": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "the-last-baol",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "not_activated_baol"
+    },
+    {
+     "op": "flag",
+     "flag": "relic_last_baol_activated"
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "the-lost-patron",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "has_activated_the_lost_patron"
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "the-modularium",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "energy": 2500
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "the-pattern-maker",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000,
+    "alloys": 750
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "intel-decryption",
+       "value": 4
+      },
+      {
+       "key": "ship-tracking",
+       "value": 0.05
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "the-rulerchip",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 0,
+   "stealable": false,
+   "passive": [],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "titan-hide",
+   "source": "guardians-dragon",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "unity-output",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "happiness",
+     "value": 0.1
+    },
+    {
+     "key": "stability",
+     "value": 3
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "tiyanki-matriarch-nerve-core",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "toxic-god",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "weapon-damage:strike-craft",
+       "value": 0.15
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "not",
+      "arg": {
+       "op": "has-origin",
+       "value": "toxic-knights"
+      }
+     },
+     "then": [
+      {
+       "op": "income",
+       "resource": "nebular-gas",
+       "mult": 60,
+       "min": 1000,
+       "max": 1000000000.0
+      }
+     ],
+     "else": []
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 1000,
+      "when": {
+       "op": "has-origin",
+       "value": "toxic-knights"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "unbidden-warlock",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 5000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "ship-speed",
+       "value": 0.3
+      },
+      {
+       "key": "weapon-range",
+       "value": 0.3
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "jumpdrive-range",
+     "value": 1.0
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 30,
+      "when": {
+       "op": "at-war",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-technology",
+          "value": "jump-drive-1"
+         },
+         {
+          "op": "has-technology",
+          "value": "psi-jump-drive-1"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "vacuum-flower",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "job-output:technician",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "vaporous-mega-orchid",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 3000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "voidspawn-myocardium",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "ship-fire-rate",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "war-forge",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "minerals": 2000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 900,
+   "score": 5000,
+   "stealable": true,
+   "passive": [],
+   "active": [],
+   "ops": [
+    {
+     "op": "resource",
+     "resource": "alloys",
+     "amount": 1000
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "worm-scales",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:physics",
+       "value": 0.05
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "research-speed:all",
+     "value": 0.2
+    },
+    {
+     "key": "stability",
+     "value": -5
+    }
+   ],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "wormhole-key",
+   "source": "event",
+   "site": "",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 2500,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:physics",
+       "value": 0.2
+      }
+     ]
+    }
+   ],
+   "active": [
+    {
+     "key": "ship-disengage-chance",
+     "value": 0.75
+    }
+   ],
+   "ops": [
+    {
+     "op": "flag",
+     "flag": "jump_drive_allowed"
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "wormhole-key-fragment-1",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 0,
+   "cooldownDays": 0,
+   "score": 0,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:physics",
+       "value": 0.05
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": false
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "wormhole-key-fragment-2",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 0,
+   "cooldownDays": 0,
+   "score": 0,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:physics",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": false
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "wormhole-key-fragment-3",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 0,
+   "cooldownDays": 0,
+   "score": 0,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:physics",
+       "value": 0.15
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": false
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "wormhole-key-fragment-4",
+   "source": "event",
+   "site": "",
+   "costs": {},
+   "durationDays": 0,
+   "cooldownDays": 0,
+   "score": 0,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "research-speed:physics",
+       "value": 0.15
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [],
+   "activation": {
+    "op": "const",
+    "value": false
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "zro-crystal",
+   "source": "archaeology",
+   "site": "zroni-digsite-6",
+   "costs": {
+    "unity": 3000
+   },
+   "durationDays": 3600,
+   "cooldownDays": 3600,
+   "score": 1000,
+   "stealable": true,
+   "passive": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "modifiers": [
+      {
+       "key": "shroud-delve-cooldown",
+       "value": -0.5
+      }
+     ]
+    }
+   ],
+   "active": [],
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "weapon-damage",
+           "value": 0.2
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "stability",
+           "value": 2
+          },
+          {
+           "key": "edict-upkeep",
+           "value": -0.1
+          },
+          {
+           "key": "government-ethic-attraction",
+           "value": 0.25
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "activation": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  }
+ ],
+ "constants": [
+  {
+   "archSites": 108,
+   "archRelicSites": 8,
+   "archChance": 0.07407407407407407,
+   "stealBase": 10,
+   "stealNothing": 100,
+   "stealDespoilerFactor": 15
+  }
+ ]
+}

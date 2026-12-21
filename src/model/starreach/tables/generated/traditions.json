@@ -1,0 +1,10158 @@
+{
+ "trees": [
+  {
+   "id": "adaptability",
+   "adoptId": "adaptability-adopt",
+   "finishId": "adaptability-finish",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "machine-empire",
+     "value": true
+    }
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "insular"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-insular"
+      }
+     },
+     {
+      "factor": 2.5,
+      "when": {
+       "op": "hive-empire",
+       "value": true
+      }
+     },
+     {
+      "factor": 0.1,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-origin",
+         "value": "void-dwellers"
+        },
+        {
+         "op": "has-origin",
+         "value": "void-machines"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "housing-use",
+       "value": -0.1
+      }
+     ]
+    }
+   ],
+   "finishVariants": [],
+   "traditions": [
+    "adaptability-recycling",
+    "adaptability-survival-fittest",
+    "adaptability-environmental-diversification",
+    "adaptability-adaptive-ecology",
+    "adaptability-appropriation"
+   ]
+  },
+  {
+   "id": "aptitude",
+   "adoptId": "aptitude-adopt",
+   "finishId": "aptitude-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "leader-trait-options",
+     "value": 1
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "aptitude-the-empire-needs-you",
+    "aptitude-specialist-training",
+    "aptitude-psychological-profiling",
+    "aptitude-healthcare-program",
+    "aptitude-champions-of-the-empire"
+   ]
+  },
+  {
+   "id": "archivism",
+   "adoptId": "archivism-adopt",
+   "finishId": "archivism-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "galactic-curators"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-galactic-curators"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-galactic-curators"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "corporate-galactic-curators"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "exhibit-unlock-cost",
+     "value": -0.5
+    },
+    {
+     "key": "anomaly-chance",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "specimens-mult",
+     "value": 0.15
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "archivism-xeno-paleontology",
+    "archivism-frontier-archaeology",
+    "archivism-expert-negociation",
+    "archivism-flawless-display",
+    "archivism-exhibition-specialization"
+   ]
+  },
+  {
+   "id": "cloning",
+   "adoptId": "cloning-adopt",
+   "finishId": "cloning-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "has-ascension-perk",
+    "value": "engineered-evolution"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "cloning-evolutionary-extrapolation",
+    "cloning-somatic-synthesization",
+    "cloning-stage-1-swap",
+    "cloning-stage-3-swap",
+    "cloning-stage-2-swap"
+   ]
+  },
+  {
+   "id": "cybernetics",
+   "adoptId": "cybernetics-adopt",
+   "finishId": "cybernetics-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "hive-empire",
+            "value": true
+           }
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-origin",
+              "value": "cybernetic-creed"
+             },
+             {
+              "op": "has-origin",
+              "value": "unplugged"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-ascension-perk",
+          "value": "the-flesh-is-weak"
+         },
+         {
+          "op": "has-technology",
+          "value": "integrated-cybernetics"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "and",
+            "args": [
+             {
+              "op": "not",
+              "arg": {
+               "op": "hive-empire",
+               "value": true
+              }
+             },
+             {
+              "op": "not",
+              "arg": {
+               "op": "or",
+               "args": [
+                {
+                 "op": "has-origin",
+                 "value": "cybernetic-creed"
+                },
+                {
+                 "op": "has-origin",
+                 "value": "unplugged"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "hive-empire",
+            "value": true
+           }
+          },
+          {
+           "op": "has-origin",
+           "value": "cybernetic-creed"
+          }
+         ]
+        }
+       },
+       {
+        "op": "has-technology",
+        "value": "integrated-cybernetics"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "and",
+              "args": [
+               {
+                "op": "not",
+                "arg": {
+                 "op": "hive-empire",
+                 "value": true
+                }
+               },
+               {
+                "op": "not",
+                "arg": {
+                 "op": "or",
+                 "args": [
+                  {
+                   "op": "has-origin",
+                   "value": "cybernetic-creed"
+                  },
+                  {
+                   "op": "has-origin",
+                   "value": "unplugged"
+                  }
+                 ]
+                }
+               }
+              ]
+             },
+             {
+              "op": "and",
+              "args": [
+               {
+                "op": "not",
+                "arg": {
+                 "op": "hive-empire",
+                 "value": true
+                }
+               },
+               {
+                "op": "has-origin",
+                "value": "cybernetic-creed"
+               }
+              ]
+             }
+            ]
+           }
+          },
+          {
+           "op": "has-origin",
+           "value": "unplugged"
+          }
+         ]
+        }
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-technology",
+          "value": "integrated-cybernetics"
+         },
+         {
+          "op": "has-ascension-perk",
+          "value": "the-flesh-is-weak"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "and",
+              "args": [
+               {
+                "op": "not",
+                "arg": {
+                 "op": "hive-empire",
+                 "value": true
+                }
+               },
+               {
+                "op": "not",
+                "arg": {
+                 "op": "or",
+                 "args": [
+                  {
+                   "op": "has-origin",
+                   "value": "cybernetic-creed"
+                  },
+                  {
+                   "op": "has-origin",
+                   "value": "unplugged"
+                  }
+                 ]
+                }
+               }
+              ]
+             },
+             {
+              "op": "and",
+              "args": [
+               {
+                "op": "not",
+                "arg": {
+                 "op": "hive-empire",
+                 "value": true
+                }
+               },
+               {
+                "op": "has-origin",
+                "value": "cybernetic-creed"
+               }
+              ]
+             },
+             {
+              "op": "has-origin",
+              "value": "unplugged"
+             }
+            ]
+           }
+          },
+          {
+           "op": "hive-empire",
+           "value": true
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "has-origin",
+            "value": "cybernetic-creed"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-ascension-perk",
+          "value": "organo-machine-interfacing"
+         },
+         {
+          "op": "has-technology",
+          "value": "integrated-cybernetics"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [],
+   "finish": [],
+   "adoptVariants": [],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ascension-perk",
+        "value": "the-flesh-is-weak"
+       },
+       {
+        "op": "has-ascension-perk",
+        "value": "organo-machine-interfacing"
+       },
+       {
+        "op": "has-ascension-perk",
+        "value": "organo-machine-interfacing-assimilator"
+       },
+       {
+        "op": "has-origin",
+        "value": "unplugged"
+       }
+      ]
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "cyborg-output",
+       "value": 0.1
+      },
+      {
+       "key": "trait-picks",
+       "value": 1
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "cybernetics-transubstantiation-synthesis",
+    "cybernetics-metabolic-reprocessing",
+    "cybernetics-integrated-anatomy",
+    "cybernetics-augmentation-overload",
+    "cybernetics-modular-cybernetics"
+   ]
+  },
+  {
+   "id": "cybernetics-assimilator",
+   "adoptId": "cybernetics-assimilator-adopt",
+   "finishId": "cybernetics-assimilator-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-civic",
+      "value": "machine-assimilator"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "organo-machine-interfacing-assimilator"
+     },
+     {
+      "op": "has-technology",
+      "value": "integrated-cybernetics"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "cyborg-output",
+     "value": 0.1
+    },
+    {
+     "key": "trait-picks:machine",
+     "value": 2
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "cybernetics-assimilator-inevitable-assimilation",
+    "cybernetics-assimilator-metabolic-reprocessing",
+    "cybernetics-assimilator-integrated-anatomy",
+    "cybernetics-assimilator-augmentation-centers",
+    "cybernetics-assimilator-modular-cybernetics"
+   ]
+  },
+  {
+   "id": "diplomacy",
+   "adoptId": "diplomacy-adopt",
+   "finishId": "diplomacy-finish",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "hive-devouring-swarm"
+      },
+      {
+       "op": "has-origin",
+       "value": "endbringers"
+      }
+     ]
+    }
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 25,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-personality",
+         "value": "federation-builders"
+        },
+        {
+         "op": "has-personality",
+         "value": "spiritual-seekers"
+        },
+        {
+         "op": "has-personality",
+         "value": "migrating-flock"
+        },
+        {
+         "op": "has-personality",
+         "value": "peaceful-traders"
+        },
+        {
+         "op": "has-personality",
+         "value": "hive-mind-friend"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 10,
+      "when": {
+       "op": "has-federation",
+       "value": true
+      }
+     },
+     {
+      "factor": 4,
+      "when": {
+       "op": "has-ethic",
+       "value": "open"
+      }
+     },
+     {
+      "factor": 6,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-open"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.1
+    },
+    {
+     "key": "leader-cap:official",
+     "value": 1
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "diplomacy-the-federation",
+    "diplomacy-entente-coordination",
+    "diplomacy-diplomatic-networking",
+    "diplomacy-direct-diplomacy",
+    "diplomacy-eminent-diplomats"
+   ]
+  },
+  {
+   "id": "discovery",
+   "adoptId": "discovery-adopt",
+   "finishId": "discovery-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "years-passed",
+       "cmp": "<",
+       "value": 20
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "rational"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-rational"
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "anomaly-research-speed",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "research-speed:all",
+     "value": 0.1
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "research-speed:all",
+       "value": 0.1
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "discovery-to-boldly-go",
+    "discovery-databank-uplinks",
+    "discovery-science-division",
+    "discovery-polytechnic-education",
+    "discovery-faith-in-science"
+   ]
+  },
+  {
+   "id": "domestication",
+   "adoptId": "domestication-adopt",
+   "finishId": "domestication-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "has-technology",
+    "value": "alien-cloning"
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "beastmasters"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-beastmasters"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-beastmasters"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "corporate-beastmasters"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "domestication-containment-protocols",
+    "domestication-bio-repurposing",
+    "domestication-astrozoology",
+    "domestication-metabolic-regulation",
+    "domestication-killer-instinct"
+   ]
+  },
+  {
+   "id": "domination",
+   "adoptId": "domination-adopt",
+   "finishId": "domination-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "order"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "job-output:worker",
+     "value": 0.05
+    }
+   ],
+   "finish": [
+    {
+     "key": "empire-size:pops",
+     "value": -0.05
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [
+    {
+     "when": {
+      "op": "gestalt",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "amenities-use",
+       "value": -0.15
+      }
+     ]
+    }
+   ],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "empire-size:pops",
+       "value": -0.05
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "domination-colonial-viceroys",
+    "domination-imperious-architecture",
+    "domination-judgment-corps",
+    "domination-grand-council",
+    "domination-workplace-motivators"
+   ]
+  },
+  {
+   "id": "enmity",
+   "adoptId": "enmity-adopt",
+   "finishId": "enmity-finish",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-valid-civic",
+       "value": "machine-assimilator"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     ]
+    }
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "adopt": [
+    {
+     "key": "max-rivalries",
+     "value": 1
+    }
+   ],
+   "finish": [
+    {
+     "key": "envoys",
+     "value": 1
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "enmity-rise-to-the-occasion",
+    "enmity-consumate-contrarian",
+    "enmity-match",
+    "enmity-outpace",
+    "enmity-eclipse"
+   ]
+  },
+  {
+   "id": "expansion",
+   "adoptId": "expansion-adopt",
+   "finishId": "expansion-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "years-passed",
+       "cmp": "<",
+       "value": 20
+      }
+     },
+     {
+      "factor": 5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-origin",
+         "value": "void-dwellers"
+        },
+        {
+         "op": "has-origin",
+         "value": "void-machines"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "colony-development-speed",
+       "value": 0.25
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "megastructure-build-speed",
+       "value": 0.25
+      }
+     ]
+    }
+   ],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-origin",
+        "value": "void-dwellers"
+       },
+       {
+        "op": "has-origin",
+        "value": "void-machines"
+       }
+      ]
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "habitat-district-cap",
+       "value": 1
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "artificial-district-cap",
+       "value": 1
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "expansion-reach-for-the-stars",
+    "expansion-colonization-fever",
+    "expansion-courier-network",
+    "expansion-galactic-ambition",
+    "expansion-a-new-life"
+   ]
+  },
+  {
+   "id": "harmony",
+   "adoptId": "harmony-adopt",
+   "finishId": "harmony-finish",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 7.5,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "equality"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-equality"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "order"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "devout"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-devout"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-origin",
+       "value": "necrophage"
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "pop-upkeep",
+     "value": -0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-effect",
+     "value": 0.25
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "ascension-effect",
+       "value": 0.25
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "harmony-mind-and-body",
+    "harmony-kinship",
+    "harmony-the-greater-good",
+    "harmony-harmonious-directives",
+    "harmony-utopian-dream"
+   ]
+  },
+  {
+   "id": "logistics",
+   "adoptId": "logistics-adopt",
+   "finishId": "logistics-finish",
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 3,
+      "when": {
+       "op": "megacorp",
+       "value": true
+      }
+     }
+    ]
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "logistics-1",
+    "logistics-2",
+    "logistics-3",
+    "logistics-4",
+    "logistics-5"
+   ]
+  },
+  {
+   "id": "mercantile",
+   "adoptId": "mercantile-adopt",
+   "finishId": "mercantile-finish",
+   "potential": {
+    "op": "regular-empire",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 3,
+      "when": {
+       "op": "megacorp",
+       "value": true
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "job-upkeep:trader",
+     "value": -0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "job-upkeep:trader",
+       "value": -0.1
+      },
+      {
+       "key": "contract-value",
+       "value": 0.15
+      }
+     ]
+    }
+   ],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "mercantile-trickle-up-economics",
+    "mercantile-commercial-enterprise",
+    "mercantile-adaptive-economic-policies",
+    "mercantile-marketplace-of-better-ideas",
+    "mercantile-insider-trading"
+   ]
+  },
+  {
+   "id": "modularity",
+   "adoptId": "modularity-adopt",
+   "finishId": "modularity-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-tradition",
+         "value": "nanotech-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "virtuality-adopt"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "has-ascension-perk",
+    "value": "synthetic-age"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [
+    {
+     "key": "job-extra:metallurgist:living-metal",
+     "value": 0.1
+    }
+   ],
+   "finish": [
+    {
+     "key": "job-upkeep:all",
+     "value": -0.15
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "modularity-1",
+    "modularity-2",
+    "modularity-3",
+    "modularity-4",
+    "modularity-5"
+   ]
+  },
+  {
+   "id": "mutation",
+   "adoptId": "mutation-adopt",
+   "finishId": "mutation-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "has-ascension-perk",
+    "value": "engineered-evolution"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "mutation-stage-1-swap",
+    "mutation-planned-polymorphism",
+    "mutation-stage-2-swap",
+    "mutation-stage-3-swap",
+    "mutation-unnatural-selection"
+   ]
+  },
+  {
+   "id": "nanotech",
+   "adoptId": "nanotech-adopt",
+   "finishId": "nanotech-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-tradition",
+         "value": "virtuality-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "modularity-adopt"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "has-ascension-perk",
+    "value": "synthetic-age"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "empire-size:colonies",
+     "value": -0.5
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "nanotech-1",
+    "nanotech-2",
+    "nanotech-3",
+    "nanotech-4",
+    "nanotech-5"
+   ]
+  },
+  {
+   "id": "politics",
+   "adoptId": "politics-adopt",
+   "finishId": "politics-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "community-formed",
+    "value": true
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "on-council",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "community-member",
+        "value": true
+       }
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "open"
+      }
+     },
+     {
+      "factor": 6,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-open"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "peaceful"
+      }
+     },
+     {
+      "factor": 6,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     },
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "has-ethic",
+       "value": "insular"
+      }
+     },
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-insular"
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "envoys",
+     "value": 1
+    }
+   ],
+   "finish": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.1
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "politics-quid-pro-quo",
+    "politics-gravitas",
+    "politics-national-agenda",
+    "politics-persistent-petitioners",
+    "politics-extraordinary-powers"
+   ]
+  },
+  {
+   "id": "prosperity",
+   "adoptId": "prosperity-adopt",
+   "finishId": "prosperity-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "peaceful"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "station-output:mining",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "waystation-stockpile-capacity",
+       "value": 0.25
+      }
+     ]
+    }
+   ],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "prosperity-administrative-operations",
+    "prosperity-sct",
+    "prosperity-pursuit-of-profit",
+    "prosperity-interstellar-franchising",
+    "prosperity-public-works"
+   ]
+  },
+  {
+   "id": "psionics-shroud",
+   "adoptId": "psionics-shroud-adopt",
+   "finishId": "psionics-shroud-finish",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-ascension-perk",
+       "value": "the-flesh-is-weak"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "organo-machine-interfacing"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "organo-machine-interfacing-assimilator"
+      },
+      {
+       "op": "has-origin",
+       "value": "cybernetic-creed"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "augmentation-bazaars"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "engineered-evolution"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "synthetic-evolution"
+      },
+      {
+       "op": "has-ascension-perk",
+       "value": "synthetic-age"
+      },
+      {
+       "op": "has-origin",
+       "value": "synthetic-fertility"
+      },
+      {
+       "op": "has-civic",
+       "value": "natural-design"
+      },
+      {
+       "op": "has-tradition",
+       "value": "purity-adopt"
+      },
+      {
+       "op": "has-tradition",
+       "value": "cloning-adopt"
+      },
+      {
+       "op": "has-tradition",
+       "value": "mutation-adopt"
+      },
+      {
+       "op": "has-origin",
+       "value": "mindwardens"
+      }
+     ]
+    }
+   },
+   "adoptPossible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-origin",
+           "value": "shroudwalker-apprentice"
+          },
+          {
+           "op": "has-origin",
+           "value": "endbringers"
+          }
+         ]
+        }
+       },
+       {
+        "op": "has-technology",
+        "value": "psionic-theory"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-origin",
+        "value": "shroudwalker-apprentice"
+       },
+       {
+        "op": "has-origin",
+        "value": "endbringers"
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-ascension-perk",
+          "value": "mind-over-matter"
+         },
+         {
+          "op": "has-technology",
+          "value": "psionic-theory"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "empire-size-penalty",
+     "value": -0.1
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "psionics-shroud-psi-corps",
+    "psionics-shroud-great-awakening",
+    "psionics-shroud-telekinesis",
+    "psionics-shroud-clairvoyance",
+    "psionics-shroud-psychometry"
+   ]
+  },
+  {
+   "id": "purity",
+   "adoptId": "purity-adopt",
+   "finishId": "purity-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "has-ascension-perk",
+    "value": "engineered-evolution"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [
+    {
+     "key": "leader-lifespan-mult",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "purity-genotype-regeneration",
+    "purity-exemplary-genetics",
+    "purity-stage-1-swap",
+    "purity-stage-2-swap",
+    "purity-stage-3-swap"
+   ]
+  },
+  {
+   "id": "statecraft",
+   "adoptId": "statecraft-adopt",
+   "finishId": "statecraft-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "edict-capacity",
+     "value": 50
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "statecraft-constitutional-focus",
+    "statecraft-inspiring-agendas",
+    "statecraft-immutable-directives",
+    "statecraft-amongst-peers",
+    "statecraft-shared-benefits"
+   ]
+  },
+  {
+   "id": "subterfuge",
+   "adoptId": "subterfuge-adopt",
+   "finishId": "subterfuge-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "has-ethic",
+       "value": "insular"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-insular"
+      }
+     },
+     {
+      "factor": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "hive-bodysnatcher"
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "intel-decryption",
+     "value": 1
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "subterfuge-information-security",
+    "subterfuge-operational-security",
+    "subterfuge-nda",
+    "subterfuge-double-agents",
+    "subterfuge-shadow-recruits"
+   ]
+  },
+  {
+   "id": "supremacy",
+   "adoptId": "supremacy-adopt",
+   "finishId": "supremacy-finish",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "has-ascension-perk",
+       "value": "become-the-crisis"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "martial"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-martial"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "insular"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-insular"
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "naval-cap",
+     "value": 20
+    },
+    {
+     "key": "army-damage",
+     "value": 0.2
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "supremacy-master-shipwrights",
+    "supremacy-fleet-logistical-corps",
+    "supremacy-overwhelming-force",
+    "supremacy-war-games",
+    "supremacy-great-game"
+   ]
+  },
+  {
+   "id": "synchronicity",
+   "adoptId": "synchronicity-adopt",
+   "finishId": "synchronicity-finish",
+   "potential": {
+    "op": "gestalt",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-origin",
+       "value": "necrophage"
+      }
+     }
+    ]
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "ascension-effect",
+     "value": 0.25
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "pop-upkeep",
+       "value": -0.1
+      }
+     ]
+    }
+   ],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "ascension-effect",
+       "value": 0.25
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "synchronicity-cloned-organs",
+    "synchronicity-kinship-gestalt",
+    "synchronicity-integrated-preservation",
+    "synchronicity-harmonious-directives",
+    "synchronicity-collective-reasoning"
+   ]
+  },
+  {
+   "id": "synthetics",
+   "adoptId": "synthetics-adopt",
+   "finishId": "synthetics-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-tradition",
+         "value": "purity-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cloning-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "mutation-adopt"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        }
+       },
+       {
+        "op": "has-technology",
+        "value": "synthetic-workers"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "has-origin",
+            "value": "synthetic-fertility"
+           }
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "machine-empire",
+            "value": true
+           }
+          }
+         ]
+        }
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-ascension-perk",
+          "value": "synthetic-evolution"
+         },
+         {
+          "op": "has-technology",
+          "value": "synthetic-workers"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-origin",
+        "value": "synthetic-fertility"
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "machine-empire",
+         "value": true
+        }
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "machine-empire",
+            "value": true
+           },
+           {
+            "op": "and",
+            "args": [
+             {
+              "op": "has-ascension-perk",
+              "value": "synthetic-evolution"
+             },
+             {
+              "op": "has-technology",
+              "value": "synthetic-workers"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "not",
+            "arg": {
+             "op": "machine-empire",
+             "value": true
+            }
+           },
+           {
+            "op": "and",
+            "args": [
+             {
+              "op": "has-ascension-perk",
+              "value": "synthetic-age"
+             },
+             {
+              "op": "has-technology",
+              "value": "robomodding-m"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "trait-picks:robot",
+     "value": 2
+    },
+    {
+     "key": "trait-points:robot",
+     "value": 2
+    },
+    {
+     "key": "modify-species-cost",
+     "value": -0.5
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "habitability",
+       "value": 0.25
+      }
+     ]
+    }
+   ],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "trait-picks:machine",
+       "value": 2
+      },
+      {
+       "key": "trait-points:machine",
+       "value": 2
+      },
+      {
+       "key": "modify-species-cost",
+       "value": -0.5
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "synthetics-maintenance-protocols",
+    "synthetics-optimization-algorithms",
+    "synthetics-transubstatiation-synthesis",
+    "synthetics-power-systems",
+    "synthetics-prefabricated-components"
+   ]
+  },
+  {
+   "id": "unyielding",
+   "adoptId": "unyielding-adopt",
+   "finishId": "unyielding-finish",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "has-ethic",
+       "value": "peaceful"
+      }
+     },
+     {
+      "factor": 10,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     },
+     {
+      "factor": 4,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     },
+     {
+      "factor": 4,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-stalwart-network"
+      }
+     },
+     {
+      "factor": 5,
+      "when": {
+       "op": "has-origin",
+       "value": "starlit-citadel"
+      }
+     }
+    ]
+   },
+   "adopt": [
+    {
+     "key": "starbase-capacity",
+     "value": 2
+    },
+    {
+     "key": "starbase-upgrade-speed",
+     "value": 0.5
+    }
+   ],
+   "finish": [
+    {
+     "key": "starbase-upkeep",
+     "value": -0.2
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "starbase-upkeep",
+       "value": -0.2
+      },
+      {
+       "key": "ascension-slots",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "traditions": [
+    "unyielding-resistance-is-frugal",
+    "unyielding-never-surrender",
+    "unyielding-bulwark-of-harmony",
+    "unyielding-defensive-zeal",
+    "unyielding-fortress-doctrine"
+   ]
+  },
+  {
+   "id": "versatility",
+   "adoptId": "versatility-adopt",
+   "finishId": "versatility-finish",
+   "potential": {
+    "op": "machine-empire",
+    "value": true
+   },
+   "adoptPossible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-servitor"
+      }
+     }
+    ]
+   },
+   "adopt": [],
+   "finish": [
+    {
+     "key": "assembly-speed",
+     "value": 0.1
+    },
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [],
+   "finishVariants": [],
+   "traditions": [
+    "versatility-universal-compatibility",
+    "versatility-adaptive-programming",
+    "versatility-spatial-optimization",
+    "versatility-material-analysis",
+    "versatility-operational-proxies"
+   ]
+  },
+  {
+   "id": "virtuality",
+   "adoptId": "virtuality-adopt",
+   "finishId": "virtuality-finish",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-tradition",
+         "value": "nanotech-adopt"
+        },
+        {
+         "op": "has-tradition",
+         "value": "modularity-adopt"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "adoptPossible": {
+    "op": "has-ascension-perk",
+    "value": "synthetic-age"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   },
+   "adopt": [
+    {
+     "key": "intel-decryption",
+     "value": 2
+    },
+    {
+     "key": "intel-encryption",
+     "value": 2
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": -0.15
+    }
+   ],
+   "finish": [
+    {
+     "key": "ascension-slots",
+     "value": 1
+    }
+   ],
+   "adoptVariants": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "job-output:artisan",
+       "value": -0.15
+      }
+     ]
+    }
+   ],
+   "finishVariants": [],
+   "traditions": [
+    "virtuality-1",
+    "virtuality-2",
+    "virtuality-3",
+    "virtuality-4",
+    "virtuality-5"
+   ]
+  }
+ ],
+ "traditions": [
+  {
+   "id": "adaptability-adaptive-ecology",
+   "tree": "adaptability",
+   "possible": {
+    "op": "has-tradition",
+    "value": "adaptability-environmental-diversification"
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-origin",
+        "value": "void-dwellers"
+       },
+       {
+        "op": "has-origin",
+        "value": "void-machines"
+       },
+       {
+        "op": "nomadic",
+        "value": true
+       }
+      ]
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "artificial-district-cap",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adaptability-appropriation",
+   "tree": "adaptability",
+   "possible": {
+    "op": "has-tradition",
+    "value": "adaptability-environmental-diversification"
+   },
+   "modifiers": [
+    {
+     "key": "migration",
+     "value": 0.25
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "starbase-module-cost",
+       "value": -0.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adaptability-environmental-diversification",
+   "tree": "adaptability",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "adaptability-recycling",
+   "tree": "adaptability",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "adaptability-survival-fittest",
+   "tree": "adaptability",
+   "possible": {
+    "op": "has-tradition",
+    "value": "adaptability-recycling"
+   },
+   "modifiers": [
+    {
+     "key": "bombard-damage",
+     "value": -0.25
+    },
+    {
+     "key": "army-damage:defense",
+     "value": 0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "aptitude-champions-of-the-empire",
+   "tree": "aptitude",
+   "possible": {
+    "op": "has-tradition",
+    "value": "aptitude-specialist-training"
+   },
+   "modifiers": [
+    {
+     "key": "leader-skill-add",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "aptitude-healthcare-program",
+   "tree": "aptitude",
+   "possible": {
+    "op": "has-tradition",
+    "value": "aptitude-the-empire-needs-you"
+   },
+   "modifiers": [
+    {
+     "key": "leader-lifespan-mult",
+     "value": 0.1
+    },
+    {
+     "key": "leader-upkeep",
+     "value": -0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "aptitude-psychological-profiling",
+   "tree": "aptitude",
+   "possible": {
+    "op": "has-tradition",
+    "value": "aptitude-the-empire-needs-you"
+   },
+   "modifiers": [
+    {
+     "key": "leader-negative-traits",
+     "value": -1
+    },
+    {
+     "key": "leader-cap:commander",
+     "value": 1
+    },
+    {
+     "key": "leader-cap:official",
+     "value": 1
+    },
+    {
+     "key": "leader-cap:scientist",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "aptitude-specialist-training",
+   "tree": "aptitude",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "aptitude-the-empire-needs-you",
+   "tree": "aptitude",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "leader-cost",
+     "value": -0.25
+    },
+    {
+     "key": "leader-pool",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "archivism-exhibition-specialization",
+   "tree": "archivism",
+   "possible": {
+    "op": "has-tradition",
+    "value": "archivism-expert-negociation"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "archivism-expert-negociation",
+   "tree": "archivism",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "specimen-selling",
+     "value": 2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "archivism-flawless-display",
+   "tree": "archivism",
+   "possible": {
+    "op": "has-tradition",
+    "value": "archivism-expert-negociation"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "archivism-frontier-archaeology",
+   "tree": "archivism",
+   "possible": {
+    "op": "has-tradition",
+    "value": "archivism-xeno-paleontology"
+   },
+   "modifiers": [
+    {
+     "key": "ship-speed:science",
+     "value": 0.35
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "ship-speed:science",
+       "value": 0.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archivism-xeno-paleontology",
+   "tree": "archivism",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "excavation-speed",
+     "value": 0.3
+    },
+    {
+     "key": "excavation-skill",
+     "value": 1
+    },
+    {
+     "key": "leader-xp:scientist",
+     "value": 0.3
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "cloning-evolutionary-extrapolation",
+   "tree": "cloning",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "research-category:biology",
+     "value": 0.15
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "cloning-somatic-synthesization",
+   "tree": "cloning",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "trait-points",
+     "value": 4
+    },
+    {
+     "key": "trait-picks",
+     "value": 2
+    },
+    {
+     "key": "modify-species-cost",
+     "value": -0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "cloning-stage-1-swap",
+   "tree": "cloning",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cloning-evolutionary-extrapolation"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "cloning-stage-2-swap",
+   "tree": "cloning",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cloning-somatic-synthesization"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "cloning-stage-3-swap",
+   "tree": "cloning",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "cloning-evolutionary-extrapolation"
+     },
+     {
+      "op": "has-tradition",
+      "value": "cloning-somatic-synthesization"
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "cybernetics-assimilator-augmentation-centers",
+   "tree": "cybernetics-assimilator",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cybernetics-assimilator-metabolic-reprocessing"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "cybernetics-assimilator-inevitable-assimilation",
+   "tree": "cybernetics-assimilator",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 100
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "cybernetics-assimilator-integrated-anatomy",
+   "tree": "cybernetics-assimilator",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cybernetics-assimilator-inevitable-assimilation"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "cybernetics-assimilator-metabolic-reprocessing",
+   "tree": "cybernetics-assimilator",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cybernetics-assimilator-inevitable-assimilation"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "cybernetics-assimilator-modular-cybernetics",
+   "tree": "cybernetics-assimilator",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cybernetics-assimilator-integrated-anatomy"
+   },
+   "modifiers": [
+    {
+     "key": "modify-species-cost",
+     "value": -0.5
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "trait-points",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "trait-picks",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cybernetics-augmentation-overload",
+   "tree": "cybernetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cybernetics-metabolic-reprocessing"
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "hive-empire",
+        "value": true
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ascension-perk",
+          "value": "the-flesh-is-weak"
+         },
+         {
+          "op": "has-ascension-perk",
+          "value": "organo-machine-interfacing"
+         },
+         {
+          "op": "has-ascension-perk",
+          "value": "organo-machine-interfacing-assimilator"
+         }
+        ]
+       }
+      ]
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "empire-size:districts",
+       "value": -0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cybernetics-integrated-anatomy",
+   "tree": "cybernetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cybernetics-transubstantiation-synthesis"
+   },
+   "modifiers": [
+    {
+     "key": "trait-picks:robot",
+     "value": 1
+    },
+    {
+     "key": "trait-points:robot",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "cybernetics-metabolic-reprocessing",
+   "tree": "cybernetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cybernetics-transubstantiation-synthesis"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "cybernetics-modular-cybernetics",
+   "tree": "cybernetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "cybernetics-integrated-anatomy"
+   },
+   "modifiers": [
+    {
+     "key": "modify-species-cost",
+     "value": -0.5
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "trait-points",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "trait-picks",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "hive-empire",
+        "value": true
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ascension-perk",
+          "value": "the-flesh-is-weak"
+         },
+         {
+          "op": "has-ascension-perk",
+          "value": "organo-machine-interfacing"
+         },
+         {
+          "op": "has-ascension-perk",
+          "value": "organo-machine-interfacing-assimilator"
+         }
+        ]
+       }
+      ]
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "modify-species-cost",
+       "value": -0.5
+      },
+      {
+       "key": "trait-points",
+       "value": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cybernetics-transubstantiation-synthesis",
+   "tree": "cybernetics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "diplomacy-diplomatic-networking",
+   "tree": "diplomacy",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "diplomacy-direct-diplomacy",
+   "tree": "diplomacy",
+   "possible": {
+    "op": "has-tradition",
+    "value": "diplomacy-diplomatic-networking"
+   },
+   "modifiers": [
+    {
+     "key": "trust-cap",
+     "value": 50
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "diplomacy-eminent-diplomats",
+   "tree": "diplomacy",
+   "possible": {
+    "op": "has-tradition",
+    "value": "diplomacy-diplomatic-networking"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "diplomacy-entente-coordination",
+   "tree": "diplomacy",
+   "possible": {
+    "op": "has-tradition",
+    "value": "diplomacy-the-federation"
+   },
+   "modifiers": [
+    {
+     "key": "border-friction",
+     "value": -0.25
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "contract-value",
+       "value": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diplomacy-the-federation",
+   "tree": "diplomacy",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "discovery-databank-uplinks",
+   "tree": "discovery",
+   "possible": {
+    "op": "has-tradition",
+    "value": "discovery-to-boldly-go"
+   },
+   "modifiers": [
+    {
+     "key": "station-output:research",
+     "value": 0.2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "discovery-faith-in-science",
+   "tree": "discovery",
+   "possible": {
+    "op": "has-tradition",
+    "value": "discovery-polytechnic-education"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "discovery-polytechnic-education",
+   "tree": "discovery",
+   "possible": {
+    "op": "has-tradition",
+    "value": "discovery-science-division"
+   },
+   "modifiers": [
+    {
+     "key": "leader-xp:scientist",
+     "value": 0.2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "discovery-science-division",
+   "tree": "discovery",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "tech-alternatives",
+     "value": 1
+    },
+    {
+     "key": "leader-cap:scientist",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "discovery-to-boldly-go",
+   "tree": "discovery",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "survey-speed",
+     "value": 0.35
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "domestication-astrozoology",
+   "tree": "domestication",
+   "possible": {
+    "op": "has-tradition",
+    "value": "domestication-containment-protocols"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "domestication-bio-repurposing",
+   "tree": "domestication",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "blocker-speed",
+     "value": 0.33
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-valid-civic",
+          "value": "reanimated-armies"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "permanent-employment"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "hive-cordyceptic-drones"
+         },
+         {
+          "op": "has-ascension-perk",
+          "value": "mechromancy"
+         }
+        ]
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "nomadic",
+         "value": true
+        }
+       }
+      ]
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "blocker-speed",
+       "value": 0.33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "domestication-containment-protocols",
+   "tree": "domestication",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "vivarium-capacity-mult",
+     "value": 0.25
+    },
+    {
+     "key": "capture-chance",
+     "value": 0.2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "domestication-killer-instinct",
+   "tree": "domestication",
+   "possible": {
+    "op": "has-tradition",
+    "value": "domestication-bio-repurposing"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "domestication-metabolic-regulation",
+   "tree": "domestication",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "domestication-containment-protocols"
+     },
+     {
+      "op": "has-tradition",
+      "value": "domestication-bio-repurposing"
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.05
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "assembly-speed",
+       "value": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "domination-colonial-viceroys",
+   "tree": "domination",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "leader-cap:official",
+     "value": 1
+    },
+    {
+     "key": "leader-initial-skill:official",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "domination-grand-council",
+   "tree": "domination",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "domination-imperious-architecture"
+     },
+     {
+      "op": "has-tradition",
+      "value": "domination-colonial-viceroys"
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "councilor-xp",
+     "value": 0.2
+    },
+    {
+     "key": "edict-capacity",
+     "value": 50
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "domination-imperious-architecture",
+   "tree": "domination",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "empire-size:districts",
+       "value": -0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "domination-judgment-corps",
+   "tree": "domination",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "job-extra:enforcer:unity",
+     "value": 1
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-tradition",
+        "value": "psionics-psi-corps"
+       },
+       {
+        "op": "has-tradition",
+        "value": "psionics-shroud-psi-corps"
+       }
+      ]
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "job-output:telepath",
+       "value": 0.111111
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "deviancy",
+       "value": -10
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "deviancy",
+       "value": -10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "domination-workplace-motivators",
+   "tree": "domination",
+   "possible": {
+    "op": "has-tradition",
+    "value": "domination-judgment-corps"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.05
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "gestalt",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "job-output:worker",
+       "value": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enmity-consumate-contrarian",
+   "tree": "enmity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "enmity-rise-to-the-occasion"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "enmity-eclipse",
+   "tree": "enmity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "enmity-outpace"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "enmity-match",
+   "tree": "enmity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "enmity-outpace",
+   "tree": "enmity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "enmity-match"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "enmity-rise-to-the-occasion",
+   "tree": "enmity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "expansion-a-new-life",
+   "tree": "expansion",
+   "possible": {
+    "op": "has-tradition",
+    "value": "expansion-colonization-fever"
+   },
+   "modifiers": [
+    {
+     "key": "founder-growth",
+     "value": 0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "expansion-colonization-fever",
+   "tree": "expansion",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "colony-start-city-districts",
+     "value": 1
+    },
+    {
+     "key": "colony-development-speed",
+     "value": 0.25
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "empire-size:colonies",
+       "value": -0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion-courier-network",
+   "tree": "expansion",
+   "possible": {
+    "op": "has-tradition",
+    "value": "expansion-reach-for-the-stars"
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "empire-size:systems",
+       "value": -0.15
+      },
+      {
+       "key": "empire-size:colonies",
+       "value": -0.15
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "waystation-stockpile-capacity",
+       "value": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion-galactic-ambition",
+   "tree": "expansion",
+   "possible": {
+    "op": "has-tradition",
+    "value": "expansion-reach-for-the-stars"
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "starbase-upkeep",
+       "value": -0.2
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "starbase-capacity-mult",
+       "value": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion-reach-for-the-stars",
+   "tree": "expansion",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "waystation-cost",
+       "value": -0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "genetics-creation",
+   "tree": "genetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "genetics-resequencing"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "genetics-efficient-cloning",
+   "tree": "genetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "genetics-retrovirus"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "genetics-enhanced-expression",
+   "tree": "genetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "genetics-creation"
+   },
+   "modifiers": [
+    {
+     "key": "trait-points",
+     "value": 6
+    },
+    {
+     "key": "trait-picks",
+     "value": 2
+    },
+    {
+     "key": "modify-species-cost",
+     "value": -0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "genetics-resequencing",
+   "tree": "genetics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "genetics-retrovirus",
+   "tree": "genetics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "harmony-harmonious-directives",
+   "tree": "harmony",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "harmony-kinship"
+     },
+     {
+      "op": "has-tradition",
+      "value": "harmony-mind-and-body"
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "edict-capacity",
+     "value": 50
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "harmony-kinship",
+   "tree": "harmony",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "empire-size:pops",
+     "value": -0.05
+    },
+    {
+     "key": "refugee-attraction",
+     "value": 0.2
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "shared-burden"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "worker-coop"
+       }
+      ]
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "leader-upkeep",
+       "value": -0.2
+      },
+      {
+       "key": "empire-size:pops",
+       "value": -0.05
+      },
+      {
+       "key": "refugee-attraction",
+       "value": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harmony-mind-and-body",
+   "tree": "harmony",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "leader-lifespan",
+     "value": 10
+    },
+    {
+     "key": "leader-negative-traits",
+     "value": -1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "harmony-the-greater-good",
+   "tree": "harmony",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "government-ethic-attraction",
+     "value": 0.25
+    },
+    {
+     "key": "crime",
+     "value": -10
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "harmony-utopian-dream",
+   "tree": "harmony",
+   "possible": {
+    "op": "has-tradition",
+    "value": "harmony-the-greater-good"
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 3
+    },
+    {
+     "key": "ascension-cost",
+     "value": -0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "logistics-1",
+   "tree": "logistics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "job-output:trader",
+     "value": 0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "logistics-2",
+   "tree": "logistics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "logistics-1"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "logistics-3",
+   "tree": "logistics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "job-output:maintenance-drone",
+     "value": 1
+    },
+    {
+     "key": "job-upkeep:structure",
+     "value": -0.05
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "logistics-4",
+   "tree": "logistics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "logistics-3"
+   },
+   "modifiers": [
+    {
+     "key": "trade-fee",
+     "value": -0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "logistics-5",
+   "tree": "logistics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "logistics-3"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "mercantile-adaptive-economic-policies",
+   "tree": "mercantile",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "mercantile-commercial-enterprise",
+   "tree": "mercantile",
+   "possible": {
+    "op": "has-tradition",
+    "value": "mercantile-trickle-up-economics"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "mercantile-insider-trading",
+   "tree": "mercantile",
+   "possible": {
+    "op": "has-tradition",
+    "value": "mercantile-adaptive-economic-policies"
+   },
+   "modifiers": [
+    {
+     "key": "trade-fee",
+     "value": -0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "mercantile-marketplace-of-better-ideas",
+   "tree": "mercantile",
+   "possible": {
+    "op": "has-tradition",
+    "value": "mercantile-adaptive-economic-policies"
+   },
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "mercantile-trickle-up-economics",
+   "tree": "mercantile",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "modularity-1",
+   "tree": "modularity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "modularity-adopt"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0.1
+    },
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 400
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "modularity-2",
+   "tree": "modularity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "modularity-1"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "modularity-3",
+   "tree": "modularity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "modularity-1"
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "army-damage",
+     "value": 0.5
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "gestalt",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "stability",
+       "value": 5
+      },
+      {
+       "key": "army-damage",
+       "value": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modularity-4",
+   "tree": "modularity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "modularity-2"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "modularity-5",
+   "tree": "modularity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "modularity-3"
+   },
+   "modifiers": [
+    {
+     "key": "trait-points:machine",
+     "value": 4
+    },
+    {
+     "key": "trait-picks:machine",
+     "value": 4
+    },
+    {
+     "key": "modify-species-cost",
+     "value": -0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "mutation-planned-polymorphism",
+   "tree": "mutation",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "auto-mod-monthly-add",
+     "value": 200
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "has-origin",
+      "value": "evolutionary-predators"
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "auto-mod-monthly-add",
+       "value": 200
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mutation-stage-1-swap",
+   "tree": "mutation",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "mutation-stage-2-swap",
+   "tree": "mutation",
+   "possible": {
+    "op": "has-tradition",
+    "value": "mutation-stage-1-swap"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "mutation-stage-3-swap",
+   "tree": "mutation",
+   "possible": {
+    "op": "has-tradition",
+    "value": "mutation-stage-1-swap"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "mutation-unnatural-selection",
+   "tree": "mutation",
+   "possible": {
+    "op": "has-tradition",
+    "value": "mutation-planned-polymorphism"
+   },
+   "modifiers": [
+    {
+     "key": "trait-points",
+     "value": 4
+    },
+    {
+     "key": "trait-picks",
+     "value": 4
+    },
+    {
+     "key": "modify-species-cost",
+     "value": -0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "nanotech-1",
+   "tree": "nanotech",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "job-output:farmer",
+     "value": -0.166667
+    },
+    {
+     "key": "job-extra:farmer:nanites",
+     "value": 0.2
+    },
+    {
+     "key": "job-output:miner",
+     "value": -0.25
+    },
+    {
+     "key": "job-extra:miner:nanites",
+     "value": 0.2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "nanotech-2",
+   "tree": "nanotech",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "nanotech-3",
+   "tree": "nanotech",
+   "possible": {
+    "op": "has-tradition",
+    "value": "nanotech-1"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "nanotech-4",
+   "tree": "nanotech",
+   "possible": {
+    "op": "has-tradition",
+    "value": "nanotech-2"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "nanotech-5",
+   "tree": "nanotech",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "nanotech-3"
+     },
+     {
+      "op": "has-tradition",
+      "value": "nanotech-4"
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "politics-extraordinary-powers",
+   "tree": "politics",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "politics-national-agenda"
+     },
+     {
+      "op": "has-tradition",
+      "value": "politics-persistent-petitioners"
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "politics-gravitas",
+   "tree": "politics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "politics-national-agenda",
+   "tree": "politics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "politics-quid-pro-quo"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "politics-persistent-petitioners",
+   "tree": "politics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "politics-gravitas"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "politics-quid-pro-quo",
+   "tree": "politics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "prosperity-administrative-operations",
+   "tree": "prosperity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "job-upkeep:structure",
+     "value": -0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "prosperity-interstellar-franchising",
+   "tree": "prosperity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "prosperity-administrative-operations"
+   },
+   "modifiers": [
+    {
+     "key": "job-upkeep:all",
+     "value": -0.05
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "job-upkeep:all",
+       "value": -0.05
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "job-upkeep:all",
+       "value": -0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prosperity-public-works",
+   "tree": "prosperity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "prosperity-sct"
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-origin",
+        "value": "void-dwellers"
+       },
+       {
+        "op": "has-origin",
+        "value": "void-machines"
+       }
+      ]
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "habitat-district-cap",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "artificial-district-cap",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prosperity-pursuit-of-profit",
+   "tree": "prosperity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "prosperity-administrative-operations"
+   },
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": 0.05
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "job-output:all",
+       "value": 0.05
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "job-output:all",
+       "value": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prosperity-sct",
+   "tree": "prosperity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "building-cost",
+     "value": -0.1
+    },
+    {
+     "key": "building-speed",
+     "value": 0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "psionics-breach-shroud",
+   "tree": "psionics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "psionics-psionic-assimilation"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "psionics-mind-readers",
+   "tree": "psionics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "psionics-psi-corps",
+   "tree": "psionics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "psionics-psionic-assimilation",
+   "tree": "psionics",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "psionics-psi-corps"
+     },
+     {
+      "op": "has-tradition",
+      "value": "psionics-mind-readers"
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "psionics-shroud-clairvoyance",
+   "tree": "psionics-shroud",
+   "possible": {
+    "op": "has-tradition",
+    "value": "psionics-shroud-great-awakening"
+   },
+   "modifiers": [
+    {
+     "key": "intel-decryption",
+     "value": 2
+    },
+    {
+     "key": "intel-encryption",
+     "value": 2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "psionics-shroud-great-awakening",
+   "tree": "psionics-shroud",
+   "possible": {
+    "op": "has-tradition",
+    "value": "psionics-shroud-psi-corps"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "psionics-shroud-psi-corps",
+   "tree": "psionics-shroud",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "psionics-shroud-psychometry",
+   "tree": "psionics-shroud",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "psionics-shroud-telekinesis"
+     },
+     {
+      "op": "has-tradition",
+      "value": "psionics-shroud-clairvoyance"
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "has-ascension-perk",
+      "value": "mind-over-matter"
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "specimens-mult:historical-item",
+       "value": 0.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psionics-shroud-telekinesis",
+   "tree": "psionics-shroud",
+   "possible": {
+    "op": "has-tradition",
+    "value": "psionics-shroud-great-awakening"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "psionics-shrouded-encryption",
+   "tree": "psionics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "psionics-psionic-assimilation"
+   },
+   "modifiers": [
+    {
+     "key": "intel-decryption",
+     "value": 2
+    },
+    {
+     "key": "intel-encryption",
+     "value": 2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "purity-exemplary-genetics",
+   "tree": "purity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "purity-genotype-regeneration"
+   },
+   "modifiers": [
+    {
+     "key": "trait-points",
+     "value": 6
+    },
+    {
+     "key": "trait-picks",
+     "value": 2
+    },
+    {
+     "key": "modify-species-cost",
+     "value": -0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "purity-genotype-regeneration",
+   "tree": "purity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "purity-stage-1-swap",
+   "tree": "purity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "purity-stage-2-swap",
+   "tree": "purity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "purity-stage-1-swap"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "purity-stage-3-swap",
+   "tree": "purity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "purity-stage-1-swap"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "statecraft-amongst-peers",
+   "tree": "statecraft",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "statecraft-constitutional-focus",
+   "tree": "statecraft",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "agenda-progress",
+     "value": 0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "statecraft-immutable-directives",
+   "tree": "statecraft",
+   "possible": {
+    "op": "has-tradition",
+    "value": "statecraft-inspiring-agendas"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "statecraft-inspiring-agendas",
+   "tree": "statecraft",
+   "possible": {
+    "op": "has-tradition",
+    "value": "statecraft-constitutional-focus"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "statecraft-shared-benefits",
+   "tree": "statecraft",
+   "possible": {
+    "op": "has-tradition",
+    "value": "statecraft-amongst-peers"
+   },
+   "modifiers": [
+    {
+     "key": "councilor-skill",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "subterfuge-double-agents",
+   "tree": "subterfuge",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "subterfuge-information-security"
+     },
+     {
+      "op": "has-tradition",
+      "value": "subterfuge-operational-security"
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "subterfuge-information-security",
+   "tree": "subterfuge",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "intel-encryption",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "subterfuge-nda",
+   "tree": "subterfuge",
+   "possible": {
+    "op": "has-tradition",
+    "value": "subterfuge-information-security"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "subterfuge-operational-security",
+   "tree": "subterfuge",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "intel-decryption",
+     "value": 1
+    },
+    {
+     "key": "ship-tracking",
+     "value": 0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "subterfuge-shadow-recruits",
+   "tree": "subterfuge",
+   "possible": {
+    "op": "has-tradition",
+    "value": "subterfuge-operational-security"
+   },
+   "modifiers": [
+    {
+     "key": "spy-network-daily",
+     "value": 0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "supremacy-fleet-logistical-corps",
+   "tree": "supremacy",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "ship-upkeep",
+     "value": -0.1
+    },
+    {
+     "key": "naval-cap",
+     "value": 0.2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "supremacy-great-game",
+   "tree": "supremacy",
+   "possible": {
+    "op": "has-tradition",
+    "value": "supremacy-overwhelming-force"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "supremacy-master-shipwrights",
+   "tree": "supremacy",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "supremacy-overwhelming-force",
+   "tree": "supremacy",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "bombard-damage",
+     "value": 0.2
+    },
+    {
+     "key": "ship-fire-rate",
+     "value": 0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "supremacy-war-games",
+   "tree": "supremacy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "supremacy-master-shipwrights"
+     },
+     {
+      "op": "has-tradition",
+      "value": "supremacy-fleet-logistical-corps"
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "command-limit",
+     "value": 0.1
+    },
+    {
+     "key": "leader-cap:commander",
+     "value": 1
+    },
+    {
+     "key": "leader-initial-skill:commander",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "synchronicity-cloned-organs",
+   "tree": "synchronicity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "leader-lifespan",
+     "value": 10
+    },
+    {
+     "key": "leader-negative-traits",
+     "value": -1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "synchronicity-collective-reasoning",
+   "tree": "synchronicity",
+   "possible": {
+    "op": "has-tradition",
+    "value": "synchronicity-integrated-preservation"
+   },
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 3
+    },
+    {
+     "key": "ascension-cost",
+     "value": -0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "synchronicity-harmonious-directives",
+   "tree": "synchronicity",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "synchronicity-kinship-gestalt"
+     },
+     {
+      "op": "has-tradition",
+      "value": "synchronicity-cloned-organs"
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "edict-capacity",
+     "value": 50
+    },
+    {
+     "key": "restored-node-skill",
+     "value": 1
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "edict-capacity",
+       "value": 50
+      },
+      {
+       "key": "restored-node-skill",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "synchronicity-integrated-preservation",
+   "tree": "synchronicity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "migration",
+     "value": 0.3
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "synchronicity-kinship-gestalt",
+   "tree": "synchronicity",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "leader-upkeep",
+     "value": -0.2
+    },
+    {
+     "key": "empire-size:pops",
+     "value": -0.05
+    },
+    {
+     "key": "refugee-attraction",
+     "value": 0.2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "synthetics-maintenance-protocols",
+   "tree": "synthetics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "synthetics-optimization-algorithms",
+   "tree": "synthetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "synthetics-maintenance-protocols"
+   },
+   "modifiers": [
+    {
+     "key": "robot-output",
+     "value": 0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "synthetics-power-systems",
+   "tree": "synthetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "synthetics-transubstatiation-synthesis"
+   },
+   "modifiers": [
+    {
+     "key": "robot-upkeep",
+     "value": -0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "synthetics-prefabricated-components",
+   "tree": "synthetics",
+   "possible": {
+    "op": "has-tradition",
+    "value": "synthetics-transubstatiation-synthesis"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "synthetics-transubstatiation-synthesis",
+   "tree": "synthetics",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "fanatic-purifiers"
+       },
+       {
+        "op": "has-ascension-perk",
+        "value": "synthetic-evolution"
+       }
+      ]
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "leader-lifespan-mult",
+       "value": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unyielding-bulwark-of-harmony",
+   "tree": "unyielding",
+   "possible": {
+    "op": "has-tradition",
+    "value": "unyielding-never-surrender"
+   },
+   "modifiers": [
+    {
+     "key": "home-territory-fire-rate",
+     "value": 0.15
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "unyielding-defensive-zeal",
+   "tree": "unyielding",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "station-damage",
+     "value": 0.33
+    },
+    {
+     "key": "station-hull",
+     "value": 0.33
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "unyielding-fortress-doctrine",
+   "tree": "unyielding",
+   "possible": {
+    "op": "has-tradition",
+    "value": "unyielding-defensive-zeal"
+   },
+   "modifiers": [
+    {
+     "key": "starbase-capacity",
+     "value": 2
+    },
+    {
+     "key": "starbase-upgrade-cost",
+     "value": -0.5
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "starbase-capacity",
+       "value": 2
+      },
+      {
+       "key": "starbase-upgrade-cost",
+       "value": -0.5
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "hive-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "starbase-capacity",
+       "value": 2
+      },
+      {
+       "key": "starbase-upgrade-cost",
+       "value": -0.5
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "machine-empire",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "starbase-capacity",
+       "value": 2
+      },
+      {
+       "key": "starbase-upgrade-cost",
+       "value": -0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unyielding-never-surrender",
+   "tree": "unyielding",
+   "possible": {
+    "op": "has-tradition",
+    "value": "unyielding-resistance-is-frugal"
+   },
+   "modifiers": [
+    {
+     "key": "bombard-damage",
+     "value": -0.25
+    },
+    {
+     "key": "war-exhaustion",
+     "value": -0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "unyielding-resistance-is-frugal",
+   "tree": "unyielding",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "versatility-adaptive-programming",
+   "tree": "versatility",
+   "possible": {
+    "op": "has-tradition",
+    "value": "versatility-universal-compatibility"
+   },
+   "modifiers": [
+    {
+     "key": "trade-fee",
+     "value": -0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "versatility-material-analysis",
+   "tree": "versatility",
+   "possible": {
+    "op": "has-tradition",
+    "value": "versatility-spatial-optimization"
+   },
+   "modifiers": [
+    {
+     "key": "job-upkeep:all",
+     "value": -0.05
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "versatility-operational-proxies",
+   "tree": "versatility",
+   "possible": {
+    "op": "has-tradition",
+    "value": "versatility-spatial-optimization"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "versatility-spatial-optimization",
+   "tree": "versatility",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "amenities-use",
+     "value": -0.1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "versatility-universal-compatibility",
+   "tree": "versatility",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "virtuality-1",
+   "tree": "virtuality",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "virtuality-2",
+   "tree": "virtuality",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "modifiers": [
+    {
+     "key": "job-upkeep:researcher",
+     "value": -0.1
+    },
+    {
+     "key": "job-upkeep:bureaucrat",
+     "value": -0.1
+    },
+    {
+     "key": "leader-upkeep",
+     "value": -0.15
+    },
+    {
+     "key": "empire-size:pops",
+     "value": -0.1
+    },
+    {
+     "key": "empire-size:colonies",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "virtuality-3",
+   "tree": "virtuality",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-tradition",
+      "value": "virtuality-1"
+     },
+     {
+      "op": "has-tradition",
+      "value": "virtuality-2"
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "virtuality-4",
+   "tree": "virtuality",
+   "possible": {
+    "op": "has-tradition",
+    "value": "virtuality-3"
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "virtuality-5",
+   "tree": "virtuality",
+   "possible": {
+    "op": "has-tradition",
+    "value": "virtuality-3"
+   },
+   "modifiers": [],
+   "variants": []
+  }
+ ],
+ "perks": [
+  {
+   "id": "archaeoengineers",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "archaeoengineers"
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "archaeostudies"
+     }
+    ]
+   },
+   "weight": {
+    "base": 4.5,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "rational"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-rational"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "devout"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-devout"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "leader-cap:scientist",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "arcology-project",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "megacity-architects"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "megacity-architects-corporate"
+       },
+       {
+        "op": "regular-empire",
+        "value": true
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-servitor"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "agrarian-idyll"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "arcology-project"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "housing-2"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-valid-civic",
+           "value": "megacity-architects"
+          },
+          {
+           "op": "has-valid-civic",
+           "value": "megacity-architects-corporate"
+          }
+         ]
+        }
+       },
+       {
+        "op": "num-ascension-perks",
+        "cmp": ">",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "megacity-architects"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "megacity-architects-corporate"
+       },
+       {
+        "op": "num-ascension-perks",
+        "cmp": ">",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "peaceful"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "rational"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-rational"
+      }
+     },
+     {
+      "factor": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "megacity-architects"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "megacity-architects-corporate"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "attunement:instrument",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "become-the-crisis",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "cosmogenesis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "become-the-crisis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "galactic-hyperthermia"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-subject",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-custodian",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-emperor",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-origin",
+       "value": "shroud-forged"
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 2
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-servitor"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-familiar-face"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 7.5,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "martial"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-martial"
+         },
+         {
+          "op": "has-ethic",
+          "value": "insular"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-insular"
+         },
+         {
+          "op": "gestalt",
+          "value": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-tradition",
+       "value": "supremacy-finish"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "galaxy-percentage",
+       "cmp": "<",
+       "value": 0.1
+      }
+     },
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "species-class",
+       "value": "infernal"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "galaxy-percentage",
+       "cmp": ">",
+       "value": 0.2
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-flag",
+       "value": "crisis_perk_held_elsewhere"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "refugee-attraction",
+     "value": -0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "colossus",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "colossus"
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "titans"
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 2
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.1,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-familiar-face"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "martial"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-martial"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ascension-perk",
+       "value": "become-the-crisis"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-flag",
+       "value": "crisis_level:crisis_level_5"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "war-exhaustion",
+     "value": -0.15
+    },
+    {
+     "key": "ship-upkeep",
+     "value": -0.05
+    },
+    {
+     "key": "attunement:eater",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "consecrated-worlds",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "consecrated-worlds"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "attunement:composer",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "cosmogenesis",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "cosmogenesis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "become-the-crisis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "galactic-hyperthermia"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 2
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-subject",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-custodian",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-emperor",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 7.5,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "equality"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-equality"
+        },
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-tradition",
+       "value": "discovery-finish"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ascension-perk",
+       "value": "technological-ascendancy"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ascension-perk",
+       "value": "enigmatic-engineering"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "galaxy-percentage",
+       "cmp": "<",
+       "value": 0.1
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "galaxy-percentage",
+       "cmp": ">",
+       "value": 0.2
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "refugee-attraction",
+     "value": -0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "defender-of-the-galaxy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "become-the-crisis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "cosmogenesis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "galactic-hyperthermia"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "become-the-crisis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "cosmogenesis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "galactic-hyperthermia"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "barbaric-despoilers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 2
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        },
+        {
+         "op": "has-civic",
+         "value": "inwards-perfection"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "damage-vs-voidworms",
+     "value": 0.5
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "detox",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "detox"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "climate-restoration"
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "attunement:composer",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "engineered-evolution",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "machine-empire",
+         "value": true
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "natural-design"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "augmentation-bazaars"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-origin",
+        "value": "clone-army"
+       },
+       {
+        "op": "num-ascension-perks",
+        "cmp": ">",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "the-flesh-is-weak"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "organo-machine-interfacing"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "synthetic-evolution"
+      }
+     },
+     {
+      "op": "num-tradition-trees",
+      "cmp": "<",
+      "value": 7
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-origin",
+       "value": "clone-army"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 500,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-origin",
+         "value": "syncretic-evolution"
+        },
+        {
+         "op": "has-origin",
+         "value": "life-seeded"
+        },
+        {
+         "op": "has-origin",
+         "value": "necrophage"
+        },
+        {
+         "op": "has-origin",
+         "value": "clone-army"
+        },
+        {
+         "op": "has-origin",
+         "value": "evolutionary-predators"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "trait-points",
+     "value": 2
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "enigmatic-engineering",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "enigmatic-engineering"
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 0
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "rational"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-rational"
+          }
+         ]
+        },
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "insular"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-insular"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "intel-encryption",
+     "value": 2
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "eternal-vigilance",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "eternal-vigilance"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "starbase-4"
+       },
+       {
+        "op": "has-tradition",
+        "value": "unyielding-finish"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "has-civic",
+       "value": "inwards-perfection"
+      }
+     },
+     {
+      "factor": 5,
+      "when": {
+       "op": "has-tradition",
+       "value": "unyielding-finish"
+      }
+     },
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "leader-cap:commander",
+     "value": 1
+    },
+    {
+     "key": "station-damage",
+     "value": 0.25
+    },
+    {
+     "key": "home-territory-fire-rate",
+     "value": 0.2
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 30
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "citadel-limit",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eternal-vigilance-nomads",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "eternal-vigilance-nomads"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "waystation-3"
+       },
+       {
+        "op": "has-tradition",
+        "value": "expansion-finish"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "has-tradition",
+       "value": "unyielding-finish"
+      }
+     },
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "leader-cap:commander",
+     "value": 1
+    },
+    {
+     "key": "ship-hull",
+     "value": 0.25
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "executive-vigor",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-ascension-perk",
+     "value": "executive-vigor"
+    }
+   },
+   "weight": {
+    "base": 30,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "edict-capacity",
+     "value": 100
+    },
+    {
+     "key": "agenda-progress",
+     "value": 0.15
+    },
+    {
+     "key": "attunement:instrument",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "galactic-contender",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "galactic-contender"
+      }
+     },
+     {
+      "op": "contact-fallen",
+      "value": true
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 2
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.2
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 30
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "diplomatic-weight",
+       "value": 0.2
+      },
+      {
+       "key": "damage-vs-voidworms",
+       "value": 0.66
+      },
+      {
+       "key": "attunement:cradle",
+       "value": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "galactic-force-projection",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "galactic-force-projection"
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "leader-cap:commander",
+     "value": 1
+    },
+    {
+     "key": "naval-cap",
+     "value": 150
+    },
+    {
+     "key": "command-limit",
+     "value": 0.2
+    },
+    {
+     "key": "attunement:eater",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "galactic-hyperthermia",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "cosmogenesis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "become-the-crisis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "galactic-hyperthermia"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "num-ascension-perks",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "has-flag",
+        "value": "red_giant_discovered_crystallized_entropy"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-subject",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-custodian",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-emperor",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-familiar-face"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 7.5,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "martial"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-martial"
+         },
+         {
+          "op": "has-ethic",
+          "value": "insular"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-insular"
+         },
+         {
+          "op": "gestalt",
+          "value": true
+         }
+        ]
+       }
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-tradition",
+       "value": "supremacy-finish"
+      }
+     },
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "galaxy-percentage",
+       "cmp": ">",
+       "value": 0.2
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "galaxy-percentage",
+       "cmp": "<",
+       "value": 0.1
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-flag",
+       "value": "hyperthermia_perk_held_elsewhere"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "species-class",
+        "value": "infernal"
+       }
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "refugee-attraction",
+     "value": -0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "galactic-wonders",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "galactic-wonders"
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "mega-engineering"
+     },
+     {
+      "op": "built-megastructure",
+      "value": true
+     }
+    ]
+   },
+   "weight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "peaceful"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "rational"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-rational"
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "grasp-the-void",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "grasp-the-void"
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 0
+     }
+    ]
+   },
+   "weight": {
+    "base": 3,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-civic",
+       "value": "inwards-perfection"
+      }
+     },
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "starbase-capacity",
+     "value": 5
+    },
+    {
+     "key": "attunement:composer",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "hive-worlds",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "hive-worlds"
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "climate-restoration"
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "attunement:composer",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "imperial-prerogative",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "imperial-prerogative"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "megacorp",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 15,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "owned-planets",
+       "cmp": "<",
+       "value": 5
+      }
+     },
+     {
+      "factor": 0.1,
+      "when": {
+       "op": "owned-planets",
+       "cmp": "<",
+       "value": 7
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "owned-planets",
+       "cmp": ">",
+       "value": 20
+      }
+     },
+     {
+      "factor": 5,
+      "when": {
+       "op": "owned-planets",
+       "cmp": ">",
+       "value": 40
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "empire-size:colonies",
+       "value": -0.25
+      },
+      {
+       "key": "leader-cap:official",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "job-output:ruler",
+       "value": 0.15
+      },
+      {
+       "key": "leader-cap:official",
+       "value": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interstellar-dominion",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-ascension-perk",
+     "value": "interstellar-dominion"
+    }
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "insular"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-insular"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "peaceful"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-peaceful"
+          }
+         ]
+        },
+        {
+         "op": "years-passed",
+         "cmp": ">",
+         "value": 40
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "machine-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "become-the-crisis"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "colossus"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "claim-cost",
+       "value": -0.2
+      },
+      {
+       "key": "empire-size:systems",
+       "value": -0.25
+      },
+      {
+       "key": "attunement:eater",
+       "value": 30
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "waystation-influence-cost",
+       "value": -0.2
+      },
+      {
+       "key": "waystation-stockpile-capacity",
+       "value": 0.15
+      },
+      {
+       "key": "attunement:eater",
+       "value": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lord-of-war",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "lord-of-war"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "regular-empire",
+        "value": true
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-tactical-algorithms"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "martial"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-martial"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "megacorp",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "diplomatic-weight:fleet",
+     "value": 0.25
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "machine-worlds",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "machine-worlds"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-technology",
+        "value": "climate-restoration"
+       },
+       {
+        "op": "has-origin",
+        "value": "machine"
+       }
+      ]
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-servitor"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "attunement:instrument",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "master-builders",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "master-builders"
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     },
+     {
+      "op": "has-technology",
+      "value": "mega-engineering"
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "has-ascension-perk",
+        "value": "galactic-wonders"
+       }
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "peaceful"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ascension-perk",
+       "value": "galactic-wonders"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "megastructure-build-speed",
+     "value": 0.5
+    },
+    {
+     "key": "megastructure-limit",
+     "value": 1
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "mastery-of-nature",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-ascension-perk",
+     "value": "mastery-of-nature"
+    }
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-origin",
+       "value": "shattered-ring"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "years-passed",
+         "cmp": ">",
+         "value": 40
+        },
+        {
+         "op": "owned-planets",
+         "cmp": "<",
+         "value": 5
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "years-passed",
+         "cmp": ">",
+         "value": 80
+        },
+        {
+         "op": "owned-planets",
+         "cmp": "<",
+         "value": 10
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "attunement:instrument",
+     "value": 30
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "attunement:instrument",
+       "value": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mechromancy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "mechromancy"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 4,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-servitor"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-assimilator"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-personality",
+       "value": "exterminators"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "attunement:eater",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "mind-over-matter",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-origin",
+         "value": "evolutionary-predators"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-origin",
+         "value": "mindwardens"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "natural-design"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "engineered-evolution"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "the-flesh-is-weak"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "synthetic-evolution"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "synthetic-age"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        }
+       ]
+      }
+     },
+     {
+      "op": "num-tradition-trees",
+      "cmp": "<",
+      "value": 7
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-origin",
+       "value": "unplugged"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-origin",
+       "value": "shroud-forged"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 500,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "devout"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-devout"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ascension-perk",
+       "value": "become-the-crisis"
+      }
+     },
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "devout"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-devout"
+           }
+          ]
+         }
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "gestalt",
+          "value": true
+         }
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "has-origin",
+       "value": "mindwardens"
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "nihilistic-acquisition",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "nihilistic-acquisition"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "barbaric-despoilers"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "order"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-order"
+       },
+       {
+        "op": "has-ethic",
+        "value": "insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "collective"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "has-behaviour",
+        "value": "slaver"
+       }
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "inwards-perfection"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "one-vision",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-ascension-perk",
+     "value": "one-vision"
+    }
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "order"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "devout"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-devout"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.1
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 30
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "government-ethic-attraction",
+       "value": 0.5
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "gestalt",
+      "value": true
+     },
+     "mode": "add",
+     "modifiers": [
+      {
+       "key": "ascension-cost",
+       "value": -0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "organo-machine-interfacing",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "evolutionary-predators"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "natural-design"
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "engineered-evolution"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "num-tradition-trees",
+      "cmp": "<",
+      "value": 7
+     }
+    ]
+   },
+   "weight": {
+    "base": 500,
+    "modifiers": []
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "organo-machine-interfacing-assimilator",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "has-civic",
+      "value": "machine-assimilator"
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "synthetic-age"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "num-tradition-trees",
+      "cmp": "<",
+      "value": 7
+     }
+    ]
+   },
+   "weight": {
+    "base": 500,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-civic",
+       "value": "machine-assimilator"
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "shared-destiny",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "shared-destiny"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 2
+    },
+    {
+     "key": "attunement:instrument",
+     "value": 30
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "envoys",
+       "value": 2
+      },
+      {
+       "key": "attunement:instrument",
+       "value": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "synthetic-age",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "natural-design"
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "organo-machine-interfacing-assimilator"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "num-tradition-trees",
+      "cmp": "<",
+      "value": 7
+     }
+    ]
+   },
+   "weight": {
+    "base": 500,
+    "modifiers": [
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "has-civic",
+       "value": "machine-assimilator"
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "synthetic-evolution",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "machine-empire",
+         "value": true
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-origin",
+         "value": "evolutionary-predators"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        },
+        {
+         "op": "has-tradition",
+         "value": "cybernetics-adopt"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "natural-design"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "augmentation-bazaars"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "galvanic-symbiosis"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-galvanic-symbiosis"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "corporate-galvanic-symbiosis"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-galvanic-symbiosis"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 1
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "engineered-evolution"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "the-flesh-is-weak"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "num-tradition-trees",
+      "cmp": "<",
+      "value": 7
+     }
+    ]
+   },
+   "weight": {
+    "base": 500,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-origin",
+       "value": "mechanists"
+      }
+     },
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "rational"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-rational"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-policy-flag",
+         "value": "ai-outlawed"
+        },
+        {
+         "op": "has-policy-flag",
+         "value": "robots-outlawed"
+        },
+        {
+         "op": "has-origin",
+         "value": "necrophage"
+        },
+        {
+         "op": "has-origin",
+         "value": "clone-army"
+        },
+        {
+         "op": "has-origin",
+         "value": "overtuned"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "idyllic-bloom"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-idyllic-bloom"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "technological-ascendancy",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-ascension-perk",
+     "value": "technological-ascendancy"
+    }
+   },
+   "weight": {
+    "base": 40,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "rational"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-rational"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "rare-tech-draw-chance",
+     "value": 0.5
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "the-flesh-is-weak",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "engineered-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "the-flesh-is-weak"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "organo-machine-interfacing-assimilator"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-evolution"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "synthetic-age"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "cybernetic-creed"
+        },
+        {
+         "op": "has-origin",
+         "value": "synthetic-fertility"
+        },
+        {
+         "op": "has-origin",
+         "value": "evolutionary-predators"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "natural-design"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "num-ascension-perks",
+        "cmp": ">",
+        "value": 1
+       },
+       {
+        "op": "has-origin",
+        "value": "cybernetic-creed"
+       },
+       {
+        "op": "has-origin",
+        "value": "unplugged"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "engineered-evolution"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        },
+        {
+         "op": "has-origin",
+         "value": "shroudwalker-apprentice"
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "synthetic-evolution"
+      }
+     },
+     {
+      "op": "num-tradition-trees",
+      "cmp": "<",
+      "value": 7
+     }
+    ]
+   },
+   "weight": {
+    "base": 500,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "rational"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-rational"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "rational"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-rational"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "modifiers": [],
+   "variants": []
+  },
+  {
+   "id": "transcendent-learning",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-ascension-perk",
+     "value": "transcendent-learning"
+    }
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "leader-cap:scientist",
+     "value": 2
+    },
+    {
+     "key": "leader-xp",
+     "value": 0.25
+    },
+    {
+     "key": "leader-upkeep",
+     "value": -0.15
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "universal-transactions",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "universal-transactions"
+      }
+     },
+     {
+      "op": "megacorp",
+      "value": true
+     }
+    ]
+   },
+   "weight": {
+    "base": 20,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "leader-cap:official",
+     "value": 1
+    },
+    {
+     "key": "branch-office-cost",
+     "value": -0.15
+    },
+    {
+     "key": "attunement:instrument",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "voidborn",
+   "possible": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "habitat-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "arkship-tier-2"
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "peaceful"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     },
+     {
+      "factor": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-origin",
+         "value": "toxic-knights"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "void-hive"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "habitat-district-cap",
+     "value": 2
+    },
+    {
+     "key": "megastructure-cost:habitat",
+     "value": -0.2
+    }
+   ],
+   "variants": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "mode": "replace",
+     "modifiers": [
+      {
+       "key": "district-cap-class:ark",
+       "value": 2
+      },
+      {
+       "key": "habitability:ark",
+       "value": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world-shaper",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "world-shaper"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "hive-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "machine-empire",
+         "value": true
+        }
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-servitor"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-assimilator"
+       }
+      ]
+     },
+     {
+      "op": "has-technology",
+      "value": "climate-restoration"
+     },
+     {
+      "op": "num-ascension-perks",
+      "cmp": ">",
+      "value": 0
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-origin",
+         "value": "shattered-ring"
+        },
+        {
+         "op": "has-ethic",
+         "value": "collective"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 100,
+      "when": {
+       "op": "has-origin",
+       "value": "life-seeded"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "terraform-cost",
+     "value": -0.25
+    },
+    {
+     "key": "attunement:composer",
+     "value": 30
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "xeno-compatibility",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ascension-perk",
+       "value": "xeno-compatibility"
+      }
+     },
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       }
+      ]
+     },
+     {
+      "op": "has-technology",
+      "value": "gene-tailoring"
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "open"
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-open"
+      }
+     }
+    ]
+   },
+   "modifiers": [
+    {
+     "key": "migration-pull",
+     "value": 0.33
+    },
+    {
+     "key": "refugee-attraction",
+     "value": 1
+    },
+    {
+     "key": "attunement:composer",
+     "value": 30
+    }
+   ],
+   "variants": []
+  }
+ ],
+ "constants": [
+  {
+   "traditionCostTradition": 8,
+   "traditionCostTraditionExp": 1.8,
+   "empireSizeTraditionCostPenalty": 0.002,
+   "ascensionPerksSlots": 8,
+   "planetAscensionStartingPoint": 3,
+   "planetAscensionMin": 0,
+   "planetAscensionCompletionBonus": 4,
+   "planetAscensionHardCap": 10,
+   "planetAscensionSprawlScale": 10.0,
+   "planetAscensionSumScale": 0.6,
+   "planetAscensionSprawlModifier": -0.05,
+   "planetAscensionModifierScale": 0.1,
+   "planetaryAscensionCostReductionMin": 0.1,
+   "planetaryAscensionAllowedSpending": 0.1,
+   "traditionBaseCost": 100,
+   "geneticTraitPoints": 2,
+   "ascensionMigrationPull": 0.25,
+   "virtualityDistrictTiers": [
+    1,
+    5,
+    10
+   ]
+  }
+ ]
+}

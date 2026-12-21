@@ -1,0 +1,6 @@
+import type { GameState } from "@/model/starreach/state/types"
+
+export type ActorQuery = {
+	state: GameState
+	empire: number
+}

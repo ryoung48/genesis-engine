@@ -1,0 +1,19 @@
+{
+ "constants": [
+  {
+   "victoryYearDefault": 300,
+   "victoryYearMax": 1050,
+   "victoryYearMin": 100,
+   "scoreNoEconomy": 5000,
+   "scoreEconomicPower": 1,
+   "scoreTechPower": 0.25,
+   "scoreMilitaryPower": 0.0,
+   "scorePops": 0.02,
+   "scorePlanets": 50,
+   "scoreSystems": 10,
+   "scoreSubjects": 0.5,
+   "scoreFederationMembers": 0.1,
+   "scoreCrisisKills": 10
+  }
+ ]
+}

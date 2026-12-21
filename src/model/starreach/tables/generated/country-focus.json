@@ -1,0 +1,5017 @@
+{
+ "categories": [
+  {
+   "id": "exploration",
+   "switchCost": {
+    "unity": 50
+   },
+   "startingWeight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-rational"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-ethic",
+       "value": "rational"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "galactic-curators"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "corporate-galactic-curators"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-galactic-curators"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-galactic-curators"
+        }
+       ]
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "crowdsourcing"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "corporate-crowdsourcing"
+        }
+       ]
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "memory-vault"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "memory-vault-corporate"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "memory-vault-machine"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "memory-vault-hive"
+        }
+       ]
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "technocracy"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "conquest",
+   "switchCost": {
+    "unity": 50
+   },
+   "startingWeight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-martial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-ethic",
+       "value": "martial"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "barbaric-despoilers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "crusader-spirit"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "crusader-spirit-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "citizen-service"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "distinguished-admiralty"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "nationalistic-zeal"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "warrior-culture"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "private-military-companies"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "hive-strength-of-legions"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-tactical-algorithms"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-warbots"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "development",
+   "switchCost": {
+    "unity": 50
+   },
+   "startingWeight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "add": 100,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-open"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-ethic",
+       "value": "open"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "megacorp",
+       "value": true
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "crafters"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "corporate-crafters"
+        }
+       ]
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "diplomatic-corps"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "hive-empath"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "hive-familiar-face"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-astromining-drones"
+      }
+     },
+     {
+      "add": 10,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "machine-spybots"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "core-100",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "planet_building_built",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-102",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "first_colony_finished",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-104",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "mining_station_built",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-108",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "starbase_module_built",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-110",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "starbase_building_built",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-112",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "num_tradition_categories",
+    "cmp": ">",
+    "value": 0
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-114",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_activated_edict",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-116",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_agendas_completed",
+    "cmp": ">=",
+    "value": 3
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-118",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_goal_stockpile_energy",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-120",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_goal_stockpile_minerals",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-122",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_goal_stockpile_food",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-124",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_goal_stockpile_consumer_goods",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-126",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_goal_stockpile_alloys",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-127",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "built_hive_district",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-128",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "built_city_district",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "hive-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-129",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "built_nexus_district",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-132",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "built_generator_district",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-134",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "built_mining_district",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-136",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "built_farming_district",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "core-139",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_established_branch_office",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "megacorp",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": [
+    "core_focus_139_completed"
+   ]
+  },
+  {
+   "id": "core-140",
+   "category": "core",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "contract_completed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "nomadic",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    },
+    {
+     "category": "conquest",
+     "amount": 10
+    },
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": [
+    "core_focus_140_completed"
+   ]
+  },
+  {
+   "id": "core-300",
+   "category": "core",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "contract_completed",
+    "cmp": ">=",
+    "value": 3
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "focus-metric",
+      "name": "core_focus_140_completed",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 50
+    },
+    {
+     "category": "conquest",
+     "amount": 50
+    },
+    {
+     "category": "exploration",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "core_focus_300_completed"
+   ]
+  },
+  {
+   "id": "core-400",
+   "category": "core",
+   "tier": 4,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "contract_completed",
+    "cmp": ">=",
+    "value": 7
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "focus-metric",
+      "name": "core_focus_300_completed",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 100
+    },
+    {
+     "category": "conquest",
+     "amount": 100
+    },
+    {
+     "category": "exploration",
+     "amount": 100
+    }
+   ],
+   "raises": [
+    "core_focus_400_completed"
+   ]
+  },
+  {
+   "id": "core-500",
+   "category": "core",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "contract_completed",
+    "cmp": ">=",
+    "value": 15
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "focus-metric",
+      "name": "core_focus_400_completed",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 200
+    },
+    {
+     "category": "conquest",
+     "amount": 200
+    },
+    {
+     "category": "exploration",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-100",
+   "category": "exploration",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "first_anomaly_finished",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-105",
+   "category": "exploration",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "first_system_survey_finished",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-110",
+   "category": "exploration",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "first_special_project_finished",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-120",
+   "category": "exploration",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "research_option_added",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-125",
+   "category": "exploration",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "hired_scientist",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-200",
+   "category": "exploration",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "first_archaeology_site_finished",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-205",
+   "category": "exploration",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "scientist_level_up",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 25
+    }
+   ],
+   "raises": [
+    "exploration_focus_205_completed"
+   ]
+  },
+  {
+   "id": "exploration-215",
+   "category": "exploration",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "scientist_governor_assigned",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-225",
+   "category": "exploration",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_research_pact",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-305",
+   "category": "exploration",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "curator_insight_obtained",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-valid-civic",
+       "value": "fanatic-purifiers"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "machine-terminator"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "hive-devouring-swarm"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "scorched-earth"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "hive-scorched-earth"
+      }
+     ]
+    }
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 50
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-310",
+   "category": "exploration",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "num_active_research_labs",
+    "cmp": ">=",
+    "value": 5
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 50
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-320",
+   "category": "exploration",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "scientist_level_4",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "focus-metric",
+    "name": "exploration_focus_205_completed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "exploration_focus_320_completed"
+   ]
+  },
+  {
+   "id": "exploration-325",
+   "category": "exploration",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_terraformed_worlds",
+    "cmp": ">=",
+    "value": 3
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "species-archetype",
+         "value": "lithoid"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 50
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-400",
+   "category": "exploration",
+   "tier": 4,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "num_repeatable_techs",
+    "cmp": ">",
+    "value": 0
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-405",
+   "category": "exploration",
+   "tier": 4,
+   "achievement": {
+    "op": "or",
+    "args": [
+     {
+      "op": "focus-metric",
+      "name": "conquered_fallen_empire_world",
+      "cmp": ">=",
+      "value": 1
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-affluence-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-nourishment-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-fabricator-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-singularity-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-forge-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-dome-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-fortress-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-administration-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-assembly-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-clinic-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-security-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-market-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-silo-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-entertainment-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-lab-1"
+     },
+     {
+      "op": "has-technology",
+      "value": "fe-mine-1"
+     }
+    ]
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-420",
+   "category": "exploration",
+   "tier": 4,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "level_5_scientist",
+    "cmp": ">=",
+    "value": 3
+   },
+   "possible": {
+    "op": "focus-metric",
+    "name": "exploration_focus_320_completed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-500",
+   "category": "exploration",
+   "tier": 5,
+   "achievement": {
+    "op": "or",
+    "args": [
+     {
+      "op": "focus-metric",
+      "name": "built_think_tank",
+      "cmp": ">=",
+      "value": 1
+     },
+     {
+      "op": "focus-metric",
+      "name": "built_think_tank_contingency",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-505",
+   "category": "exploration",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "research_income_1000",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-510",
+   "category": "exploration",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_activated_relics",
+    "cmp": ">=",
+    "value": 10
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "exploration-600",
+   "category": "exploration",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "encountered_leviathan",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "exploration",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-100",
+   "category": "conquest",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "hired_commander",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-105",
+   "category": "conquest",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "starbase_expanded",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-110",
+   "category": "conquest",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_built_corvettes",
+    "cmp": ">=",
+    "value": 5
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-civic",
+     "value": "beastmasters"
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-115",
+   "category": "conquest",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_built_platforms",
+    "cmp": ">=",
+    "value": 3
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-120",
+   "category": "conquest",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_declared_rival",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "machine-assimilator"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-125",
+   "category": "conquest",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_won_space_battle",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-200",
+   "category": "conquest",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "new_weapon_1",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-205",
+   "category": "conquest",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "commander_level_up",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 25
+    }
+   ],
+   "raises": [
+    "conquest_focus_205_completed"
+   ]
+  },
+  {
+   "id": "conquest-210",
+   "category": "conquest",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_built_destroyers",
+    "cmp": ">=",
+    "value": 20
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-civic",
+     "value": "beastmasters"
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-215",
+   "category": "conquest",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_declared_war",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-220",
+   "category": "conquest",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "commander_governor_assigned",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-300",
+   "category": "conquest",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "commander_level_4",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "focus-metric",
+    "name": "conquest_focus_205_completed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "conquest_focus_300_completed"
+   ]
+  },
+  {
+   "id": "conquest-305",
+   "category": "conquest",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_won_war",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "focus-metric",
+    "name": "conquest_focus_205_completed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "conquest_focus_300_completed"
+   ]
+  },
+  {
+   "id": "conquest-310",
+   "category": "conquest",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "hired_mercenaries",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "conquest_focus_300_completed"
+   ]
+  },
+  {
+   "id": "conquest-315",
+   "category": "conquest",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_built_armies",
+    "cmp": ">=",
+    "value": 10
+   },
+   "possible": {
+    "op": "focus-metric",
+    "name": "conquest_focus_205_completed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "conquest_focus_300_completed"
+   ]
+  },
+  {
+   "id": "conquest-320",
+   "category": "conquest",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_forced_planet_surrender",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-valid-civic",
+       "value": "fanatic-purifiers"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "machine-terminator"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "hive-devouring-swarm"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "scorched-earth"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "hive-scorched-earth"
+      }
+     ]
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "conquest_focus_300_completed"
+   ]
+  },
+  {
+   "id": "conquest-325",
+   "category": "conquest",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_conquered_homeworld",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "conquest_focus_300_completed"
+   ]
+  },
+  {
+   "id": "conquest-400",
+   "category": "conquest",
+   "tier": 4,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "level_5_commander",
+    "cmp": ">=",
+    "value": 3
+   },
+   "possible": {
+    "op": "focus-metric",
+    "name": "conquest_focus_300_completed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-420",
+   "category": "conquest",
+   "tier": 4,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "defeated_fallen_empire",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "num-ascension-perks",
+    "cmp": ">=",
+    "value": 4
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-500",
+   "category": "conquest",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "build_mega_shipyard",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-505",
+   "category": "conquest",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "conquest_subjects",
+    "cmp": ">=",
+    "value": 3
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-510",
+   "category": "conquest",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_conquered_worlds",
+    "cmp": ">=",
+    "value": 10
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-520",
+   "category": "conquest",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "formed_mercenaries",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "conquest_focus_300_completed"
+   ]
+  },
+  {
+   "id": "conquest-525",
+   "category": "conquest",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_built_battleship",
+    "cmp": ">=",
+    "value": 10
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-civic",
+     "value": "beastmasters"
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 50
+    }
+   ],
+   "raises": [
+    "conquest_focus_300_completed"
+   ]
+  },
+  {
+   "id": "conquest-530",
+   "category": "conquest",
+   "tier": 4,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_built_titans",
+    "cmp": ">=",
+    "value": 2
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-civic",
+     "value": "beastmasters"
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "conquest-535",
+   "category": "conquest",
+   "tier": 4,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "focus_built_juggernaut",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-civic",
+     "value": "beastmasters"
+    }
+   },
+   "progress": [
+    {
+     "category": "conquest",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-100",
+   "category": "development",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "had_first_contact",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-105",
+   "category": "development",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "pop_amount",
+    "cmp": ">=",
+    "value": 7000
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "has-valid-civic",
+     "value": "corporate-deep-sleep"
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-105_1",
+   "category": "development",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "pop_amount",
+    "cmp": ">=",
+    "value": 10000
+   },
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "corporate-deep-sleep"
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-110",
+   "category": "development",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_promoted_faction",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "years-passed",
+          "cmp": ">",
+          "value": 10
+         },
+         {
+          "op": "focus-metric",
+          "name": "had_first_contact",
+          "cmp": ">=",
+          "value": 1
+         }
+        ]
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "parliamentary-system"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "media-conglomerate"
+       },
+       {
+        "op": "has-origin",
+        "value": "broken-shackles"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-125",
+   "category": "development",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "income_minerals",
+    "cmp": ">=",
+    "value": 50
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-130",
+   "category": "development",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_good_relationships",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-135",
+   "category": "development",
+   "tier": 1,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "hired_official",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 10
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-200",
+   "category": "development",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_non_aggression_pact",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-205",
+   "category": "development",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_defensive_pact",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-215",
+   "category": "development",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "official_governor_assigned",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-220",
+   "category": "development",
+   "tier": 2,
+   "achievement": {
+    "op": "community-member",
+    "value": true
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-230",
+   "category": "development",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "official_level_up",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 25
+    }
+   ],
+   "raises": [
+    "development_focus_230_completed"
+   ]
+  },
+  {
+   "id": "development-235",
+   "category": "development",
+   "tier": 2,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "completed_contract_harvest_resource",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 25
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-310",
+   "category": "development",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "num_unique_species",
+    "cmp": ">=",
+    "value": 3
+   },
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 50
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-315",
+   "category": "development",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "federation_formed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "focus-metric",
+    "name": "can_form_federation",
+    "cmp": ">=",
+    "value": 1
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 50
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-320",
+   "category": "development",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "joined_council",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "community-member",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 50
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-330",
+   "category": "development",
+   "tier": 3,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "branch_offices_established",
+    "cmp": ">=",
+    "value": 10
+   },
+   "possible": {
+    "op": "focus-metric",
+    "name": "core_focus_139_completed",
+    "cmp": ">=",
+    "value": 1
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 50
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-400",
+   "category": "development",
+   "tier": 4,
+   "achievement": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-federation",
+      "value": true
+     },
+     {
+      "op": "focus-metric",
+      "name": "federation_level_5",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "possible": {
+    "op": "has-federation",
+    "value": true
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-405",
+   "category": "development",
+   "tier": 4,
+   "achievement": {
+    "op": "or",
+    "args": [
+     {
+      "op": "focus-metric",
+      "name": "built_dyson_sphere",
+      "cmp": ">=",
+      "value": 1
+     },
+     {
+      "op": "focus-metric",
+      "name": "built_dyson_sphere_swarm",
+      "cmp": ">=",
+      "value": 1
+     },
+     {
+      "op": "focus-metric",
+      "name": "built_dyson_sphere_contingency",
+      "cmp": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-410",
+   "category": "development",
+   "tier": 4,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_ring_world",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 100
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-500",
+   "category": "development",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_assembly",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-505",
+   "category": "development",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "income_consumer_goods",
+    "cmp": ">=",
+    "value": 3000
+   },
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "gestalt",
+     "value": true
+    }
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  },
+  {
+   "id": "development-510",
+   "category": "development",
+   "tier": 5,
+   "achievement": {
+    "op": "focus-metric",
+    "name": "has_excellent_relations",
+    "cmp": ">=",
+    "value": 1
+   },
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   },
+   "progress": [
+    {
+     "category": "development",
+     "amount": 200
+    }
+   ],
+   "raises": []
+  }
+ ],
+ "rewards": [
+  {
+   "id": "exploration-1",
+   "category": "exploration",
+   "cost": 45,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "automated-exploration"
+    }
+   ]
+  },
+  {
+   "id": "exploration-2",
+   "category": "exploration",
+   "cost": 60,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "basic-science-lab-2"
+    }
+   ]
+  },
+  {
+   "id": "exploration-3",
+   "category": "exploration",
+   "cost": 75,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "administrative-ai"
+    }
+   ]
+  },
+  {
+   "id": "exploration-4",
+   "category": "exploration",
+   "cost": 90,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "hyper-drive-2"
+    }
+   ]
+  },
+  {
+   "id": "exploration-5",
+   "category": "exploration",
+   "cost": 105,
+   "options": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "tech": "planetary-engineering"
+    },
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "tech": "terrestrial-sculpting"
+    }
+   ]
+  },
+  {
+   "id": "exploration-6",
+   "category": "exploration",
+   "cost": 120,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "self-aware-logic"
+    }
+   ]
+  },
+  {
+   "id": "exploration-7",
+   "category": "exploration",
+   "cost": 135,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "hyper-drive-3"
+    }
+   ]
+  },
+  {
+   "id": "exploration-8",
+   "category": "exploration",
+   "cost": 150,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "basic-science-lab-3"
+    }
+   ]
+  },
+  {
+   "id": "exploration-9",
+   "category": "exploration",
+   "cost": 165,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "sapient-ai"
+    }
+   ]
+  },
+  {
+   "id": "exploration-10",
+   "category": "exploration",
+   "cost": 180,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "jump-drive-1"
+    }
+   ]
+  },
+  {
+   "id": "conquest-1",
+   "category": "conquest",
+   "cost": 45,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "doctrine-navy-size-1"
+    }
+   ]
+  },
+  {
+   "id": "conquest-2",
+   "category": "conquest",
+   "cost": 60,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "combat-computers-1"
+    }
+   ]
+  },
+  {
+   "id": "conquest-3",
+   "category": "conquest",
+   "cost": 75,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "doctrine-fleet-size-1"
+    }
+   ]
+  },
+  {
+   "id": "conquest-4",
+   "category": "conquest",
+   "cost": 90,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "destroyers"
+    }
+   ]
+  },
+  {
+   "id": "conquest-5",
+   "category": "conquest",
+   "cost": 105,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "doctrine-navy-size-2"
+    }
+   ]
+  },
+  {
+   "id": "conquest-6",
+   "category": "conquest",
+   "cost": 120,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "doctrine-fleet-size-2"
+    }
+   ]
+  },
+  {
+   "id": "conquest-7",
+   "category": "conquest",
+   "cost": 135,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "cruisers"
+    }
+   ]
+  },
+  {
+   "id": "conquest-8",
+   "category": "conquest",
+   "cost": 150,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "combat-computers-2"
+    }
+   ]
+  },
+  {
+   "id": "conquest-9",
+   "category": "conquest",
+   "cost": 165,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "battleships"
+    }
+   ]
+  },
+  {
+   "id": "conquest-10",
+   "category": "conquest",
+   "cost": 180,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "existential-campaigns"
+    }
+   ]
+  },
+  {
+   "id": "development-1",
+   "category": "development",
+   "cost": 45,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "planetary-unification"
+    }
+   ]
+  },
+  {
+   "id": "development-2",
+   "category": "development",
+   "cost": 60,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "adaptive-bureaucracy"
+    }
+   ]
+  },
+  {
+   "id": "development-3",
+   "category": "development",
+   "cost": 75,
+   "options": [
+    {
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-valid-civic",
+              "value": "fanatic-purifiers"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "machine-terminator"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "hive-devouring-swarm"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "scorched-earth"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "hive-scorched-earth"
+             }
+            ]
+           }
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "has-valid-civic",
+            "value": "inwards-perfection"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "op": "has-origin",
+        "value": "endbringers"
+       }
+      ]
+     },
+     "tech": "colonial-centralization"
+    },
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "and",
+          "args": [
+           {
+            "op": "not",
+            "arg": {
+             "op": "or",
+             "args": [
+              {
+               "op": "has-valid-civic",
+               "value": "fanatic-purifiers"
+              },
+              {
+               "op": "has-valid-civic",
+               "value": "machine-terminator"
+              },
+              {
+               "op": "has-valid-civic",
+               "value": "hive-devouring-swarm"
+              },
+              {
+               "op": "has-valid-civic",
+               "value": "scorched-earth"
+              },
+              {
+               "op": "has-valid-civic",
+               "value": "hive-scorched-earth"
+              }
+             ]
+            }
+           },
+           {
+            "op": "not",
+            "arg": {
+             "op": "has-valid-civic",
+             "value": "inwards-perfection"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "op": "has-origin",
+         "value": "endbringers"
+        }
+       ]
+      }
+     },
+     "tech": "federation-code"
+    }
+   ]
+  },
+  {
+   "id": "development-4",
+   "category": "development",
+   "cost": 90,
+   "options": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "tech": "arkship-construction"
+    },
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "tech": "starbase-3"
+    }
+   ]
+  },
+  {
+   "id": "development-5",
+   "category": "development",
+   "cost": 105,
+   "options": [
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-valid-civic",
+              "value": "fanatic-purifiers"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "machine-terminator"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "hive-devouring-swarm"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "scorched-earth"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "hive-scorched-earth"
+             }
+            ]
+           }
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "has-valid-civic",
+            "value": "inwards-perfection"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "op": "gestalt",
+        "value": true
+       }
+      ]
+     },
+     "tech": "autonomous-agents"
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-valid-civic",
+              "value": "fanatic-purifiers"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "machine-terminator"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "hive-devouring-swarm"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "scorched-earth"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "hive-scorched-earth"
+             }
+            ]
+           }
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "has-valid-civic",
+            "value": "inwards-perfection"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "gestalt",
+         "value": true
+        }
+       }
+      ]
+     },
+     "tech": "artificial-moral-codes"
+    },
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "and",
+            "args": [
+             {
+              "op": "not",
+              "arg": {
+               "op": "or",
+               "args": [
+                {
+                 "op": "has-valid-civic",
+                 "value": "fanatic-purifiers"
+                },
+                {
+                 "op": "has-valid-civic",
+                 "value": "machine-terminator"
+                },
+                {
+                 "op": "has-valid-civic",
+                 "value": "hive-devouring-swarm"
+                },
+                {
+                 "op": "has-valid-civic",
+                 "value": "scorched-earth"
+                },
+                {
+                 "op": "has-valid-civic",
+                 "value": "hive-scorched-earth"
+                }
+               ]
+              }
+             },
+             {
+              "op": "not",
+              "arg": {
+               "op": "has-valid-civic",
+               "value": "inwards-perfection"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "op": "gestalt",
+           "value": true
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "not",
+           "arg": {
+            "op": "and",
+            "args": [
+             {
+              "op": "not",
+              "arg": {
+               "op": "or",
+               "args": [
+                {
+                 "op": "has-valid-civic",
+                 "value": "fanatic-purifiers"
+                },
+                {
+                 "op": "has-valid-civic",
+                 "value": "machine-terminator"
+                },
+                {
+                 "op": "has-valid-civic",
+                 "value": "hive-devouring-swarm"
+                },
+                {
+                 "op": "has-valid-civic",
+                 "value": "scorched-earth"
+                },
+                {
+                 "op": "has-valid-civic",
+                 "value": "hive-scorched-earth"
+                }
+               ]
+              }
+             },
+             {
+              "op": "not",
+              "arg": {
+               "op": "has-valid-civic",
+               "value": "inwards-perfection"
+              }
+             }
+            ]
+           }
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "gestalt",
+            "value": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "tech": "xeno-diplomacy"
+    }
+   ]
+  },
+  {
+   "id": "development-6",
+   "category": "development",
+   "cost": 120,
+   "options": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "tech": "effective-bureaucracy"
+    }
+   ]
+  },
+  {
+   "id": "development-7",
+   "category": "development",
+   "cost": 135,
+   "options": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "tech": "arkship-tier-2"
+    },
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "tech": "starbase-4"
+    }
+   ]
+  },
+  {
+   "id": "development-8",
+   "category": "development",
+   "cost": 150,
+   "options": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-valid-civic",
+            "value": "fanatic-purifiers"
+           },
+           {
+            "op": "has-valid-civic",
+            "value": "machine-terminator"
+           },
+           {
+            "op": "has-valid-civic",
+            "value": "hive-devouring-swarm"
+           },
+           {
+            "op": "has-valid-civic",
+            "value": "scorched-earth"
+           },
+           {
+            "op": "has-valid-civic",
+            "value": "hive-scorched-earth"
+           }
+          ]
+         }
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "has-valid-civic",
+          "value": "inwards-perfection"
+         }
+        }
+       ]
+      }
+     },
+     "tech": "galactic-administration"
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-valid-civic",
+           "value": "fanatic-purifiers"
+          },
+          {
+           "op": "has-valid-civic",
+           "value": "machine-terminator"
+          },
+          {
+           "op": "has-valid-civic",
+           "value": "hive-devouring-swarm"
+          },
+          {
+           "op": "has-valid-civic",
+           "value": "scorched-earth"
+          },
+          {
+           "op": "has-valid-civic",
+           "value": "hive-scorched-earth"
+          }
+         ]
+        }
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "has-valid-civic",
+         "value": "inwards-perfection"
+        }
+       }
+      ]
+     },
+     "tech": "xeno-relations"
+    }
+   ]
+  },
+  {
+   "id": "development-9",
+   "category": "development",
+   "cost": 165,
+   "options": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "tech": "arkship-tier-3"
+    },
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "tech": "starbase-5"
+    }
+   ]
+  },
+  {
+   "id": "development-10",
+   "category": "development",
+   "cost": 180,
+   "options": [
+    {
+     "when": {
+      "op": "nomadic",
+      "value": true
+     },
+     "tech": "arkship-planetary-refinery"
+    },
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "tech": "mega-engineering"
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "tierMin": 1,
+   "tierMax": 10,
+   "nextTierCoefficient": 0.49,
+   "costWaivedYears": 5
+  }
+ ],
+ "flagProviders": [
+  {
+   "flag": "planet_building_built",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "first_colony_finished",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_city_district",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_generator_district",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_mining_district",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_farming_district",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_hive_district",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_nexus_district",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_declared_war",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_won_war",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_declared_rival",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_non_aggression_pact",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_defensive_pact",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_research_pact",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "federation_formed",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "joined_council",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "had_first_contact",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "first_system_survey_finished",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "hired_scientist",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "hired_commander",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "hired_official",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "scientist_level_up",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "commander_level_up",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "official_level_up",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "scientist_level_4",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "commander_level_4",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "official_level_4",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "scientist_governor_assigned",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "commander_governor_assigned",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "official_governor_assigned",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "level_5_scientist",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "level_5_commander",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "level_5_official",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "pop_amount",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "num_unique_species",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "first_anomaly_finished",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "first_special_project_finished",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "first_archaeology_site_finished",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "research_option_added",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_activated_edict",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "num_tradition_categories",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "num_repeatable_techs",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "num_active_research_labs",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_built_platforms",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_built_armies",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_activated_relics",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_conquered_worlds",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "conquest_subjects",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_goal_stockpile_energy",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_goal_stockpile_minerals",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_goal_stockpile_food",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_goal_stockpile_consumer_goods",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_goal_stockpile_alloys",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "income_minerals",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "income_consumer_goods",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "research_income_1000",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "mining_station_built",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_dyson_sphere",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_dyson_sphere_swarm",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_ring_world",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_think_tank",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_assembly",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "build_mega_shipyard",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_dyson_sphere_contingency",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_dyson_sphere_contingency_swarm",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "built_think_tank_contingency",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_won_space_battle",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "new_weapon_1",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_promoted_faction",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "hired_mercenaries",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "formed_mercenaries",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "defeated_fallen_empire",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_excellent_relations",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_good_relationships",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "federation_level_5",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "starbase_module_built",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "starbase_building_built",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "starbase_expanded",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "can_form_federation",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "encountered_leviathan",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "conquered_fallen_empire_world",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "curator_insight_obtained",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "has_established_branch_office",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "branch_offices_established",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "contract_completed",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "completed_contract_harvest_resource",
+   "kind": "derived",
+   "source": ""
+  },
+  {
+   "flag": "focus_agendas_completed",
+   "kind": "event",
+   "source": "politics/council: agenda finished"
+  },
+  {
+   "flag": "focus_terraformed_worlds",
+   "kind": "event",
+   "source": "terraform: link completed"
+  },
+  {
+   "flag": "focus_built_corvettes",
+   "kind": "event",
+   "source": "fleets/yards: corvette launched"
+  },
+  {
+   "flag": "focus_built_destroyers",
+   "kind": "event",
+   "source": "fleets/yards: destroyer launched"
+  },
+  {
+   "flag": "focus_built_battleship",
+   "kind": "event",
+   "source": "fleets/yards: battleship launched"
+  },
+  {
+   "flag": "focus_built_titans",
+   "kind": "event",
+   "source": "fleets/yards: titan launched"
+  },
+  {
+   "flag": "focus_built_juggernaut",
+   "kind": "event",
+   "source": "fleets/yards: juggernaut launched"
+  },
+  {
+   "flag": "has_conquered_homeworld",
+   "kind": "event",
+   "source": "territory/transfer: capital system transferred"
+  },
+  {
+   "flag": "has_forced_planet_surrender",
+   "kind": "event",
+   "source": "armies/bombardment: bombarded colony has no defending armies"
+  }
+ ],
+ "weaponTechs": [
+  "mass-drivers-2",
+  "mass-drivers-3",
+  "mass-drivers-4",
+  "mass-drivers-5",
+  "archaeo-mass-drivers",
+  "kinetic-artillery-1",
+  "kinetic-artillery-2",
+  "mass-accelerator-1",
+  "mass-accelerator-2",
+  "archaeo-mass-accelerator",
+  "autocannons-1",
+  "autocannons-2",
+  "autocannons-3",
+  "nanite-autocannon",
+  "flak-batteries-1",
+  "flak-batteries-2",
+  "flak-batteries-3",
+  "nanite-flak-batteries",
+  "missiles-2",
+  "missiles-3",
+  "missiles-4",
+  "missiles-5",
+  "archaeo-missiles",
+  "swarmer-missiles-1",
+  "swarmer-missiles-2",
+  "torpedoes-1",
+  "torpedoes-2",
+  "torpedoes-3",
+  "lasers-2",
+  "lasers-3",
+  "lasers-4",
+  "lasers-5",
+  "archaeo-lasers",
+  "energy-lance-1",
+  "energy-lance-2",
+  "titans",
+  "archaeo-titan-beam",
+  "plasma-1",
+  "plasma-2",
+  "plasma-3",
+  "arc-emitter-1",
+  "arc-emitter-2",
+  "disruptors-1",
+  "disruptors-2",
+  "disruptors-3",
+  "energy-torpedoes-1",
+  "energy-torpedoes-2",
+  "pd-tracking-1",
+  "pd-tracking-2",
+  "pd-tracking-3",
+  "archaeo-point-defence",
+  "strike-craft-1",
+  "strike-craft-2",
+  "strike-craft-3",
+  "strike-craft-skrand",
+  "archaeo-strike-crafts",
+  "extradimensional-weapon-1",
+  "mining-drone-weapon-1",
+  "space-cloud-weapon-1",
+  "null-void-beam",
+  "amoeba-strike-craft-1",
+  "swarm-strike-craft-1",
+  "scourge-missile-1",
+  "space-whale-weapon-1",
+  "mandibles-2",
+  "mandibles-3",
+  "weaver-bio-healing-1",
+  "weaver-bio-healing-2",
+  "weaver-bio-healing-3",
+  "weaver-bio-healing-4",
+  "weaver-bio-healing-5",
+  "weaver-bio-healing-6",
+  "weaver-bio-confuser-1",
+  "weaver-bio-confuser-2",
+  "weaver-bio-confuser-3",
+  "weaver-bio-confuser-4",
+  "weaver-bio-confuser-5",
+  "weaver-bio-confuser-6",
+  "weaver-bio-anti-evasion-2",
+  "weaver-bio-anti-evasion-3",
+  "weaver-bio-anti-evasion-4",
+  "weaver-bio-anti-evasion-5",
+  "weaver-bio-anti-evasion-6",
+  "weaver-bio-evasion-2",
+  "weaver-bio-evasion-3",
+  "weaver-bio-evasion-4",
+  "weaver-bio-evasion-5",
+  "weaver-bio-evasion-6",
+  "weaver-bio-anti-fire-rate-1",
+  "weaver-bio-anti-fire-rate-2",
+  "weaver-bio-anti-fire-rate-3",
+  "weaver-bio-anti-fire-rate-4",
+  "weaver-bio-anti-fire-rate-5",
+  "weaver-bio-anti-fire-rate-6",
+  "weaver-bio-fire-rate-1",
+  "weaver-bio-fire-rate-2",
+  "weaver-bio-fire-rate-3",
+  "weaver-bio-fire-rate-4",
+  "weaver-bio-fire-rate-5",
+  "weaver-bio-fire-rate-6"
+ ]
+}

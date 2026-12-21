@@ -1,3 +1,4 @@
+import { HSL } from "@/model/shared/color/hsl"
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import type {
 	ColorDistanceParams,
@@ -126,7 +127,7 @@ function buildNationColorCandidates(
 				const sat = GRAPH_PARTITION.clamp01(baseSat + satOffset)
 				const light = GRAPH_PARTITION.clamp01(baseLight + lightOffset)
 				candidates.push(
-					GRAPH_PARTITION.hslToRgb({ h: hue * 360, s: sat, l: light }),
+					HSL.toRgb({ h: hue * 360, s: sat, l: light }),
 				)
 			}
 		}

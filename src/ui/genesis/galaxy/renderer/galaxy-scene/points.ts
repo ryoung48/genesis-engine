@@ -112,6 +112,12 @@ function colorForStar(
 	return color
 }
 
+export interface StarPointsInput
+	extends Pick<Galaxy, "numSystems" | "r_xy" | "r_edge" | "systemStarOffset"> {
+	isBlackHole: (star: number) => boolean
+	colorOf: (star: number) => THREE.Color
+}
+
 export interface GalaxyPointsResult {
 	points: THREE.Points
 	blackHolePoints: THREE.Points
@@ -130,14 +136,25 @@ export interface GalaxyPointsResult {
  * an RNG seed and walking the companion tree again for every one of a
  * galaxy's systems on the main thread just to read a color. */
 export function buildGalaxyPoints(galaxy: Galaxy): GalaxyPointsResult {
-	const {
-		numSystems,
-		r_xy,
-		r_edge,
-		systemStarOffset,
-		starSpectralClass,
-		starLuminosityClass,
-	} = galaxy
+	const { starSpectralClass, starLuminosityClass } = galaxy
+	return buildStarPoints({
+		numSystems: galaxy.numSystems,
+		r_xy: galaxy.r_xy,
+		r_edge: galaxy.r_edge,
+		systemStarOffset: galaxy.systemStarOffset,
+		isBlackHole: (star) =>
+			decodeSpectralClass(starSpectralClass[star]!) === "BH",
+		colorOf: (star) =>
+			colorForStar(
+				decodeSpectralClass(starSpectralClass[star]!),
+				decodeLuminosityClass(starLuminosityClass[star]!),
+			),
+	})
+}
+
+export function buildStarPoints(input: StarPointsInput): GalaxyPointsResult {
+	const { numSystems, r_xy, r_edge, systemStarOffset, isBlackHole, colorOf } =
+		input
 
 	const positions: number[] = []
 	const blackHolePositions: number[] = []
@@ -163,15 +180,11 @@ export function buildGalaxyPoints(galaxy: Galaxy): GalaxyPointsResult {
 		const end = systemStarOffset[i + 1]!
 		const n = end - start
 		for (let j = 0; j < n; j++) {
-			const spectralClass = decodeSpectralClass(starSpectralClass[start + j]!)
-			if (spectralClass === "BH") {
+			if (isBlackHole(start + j)) {
 				blackHolePositions.push(wx, wy, 0)
 				continue
 			}
-			const color = colorForStar(
-				spectralClass,
-				decodeLuminosityClass(starLuminosityClass[start + j]!),
-			)
+			const color = colorOf(start + j)
 			positions.push(wx, wy, 0)
 			colors.push(color.r, color.g, color.b)
 			baseCenters.push(wx, wy)

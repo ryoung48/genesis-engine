@@ -1,0 +1,2129 @@
+{
+ "origins": {
+  "arc-welders": "Arc Welders",
+  "broken-shackles": "Broken Shackles",
+  "clone-army": "Clone Army",
+  "cosmic-dawn": "Cosmic Dawn",
+  "cybernetic-creed": "Cybernetic Creed",
+  "default": "Prosperous Unification",
+  "default-nomads": "Voidfarers",
+  "doomsday": "Doomsday",
+  "endbringers": "Endbringers",
+  "evolutionary-predators": "Evolutionary Predators",
+  "fallen-empire": "Fallen Empire",
+  "fear-of-the-dark": "Fear of the Dark",
+  "forever-cruise": "Forever Cruise",
+  "fruitful": "Fruitful Partnership",
+  "galactic-doorstep": "Galactic Doorstep",
+  "heirs-of-the-khan": "Heirs of the Khan",
+  "legendary-leader": "Under One Rule",
+  "life-seeded": "Life-Seeded",
+  "lithoid": "Calamitous Birth",
+  "machine": "Resource Consolidation",
+  "mechanists": "Mechanist",
+  "mindwardens": "Mindwardens",
+  "necrophage": "Necrophage",
+  "none": "None",
+  "ocean-machines": "Subaquatic Machines",
+  "ocean-paradise": "Ocean Paradise",
+  "overtuned": "Overtuned",
+  "payback": "Payback",
+  "post-apocalyptic": "Post-Apocalyptic",
+  "post-apocalyptic-machines": "Radioactive Rovers",
+  "primal-calling": "Primal Calling",
+  "progenitor-hive": "Progenitor Hive",
+  "red-giant": "Red Giant",
+  "remnants": "Remnants",
+  "sacred-path": "The Sacred Path",
+  "shattered-ring": "Shattered Ring",
+  "shoulders-of-giants": "On the Shoulders of Giants",
+  "shroud-forged": "Shroud-Forged",
+  "shroudwalker-apprentice": "Teachers of the Shroud",
+  "star-slingshot": "Slingshot to the Stars",
+  "starlit-citadel": "Starlit Citadel",
+  "subterranean": "Subterranean",
+  "subterranean-machines": "Subterranean Machines",
+  "syncretic-evolution": "Syncretic Evolution",
+  "synthetic-fertility": "Synthetic Fertility",
+  "toxic-knights": "Knights of the Toxic God",
+  "treasure-hunters": "Treasure Hunters",
+  "tree-of-life": "Tree of Life",
+  "unplugged": "Hard Reset",
+  "void-dwellers": "Void Dwellers",
+  "void-machines": "Voidforged"
+ },
+ "ethics": {
+  "collective": "Gestalt Consciousness",
+  "devout": "Spiritualist",
+  "equality": "Egalitarian",
+  "fanatic-devout": "Fanatic Spiritualist",
+  "fanatic-equality": "Fanatic Egalitarian",
+  "fanatic-insular": "Fanatic Xenophobe",
+  "fanatic-martial": "Fanatic Militarist",
+  "fanatic-open": "Fanatic Xenophile",
+  "fanatic-order": "Fanatic Authoritarian",
+  "fanatic-peaceful": "Fanatic Pacifist",
+  "fanatic-rational": "Fanatic Materialist",
+  "insular": "Xenophobe",
+  "martial": "Militarist",
+  "open": "Xenophile",
+  "order": "Authoritarian",
+  "peaceful": "Pacifist",
+  "rational": "Materialist"
+ },
+ "authorities": {
+  "autocrat": "Dictatorial",
+  "corporate": "Corporate",
+  "council": "Oligarchic",
+  "dynastic": "Imperial",
+  "elected": "Democratic",
+  "hive": "Hive Mind",
+  "machine-mind": "Machine Intelligence"
+ },
+ "civics": {
+  "agrarian-idyll": "Agrarian Idyll",
+  "anarcho-tribalism": "Anarcho-Tribalism",
+  "ancient-caches-of-technology": "Ancient Caches of Technology",
+  "anglers": "Anglers",
+  "aristocratic-elite": "Aristocratic Elite",
+  "ascensionists": "Ascensionists",
+  "augmentation-bazaars": "Augmentation Bazaars",
+  "barbaric-despoilers": "Barbaric Despoilers",
+  "beacon-of-liberty": "Beacon of Liberty",
+  "beastmasters": "Beastmasters",
+  "brand-loyalty": "Brand Loyalty",
+  "byzantine-bureaucracy": "Byzantine Bureaucracy",
+  "caravan-masters": "Caravan Masters",
+  "caravan-masters-corporate": "Dynamic Logistics",
+  "catalytic-processing": "Catalytic Processing",
+  "chosen": "Chosen",
+  "citizen-service": "Citizen Service",
+  "civil-education": "Civil Education",
+  "corporate-anglers": "Trawling Operations",
+  "corporate-ascensionists": "Gigacorp",
+  "corporate-beastmasters": "Space Ranchers",
+  "corporate-catalytic-processing": "Catalytic Recyclers",
+  "corporate-chosen": "Chosen Executives",
+  "corporate-crafters": "Mastercraft Inc.",
+  "corporate-crowdsourcing": "Decentralized R&D",
+  "corporate-deep-sleep": "Frozen Assets",
+  "corporate-flight-schools": "Star Liner Academy",
+  "corporate-galactic-curators": "Antiquarian Expertise",
+  "corporate-galvanic-symbiosis": "Biometallic Cartel",
+  "corporate-genetic-identification": "Sequenced Securities",
+  "corporate-guided-sapience": "Astrogenesis Technologies",
+  "corporate-hedonism": "Corporate Hedonism",
+  "corporate-machine-anglers": "Maritime Robotics",
+  "corporate-relentless-industrialists": "Shareholder Values",
+  "corporate-scavengers": "Refurbishment Division",
+  "corporate-star-seekers": "Stellar Encounters Ltd",
+  "corporate-superstitious-beliefs": "Fortune Enterprise",
+  "corporate-toxic-baths": "Mutagenic Luxury",
+  "corporate-toxic-baths-individual-machine": "Luxury Lubrication Pools",
+  "corporate-world-forgers": "Planetary Architects",
+  "corvee-system": "Corvée System",
+  "crafters": "Masterful Crafters",
+  "criminal-heritage": "Criminal Heritage",
+  "crowdsourcing": "Crowdsourcing",
+  "crusader-spirit": "Crusader Spirit",
+  "crusader-spirit-corporate": "Letters of Marque",
+  "custodian-directives": "Custodian Matrix",
+  "cutthroat-politics": "Cutthroat Politics",
+  "death-cult": "Death Cult",
+  "death-cult-corporate": "Corporate Death Cult",
+  "deep-sleep": "Deep Sleep",
+  "diplomatic-corps": "Diplomatic Corps",
+  "distinguished-admiralty": "Distinguished Admiralty",
+  "dystopian-society": "Oppressive Autocracy",
+  "eager-explorers": "Eager Explorers",
+  "efficient-bureaucracy": "Efficient Bureaucracy",
+  "empire-in-decline": "Empire in Decline",
+  "entropy-drinkers": "Entropy Drinkers",
+  "entropy-drinkers-corporate": "Corporate Vampires",
+  "entropy-drinkers-hive-mind": "Parasitic Caste",
+  "entropy-drinkers-machine": "Energy Extractors",
+  "environmentalist": "Environmentalist",
+  "exalted-priesthood": "Exalted Priesthood",
+  "fanatic-purifiers": "Fanatic Purifiers",
+  "feudal-realm": "Feudal Society",
+  "flight-schools": "Flight Schools",
+  "franchising": "Franchising",
+  "free-haven": "Free Haven",
+  "free-traders": "Free Traders",
+  "functional-architecture": "Functional Architecture",
+  "galactic-curators": "Galactic Curators",
+  "galactic-sovereign": "Galactic Sovereign",
+  "galactic-sovereign-megacorp": "Corporate Sovereign",
+  "galvanic-symbiosis": "Galvanic Synthesis",
+  "genetic-identification": "Genetic Identification",
+  "gospel-of-the-masses": "Gospel of the Masses",
+  "great-khans-vision": "Great Khan's Vision",
+  "guided-sapience": "Genesis Guides",
+  "heroic-tales": "Heroic Past",
+  "hive-ascensionists": "Elevational Contemplations",
+  "hive-ascetic": "Ascetic",
+  "hive-beastmasters": "Wild Swarm",
+  "hive-bodysnatcher": "Bodysnatcher",
+  "hive-catalytic-processing": "Organic Reprocessing",
+  "hive-chosen": "Chosen Many",
+  "hive-cordyceptic-drones": "Cordyceptic Drones",
+  "hive-deep-sleep": "Alternating Torpor",
+  "hive-devouring-swarm": "Devouring Swarm",
+  "hive-divided-attention": "Divided Attention",
+  "hive-empath": "Empath",
+  "hive-familiar-face": "Familiar Face",
+  "hive-galactic-curators": "Caretaker Network",
+  "hive-galvanic-symbiosis": "Galvanic Symbiosis",
+  "hive-guided-sapience": "Genesis Symbiotes",
+  "hive-idyllic-bloom": "Mycorrhizal Ideal",
+  "hive-memorialist": "Memorialist",
+  "hive-natural-design": "Innate Design",
+  "hive-natural-neural-network": "Natural Neural Network",
+  "hive-one-mind": "One Mind",
+  "hive-pooled-knowledge": "Pooled Knowledge",
+  "hive-scorched-earth": "Pyromanic Instinct",
+  "hive-star-seekers": "Ever-Seeking Swarm",
+  "hive-stargazers": "Stargazers",
+  "hive-strength-of-legions": "Strength of Legions",
+  "hive-subspace-ephapse": "Subspace Ephapse",
+  "hive-subsumed-will": "Subsumed Will",
+  "hive-superstitious-beliefs": "Zodiac Nexus",
+  "hive-toxic-baths": "Permutation Pools",
+  "hive-upkeep-twister": "Autonomous Drones",
+  "hive-world-forgers": "Volcanic Nesting",
+  "idealistic-foundation": "Idealistic Foundation",
+  "idyllic-bloom": "Idyllic Bloom",
+  "imperial-cult": "Imperial Cult",
+  "indentured-assets": "Indentured Assets",
+  "individual-machine-predictive-analysis": "Static Research Analysis",
+  "individual-machine-replication": "Rapid Replicator",
+  "individual-machine-warbots": "Warbots",
+  "inwards-perfection": "Inward Perfection",
+  "lethargic-leadership": "Lethargic Leadership",
+  "machine-anglers": "Marine Machines",
+  "machine-ascensionists": "Elevational Hypotheses",
+  "machine-assimilator": "Driven Assimilator",
+  "machine-astromining-drones": "Astro-Mining Drones",
+  "machine-beastmasters": "Biodrones",
+  "machine-builder": "Constructobot",
+  "machine-built-to-last": "Built to Last",
+  "machine-catalytic-processing": "Organic Retrofitting",
+  "machine-chosen": "Apostle Network",
+  "machine-deep-sleep": "Standby Protocols",
+  "machine-delegated-functions": "Delegated Functions",
+  "machine-diplomatic-protocols": "Diplomatic Protocols",
+  "machine-exploration-protocol": "Exploration Protocols",
+  "machine-factory-overclock": "Factory Overclocking",
+  "machine-galactic-curators": "Caretaker Network",
+  "machine-galvanic-symbiosis": "Galvanic Retrofitting",
+  "machine-guided-sapience": "Genesis Architects",
+  "machine-introspective": "Introspective",
+  "machine-maintenance-protocols": "Maintenance Protocols",
+  "machine-memorialist": "Memorialist",
+  "machine-obsessional-directive": "Obsessional Directive",
+  "machine-ota-updates": "OTA Updates",
+  "machine-predictive-analysis": "Static Research Analysis",
+  "machine-remnants": "Fallen Machine Intelligence",
+  "machine-replication": "Rapid Replicator",
+  "machine-rockbreakers": "Rockbreakers",
+  "machine-servitor": "Rogue Servitor",
+  "machine-spybots": "Spyware Directives",
+  "machine-stalwart-network": "Stalwart Network",
+  "machine-star-seekers": "Void Surveyor",
+  "machine-superstitious-beliefs": "Pattern Finders",
+  "machine-tactical-algorithms": "Tactical Algorithms",
+  "machine-terminator": "Determined Exterminator",
+  "machine-toxic-baths": "Hyper Lubrication Basin",
+  "machine-unitary-cohesion": "Unitary Cohesion",
+  "machine-upkeep-twister": "Sovereign Circuits",
+  "machine-warbots": "Warbots",
+  "machine-world-forgers": "Thermal Optimizers",
+  "machine-zero-waste-protocols": "Zero-Waste Protocols",
+  "media-conglomerate": "Media Conglomerate",
+  "memorialist": "Memorialists",
+  "memory-vault": "Vaults of Knowledge",
+  "memory-vault-corporate": "Knowledge Mentorship",
+  "memory-vault-hive": "Neural Vaults",
+  "memory-vault-machine": "Experience Cache",
+  "merchant-guilds": "Merchant Guilds",
+  "meritocracy": "Meritocracy",
+  "mining-guilds": "Mining Guilds",
+  "nationalistic-zeal": "Nationalistic Zeal",
+  "natural-design": "Natural Design",
+  "naval-contractors": "Naval Contractors",
+  "parliamentary-system": "Parliamentary System",
+  "permanent-employment": "Permanent Employment",
+  "philosopher-king": "Philosopher King",
+  "pleasure-seekers": "Pleasure Seekers",
+  "police-state": "Police State",
+  "pompous-purists": "Pompous Purists",
+  "private-healthcare-corporate": "Pharma State",
+  "private-military-companies": "Private Military Companies",
+  "private-prospectors": "Private Prospectors",
+  "privatized-exploration": "Privatized Exploration",
+  "psionic-sovereign": "Divine Sovereign",
+  "public-relations-specialists": "Public Relations Specialists",
+  "pyrolatry": "Fire Cult",
+  "reanimated-armies": "Reanimators",
+  "relentless-industrialists": "Relentless Industrialists",
+  "revanchist-fervor": "Revanchist Fervor",
+  "ruthless-competition": "Ruthless Competition",
+  "scavengers": "Scavengers",
+  "scorched-earth": "Scorched World Heralds",
+  "secret-societies": "Secret Societies",
+  "secret-societies-corporate": "Influential Cartel",
+  "shadow-council": "Shadow Council",
+  "shared-burden": "Shared Burdens",
+  "slaver-guilds": "Slaver Guilds",
+  "star-seekers": "Star Seekers",
+  "superstitious-beliefs": "Superstitious Beliefs",
+  "tankbound": "Tankbound",
+  "tankbound-corporate": "Corporate Thinktank",
+  "task-delegation-corporate": "Precision Cogs",
+  "technocracy": "Technocracy",
+  "toxic-baths": "Mutagenic Spas",
+  "toxic-baths-individual-machine": "Lubrication Tanks",
+  "trading-posts": "Trading Posts",
+  "twisted-experimenters": "Experimental Sentencing",
+  "twisted-experimenters-corporate": "Judicial R&D",
+  "twisted-experimenters-hive-mind": "Corrective Consciousness",
+  "void-hive": "Void Hive",
+  "void-reavers": "Void Reavers",
+  "warrior-culture": "Warrior Culture",
+  "worker-coop": "Worker Cooperative",
+  "world-forgers": "Planet Forgers"
+ },
+ "resources": {
+  "advanced-logic": "Advanced Logic",
+  "entropy-crystals": "Entropy Crystals",
+  "nanites": "Nanites",
+  "living-metal": "Living Metal",
+  "dark-flux": "Dark Matter",
+  "void-ore": "Zro",
+  "volatile-particulates": "Volatile Motes",
+  "lattice-crystals": "Rare Crystals",
+  "nebular-gas": "Exotic Gases",
+  "engineering": "Engineering Research",
+  "society": "Society Research",
+  "physics": "Physics Research",
+  "trade": "Trade",
+  "influence": "Influence",
+  "unity": "Unity",
+  "consumer-goods": "Consumer Goods",
+  "alloys": "Alloys",
+  "food": "Food",
+  "minerals": "Minerals",
+  "energy": "Energy Credits",
+  "minor-artifacts": "Minor Artifacts"
+ },
+ "rules": [
+  {
+   "name": "Representative Democracy",
+   "possible": {
+    "op": "has-authority",
+    "value": "elected"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Plutocratic Oligarchy",
+   "possible": {
+    "op": "has-authority",
+    "value": "council"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Constitutional Dictatorship",
+   "possible": {
+    "op": "has-authority",
+    "value": "autocrat"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Despotic Empire",
+   "possible": {
+    "op": "has-authority",
+    "value": "dynastic"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Collective Consciousness",
+   "possible": {
+    "op": "hive-empire",
+    "value": true
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Artificial Intelligence Network",
+   "possible": {
+    "op": "machine-empire",
+    "value": true
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Megacorporation",
+   "possible": {
+    "op": "or",
+    "args": [
+     {
+      "op": "megacorp",
+      "value": true
+     },
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-authority",
+        "value": "council"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-dominion"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Generic Empire",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Theocratic Republic",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "elected"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Theocratic Oligarchy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Theocratic Dictatorship",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Theocratic Monarchy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Direct Democracy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "elected"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "rational"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-rational"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Executive Committee",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "rational"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-rational"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Totalitarian Regime",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "rational"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-rational"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Despotic Hegemony",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "rational"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-rational"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Star Empire",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "distinguished-admiralty"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "nationalistic-zeal"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Military Dictatorship",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "distinguished-admiralty"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "nationalistic-zeal"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Military Junta",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "distinguished-admiralty"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "nationalistic-zeal"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Military Commissariat",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "elected"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "distinguished-admiralty"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "nationalistic-zeal"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Moral Democracy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "elected"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Irenic Bureaucracy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Irenic Dictatorship",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Irenic Monarchy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Divine Empire",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "imperial-cult"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Holy Tribunal",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "exalted-priesthood"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "MegaChurch",
+   "possible": {
+    "op": "or",
+    "args": [
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-dominion"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "exalted-priesthood"
+       }
+      ]
+     },
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "megacorp",
+        "value": true
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "gospel-of-the-masses"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "corporate-dominion"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "exalted-priesthood"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Martial Empire",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "warrior-culture"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Martial Dictatorship",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "warrior-culture"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "War Council",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "warrior-culture"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Assembly of Clans",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "elected"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "warrior-culture"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Citizen Stratocracy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "citizen-service"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Citizen Republic",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "elected"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "citizen-service"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Celestial Empire",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "inwards-perfection"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Rational Consensus",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "elected"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "technocracy"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Science Directorate",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "technocracy"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Technocratic Dictatorship",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "technocracy"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Illuminated Autocracy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "technocracy"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Feudal Empire",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "feudal-realm"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Enlightened Monarchy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "philosopher-king"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Elective Monarchy",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "philosopher-king"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Intelligent Research Link",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "machine-introspective"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-delegated-functions"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-predictive-analysis"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-guided-sapience"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-spybots"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "machine-rockbreakers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-builder"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-replication"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-astromining-drones"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Industrial Production Core",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "machine-rockbreakers"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-builder"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-replication"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-astromining-drones"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "machine-introspective"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-delegated-functions"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-predictive-analysis"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-guided-sapience"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-spybots"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Worker Cooperative",
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "worker-coop"
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Communal Parity",
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "shared-burden"
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Bandit Kingdom",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-authority",
+        "value": "dynastic"
+       },
+       {
+        "op": "has-authority",
+        "value": "autocrat"
+       }
+      ]
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "barbaric-despoilers"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Bandit Commune",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-authority",
+        "value": "council"
+       },
+       {
+        "op": "has-authority",
+        "value": "elected"
+       }
+      ]
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "barbaric-despoilers"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Grim Council",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "death-cult"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Mortal Empire",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "death-cult"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Band of Blood",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "barbaric-despoilers"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "death-cult"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "barbaric-despoilers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "death-cult"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Sacrificial Megachurch",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "death-cult-corporate"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "gospel-of-the-masses"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "death-cult-corporate"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "gospel-of-the-masses"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Defensive Union",
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "sovereign-guardianship"
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Dimensional Covenant",
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "dimensional-worship"
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Parasitic Overmind",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-origin",
+      "value": "necrophage"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "hive-cordyceptic-drones"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Trade League",
+   "possible": {
+    "op": "or",
+    "args": [
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-authority",
+        "value": "council"
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "equality"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-equality"
+         },
+         {
+          "op": "has-ethic",
+          "value": "peaceful"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-peaceful"
+         }
+        ]
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-dominion"
+       }
+      ]
+     },
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "megacorp",
+        "value": true
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-valid-civic",
+          "value": "free-traders"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "trading-posts"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Autonomous Service Grid",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "has-civic",
+      "value": "machine-servitor"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Catalog Index",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "has-civic",
+      "value": "machine-assimilator"
+     }
+    ]
+   },
+   "weight": {
+    "base": 5000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Purity Assembly",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "elected"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "fanatic-purifiers"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Purification Committee",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "council"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "fanatic-purifiers"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Purity Order",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "fanatic-purifiers"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Blood Court",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "dynastic"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "fanatic-purifiers"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Ravenous Hive",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "hive-devouring-swarm"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Rogue Defense System",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "has-civic",
+      "value": "machine-terminator"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Criminal Syndicate",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "megacorp",
+      "value": true
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "criminal-heritage"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Pirate Haven",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "megacorp",
+      "value": true
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "criminal-heritage"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "crusader-spirit-corporate"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "criminal-heritage"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "crusader-spirit-corporate"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Subversive Cult",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "megacorp",
+      "value": true
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "criminal-heritage"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "gospel-of-the-masses"
+     }
+    ]
+   },
+   "weight": {
+    "base": 50000,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "criminal-heritage"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "gospel-of-the-masses"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Imperial Domain",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-civic",
+      "value": "galactic-sovereign"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 500000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Imperial Domain",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-civic",
+      "value": "galactic-sovereign"
+     },
+     {
+      "op": "hive-empire",
+      "value": true
+     }
+    ]
+   },
+   "weight": {
+    "base": 500000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Imperial Domain",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-civic",
+      "value": "galactic-sovereign"
+     },
+     {
+      "op": "machine-empire",
+      "value": true
+     }
+    ]
+   },
+   "weight": {
+    "base": 500000,
+    "modifiers": []
+   }
+  },
+  {
+   "name": "Imperial Domain",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-civic",
+      "value": "galactic-sovereign-megacorp"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 500000,
+    "modifiers": []
+   }
+  }
+ ]
+}

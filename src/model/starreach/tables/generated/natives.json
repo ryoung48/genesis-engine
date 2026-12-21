@@ -1,0 +1,2913 @@
+{
+ "ages": [
+  {
+   "id": "stone-age",
+   "flag": "stone_age",
+   "index": 0,
+   "era": "ancient",
+   "pops": 400,
+   "growth": 0,
+   "rate": 1,
+   "army": "",
+   "armies": 0
+  },
+  {
+   "id": "bronze-age",
+   "flag": "bronze_age",
+   "index": 1,
+   "era": "ancient",
+   "pops": 800,
+   "growth": 1,
+   "rate": 1,
+   "army": "primitive",
+   "armies": 3
+  },
+  {
+   "id": "iron-age",
+   "flag": "iron_age",
+   "index": 2,
+   "era": "ancient",
+   "pops": 900,
+   "growth": 1,
+   "rate": 1,
+   "army": "primitive",
+   "armies": 3
+  },
+  {
+   "id": "late-medieval-age",
+   "flag": "late_medieval_age",
+   "index": 3,
+   "era": "medieval",
+   "pops": 1000,
+   "growth": 1,
+   "rate": 1,
+   "army": "primitive",
+   "armies": 3
+  },
+  {
+   "id": "renaissance-age",
+   "flag": "renaissance_age",
+   "index": 4,
+   "era": "medieval",
+   "pops": 1200,
+   "growth": 1,
+   "rate": 2,
+   "army": "primitive",
+   "armies": 3
+  },
+  {
+   "id": "steam-age",
+   "flag": "steam_age",
+   "index": 5,
+   "era": "victorian",
+   "pops": 1600,
+   "growth": 2,
+   "rate": 2,
+   "army": "primitive",
+   "armies": 3
+  },
+  {
+   "id": "industrial-age",
+   "flag": "industrial_age",
+   "index": 6,
+   "era": "victorian",
+   "pops": 2200,
+   "growth": 2,
+   "rate": 2,
+   "army": "industrial",
+   "armies": 6
+  },
+  {
+   "id": "machine-age",
+   "flag": "machine_age",
+   "index": 7,
+   "era": "modern",
+   "pops": 2400,
+   "growth": 3,
+   "rate": 2,
+   "army": "industrial",
+   "armies": 6
+  },
+  {
+   "id": "atomic-age",
+   "flag": "atomic_age",
+   "index": 8,
+   "era": "modern",
+   "pops": 2600,
+   "growth": 5,
+   "rate": 4,
+   "army": "postatomic",
+   "armies": 6
+  },
+  {
+   "id": "early-space-age",
+   "flag": "early_space_age",
+   "index": 9,
+   "era": "modern",
+   "pops": 2800,
+   "growth": 8,
+   "rate": 4,
+   "army": "postatomic",
+   "armies": 6
+  }
+ ],
+ "templates": [
+  {
+   "id": "pre-ftl-init-01",
+   "key": "pre_ftl_init_01",
+   "line": 5,
+   "kind": "standard",
+   "population": "pre-ftl",
+   "status": "M23",
+   "base": 2.6,
+   "maxInstances": 0,
+   "primitiveSystem": true,
+   "conditions": [
+    "fallen-cluster"
+   ],
+   "star": "rl_standard_stars"
+  },
+  {
+   "id": "pre-ftl-init-sol",
+   "key": "pre_ftl_init_sol",
+   "line": 80,
+   "kind": "sol",
+   "population": "pre-ftl",
+   "status": "excluded",
+   "base": 0,
+   "maxInstances": 0,
+   "primitiveSystem": false,
+   "conditions": [],
+   "star": "sc_g"
+  },
+  {
+   "id": "sanctuary-system",
+   "key": "sanctuary_system",
+   "line": 644,
+   "kind": "sanctuary",
+   "population": "pre-ftl",
+   "status": "M24",
+   "base": 4,
+   "maxInstances": 1,
+   "primitiveSystem": true,
+   "conditions": [],
+   "star": "sc_g"
+  },
+  {
+   "id": "pre-ftl-hive-init-01",
+   "key": "pre_ftl_hive_init_01",
+   "line": 1111,
+   "kind": "standard",
+   "population": "hive",
+   "status": "M23",
+   "base": 0.4,
+   "maxInstances": 0,
+   "primitiveSystem": true,
+   "conditions": [
+    "fallen-cluster",
+    "first-contact"
+   ],
+   "star": "rl_standard_stars"
+  },
+  {
+   "id": "pre-ftl-deneb-system",
+   "key": "pre_ftl_deneb_system",
+   "line": 1191,
+   "kind": "deneb",
+   "population": "pre-ftl",
+   "status": "M23",
+   "base": 5,
+   "maxInstances": 1,
+   "primitiveSystem": true,
+   "conditions": [
+    "fallen-cluster",
+    "first-contact",
+    "max-one"
+   ],
+   "star": "sc_a"
+  },
+  {
+   "id": "pre-ftl-shattered-ring",
+   "key": "pre_ftl_shattered_ring",
+   "line": 1352,
+   "kind": "shattered-ring",
+   "population": "pre-ftl",
+   "status": "M24",
+   "base": 2,
+   "maxInstances": 1,
+   "primitiveSystem": true,
+   "conditions": [
+    "federations",
+    "first-contact",
+    "max-one"
+   ],
+   "star": "sc_g"
+  },
+  {
+   "id": "pre-ftl-inf-init-01",
+   "key": "pre_ftl_inf_init_01",
+   "line": 1495,
+   "kind": "infernal",
+   "population": "pre-ftl",
+   "status": "M43",
+   "base": 0.6,
+   "maxInstances": 0,
+   "primitiveSystem": true,
+   "conditions": [
+    "fallen-cluster",
+    "infernals"
+   ],
+   "star": "rl_red_stars"
+  },
+  {
+   "id": "pre-ftl-inf-hive-init-01",
+   "key": "pre_ftl_inf_hive_init_01",
+   "line": 1575,
+   "kind": "infernal",
+   "population": "hive",
+   "status": "M43",
+   "base": 0.1,
+   "maxInstances": 0,
+   "primitiveSystem": true,
+   "conditions": [
+    "fallen-cluster",
+    "first-contact",
+    "infernals"
+   ],
+   "star": "rl_red_stars"
+  }
+ ],
+ "origins": [
+  {
+   "id": "default",
+   "weight": 100,
+   "flag": "pre_ftl_default"
+  },
+  {
+   "id": "mechanists",
+   "weight": 5,
+   "flag": "pre_ftl_mechanists"
+  },
+  {
+   "id": "life-seeded",
+   "weight": 5,
+   "flag": "pre_ftl_life_seeded"
+  },
+  {
+   "id": "ocean-paradise",
+   "weight": 5,
+   "flag": "pre_ftl_ocean_paradise"
+  },
+  {
+   "id": "subterranean",
+   "weight": 5,
+   "flag": "pre_ftl_subterranean"
+  }
+ ],
+ "draw": {
+  "pickEarly": 65,
+  "pickLate": 35,
+  "early": [
+   {
+    "age": "stone_age",
+    "weight": 20
+   },
+   {
+    "age": "bronze_age",
+    "weight": 20
+   },
+   {
+    "age": "iron_age",
+    "weight": 20
+   },
+   {
+    "age": "late_medieval_age",
+    "weight": 20
+   },
+   {
+    "age": "renaissance_age",
+    "weight": 20
+   },
+   {
+    "age": "steam_age",
+    "weight": 20
+   }
+  ],
+  "late": [
+   {
+    "age": "industrial_age",
+    "weight": 25
+   },
+   {
+    "age": "machine_age",
+    "weight": 25
+   },
+   {
+    "age": "atomic_age",
+    "weight": 25
+   },
+   {
+    "age": "early_space_age",
+    "weight": 25
+   }
+  ]
+ },
+ "armies": [
+  {
+   "id": "primitive",
+   "key": "primitive_army",
+   "damage": 0.1,
+   "health": 0.5,
+   "morale": 0.8
+  },
+  {
+   "id": "industrial",
+   "key": "industrial_army",
+   "damage": 0.4,
+   "health": 0.5,
+   "morale": 0.8
+  },
+  {
+   "id": "postatomic",
+   "key": "postatomic_army",
+   "damage": 0.6,
+   "health": 1,
+   "morale": 1
+  }
+ ],
+ "missions": [
+  {
+   "id": "passive-observation",
+   "key": "passive_observation",
+   "societyResearch": 8,
+   "scaled": true,
+   "weight": 1
+  },
+  {
+   "id": "specimen-collection",
+   "key": "specimen_collection",
+   "societyResearch": 10,
+   "scaled": true,
+   "weight": 5
+  },
+  {
+   "id": "no-observation",
+   "key": "no_observation",
+   "societyResearch": 0,
+   "scaled": false,
+   "weight": 1
+  }
+ ],
+ "awarenessSources": [
+  {
+   "id": "awareness.100",
+   "amount": 1,
+   "line": 32
+  },
+  {
+   "id": "awareness.105",
+   "amount": 5,
+   "line": 85
+  },
+  {
+   "id": "awareness.110",
+   "amount": 2,
+   "line": 125
+  },
+  {
+   "id": "awareness.115",
+   "amount": 2,
+   "line": 165
+  },
+  {
+   "id": "awareness.120",
+   "amount": 1,
+   "line": 193
+  },
+  {
+   "id": "awareness.130",
+   "amount": 2,
+   "line": 271
+  },
+  {
+   "id": "awareness.135",
+   "amount": 5,
+   "line": 312
+  },
+  {
+   "id": "awareness.140",
+   "amount": 1,
+   "line": 352
+  },
+  {
+   "id": "awareness.145",
+   "amount": 5,
+   "line": 391
+  },
+  {
+   "id": "awareness.150",
+   "amount": 20,
+   "line": 430
+  },
+  {
+   "id": "awareness.155",
+   "amount": 20,
+   "line": 469
+  },
+  {
+   "id": "awareness.175",
+   "amount": 2,
+   "line": 583
+  },
+  {
+   "id": "awareness.200",
+   "amount": 1,
+   "line": 615
+  }
+ ],
+ "contactStages": [
+  {
+   "id": "base-contact-set",
+   "key": "base_contact_set",
+   "file": "00_first_contact.txt",
+   "line": 7,
+   "difficulty": 2,
+   "events": [
+    {
+     "event": "first_contact-1",
+     "key": "first_contact.1",
+     "weight": 1000
+    },
+    {
+     "event": "first_contact-3000",
+     "key": "first_contact.3000",
+     "weight": 1000
+    },
+    {
+     "event": "first_contact-2000",
+     "key": "first_contact.2000",
+     "weight": 1000
+    },
+    {
+     "event": "first_contact-4000",
+     "key": "first_contact.4000",
+     "weight": 1000
+    },
+    {
+     "event": "origin-5065",
+     "key": "origin.5065",
+     "weight": 1000
+    },
+    {
+     "event": "first_contact-1",
+     "key": "first_contact.1",
+     "weight": 1000
+    },
+    {
+     "event": "grand_archive-2800",
+     "key": "grand_archive.2800",
+     "weight": 1000
+    },
+    {
+     "event": "shroud-6110",
+     "key": "shroud.6110",
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "id": "default-stage-1",
+   "key": "default_stage_1",
+   "file": "00_first_contact.txt",
+   "line": 150,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-5",
+     "key": "first_contact.5",
+     "weight": 10
+    },
+    {
+     "event": "first_contact-10",
+     "key": "first_contact.10",
+     "weight": 10
+    },
+    {
+     "event": "first_contact-15",
+     "key": "first_contact.15",
+     "weight": 10
+    },
+    {
+     "event": "first_contact-20",
+     "key": "first_contact.20",
+     "weight": 15
+    },
+    {
+     "event": "first_contact-25",
+     "key": "first_contact.25",
+     "weight": 15
+    }
+   ]
+  },
+  {
+   "id": "default-stage-2",
+   "key": "default_stage_2",
+   "file": "00_first_contact.txt",
+   "line": 347,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-50",
+     "key": "first_contact.50",
+     "weight": 80
+    },
+    {
+     "event": "first_contact-60",
+     "key": "first_contact.60",
+     "weight": 80
+    },
+    {
+     "event": "first_contact-380",
+     "key": "first_contact.380",
+     "weight": 10000
+    },
+    {
+     "event": "first_contact-390",
+     "key": "first_contact.390",
+     "weight": 10000
+    },
+    {
+     "event": "first_contact-350",
+     "key": "first_contact.350",
+     "weight": 5
+    },
+    {
+     "event": "first_contact-365",
+     "key": "first_contact.365",
+     "weight": 5
+    },
+    {
+     "event": "first_contact-400",
+     "key": "first_contact.400",
+     "weight": 5
+    },
+    {
+     "event": "first_contact-415",
+     "key": "first_contact.415",
+     "weight": 10
+    },
+    {
+     "event": "first_contact-430",
+     "key": "first_contact.430",
+     "weight": 2
+    },
+    {
+     "event": "first_contact-5070",
+     "key": "first_contact.5070",
+     "weight": 5
+    },
+    {
+     "event": "first_contact-450",
+     "key": "first_contact.450",
+     "weight": 2
+    },
+    {
+     "event": "first_contact-1120",
+     "key": "first_contact.1120",
+     "weight": 5
+    },
+    {
+     "event": "first_contact-5080",
+     "key": "first_contact.5080",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "id": "default-hacking-stage-main",
+   "key": "default_hacking_stage_main",
+   "file": "00_first_contact.txt",
+   "line": 774,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-200",
+     "key": "first_contact.200",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-205",
+     "key": "first_contact.205",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-210",
+     "key": "first_contact.210",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-215",
+     "key": "first_contact.215",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-hacking",
+   "key": "default_end_stage_hacking",
+   "file": "00_first_contact.txt",
+   "line": 918,
+   "difficulty": 1,
+   "events": [
+    {
+     "event": "first_contact-220",
+     "key": "first_contact.220",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-same-species",
+   "key": "default_end_stage_same_species",
+   "file": "00_first_contact.txt",
+   "line": 939,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact-101",
+     "key": "first_contact.101",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-hostile-same-species",
+   "key": "default_end_stage_hostile_same_species",
+   "file": "00_first_contact.txt",
+   "line": 959,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact-101",
+     "key": "first_contact.101",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-both-machines",
+   "key": "default_end_stage_both_machines",
+   "file": "00_first_contact.txt",
+   "line": 979,
+   "difficulty": 6,
+   "events": [
+    {
+     "event": "first_contact-102",
+     "key": "first_contact.102",
+     "weight": 80
+    },
+    {
+     "event": "first_contact-1020",
+     "key": "first_contact.1020",
+     "weight": 80
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-both-hive-minds",
+   "key": "default_end_stage_both_hive_minds",
+   "file": "00_first_contact.txt",
+   "line": 1021,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-105",
+     "key": "first_contact.105",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-proactive",
+   "key": "default_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 1041,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-100",
+     "key": "first_contact.100",
+     "weight": 10
+    },
+    {
+     "event": "first_contact-103",
+     "key": "first_contact.103",
+     "weight": 50
+    },
+    {
+     "event": "first_contact-104",
+     "key": "first_contact.104",
+     "weight": 50
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-cautious",
+   "key": "default_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 1088,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-100",
+     "key": "first_contact.100",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-103",
+     "key": "first_contact.103",
+     "weight": 50
+    },
+    {
+     "event": "first_contact-104",
+     "key": "first_contact.104",
+     "weight": 50
+    }
+   ]
+  },
+  {
+   "id": "default-hostile-ship-stage",
+   "key": "default_hostile_ship_stage",
+   "file": "00_first_contact.txt",
+   "line": 1137,
+   "difficulty": 2,
+   "events": [
+    {
+     "event": "first_contact-250",
+     "key": "first_contact.250",
+     "weight": 2
+    },
+    {
+     "event": "first_contact-260",
+     "key": "first_contact.260",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-270",
+     "key": "first_contact.270",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-280",
+     "key": "first_contact.280",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-hostile-with-crew",
+   "key": "default_end_stage_hostile_with_crew",
+   "file": "00_first_contact.txt",
+   "line": 1327,
+   "difficulty": 2,
+   "events": [
+    {
+     "event": "first_contact-285",
+     "key": "first_contact.285",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-hostile-with-crew-easy",
+   "key": "default_end_stage_hostile_with_crew_easy",
+   "file": "00_first_contact.txt",
+   "line": 1347,
+   "difficulty": 0,
+   "events": [
+    {
+     "event": "first_contact-285",
+     "key": "first_contact.285",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-hostile-with-crew-hard",
+   "key": "default_end_stage_hostile_with_crew_hard",
+   "file": "00_first_contact.txt",
+   "line": 1367,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-285",
+     "key": "first_contact.285",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-hostile-with-vivisection",
+   "key": "default_end_stage_hostile_with_vivisection",
+   "file": "00_first_contact.txt",
+   "line": 1387,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact-290",
+     "key": "first_contact.290",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-hostile-no-crew",
+   "key": "default_end_stage_hostile_no_crew",
+   "file": "00_first_contact.txt",
+   "line": 1407,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-295",
+     "key": "first_contact.295",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-hostile-systems-stage",
+   "key": "default_hostile_systems_stage",
+   "file": "00_first_contact.txt",
+   "line": 1429,
+   "difficulty": 2,
+   "events": [
+    {
+     "event": "first_contact-321",
+     "key": "first_contact.321",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-320",
+     "key": "first_contact.320",
+     "weight": 20
+    },
+    {
+     "event": "first_contact-330",
+     "key": "first_contact.330",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-riddles-proactive",
+   "key": "default_end_stage_riddles_proactive",
+   "file": "00_first_contact.txt",
+   "line": 1546,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-355",
+     "key": "first_contact.355",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-riddles-cautious",
+   "key": "default_end_stage_riddles_cautious",
+   "file": "00_first_contact.txt",
+   "line": 1565,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-355",
+     "key": "first_contact.355",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-monstrous-noises-notification-stage",
+   "key": "default_monstrous_noises_notification_stage",
+   "file": "00_first_contact.txt",
+   "line": 1587,
+   "difficulty": 0,
+   "events": [
+    {
+     "event": "first_contact-370",
+     "key": "first_contact.370",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-monstrous-noises-end-stage",
+   "key": "default_monstrous_noises_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 1606,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact-375",
+     "key": "first_contact.375",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-376",
+     "key": "first_contact.376",
+     "weight": 3
+    },
+    {
+     "event": "first_contact-377",
+     "key": "first_contact.377",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-monstrous-noises-no-action-end-stage-proactive",
+   "key": "default_monstrous_noises_no_action_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 1661,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-378",
+     "key": "first_contact.378",
+     "weight": 3
+    },
+    {
+     "event": "first_contact-379",
+     "key": "first_contact.379",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-monstrous-noises-no-action-end-stage-cautious",
+   "key": "default_monstrous_noises_no_action_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 1700,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-378",
+     "key": "first_contact.378",
+     "weight": 3
+    },
+    {
+     "event": "first_contact-379",
+     "key": "first_contact.379",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "hive-meets-default-end-stage-proactive",
+   "key": "hive_meets_default_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 1743,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-385",
+     "key": "first_contact.385",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "hive-meets-default-end-stage-cautious",
+   "key": "hive_meets_default_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 1763,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-385",
+     "key": "first_contact.385",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "machine-meets-hive-end-stage-proactive",
+   "key": "machine_meets_hive_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 1782,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-395",
+     "key": "first_contact.395",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "machine-meets-default-end-stage-proactive",
+   "key": "machine_meets_default_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 1801,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-397",
+     "key": "first_contact.397",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "machine-meets-hive-end-stage-cautious",
+   "key": "machine_meets_hive_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 1820,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-395",
+     "key": "first_contact.395",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "machine-meets-default-end-stage-cautious",
+   "key": "machine_meets_default_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 1838,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-397",
+     "key": "first_contact.397",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-apparent-hostility-end-stage",
+   "key": "default_apparent_hostility_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 1860,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-405",
+     "key": "first_contact.405",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-406",
+     "key": "first_contact.406",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-apparent-hostility-no-action-end-stage-proactive",
+   "key": "default_apparent_hostility_no_action_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 1898,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-410",
+     "key": "first_contact.410",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-411",
+     "key": "first_contact.411",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-apparent-hostility-no-action-end-stage-cautious",
+   "key": "default_apparent_hostility_no_action_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 1936,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-410",
+     "key": "first_contact.410",
+     "weight": 1
+    },
+    {
+     "event": "first_contact-411",
+     "key": "first_contact.411",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-hummers-end-stage-proactive",
+   "key": "default_hummers_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 1978,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-420",
+     "key": "first_contact.420",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-hummers-end-stage-cautious",
+   "key": "default_hummers_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 1996,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-420",
+     "key": "first_contact.420",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-hummers-no-action-end-stage-proactive",
+   "key": "default_hummers_no_action_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 2015,
+   "difficulty": 8,
+   "events": [
+    {
+     "event": "first_contact-425",
+     "key": "first_contact.425",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-hummers-no-action-end-stage-cautious",
+   "key": "default_hummers_no_action_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 2034,
+   "difficulty": 10,
+   "events": [
+    {
+     "event": "first_contact-425",
+     "key": "first_contact.425",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-octopodes-end-stage-proactive",
+   "key": "default_octopodes_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 2057,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-435",
+     "key": "first_contact.435",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-octopodes-end-stage-cautious",
+   "key": "default_octopodes_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 2076,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-435",
+     "key": "first_contact.435",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-octopodes-no-action-end-stage-proactive",
+   "key": "default_octopodes_no_action_end_stage_proactive",
+   "file": "00_first_contact.txt",
+   "line": 2095,
+   "difficulty": 8,
+   "events": [
+    {
+     "event": "first_contact-440",
+     "key": "first_contact.440",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-octopodes-no-action-end-stage-cautious",
+   "key": "default_octopodes_no_action_end_stage_cautious",
+   "file": "00_first_contact.txt",
+   "line": 2114,
+   "difficulty": 10,
+   "events": [
+    {
+     "event": "first_contact-440",
+     "key": "first_contact.440",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-colorful-linguistics-proactive",
+   "key": "default_end_stage_colorful_linguistics_proactive",
+   "file": "00_first_contact.txt",
+   "line": 2133,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-5071",
+     "key": "first_contact.5071",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-end-stage-colorful-linguistics-cautious",
+   "key": "default_end_stage_colorful_linguistics_cautious",
+   "file": "00_first_contact.txt",
+   "line": 2152,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-5071",
+     "key": "first_contact.5071",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-poetry-end-stage-hostile",
+   "key": "default_poetry_end_stage_hostile",
+   "file": "00_first_contact.txt",
+   "line": 2171,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-475",
+     "key": "first_contact.475",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-poetry-end-stage",
+   "key": "default_poetry_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 2189,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact-480",
+     "key": "first_contact.480",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-poetry-end-stage-flowery",
+   "key": "default_poetry_end_stage_flowery",
+   "file": "00_first_contact.txt",
+   "line": 2208,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact-490",
+     "key": "first_contact.490",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-poetry-end-stage-dada",
+   "key": "default_poetry_end_stage_dada",
+   "file": "00_first_contact.txt",
+   "line": 2227,
+   "difficulty": 12,
+   "events": [
+    {
+     "event": "first_contact-485",
+     "key": "first_contact.485",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-stage",
+   "key": "default_xeno_dinner_party_stage",
+   "file": "00_first_contact.txt",
+   "line": 2247,
+   "difficulty": 0,
+   "events": [
+    {
+     "event": "first_contact-1120",
+     "key": "first_contact.1120",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-we-said-yes-stage",
+   "key": "default_xeno_dinner_party_we_said_yes_stage",
+   "file": "00_first_contact.txt",
+   "line": 2267,
+   "difficulty": -10,
+   "events": [
+    {
+     "event": "first_contact-1125",
+     "key": "first_contact.1125",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-we-said-no-stage",
+   "key": "default_xeno_dinner_party_we_said_no_stage",
+   "file": "00_first_contact.txt",
+   "line": 2287,
+   "difficulty": -10,
+   "events": [
+    {
+     "event": "first_contact-1135",
+     "key": "first_contact.1135",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-pre-game-stage",
+   "key": "default_xeno_dinner_party_pre_game_stage",
+   "file": "00_first_contact.txt",
+   "line": 2307,
+   "difficulty": 2,
+   "events": [
+    {
+     "event": "first_contact-1130",
+     "key": "first_contact.1130",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-second-chances-stage",
+   "key": "default_xeno_dinner_party_second_chances_stage",
+   "file": "00_first_contact.txt",
+   "line": 2327,
+   "difficulty": 4,
+   "events": [
+    {
+     "event": "first_contact-1135",
+     "key": "first_contact.1135",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-we-got-caught-spying-end-stage",
+   "key": "default_xeno_dinner_party_we_got_caught_spying_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 2347,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-1140",
+     "key": "first_contact.1140",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-we-spying-end-stage",
+   "key": "default_xeno_dinner_party_we_spying_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 2367,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-1145",
+     "key": "first_contact.1145",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-life-of-the-party-end-stage",
+   "key": "default_xeno_dinner_party_life_of_the_party_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 2387,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-1150",
+     "key": "first_contact.1150",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-wet-towel-end-stage",
+   "key": "default_xeno_dinner_party_wet_towel_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 2407,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-1155",
+     "key": "first_contact.1155",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-hungry-for-connection-end-stage",
+   "key": "default_xeno_dinner_party_hungry_for_connection_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 2427,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-1160",
+     "key": "first_contact.1160",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-xeno-dinner-party-no-means-no-end-stage",
+   "key": "default_xeno_dinner_party_no_means_no_end_stage",
+   "file": "00_first_contact.txt",
+   "line": 2447,
+   "difficulty": 0,
+   "events": [
+    {
+     "event": "first_contact-1165",
+     "key": "first_contact.1165",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-trial-wait-proactive",
+   "key": "default_trial_wait_proactive",
+   "file": "00_first_contact.txt",
+   "line": 2467,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-5085",
+     "key": "first_contact.5085",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-trial-wait-cautious",
+   "key": "default_trial_wait_cautious",
+   "file": "00_first_contact.txt",
+   "line": 2486,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-5085",
+     "key": "first_contact.5085",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-trial-method-proactive",
+   "key": "default_trial_method_proactive",
+   "file": "00_first_contact.txt",
+   "line": 2505,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-5090",
+     "key": "first_contact.5090",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-trial-method-cautious",
+   "key": "default_trial_method_cautious",
+   "file": "00_first_contact.txt",
+   "line": 2524,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-5090",
+     "key": "first_contact.5090",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-trial-verdict-proactive",
+   "key": "default_trial_verdict_proactive",
+   "file": "00_first_contact.txt",
+   "line": 2543,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact-5095",
+     "key": "first_contact.5095",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "default-trial-verdict-cautious",
+   "key": "default_trial_verdict_cautious",
+   "file": "00_first_contact.txt",
+   "line": 2562,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact-5095",
+     "key": "first_contact.5095",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "enclave-stage-1",
+   "key": "enclave_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 5,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-1",
+     "key": "first_contact_critters.1",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "enclave-stage-2",
+   "key": "enclave_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 25,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact_critters-5",
+     "key": "first_contact_critters.5",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "tiyanki-stage-1",
+   "key": "tiyanki_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 46,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-10",
+     "key": "first_contact_critters.10",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "tiyanki-stage-2",
+   "key": "tiyanki_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 66,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-15",
+     "key": "first_contact_critters.15",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "amoeba-stage-1",
+   "key": "amoeba_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 87,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-20",
+     "key": "first_contact_critters.20",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "amoeba-stage-2",
+   "key": "amoeba_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 107,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-25",
+     "key": "first_contact_critters.25",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "crystals-stage-1",
+   "key": "crystals_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 128,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-30",
+     "key": "first_contact_critters.30",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "crystals-stage-2",
+   "key": "crystals_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 148,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-35",
+     "key": "first_contact_critters.35",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "drones-stage-1",
+   "key": "drones_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 169,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-40",
+     "key": "first_contact_critters.40",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "drones-stage-2",
+   "key": "drones_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 189,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact_critters-45",
+     "key": "first_contact_critters.45",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "marauders-stage-1",
+   "key": "marauders_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 210,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-50",
+     "key": "first_contact_critters.50",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "marauders-stage-2",
+   "key": "marauders_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 230,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact_critters-55",
+     "key": "first_contact_critters.55",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "pirates-stage-1",
+   "key": "pirates_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 251,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-60",
+     "key": "first_contact_critters.60",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "pirates-stage-2",
+   "key": "pirates_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 271,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact_critters-65",
+     "key": "first_contact_critters.65",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "neutrals-stage-1",
+   "key": "neutrals_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 292,
+   "difficulty": 2,
+   "events": [
+    {
+     "event": "first_contact_critters-100",
+     "key": "first_contact_critters.100",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "neutrals-stage-2",
+   "key": "neutrals_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 312,
+   "difficulty": 4,
+   "events": [
+    {
+     "event": "first_contact_critters-105",
+     "key": "first_contact_critters.105",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "caravaneers-stage-1",
+   "key": "caravaneers_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 333,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-70",
+     "key": "first_contact_critters.70",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "caravaneers-stage-2",
+   "key": "caravaneers_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 353,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "first_contact_critters-75",
+     "key": "first_contact_critters.75",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "void-clouds-stage-1",
+   "key": "void_clouds_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 374,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-80",
+     "key": "first_contact_critters.80",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "void-clouds-stage-2",
+   "key": "void_clouds_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 394,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-85",
+     "key": "first_contact_critters.85",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "nomad-stage-1",
+   "key": "nomad_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 415,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "first_contact_critters-90",
+     "key": "first_contact_critters.90",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "nomad-stage-2",
+   "key": "nomad_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 435,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "first_contact_critters-95",
+     "key": "first_contact_critters.95",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "voidworms-stage-1",
+   "key": "voidworms_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 459,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "grand_archive-2000",
+     "key": "grand_archive.2000",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "voidworms-stage-2",
+   "key": "voidworms_stage_2",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 479,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "grand_archive-2005",
+     "key": "grand_archive.2005",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "cutholoids-stage-1",
+   "key": "cutholoids_stage_1",
+   "file": "01_first_contact_space_fauna_and_NPCs.txt",
+   "line": 499,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "grand_archive-2901",
+     "key": "grand_archive.2901",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "origin-dragon-stage-1",
+   "key": "origin_dragon_stage_1",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 4,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "aquatics-255",
+     "key": "aquatics.255",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "origin-dragon-stage-2",
+   "key": "origin_dragon_stage_2",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 23,
+   "difficulty": 8,
+   "events": [
+    {
+     "event": "aquatics-260",
+     "key": "aquatics.260",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "origin-dragon-finish",
+   "key": "origin_dragon_finish",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 42,
+   "difficulty": 8,
+   "events": [
+    {
+     "event": "aquatics-265",
+     "key": "aquatics.265",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "slavers-stage-1",
+   "key": "slavers_stage_1",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 64,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "origin-5065",
+     "key": "origin.5065",
+     "weight": 1000
+    },
+    {
+     "event": "origin-4200",
+     "key": "origin.4200",
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "id": "slavers-stage-2",
+   "key": "slavers_stage_2",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 102,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "origin-5070",
+     "key": "origin.5070",
+     "weight": 1000
+    },
+    {
+     "event": "origin-4205",
+     "key": "origin.4205",
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "id": "slavers-finish",
+   "key": "slavers_finish",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 140,
+   "difficulty": 5,
+   "events": [
+    {
+     "event": "origin-5075",
+     "key": "origin.5075",
+     "weight": 1000
+    },
+    {
+     "event": "origin-4210",
+     "key": "origin.4210",
+     "weight": 1000
+    }
+   ]
+  },
+  {
+   "id": "jaunting-traveler-stage-1",
+   "key": "jaunting_traveler_stage_1",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 178,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "fircon-1210",
+     "key": "fircon.1210",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "jaunting-traveler-stage-2",
+   "key": "jaunting_traveler_stage_2",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 197,
+   "difficulty": 2,
+   "events": [
+    {
+     "event": "fircon-1211",
+     "key": "fircon.1211",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "jaunting-traveler-finish",
+   "key": "jaunting_traveler_finish",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 216,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "fircon-1212",
+     "key": "fircon.1212",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "exiled-stage-1",
+   "key": "exiled_stage_1",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 240,
+   "difficulty": 3,
+   "events": [
+    {
+     "event": "shroud-6115",
+     "key": "shroud.6115",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "id": "exiled-stage-2",
+   "key": "exiled_stage_2",
+   "file": "02_first_contact_unique_stories.txt",
+   "line": 260,
+   "difficulty": 7,
+   "events": [
+    {
+     "event": "shroud-6120",
+     "key": "shroud.6120",
+     "weight": 1
+    }
+   ]
+  }
+ ],
+ "contactPaths": [
+  {
+   "id": "proactive",
+   "stages": [
+    "base-contact-set",
+    "default-stage-1",
+    "default-stage-2",
+    "default-end-stage-proactive"
+   ],
+   "difficulties": [
+    2,
+    5,
+    7,
+    5
+   ]
+  },
+  {
+   "id": "cautious",
+   "stages": [
+    "base-contact-set",
+    "default-stage-1",
+    "default-stage-2",
+    "default-end-stage-cautious"
+   ],
+   "difficulties": [
+    2,
+    5,
+    7,
+    7
+   ]
+  },
+  {
+   "id": "hostile",
+   "stages": [
+    "base-contact-set",
+    "default-hostile-ship-stage",
+    "default-end-stage-hostile-with-crew"
+   ],
+   "difficulties": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "same-species",
+   "stages": [
+    "base-contact-set",
+    "default-stage-1",
+    "default-end-stage-same-species"
+   ],
+   "difficulties": [
+    2,
+    5,
+    3
+   ]
+  },
+  {
+   "id": "hostile-same-species",
+   "stages": [
+    "base-contact-set",
+    "default-end-stage-hostile-same-species"
+   ],
+   "difficulties": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "both-machines",
+   "stages": [
+    "base-contact-set",
+    "default-stage-1",
+    "default-end-stage-both-machines"
+   ],
+   "difficulties": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "both-hive-minds",
+   "stages": [
+    "base-contact-set",
+    "default-stage-1",
+    "default-end-stage-both-hive-minds"
+   ],
+   "difficulties": [
+    2,
+    5,
+    7
+   ]
+  }
+ ],
+ "contactEvents": [
+  {
+   "id": "first_contact-1",
+   "key": "first_contact.1",
+   "next": []
+  },
+  {
+   "id": "first_contact-10",
+   "key": "first_contact.10",
+   "next": [
+    "default-end-stage-hostile-same-species",
+    "default-hostile-ship-stage",
+    "default-end-stage-same-species",
+    "default-end-stage-both-machines",
+    "default-end-stage-both-hive-minds",
+    "default-stage-2"
+   ]
+  },
+  {
+   "id": "first_contact-100",
+   "key": "first_contact.100",
+   "next": []
+  },
+  {
+   "id": "first_contact-101",
+   "key": "first_contact.101",
+   "next": []
+  },
+  {
+   "id": "first_contact-102",
+   "key": "first_contact.102",
+   "next": []
+  },
+  {
+   "id": "first_contact-1020",
+   "key": "first_contact.1020",
+   "next": []
+  },
+  {
+   "id": "first_contact-103",
+   "key": "first_contact.103",
+   "next": []
+  },
+  {
+   "id": "first_contact-104",
+   "key": "first_contact.104",
+   "next": []
+  },
+  {
+   "id": "first_contact-105",
+   "key": "first_contact.105",
+   "next": []
+  },
+  {
+   "id": "first_contact-1050",
+   "key": "first_contact.1050",
+   "next": []
+  },
+  {
+   "id": "first_contact-1100",
+   "key": "first_contact.1100",
+   "next": []
+  },
+  {
+   "id": "first_contact-1105",
+   "key": "first_contact.1105",
+   "next": []
+  },
+  {
+   "id": "first_contact-1110",
+   "key": "first_contact.1110",
+   "next": []
+  },
+  {
+   "id": "first_contact-1120",
+   "key": "first_contact.1120",
+   "next": [
+    "default-xeno-dinner-party-we-said-yes-stage",
+    "default-xeno-dinner-party-we-said-no-stage"
+   ]
+  },
+  {
+   "id": "first_contact-1125",
+   "key": "first_contact.1125",
+   "next": [
+    "default-xeno-dinner-party-pre-game-stage"
+   ]
+  },
+  {
+   "id": "first_contact-1130",
+   "key": "first_contact.1130",
+   "next": [
+    "default-xeno-dinner-party-hungry-for-connection-end-stage",
+    "default-xeno-dinner-party-life-of-the-party-end-stage",
+    "default-xeno-dinner-party-wet-towel-end-stage",
+    "default-xeno-dinner-party-we-got-caught-spying-end-stage",
+    "default-xeno-dinner-party-we-spying-end-stage"
+   ]
+  },
+  {
+   "id": "first_contact-1135",
+   "key": "first_contact.1135",
+   "next": [
+    "default-xeno-dinner-party-pre-game-stage",
+    "default-xeno-dinner-party-no-means-no-end-stage"
+   ]
+  },
+  {
+   "id": "first_contact-1140",
+   "key": "first_contact.1140",
+   "next": []
+  },
+  {
+   "id": "first_contact-1145",
+   "key": "first_contact.1145",
+   "next": []
+  },
+  {
+   "id": "first_contact-1150",
+   "key": "first_contact.1150",
+   "next": []
+  },
+  {
+   "id": "first_contact-1155",
+   "key": "first_contact.1155",
+   "next": []
+  },
+  {
+   "id": "first_contact-1160",
+   "key": "first_contact.1160",
+   "next": []
+  },
+  {
+   "id": "first_contact-1165",
+   "key": "first_contact.1165",
+   "next": []
+  },
+  {
+   "id": "first_contact-15",
+   "key": "first_contact.15",
+   "next": [
+    "default-end-stage-hostile-same-species",
+    "default-hostile-systems-stage",
+    "default-end-stage-same-species",
+    "default-end-stage-both-machines",
+    "default-end-stage-both-hive-minds",
+    "default-stage-2"
+   ]
+  },
+  {
+   "id": "first_contact-20",
+   "key": "first_contact.20",
+   "next": [
+    "default-end-stage-hostile-same-species",
+    "default-hostile-ship-stage",
+    "default-end-stage-same-species",
+    "default-end-stage-both-machines",
+    "default-end-stage-both-hive-minds",
+    "default-stage-2"
+   ]
+  },
+  {
+   "id": "first_contact-200",
+   "key": "first_contact.200",
+   "next": [
+    "default-end-stage-hacking"
+   ]
+  },
+  {
+   "id": "first_contact-2000",
+   "key": "first_contact.2000",
+   "next": []
+  },
+  {
+   "id": "first_contact-205",
+   "key": "first_contact.205",
+   "next": [
+    "default-end-stage-hacking"
+   ]
+  },
+  {
+   "id": "first_contact-206",
+   "key": "first_contact.206",
+   "next": []
+  },
+  {
+   "id": "first_contact-210",
+   "key": "first_contact.210",
+   "next": [
+    "default-end-stage-proactive",
+    "default-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-215",
+   "key": "first_contact.215",
+   "next": [
+    "default-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-216",
+   "key": "first_contact.216",
+   "next": []
+  },
+  {
+   "id": "first_contact-220",
+   "key": "first_contact.220",
+   "next": []
+  },
+  {
+   "id": "first_contact-25",
+   "key": "first_contact.25",
+   "next": [
+    "default-end-stage-hostile-same-species",
+    "default-hostile-ship-stage",
+    "default-end-stage-same-species",
+    "default-end-stage-both-machines",
+    "default-end-stage-both-hive-minds",
+    "default-stage-2"
+   ]
+  },
+  {
+   "id": "first_contact-250",
+   "key": "first_contact.250",
+   "next": [
+    "default-end-stage-hostile-with-crew-hard",
+    "default-end-stage-hostile-with-crew-easy",
+    "default-end-stage-hostile-with-crew",
+    "default-end-stage-hostile-with-vivisection",
+    "default-end-stage-hostile-no-crew"
+   ]
+  },
+  {
+   "id": "first_contact-252",
+   "key": "first_contact.252",
+   "next": []
+  },
+  {
+   "id": "first_contact-253",
+   "key": "first_contact.253",
+   "next": []
+  },
+  {
+   "id": "first_contact-254",
+   "key": "first_contact.254",
+   "next": []
+  },
+  {
+   "id": "first_contact-260",
+   "key": "first_contact.260",
+   "next": [
+    "default-end-stage-hostile-no-crew"
+   ]
+  },
+  {
+   "id": "first_contact-262",
+   "key": "first_contact.262",
+   "next": []
+  },
+  {
+   "id": "first_contact-270",
+   "key": "first_contact.270",
+   "next": [
+    "default-end-stage-cautious",
+    "default-hostile-systems-stage"
+   ]
+  },
+  {
+   "id": "first_contact-272",
+   "key": "first_contact.272",
+   "next": []
+  },
+  {
+   "id": "first_contact-280",
+   "key": "first_contact.280",
+   "next": [
+    "default-end-stage-cautious",
+    "default-end-stage-proactive",
+    "default-hostile-systems-stage"
+   ]
+  },
+  {
+   "id": "first_contact-282",
+   "key": "first_contact.282",
+   "next": []
+  },
+  {
+   "id": "first_contact-285",
+   "key": "first_contact.285",
+   "next": []
+  },
+  {
+   "id": "first_contact-290",
+   "key": "first_contact.290",
+   "next": []
+  },
+  {
+   "id": "first_contact-295",
+   "key": "first_contact.295",
+   "next": []
+  },
+  {
+   "id": "first_contact-3000",
+   "key": "first_contact.3000",
+   "next": []
+  },
+  {
+   "id": "first_contact-320",
+   "key": "first_contact.320",
+   "next": [
+    "default-end-stage-hostile-with-crew-hard",
+    "default-end-stage-hostile-with-crew-easy",
+    "default-end-stage-hostile-with-crew",
+    "default-end-stage-hostile-with-vivisection",
+    "default-end-stage-hostile-no-crew"
+   ]
+  },
+  {
+   "id": "first_contact-321",
+   "key": "first_contact.321",
+   "next": [
+    "default-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-322",
+   "key": "first_contact.322",
+   "next": []
+  },
+  {
+   "id": "first_contact-330",
+   "key": "first_contact.330",
+   "next": [
+    "default-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-332",
+   "key": "first_contact.332",
+   "next": []
+  },
+  {
+   "id": "first_contact-350",
+   "key": "first_contact.350",
+   "next": [
+    "default-end-stage-riddles-proactive",
+    "default-end-stage-riddles-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-355",
+   "key": "first_contact.355",
+   "next": []
+  },
+  {
+   "id": "first_contact-356",
+   "key": "first_contact.356",
+   "next": []
+  },
+  {
+   "id": "first_contact-357",
+   "key": "first_contact.357",
+   "next": []
+  },
+  {
+   "id": "first_contact-358",
+   "key": "first_contact.358",
+   "next": []
+  },
+  {
+   "id": "first_contact-365",
+   "key": "first_contact.365",
+   "next": [
+    "default-monstrous-noises-no-action-end-stage-proactive",
+    "default-monstrous-noises-no-action-end-stage-cautious",
+    "default-monstrous-noises-notification-stage",
+    "default-end-stage-cautious",
+    "default-end-stage-proactive"
+   ]
+  },
+  {
+   "id": "first_contact-370",
+   "key": "first_contact.370",
+   "next": [
+    "default-monstrous-noises-end-stage"
+   ]
+  },
+  {
+   "id": "first_contact-375",
+   "key": "first_contact.375",
+   "next": []
+  },
+  {
+   "id": "first_contact-376",
+   "key": "first_contact.376",
+   "next": []
+  },
+  {
+   "id": "first_contact-377",
+   "key": "first_contact.377",
+   "next": []
+  },
+  {
+   "id": "first_contact-378",
+   "key": "first_contact.378",
+   "next": []
+  },
+  {
+   "id": "first_contact-379",
+   "key": "first_contact.379",
+   "next": []
+  },
+  {
+   "id": "first_contact-380",
+   "key": "first_contact.380",
+   "next": [
+    "hive-meets-default-end-stage-proactive",
+    "hive-meets-default-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-385",
+   "key": "first_contact.385",
+   "next": []
+  },
+  {
+   "id": "first_contact-390",
+   "key": "first_contact.390",
+   "next": [
+    "machine-meets-hive-end-stage-proactive",
+    "machine-meets-default-end-stage-proactive",
+    "machine-meets-hive-end-stage-cautious",
+    "machine-meets-default-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-395",
+   "key": "first_contact.395",
+   "next": []
+  },
+  {
+   "id": "first_contact-397",
+   "key": "first_contact.397",
+   "next": []
+  },
+  {
+   "id": "first_contact-400",
+   "key": "first_contact.400",
+   "next": [
+    "default-apparent-hostility-end-stage",
+    "default-end-stage-cautious",
+    "default-apparent-hostility-no-action-end-stage-proactive",
+    "default-apparent-hostility-no-action-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-4000",
+   "key": "first_contact.4000",
+   "next": []
+  },
+  {
+   "id": "first_contact-405",
+   "key": "first_contact.405",
+   "next": []
+  },
+  {
+   "id": "first_contact-406",
+   "key": "first_contact.406",
+   "next": []
+  },
+  {
+   "id": "first_contact-410",
+   "key": "first_contact.410",
+   "next": []
+  },
+  {
+   "id": "first_contact-411",
+   "key": "first_contact.411",
+   "next": []
+  },
+  {
+   "id": "first_contact-415",
+   "key": "first_contact.415",
+   "next": [
+    "default-hummers-no-action-end-stage-proactive",
+    "default-hummers-no-action-end-stage-cautious",
+    "default-hummers-end-stage-proactive",
+    "default-hummers-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-420",
+   "key": "first_contact.420",
+   "next": []
+  },
+  {
+   "id": "first_contact-422",
+   "key": "first_contact.422",
+   "next": []
+  },
+  {
+   "id": "first_contact-425",
+   "key": "first_contact.425",
+   "next": []
+  },
+  {
+   "id": "first_contact-430",
+   "key": "first_contact.430",
+   "next": [
+    "default-octopodes-no-action-end-stage-proactive",
+    "default-octopodes-no-action-end-stage-cautious",
+    "default-octopodes-end-stage-proactive",
+    "default-octopodes-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-435",
+   "key": "first_contact.435",
+   "next": []
+  },
+  {
+   "id": "first_contact-437",
+   "key": "first_contact.437",
+   "next": []
+  },
+  {
+   "id": "first_contact-440",
+   "key": "first_contact.440",
+   "next": []
+  },
+  {
+   "id": "first_contact-450",
+   "key": "first_contact.450",
+   "next": [
+    "default-poetry-end-stage-hostile",
+    "default-end-stage-proactive"
+   ]
+  },
+  {
+   "id": "first_contact-455",
+   "key": "first_contact.455",
+   "next": [
+    "default-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-460",
+   "key": "first_contact.460",
+   "next": [
+    "default-poetry-end-stage"
+   ]
+  },
+  {
+   "id": "first_contact-462",
+   "key": "first_contact.462",
+   "next": []
+  },
+  {
+   "id": "first_contact-465",
+   "key": "first_contact.465",
+   "next": [
+    "default-poetry-end-stage"
+   ]
+  },
+  {
+   "id": "first_contact-470",
+   "key": "first_contact.470",
+   "next": [
+    "default-poetry-end-stage-flowery"
+   ]
+  },
+  {
+   "id": "first_contact-472",
+   "key": "first_contact.472",
+   "next": [
+    "default-end-stage-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-474",
+   "key": "first_contact.474",
+   "next": [
+    "default-poetry-end-stage-dada"
+   ]
+  },
+  {
+   "id": "first_contact-475",
+   "key": "first_contact.475",
+   "next": []
+  },
+  {
+   "id": "first_contact-480",
+   "key": "first_contact.480",
+   "next": []
+  },
+  {
+   "id": "first_contact-485",
+   "key": "first_contact.485",
+   "next": []
+  },
+  {
+   "id": "first_contact-490",
+   "key": "first_contact.490",
+   "next": []
+  },
+  {
+   "id": "first_contact-5",
+   "key": "first_contact.5",
+   "next": [
+    "default-end-stage-hostile-same-species",
+    "default-hostile-ship-stage",
+    "default-end-stage-same-species",
+    "default-end-stage-both-machines",
+    "default-end-stage-both-hive-minds",
+    "default-stage-2"
+   ]
+  },
+  {
+   "id": "first_contact-50",
+   "key": "first_contact.50",
+   "next": [
+    "default-end-stage-cautious",
+    "default-hacking-stage-main"
+   ]
+  },
+  {
+   "id": "first_contact-500",
+   "key": "first_contact.500",
+   "next": []
+  },
+  {
+   "id": "first_contact-505",
+   "key": "first_contact.505",
+   "next": []
+  },
+  {
+   "id": "first_contact-5070",
+   "key": "first_contact.5070",
+   "next": [
+    "default-end-stage-colorful-linguistics-proactive",
+    "default-end-stage-colorful-linguistics-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-5071",
+   "key": "first_contact.5071",
+   "next": []
+  },
+  {
+   "id": "first_contact-5072",
+   "key": "first_contact.5072",
+   "next": []
+  },
+  {
+   "id": "first_contact-5073",
+   "key": "first_contact.5073",
+   "next": [
+    "default-trial-wait-proactive",
+    "default-trial-wait-cautious",
+    "default-trial-method-proactive",
+    "default-trial-method-cautious",
+    "default-trial-verdict-proactive",
+    "default-trial-verdict-cautious"
+   ]
+  },
+  {
+   "id": "first_contact-60",
+   "key": "first_contact.60",
+   "next": [
+    "default-end-stage-proactive"
+   ]
+  },
+  {
+   "id": "first_contact-6000",
+   "key": "first_contact.6000",
+   "next": []
+  }
+ ],
+ "contact": [
+  {
+   "diceRollMin": 1,
+   "diceRollMax": 10,
+   "lowerInsightScore": 0,
+   "higherInsightScore": 5,
+   "lowerInsightReward": 1,
+   "higherInsightReward": 2,
+   "discoveryScore": 10,
+   "discoveryDays": 80,
+   "discoveryDaysAi": 110,
+   "firstStage": "base_contact_set"
+  }
+ ],
+ "constants": [
+  {
+   "stageEnd": 1920,
+   "awarenessLow": 0.5,
+   "awarenessPartial": 1.0,
+   "awarenessHigh": 1.5,
+   "awarenessFull": 2,
+   "acquiredTechMult": 1.5,
+   "breakthroughMult": 2.0,
+   "setbackMult": 0.25,
+   "earlyGameMult": 0.5,
+   "openEnlightenmentMult": 3.0,
+   "gateNothing": 90,
+   "gateBreakthrough": 5,
+   "gateSetback": 5,
+   "breakthroughMonths": [
+    12,
+    6,
+    3
+   ],
+   "setbackMonths": [
+    12,
+    6,
+    3
+   ],
+   "setbackMinProgress": 100,
+   "initialProgressMax": 1900,
+   "initialProgressMaxEarlySpace": 960,
+   "invasionPowerRatio": 1.5,
+   "nativeLossShare": 0.5,
+   "popGroupSize": 100,
+   "upliftCost": 3000.0,
+   "upliftInfluence": 50,
+   "spyNetworkBase": 0.5,
+   "stationCost": 100,
+   "stationUpkeepEnergy": 1,
+   "presapientChancePercent": 7.5,
+   "daysPerYear": 360,
+   "awarenessLowLimit": 30,
+   "awarenessPartialLimit": 60,
+   "awarenessHighLimit": 100,
+   "awarenessMax": 100,
+   "decayMinAwareness": 10,
+   "pulse": {
+    "total": 2860,
+    "plague": 10,
+    "singularity": 10,
+    "nwo": 10,
+    "gateCooldownDays": 1800,
+    "gateMonthlyWeight": 5
+   },
+   "gainPerEra": {
+    "ancient": 0.01,
+    "medieval": 0.05,
+    "victorian": 0.15,
+    "modern": 0.75
+   },
+   "decayPerEra": {
+    "ancient": 0.9,
+    "medieval": 0.75,
+    "victorian": 0.5,
+    "modern": 0.25
+   }
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 import type {
-	GeneratePartitionColorsParams,
 	GraphPartitionParams,
-	HslToRgbParams,
 	PartitionAdjacency,
 	PartitionAdjacencyParams,
 	RgbToHslParams,
 } from "@/model/history/sim/graph-partition/types"
+import { HSL } from "@/model/shared/color/hsl"
+import { NATION_COLORS } from "@/model/shared/color/nation-colors"
 import { IDENTITY_SEEDS } from "@/model/shared/random/identity-seeds"
 import { RNG } from "@/model/shared/random/rng"
 import type { GenesisPartition } from "@/model/society/types"
@@ -143,7 +143,7 @@ function computeGraphPartition({
 		adjOffset: groupAdjOffset,
 		adjList: groupAdjList,
 		size,
-		colors: generatePartitionColors({ count, rng }),
+		colors: NATION_COLORS.generate({ count, rng }),
 	}
 }
 
@@ -179,7 +179,7 @@ function deriveChildColors(params: {
 			hue = (hue + goldenRatio) % 1
 			const sat = 0.45 + rng.random() * 0.3
 			const lit = 0.4 + rng.random() * 0.25
-			const [r, g, b] = hslToRgb({ h: hue * 360, s: sat, l: lit })
+			const [r, g, b] = HSL.toRgb({ h: hue * 360, s: sat, l: lit })
 			colors[3 * child] = r
 			colors[3 * child + 1] = g
 			colors[3 * child + 2] = b
@@ -201,61 +201,13 @@ function deriveChildColors(params: {
 			const hue = (baseH + offset + (rng.random() - 0.5) * 0.01 + 1) % 1
 			const sat = clamp01(baseS + (rng.random() - 0.5) * 0.12)
 			const lit = clamp01(baseL + (rng.random() - 0.5) * 0.14)
-			const [r, g, b] = hslToRgb({ h: hue * 360, s: sat, l: lit })
+			const [r, g, b] = HSL.toRgb({ h: hue * 360, s: sat, l: lit })
 			colors[3 * child] = r
 			colors[3 * child + 1] = g
 			colors[3 * child + 2] = b
 		}
 	}
 
-	return colors
-}
-
-function hslToRgb({ h, s, l }: HslToRgbParams): [number, number, number] {
-	const c = (1 - Math.abs(2 * l - 1)) * s
-	const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
-	const m = l - c / 2
-	let r = 0
-	let g = 0
-	let b = 0
-	if (h < 60) {
-		r = c
-		g = x
-	} else if (h < 120) {
-		r = x
-		g = c
-	} else if (h < 180) {
-		g = c
-		b = x
-	} else if (h < 240) {
-		g = x
-		b = c
-	} else if (h < 300) {
-		r = x
-		b = c
-	} else {
-		r = c
-		b = x
-	}
-	return [r + m, g + m, b + m]
-}
-
-function generatePartitionColors({
-	count,
-	rng,
-}: GeneratePartitionColorsParams): Float32Array {
-	const colors = new Float32Array(count * 3)
-	const goldenRatio = 0.618033988749895
-	let hue = rng.random()
-	for (let i = 0; i < count; i++) {
-		hue = (hue + goldenRatio) % 1
-		const sat = 0.45 + rng.random() * 0.3
-		const lit = 0.4 + rng.random() * 0.25
-		const [r, g, b] = hslToRgb({ h: hue * 360, s: sat, l: lit })
-		colors[3 * i] = r
-		colors[3 * i + 1] = g
-		colors[3 * i + 2] = b
-	}
 	return colors
 }
 
@@ -336,8 +288,6 @@ export const GRAPH_PARTITION = {
 	partitionAdjacency,
 	computeGraphPartition,
 	deriveChildColors,
-	generatePartitionColors,
-	hslToRgb,
 	rgbToHsl,
 	clamp01,
 }

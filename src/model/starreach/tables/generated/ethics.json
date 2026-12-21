@@ -1,0 +1,437 @@
+{
+ "ethics": [
+  {
+   "id": "collective",
+   "cost": 3,
+   "axis": "gestalt",
+   "fanatic": false,
+   "weight": {
+    "base": 300,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "war-exhaustion",
+     "value": -0.2
+    },
+    {
+     "key": "influence-income",
+     "value": 1
+    },
+    {
+     "key": "intel-encryption",
+     "value": 2
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 50
+    }
+   ]
+  },
+  {
+   "id": "devout",
+   "cost": 1,
+   "axis": "belief",
+   "fanatic": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.1
+    },
+    {
+     "key": "edict-upkeep",
+     "value": -0.1
+    },
+    {
+     "key": "edict-cost",
+     "value": -0.1
+    },
+    {
+     "key": "attunement:composer",
+     "value": 50
+    }
+   ]
+  },
+  {
+   "id": "equality",
+   "cost": 1,
+   "axis": "power",
+   "fanatic": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "faction-output",
+     "value": 0.15
+    },
+    {
+     "key": "job-output:specialist",
+     "value": 0.05
+    },
+    {
+     "key": "attunement:composer",
+     "value": 50
+    }
+   ]
+  },
+  {
+   "id": "fanatic-devout",
+   "cost": 2,
+   "axis": "belief",
+   "fanatic": true,
+   "weight": {
+    "base": 150,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.2
+    },
+    {
+     "key": "edict-upkeep",
+     "value": -0.2
+    },
+    {
+     "key": "edict-cost",
+     "value": -0.2
+    },
+    {
+     "key": "attunement:composer",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "id": "fanatic-equality",
+   "cost": 2,
+   "axis": "power",
+   "fanatic": true,
+   "weight": {
+    "base": 150,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "faction-output",
+     "value": 0.3
+    },
+    {
+     "key": "job-output:specialist",
+     "value": 0.1
+    },
+    {
+     "key": "attunement:composer",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "id": "fanatic-insular",
+   "cost": 2,
+   "axis": "outlook",
+   "fanatic": true,
+   "weight": {
+    "base": 150,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "founder-growth",
+     "value": 0.2
+    },
+    {
+     "key": "attunement:eater",
+     "value": 100
+    },
+    {
+     "key": "refugee-attraction",
+     "value": -0.3
+    }
+   ]
+  },
+  {
+   "id": "fanatic-martial",
+   "cost": 2,
+   "axis": "force",
+   "fanatic": true,
+   "weight": {
+    "base": 250,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": 0.2
+    },
+    {
+     "key": "attunement:eater",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "id": "fanatic-open",
+   "cost": 2,
+   "axis": "outlook",
+   "fanatic": true,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.2
+    },
+    {
+     "key": "envoys",
+     "value": 2
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 100
+    },
+    {
+     "key": "refugee-attraction",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "fanatic-order",
+   "cost": 2,
+   "axis": "power",
+   "fanatic": true,
+   "weight": {
+    "base": 150,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "influence-income",
+     "value": 1
+    },
+    {
+     "key": "job-output:worker",
+     "value": 0.1
+    },
+    {
+     "key": "attunement:instrument",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "id": "fanatic-peaceful",
+   "cost": 2,
+   "axis": "force",
+   "fanatic": true,
+   "weight": {
+    "base": 33,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "empire-size:pops",
+     "value": -0.2
+    },
+    {
+     "key": "stability",
+     "value": 10
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 100
+    },
+    {
+     "key": "attunement-mult:eater",
+     "value": -0.35
+    }
+   ]
+  },
+  {
+   "id": "fanatic-rational",
+   "cost": 2,
+   "axis": "belief",
+   "fanatic": true,
+   "weight": {
+    "base": 150,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "robot-upkeep",
+     "value": -0.2
+    },
+    {
+     "key": "research-speed:all",
+     "value": 0.1
+    },
+    {
+     "key": "attunement:instrument",
+     "value": 100
+    }
+   ]
+  },
+  {
+   "id": "insular",
+   "cost": 1,
+   "axis": "outlook",
+   "fanatic": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "founder-growth",
+     "value": 0.1
+    },
+    {
+     "key": "attunement:eater",
+     "value": 50
+    },
+    {
+     "key": "refugee-attraction",
+     "value": -0.15
+    }
+   ]
+  },
+  {
+   "id": "martial",
+   "cost": 1,
+   "axis": "force",
+   "fanatic": false,
+   "weight": {
+    "base": 150,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": 0.1
+    },
+    {
+     "key": "attunement:eater",
+     "value": 50
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "cost": 1,
+   "axis": "outlook",
+   "fanatic": false,
+   "weight": {
+    "base": 66,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.1
+    },
+    {
+     "key": "envoys",
+     "value": 1
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 50
+    },
+    {
+     "key": "refugee-attraction",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "cost": 1,
+   "axis": "power",
+   "fanatic": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "influence-income",
+     "value": 0.5
+    },
+    {
+     "key": "job-output:worker",
+     "value": 0.05
+    },
+    {
+     "key": "attunement:instrument",
+     "value": 50
+    }
+   ]
+  },
+  {
+   "id": "peaceful",
+   "cost": 1,
+   "axis": "force",
+   "fanatic": false,
+   "weight": {
+    "base": 66,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "empire-size:pops",
+     "value": -0.1
+    },
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "attunement:cradle",
+     "value": 50
+    },
+    {
+     "key": "attunement-mult:eater",
+     "value": -0.25
+    }
+   ]
+  },
+  {
+   "id": "rational",
+   "cost": 1,
+   "axis": "belief",
+   "fanatic": false,
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "modifiers": [
+    {
+     "key": "robot-upkeep",
+     "value": -0.1
+    },
+    {
+     "key": "research-speed:all",
+     "value": 0.05
+    },
+    {
+     "key": "attunement:instrument",
+     "value": 50
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "minEthicPoints": 3
+  }
+ ]
+}

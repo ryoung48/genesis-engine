@@ -1,0 +1,4396 @@
+{
+ "opinionModifiers": [
+  {
+   "id": "abused-contract",
+   "opinion": -50,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "abused-contract-2",
+   "opinion": -75,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "arkship-exodus-jump",
+   "opinion": -300,
+   "decay": 1.0,
+   "accumulative": true,
+   "min": -1000,
+   "max": 1000000
+  },
+  {
+   "id": "assimilated-a-world",
+   "opinion": -60,
+   "decay": 1,
+   "accumulative": true,
+   "min": -300,
+   "max": 1000000
+  },
+  {
+   "id": "assimilated-my-world",
+   "opinion": -600,
+   "decay": 1,
+   "accumulative": true,
+   "min": -3000,
+   "max": 1000000
+  },
+  {
+   "id": "broke-commercial",
+   "opinion": -25,
+   "decay": 2,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "broke-defensive-pact",
+   "opinion": -100,
+   "decay": 2,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "broke-federation",
+   "opinion": -200,
+   "decay": 2,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "broke-guarantee",
+   "opinion": -25,
+   "decay": 2,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "broke-migration",
+   "opinion": -15,
+   "decay": 2,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "broke-nap",
+   "opinion": -50,
+   "decay": 2,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "broke-research",
+   "opinion": -25,
+   "decay": 2,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "burned-a-world",
+   "opinion": -60,
+   "decay": 1,
+   "accumulative": true,
+   "min": -300,
+   "max": 1000000
+  },
+  {
+   "id": "burned-my-world",
+   "opinion": -600,
+   "decay": 1,
+   "accumulative": true,
+   "min": -3000,
+   "max": 1000000
+  },
+  {
+   "id": "caught-spying",
+   "opinion": -200,
+   "decay": 1.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "claims-on-us",
+   "opinion": -5,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "closed-borders",
+   "opinion": -20,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "completed-contract-large",
+   "opinion": 150,
+   "decay": 0.75,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "completed-contract-regular",
+   "opinion": 100,
+   "decay": 0.75,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "completed-contract-small",
+   "opinion": 50,
+   "decay": 0.75,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "cracked-a-world",
+   "opinion": -100,
+   "decay": 1,
+   "accumulative": true,
+   "min": -500,
+   "max": 1000000
+  },
+  {
+   "id": "cracked-an-uninhabited-world",
+   "opinion": -30,
+   "decay": 1,
+   "accumulative": true,
+   "min": -150,
+   "max": 1000000
+  },
+  {
+   "id": "cracked-my-uninhabited-world",
+   "opinion": -300,
+   "decay": 1,
+   "accumulative": true,
+   "min": -1500,
+   "max": 1000000
+  },
+  {
+   "id": "cracked-my-world",
+   "opinion": -1000,
+   "decay": 1,
+   "accumulative": true,
+   "min": -5000,
+   "max": 1000000
+  },
+  {
+   "id": "declared-rival",
+   "opinion": -100,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "declared-war",
+   "opinion": -25,
+   "decay": 1,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "defensive-pact",
+   "opinion": 20,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "devolved-a-world",
+   "opinion": -80,
+   "decay": 1,
+   "accumulative": true,
+   "min": -400,
+   "max": 1000000
+  },
+  {
+   "id": "devolved-my-world",
+   "opinion": -800,
+   "decay": 1,
+   "accumulative": true,
+   "min": -4000,
+   "max": 1000000
+  },
+  {
+   "id": "diplomacy-contract",
+   "opinion": 125,
+   "decay": 5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "diplomacy-contract-large",
+   "opinion": 200,
+   "decay": 5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "diplomacy-contract-small",
+   "opinion": 75,
+   "decay": 5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "diplomatic-incident",
+   "opinion": -60,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "drenched-a-world",
+   "opinion": -60,
+   "decay": 1,
+   "accumulative": true,
+   "min": -300,
+   "max": 1000000
+  },
+  {
+   "id": "drenched-my-world",
+   "opinion": -600,
+   "decay": 1,
+   "accumulative": true,
+   "min": -3000,
+   "max": 1000000
+  },
+  {
+   "id": "emergency-measure",
+   "opinion": 100,
+   "decay": 0.5,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "emperor-abandoned-member",
+   "opinion": -100,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "emperor-abandoned-us",
+   "opinion": -250,
+   "decay": 1,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "emperor-support-us",
+   "opinion": 250,
+   "decay": 1,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "emperor-supported-member",
+   "opinion": 100,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "failed-contract-large",
+   "opinion": -175,
+   "decay": 0.5,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "failed-contract-regular",
+   "opinion": -125,
+   "decay": 0.5,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "failed-contract-small",
+   "opinion": -75,
+   "decay": 0.5,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "federation",
+   "opinion": 50,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "fellow-galcom-member",
+   "opinion": 50,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "fellow-subject",
+   "opinion": 50,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "first-contact-hostile",
+   "opinion": -250,
+   "decay": 1.5,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "first-contact-warm",
+   "opinion": 75,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "friction",
+   "opinion": -1,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "genocidal-threat",
+   "opinion": -1000,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "guarantee",
+   "opinion": 10,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "insult",
+   "opinion": -200,
+   "decay": 2,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "left-community",
+   "opinion": -75,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "mutual-rival",
+   "opinion": 50,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "mutual-threat",
+   "opinion": 1,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "new-contact",
+   "opinion": -20,
+   "decay": 2,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "opposed-resolution",
+   "opinion": -25,
+   "decay": 0.5,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "overlord",
+   "opinion": 25,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "primitive-violation",
+   "opinion": -25,
+   "decay": 1,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "returned-contract-find",
+   "opinion": 50,
+   "decay": 2.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "rivalry",
+   "opinion": -100,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "shielded-a-world",
+   "opinion": -20,
+   "decay": 1,
+   "accumulative": true,
+   "min": -100,
+   "max": 1000000
+  },
+  {
+   "id": "shielded-my-world",
+   "opinion": -200,
+   "decay": 1,
+   "accumulative": true,
+   "min": -1000,
+   "max": 1000000
+  },
+  {
+   "id": "smear-campaign",
+   "opinion": -100,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "supported-resolution",
+   "opinion": 25,
+   "decay": 0.5,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "swept-a-world",
+   "opinion": -80,
+   "decay": 1,
+   "accumulative": true,
+   "min": -400,
+   "max": 1000000
+  },
+  {
+   "id": "swept-my-world",
+   "opinion": -800,
+   "decay": 1,
+   "accumulative": true,
+   "min": -4000,
+   "max": 1000000
+  },
+  {
+   "id": "their-claims",
+   "opinion": -5,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "threat",
+   "opinion": -1,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000,
+   "max": 1000000
+  },
+  {
+   "id": "toxified-a-world",
+   "opinion": -100,
+   "decay": 1,
+   "accumulative": true,
+   "min": -500,
+   "max": 1000000
+  },
+  {
+   "id": "toxified-an-uninhabited-world",
+   "opinion": -30,
+   "decay": 1,
+   "accumulative": true,
+   "min": -150,
+   "max": 1000000
+  },
+  {
+   "id": "toxified-my-uninhabited-world",
+   "opinion": -300,
+   "decay": 1,
+   "accumulative": true,
+   "min": -1500,
+   "max": 1000000
+  },
+  {
+   "id": "toxified-my-world",
+   "opinion": -1000,
+   "decay": 1,
+   "accumulative": true,
+   "min": -5000,
+   "max": 1000000
+  },
+  {
+   "id": "trust",
+   "opinion": 1,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 100
+  },
+  {
+   "id": "unexpected-cargo-negative",
+   "opinion": -35,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "unexpected-cargo-positive",
+   "opinion": 50,
+   "decay": 0.5,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "vetoed-resolution",
+   "opinion": -75,
+   "decay": 0.5,
+   "accumulative": true,
+   "min": -1000000,
+   "max": 1000000
+  },
+  {
+   "id": "war",
+   "opinion": -50,
+   "decay": 0,
+   "accumulative": false,
+   "min": -1000000,
+   "max": 1000000
+  }
+ ],
+ "ethicOpinions": [
+  {
+   "id": "triggered-opinion-of-authoritarian:28",
+   "value": -10,
+   "holder": [
+    "equality"
+   ],
+   "holderNot": [],
+   "target": [
+    "order"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-authoritarian:29",
+   "value": -20,
+   "holder": [
+    "equality"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-order"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-authoritarian:30",
+   "value": -20,
+   "holder": [
+    "fanatic-equality"
+   ],
+   "holderNot": [],
+   "target": [
+    "order"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-authoritarian:31",
+   "value": -40,
+   "holder": [
+    "fanatic-equality"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-order"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-egalitarian-pos:20",
+   "value": 25,
+   "holder": [
+    "fanatic-equality"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-equality"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-egalitarian-pos:21",
+   "value": 10,
+   "holder": [
+    "fanatic-equality"
+   ],
+   "holderNot": [],
+   "target": [
+    "equality"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-egalitarian-pos:22",
+   "value": 10,
+   "holder": [
+    "equality"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-equality"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-egalitarian-pos:23",
+   "value": 10,
+   "holder": [
+    "equality"
+   ],
+   "holderNot": [],
+   "target": [
+    "equality"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-egalitarian:16",
+   "value": -10,
+   "holder": [
+    "order"
+   ],
+   "holderNot": [],
+   "target": [
+    "equality"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-egalitarian:17",
+   "value": -20,
+   "holder": [
+    "order"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-equality"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-egalitarian:18",
+   "value": -20,
+   "holder": [
+    "fanatic-order"
+   ],
+   "holderNot": [],
+   "target": [
+    "equality"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-egalitarian:19",
+   "value": -40,
+   "holder": [
+    "fanatic-order"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-equality"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-materialist-pos:4",
+   "value": 25,
+   "holder": [
+    "fanatic-rational"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-rational"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-materialist-pos:5",
+   "value": 10,
+   "holder": [
+    "fanatic-rational"
+   ],
+   "holderNot": [],
+   "target": [
+    "rational"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-materialist-pos:6",
+   "value": 10,
+   "holder": [
+    "rational"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-rational"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-materialist-pos:7",
+   "value": 10,
+   "holder": [
+    "rational"
+   ],
+   "holderNot": [],
+   "target": [
+    "rational"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-materialist:0",
+   "value": -10,
+   "holder": [
+    "devout"
+   ],
+   "holderNot": [],
+   "target": [
+    "rational"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-materialist:1",
+   "value": -20,
+   "holder": [
+    "devout"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-rational"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-materialist:2",
+   "value": -20,
+   "holder": [
+    "fanatic-devout"
+   ],
+   "holderNot": [],
+   "target": [
+    "rational"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-materialist:3",
+   "value": -40,
+   "holder": [
+    "fanatic-devout"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-rational"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-militarist-pos:36",
+   "value": 25,
+   "holder": [
+    "fanatic-martial"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-martial"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-militarist-pos:37",
+   "value": 10,
+   "holder": [
+    "fanatic-martial"
+   ],
+   "holderNot": [],
+   "target": [
+    "martial"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-militarist-pos:38",
+   "value": 10,
+   "holder": [
+    "martial"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-militarist:32",
+   "value": -10,
+   "holder": [
+    "peaceful"
+   ],
+   "holderNot": [],
+   "target": [
+    "martial"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-militarist:33",
+   "value": -20,
+   "holder": [
+    "peaceful"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-martial"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-militarist:34",
+   "value": -20,
+   "holder": [
+    "fanatic-peaceful"
+   ],
+   "holderNot": [],
+   "target": [
+    "martial"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-militarist:35",
+   "value": -40,
+   "holder": [
+    "fanatic-peaceful"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-martial"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-pacifist-pos:24",
+   "value": 25,
+   "holder": [
+    "fanatic-peaceful"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-peaceful"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-pacifist-pos:25",
+   "value": 10,
+   "holder": [
+    "fanatic-peaceful"
+   ],
+   "holderNot": [],
+   "target": [
+    "peaceful"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-pacifist-pos:26",
+   "value": 10,
+   "holder": [
+    "peaceful"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-peaceful"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-pacifist-pos:27",
+   "value": 10,
+   "holder": [
+    "peaceful"
+   ],
+   "holderNot": [],
+   "target": [
+    "peaceful"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-spiritualist-pos:12",
+   "value": 25,
+   "holder": [
+    "fanatic-devout"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-devout"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-spiritualist-pos:13",
+   "value": 10,
+   "holder": [
+    "fanatic-devout"
+   ],
+   "holderNot": [],
+   "target": [
+    "devout"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-spiritualist-pos:14",
+   "value": 10,
+   "holder": [
+    "devout"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-devout"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-spiritualist-pos:15",
+   "value": 10,
+   "holder": [
+    "devout"
+   ],
+   "holderNot": [],
+   "target": [
+    "devout"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-spiritualist:10",
+   "value": -20,
+   "holder": [
+    "fanatic-rational"
+   ],
+   "holderNot": [],
+   "target": [
+    "devout"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-spiritualist:11",
+   "value": -40,
+   "holder": [
+    "fanatic-rational"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-devout"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-spiritualist:8",
+   "value": -10,
+   "holder": [
+    "rational"
+   ],
+   "holderNot": [],
+   "target": [
+    "devout"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-of-spiritualist:9",
+   "value": -20,
+   "holder": [
+    "rational"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-devout"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-xenophiles:47",
+   "value": 10,
+   "holder": [],
+   "holderNot": [
+    "open",
+    "fanatic-open",
+    "insular",
+    "fanatic-insular"
+   ],
+   "target": [
+    "open"
+   ],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophiles:48",
+   "value": 20,
+   "holder": [],
+   "holderNot": [
+    "open",
+    "fanatic-open",
+    "insular",
+    "fanatic-insular"
+   ],
+   "target": [
+    "fanatic-open"
+   ],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophiles:49",
+   "value": 5,
+   "holder": [],
+   "holderNot": [
+    "open",
+    "fanatic-open",
+    "insular",
+    "fanatic-insular"
+   ],
+   "target": [
+    "open"
+   ],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophiles:50",
+   "value": 10,
+   "holder": [],
+   "holderNot": [
+    "open",
+    "fanatic-open",
+    "insular",
+    "fanatic-insular"
+   ],
+   "target": [
+    "fanatic-open"
+   ],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophiles:51",
+   "value": 10,
+   "holder": [
+    "open"
+   ],
+   "holderNot": [],
+   "target": [
+    "open",
+    "fanatic-open"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-xenophiles:52",
+   "value": 10,
+   "holder": [
+    "fanatic-open"
+   ],
+   "holderNot": [],
+   "target": [
+    "open"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-xenophiles:53",
+   "value": 20,
+   "holder": [
+    "fanatic-open"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-open"
+   ],
+   "relation": "any"
+  },
+  {
+   "id": "triggered-opinion-xenophilia:58",
+   "value": 20,
+   "holder": [
+    "open"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophilia:59",
+   "value": 10,
+   "holder": [
+    "open"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophilia:60",
+   "value": 40,
+   "holder": [
+    "fanatic-open"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophilia:61",
+   "value": 20,
+   "holder": [
+    "fanatic-open"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobes:39",
+   "value": -10,
+   "holder": [
+    "open",
+    "fanatic-open"
+   ],
+   "holderNot": [],
+   "target": [
+    "insular"
+   ],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobes:40",
+   "value": -5,
+   "holder": [
+    "open",
+    "fanatic-open"
+   ],
+   "holderNot": [],
+   "target": [
+    "insular"
+   ],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobes:41",
+   "value": -10,
+   "holder": [],
+   "holderNot": [
+    "insular",
+    "fanatic-insular"
+   ],
+   "target": [
+    "insular"
+   ],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobes:42",
+   "value": -5,
+   "holder": [],
+   "holderNot": [
+    "insular",
+    "fanatic-insular"
+   ],
+   "target": [
+    "insular"
+   ],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobes:43",
+   "value": -20,
+   "holder": [
+    "open",
+    "fanatic-open"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-insular"
+   ],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobes:44",
+   "value": -10,
+   "holder": [
+    "open",
+    "fanatic-open"
+   ],
+   "holderNot": [],
+   "target": [
+    "fanatic-insular"
+   ],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobes:45",
+   "value": -20,
+   "holder": [],
+   "holderNot": [
+    "insular",
+    "fanatic-insular"
+   ],
+   "target": [
+    "fanatic-insular"
+   ],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobes:46",
+   "value": -10,
+   "holder": [],
+   "holderNot": [
+    "insular",
+    "fanatic-insular"
+   ],
+   "target": [
+    "fanatic-insular"
+   ],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobia:54",
+   "value": -20,
+   "holder": [
+    "insular"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobia:55",
+   "value": -10,
+   "holder": [
+    "insular"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "same-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobia:56",
+   "value": -40,
+   "holder": [
+    "fanatic-insular"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "different-class"
+  },
+  {
+   "id": "triggered-opinion-xenophobia:57",
+   "value": -20,
+   "holder": [
+    "fanatic-insular"
+   ],
+   "holderNot": [],
+   "target": [],
+   "relation": "same-class"
+  }
+ ],
+ "personalities": [
+  {
+   "id": "assimilators",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.5,
+   "bravery": 0.8,
+   "combatBravery": 1.0,
+   "militarySpending": 1.2,
+   "colonySpending": 1.2,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.75,
+   "threatOthersModifier": 0.5,
+   "frictionModifier": 1.25,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.5,
+   "shieldsRatio": 0.3,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "dominator",
+    "opportunist",
+    "propagator",
+    "robot_liberator",
+    "sneak_attacker"
+   ],
+   "potential": {
+    "op": "has-valid-civic",
+    "value": "machine-assimilator"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "became-the-crisis",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.5,
+   "bravery": 1.0,
+   "combatBravery": 2.0,
+   "militarySpending": 2.0,
+   "colonySpending": 0.5,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 0.25,
+   "threatModifier": 0,
+   "threatOthersModifier": 0,
+   "frictionModifier": 0,
+   "weaponPreference": "explosive",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "attack_neutrals",
+    "conqueror",
+    "dominator",
+    "opportunist",
+    "purger",
+    "robot_exploiter",
+    "subjugator"
+   ],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "become-the-crisis"
+   },
+   "weight": {
+    "base": 10000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "decadent-hierarchy",
+   "aggressiveness": 0.5,
+   "tradeWillingness": 0.9,
+   "bravery": 0.5,
+   "combatBravery": 1.0,
+   "militarySpending": 1.1,
+   "colonySpending": 0.9,
+   "federationAcceptance": 0,
+   "napAcceptance": 20,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": -10,
+   "migrationPactAcceptance": -100,
+   "loyaltyAcceptance": 0.5,
+   "threatModifier": 1.1,
+   "threatOthersModifier": 0.75,
+   "frictionModifier": 0.75,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.3,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "crisis_fighter",
+    "infiltrator",
+    "opportunist",
+    "robot_exploiter",
+    "slaver",
+    "sneak_attacker"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "slaver-guilds"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "democratic-crusaders",
+   "aggressiveness": 1.0,
+   "tradeWillingness": 0.9,
+   "bravery": 1.25,
+   "combatBravery": 1.0,
+   "militarySpending": 1.2,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 20,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 2.0,
+   "threatModifier": 1.1,
+   "threatOthersModifier": 1.0,
+   "frictionModifier": 0.75,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.5,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "infiltrator",
+    "liberator",
+    "multispecies",
+    "robot_liberator",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "equality"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-equality"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "op": "has-authority",
+      "value": "elected"
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "devouring-swarm",
+   "aggressiveness": 3.0,
+   "tradeWillingness": 0.0,
+   "bravery": 1.1,
+   "combatBravery": 1.25,
+   "militarySpending": 1.2,
+   "colonySpending": 1.2,
+   "federationAcceptance": -1000,
+   "napAcceptance": -1000,
+   "commercialPactAcceptance": -1000,
+   "researchAgreementAcceptance": -1000,
+   "defensivePactAcceptance": -1000,
+   "migrationPactAcceptance": -1000,
+   "loyaltyAcceptance": 0.25,
+   "threatModifier": 0,
+   "threatOthersModifier": 0,
+   "frictionModifier": 0,
+   "weaponPreference": "strike-craft",
+   "armorRatio": 0.2,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "attack_neutrals",
+    "conqueror",
+    "dominator",
+    "opportunist",
+    "purger"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "hive-devouring-swarm"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "erudite-explorers",
+   "aggressiveness": 0.75,
+   "tradeWillingness": 0.9,
+   "bravery": 0.75,
+   "combatBravery": 1.0,
+   "militarySpending": 0.9,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 5,
+   "commercialPactAcceptance": 10,
+   "researchAgreementAcceptance": 50,
+   "defensivePactAcceptance": 5,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 2.0,
+   "threatModifier": 1.2,
+   "threatOthersModifier": 0.8,
+   "frictionModifier": 0.5,
+   "weaponPreference": "energy",
+   "armorRatio": 0.3,
+   "shieldsRatio": 0.7,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "infiltrator",
+    "multispecies",
+    "opportunist",
+    "robot_liberator",
+    "sneak_attacker",
+    "subjugator",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "martial"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-martial"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "rational"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-rational"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "add": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-rational"
+      }
+     },
+     {
+      "add": 2,
+      "when": {
+       "op": "has-trait",
+       "value": "intelligent"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "natural-engineers"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "natural-physicists"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "industrious"
+      }
+     },
+     {
+      "add": -2,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-authority",
+          "value": "elected"
+         },
+         {
+          "op": "has-authority",
+          "value": "council"
+         },
+         {
+          "op": "has-authority",
+          "value": "corporate"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "evangelising-zealots",
+   "aggressiveness": 1.25,
+   "tradeWillingness": 0.75,
+   "bravery": 1.0,
+   "combatBravery": 1.0,
+   "militarySpending": 1.1,
+   "colonySpending": 1.1,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": -20,
+   "researchAgreementAcceptance": -20,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.9,
+   "threatOthersModifier": 0.66,
+   "frictionModifier": 1.2,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.5,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "dominator",
+    "opportunist",
+    "slaver"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "order"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-order"
+       },
+       {
+        "op": "has-ethic",
+        "value": "insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "add": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-devout"
+      }
+     },
+     {
+      "add": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-order"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "conformists"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "charismatic"
+      }
+     },
+     {
+      "add": -1,
+      "when": {
+       "op": "has-trait",
+       "value": "repugnant"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "exterminators",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 1.0,
+   "bravery": 1.0,
+   "combatBravery": 1.5,
+   "militarySpending": 1.2,
+   "colonySpending": 1.2,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 0.25,
+   "threatModifier": 0,
+   "threatOthersModifier": 0,
+   "frictionModifier": 0,
+   "weaponPreference": "explosive",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "attack_neutrals",
+    "conqueror",
+    "dominator",
+    "opportunist",
+    "purger",
+    "robot_liberator"
+   ],
+   "potential": {
+    "op": "has-valid-civic",
+    "value": "machine-terminator"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "fanatic-befrienders",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 1.0,
+   "bravery": 1.5,
+   "combatBravery": 1.0,
+   "militarySpending": 1.2,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 50,
+   "commercialPactAcceptance": 50,
+   "researchAgreementAcceptance": 50,
+   "defensivePactAcceptance": 50,
+   "migrationPactAcceptance": 50,
+   "loyaltyAcceptance": 2.0,
+   "threatModifier": 0.5,
+   "threatOthersModifier": 0.75,
+   "frictionModifier": 0,
+   "weaponPreference": "energy",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "infiltrator",
+    "multispecies",
+    "opportunist",
+    "subjugator",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "martial"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-open"
+     },
+     {
+      "op": "has-trait",
+      "value": "repugnant"
+     },
+     {
+      "op": "has-trait",
+      "value": "solitary"
+     },
+     {
+      "op": "has-trait",
+      "value": "venerable"
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "fanatic-purifiers",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.5,
+   "bravery": 1.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.2,
+   "colonySpending": 1.2,
+   "federationAcceptance": -1000,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": -1000,
+   "loyaltyAcceptance": 0.25,
+   "threatModifier": 0,
+   "threatOthersModifier": 0,
+   "frictionModifier": 0,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "attack_neutrals",
+    "conqueror",
+    "dominator",
+    "opportunist",
+    "purger",
+    "robot_exploiter",
+    "slaver"
+   ],
+   "potential": {
+    "op": "has-valid-civic",
+    "value": "fanatic-purifiers"
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "federation-builders",
+   "aggressiveness": 0.75,
+   "tradeWillingness": 0.95,
+   "bravery": 1.25,
+   "combatBravery": 1.0,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 25,
+   "commercialPactAcceptance": 15,
+   "researchAgreementAcceptance": 15,
+   "defensivePactAcceptance": 25,
+   "migrationPactAcceptance": 10,
+   "loyaltyAcceptance": 2.0,
+   "threatModifier": 1.2,
+   "threatOthersModifier": 0.9,
+   "frictionModifier": 0.25,
+   "weaponPreference": "energy",
+   "armorRatio": 0.3,
+   "shieldsRatio": 0.6,
+   "behaviours": [
+    "crisis_fighter",
+    "liberator",
+    "multispecies",
+    "opportunist",
+    "robot_liberator",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "order"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-order"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "martial"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-martial"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-equality"
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "peaceful"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-peaceful"
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "equality"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-equality"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "peaceful"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-peaceful"
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "rational"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-rational"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "peaceful"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-peaceful"
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "open"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-open"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "open"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-open"
+           }
+          ]
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "equality"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-equality"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "harmonious-hierarchy",
+   "aggressiveness": 0.5,
+   "tradeWillingness": 0.9,
+   "bravery": 0.75,
+   "combatBravery": 1.0,
+   "militarySpending": 0.8,
+   "colonySpending": 1.1,
+   "federationAcceptance": 0,
+   "napAcceptance": 20,
+   "commercialPactAcceptance": 10,
+   "researchAgreementAcceptance": 10,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": -10,
+   "loyaltyAcceptance": 2.0,
+   "threatModifier": 0.75,
+   "threatOthersModifier": 0.9,
+   "frictionModifier": 0.5,
+   "weaponPreference": "explosive",
+   "armorRatio": 0.6,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "crisis_fighter",
+    "infiltrator",
+    "multispecies",
+    "robot_exploiter",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "martial"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-martial"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "order"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-order"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "conformists"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-authority",
+          "value": "elected"
+         },
+         {
+          "op": "has-authority",
+          "value": "council"
+         },
+         {
+          "op": "has-authority",
+          "value": "corporate"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "hegemonic-imperialists",
+   "aggressiveness": 1.5,
+   "tradeWillingness": 0.8,
+   "bravery": 1.0,
+   "combatBravery": 1.0,
+   "militarySpending": 1.1,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": -10,
+   "commercialPactAcceptance": -10,
+   "researchAgreementAcceptance": -10,
+   "defensivePactAcceptance": 10,
+   "migrationPactAcceptance": -50,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 1.0,
+   "threatOthersModifier": 0.66,
+   "frictionModifier": 1.5,
+   "weaponPreference": "energy",
+   "armorRatio": 0.5,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "dominator",
+    "opportunist",
+    "robot_exploiter",
+    "slaver",
+    "subjugator"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "order"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-order"
+       },
+       {
+        "op": "has-ethic",
+        "value": "insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-insular"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 1000,
+      "when": {
+       "op": "has-civic",
+       "value": "barbaric-despoilers"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "hive-mind",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.7,
+   "bravery": 1.0,
+   "combatBravery": 1.0,
+   "militarySpending": 1.0,
+   "colonySpending": 1.2,
+   "federationAcceptance": 0,
+   "napAcceptance": -10,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": -10,
+   "migrationPactAcceptance": -100,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.75,
+   "threatOthersModifier": 0.5,
+   "frictionModifier": 1.5,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.2,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "displacer",
+    "opportunist",
+    "propagator",
+    "slaver"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-familiar-face"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "hive-mind-friend",
+   "aggressiveness": 1.25,
+   "tradeWillingness": 0.95,
+   "bravery": 1.25,
+   "combatBravery": 1.0,
+   "militarySpending": 1.0,
+   "colonySpending": 1.2,
+   "federationAcceptance": 70,
+   "napAcceptance": 15,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 10,
+   "defensivePactAcceptance": 15,
+   "migrationPactAcceptance": -100,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 1.2,
+   "threatOthersModifier": 0.9,
+   "frictionModifier": 0.5,
+   "weaponPreference": "strike-craft",
+   "armorRatio": 0.2,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "crisis_fighter",
+    "displacer",
+    "infiltrator",
+    "liberator",
+    "opportunist",
+    "propagator",
+    "slaver"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "hive-empire",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "hive-familiar-face"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "hive-empath"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "honorbound-warriors",
+   "aggressiveness": 1.75,
+   "tradeWillingness": 0.7,
+   "bravery": 1.5,
+   "combatBravery": 2.0,
+   "militarySpending": 1.2,
+   "colonySpending": 0.9,
+   "federationAcceptance": 0,
+   "napAcceptance": -100,
+   "commercialPactAcceptance": -20,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 20,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.75,
+   "threatOthersModifier": 0.5,
+   "frictionModifier": 1.0,
+   "weaponPreference": "energy",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "multispecies",
+    "subjugator",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "devout"
+         },
+         {
+          "op": "has-ethic",
+          "value": "equality"
+         },
+         {
+          "op": "has-ethic",
+          "value": "open"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 50,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "hyperthermia-empire",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.5,
+   "bravery": 1.0,
+   "combatBravery": 2.0,
+   "militarySpending": 2.0,
+   "colonySpending": 0.5,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 0.25,
+   "threatModifier": 0,
+   "threatOthersModifier": 0,
+   "frictionModifier": 0,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.6,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "conqueror",
+    "dominator",
+    "opportunist",
+    "subjugator"
+   ],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "weight": {
+    "base": 10000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "machine-intelligence",
+   "aggressiveness": 1.0,
+   "tradeWillingness": 0.8,
+   "bravery": 1.0,
+   "combatBravery": 1.0,
+   "militarySpending": 1.0,
+   "colonySpending": 1.2,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.75,
+   "threatOthersModifier": 0.5,
+   "frictionModifier": 1.25,
+   "weaponPreference": "energy",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "displacer",
+    "infiltrator",
+    "opportunist",
+    "robot_liberator",
+    "slaver"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "machine-servitor"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-assimilator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "metalhead",
+   "aggressiveness": 10.0,
+   "tradeWillingness": 0.0,
+   "bravery": 10.0,
+   "combatBravery": 10.0,
+   "militarySpending": 1.2,
+   "colonySpending": 1.2,
+   "federationAcceptance": -1000,
+   "napAcceptance": -1000,
+   "commercialPactAcceptance": -1000,
+   "researchAgreementAcceptance": -1000,
+   "defensivePactAcceptance": -1000,
+   "migrationPactAcceptance": -1000,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0,
+   "threatOthersModifier": 0,
+   "frictionModifier": 0,
+   "weaponPreference": "energy",
+   "armorRatio": 0.5,
+   "shieldsRatio": 0.0,
+   "behaviours": [
+    "attack_neutrals",
+    "conqueror",
+    "dominator",
+    "opportunist",
+    "purger",
+    "robot_liberator"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "martial"
+     },
+     {
+      "op": "has-ethic",
+      "value": "rational"
+     },
+     {
+      "op": "has-ethic",
+      "value": "insular"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-trait",
+          "value": "industrious"
+         },
+         {
+          "op": "has-trait",
+          "value": "strong"
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-trait",
+          "value": "industrious"
+         },
+         {
+          "op": "has-trait",
+          "value": "very-strong"
+         }
+        ]
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-trait",
+          "value": "robot-history-warbot"
+         },
+         {
+          "op": "has-trait",
+          "value": "robot-power-drills"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "migrating-flock",
+   "aggressiveness": 0.25,
+   "tradeWillingness": 1.1,
+   "bravery": 0.5,
+   "combatBravery": 1.0,
+   "militarySpending": 0.8,
+   "colonySpending": 1.2,
+   "federationAcceptance": 0,
+   "napAcceptance": 20,
+   "commercialPactAcceptance": 20,
+   "researchAgreementAcceptance": 20,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 100,
+   "loyaltyAcceptance": 0.5,
+   "threatModifier": 1.1,
+   "threatOthersModifier": 1.1,
+   "frictionModifier": 0,
+   "weaponPreference": "strike-craft",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "crisis_fighter",
+    "infiltrator",
+    "multispecies",
+    "robot_liberator",
+    "sneak_attacker",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-trait",
+        "value": "rapid-breeders"
+       },
+       {
+        "op": "has-trait",
+        "value": "nomadic"
+       },
+       {
+        "op": "has-trait",
+        "value": "fertile"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 50,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "peaceful-traders",
+   "aggressiveness": 0.5,
+   "tradeWillingness": 1.0,
+   "bravery": 0.5,
+   "combatBravery": 1.0,
+   "militarySpending": 0.9,
+   "colonySpending": 1.1,
+   "federationAcceptance": 0,
+   "napAcceptance": 20,
+   "commercialPactAcceptance": 20,
+   "researchAgreementAcceptance": 10,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 20,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 1.3,
+   "threatOthersModifier": 1.0,
+   "frictionModifier": 0.25,
+   "weaponPreference": "strike-craft",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "crisis_fighter",
+    "liberator",
+    "multispecies",
+    "opportunist",
+    "robot_liberator",
+    "uplifter",
+    "wants_tribute"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       },
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "not",
+          "arg": {
+           "op": "or",
+           "args": [
+            {
+             "op": "has-ethic",
+             "value": "martial"
+            },
+            {
+             "op": "has-ethic",
+             "value": "fanatic-martial"
+            }
+           ]
+          }
+         },
+         {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "open"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-open"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "megacorp",
+        "value": true
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-dominion"
+       },
+       {
+        "op": "has-trait",
+        "value": "thrifty"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "ruthless-capitalists",
+   "aggressiveness": 1.0,
+   "tradeWillingness": 1.0,
+   "bravery": 0.5,
+   "combatBravery": 1.0,
+   "militarySpending": 1.0,
+   "colonySpending": 1.1,
+   "federationAcceptance": 0,
+   "napAcceptance": -10,
+   "commercialPactAcceptance": 20,
+   "researchAgreementAcceptance": 10,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 0.5,
+   "threatModifier": 1.0,
+   "threatOthersModifier": 0.75,
+   "frictionModifier": 0.5,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "infiltrator",
+    "multispecies",
+    "opportunist",
+    "robot_exploiter",
+    "slaver",
+    "sneak_attacker",
+    "subjugator",
+    "wants_tribute"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       },
+       {
+        "op": "not",
+        "arg": {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "open"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-open"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "megacorp",
+        "value": true
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-dominion"
+       },
+       {
+        "op": "has-trait",
+        "value": "thrifty"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "scorching-infernals",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.25,
+   "bravery": 1.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.35,
+   "colonySpending": 1.15,
+   "federationAcceptance": -1000,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": -1000,
+   "loyaltyAcceptance": 0.25,
+   "threatModifier": 0,
+   "threatOthersModifier": 0,
+   "frictionModifier": 0,
+   "weaponPreference": "kinetic",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.5,
+   "behaviours": [
+    "attack_neutrals",
+    "conqueror",
+    "dominator",
+    "opportunist",
+    "purger",
+    "robot_exploiter",
+    "slaver"
+   ],
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "scorched-earth"
+     },
+     {
+      "op": "has-valid-civic",
+      "value": "hive-scorched-earth"
+     }
+    ]
+   },
+   "weight": {
+    "base": 1000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "servitors",
+   "aggressiveness": 0.75,
+   "tradeWillingness": 0.9,
+   "bravery": 1.25,
+   "combatBravery": 1.0,
+   "militarySpending": 1.1,
+   "colonySpending": 1.1,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 2.0,
+   "threatModifier": 0.75,
+   "threatOthersModifier": 0.75,
+   "frictionModifier": 0,
+   "weaponPreference": "energy",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.6,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "infiltrator",
+    "opportunist",
+    "robot_liberator",
+    "subjugator",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "has-valid-civic",
+    "value": "machine-servitor"
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "slaving-despots",
+   "aggressiveness": 1.5,
+   "tradeWillingness": 0.8,
+   "bravery": 0.5,
+   "combatBravery": 1.0,
+   "militarySpending": 1.1,
+   "colonySpending": 0.9,
+   "federationAcceptance": 0,
+   "napAcceptance": -20,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": -100,
+   "loyaltyAcceptance": 0.25,
+   "threatModifier": 1.0,
+   "threatOthersModifier": 0.5,
+   "frictionModifier": 1.0,
+   "weaponPreference": "explosive",
+   "armorRatio": 0.3,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "dominator",
+    "opportunist",
+    "slaver",
+    "sneak_attacker",
+    "subjugator"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "slaver-guilds"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 200,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "spiritual-seekers",
+   "aggressiveness": 0.25,
+   "tradeWillingness": 0.9,
+   "bravery": 0.75,
+   "combatBravery": 1.0,
+   "militarySpending": 0.8,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 20,
+   "commercialPactAcceptance": 10,
+   "researchAgreementAcceptance": 10,
+   "defensivePactAcceptance": 10,
+   "migrationPactAcceptance": 20,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 1.1,
+   "threatOthersModifier": 1.0,
+   "frictionModifier": 0.25,
+   "weaponPreference": "energy",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.4,
+   "behaviours": [
+    "crisis_fighter",
+    "infiltrator",
+    "liberator",
+    "multispecies",
+    "robot_exploiter",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "martial"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-martial"
+        }
+       ]
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "equality"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-equality"
+       },
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "add": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     },
+     {
+      "add": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-open"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "adaptive"
+      }
+     },
+     {
+      "add": -1,
+      "when": {
+       "op": "has-trait",
+       "value": "nonadaptive"
+      }
+     },
+     {
+      "add": 2,
+      "when": {
+       "op": "has-trait",
+       "value": "extremely-adaptive"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-authority",
+       "value": "elected"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "utopian-missionaries",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.75,
+   "bravery": 1.0,
+   "combatBravery": 1.0,
+   "militarySpending": 1.3,
+   "colonySpending": 1.3,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": -20,
+   "researchAgreementAcceptance": -20,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.5,
+   "threatModifier": 0.9,
+   "threatOthersModifier": 0.66,
+   "frictionModifier": 1.2,
+   "weaponPreference": "explosive",
+   "armorRatio": 0.4,
+   "shieldsRatio": 0.6,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "multispecies",
+    "opportunist",
+    "robot_liberator",
+    "subjugator",
+    "uplifter"
+   ],
+   "potential": {
+    "op": "has-flag",
+    "value": "crisis_level:crisis_force_of_will_level_2"
+   },
+   "weight": {
+    "base": 10000,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "xenophobic-isolationists",
+   "aggressiveness": 0.5,
+   "tradeWillingness": 0.5,
+   "bravery": 0.75,
+   "combatBravery": 1.0,
+   "militarySpending": 1.2,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 20,
+   "commercialPactAcceptance": -20,
+   "researchAgreementAcceptance": -20,
+   "defensivePactAcceptance": -20,
+   "migrationPactAcceptance": -100,
+   "loyaltyAcceptance": 0.25,
+   "threatModifier": 0.75,
+   "threatOthersModifier": 0.75,
+   "frictionModifier": 2.0,
+   "weaponPreference": "explosive",
+   "armorRatio": 0.3,
+   "shieldsRatio": 0.6,
+   "behaviours": [
+    "crisis_fighter",
+    "displacer",
+    "isolationist",
+    "opportunist",
+    "robot_exploiter",
+    "sneak_attacker",
+    "wants_tribute"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "insular"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-insular"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "add": -2,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "peaceful"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-peaceful"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "add": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "repugnant"
+      }
+     },
+     {
+      "add": 1,
+      "when": {
+       "op": "has-trait",
+       "value": "sedentary"
+      }
+     },
+     {
+      "add": -1,
+      "when": {
+       "op": "has-trait",
+       "value": "nomadic"
+      }
+     },
+     {
+      "add": -1,
+      "when": {
+       "op": "has-trait",
+       "value": "charismatic"
+      }
+     },
+     {
+      "add": 1000,
+      "when": {
+       "op": "has-valid-civic",
+       "value": "inwards-perfection"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "fallenPersonalities": [
+  {
+   "id": "awakened-devout",
+   "aggressiveness": 1.5,
+   "tradeWillingness": 0.33,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.0,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "conqueror",
+    "infiltrator"
+   ]
+  },
+  {
+   "id": "awakened-insular",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.0,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.0,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "conqueror",
+    "dominator",
+    "isolationist",
+    "slaver"
+   ]
+  },
+  {
+   "id": "awakened-machine",
+   "aggressiveness": 1.0,
+   "tradeWillingness": 0.5,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.33,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "crisis_fighter",
+    "crisis_leader",
+    "custodian",
+    "enigmatic",
+    "limited",
+    "purger",
+    "robot_liberator"
+   ]
+  },
+  {
+   "id": "awakened-open",
+   "aggressiveness": 0.5,
+   "tradeWillingness": 0.5,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 1.0,
+   "threatOthersModifier": 0.0,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "crisis_fighter",
+    "crisis_leader",
+    "opportunist",
+    "subjugator",
+    "uplifter"
+   ]
+  },
+  {
+   "id": "awakened-rational",
+   "aggressiveness": 1.0,
+   "tradeWillingness": 0.5,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.0,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "conqueror",
+    "crisis_fighter",
+    "crisis_leader",
+    "opportunist",
+    "robot_exploiter",
+    "subjugator"
+   ]
+  },
+  {
+   "id": "dormant-devout",
+   "aggressiveness": 1.5,
+   "tradeWillingness": 0.33,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.33,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "holy_planets",
+    "isolationist"
+   ]
+  },
+  {
+   "id": "dormant-insular",
+   "aggressiveness": 2.0,
+   "tradeWillingness": 0.0,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.15,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "demands_clear_borders",
+    "isolationist",
+    "slaver"
+   ]
+  },
+  {
+   "id": "dormant-machine",
+   "aggressiveness": 1.0,
+   "tradeWillingness": 0.5,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.33,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "enigmatic",
+    "purger",
+    "robot_liberator"
+   ]
+  },
+  {
+   "id": "dormant-open",
+   "aggressiveness": 0.5,
+   "tradeWillingness": 0.5,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.5,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "liberator",
+    "multispecies"
+   ]
+  },
+  {
+   "id": "dormant-rational",
+   "aggressiveness": 1.0,
+   "tradeWillingness": 0.5,
+   "bravery": 2.0,
+   "combatBravery": 1.25,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 0.0,
+   "threatOthersModifier": 0.33,
+   "frictionModifier": 0.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": [
+    "robot_exploiter"
+   ]
+  }
+ ],
+ "fallbackPersonality": [
+  {
+   "id": "balanced",
+   "aggressiveness": 1.0,
+   "tradeWillingness": 1.0,
+   "bravery": 1.0,
+   "combatBravery": 1.0,
+   "militarySpending": 1.0,
+   "colonySpending": 1.0,
+   "federationAcceptance": 0,
+   "napAcceptance": 0,
+   "commercialPactAcceptance": 0,
+   "researchAgreementAcceptance": 0,
+   "defensivePactAcceptance": 0,
+   "migrationPactAcceptance": 0,
+   "loyaltyAcceptance": 1.0,
+   "threatModifier": 1.0,
+   "frictionModifier": 1.0,
+   "threatOthersModifier": 1.0,
+   "weaponPreference": "",
+   "armorRatio": 0,
+   "shieldsRatio": 0,
+   "behaviours": []
+  }
+ ],
+ "actions": [
+  {
+   "id": "commercial",
+   "opinionFactor": 0.4,
+   "attitudeAlliance": 100,
+   "attitudeCoexist": 50,
+   "attitudeOther": 0,
+   "perPact": -30,
+   "perSharedRival": 0,
+   "perSharedAlly": 0,
+   "perSharedThreat": 0,
+   "threatMult": 0,
+   "strengthFactor": 0,
+   "strengthMax": 0,
+   "distanceMult": -0.1
+  },
+  {
+   "id": "defensive-pact",
+   "opinionFactor": 0.2,
+   "attitudeAlliance": 50,
+   "attitudeCoexist": 20,
+   "attitudeOther": -50,
+   "perPact": -50,
+   "perSharedRival": 30,
+   "perSharedAlly": 30,
+   "perSharedThreat": 0.25,
+   "threatMult": 0,
+   "strengthFactor": 5,
+   "strengthMax": 20,
+   "distanceMult": -0.1
+  },
+  {
+   "id": "embassy",
+   "opinionFactor": 0.5,
+   "attitudeAlliance": 100,
+   "attitudeCoexist": 40,
+   "attitudeOther": -25,
+   "perPact": 0,
+   "perSharedRival": 40,
+   "perSharedAlly": 60,
+   "perSharedThreat": 0.25,
+   "threatMult": 0,
+   "strengthFactor": 1,
+   "strengthMax": 20,
+   "distanceMult": -0.05
+  },
+  {
+   "id": "federation",
+   "opinionFactor": 0.1,
+   "attitudeAlliance": 30,
+   "attitudeCoexist": 0,
+   "attitudeOther": -50,
+   "perPact": 0,
+   "perSharedRival": 10,
+   "perSharedAlly": 0,
+   "perSharedThreat": 0.25,
+   "threatMult": 0,
+   "strengthFactor": 5,
+   "strengthMax": 20,
+   "distanceMult": -0.1
+  },
+  {
+   "id": "guarantee",
+   "opinionFactor": 0.5,
+   "attitudeAlliance": 100,
+   "attitudeCoexist": 40,
+   "attitudeOther": -25,
+   "perPact": 0,
+   "perSharedRival": 40,
+   "perSharedAlly": 60,
+   "perSharedThreat": 0,
+   "threatMult": 0,
+   "strengthFactor": 1,
+   "strengthMax": 20,
+   "distanceMult": -0.05
+  },
+  {
+   "id": "migration",
+   "opinionFactor": 0.5,
+   "attitudeAlliance": 10,
+   "attitudeCoexist": 0,
+   "attitudeOther": 0,
+   "perPact": 0,
+   "perSharedRival": 0,
+   "perSharedAlly": 0,
+   "perSharedThreat": 0,
+   "threatMult": -0.5,
+   "strengthFactor": 0,
+   "strengthMax": 0,
+   "distanceMult": -0.05
+  },
+  {
+   "id": "nap",
+   "opinionFactor": 0.2,
+   "attitudeAlliance": 100,
+   "attitudeCoexist": 50,
+   "attitudeOther": 0,
+   "perPact": -30,
+   "perSharedRival": 50,
+   "perSharedAlly": 0,
+   "perSharedThreat": 0.25,
+   "threatMult": 0,
+   "strengthFactor": 20,
+   "strengthMax": 100,
+   "distanceMult": -0.1
+  },
+  {
+   "id": "research",
+   "opinionFactor": 0.4,
+   "attitudeAlliance": 100,
+   "attitudeCoexist": 50,
+   "attitudeOther": 0,
+   "perPact": -30,
+   "perSharedRival": 0,
+   "perSharedAlly": 0,
+   "perSharedThreat": 0,
+   "threatMult": 0,
+   "strengthFactor": 0,
+   "strengthMax": 0,
+   "distanceMult": -0.1
+  }
+ ],
+ "attitudes": [
+  {
+   "id": "angry",
+   "behaviours": [
+    "attack"
+   ]
+  },
+  {
+   "id": "arrogant",
+   "behaviours": []
+  },
+  {
+   "id": "belligerent",
+   "behaviours": [
+    "attack"
+   ]
+  },
+  {
+   "id": "berserker",
+   "behaviours": [
+    "attack"
+   ]
+  },
+  {
+   "id": "cordial",
+   "behaviours": [
+    "coexist",
+    "trade"
+   ]
+  },
+  {
+   "id": "custodial",
+   "behaviours": [
+    "alliance",
+    "coexist",
+    "trade"
+   ]
+  },
+  {
+   "id": "disloyal",
+   "behaviours": [
+    "attack"
+   ]
+  },
+  {
+   "id": "dismissive",
+   "behaviours": []
+  },
+  {
+   "id": "domineering",
+   "behaviours": [
+    "attack",
+    "vassalize"
+   ]
+  },
+  {
+   "id": "enigmatic",
+   "behaviours": [
+    "trade"
+   ]
+  },
+  {
+   "id": "friendly",
+   "behaviours": [
+    "alliance",
+    "coexist",
+    "trade",
+    "vassalize"
+   ]
+  },
+  {
+   "id": "hostile",
+   "behaviours": [
+    "attack"
+   ]
+  },
+  {
+   "id": "imperious",
+   "behaviours": [
+    "vassalize"
+   ]
+  },
+  {
+   "id": "loyal",
+   "behaviours": [
+    "alliance",
+    "coexist",
+    "trade"
+   ]
+  },
+  {
+   "id": "neutral",
+   "behaviours": [
+    "trade"
+   ]
+  },
+  {
+   "id": "null",
+   "behaviours": []
+  },
+  {
+   "id": "overlord",
+   "behaviours": [
+    "trade"
+   ]
+  },
+  {
+   "id": "patronizing",
+   "behaviours": [
+    "trade"
+   ]
+  },
+  {
+   "id": "protective",
+   "behaviours": [
+    "coexist",
+    "trade",
+    "vassalize"
+   ]
+  },
+  {
+   "id": "receptive",
+   "behaviours": [
+    "coexist",
+    "trade"
+   ]
+  },
+  {
+   "id": "rival",
+   "behaviours": [
+    "weaken"
+   ]
+  },
+  {
+   "id": "threatened",
+   "behaviours": [
+    "attack",
+    "weaken"
+   ]
+  },
+  {
+   "id": "unfriendly",
+   "behaviours": [
+    "weaken"
+   ]
+  },
+  {
+   "id": "wary",
+   "behaviours": [
+    "trade"
+   ]
+  }
+ ],
+ "fallenAttitudes": [
+  {
+   "personality": "dormant-machine",
+   "open": "enigmatic",
+   "closed": "enigmatic",
+   "minOpinion": -1000
+  },
+  {
+   "personality": "dormant-xenophile",
+   "open": "patronizing",
+   "closed": "dismissive",
+   "minOpinion": 50
+  }
+ ],
+ "constants": [
+  {
+   "researchAgreementSpeedMult": 0.25,
+   "baseTrustChange": -0.25,
+   "maxTrust": 100,
+   "maxTrustDefensivePact": 100,
+   "maxTrustNap": 75,
+   "maxTrustMin": 50,
+   "monthlyTrustGuarantee": 0.25,
+   "monthlyTrustResearchTreaty": 0.1,
+   "monthlyTrustMigrationTreaty": 0.25,
+   "monthlyTrustNonAggressionPact": 0.5,
+   "monthlyTrustCommercialPact": 0.25,
+   "monthlyTrustDefensivePact": 0.75,
+   "monthlyTrustSubject": 0.25,
+   "monthlyTrustFederation": 1.0,
+   "monthlyTrustAtWar": -2.0,
+   "monthlyTrustRival": -2.0,
+   "monthlyTrustEmbassy": 0.1,
+   "commercialPactsIncomePercentage": 0.1,
+   "envoyImproveRelationBase": 0.25,
+   "envoyImproveRelationMax": 150.0,
+   "envoyHarmRelationBase": -0.5,
+   "envoyHarmRelationMin": -150.0,
+   "envoyRelationEffectDecay": 1.0,
+   "embassyImproveRelationMultiplier": 3,
+   "baseEnvoysRegularEmpire": 2,
+   "minRivalYears": 10,
+   "maxFriction": 100,
+   "frictionFromBorderingSystem": 5,
+   "aiPriorityMaxChance": 10000,
+   "aiPriorityChangeCooldown": 1800,
+   "aiPriorityBaseRivalChance": 3000,
+   "aiPriorityBaseFriendChance": 3000,
+   "aiPriorityBaseOpinionMult": 20,
+   "aiPriorityBasePoliticalFactorsMult": 250,
+   "aiPriorityPoliticalFactorsMult": 25,
+   "aiPriorityCrisisPoliticalFactors": 10,
+   "aiPriorityKeepRivalChance": 9800,
+   "aiPriorityKeepRivalMaxOpinion": 100,
+   "aiPriorityReconcileRivalMalus": 2000,
+   "aiPriorityKeepFriendChance": 9800,
+   "aiPriorityKeepFriendMinOpinion": 0,
+   "aiPriorityHostilityFriendMalus": 2000,
+   "aiPriorityFriendToRivalChance": 5000,
+   "aiPriorityNeutralBaseChanceMult": 0.01,
+   "aiPriorityNeutralOpinionMult": 0.2,
+   "aiPriorityNeutralRivaledBonus": 2000,
+   "aiPriorityNeutralMinPower": 0.5,
+   "aiPriorityNeutralMinOtherPower": 0.33,
+   "aiPriorityBraveryMultMin": 0.5,
+   "aiPriorityBraveryMultMax": 1.5,
+   "aiPriorityBlockedExpansionRivalMult": 2,
+   "aiPriorityPeacefulMinOpinion": -50,
+   "aiPriorityCoexistRivalMult": 0.25,
+   "aiPriorityPositiveOpinionMin": 0,
+   "aiPriorityPositiveOpinionRivalMult": 0.5,
+   "maxGuarantees": 3,
+   "opinionMax": 1500,
+   "opinionMin": -1500,
+   "opinionPoor": -300,
+   "opinionTerrible": -750,
+   "opinionGood": 300,
+   "opinionExcellent": 750,
+   "claimCostRivalDiscount": -0.2,
+   "minWillingnessToOfferTrade": 0.75,
+   "acceptanceDealBreaker": -1000,
+   "diploBreakThreshold": -30,
+   "threatPlanetMult": 8.0,
+   "threatStarbaseMult": 4.0,
+   "threatSystemMult": 2.0,
+   "sharedThreatMult": 0.5,
+   "threatSharedThreatReduction": 4,
+   "sharedThreatMax": 200,
+   "threatDecay": -0.25,
+   "threatDistanceFactor": 0.01,
+   "threatNapFactor": 0.5,
+   "threatPositiveOpinionFactor": 0.002,
+   "threatNegativeOpinionFactor": 0.002,
+   "threatOpinionMax": 1.25,
+   "threatOpinionMin": 0.75,
+   "attitudeHostileOpinion": -150,
+   "attitudeUnfriendlyOpinion": -80,
+   "attitudeCordialOpinion": 80,
+   "attitudeFriendlyOpinion": 288,
+   "attitudeFriendlyNeighborOpinion": 126,
+   "attitudeReceptiveOpinion": 5,
+   "attitudeProtectiveEconomyRatio": 3.6,
+   "attitudeWaryRange": 410,
+   "insultTrustLoss": 5,
+   "maxRivalriesBase": 3,
+   "destructionThreatColony": 3,
+   "destructionThreatBarren": 1
+  }
+ ]
+}

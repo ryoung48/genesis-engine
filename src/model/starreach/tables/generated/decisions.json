@@ -1,0 +1,2612 @@
+{
+ "decisions": [
+  {
+   "id": "luxury-drive",
+   "cost": [
+    {
+     "when": {
+      "op": "pop-amount",
+      "cmp": "<",
+      "value": 1000
+     },
+     "resources": {
+      "consumer-goods": 100
+     }
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "pop-amount",
+        "cmp": ">=",
+        "value": 1000
+       },
+       {
+        "op": "pop-amount",
+        "cmp": "<",
+        "value": 2000
+       }
+      ]
+     },
+     "resources": {
+      "consumer-goods": 200
+     }
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "pop-amount",
+        "cmp": ">=",
+        "value": 2000
+       },
+       {
+        "op": "pop-amount",
+        "cmp": "<",
+        "value": 3000
+       }
+      ]
+     },
+     "resources": {
+      "consumer-goods": 300
+     }
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "pop-amount",
+        "cmp": ">=",
+        "value": 3000
+       },
+       {
+        "op": "pop-amount",
+        "cmp": "<",
+        "value": 4000
+       }
+      ]
+     },
+     "resources": {
+      "consumer-goods": 400
+     }
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "pop-amount",
+        "cmp": ">=",
+        "value": 4000
+       },
+       {
+        "op": "pop-amount",
+        "cmp": "<",
+        "value": 5000
+       }
+      ]
+     },
+     "resources": {
+      "consumer-goods": 500
+     }
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "pop-amount",
+        "cmp": ">=",
+        "value": 5000
+       },
+       {
+        "op": "pop-amount",
+        "cmp": "<",
+        "value": 6000
+       }
+      ]
+     },
+     "resources": {
+      "consumer-goods": 600
+     }
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "pop-amount",
+        "cmp": ">=",
+        "value": 6000
+       },
+       {
+        "op": "pop-amount",
+        "cmp": "<",
+        "value": 7000
+       }
+      ]
+     },
+     "resources": {
+      "consumer-goods": 700
+     }
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "pop-amount",
+        "cmp": ">=",
+        "value": 7000
+       },
+       {
+        "op": "pop-amount",
+        "cmp": "<",
+        "value": 8500
+       }
+      ]
+     },
+     "resources": {
+      "consumer-goods": 800
+     }
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "pop-amount",
+        "cmp": ">=",
+        "value": 8500
+       },
+       {
+        "op": "pop-amount",
+        "cmp": "<",
+        "value": 10000
+       }
+      ]
+     },
+     "resources": {
+      "consumer-goods": 900
+     }
+    },
+    {
+     "when": {
+      "op": "pop-amount",
+      "cmp": ">=",
+      "value": 10000
+     },
+     "resources": {
+      "consumer-goods": 1000
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "regular-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "luxury-surge"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "luxury-surge",
+     "days": 3600
+    }
+   ],
+   "aiWeight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-amenities",
+       "cmp": ">",
+       "value": 20
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "enact-population-control",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 250
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-policy-flag",
+       "value": "population-controls-not-allowed"
+      }
+     },
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "population-control"
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "population-control",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-population-control",
+   "cost": [],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "population-control"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "remove-modifier",
+     "modifier": "population-control"
+    }
+   ],
+   "aiWeight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-housing",
+       "cmp": "<",
+       "value": 100
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "enact-population-control-gestalt",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 250
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "gestalt",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "population-control-gestalt"
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "population-control-gestalt",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-population-control-gestalt",
+   "cost": [],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "population-control-gestalt"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "remove-modifier",
+     "modifier": "population-control-gestalt"
+    }
+   ],
+   "aiWeight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-housing",
+       "cmp": "<",
+       "value": 100
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "slow-growth",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 250
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-policy-flag",
+      "value": "population-controls-not-allowed"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "slowed-growth"
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "slowed-growth",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-slow-growth",
+   "cost": [],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "slowed-growth"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "remove-modifier",
+     "modifier": "slowed-growth"
+    }
+   ],
+   "aiWeight": {
+    "base": 20,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-housing",
+       "cmp": "<",
+       "value": 100
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "penal-colony",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 1000
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 180,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "resort-colony"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "slave-colony"
+      }
+     },
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "habitat"
+        },
+        {
+         "op": "planet-class",
+         "value": "ring-segment"
+        },
+        {
+         "op": "planet-class",
+         "value": "ark"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "ecumenopolis"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "owner-colony-modifier",
+       "value": "penal-colony"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "penal-colonies"
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "penal-colony",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "abolish-penal-colony",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 2500
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 180,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "penal-colony"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "remove-modifier",
+     "modifier": "penal-colony"
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "slave-colony",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 1000
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 180,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "ecumenopolis"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "resort-colony"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "penal-colony"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "slave-colony"
+      }
+     },
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "habitat"
+        },
+        {
+         "op": "planet-class",
+         "value": "ring-segment"
+        },
+        {
+         "op": "planet-class",
+         "value": "ark"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "slave-colonies"
+     }
+    ]
+   },
+   "allow": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-slaves",
+      "value": true
+     },
+     {
+      "op": "num-districts",
+      "district": "any",
+      "cmp": "<",
+      "value": 2
+     },
+     {
+      "op": "building-count",
+      "building": "any",
+      "cmp": "<",
+      "value": 2
+     }
+    ]
+   },
+   "effect": [
+    {
+     "op": "set-capital",
+     "tier": 1
+    },
+    {
+     "op": "add-modifier",
+     "modifier": "slave-colony",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "abolish-slave-colony",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 2500
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 180,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "slave-colony"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "set-capital",
+     "tier": 0
+    },
+    {
+     "op": "remove-modifier",
+     "modifier": "slave-colony"
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "resort-colony",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 1000
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 180,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "is-capital",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-colony-modifier",
+         "value": "penal-colony"
+        },
+        {
+         "op": "has-colony-modifier",
+         "value": "slave-colony"
+        },
+        {
+         "op": "has-colony-modifier",
+         "value": "resort-colony"
+        },
+        {
+         "op": "planet-class",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "planet-class",
+         "value": "nanotech"
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "tomb"
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-valid-civic",
+              "value": "memorialist"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "hive-memorialist"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "machine-memorialist"
+             }
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "planet-class",
+           "value": "relic"
+          },
+          {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-valid-civic",
+              "value": "memorialist"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "hive-memorialist"
+             },
+             {
+              "op": "has-valid-civic",
+              "value": "machine-memorialist"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "habitat"
+        },
+        {
+         "op": "planet-class",
+         "value": "ring-segment"
+        },
+        {
+         "op": "planet-class",
+         "value": "ark"
+        }
+       ]
+      }
+     },
+     {
+      "op": "has-technology",
+      "value": "resort-colonies"
+     }
+    ]
+   },
+   "allow": {
+    "op": "and",
+    "args": [
+     {
+      "op": "num-districts",
+      "district": "farming",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "mining",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "generator",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "generator",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "mining",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "owner-colony-modifier",
+       "value": "resort-colony"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "constructing",
+       "value": true
+      }
+     }
+    ]
+   },
+   "effect": [
+    {
+     "op": "set-capital",
+     "tier": 1
+    },
+    {
+     "op": "add-modifier",
+     "modifier": "resort-colony",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "abolish-resort-colony",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 2500
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 180,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "resort-colony"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "set-capital",
+     "tier": 0
+    },
+    {
+     "op": "remove-modifier",
+     "modifier": "resort-colony"
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "arcology-project",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "influence": 200,
+      "alloys": 10000
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 3600,
+    "modifiers": [
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "megacity-architects"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "megacity-architects-corporate"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "ecumenopolis"
+        },
+        {
+         "op": "planet-class",
+         "value": "relic"
+        },
+        {
+         "op": "planet-class",
+         "value": "nanotech"
+        },
+        {
+         "op": "has-colony-modifier",
+         "value": "resort-colony"
+        },
+        {
+         "op": "has-colony-modifier",
+         "value": "penal-colony"
+        },
+        {
+         "op": "has-colony-modifier",
+         "value": "slave-colony"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "habitat"
+        },
+        {
+         "op": "planet-class",
+         "value": "ring-segment"
+        },
+        {
+         "op": "planet-class",
+         "value": "ark"
+        }
+       ]
+      }
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "arcology-project"
+     }
+    ]
+   },
+   "allow": {
+    "op": "and",
+    "args": [
+     {
+      "op": "free-district-slots",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "farming",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "mining",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "generator",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "generator",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "num-districts",
+      "district": "mining",
+      "cmp": "<",
+      "value": 1
+     },
+     {
+      "op": "uncleared-blockers",
+      "cmp": "<",
+      "value": 1
+     }
+    ]
+   },
+   "effect": [
+    {
+     "op": "change-class",
+     "to": "ecumenopolis"
+    }
+   ],
+   "aiWeight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 100,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "pop-amount",
+         "cmp": ">=",
+         "value": 7000
+        },
+        {
+         "op": "is-capital",
+         "value": true
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "launch-anticrime-campaign",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 250
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "planet-crime",
+      "cmp": ">=",
+      "value": 10
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-colony-modifier",
+         "value": "crime-lord-deal"
+        },
+        {
+         "op": "has-colony-modifier",
+         "value": "anticrime-campaign"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "anticrime-campaign",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "planet-crime",
+       "cmp": ">",
+       "value": 50
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "end-anticrime-campaign",
+   "cost": [],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "anticrime-campaign"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "remove-modifier",
+     "modifier": "anticrime-campaign"
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 1000,
+      "when": {
+       "op": "planet-crime",
+       "cmp": "<=",
+       "value": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "negotiate-with-crime-lords",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "unity": 250
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "regular-empire",
+      "value": true
+     },
+     {
+      "op": "planet-crime",
+      "cmp": ">=",
+      "value": 10
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-colony-modifier",
+         "value": "crime-lord-deal"
+        },
+        {
+         "op": "has-colony-modifier",
+         "value": "anticrime-campaign"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "crime-lord-deal",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "end-crime-lord-deal",
+   "cost": [],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-colony-modifier",
+    "value": "crime-lord-deal"
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "remove-modifier",
+     "modifier": "crime-lord-deal"
+    },
+    {
+     "op": "add-modifier",
+     "modifier": "crime-lord-deal-broken",
+     "days": 1800
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "planet-crime",
+       "cmp": "<=",
+       "value": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "tissue-growth-stimulants",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "energy": 200
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     },
+     {
+      "op": "has-flag",
+      "value": "city_of_bones_completed"
+     }
+    ]
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "tissue-growth-stimulants"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "tissue-growth-stimulants",
+     "days": 3600
+    }
+   ],
+   "aiWeight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "explosive-fungifoam-housing",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "energy": 500
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "has-flag",
+      "value": "city_of_bones_completed"
+     }
+    ]
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "explosive-fungifoam-housing"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "explosive-fungifoam-housing",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "museum-exhibits",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "minor-artifacts": 100
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "not",
+        "arg": {
+         "op": "megacorp",
+         "value": true
+        }
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "worker-coop"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "museum-exhibits"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "museum-exhibits",
+     "days": 3600
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "manager-awards",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "minor-artifacts": 100
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "megacorp",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "worker-coop"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "manager-awards"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "manager-awards",
+     "days": 3600
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "sanctuary-exhibits",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "minor-artifacts": 100
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "has-civic",
+    "value": "machine-servitor"
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "sanctuary-exhibits"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "sanctuary-exhibits",
+     "days": 3600
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "artifact-relays-hivemind",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "minor-artifacts": 100
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "hive-empire",
+    "value": true
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "artifact-relays-hivemind"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "artifact-relays-hivemind",
+     "days": 3600
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "artifact-relays-machine",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "minor-artifacts": 100
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "machine-servitor"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "nanotech"
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "artifact-relays-machine"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "artifact-relays-machine",
+     "days": 3600
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "machine-oracle",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "energy": 200,
+      "unity": 500
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "machine-empire",
+      "value": true
+     },
+     {
+      "op": "has-flag",
+      "value": "oracle_completed"
+     }
+    ]
+   },
+   "allow": {
+    "op": "not",
+    "arg": {
+     "op": "has-colony-modifier",
+     "value": "oracle-software-integration"
+    }
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "oracle-software-integration",
+     "days": 3600
+    }
+   ],
+   "aiWeight": {
+    "base": 1,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "yuht-cleanse-planet",
+   "cost": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resources": {
+      "energy": 500
+     }
+    }
+   ],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "planet-class",
+        "value": "tomb"
+       },
+       {
+        "op": "planet-class",
+        "value": "dune"
+       },
+       {
+        "op": "planet-class",
+        "value": "jungle"
+       },
+       {
+        "op": "planet-class",
+        "value": "scrub"
+       },
+       {
+        "op": "planet-class",
+        "value": "temperate"
+       },
+       {
+        "op": "planet-class",
+        "value": "oceanic"
+       },
+       {
+        "op": "planet-class",
+        "value": "taiga"
+       },
+       {
+        "op": "planet-class",
+        "value": "glacial"
+       },
+       {
+        "op": "planet-class",
+        "value": "highland"
+       },
+       {
+        "op": "planet-class",
+        "value": "grassland"
+       },
+       {
+        "op": "planet-class",
+        "value": "garden"
+       },
+       {
+        "op": "planet-class",
+        "value": "relic"
+       },
+       {
+        "op": "planet-class",
+        "value": "volcanic"
+       }
+      ]
+     },
+     {
+      "op": "has-flag",
+      "value": "artifact_yuht_research_completed"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-colony-modifier",
+       "value": "yuht-cleansing"
+      }
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "add-modifier",
+     "modifier": "yuht-cleansing",
+     "days": -1
+    }
+   ],
+   "aiWeight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "toxify-world",
+   "cost": [],
+   "enactDays": {
+    "base": 0,
+    "modifiers": []
+   },
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "georadiation-terraforming"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "planet-class",
+        "value": "dune"
+       },
+       {
+        "op": "planet-class",
+        "value": "jungle"
+       },
+       {
+        "op": "planet-class",
+        "value": "scrub"
+       },
+       {
+        "op": "planet-class",
+        "value": "temperate"
+       },
+       {
+        "op": "planet-class",
+        "value": "oceanic"
+       },
+       {
+        "op": "planet-class",
+        "value": "taiga"
+       },
+       {
+        "op": "planet-class",
+        "value": "glacial"
+       },
+       {
+        "op": "planet-class",
+        "value": "highland"
+       },
+       {
+        "op": "planet-class",
+        "value": "grassland"
+       },
+       {
+        "op": "planet-class",
+        "value": "volcanic"
+       }
+      ]
+     }
+    ]
+   },
+   "allow": {
+    "op": "const",
+    "value": true
+   },
+   "effect": [
+    {
+     "op": "start-situation",
+     "situation": "situation-toxify-world"
+    }
+   ],
+   "aiWeight": {
+    "base": 5,
+    "modifiers": []
+   }
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "luxury-surge",
+   "modifiers": [
+    {
+     "key": "amenities",
+     "value": 0.25
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "slowed-growth",
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": -0.75
+    }
+   ]
+  },
+  {
+   "id": "crime-lord-deal",
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 10
+    },
+    {
+     "key": "crime-mult",
+     "value": 0.5
+    },
+    {
+     "key": "job-slots:criminal",
+     "value": 200
+    },
+    {
+     "key": "job-per-crime:criminal",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "crime-lord-deal-broken",
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": -10
+    },
+    {
+     "key": "job-per-crime:criminal",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "population-control",
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": -5
+    },
+    {
+     "key": "migration",
+     "value": 1.0
+    },
+    {
+     "key": "pop-growth",
+     "value": -10
+    }
+   ]
+  },
+  {
+   "id": "population-control-gestalt",
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": -10
+    }
+   ]
+  },
+  {
+   "id": "criminal-underworld",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": 15
+    },
+    {
+     "key": "job-slots:criminal",
+     "value": 100
+    },
+    {
+     "key": "job-per-crime:criminal",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "drone-deviancy",
+   "modifiers": [
+    {
+     "key": "deviancy",
+     "value": 15
+    },
+    {
+     "key": "job-slots:deviant-drone",
+     "value": 100
+    },
+    {
+     "key": "job-per-crime:deviant-drone",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "drone-corruption",
+   "modifiers": [
+    {
+     "key": "deviancy",
+     "value": 15
+    },
+    {
+     "key": "job-slots:corrupt-drone",
+     "value": 100
+    },
+    {
+     "key": "job-per-crime:corrupt-drone",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "gang-wars",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": 30
+    },
+    {
+     "key": "job-slots:criminal",
+     "value": 300
+    }
+   ]
+  },
+  {
+   "id": "drug-trade-center",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": 30
+    },
+    {
+     "key": "job-slots:criminal",
+     "value": 300
+    }
+   ]
+  },
+  {
+   "id": "mob-rule",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": 30
+    },
+    {
+     "key": "job-slots:criminal",
+     "value": 300
+    }
+   ]
+  },
+  {
+   "id": "bribed-officials",
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": -20
+    }
+   ]
+  },
+  {
+   "id": "substance-abuse",
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "id": "smuggler-activity",
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "id": "crime-wave",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": 30
+    }
+   ]
+  },
+  {
+   "id": "crime-boss-arrested",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": -30
+    }
+   ]
+  },
+  {
+   "id": "deviant-interference",
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": -30
+    }
+   ]
+  },
+  {
+   "id": "ringleader-killed",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": -30
+    }
+   ]
+  },
+  {
+   "id": "drone-signal-interference",
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": -30
+    }
+   ]
+  },
+  {
+   "id": "corrupt-network-terminated",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": -30
+    }
+   ]
+  },
+  {
+   "id": "anticrime-campaign",
+   "modifiers": []
+  },
+  {
+   "id": "penal-colony",
+   "modifiers": [
+    {
+     "key": "political-power:worker",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "penal-colony-other-planets",
+   "modifiers": [
+    {
+     "key": "crime-mult",
+     "value": -0.25
+    }
+   ]
+  },
+  {
+   "id": "slave-colony",
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 1
+    },
+    {
+     "key": "stability",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "resort-colony",
+   "modifiers": [
+    {
+     "key": "migration-pull",
+     "value": 0.25
+    },
+    {
+     "key": "district-cap-mult",
+     "value": -0.25
+    }
+   ]
+  },
+  {
+   "id": "tissue-growth-stimulants",
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": 0.1
+    },
+    {
+     "key": "happiness",
+     "value": -0.1
+    },
+    {
+     "key": "stability",
+     "value": -5
+    }
+   ]
+  },
+  {
+   "id": "explosive-fungifoam-housing",
+   "modifiers": [
+    {
+     "key": "housing-use",
+     "value": -0.1
+    }
+   ]
+  },
+  {
+   "id": "museum-exhibits",
+   "modifiers": [
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "manager-awards",
+   "modifiers": [
+    {
+     "key": "job-output:politician",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:bureaucrat",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "sanctuary-exhibits",
+   "modifiers": []
+  },
+  {
+   "id": "artifact-relays-hivemind",
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "artifact-relays-machine",
+   "modifiers": [
+    {
+     "key": "job-output:worker",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "oracle-software-integration",
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 3
+    },
+    {
+     "key": "deviancy",
+     "value": -15
+    }
+   ]
+  },
+  {
+   "id": "yuht-cleansing",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "origin-prosperous-unification",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": 0.15
+    },
+    {
+     "key": "amenities",
+     "value": 0.25
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "origin-prosperous-unification-gestalt",
+   "modifiers": [
+    {
+     "key": "amenities",
+     "value": 0.25
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "origin-colonial-spirit",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": 0.1
+    },
+    {
+     "key": "founder-growth",
+     "value": 0.1
+    },
+    {
+     "key": "amenities",
+     "value": 0.15
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.15
+    },
+    {
+     "key": "habitability",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "origin-colonial-spirit-gestalt",
+   "modifiers": [
+    {
+     "key": "amenities",
+     "value": 0.15
+    },
+    {
+     "key": "founder-growth",
+     "value": 0.1
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.15
+    },
+    {
+     "key": "stability",
+     "value": 5
+    },
+    {
+     "key": "habitability",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "origin-payback-unified-purpose",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": 0.15
+    },
+    {
+     "key": "amenities",
+     "value": 0.25
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "origin-payback-debris-field",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.3
+    },
+    {
+     "key": "building-cost",
+     "value": 0.15
+    },
+    {
+     "key": "job-upkeep:structure",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "origin-free-at-last",
+   "modifiers": [
+    {
+     "key": "citizen-happiness",
+     "value": 0.2
+    },
+    {
+     "key": "housing-use",
+     "value": -0.25
+    },
+    {
+     "key": "amenities-use",
+     "value": -0.5
+    },
+    {
+     "key": "unity-output",
+     "value": 1.0
+    },
+    {
+     "key": "consumer-goods-upkeep",
+     "value": -0.5
+    },
+    {
+     "key": "ethic-attraction:equality",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "origin-culture-shock",
+   "modifiers": [
+    {
+     "key": "job-output:miner",
+     "value": -0.1
+    },
+    {
+     "key": "job-output:technician",
+     "value": -0.1
+    },
+    {
+     "key": "job-output:researcher:engineering",
+     "value": -0.2
+    },
+    {
+     "key": "job-output:researcher:physics",
+     "value": -0.2
+    },
+    {
+     "key": "job-output:researcher:society",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "id": "origin-genetic-soup",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.2
+    }
+   ]
+  }
+ ]
+}

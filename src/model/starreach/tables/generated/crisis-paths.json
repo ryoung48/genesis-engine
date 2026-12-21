@@ -1,0 +1,1302 @@
+{
+ "paths": [
+  {
+   "id": "cosmogenesis",
+   "perk": "cosmogenesis",
+   "currency": "advanced-logic",
+   "levels": [
+    "crisis-cosmogenesis-level-1",
+    "crisis-cosmogenesis-level-2",
+    "crisis-cosmogenesis-level-3",
+    "crisis-cosmogenesis-level-4",
+    "crisis-cosmogenesis-level-5"
+   ],
+   "objectives": [
+    "crisobj-research-tech",
+    "crisobj-research-thesis",
+    "crisobj-have-scholarium-vassals",
+    "crisobj-neural-chips",
+    "crisobj-have-science-nexuses",
+    "crisobj-galcom-science-resolution"
+   ]
+  },
+  {
+   "id": "nemesis",
+   "perk": "become-the-crisis",
+   "currency": "menace",
+   "levels": [
+    "crisis-level-1",
+    "crisis-level-2",
+    "crisis-level-3",
+    "crisis-level-4",
+    "crisis-level-5"
+   ],
+   "objectives": [
+    "crisobj-destroy-empires",
+    "crisobj-destroy-enemy-ships",
+    "crisobj-destroy-starbases",
+    "crisobj-purge-pops",
+    "crisobj-destroy-worlds",
+    "crisobj-conquer-worlds",
+    "crisobj-vassalise-empires",
+    "crisobj-have-vassals",
+    "crisobj-perform-upsetting-operations",
+    "crisobj-be-in-breach-of-galcom-law"
+   ]
+  },
+  {
+   "id": "hyperthermia",
+   "perk": "galactic-hyperthermia",
+   "currency": "entropy-crystals",
+   "levels": [
+    "crisis-hyperthermia-level-1",
+    "crisis-hyperthermia-level-2",
+    "crisis-hyperthermia-level-3",
+    "crisis-hyperthermia-level-4",
+    "crisis-hyperthermia-level-5"
+   ],
+   "objectives": [
+    "crisobj-own-volcanics",
+    "crisobj-create-volcanics",
+    "crisobj-own-red-stars",
+    "crisobj-create-red-stars",
+    "crisobj-planet-firestorm",
+    "crisobj-lens-beam-impact",
+    "crisobj-entropy-starbase"
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "id": "crisis-cosmogenesis-level-1",
+   "path": "cosmogenesis",
+   "level": 1,
+   "requiredCurrency": 0,
+   "tech": "",
+   "theses": 0,
+   "project": 0,
+   "independent": false,
+   "flags": [],
+   "perks": [
+    "menp-cosmo-features-1",
+    "menp-cosmo-buildings-1",
+    "menp-cosmo-techs-1",
+    "menp-cosmo-objectives"
+   ],
+   "awards": [
+    "cosmogenesis-crisis-1",
+    "cosmogenesis-world"
+   ]
+  },
+  {
+   "id": "crisis-cosmogenesis-level-2",
+   "path": "cosmogenesis",
+   "level": 2,
+   "requiredCurrency": 4000,
+   "tech": "cosmogenesis-crisis-1",
+   "theses": 0,
+   "project": 0,
+   "independent": false,
+   "flags": [],
+   "perks": [
+    "menp-cosmo-ship-2",
+    "menp-cosmo-buildings-2",
+    "menp-cosmo-techs-2",
+    "menp-cosmo-features-2"
+   ],
+   "awards": [
+    "cosmogenesis-crisis-2"
+   ]
+  },
+  {
+   "id": "crisis-cosmogenesis-level-3",
+   "path": "cosmogenesis",
+   "level": 3,
+   "requiredCurrency": 10000,
+   "tech": "cosmogenesis-crisis-2",
+   "theses": 0,
+   "project": 0,
+   "independent": false,
+   "flags": [],
+   "perks": [
+    "menp-cosmo-ship-3",
+    "menp-cosmo-buildings-3",
+    "menp-cosmo-techs-3",
+    "menp-cosmo-features-3"
+   ],
+   "awards": [
+    "cosmogenesis-crisis-3"
+   ]
+  },
+  {
+   "id": "crisis-cosmogenesis-level-4",
+   "path": "cosmogenesis",
+   "level": 4,
+   "requiredCurrency": 22000,
+   "tech": "cosmogenesis-crisis-3",
+   "theses": 0,
+   "project": 0,
+   "independent": false,
+   "flags": [],
+   "perks": [
+    "menp-cosmo-ship-4",
+    "menp-cosmo-buildings-4",
+    "menp-cosmo-techs-4",
+    "menp-cosmo-features-4"
+   ],
+   "awards": [
+    "cosmogenesis-crisis-4"
+   ]
+  },
+  {
+   "id": "crisis-cosmogenesis-level-5",
+   "path": "cosmogenesis",
+   "level": 5,
+   "requiredCurrency": 60000,
+   "tech": "cosmogenesis-crisis-4",
+   "theses": 2,
+   "project": 0,
+   "independent": true,
+   "flags": [],
+   "perks": [
+    "menp-cosmo-features-5",
+    "menp-cosmo-buildings-5",
+    "menp-cosmo-techs-5"
+   ],
+   "awards": [
+    "cosmogenesis-crisis-5"
+   ]
+  },
+  {
+   "id": "crisis-level-1",
+   "path": "nemesis",
+   "level": 1,
+   "requiredCurrency": 0,
+   "tech": "",
+   "theses": 0,
+   "project": 0,
+   "independent": false,
+   "flags": [],
+   "perks": [
+    "menp-objectives",
+    "menp-undertaker",
+    "menp-intimidation"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-level-2",
+   "path": "nemesis",
+   "level": 2,
+   "requiredCurrency": 1000,
+   "tech": "",
+   "theses": 0,
+   "project": 3000,
+   "independent": false,
+   "flags": [],
+   "perks": [
+    "menp-crisis-corvette",
+    "menp-base-breaker",
+    "menp-relentless-aggression"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-level-3",
+   "path": "nemesis",
+   "level": 3,
+   "requiredCurrency": 2000,
+   "tech": "",
+   "theses": 0,
+   "project": 6000,
+   "independent": false,
+   "flags": [],
+   "perks": [
+    "menp-crisis-destroyer",
+    "menp-easily-replaced",
+    "menp-death-from-above",
+    "menp-ruthless-raiders"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-level-4",
+   "path": "nemesis",
+   "level": 4,
+   "requiredCurrency": 5000,
+   "tech": "",
+   "theses": 0,
+   "project": 12000,
+   "independent": false,
+   "flags": [],
+   "perks": [
+    "menp-crisis-cruiser",
+    "menp-ship-chipper",
+    "menp-flyswatter"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-level-5",
+   "path": "nemesis",
+   "level": 5,
+   "requiredCurrency": 10000,
+   "tech": "",
+   "theses": 0,
+   "project": 20000,
+   "independent": true,
+   "flags": [],
+   "perks": [
+    "menp-megastructure",
+    "menp-star-eater",
+    "menp-mobile-bulwark",
+    "menp-paid-in-ambition"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-hyperthermia-level-1",
+   "path": "hyperthermia",
+   "level": 1,
+   "requiredCurrency": 0,
+   "tech": "",
+   "theses": 0,
+   "project": 0,
+   "independent": true,
+   "flags": [
+    "Hyperthermia_Lv1_unlocked"
+   ],
+   "perks": [
+    "menp-hyperthermia-crystals",
+    "menp-hyperthermia-harnessing",
+    "menp-hyperthermia-crucible"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-hyperthermia-level-2",
+   "path": "hyperthermia",
+   "level": 2,
+   "requiredCurrency": 0,
+   "tech": "",
+   "theses": 0,
+   "project": 0,
+   "independent": true,
+   "flags": [
+    "Hyperthermia_Lv2_unlocked"
+   ],
+   "perks": [
+    "menp-hyperthermia-radiant",
+    "menp-hyperthermia-conc-entropy",
+    "menp-hyperthermia-ignition"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-hyperthermia-level-3",
+   "path": "hyperthermia",
+   "level": 3,
+   "requiredCurrency": 0,
+   "tech": "",
+   "theses": 0,
+   "project": 0,
+   "independent": true,
+   "flags": [
+    "Hyperthermia_Lv3_unlocked"
+   ],
+   "perks": [
+    "menp-hyperthermia-cruiser",
+    "menp-hyperthermia-coronal",
+    "menp-hyperthermia-flames"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-hyperthermia-level-4",
+   "path": "hyperthermia",
+   "level": 4,
+   "requiredCurrency": 0,
+   "tech": "",
+   "theses": 0,
+   "project": 0,
+   "independent": true,
+   "flags": [
+    "Hyperthermia_Lv4_unlocked",
+    "Hyperthermia_Lv4_project"
+   ],
+   "perks": [
+    "menp-hyperthermia-reactors",
+    "menp-hyperthermia-solarflare",
+    "menp-hyperthermia-armada"
+   ],
+   "awards": []
+  },
+  {
+   "id": "crisis-hyperthermia-level-5",
+   "path": "hyperthermia",
+   "level": 5,
+   "requiredCurrency": 0,
+   "tech": "",
+   "theses": 0,
+   "project": 0,
+   "independent": true,
+   "flags": [
+    "Hyperthermia_Lv5_unlocked"
+   ],
+   "perks": [
+    "menp-hyperthermia-battleship",
+    "menp-hyperthermia-critical-mass",
+    "menp-hyperthermia-ammunition"
+   ],
+   "awards": []
+  }
+ ],
+ "objectives": [
+  {
+   "id": "crisobj-be-in-breach-of-galcom-law",
+   "base": 200,
+   "perPlayable": -18,
+   "perCommunityMember": 8,
+   "divideSystems": false,
+   "roundTo": 10,
+   "minimum": 50,
+   "recurring": true,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-conquer-worlds",
+   "base": 100000,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": true,
+   "roundTo": 50,
+   "minimum": 100,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-create-red-stars",
+   "base": 10000,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": true,
+   "roundTo": 1,
+   "minimum": 0,
+   "recurring": false,
+   "mult": 3,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-create-volcanics",
+   "base": 350,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 1,
+   "minimum": 0,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-destroy-empires",
+   "base": 700,
+   "perPlayable": -25,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 50,
+   "minimum": 100,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-destroy-enemy-ships",
+   "base": 3000,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": true,
+   "roundTo": 1,
+   "minimum": 3,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-destroy-starbases",
+   "base": 3000,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": true,
+   "roundTo": 1,
+   "minimum": 3,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-destroy-worlds",
+   "base": 150000,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": true,
+   "roundTo": 50,
+   "minimum": 150,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-entropy-starbase",
+   "base": 10,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 1,
+   "minimum": 0,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-galcom-science-resolution",
+   "base": 100,
+   "perPlayable": -2.5,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 10,
+   "minimum": 50,
+   "recurring": true,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-have-scholarium-vassals",
+   "base": 150,
+   "perPlayable": -10,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 30,
+   "minimum": 30,
+   "recurring": true,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-have-science-nexuses",
+   "base": 600,
+   "perPlayable": -50,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 200,
+   "minimum": 200,
+   "recurring": true,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-have-vassals",
+   "base": 35,
+   "perPlayable": -2.5,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 5,
+   "minimum": 10,
+   "recurring": true,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-lens-beam-impact",
+   "base": 1,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 1,
+   "minimum": 0,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-neural-chips",
+   "base": 0,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 1,
+   "minimum": 0,
+   "recurring": true,
+   "mult": 1,
+   "fromVariable": "cosmogenesis_world_advanced_logic_produced"
+  },
+  {
+   "id": "crisobj-own-red-stars",
+   "base": 2000,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": true,
+   "roundTo": 1,
+   "minimum": 3,
+   "recurring": false,
+   "mult": 0.5,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-own-volcanics",
+   "base": 15,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 1,
+   "minimum": 0,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-perform-upsetting-operations",
+   "base": 50,
+   "perPlayable": -2.5,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 5,
+   "minimum": 10,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-planet-firestorm",
+   "base": 100,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 1,
+   "minimum": 0,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-purge-pops",
+   "base": 3000,
+   "perPlayable": 0.0,
+   "perCommunityMember": 0.0,
+   "divideSystems": true,
+   "roundTo": 1,
+   "minimum": 3,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-research-tech",
+   "base": 100,
+   "perPlayable": -10,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 5,
+   "minimum": 10,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-research-thesis",
+   "base": 8000,
+   "perPlayable": -400,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 500,
+   "minimum": 1000,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  },
+  {
+   "id": "crisobj-vassalise-empires",
+   "base": 300,
+   "perPlayable": -25,
+   "perCommunityMember": 0.0,
+   "divideSystems": false,
+   "roundTo": 50,
+   "minimum": 100,
+   "recurring": false,
+   "mult": 1,
+   "fromVariable": ""
+  }
+ ],
+ "perks": [
+  {
+   "id": "menp-base-breaker",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-buildings-1",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-buildings-2",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-buildings-3",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-buildings-4",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-buildings-5",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-features-1",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-features-2",
+   "modifiers": [
+    {
+     "key": "job-output:researcher:society",
+     "value": 0.1
+    },
+    {
+     "key": "job-upkeep:biologist",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "menp-cosmo-features-3",
+   "modifiers": [
+    {
+     "key": "job-output:researcher:engineering",
+     "value": 0.1
+    },
+    {
+     "key": "job-upkeep:engineer",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "menp-cosmo-features-4",
+   "modifiers": [
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.1
+    },
+    {
+     "key": "job-upkeep:physicist",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "menp-cosmo-features-5",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-objectives",
+   "modifiers": [
+    {
+     "key": "job-output:researcher:physics",
+     "value": 0.1
+    },
+    {
+     "key": "job-upkeep:physicist",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "menp-cosmo-ship-2",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-ship-3",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-ship-4",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-techs-1",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-techs-2",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-techs-3",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-techs-4",
+   "modifiers": []
+  },
+  {
+   "id": "menp-cosmo-techs-5",
+   "modifiers": []
+  },
+  {
+   "id": "menp-crisis-corvette",
+   "modifiers": []
+  },
+  {
+   "id": "menp-crisis-cruiser",
+   "modifiers": []
+  },
+  {
+   "id": "menp-crisis-destroyer",
+   "modifiers": []
+  },
+  {
+   "id": "menp-death-from-above",
+   "modifiers": [
+    {
+     "key": "bombard-damage",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "menp-easily-replaced",
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "menp-flyswatter",
+   "modifiers": []
+  },
+  {
+   "id": "menp-hyperthermia-ammunition",
+   "modifiers": [
+    {
+     "key": "ship-weapon-damage:ember-cruiser",
+     "value": 0.25
+    },
+    {
+     "key": "ship-weapon-damage:ember-battleship",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "menp-hyperthermia-armada",
+   "modifiers": [
+    {
+     "key": "war-exhaustion",
+     "value": -0.5
+    },
+    {
+     "key": "job-naval-cap:researcher",
+     "value": 1
+    },
+    {
+     "key": "job-naval-cap:metallurgist",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "menp-hyperthermia-battleship",
+   "modifiers": []
+  },
+  {
+   "id": "menp-hyperthermia-conc-entropy",
+   "modifiers": []
+  },
+  {
+   "id": "menp-hyperthermia-coronal",
+   "modifiers": [
+    {
+     "key": "conduit-spawnrate",
+     "value": -10
+    }
+   ]
+  },
+  {
+   "id": "menp-hyperthermia-critical-mass",
+   "modifiers": [
+    {
+     "key": "conduit-spawnrate",
+     "value": -20
+    }
+   ]
+  },
+  {
+   "id": "menp-hyperthermia-crucible",
+   "modifiers": []
+  },
+  {
+   "id": "menp-hyperthermia-cruiser",
+   "modifiers": []
+  },
+  {
+   "id": "menp-hyperthermia-crystals",
+   "modifiers": []
+  },
+  {
+   "id": "menp-hyperthermia-flames",
+   "modifiers": [
+    {
+     "key": "bombard-damage",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "menp-hyperthermia-harnessing",
+   "modifiers": []
+  },
+  {
+   "id": "menp-hyperthermia-ignition",
+   "modifiers": []
+  },
+  {
+   "id": "menp-hyperthermia-radiant",
+   "modifiers": [
+    {
+     "key": "megastructure-limit",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "menp-hyperthermia-reactors",
+   "modifiers": [
+    {
+     "key": "ship-speed:ember-cruiser",
+     "value": 0.3
+    },
+    {
+     "key": "ship-speed:ember-battleship",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "menp-hyperthermia-solarflare",
+   "modifiers": [
+    {
+     "key": "conduit-spawnrate",
+     "value": -10
+    }
+   ]
+  },
+  {
+   "id": "menp-intimidation",
+   "modifiers": []
+  },
+  {
+   "id": "menp-megastructure",
+   "modifiers": []
+  },
+  {
+   "id": "menp-mobile-bulwark",
+   "modifiers": []
+  },
+  {
+   "id": "menp-objectives",
+   "modifiers": []
+  },
+  {
+   "id": "menp-paid-in-ambition",
+   "modifiers": [
+    {
+     "key": "ship-upkeep",
+     "value": -0.3
+    }
+   ]
+  },
+  {
+   "id": "menp-relentless-aggression",
+   "modifiers": [
+    {
+     "key": "war-exhaustion",
+     "value": -0.75
+    }
+   ]
+  },
+  {
+   "id": "menp-ruthless-raiders",
+   "modifiers": []
+  },
+  {
+   "id": "menp-ship-chipper",
+   "modifiers": [
+    {
+     "key": "weapon-damage",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "menp-star-eater",
+   "modifiers": []
+  },
+  {
+   "id": "menp-undertaker",
+   "modifiers": [
+    {
+     "key": "purge-speed",
+     "value": 5.0
+    }
+   ]
+  }
+ ],
+ "lathe": [
+  {
+   "id": "lathe-capital",
+   "capitalTier": 2,
+   "buildDays": 0,
+   "limit": 1,
+   "awards": [],
+   "cost": {},
+   "upkeep": {
+    "energy": 8,
+    "alloys": 5
+   },
+   "housing": 2000,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-cogitator",
+   "capitalTier": 0,
+   "buildDays": 480,
+   "limit": 2,
+   "awards": [
+    "lathe-cogitator"
+   ],
+   "cost": {
+    "alloys": 1500,
+    "volatile-particulates": 300,
+    "advanced-logic": 800
+   },
+   "upkeep": {
+    "energy": 8,
+    "volatile-particulates": 2
+   },
+   "housing": 0,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-life-support",
+   "capitalTier": 0,
+   "buildDays": 480,
+   "limit": 2,
+   "awards": [
+    "lathe-life-support"
+   ],
+   "cost": {
+    "alloys": 1500,
+    "lattice-crystals": 300,
+    "advanced-logic": 600
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 1
+   },
+   "housing": 5000,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-major-capital",
+   "capitalTier": 3,
+   "buildDays": 480,
+   "limit": 1,
+   "awards": [],
+   "cost": {
+    "alloys": 2500
+   },
+   "upkeep": {
+    "energy": 8,
+    "alloys": 10
+   },
+   "housing": 4000,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-overclocker",
+   "capitalTier": 0,
+   "buildDays": 480,
+   "limit": 2,
+   "awards": [
+    "lathe-overclocker"
+   ],
+   "cost": {
+    "alloys": 1500,
+    "volatile-particulates": 300,
+    "advanced-logic": 600
+   },
+   "upkeep": {
+    "energy": 5,
+    "volatile-particulates": 1
+   },
+   "housing": 0,
+   "chipResearch": {
+    "physics": 1.0,
+    "society": 1.0,
+    "engineering": 1.0
+   },
+   "chipLogic": 0.5,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-preserver",
+   "capitalTier": 0,
+   "buildDays": 480,
+   "limit": 2,
+   "awards": [
+    "lathe-preserver"
+   ],
+   "cost": {
+    "alloys": 1500,
+    "nebular-gas": 300,
+    "advanced-logic": 600
+   },
+   "upkeep": {
+    "energy": 5,
+    "nebular-gas": 1
+   },
+   "housing": 0,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-reactor",
+   "capitalTier": 0,
+   "buildDays": 480,
+   "limit": 2,
+   "awards": [],
+   "cost": {
+    "alloys": 1500,
+    "nebular-gas": 300,
+    "advanced-logic": 600
+   },
+   "upkeep": {
+    "nebular-gas": 4
+   },
+   "housing": 0,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-resonator",
+   "capitalTier": 0,
+   "buildDays": 480,
+   "limit": 2,
+   "awards": [
+    "lathe-resonator"
+   ],
+   "cost": {
+    "alloys": 1500,
+    "lattice-crystals": 300,
+    "advanced-logic": 600
+   },
+   "upkeep": {
+    "energy": 5,
+    "lattice-crystals": 1
+   },
+   "housing": 0,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.01
+  },
+  {
+   "id": "lathe-stabilisator",
+   "capitalTier": 0,
+   "buildDays": 480,
+   "limit": 2,
+   "awards": [],
+   "cost": {
+    "alloys": 1500,
+    "nebular-gas": 300,
+    "advanced-logic": 600
+   },
+   "upkeep": {
+    "energy": 5,
+    "nebular-gas": 1
+   },
+   "housing": 0,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-super-capital",
+   "capitalTier": 4,
+   "buildDays": 600,
+   "limit": 1,
+   "awards": [],
+   "cost": {
+    "alloys": 2500
+   },
+   "upkeep": {
+    "energy": 8,
+    "alloys": 15
+   },
+   "housing": 10000,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  },
+  {
+   "id": "lathe-validator",
+   "capitalTier": 0,
+   "buildDays": 480,
+   "limit": 2,
+   "awards": [
+    "lathe-validator"
+   ],
+   "cost": {
+    "alloys": 1500,
+    "lattice-crystals": 300,
+    "advanced-logic": 800
+   },
+   "upkeep": {
+    "energy": 8,
+    "lattice-crystals": 2
+   },
+   "housing": 0,
+   "chipResearch": {
+    "physics": 0.0,
+    "society": 0.0,
+    "engineering": 0.0
+   },
+   "chipLogic": 0.0,
+   "chipMult": 0.0
+  }
+ ],
+ "costs": [
+  {
+   "world": [
+    {
+     "resource": "influence",
+     "amount": 300
+    },
+    {
+     "resource": "alloys",
+     "amount": 15000
+    }
+   ],
+   "needle": [
+    {
+     "resource": "advanced-logic",
+     "amount": 17500
+    },
+    {
+     "resource": "dark-flux",
+     "amount": 1000
+    },
+    {
+     "resource": "alloys",
+     "amount": 50000
+    }
+   ]
+  }
+ ],
+ "resolutions": [
+  {
+   "id": "galacticstudies-advanced-xenostudies",
+   "count": 3
+  },
+  {
+   "id": "galacticstudies-astral-studies-network",
+   "count": 2
+  },
+  {
+   "id": "galacticstudies-cooperative-research-channels",
+   "count": 1
+  },
+  {
+   "id": "galacticstudies-ethical-guideline-refactoring",
+   "count": 4
+  },
+  {
+   "id": "galacticstudies-extradimensional-experimentation",
+   "count": 5
+  }
+ ],
+ "nexusStages": [
+  {
+   "id": "research-nexus-3"
+  },
+  {
+   "id": "research-nexus-restored"
+  }
+ ],
+ "constants": [
+  {
+   "minimumPerkDays": 360,
+   "thesisCost": 75000.0,
+   "thesisCostPerLevel": 70000.0,
+   "worldBuildDays": 2400,
+   "needleBuildDays": 4800,
+   "chipLogic": 0.025,
+   "chipResearch": 0.375,
+   "chipUpkeepEnergy": 4.5,
+   "chipDeclineRate": 0.2,
+   "chipEscape": 0.05,
+   "resettleDeclineRate": 100
+  }
+ ]
+}

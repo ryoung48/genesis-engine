@@ -1,0 +1,173 @@
+{
+ "constants": [
+  {
+   "popCrime": 0.02,
+   "minCrime": 0,
+   "highCrime": 50,
+   "maxCrime": 100,
+   "aiThreshold": 15,
+   "aiScoreMult": 1.5,
+   "appearWeight": 25,
+   "disappearWeight": 25,
+   "idleWeight": 50,
+   "appearMinCrime": 30,
+   "disappearMaxCrime": 10,
+   "weightDoubleCrime": [
+    50,
+    70,
+    90
+   ],
+   "weightDoubleEnforcers": [
+    200,
+    300,
+    400
+   ],
+   "cooldownDays": 3600,
+   "incidentDays": 3600,
+   "anticrimeEnforcerCrime": -10,
+   "aiBuildCrime": 30,
+   "aiJobIncreaseCrime": 25,
+   "aiJobReduceCrime": 1,
+   "aiJobIncrease": 10,
+   "aiJobReduce": 1
+  }
+ ],
+ "incidents": [
+  {
+   "empire": "regular",
+   "modifier": "bribed-officials",
+   "weight": 10,
+   "replaces": "",
+   "minCrime": 0
+  },
+  {
+   "empire": "regular",
+   "modifier": "substance-abuse",
+   "weight": 10,
+   "replaces": "",
+   "minCrime": 0
+  },
+  {
+   "empire": "regular",
+   "modifier": "smuggler-activity",
+   "weight": 10,
+   "replaces": "",
+   "minCrime": 0
+  },
+  {
+   "empire": "regular",
+   "modifier": "crime-wave",
+   "weight": 10,
+   "replaces": "",
+   "minCrime": 0
+  },
+  {
+   "empire": "regular",
+   "modifier": "crime-boss-arrested",
+   "weight": 10,
+   "replaces": "",
+   "minCrime": 0
+  },
+  {
+   "empire": "regular",
+   "modifier": "gang-wars",
+   "weight": 10,
+   "replaces": "criminal-underworld",
+   "minCrime": 50
+  },
+  {
+   "empire": "regular",
+   "modifier": "drug-trade-center",
+   "weight": 10,
+   "replaces": "criminal-underworld",
+   "minCrime": 50
+  },
+  {
+   "empire": "regular",
+   "modifier": "mob-rule",
+   "weight": 10,
+   "replaces": "criminal-underworld",
+   "minCrime": 50
+  },
+  {
+   "empire": "hive",
+   "modifier": "deviant-interference",
+   "weight": 10,
+   "replaces": "",
+   "minCrime": 0
+  },
+  {
+   "empire": "hive",
+   "modifier": "ringleader-killed",
+   "weight": 5,
+   "replaces": "",
+   "minCrime": 0
+  },
+  {
+   "empire": "machine",
+   "modifier": "drone-signal-interference",
+   "weight": 10,
+   "replaces": "",
+   "minCrime": 0
+  },
+  {
+   "empire": "machine",
+   "modifier": "corrupt-network-terminated",
+   "weight": 5,
+   "replaces": "",
+   "minCrime": 0
+  }
+ ],
+ "idle": [
+  {
+   "empire": "regular",
+   "weight": 320
+  },
+  {
+   "empire": "hive",
+   "weight": 210
+  },
+  {
+   "empire": "machine",
+   "weight": 210
+  }
+ ],
+ "underworld": [
+  {
+   "empire": "regular",
+   "modifier": "criminal-underworld"
+  },
+  {
+   "empire": "hive",
+   "modifier": "drone-deviancy"
+  },
+  {
+   "empire": "machine",
+   "modifier": "drone-corruption"
+  }
+ ],
+ "aiBuildings": [
+  {
+   "empire": "regular",
+   "building": "precinct-house",
+   "planetLimit": 3,
+   "blockedBy": [
+    "hall-judgment"
+   ]
+  },
+  {
+   "empire": "regular",
+   "building": "state-academy",
+   "planetLimit": 3,
+   "blockedBy": [
+    "center-of-guidance"
+   ]
+  },
+  {
+   "empire": "gestalt",
+   "building": "sentinel-posts",
+   "planetLimit": 0,
+   "blockedBy": []
+  }
+ ]
+}

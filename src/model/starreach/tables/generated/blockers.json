@@ -1,0 +1,921 @@
+{
+ "blockers": [
+  {
+   "id": "bomb-crater",
+   "potential": {
+    "op": "planet-class",
+    "value": "tomb"
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 800
+   },
+   "clearDays": 270,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": true,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "chasm",
+   "potential": {
+    "op": "climate",
+    "value": "dry"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "scrub"
+        },
+        {
+         "op": "planet-class",
+         "value": "grassland"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 500
+   },
+   "clearDays": 180,
+   "prerequisites": [
+    "deep-sinkhole"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": true,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  },
+  {
+   "id": "city-ruins",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "planet-class",
+      "value": "tomb"
+     },
+     {
+      "op": "planet-class",
+      "value": "relic"
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 1200
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "collapsed-burrows",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 300
+   },
+   "clearDays": 120,
+   "prerequisites": [],
+   "createsPops": true,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "decrepit-dwellings",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 300
+   },
+   "clearDays": 120,
+   "prerequisites": [],
+   "createsPops": true,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "decrepit-tunnels-2",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 1000
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "failing-infrastructure",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 300
+   },
+   "clearDays": 120,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": true,
+   "swapAll": false,
+   "swapTypes": [
+    "rushing-waterfalls",
+    "searing-desert",
+    "frozen-gas-lake",
+    "prosperous-mesa",
+    "ore-rich-caverns",
+    "fungal-caves",
+    "lush-jungle",
+    "fertile-lands",
+    "great-river"
+   ],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "fire-vent",
+   "potential": {
+    "op": "planet-size",
+    "cmp": ">=",
+    "value": 10
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "planet-size",
+       "cmp": "<",
+       "value": 15
+      }
+     },
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 1000
+   },
+   "clearDays": 270,
+   "prerequisites": [
+    "volcano"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  },
+  {
+   "id": "ice-sheet",
+   "potential": {
+    "op": "climate",
+    "value": "cold"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "highland"
+        },
+        {
+         "op": "planet-class",
+         "value": "glacial"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 500
+   },
+   "clearDays": 180,
+   "prerequisites": [
+    "massive-glacier"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": true,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  },
+  {
+   "id": "malfunctioning-reactor",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -5,
+   "clearCost": {
+    "energy": 2000,
+    "alloys": 1000
+   },
+   "clearDays": 720,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "miasma-fen",
+   "potential": {
+    "op": "climate",
+    "value": "cold"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "planet-class",
+       "value": "taiga"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 500
+   },
+   "clearDays": 180,
+   "prerequisites": [
+    "noxious-swamp"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": true,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  },
+  {
+   "id": "predator-range",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "planet-size",
+      "cmp": ">=",
+      "value": 10
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "planet-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "planet-size",
+       "cmp": "<",
+       "value": 15
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 500
+   },
+   "clearDays": 270,
+   "prerequisites": [
+    "dangerous-wildlife"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  },
+  {
+   "id": "radioactive-wasteland",
+   "potential": {
+    "op": "planet-class",
+    "value": "tomb"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 800
+   },
+   "clearDays": 270,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": true,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "ridge",
+   "potential": {
+    "op": "planet-size",
+    "cmp": ">=",
+    "value": 10
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "planet-class",
+       "value": "highland"
+      }
+     },
+     {
+      "factor": 0.5,
+      "when": {
+       "op": "planet-size",
+       "cmp": "<",
+       "value": 15
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 1000
+   },
+   "clearDays": 270,
+   "prerequisites": [
+    "mountain-range"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  },
+  {
+   "id": "segment-rubble-1",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 250
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "segment-rubble-1-small",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 250
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "segment-rubble-2",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 250
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "segment-rubble-3",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 250
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "segment-rubble-4",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 250
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "sink-sand",
+   "potential": {
+    "op": "climate",
+    "value": "dry"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "planet-class",
+       "value": "dune"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 500
+   },
+   "clearDays": 180,
+   "prerequisites": [
+    "quicksand-basin"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": true,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  },
+  {
+   "id": "sr-diurnal-regulator",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 300,
+    "alloys": 150
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "sr-power-grid",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 300,
+    "alloys": 150
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "sr-ring-gyros",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 300,
+    "alloys": 150
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "sr-vacuum-fields",
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "districtCapAdd": -2,
+   "clearCost": {
+    "energy": 300,
+    "alloys": 150
+   },
+   "clearDays": 360,
+   "prerequisites": [],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": false,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": []
+  },
+  {
+   "id": "thicket",
+   "potential": {
+    "op": "climate",
+    "value": "wet"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "planet-class",
+         "value": "temperate"
+        },
+        {
+         "op": "planet-class",
+         "value": "jungle"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 500
+   },
+   "clearDays": 180,
+   "prerequisites": [
+    "dense-jungle"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": true,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  },
+  {
+   "id": "toxic-bloom",
+   "potential": {
+    "op": "climate",
+    "value": "wet"
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "planet-class",
+       "value": "oceanic"
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "free-districts",
+       "district": "city",
+       "cmp": "<",
+       "value": 2
+      }
+     }
+    ]
+   },
+   "districtCapAdd": -1,
+   "clearCost": {
+    "energy": 500
+   },
+   "clearDays": 180,
+   "prerequisites": [
+    "toxic-kelp"
+   ],
+   "createsPops": false,
+   "weightedSwap": false,
+   "swapAll": true,
+   "swapTypes": [],
+   "clearable": true,
+   "clearBlockedByBuildings": [
+    "ranger-lodge"
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "minBlockedDeposits": 1,
+   "minUnblockedDeposits": 3,
+   "popBulkUnitSize": 100,
+   "popBlockerWeight": 1000,
+   "blockerHigh": 10,
+   "blockerLow": 5
+  }
+ ]
+}

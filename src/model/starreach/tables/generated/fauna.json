@@ -1,0 +1,3173 @@
+{
+ "countries": [
+  {
+   "id": "tiyanki",
+   "actor": "tiyanki",
+   "hostile": false,
+   "wanders": true,
+   "avoidsEnemies": true
+  },
+  {
+   "id": "tiyanki_garrison",
+   "actor": "tiyanki",
+   "hostile": false,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "amoeba",
+   "actor": "amoeba",
+   "hostile": true,
+   "wanders": true,
+   "avoidsEnemies": true
+  },
+  {
+   "id": "amoeba_garrison",
+   "actor": "amoeba",
+   "hostile": true,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "amoeba_borderless",
+   "actor": "amoeba",
+   "hostile": true,
+   "wanders": true,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "crystal",
+   "actor": "crystal",
+   "hostile": true,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "cloud",
+   "actor": "cloud",
+   "hostile": true,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "drone",
+   "actor": "drone",
+   "hostile": true,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "voidworms",
+   "actor": "voidworms",
+   "hostile": false,
+   "wanders": true,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "cutholoids",
+   "actor": "cutholoids",
+   "hostile": true,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "frenzied_voidworms",
+   "actor": "frenzied-voidworms",
+   "hostile": true,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "dummy_miners",
+   "actor": "lusus-miners",
+   "hostile": false,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "unplugged_assimilator",
+   "actor": "assimilator",
+   "hostile": true,
+   "wanders": false,
+   "avoidsEnemies": false
+  },
+  {
+   "id": "guardian_opus_sentinel",
+   "actor": "opus-sentinel",
+   "hostile": true,
+   "wanders": false,
+   "avoidsEnemies": false
+  }
+ ],
+ "shipClasses": [
+  {
+   "id": "ancient-combat-drone",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 450,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 1502,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 3.3333,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "ancient-destroyer",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 900,
+   "speed": 160,
+   "navalSize": 10,
+   "evasionAdd": 30,
+   "armorAdd": 1810,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 4.8542,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "ancient-mining-drone",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 200,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 1206,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.8125,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "cloud-entity",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 4000,
+   "speed": 80,
+   "navalSize": 20,
+   "evasionAdd": 65,
+   "armorAdd": 0,
+   "shieldAdd": 10000,
+   "shieldRegenAdd": 20,
+   "damage": 8.56,
+   "salvageEnergy": 250
+  },
+  {
+   "id": "crystal-nidus",
+   "group": "fauna",
+   "hull": "titan",
+   "hp": 40200,
+   "speed": 0.0,
+   "navalSize": 100,
+   "evasionAdd": 0,
+   "armorAdd": 5000,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 20.381,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "cutholoids",
+   "group": "fauna",
+   "hull": "battleship",
+   "hp": 800,
+   "speed": 80,
+   "navalSize": 40,
+   "evasionAdd": 5,
+   "armorAdd": 4500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 29.5,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "cutholoids-hatchling",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 200,
+   "speed": 120,
+   "navalSize": 10,
+   "evasionAdd": 15,
+   "armorAdd": 1000,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 7.375,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "cutholoids-juvenile",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 400,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 10,
+   "armorAdd": 2600,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 14.75,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "drone-home-base",
+   "group": "fauna",
+   "hull": "titan",
+   "hp": 30000,
+   "speed": 0.0,
+   "navalSize": 100,
+   "evasionAdd": 0,
+   "armorAdd": 14500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 16.7543,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "frenzied-voidworms-juvenile",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 800,
+   "speed": 100,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 584,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "frenzied-voidworms-mature",
+   "group": "fauna",
+   "hull": "battleship",
+   "hp": 4000,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 10,
+   "armorAdd": 2152,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "frenzied-voidworms-nymph",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 100,
+   "navalSize": 5,
+   "evasionAdd": 70,
+   "armorAdd": 128,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "great-space-organism",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 2000,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 1500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 7.8971,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-crystal-entity-blue",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 1500,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 8.7143,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-crystal-entity-blue-elite",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 1500,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 8.7143,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-crystal-entity-green",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 1500,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 8.7143,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-crystal-entity-green-elite",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 1500,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 8.7143,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-crystal-entity-red",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 1500,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 8.7143,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-crystal-entity-red-elite",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 1500,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 8.7143,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-crystal-entity-yellow-elite",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 1500,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 8.7143,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-space-organism-blue",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 2000,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 1500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 7.8971,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-space-organism-orange",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 2000,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 1500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 7.8971,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-space-organism-teal",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 2000,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 1500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 7.8971,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "large-space-organism-zebra",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 2000,
+   "speed": 100,
+   "navalSize": 20,
+   "evasionAdd": 15,
+   "armorAdd": 1500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 7.8971,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "medium-crystal-entity-blue",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 750,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 4.0952,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "medium-crystal-entity-blue-elite",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 750,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 4.0952,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "medium-crystal-entity-green",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 750,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 4.0952,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "medium-crystal-entity-green-elite",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 750,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 4.0952,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "medium-crystal-entity-red",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 750,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 4.0952,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "medium-crystal-entity-red-elite",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 750,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 4.0952,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "medium-crystal-entity-yellow-elite",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 750,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 4.0952,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "mining-station",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 2000,
+   "speed": 0.0,
+   "navalSize": 1,
+   "evasionAdd": 0,
+   "armorAdd": 1000,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "opus-sentinel",
+   "group": "fauna",
+   "hull": "titan",
+   "hp": 100000,
+   "speed": 100,
+   "navalSize": 250,
+   "evasionAdd": 2,
+   "armorAdd": 106260,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 109.2333,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-crystal-entity-blue",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-crystal-entity-blue-elite",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-crystal-entity-green",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-crystal-entity-green-elite",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-crystal-entity-red",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-crystal-entity-red-elite",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-crystal-entity-yellow-elite",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.0,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-space-organism-blue",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 300,
+   "speed": 100,
+   "navalSize": 5,
+   "evasionAdd": 65,
+   "armorAdd": 100,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.86,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-space-organism-orange",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 300,
+   "speed": 100,
+   "navalSize": 5,
+   "evasionAdd": 65,
+   "armorAdd": 100,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.86,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-space-organism-teal",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 300,
+   "speed": 100,
+   "navalSize": 5,
+   "evasionAdd": 65,
+   "armorAdd": 100,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.86,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "small-space-organism-zebra",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 300,
+   "speed": 100,
+   "navalSize": 5,
+   "evasionAdd": 65,
+   "armorAdd": 100,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.86,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "tiyanki-bull",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 2400,
+   "speed": 80,
+   "navalSize": 20,
+   "evasionAdd": 8,
+   "armorAdd": 500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 5.8,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "tiyanki-calf",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 1100,
+   "speed": 80,
+   "navalSize": 10,
+   "evasionAdd": 20,
+   "armorAdd": 300,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.9,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "tiyanki-cow",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 2400,
+   "speed": 80,
+   "navalSize": 20,
+   "evasionAdd": 8,
+   "armorAdd": 500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 5.8,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "tiyanki-hatchling",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 500,
+   "speed": 80,
+   "navalSize": 5,
+   "evasionAdd": 25,
+   "armorAdd": 200,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.45,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "tiyanki-ox",
+   "group": "fauna",
+   "hull": "battleship",
+   "hp": 5000,
+   "speed": 80,
+   "navalSize": 40,
+   "evasionAdd": 0,
+   "armorAdd": 1500,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 11.6,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "unplugged-machine-legacy-battleship",
+   "group": "fauna",
+   "hull": "battleship",
+   "hp": 4800,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 5,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 2.0857,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "unplugged-machine-legacy-corvette",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 200,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 200,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.1,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "unplugged-machine-legacy-cruiser",
+   "group": "fauna",
+   "hull": "cruiser",
+   "hp": 2400,
+   "speed": 120,
+   "navalSize": 20,
+   "evasionAdd": 10,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 0.7333,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "unplugged-machine-legacy-destroyer",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 1200,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.0429,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "voidworms-juvenile",
+   "group": "fauna",
+   "hull": "destroyer",
+   "hp": 800,
+   "speed": 100,
+   "navalSize": 10,
+   "evasionAdd": 35,
+   "armorAdd": 200,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 3.3444,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "voidworms-mature",
+   "group": "fauna",
+   "hull": "battleship",
+   "hp": 4000,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 10,
+   "armorAdd": 1000,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 10.5111,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "voidworms-nymph",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 400,
+   "speed": 100,
+   "navalSize": 5,
+   "evasionAdd": 70,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.6722,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "voidworms-starbase",
+   "group": "fauna",
+   "hull": "titan",
+   "hp": 30000,
+   "speed": 0.0,
+   "navalSize": 250,
+   "evasionAdd": 0,
+   "armorAdd": 0,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 17.2,
+   "salvageEnergy": 0
+  },
+  {
+   "id": "voidworms-troika",
+   "group": "fauna",
+   "hull": "titan",
+   "hp": 12000,
+   "speed": 100,
+   "navalSize": 80,
+   "evasionAdd": 10,
+   "armorAdd": 3000,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 25.8,
+   "salvageEnergy": 0
+  }
+ ],
+ "templates": [
+  {
+   "id": "hostile-01",
+   "base": 4,
+   "cluster": 1,
+   "outsideClusterFactor": 0.1,
+   "maxInstances": 1,
+   "flags": [
+    "blue_system",
+    "shield_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-blue",
+           "count": 7
+          },
+          {
+           "design": "medium-crystal-entity-blue",
+           "count": 9
+          },
+          {
+           "design": "small-crystal-entity-blue",
+           "count": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-02",
+   "base": 4,
+   "cluster": 1,
+   "outsideClusterFactor": 0,
+   "maxInstances": 0,
+   "flags": [
+    "blue2_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "small-crystal-entity-blue",
+           "count": 14
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "medium-crystal-entity-blue",
+           "count": 3
+          },
+          {
+           "design": "small-crystal-entity-blue",
+           "count": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "medium-crystal-entity-blue",
+           "count": 3
+          },
+          {
+           "design": "small-crystal-entity-blue",
+           "count": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-03",
+   "base": 4,
+   "cluster": 1,
+   "outsideClusterFactor": 0,
+   "maxInstances": 1,
+   "flags": [
+    "green_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-green",
+           "count": 1
+          },
+          {
+           "design": "medium-crystal-entity-green",
+           "count": 2
+          },
+          {
+           "design": "small-crystal-entity-green",
+           "count": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-04",
+   "base": 4,
+   "cluster": 1,
+   "outsideClusterFactor": 0,
+   "maxInstances": 0,
+   "flags": [
+    "green2_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "small-crystal-entity-green",
+           "count": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "medium-crystal-entity-green",
+           "count": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "medium-crystal-entity-green",
+           "count": 1
+          },
+          {
+           "design": "small-crystal-entity-green",
+           "count": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-05",
+   "base": 4,
+   "cluster": 1,
+   "outsideClusterFactor": 0,
+   "maxInstances": 0,
+   "flags": [
+    "red_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-red",
+           "count": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "medium-crystal-entity-red",
+           "count": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "small-crystal-entity-red",
+           "count": 11
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-red",
+           "count": 3
+          },
+          {
+           "design": "small-crystal-entity-red",
+           "count": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-06",
+   "base": 4,
+   "cluster": 1,
+   "outsideClusterFactor": 0,
+   "maxInstances": 1,
+   "flags": [
+    "red2_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-red",
+           "count": 2
+          },
+          {
+           "design": "medium-crystal-entity-red",
+           "count": 6
+          },
+          {
+           "design": "small-crystal-entity-red",
+           "count": 19
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "medium-crystal-entity-red",
+           "count": 9
+          },
+          {
+           "design": "small-crystal-entity-red",
+           "count": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "small-crystal-entity-red",
+           "count": 24
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-red",
+           "count": 11
+          },
+          {
+           "design": "medium-crystal-entity-red",
+           "count": 2
+          },
+          {
+           "design": "small-crystal-entity-red",
+           "count": 7
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-07",
+   "base": 8,
+   "cluster": 1,
+   "outsideClusterFactor": 0,
+   "maxInstances": 1,
+   "flags": [
+    "elite_system",
+    "crystal_home_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "crystal-nidus",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-red-elite",
+           "count": 5
+          },
+          {
+           "design": "medium-crystal-entity-red-elite",
+           "count": 9
+          },
+          {
+           "design": "small-crystal-entity-red-elite",
+           "count": 19
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-yellow-elite",
+           "count": 2
+          },
+          {
+           "design": "medium-crystal-entity-yellow-elite",
+           "count": 14
+          },
+          {
+           "design": "small-crystal-entity-yellow-elite",
+           "count": 16
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-blue-elite",
+           "count": 4
+          },
+          {
+           "design": "medium-crystal-entity-blue-elite",
+           "count": 8
+          },
+          {
+           "design": "small-crystal-entity-blue-elite",
+           "count": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "crystal",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-crystal-entity-green-elite",
+           "count": 6
+          },
+          {
+           "design": "medium-crystal-entity-green-elite",
+           "count": 10
+          },
+          {
+           "design": "small-crystal-entity-green-elite",
+           "count": 16
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-08",
+   "base": 4,
+   "cluster": 2,
+   "outsideClusterFactor": 0.1,
+   "maxInstances": 0,
+   "flags": [
+    "void_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "cloud",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "cloud-entity",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-10",
+   "base": 4,
+   "cluster": 3,
+   "outsideClusterFactor": 0,
+   "maxInstances": 0,
+   "flags": [
+    "amoeba_1_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba",
+         "garrison": true,
+         "ships": [
+          {
+           "design": "large-space-organism-zebra",
+           "count": 2
+          },
+          {
+           "design": "small-space-organism-zebra",
+           "count": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-10-small-amoeba-pack",
+   "base": 4,
+   "cluster": 3,
+   "outsideClusterFactor": 0.1,
+   "maxInstances": 0,
+   "flags": [
+    "amoeba_2_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba",
+         "garrison": true,
+         "ships": [
+          {
+           "design": "large-space-organism-teal",
+           "count": 1
+          },
+          {
+           "design": "small-space-organism-teal",
+           "count": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-11",
+   "base": 4,
+   "cluster": 3,
+   "outsideClusterFactor": 0,
+   "maxInstances": 0,
+   "flags": [
+    "amoeba_3_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-space-organism-orange",
+           "count": 1
+          },
+          {
+           "design": "small-space-organism-orange",
+           "count": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-12",
+   "base": 4,
+   "cluster": 4,
+   "outsideClusterFactor": 0.1,
+   "maxInstances": 0,
+   "flags": [
+    "drone_system_1"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-combat-drone",
+           "count": 4
+          },
+          {
+           "design": "ancient-mining-drone",
+           "count": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-12-mining-drones",
+   "base": 4,
+   "cluster": 4,
+   "outsideClusterFactor": 0,
+   "maxInstances": 0,
+   "flags": [
+    "drone_system_2"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-combat-drone",
+           "count": 4
+          },
+          {
+           "design": "ancient-destroyer",
+           "count": 2
+          },
+          {
+           "design": "ancient-mining-drone",
+           "count": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-12-drone-destroyer",
+   "base": 4,
+   "cluster": 4,
+   "outsideClusterFactor": 0,
+   "maxInstances": 0,
+   "flags": [
+    "drone_destroyer_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-combat-drone",
+           "count": 7
+          },
+          {
+           "design": "ancient-destroyer",
+           "count": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-13",
+   "base": 4,
+   "cluster": 4,
+   "outsideClusterFactor": 0,
+   "maxInstances": 0,
+   "flags": [
+    "drone_system_3"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-combat-drone",
+           "count": 3
+          },
+          {
+           "design": "ancient-mining-drone",
+           "count": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-14",
+   "base": 8,
+   "cluster": 4,
+   "outsideClusterFactor": 0,
+   "maxInstances": 1,
+   "flags": [
+    "drone_home_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-combat-drone",
+           "count": 3
+          },
+          {
+           "design": "ancient-mining-drone",
+           "count": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-destroyer",
+           "count": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "drone-home-base",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-combat-drone",
+           "count": 1
+          },
+          {
+           "design": "ancient-mining-drone",
+           "count": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-combat-drone",
+           "count": 1
+          },
+          {
+           "design": "ancient-mining-drone",
+           "count": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": []
+      },
+      {
+       "weight": 3,
+       "fleets": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-15",
+   "base": 4,
+   "cluster": 5,
+   "outsideClusterFactor": 0.1,
+   "maxInstances": 0,
+   "flags": [
+    "tiyanki_home_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 10,
+       "fleets": [
+        {
+         "country": "tiyanki",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 1
+          },
+          {
+           "design": "tiyanki-calf",
+           "count": 2
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 1
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "fleets": [
+        {
+         "country": "tiyanki",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-cow",
+           "count": 1
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "fleets": [
+        {
+         "country": "tiyanki",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 2
+          },
+          {
+           "design": "tiyanki-calf",
+           "count": 1
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 1
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "fleets": [
+        {
+         "country": "tiyanki",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 1
+          },
+          {
+           "design": "tiyanki-calf",
+           "count": 4
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 10,
+       "fleets": [
+        {
+         "country": "tiyanki",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 2
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 2
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-16",
+   "base": 16,
+   "cluster": -1,
+   "outsideClusterFactor": 1,
+   "maxInstances": 1,
+   "flags": [
+    "tiyanki_spawn_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 5
+          },
+          {
+           "design": "tiyanki-calf",
+           "count": 9
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 5
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-calf",
+           "count": 4
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 5
+          },
+          {
+           "design": "tiyanki-calf",
+           "count": 3
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 2
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-calf",
+           "count": 4
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 6
+          },
+          {
+           "design": "tiyanki-calf",
+           "count": 2
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 2
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-calf",
+           "count": 2
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 4
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 3
+          },
+          {
+           "design": "tiyanki-calf",
+           "count": 9
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 4
+          },
+          {
+           "design": "tiyanki-hatchling",
+           "count": 12
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 6
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-hatchling",
+           "count": 22
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-hatchling",
+           "count": 14
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-hatchling",
+           "count": 19
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-hatchling",
+           "count": 16
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-20",
+   "base": 16,
+   "cluster": -1,
+   "outsideClusterFactor": 1,
+   "maxInstances": 1,
+   "flags": [
+    "amoeba_home_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-space-organism-blue",
+           "count": 3
+          },
+          {
+           "design": "small-space-organism-blue",
+           "count": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-space-organism-zebra",
+           "count": 5
+          },
+          {
+           "design": "small-space-organism-zebra",
+           "count": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-space-organism-zebra",
+           "count": 5
+          },
+          {
+           "design": "small-space-organism-zebra",
+           "count": 21
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-space-organism-orange",
+           "count": 3
+          },
+          {
+           "design": "small-space-organism-orange",
+           "count": 14
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-space-organism-blue",
+           "count": 3
+          },
+          {
+           "design": "small-space-organism-blue",
+           "count": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-space-organism-teal",
+           "count": 3
+          },
+          {
+           "design": "small-space-organism-teal",
+           "count": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "amoeba_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "large-space-organism-orange",
+           "count": 6
+          },
+          {
+           "design": "small-space-organism-orange",
+           "count": 7
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-21",
+   "base": 16,
+   "cluster": -1,
+   "outsideClusterFactor": 1,
+   "maxInstances": 1,
+   "flags": [
+    "tiyanki_graveyard_system"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-ox",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-ox",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-ox",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-ox",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 8
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "tiyanki_garrison",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "tiyanki-bull",
+           "count": 8
+          },
+          {
+           "design": "tiyanki-cow",
+           "count": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hostile-22",
+   "base": 8,
+   "cluster": -1,
+   "outsideClusterFactor": 1,
+   "maxInstances": 1,
+   "flags": [
+    "drone_system_4"
+   ],
+   "draws": [
+    {
+     "choices": [
+      {
+       "weight": 1,
+       "fleets": [
+        {
+         "country": "drone",
+         "garrison": false,
+         "ships": [
+          {
+           "design": "ancient-destroyer",
+           "count": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "respawns": [
+  {
+   "flag": "blue_system",
+   "fleets": [
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-blue",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-blue",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-blue",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "blue2_system",
+   "fleets": [
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-blue",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-blue",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-blue",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-blue",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-blue",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-blue",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-blue",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-blue",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-blue",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "green_system",
+   "fleets": [
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-green",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-green",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-green",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "green2_system",
+   "fleets": [
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "small-crystal-entity-green",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "small-crystal-entity-green",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "small-crystal-entity-green",
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "red_system",
+   "fleets": [
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "red2_system",
+   "fleets": [
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-red",
+       "count": 2
+      },
+      {
+       "design": "small-crystal-entity-red",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-red",
+       "count": 2
+      },
+      {
+       "design": "small-crystal-entity-red",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-red",
+       "count": 2
+      },
+      {
+       "design": "small-crystal-entity-red",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-red",
+       "count": 2
+      },
+      {
+       "design": "small-crystal-entity-red",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "elite_system",
+   "fleets": [
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-blue-elite",
+       "count": 1
+      },
+      {
+       "design": "large-crystal-entity-red-elite",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-blue-elite",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-yellow-elite",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-red-elite",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-yellow-elite",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-red-elite",
+       "count": 1
+      },
+      {
+       "design": "large-crystal-entity-yellow-elite",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-red-elite",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-yellow-elite",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-blue-elite",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "country": "crystal",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-crystal-entity-blue-elite",
+       "count": 1
+      },
+      {
+       "design": "large-crystal-entity-yellow-elite",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-blue-elite",
+       "count": 1
+      },
+      {
+       "design": "medium-crystal-entity-red-elite",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-red-elite",
+       "count": 1
+      },
+      {
+       "design": "small-crystal-entity-yellow-elite",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "void_system",
+   "fleets": [
+    {
+     "country": "cloud",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "cloud-entity",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "amoeba_1_system",
+   "fleets": [
+    {
+     "country": "amoeba",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "large-space-organism-orange",
+       "count": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "amoeba_2_system",
+   "fleets": [
+    {
+     "country": "amoeba",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "great-space-organism",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "drone_system_1",
+   "fleets": [
+    {
+     "country": "drone",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "ancient-combat-drone",
+       "count": 1
+      },
+      {
+       "design": "ancient-mining-drone",
+       "count": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "drone_system_2",
+   "fleets": [
+    {
+     "country": "drone",
+     "garrison": false,
+     "ships": [
+      {
+       "design": "ancient-combat-drone",
+       "count": 2
+      },
+      {
+       "design": "ancient-mining-drone",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "expansionFleets": [
+  {
+   "id": "mining",
+   "ships": [
+    {
+     "design": "ancient-mining-drone",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "aggressive",
+   "ships": [
+    {
+     "design": "ancient-mining-drone",
+     "count": 10
+    },
+    {
+     "design": "ancient-combat-drone",
+     "count": 8
+    },
+    {
+     "design": "ancient-destroyer",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "shardling": [
+  {
+   "design": "small-crystal-entity-blue",
+   "count": 9
+  }
+ ],
+ "constants": [
+  {
+   "moveChancePercent": 2,
+   "wanderFactor": 0.75,
+   "weeksPerMonth": 4.285714285714286,
+   "clusterRadius": 150,
+   "clusterDistanceFromCore": 300,
+   "empireClusterJumps": 2,
+   "wanderMaxJumps": 8,
+   "engageMult": 1.5,
+   "salvageShare": 0.5,
+   "resourceClusterCount": 6,
+   "decadeDays": 3600,
+   "expansionsPerPulse": 2,
+   "expansionMaxJumps": 6,
+   "expansionWaitDays": 20,
+   "expansionWaitRandomDays": 10,
+   "splitMax": 20,
+   "splitMaxJumps": 5,
+   "shardlings": 9
+  }
+ ]
+}

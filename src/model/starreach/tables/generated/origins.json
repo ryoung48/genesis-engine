@@ -1,0 +1,4484 @@
+{
+ "origins": [
+  {
+   "id": "arc-welders",
+   "possible": {
+    "op": "species-archetype",
+    "value": "machine"
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "megastructure-limit",
+     "value": 1
+    },
+    {
+     "key": "arc-furnace-limit",
+     "value": 1
+    }
+   ],
+   "start": [
+    {
+     "kind": "home-size",
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "size": 15
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "district": "generator",
+     "delta": 2
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "district": "mining",
+     "delta": -2
+    }
+   ]
+  },
+  {
+   "id": "broken-shackles",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "order"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-order"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-civic",
+         "value": "dystopian-society"
+        },
+        {
+         "op": "has-civic",
+         "value": "private-healthcare-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "eager-explorers"
+        },
+        {
+         "op": "has-civic",
+         "value": "privatized-exploration"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-stargazers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-exploration-protocol"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "secret-societies"
+        },
+        {
+         "op": "has-civic",
+         "value": "secret-societies-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "tankbound"
+        },
+        {
+         "op": "has-civic",
+         "value": "tankbound-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "ideal-class",
+       "value": "volcanic"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": true,
+   "modifiers": [
+    {
+     "key": "envoys",
+     "value": 1
+    },
+    {
+     "key": "first-contact-speed",
+     "value": 0.2
+    },
+    {
+     "key": "spy-network-daily",
+     "value": 0.2
+    },
+    {
+     "key": "refugee-attraction",
+     "value": 1
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "clone-army",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "permanent-employment"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "tankbound"
+        },
+        {
+         "op": "has-civic",
+         "value": "tankbound-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": []
+  },
+  {
+   "id": "cosmic-dawn",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-authority",
+       "value": "hive"
+      }
+     },
+     {
+      "op": "species-class",
+      "value": "infernal"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "idyllic-bloom"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-idyllic-bloom"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "agrarian-idyll"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-machine-anglers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-catalytic-processing"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "beastmasters"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-beastmasters"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-beastmasters"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-beastmasters"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "volcanic",
+     "preference": true
+    },
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-cosmic-dawn"
+    },
+    {
+     "kind": "pops",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "delta": -2600
+    },
+    {
+     "kind": "home-size",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "size": 14
+    }
+   ]
+  },
+  {
+   "id": "cybernetic-creed",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "permanent-employment"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-chosen"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "superstitious-beliefs"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-superstitious-beliefs"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "secret-societies"
+        },
+        {
+         "op": "has-civic",
+         "value": "secret-societies-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "amphitheater-of-the-mind",
+     "slot": "city-1",
+     "onlyIfAbsent": false
+    },
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "sanctuary-of-toil",
+     "slot": "city-1",
+     "onlyIfAbsent": false
+    },
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "battlement-of-steel",
+     "slot": "city-2",
+     "onlyIfAbsent": false
+    },
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "forge-of-the-fellowship",
+     "slot": "city-2",
+     "onlyIfAbsent": false
+    }
+   ]
+  },
+  {
+   "id": "default",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "districts",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "district": "generator",
+     "delta": 1
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "species-archetype",
+      "value": "biological"
+     },
+     "district": "farming",
+     "delta": 1
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "biological"
+      }
+     },
+     "district": "mining",
+     "delta": 1
+    },
+    {
+     "kind": "pops",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "delta": 400
+    },
+    {
+     "kind": "capital-modifier",
+     "when": {
+      "op": "gestalt",
+      "value": false
+     },
+     "id": "origin-prosperous-unification",
+     "days": 7200
+    },
+    {
+     "kind": "capital-modifier",
+     "when": {
+      "op": "gestalt",
+      "value": true
+     },
+     "id": "origin-prosperous-unification-gestalt",
+     "days": 7200
+    }
+   ]
+  },
+  {
+   "id": "default-nomads",
+   "possible": {
+    "op": "nomadic",
+    "value": true
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "survey-speed",
+     "value": 0.2
+    },
+    {
+     "key": "draw-chance:voidcraft",
+     "value": 0.2
+    },
+    {
+     "key": "research-category:voidcraft",
+     "value": 0.2
+    },
+    {
+     "key": "hull-repair",
+     "value": 0.5
+    },
+    {
+     "key": "armor-repair",
+     "value": 0.5
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "doomsday",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": []
+  },
+  {
+   "id": "endbringers",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "augmentation-bazaars"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "natural-design"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": []
+  },
+  {
+   "id": "evolutionary-predators",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "augmentation-bazaars"
+        },
+        {
+         "op": "has-civic",
+         "value": "permanent-employment"
+        },
+        {
+         "op": "has-civic",
+         "value": "idyllic-bloom"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-idyllic-bloom"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-bodysnatcher"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-natural-design"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-chosen"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-hive-mind"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-machine"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-corporate"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "trait-picks",
+     "value": 1
+    }
+   ],
+   "start": [
+    {
+     "kind": "founder-trait",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "trait": "malleable-genes",
+     "soft": false
+    },
+    {
+     "kind": "capital-modifier",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "origin-genetic-soup",
+     "days": -1
+    }
+   ]
+  },
+  {
+   "id": "fallen-empire",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 1000
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "fear-of-the-dark",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "inwards-perfection"
+        },
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "eager-explorers"
+        },
+        {
+         "op": "has-civic",
+         "value": "privatized-exploration"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-stargazers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-exploration-protocol"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [
+    {
+     "key": "anomaly-chance",
+     "value": 0.1
+    },
+    {
+     "key": "anomaly-research-speed",
+     "value": 0.2
+    },
+    {
+     "key": "tech-alternatives",
+     "value": -1
+    },
+    {
+     "key": "leader-pool",
+     "value": -1
+    },
+    {
+     "key": "refugee-attraction",
+     "value": -0.1
+    }
+   ],
+   "start": [
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-fear-of-the-dark"
+    },
+    {
+     "kind": "pops",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "delta": -800
+    }
+   ]
+  },
+  {
+   "id": "forever-cruise",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "private-prospectors"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-bodysnatcher"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-assimilator"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "hive-devouring-swarm"
+        },
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "districts",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "district": "generator",
+     "delta": -1
+    }
+   ]
+  },
+  {
+   "id": "fruitful",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-authority",
+       "value": "machine-mind"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-open"
+       },
+       {
+        "op": "has-ethic",
+        "value": "peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       },
+       {
+        "op": "has-ethic",
+        "value": "collective"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "species-class",
+        "value": "fungoid"
+       },
+       {
+        "op": "species-class",
+        "value": "plantoid"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "hive-devouring-swarm"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "first-alien-life"
+    },
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "Story2"
+    },
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "tiyanki-encountered"
+    }
+   ]
+  },
+  {
+   "id": "galactic-doorstep",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "megastructure-cost:gate",
+     "value": -0.25
+    },
+    {
+     "key": "megastructure-build-speed",
+     "value": 0.05
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "heirs-of-the-khan",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-authority",
+        "value": "council"
+       },
+       {
+        "op": "has-authority",
+        "value": "autocrat"
+       },
+       {
+        "op": "has-authority",
+        "value": "dynastic"
+       }
+      ]
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "ship-windup",
+     "value": -0.3
+    },
+    {
+     "key": "ship-speed",
+     "value": 0.3
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "legendary-leader",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     {
+      "op": "has-authority",
+      "value": "autocrat"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": []
+  },
+  {
+   "id": "life-seeded",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "toxic-baths"
+        },
+        {
+         "op": "has-civic",
+         "value": "toxic-baths-individual-machine"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-toxic-baths"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-toxic-baths-individual-machine"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-toxic-baths"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-toxic-baths"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "relentless-industrialists"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-relentless-industrialists"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-guided-sapience"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "world-forgers"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-world-forgers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-world-forgers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-world-forgers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "ideal-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "garden",
+     "preference": true
+    }
+   ]
+  },
+  {
+   "id": "lithoid",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "species-archetype",
+      "value": "lithoid"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-catalytic-processing"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-guided-sapience"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": []
+  },
+  {
+   "id": "machine",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "machine-mind"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "machine-servitor"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-astromining-drones"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "machine",
+     "preference": false
+    }
+   ]
+  },
+  {
+   "id": "mechanists",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "rational"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-rational"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "permanent-employment"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [
+    {
+     "key": "assembly-speed",
+     "value": 0.15
+    },
+    {
+     "key": "trait-picks:robot",
+     "value": 1
+    },
+    {
+     "key": "trait-points:robot",
+     "value": 2
+    }
+   ],
+   "start": [
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "robot-assembly-plant",
+     "slot": "government",
+     "onlyIfAbsent": false
+    },
+    {
+     "kind": "secondary-species",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "archetype": "robot",
+     "name": "Servitors",
+     "pops": 800,
+     "stratum": "default",
+     "traits": []
+    }
+   ]
+  },
+  {
+   "id": "mindwardens",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-chosen"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "intel-encryption",
+     "value": 2
+    }
+   ],
+   "start": [
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-mindwarden"
+    },
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "ancient-ward-1",
+     "slot": "government",
+     "onlyIfAbsent": false
+    }
+   ]
+  },
+  {
+   "id": "necrophage",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-authority",
+       "value": "machine-mind"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "fanatic-equality"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "death-cult"
+        },
+        {
+         "op": "has-civic",
+         "value": "death-cult-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "hive-empath"
+        },
+        {
+         "op": "has-civic",
+         "value": "permanent-employment"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-bodysnatcher"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "superstitious-beliefs"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-superstitious-beliefs"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [
+    {
+     "key": "refugee-attraction",
+     "value": -0.25
+    }
+   ],
+   "start": [
+    {
+     "kind": "secondary-species",
+     "when": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-civic",
+        "value": "fanatic-purifiers"
+       },
+       {
+        "op": "gestalt",
+        "value": true
+       }
+      ]
+     },
+     "archetype": "same",
+     "name": "Prepatent",
+     "pops": 1200,
+     "stratum": "residence",
+     "traits": []
+    },
+    {
+     "kind": "secondary-species",
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "gestalt",
+         "value": true
+        }
+       ]
+      }
+     },
+     "archetype": "same",
+     "name": "Prepatent",
+     "pops": 2400,
+     "stratum": "residence",
+     "traits": []
+    }
+   ]
+  },
+  {
+   "id": "ocean-machines",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     },
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "pyrolatry"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-world-forgers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "oceanic",
+     "preference": true
+    },
+    {
+     "kind": "founder-trait",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "trait": "robot-aquatic",
+     "soft": false
+    },
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-ocean-paradise"
+    }
+   ]
+  },
+  {
+   "id": "ocean-paradise",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "pyrolatry"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "world-forgers"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-world-forgers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-world-forgers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-world-forgers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "oceanic",
+     "preference": true
+    },
+    {
+     "kind": "founder-trait",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "trait": "aquatic",
+     "soft": false
+    },
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-ocean-paradise"
+    }
+   ]
+  },
+  {
+   "id": "overtuned",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-authority",
+       "value": "machine-mind"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-natural-design"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-corporate"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-hive-mind"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [
+    {
+     "key": "trait-points",
+     "value": 2
+    },
+    {
+     "key": "trait-picks",
+     "value": 1
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "payback",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "dystopian-society"
+        },
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-civic",
+         "value": "pompous-purists"
+        },
+        {
+         "op": "has-civic",
+         "value": "slaver-guilds"
+        },
+        {
+         "op": "has-civic",
+         "value": "indentured-assets"
+        },
+        {
+         "op": "has-civic",
+         "value": "private-healthcare-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "eager-explorers"
+        },
+        {
+         "op": "has-civic",
+         "value": "privatized-exploration"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-stargazers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-exploration-protocol"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "tankbound"
+        },
+        {
+         "op": "has-civic",
+         "value": "tankbound-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "districts",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "district": "city",
+     "delta": -1
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "district": "generator",
+     "delta": -1
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "district": "mining",
+     "delta": -1
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "district": "farming",
+     "delta": -2
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "species-archetype",
+      "value": "lithoid"
+     },
+     "district": "mining",
+     "delta": 1
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "lithoid"
+      }
+     },
+     "district": "farming",
+     "delta": 1
+    },
+    {
+     "kind": "capital-modifier",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "origin-payback-debris-field",
+     "days": -1
+    },
+    {
+     "kind": "capital-modifier",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "origin-payback-unified-purpose",
+     "days": 7200
+    },
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "medical-2",
+     "slot": "government",
+     "onlyIfAbsent": false
+    },
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "energy-grid",
+     "slot": "government",
+     "onlyIfAbsent": false
+    },
+    {
+     "kind": "pops",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "delta": -1000
+    },
+    {
+     "kind": "devastation",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "amount": 33
+    }
+   ]
+  },
+  {
+   "id": "post-apocalyptic",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "agrarian-idyll"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-machine-anglers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "tomb",
+     "preference": false
+    }
+   ]
+  },
+  {
+   "id": "post-apocalyptic-machines",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     },
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "agrarian-idyll"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-machine-anglers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "tomb",
+     "preference": false
+    }
+   ]
+  },
+  {
+   "id": "primal-calling",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "ideal-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "tankbound"
+        },
+        {
+         "op": "has-civic",
+         "value": "tankbound-corporate"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "capture-chance",
+     "value": 0.15
+    },
+    {
+     "key": "vivarium-capacity-mult",
+     "value": 0.25
+    }
+   ],
+   "start": [
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "first-alien-life"
+    },
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "Story1"
+    },
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "Story5"
+    }
+   ]
+  },
+  {
+   "id": "progenitor-hive",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "hive"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "hive-beastmasters"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "ship-speed",
+     "value": -0.5
+    },
+    {
+     "key": "ship-evasion-mult",
+     "value": -0.5
+    },
+    {
+     "key": "ship-fire-rate",
+     "value": -0.5
+    },
+    {
+     "key": "ship-accuracy-mult",
+     "value": -0.5
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "red-giant",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "idyllic-bloom"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-idyllic-bloom"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "agrarian-idyll"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-machine-anglers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-catalytic-processing"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-catalytic-processing"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-trait",
+       "value": "aquatic"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "habitability:volcanic",
+     "value": 0.2
+    }
+   ],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "volcanic",
+     "preference": true
+    },
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-red-giant"
+    }
+   ]
+  },
+  {
+   "id": "remnants",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "agrarian-idyll"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "relic",
+     "preference": false
+    },
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "first-contact-event"
+    },
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "Story7"
+    },
+    {
+     "kind": "tech",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "archaeostudies"
+    },
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "archaeostudies-faculty",
+     "slot": "city-1",
+     "onlyIfAbsent": false
+    }
+   ]
+  },
+  {
+   "id": "sacred-path",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "nomadic",
+      "value": true
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": []
+  },
+  {
+   "id": "shattered-ring",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "agrarian-idyll"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-machine-anglers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "ring-shattered-habitable",
+     "preference": true
+    },
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-shattered-ring"
+    },
+    {
+     "kind": "districts",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "district": "mining",
+     "delta": 2
+    }
+   ]
+  },
+  {
+   "id": "shoulders-of-giants",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": []
+  },
+  {
+   "id": "shroud-forged",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "machine-mind"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "machine-servitor"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-assimilator"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-chosen"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "trait-picks:robot",
+     "value": 1
+    },
+    {
+     "key": "trait-points:robot",
+     "value": 1
+    }
+   ],
+   "start": [
+    {
+     "kind": "stockpile",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "resource": "consumer-goods",
+     "amount": 200
+    }
+   ]
+  },
+  {
+   "id": "shroudwalker-apprentice",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-civic",
+         "value": "augmentation-bazaars"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "founder-trait",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "trait": "latent-psionic",
+     "soft": true
+    }
+   ]
+  },
+  {
+   "id": "star-slingshot",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "outpost-distance",
+     "value": -0.75
+    },
+    {
+     "key": "outpost-cost",
+     "value": -0.15
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "starlit-citadel",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "megastructure-limit",
+     "value": 1
+    },
+    {
+     "key": "citadel-limit",
+     "value": 1
+    },
+    {
+     "key": "starbase-capacity",
+     "value": 3
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "subterranean",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [
+    {
+     "key": "district-housing:mining",
+     "value": 200
+    },
+    {
+     "key": "bombard-damage",
+     "value": -0.75
+    },
+    {
+     "key": "building-cost",
+     "value": 0.1
+    },
+    {
+     "key": "job-upkeep:structure",
+     "value": 0.1
+    },
+    {
+     "key": "building-speed",
+     "value": -0.1
+    },
+    {
+     "key": "natural-district-cap",
+     "value": 2
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "subterranean-machines",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     },
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "district-housing:mining",
+     "value": 200
+    },
+    {
+     "key": "bombard-damage",
+     "value": -0.75
+    },
+    {
+     "key": "building-cost",
+     "value": 0.1
+    },
+    {
+     "key": "job-upkeep:structure",
+     "value": 0.1
+    },
+    {
+     "key": "building-speed",
+     "value": -0.1
+    },
+    {
+     "key": "natural-district-cap",
+     "value": 2
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "syncretic-evolution",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-civic",
+         "value": "scorched-earth"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-guided-sapience"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "tankbound"
+        },
+        {
+         "op": "has-civic",
+         "value": "tankbound-corporate"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "secondary-species",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "archetype": "same",
+     "name": "Syncretic Proles",
+     "pops": 2400,
+     "stratum": "slave",
+     "traits": [
+      "syncretic-proles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "synthetic-fertility",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "devout"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-devout"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "permanent-employment"
+        },
+        {
+         "op": "has-civic",
+         "value": "reanimated-armies"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        },
+        {
+         "op": "has-civic",
+         "value": "augmentation-bazaars"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "toxic-baths"
+        },
+        {
+         "op": "has-civic",
+         "value": "toxic-baths-individual-machine"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-toxic-baths"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-toxic-baths-individual-machine"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-toxic-baths"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-toxic-baths"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "eager-explorers"
+        },
+        {
+         "op": "has-civic",
+         "value": "privatized-exploration"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-stargazers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-exploration-protocol"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-chosen"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "galvanic-symbiosis"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-galvanic-symbiosis"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-galvanic-symbiosis"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-galvanic-symbiosis"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "deep-sleep"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-deep-sleep"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": true,
+   "modifiers": [
+    {
+     "key": "research-category:computing",
+     "value": 0.15
+    }
+   ],
+   "start": [
+    {
+     "kind": "founder-trait",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "trait": "pathogenic-genes",
+     "soft": false
+    },
+    {
+     "kind": "home-size",
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     },
+     "size": 20
+    },
+    {
+     "kind": "tech",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "powered-exoskeletons"
+    },
+    {
+     "kind": "building",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "identity-repository",
+     "slot": "government",
+     "onlyIfAbsent": false
+    },
+    {
+     "kind": "pops",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "delta": 900
+    }
+   ]
+  },
+  {
+   "id": "toxic-knights",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-civic",
+         "value": "scorched-earth"
+        },
+        {
+         "op": "has-civic",
+         "value": "dystopian-society"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "tankbound"
+        },
+        {
+         "op": "has-civic",
+         "value": "tankbound-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": true,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-toxic-knights"
+    }
+   ]
+  },
+  {
+   "id": "treasure-hunters",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-civic",
+       "value": "hive-devouring-swarm"
+      },
+      {
+       "op": "has-civic",
+       "value": "fanatic-purifiers"
+      },
+      {
+       "op": "has-civic",
+       "value": "machine-terminator"
+      },
+      {
+       "op": "has-civic",
+       "value": "scorched-earth"
+      },
+      {
+       "op": "has-civic",
+       "value": "hive-scorched-earth"
+      }
+     ]
+    }
+   },
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "first-alien-life"
+    },
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "Story1"
+    },
+    {
+     "kind": "flag",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "id": "Story5"
+    }
+   ]
+  },
+  {
+   "id": "tree-of-life",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-authority",
+      "value": "hive"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "hive-devouring-swarm"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "ideal-class",
+       "value": "volcanic"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 5,
+    "modifiers": []
+   },
+   "maxOnce": true,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "colony-ship-food",
+     "value": 500
+    },
+    {
+     "key": "colony-ship-alloys",
+     "value": -0.5
+    }
+   ],
+   "start": []
+  },
+  {
+   "id": "unplugged",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "martial"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "fanatic-devout"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "eager-explorers"
+        },
+        {
+         "op": "has-civic",
+         "value": "privatized-exploration"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "guided-sapience"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-guided-sapience"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "aristocratic-elite"
+        },
+        {
+         "op": "has-civic",
+         "value": "heroic-tales"
+        },
+        {
+         "op": "has-civic",
+         "value": "pleasure-seekers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-hedonism"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "criminal-heritage"
+        },
+        {
+         "op": "has-civic",
+         "value": "media-conglomerate"
+        },
+        {
+         "op": "has-civic",
+         "value": "parliamentary-system"
+        },
+        {
+         "op": "has-civic",
+         "value": "trading-posts"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "idyllic-bloom"
+        },
+        {
+         "op": "has-civic",
+         "value": "natural-design"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers"
+        },
+        {
+         "op": "has-civic",
+         "value": "entropy-drinkers-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "secret-societies"
+        },
+        {
+         "op": "has-civic",
+         "value": "secret-societies-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "chosen"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-chosen"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "tankbound"
+        },
+        {
+         "op": "has-civic",
+         "value": "tankbound-corporate"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 0,
+      "when": {
+       "op": "const",
+       "value": true
+      }
+     }
+    ]
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [],
+   "start": [
+    {
+     "kind": "founder-trait",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "trait": "unplugged-cybernetic-positives-3",
+     "soft": false
+    },
+    {
+     "kind": "founder-trait",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "trait": "unplugged-cybernetic-negatives-3",
+     "soft": false
+    },
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-unplugged"
+    }
+   ]
+  },
+  {
+   "id": "void-dwellers",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "species-archetype",
+       "value": "machine"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "idyllic-bloom"
+        },
+        {
+         "op": "has-civic",
+         "value": "hive-idyllic-bloom"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "agrarian-idyll"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-machine-anglers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 3,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": true,
+   "modifiers": [
+    {
+     "key": "habitat-district-cap",
+     "value": 2
+    },
+    {
+     "key": "megastructure-cost:habitat",
+     "value": -0.25
+    },
+    {
+     "key": "habitat-district-cost",
+     "value": -0.25
+    }
+   ],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "habitat",
+     "preference": true
+    },
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-void-dweller"
+    }
+   ]
+  },
+  {
+   "id": "void-machines",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     },
+     {
+      "op": "species-archetype",
+      "value": "machine"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "agrarian-idyll"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-civic",
+         "value": "anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "machine-anglers"
+        },
+        {
+         "op": "has-civic",
+         "value": "corporate-machine-anglers"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "nomadic",
+       "value": true
+      }
+     }
+    ]
+   },
+   "weight": {
+    "base": 3,
+    "modifiers": []
+   },
+   "maxOnce": false,
+   "blocksMachine": false,
+   "modifiers": [
+    {
+     "key": "habitat-district-cap",
+     "value": 2
+    },
+    {
+     "key": "megastructure-cost:habitat",
+     "value": -0.25
+    },
+    {
+     "key": "habitat-district-cost",
+     "value": -0.25
+    }
+   ],
+   "start": [
+    {
+     "kind": "home-class",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "class": "habitat",
+     "preference": true
+    },
+    {
+     "kind": "home-template",
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "template": "origin-void-dweller"
+    }
+   ]
+  }
+ ]
+}

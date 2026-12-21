@@ -1,0 +1,3255 @@
+{
+ "megastructureStages": [
+  {
+   "id": "arc-furnace-1",
+   "family": "arc-furnace",
+   "buildDays": 360,
+   "cost": {
+    "unity": 500,
+    "alloys": 500
+   },
+   "upkeep": {
+    "energy": 20
+   },
+   "produces": {
+    "minerals": 1
+   },
+   "prerequisites": [
+    "orbital-arc-furnace"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "arc-furnace-2",
+   "family": "arc-furnace",
+   "buildDays": 1080,
+   "cost": {
+    "unity": 1000,
+    "alloys": 1000
+   },
+   "upkeep": {
+    "energy": 40
+   },
+   "produces": {
+    "minerals": 2
+   },
+   "prerequisites": [
+    "orbital-arc-furnace"
+   ],
+   "upgradeFrom": [
+    "arc-furnace-1"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "arc-furnace-3",
+   "family": "arc-furnace",
+   "buildDays": 1080,
+   "cost": {
+    "unity": 2000,
+    "alloys": 1500
+   },
+   "upkeep": {
+    "energy": 80
+   },
+   "produces": {
+    "minerals": 2,
+    "alloys": 1
+   },
+   "prerequisites": [
+    "orbital-arc-furnace"
+   ],
+   "upgradeFrom": [
+    "arc-furnace-2"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "arc-furnace-4",
+   "family": "arc-furnace",
+   "buildDays": 1080,
+   "cost": {
+    "unity": 4000,
+    "alloys": 2000
+   },
+   "upkeep": {
+    "energy": 100
+   },
+   "produces": {
+    "minerals": 2,
+    "alloys": 2
+   },
+   "prerequisites": [
+    "orbital-arc-furnace"
+   ],
+   "upgradeFrom": [
+    "arc-furnace-3"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "catapult-0",
+   "family": "catapult",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 4000,
+    "influence": 300
+   },
+   "upkeep": {
+    "energy": 25
+   },
+   "produces": {},
+   "prerequisites": [
+    "quantum-catapult"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "catapult-1",
+   "family": "catapult",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 3000
+   },
+   "upkeep": {
+    "energy": 50
+   },
+   "produces": {},
+   "prerequisites": [
+    "quantum-catapult"
+   ],
+   "upgradeFrom": [
+    "catapult-0"
+   ],
+   "modifiers": [],
+   "reach": 300,
+   "shipyardCapacity": 0,
+   "onComplete": "catapult-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "catapult-2",
+   "family": "catapult",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 3000
+   },
+   "upkeep": {
+    "energy": 60
+   },
+   "produces": {},
+   "prerequisites": [
+    "quantum-catapult"
+   ],
+   "upgradeFrom": [
+    "catapult-1"
+   ],
+   "modifiers": [],
+   "reach": 450,
+   "shipyardCapacity": 0,
+   "onComplete": "catapult-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "catapult-3",
+   "family": "catapult",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 75
+   },
+   "produces": {},
+   "prerequisites": [
+    "quantum-catapult"
+   ],
+   "upgradeFrom": [
+    "catapult-2"
+   ],
+   "modifiers": [],
+   "reach": 750,
+   "shipyardCapacity": 0,
+   "onComplete": "catapult-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "deep-space-citadel-0",
+   "family": "deep-space-citadel",
+   "buildDays": 1080,
+   "cost": {
+    "unity": 2500,
+    "alloys": 1000
+   },
+   "upkeep": {
+    "alloys": 5,
+    "energy": 10
+   },
+   "produces": {},
+   "prerequisites": [
+    "deep-space-citadel"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "citadel",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "deep-space-citadel-1",
+   "family": "deep-space-citadel",
+   "buildDays": 1080,
+   "cost": {
+    "unity": 2500,
+    "lattice-crystals": 100,
+    "alloys": 2500
+   },
+   "upkeep": {
+    "alloys": 10,
+    "energy": 15,
+    "lattice-crystals": 2
+   },
+   "produces": {},
+   "prerequisites": [
+    "deep-space-citadel"
+   ],
+   "upgradeFrom": [
+    "deep-space-citadel-0"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "onComplete": "citadel",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "deep-space-citadel-2",
+   "family": "deep-space-citadel",
+   "buildDays": 1440,
+   "cost": {
+    "unity": 5000,
+    "lattice-crystals": 500,
+    "alloys": 5000
+   },
+   "upkeep": {
+    "alloys": 20,
+    "energy": 30,
+    "lattice-crystals": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "deep-space-citadel"
+   ],
+   "upgradeFrom": [
+    "deep-space-citadel-1"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "onComplete": "citadel",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "dyson-gun-0",
+   "family": "dyson-gun",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 4000,
+    "influence": 300
+   },
+   "upkeep": {
+    "energy": 25
+   },
+   "produces": {},
+   "prerequisites": [
+    "dyson-gun"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "nomadic",
+     "value": true
+    }
+   }
+  },
+  {
+   "id": "dyson-gun-1",
+   "family": "dyson-gun",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 3000
+   },
+   "upkeep": {
+    "energy": 50
+   },
+   "produces": {},
+   "prerequisites": [
+    "dyson-gun"
+   ],
+   "upgradeFrom": [
+    "dyson-gun-0"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": 0.05
+    },
+    {
+     "key": "stockpile-cap:energy",
+     "value": 5000
+    }
+   ],
+   "reach": 300,
+   "shipyardCapacity": 0,
+   "onComplete": "dyson-gun-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "dyson-gun-2",
+   "family": "dyson-gun",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 3000
+   },
+   "upkeep": {
+    "energy": 60
+   },
+   "produces": {},
+   "prerequisites": [
+    "dyson-gun"
+   ],
+   "upgradeFrom": [
+    "dyson-gun-1"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": 0.1
+    },
+    {
+     "key": "stockpile-cap:energy",
+     "value": 10000
+    }
+   ],
+   "reach": 450,
+   "shipyardCapacity": 0,
+   "onComplete": "dyson-gun-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "dyson-gun-3",
+   "family": "dyson-gun",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 75
+   },
+   "produces": {},
+   "prerequisites": [
+    "dyson-gun"
+   ],
+   "upgradeFrom": [
+    "dyson-gun-2"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": 0.15
+    },
+    {
+     "key": "stockpile-cap:energy",
+     "value": 20000
+    }
+   ],
+   "reach": 750,
+   "shipyardCapacity": 0,
+   "onComplete": "dyson-gun-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "galactic-crucible-0",
+   "family": "galactic-crucible",
+   "buildDays": 720,
+   "cost": {
+    "entropy-crystals": 500,
+    "alloys": 2500
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "crucible",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-flag",
+      "value": "crisis_level:crisis_hyperthermia_level_1"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "built_galactic_crucible"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "galactic-crucible-1",
+   "family": "galactic-crucible",
+   "buildDays": 3600,
+   "cost": {
+    "entropy-crystals": 5000
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [
+    "galactic-crucible-0"
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 150
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "crucible",
+   "potential": {
+    "op": "has-flag",
+    "value": "crisis_level:crisis_hyperthermia_level_1"
+   }
+  },
+  {
+   "id": "galactic-crucible-2",
+   "family": "galactic-crucible",
+   "buildDays": 3600,
+   "cost": {
+    "entropy-crystals": 7500
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [
+    "galactic-crucible-1"
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 225
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "crucible",
+   "potential": {
+    "op": "has-flag",
+    "value": "crisis_level:crisis_hyperthermia_level_2"
+   }
+  },
+  {
+   "id": "galactic-crucible-3",
+   "family": "galactic-crucible",
+   "buildDays": 3600,
+   "cost": {
+    "entropy-crystals": 12500
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [
+    "galactic-crucible-2"
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 300
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "crucible",
+   "potential": {
+    "op": "has-flag",
+    "value": "Hyperthermia_Lv4_project"
+   }
+  },
+  {
+   "id": "galactic-crucible-4",
+   "family": "galactic-crucible",
+   "buildDays": 3600,
+   "cost": {
+    "entropy-crystals": 15000
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [
+    "galactic-crucible-3"
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 375
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "crucible",
+   "potential": {
+    "op": "has-flag",
+    "value": "Hyperthermia_Lv4_unlocked"
+   }
+  },
+  {
+   "id": "galactic-crucible-5",
+   "family": "galactic-crucible",
+   "buildDays": 3600,
+   "cost": {
+    "entropy-crystals": 15000
+   },
+   "upkeep": {},
+   "produces": {
+    "alloys": 350
+   },
+   "prerequisites": [],
+   "upgradeFrom": [
+    "galactic-crucible-2"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "crucible",
+   "potential": {
+    "op": "has-flag",
+    "value": "Hyperthermia_Peaceful"
+   }
+  },
+  {
+   "id": "galactic-crucible-ruined",
+   "family": "galactic-crucible",
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "gate-0",
+   "family": "gate",
+   "buildDays": 1080,
+   "cost": {
+    "influence": 75,
+    "alloys": 2500
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [
+    "gateway-construction"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "gate-final",
+   "family": "gate",
+   "buildDays": 1800,
+   "cost": {
+    "energy": 6000,
+    "alloys": 2500
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [
+    "gateway-activation"
+   ],
+   "upgradeFrom": [
+    "gate-0"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "gate-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "gate-restored",
+   "family": "gate",
+   "buildDays": 720,
+   "cost": {
+    "energy": 6000,
+    "alloys": 2500
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [
+    "gateway-activation"
+   ],
+   "upgradeFrom": [
+    "gate-ruined"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "gate-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "gate-ruined",
+   "family": "gate",
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "grand-archive-0",
+   "family": "grand-archive",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 1000
+   },
+   "upkeep": {
+    "energy": 10
+   },
+   "produces": {},
+   "prerequisites": [
+    "galactic-archivism"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [
+    {
+     "key": "vivarium-capacity-add",
+     "value": 250
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "grand-gallery-0",
+   "family": "grand-gallery",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 5000
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "mega-art"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "grand-gallery-1",
+   "family": "grand-gallery",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 2500,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 10
+   },
+   "produces": {
+    "unity": 100
+   },
+   "prerequisites": [
+    "mega-art"
+   ],
+   "upgradeFrom": [
+    "grand-gallery-0"
+   ],
+   "modifiers": [
+    {
+     "key": "amenities",
+     "value": 0.05
+    },
+    {
+     "key": "ascension-cost",
+     "value": -0.05
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "grand-gallery-2",
+   "family": "grand-gallery",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 2500,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 20
+   },
+   "produces": {
+    "unity": 200
+   },
+   "prerequisites": [
+    "mega-art"
+   ],
+   "upgradeFrom": [
+    "grand-gallery-1"
+   ],
+   "modifiers": [
+    {
+     "key": "amenities",
+     "value": 0.1
+    },
+    {
+     "key": "ascension-cost",
+     "value": -0.1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "grand-gallery-3",
+   "family": "grand-gallery",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 2500,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 30
+   },
+   "produces": {
+    "unity": 300
+   },
+   "prerequisites": [
+    "mega-art"
+   ],
+   "upgradeFrom": [
+    "grand-gallery-2"
+   ],
+   "modifiers": [
+    {
+     "key": "amenities",
+     "value": 0.15
+    },
+    {
+     "key": "ascension-cost",
+     "value": -0.15
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "habitat",
+   "family": "habitat",
+   "buildDays": 1800,
+   "cost": {
+    "influence": 200,
+    "alloys": 1500
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [
+    "habitat-1"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "habitat",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "hyper-relay",
+   "family": "hyper-relay",
+   "buildDays": 360,
+   "cost": {
+    "lattice-crystals": 100,
+    "influence": 25,
+    "alloys": 500
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "prerequisites": [
+    "hyper-relays"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "relay-active",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "orbital-dockyard-0",
+   "family": "orbital-dockyard",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 3000
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "mega-shipyard"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "orbital-dockyard-1",
+   "family": "orbital-dockyard",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 10
+   },
+   "produces": {},
+   "prerequisites": [
+    "mega-shipyard"
+   ],
+   "upgradeFrom": [
+    "orbital-dockyard-0"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.33
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 5,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "orbital-dockyard-2",
+   "family": "orbital-dockyard",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 20
+   },
+   "produces": {},
+   "prerequisites": [
+    "mega-shipyard"
+   ],
+   "upgradeFrom": [
+    "orbital-dockyard-1"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 0.67
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 10,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "orbital-dockyard-3",
+   "family": "orbital-dockyard",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 40
+   },
+   "produces": {},
+   "prerequisites": [
+    "mega-shipyard"
+   ],
+   "upgradeFrom": [
+    "orbital-dockyard-2"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 20,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "orbital-dockyard-restored",
+   "family": "orbital-dockyard",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 3200,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 40
+   },
+   "produces": {},
+   "prerequisites": [
+    "mega-engineering"
+   ],
+   "upgradeFrom": [
+    "orbital-dockyard-ruined"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-build-speed",
+     "value": 1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 20,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "orbital-dockyard-ruined",
+   "family": "orbital-dockyard",
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "orbital-ring",
+   "family": "orbital-ring",
+   "buildDays": 720,
+   "cost": {
+    "influence": 50,
+    "alloys": 1000
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [
+    "orbital-ring-tier-1"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "orbital-ring",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ore-decompressor-0",
+   "family": "ore-decompressor",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 10000,
+    "unity": 5000
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "matter-decompressor"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-wonders"
+   }
+  },
+  {
+   "id": "ore-decompressor-1",
+   "family": "ore-decompressor",
+   "buildDays": 3600,
+   "cost": {
+    "alloys": 25000,
+    "unity": 5000
+   },
+   "upkeep": {
+    "energy": 25
+   },
+   "produces": {
+    "minerals": 500
+   },
+   "prerequisites": [
+    "matter-decompressor"
+   ],
+   "upgradeFrom": [
+    "ore-decompressor-0"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ore-decompressor-2",
+   "family": "ore-decompressor",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 12500
+   },
+   "upkeep": {
+    "energy": 50
+   },
+   "produces": {
+    "minerals": 1000
+   },
+   "prerequisites": [
+    "matter-decompressor"
+   ],
+   "upgradeFrom": [
+    "ore-decompressor-1"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ore-decompressor-3",
+   "family": "ore-decompressor",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 12500
+   },
+   "upkeep": {
+    "energy": 75
+   },
+   "produces": {
+    "minerals": 1500
+   },
+   "prerequisites": [
+    "matter-decompressor"
+   ],
+   "upgradeFrom": [
+    "ore-decompressor-2"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ore-decompressor-4",
+   "family": "ore-decompressor",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 12500
+   },
+   "upkeep": {
+    "energy": 100
+   },
+   "produces": {
+    "minerals": 2000
+   },
+   "prerequisites": [
+    "matter-decompressor"
+   ],
+   "upgradeFrom": [
+    "ore-decompressor-3"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "research-nexus-0",
+   "family": "research-nexus",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 5000,
+    "alloys": 5000
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "science-nexus"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "research-nexus-1",
+   "family": "research-nexus",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 25
+   },
+   "produces": {
+    "society": 100,
+    "engineering": 100,
+    "physics": 100
+   },
+   "prerequisites": [
+    "science-nexus"
+   ],
+   "upgradeFrom": [
+    "research-nexus-0"
+   ],
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.05
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "research-nexus-2",
+   "family": "research-nexus",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 50
+   },
+   "produces": {
+    "society": 200,
+    "engineering": 200,
+    "physics": 200
+   },
+   "prerequisites": [
+    "science-nexus"
+   ],
+   "upgradeFrom": [
+    "research-nexus-1"
+   ],
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "research-nexus-3",
+   "family": "research-nexus",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 75
+   },
+   "produces": {
+    "society": 300,
+    "engineering": 300,
+    "physics": 300
+   },
+   "prerequisites": [
+    "science-nexus"
+   ],
+   "upgradeFrom": [
+    "research-nexus-2"
+   ],
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.15
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "research-nexus-restored",
+   "family": "research-nexus",
+   "buildDays": 4800,
+   "cost": {
+    "unity": 3200,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 75
+   },
+   "produces": {
+    "society": 300,
+    "engineering": 300,
+    "physics": 300
+   },
+   "prerequisites": [
+    "mega-engineering"
+   ],
+   "upgradeFrom": [
+    "research-nexus-ruined"
+   ],
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.15
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "research-nexus-ruined",
+   "family": "research-nexus",
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ring-world-1",
+   "family": "ring-world",
+   "buildDays": 1800,
+   "cost": {
+    "influence": 300,
+    "alloys": 5000
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "ring-world"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ring-world-2",
+   "family": "ring-world",
+   "buildDays": 4800,
+   "cost": {
+    "alloys": 10000
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [
+    "ring-world"
+   ],
+   "upgradeFrom": [
+    "ring-world-1"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "ring-sections",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ring-world-3",
+   "family": "ring-world",
+   "buildDays": 3600,
+   "cost": {
+    "alloys": 10000
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [
+    "ring-world"
+   ],
+   "upgradeFrom": [
+    "ring-world-section"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "ring-segment",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ring-world-restored",
+   "family": "ring-world",
+   "buildDays": 3600,
+   "cost": {
+    "alloys": 10000
+   },
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [
+    "mega-engineering"
+   ],
+   "upgradeFrom": [
+    "ring-world-ruined"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "ring-segment",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ring-world-ruined",
+   "family": "ring-world",
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "ring-world-section",
+   "family": "ring-world",
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [
+    "ring-world-2"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "shroud-seal",
+   "family": "shroud-seal",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 500,
+    "void-ore": 100
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "psionic-suppression"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "shroud-seal",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-sphere-2",
+   "family": "solar-shell",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 10000
+   },
+   "upkeep": {},
+   "produces": {
+    "energy": 1000
+   },
+   "prerequisites": [
+    "dyson-sphere"
+   ],
+   "upgradeFrom": [
+    "solar-shell-swarm-3"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-sphere-3",
+   "family": "solar-shell",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 10000
+   },
+   "upkeep": {},
+   "produces": {
+    "energy": 2000
+   },
+   "prerequisites": [
+    "dyson-sphere"
+   ],
+   "upgradeFrom": [
+    "solar-shell-sphere-2"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-sphere-4",
+   "family": "solar-shell",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 10000
+   },
+   "upkeep": {},
+   "produces": {
+    "energy": 3000
+   },
+   "prerequisites": [
+    "dyson-sphere"
+   ],
+   "upgradeFrom": [
+    "solar-shell-sphere-3"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-sphere-5",
+   "family": "solar-shell",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 5000,
+    "alloys": 10000
+   },
+   "upkeep": {},
+   "produces": {
+    "energy": 4000
+   },
+   "prerequisites": [
+    "dyson-sphere"
+   ],
+   "upgradeFrom": [
+    "solar-shell-sphere-4"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-sphere-restored",
+   "family": "solar-shell",
+   "buildDays": 7200,
+   "cost": {
+    "unity": 7500,
+    "alloys": 20000
+   },
+   "upkeep": {},
+   "produces": {
+    "energy": 4000
+   },
+   "prerequisites": [
+    "mega-engineering"
+   ],
+   "upgradeFrom": [
+    "solar-shell-sphere-ruined"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-sphere-ruined",
+   "family": "solar-shell",
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-swarm-1",
+   "family": "solar-shell",
+   "buildDays": 1080,
+   "cost": {
+    "unity": 1000,
+    "alloys": 500
+   },
+   "upkeep": {
+    "alloys": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "dyson-swarm"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-swarm-2",
+   "family": "solar-shell",
+   "buildDays": 1080,
+   "cost": {
+    "unity": 2500,
+    "alloys": 1000
+   },
+   "upkeep": {
+    "alloys": 10
+   },
+   "produces": {},
+   "prerequisites": [
+    "dyson-swarm"
+   ],
+   "upgradeFrom": [
+    "solar-shell-swarm-1"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "solar-shell-swarm-3",
+   "family": "solar-shell",
+   "buildDays": 1080,
+   "cost": {
+    "unity": 5000,
+    "alloys": 1500
+   },
+   "upkeep": {
+    "alloys": 20
+   },
+   "produces": {},
+   "prerequisites": [
+    "dyson-swarm"
+   ],
+   "upgradeFrom": [
+    "solar-shell-swarm-2"
+   ],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "stellar-assembly-0",
+   "family": "stellar-assembly",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 5000
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "interstellar-assembly"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "stellar-assembly-1",
+   "family": "stellar-assembly",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 10
+   },
+   "produces": {},
+   "prerequisites": [
+    "interstellar-assembly"
+   ],
+   "upgradeFrom": [
+    "stellar-assembly-0"
+   ],
+   "modifiers": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "stellar-assembly-2",
+   "family": "stellar-assembly",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 20
+   },
+   "produces": {},
+   "prerequisites": [
+    "interstellar-assembly"
+   ],
+   "upgradeFrom": [
+    "stellar-assembly-1"
+   ],
+   "modifiers": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.2
+    },
+    {
+     "key": "empire-size",
+     "value": -0.05
+    },
+    {
+     "key": "envoys",
+     "value": 1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "stellar-assembly-3",
+   "family": "stellar-assembly",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 30
+   },
+   "produces": {},
+   "prerequisites": [
+    "interstellar-assembly"
+   ],
+   "upgradeFrom": [
+    "stellar-assembly-2"
+   ],
+   "modifiers": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.3
+    },
+    {
+     "key": "empire-size",
+     "value": -0.05
+    },
+    {
+     "key": "envoys",
+     "value": 1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "stellar-assembly-4",
+   "family": "stellar-assembly",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 40
+   },
+   "produces": {},
+   "prerequisites": [
+    "interstellar-assembly"
+   ],
+   "upgradeFrom": [
+    "stellar-assembly-3"
+   ],
+   "modifiers": [
+    {
+     "key": "diplomatic-weight",
+     "value": 0.4
+    },
+    {
+     "key": "empire-size",
+     "value": -0.1
+    },
+    {
+     "key": "envoys",
+     "value": 2
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "war-coordination-hub-0",
+   "family": "war-coordination-hub",
+   "buildDays": 1800,
+   "cost": {
+    "alloys": 10000,
+    "unity": 2500
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "prerequisites": [
+    "strategic-coordination"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "war-coordination-hub-1",
+   "family": "war-coordination-hub",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 2500,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 25
+   },
+   "produces": {},
+   "prerequisites": [
+    "strategic-coordination"
+   ],
+   "upgradeFrom": [
+    "war-coordination-hub-0"
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 200
+    },
+    {
+     "key": "starbase-capacity",
+     "value": 2
+    },
+    {
+     "key": "ship-speed",
+     "value": 0.05
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "war-coordination-hub-2",
+   "family": "war-coordination-hub",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 2500,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 50
+   },
+   "produces": {},
+   "prerequisites": [
+    "strategic-coordination"
+   ],
+   "upgradeFrom": [
+    "war-coordination-hub-1"
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 200
+    },
+    {
+     "key": "starbase-capacity",
+     "value": 4
+    },
+    {
+     "key": "ship-speed",
+     "value": 0.1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "war-coordination-hub-3",
+   "family": "war-coordination-hub",
+   "buildDays": 3600,
+   "cost": {
+    "unity": 2500,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 75
+   },
+   "produces": {},
+   "prerequisites": [
+    "strategic-coordination"
+   ],
+   "upgradeFrom": [
+    "war-coordination-hub-2"
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 300
+    },
+    {
+     "key": "starbase-capacity",
+     "value": 6
+    },
+    {
+     "key": "ship-speed",
+     "value": 0.15
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "watch-array-0",
+   "family": "watch-array",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 5000
+   },
+   "upkeep": {
+    "energy": 20
+   },
+   "produces": {},
+   "prerequisites": [
+    "sentry-array"
+   ],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "watch-array-1",
+   "family": "watch-array",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 40
+   },
+   "produces": {},
+   "prerequisites": [
+    "sentry-array"
+   ],
+   "upgradeFrom": [
+    "watch-array-0"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-windup",
+     "value": -0.05
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "watch-array-2",
+   "family": "watch-array",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 60
+   },
+   "produces": {},
+   "prerequisites": [
+    "sentry-array"
+   ],
+   "upgradeFrom": [
+    "watch-array-1"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-windup",
+     "value": -0.1
+    },
+    {
+     "key": "intel-decryption",
+     "value": 1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "watch-array-3",
+   "family": "watch-array",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 80
+   },
+   "produces": {},
+   "prerequisites": [
+    "sentry-array"
+   ],
+   "upgradeFrom": [
+    "watch-array-2"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-windup",
+     "value": -0.15
+    },
+    {
+     "key": "intel-decryption",
+     "value": 1
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "watch-array-4",
+   "family": "watch-array",
+   "buildDays": 1800,
+   "cost": {
+    "unity": 2500,
+    "alloys": 10000
+   },
+   "upkeep": {
+    "energy": 100
+   },
+   "produces": {},
+   "prerequisites": [
+    "sentry-array"
+   ],
+   "upgradeFrom": [
+    "watch-array-3"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-windup",
+     "value": -0.2
+    },
+    {
+     "key": "intel-decryption",
+     "value": 2
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "watch-array-restored",
+   "family": "watch-array",
+   "buildDays": 4800,
+   "cost": {
+    "unity": 3500,
+    "alloys": 15000
+   },
+   "upkeep": {
+    "energy": 100
+   },
+   "produces": {},
+   "prerequisites": [
+    "mega-engineering"
+   ],
+   "upgradeFrom": [
+    "watch-array-ruined"
+   ],
+   "modifiers": [
+    {
+     "key": "ship-windup",
+     "value": -0.2
+    },
+    {
+     "key": "intel-decryption",
+     "value": 2
+    }
+   ],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  },
+  {
+   "id": "watch-array-ruined",
+   "family": "watch-array",
+   "buildDays": 0,
+   "cost": {},
+   "upkeep": {},
+   "produces": {},
+   "prerequisites": [],
+   "upgradeFrom": [],
+   "modifiers": [],
+   "reach": 0,
+   "shipyardCapacity": 0,
+   "onComplete": "none",
+   "potential": {
+    "op": "const",
+    "value": true
+   }
+  }
+ ],
+ "families": [
+  {
+   "id": "arc-furnace",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-solar-shell",
+    "no-arc-furnace-in-system",
+    "arc-furnace-limit",
+    "molten-planet"
+   ],
+   "aiWeight": 5
+  },
+  {
+   "id": "catapult",
+   "site": "star",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "neutron-or-pulsar"
+   ],
+   "aiWeight": 15
+  },
+  {
+   "id": "deep-space-citadel",
+   "site": "system",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "citadel-limit"
+   ],
+   "aiWeight": 15
+  },
+  {
+   "id": "dyson-gun",
+   "site": "star",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "neutron-or-pulsar"
+   ],
+   "aiWeight": 15
+  },
+  {
+   "id": "galactic-crucible",
+   "site": "star",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-arc-furnace-in-system",
+    "no-exotic-star",
+    "single-star",
+    "no-other-megastructure",
+    "no-colonies"
+   ],
+   "aiWeight": 3
+  },
+  {
+   "id": "gate",
+   "site": "system",
+   "rules": [
+    "inside-border"
+   ],
+   "aiWeight": 5
+  },
+  {
+   "id": "grand-archive",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "planet-major",
+    "planet-not-habitable",
+    "one-per-empire",
+    "system-pop-amount"
+   ],
+   "aiWeight": 5
+  },
+  {
+   "id": "grand-gallery",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "planet-major",
+    "planet-not-habitable",
+    "one-per-empire"
+   ],
+   "aiWeight": 15
+  },
+  {
+   "id": "habitat",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "planet-major",
+    "no-habitat-in-system"
+   ],
+   "aiWeight": 5
+  },
+  {
+   "id": "hyper-relay",
+   "site": "system",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-relay-in-system"
+   ],
+   "aiWeight": 5
+  },
+  {
+   "id": "orbital-dockyard",
+   "site": "star",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "single-star",
+    "no-exotic-star"
+   ],
+   "aiWeight": 15
+  },
+  {
+   "id": "orbital-ring",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "own-colony",
+    "no-megastructure-on-planet",
+    "no-ring-on-planet",
+    "not-artificial"
+   ],
+   "aiWeight": 5
+  },
+  {
+   "id": "ore-decompressor",
+   "site": "star",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "black-hole",
+    "no-colonizable-planets",
+    "one-per-empire"
+   ],
+   "aiWeight": 15
+  },
+  {
+   "id": "research-nexus",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "planet-major",
+    "planet-not-habitable",
+    "one-per-empire"
+   ],
+   "aiWeight": 10
+  },
+  {
+   "id": "ring-world",
+   "site": "star",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "single-star",
+    "no-black-hole",
+    "no-colonizable-planets",
+    "has-planets"
+   ],
+   "aiWeight": 10
+  },
+  {
+   "id": "shroud-seal",
+   "site": "system",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-seal-in-system"
+   ],
+   "aiWeight": 1000
+  },
+  {
+   "id": "solar-shell",
+   "site": "star",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "single-star",
+    "no-exotic-star",
+    "no-colonies",
+    "swarm-limit",
+    "stable-star",
+    "star-station-deposit"
+   ],
+   "aiWeight": 5
+  },
+  {
+   "id": "stellar-assembly",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "planet-major",
+    "planet-not-habitable",
+    "capital-system",
+    "one-per-empire"
+   ],
+   "aiWeight": 15
+  },
+  {
+   "id": "war-coordination-hub",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "planet-major",
+    "planet-not-habitable",
+    "one-per-empire"
+   ],
+   "aiWeight": 15
+  },
+  {
+   "id": "watch-array",
+   "site": "planet",
+   "rules": [
+    "inside-border",
+    "surveyed-system",
+    "no-other-megastructure",
+    "planet-major",
+    "planet-not-habitable",
+    "one-per-empire"
+   ],
+   "aiWeight": 10
+  }
+ ],
+ "overclocks": [
+  {
+   "id": "arc-furnace-3-alloys",
+   "stage": "arc-furnace-3",
+   "group": "arc_furnace_alloys",
+   "produces": {
+    "alloys": 2
+   },
+   "energyUpkeepMult": 0.25,
+   "switchCost": {
+    "energy": 500
+   },
+   "aiWeight": 100,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "upkeep": {},
+   "modifiers": []
+  },
+  {
+   "id": "arc-furnace-3-balanced",
+   "stage": "arc-furnace-3",
+   "group": "arc_furnace_balanced",
+   "produces": {
+    "minerals": 2,
+    "alloys": 1
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {
+    "energy": 500
+   },
+   "aiWeight": 200,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "upkeep": {},
+   "modifiers": []
+  },
+  {
+   "id": "arc-furnace-3-minerals",
+   "stage": "arc-furnace-3",
+   "group": "arc_furnace_minerals",
+   "produces": {
+    "minerals": 4
+   },
+   "energyUpkeepMult": -0.25,
+   "switchCost": {
+    "energy": 500
+   },
+   "aiWeight": 100,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "upkeep": {},
+   "modifiers": []
+  },
+  {
+   "id": "arc-furnace-3-obsessional-directive",
+   "stage": "arc-furnace-3",
+   "group": "arc_furnace_obsessional_directive",
+   "produces": {
+    "consumer-goods": 5
+   },
+   "energyUpkeepMult": 0.125,
+   "switchCost": {
+    "energy": 500
+   },
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-civic",
+    "value": "machine-obsessional-directive"
+   },
+   "upkeep": {},
+   "modifiers": []
+  },
+  {
+   "id": "arc-furnace-4-alloys",
+   "stage": "arc-furnace-4",
+   "group": "arc_furnace_alloys",
+   "produces": {
+    "alloys": 3
+   },
+   "energyUpkeepMult": 0.25,
+   "switchCost": {
+    "energy": 500
+   },
+   "aiWeight": 100,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "upkeep": {},
+   "modifiers": []
+  },
+  {
+   "id": "arc-furnace-4-balanced",
+   "stage": "arc-furnace-4",
+   "group": "arc_furnace_balanced",
+   "produces": {
+    "minerals": 2,
+    "alloys": 2
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {
+    "energy": 500
+   },
+   "aiWeight": 200,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "upkeep": {},
+   "modifiers": []
+  },
+  {
+   "id": "arc-furnace-4-minerals",
+   "stage": "arc-furnace-4",
+   "group": "arc_furnace_minerals",
+   "produces": {
+    "minerals": 6
+   },
+   "energyUpkeepMult": -0.25,
+   "switchCost": {
+    "energy": 500
+   },
+   "aiWeight": 100,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "upkeep": {},
+   "modifiers": []
+  },
+  {
+   "id": "arc-furnace-4-obsessional-directive",
+   "stage": "arc-furnace-4",
+   "group": "arc_furnace_obsessional_directive",
+   "produces": {
+    "consumer-goods": 7.5
+   },
+   "energyUpkeepMult": 0.125,
+   "switchCost": {
+    "energy": 500
+   },
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-civic",
+    "value": "machine-obsessional-directive"
+   },
+   "upkeep": {},
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-1-default",
+   "stage": "galactic-crucible-1",
+   "group": "overclock_gc_default",
+   "produces": {
+    "entropy-crystals": 5
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 10
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-1-eco",
+   "stage": "galactic-crucible-1",
+   "group": "overclock_gc_eco",
+   "produces": {
+    "entropy-crystals": 50
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 45
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-1-high",
+   "stage": "galactic-crucible-1",
+   "group": "overclock_gc_high",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "entropy-crystals": 50
+   },
+   "modifiers": [
+    {
+     "key": "conduit-spawnrate",
+     "value": -20
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-1-war",
+   "stage": "galactic-crucible-1",
+   "group": "overclock_gc_war",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "energy": 35
+   },
+   "modifiers": [
+    {
+     "key": "home-territory-fire-rate",
+     "value": 0.2
+    },
+    {
+     "key": "conduit-spawnrate-switch",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-2-default",
+   "stage": "galactic-crucible-2",
+   "group": "overclock_gc_default",
+   "produces": {
+    "entropy-crystals": 5
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 10
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-2-eco",
+   "stage": "galactic-crucible-2",
+   "group": "overclock_gc_eco",
+   "produces": {
+    "entropy-crystals": 50
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 45
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-2-high",
+   "stage": "galactic-crucible-2",
+   "group": "overclock_gc_high",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "entropy-crystals": 50
+   },
+   "modifiers": [
+    {
+     "key": "conduit-spawnrate",
+     "value": -20
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-2-war",
+   "stage": "galactic-crucible-2",
+   "group": "overclock_gc_war",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "energy": 35
+   },
+   "modifiers": [
+    {
+     "key": "home-territory-fire-rate",
+     "value": 0.2
+    },
+    {
+     "key": "conduit-spawnrate-switch",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-3-default",
+   "stage": "galactic-crucible-3",
+   "group": "overclock_gc_default",
+   "produces": {
+    "entropy-crystals": 5
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 10
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-3-eco",
+   "stage": "galactic-crucible-3",
+   "group": "overclock_gc_eco",
+   "produces": {
+    "entropy-crystals": 50
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 45
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-3-high",
+   "stage": "galactic-crucible-3",
+   "group": "overclock_gc_high",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "entropy-crystals": 50
+   },
+   "modifiers": [
+    {
+     "key": "conduit-spawnrate",
+     "value": -20
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-3-war",
+   "stage": "galactic-crucible-3",
+   "group": "overclock_gc_war",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "energy": 35
+   },
+   "modifiers": [
+    {
+     "key": "home-territory-fire-rate",
+     "value": 0.2
+    },
+    {
+     "key": "conduit-spawnrate-switch",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-4-default",
+   "stage": "galactic-crucible-4",
+   "group": "overclock_gc_default",
+   "produces": {
+    "entropy-crystals": 5
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 10
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-4-eco",
+   "stage": "galactic-crucible-4",
+   "group": "overclock_gc_eco",
+   "produces": {
+    "entropy-crystals": 50
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 45
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-4-high",
+   "stage": "galactic-crucible-4",
+   "group": "overclock_gc_high",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "entropy-crystals": 50
+   },
+   "modifiers": [
+    {
+     "key": "conduit-spawnrate",
+     "value": -20
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-4-war",
+   "stage": "galactic-crucible-4",
+   "group": "overclock_gc_war",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "energy": 35
+   },
+   "modifiers": [
+    {
+     "key": "home-territory-fire-rate",
+     "value": 0.2
+    },
+    {
+     "key": "conduit-spawnrate-switch",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-5-default",
+   "stage": "galactic-crucible-5",
+   "group": "overclock_gc_default",
+   "produces": {
+    "entropy-crystals": 5
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 10
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-5-eco",
+   "stage": "galactic-crucible-5",
+   "group": "overclock_gc_eco",
+   "produces": {
+    "entropy-crystals": 50
+   },
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "alloys": 45
+   },
+   "modifiers": []
+  },
+  {
+   "id": "galactic-crucible-5-high",
+   "stage": "galactic-crucible-5",
+   "group": "overclock_gc_high",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "entropy-crystals": 50
+   },
+   "modifiers": [
+    {
+     "key": "conduit-spawnrate",
+     "value": -20
+    }
+   ]
+  },
+  {
+   "id": "galactic-crucible-5-war",
+   "stage": "galactic-crucible-5",
+   "group": "overclock_gc_war",
+   "produces": {},
+   "energyUpkeepMult": 0,
+   "switchCost": {},
+   "aiWeight": 100,
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "galactic-hyperthermia"
+   },
+   "upkeep": {
+    "energy": 35
+   },
+   "modifiers": [
+    {
+     "key": "home-territory-fire-rate",
+     "value": 0.2
+    },
+    {
+     "key": "conduit-spawnrate-switch",
+     "value": -1
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "megastructureLimit": 1,
+   "habitatBaseDistricts": 6,
+   "habitatMajorShare": 0.25,
+   "ringSections": 4,
+   "arcFurnaceBaseLimit": 0,
+   "relayCapitalWeight": 3,
+   "relayColonyWeight": 1.5,
+   "relayNeighborWeight": 1.5,
+   "buildSpeedFloor": 0.1,
+   "archiveMinPopAmount": 2500,
+   "overclockCooldown": 720,
+   "gunCooldownDays": 20,
+   "gunTargetLockDays": 3600,
+   "gunMinEnergy": 10000,
+   "gunDevastationEnergy": 10000,
+   "gunDevastation": [
+    10,
+    25,
+    50
+   ],
+   "gunShieldedDevastation": [
+    1,
+    2.5,
+    5
+   ],
+   "gunDamageDivisors": [
+    100,
+    50,
+    10
+   ],
+   "gunCatapultJumps": 25
+  }
+ ]
+}

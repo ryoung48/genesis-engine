@@ -1,0 +1,1399 @@
+{
+ "automations": [
+  {
+   "id": "capital",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "capital-world"
+     },
+     {
+      "op": "has-designation",
+      "value": "capital-nest"
+     },
+     {
+      "op": "has-designation",
+      "value": "capital-core"
+     }
+    ]
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "industrial",
+    "research-unity",
+    "foundry",
+    "energy",
+    "food",
+    "minerals"
+   ],
+   "buildings": [
+    {
+     "building": "embassy",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "autochthon-monument",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "institute",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "supercomputer",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "archaeostudies-faculty",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "factory",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "capital-workshop"
+     },
+     {
+      "op": "has-designation",
+      "value": "workshop-world"
+     }
+    ]
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "factory"
+   ],
+   "buildings": [
+    {
+     "building": "ministry-production",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "production-center",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "factory-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "factory-upkeep-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "factory-1",
+     "available": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-zone",
+        "value": "industrial"
+       },
+       {
+        "op": "has-zone",
+        "value": "factory"
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "factory-upkeep-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "factory-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "farming",
+   "available": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "farm-world"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "district-set",
+       "value": "habitat"
+      }
+     }
+    ]
+   },
+   "districts": [
+    "farming"
+   ],
+   "zones": [
+    "food"
+   ],
+   "buildings": [
+    {
+     "building": "food-processing-facility",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "gas-extractors",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "farming-districts-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "farming-habitat",
+   "available": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "farm-world"
+     },
+     {
+      "op": "district-set",
+      "value": "habitat"
+     }
+    ]
+   },
+   "districts": [],
+   "zones": [
+    "urban"
+   ],
+   "buildings": [
+    {
+     "building": "food-processing-facility",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "hydroponics-farm",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "fortress",
+   "available": {
+    "op": "has-designation",
+    "value": "bastion-world"
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "fortress"
+   ],
+   "buildings": [
+    {
+     "building": "military-academy",
+     "available": {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "reanimated-armies"
+      }
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "planetary-shield-generator",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "stronghold",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "foundry",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "capital-smelter"
+     },
+     {
+      "op": "has-designation",
+      "value": "smelter-world"
+     }
+    ]
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "foundry"
+   ],
+   "buildings": [
+    {
+     "building": "ministry-production",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "production-center",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "foundry-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "foundry-upkeep-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "foundry-1",
+     "available": {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-zone",
+        "value": "industrial"
+       },
+       {
+        "op": "has-zone",
+        "value": "foundry"
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "foundry-upkeep-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "foundry-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "generator",
+   "available": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "power-world"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-technology",
+         "value": "mine-betharian"
+        },
+        {
+         "op": "has-deposit",
+         "value": "betharian-deposit"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "districts": [
+    "generator"
+   ],
+   "zones": [
+    "energy"
+   ],
+   "buildings": [
+    {
+     "building": "energy-grid",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "mote-harvesters",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "generator-districts-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "generator-betharian",
+   "available": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "power-world"
+     },
+     {
+      "op": "has-technology",
+      "value": "mine-betharian"
+     },
+     {
+      "op": "has-deposit",
+      "value": "betharian-deposit"
+     }
+    ]
+   },
+   "districts": [
+    "mining",
+    "generator"
+   ],
+   "zones": [
+    "energy"
+   ],
+   "buildings": [
+    {
+     "building": "crystal-mines",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "mining-districts-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "energy-grid",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "mote-harvesters",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "generator-districts-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "industrial",
+   "available": {
+    "op": "has-designation",
+    "value": "industry-world"
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "industrial"
+   ],
+   "buildings": [
+    {
+     "building": "ministry-production",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "production-center",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "foundry-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "factory-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "foundry-upkeep-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "factory-upkeep-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "mining",
+   "available": {
+    "op": "has-designation",
+    "value": "ore-world"
+   },
+   "districts": [
+    "mining"
+   ],
+   "zones": [
+    "minerals"
+   ],
+   "buildings": [
+    {
+     "building": "crystal-mines",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "mining-districts-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "penal",
+   "available": {
+    "op": "has-designation",
+    "value": "penal-world"
+   },
+   "districts": [
+    "generator",
+    "mining",
+    "farming"
+   ],
+   "zones": [
+    "industrial",
+    "foundry"
+   ],
+   "buildings": [
+    {
+     "building": "ministry-production",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "precinct-house",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "precinct-house",
+        "cmp": "<",
+        "value": 1
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "state-academy",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "state-academy",
+        "cmp": "<",
+        "value": 1
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "foundry-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "factory-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "available": {
+    "op": "has-designation",
+    "value": "lab-world"
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "research"
+   ],
+   "buildings": [
+    {
+     "building": "institute",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "supercomputer",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "archaeostudies-faculty",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "research-efficiency-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "research-upkeep-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "engineering-facility-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "physics-lab-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "biolab-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "resort",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "resort-world"
+     },
+     {
+      "op": "has-designation",
+      "value": "pleasure-world"
+     }
+    ]
+   },
+   "districts": [],
+   "zones": [],
+   "buildings": [
+    {
+     "building": "luxury-residence",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "luxury-residence",
+        "cmp": "<",
+        "value": 2
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "commercial-zone",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "commercial-zone",
+        "cmp": "<",
+        "value": 1
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "luxury-residence",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "luxury-residence",
+        "cmp": "<",
+        "value": 3
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "precinct-house",
+     "available": {
+      "op": "income",
+      "resource": "energy",
+      "cmp": ">",
+      "value": 2
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "state-academy",
+     "available": {
+      "op": "income",
+      "resource": "energy",
+      "cmp": ">",
+      "value": 2
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "commercial-zone",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "commercial-zone",
+        "cmp": "<",
+        "value": 2
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "luxury-residence",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "luxury-residence",
+        "cmp": "<",
+        "value": 5
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "commercial-zone",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "commercial-zone",
+        "cmp": "<",
+        "value": 3
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "luxury-residence",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 2
+       },
+       {
+        "op": "building-count",
+        "building": "luxury-residence",
+        "cmp": "<",
+        "value": 8
+       }
+      ]
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "psi-corps",
+     "available": {
+      "op": "and",
+      "args": [
+       {
+        "op": "has-designation",
+        "value": "pleasure-world"
+       },
+       {
+        "op": "income",
+        "resource": "energy",
+        "cmp": ">",
+        "value": 5
+       },
+       {
+        "op": "building-count",
+        "building": "psi-corps",
+        "cmp": "<",
+        "value": 1
+       }
+      ]
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "slave",
+   "available": {
+    "op": "has-designation",
+    "value": "thrall-world"
+   },
+   "districts": [
+    "mining",
+    "farming",
+    "generator"
+   ],
+   "zones": [
+    "minerals",
+    "energy",
+    "food"
+   ],
+   "buildings": []
+  },
+  {
+   "id": "trade",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "capital-exchange"
+     },
+     {
+      "op": "has-designation",
+      "value": "urban-hub"
+     },
+     {
+      "op": "has-designation",
+      "value": "node-hub"
+     },
+     {
+      "op": "has-designation",
+      "value": "exchange-node"
+     }
+    ]
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "trade"
+   ],
+   "buildings": [
+    {
+     "building": "galactic-stock-exchange",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "commercial-megaplex",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "commercial-zone",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "unity",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "admin-seat"
+     },
+     {
+      "op": "has-designation",
+      "value": "logic-seat"
+     },
+     {
+      "op": "has-designation",
+      "value": "sanctuary-world"
+     },
+     {
+      "op": "has-designation",
+      "value": "chorus-seat"
+     },
+     {
+      "op": "has-designation",
+      "value": "devotion-seat"
+     },
+     {
+      "op": "has-designation",
+      "value": "resort-world"
+     }
+    ]
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "unity"
+   ],
+   "buildings": [
+    {
+     "building": "autochthon-monument",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "bureaucratic-1",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "temple",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  },
+  {
+   "id": "urban",
+   "available": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-designation",
+      "value": "urban-hub"
+     },
+     {
+      "op": "has-designation",
+      "value": "nest-hub"
+     },
+     {
+      "op": "has-designation",
+      "value": "node-hub"
+     }
+    ]
+   },
+   "districts": [
+    "city"
+   ],
+   "zones": [
+    "trade"
+   ],
+   "buildings": [
+    {
+     "building": "galactic-stock-exchange",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "commercial-megaplex",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    },
+    {
+     "building": "commercial-zone",
+     "available": {
+      "op": "const",
+      "value": true
+     },
+     "planetLimit": 0
+    }
+   ]
+  }
+ ],
+ "affinities": [
+  {
+   "designation": "urban-hub",
+   "sets": {
+    "trade": 3.0
+   }
+  },
+  {
+   "designation": "ore-world",
+   "sets": {
+    "mining": 2.0,
+    "mining_automation": 1.5
+   }
+  },
+  {
+   "designation": "farm-world",
+   "sets": {
+    "farming": 2.0,
+    "hydroponics": 1.5,
+    "farming_automation": 1.5
+   }
+  },
+  {
+   "designation": "power-world",
+   "sets": {
+    "generator": 2.0,
+    "generator_automation": 1.5
+   }
+  },
+  {
+   "designation": "nest-hub",
+   "sets": {
+    "trade": 2.0
+   }
+  },
+  {
+   "designation": "node-hub",
+   "sets": {
+    "trade": 2.0
+   }
+  },
+  {
+   "designation": "industry-world",
+   "sets": {
+    "industrial": 2.0,
+    "foundry": 1.5,
+    "factory": 1.5
+   }
+  },
+  {
+   "designation": "smelter-world",
+   "sets": {
+    "foundry": 2.0,
+    "industrial": 1.5
+   }
+  },
+  {
+   "designation": "workshop-world",
+   "sets": {
+    "factory": 2.0,
+    "industrial": 1.5
+   }
+  },
+  {
+   "designation": "admin-seat",
+   "sets": {
+    "government": 1.5,
+    "unity": 1.5
+   }
+  },
+  {
+   "designation": "devotion-seat",
+   "sets": {
+    "government": 1.5,
+    "unity": 1.5
+   }
+  },
+  {
+   "designation": "chorus-seat",
+   "sets": {
+    "government": 1.5,
+    "unity": 1.5
+   }
+  },
+  {
+   "designation": "logic-seat",
+   "sets": {
+    "government": 1.5,
+    "unity": 1.5
+   }
+  },
+  {
+   "designation": "exchange-node",
+   "sets": {
+    "trade": 2.0
+   }
+  },
+  {
+   "designation": "lab-world",
+   "sets": {
+    "research": 2.0,
+    "physics": 1.5,
+    "society": 1.5,
+    "engineering": 1.5
+   }
+  },
+  {
+   "designation": "bastion-world",
+   "sets": {
+    "fortress": 2.0
+   }
+  },
+  {
+   "designation": "capital-world",
+   "sets": {
+    "government": 1.5,
+    "research": 1.5,
+    "physics": 1.25,
+    "society": 1.25,
+    "engineering": 1.25,
+    "industrial": 1.5,
+    "factory": 1.25,
+    "foundry": 1.25
+   }
+  },
+  {
+   "designation": "capital-smelter",
+   "sets": {
+    "foundry": 2.0,
+    "industrial": 1.5
+   }
+  },
+  {
+   "designation": "capital-workshop",
+   "sets": {
+    "factory": 2.0,
+    "industrial": 1.5
+   }
+  },
+  {
+   "designation": "capital-exchange",
+   "sets": {
+    "trade": 2.0
+   }
+  },
+  {
+   "designation": "capital-quarry",
+   "sets": {
+    "mining": 1.5,
+    "generator": 1.5,
+    "farming": 1.5,
+    "industrial": 1.5
+   }
+  },
+  {
+   "designation": "capital-nest",
+   "sets": {
+    "government": 1.5,
+    "research": 1.5,
+    "physics": 1.25,
+    "society": 1.25,
+    "engineering": 1.25,
+    "industrial": 1.5,
+    "foundry": 1.5
+   }
+  },
+  {
+   "designation": "capital-core",
+   "sets": {
+    "government": 1.5,
+    "research": 1.5,
+    "physics": 1.25,
+    "society": 1.25,
+    "engineering": 1.25,
+    "industrial": 1.5,
+    "foundry": 1.5
+   }
+  },
+  {
+   "designation": "sanctuary-world",
+   "sets": {
+    "bio_trophy": 2.0
+   }
+  },
+  {
+   "designation": "resort-world",
+   "sets": {
+    "entertainment": 2.0
+   }
+  },
+  {
+   "designation": "pleasure-world",
+   "sets": {
+    "entertainment": 2.0
+   }
+  },
+  {
+   "designation": "penal-world",
+   "sets": {}
+  },
+  {
+   "designation": "thrall-world",
+   "sets": {}
+  }
+ ],
+ "constants": [
+  {
+   "upgradeScoreMult": 2,
+   "zoneSwapMinBuildWeight": 2.0,
+   "districtOpportunityFactor": 0.3,
+   "districtOpportunityFalloff": 0.75,
+   "districtOpportunitySlots": 3,
+   "districtAlternativeWeight": 50,
+   "buildingOpportunityFactor": 0.5,
+   "buildingOpportunityFalloff": 0.5,
+   "buildingOpportunitySlots": 3,
+   "buildingAlternativeWeight": 100,
+   "districtPreference": 1,
+   "zoneSwapAffinityDelta": 0.5,
+   "zoneSwapBuildingLossPenalty": 0.2,
+   "zoneSwapRatchetMult": 1.5,
+   "unemploymentThreshold": 50,
+   "civiliansThreshold": 50
+  }
+ ]
+}

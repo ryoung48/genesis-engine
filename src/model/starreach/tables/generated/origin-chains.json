@@ -1,0 +1,3156 @@
+{
+ "constants": [
+  {
+   "yearDays": 360,
+   "ringColonyPops": 100
+  }
+ ],
+ "events": [
+  {
+   "id": "origin.1001",
+   "when": {
+    "op": "has-origin",
+    "value": "galactic-doorstep"
+   },
+   "immediate": [
+    {
+     "op": "gateway"
+    },
+    {
+     "op": "flag",
+     "flag": "encountered_first_gateway"
+    },
+    {
+     "op": "schedule",
+     "event": "origin.1000",
+     "days": 300,
+     "random": 30
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1000",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "chance",
+       "branches": [
+        {
+         "weight": {
+          "base": 25,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "alloys",
+           "mult": 18,
+           "min": 250,
+           "max": 5000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 25,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "minerals",
+           "mult": 12,
+           "min": 150,
+           "max": 2000
+          },
+          {
+           "op": "income",
+           "resource": "alloys",
+           "mult": 6,
+           "min": 100,
+           "max": 1000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 25,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "minerals",
+           "mult": 6,
+           "min": 100,
+           "max": 1000
+          },
+          {
+           "op": "income",
+           "resource": "alloys",
+           "mult": 12,
+           "min": 150,
+           "max": 2000
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 25,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "income",
+           "resource": "minerals",
+           "mult": 18,
+           "min": 250,
+           "max": 5000
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "schedule",
+       "event": "origin.1005",
+       "days": 500,
+       "random": 60
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1005",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "vermin",
+     "count": 1,
+     "at": "gateway"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "origin.1010",
+       "days": 1000,
+       "random": 200
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1010",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "pick-target",
+     "key": "crashsite"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "a-closer-look-project"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1011",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "site",
+     "site": "site-from-gateway-sent",
+     "place": "here"
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1013",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "project",
+       "project": "the-gateway-cannon-project"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1015",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "schedule",
+       "event": "origin.1020",
+       "days": 700,
+       "random": 50
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1020",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "when",
+       "test": {
+        "op": "not",
+        "arg": {
+         "op": "has-technology",
+         "value": "gateway-activation"
+        }
+       },
+       "then": [
+        {
+         "op": "grant-tech",
+         "tech": "gateway-activation"
+        }
+       ],
+       "else": [
+        {
+         "op": "income",
+         "resource": "engineering",
+         "mult": 48,
+         "min": 1000,
+         "max": 1000000
+        },
+        {
+         "op": "income",
+         "resource": "physics",
+         "mult": 48,
+         "min": 1000,
+         "max": 1000000
+        }
+       ]
+      },
+      {
+       "op": "schedule",
+       "event": "origin.1021",
+       "days": 360,
+       "random": 180
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1021",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "chance",
+     "branches": [
+      {
+       "weight": {
+        "base": 40,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "origin.1025",
+         "days": 0,
+         "random": 0
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 30,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "origin.1035",
+         "days": 0,
+         "random": 0
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 30,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "origin.1040",
+         "days": 0,
+         "random": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1025",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "vermin",
+     "count": 16,
+     "at": "gateway"
+    },
+    {
+     "op": "flag",
+     "flag": "gateway_swarm"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1035",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "vermin",
+     "count": 10,
+     "at": "capital"
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1040",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "remove-districts",
+       "district": "generator",
+       "count": 3
+      },
+      {
+       "op": "devastate",
+       "amount": 21
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.1050",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "when",
+     "test": {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "gateway_reactivated"
+      }
+     },
+     "then": [
+      {
+       "op": "flag",
+       "flag": "gateway_reactivated"
+      }
+     ],
+     "else": []
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "research-option",
+       "tech": "gateway-construction"
+      },
+      {
+       "op": "tech",
+       "tech": "gateway-construction",
+       "progress": 0.95,
+       "area": "physics"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.6000",
+   "when": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-origin",
+      "value": "fear-of-the-dark"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "angered_seperatists"
+      }
+     }
+    ]
+   },
+   "immediate": [
+    {
+     "op": "chance",
+     "branches": [
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": [
+         {
+          "factor": 0,
+          "when": {
+           "op": "has-flag",
+           "value": "fotd_leader_cooldown"
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "origin.6005",
+         "days": 5,
+         "random": 350
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": [
+         {
+          "factor": 0,
+          "when": {
+           "op": "has-flag",
+           "value": "fotd_leader_cooldown"
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "origin.6006",
+         "days": 5,
+         "random": 350
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 2,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "origin.6015",
+         "days": 5,
+         "random": 350
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 2,
+        "modifiers": [
+         {
+          "factor": 0,
+          "when": {
+           "op": "has-flag",
+           "value": "fotd_requested_aid_recently"
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "origin.6020",
+         "days": 5,
+         "random": 350
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 20,
+        "modifiers": [
+         {
+          "factor": 0,
+          "when": {
+           "op": "not",
+           "arg": {
+            "op": "or",
+            "args": [
+             {
+              "op": "has-flag",
+              "value": "fotd_exploited_seperatists"
+             },
+             {
+              "op": "has-flag",
+              "value": "fotd_aided_seperatists"
+             }
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "deficit": true,
+       "ops": [
+        {
+         "op": "schedule",
+         "event": "origin.6025",
+         "days": 0,
+         "random": 0
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 20,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": []
+      }
+     ]
+    }
+   ],
+   "options": [],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.6005",
+   "when": {
+    "op": "not",
+    "arg": {
+     "op": "has-flag",
+     "value": "fotd_leader_cooldown"
+    }
+   },
+   "immediate": [
+    {
+     "op": "leader-offer",
+     "class": "scientist",
+     "level": 5,
+     "traits": [
+      "fotd-scientist"
+     ]
+    },
+    {
+     "op": "timed-flag",
+     "flag": "fotd_leader_cooldown",
+     "days": 3600
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-hire"
+      },
+      {
+       "op": "schedule",
+       "event": "origin.6010",
+       "days": 1800,
+       "random": 200
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-kill",
+       "which": "offered"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.6006",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "leader-offer",
+     "class": "commander",
+     "level": 5,
+     "traits": [
+      "fotd-commander"
+     ]
+    },
+    {
+     "op": "timed-flag",
+     "flag": "fotd_leader_cooldown",
+     "days": 3600
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-hire"
+      },
+      {
+       "op": "schedule",
+       "event": "origin.6010",
+       "days": 1800,
+       "random": 200
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-kill",
+       "which": "offered"
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.6010",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-kill",
+       "which": "hired"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [
+      {
+       "resource": "unity",
+       "amount": 500,
+       "perDecade": false
+      }
+     ],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-if",
+       "has": [
+        "adaptable"
+       ],
+       "lacks": [],
+       "then": [
+        {
+         "op": "leader-trait",
+         "trait": "adaptable",
+         "add": false
+        }
+       ],
+       "else": [],
+       "legend": ""
+      },
+      {
+       "op": "leader-trait",
+       "trait": "stubborn",
+       "add": true
+      },
+      {
+       "op": "resource",
+       "resource": "unity",
+       "amount": -500
+      },
+      {
+       "op": "schedule",
+       "event": "origin.6011",
+       "days": 1800,
+       "random": 60
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.6011",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-kill",
+       "which": "hired"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [
+      {
+       "resource": "unity",
+       "amount": 1000,
+       "perDecade": false
+      }
+     ],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-if",
+       "has": [],
+       "lacks": [
+        "substance-abuser"
+       ],
+       "then": [
+        {
+         "op": "leader-trait",
+         "trait": "substance-abuser",
+         "add": true
+        },
+        {
+         "op": "resource",
+         "resource": "unity",
+         "amount": -1000
+        },
+        {
+         "op": "chance",
+         "branches": [
+          {
+           "weight": {
+            "base": 30,
+            "modifiers": []
+           },
+           "deficit": false,
+           "ops": []
+          },
+          {
+           "weight": {
+            "base": 70,
+            "modifiers": []
+           },
+           "deficit": false,
+           "ops": [
+            {
+             "op": "schedule",
+             "event": "origin.6011",
+             "days": 960,
+             "random": 60
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "op": "leader-if",
+         "has": [],
+         "lacks": [
+          "arrested-development"
+         ],
+         "then": [
+          {
+           "op": "leader-trait",
+           "trait": "arrested-development",
+           "add": true
+          },
+          {
+           "op": "resource",
+           "resource": "unity",
+           "amount": -1000
+          },
+          {
+           "op": "schedule",
+           "event": "origin.6011",
+           "days": 960,
+           "random": 60
+          }
+         ],
+         "else": [
+          {
+           "op": "leader-if",
+           "has": [
+            "arrested-development",
+            "substance-abuser"
+           ],
+           "lacks": [],
+           "then": [
+            {
+             "op": "resource",
+             "resource": "unity",
+             "amount": -1000
+            },
+            {
+             "op": "schedule",
+             "event": "origin.6012",
+             "days": 960,
+             "random": 60
+            }
+           ],
+           "else": [],
+           "legend": ""
+          }
+         ],
+         "legend": ""
+        }
+       ],
+       "legend": ""
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.6012",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "leader-kill",
+       "which": "hired"
+      },
+      {
+       "op": "resource",
+       "resource": "unity",
+       "amount": -2000
+      }
+     ]
+    }
+   ],
+   "after": [],
+   "once": false
+  },
+  {
+   "id": "origin.6015",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "chance",
+     "branches": [
+      {
+       "weight": {
+        "base": 2,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "terraforming_tech"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "unity_tech"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 2,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "cloaking_tech"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "laser_tech"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 2,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "mining_tech"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "building_tech"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "chance",
+     "branches": [
+      {
+       "weight": {
+        "base": 5,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "slowed_science_ships"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 2,
+        "modifiers": []
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "support_speratists"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 5,
+        "modifiers": [
+         {
+          "factor": 0,
+          "when": {
+           "op": "not",
+           "arg": {
+            "op": "has-flag",
+            "value": "breached_shroud"
+           }
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "stop_communing_with_shroud"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 2,
+        "modifiers": [
+         {
+          "factor": 0,
+          "when": {
+           "op": "not",
+           "arg": {
+            "op": "community-member",
+            "value": true
+           }
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "have_no_voice"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "ladder",
+       "progress": false
+      },
+      {
+       "op": "when",
+       "test": {
+        "op": "not",
+        "arg": {
+         "op": "has-flag",
+         "value": "stop_communing_with_shroud"
+        }
+       },
+       "then": [
+        {
+         "op": "cost-ladder"
+        }
+       ],
+       "else": [
+        {
+         "op": "cost-ladder"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [
+      {
+       "resource": "influence",
+       "amount": 50,
+       "perDecade": true
+      }
+     ],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "decade-resource",
+       "resource": "influence",
+       "amount": -50,
+       "minDecades": 1,
+       "maxDecades": 5
+      },
+      {
+       "op": "ladder",
+       "progress": true
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "clear-flag",
+     "flag": "terraforming_tech"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "unity_tech"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "cloaking_tech"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "laser_tech"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "mining_tech"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "building_tech"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "slowed_science_ships"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "slowed_first_contact"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "break_defensive_pact"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "break_migration_pact"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "support_speratists"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "stop_communing_with_shroud"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "leave_federation"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "have_no_voice"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "end_violence"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "origin.6020",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "chance",
+     "branches": [
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": [
+         {
+          "factor": 2,
+          "when": {
+           "op": "species-archetype",
+           "value": "lithoid"
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "mineral_seperatist_deficit"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": [
+         {
+          "factor": 0,
+          "when": {
+           "op": "species-archetype",
+           "value": "lithoid"
+          }
+         },
+         {
+          "factor": 2,
+          "when": {
+           "op": "or",
+           "args": [
+            {
+             "op": "has-valid-civic",
+             "value": "catalytic-processing"
+            },
+            {
+             "op": "has-valid-civic",
+             "value": "corporate-catalytic-processing"
+            },
+            {
+             "op": "has-valid-civic",
+             "value": "hive-catalytic-processing"
+            },
+            {
+             "op": "has-valid-civic",
+             "value": "machine-catalytic-processing"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "food_seperatist_deficit"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": [
+         {
+          "factor": 2,
+          "when": {
+           "op": "megacorp",
+           "value": true
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "energy_seperatist_deficit"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": [
+         {
+          "factor": 2,
+          "when": {
+           "op": "not",
+           "arg": {
+            "op": "at-war",
+            "value": true
+           }
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "alloy_seperatist_deficit"
+        }
+       ]
+      },
+      {
+       "weight": {
+        "base": 1,
+        "modifiers": [
+         {
+          "factor": 2,
+          "when": {
+           "op": "at-war",
+           "value": true
+          }
+         }
+        ]
+       },
+       "deficit": false,
+       "ops": [
+        {
+         "op": "flag",
+         "flag": "consumer_goods_seperatist_deficit"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "op": "timed-flag",
+     "flag": "fotd_requested_aid_recently",
+     "days": 3600
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": true,
+     "ops": [
+      {
+       "op": "support",
+       "mult": -6,
+       "source": "flag"
+      },
+      {
+       "op": "clear-flag",
+       "flag": "fotd_exploited_seperatists"
+      },
+      {
+       "op": "flag",
+       "flag": "fotd_aided_seperatists"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": true,
+     "ops": [
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "trade-output",
+         "value": 0.1
+        }
+       ],
+       "days": 3600
+      },
+      {
+       "op": "support",
+       "mult": -6,
+       "source": "flag"
+      },
+      {
+       "op": "timed-flag",
+       "flag": "angered_seperatists",
+       "days": 3600
+      },
+      {
+       "op": "flag",
+       "flag": "fotd_exploited_seperatists"
+      },
+      {
+       "op": "clear-flag",
+       "flag": "fotd_aided_seperatists"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "kill-pop"
+      },
+      {
+       "op": "modifier",
+       "modifiers": [
+        {
+         "key": "unity-output",
+         "value": -0.05
+        }
+       ],
+       "days": 3600
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "op": "clear-flag",
+     "flag": "mineral_seperatist_deficit"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "food_seperatist_deficit"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "energy_seperatist_deficit"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "alloy_seperatist_deficit"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "consumer_goods_seperatist_deficit"
+    }
+   ],
+   "once": false
+  },
+  {
+   "id": "origin.6025",
+   "when": {
+    "op": "const",
+    "value": true
+   },
+   "immediate": [
+    {
+     "op": "when",
+     "test": {
+      "op": "has-flag",
+      "value": "fotd_exploited_seperatists"
+     },
+     "then": [
+      {
+       "op": "chance",
+       "branches": [
+        {
+         "weight": {
+          "base": 5,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "flag",
+           "flag": "slowed_science_ships"
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 2,
+          "modifiers": []
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "flag",
+           "flag": "support_speratists"
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 5,
+          "modifiers": [
+           {
+            "factor": 0,
+            "when": {
+             "op": "not",
+             "arg": {
+              "op": "has-flag",
+              "value": "breached_shroud"
+             }
+            }
+           }
+          ]
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "flag",
+           "flag": "stop_communing_with_shroud"
+          }
+         ]
+        },
+        {
+         "weight": {
+          "base": 2,
+          "modifiers": [
+           {
+            "factor": 0,
+            "when": {
+             "op": "not",
+             "arg": {
+              "op": "community-member",
+              "value": true
+             }
+            }
+           }
+          ]
+         },
+         "deficit": false,
+         "ops": [
+          {
+           "op": "flag",
+           "flag": "have_no_voice"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": []
+    }
+   ],
+   "options": [
+    {
+     "weight": 1,
+     "when": {
+      "op": "has-flag",
+      "value": "fotd_aided_seperatists"
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "support",
+       "mult": 24,
+       "source": "deficit"
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "has-flag",
+      "value": "fotd_exploited_seperatists"
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": [
+      {
+       "op": "support",
+       "mult": 24,
+       "source": "deficit"
+      },
+      {
+       "op": "when",
+       "test": {
+        "op": "not",
+        "arg": {
+         "op": "has-flag",
+         "value": "stop_communing_with_shroud"
+        }
+       },
+       "then": [
+        {
+         "op": "cost-ladder"
+        }
+       ],
+       "else": [
+        {
+         "op": "cost-ladder"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "weight": 1,
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needs": [],
+     "needsSupport": false,
+     "ops": []
+    }
+   ],
+   "after": [
+    {
+     "op": "clear-flag",
+     "flag": "slowed_science_ships"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "slowed_first_contact"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "break_defensive_pact"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "break_migration_pact"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "support_speratists"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "stop_communing_with_shroud"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "leave_federation"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "have_no_voice"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "end_violence"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "fotd_exploited_seperatists"
+    },
+    {
+     "op": "clear-flag",
+     "flag": "fotd_aided_seperatists"
+    }
+   ],
+   "once": false
+  }
+ ],
+ "projects": [
+  {
+   "id": "a-closer-look-project",
+   "shipRole": "survey",
+   "department": "engineering",
+   "cost": 250,
+   "success": [
+    {
+     "event": "origin.1011",
+     "days": 0
+    }
+   ]
+  },
+  {
+   "id": "the-gateway-cannon-project",
+   "shipRole": "survey",
+   "department": "engineering",
+   "cost": 1000,
+   "success": [
+    {
+     "event": "origin.1015",
+     "days": 1
+    }
+   ]
+  }
+ ],
+ "ringSections": [
+  {
+   "slot": 1,
+   "planets": [
+    {
+     "class": "ring-tech",
+     "angle": -30,
+     "orbit": 45,
+     "colonize": false,
+     "colonizeDays": 0
+    },
+    {
+     "class": "ring-seam",
+     "angle": 0,
+     "orbit": 45,
+     "colonize": false,
+     "colonizeDays": 0
+    },
+    {
+     "class": "ring-shattered-habitable",
+     "angle": 30,
+     "orbit": 45,
+     "colonize": true,
+     "colonizeDays": 2700
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "planets": [
+    {
+     "class": "ring-seam",
+     "angle": 150,
+     "orbit": 45,
+     "colonize": false,
+     "colonizeDays": 0
+    },
+    {
+     "class": "ring-tech",
+     "angle": 180,
+     "orbit": 45,
+     "colonize": false,
+     "colonizeDays": 0
+    },
+    {
+     "class": "ring-shattered-habitable",
+     "angle": 210,
+     "orbit": 45,
+     "colonize": true,
+     "colonizeDays": 5400
+    }
+   ]
+  }
+ ],
+ "ringBlockers": [
+  {
+   "deposit": "",
+   "pool": [
+    "segment-rubble-1",
+    "segment-rubble-1-small",
+    "segment-rubble-2",
+    "segment-rubble-3",
+    "segment-rubble-4"
+   ],
+   "count": 2
+  },
+  {
+   "deposit": "sr-diurnal-regulator",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "sr-vacuum-fields",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "sr-ring-gyros",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "sr-power-grid",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "decrepit-tunnels-2",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "decrepit-tunnels-2",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "decrepit-tunnels-2",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "decrepit-tunnels-2",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "decrepit-tunnels-2",
+   "pool": [],
+   "count": 1
+  },
+  {
+   "deposit": "malfunctioning-reactor",
+   "pool": [],
+   "count": 1
+  }
+ ],
+ "ladders": [
+  {
+   "flag": "terraforming_tech",
+   "progress": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "ecological-adaptation"
+     },
+     "then": [
+      {
+       "op": "random",
+       "branches": [
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "deep-sinkhole",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "massive-glacier",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "noxious-swamp",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "dense-jungle",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "quicksand-basin",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "toxic-kelp",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "volcano",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "mountain-range",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "dangerous-wildlife",
+           "progress": 0.9,
+           "area": "society"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "ecological-adaptation"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "climate-restoration",
+         "progress": 0.5,
+         "area": "society"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-technology",
+          "value": "terrestrial-sculpting"
+         },
+         "then": [
+          {
+           "op": "tech",
+           "tech": "ecological-adaptation",
+           "progress": 0.5,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "tech",
+           "tech": "terrestrial-sculpting",
+           "progress": 0.7,
+           "area": "society"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "terraforming_tech",
+   "progress": true,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "ecological-adaptation"
+     },
+     "then": [
+      {
+       "op": "random",
+       "branches": [
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "deep-sinkhole",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "massive-glacier",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "noxious-swamp",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "dense-jungle",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "quicksand-basin",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "toxic-kelp",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "volcano",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "mountain-range",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "dangerous-wildlife",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "ecological-adaptation"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "climate-restoration",
+         "progress": 0.1,
+         "area": "society"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-technology",
+          "value": "ecological-adaptation"
+         },
+         "then": [
+          {
+           "op": "tech",
+           "tech": "terrestrial-sculpting",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "tech",
+           "tech": "terrestrial-sculpting",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "unity_tech",
+   "progress": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "galactic-bureaucracy"
+     },
+     "then": [
+      {
+       "op": "tech",
+       "tech": "repeatable-improved-core-system-cap",
+       "progress": 0.5,
+       "area": "society"
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "colonial-bureaucracy"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "galactic-bureaucracy",
+         "progress": 0.6,
+         "area": "society"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-technology",
+          "value": "adaptive-bureaucracy"
+         },
+         "then": [
+          {
+           "op": "tech",
+           "tech": "colonial-bureaucracy",
+           "progress": 0.7,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-technology",
+            "value": "planetary-unification"
+           },
+           "then": [
+            {
+             "op": "tech",
+             "tech": "adaptive-bureaucracy",
+             "progress": 0.8,
+             "area": "society"
+            }
+           ],
+           "else": [
+            {
+             "op": "tech",
+             "tech": "planetary-unification",
+             "progress": 0.9,
+             "area": "society"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "unity_tech",
+   "progress": true,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "galactic-bureaucracy"
+     },
+     "then": [
+      {
+       "op": "tech",
+       "tech": "repeatable-improved-core-system-cap",
+       "progress": 0.1,
+       "area": "society"
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "colonial-bureaucracy"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "galactic-bureaucracy",
+         "progress": 0.1,
+         "area": "society"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-technology",
+          "value": "adaptive-bureaucracy"
+         },
+         "then": [
+          {
+           "op": "tech",
+           "tech": "colonial-bureaucracy",
+           "progress": 0.1,
+           "area": "society"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-technology",
+            "value": "planetary-unification"
+           },
+           "then": [
+            {
+             "op": "tech",
+             "tech": "adaptive-bureaucracy",
+             "progress": 0.1,
+             "area": "society"
+            }
+           ],
+           "else": [
+            {
+             "op": "tech",
+             "tech": "planetary-unification",
+             "progress": 0.1,
+             "area": "society"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "cloaking_tech",
+   "progress": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "cloaking-2"
+     },
+     "then": [
+      {
+       "op": "tech",
+       "tech": "cloaking-3",
+       "progress": 0.5,
+       "area": "physics"
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "cloaking-1"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "cloaking-2",
+         "progress": 0.7,
+         "area": "physics"
+        }
+       ],
+       "else": [
+        {
+         "op": "tech",
+         "tech": "cloaking-1",
+         "progress": 0.9,
+         "area": "physics"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "cloaking_tech",
+   "progress": true,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "cloaking-2"
+     },
+     "then": [
+      {
+       "op": "tech",
+       "tech": "cloaking-3",
+       "progress": 0.1,
+       "area": "physics"
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "cloaking-1"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "cloaking-2",
+         "progress": 0.1,
+         "area": "physics"
+        }
+       ],
+       "else": [
+        {
+         "op": "tech",
+         "tech": "cloaking-1",
+         "progress": 0.1,
+         "area": "physics"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "laser_tech",
+   "progress": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "lasers-5"
+     },
+     "then": [
+      {
+       "op": "random",
+       "branches": [
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "repeatable-weapon-type-energy-fire-rate",
+           "progress": 0.5,
+           "area": "physics"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "repeatable-weapon-type-energy-damage",
+           "progress": 0.5,
+           "area": "physics"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "lasers-4"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "lasers-5",
+         "progress": 0.5,
+         "area": "physics"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-technology",
+          "value": "lasers-3"
+         },
+         "then": [
+          {
+           "op": "tech",
+           "tech": "lasers-4",
+           "progress": 0.6,
+           "area": "physics"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-technology",
+            "value": "lasers-2"
+           },
+           "then": [
+            {
+             "op": "tech",
+             "tech": "lasers-3",
+             "progress": 0.7,
+             "area": "physics"
+            }
+           ],
+           "else": [
+            {
+             "op": "tech",
+             "tech": "lasers-2",
+             "progress": 0.8,
+             "area": "physics"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "laser_tech",
+   "progress": true,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "lasers-5"
+     },
+     "then": [
+      {
+       "op": "random",
+       "branches": [
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "repeatable-weapon-type-energy-fire-rate",
+           "progress": 0.1,
+           "area": "physics"
+          }
+         ]
+        },
+        {
+         "weight": 1,
+         "ops": [
+          {
+           "op": "tech",
+           "tech": "repeatable-weapon-type-energy-damage",
+           "progress": 0.1,
+           "area": "physics"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "lasers-4"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "lasers-5",
+         "progress": 0.1,
+         "area": "physics"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-technology",
+          "value": "lasers-3"
+         },
+         "then": [
+          {
+           "op": "tech",
+           "tech": "lasers-4",
+           "progress": 0.1,
+           "area": "physics"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-technology",
+            "value": "lasers-2"
+           },
+           "then": [
+            {
+             "op": "tech",
+             "tech": "lasers-3",
+             "progress": 0.1,
+             "area": "physics"
+            }
+           ],
+           "else": [
+            {
+             "op": "tech",
+             "tech": "lasers-2",
+             "progress": 0.1,
+             "area": "physics"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "mining_tech",
+   "progress": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "mineral-purification-2"
+     },
+     "then": [
+      {
+       "op": "tech",
+       "tech": "repeatable-improved-tile-mineral-output",
+       "progress": 0.5,
+       "area": "engineering"
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "mineral-purification-1"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "mineral-purification-2",
+         "progress": 0.6,
+         "area": "engineering"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-technology",
+          "value": "mining-3"
+         },
+         "then": [
+          {
+           "op": "tech",
+           "tech": "mineral-purification-1",
+           "progress": 0.6,
+           "area": "engineering"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-technology",
+            "value": "mining-2"
+           },
+           "then": [
+            {
+             "op": "tech",
+             "tech": "mining-3",
+             "progress": 0.6,
+             "area": "engineering"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-technology",
+              "value": "mining-1"
+             },
+             "then": [
+              {
+               "op": "tech",
+               "tech": "mining-2",
+               "progress": 0.7,
+               "area": "engineering"
+              }
+             ],
+             "else": [
+              {
+               "op": "tech",
+               "tech": "mining-1",
+               "progress": 0.8,
+               "area": "engineering"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "mining_tech",
+   "progress": true,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "mineral-purification-2"
+     },
+     "then": [
+      {
+       "op": "tech",
+       "tech": "repeatable-improved-tile-mineral-output",
+       "progress": 0.1,
+       "area": "engineering"
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "mineral-purification-1"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "mineral-purification-2",
+         "progress": 0.1,
+         "area": "engineering"
+        }
+       ],
+       "else": [
+        {
+         "op": "if",
+         "test": {
+          "op": "has-technology",
+          "value": "mining-3"
+         },
+         "then": [
+          {
+           "op": "tech",
+           "tech": "mineral-purification-1",
+           "progress": 0.1,
+           "area": "engineering"
+          }
+         ],
+         "else": [
+          {
+           "op": "if",
+           "test": {
+            "op": "has-technology",
+            "value": "mining-2"
+           },
+           "then": [
+            {
+             "op": "tech",
+             "tech": "mining-3",
+             "progress": 0.1,
+             "area": "engineering"
+            }
+           ],
+           "else": [
+            {
+             "op": "if",
+             "test": {
+              "op": "has-technology",
+              "value": "mining-1"
+             },
+             "then": [
+              {
+               "op": "tech",
+               "tech": "mining-2",
+               "progress": 0.1,
+               "area": "engineering"
+              }
+             ],
+             "else": [
+              {
+               "op": "tech",
+               "tech": "mining-1",
+               "progress": 0.1,
+               "area": "engineering"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "building_tech",
+   "progress": false,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "construction-templates"
+     },
+     "then": [
+      {
+       "op": "tech",
+       "tech": "repeatable-reduced-building-time",
+       "progress": 0.4,
+       "area": "engineering"
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "assembly-pattern"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "construction-templates",
+         "progress": 0.5,
+         "area": "engineering"
+        }
+       ],
+       "else": [
+        {
+         "op": "tech",
+         "tech": "assembly-pattern",
+         "progress": 0.6,
+         "area": "engineering"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "flag": "building_tech",
+   "progress": true,
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "has-technology",
+      "value": "construction-templates"
+     },
+     "then": [
+      {
+       "op": "tech",
+       "tech": "repeatable-reduced-building-time",
+       "progress": 0.1,
+       "area": "engineering"
+      }
+     ],
+     "else": [
+      {
+       "op": "if",
+       "test": {
+        "op": "has-technology",
+        "value": "assembly-pattern"
+       },
+       "then": [
+        {
+         "op": "tech",
+         "tech": "construction-templates",
+         "progress": 0.1,
+         "area": "engineering"
+        }
+       ],
+       "else": [
+        {
+         "op": "tech",
+         "tech": "assembly-pattern",
+         "progress": 0.1,
+         "area": "engineering"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "costs": [
+  {
+   "flag": "slowed_science_ships",
+   "ops": [
+    {
+     "op": "modifier",
+     "modifiers": [
+      {
+       "key": "survey-speed",
+       "value": -0.5
+      }
+     ],
+     "days": 3600
+    }
+   ]
+  },
+  {
+   "flag": "slowed_first_contact",
+   "ops": []
+  },
+  {
+   "flag": "support_speratists",
+   "ops": [
+    {
+     "op": "modifier",
+     "modifiers": [
+      {
+       "key": "job-output:metallurgist",
+       "value": -0.1
+      },
+      {
+       "key": "job-output:technician",
+       "value": -0.2
+      }
+     ],
+     "days": 1800
+    }
+   ]
+  },
+  {
+   "flag": "stop_communing_with_shroud",
+   "ops": []
+  },
+  {
+   "flag": "have_no_voice",
+   "ops": [
+    {
+     "op": "modifier",
+     "modifiers": [
+      {
+       "key": "diplomatic-weight",
+       "value": -1
+      }
+     ],
+     "days": 3600
+    }
+   ]
+  }
+ ],
+ "deficits": [
+  {
+   "flag": "mineral_seperatist_deficit",
+   "resource": "minerals"
+  },
+  {
+   "flag": "food_seperatist_deficit",
+   "resource": "food"
+  },
+  {
+   "flag": "energy_seperatist_deficit",
+   "resource": "energy"
+  },
+  {
+   "flag": "alloy_seperatist_deficit",
+   "resource": "alloys"
+  },
+  {
+   "flag": "consumer_goods_seperatist_deficit",
+   "resource": "consumer-goods"
+  }
+ ]
+}

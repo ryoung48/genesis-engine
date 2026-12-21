@@ -1,0 +1,80 @@
+{
+ "approaches": [
+  {
+   "id": "crackdown",
+   "aiWeight": 1,
+   "aiFactors": [
+    3,
+    3
+   ],
+   "amenities": 0,
+   "soldierStability": 1.5,
+   "soldierTradeUpkeep": 1,
+   "upkeepConsumerGoods": 0,
+   "upkeepUnity": 30
+  },
+  {
+   "id": "distribute-amenities",
+   "aiWeight": 2,
+   "aiFactors": [
+    2
+   ],
+   "amenities": 2000,
+   "soldierStability": 0,
+   "soldierTradeUpkeep": 0,
+   "upkeepConsumerGoods": 20,
+   "upkeepUnity": 30
+  },
+  {
+   "id": "do-nothing",
+   "aiWeight": 2,
+   "aiFactors": [],
+   "amenities": 0,
+   "soldierStability": 0,
+   "soldierTradeUpkeep": 0,
+   "upkeepConsumerGoods": 0,
+   "upkeepUnity": 0
+  }
+ ],
+ "constants": [
+  {
+   "startStability": 25,
+   "highStability": 40,
+   "joinStability": 35,
+   "lowStabilityFactor": 0.2,
+   "highStabilityFactor": 0.5,
+   "garrisonThreshold": 200,
+   "garrisonRound": 50,
+   "garrisonDivide": 200,
+   "garrisonMax": 5,
+   "minPops": 1000,
+   "ownerChangeDays": 1080,
+   "unemployedThreshold": 200,
+   "unemploymentTerm": 1,
+   "purgeTerm": 2,
+   "purgeFullTerm": 1,
+   "purgeFullShare": 0.5,
+   "restlessNeighborMinPops": 500,
+   "restlessNeighborTerm": 2,
+   "loyalNeighborMinPops": 500,
+   "loyalNeighborTerm": -2,
+   "starbaseAboveStarportTerm": -1,
+   "citadelTerm": -2,
+   "smallPlanetPops": 3000,
+   "smallPlanetTerm": -1,
+   "strongPlanetPops": 6000,
+   "strongPlanetTerm": 1,
+   "confirmDays": 300,
+   "confirmSpreadDays": 59,
+   "pulseDays": 360,
+   "joinMaxJumps": 6,
+   "joinSpeciesShare": 0.2,
+   "joinerTerm": 1.5,
+   "joinerTermMax": 3,
+   "successCooldownDays": 3600,
+   "garrisonHealthDivisor": 10,
+   "cooldownDays": 5400,
+   "revoltFleetShare": 0.1
+  }
+ ]
+}

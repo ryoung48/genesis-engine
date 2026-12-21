@@ -1,0 +1,1015 @@
+{
+ "weapons": [
+  {
+   "id": "pk-cracker",
+   "weapon": "cracker",
+   "tech": "pk-cracker",
+   "prerequisites": [
+    "pk-cracker"
+   ],
+   "perk": "",
+   "hull": "colossus",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 2,
+    "modifiers": []
+   },
+   "choice": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-ethic",
+       "value": "peaceful"
+      },
+      {
+       "op": "has-ethic",
+       "value": "fanatic-peaceful"
+      }
+     ]
+    }
+   },
+   "target": {
+    "scope": "any",
+    "own": "test",
+    "needsPops": false,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "kill-pops",
+     "who": "all"
+    },
+    {
+     "op": "destroy-colony"
+    },
+    {
+     "op": "set-class",
+     "to": "shattered"
+    },
+    {
+     "op": "clear-deposits"
+    },
+    {
+     "op": "add-deposit-set"
+    }
+   ],
+   "victimOpinion": [
+    "cracked-my-world",
+    "cracked-my-uninhabited-world"
+   ],
+   "otherOpinion": [
+    "cracked-a-world",
+    "cracked-an-uninhabited-world"
+   ]
+  },
+  {
+   "id": "pk-shielder",
+   "weapon": "shielder",
+   "tech": "pk-shielder",
+   "prerequisites": [
+    "pk-shielder"
+   ],
+   "perk": "",
+   "hull": "colossus",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 8,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "choice": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "peaceful"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-peaceful"
+     }
+    ]
+   },
+   "target": {
+    "scope": "habitable",
+    "own": "none",
+    "needsPops": false,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "set-class",
+     "to": "shielded"
+    },
+    {
+     "op": "clear-deposits"
+    },
+    {
+     "op": "add-deposit",
+     "id": "society-10"
+    }
+   ],
+   "victimOpinion": [
+    "shielded-my-world"
+   ],
+   "otherOpinion": [
+    "shielded-a-world"
+   ]
+  },
+  {
+   "id": "pk-neutron",
+   "weapon": "neutron",
+   "tech": "pk-neutron",
+   "prerequisites": [
+    "pk-neutron"
+   ],
+   "perk": "",
+   "hull": "colossus",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 5,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-valid-civic",
+          "value": "fanatic-purifiers"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "machine-terminator"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "hive-devouring-swarm"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "choice": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "devout"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-devout"
+          }
+         ]
+        },
+        {
+         "op": "has-ascension-perk",
+         "value": "mind-over-matter"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "target": {
+    "scope": "habitable",
+    "own": "none",
+    "needsPops": true,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "kill-pops",
+     "who": "all"
+    },
+    {
+     "op": "destroy-colony"
+    },
+    {
+     "op": "body-modifier",
+     "id": "neutron-bombarded",
+     "days": 3600
+    }
+   ],
+   "victimOpinion": [
+    "swept-my-world"
+   ],
+   "otherOpinion": [
+    "swept-a-world"
+   ]
+  },
+  {
+   "id": "pk-godray",
+   "weapon": "godray",
+   "tech": "pk-godray",
+   "prerequisites": [
+    "pk-godray"
+   ],
+   "perk": "",
+   "hull": "colossus",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 8,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "devout"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-devout"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "choice": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-ethic",
+        "value": "devout"
+       },
+       {
+        "op": "has-ethic",
+        "value": "fanatic-devout"
+       }
+      ]
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "mind-over-matter"
+     }
+    ]
+   },
+   "target": {
+    "scope": "habitable",
+    "own": "any",
+    "needsPops": false,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "kill-pops",
+     "who": "without-ethic"
+    },
+    {
+     "op": "convert-ethic",
+     "to": "devout"
+    },
+    {
+     "op": "body-modifier",
+     "id": "god-rayed",
+     "days": 3600
+    },
+    {
+     "op": "own-modifier",
+     "id": "uneasy-faith",
+     "days": 3600
+    }
+   ],
+   "victimOpinion": [
+    "drenched-my-world"
+   ],
+   "otherOpinion": [
+    "drenched-a-world"
+   ]
+  },
+  {
+   "id": "pk-nanobots",
+   "weapon": "nanobots",
+   "tech": "pk-nanobots",
+   "prerequisites": [
+    "pk-nanobots"
+   ],
+   "perk": "",
+   "hull": "colossus",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 10,
+      "when": {
+       "op": "machine-empire",
+       "value": true
+      }
+     }
+    ]
+   },
+   "choice": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-valid-civic",
+      "value": "machine-assimilator"
+     }
+    ]
+   },
+   "target": {
+    "scope": "habitable",
+    "own": "none",
+    "needsPops": true,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "kill-pops",
+     "who": "machine"
+    },
+    {
+     "op": "occupy"
+    }
+   ],
+   "victimOpinion": [
+    "assimilated-my-world"
+   ],
+   "otherOpinion": [
+    "assimilated-a-world"
+   ]
+  },
+  {
+   "id": "pk-deluge",
+   "weapon": "deluge",
+   "tech": "",
+   "prerequisites": [],
+   "perk": "hydrocentric",
+   "hull": "colossus",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 10,
+    "modifiers": []
+   },
+   "choice": {
+    "op": "has-ascension-perk",
+    "value": "hydrocentric"
+   },
+   "target": {
+    "scope": "colonizable",
+    "own": "purge",
+    "needsPops": false,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "kill-pops",
+     "who": "all"
+    },
+    {
+     "op": "set-class",
+     "to": "oceanic"
+    }
+   ],
+   "victimOpinion": [
+    "drenched-my-world"
+   ],
+   "otherOpinion": [
+    "drenched-a-world"
+   ]
+  },
+  {
+   "id": "pk-toxifier",
+   "weapon": "toxifier",
+   "tech": "",
+   "prerequisites": [],
+   "perk": "",
+   "hull": "toxic-god",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   },
+   "choice": {
+    "op": "const",
+    "value": false
+   },
+   "target": {
+    "scope": "any",
+    "own": "uninhabited",
+    "needsPops": false,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "kill-pops",
+     "who": "all"
+    },
+    {
+     "op": "destroy-colony"
+    },
+    {
+     "op": "set-class",
+     "to": "toxic"
+    },
+    {
+     "op": "clear-deposits"
+    }
+   ],
+   "victimOpinion": [
+    "toxified-my-world",
+    "toxified-my-uninhabited-world"
+   ],
+   "otherOpinion": [
+    "toxified-a-world",
+    "toxified-an-uninhabited-world"
+   ]
+  },
+  {
+   "id": "pk-devolution",
+   "weapon": "devolution",
+   "tech": "archaeo-pk-devolving-beam",
+   "prerequisites": [
+    "archaeo-pk-devolving-beam"
+   ],
+   "perk": "",
+   "hull": "colossus",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 3,
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-valid-civic",
+          "value": "fanatic-purifiers"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "machine-terminator"
+         },
+         {
+          "op": "has-valid-civic",
+          "value": "hive-devouring-swarm"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "factor": 3,
+      "when": {
+       "op": "has-ascension-perk",
+       "value": "archaeoengineers"
+      }
+     }
+    ]
+   },
+   "choice": {
+    "op": "has-technology",
+    "value": "archaeo-pk-devolving-beam"
+   },
+   "target": {
+    "scope": "habitable",
+    "own": "none",
+    "needsPops": true,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "kill-pops",
+     "who": "machine"
+    },
+    {
+     "op": "devolve-pops"
+    }
+   ],
+   "victimOpinion": [
+    "devolved-my-world"
+   ],
+   "otherOpinion": [
+    "devolved-a-world"
+   ]
+  },
+  {
+   "id": "pk-smelter",
+   "weapon": "smelter",
+   "tech": "pk-smelter",
+   "prerequisites": [
+    "pk-smelter"
+   ],
+   "perk": "",
+   "hull": "colossus",
+   "windup": 90.0,
+   "cooldown": 30.0,
+   "power": -7500.0,
+   "weight": {
+    "base": 1,
+    "modifiers": [
+     {
+      "factor": 2,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "fanatic-purifiers"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-terminator"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "hive-devouring-swarm"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "choice": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-origin",
+      "value": "red-giant"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "world-forgers"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "hive-world-forgers"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-world-forgers"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-world-forgers"
+       }
+      ]
+     }
+    ]
+   },
+   "target": {
+    "scope": "any",
+    "own": "purge",
+    "needsPops": false,
+    "classes": []
+   },
+   "effects": [
+    {
+     "op": "kill-pops",
+     "who": "non-infernal"
+    },
+    {
+     "op": "set-class",
+     "to": "volcanic"
+    },
+    {
+     "op": "clear-deposits"
+    },
+    {
+     "op": "occupy"
+    }
+   ],
+   "victimOpinion": [
+    "burned-my-world"
+   ],
+   "otherOpinion": [
+    "burned-a-world"
+   ]
+  }
+ ],
+ "auras": [
+  {
+   "id": "shield-dampener",
+   "side": "hostile",
+   "stack": "hostile_shield_dampener",
+   "priority": 1,
+   "radius": 80,
+   "weight": 10,
+   "modifiers": [
+    {
+     "key": "ship-shield",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "id": "quantum-destabilizer",
+   "side": "hostile",
+   "stack": "hostile_quantum_destabilizer",
+   "priority": 10,
+   "radius": 80,
+   "weight": 10,
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": -0.1
+    }
+   ]
+  },
+  {
+   "id": "subspace-snare",
+   "side": "hostile",
+   "stack": "hostile_snare_aura",
+   "priority": 1,
+   "radius": 80,
+   "weight": 10,
+   "modifiers": [
+    {
+     "key": "ship-disengage-chance",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "id": "inspiring-presence",
+   "side": "friendly",
+   "stack": "friendly_inspiring_presence",
+   "priority": 20,
+   "radius": 80,
+   "weight": 10,
+   "modifiers": [
+    {
+     "key": "ship-fire-rate",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "targeting-grid",
+   "side": "friendly",
+   "stack": "friendly_targeting_grid",
+   "priority": 20,
+   "radius": 80,
+   "weight": 10,
+   "modifiers": [
+    {
+     "key": "ship-tracking",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "nanobot-cloud",
+   "side": "friendly",
+   "stack": "friendly_nanobot_cloud",
+   "priority": 20,
+   "radius": 80,
+   "weight": 10,
+   "modifiers": [
+    {
+     "key": "ship-hull-regen",
+     "value": 0.05
+    },
+    {
+     "key": "ship-armor-regen",
+     "value": 0.15
+    }
+   ]
+  }
+ ],
+ "doomsday": [
+  {
+   "stage": 2,
+   "id": "doomsday-2",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.3
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.3
+    },
+    {
+     "key": "job-output:miner",
+     "value": 0.3
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.3
+    },
+    {
+     "key": "stability",
+     "value": -10
+    },
+    {
+     "key": "migration-pull",
+     "value": -0.5
+    },
+    {
+     "key": "migration",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "stage": 3,
+   "id": "doomsday-3",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.5
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.6
+    },
+    {
+     "key": "job-output:miner",
+     "value": 0.6
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.6
+    },
+    {
+     "key": "stability",
+     "value": -15
+    },
+    {
+     "key": "migration-pull",
+     "value": -0.75
+    },
+    {
+     "key": "migration",
+     "value": 5.0
+    }
+   ]
+  },
+  {
+   "stage": 4,
+   "id": "doomsday-4",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.7
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.9
+    },
+    {
+     "key": "job-output:miner",
+     "value": 0.9
+    },
+    {
+     "key": "job-output:technician",
+     "value": 0.9
+    },
+    {
+     "key": "stability",
+     "value": -20
+    },
+    {
+     "key": "migration-pull",
+     "value": -1.0
+    },
+    {
+     "key": "migration",
+     "value": 10.0
+    }
+   ]
+  },
+  {
+   "stage": 5,
+   "id": "doomsday-5",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.9
+    },
+    {
+     "key": "job-output:metallurgist",
+     "value": 1.2
+    },
+    {
+     "key": "job-output:miner",
+     "value": 1.2
+    },
+    {
+     "key": "job-output:technician",
+     "value": 1.2
+    },
+    {
+     "key": "stability",
+     "value": -30
+    },
+    {
+     "key": "migration-pull",
+     "value": -10.0
+    },
+    {
+     "key": "migration",
+     "value": 100.0
+    }
+   ]
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "neutron-bombarded",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": -0.3
+    }
+   ]
+  },
+  {
+   "id": "god-rayed",
+   "modifiers": [
+    {
+     "key": "ethic-attraction:devout",
+     "value": 9.99
+    }
+   ]
+  },
+  {
+   "id": "uneasy-faith",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "id": "colossus-victim",
+   "modifiers": [
+    {
+     "key": "ethic-attraction:martial",
+     "value": 0.5
+    },
+    {
+     "key": "ethic-attraction:insular",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "unplugged-battlefield",
+   "modifiers": [
+    {
+     "key": "amenities-use",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "unplugged-widespread-riots",
+   "modifiers": [
+    {
+     "key": "crime",
+     "value": 30
+    },
+    {
+     "key": "job-slots:criminal",
+     "value": 300
+    }
+   ]
+  },
+  {
+   "id": "unplugged-building-new-planetary-interface",
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "id": "planet-new-colony-egalitarian-attraction",
+   "modifiers": [
+    {
+     "key": "ethic-attraction:equality",
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "project": [
+  {
+   "id": "colossus-project",
+   "cost": 50000,
+   "department": "engineering",
+   "perk": "colossus",
+   "colossusTech": "colossus"
+  }
+ ],
+ "depositSets": [
+  {
+   "id": "set-0",
+   "deposits": [
+    "minerals-10",
+    "minerals-6"
+   ]
+  },
+  {
+   "id": "set-1",
+   "deposits": [
+    "minerals-10",
+    "minerals-2"
+   ]
+  },
+  {
+   "id": "set-2",
+   "deposits": [
+    "minerals-8"
+   ]
+  },
+  {
+   "id": "set-3",
+   "deposits": [
+    "minerals-4"
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "victimDays": 10800,
+   "doomsdayFirstDays": 5,
+   "doomsdayStageDays": 3150,
+   "doomsdayStageRandomDays": 900,
+   "doomsdayFinalDays": 260,
+   "doomsdayFinalRandomDays": 80,
+   "projectProgressPoint": 0.5
+  }
+ ]
+}

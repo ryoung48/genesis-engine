@@ -1,0 +1,1538 @@
+{
+ "holdings": [
+  {
+   "id": "aid-agency",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [],
+   "loyalty": 0.5,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "aid_worker",
+     "slots": 200,
+     "gestalt": "no"
+    },
+    {
+     "job": "aid_worker_drone",
+     "slots": 200,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "communal-housing-outreach",
+   "buildDays": 360,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-civic",
+     "value": "shared-burden"
+    },
+    {
+     "kind": "not-subject-civic",
+     "value": "shared-burden"
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [
+    {
+     "ethic": "order",
+     "present": true,
+     "value": -0.5
+    },
+    {
+     "ethic": "equality",
+     "present": true,
+     "value": 1
+    }
+   ],
+   "jobs": [],
+   "modifiers": []
+  },
+  {
+   "id": "distributed-processing",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-machine",
+     "value": ""
+    },
+    {
+     "kind": "not-overlord-civic",
+     "value": "machine-servitor"
+    }
+   ],
+   "loyalty": -2,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "mind_thrall",
+     "slots": 400,
+     "gestalt": "no"
+    },
+    {
+     "job": "mind_thrall_drone",
+     "slots": 400,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "dread-outpost",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-civic",
+     "value": "reanimated-armies"
+    },
+    {
+     "kind": "not-subject-civic",
+     "value": "reanimated-armies"
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_necromancer",
+     "slots": 200,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_necromancer_drone",
+     "slots": 200,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "emporium",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    },
+    {
+     "resource": "consumer-goods",
+     "amount": 5
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-organic",
+     "value": ""
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_trader",
+     "slots": 200,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_trader_drone",
+     "slots": 200,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "energy-requisitorium",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    },
+    {
+     "resource": "nebular-gas",
+     "amount": 1
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-tech",
+     "value": "power-hub-2"
+    }
+   ],
+   "loyalty": -0.25,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": []
+  },
+  {
+   "id": "experimental-crater",
+   "buildDays": 480,
+   "cost": [],
+   "upkeep": [],
+   "produces": [
+    {
+     "resource": "engineering",
+     "amount": 8
+    },
+    {
+     "resource": "physics",
+     "amount": 4
+    }
+   ],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-origin",
+     "value": "lithoid"
+    }
+   ],
+   "loyalty": -1,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": []
+  },
+  {
+   "id": "franchise-headquarters",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-civic",
+     "value": "franchising"
+    }
+   ],
+   "loyalty": -0.5,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_manager",
+     "slots": 200,
+     "gestalt": "any"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "garrison",
+   "buildDays": 360,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [],
+   "loyalty": 0.5,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": []
+  },
+  {
+   "id": "knight-commandery",
+   "buildDays": 360,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-origin",
+     "value": "toxic-knights"
+    },
+    {
+     "kind": "capital",
+     "value": ""
+    },
+    {
+     "kind": "min-pops",
+     "value": "5000"
+    }
+   ],
+   "loyalty": -0.5,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_knight",
+     "slots": 100,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_knight_drone",
+     "slots": 100,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "material-requisitorium",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    },
+    {
+     "resource": "volatile-particulates",
+     "amount": 1
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-tech",
+     "value": "mineral-purification-2"
+    }
+   ],
+   "loyalty": -0.5,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": []
+  },
+  {
+   "id": "noble-vacation-homes",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-civic",
+     "value": "aristocratic-elite"
+    }
+   ],
+   "loyalty": -1,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": []
+  },
+  {
+   "id": "offspring-nest",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-hive",
+     "value": ""
+    },
+    {
+     "kind": "not-subject-origin",
+     "value": "progenitor-hive"
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_offspring_drone_feeder",
+     "slots": 100,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_offspring_drone_feeder_drone",
+     "slots": 100,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "offworld-foundry",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "subject-specialist",
+     "value": "prospectorium"
+    }
+   ],
+   "loyalty": -1.5,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_metallurgist",
+     "slots": 200,
+     "gestalt": "no"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "orbital-assembly-complex",
+   "buildDays": 360,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    },
+    {
+     "resource": "alloys",
+     "amount": 5
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": []
+  },
+  {
+   "id": "organic-sanctuary",
+   "buildDays": 480,
+   "cost": [],
+   "upkeep": [
+    {
+     "resource": "consumer-goods",
+     "amount": 10
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-civic",
+     "value": "machine-servitor"
+    },
+    {
+     "kind": "not-subject-machine",
+     "value": ""
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_bio_trophy",
+     "slots": 500,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_bio_trophy_drone",
+     "slots": 500,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "overlord-vigil-command",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "empire",
+   "requires": [
+    {
+     "kind": "capital",
+     "value": ""
+    },
+    {
+     "kind": "subject-specialist",
+     "value": "bulwark"
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_beholder",
+     "slots": 100,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_beholder_drone",
+     "slots": 100,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "parasitic-algorithms",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "empire",
+   "requires": [
+    {
+     "kind": "capital",
+     "value": ""
+    },
+    {
+     "kind": "subject-specialist",
+     "value": "scholarium"
+    }
+   ],
+   "loyalty": -1,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": [
+    {
+     "key": "research-speed:all",
+     "value": 0.03
+    },
+    {
+     "key": "job-upkeep:researcher",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "park-ranger-lodge",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-civic",
+     "value": "environmentalist"
+    },
+    {
+     "kind": "not-subject-civic",
+     "value": "environmentalist"
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_ranger",
+     "slots": 100,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_ranger_drone",
+     "slots": 100,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "produce-requisitorium",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    },
+    {
+     "resource": "lattice-crystals",
+     "amount": 1
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-tech",
+     "value": "food-processing-2"
+    }
+   ],
+   "loyalty": -0.25,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": []
+  },
+  {
+   "id": "propaganda-office",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "capital",
+     "value": ""
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_propagandist",
+     "slots": 200,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_propagandist_drone",
+     "slots": 200,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "recruitment-office",
+   "buildDays": 360,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-civic",
+     "value": "citizen-service"
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [
+    {
+     "ethic": "peaceful",
+     "present": true,
+     "value": -0.5
+    }
+   ],
+   "jobs": [
+    {
+     "job": "overlord_recruiter",
+     "slots": 200,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_recruiter_drone",
+     "slots": 200,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": [
+    {
+     "key": "naval-cap",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": "reemployment-center",
+   "buildDays": 360,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-civic",
+     "value": "permanent-employment"
+    },
+    {
+     "kind": "not-subject-civic",
+     "value": "permanent-employment"
+    },
+    {
+     "kind": "not-subject-machine",
+     "value": ""
+    }
+   ],
+   "loyalty": 0,
+   "loyaltyBy": [
+    {
+     "ethic": "equality",
+     "present": true,
+     "value": -0.5
+    }
+   ],
+   "jobs": [
+    {
+     "job": "overlord_reassigner",
+     "slots": 100,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_reassigner_drone",
+     "slots": 100,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "satellite-campus",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [],
+   "loyalty": 0,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_academic",
+     "slots": 200,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_academic_drone",
+     "slots": 200,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "splinter-hive",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "energy",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-hive",
+     "value": ""
+    },
+    {
+     "kind": "min-pops",
+     "value": "2500"
+    }
+   ],
+   "loyalty": -2,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_breeder",
+     "slots": 100,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_breeder_drone",
+     "slots": 100,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "tree-of-life-sapling",
+   "buildDays": 360,
+   "cost": [
+    {
+     "resource": "food",
+     "amount": 1000
+    }
+   ],
+   "upkeep": [],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "overlord-origin",
+     "value": "tree-of-life"
+    }
+   ],
+   "loyalty": 1,
+   "loyaltyBy": [],
+   "jobs": [
+    {
+     "job": "overlord_arborist",
+     "slots": 100,
+     "gestalt": "no"
+    },
+    {
+     "job": "overlord_arborist_drone",
+     "slots": 100,
+     "gestalt": "yes"
+    }
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "wilderness-glade",
+   "buildDays": 480,
+   "cost": [
+    {
+     "resource": "minerals",
+     "amount": 400
+    }
+   ],
+   "upkeep": [
+    {
+     "resource": "food",
+     "amount": 2
+    }
+   ],
+   "produces": [],
+   "limit": "planet",
+   "requires": [
+    {
+     "kind": "min-pops",
+     "value": "2500"
+    }
+   ],
+   "loyalty": -2,
+   "loyaltyBy": [],
+   "jobs": [],
+   "modifiers": []
+  }
+ ],
+ "jobs": [
+  {
+   "id": "aid_worker",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 2.5
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "aid_worker_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 2.5
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "mind_thrall",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "physics",
+     "amount": 0.75
+    },
+    {
+     "resource": "engineering",
+     "amount": 0.75
+    },
+    {
+     "resource": "society",
+     "amount": 0.75
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "mind_thrall_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "physics",
+     "amount": 0.75
+    },
+    {
+     "resource": "engineering",
+     "amount": 0.75
+    },
+    {
+     "resource": "society",
+     "amount": 0.75
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_academic",
+   "subjectProduces": [
+    {
+     "resource": "physics",
+     "amount": 0.5
+    },
+    {
+     "resource": "engineering",
+     "amount": 0.5
+    },
+    {
+     "resource": "society",
+     "amount": 0.5
+    }
+   ],
+   "subjectUpkeep": [
+    {
+     "resource": "consumer-goods",
+     "amount": 2
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "physics",
+     "amount": 1.5
+    },
+    {
+     "resource": "engineering",
+     "amount": 1.5
+    },
+    {
+     "resource": "society",
+     "amount": 1.5
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_academic_drone",
+   "subjectProduces": [
+    {
+     "resource": "physics",
+     "amount": 0.5
+    },
+    {
+     "resource": "engineering",
+     "amount": 0.5
+    },
+    {
+     "resource": "society",
+     "amount": 0.5
+    }
+   ],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "physics",
+     "amount": 1.5
+    },
+    {
+     "resource": "engineering",
+     "amount": 1.5
+    },
+    {
+     "resource": "society",
+     "amount": 1.5
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_arborist",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "food",
+     "amount": 10
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "food",
+     "amount": 15
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_arborist_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "food",
+     "amount": 10
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "food",
+     "amount": 15
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_beholder",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_beholder_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_bio_trophy",
+   "subjectProduces": [
+    {
+     "resource": "unity",
+     "amount": 1
+    }
+   ],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 1.5
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_bio_trophy_drone",
+   "subjectProduces": [
+    {
+     "resource": "unity",
+     "amount": 0.5
+    }
+   ],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 1
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_breeder",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_breeder_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_knight",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 1
+    },
+    {
+     "resource": "physics",
+     "amount": 1
+    },
+    {
+     "resource": "engineering",
+     "amount": 1
+    },
+    {
+     "resource": "society",
+     "amount": 1
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_knight_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 1
+    },
+    {
+     "resource": "physics",
+     "amount": 1
+    },
+    {
+     "resource": "engineering",
+     "amount": 1
+    },
+    {
+     "resource": "society",
+     "amount": 1
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_manager",
+   "subjectProduces": [
+    {
+     "resource": "unity",
+     "amount": 2
+    },
+    {
+     "resource": "trade",
+     "amount": 1
+    }
+   ],
+   "subjectUpkeep": [
+    {
+     "resource": "consumer-goods",
+     "amount": 2
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 0.125
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_metallurgist",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "minerals",
+     "amount": 6
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "alloys",
+     "amount": 3
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_necromancer",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "physics",
+     "amount": 3
+    },
+    {
+     "resource": "society",
+     "amount": 3
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_necromancer_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "physics",
+     "amount": 3
+    },
+    {
+     "resource": "society",
+     "amount": 3
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_offspring_drone_feeder",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "society",
+     "amount": 4
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_offspring_drone_feeder_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "society",
+     "amount": 4
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_propagandist",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "unity",
+     "amount": 0.5
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "influence",
+     "amount": 0.15
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_propagandist_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "unity",
+     "amount": 0.5
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "influence",
+     "amount": 0.15
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_ranger",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 5
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_ranger_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [
+    {
+     "resource": "unity",
+     "amount": 5
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_reassigner",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_reassigner_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [],
+   "overlordProduces": [],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_recruiter",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "energy",
+     "amount": 5
+    },
+    {
+     "resource": "unity",
+     "amount": 1
+    }
+   ],
+   "overlordProduces": [],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_recruiter_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "energy",
+     "amount": 5
+    },
+    {
+     "resource": "unity",
+     "amount": 1
+    }
+   ],
+   "overlordProduces": [],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_trader",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "trade",
+     "amount": 7
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "trade",
+     "amount": 7
+    }
+   ],
+   "overlordUpkeep": []
+  },
+  {
+   "id": "overlord_trader_drone",
+   "subjectProduces": [],
+   "subjectUpkeep": [
+    {
+     "resource": "energy",
+     "amount": 7
+    }
+   ],
+   "overlordProduces": [
+    {
+     "resource": "energy",
+     "amount": 7
+    }
+   ],
+   "overlordUpkeep": []
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "resources": [
+  {
+   "id": "alloys",
+   "marketAmount": 25,
+   "marketPrice": 100,
+   "internal": true,
+   "aiWants": 500
+  },
+  {
+   "id": "consumer-goods",
+   "marketAmount": 50,
+   "marketPrice": 100,
+   "internal": true,
+   "aiWants": 500
+  },
+  {
+   "id": "dark-flux",
+   "marketAmount": 5,
+   "marketPrice": 100,
+   "internal": false,
+   "aiWants": 5
+  },
+  {
+   "id": "energy",
+   "marketAmount": 100,
+   "marketPrice": 100,
+   "internal": true,
+   "aiWants": 500
+  },
+  {
+   "id": "food",
+   "marketAmount": 100,
+   "marketPrice": 100,
+   "internal": true,
+   "aiWants": 500
+  },
+  {
+   "id": "lattice-crystals",
+   "marketAmount": 10,
+   "marketPrice": 100,
+   "internal": false,
+   "aiWants": 10
+  },
+  {
+   "id": "living-metal",
+   "marketAmount": 5,
+   "marketPrice": 100,
+   "internal": false,
+   "aiWants": 5
+  },
+  {
+   "id": "minerals",
+   "marketAmount": 100,
+   "marketPrice": 100,
+   "internal": true,
+   "aiWants": 1000
+  },
+  {
+   "id": "nebular-gas",
+   "marketAmount": 10,
+   "marketPrice": 100,
+   "internal": false,
+   "aiWants": 10
+  },
+  {
+   "id": "void-ore",
+   "marketAmount": 5,
+   "marketPrice": 100,
+   "internal": false,
+   "aiWants": 5
+  },
+  {
+   "id": "volatile-particulates",
+   "marketAmount": 10,
+   "marketPrice": 100,
+   "internal": false,
+   "aiWants": 10
+  }
+ ],
+ "constants": [
+  {
+   "marketTradeFeeBase": 0.3,
+   "marketTradeFeeMin": 0.05,
+   "marketFluctuationAboveBasePrice": 1,
+   "marketFluctuationBelowBasePrice": 0.3,
+   "marketMinFluctuationFromBasePrice": -80,
+   "marketMaxFluctuationFromBasePrice": 400,
+   "marketDaysToBasePrice": 1800,
+   "marketFluctuationEpsilon": 0.3,
+   "marketMaxBaseAmounts": 200,
+   "internalMarketDaysToBasePrice": 3,
+   "internalMarketFluctuationMult": 2,
+   "aiMarketBuyMonthsOfCover": 6,
+   "aiMarketSellMaxStockpileShare": 0.3,
+   "aiMinCurrencyToSell": 1000.0,
+   "aiMarketSellStockpileFulfillment": 0.9,
+   "aiMarketSellMonthsToFull": 6,
+   "aiMarketSurplusMonthsOfCover": 24,
+   "aiMarketSurplusBuyFulfillment": 0.5,
+   "aiMarketReserveBuyFulfillment": 0.25,
+   "aiMarketReserveTargetFulfillment": 0.5
+  }
+ ]
+}

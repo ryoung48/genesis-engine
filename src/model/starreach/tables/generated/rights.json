@@ -1,0 +1,968 @@
+{
+ "citizenship": [
+  {
+   "id": "full",
+   "jobCategories": [
+    "ruler",
+    "specialist",
+    "worker"
+   ],
+   "modifiers": []
+  },
+  {
+   "id": "residence",
+   "jobCategories": [
+    "specialist",
+    "worker"
+   ],
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -0.1
+    },
+    {
+     "key": "amenities-use",
+     "value": -0.25
+    },
+    {
+     "key": "political-power",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "slave",
+   "jobCategories": [
+    "worker"
+   ],
+   "modifiers": [
+    {
+     "key": "consumer-goods-upkeep",
+     "value": -0.5
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    },
+    {
+     "key": "happiness",
+     "value": -0.3
+    }
+   ]
+  },
+  {
+   "id": "undesirable",
+   "jobCategories": [],
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -10
+    }
+   ]
+  },
+  {
+   "id": "trophy",
+   "jobCategories": [],
+   "modifiers": []
+  },
+  {
+   "id": "assimilation",
+   "jobCategories": [],
+   "modifiers": []
+  },
+  {
+   "id": "servitude-worker",
+   "jobCategories": [
+    "worker"
+   ],
+   "modifiers": [
+    {
+     "key": "political-power",
+     "value": -1
+    },
+    {
+     "key": "housing-use",
+     "value": -0.5
+    },
+    {
+     "key": "amenities-use",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "servitude-specialist",
+   "jobCategories": [
+    "specialist",
+    "worker"
+   ],
+   "modifiers": [
+    {
+     "key": "political-power",
+     "value": -1
+    },
+    {
+     "key": "housing-use",
+     "value": -0.5
+    },
+    {
+     "key": "amenities-use",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "servitude-any",
+   "jobCategories": [
+    "ruler",
+    "specialist",
+    "worker"
+   ],
+   "modifiers": [
+    {
+     "key": "political-power",
+     "value": -1
+    },
+    {
+     "key": "housing-use",
+     "value": -0.5
+    },
+    {
+     "key": "amenities-use",
+     "value": -0.5
+    }
+   ]
+  }
+ ],
+ "livingStandards": [
+  {
+   "id": "normal",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "shared-burden"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "worker-coop"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "dystopian-society"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "forbids": [],
+   "aiFactor": 1,
+   "modifiers": [
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 1.0
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 0.5
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 0.25
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 0.25
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 5.0
+    },
+    {
+     "key": "political-power:specialist",
+     "value": 2.5
+    },
+    {
+     "key": "political-power:worker",
+     "value": 1.5
+    },
+    {
+     "key": "political-power:civilian",
+     "value": 1.5
+    },
+    {
+     "key": "happiness:ruler",
+     "value": 0.1
+    },
+    {
+     "key": "happiness:specialist",
+     "value": 0.05
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.33
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.2
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "good",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "shared-burden"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "worker-coop"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "dystopian-society"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "forbids": [],
+   "aiFactor": 0,
+   "modifiers": [
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 1.0
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 0.5
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 0.5
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 0.5
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 4
+    },
+    {
+     "key": "political-power:specialist",
+     "value": 3
+    },
+    {
+     "key": "political-power:worker",
+     "value": 2
+    },
+    {
+     "key": "political-power:civilian",
+     "value": 2
+    },
+    {
+     "key": "happiness",
+     "value": 0.05
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.33
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.33
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.33
+    }
+   ]
+  },
+  {
+   "id": "stratified",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "shared-burden"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "worker-coop"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "dystopian-society"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "forbids": [],
+   "aiFactor": 0,
+   "modifiers": [
+    {
+     "key": "happiness:worker",
+     "value": -0.1
+    },
+    {
+     "key": "happiness:civilian",
+     "value": -0.1
+    },
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 1.0
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 0.5
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 0.1
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 0.1
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 8
+    },
+    {
+     "key": "political-power:specialist",
+     "value": 1.25
+    },
+    {
+     "key": "political-power:worker",
+     "value": -0.25
+    },
+    {
+     "key": "political-power:civilian",
+     "value": -0.25
+    },
+    {
+     "key": "happiness:ruler",
+     "value": 0.15
+    },
+    {
+     "key": "happiness:specialist",
+     "value": 0.05
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.33
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.1
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "subsistence",
+   "possible": {
+    "op": "not",
+    "arg": {
+     "op": "or",
+     "args": [
+      {
+       "op": "has-valid-civic",
+       "value": "shared-burden"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "worker-coop"
+      },
+      {
+       "op": "has-valid-civic",
+       "value": "dystopian-society"
+      }
+     ]
+    }
+   },
+   "forbids": [],
+   "aiFactor": 0,
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -0.2
+    },
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 0.5
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 0.25
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 0.05
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 0.05
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 9.5
+    },
+    {
+     "key": "political-power:worker",
+     "value": -0.5
+    },
+    {
+     "key": "political-power:civilian",
+     "value": -1
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.33
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.2
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.1
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "utopian",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-valid-civic",
+       "value": "dystopian-society"
+      }
+     }
+    ]
+   },
+   "forbids": [],
+   "aiFactor": 0,
+   "modifiers": [
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 1.0
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 1.0
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 1.0
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 1.0
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 4
+    },
+    {
+     "key": "political-power:specialist",
+     "value": 4
+    },
+    {
+     "key": "political-power:worker",
+     "value": 4
+    },
+    {
+     "key": "political-power:civilian",
+     "value": 4
+    },
+    {
+     "key": "happiness",
+     "value": 0.2
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "decadent",
+   "possible": {
+    "op": "and",
+    "args": [
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "has-valid-civic",
+        "value": "pleasure-seekers"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-hedonism"
+       }
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-valid-civic",
+         "value": "shared-burden"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "worker-coop"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "dystopian-society"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "forbids": [
+    "slave"
+   ],
+   "aiFactor": 10,
+   "modifiers": [
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 1.33
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 0.66
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 0.33
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 1.33
+    },
+    {
+     "key": "amenities-use",
+     "value": 0.5
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 7
+    },
+    {
+     "key": "political-power:specialist",
+     "value": 2
+    },
+    {
+     "key": "happiness:ruler",
+     "value": 0.2
+    },
+    {
+     "key": "happiness:specialist",
+     "value": 0.2
+    },
+    {
+     "key": "happiness:worker",
+     "value": 0.2
+    },
+    {
+     "key": "happiness:civilian",
+     "value": 0.2
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "shared-burden",
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "shared-burden"
+   },
+   "forbids": [
+    "slave",
+    "servitude-worker",
+    "servitude-specialist",
+    "servitude-any"
+   ],
+   "aiFactor": 1,
+   "modifiers": [
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 0.4
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 0.4
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 0.4
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 0.4
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 3
+    },
+    {
+     "key": "political-power:specialist",
+     "value": 3
+    },
+    {
+     "key": "political-power:worker",
+     "value": 3
+    },
+    {
+     "key": "political-power:civilian",
+     "value": 3
+    },
+    {
+     "key": "happiness",
+     "value": 0.05
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.25
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.25
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.25
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "dystopian-society",
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "dystopian-society"
+   },
+   "forbids": [],
+   "aiFactor": 1,
+   "modifiers": [
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 1.33
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 0.125
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 0.1
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 0.1
+    },
+    {
+     "key": "consumer-goods-upkeep",
+     "value": -0.5
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 10
+    },
+    {
+     "key": "political-power:specialist",
+     "value": -0.25
+    },
+    {
+     "key": "political-power:worker",
+     "value": -0.75
+    },
+    {
+     "key": "political-power:civilian",
+     "value": -1
+    },
+    {
+     "key": "happiness:ruler",
+     "value": 0.25
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.5
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.1
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.1
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "worker-ownership",
+   "possible": {
+    "op": "has-valid-civic",
+    "value": "worker-coop"
+   },
+   "forbids": [
+    "slave",
+    "servitude-worker",
+    "servitude-specialist",
+    "servitude-any"
+   ],
+   "aiFactor": 1,
+   "modifiers": [
+    {
+     "key": "pop-consumer-goods:ruler",
+     "value": 0.5
+    },
+    {
+     "key": "pop-consumer-goods:specialist",
+     "value": 0.5
+    },
+    {
+     "key": "pop-consumer-goods:worker",
+     "value": 0.5
+    },
+    {
+     "key": "pop-consumer-goods:civilian",
+     "value": 0.5
+    },
+    {
+     "key": "political-power:ruler",
+     "value": 3
+    },
+    {
+     "key": "political-power:specialist",
+     "value": 3
+    },
+    {
+     "key": "political-power:worker",
+     "value": 3
+    },
+    {
+     "key": "political-power:civilian",
+     "value": 3
+    },
+    {
+     "key": "pop-trade:ruler",
+     "value": 0.33
+    },
+    {
+     "key": "pop-trade:specialist",
+     "value": 0.33
+    },
+    {
+     "key": "pop-trade:worker",
+     "value": 0.33
+    },
+    {
+     "key": "pop-trade:civilian",
+     "value": 0.33
+    }
+   ]
+  },
+  {
+   "id": "servitude",
+   "possible": {
+    "op": "const",
+    "value": true
+   },
+   "forbids": [],
+   "aiFactor": 0,
+   "modifiers": []
+  }
+ ],
+ "purges": [
+  {
+   "id": "normal",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -10
+    }
+   ],
+   "declineRate": 100,
+   "escapeChance": 0.05
+  },
+  {
+   "id": "neutering",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -0.2
+    }
+   ],
+   "declineRate": 10,
+   "escapeChance": 0.0
+  },
+  {
+   "id": "displacement",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -0.3
+    },
+    {
+     "key": "housing-use",
+     "value": -0.5
+    }
+   ],
+   "declineRate": 25,
+   "escapeChance": 1.0
+  },
+  {
+   "id": "labor-camps",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -10
+    }
+   ],
+   "declineRate": 50,
+   "escapeChance": 0.25
+  },
+  {
+   "id": "processing",
+   "modifiers": [
+    {
+     "key": "happiness",
+     "value": -10
+    }
+   ],
+   "declineRate": 50,
+   "escapeChance": 0.2
+  }
+ ],
+ "constants": [
+  {
+   "resettleUnemployedBaseRate": 10,
+   "autoMigrationMinHabitability": 0.2,
+   "decadentGrowth": {
+    "floor": 0.05,
+    "proportion": 0.25
+   }
+  }
+ ]
+}

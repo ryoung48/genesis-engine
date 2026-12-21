@@ -1,0 +1,2818 @@
+{
+ "fallenTypes": [
+  {
+   "id": "fallen-devout",
+   "personality": "devout",
+   "ethic": "devout",
+   "authority": "autocrat",
+   "civics": [
+    "empire-in-decline",
+    "lethargic-leadership"
+   ],
+   "archetype": "biological",
+   "extraTraitPoints": 3,
+   "weight": 100,
+   "resources": {
+    "minerals": 10000,
+    "energy": 10000,
+    "food": 1000,
+    "influence": 500
+   }
+  },
+  {
+   "id": "fallen-insular",
+   "personality": "insular",
+   "ethic": "insular",
+   "authority": "autocrat",
+   "civics": [
+    "empire-in-decline",
+    "lethargic-leadership"
+   ],
+   "archetype": "biological",
+   "extraTraitPoints": 5,
+   "weight": 100,
+   "resources": {
+    "minerals": 10000,
+    "energy": 10000,
+    "food": 1000,
+    "influence": 500
+   }
+  },
+  {
+   "id": "fallen-machine",
+   "personality": "machine",
+   "ethic": "collective",
+   "authority": "machine-mind",
+   "civics": [
+    "custodian-directives",
+    "machine-remnants"
+   ],
+   "archetype": "machine",
+   "extraTraitPoints": 3,
+   "weight": 100,
+   "resources": {
+    "minerals": 10000,
+    "energy": 10000,
+    "food": 1000,
+    "influence": 500
+   }
+  },
+  {
+   "id": "fallen-open",
+   "personality": "open",
+   "ethic": "open",
+   "authority": "autocrat",
+   "civics": [
+    "empire-in-decline",
+    "lethargic-leadership"
+   ],
+   "archetype": "biological",
+   "extraTraitPoints": 5,
+   "weight": 100,
+   "resources": {
+    "minerals": 10000,
+    "energy": 10000,
+    "food": 1000,
+    "influence": 500
+   }
+  },
+  {
+   "id": "fallen-rational",
+   "personality": "rational",
+   "ethic": "rational",
+   "authority": "autocrat",
+   "civics": [
+    "empire-in-decline",
+    "lethargic-leadership"
+   ],
+   "archetype": "biological",
+   "extraTraitPoints": 3,
+   "weight": 100,
+   "resources": {
+    "minerals": 10000,
+    "energy": 10000,
+    "food": 1000,
+    "influence": 500
+   }
+  }
+ ],
+ "actorDesigns": [
+  {
+   "id": "fallen-devout-avatar",
+   "owner": "fallen-devout",
+   "ship": "fallen-battleship",
+   "section": "fallen_empire_large_warship_torpedo_key",
+   "computer": "computer-line-precognitive",
+   "reactor": "battleship-dark-matter-reactor",
+   "thruster": "battleship-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "psi-jump-drive-1",
+   "weapons": [
+    "arc-emitter-extra-large-2",
+    "arc-emitter-extra-large-2",
+    "energy-torpedo-2",
+    "energy-torpedo-2",
+    "torpedo-3",
+    "torpedo-3",
+    "plasma-medium-3",
+    "plasma-medium-3",
+    "plasma-medium-3",
+    "plasma-medium-3"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-hardener-2",
+    "shield-hardener-2",
+    "shield-booster-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-devout-eternal",
+   "owner": "fallen-devout",
+   "ship": "fallen-titan",
+   "section": "fallen_empire_massive_warship_key",
+   "computer": "computer-artillery-precognitive",
+   "reactor": "titan-dark-matter-reactor",
+   "thruster": "titan-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "psi-jump-drive-1",
+   "weapons": [
+    "titan-laser",
+    "titan-laser",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-medium-3",
+    "plasma-medium-3",
+    "plasma-medium-3",
+    "plasma-medium-3"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "shield-large-6",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-hardener-2",
+    "shield-hardener-2",
+    "shield-hardener-2",
+    "shield-booster-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-devout-zealot",
+   "owner": "fallen-devout",
+   "ship": "fallen-destroyer",
+   "section": "fallen_empire_warship_small_torpedo_key",
+   "computer": "computer-picket-precognitive",
+   "reactor": "destroyer-dark-matter-reactor",
+   "thruster": "destroyer-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "psi-jump-drive-1",
+   "weapons": [
+    "torpedo-3",
+    "torpedo-3",
+    "torpedo-3",
+    "plasma-small-3",
+    "plasma-small-3",
+    "plasma-small-3",
+    "plasma-small-3",
+    "point-defense-3",
+    "point-defense-3",
+    "point-defense-3",
+    "point-defense-3"
+   ],
+   "craft": [],
+   "utilities": [
+    "shield-medium-6",
+    "shield-medium-6",
+    "shield-medium-6",
+    "armor-medium-5",
+    "armor-medium-5",
+    "armor-medium-5",
+    "shield-booster-1",
+    "shield-hardener-2"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-insular-glory",
+   "owner": "fallen-insular",
+   "ship": "fallen-destroyer",
+   "section": "fallen_empire_warship_small_key",
+   "computer": "computer-picket-advanced",
+   "reactor": "",
+   "thruster": "ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "autocannon-small-3",
+    "autocannon-small-3",
+    "autocannon-small-3",
+    "autocannon-small-3",
+    "flak-2",
+    "flak-2",
+    "flak-2",
+    "flak-2"
+   ],
+   "craft": [],
+   "utilities": [
+    "medium-dark-matter-deflector",
+    "medium-dark-matter-deflector",
+    "medium-dark-matter-deflector",
+    "armor-medium-5",
+    "armor-medium-5",
+    "armor-medium-5",
+    "afterburner-2",
+    "armor-hardener-2"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-insular-imperium",
+   "owner": "fallen-insular",
+   "ship": "fallen-titan",
+   "section": "fallen_empire_massive_warship_key",
+   "computer": "computer-artillery-advanced",
+   "reactor": "titan-dark-matter-reactor",
+   "thruster": "titan-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "titan-laser",
+    "titan-laser",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "shield-hardener-1",
+    "shield-hardener-1",
+    "armor-hardener-2",
+    "shield-booster-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-insular-supremacy",
+   "owner": "fallen-insular",
+   "ship": "fallen-battleship",
+   "section": "fallen_empire_large_warship_key",
+   "computer": "computer-line-advanced",
+   "reactor": "battleship-dark-matter-reactor",
+   "thruster": "battleship-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "mass-accelerator-extra-large-2",
+    "mass-accelerator-extra-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-booster-1",
+    "afterburner-2",
+    "armor-hardener-2"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-machine-alpha",
+   "owner": "fallen-machine",
+   "ship": "fallen-titan",
+   "section": "fallen_empire_massive_warship_key",
+   "computer": "computer-artillery-sapient",
+   "reactor": "titan-dark-matter-reactor",
+   "thruster": "titan-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "titan-laser",
+    "archaeo-titan",
+    "laser-large-5",
+    "laser-large-5",
+    "laser-large-5",
+    "laser-large-5",
+    "laser-large-5",
+    "laser-large-5",
+    "laser-large-5",
+    "laser-large-5",
+    "medium-disruptor-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-hardener-1",
+    "shield-hardener-1",
+    "armor-hardener-2",
+    "fire-control-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-machine-beta",
+   "owner": "fallen-machine",
+   "ship": "fallen-battleship",
+   "section": "fallen_empire_large_warship_key",
+   "computer": "computer-line-sapient",
+   "reactor": "battleship-dark-matter-reactor",
+   "thruster": "battleship-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "lance-extra-large-2",
+    "lance-extra-large-2",
+    "laser-large-5",
+    "laser-large-5",
+    "medium-disruptor-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-hardener-1",
+    "shield-hardener-1",
+    "fire-control-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-machine-gamma",
+   "owner": "fallen-machine",
+   "ship": "fallen-destroyer",
+   "section": "fallen_empire_warship_small_key",
+   "computer": "computer-picket-sapient",
+   "reactor": "destroyer-dark-matter-reactor",
+   "thruster": "destroyer-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-small-3",
+    "plasma-small-3",
+    "plasma-small-3",
+    "plasma-small-3",
+    "point-defense-3",
+    "point-defense-3",
+    "point-defense-3",
+    "point-defense-3"
+   ],
+   "craft": [],
+   "utilities": [
+    "medium-dark-matter-deflector",
+    "medium-dark-matter-deflector",
+    "medium-dark-matter-deflector",
+    "armor-medium-5",
+    "armor-medium-5",
+    "armor-medium-5",
+    "shield-hardener-1",
+    "shield-booster-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-open-custodian",
+   "owner": "fallen-open",
+   "ship": "fallen-battleship",
+   "section": "fallen_empire_large_warship_key",
+   "computer": "computer-line-advanced",
+   "reactor": "battleship-dark-matter-reactor",
+   "thruster": "battleship-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "mass-accelerator-extra-large-2",
+    "mass-accelerator-extra-large-2",
+    "laser-large-5",
+    "laser-large-5",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5",
+    "mass-driver-medium-5"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-hardener-1",
+    "shield-hardener-1",
+    "shield-booster-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-open-keeper",
+   "owner": "fallen-open",
+   "ship": "fallen-titan",
+   "section": "fallen_empire_massive_warship_key",
+   "computer": "computer-artillery-advanced",
+   "reactor": "titan-dark-matter-reactor",
+   "thruster": "titan-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "titan-laser",
+    "titan-laser",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "laser-medium-5",
+    "laser-medium-5",
+    "laser-medium-5",
+    "laser-medium-5"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-hardener-1",
+    "shield-hardener-1",
+    "armor-hardener-2",
+    "shield-booster-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-open-overseer",
+   "owner": "fallen-open",
+   "ship": "fallen-destroyer",
+   "section": "fallen_empire_warship_small_key",
+   "computer": "computer-picket-advanced",
+   "reactor": "destroyer-dark-matter-reactor",
+   "thruster": "destroyer-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "kinetic-artillery-large-2",
+    "kinetic-artillery-large-2",
+    "mass-driver-small-5",
+    "mass-driver-small-5",
+    "laser-small-5",
+    "laser-small-5",
+    "point-defense-3",
+    "point-defense-3",
+    "point-defense-3",
+    "point-defense-3"
+   ],
+   "craft": [],
+   "utilities": [
+    "medium-dark-matter-deflector",
+    "medium-dark-matter-deflector",
+    "medium-dark-matter-deflector",
+    "armor-medium-5",
+    "armor-medium-5",
+    "armor-medium-5",
+    "shield-booster-1",
+    "shield-hardener-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-rational-sage",
+   "owner": "fallen-rational",
+   "ship": "fallen-destroyer",
+   "section": "fallen_empire_warship_small_key",
+   "computer": "computer-picket-sapient",
+   "reactor": "destroyer-dark-matter-reactor",
+   "thruster": "destroyer-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "plasma-large-3",
+    "plasma-large-3",
+    "small-disruptor-3",
+    "small-disruptor-3",
+    "small-disruptor-3",
+    "small-disruptor-3",
+    "point-defense-3",
+    "point-defense-3",
+    "point-defense-3",
+    "point-defense-3"
+   ],
+   "craft": [],
+   "utilities": [
+    "medium-dark-matter-deflector",
+    "medium-dark-matter-deflector",
+    "medium-dark-matter-deflector",
+    "armor-medium-5",
+    "armor-medium-5",
+    "armor-medium-5",
+    "shield-booster-1",
+    "shield-hardener-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-rational-savant",
+   "owner": "fallen-rational",
+   "ship": "fallen-titan",
+   "section": "fallen_empire_massive_warship_key",
+   "computer": "computer-artillery-sapient",
+   "reactor": "titan-dark-matter-reactor",
+   "thruster": "titan-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "titan-laser",
+    "titan-laser",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "plasma-large-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-hardener-1",
+    "shield-hardener-1",
+    "armor-hardener-2",
+    "shield-booster-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "fallen-rational-scholar",
+   "owner": "fallen-rational",
+   "ship": "fallen-battleship",
+   "section": "fallen_empire_large_warship_key",
+   "computer": "computer-line-sapient",
+   "reactor": "battleship-dark-matter-reactor",
+   "thruster": "battleship-ship-thruster-5",
+   "sensor": "sensor-4",
+   "ftl": "jump-drive-1",
+   "weapons": [
+    "lance-extra-large-2",
+    "lance-extra-large-2",
+    "plasma-large-3",
+    "plasma-large-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3",
+    "medium-disruptor-3"
+   ],
+   "craft": [
+    "strike-craft-3",
+    "strike-craft-3"
+   ],
+   "utilities": [
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "large-dark-matter-deflector",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "armor-large-5",
+    "shield-hardener-1",
+    "shield-booster-1",
+    "shield-booster-1"
+   ],
+   "hullRegen": 0.1,
+   "armorRegen": 0.1,
+   "rangeMult": 0.2
+  },
+  {
+   "id": "marauder-corvette",
+   "owner": "marauder",
+   "ship": "marauder-corvette",
+   "section": "PIRATE_CORVETTE_MID_S3",
+   "computer": "computer-swarm-basic",
+   "reactor": "reactor-corvette-3",
+   "thruster": "thruster-frigate-3",
+   "sensor": "sensor-2",
+   "ftl": "",
+   "weapons": [
+    "autocannon-small-2",
+    "autocannon-small-2",
+    "autocannon-small-2"
+   ],
+   "craft": [],
+   "utilities": [
+    "shield-small-2",
+    "armor-small-3",
+    "armor-small-3",
+    "afterburner-1",
+    "auto-repair-1"
+   ],
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "rangeMult": 0
+  },
+  {
+   "id": "marauder-cruiser",
+   "owner": "marauder",
+   "ship": "marauder-cruiser",
+   "section": "PIRATE_CRUISER_TEMPLATE",
+   "computer": "computer-line-basic",
+   "reactor": "reactor-cruiser-3",
+   "thruster": "thruster-frigate-3",
+   "sensor": "sensor-2",
+   "ftl": "",
+   "weapons": [
+    "autocannon-small-2",
+    "autocannon-small-2",
+    "autocannon-medium-2",
+    "autocannon-medium-2",
+    "autocannon-large-2"
+   ],
+   "craft": [],
+   "utilities": [
+    "armor-medium-3",
+    "armor-medium-3",
+    "armor-medium-3",
+    "shield-medium-3",
+    "shield-medium-3",
+    "shield-medium-3",
+    "afterburner-1",
+    "auto-repair-1"
+   ],
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "rangeMult": 0
+  },
+  {
+   "id": "marauder-destroyer",
+   "owner": "marauder",
+   "ship": "marauder-destroyer",
+   "section": "PIRATE_DESTROYER_MID_L1S2",
+   "computer": "computer-picket-basic",
+   "reactor": "reactor-destroyer-3",
+   "thruster": "thruster-frigate-3",
+   "sensor": "sensor-2",
+   "ftl": "",
+   "weapons": [
+    "laser-small-3",
+    "laser-small-3",
+    "autocannon-large-3"
+   ],
+   "craft": [],
+   "utilities": [
+    "armor-medium-3",
+    "armor-medium-3",
+    "shield-medium-3",
+    "afterburner-1",
+    "auto-repair-1"
+   ],
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "rangeMult": 0
+  },
+  {
+   "id": "marauder-galleon",
+   "owner": "marauder",
+   "ship": "marauder-galleon",
+   "section": "pirate_galleon_key",
+   "computer": "computer-artillery-basic",
+   "reactor": "reactor-colossus-3",
+   "thruster": "thruster-frigate-3",
+   "sensor": "sensor-2",
+   "ftl": "",
+   "weapons": [
+    "autocannon-small-2",
+    "torpedo-3",
+    "mass-driver-large-3",
+    "mass-driver-large-3",
+    "mass-driver-large-3",
+    "mass-driver-large-3",
+    "laser-large-3",
+    "laser-large-3",
+    "laser-large-3",
+    "laser-large-3",
+    "flak-1",
+    "flak-1",
+    "flak-1"
+   ],
+   "craft": [],
+   "utilities": [
+    "armor-large-3",
+    "armor-large-3",
+    "armor-large-3",
+    "armor-large-3",
+    "armor-large-3",
+    "armor-large-3",
+    "shield-large-3",
+    "shield-large-3",
+    "shield-large-3",
+    "shield-large-3",
+    "auto-repair-1"
+   ],
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "rangeMult": 0
+  }
+ ],
+ "fallenFleets": [
+  {
+   "type": "fallen-machine",
+   "ship": "fallen-machine-alpha",
+   "weight": 0.1,
+   "max": 1
+  },
+  {
+   "type": "fallen-machine",
+   "ship": "fallen-machine-beta",
+   "weight": 1,
+   "max": 0
+  },
+  {
+   "type": "fallen-machine",
+   "ship": "fallen-machine-gamma",
+   "weight": 4,
+   "max": 0
+  },
+  {
+   "type": "fallen-rational",
+   "ship": "fallen-rational-savant",
+   "weight": 0.1,
+   "max": 1
+  },
+  {
+   "type": "fallen-rational",
+   "ship": "fallen-rational-scholar",
+   "weight": 1,
+   "max": 0
+  },
+  {
+   "type": "fallen-rational",
+   "ship": "fallen-rational-sage",
+   "weight": 4,
+   "max": 0
+  },
+  {
+   "type": "fallen-devout",
+   "ship": "fallen-devout-eternal",
+   "weight": 0.1,
+   "max": 1
+  },
+  {
+   "type": "fallen-devout",
+   "ship": "fallen-devout-avatar",
+   "weight": 1,
+   "max": 0
+  },
+  {
+   "type": "fallen-devout",
+   "ship": "fallen-devout-zealot",
+   "weight": 4,
+   "max": 0
+  },
+  {
+   "type": "fallen-insular",
+   "ship": "fallen-insular-imperium",
+   "weight": 0.1,
+   "max": 1
+  },
+  {
+   "type": "fallen-insular",
+   "ship": "fallen-insular-supremacy",
+   "weight": 1,
+   "max": 0
+  },
+  {
+   "type": "fallen-insular",
+   "ship": "fallen-insular-glory",
+   "weight": 4,
+   "max": 0
+  },
+  {
+   "type": "fallen-open",
+   "ship": "fallen-open-keeper",
+   "weight": 0.1,
+   "max": 1
+  },
+  {
+   "type": "fallen-open",
+   "ship": "fallen-open-custodian",
+   "weight": 1,
+   "max": 0
+  },
+  {
+   "type": "fallen-open",
+   "ship": "fallen-open-overseer",
+   "weight": 4,
+   "max": 0
+  }
+ ],
+ "designSections": [
+  {
+   "id": "PIRATE_CORVETTE_MID_S3",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "small",
+    "small",
+    "small"
+   ],
+   "utility": {
+    "small": 3,
+    "medium": 0,
+    "large": 0,
+    "aux": 2
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  },
+  {
+   "id": "PIRATE_CRUISER_TEMPLATE",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "large",
+    "medium",
+    "medium",
+    "small",
+    "small"
+   ],
+   "utility": {
+    "small": 0,
+    "medium": 6,
+    "large": 0,
+    "aux": 2
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  },
+  {
+   "id": "PIRATE_DESTROYER_MID_L1S2",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "large",
+    "small",
+    "small"
+   ],
+   "utility": {
+    "small": 0,
+    "medium": 3,
+    "large": 0,
+    "aux": 2
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  },
+  {
+   "id": "fallen_empire_large_warship_key",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "hangar",
+    "hangar",
+    "large",
+    "large",
+    "large",
+    "large",
+    "medium",
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "utility": {
+    "small": 0,
+    "medium": 0,
+    "large": 8,
+    "aux": 3
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  },
+  {
+   "id": "fallen_empire_large_warship_torpedo_key",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "hangar",
+    "hangar",
+    "large",
+    "large",
+    "launcher",
+    "launcher",
+    "launcher",
+    "launcher",
+    "medium",
+    "medium",
+    "medium",
+    "medium"
+   ],
+   "utility": {
+    "small": 0,
+    "medium": 0,
+    "large": 8,
+    "aux": 3
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  },
+  {
+   "id": "fallen_empire_massive_warship_key",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "titanic",
+    "titanic",
+    "large",
+    "large",
+    "large",
+    "large",
+    "large",
+    "large",
+    "large",
+    "large",
+    "medium",
+    "medium",
+    "medium",
+    "medium",
+    "hangar",
+    "hangar",
+    "hangar",
+    "hangar"
+   ],
+   "utility": {
+    "small": 0,
+    "medium": 0,
+    "large": 20,
+    "aux": 4
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  },
+  {
+   "id": "fallen_empire_warship_small_key",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "large",
+    "large",
+    "small",
+    "small",
+    "small",
+    "small",
+    "point-defense",
+    "point-defense",
+    "point-defense",
+    "point-defense"
+   ],
+   "utility": {
+    "small": 0,
+    "medium": 6,
+    "large": 0,
+    "aux": 2
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  },
+  {
+   "id": "fallen_empire_warship_small_torpedo_key",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "launcher",
+    "launcher",
+    "launcher",
+    "small",
+    "small",
+    "small",
+    "small",
+    "point-defense",
+    "point-defense",
+    "point-defense",
+    "point-defense"
+   ],
+   "utility": {
+    "small": 0,
+    "medium": 6,
+    "large": 0,
+    "aux": 2
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  },
+  {
+   "id": "pirate_galleon_key",
+   "hull": "battleship",
+   "position": "mid",
+   "weapons": [
+    "small",
+    "launcher",
+    "large",
+    "large",
+    "large",
+    "large",
+    "large",
+    "large",
+    "large",
+    "large",
+    "point-defense",
+    "point-defense",
+    "point-defense"
+   ],
+   "utility": {
+    "small": 0,
+    "medium": 0,
+    "large": 10,
+    "aux": 1
+   },
+   "cost": {},
+   "prerequisites": [],
+   "roles": []
+  }
+ ],
+ "designWeapons": [
+  {
+   "id": "archaeo-titan",
+   "line": "archaeo-titan",
+   "size": "titanic",
+   "damageType": "energy",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500.0
+   },
+   "power": -500.0,
+   "minDamage": 5000.0,
+   "maxDamage": 10000.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.75,
+   "armorPenetration": 0.0,
+   "cooldown": 90.0,
+   "accuracy": 0.85,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 125.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "medium-disruptor-3",
+   "line": "disruptor",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 65.0,
+    "lattice-crystals": 0.938
+   },
+   "power": -39.0,
+   "minDamage": 1.0,
+   "maxDamage": 48.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.25,
+   "shieldPenetration": 0.7,
+   "armorDamage": 1.0,
+   "armorPenetration": 0.7,
+   "cooldown": 24.0,
+   "accuracy": 1.0,
+   "tracking": 0.35,
+   "projectileHealth": 0.0,
+   "range": 40.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "small-disruptor-3",
+   "line": "disruptor",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 26.0,
+    "lattice-crystals": 0.375
+   },
+   "power": -17.0,
+   "minDamage": 1.0,
+   "maxDamage": 19.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.25,
+   "shieldPenetration": 0.7,
+   "armorDamage": 1.0,
+   "armorPenetration": 0.7,
+   "cooldown": 16.0,
+   "accuracy": 1.0,
+   "tracking": 0.6,
+   "projectileHealth": 0.0,
+   "range": 30.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "titan-laser",
+   "line": "titan-laser",
+   "size": "titanic",
+   "damageType": "energy",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 500.0,
+    "lattice-crystals": 22.0
+   },
+   "power": -500.0,
+   "minDamage": 5000.0,
+   "maxDamage": 10000.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.75,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 180.0,
+   "accuracy": 0.85,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 250.0,
+   "roles": [
+    "artillery"
+   ]
+  }
+ ],
+ "designUtilities": [
+  {
+   "id": "battleship-dark-matter-reactor",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 608,
+    "dark-flux": 8
+   },
+   "power": 2000,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 6,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "battleship-ship-thruster-5",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 96,
+    "dark-flux": 8
+   },
+   "power": -240,
+   "value": 1.25,
+   "regen": 0,
+   "evasion": 0.08,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "destroyer-dark-matter-reactor",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 152,
+    "dark-flux": 2
+   },
+   "power": 550,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 6,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "destroyer-ship-thruster-5",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 24,
+    "dark-flux": 2
+   },
+   "power": -60,
+   "value": 1.25,
+   "regen": 0,
+   "evasion": 0.16,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "large-dark-matter-deflector",
+   "kind": "shield",
+   "slot": "large",
+   "hull": "titan",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 170,
+    "dark-flux": 1
+   },
+   "power": -220,
+   "value": 2925,
+   "regen": 8.125,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.05,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "medium-dark-matter-deflector",
+   "kind": "shield",
+   "slot": "medium",
+   "hull": "destroyer",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 68,
+    "dark-flux": 0.5
+   },
+   "power": -110,
+   "value": 975,
+   "regen": 4.06,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.05,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "ship-thruster-5",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 12,
+    "dark-flux": 1
+   },
+   "power": -30,
+   "value": 1.25,
+   "regen": 0,
+   "evasion": 0.2,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "titan-dark-matter-reactor",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 1215,
+    "dark-flux": 16
+   },
+   "power": 4200,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 6,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "titan-ship-thruster-5",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 0,
+   "prerequisites": [],
+   "cost": {
+    "alloys": 192,
+    "dark-flux": 16
+   },
+   "power": -480,
+   "value": 1.25,
+   "regen": 0,
+   "evasion": 0.04,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  }
+ ],
+ "shipClasses": [
+  {
+   "id": "ancient-defender",
+   "group": "monster",
+   "hull": "destroyer",
+   "hp": 5000,
+   "speed": 0.0,
+   "navalSize": 10,
+   "evasionAdd": 0,
+   "armorAdd": 0
+  },
+  {
+   "id": "ancient-guardian",
+   "group": "monster",
+   "hull": "battleship",
+   "hp": 20000,
+   "speed": 0.0,
+   "navalSize": 40,
+   "evasionAdd": 0,
+   "armorAdd": 0
+  },
+  {
+   "id": "ancient-sentinel",
+   "group": "monster",
+   "hull": "corvette",
+   "hp": 1250,
+   "speed": 0.0,
+   "navalSize": 5,
+   "evasionAdd": 0,
+   "armorAdd": 0
+  },
+  {
+   "id": "ancient-vault",
+   "group": "monster",
+   "hull": "titan",
+   "hp": 50000,
+   "speed": 0.0,
+   "navalSize": 100,
+   "evasionAdd": 0,
+   "armorAdd": 0
+  },
+  {
+   "id": "ancient-warden",
+   "group": "monster",
+   "hull": "cruiser",
+   "hp": 10000,
+   "speed": 0.0,
+   "navalSize": 20,
+   "evasionAdd": 0,
+   "armorAdd": 0
+  },
+  {
+   "id": "dimensional-large",
+   "group": "crisis-dimensional",
+   "hull": "battleship",
+   "hp": 4800,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 15,
+   "armorAdd": 0
+  },
+  {
+   "id": "dimensional-medium",
+   "group": "crisis-dimensional",
+   "hull": "cruiser",
+   "hp": 2400,
+   "speed": 120,
+   "navalSize": 20,
+   "evasionAdd": 25,
+   "armorAdd": 0
+  },
+  {
+   "id": "dimensional-small",
+   "group": "crisis-dimensional",
+   "hull": "destroyer",
+   "hp": 1200,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 20,
+   "armorAdd": 0
+  },
+  {
+   "id": "fallen-battleship",
+   "group": "fallen",
+   "hull": "battleship",
+   "hp": 10000,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 10,
+   "armorAdd": 0
+  },
+  {
+   "id": "fallen-destroyer",
+   "group": "fallen",
+   "hull": "destroyer",
+   "hp": 2000,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 50,
+   "armorAdd": 0
+  },
+  {
+   "id": "fallen-titan",
+   "group": "fallen",
+   "hull": "titan",
+   "hp": 40000,
+   "speed": 100,
+   "navalSize": 120,
+   "evasionAdd": 2,
+   "armorAdd": 0
+  },
+  {
+   "id": "grand-dragon",
+   "group": "monster",
+   "hull": "titan",
+   "hp": 150000,
+   "speed": 160,
+   "navalSize": 200,
+   "evasionAdd": 25,
+   "armorAdd": 100000
+  },
+  {
+   "id": "graygoo-factory",
+   "group": "crisis-gray-goo",
+   "hull": "titan",
+   "hp": 100000,
+   "speed": 0.0,
+   "navalSize": 160,
+   "evasionAdd": 0,
+   "armorAdd": 50000
+  },
+  {
+   "id": "graygoo-interdictor",
+   "group": "crisis-gray-goo",
+   "hull": "cruiser",
+   "hp": 2400,
+   "speed": 140,
+   "navalSize": 20,
+   "evasionAdd": 20,
+   "armorAdd": 0
+  },
+  {
+   "id": "graygoo-mothership",
+   "group": "crisis-gray-goo",
+   "hull": "titan",
+   "hp": 30000,
+   "speed": 120,
+   "navalSize": 80,
+   "evasionAdd": 10,
+   "armorAdd": 0
+  },
+  {
+   "id": "infinity-machine",
+   "group": "monster",
+   "hull": "titan",
+   "hp": 50000,
+   "speed": 80,
+   "navalSize": 200,
+   "evasionAdd": 35,
+   "armorAdd": 20000
+  },
+  {
+   "id": "machine-large",
+   "group": "crisis-machine",
+   "hull": "battleship",
+   "hp": 2000,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 10,
+   "armorAdd": 0
+  },
+  {
+   "id": "machine-small",
+   "group": "crisis-machine",
+   "hull": "destroyer",
+   "hp": 800,
+   "speed": 120,
+   "navalSize": 10,
+   "evasionAdd": 25,
+   "armorAdd": 0
+  },
+  {
+   "id": "marauder-corvette",
+   "group": "marauder",
+   "hull": "corvette",
+   "hp": 350,
+   "speed": 160,
+   "navalSize": 5,
+   "evasionAdd": 60,
+   "armorAdd": 200
+  },
+  {
+   "id": "marauder-cruiser",
+   "group": "marauder",
+   "hull": "cruiser",
+   "hp": 2000,
+   "speed": 140,
+   "navalSize": 20,
+   "evasionAdd": 10,
+   "armorAdd": 1300
+  },
+  {
+   "id": "marauder-destroyer",
+   "group": "marauder",
+   "hull": "destroyer",
+   "hp": 700,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 25,
+   "armorAdd": 500
+  },
+  {
+   "id": "marauder-galleon",
+   "group": "marauder",
+   "hull": "battleship",
+   "hp": 40000,
+   "speed": 80,
+   "navalSize": 40,
+   "evasionAdd": 35,
+   "armorAdd": 0
+  },
+  {
+   "id": "queen-harrier",
+   "group": "crisis-synth-queen",
+   "hull": "destroyer",
+   "hp": 800,
+   "speed": 160,
+   "navalSize": 10,
+   "evasionAdd": 75,
+   "armorAdd": 0
+  },
+  {
+   "id": "queen-royal-guard",
+   "group": "crisis-synth-queen",
+   "hull": "battleship",
+   "hp": 22500,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 10,
+   "armorAdd": 0
+  },
+  {
+   "id": "queen-titan",
+   "group": "crisis-synth-queen",
+   "hull": "titan",
+   "hp": 1750000,
+   "speed": 120,
+   "navalSize": 640,
+   "evasionAdd": 5,
+   "armorAdd": 1250000
+  },
+  {
+   "id": "relic",
+   "group": "monster",
+   "hull": "titan",
+   "hp": 20000,
+   "speed": 100,
+   "navalSize": 250,
+   "evasionAdd": 2,
+   "armorAdd": 5000
+  },
+  {
+   "id": "swarm-carrier",
+   "group": "crisis-swarm",
+   "hull": "battleship",
+   "hp": 4800,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 5,
+   "armorAdd": 3000
+  },
+  {
+   "id": "swarm-large",
+   "group": "crisis-swarm",
+   "hull": "battleship",
+   "hp": 4800,
+   "speed": 100,
+   "navalSize": 40,
+   "evasionAdd": 5,
+   "armorAdd": 3000
+  },
+  {
+   "id": "swarm-small",
+   "group": "crisis-swarm",
+   "hull": "destroyer",
+   "hp": 200,
+   "speed": 140,
+   "navalSize": 10,
+   "evasionAdd": 65,
+   "armorAdd": 1000
+  }
+ ],
+ "crisisTypes": [
+  {
+   "id": "swarm",
+   "weight": 10,
+   "archetype": "biological",
+   "group": "crisis-swarm",
+   "mix": [
+    {
+     "ship": "swarm-large",
+     "weight": 1
+    },
+    {
+     "ship": "swarm-carrier",
+     "weight": 1
+    },
+    {
+     "ship": "swarm-small",
+     "weight": 4
+    }
+   ],
+   "trigger": "end-game",
+   "hook": "",
+   "layout": "system",
+   "reinforce": "home",
+   "harm": "conquer",
+   "victory": "fleets",
+   "techTier": 5
+  },
+  {
+   "id": "machine",
+   "weight": 10,
+   "archetype": "machine",
+   "group": "crisis-machine",
+   "mix": [
+    {
+     "ship": "machine-large",
+     "weight": 1
+    },
+    {
+     "ship": "machine-small",
+     "weight": 4
+    }
+   ],
+   "trigger": "end-game",
+   "hook": "",
+   "layout": "system",
+   "reinforce": "home",
+   "harm": "conquer",
+   "victory": "fleets",
+   "techTier": 5
+  },
+  {
+   "id": "dimensional",
+   "weight": 8,
+   "archetype": "biological",
+   "group": "crisis-dimensional",
+   "mix": [
+    {
+     "ship": "dimensional-large",
+     "weight": 1
+    },
+    {
+     "ship": "dimensional-medium",
+     "weight": 2
+    },
+    {
+     "ship": "dimensional-small",
+     "weight": 4
+    }
+   ],
+   "trigger": "end-game",
+   "hook": "",
+   "layout": "system",
+   "reinforce": "home",
+   "harm": "conquer",
+   "victory": "fleets",
+   "techTier": 5
+  },
+  {
+   "id": "synth-queen",
+   "weight": 10,
+   "archetype": "machine",
+   "group": "crisis-synth-queen",
+   "mix": [
+    {
+     "ship": "queen-harrier",
+     "weight": 9
+    },
+    {
+     "ship": "queen-royal-guard",
+     "weight": 2
+    }
+   ],
+   "trigger": "end-game",
+   "hook": "",
+   "layout": "queen",
+   "reinforce": "none",
+   "harm": "storm",
+   "victory": "fleets",
+   "techTier": 5
+  },
+  {
+   "id": "gray-goo",
+   "weight": 0,
+   "archetype": "machine",
+   "group": "crisis-gray-goo",
+   "mix": [],
+   "trigger": "lcluster-hook",
+   "hook": "gray-tempest",
+   "layout": "lcluster",
+   "reinforce": "gates",
+   "harm": "devastate",
+   "victory": "factory",
+   "techTier": 3
+  }
+ ],
+ "marauderClans": [
+  {
+   "id": "clan-1",
+   "clan": 1,
+   "ethicWeights": {
+    "martial": 2,
+    "insular": 1
+   },
+   "civics": [
+    "anarcho-tribalism"
+   ],
+   "traits": [
+    "extremely-adaptive",
+    "rapid-breeders",
+    "nomadic",
+    "quarrelsome",
+    "deviants"
+   ],
+   "fleet": [
+    {
+     "ship": "marauder-galleon",
+     "count": 3
+    },
+    {
+     "ship": "marauder-destroyer",
+     "count": 20
+    },
+    {
+     "ship": "marauder-corvette",
+     "count": 34
+    },
+    {
+     "ship": "marauder-cruiser",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "id": "clan-2",
+   "clan": 2,
+   "ethicWeights": {
+    "martial": 2,
+    "insular": 1
+   },
+   "civics": [
+    "anarcho-tribalism"
+   ],
+   "traits": [
+    "extremely-adaptive",
+    "rapid-breeders",
+    "nomadic",
+    "quarrelsome",
+    "deviants"
+   ],
+   "fleet": [
+    {
+     "ship": "marauder-galleon",
+     "count": 3
+    },
+    {
+     "ship": "marauder-destroyer",
+     "count": 20
+    },
+    {
+     "ship": "marauder-corvette",
+     "count": 34
+    },
+    {
+     "ship": "marauder-cruiser",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "id": "clan-3",
+   "clan": 3,
+   "ethicWeights": {
+    "devout": 2,
+    "insular": 1
+   },
+   "civics": [
+    "anarcho-tribalism"
+   ],
+   "traits": [
+    "extremely-adaptive",
+    "rapid-breeders",
+    "nomadic",
+    "quarrelsome",
+    "deviants"
+   ],
+   "fleet": [
+    {
+     "ship": "marauder-galleon",
+     "count": 3
+    },
+    {
+     "ship": "marauder-destroyer",
+     "count": 28
+    },
+    {
+     "ship": "marauder-corvette",
+     "count": 44
+    },
+    {
+     "ship": "marauder-cruiser",
+     "count": 16
+    }
+   ]
+  }
+ ],
+ "marauders": {
+  "tributes": [
+   {
+    "maxIncome": 50,
+    "cost": 250,
+    "raidedCost": 500,
+    "hitEnergy": 200,
+    "hitMinerals": 200,
+    "hitFood": 50
+   },
+   {
+    "maxIncome": 100,
+    "cost": 500,
+    "raidedCost": 1000,
+    "hitEnergy": 300,
+    "hitMinerals": 300,
+    "hitFood": 100
+   },
+   {
+    "maxIncome": 150,
+    "cost": 1000,
+    "raidedCost": 2000,
+    "hitEnergy": 500,
+    "hitMinerals": 500,
+    "hitFood": 150
+   },
+   {
+    "maxIncome": 200,
+    "cost": 1500,
+    "raidedCost": 3000,
+    "hitEnergy": 700,
+    "hitMinerals": 700,
+    "hitFood": 200
+   },
+   {
+    "maxIncome": 250,
+    "cost": 2000,
+    "raidedCost": 4000,
+    "hitEnergy": 900,
+    "hitMinerals": 900,
+    "hitFood": 250
+   },
+   {
+    "maxIncome": 1000000000,
+    "cost": 2500,
+    "raidedCost": 5000,
+    "hitEnergy": 1100,
+    "hitMinerals": 1100,
+    "hitFood": 300
+   }
+  ],
+  "raidFleets": [
+   {
+    "beforeYear": 40,
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 6
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 4
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "beforeYear": 60,
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 12
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 6
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "beforeYear": 80,
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 18
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 10
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "beforeYear": 1000000000,
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 24
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 14
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 4
+     }
+    ]
+   }
+  ],
+  "mercenaries": [
+   {
+    "id": "large",
+    "allow": 9000,
+    "cost": 9000,
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 16
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 8
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 6
+     }
+    ]
+   },
+   {
+    "id": "medium",
+    "allow": 6500,
+    "cost": 6500,
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 12
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 6
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "id": "small",
+    "allow": 4000,
+    "cost": 4000,
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 8
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 4
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 2
+     }
+    ]
+   }
+  ],
+  "khanFleets": {
+   "first": [
+    {
+     "ship": "marauder-corvette",
+     "count": 12
+    },
+    {
+     "ship": "marauder-destroyer",
+     "count": 9
+    },
+    {
+     "ship": "marauder-cruiser",
+     "count": 4
+    },
+    {
+     "ship": "marauder-galleon",
+     "count": 1
+    }
+   ],
+   "second": [
+    {
+     "ship": "marauder-corvette",
+     "count": 12
+    },
+    {
+     "ship": "marauder-destroyer",
+     "count": 9
+    },
+    {
+     "ship": "marauder-cruiser",
+     "count": 4
+    },
+    {
+     "ship": "marauder-galleon",
+     "count": 1
+    }
+   ],
+   "marauder": [
+    {
+     "ship": "marauder-corvette",
+     "count": 11
+    },
+    {
+     "ship": "marauder-destroyer",
+     "count": 5
+    },
+    {
+     "ship": "marauder-cruiser",
+     "count": 4
+    },
+    {
+     "ship": "marauder-galleon",
+     "count": 1
+    }
+   ]
+  },
+  "garrisonFleet": [
+   {
+    "ship": "marauder-corvette",
+    "count": 22
+   },
+   {
+    "ship": "marauder-destroyer",
+    "count": 14
+   },
+   {
+    "ship": "marauder-cruiser",
+    "count": 8
+   }
+  ],
+  "auxiliaries": [
+   {
+    "id": "small",
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 6
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 2
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "id": "medium",
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 11
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 5
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 4
+     },
+     {
+      "ship": "marauder-galleon",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "id": "large",
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 15
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 8
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 5
+     },
+     {
+      "ship": "marauder-galleon",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "id": "very-large",
+    "fleet": [
+     {
+      "ship": "marauder-corvette",
+      "count": 16
+     },
+     {
+      "ship": "marauder-destroyer",
+      "count": 12
+     },
+     {
+      "ship": "marauder-cruiser",
+      "count": 8
+     },
+     {
+      "ship": "marauder-galleon",
+      "count": 1
+     }
+    ]
+   }
+  ]
+ },
+ "grayGoo": {
+  "fleet": [
+   {
+    "ship": "graygoo-mothership",
+    "count": 1
+   },
+   {
+    "ship": "graygoo-interdictor",
+    "count": 5
+   }
+  ],
+  "roamers": [
+   {
+    "mothershipAboveDifficulty": 1,
+    "interdictors": 3
+   },
+   {
+    "mothershipAboveDifficulty": 2,
+    "interdictors": 3
+   },
+   {
+    "mothershipAboveDifficulty": 2,
+    "interdictors": 3
+   },
+   {
+    "mothershipAboveDifficulty": 2,
+    "interdictors": 3
+   },
+   {
+    "mothershipAboveDifficulty": 2,
+    "interdictors": 3
+   },
+   {
+    "mothershipAboveDifficulty": 3,
+    "interdictors": 3
+   },
+   {
+    "mothershipAboveDifficulty": 3,
+    "interdictors": 3
+   }
+  ],
+  "garrisonFleets": 4,
+  "waveDays": 3600,
+  "factoryReinforceFleets": 3
+ },
+ "modifiers": [
+  {
+   "id": "base",
+   "values": [
+    {
+     "key": "starbase-upkeep",
+     "value": -0.5
+    },
+    {
+     "key": "ship-upkeep",
+     "value": -0.5
+    },
+    {
+     "key": "naval-cap",
+     "value": 1000
+    },
+    {
+     "key": "stockpile-cap",
+     "value": 100000
+    }
+   ]
+  },
+  {
+   "id": "decadence",
+   "values": [
+    {
+     "key": "job-output:all",
+     "value": -0.66
+    },
+    {
+     "key": "weapon-damage",
+     "value": -0.25
+    },
+    {
+     "key": "ship-hull",
+     "value": -0.25
+    },
+    {
+     "key": "ship-armor",
+     "value": -0.25
+    },
+    {
+     "key": "ship-shield",
+     "value": -0.25
+    }
+   ]
+  },
+  {
+   "id": "crisis",
+   "values": [
+    {
+     "key": "purge-speed",
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "midGameStartDefault": 100,
+   "endGameStartDefault": 200,
+   "decadenceStart": 20,
+   "decadenceChance": 0.5,
+   "decadenceIncrease": 2,
+   "decadenceMax": 100,
+   "fallenEmpireRepeatableTechs": 10,
+   "techCostMultFallenEmpire": 2,
+   "fallenEmpireStrengthScaleDefault": 1.0,
+   "crisisThreatThresholdUpper": 100,
+   "crisisThreatThresholdLower": 10,
+   "crisisMilitaryPowerMultDefault": 1.5,
+   "crisisMilitaryPowerMultCrisisFighter": 0.6,
+   "crisisMilitaryPowerMultInhabitedSystem": 0.5,
+   "crisisMilitaryPowerMultOwnSystem": 0.33,
+   "crisisMilitaryPowerMultDesperation": 0.1,
+   "crisisNavySizeLimit": 100,
+   "antiCrisisNavySizeLimit": 50,
+   "wormholeMinJumps": 6,
+   "actorStockFloor": 10000,
+   "plunderEnergy": 500,
+   "plunderMineralsPerPlanet": 50,
+   "crisisReinforceFleets": 3,
+   "awakenedFleetMax": 10,
+   "fallenTechTier": 5,
+   "marauderTechTier": 2,
+   "guardianTechTier": 4,
+   "borderJumps": 3,
+   "crisisSpawnFleets": 10,
+   "crisisReinforceDays": 360,
+   "crisisEarlyYears": 25,
+   "crisisRegularYears": 50,
+   "sleepersMeanYears": 50,
+   "sleepersOwnPower": 60000,
+   "sleepersRivalPower": 70000,
+   "sleepersFederationPower": 90000,
+   "sleepersStrongPower": 120000,
+   "sleepersStrongFactor": 0.5,
+   "sleepersTwoFactor": 1.5,
+   "sleepersThreeFactor": 2.0,
+   "sleepersManyFactor": 2.5,
+   "sleepersFallenWorldFactor": 0.1,
+   "guardianSystemMinJumps": 4,
+   "difficulty": 2,
+   "randomFleetSizeUnit": 2,
+   "raidStartYears": 25,
+   "raidPulseWeight": 30,
+   "raidPulseNoneWeight": 60,
+   "raidCooldownDays": 600,
+   "recentlyRaidedDays": 1800,
+   "raidWithdrawDays": 20,
+   "raidKillDays": 360,
+   "raidRetreatPowers": [
+    1500,
+    2500,
+    3500,
+    6500
+   ],
+   "raidPopsKilled": 2,
+   "raidServitorPopsKilled": 4,
+   "raidPopsCeiling": 100,
+   "contactSpreadMonths": 160,
+   "hireRaidMinYears": 50,
+   "hireRaidMinEnergy": 5000,
+   "hireRaidWeight": 3,
+   "hireRaidNoneWeight": 110,
+   "raidCost": 3000,
+   "hiredRaidTargetDays": 7200,
+   "mercMinMidYears": -10,
+   "mercMinEnergy": 6000,
+   "mercFleetWeight": 10,
+   "mercNoneWeight": 100,
+   "mercContractDays": 1800,
+   "mercHirerCooldownDays": 1800,
+   "mercRebuildDays": 300,
+   "mercRebuildRandomDays": 100,
+   "mercAvailableMidYears": 0,
+   "mercAvailableWeight": 30,
+   "mercAvailableNoneWeight": 80,
+   "khanFleetPowerCaps": [
+    100000,
+    250000,
+    450000,
+    600000,
+    1000000
+   ],
+   "khanCapBaseDifficulty": 2,
+   "khanMeanYears": 100,
+   "khanMidYears": 3,
+   "khanLateYears": 50,
+   "khanLateFactor": 0.66,
+   "khanPairFactor": 1.5,
+   "khanTrioFactor": 2.0,
+   "khanReinforceFirstDays": 180,
+   "khanReinforceDays": 340,
+   "khanReturnDays": 180,
+   "khanReturnRandomDays": 180,
+   "khanSplinterDays": 200,
+   "khanSplinterRandomDays": 100,
+   "khanOldAgeDays": 10800,
+   "khanOldAgeRandomDays": 5000,
+   "khanNoDieDays": 7200,
+   "khanOtherDeathChance": 0.02,
+   "satrapyMeanYears": 5,
+   "satrapyMinLost": 2,
+   "satrapyLostHalf": 10,
+   "satrapyLostTenth": 20,
+   "satrapyAuxiliaryDays": 400,
+   "satrapyAuxiliaryRandomDays": 400,
+   "satrapyAuxiliarySmall": 100,
+   "satrapyAuxiliaryMedium": 200,
+   "satrapyAuxiliaryLarge": 300,
+   "diadochiWeight": 60,
+   "khanateWeight": 10,
+   "federationWeight": 10,
+   "oldWaysWeight": 10,
+   "diadochiMinPlanets": 6,
+   "federationMinSatrapies": 2,
+   "diadochiSmallPlanets": 10,
+   "diadochiSmallSystems": 4,
+   "successorGrant": 20000,
+   "successorInfluence": 1000,
+   "wihRivalMeanYears": 5,
+   "wihWarMeanYears": 1,
+   "wihNoWarsDays": 3600,
+   "wihTimerDays": 720,
+   "wihMinFleetPower": 60000,
+   "wihSideWeight": 100,
+   "wihNeighbourFactor": 5,
+   "wihNearFactor": 2,
+   "wihNearJumps": 2,
+   "startingFleetSize": 200,
+   "secondFleetChanceBase": 1,
+   "secondFleetChancePerDifficulty": 25,
+   "thirdFleetChancePerDifficulty": 15,
+   "awakeningMultiplierBase": 0.5,
+   "awakeningMultiplierPerDifficulty": 0.25,
+   "capitalPops": 94,
+   "servantPops": 94
+  }
+ ]
+}

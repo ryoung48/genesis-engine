@@ -1,0 +1,1440 @@
+{
+ "classes": [
+  {
+   "id": "ai-world",
+   "minDistanceFromSun": 40,
+   "maxDistanceFromSun": 1000,
+   "spawnOdds": 0,
+   "extraOrbitSize": 1,
+   "extraPlanetCount": 2,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": false,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": [
+    {
+     "key": "bombard-damage",
+     "value": -0.75
+    }
+   ]
+  },
+  {
+   "id": "ark",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "planetSize": {
+    "min": 9,
+    "max": 9
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "ark",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 0.4
+    }
+   ]
+  },
+  {
+   "id": "asteroid",
+   "spawnOdds": 10,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 5,
+    "max": 5
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": true,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "barren",
+   "minDistanceFromSun": 40,
+   "maxDistanceFromSun": 200,
+   "spawnOdds": 10,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 30
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "barren-cold",
+   "minDistanceFromSun": 40,
+   "maxDistanceFromSun": 200,
+   "spawnOdds": 10,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 30
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "black-hole",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "broken",
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "planetSize": {
+    "min": 12,
+    "max": 30
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "crystal-asteroid",
+   "spawnOdds": 10,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 5,
+    "max": 5
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": true,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "dune",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "dry",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "ecumenopolis",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "dry",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": true,
+   "districtSet": "ecumenopolis",
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": 0.2
+    },
+    {
+     "key": "assembly-speed",
+     "value": 0.15
+    },
+    {
+     "key": "pop-growth",
+     "value": 0.15
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.5
+    },
+    {
+     "key": "habitability",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "frozen",
+   "minDistanceFromSun": 120,
+   "maxDistanceFromSun": 1000,
+   "spawnOdds": 10,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 10,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "garden",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 95,
+   "spawnOdds": 0.05,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": true,
+   "districtSet": "standard",
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    },
+    {
+     "key": "happiness",
+     "value": 0.1
+    },
+    {
+     "key": "pop-growth",
+     "value": 0.15
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.5
+    },
+    {
+     "key": "habitability",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "gas-giant",
+   "minDistanceFromSun": 40,
+   "maxDistanceFromSun": 1000,
+   "spawnOdds": 6,
+   "extraOrbitSize": 1,
+   "extraPlanetCount": 2,
+   "chanceOfRing": 0.6,
+   "planetSize": {
+    "min": 20,
+    "max": 30
+   },
+   "moonSize": {
+    "min": 8,
+    "max": 15
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": false,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "glacial",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "cold",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "grassland",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "dry",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "gray-goo",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "habitat",
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 6,
+    "max": 6
+   },
+   "moonSize": {
+    "min": 1,
+    "max": 1
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "habitat",
+   "spawnOdds": 0,
+   "modifiers": [
+    {
+     "key": "colony-development-speed",
+     "value": 2.0
+    },
+    {
+     "key": "habitability",
+     "value": 0.4
+    }
+   ]
+  },
+  {
+   "id": "highland",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "cold",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "hive",
+   "minDistanceFromSun": 40,
+   "maxDistanceFromSun": 1000,
+   "spawnOdds": 0,
+   "extraOrbitSize": 1,
+   "extraPlanetCount": 2,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": false,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": true,
+   "districtSet": "hive-world",
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.5
+    },
+    {
+     "key": "habitability",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "hive-asteroid",
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 5,
+    "max": 5
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": true,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "ice-asteroid",
+   "spawnOdds": 10,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 5,
+    "max": 5
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": true,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "jungle",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "wet",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "machine",
+   "minDistanceFromSun": 40,
+   "maxDistanceFromSun": 1000,
+   "spawnOdds": 0,
+   "extraOrbitSize": 1,
+   "extraPlanetCount": 2,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": false,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "machine-world",
+   "modifiers": [
+    {
+     "key": "job-output:all",
+     "value": 0.1
+    },
+    {
+     "key": "housing-use",
+     "value": -0.1
+    },
+    {
+     "key": "habitability",
+     "value": 0.0
+    },
+    {
+     "key": "migration-pull",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "machine-broken",
+   "minDistanceFromSun": 40,
+   "maxDistanceFromSun": 1000,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": false,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "molten",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 60,
+   "spawnOdds": 10,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 14,
+    "max": 30
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 12
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "nanotech",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "machine-world",
+   "modifiers": []
+  },
+  {
+   "id": "neutron-star",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "oceanic",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "wet",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "pulsar",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "relic",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 110,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "dry",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 0.8
+    }
+   ]
+  },
+  {
+   "id": "ring-seam",
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 10,
+    "max": 10
+   },
+   "moonSize": {
+    "min": 1,
+    "max": 1
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "spawnOdds": 0,
+   "modifiers": []
+  },
+  {
+   "id": "ring-seam-damaged",
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 10,
+    "max": 10
+   },
+   "moonSize": {
+    "min": 1,
+    "max": 1
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "spawnOdds": 0,
+   "modifiers": []
+  },
+  {
+   "id": "ring-segment",
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 10,
+    "max": 10
+   },
+   "moonSize": {
+    "min": 1,
+    "max": 1
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": true,
+   "districtSet": "ring-segment",
+   "spawnOdds": 0,
+   "modifiers": [
+    {
+     "key": "migration-pull",
+     "value": 0.5
+    },
+    {
+     "key": "habitability",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "ring-shattered-habitable",
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 25,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 1,
+    "max": 1
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "spawnOdds": 0,
+   "modifiers": [
+    {
+     "key": "habitability",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "ring-tech",
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 10,
+    "max": 10
+   },
+   "moonSize": {
+    "min": 1,
+    "max": 1
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "spawnOdds": 0,
+   "modifiers": []
+  },
+  {
+   "id": "ring-tech-damaged",
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.0,
+   "planetSize": {
+    "min": 10,
+    "max": 10
+   },
+   "moonSize": {
+    "min": 1,
+    "max": 1
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "spawnOdds": 0,
+   "modifiers": []
+  },
+  {
+   "id": "scrub",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "dry",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "shattered",
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "planetSize": {
+    "min": 12,
+    "max": 30
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "shattered-2",
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "planetSize": {
+    "min": 12,
+    "max": 30
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "shielded",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 80,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "shrouded",
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "planetSize": {
+    "min": 10,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "star-a",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "star-b",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "star-brown-dwarf",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 30,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "star-f",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "star-g",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "star-k",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "star-m",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 20,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "star-red-giant",
+   "minDistanceFromSun": 0,
+   "maxDistanceFromSun": 0,
+   "spawnOdds": 0,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0,
+   "planetSize": {
+    "min": 30,
+    "max": 35
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": true,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "taiga",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "cold",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "temperate",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 100,
+   "spawnOdds": 0.3,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "wet",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "tomb",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 110,
+   "spawnOdds": 0.15,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "toxic",
+   "minDistanceFromSun": 60,
+   "maxDistanceFromSun": 110,
+   "spawnOdds": 10,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.2,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 6,
+    "max": 10
+   },
+   "colonizable": false,
+   "climate": null,
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "standard",
+   "modifiers": []
+  },
+  {
+   "id": "volcanic",
+   "minDistanceFromSun": 40,
+   "maxDistanceFromSun": 80,
+   "spawnOdds": 0.2,
+   "extraOrbitSize": 0,
+   "extraPlanetCount": 0,
+   "chanceOfRing": 0.33,
+   "planetSize": {
+    "min": 12,
+    "max": 25
+   },
+   "moonSize": {
+    "min": 10,
+    "max": 15
+   },
+   "colonizable": true,
+   "climate": "dry",
+   "canBeMoon": true,
+   "isStar": false,
+   "isAsteroid": false,
+   "ideal": false,
+   "districtSet": "volcanic-world",
+   "modifiers": [
+    {
+     "key": "job-output:metallurgist",
+     "value": 0.05
+    }
+   ]
+  }
+ ],
+ "districtSets": [
+  {
+   "id": "standard",
+   "districts": [
+    "city",
+    "generator",
+    "mining",
+    "farming"
+   ],
+   "city": "city"
+  },
+  {
+   "id": "habitat",
+   "districts": [
+    "city",
+    "generator",
+    "mining"
+   ],
+   "city": "city"
+  },
+  {
+   "id": "ring-segment",
+   "districts": [
+    "city",
+    "generator",
+    "farming"
+   ],
+   "city": "city"
+  },
+  {
+   "id": "ark",
+   "districts": [
+    "city",
+    "generator",
+    "farming",
+    "mining"
+   ],
+   "city": "city"
+  },
+  {
+   "id": "volcanic-world",
+   "districts": [
+    "city",
+    "generator",
+    "mining"
+   ],
+   "city": "city"
+  },
+  {
+   "id": "hive-world",
+   "districts": [
+    "city"
+   ],
+   "city": "city"
+  },
+  {
+   "id": "machine-world",
+   "districts": [
+    "city"
+   ],
+   "city": "city"
+  },
+  {
+   "id": "ecumenopolis",
+   "districts": [
+    "city"
+   ],
+   "city": "arcology-housing"
+  }
+ ]
+}

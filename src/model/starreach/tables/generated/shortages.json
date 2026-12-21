@@ -1,0 +1,86 @@
+{
+ "resources": [
+  {
+   "id": "alloys",
+   "situation": "situation-alloys-deficit"
+  },
+  {
+   "id": "consumer-goods",
+   "situation": "situation-consumer-goods-deficit"
+  },
+  {
+   "id": "energy",
+   "situation": "situation-energy-deficit"
+  },
+  {
+   "id": "food",
+   "situation": "situation-food-deficit"
+  },
+  {
+   "id": "lattice-crystals",
+   "situation": "situation-rare-crystals-deficit"
+  },
+  {
+   "id": "minerals",
+   "situation": "situation-mineral-deficit"
+  },
+  {
+   "id": "nebular-gas",
+   "situation": "situation-exotic-gases-deficit"
+  },
+  {
+   "id": "volatile-particulates",
+   "situation": "situation-volatile-motes-deficit"
+  }
+ ],
+ "defaulted": [
+  {
+   "modifiers": [
+    {
+     "key": "building-cost",
+     "value": 0.25
+    },
+    {
+     "key": "district-cost",
+     "value": 0.25
+    },
+    {
+     "key": "ship-cost",
+     "value": 0.25
+    },
+    {
+     "key": "army-cost",
+     "value": 0.25
+    },
+    {
+     "key": "outpost-cost",
+     "value": 0.25
+    },
+    {
+     "key": "influence-mult",
+     "value": -0.5
+    },
+    {
+     "key": "unity-output",
+     "value": -0.5
+    },
+    {
+     "key": "weapon-damage",
+     "value": -0.25
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "progressBase": 1,
+   "progressMult": 10,
+   "progressMax": 5,
+   "bailoutYearsPerStep": 10,
+   "bailoutScaleBase": 1,
+   "bailoutScaleMax": 15,
+   "defaultedYears": 10,
+   "defaultedShipLossShare": 0.5
+  }
+ ]
+}

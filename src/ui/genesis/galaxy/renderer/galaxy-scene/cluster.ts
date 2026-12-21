@@ -37,7 +37,7 @@ export function updateClusterPositions({
 }: {
 	geometry: THREE.BufferGeometry
 	clusterData: ClusterData
-	camera: THREE.OrthographicCamera
+	camera: Pick<THREE.OrthographicCamera, "top" | "bottom" | "zoom">
 	canvasHeightPx: number
 	/** [JUSTIFICATION] Callers that do not scale their point size can omit this
 	 * value and retain the standard cluster spacing. The star points' own current on-screen pixel size (points.ts's uSize

@@ -1,0 +1,10308 @@
+{
+ "weapons": [
+  {
+   "id": "bio-mass-driver-small-1",
+   "line": "mass-driver",
+   "size": "small",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "mass-drivers-1"
+   ],
+   "cost": {
+    "alloys": 10.0
+   },
+   "power": -5.0,
+   "minDamage": 6.25,
+   "maxDamage": 20.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 20.0,
+   "accuracy": 0.75,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 25.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-medium-1",
+   "line": "mass-driver",
+   "size": "medium",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "mass-drivers-1"
+   ],
+   "cost": {
+    "alloys": 25.0
+   },
+   "power": -13.0,
+   "minDamage": 13.0,
+   "maxDamage": 40.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 25.0,
+   "accuracy": 0.75,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 75.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-large-1",
+   "line": "mass-driver",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "mass-drivers-1"
+   ],
+   "cost": {
+    "alloys": 60.0
+   },
+   "power": -30.0,
+   "minDamage": 30.0,
+   "maxDamage": 96.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 60.0,
+   "accuracy": 0.75,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 100.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-small-2",
+   "line": "mass-driver",
+   "size": "small",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "mass-drivers-2"
+   ],
+   "cost": {
+    "alloys": 13.0
+   },
+   "power": -7.0,
+   "minDamage": 8.75,
+   "maxDamage": 26.25,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 20.0,
+   "accuracy": 0.75,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 25.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-medium-2",
+   "line": "mass-driver",
+   "size": "medium",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "mass-drivers-2"
+   ],
+   "cost": {
+    "alloys": 33.0
+   },
+   "power": -17.0,
+   "minDamage": 18.0,
+   "maxDamage": 53.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 25.0,
+   "accuracy": 0.75,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 75.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-large-2",
+   "line": "mass-driver",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "mass-drivers-2"
+   ],
+   "cost": {
+    "alloys": 78.0
+   },
+   "power": -39.0,
+   "minDamage": 42.0,
+   "maxDamage": 126.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 60.0,
+   "accuracy": 0.75,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 100.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-small-3",
+   "line": "mass-driver",
+   "size": "small",
+   "damageType": "kinetic",
+   "tier": 3,
+   "prerequisites": [
+    "mass-drivers-3"
+   ],
+   "cost": {
+    "alloys": 17.0
+   },
+   "power": -10.0,
+   "minDamage": 11.25,
+   "maxDamage": 33.75,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 20.0,
+   "accuracy": 0.75,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 25.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-medium-3",
+   "line": "mass-driver",
+   "size": "medium",
+   "damageType": "kinetic",
+   "tier": 3,
+   "prerequisites": [
+    "mass-drivers-3"
+   ],
+   "cost": {
+    "alloys": 43.0
+   },
+   "power": -23.0,
+   "minDamage": 23.0,
+   "maxDamage": 68.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 25.0,
+   "accuracy": 0.75,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 75.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-large-3",
+   "line": "mass-driver",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 3,
+   "prerequisites": [
+    "mass-drivers-3"
+   ],
+   "cost": {
+    "alloys": 102.0
+   },
+   "power": -51.0,
+   "minDamage": 54.0,
+   "maxDamage": 162.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 60.0,
+   "accuracy": 0.75,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 100.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-small-4",
+   "line": "mass-driver",
+   "size": "small",
+   "damageType": "kinetic",
+   "tier": 4,
+   "prerequisites": [
+    "mass-drivers-4"
+   ],
+   "cost": {
+    "alloys": 23.0,
+    "volatile-particulates": 0.25
+   },
+   "power": -13.0,
+   "minDamage": 15.0,
+   "maxDamage": 43.75,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 20.0,
+   "accuracy": 0.75,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 25.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-medium-4",
+   "line": "mass-driver",
+   "size": "medium",
+   "damageType": "kinetic",
+   "tier": 4,
+   "prerequisites": [
+    "mass-drivers-4"
+   ],
+   "cost": {
+    "alloys": 56.0,
+    "volatile-particulates": 0.625
+   },
+   "power": -30.0,
+   "minDamage": 30.0,
+   "maxDamage": 88.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 25.0,
+   "accuracy": 0.75,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 75.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-large-4",
+   "line": "mass-driver",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 4,
+   "prerequisites": [
+    "mass-drivers-4"
+   ],
+   "cost": {
+    "alloys": 133.0,
+    "volatile-particulates": 1.563
+   },
+   "power": -67.0,
+   "minDamage": 72.0,
+   "maxDamage": 210.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 60.0,
+   "accuracy": 0.75,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 100.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-small-5",
+   "line": "mass-driver",
+   "size": "small",
+   "damageType": "kinetic",
+   "tier": 5,
+   "prerequisites": [
+    "mass-drivers-5"
+   ],
+   "cost": {
+    "alloys": 30.0,
+    "volatile-particulates": 0.375
+   },
+   "power": -17.0,
+   "minDamage": 20.0,
+   "maxDamage": 57.5,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 20.0,
+   "accuracy": 0.75,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 25.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-medium-5",
+   "line": "mass-driver",
+   "size": "medium",
+   "damageType": "kinetic",
+   "tier": 5,
+   "prerequisites": [
+    "mass-drivers-5"
+   ],
+   "cost": {
+    "alloys": 73.0,
+    "volatile-particulates": 0.938
+   },
+   "power": -39.0,
+   "minDamage": 40.0,
+   "maxDamage": 115.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 25.0,
+   "accuracy": 0.75,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 75.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-mass-driver-large-5",
+   "line": "mass-driver",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 5,
+   "prerequisites": [
+    "mass-drivers-5"
+   ],
+   "cost": {
+    "alloys": 173.0,
+    "volatile-particulates": 2.345
+   },
+   "power": -88.0,
+   "minDamage": 96.0,
+   "maxDamage": 276.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 60.0,
+   "accuracy": 0.75,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 100.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-laser-small-1",
+   "line": "laser",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "lasers-1"
+   ],
+   "cost": {
+    "alloys": 10.0
+   },
+   "power": -5.0,
+   "minDamage": 7.5,
+   "maxDamage": 20.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 0.9,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 20.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-medium-1",
+   "line": "laser",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "lasers-1"
+   ],
+   "cost": {
+    "alloys": 25.0
+   },
+   "power": -13.0,
+   "minDamage": 15.0,
+   "maxDamage": 40.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 35.0,
+   "accuracy": 0.9,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 60.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-large-1",
+   "line": "laser",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "lasers-1"
+   ],
+   "cost": {
+    "alloys": 60.0
+   },
+   "power": -30.0,
+   "minDamage": 36.0,
+   "maxDamage": 96.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 80.0,
+   "accuracy": 0.9,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 80.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-laser-small-2",
+   "line": "laser",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "lasers-2"
+   ],
+   "cost": {
+    "alloys": 13.0
+   },
+   "power": -7.0,
+   "minDamage": 10.0,
+   "maxDamage": 26.25,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 0.9,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 20.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-medium-2",
+   "line": "laser",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "lasers-2"
+   ],
+   "cost": {
+    "alloys": 33.0
+   },
+   "power": -17.0,
+   "minDamage": 20.0,
+   "maxDamage": 53.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 35.0,
+   "accuracy": 0.9,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 60.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-large-2",
+   "line": "laser",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "lasers-2"
+   ],
+   "cost": {
+    "alloys": 78.0
+   },
+   "power": -39.0,
+   "minDamage": 48.0,
+   "maxDamage": 126.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 80.0,
+   "accuracy": 0.9,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 80.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-laser-small-3",
+   "line": "laser",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 3,
+   "prerequisites": [
+    "lasers-3"
+   ],
+   "cost": {
+    "alloys": 17.0
+   },
+   "power": -10.0,
+   "minDamage": 12.5,
+   "maxDamage": 33.75,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 0.9,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 20.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-medium-3",
+   "line": "laser",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 3,
+   "prerequisites": [
+    "lasers-3"
+   ],
+   "cost": {
+    "alloys": 43.0
+   },
+   "power": -23.0,
+   "minDamage": 25.0,
+   "maxDamage": 68.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 35.0,
+   "accuracy": 0.9,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 60.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-large-3",
+   "line": "laser",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 3,
+   "prerequisites": [
+    "lasers-3"
+   ],
+   "cost": {
+    "alloys": 102.0
+   },
+   "power": -51.0,
+   "minDamage": 60.0,
+   "maxDamage": 162.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 80.0,
+   "accuracy": 0.9,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 80.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-laser-small-4",
+   "line": "laser",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 4,
+   "prerequisites": [
+    "lasers-4"
+   ],
+   "cost": {
+    "alloys": 23.0,
+    "lattice-crystals": 0.25
+   },
+   "power": -13.0,
+   "minDamage": 16.25,
+   "maxDamage": 43.75,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 0.9,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 20.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-medium-4",
+   "line": "laser",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 4,
+   "prerequisites": [
+    "lasers-4"
+   ],
+   "cost": {
+    "alloys": 56.0,
+    "lattice-crystals": 0.625
+   },
+   "power": -30.0,
+   "minDamage": 33.0,
+   "maxDamage": 88.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 35.0,
+   "accuracy": 0.9,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 60.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-large-4",
+   "line": "laser",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 4,
+   "prerequisites": [
+    "lasers-4"
+   ],
+   "cost": {
+    "alloys": 133.0,
+    "lattice-crystals": 1.563
+   },
+   "power": -67.0,
+   "minDamage": 78.0,
+   "maxDamage": 210.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 80.0,
+   "accuracy": 0.9,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 80.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-laser-small-5",
+   "line": "laser",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 5,
+   "prerequisites": [
+    "lasers-5"
+   ],
+   "cost": {
+    "alloys": 30.0,
+    "lattice-crystals": 0.375
+   },
+   "power": -17.0,
+   "minDamage": 21.25,
+   "maxDamage": 57.5,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 0.9,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 20.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-medium-5",
+   "line": "laser",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 5,
+   "prerequisites": [
+    "lasers-5"
+   ],
+   "cost": {
+    "alloys": 73.0,
+    "lattice-crystals": 0.938
+   },
+   "power": -39.0,
+   "minDamage": 43.0,
+   "maxDamage": 115.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 35.0,
+   "accuracy": 0.9,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 60.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-laser-large-5",
+   "line": "laser",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 5,
+   "prerequisites": [
+    "lasers-5"
+   ],
+   "cost": {
+    "alloys": 173.0,
+    "lattice-crystals": 2.345
+   },
+   "power": -88.0,
+   "minDamage": 102.0,
+   "maxDamage": 276.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 80.0,
+   "accuracy": 0.9,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 80.0,
+   "roles": [
+    "gunship",
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-autocannon-small-1",
+   "line": "autocannon",
+   "size": "small",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "autocannons-1"
+   ],
+   "cost": {
+    "alloys": 22.0
+   },
+   "power": -13.0,
+   "minDamage": 10.0,
+   "maxDamage": 20.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 6.0,
+   "accuracy": 0.85,
+   "tracking": 0.75,
+   "projectileHealth": 0.0,
+   "range": 15.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-autocannon-medium-1",
+   "line": "autocannon",
+   "size": "medium",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "autocannons-1"
+   ],
+   "cost": {
+    "alloys": 55.0
+   },
+   "power": -28.0,
+   "minDamage": 20.0,
+   "maxDamage": 40.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 9.0,
+   "accuracy": 0.85,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 35.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-autocannon-large-1",
+   "line": "autocannon",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "autocannons-1"
+   ],
+   "cost": {
+    "alloys": 132.0
+   },
+   "power": -66.0,
+   "minDamage": 48.0,
+   "maxDamage": 96.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 24.0,
+   "accuracy": 0.85,
+   "tracking": 0.25,
+   "projectileHealth": 0.0,
+   "range": 40.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-autocannon-small-2",
+   "line": "autocannon",
+   "size": "small",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "autocannons-2"
+   ],
+   "cost": {
+    "alloys": 29.0,
+    "volatile-particulates": 0.25
+   },
+   "power": -17.0,
+   "minDamage": 12.5,
+   "maxDamage": 26.25,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 6.0,
+   "accuracy": 0.85,
+   "tracking": 0.75,
+   "projectileHealth": 0.0,
+   "range": 15.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-autocannon-medium-2",
+   "line": "autocannon",
+   "size": "medium",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "autocannons-2"
+   ],
+   "cost": {
+    "alloys": 73.0,
+    "volatile-particulates": 0.625
+   },
+   "power": -37.0,
+   "minDamage": 25.0,
+   "maxDamage": 53.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 9.0,
+   "accuracy": 0.85,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 35.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-autocannon-large-2",
+   "line": "autocannon",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "autocannons-2"
+   ],
+   "cost": {
+    "alloys": 174.0,
+    "volatile-particulates": 1.563
+   },
+   "power": -86.0,
+   "minDamage": 60.0,
+   "maxDamage": 126.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 24.0,
+   "accuracy": 0.85,
+   "tracking": 0.25,
+   "projectileHealth": 0.0,
+   "range": 40.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-autocannon-small-3",
+   "line": "autocannon",
+   "size": "small",
+   "damageType": "kinetic",
+   "tier": 3,
+   "prerequisites": [
+    "autocannons-3"
+   ],
+   "cost": {
+    "alloys": 38.0,
+    "volatile-particulates": 0.375
+   },
+   "power": -23.0,
+   "minDamage": 16.25,
+   "maxDamage": 33.75,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 6.0,
+   "accuracy": 0.85,
+   "tracking": 0.75,
+   "projectileHealth": 0.0,
+   "range": 15.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-autocannon-medium-3",
+   "line": "autocannon",
+   "size": "medium",
+   "damageType": "kinetic",
+   "tier": 3,
+   "prerequisites": [
+    "autocannons-3"
+   ],
+   "cost": {
+    "alloys": 95.0,
+    "volatile-particulates": 0.938
+   },
+   "power": -49.0,
+   "minDamage": 33.0,
+   "maxDamage": 68.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 9.0,
+   "accuracy": 0.85,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 35.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-autocannon-large-3",
+   "line": "autocannon",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 3,
+   "prerequisites": [
+    "autocannons-3"
+   ],
+   "cost": {
+    "alloys": 228.0,
+    "volatile-particulates": 2.345
+   },
+   "power": -112.0,
+   "minDamage": 78.0,
+   "maxDamage": 162.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 24.0,
+   "accuracy": 0.85,
+   "tracking": 0.25,
+   "projectileHealth": 0.0,
+   "range": 40.0,
+   "roles": [
+    "brawler"
+   ]
+  },
+  {
+   "id": "bio-plasma-small-1",
+   "line": "plasma",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "plasma-1"
+   ],
+   "cost": {
+    "alloys": 21.0
+   },
+   "power": -13.0,
+   "minDamage": 15.0,
+   "maxDamage": 41.25,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 35.0,
+   "accuracy": 0.8,
+   "tracking": 0.4,
+   "projectileHealth": 0.0,
+   "range": 20.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-plasma-medium-1",
+   "line": "plasma",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "plasma-1"
+   ],
+   "cost": {
+    "alloys": 53.0
+   },
+   "power": -27.0,
+   "minDamage": 30.0,
+   "maxDamage": 83.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 40.0,
+   "accuracy": 0.8,
+   "tracking": 0.2,
+   "projectileHealth": 0.0,
+   "range": 60.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-plasma-large-1",
+   "line": "plasma",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "plasma-1"
+   ],
+   "cost": {
+    "alloys": 126.0
+   },
+   "power": -63.0,
+   "minDamage": 72.0,
+   "maxDamage": 198.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 90.0,
+   "accuracy": 0.8,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 80.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-plasma-small-2",
+   "line": "plasma",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "plasma-2"
+   ],
+   "cost": {
+    "alloys": 28.0,
+    "nebular-gas": 0.25
+   },
+   "power": -17.0,
+   "minDamage": 20.0,
+   "maxDamage": 53.75,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 35.0,
+   "accuracy": 0.8,
+   "tracking": 0.4,
+   "projectileHealth": 0.0,
+   "range": 20.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-plasma-medium-2",
+   "line": "plasma",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "plasma-2"
+   ],
+   "cost": {
+    "alloys": 69.0,
+    "nebular-gas": 0.625
+   },
+   "power": -36.0,
+   "minDamage": 40.0,
+   "maxDamage": 108.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 40.0,
+   "accuracy": 0.8,
+   "tracking": 0.2,
+   "projectileHealth": 0.0,
+   "range": 60.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-plasma-large-2",
+   "line": "plasma",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "plasma-2"
+   ],
+   "cost": {
+    "alloys": 164.0,
+    "nebular-gas": 1.563
+   },
+   "power": -82.0,
+   "minDamage": 96.0,
+   "maxDamage": 258.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 90.0,
+   "accuracy": 0.8,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 80.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-plasma-small-3",
+   "line": "plasma",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 3,
+   "prerequisites": [
+    "plasma-3"
+   ],
+   "cost": {
+    "alloys": 37.0,
+    "nebular-gas": 0.375
+   },
+   "power": -23.0,
+   "minDamage": 26.25,
+   "maxDamage": 70.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 35.0,
+   "accuracy": 0.8,
+   "tracking": 0.4,
+   "projectileHealth": 0.0,
+   "range": 20.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-plasma-medium-3",
+   "line": "plasma",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 3,
+   "prerequisites": [
+    "plasma-3"
+   ],
+   "cost": {
+    "alloys": 90.0,
+    "nebular-gas": 0.938
+   },
+   "power": -47.0,
+   "minDamage": 53.0,
+   "maxDamage": 140.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 40.0,
+   "accuracy": 0.8,
+   "tracking": 0.2,
+   "projectileHealth": 0.0,
+   "range": 60.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-plasma-large-3",
+   "line": "plasma",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 3,
+   "prerequisites": [
+    "plasma-3"
+   ],
+   "cost": {
+    "alloys": 214.0,
+    "nebular-gas": 2.345
+   },
+   "power": -107.0,
+   "minDamage": 126.0,
+   "maxDamage": 336.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 90.0,
+   "accuracy": 0.8,
+   "tracking": 0.05,
+   "projectileHealth": 0.0,
+   "range": 80.0,
+   "roles": [
+    "gunship"
+   ]
+  },
+  {
+   "id": "bio-missile-medium-1",
+   "line": "missile",
+   "size": "medium",
+   "damageType": "explosive",
+   "tier": 1,
+   "prerequisites": [
+    "swarmer-missiles-1"
+   ],
+   "cost": {
+    "alloys": 17.0
+   },
+   "power": -10.0,
+   "minDamage": 36.0,
+   "maxDamage": 50.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 0.5,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 1.0,
+   "tracking": 0.3,
+   "projectileHealth": 20.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-missile-medium-2",
+   "line": "missile",
+   "size": "medium",
+   "damageType": "explosive",
+   "tier": 2,
+   "prerequisites": [
+    "swarmer-missiles-2"
+   ],
+   "cost": {
+    "alloys": 29.0,
+    "volatile-particulates": 0.938
+   },
+   "power": -17.0,
+   "minDamage": 61.0,
+   "maxDamage": 85.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 0.5,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 1.0,
+   "tracking": 0.3,
+   "projectileHealth": 30.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-energy-torpedo-1",
+   "line": "energy-torpedo",
+   "size": "launcher",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "energy-torpedoes-1"
+   ],
+   "cost": {
+    "alloys": 92.0,
+    "nebular-gas": 2.345
+   },
+   "power": -59.0,
+   "minDamage": 47.0,
+   "maxDamage": 101.0,
+   "hullDamage": 1.75,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 150.0,
+   "accuracy": 0.75,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ]
+  },
+  {
+   "id": "bio-energy-torpedo-2",
+   "line": "energy-torpedo",
+   "size": "launcher",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "energy-torpedoes-2"
+   ],
+   "cost": {
+    "alloys": 120.0,
+    "nebular-gas": 3.52
+   },
+   "power": -77.0,
+   "minDamage": 61.0,
+   "maxDamage": 131.0,
+   "hullDamage": 1.75,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 150.0,
+   "accuracy": 0.75,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ]
+  },
+  {
+   "id": "bio-kinetic-artillery-large-1",
+   "line": "kinetic-artillery",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "kinetic-artillery-1"
+   ],
+   "cost": {
+    "alloys": 120.0,
+    "volatile-particulates": 2.345
+   },
+   "power": -70.0,
+   "minDamage": 120.0,
+   "maxDamage": 360.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 2.0,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 75.0,
+   "accuracy": 0.75,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 96.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-kinetic-artillery-large-2",
+   "line": "kinetic-artillery",
+   "size": "large",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "kinetic-artillery-2"
+   ],
+   "cost": {
+    "alloys": 156.0,
+    "volatile-particulates": 3.52
+   },
+   "power": -91.0,
+   "minDamage": 156.0,
+   "maxDamage": 468.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 2.0,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.5,
+   "armorPenetration": 0.0,
+   "cooldown": 75.0,
+   "accuracy": 0.75,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 96.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-point-defense-1",
+   "line": "point-defense",
+   "size": "point-defense",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "pd-tracking-1"
+   ],
+   "cost": {
+    "alloys": 5.0
+   },
+   "power": -5.0,
+   "minDamage": 2.0,
+   "maxDamage": 4.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.25,
+   "cooldown": 5.0,
+   "accuracy": 0.75,
+   "tracking": 0.1,
+   "projectileHealth": 0.0,
+   "range": 30.0,
+   "roles": [
+    "screen"
+   ]
+  },
+  {
+   "id": "bio-point-defense-2",
+   "line": "point-defense",
+   "size": "point-defense",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "pd-tracking-2"
+   ],
+   "cost": {
+    "alloys": 7.0
+   },
+   "power": -7.0,
+   "minDamage": 3.0,
+   "maxDamage": 6.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.25,
+   "cooldown": 5.0,
+   "accuracy": 0.75,
+   "tracking": 0.2,
+   "projectileHealth": 0.0,
+   "range": 30.0,
+   "roles": [
+    "screen"
+   ]
+  },
+  {
+   "id": "bio-point-defense-3",
+   "line": "point-defense",
+   "size": "point-defense",
+   "damageType": "energy",
+   "tier": 3,
+   "prerequisites": [
+    "pd-tracking-3"
+   ],
+   "cost": {
+    "alloys": 10.0
+   },
+   "power": -10.0,
+   "minDamage": 4.0,
+   "maxDamage": 8.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 0.25,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.25,
+   "cooldown": 5.0,
+   "accuracy": 0.75,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 30.0,
+   "roles": [
+    "screen"
+   ]
+  },
+  {
+   "id": "bio-flak-1",
+   "line": "flak",
+   "size": "point-defense",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "flak-batteries-1"
+   ],
+   "cost": {
+    "alloys": 5.0
+   },
+   "power": -5.0,
+   "minDamage": 2.0,
+   "maxDamage": 4.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 2.0,
+   "shieldPenetration": 0.25,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 5.0,
+   "accuracy": 0.75,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 30.0,
+   "roles": [
+    "screen"
+   ]
+  },
+  {
+   "id": "bio-flak-2",
+   "line": "flak",
+   "size": "point-defense",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "flak-batteries-2"
+   ],
+   "cost": {
+    "alloys": 7.0
+   },
+   "power": -7.0,
+   "minDamage": 3.0,
+   "maxDamage": 6.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 2.0,
+   "shieldPenetration": 0.25,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 5.0,
+   "accuracy": 0.75,
+   "tracking": 0.6,
+   "projectileHealth": 0.0,
+   "range": 30.0,
+   "roles": [
+    "screen"
+   ]
+  },
+  {
+   "id": "bio-flak-3",
+   "line": "flak",
+   "size": "point-defense",
+   "damageType": "kinetic",
+   "tier": 3,
+   "prerequisites": [
+    "flak-batteries-3"
+   ],
+   "cost": {
+    "alloys": 10.0
+   },
+   "power": -10.0,
+   "minDamage": 4.0,
+   "maxDamage": 8.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 2.0,
+   "shieldPenetration": 0.25,
+   "armorDamage": 0.25,
+   "armorPenetration": 0.0,
+   "cooldown": 5.0,
+   "accuracy": 0.75,
+   "tracking": 0.7,
+   "projectileHealth": 0.0,
+   "range": 30.0,
+   "roles": [
+    "screen"
+   ]
+  },
+  {
+   "id": "bio-lance-extra-large-1",
+   "line": "lance",
+   "size": "extra-large",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "energy-lance-1"
+   ],
+   "cost": {
+    "alloys": 250.0,
+    "lattice-crystals": 5.863
+   },
+   "power": -200.0,
+   "minDamage": 480.0,
+   "maxDamage": 1200.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 105.0,
+   "accuracy": 0.85,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-lance-extra-large-2",
+   "line": "lance",
+   "size": "extra-large",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "energy-lance-2"
+   ],
+   "cost": {
+    "alloys": 325.0,
+    "lattice-crystals": 8.8
+   },
+   "power": -260.0,
+   "minDamage": 624.0,
+   "maxDamage": 1560.0,
+   "hullDamage": 1.5,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 2.0,
+   "armorPenetration": 0.0,
+   "cooldown": 105.0,
+   "accuracy": 0.85,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-arc-emitter-extra-large-1",
+   "line": "arc-emitter",
+   "size": "extra-large",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "arc-emitter-1"
+   ],
+   "cost": {
+    "alloys": 250.0,
+    "lattice-crystals": 5.863
+   },
+   "power": -200.0,
+   "minDamage": 1.0,
+   "maxDamage": 1040.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 1.0,
+   "armorDamage": 1.0,
+   "armorPenetration": 1.0,
+   "cooldown": 106.5,
+   "accuracy": 1.0,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-arc-emitter-extra-large-2",
+   "line": "arc-emitter",
+   "size": "extra-large",
+   "damageType": "energy",
+   "tier": 2,
+   "prerequisites": [
+    "arc-emitter-2"
+   ],
+   "cost": {
+    "alloys": 325.0,
+    "lattice-crystals": 8.8
+   },
+   "power": -260.0,
+   "minDamage": 1.5,
+   "maxDamage": 1352.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 1.0,
+   "armorDamage": 1.0,
+   "armorPenetration": 1.0,
+   "cooldown": 106.5,
+   "accuracy": 1.0,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-mass-accelerator-extra-large-1",
+   "line": "mass-accelerator",
+   "size": "extra-large",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "mass-accelerator-1"
+   ],
+   "cost": {
+    "alloys": 250.0,
+    "volatile-particulates": 5.863
+   },
+   "power": -200.0,
+   "minDamage": 560.0,
+   "maxDamage": 1600.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.75,
+   "armorPenetration": 0.0,
+   "cooldown": 120.0,
+   "accuracy": 0.75,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-mass-accelerator-extra-large-2",
+   "line": "mass-accelerator",
+   "size": "extra-large",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "mass-accelerator-2"
+   ],
+   "cost": {
+    "alloys": 325.0,
+    "volatile-particulates": 8.8
+   },
+   "power": -260.0,
+   "minDamage": 728.0,
+   "maxDamage": 2080.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.5,
+   "shieldPenetration": 0.0,
+   "armorDamage": 0.75,
+   "armorPenetration": 0.0,
+   "cooldown": 120.0,
+   "accuracy": 0.75,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-psionic-lightning-large-1",
+   "line": "psionic-lightning",
+   "size": "large",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "psionic-lightning"
+   ],
+   "cost": {
+    "alloys": 38.0,
+    "void-ore": 0.625
+   },
+   "power": -70.0,
+   "minDamage": 1.0,
+   "maxDamage": 139.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 1.0,
+   "armorDamage": 1.0,
+   "armorPenetration": 1.0,
+   "cooldown": 23.5,
+   "accuracy": 1.0,
+   "tracking": 0.3,
+   "projectileHealth": 0.0,
+   "range": 70.0,
+   "roles": []
+  },
+  {
+   "id": "bio-psionic-disruptor-small-1",
+   "line": "psionic-disruptor",
+   "size": "small",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "psionic-disruptor"
+   ],
+   "cost": {
+    "alloys": 22.0,
+    "void-ore": 0.34
+   },
+   "power": -23.0,
+   "minDamage": 1.25,
+   "maxDamage": 31.25,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 0.8,
+   "armorDamage": 1.25,
+   "armorPenetration": 0.8,
+   "cooldown": 16.0,
+   "accuracy": 1.0,
+   "tracking": 0.6,
+   "projectileHealth": 0.0,
+   "range": 15.0,
+   "roles": [
+    "brawler",
+    "debuffer-role"
+   ]
+  },
+  {
+   "id": "bio-psionic-disruptor-medium-1",
+   "line": "psionic-disruptor",
+   "size": "medium",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "psionic-disruptor"
+   ],
+   "cost": {
+    "alloys": 44.0,
+    "void-ore": 0.375
+   },
+   "power": -47.0,
+   "minDamage": 1.0,
+   "maxDamage": 62.0,
+   "hullDamage": 1.0,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 0.8,
+   "armorDamage": 1.25,
+   "armorPenetration": 0.8,
+   "cooldown": 24.0,
+   "accuracy": 1.0,
+   "tracking": 0.35,
+   "projectileHealth": 0.0,
+   "range": 40.0,
+   "roles": [
+    "brawler",
+    "debuffer-role"
+   ]
+  },
+  {
+   "id": "bio-zro-launcher-1",
+   "line": "zro-launcher",
+   "size": "launcher",
+   "damageType": "energy",
+   "tier": 1,
+   "prerequisites": [
+    "zro-launcher"
+   ],
+   "cost": {
+    "alloys": 120.0,
+    "void-ore": 1.563
+   },
+   "power": -118.0,
+   "minDamage": 130.0,
+   "maxDamage": 280.0,
+   "hullDamage": 1.75,
+   "shieldDamage": 0.5,
+   "shieldPenetration": 0.5,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.5,
+   "cooldown": 150.0,
+   "accuracy": 0.75,
+   "tracking": 0.0,
+   "projectileHealth": 0.0,
+   "range": 120.0,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ]
+  },
+  {
+   "id": "mandible-1",
+   "line": "mandible",
+   "size": "launcher",
+   "damageType": "kinetic",
+   "tier": 1,
+   "prerequisites": [
+    "maulers"
+   ],
+   "cost": {
+    "alloys": 21.0
+   },
+   "power": -13.0,
+   "minDamage": 12.0,
+   "maxDamage": 33.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 1.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 9.0,
+   "accuracy": 1.0,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 10.0,
+   "roles": []
+  },
+  {
+   "id": "mandible-2",
+   "line": "mandible",
+   "size": "launcher",
+   "damageType": "kinetic",
+   "tier": 2,
+   "prerequisites": [
+    "mandibles-2"
+   ],
+   "cost": {
+    "alloys": 28.0,
+    "lattice-crystals": 0.625
+   },
+   "power": -17.0,
+   "minDamage": 16.0,
+   "maxDamage": 43.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 1.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 9.0,
+   "accuracy": 1.0,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 10.0,
+   "roles": []
+  },
+  {
+   "id": "mandible-3",
+   "line": "mandible",
+   "size": "launcher",
+   "damageType": "kinetic",
+   "tier": 3,
+   "prerequisites": [
+    "mandibles-3"
+   ],
+   "cost": {
+    "alloys": 37.0,
+    "lattice-crystals": 0.938
+   },
+   "power": -23.0,
+   "minDamage": 21.0,
+   "maxDamage": 56.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 1.0,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 9.0,
+   "accuracy": 1.0,
+   "tracking": 0.5,
+   "projectileHealth": 0.0,
+   "range": 10.0,
+   "roles": []
+  },
+  {
+   "id": "bio-missile-launcher-1",
+   "line": "missile",
+   "size": "launcher",
+   "damageType": "explosive",
+   "tier": 1,
+   "prerequisites": [
+    "swarmer-missiles-1"
+   ],
+   "cost": {
+    "alloys": 17.0
+   },
+   "power": -10.0,
+   "minDamage": 36.0,
+   "maxDamage": 50.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 0.5,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 1.0,
+   "tracking": 0.3,
+   "projectileHealth": 20.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  },
+  {
+   "id": "bio-missile-launcher-2",
+   "line": "missile",
+   "size": "launcher",
+   "damageType": "explosive",
+   "tier": 2,
+   "prerequisites": [
+    "swarmer-missiles-2"
+   ],
+   "cost": {
+    "alloys": 29.0,
+    "volatile-particulates": 0.938
+   },
+   "power": -17.0,
+   "minDamage": 61.0,
+   "maxDamage": 85.0,
+   "hullDamage": 1.25,
+   "shieldDamage": 1.0,
+   "shieldPenetration": 0.5,
+   "armorDamage": 1.5,
+   "armorPenetration": 0.0,
+   "cooldown": 30.0,
+   "accuracy": 1.0,
+   "tracking": 0.3,
+   "projectileHealth": 30.0,
+   "range": 120.0,
+   "roles": [
+    "artillery"
+   ]
+  }
+ ],
+ "craft": [
+  {
+   "id": "bio-strike-craft-1",
+   "tier": 1,
+   "prerequisites": [
+    "strike-craft-1"
+   ],
+   "cost": {
+    "food": 507.5
+   },
+   "power": -34,
+   "count": 16,
+   "launchTime": 2,
+   "health": 3.5,
+   "regen": 1,
+   "minDamage": 2,
+   "maxDamage": 5,
+   "cooldown": 2.3,
+   "accuracy": 1.0,
+   "tracking": 0.8,
+   "armorDamage": 1.5,
+   "shieldPenetration": 1.0,
+   "range": 125,
+   "roles": [
+    "carrier"
+   ]
+  },
+  {
+   "id": "bio-strike-craft-2",
+   "tier": 2,
+   "prerequisites": [
+    "strike-craft-2"
+   ],
+   "cost": {
+    "food": 507.5
+   },
+   "power": -45,
+   "count": 16,
+   "launchTime": 2,
+   "health": 5,
+   "regen": 1,
+   "minDamage": 2.5,
+   "maxDamage": 6.5,
+   "cooldown": 2.3,
+   "accuracy": 1.0,
+   "tracking": 0.9,
+   "armorDamage": 1.5,
+   "shieldPenetration": 1.0,
+   "range": 125,
+   "roles": [
+    "carrier"
+   ]
+  },
+  {
+   "id": "bio-strike-craft-3",
+   "tier": 3,
+   "prerequisites": [
+    "strike-craft-3"
+   ],
+   "cost": {
+    "food": 770.0
+   },
+   "power": -59,
+   "count": 16,
+   "launchTime": 2,
+   "health": 6,
+   "regen": 1,
+   "minDamage": 3,
+   "maxDamage": 8.5,
+   "cooldown": 2.3,
+   "accuracy": 1.0,
+   "tracking": 1.0,
+   "armorDamage": 1.5,
+   "shieldPenetration": 1.0,
+   "range": 125,
+   "roles": [
+    "carrier"
+   ]
+  },
+  {
+   "id": "bio-psionic-bombers",
+   "tier": 4,
+   "prerequisites": [
+    "psionic-bombers"
+   ],
+   "cost": {
+    "void-ore": 1.563
+   },
+   "power": -73,
+   "count": 16,
+   "launchTime": 2,
+   "health": 6.5,
+   "regen": 1,
+   "minDamage": 2.5,
+   "maxDamage": 6.5,
+   "cooldown": 2.3,
+   "accuracy": 1.0,
+   "tracking": 0.35,
+   "armorDamage": 1.5,
+   "shieldPenetration": 1.0,
+   "range": 125,
+   "roles": [
+    "carrier"
+   ]
+  }
+ ],
+ "utilities": [
+  {
+   "id": "bio-armor-small-1",
+   "kind": "armor",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "ship-armor-1"
+   ],
+   "cost": {
+    "alloys": 5
+   },
+   "power": 0,
+   "value": 80,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 8,
+   "armorRegenFlat": 0.1,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-medium-1",
+   "kind": "armor",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "ship-armor-1"
+   ],
+   "cost": {
+    "alloys": 13
+   },
+   "power": 0,
+   "value": 240,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 24,
+   "armorRegenFlat": 0.3,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-large-1",
+   "kind": "armor",
+   "slot": "large",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "ship-armor-1"
+   ],
+   "cost": {
+    "alloys": 33
+   },
+   "power": 0,
+   "value": 720,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 72,
+   "armorRegenFlat": 0.9,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-small-2",
+   "kind": "armor",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "ship-armor-2"
+   ],
+   "cost": {
+    "alloys": 8
+   },
+   "power": 0,
+   "value": 100,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 10,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.01,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 10,
+   "armorRegenFlat": 0.125,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-medium-2",
+   "kind": "armor",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "ship-armor-2"
+   ],
+   "cost": {
+    "alloys": 20
+   },
+   "power": 0,
+   "value": 300,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 10,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.01,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 30,
+   "armorRegenFlat": 0.375,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-large-2",
+   "kind": "armor",
+   "slot": "large",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "ship-armor-2"
+   ],
+   "cost": {
+    "alloys": 50
+   },
+   "power": 0,
+   "value": 900,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 10,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.01,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 90,
+   "armorRegenFlat": 1.125,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-small-3",
+   "kind": "armor",
+   "slot": "small",
+   "hull": "any",
+   "tier": 3,
+   "prerequisites": [
+    "ship-armor-3"
+   ],
+   "cost": {
+    "alloys": 12
+   },
+   "power": 0,
+   "value": 128,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 15,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.02,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 13,
+   "armorRegenFlat": 0.16,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-medium-3",
+   "kind": "armor",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 3,
+   "prerequisites": [
+    "ship-armor-3"
+   ],
+   "cost": {
+    "alloys": 30
+   },
+   "power": 0,
+   "value": 384,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 15,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.02,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 39,
+   "armorRegenFlat": 0.48,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-large-3",
+   "kind": "armor",
+   "slot": "large",
+   "hull": "any",
+   "tier": 3,
+   "prerequisites": [
+    "ship-armor-3"
+   ],
+   "cost": {
+    "alloys": 75
+   },
+   "power": 0,
+   "value": 1152,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 15,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.02,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 117,
+   "armorRegenFlat": 1.44,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-small-4",
+   "kind": "armor",
+   "slot": "small",
+   "hull": "any",
+   "tier": 4,
+   "prerequisites": [
+    "ship-armor-4"
+   ],
+   "cost": {
+    "alloys": 18
+   },
+   "power": 0,
+   "value": 164,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 20,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.03,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 17,
+   "armorRegenFlat": 0.205,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-medium-4",
+   "kind": "armor",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 4,
+   "prerequisites": [
+    "ship-armor-4"
+   ],
+   "cost": {
+    "alloys": 45
+   },
+   "power": 0,
+   "value": 492,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 20,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.03,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 51,
+   "armorRegenFlat": 0.615,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-large-4",
+   "kind": "armor",
+   "slot": "large",
+   "hull": "any",
+   "tier": 4,
+   "prerequisites": [
+    "ship-armor-4"
+   ],
+   "cost": {
+    "alloys": 113
+   },
+   "power": 0,
+   "value": 1476,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 20,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.03,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 153,
+   "armorRegenFlat": 1.845,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-small-5",
+   "kind": "armor",
+   "slot": "small",
+   "hull": "any",
+   "tier": 5,
+   "prerequisites": [
+    "ship-armor-5"
+   ],
+   "cost": {
+    "alloys": 27
+   },
+   "power": 0,
+   "value": 208,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.04,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 21,
+   "armorRegenFlat": 0.26,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-medium-5",
+   "kind": "armor",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 5,
+   "prerequisites": [
+    "ship-armor-5"
+   ],
+   "cost": {
+    "alloys": 68
+   },
+   "power": 0,
+   "value": 624,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.04,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 63,
+   "armorRegenFlat": 0.78,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-armor-large-5",
+   "kind": "armor",
+   "slot": "large",
+   "hull": "any",
+   "tier": 5,
+   "prerequisites": [
+    "ship-armor-5"
+   ],
+   "cost": {
+    "alloys": 170
+   },
+   "power": 0,
+   "value": 1872,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.04,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 189,
+   "armorRegenFlat": 2.34,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-small-1",
+   "kind": "shield",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "shields-1"
+   ],
+   "cost": {
+    "alloys": 5
+   },
+   "power": -15,
+   "value": 80,
+   "regen": 1.0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-medium-1",
+   "kind": "shield",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "shields-1"
+   ],
+   "cost": {
+    "alloys": 13
+   },
+   "power": -30,
+   "value": 240,
+   "regen": 3.0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-large-1",
+   "kind": "shield",
+   "slot": "large",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "shields-1"
+   ],
+   "cost": {
+    "alloys": 33
+   },
+   "power": -60,
+   "value": 720,
+   "regen": 9.0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-small-2",
+   "kind": "shield",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "shields-2"
+   ],
+   "cost": {
+    "alloys": 8
+   },
+   "power": -20,
+   "value": 100,
+   "regen": 1.25,
+   "evasion": 0,
+   "aiWeight": 10,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.01,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-medium-2",
+   "kind": "shield",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "shields-2"
+   ],
+   "cost": {
+    "alloys": 20
+   },
+   "power": -40,
+   "value": 300,
+   "regen": 3.75,
+   "evasion": 0,
+   "aiWeight": 10,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.01,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-large-2",
+   "kind": "shield",
+   "slot": "large",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "shields-2"
+   ],
+   "cost": {
+    "alloys": 50
+   },
+   "power": -80,
+   "value": 900,
+   "regen": 11.25,
+   "evasion": 0,
+   "aiWeight": 10,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.01,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-small-3",
+   "kind": "shield",
+   "slot": "small",
+   "hull": "any",
+   "tier": 3,
+   "prerequisites": [
+    "shields-3"
+   ],
+   "cost": {
+    "alloys": 12
+   },
+   "power": -25,
+   "value": 128,
+   "regen": 1.6,
+   "evasion": 0,
+   "aiWeight": 15,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.02,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-medium-3",
+   "kind": "shield",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 3,
+   "prerequisites": [
+    "shields-3"
+   ],
+   "cost": {
+    "alloys": 30
+   },
+   "power": -50,
+   "value": 384,
+   "regen": 4.8,
+   "evasion": 0,
+   "aiWeight": 15,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.02,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-large-3",
+   "kind": "shield",
+   "slot": "large",
+   "hull": "any",
+   "tier": 3,
+   "prerequisites": [
+    "shields-3"
+   ],
+   "cost": {
+    "alloys": 75
+   },
+   "power": -100,
+   "value": 1152,
+   "regen": 14.4,
+   "evasion": 0,
+   "aiWeight": 15,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.02,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-small-4",
+   "kind": "shield",
+   "slot": "small",
+   "hull": "any",
+   "tier": 4,
+   "prerequisites": [
+    "shields-4"
+   ],
+   "cost": {
+    "alloys": 12,
+    "nebular-gas": 0.25
+   },
+   "power": -35,
+   "value": 164,
+   "regen": 2.05,
+   "evasion": 0,
+   "aiWeight": 20,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.03,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-medium-4",
+   "kind": "shield",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 4,
+   "prerequisites": [
+    "shields-4"
+   ],
+   "cost": {
+    "alloys": 30,
+    "nebular-gas": 0.5
+   },
+   "power": -70,
+   "value": 492,
+   "regen": 6.15,
+   "evasion": 0,
+   "aiWeight": 20,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.03,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-large-4",
+   "kind": "shield",
+   "slot": "large",
+   "hull": "any",
+   "tier": 4,
+   "prerequisites": [
+    "shields-4"
+   ],
+   "cost": {
+    "alloys": 75,
+    "nebular-gas": 1
+   },
+   "power": -140,
+   "value": 1476,
+   "regen": 18.45,
+   "evasion": 0,
+   "aiWeight": 20,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.03,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-small-5",
+   "kind": "shield",
+   "slot": "small",
+   "hull": "any",
+   "tier": 5,
+   "prerequisites": [
+    "shields-5"
+   ],
+   "cost": {
+    "alloys": 18,
+    "nebular-gas": 0.333
+   },
+   "power": -45,
+   "value": 208,
+   "regen": 2.6,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.04,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-medium-5",
+   "kind": "shield",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 5,
+   "prerequisites": [
+    "shields-5"
+   ],
+   "cost": {
+    "alloys": 45,
+    "nebular-gas": 0.666
+   },
+   "power": -90,
+   "value": 624,
+   "regen": 7.8,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.04,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-large-5",
+   "kind": "shield",
+   "slot": "large",
+   "hull": "any",
+   "tier": 5,
+   "prerequisites": [
+    "shields-5"
+   ],
+   "cost": {
+    "alloys": 113,
+    "nebular-gas": 1.333
+   },
+   "power": -180,
+   "value": 1872,
+   "regen": 23.4,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.04,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-small-6",
+   "kind": "shield",
+   "slot": "small",
+   "hull": "any",
+   "tier": 6,
+   "prerequisites": [
+    "psionic-shield"
+   ],
+   "cost": {
+    "alloys": 41,
+    "void-ore": 0.111
+   },
+   "power": -60,
+   "value": 320,
+   "regen": 4.0,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.05,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-medium-6",
+   "kind": "shield",
+   "slot": "medium",
+   "hull": "any",
+   "tier": 6,
+   "prerequisites": [
+    "psionic-shield"
+   ],
+   "cost": {
+    "alloys": 103,
+    "void-ore": 0.222
+   },
+   "power": -120,
+   "value": 960,
+   "regen": 12.0,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.05,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-shield-large-6",
+   "kind": "shield",
+   "slot": "large",
+   "hull": "any",
+   "tier": 6,
+   "prerequisites": [
+    "psionic-shield"
+   ],
+   "cost": {
+    "alloys": 258,
+    "void-ore": 0.333
+   },
+   "power": -240,
+   "value": 2880,
+   "regen": 36.0,
+   "evasion": 0,
+   "aiWeight": 25,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0.05,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-corvette-1",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 1,
+   "prerequisites": [
+    "fission-power"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": 75,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-corvette-2",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 2,
+   "prerequisites": [
+    "fusion-power"
+   ],
+   "cost": {
+    "food": 52.5
+   },
+   "power": 100,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-corvette-3",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 3,
+   "prerequisites": [
+    "cold-fusion-power"
+   ],
+   "cost": {
+    "food": 80.5
+   },
+   "power": 130,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-corvette-4",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 4,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 119.0
+   },
+   "power": 170,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-corvette-5",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 5,
+   "prerequisites": [
+    "zero-point-power"
+   ],
+   "cost": {
+    "food": 178.5
+   },
+   "power": 220,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-frigate-1",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 1,
+   "prerequisites": [
+    "fission-power"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": 140,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-frigate-2",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 2,
+   "prerequisites": [
+    "fusion-power"
+   ],
+   "cost": {
+    "food": 105.0
+   },
+   "power": 180,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-frigate-3",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 3,
+   "prerequisites": [
+    "cold-fusion-power"
+   ],
+   "cost": {
+    "food": 157.5
+   },
+   "power": 240,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-frigate-4",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 4,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 238.0
+   },
+   "power": 320,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-frigate-5",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 5,
+   "prerequisites": [
+    "zero-point-power"
+   ],
+   "cost": {
+    "food": 357.0
+   },
+   "power": 430,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-destroyer-1",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 1,
+   "prerequisites": [
+    "fission-power"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": 140,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-destroyer-2",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 2,
+   "prerequisites": [
+    "fusion-power"
+   ],
+   "cost": {
+    "food": 105.0
+   },
+   "power": 180,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-destroyer-3",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 3,
+   "prerequisites": [
+    "cold-fusion-power"
+   ],
+   "cost": {
+    "food": 157.5
+   },
+   "power": 240,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-destroyer-4",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 4,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 238.0
+   },
+   "power": 320,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-destroyer-5",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 5,
+   "prerequisites": [
+    "zero-point-power"
+   ],
+   "cost": {
+    "food": 357.0
+   },
+   "power": 430,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-cruiser-1",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 1,
+   "prerequisites": [
+    "fission-power"
+   ],
+   "cost": {
+    "food": 140.0
+   },
+   "power": 280,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-cruiser-2",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 2,
+   "prerequisites": [
+    "fusion-power"
+   ],
+   "cost": {
+    "food": 210.0
+   },
+   "power": 360,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-cruiser-3",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 3,
+   "prerequisites": [
+    "cold-fusion-power"
+   ],
+   "cost": {
+    "food": 315.0
+   },
+   "power": 480,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-cruiser-4",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 4,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 472.5
+   },
+   "power": 620,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-cruiser-5",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 5,
+   "prerequisites": [
+    "zero-point-power"
+   ],
+   "cost": {
+    "food": 710.5
+   },
+   "power": 800,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-battleship-1",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 1,
+   "prerequisites": [
+    "fission-power"
+   ],
+   "cost": {
+    "food": 280.0
+   },
+   "power": 550,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-battleship-2",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 2,
+   "prerequisites": [
+    "fusion-power"
+   ],
+   "cost": {
+    "food": 420.0
+   },
+   "power": 720,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-battleship-3",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 3,
+   "prerequisites": [
+    "cold-fusion-power"
+   ],
+   "cost": {
+    "food": 630.0
+   },
+   "power": 950,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-battleship-4",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 4,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 945.0
+   },
+   "power": 1250,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-battleship-5",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 5,
+   "prerequisites": [
+    "zero-point-power"
+   ],
+   "cost": {
+    "food": 1417.5
+   },
+   "power": 1550,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-titan-1",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 1,
+   "prerequisites": [
+    "fission-power"
+   ],
+   "cost": {
+    "food": 560.0
+   },
+   "power": 1100,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-titan-2",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 2,
+   "prerequisites": [
+    "fusion-power"
+   ],
+   "cost": {
+    "food": 840.0
+   },
+   "power": 1450,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-titan-3",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 3,
+   "prerequisites": [
+    "cold-fusion-power"
+   ],
+   "cost": {
+    "food": 1260.0
+   },
+   "power": 1900,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-titan-4",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 4,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 1890.0
+   },
+   "power": 2500,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-titan-5",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 5,
+   "prerequisites": [
+    "zero-point-power"
+   ],
+   "cost": {
+    "food": 2835.0
+   },
+   "power": 3200,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-colossus-1",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 1,
+   "prerequisites": [
+    "fission-power"
+   ],
+   "cost": {
+    "food": 560.0
+   },
+   "power": 1100,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-colossus-2",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 2,
+   "prerequisites": [
+    "fusion-power"
+   ],
+   "cost": {
+    "food": 840.0
+   },
+   "power": 1450,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-colossus-3",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 3,
+   "prerequisites": [
+    "cold-fusion-power"
+   ],
+   "cost": {
+    "food": 1260.0
+   },
+   "power": 1900,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-colossus-4",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 4,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 1890.0
+   },
+   "power": 2500,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-colossus-5",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 5,
+   "prerequisites": [
+    "zero-point-power"
+   ],
+   "cost": {
+    "food": 2835.0
+   },
+   "power": 3200,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-juggernaut-1",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 1,
+   "prerequisites": [
+    "fission-power"
+   ],
+   "cost": {
+    "food": 1680.0
+   },
+   "power": 3850,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-juggernaut-2",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 2,
+   "prerequisites": [
+    "fusion-power"
+   ],
+   "cost": {
+    "food": 2520.0
+   },
+   "power": 5000,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-juggernaut-3",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 3,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 3780.0
+   },
+   "power": 6500,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-juggernaut-4",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 4,
+   "prerequisites": [
+    "antimatter-power"
+   ],
+   "cost": {
+    "food": 5670.0
+   },
+   "power": 8460,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-reactor-juggernaut-5",
+   "kind": "reactor",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 5,
+   "prerequisites": [
+    "zero-point-power"
+   ],
+   "cost": {
+    "food": 8505.0
+   },
+   "power": 11000,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-corvette-1",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 1,
+   "prerequisites": [
+    "thrusters-1"
+   ],
+   "cost": {
+    "food": 10.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0.0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-corvette-2",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 2,
+   "prerequisites": [
+    "thrusters-2"
+   ],
+   "cost": {
+    "food": 21.0
+   },
+   "power": -15,
+   "value": 0.25,
+   "regen": 0,
+   "evasion": 0.05,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-corvette-3",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 3,
+   "prerequisites": [
+    "thrusters-3"
+   ],
+   "cost": {
+    "food": 31.5
+   },
+   "power": -20,
+   "value": 0.5,
+   "regen": 0,
+   "evasion": 0.1,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-corvette-4",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "corvette",
+   "tier": 4,
+   "prerequisites": [
+    "thrusters-4"
+   ],
+   "cost": {
+    "food": 42.0
+   },
+   "power": -25,
+   "value": 0.75,
+   "regen": 0,
+   "evasion": 0.15,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-frigate-1",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 1,
+   "prerequisites": [
+    "thrusters-1"
+   ],
+   "cost": {
+    "food": 10.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0.0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-frigate-2",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 2,
+   "prerequisites": [
+    "thrusters-2"
+   ],
+   "cost": {
+    "food": 21.0
+   },
+   "power": -15,
+   "value": 0.25,
+   "regen": 0,
+   "evasion": 0.05,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-frigate-3",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 3,
+   "prerequisites": [
+    "thrusters-3"
+   ],
+   "cost": {
+    "food": 31.5
+   },
+   "power": -20,
+   "value": 0.5,
+   "regen": 0,
+   "evasion": 0.1,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-frigate-4",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "frigate",
+   "tier": 4,
+   "prerequisites": [
+    "thrusters-4"
+   ],
+   "cost": {
+    "food": 42.0
+   },
+   "power": -25,
+   "value": 0.75,
+   "regen": 0,
+   "evasion": 0.15,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-destroyer-1",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 1,
+   "prerequisites": [
+    "thrusters-1"
+   ],
+   "cost": {
+    "food": 21.0
+   },
+   "power": -20,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0.0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-destroyer-2",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 2,
+   "prerequisites": [
+    "thrusters-2"
+   ],
+   "cost": {
+    "food": 42.0
+   },
+   "power": -30,
+   "value": 0.25,
+   "regen": 0,
+   "evasion": 0.04,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-destroyer-3",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 3,
+   "prerequisites": [
+    "thrusters-3"
+   ],
+   "cost": {
+    "food": 63.0
+   },
+   "power": -40,
+   "value": 0.5,
+   "regen": 0,
+   "evasion": 0.08,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-destroyer-4",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "destroyer",
+   "tier": 4,
+   "prerequisites": [
+    "thrusters-4"
+   ],
+   "cost": {
+    "food": 84.0
+   },
+   "power": -50,
+   "value": 0.75,
+   "regen": 0,
+   "evasion": 0.12,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-cruiser-1",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 1,
+   "prerequisites": [
+    "thrusters-1"
+   ],
+   "cost": {
+    "food": 42.0
+   },
+   "power": -40,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0.0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-cruiser-2",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 2,
+   "prerequisites": [
+    "thrusters-2"
+   ],
+   "cost": {
+    "food": 84.0
+   },
+   "power": -60,
+   "value": 0.25,
+   "regen": 0,
+   "evasion": 0.03,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-cruiser-3",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 3,
+   "prerequisites": [
+    "thrusters-3"
+   ],
+   "cost": {
+    "food": 126.0
+   },
+   "power": -80,
+   "value": 0.5,
+   "regen": 0,
+   "evasion": 0.06,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-cruiser-4",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "cruiser",
+   "tier": 4,
+   "prerequisites": [
+    "thrusters-4"
+   ],
+   "cost": {
+    "food": 168.0
+   },
+   "power": -100,
+   "value": 0.75,
+   "regen": 0,
+   "evasion": 0.09,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-battleship-1",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 1,
+   "prerequisites": [
+    "thrusters-1"
+   ],
+   "cost": {
+    "food": 84.0
+   },
+   "power": -80,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0.0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-battleship-2",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 2,
+   "prerequisites": [
+    "thrusters-2"
+   ],
+   "cost": {
+    "food": 168.0
+   },
+   "power": -120,
+   "value": 0.25,
+   "regen": 0,
+   "evasion": 0.02,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-battleship-3",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 3,
+   "prerequisites": [
+    "thrusters-3"
+   ],
+   "cost": {
+    "food": 252.0
+   },
+   "power": -160,
+   "value": 0.5,
+   "regen": 0,
+   "evasion": 0.04,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-battleship-4",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "battleship",
+   "tier": 4,
+   "prerequisites": [
+    "thrusters-4"
+   ],
+   "cost": {
+    "food": 336.0
+   },
+   "power": -200,
+   "value": 0.75,
+   "regen": 0,
+   "evasion": 0.06,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-titan-1",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 1,
+   "prerequisites": [
+    "thrusters-1"
+   ],
+   "cost": {
+    "food": 84.0
+   },
+   "power": -80,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0.0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-titan-2",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 2,
+   "prerequisites": [
+    "thrusters-2"
+   ],
+   "cost": {
+    "food": 168.0
+   },
+   "power": -120,
+   "value": 0.25,
+   "regen": 0,
+   "evasion": 0.02,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-titan-3",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 3,
+   "prerequisites": [
+    "thrusters-3"
+   ],
+   "cost": {
+    "food": 252.0
+   },
+   "power": -160,
+   "value": 0.5,
+   "regen": 0,
+   "evasion": 0.04,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-titan-4",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "titan",
+   "tier": 4,
+   "prerequisites": [
+    "thrusters-4"
+   ],
+   "cost": {
+    "food": 336.0
+   },
+   "power": -200,
+   "value": 0.75,
+   "regen": 0,
+   "evasion": 0.06,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-colossus-1",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 1,
+   "prerequisites": [
+    "thrusters-1"
+   ],
+   "cost": {
+    "food": 84.0
+   },
+   "power": -80,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0.0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-colossus-2",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 2,
+   "prerequisites": [
+    "thrusters-2"
+   ],
+   "cost": {
+    "food": 168.0
+   },
+   "power": -120,
+   "value": 0.25,
+   "regen": 0,
+   "evasion": 0.02,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-colossus-3",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 3,
+   "prerequisites": [
+    "thrusters-3"
+   ],
+   "cost": {
+    "food": 252.0
+   },
+   "power": -160,
+   "value": 0.5,
+   "regen": 0,
+   "evasion": 0.04,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-colossus-4",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "colossus",
+   "tier": 4,
+   "prerequisites": [
+    "thrusters-4"
+   ],
+   "cost": {
+    "food": 336.0
+   },
+   "power": -200,
+   "value": 0.75,
+   "regen": 0,
+   "evasion": 0.06,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-juggernaut-1",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 1,
+   "prerequisites": [
+    "thrusters-1"
+   ],
+   "cost": {
+    "food": 84.0
+   },
+   "power": -80,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0.0,
+   "aiWeight": 1,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-juggernaut-2",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 2,
+   "prerequisites": [
+    "thrusters-2"
+   ],
+   "cost": {
+    "food": 168.0
+   },
+   "power": -120,
+   "value": 0.25,
+   "regen": 0,
+   "evasion": 0.02,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-juggernaut-3",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 3,
+   "prerequisites": [
+    "thrusters-3"
+   ],
+   "cost": {
+    "food": 252.0
+   },
+   "power": -160,
+   "value": 0.5,
+   "regen": 0,
+   "evasion": 0.04,
+   "aiWeight": 3,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-thruster-juggernaut-4",
+   "kind": "thruster",
+   "slot": "fixed",
+   "hull": "juggernaut",
+   "tier": 4,
+   "prerequisites": [
+    "thrusters-4"
+   ],
+   "cost": {
+    "food": 336.0
+   },
+   "power": -200,
+   "value": 0.75,
+   "regen": 0,
+   "evasion": 0.06,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-jump-drive-1",
+   "kind": "jump-drive",
+   "slot": "fixed",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "jump-drive-1"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -30,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "bio-psi-jump-drive-1",
+   "kind": "jump-drive",
+   "slot": "fixed",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "psi-jump-drive-1"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -30,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 5,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0.5,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "",
+   "roles": [],
+   "upkeepFood": 0
+  },
+  {
+   "id": "mauler-pursuit-1",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "mauler-growth-1"
+   ],
+   "cost": {
+    "food": 30,
+    "volatile-particulates": 0
+   },
+   "power": -5,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0.05,
+   "evasionMult": 0.025,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "mauler_pursuit",
+   "roles": [
+    "screen"
+   ],
+   "upkeepFood": 0.045
+  },
+  {
+   "id": "mauler-pursuit-2",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "mauler-growth-2"
+   ],
+   "cost": {
+    "food": 30,
+    "volatile-particulates": 0.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0.1,
+   "evasionMult": 0.05,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "mauler_pursuit",
+   "roles": [
+    "screen"
+   ],
+   "upkeepFood": 0.068
+  },
+  {
+   "id": "mauler-biter-1",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "mauler-growth-1"
+   ],
+   "cost": {
+    "food": 30,
+    "nebular-gas": 0
+   },
+   "power": -5,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0.0,
+   "mandibleDamage": 0.05,
+   "armorDamage": 0.05,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "mauler_biter",
+   "roles": [
+    "brawler"
+   ],
+   "upkeepFood": 0.045
+  },
+  {
+   "id": "mauler-biter-2",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "mauler-growth-2"
+   ],
+   "cost": {
+    "food": 30,
+    "nebular-gas": 0.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0.0,
+   "mandibleDamage": 0.1,
+   "armorDamage": 0.1,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "mauler_biter",
+   "roles": [
+    "brawler"
+   ],
+   "upkeepFood": 0.068
+  },
+  {
+   "id": "weaver-growth-aura-1",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "weaver-growth-1"
+   ],
+   "cost": {
+    "food": 30,
+    "nebular-gas": 0
+   },
+   "power": -5,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 1,
+   "path": "weaver_growth_aura",
+   "roles": [
+    "buffer-role"
+   ],
+   "upkeepFood": 0.045
+  },
+  {
+   "id": "weaver-growth-aura-2",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "weaver-growth-2"
+   ],
+   "cost": {
+    "food": 30,
+    "nebular-gas": 0.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 2,
+   "path": "weaver_growth_aura",
+   "roles": [
+    "buffer-role"
+   ],
+   "upkeepFood": 0.068
+  },
+  {
+   "id": "weaver-booster-1",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "weaver-growth-1"
+   ],
+   "cost": {
+    "food": 30,
+    "volatile-particulates": 0
+   },
+   "power": -5,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0.05,
+   "engagementMult": 0,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "weaver_booster",
+   "roles": [
+    "brawler"
+   ],
+   "upkeepFood": 0.045
+  },
+  {
+   "id": "weaver-booster-2",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "weaver-growth-2"
+   ],
+   "cost": {
+    "food": 30,
+    "volatile-particulates": 0.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0.1,
+   "engagementMult": 0,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "weaver_booster",
+   "roles": [
+    "brawler"
+   ],
+   "upkeepFood": 0.068
+  },
+  {
+   "id": "harbinger-incubator-1",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "harbinger-growth-1"
+   ],
+   "cost": {
+    "food": 30,
+    "nebular-gas": 0
+   },
+   "power": -5,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0.05,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": -0.05,
+   "growthAura": 0,
+   "path": "harbinger_incubator",
+   "roles": [
+    "artillery"
+   ],
+   "upkeepFood": 0.045
+  },
+  {
+   "id": "harbinger-incubator-2",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "harbinger-growth-2"
+   ],
+   "cost": {
+    "food": 30,
+    "nebular-gas": 0.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0.1,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": -0.1,
+   "growthAura": 0,
+   "path": "harbinger_incubator",
+   "roles": [
+    "artillery"
+   ],
+   "upkeepFood": 0.068
+  },
+  {
+   "id": "harbinger-chitin-1",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "harbinger-growth-1"
+   ],
+   "cost": {
+    "food": 30,
+    "lattice-crystals": 0
+   },
+   "power": -5,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0.05,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "harbinger_chitin",
+   "roles": [
+    "carrier"
+   ],
+   "upkeepFood": 0.045
+  },
+  {
+   "id": "harbinger-chitin-2",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "harbinger-growth-2"
+   ],
+   "cost": {
+    "food": 30,
+    "lattice-crystals": 0.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0,
+   "engagementMult": 0.1,
+   "tracking": 0.0,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "harbinger_chitin",
+   "roles": [
+    "carrier"
+   ],
+   "upkeepFood": 0.068
+  },
+  {
+   "id": "stinger-range-1",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "stinger-growth-1"
+   ],
+   "cost": {
+    "food": 30,
+    "lattice-crystals": 0
+   },
+   "power": -5,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0.05,
+   "engagementMult": 0,
+   "tracking": 0.05,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "stinger_range",
+   "roles": [
+    "artillery"
+   ],
+   "upkeepFood": 0.045
+  },
+  {
+   "id": "stinger-range-2",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "stinger-growth-2"
+   ],
+   "cost": {
+    "food": 30,
+    "lattice-crystals": 0.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0,
+   "rangeMult": 0.1,
+   "engagementMult": 0,
+   "tracking": 0.1,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "stinger_range",
+   "roles": [
+    "artillery"
+   ],
+   "upkeepFood": 0.068
+  },
+  {
+   "id": "stinger-fire-rate-1",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 1,
+   "prerequisites": [
+    "stinger-growth-1"
+   ],
+   "cost": {
+    "food": 30,
+    "volatile-particulates": 0
+   },
+   "power": -5,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 2,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0.05,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0.05,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "stinger_fire_rate",
+   "roles": [
+    "gunship"
+   ],
+   "upkeepFood": 0.045
+  },
+  {
+   "id": "stinger-fire-rate-2",
+   "kind": "special",
+   "slot": "small",
+   "hull": "any",
+   "tier": 2,
+   "prerequisites": [
+    "stinger-growth-2"
+   ],
+   "cost": {
+    "food": 30,
+    "volatile-particulates": 0.5
+   },
+   "power": -10,
+   "value": 0,
+   "regen": 0,
+   "evasion": 0,
+   "aiWeight": 4,
+   "speed": 0,
+   "evasionMult": 0,
+   "accuracy": 0.0,
+   "hardening": 0,
+   "hullRegen": 0,
+   "armorRegen": 0,
+   "shieldMult": 0,
+   "jumpRange": 0,
+   "growth": 0,
+   "hullAdd": 0,
+   "armorRegenFlat": 0,
+   "fireRate": 0.1,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "tracking": 0.1,
+   "mandibleDamage": 0,
+   "armorDamage": 0,
+   "craftCooldown": 0,
+   "growthAura": 0,
+   "path": "stinger_fire_rate",
+   "roles": [
+    "gunship"
+   ],
+   "upkeepFood": 0.068
+  }
+ ],
+ "computers": [
+  {
+   "id": "bio-computer-default",
+   "role": "default",
+   "tier": 0,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ],
+   "prerequisites": [],
+   "cost": {},
+   "power": 0,
+   "aiWeight": 1,
+   "roles": [],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-swarm-default",
+   "role": "swarm",
+   "tier": 0,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [],
+   "cost": {
+    "food": 0.0
+   },
+   "power": -5,
+   "aiWeight": 1,
+   "roles": [
+    "gunship"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-swarm-basic",
+   "role": "swarm",
+   "tier": 1,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "combat-computers-1"
+   ],
+   "cost": {
+    "food": 17.5
+   },
+   "power": -10,
+   "aiWeight": 2,
+   "roles": [
+    "gunship",
+    "brawler"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.05,
+   "evasionMult": 0.05,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-swarm-advanced",
+   "role": "swarm",
+   "tier": 2,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "combat-computers-2"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": -15,
+   "aiWeight": 3,
+   "roles": [
+    "gunship",
+    "brawler"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.1,
+   "evasionMult": 0.1,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-swarm-sapient",
+   "role": "swarm",
+   "tier": 3,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "combat-computers-3"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "gunship",
+    "brawler"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.15,
+   "evasionMult": 0.25,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-swarm-autonomous",
+   "role": "swarm",
+   "tier": 4,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "combat-computers-autonomous"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "gunship",
+    "brawler"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.15,
+   "evasionMult": 0.25,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-swarm-precognitive",
+   "role": "swarm",
+   "tier": 5,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "precognition-interface"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 4,
+   "roles": [
+    "gunship",
+    "brawler"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.15,
+   "evasionMult": 0.15,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0.2,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-picket-default",
+   "role": "picket",
+   "tier": 0,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [],
+   "cost": {
+    "food": 0.0
+   },
+   "power": -5,
+   "aiWeight": 1,
+   "roles": [
+    "screen"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-picket-basic",
+   "role": "picket",
+   "tier": 1,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "combat-computers-1"
+   ],
+   "cost": {
+    "food": 17.5
+   },
+   "power": -10,
+   "aiWeight": 2,
+   "roles": [
+    "screen"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.05,
+   "evasionMult": 0,
+   "tracking": 0.1,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-picket-advanced",
+   "role": "picket",
+   "tier": 2,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "combat-computers-2"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": -15,
+   "aiWeight": 3,
+   "roles": [
+    "screen"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.1,
+   "evasionMult": 0,
+   "tracking": 0.2,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-picket-sapient",
+   "role": "picket",
+   "tier": 3,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "combat-computers-3"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "screen"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.15,
+   "evasionMult": 0.1,
+   "tracking": 0.3,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-picket-autonomous",
+   "role": "picket",
+   "tier": 4,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "combat-computers-autonomous"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "screen"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.15,
+   "evasionMult": 0.1,
+   "tracking": 0.3,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-picket-precognitive",
+   "role": "picket",
+   "tier": 5,
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ],
+   "prerequisites": [
+    "precognition-interface"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 4,
+   "roles": [
+    "screen"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.2,
+   "evasionMult": 0,
+   "tracking": 0.4,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-line-default",
+   "role": "line",
+   "tier": 0,
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ],
+   "prerequisites": [],
+   "cost": {
+    "food": 0.0
+   },
+   "power": -5,
+   "aiWeight": 1,
+   "roles": [
+    "gunship"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-line-basic",
+   "role": "line",
+   "tier": 1,
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ],
+   "prerequisites": [
+    "combat-computers-1"
+   ],
+   "cost": {
+    "food": 17.5
+   },
+   "power": -10,
+   "aiWeight": 2,
+   "roles": [
+    "gunship"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.05,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.05,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-line-advanced",
+   "role": "line",
+   "tier": 2,
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ],
+   "prerequisites": [
+    "combat-computers-2"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": -15,
+   "aiWeight": 3,
+   "roles": [
+    "gunship"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.1,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.1,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-line-sapient",
+   "role": "line",
+   "tier": 3,
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ],
+   "prerequisites": [
+    "combat-computers-3"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "gunship"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.2,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.2,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-line-autonomous",
+   "role": "line",
+   "tier": 4,
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ],
+   "prerequisites": [
+    "combat-computers-autonomous"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "gunship"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.2,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.2,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-line-precognitive",
+   "role": "line",
+   "tier": 5,
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ],
+   "prerequisites": [
+    "precognition-interface"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 4,
+   "roles": [
+    "gunship"
+   ],
+   "range": "median",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0.15,
+   "evasionMult": 0,
+   "tracking": 0.1,
+   "accuracy": 0.15,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-artillery-default",
+   "role": "artillery",
+   "tier": 0,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ],
+   "prerequisites": [],
+   "cost": {
+    "food": 0.0
+   },
+   "power": -5,
+   "aiWeight": 1,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": true,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-artillery-basic",
+   "role": "artillery",
+   "tier": 1,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ],
+   "prerequisites": [
+    "combat-computers-1"
+   ],
+   "cost": {
+    "food": 17.5
+   },
+   "power": -10,
+   "aiWeight": 2,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": true,
+   "fireRate": 0.05,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0.05,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-artillery-advanced",
+   "role": "artillery",
+   "tier": 2,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ],
+   "prerequisites": [
+    "combat-computers-2"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": -15,
+   "aiWeight": 3,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": true,
+   "fireRate": 0.1,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0.1,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-artillery-sapient",
+   "role": "artillery",
+   "tier": 3,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ],
+   "prerequisites": [
+    "combat-computers-3"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": true,
+   "fireRate": 0.2,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0.2,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-artillery-autonomous",
+   "role": "artillery",
+   "tier": 4,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ],
+   "prerequisites": [
+    "combat-computers-autonomous"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": true,
+   "fireRate": 0.2,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0.2,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-artillery-precognitive",
+   "role": "artillery",
+   "tier": 5,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ],
+   "prerequisites": [
+    "precognition-interface"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 4,
+   "roles": [
+    "artillery",
+    "energy-torpedoes"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": true,
+   "fireRate": 0.15,
+   "evasionMult": 0,
+   "tracking": 0.1,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0.15,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-carrier-basic",
+   "role": "carrier",
+   "tier": 1,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ],
+   "prerequisites": [
+    "combat-computers-1"
+   ],
+   "cost": {
+    "food": 17.5
+   },
+   "power": -10,
+   "aiWeight": 2,
+   "roles": [
+    "carrier"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": true,
+   "kites": true,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0.25,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-carrier-advanced",
+   "role": "carrier",
+   "tier": 2,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ],
+   "prerequisites": [
+    "combat-computers-2"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": -15,
+   "aiWeight": 3,
+   "roles": [
+    "carrier"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": true,
+   "kites": true,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0.5,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-carrier-sapient",
+   "role": "carrier",
+   "tier": 3,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ],
+   "prerequisites": [
+    "combat-computers-3"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "carrier"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": true,
+   "kites": true,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 1.0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-carrier-autonomous",
+   "role": "carrier",
+   "tier": 4,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ],
+   "prerequisites": [
+    "combat-computers-autonomous"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "carrier"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": true,
+   "kites": true,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 1.0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-carrier-precognitive",
+   "role": "carrier",
+   "tier": 5,
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ],
+   "prerequisites": [
+    "precognition-interface"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 4,
+   "roles": [
+    "carrier"
+   ],
+   "range": "max",
+   "rangeValue": 0,
+   "craftRange": true,
+   "kites": true,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.1,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0.75,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-torpedo-basic",
+   "role": "torpedo",
+   "tier": 1,
+   "hulls": [],
+   "prerequisites": [
+    "combat-computers-1"
+   ],
+   "cost": {
+    "food": 17.5
+   },
+   "power": -10,
+   "aiWeight": 2,
+   "roles": [
+    "explosive"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0.5
+  },
+  {
+   "id": "bio-computer-torpedo-advanced",
+   "role": "torpedo",
+   "tier": 2,
+   "hulls": [],
+   "prerequisites": [
+    "combat-computers-2"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": -15,
+   "aiWeight": 3,
+   "roles": [
+    "explosive"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0.65
+  },
+  {
+   "id": "bio-computer-torpedo-sapient",
+   "role": "torpedo",
+   "tier": 3,
+   "hulls": [],
+   "prerequisites": [
+    "combat-computers-3"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "explosive"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0.1,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0.8
+  },
+  {
+   "id": "bio-computer-torpedo-autonomous",
+   "role": "torpedo",
+   "tier": 4,
+   "hulls": [],
+   "prerequisites": [
+    "combat-computers-autonomous"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "explosive"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0.1,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 1.0
+  },
+  {
+   "id": "bio-computer-torpedo-precognitive",
+   "role": "torpedo",
+   "tier": 5,
+   "hulls": [],
+   "prerequisites": [
+    "precognition-interface"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 4,
+   "roles": [
+    "explosive"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.1,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 1.0
+  },
+  {
+   "id": "bio-computer-buffer-default",
+   "role": "buffer",
+   "tier": 0,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [],
+   "cost": {
+    "food": 0.0
+   },
+   "power": -5,
+   "aiWeight": 1,
+   "roles": [
+    "buffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-buffer-basic",
+   "role": "buffer",
+   "tier": 1,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "combat-computers-1"
+   ],
+   "cost": {
+    "food": 17.5
+   },
+   "power": -10,
+   "aiWeight": 2,
+   "roles": [
+    "buffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0.05,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-buffer-advanced",
+   "role": "buffer",
+   "tier": 2,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "combat-computers-2"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": -15,
+   "aiWeight": 3,
+   "roles": [
+    "buffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0.1,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-buffer-sapient",
+   "role": "buffer",
+   "tier": 3,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "combat-computers-3"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "buffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0.2,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-buffer-autonomous",
+   "role": "buffer",
+   "tier": 4,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "combat-computers-autonomous"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "buffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0.2,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-buffer-precognitive",
+   "role": "buffer",
+   "tier": 5,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "precognition-interface"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 4,
+   "roles": [
+    "buffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0.15,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0.2,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-debuffer-default",
+   "role": "debuffer",
+   "tier": 0,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [],
+   "cost": {
+    "food": 0.0
+   },
+   "power": -5,
+   "aiWeight": 1,
+   "roles": [
+    "debuffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.0,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-debuffer-basic",
+   "role": "debuffer",
+   "tier": 1,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "combat-computers-1"
+   ],
+   "cost": {
+    "food": 17.5
+   },
+   "power": -10,
+   "aiWeight": 2,
+   "roles": [
+    "debuffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.05,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-debuffer-advanced",
+   "role": "debuffer",
+   "tier": 2,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "combat-computers-2"
+   ],
+   "cost": {
+    "food": 35.0
+   },
+   "power": -15,
+   "aiWeight": 3,
+   "roles": [
+    "debuffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.1,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-debuffer-sapient",
+   "role": "debuffer",
+   "tier": 3,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "combat-computers-3"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "debuffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.2,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-debuffer-autonomous",
+   "role": "debuffer",
+   "tier": 4,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "combat-computers-autonomous"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 5,
+   "roles": [
+    "debuffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.0,
+   "accuracy": 0.2,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  },
+  {
+   "id": "bio-computer-debuffer-precognitive",
+   "role": "debuffer",
+   "tier": 5,
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ],
+   "prerequisites": [
+    "precognition-interface"
+   ],
+   "cost": {
+    "food": 70.0
+   },
+   "power": -25,
+   "aiWeight": 4,
+   "roles": [
+    "debuffer-role"
+   ],
+   "range": "min",
+   "rangeValue": 0,
+   "craftRange": false,
+   "kites": false,
+   "fireRate": 0,
+   "evasionMult": 0,
+   "tracking": 0.1,
+   "accuracy": 0.15,
+   "speed": 0,
+   "rangeMult": 0,
+   "engagementMult": 0,
+   "explosiveDamage": 0,
+   "starbaseDamage": 0
+  }
+ ],
+ "withheld": [
+  {
+   "id": "mass-driver-small-1"
+  },
+  {
+   "id": "mass-driver-medium-1"
+  },
+  {
+   "id": "mass-driver-large-1"
+  },
+  {
+   "id": "mass-driver-small-2"
+  },
+  {
+   "id": "mass-driver-medium-2"
+  },
+  {
+   "id": "mass-driver-large-2"
+  },
+  {
+   "id": "mass-driver-small-3"
+  },
+  {
+   "id": "mass-driver-medium-3"
+  },
+  {
+   "id": "mass-driver-large-3"
+  },
+  {
+   "id": "mass-driver-small-4"
+  },
+  {
+   "id": "mass-driver-medium-4"
+  },
+  {
+   "id": "mass-driver-large-4"
+  },
+  {
+   "id": "mass-driver-small-5"
+  },
+  {
+   "id": "mass-driver-medium-5"
+  },
+  {
+   "id": "mass-driver-large-5"
+  },
+  {
+   "id": "laser-small-1"
+  },
+  {
+   "id": "laser-medium-1"
+  },
+  {
+   "id": "laser-large-1"
+  },
+  {
+   "id": "laser-small-2"
+  },
+  {
+   "id": "laser-medium-2"
+  },
+  {
+   "id": "laser-large-2"
+  },
+  {
+   "id": "laser-small-3"
+  },
+  {
+   "id": "laser-medium-3"
+  },
+  {
+   "id": "laser-large-3"
+  },
+  {
+   "id": "laser-small-4"
+  },
+  {
+   "id": "laser-medium-4"
+  },
+  {
+   "id": "laser-large-4"
+  },
+  {
+   "id": "laser-small-5"
+  },
+  {
+   "id": "laser-medium-5"
+  },
+  {
+   "id": "laser-large-5"
+  },
+  {
+   "id": "autocannon-small-1"
+  },
+  {
+   "id": "autocannon-medium-1"
+  },
+  {
+   "id": "autocannon-large-1"
+  },
+  {
+   "id": "autocannon-small-2"
+  },
+  {
+   "id": "autocannon-medium-2"
+  },
+  {
+   "id": "autocannon-large-2"
+  },
+  {
+   "id": "autocannon-small-3"
+  },
+  {
+   "id": "autocannon-medium-3"
+  },
+  {
+   "id": "autocannon-large-3"
+  },
+  {
+   "id": "plasma-small-1"
+  },
+  {
+   "id": "plasma-medium-1"
+  },
+  {
+   "id": "plasma-large-1"
+  },
+  {
+   "id": "plasma-small-2"
+  },
+  {
+   "id": "plasma-medium-2"
+  },
+  {
+   "id": "plasma-large-2"
+  },
+  {
+   "id": "plasma-small-3"
+  },
+  {
+   "id": "plasma-medium-3"
+  },
+  {
+   "id": "plasma-large-3"
+  },
+  {
+   "id": "missile-medium-1"
+  },
+  {
+   "id": "missile-medium-2"
+  },
+  {
+   "id": "energy-torpedo-1"
+  },
+  {
+   "id": "energy-torpedo-2"
+  },
+  {
+   "id": "kinetic-artillery-large-1"
+  },
+  {
+   "id": "kinetic-artillery-large-2"
+  },
+  {
+   "id": "point-defense-1"
+  },
+  {
+   "id": "point-defense-2"
+  },
+  {
+   "id": "point-defense-3"
+  },
+  {
+   "id": "flak-1"
+  },
+  {
+   "id": "flak-2"
+  },
+  {
+   "id": "flak-3"
+  },
+  {
+   "id": "lance-extra-large-1"
+  },
+  {
+   "id": "lance-extra-large-2"
+  },
+  {
+   "id": "arc-emitter-extra-large-1"
+  },
+  {
+   "id": "arc-emitter-extra-large-2"
+  },
+  {
+   "id": "mass-accelerator-extra-large-1"
+  },
+  {
+   "id": "mass-accelerator-extra-large-2"
+  },
+  {
+   "id": "psionic-lightning-large-1"
+  },
+  {
+   "id": "psionic-disruptor-small-1"
+  },
+  {
+   "id": "psionic-disruptor-medium-1"
+  },
+  {
+   "id": "zro-launcher-1"
+  },
+  {
+   "id": "strike-craft-1"
+  },
+  {
+   "id": "strike-craft-2"
+  },
+  {
+   "id": "strike-craft-3"
+  },
+  {
+   "id": "psionic-bombers"
+  },
+  {
+   "id": "armor-small-1"
+  },
+  {
+   "id": "armor-medium-1"
+  },
+  {
+   "id": "armor-large-1"
+  },
+  {
+   "id": "armor-small-2"
+  },
+  {
+   "id": "armor-medium-2"
+  },
+  {
+   "id": "armor-large-2"
+  },
+  {
+   "id": "armor-small-3"
+  },
+  {
+   "id": "armor-medium-3"
+  },
+  {
+   "id": "armor-large-3"
+  },
+  {
+   "id": "armor-small-4"
+  },
+  {
+   "id": "armor-medium-4"
+  },
+  {
+   "id": "armor-large-4"
+  },
+  {
+   "id": "armor-small-5"
+  },
+  {
+   "id": "armor-medium-5"
+  },
+  {
+   "id": "armor-large-5"
+  },
+  {
+   "id": "shield-small-1"
+  },
+  {
+   "id": "shield-medium-1"
+  },
+  {
+   "id": "shield-large-1"
+  },
+  {
+   "id": "shield-small-2"
+  },
+  {
+   "id": "shield-medium-2"
+  },
+  {
+   "id": "shield-large-2"
+  },
+  {
+   "id": "shield-small-3"
+  },
+  {
+   "id": "shield-medium-3"
+  },
+  {
+   "id": "shield-large-3"
+  },
+  {
+   "id": "shield-small-4"
+  },
+  {
+   "id": "shield-medium-4"
+  },
+  {
+   "id": "shield-large-4"
+  },
+  {
+   "id": "shield-small-5"
+  },
+  {
+   "id": "shield-medium-5"
+  },
+  {
+   "id": "shield-large-5"
+  },
+  {
+   "id": "shield-small-6"
+  },
+  {
+   "id": "shield-medium-6"
+  },
+  {
+   "id": "shield-large-6"
+  },
+  {
+   "id": "reactor-corvette-1"
+  },
+  {
+   "id": "reactor-corvette-2"
+  },
+  {
+   "id": "reactor-corvette-3"
+  },
+  {
+   "id": "reactor-corvette-4"
+  },
+  {
+   "id": "reactor-corvette-5"
+  },
+  {
+   "id": "reactor-frigate-1"
+  },
+  {
+   "id": "reactor-frigate-2"
+  },
+  {
+   "id": "reactor-frigate-3"
+  },
+  {
+   "id": "reactor-frigate-4"
+  },
+  {
+   "id": "reactor-frigate-5"
+  },
+  {
+   "id": "reactor-destroyer-1"
+  },
+  {
+   "id": "reactor-destroyer-2"
+  },
+  {
+   "id": "reactor-destroyer-3"
+  },
+  {
+   "id": "reactor-destroyer-4"
+  },
+  {
+   "id": "reactor-destroyer-5"
+  },
+  {
+   "id": "reactor-cruiser-1"
+  },
+  {
+   "id": "reactor-cruiser-2"
+  },
+  {
+   "id": "reactor-cruiser-3"
+  },
+  {
+   "id": "reactor-cruiser-4"
+  },
+  {
+   "id": "reactor-cruiser-5"
+  },
+  {
+   "id": "reactor-battleship-1"
+  },
+  {
+   "id": "reactor-battleship-2"
+  },
+  {
+   "id": "reactor-battleship-3"
+  },
+  {
+   "id": "reactor-battleship-4"
+  },
+  {
+   "id": "reactor-battleship-5"
+  },
+  {
+   "id": "reactor-titan-1"
+  },
+  {
+   "id": "reactor-titan-2"
+  },
+  {
+   "id": "reactor-titan-3"
+  },
+  {
+   "id": "reactor-titan-4"
+  },
+  {
+   "id": "reactor-titan-5"
+  },
+  {
+   "id": "reactor-colossus-1"
+  },
+  {
+   "id": "reactor-colossus-2"
+  },
+  {
+   "id": "reactor-colossus-3"
+  },
+  {
+   "id": "reactor-colossus-4"
+  },
+  {
+   "id": "reactor-colossus-5"
+  },
+  {
+   "id": "reactor-juggernaut-1"
+  },
+  {
+   "id": "reactor-juggernaut-2"
+  },
+  {
+   "id": "reactor-juggernaut-3"
+  },
+  {
+   "id": "reactor-juggernaut-4"
+  },
+  {
+   "id": "reactor-juggernaut-5"
+  },
+  {
+   "id": "thruster-corvette-1"
+  },
+  {
+   "id": "thruster-corvette-2"
+  },
+  {
+   "id": "thruster-corvette-3"
+  },
+  {
+   "id": "thruster-corvette-4"
+  },
+  {
+   "id": "thruster-frigate-1"
+  },
+  {
+   "id": "thruster-frigate-2"
+  },
+  {
+   "id": "thruster-frigate-3"
+  },
+  {
+   "id": "thruster-frigate-4"
+  },
+  {
+   "id": "thruster-destroyer-1"
+  },
+  {
+   "id": "thruster-destroyer-2"
+  },
+  {
+   "id": "thruster-destroyer-3"
+  },
+  {
+   "id": "thruster-destroyer-4"
+  },
+  {
+   "id": "thruster-cruiser-1"
+  },
+  {
+   "id": "thruster-cruiser-2"
+  },
+  {
+   "id": "thruster-cruiser-3"
+  },
+  {
+   "id": "thruster-cruiser-4"
+  },
+  {
+   "id": "thruster-battleship-1"
+  },
+  {
+   "id": "thruster-battleship-2"
+  },
+  {
+   "id": "thruster-battleship-3"
+  },
+  {
+   "id": "thruster-battleship-4"
+  },
+  {
+   "id": "thruster-titan-1"
+  },
+  {
+   "id": "thruster-titan-2"
+  },
+  {
+   "id": "thruster-titan-3"
+  },
+  {
+   "id": "thruster-titan-4"
+  },
+  {
+   "id": "thruster-colossus-1"
+  },
+  {
+   "id": "thruster-colossus-2"
+  },
+  {
+   "id": "thruster-colossus-3"
+  },
+  {
+   "id": "thruster-colossus-4"
+  },
+  {
+   "id": "thruster-juggernaut-1"
+  },
+  {
+   "id": "thruster-juggernaut-2"
+  },
+  {
+   "id": "thruster-juggernaut-3"
+  },
+  {
+   "id": "thruster-juggernaut-4"
+  },
+  {
+   "id": "jump-drive-1"
+  },
+  {
+   "id": "psi-jump-drive-1"
+  },
+  {
+   "id": "computer-default"
+  },
+  {
+   "id": "computer-swarm-default"
+  },
+  {
+   "id": "computer-swarm-basic"
+  },
+  {
+   "id": "computer-swarm-advanced"
+  },
+  {
+   "id": "computer-swarm-sapient"
+  },
+  {
+   "id": "computer-swarm-autonomous"
+  },
+  {
+   "id": "computer-swarm-precognitive"
+  },
+  {
+   "id": "computer-picket-default"
+  },
+  {
+   "id": "computer-picket-basic"
+  },
+  {
+   "id": "computer-picket-advanced"
+  },
+  {
+   "id": "computer-picket-sapient"
+  },
+  {
+   "id": "computer-picket-autonomous"
+  },
+  {
+   "id": "computer-picket-precognitive"
+  },
+  {
+   "id": "computer-line-default"
+  },
+  {
+   "id": "computer-line-basic"
+  },
+  {
+   "id": "computer-line-advanced"
+  },
+  {
+   "id": "computer-line-sapient"
+  },
+  {
+   "id": "computer-line-autonomous"
+  },
+  {
+   "id": "computer-line-precognitive"
+  },
+  {
+   "id": "computer-artillery-default"
+  },
+  {
+   "id": "computer-artillery-basic"
+  },
+  {
+   "id": "computer-artillery-advanced"
+  },
+  {
+   "id": "computer-artillery-sapient"
+  },
+  {
+   "id": "computer-artillery-autonomous"
+  },
+  {
+   "id": "computer-artillery-precognitive"
+  },
+  {
+   "id": "computer-carrier-default"
+  },
+  {
+   "id": "computer-carrier-basic"
+  },
+  {
+   "id": "computer-carrier-advanced"
+  },
+  {
+   "id": "computer-carrier-sapient"
+  },
+  {
+   "id": "computer-carrier-autonomous"
+  },
+  {
+   "id": "computer-carrier-precognitive"
+  },
+  {
+   "id": "computer-torpedo-default"
+  },
+  {
+   "id": "computer-torpedo-basic"
+  },
+  {
+   "id": "computer-torpedo-advanced"
+  },
+  {
+   "id": "computer-torpedo-sapient"
+  },
+  {
+   "id": "computer-torpedo-autonomous"
+  },
+  {
+   "id": "computer-torpedo-precognitive"
+  }
+ ],
+ "restrictions": [
+  {
+   "id": "missile-small-1",
+   "hulls": [
+    "corvette",
+    "frigate",
+    "destroyer",
+    "cruiser",
+    "battleship",
+    "titan",
+    "colossus",
+    "juggernaut",
+    "ember-cruiser",
+    "ember-battleship",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "missile-small-2",
+   "hulls": [
+    "corvette",
+    "frigate",
+    "destroyer",
+    "cruiser",
+    "battleship",
+    "titan",
+    "colossus",
+    "juggernaut",
+    "ember-cruiser",
+    "ember-battleship",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "missile-small-3",
+   "hulls": [
+    "corvette",
+    "frigate",
+    "destroyer",
+    "cruiser",
+    "battleship",
+    "titan",
+    "colossus",
+    "juggernaut",
+    "ember-cruiser",
+    "ember-battleship",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "missile-small-4",
+   "hulls": [
+    "corvette",
+    "frigate",
+    "destroyer",
+    "cruiser",
+    "battleship",
+    "titan",
+    "colossus",
+    "juggernaut",
+    "ember-cruiser",
+    "ember-battleship",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "missile-small-5",
+   "hulls": [
+    "corvette",
+    "frigate",
+    "destroyer",
+    "cruiser",
+    "battleship",
+    "titan",
+    "colossus",
+    "juggernaut",
+    "ember-cruiser",
+    "ember-battleship",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "torpedo-1",
+   "hulls": [
+    "corvette",
+    "frigate",
+    "destroyer",
+    "cruiser",
+    "battleship",
+    "titan",
+    "colossus",
+    "juggernaut",
+    "ember-cruiser",
+    "ember-battleship",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "torpedo-2",
+   "hulls": [
+    "corvette",
+    "frigate",
+    "destroyer",
+    "cruiser",
+    "battleship",
+    "titan",
+    "colossus",
+    "juggernaut",
+    "ember-cruiser",
+    "ember-battleship",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "torpedo-3",
+   "hulls": [
+    "corvette",
+    "frigate",
+    "destroyer",
+    "cruiser",
+    "battleship",
+    "titan",
+    "colossus",
+    "juggernaut",
+    "ember-cruiser",
+    "ember-battleship",
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-energy-torpedo-1",
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-energy-torpedo-2",
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-point-defense-1",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-point-defense-2",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-point-defense-3",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-flak-1",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-flak-2",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-flak-3",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "titan-beam-1",
+   "hulls": [
+    "titan",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "bio-zro-launcher-1",
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3",
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3",
+    "stinger-1",
+    "stinger-2",
+    "stinger-3",
+    "bio-titan"
+   ]
+  },
+  {
+   "id": "mandible-1",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ]
+  },
+  {
+   "id": "mandible-2",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ]
+  },
+  {
+   "id": "mandible-3",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ]
+  },
+  {
+   "id": "bio-missile-launcher-1",
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ]
+  },
+  {
+   "id": "bio-missile-launcher-2",
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ]
+  },
+  {
+   "id": "mauler-pursuit-1",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ]
+  },
+  {
+   "id": "mauler-pursuit-2",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ]
+  },
+  {
+   "id": "mauler-biter-1",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ]
+  },
+  {
+   "id": "mauler-biter-2",
+   "hulls": [
+    "mauler-1",
+    "mauler-2",
+    "mauler-3"
+   ]
+  },
+  {
+   "id": "weaver-growth-aura-1",
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ]
+  },
+  {
+   "id": "weaver-growth-aura-2",
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ]
+  },
+  {
+   "id": "weaver-booster-1",
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ]
+  },
+  {
+   "id": "weaver-booster-2",
+   "hulls": [
+    "weaver-1",
+    "weaver-2",
+    "weaver-3"
+   ]
+  },
+  {
+   "id": "harbinger-incubator-1",
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ]
+  },
+  {
+   "id": "harbinger-incubator-2",
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ]
+  },
+  {
+   "id": "harbinger-chitin-1",
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ]
+  },
+  {
+   "id": "harbinger-chitin-2",
+   "hulls": [
+    "harbinger-1",
+    "harbinger-2",
+    "harbinger-3"
+   ]
+  },
+  {
+   "id": "stinger-range-1",
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ]
+  },
+  {
+   "id": "stinger-range-2",
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ]
+  },
+  {
+   "id": "stinger-fire-rate-1",
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ]
+  },
+  {
+   "id": "stinger-fire-rate-2",
+   "hulls": [
+    "stinger-1",
+    "stinger-2",
+    "stinger-3"
+   ]
+  }
+ ],
+ "offspring": [
+  {
+   "hull": "corvette",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "destroyer",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "cruiser",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "battleship",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "mauler-1",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "mauler-2",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "mauler-3",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "weaver-1",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "weaver-2",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "weaver-3",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "harbinger-1",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "harbinger-2",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "harbinger-3",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "stinger-1",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "stinger-2",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  },
+  {
+   "hull": "stinger-3",
+   "hullMult": 0.5,
+   "armorMult": 0.5,
+   "shieldMult": 0.5,
+   "rangeMult": 0.25,
+   "upkeepMult": 2
+  }
+ ],
+ "reanimated": [
+  {
+   "id": "reanimated-small-space-organism",
+   "group": "fauna",
+   "hull": "corvette",
+   "hp": 300,
+   "speed": 100,
+   "navalSize": 5,
+   "evasionAdd": 65,
+   "armorAdd": 100,
+   "shieldAdd": 0,
+   "shieldRegenAdd": 0,
+   "damage": 1.86,
+   "salvageEnergy": 0,
+   "upkeepFood": 2
+  }
+ ],
+ "constants": [
+  {
+   "alloyToFood": 3.5,
+   "monthlyProgress": 0,
+   "phenotypeWeight": 10,
+   "bioCultureWeight": 1,
+   "bioCultures": 2,
+   "excludedCivics": [
+    "eager-explorers",
+    "hive-stargazers",
+    "machine-exploration-protocol",
+    "privatized-exploration",
+    "world-forgers",
+    "hive-world-forgers",
+    "machine-world-forgers",
+    "corporate-world-forgers"
+   ],
+   "excludedOrigins": [
+    "starlit-citadel",
+    "fear-of-the-dark",
+    "lithoid",
+    "unplugged",
+    "red-giant",
+    "cosmic-dawn",
+    "default-nomads",
+    "sacred-path",
+    "heirs-of-the-khan",
+    "forever-cruise"
+   ],
+   "armorRegenThreshold": 0.5
+  }
+ ],
+ "critters": [
+  {
+   "rarities": [
+    "common",
+    "rare",
+    "epic",
+    "exceptional"
+   ],
+   "rarityWeights": [
+    80,
+    15,
+    4,
+    1
+   ],
+   "containmentRarityWeights": [
+    69.5,
+    23,
+    6,
+    1.5
+   ],
+   "maxAge": 200,
+   "maxCapacity": 1000,
+   "captureDays": 20,
+   "capturedShips": 1,
+   "chancePerScientistLevel": 0.1,
+   "cooldownDays": 180,
+   "aiSnareIntervalDays": 360,
+   "tankCapacity": 50,
+   "tanksPerEmpire": 1,
+   "critterAgeMonths": 1,
+   "capturableCountries": [
+    "tiyanki",
+    "tiyanki_garrison",
+    "amoeba",
+    "amoeba_borderless",
+    "amoeba_garrison",
+    "crystal",
+    "voidworms",
+    "cutholoids"
+   ],
+   "containmentFlag": "containment-protocols",
+   "gravityTech": "gravity-wells",
+   "cloningTech": "alien-cloning",
+   "capacityTechs": [
+    "gravity-snare-capacity-1",
+    "gravity-snare-capacity-2",
+    "gravity-snare-capacity-3"
+   ]
+  }
+ ]
+}

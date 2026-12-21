@@ -1,0 +1,2804 @@
+{
+ "projects": [
+  {
+   "id": "society-project-001",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-002",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-001",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-001",
+   "department": "engineering",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-003",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-002",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-004",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-003",
+   "department": "engineering",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-005",
+   "department": "society",
+   "days": 0,
+   "cost": 3500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-004",
+   "department": "engineering",
+   "days": 0,
+   "cost": 3500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-006",
+   "department": "society",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-005",
+   "department": "engineering",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-006",
+   "department": "engineering",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-007",
+   "department": "engineering",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-008",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-009",
+   "department": "engineering",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-010",
+   "department": "engineering",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-002",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-007",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-008",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-009",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-010",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-011",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-012",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-013",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-014",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-015",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-016",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-017",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-018",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-019",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-020",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-021",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-022",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-023",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-024",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-025",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-026",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-027",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-028",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-029",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-030",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-031",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-032",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-033",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-034",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-035",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-036",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-037",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-038",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-039",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-040",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-041",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-042",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-043",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-044",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-045",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-046",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-047",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-048",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-049",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-050",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-051",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-052",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-053",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-054",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-055",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-056",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-057",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-058",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-059",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-060",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-061",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-062",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-063",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-064",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-065",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-066",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-067",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-068",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-069",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-070",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-071",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-072",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-073",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-074",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-075",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-076",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-077",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-078",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-079",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-080",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-081",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-082",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-083",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-084",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-085",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-086",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-003",
+   "department": "physics",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-087",
+   "department": "society",
+   "days": 0,
+   "cost": 500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-088",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-089",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-090",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-091",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-092",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-011",
+   "department": "engineering",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-093",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-094",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-095",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-096",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-097",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-098",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-099",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-012",
+   "department": "engineering",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-100",
+   "department": "society",
+   "days": 20,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-101",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-102",
+   "department": "society",
+   "days": 10,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-103",
+   "department": "society",
+   "days": 90,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-013",
+   "department": "engineering",
+   "days": 90,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-004",
+   "department": "physics",
+   "days": 90,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-005",
+   "department": "physics",
+   "days": 10,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-104",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-105",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-106",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-107",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-108",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-109",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-014",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-015",
+   "department": "engineering",
+   "days": 10,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-110",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-016",
+   "department": "engineering",
+   "days": 200,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-006",
+   "department": "physics",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-111",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-112",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-017",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-113",
+   "department": "society",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-007",
+   "department": "physics",
+   "days": 0,
+   "cost": 3000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-008",
+   "department": "physics",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-009",
+   "department": "physics",
+   "days": 0,
+   "cost": 3000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-018",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-010",
+   "department": "physics",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-114",
+   "department": "society",
+   "days": 100,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-115",
+   "department": "society",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-019",
+   "department": "engineering",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-116",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-020",
+   "department": "engineering",
+   "days": 80,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-117",
+   "department": "society",
+   "days": 20,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-118",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-119",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-120",
+   "department": "society",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-021",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-022",
+   "department": "engineering",
+   "days": 90,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-023",
+   "department": "engineering",
+   "days": 45,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-121",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-024",
+   "department": "engineering",
+   "days": 90,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-122",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-123",
+   "department": "society",
+   "days": 0,
+   "cost": 1200,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-124",
+   "department": "society",
+   "days": 0,
+   "cost": 1200,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-125",
+   "department": "society",
+   "days": 0,
+   "cost": 1200,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-126",
+   "department": "society",
+   "days": 0,
+   "cost": 1200,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-025",
+   "department": "engineering",
+   "days": 0,
+   "cost": 500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-026",
+   "department": "engineering",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-027",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-127",
+   "department": "society",
+   "days": 0,
+   "cost": 3500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-128",
+   "department": "society",
+   "days": 0,
+   "cost": 2500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-129",
+   "department": "society",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-011",
+   "department": "physics",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-130",
+   "department": "society",
+   "days": 730,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-131",
+   "department": "society",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-132",
+   "department": "society",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-133",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-134",
+   "department": "society",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-012",
+   "department": "physics",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-013",
+   "department": "physics",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-135",
+   "department": "society",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-136",
+   "department": "society",
+   "days": 0,
+   "cost": 750,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-028",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-137",
+   "department": "society",
+   "days": 0,
+   "cost": 500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-029",
+   "department": "engineering",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-030",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-138",
+   "department": "society",
+   "days": 0,
+   "cost": 2500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-139",
+   "department": "society",
+   "days": 0,
+   "cost": 10000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-140",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-141",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-031",
+   "department": "engineering",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-032",
+   "department": "engineering",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-142",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-014",
+   "department": "physics",
+   "days": 300,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-143",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-144",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-145",
+   "department": "society",
+   "days": 360,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-146",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-147",
+   "department": "society",
+   "days": 90,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-148",
+   "department": "society",
+   "days": 90,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-149",
+   "department": "society",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-015",
+   "department": "physics",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-016",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-017",
+   "department": "physics",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-018",
+   "department": "physics",
+   "days": 360,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-150",
+   "department": "society",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-019",
+   "department": "physics",
+   "days": 360,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-020",
+   "department": "physics",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-033",
+   "department": "engineering",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-021",
+   "department": "physics",
+   "days": 0,
+   "cost": 30000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-022",
+   "department": "physics",
+   "days": 0,
+   "cost": 10000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-151",
+   "department": "society",
+   "days": 0,
+   "cost": 10000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-034",
+   "department": "engineering",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-023",
+   "department": "physics",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "physics-project-024",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "engineering-project-035",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-036",
+   "department": "engineering",
+   "days": 0,
+   "cost": 3000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-152",
+   "department": "society",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "engineering-project-037",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1200,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-025",
+   "department": "physics",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "physics-project-026",
+   "department": "physics",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-153",
+   "department": "society",
+   "days": 80,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": ""
+  },
+  {
+   "id": "society-project-154",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-155",
+   "department": "society",
+   "days": 0,
+   "cost": 1500,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "society-project-156",
+   "department": "society",
+   "days": 0,
+   "cost": 3000,
+   "costPerLevel": 0,
+   "story": false,
+   "shipRole": "survey"
+  },
+  {
+   "id": "superflare",
+   "department": "physics",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "primitive-robot",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "retrovirus",
+   "department": "society",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "dark-flow",
+   "department": "physics",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "dissection",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "military"
+  },
+  {
+   "id": "cryo-clones",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "recover-warform",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "brainslug",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "ketling-1",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "ketling-2",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "ketling-3",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "ketling-4",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "ketling-5",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "ketling-6",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "phaseshift",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "lcluster",
+   "department": "engineering",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "trojan-asteroid",
+   "department": "engineering",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "impossible-organism-1",
+   "department": "society",
+   "days": 0,
+   "cost": 3000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "impossible-organism-2",
+   "department": "society",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "molluscoid-miners-1",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "molluscoid-miners-2",
+   "department": "society",
+   "days": 0,
+   "cost": 3000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "molluscoid-miners-3",
+   "department": "physics",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "speed-demon-open-box",
+   "department": "physics",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "speed-demon-learn-more",
+   "department": "physics",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "breathing-rift",
+   "department": "physics",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "tame-ldragon",
+   "department": "society",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "generation-ship",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "hidden-planet",
+   "department": "society",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "star-lifting",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "star-lifting-weapons",
+   "department": "physics",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "big-rip",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "the-cube",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "star-crazy",
+   "department": "physics",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "ice-alien",
+   "department": "society",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "weapons-testing",
+   "department": "physics",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "mend-shield",
+   "department": "engineering",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "stop-time-loop",
+   "department": "physics",
+   "days": 60,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "enigmatic-cache",
+   "department": "engineering",
+   "days": 0,
+   "cost": 2500,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "enigmatic-uplifting",
+   "department": "society",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "enigmatic-repair",
+   "department": "engineering",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "invisible-death",
+   "department": "society",
+   "days": 140,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "gateway-interference",
+   "department": "engineering",
+   "days": 140,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "shattered-egg",
+   "department": "society",
+   "days": 140,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "reanimate-tiyanki-matriarch",
+   "department": "society",
+   "days": 0,
+   "cost": 10000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "reanimate-voidspawn",
+   "department": "society",
+   "days": 0,
+   "cost": 10000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "reanimate-lost-amoeba",
+   "department": "society",
+   "days": 0,
+   "cost": 5000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "study-living-sea",
+   "department": "society",
+   "days": 30,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "lgate-activation",
+   "department": "physics",
+   "days": 0,
+   "cost": 6000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "lcluster-clue",
+   "department": "engineering",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 5000,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "a-closer-look-project",
+   "department": "engineering",
+   "days": 0,
+   "cost": 250,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "the-gateway-cannon-project",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "paragon-origin-spiritualist-project",
+   "department": "engineering",
+   "days": 0,
+   "cost": 4000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "paragon-origin-authoritarian-project",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1200,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "paragon-origin-pacifist-project",
+   "department": "society",
+   "days": 0,
+   "cost": 1200,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "paragon-origin-materialist-project",
+   "department": "society",
+   "days": 0,
+   "cost": 4000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "legendary-leader-first-project",
+   "department": "physics",
+   "days": 360,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "legendary-leader-resuscitation",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "legendary-leader-study-relic-project",
+   "department": "engineering",
+   "days": 0,
+   "cost": 2000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "legendary-leader-volcano-planet-project",
+   "department": "physics",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "legendary-leader-hostile-planet-project",
+   "department": "physics",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "legendary-leader-ship-planet-project",
+   "department": "physics",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "legendary-leader-open-wormhole-project",
+   "department": "physics",
+   "days": 0,
+   "cost": 4000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "legendary-leader-sabotage-fleet-project",
+   "department": "engineering",
+   "days": 0,
+   "cost": 6000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "befriending-beholder-presapients",
+   "department": "society",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "whisper-temple-study",
+   "department": "society",
+   "days": 0,
+   "cost": 500,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "whisper-temple-energy",
+   "department": "engineering",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": "survey"
+  },
+  {
+   "id": "unknown-comms-project",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "azaryns-bacteria-project",
+   "department": "society",
+   "days": 0,
+   "cost": 1000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "azaryns-rafflesia-project",
+   "department": "society",
+   "days": 0,
+   "cost": 4000,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "nucleus-sample-stolen",
+   "department": "society",
+   "days": 720,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "lysator-pirate-treasure",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "nona-lost-convoy",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  },
+  {
+   "id": "xondar-valuable-alloys",
+   "department": "physics",
+   "days": 180,
+   "cost": 0,
+   "costPerLevel": 0,
+   "story": true,
+   "shipRole": ""
+  }
+ ],
+ "successTables": [
+  {
+   "id": "physics",
+   "outcomes": [
+    {
+     "weight": 4,
+     "tier": 0,
+     "reward": {
+      "kind": "resources",
+      "resource": "energy"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 0,
+     "reward": {
+      "kind": "resources",
+      "resource": "physics"
+     }
+    },
+    {
+     "weight": 3,
+     "tier": 1,
+     "reward": {
+      "kind": "tech"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 1,
+     "reward": {
+      "kind": "modifier",
+      "key": "research-speed:all",
+      "sign": 1
+     }
+    },
+    {
+     "weight": 1,
+     "tier": 2,
+     "reward": {
+      "kind": "ship"
+     }
+    },
+    {
+     "weight": 1,
+     "tier": 0,
+     "reward": {
+      "kind": "nothing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "society",
+   "outcomes": [
+    {
+     "weight": 4,
+     "tier": 0,
+     "reward": {
+      "kind": "resources",
+      "resource": "unity"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 0,
+     "reward": {
+      "kind": "resources",
+      "resource": "society"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 1,
+     "reward": {
+      "kind": "tech"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 1,
+     "reward": {
+      "kind": "modifier",
+      "key": "unity-output",
+      "sign": 1
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 2,
+     "reward": {
+      "kind": "leader"
+     }
+    },
+    {
+     "weight": 1,
+     "tier": 0,
+     "reward": {
+      "kind": "nothing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "engineering",
+   "outcomes": [
+    {
+     "weight": 4,
+     "tier": 0,
+     "reward": {
+      "kind": "resources",
+      "resource": "alloys"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 0,
+     "reward": {
+      "kind": "resources",
+      "resource": "minerals"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 1,
+     "reward": {
+      "kind": "tech"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 2,
+     "reward": {
+      "kind": "deposit"
+     }
+    },
+    {
+     "weight": 2,
+     "tier": 2,
+     "reward": {
+      "kind": "ship"
+     }
+    },
+    {
+     "weight": 1,
+     "tier": 1,
+     "reward": {
+      "kind": "blocker"
+     }
+    },
+    {
+     "weight": 1,
+     "tier": 0,
+     "reward": {
+      "kind": "nothing"
+     }
+    }
+   ]
+  }
+ ],
+ "constants": [
+  {
+   "baseProgress": 1,
+   "experience": 100,
+   "anomalyChance": 0.17277486910994763,
+   "siteChance": 0.03655352480417755,
+   "anomalyEvents": 382,
+   "anomalyProjectEvents": 66,
+   "siteEvents": 383,
+   "siteProjectEvents": 14
+  }
+ ]
+}

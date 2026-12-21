@@ -1,6 +1,7 @@
 export const APP_PATHS = {
 	tectonicLab: "/",
 	galaxy: "/galaxy",
+	starreach: "/starreach",
 	bench: "/history/bench",
 	weatherBench: "/weather/bench",
 	planetRendererExperiment: "/experiments/planet-renderer",

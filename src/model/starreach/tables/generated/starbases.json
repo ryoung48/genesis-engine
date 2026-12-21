@@ -1,0 +1,3394 @@
+{
+ "starbaseLevels": [
+  {
+   "id": "outpost",
+   "rank": 0,
+   "hp": 5000,
+   "armor": 2000,
+   "cost": {
+    "alloys": 100
+   },
+   "buildDays": 360,
+   "upkeepEnergy": 1,
+   "moduleSlots": 0,
+   "buildingSlots": 0,
+   "aiWeight": 1,
+   "platformCapacity": 3,
+   "prerequisites": [
+    "starbase-1"
+   ]
+  },
+  {
+   "id": "starport",
+   "rank": 1,
+   "hp": 10000,
+   "armor": 4000,
+   "cost": {
+    "alloys": 250
+   },
+   "buildDays": 360,
+   "upkeepEnergy": 2,
+   "moduleSlots": 2,
+   "buildingSlots": 1,
+   "aiWeight": 2,
+   "platformCapacity": 6,
+   "prerequisites": [
+    "starbase-2"
+   ]
+  },
+  {
+   "id": "starhold",
+   "rank": 2,
+   "hp": 20000,
+   "armor": 10000,
+   "cost": {
+    "alloys": 1000
+   },
+   "buildDays": 720,
+   "upkeepEnergy": 3,
+   "moduleSlots": 4,
+   "buildingSlots": 2,
+   "aiWeight": 3,
+   "platformCapacity": 9,
+   "prerequisites": [
+    "starbase-3"
+   ]
+  },
+  {
+   "id": "star-fortress",
+   "rank": 3,
+   "hp": 40000,
+   "armor": 20000,
+   "cost": {
+    "alloys": 2500
+   },
+   "buildDays": 1080,
+   "upkeepEnergy": 4,
+   "moduleSlots": 6,
+   "buildingSlots": 3,
+   "aiWeight": 4,
+   "platformCapacity": 12,
+   "prerequisites": [
+    "starbase-4"
+   ]
+  },
+  {
+   "id": "citadel",
+   "rank": 4,
+   "hp": 80000,
+   "armor": 40000,
+   "cost": {
+    "alloys": 5000
+   },
+   "buildDays": 1440,
+   "upkeepEnergy": 5,
+   "moduleSlots": 6,
+   "buildingSlots": 4,
+   "aiWeight": 5,
+   "platformCapacity": 15,
+   "prerequisites": [
+    "starbase-5"
+   ]
+  }
+ ],
+ "starbaseModules": [
+  {
+   "id": "shipyard",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 1,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "empire-module-bases",
+         "module": "shipyard",
+         "cmp": "=",
+         "value": 0
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "controlled-systems",
+           "cmp": ">",
+           "value": 30
+          },
+          {
+           "op": "empire-module-bases",
+           "module": "shipyard",
+           "cmp": "<",
+           "value": 2
+          }
+         ]
+        },
+        {
+         "op": "and",
+         "args": [
+          {
+           "op": "controlled-systems",
+           "cmp": ">",
+           "value": 60
+          },
+          {
+           "op": "empire-module-bases",
+           "module": "shipyard",
+           "cmp": "<",
+           "value": 3
+          }
+         ]
+        }
+       ]
+      },
+      "factor": 100
+     },
+     {
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-module",
+         "module": "shipyard"
+        },
+        {
+         "op": "module-count",
+         "cmp": "<",
+         "value": 2,
+         "module": "shipyard"
+        }
+       ]
+      },
+      "factor": 3
+     },
+     {
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-module",
+         "module": "shipyard"
+        },
+        {
+         "op": "module-count",
+         "cmp": "<",
+         "value": 4,
+         "module": "shipyard"
+        }
+       ]
+      },
+      "factor": 3
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "const",
+        "value": false
+       }
+      },
+      "factor": 0
+     }
+    ]
+   },
+   "initial": true,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "anchorage",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1,
+    "trade": 4
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 5,
+   "hullMult": 0,
+   "armorMult": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "module-count",
+       "cmp": "<",
+       "value": 2,
+       "module": "anchorage"
+      },
+      "factor": 2
+     },
+     {
+      "when": {
+       "op": "naval-used-percent",
+       "cmp": ">",
+       "value": 0.95
+      },
+      "factor": 2
+     }
+    ]
+   },
+   "initial": false,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "trading-hub",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {
+    "trade": 8
+   },
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "initial": true,
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "solar-panel-network",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {},
+   "produces": {
+    "energy": 6
+   },
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": []
+   },
+   "initial": true,
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "solar-panel-network"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-civic",
+       "value": "machine-astromining-drones"
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "solar-panel-network"
+   ]
+  },
+  {
+   "id": "mass-driver-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.1,
+   "armorMult": 0.1,
+   "weaponLine": "mass-driver",
+   "weaponSize": "medium",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "prefers-weapon",
+        "value": "kinetic"
+       }
+      },
+      "factor": 2
+     }
+    ]
+   },
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "mass-drivers-1"
+   },
+   "prerequisites": [
+    "mass-drivers-1"
+   ]
+  },
+  {
+   "id": "laser-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.1,
+   "armorMult": 0.1,
+   "weaponLine": "laser",
+   "weaponSize": "medium",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "prefers-weapon",
+        "value": "energy"
+       }
+      },
+      "factor": 2
+     }
+    ]
+   },
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "lasers-1"
+   },
+   "prerequisites": [
+    "lasers-1"
+   ]
+  },
+  {
+   "id": "missile-battery",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.1,
+   "armorMult": 0.1,
+   "weaponLine": "missile",
+   "weaponSize": "medium",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "prefers-weapon",
+        "value": "explosive"
+       }
+      },
+      "factor": 2
+     }
+    ]
+   },
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "swarmer-missiles-1"
+   },
+   "prerequisites": [
+    "swarmer-missiles-1"
+   ]
+  },
+  {
+   "id": "hangar-bay",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.1,
+   "armorMult": 0.1,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 1,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "prefers-weapon",
+        "value": "strike-craft"
+       }
+      },
+      "factor": 2
+     }
+    ]
+   },
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "strike-craft-1"
+   },
+   "prerequisites": [
+    "strike-craft-1"
+   ]
+  },
+  {
+   "id": "particle-launcher",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 120
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0.1,
+   "armorMult": 0.1,
+   "weaponLine": "energy-torpedo",
+   "weaponSize": "launcher",
+   "weaponCount": 2,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "prefers-weapon",
+        "value": "energy"
+       }
+      },
+      "factor": 2
+     }
+    ]
+   },
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "energy-torpedoes-1"
+   },
+   "prerequisites": [
+    "energy-torpedoes-1"
+   ]
+  },
+  {
+   "id": "detection-array",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needsModule": "",
+     "perArrays": 0,
+     "detection": 1,
+     "sensorRange": 0,
+     "hyperlaneRange": 0,
+     "weaponRange": 0
+    }
+   ],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "empire-module-bases",
+        "module": "detection-array",
+        "cmp": ">",
+        "value": 0
+       }
+      },
+      "add": 1000
+     }
+    ]
+   },
+   "initial": false,
+   "potential": {
+    "op": "has-technology",
+    "value": "detection-array"
+   },
+   "prerequisites": [
+    "detection-array"
+   ]
+  },
+  {
+   "id": "astromining-bay",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 25
+   },
+   "upkeep": {},
+   "produces": {
+    "energy": 5
+   },
+   "conditionalProduces": [],
+   "navalCap": 0,
+   "hullMult": 0,
+   "armorMult": 0,
+   "weaponLine": "",
+   "weaponSize": "",
+   "weaponCount": 0,
+   "hangars": 0,
+   "station": [],
+   "systemModifiers": [
+    {
+     "key": "station-output:mining",
+     "value": 0.15
+    }
+   ],
+   "conditionalSystemModifiers": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needsBuilding": "astromining-hub",
+     "modifiers": [
+      {
+       "key": "station-output:mining",
+       "value": 0.1
+      }
+     ]
+    }
+   ],
+   "excludes": [],
+   "shipyardCapacity": 0,
+   "aiWeight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "when": {
+       "op": "stations",
+       "cmp": ">",
+       "value": 4
+      },
+      "factor": 2
+     }
+    ]
+   },
+   "initial": false,
+   "potential": {
+    "op": "has-civic",
+    "value": "machine-astromining-drones"
+   },
+   "prerequisites": []
+  }
+ ],
+ "starbaseBuildings": [
+  {
+   "id": "crew-quarters",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": -0.25,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": true,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "hydroponics-bay",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {
+    "food": 10
+   },
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "hydroponics"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "machine-empire",
+       "value": true
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "hydroponics"
+   ]
+  },
+  {
+   "id": "offworld-trading-company",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [
+    "trading-hub"
+   ],
+   "requiresLevel": "starport",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {
+    "trading-hub": 3
+   },
+   "aiEmpireMax": 0,
+   "boosts": [
+    {
+     "module": "trading-hub",
+     "produces": {
+      "trade": 4
+     },
+     "navalCap": 0
+    }
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "space-trading"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "space-trading"
+   ]
+  },
+  {
+   "id": "naval-logistics-office",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [
+    "anchorage"
+   ],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {
+    "anchorage": 1
+   },
+   "aiEmpireMax": 0,
+   "boosts": [
+    {
+     "module": "anchorage",
+     "produces": {},
+     "navalCap": 3
+    }
+   ],
+   "potential": {
+    "op": "has-technology",
+    "value": "interstellar-fleet-traditions"
+   },
+   "prerequisites": [
+    "interstellar-fleet-traditions"
+   ]
+  },
+  {
+   "id": "defense-grid",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 150
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 8,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "synchronized-defences"
+   },
+   "prerequisites": [
+    "synchronized-defences"
+   ]
+  },
+  {
+   "id": "resource-silo",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [
+    {
+     "when": {
+      "op": "not",
+      "arg": {
+       "op": "has-technology",
+       "value": "construction-templates"
+      }
+     },
+     "needsBuilding": "",
+     "modifiers": [
+      {
+       "key": "stockpile-cap",
+       "value": 5000
+      }
+     ]
+    },
+    {
+     "when": {
+      "op": "has-technology",
+      "value": "construction-templates"
+     },
+     "needsBuilding": "",
+     "modifiers": [
+      {
+       "key": "stockpile-cap",
+       "value": 10000
+      }
+     ]
+    }
+   ],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "nebula-refinery",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {
+    "minerals": 10
+   },
+   "conditionalProduces": [
+    {
+     "when": {
+      "op": "has-technology",
+      "value": "mine-exotic-gases"
+     },
+     "produces": {
+      "nebular-gas": 1
+     }
+    }
+   ],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [
+    "nebula"
+   ],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "space-mining-1"
+   },
+   "prerequisites": [
+    "space-mining-1"
+   ]
+  },
+  {
+   "id": "listening-post",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needsModule": "",
+     "perArrays": 0,
+     "detection": 0,
+     "sensorRange": 2,
+     "hyperlaneRange": 4,
+     "weaponRange": 0
+    },
+    {
+     "when": {
+      "op": "and",
+      "args": [
+       {
+        "op": "community-member",
+        "value": true
+       },
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "resolution-active",
+          "value": "galacticstudies-astral-studies-network"
+         },
+         {
+          "op": "resolution-active",
+          "value": "galacticstudies-advanced-xenostudies"
+         },
+         {
+          "op": "resolution-active",
+          "value": "galacticstudies-ethical-guideline-refactoring"
+         },
+         {
+          "op": "resolution-active",
+          "value": "galacticstudies-extradimensional-experimentation"
+         }
+        ]
+       }
+      ]
+     },
+     "needsModule": "",
+     "perArrays": 0,
+     "detection": 0,
+     "sensorRange": 1,
+     "hyperlaneRange": 1,
+     "weaponRange": 0
+    }
+   ],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "sensors-2"
+   },
+   "prerequisites": [
+    "sensors-2"
+   ]
+  },
+  {
+   "id": "fleet-academy",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 100,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [
+    "shipyard"
+   ],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {
+    "shipyard": 2
+   },
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "interstellar-fleet-traditions"
+   },
+   "prerequisites": [
+    "interstellar-fleet-traditions"
+   ]
+  },
+  {
+   "id": "black-hole-observatory",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [
+    {
+     "stars": [
+      "a",
+      "b",
+      "brown-dwarf",
+      "f",
+      "g",
+      "k",
+      "m",
+      "red-giant"
+     ],
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "amount": 1,
+     "produces": {
+      "physics": 1
+     }
+    },
+    {
+     "stars": [
+      "binary-1",
+      "binary-10",
+      "binary-2",
+      "binary-3",
+      "binary-4",
+      "binary-5",
+      "binary-6",
+      "binary-7",
+      "binary-8",
+      "binary-9"
+     ],
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "amount": 3,
+     "produces": {
+      "physics": 1
+     }
+    },
+    {
+     "stars": [
+      "trinary-1",
+      "trinary-2",
+      "trinary-3",
+      "trinary-4"
+     ],
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "amount": 5,
+     "produces": {
+      "physics": 1
+     }
+    },
+    {
+     "stars": [
+      "black-hole"
+     ],
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "amount": 10,
+     "produces": {
+      "physics": 1
+     }
+    },
+    {
+     "stars": [
+      "binary-1",
+      "binary-2",
+      "black-hole",
+      "neutron-star",
+      "pulsar"
+     ],
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "amount": 5,
+     "produces": {
+      "engineering": 1
+     }
+    },
+    {
+     "stars": [
+      "black-hole"
+     ],
+     "when": {
+      "op": "has-technology",
+      "value": "mine-dark-matter"
+     },
+     "amount": 1,
+     "produces": {
+      "dark-flux": 1
+     }
+    }
+   ],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "sensors-3"
+   },
+   "prerequisites": [
+    "sensors-3"
+   ]
+  },
+  {
+   "id": "target-uplink-computer",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needsModule": "",
+     "perArrays": 0,
+     "detection": 0,
+     "sensorRange": 0,
+     "hyperlaneRange": 0,
+     "weaponRange": 0.5
+    }
+   ],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "deep-space-black-site",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {
+    "unity": 1
+   },
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [
+    {
+     "key": "government-ethic-attraction",
+     "value": 0.25
+    },
+    {
+     "key": "stability",
+     "value": 2
+    }
+   ],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [
+    "own-colony"
+   ],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "living-state"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-ethic",
+       "value": "collective"
+      }
+     }
+    ]
+   },
+   "prerequisites": [
+    "living-state"
+   ]
+  },
+  {
+   "id": "astromining-hub",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [
+    "astromining-bay"
+   ],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-civic",
+    "value": "machine-astromining-drones"
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "communications-jammer",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 50
+   },
+   "upkeep": {
+    "energy": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "hostile",
+    "modifiers": [
+     {
+      "key": "ship-speed",
+      "value": -0.2
+     },
+     {
+      "key": "ship-disengage-chance",
+      "value": -0.2
+     }
+    ]
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "disruption-field",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "hostile",
+    "modifiers": [
+     {
+      "key": "ship-shield",
+      "value": -0.2
+     }
+    ]
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "warp-fluctuator",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "friendly",
+    "modifiers": [
+     {
+      "key": "ship-windup",
+      "value": -0.2
+     },
+     {
+      "key": "ship-disengage-chance",
+      "value": 0.2
+     }
+    ]
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [
+    {
+     "module": "trading-hub",
+     "produces": {
+      "trade": 2
+     },
+     "navalCap": 0
+    }
+   ],
+   "potential": {
+    "op": "has-technology",
+    "value": "interstellar-economics"
+   },
+   "prerequisites": [
+    "interstellar-economics"
+   ]
+  },
+  {
+   "id": "transit-hub",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 3
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [
+    {
+     "key": "migration",
+     "value": 2.0
+    }
+   ],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [
+    "own-colony"
+   ],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "hyper-drive-2"
+   },
+   "prerequisites": [
+    "hyper-drive-2"
+   ]
+  },
+  {
+   "id": "command-center",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 250
+   },
+   "upkeep": {
+    "energy": 5
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "friendly",
+    "modifiers": [
+     {
+      "key": "ship-fire-rate",
+      "value": 0.1
+     }
+    ]
+   },
+   "requiresModules": [],
+   "requiresLevel": "star-fortress",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "command-matrix"
+   },
+   "prerequisites": [
+    "command-matrix"
+   ]
+  },
+  {
+   "id": "nanite-harvester",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {},
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "starport",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-tradition",
+    "value": "nanotech-adopt"
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "dark-matter-detector",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 500,
+    "dark-flux": 25
+   },
+   "upkeep": {
+    "energy": 5,
+    "dark-flux": 0.25
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [
+    {
+     "when": {
+      "op": "const",
+      "value": true
+     },
+     "needsModule": "detection-array",
+     "perArrays": 3,
+     "detection": 1,
+     "sensorRange": 0,
+     "hyperlaneRange": 0,
+     "weaponRange": 0
+    }
+   ],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [
+    "detection-array"
+   ],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {
+    "detection-array": 1
+   },
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "dark-matter-detection"
+   },
+   "prerequisites": [
+    "dark-matter-detection"
+   ]
+  },
+  {
+   "id": "capital-yards",
+   "buildDays": 720,
+   "cost": {
+    "alloys": 1250
+   },
+   "upkeep": {
+    "energy": 25
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 2,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [
+    "shipyard"
+   ],
+   "requiresLevel": "citadel",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {
+    "shipyard": 2
+   },
+   "aiEmpireMax": 1,
+   "boosts": [],
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "titans"
+     },
+     {
+      "op": "has-technology",
+      "value": "colossus"
+     },
+     {
+      "op": "has-technology",
+      "value": "juggernaut"
+     }
+    ]
+   },
+   "prerequisites": [
+    "titans"
+   ]
+  },
+  {
+   "id": "gravitational-centrifuge",
+   "buildDays": 360,
+   "cost": {
+    "alloys": 100
+   },
+   "upkeep": {
+    "energy": 2
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [
+    "multiple-star-or-black-hole"
+   ],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 5,
+   "boosts": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "crisis_level:crisis_hyperthermia_level_1"
+   },
+   "prerequisites": []
+  },
+  {
+   "id": "aura-emitter",
+   "buildDays": 180,
+   "cost": {
+    "alloys": 500
+   },
+   "upkeep": {
+    "energy": 3,
+    "void-ore": 1
+   },
+   "produces": {},
+   "conditionalProduces": [],
+   "starOutputs": [],
+   "platformCapacity": 0,
+   "orbitUpkeepMult": 0,
+   "startingExperience": 0,
+   "shipyardCapacity": 0,
+   "station": [],
+   "countryModifiers": [],
+   "conditionalCountryModifiers": [],
+   "systemModifiers": [],
+   "conditionalSystemModifiers": [],
+   "aura": {
+    "side": "none",
+    "modifiers": []
+   },
+   "requiresModules": [],
+   "requiresLevel": "outpost",
+   "requiresSites": [],
+   "excludes": [],
+   "empireLimit": 0,
+   "initial": false,
+   "aiMinModules": {},
+   "aiEmpireMax": 0,
+   "boosts": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "aura-resonation"
+   },
+   "prerequisites": [
+    "aura-resonation"
+   ]
+  }
+ ],
+ "starbaseStarts": [
+  {
+   "source": "events/game_start.txt:562-576 Astro-Mining Drones",
+   "when": {
+    "op": "has-valid-civic",
+    "value": "machine-astromining-drones"
+   },
+   "level": "",
+   "modules": [
+    {
+     "slot": 2,
+     "id": "astromining-bay"
+    }
+   ],
+   "buildings": []
+  },
+  {
+   "source": "events/game_start.txt:1264-1290 civic_privatized_exploration",
+   "when": {
+    "op": "has-civic",
+    "value": "privatized-exploration"
+   },
+   "level": "starhold",
+   "modules": [
+    {
+     "slot": 2,
+     "id": "shipyard"
+    },
+    {
+     "slot": 3,
+     "id": "trading-hub"
+    },
+    {
+     "slot": 4,
+     "id": "trading-hub"
+    }
+   ],
+   "buildings": [
+    {
+     "slot": 2,
+     "id": "resource-silo"
+    }
+   ]
+  },
+  {
+   "source": "common/scripted_effects/01_start_of_game_effects.txt:2804-2827 void_dwellers home starbase",
+   "when": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-origin",
+      "value": "void-dwellers"
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "and",
+        "args": [
+         {
+          "op": "not",
+          "arg": {
+           "op": "species-archetype",
+           "value": "lithoid"
+          }
+         },
+         {
+          "op": "not",
+          "arg": {
+           "op": "machine-empire",
+           "value": true
+          }
+         }
+        ]
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "catalytic-processing"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "corporate-catalytic-processing"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "hive-catalytic-processing"
+       },
+       {
+        "op": "has-valid-civic",
+        "value": "machine-catalytic-processing"
+       },
+       {
+        "op": "has-flag",
+        "value": "uses_bio_ships"
+       }
+      ]
+     }
+    ]
+   },
+   "level": "",
+   "modules": [],
+   "buildings": [
+    {
+     "slot": 1,
+     "id": "hydroponics-bay"
+    }
+   ]
+  }
+ ],
+ "starbaseTypes": [
+  {
+   "id": "shipyard",
+   "potential": {
+    "op": "owner",
+    "predicate": {
+     "op": "const",
+     "value": true
+    }
+   },
+   "weight": {
+    "base": 0,
+    "perModule": [
+     {
+      "module": "shipyard",
+      "mult": 100
+     }
+    ],
+    "modifiers": [
+     {
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "empire-module-bases",
+        "module": "shipyard",
+        "cmp": ">",
+        "value": 0
+       }
+      },
+      "add": 1000
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "const",
+        "value": false
+       }
+      },
+      "factor": 0
+     }
+    ]
+   },
+   "min": {
+    "base": 0,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "not",
+        "arg": {
+         "op": "has-flag",
+         "value": "uses_bio_ships"
+        }
+       }
+      },
+      "add": 1
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "has-flag",
+        "value": "uses_bio_ships"
+       }
+      },
+      "add": 1
+     }
+    ]
+   },
+   "ratio": {
+    "base": 0.2,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "has-ethic",
+        "value": "martial"
+       }
+      },
+      "add": 0.1
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "has-ethic",
+        "value": "fanatic-martial"
+       }
+      },
+      "add": 0.15
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "const",
+        "value": false
+       }
+      },
+      "add": 0.2
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "and",
+        "args": [
+         {
+          "op": "has-flag",
+          "value": "uses_bio_ships"
+         },
+         {
+          "op": "not",
+          "arg": {
+           "op": "has-flag",
+           "value": "uses_bio_ships"
+          }
+         }
+        ]
+       }
+      },
+      "factor": 0
+     }
+    ]
+   },
+   "modules": [
+    {
+     "id": "shipyard",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "anchorage",
+     "priority": {
+      "base": 0.5,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "hangar-bay",
+     "priority": {
+      "base": 0.45,
+      "modifiers": []
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "crew-quarters",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "fleet-academy",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "capital-yards",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "hydroponics-bay",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "anchorage",
+   "potential": {
+    "op": "not",
+    "arg": {
+     "op": "sector-capital"
+    }
+   },
+   "weight": {
+    "base": 0,
+    "perModule": [
+     {
+      "module": "anchorage",
+      "mult": 100
+     }
+    ],
+    "modifiers": []
+   },
+   "min": {
+    "base": 0,
+    "modifiers": []
+   },
+   "ratio": {
+    "base": 0.65,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "martial"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-martial"
+         }
+        ]
+       }
+      },
+      "add": 0.05
+     }
+    ]
+   },
+   "modules": [
+    {
+     "id": "anchorage",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "naval-logistics-office",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nebula-refinery",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "hydroponics-bay",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "black-hole-observatory",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "deep-space-black-site",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nanite-harvester",
+     "priority": {
+      "base": 3.0,
+      "modifiers": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "trading-hub",
+   "potential": {
+    "op": "owner",
+    "predicate": {
+     "op": "not",
+     "arg": {
+      "op": "has-ethic",
+      "value": "collective"
+     }
+    }
+   },
+   "weight": {
+    "base": 0,
+    "perModule": [
+     {
+      "module": "trading-hub",
+      "mult": 100
+     }
+    ],
+    "modifiers": []
+   },
+   "min": {
+    "base": 0,
+    "modifiers": []
+   },
+   "ratio": {
+    "base": 0.05,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "open"
+         },
+         {
+          "op": "megacorp",
+          "value": true
+         }
+        ]
+       }
+      },
+      "add": 0.05
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "fanatic-open"
+         },
+         {
+          "op": "megacorp",
+          "value": true
+         }
+        ]
+       }
+      },
+      "add": 0.1
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "megacorp",
+        "value": true
+       }
+      },
+      "add": 0.15
+     }
+    ]
+   },
+   "modules": [
+    {
+     "id": "trading-hub",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "offworld-trading-company",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nebula-refinery",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "resource-silo",
+     "priority": {
+      "base": 0.25,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "hydroponics-bay",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "black-hole-observatory",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "deep-space-black-site",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nanite-harvester",
+     "priority": {
+      "base": 3.0,
+      "modifiers": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "gestalt-trading-hub",
+   "potential": {
+    "op": "owner",
+    "predicate": {
+     "op": "and",
+     "args": [
+      {
+       "op": "has-ethic",
+       "value": "collective"
+      },
+      {
+       "op": "not",
+       "arg": {
+        "op": "has-valid-civic",
+        "value": "machine-astromining-drones"
+       }
+      }
+     ]
+    }
+   },
+   "weight": {
+    "base": 0,
+    "perModule": [
+     {
+      "module": "solar-panel-network",
+      "mult": 100
+     }
+    ],
+    "modifiers": [
+     {
+      "when": {
+       "op": "empire-base-not-types",
+       "types": [
+        "shipyard"
+       ]
+      },
+      "factor": 0
+     }
+    ]
+   },
+   "min": {
+    "base": 0,
+    "modifiers": []
+   },
+   "ratio": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modules": [
+    {
+     "id": "solar-panel-network",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "nebula-refinery",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "resource-silo",
+     "priority": {
+      "base": 0.25,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "hydroponics-bay",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "defense-grid",
+     "priority": {
+      "base": 0.05,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "communications-jammer",
+     "priority": {
+      "base": 0.05,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "black-hole-observatory",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nanite-harvester",
+     "priority": {
+      "base": 3.0,
+      "modifiers": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "fortress",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "bottleneck"
+       },
+       {
+        "op": "foreign-near",
+        "steps": 2
+       }
+      ]
+     },
+     {
+      "op": "and",
+      "args": [
+       {
+        "op": "or",
+        "args": [
+         {
+          "op": "and",
+          "args": [
+           {
+            "op": "system-bypass",
+            "kind": "wormhole"
+           },
+           {
+            "op": "owner",
+            "predicate": {
+             "op": "has-technology",
+             "value": "wormhole-stabilization"
+            }
+           }
+          ]
+         },
+         {
+          "op": "system-bypass",
+          "kind": "tunnel"
+         },
+         {
+          "op": "system-bypass",
+          "kind": "tunnel"
+         },
+         {
+          "op": "system-bypass",
+          "kind": "lgate"
+         }
+        ]
+       },
+       {
+        "op": "foreign-neighbor"
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "perModule": [
+     {
+      "module": "laser-battery",
+      "mult": 75
+     },
+     {
+      "module": "mass-driver-battery",
+      "mult": 75
+     },
+     {
+      "module": "missile-battery",
+      "mult": 75
+     },
+     {
+      "module": "particle-launcher",
+      "mult": 75
+     },
+     {
+      "module": "hangar-bay",
+      "mult": 75
+     }
+    ],
+    "modifiers": [
+     {
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "bottleneck"
+        },
+        {
+         "op": "hostile-near",
+         "steps": 2
+        }
+       ]
+      },
+      "add": 150
+     }
+    ]
+   },
+   "min": {
+    "base": 0,
+    "modifiers": []
+   },
+   "ratio": {
+    "base": 0.1,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "or",
+        "args": [
+         {
+          "op": "has-ethic",
+          "value": "peaceful"
+         },
+         {
+          "op": "has-ethic",
+          "value": "fanatic-peaceful"
+         }
+        ]
+       }
+      },
+      "add": 0.1
+     }
+    ]
+   },
+   "modules": [
+    {
+     "id": "hangar-bay",
+     "priority": {
+      "base": 0.8,
+      "modifiers": [
+       {
+        "when": {
+         "op": "owner",
+         "predicate": {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-valid-civic",
+            "value": "flight-schools"
+           },
+           {
+            "op": "has-valid-civic",
+            "value": "corporate-flight-schools"
+           }
+          ]
+         }
+        },
+        "factor": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "particle-launcher",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "laser-battery",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "mass-driver-battery",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "missile-battery",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "target-uplink-computer",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "command-center",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "defense-grid",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "communications-jammer",
+     "priority": {
+      "base": 0.9,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "disruption-field",
+     "priority": {
+      "base": 0.9,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "hydroponics-bay",
+     "priority": {
+      "base": 0.25,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "black-hole-observatory",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "deep-space-black-site",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nanite-harvester",
+     "priority": {
+      "base": 3.0,
+      "modifiers": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "detection-array",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "owner",
+      "predicate": {
+       "op": "has-technology",
+       "value": "detection-array"
+      }
+     },
+     {
+      "op": "sector-base-not-types",
+      "types": [
+       "detection-array"
+      ]
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "capital-system"
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "inside-nebula"
+      }
+     },
+     {
+      "op": "or",
+      "args": [
+       {
+        "op": "sector-has-capital-system"
+       },
+       {
+        "op": "foreign-near",
+        "steps": 4
+       }
+      ]
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "perModule": [
+     {
+      "module": "detection-array",
+      "mult": 100
+     }
+    ],
+    "modifiers": [
+     {
+      "when": {
+       "op": "not",
+       "arg": {
+        "op": "empire-module-bases",
+        "module": "detection-array",
+        "cmp": ">",
+        "value": 0
+       }
+      },
+      "add": 1000
+     }
+    ]
+   },
+   "min": {
+    "base": 1,
+    "modifiers": []
+   },
+   "ratio": {
+    "base": 0.1,
+    "modifiers": [
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "has-ethic",
+        "value": "peaceful"
+       }
+      },
+      "add": 0.1
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "has-ethic",
+        "value": "fanatic-peaceful"
+       }
+      },
+      "add": 0.2
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "const",
+        "value": false
+       }
+      },
+      "add": 0.3
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "has-ethic",
+        "value": "insular"
+       }
+      },
+      "add": 0.1
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "has-ethic",
+        "value": "fanatic-insular"
+       }
+      },
+      "add": 0.2
+     },
+     {
+      "when": {
+       "op": "owner",
+       "predicate": {
+        "op": "const",
+        "value": false
+       }
+      },
+      "add": 0.3
+     }
+    ]
+   },
+   "modules": [
+    {
+     "id": "detection-array",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "listening-post",
+     "priority": {
+      "base": 1.0,
+      "modifiers": [
+       {
+        "when": {
+         "op": "owner",
+         "predicate": {
+          "op": "has-technology",
+          "value": "unusual-senses"
+         }
+        },
+        "factor": 6
+       },
+       {
+        "when": {
+         "op": "owner",
+         "predicate": {
+          "op": "has-civic",
+          "value": "hive-subspace-ephapse"
+         }
+        },
+        "factor": 2
+       }
+      ]
+     }
+    },
+    {
+     "id": "dark-matter-detector",
+     "priority": {
+      "base": 10.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "target-uplink-computer",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "defense-grid",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "black-hole-observatory",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "deep-space-black-site",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nanite-harvester",
+     "priority": {
+      "base": 3.0,
+      "modifiers": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "mining-hub",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "owner",
+      "predicate": {
+       "op": "and",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "collective"
+        },
+        {
+         "op": "has-valid-civic",
+         "value": "machine-astromining-drones"
+        }
+       ]
+      }
+     },
+     {
+      "op": "stations",
+      "cmp": ">",
+      "value": 3
+     }
+    ]
+   },
+   "weight": {
+    "base": 0,
+    "perModule": [
+     {
+      "module": "astromining-bay",
+      "mult": 100
+     }
+    ],
+    "modifiers": [
+     {
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "capital-system"
+         }
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "empire-module-bases",
+          "module": "astromining-bay",
+          "cmp": ">",
+          "value": 0
+         }
+        }
+       ]
+      },
+      "add": 1000
+     },
+     {
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "not",
+         "arg": {
+          "op": "capital-system"
+         }
+        },
+        {
+         "op": "stations",
+         "cmp": ">",
+         "value": 3
+        }
+       ]
+      },
+      "add": 1000
+     }
+    ]
+   },
+   "min": {
+    "base": 0,
+    "modifiers": []
+   },
+   "ratio": {
+    "base": 0,
+    "modifiers": []
+   },
+   "modules": [
+    {
+     "id": "astromining-bay",
+     "priority": {
+      "base": 5.0,
+      "modifiers": []
+     }
+    }
+   ],
+   "buildings": [
+    {
+     "id": "astromining-hub",
+     "priority": {
+      "base": 3.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nebula-refinery",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "resource-silo",
+     "priority": {
+      "base": 0.25,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "hydroponics-bay",
+     "priority": {
+      "base": 1.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "defense-grid",
+     "priority": {
+      "base": 0.05,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "communications-jammer",
+     "priority": {
+      "base": 0.05,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "black-hole-observatory",
+     "priority": {
+      "base": 2.0,
+      "modifiers": []
+     }
+    },
+    {
+     "id": "nanite-harvester",
+     "priority": {
+      "base": 3.0,
+      "modifiers": []
+     }
+    }
+   ]
+  }
+ ],
+ "platforms": [
+  {
+   "id": "platform",
+   "hp": 3000,
+   "navalSize": 1,
+   "upkeepMult": -0.25,
+   "buildDays": 60,
+   "prerequisites": [
+    "space-defense-station-1"
+   ]
+  }
+ ],
+ "cloakLevels": [
+  {
+   "strength": 0,
+   "speedMult": 0,
+   "windupMult": 0
+  },
+  {
+   "strength": 1,
+   "speedMult": -0.5,
+   "windupMult": 1.25
+  },
+  {
+   "strength": 2,
+   "speedMult": -0.4,
+   "windupMult": 1.0
+  },
+  {
+   "strength": 3,
+   "speedMult": -0.3,
+   "windupMult": 0.75
+  },
+  {
+   "strength": 4,
+   "speedMult": -0.2,
+   "windupMult": 0.5
+  },
+  {
+   "strength": 5,
+   "speedMult": -0.1,
+   "windupMult": 0.25
+  },
+  {
+   "strength": 6,
+   "speedMult": 0,
+   "windupMult": 0
+  },
+  {
+   "strength": 7,
+   "speedMult": 0,
+   "windupMult": 0
+  },
+  {
+   "strength": 8,
+   "speedMult": 0,
+   "windupMult": 0
+  },
+  {
+   "strength": 9,
+   "speedMult": 0,
+   "windupMult": 0
+  },
+  {
+   "strength": 10,
+   "speedMult": 0,
+   "windupMult": 0
+  }
+ ],
+ "constants": [
+  {
+   "starbaseCapacityBase": 3,
+   "starbaseCapacitySystemMult": 0.1,
+   "overCapacityUpkeepMult": 0.25,
+   "starbaseFireRateMult": 0.5,
+   "navalCapacityBase": 50,
+   "navalCapPerSoldier": 4,
+   "aiColonyScore": 5,
+   "aiHabitablePlanetScore": 3,
+   "aiMegastructureScore": 5,
+   "aiBypassScore": 10,
+   "aiChokepointScore": 2,
+   "bottleneckRadius": 2,
+   "aiSectorCapitalScore": 5,
+   "aiMinEnergyIncomeForModules": 50,
+   "aiRandomExtra": 0.5
+  }
+ ]
+}

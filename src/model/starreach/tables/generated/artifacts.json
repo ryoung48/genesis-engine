@@ -1,0 +1,970 @@
+{
+ "actions": [
+  {
+   "id": "arcane-deciphering",
+   "potential": {
+    "op": "has-technology",
+    "value": "arcane-deciphering"
+   },
+   "cost": 500,
+   "cooldownDays": 720,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "if",
+     "test": {
+      "op": "const",
+      "value": false
+     },
+     "then": [
+      {
+       "op": "flag",
+       "flag": "arcana_achievement"
+      }
+     ],
+     "else": []
+    },
+    {
+     "op": "random",
+     "branches": [
+      {
+       "weight": 30,
+       "ops": [
+        {
+         "op": "random",
+         "branches": [
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "income",
+             "resource": "engineering",
+             "mult": 24,
+             "min": 500,
+             "max": 1000000
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "income",
+             "resource": "physics",
+             "mult": 24,
+             "min": 500,
+             "max": 1000000
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "income",
+             "resource": "society",
+             "mult": 24,
+             "min": 500,
+             "max": 1000000
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 25,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "research-speed:all",
+           "value": 0.1
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 25,
+       "ops": [
+        {
+         "op": "random",
+         "branches": [
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "random-tech",
+             "area": "engineering",
+             "tier": 0,
+             "progress": 0.2
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "random-tech",
+             "area": "physics",
+             "tier": 0,
+             "progress": 0.2
+            }
+           ]
+          },
+          {
+           "weight": 10,
+           "ops": [
+            {
+             "op": "random-tech",
+             "area": "society",
+             "tier": 0,
+             "progress": 0.2
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 20,
+       "ops": []
+      }
+     ]
+    }
+   ],
+   "aiMinStock": 0,
+   "aiCeilings": [],
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "has-ethic",
+       "value": "rational"
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "has-ethic",
+       "value": "fanatic-rational"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "baol-research",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-flag",
+      "value": "last_baol_system"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "baol_research_started"
+      }
+     }
+    ]
+   },
+   "cost": 750,
+   "cooldownDays": 0,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "project",
+     "project": "baol-secrets"
+    },
+    {
+     "op": "flag",
+     "flag": "baol_research_started"
+    }
+   ],
+   "aiMinStock": 0,
+   "aiCeilings": [],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "celebrate-diversity",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "not",
+      "arg": {
+       "op": "gestalt",
+       "value": true
+      }
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "insular"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-insular"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "cost": 100,
+   "cooldownDays": 3600,
+   "modifiers": [
+    {
+     "key": "ethic-attraction:open",
+     "value": 0.5
+    }
+   ],
+   "ops": [
+    {
+     "op": "income",
+     "resource": "unity",
+     "mult": 6,
+     "min": 100,
+     "max": 100000
+    }
+   ],
+   "aiMinStock": 200,
+   "aiCeilings": [],
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.25,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "devout"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-devout"
+          }
+         ]
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "or",
+          "args": [
+           {
+            "op": "has-ethic",
+            "value": "open"
+           },
+           {
+            "op": "has-ethic",
+            "value": "fanatic-open"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cybrex-research",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-flag",
+      "value": "cybrex_world_found"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "cybrex_research_started"
+      }
+     }
+    ]
+   },
+   "cost": 750,
+   "cooldownDays": 0,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "project",
+     "project": "cybrex-secrets"
+    },
+    {
+     "op": "flag",
+     "flag": "cybrex_research_started"
+    }
+   ],
+   "aiMinStock": 0,
+   "aiCeilings": [],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "find-military-applications",
+   "potential": {
+    "op": "has-technology",
+    "value": "arcane-deciphering"
+   },
+   "cost": 150,
+   "cooldownDays": 900,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "army-morale",
+           "value": 0.05
+          },
+          {
+           "key": "army-damage",
+           "value": 0.05
+          },
+          {
+           "key": "army-collateral",
+           "value": 0.2
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "army-damage",
+           "value": 0.05
+          },
+          {
+           "key": "army-collateral",
+           "value": 0.1
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "artifacts",
+         "rolls": [
+          {
+           "weight": 1,
+           "amount": 50
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "aiMinStock": 200,
+   "aiCeilings": [],
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "martial"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-martial"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 2,
+      "when": {
+       "op": "at-war",
+       "value": true
+      }
+     },
+     {
+      "factor": 0,
+      "when": {
+       "op": "and",
+       "args": [
+        {
+         "op": "or",
+         "args": [
+          {
+           "op": "has-ethic",
+           "value": "peaceful"
+          },
+          {
+           "op": "has-ethic",
+           "value": "fanatic-peaceful"
+          }
+         ]
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "at-war",
+          "value": true
+         }
+        },
+        {
+         "op": "not",
+         "arg": {
+          "op": "or",
+          "args": [
+           {
+            "op": "global-flag",
+            "value": "crisis_stage_1"
+           },
+           {
+            "op": "global-flag",
+            "value": "crisis_stage_2"
+           },
+           {
+            "op": "global-flag",
+            "value": "crisis_stage_3"
+           },
+           {
+            "op": "global-flag",
+            "value": "crisis_stage_4"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "find-peaceful-applications",
+   "potential": {
+    "op": "has-technology",
+    "value": "arcane-deciphering"
+   },
+   "cost": 150,
+   "cooldownDays": 900,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "pick",
+     "options": [
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "happiness",
+           "value": 0.05
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "consumer-goods-upkeep",
+           "value": -0.05
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "amenities-use",
+           "value": -0.05
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "amenities-use",
+           "value": -0.05
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "amenities-use",
+           "value": -0.05
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "leader-xp",
+           "value": 0.1
+          },
+          {
+           "key": "leader-upkeep",
+           "value": -0.1
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "leader-xp",
+           "value": 0.1
+          },
+          {
+           "key": "leader-upkeep",
+           "value": -0.1
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "modifier",
+         "modifiers": [
+          {
+           "key": "leader-xp",
+           "value": 0.1
+          },
+          {
+           "key": "leader-upkeep",
+           "value": -0.1
+          }
+         ],
+         "days": 1800
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "ops": [
+        {
+         "op": "artifacts",
+         "rolls": [
+          {
+           "weight": 1,
+           "amount": 50
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "aiMinStock": 200,
+   "aiCeilings": [],
+   "weight": {
+    "base": 10,
+    "modifiers": [
+     {
+      "factor": 0.1,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "martial"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-martial"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 1.25,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "peaceful"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-peaceful"
+        }
+       ]
+      }
+     },
+     {
+      "factor": 0.1,
+      "when": {
+       "op": "at-war",
+       "value": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "irassian-research",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-flag",
+      "value": "irassian_world_found"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "irassian_research_started"
+      }
+     }
+    ]
+   },
+   "cost": 750,
+   "cooldownDays": 0,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "project",
+     "project": "irassian-secrets"
+    },
+    {
+     "op": "flag",
+     "flag": "irassian_research_started"
+    }
+   ],
+   "aiMinStock": 0,
+   "aiCeilings": [],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "proclaim-faith",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "devout"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-devout"
+     }
+    ]
+   },
+   "cost": 100,
+   "cooldownDays": 3600,
+   "modifiers": [
+    {
+     "key": "ethic-attraction:devout",
+     "value": 0.5
+    }
+   ],
+   "ops": [
+    {
+     "op": "income",
+     "resource": "unity",
+     "mult": 6,
+     "min": 100,
+     "max": 100000
+    }
+   ],
+   "aiMinStock": 200,
+   "aiCeilings": [],
+   "weight": {
+    "base": 100,
+    "modifiers": [
+     {
+      "factor": 1.5,
+      "when": {
+       "op": "or",
+       "args": [
+        {
+         "op": "has-ethic",
+         "value": "open"
+        },
+        {
+         "op": "has-ethic",
+         "value": "fanatic-open"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "proclaim-superiority",
+   "potential": {
+    "op": "or",
+    "args": [
+     {
+      "op": "has-ethic",
+      "value": "insular"
+     },
+     {
+      "op": "has-ethic",
+      "value": "fanatic-insular"
+     }
+    ]
+   },
+   "cost": 100,
+   "cooldownDays": 3600,
+   "modifiers": [
+    {
+     "key": "ethic-attraction:insular",
+     "value": 0.5
+    }
+   ],
+   "ops": [
+    {
+     "op": "income",
+     "resource": "influence",
+     "mult": 6,
+     "min": 40,
+     "max": 100
+    }
+   ],
+   "aiMinStock": 200,
+   "aiCeilings": [
+    {
+     "resource": "influence",
+     "amount": 800
+    }
+   ],
+   "weight": {
+    "base": 100,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "vultaum-research",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-flag",
+      "value": "vultaum_world_found"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "vultaum_research_started"
+      }
+     }
+    ]
+   },
+   "cost": 750,
+   "cooldownDays": 0,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "project",
+     "project": "vultaum-secrets"
+    },
+    {
+     "op": "flag",
+     "flag": "vultaum_research_started"
+    }
+   ],
+   "aiMinStock": 0,
+   "aiCeilings": [],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "yuht-research",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-flag",
+      "value": "yuht_world_found"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "yuht_research_started"
+      }
+     }
+    ]
+   },
+   "cost": 750,
+   "cooldownDays": 0,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "project",
+     "project": "yuht-secrets"
+    },
+    {
+     "op": "flag",
+     "flag": "yuht_research_started"
+    }
+   ],
+   "aiMinStock": 0,
+   "aiCeilings": [],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  },
+  {
+   "id": "zroni-research",
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-flag",
+      "value": "last_zroni_system"
+     },
+     {
+      "op": "not",
+      "arg": {
+       "op": "has-flag",
+       "value": "zroni_research_started"
+      }
+     }
+    ]
+   },
+   "cost": 750,
+   "cooldownDays": 0,
+   "modifiers": [],
+   "ops": [
+    {
+     "op": "project",
+     "project": "zroni-secrets"
+    },
+    {
+     "op": "flag",
+     "flag": "zroni_research_started"
+    }
+   ],
+   "aiMinStock": 0,
+   "aiCeilings": [],
+   "weight": {
+    "base": 0,
+    "modifiers": []
+   }
+  }
+ ],
+ "constants": [
+  {
+   "perStage": 50,
+   "stockCap": 2000
+  }
+ ]
+}

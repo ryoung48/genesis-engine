@@ -1,0 +1,4358 @@
+{
+ "terraformLinks": [
+  {
+   "id": "barren-cold>dune",
+   "from": "barren-cold",
+   "to": "dune",
+   "cost": {
+    "energy": 15000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>garden",
+   "from": "barren-cold",
+   "to": "garden",
+   "cost": {
+    "energy": 12500
+   },
+   "days": 9000,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "world-shaper"
+     },
+     {
+      "op": "has-feature",
+      "value": "terraforming-candidate"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>glacial",
+   "from": "barren-cold",
+   "to": "glacial",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>grassland",
+   "from": "barren-cold",
+   "to": "grassland",
+   "cost": {
+    "energy": 15000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>highland",
+   "from": "barren-cold",
+   "to": "highland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>hive",
+   "from": "barren-cold",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "hive-worlds"
+     },
+     {
+      "op": "has-feature",
+      "value": "terraforming-candidate"
+     }
+    ]
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 20,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>jungle",
+   "from": "barren-cold",
+   "to": "jungle",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 5400,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>machine",
+   "from": "barren-cold",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "machine-worlds"
+     },
+     {
+      "op": "has-feature",
+      "value": "terraforming-candidate"
+     }
+    ]
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 20,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>oceanic",
+   "from": "barren-cold",
+   "to": "oceanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 5400,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>scrub",
+   "from": "barren-cold",
+   "to": "scrub",
+   "cost": {
+    "energy": 15000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>taiga",
+   "from": "barren-cold",
+   "to": "taiga",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren-cold>temperate",
+   "from": "barren-cold",
+   "to": "temperate",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 5400,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>dune",
+   "from": "barren",
+   "to": "dune",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>garden",
+   "from": "barren",
+   "to": "garden",
+   "cost": {
+    "energy": 12500
+   },
+   "days": 9000,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "world-shaper"
+     },
+     {
+      "op": "has-feature",
+      "value": "terraforming-candidate"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "barren>glacial",
+   "from": "barren",
+   "to": "glacial",
+   "cost": {
+    "energy": 15000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>grassland",
+   "from": "barren",
+   "to": "grassland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>highland",
+   "from": "barren",
+   "to": "highland",
+   "cost": {
+    "energy": 15000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>hive",
+   "from": "barren",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "hive-worlds"
+     },
+     {
+      "op": "has-feature",
+      "value": "terraforming-candidate"
+     }
+    ]
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 20,
+   "gated": false
+  },
+  {
+   "id": "barren>jungle",
+   "from": "barren",
+   "to": "jungle",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 5400,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>machine",
+   "from": "barren",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-ascension-perk",
+      "value": "machine-worlds"
+     },
+     {
+      "op": "has-feature",
+      "value": "terraforming-candidate"
+     }
+    ]
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 20,
+   "gated": false
+  },
+  {
+   "id": "barren>oceanic",
+   "from": "barren",
+   "to": "oceanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 5400,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>scrub",
+   "from": "barren",
+   "to": "scrub",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>taiga",
+   "from": "barren",
+   "to": "taiga",
+   "cost": {
+    "energy": 15000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>temperate",
+   "from": "barren",
+   "to": "temperate",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 5400,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "barren>volcanic",
+   "from": "barren",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "terraforming-candidate"
+     },
+     {
+      "op": "has-flag",
+      "value": "allow_terraforming_into_volcanic"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "dune>garden",
+   "from": "dune",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "dune>glacial",
+   "from": "dune",
+   "to": "glacial",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "dune>grassland",
+   "from": "dune",
+   "to": "grassland",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "dune>highland",
+   "from": "dune",
+   "to": "highland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "dune>hive",
+   "from": "dune",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "dune>jungle",
+   "from": "dune",
+   "to": "jungle",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "dune>machine",
+   "from": "dune",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "dune>oceanic",
+   "from": "dune",
+   "to": "oceanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "dune>scrub",
+   "from": "dune",
+   "to": "scrub",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "dune>taiga",
+   "from": "dune",
+   "to": "taiga",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "dune>temperate",
+   "from": "dune",
+   "to": "temperate",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "dune>volcanic",
+   "from": "dune",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 1000,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "garden>hive",
+   "from": "garden",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "garden>machine",
+   "from": "garden",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "garden>volcanic",
+   "from": "garden",
+   "to": "volcanic",
+   "cost": {
+    "energy": 2500,
+    "nebular-gas": 200,
+    "volatile-particulates": 200
+   },
+   "days": 5400,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 0,
+   "gated": false
+  },
+  {
+   "id": "glacial>dune",
+   "from": "glacial",
+   "to": "dune",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "glacial>garden",
+   "from": "glacial",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "glacial>grassland",
+   "from": "glacial",
+   "to": "grassland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "glacial>highland",
+   "from": "glacial",
+   "to": "highland",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "glacial>hive",
+   "from": "glacial",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "glacial>jungle",
+   "from": "glacial",
+   "to": "jungle",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "glacial>machine",
+   "from": "glacial",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "glacial>oceanic",
+   "from": "glacial",
+   "to": "oceanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "glacial>scrub",
+   "from": "glacial",
+   "to": "scrub",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "glacial>taiga",
+   "from": "glacial",
+   "to": "taiga",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "glacial>temperate",
+   "from": "glacial",
+   "to": "temperate",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "glacial>volcanic",
+   "from": "glacial",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "grassland>dune",
+   "from": "grassland",
+   "to": "dune",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "grassland>garden",
+   "from": "grassland",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "grassland>glacial",
+   "from": "grassland",
+   "to": "glacial",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "grassland>highland",
+   "from": "grassland",
+   "to": "highland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "grassland>hive",
+   "from": "grassland",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "grassland>jungle",
+   "from": "grassland",
+   "to": "jungle",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "grassland>machine",
+   "from": "grassland",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "grassland>oceanic",
+   "from": "grassland",
+   "to": "oceanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "grassland>scrub",
+   "from": "grassland",
+   "to": "scrub",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "grassland>taiga",
+   "from": "grassland",
+   "to": "taiga",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "grassland>temperate",
+   "from": "grassland",
+   "to": "temperate",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "grassland>volcanic",
+   "from": "grassland",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 1800,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "gray-goo>dune",
+   "from": "gray-goo",
+   "to": "dune",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>glacial",
+   "from": "gray-goo",
+   "to": "glacial",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>grassland",
+   "from": "gray-goo",
+   "to": "grassland",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>highland",
+   "from": "gray-goo",
+   "to": "highland",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>jungle",
+   "from": "gray-goo",
+   "to": "jungle",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>oceanic",
+   "from": "gray-goo",
+   "to": "oceanic",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>scrub",
+   "from": "gray-goo",
+   "to": "scrub",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>taiga",
+   "from": "gray-goo",
+   "to": "taiga",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>temperate",
+   "from": "gray-goo",
+   "to": "temperate",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-feature",
+    "value": "terraforming-candidate"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "gray-goo>volcanic",
+   "from": "gray-goo",
+   "to": "volcanic",
+   "cost": {
+    "energy": 1000
+   },
+   "days": 360,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "terraforming-candidate"
+     },
+     {
+      "op": "has-flag",
+      "value": "allow_terraforming_into_volcanic"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "highland>dune",
+   "from": "highland",
+   "to": "dune",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "highland>garden",
+   "from": "highland",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "highland>glacial",
+   "from": "highland",
+   "to": "glacial",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "highland>grassland",
+   "from": "highland",
+   "to": "grassland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "highland>hive",
+   "from": "highland",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "highland>jungle",
+   "from": "highland",
+   "to": "jungle",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "highland>machine",
+   "from": "highland",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "highland>oceanic",
+   "from": "highland",
+   "to": "oceanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "highland>scrub",
+   "from": "highland",
+   "to": "scrub",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "highland>taiga",
+   "from": "highland",
+   "to": "taiga",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "highland>temperate",
+   "from": "highland",
+   "to": "temperate",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "highland>volcanic",
+   "from": "highland",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "hive>dune",
+   "from": "hive",
+   "to": "dune",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>glacial",
+   "from": "hive",
+   "to": "glacial",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>grassland",
+   "from": "hive",
+   "to": "grassland",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>highland",
+   "from": "hive",
+   "to": "highland",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>jungle",
+   "from": "hive",
+   "to": "jungle",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>machine",
+   "from": "hive",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "hive>oceanic",
+   "from": "hive",
+   "to": "oceanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>scrub",
+   "from": "hive",
+   "to": "scrub",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>taiga",
+   "from": "hive",
+   "to": "taiga",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>temperate",
+   "from": "hive",
+   "to": "temperate",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "hive>volcanic",
+   "from": "hive",
+   "to": "volcanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-flag",
+      "value": "allow_terraforming_into_volcanic"
+     },
+     {
+      "op": "has-technology",
+      "value": "climate-restoration"
+     }
+    ]
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "jungle>dune",
+   "from": "jungle",
+   "to": "dune",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "jungle>garden",
+   "from": "jungle",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "jungle>glacial",
+   "from": "jungle",
+   "to": "glacial",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "jungle>grassland",
+   "from": "jungle",
+   "to": "grassland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "jungle>highland",
+   "from": "jungle",
+   "to": "highland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "jungle>hive",
+   "from": "jungle",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "jungle>machine",
+   "from": "jungle",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "jungle>oceanic",
+   "from": "jungle",
+   "to": "oceanic",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "jungle>scrub",
+   "from": "jungle",
+   "to": "scrub",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "jungle>taiga",
+   "from": "jungle",
+   "to": "taiga",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "jungle>temperate",
+   "from": "jungle",
+   "to": "temperate",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "jungle>volcanic",
+   "from": "jungle",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "machine>dune",
+   "from": "machine",
+   "to": "dune",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>glacial",
+   "from": "machine",
+   "to": "glacial",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>grassland",
+   "from": "machine",
+   "to": "grassland",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>highland",
+   "from": "machine",
+   "to": "highland",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>hive",
+   "from": "machine",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "machine>jungle",
+   "from": "machine",
+   "to": "jungle",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>oceanic",
+   "from": "machine",
+   "to": "oceanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>scrub",
+   "from": "machine",
+   "to": "scrub",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>taiga",
+   "from": "machine",
+   "to": "taiga",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>temperate",
+   "from": "machine",
+   "to": "temperate",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-technology",
+    "value": "climate-restoration"
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "machine>volcanic",
+   "from": "machine",
+   "to": "volcanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-technology",
+      "value": "climate-restoration"
+     },
+     {
+      "op": "has-flag",
+      "value": "allow_terraforming_into_volcanic"
+     }
+    ]
+   },
+   "clearBlockers": true,
+   "rerollDeposits": true,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "oceanic>dune",
+   "from": "oceanic",
+   "to": "dune",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "oceanic>garden",
+   "from": "oceanic",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "oceanic>glacial",
+   "from": "oceanic",
+   "to": "glacial",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "oceanic>grassland",
+   "from": "oceanic",
+   "to": "grassland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "oceanic>highland",
+   "from": "oceanic",
+   "to": "highland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "oceanic>hive",
+   "from": "oceanic",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "oceanic>jungle",
+   "from": "oceanic",
+   "to": "jungle",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "oceanic>machine",
+   "from": "oceanic",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "oceanic>scrub",
+   "from": "oceanic",
+   "to": "scrub",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "oceanic>taiga",
+   "from": "oceanic",
+   "to": "taiga",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "oceanic>temperate",
+   "from": "oceanic",
+   "to": "temperate",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "oceanic>volcanic",
+   "from": "oceanic",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 5000,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "scrub>dune",
+   "from": "scrub",
+   "to": "dune",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "scrub>garden",
+   "from": "scrub",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "scrub>glacial",
+   "from": "scrub",
+   "to": "glacial",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "scrub>grassland",
+   "from": "scrub",
+   "to": "grassland",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "scrub>highland",
+   "from": "scrub",
+   "to": "highland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "scrub>hive",
+   "from": "scrub",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "scrub>jungle",
+   "from": "scrub",
+   "to": "jungle",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "scrub>machine",
+   "from": "scrub",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "scrub>oceanic",
+   "from": "scrub",
+   "to": "oceanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "scrub>taiga",
+   "from": "scrub",
+   "to": "taiga",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "scrub>temperate",
+   "from": "scrub",
+   "to": "temperate",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "scrub>volcanic",
+   "from": "scrub",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 1800,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "taiga>dune",
+   "from": "taiga",
+   "to": "dune",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "taiga>garden",
+   "from": "taiga",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "taiga>glacial",
+   "from": "taiga",
+   "to": "glacial",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "taiga>grassland",
+   "from": "taiga",
+   "to": "grassland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "taiga>highland",
+   "from": "taiga",
+   "to": "highland",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "taiga>hive",
+   "from": "taiga",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "taiga>jungle",
+   "from": "taiga",
+   "to": "jungle",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "taiga>machine",
+   "from": "taiga",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "taiga>oceanic",
+   "from": "taiga",
+   "to": "oceanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "taiga>scrub",
+   "from": "taiga",
+   "to": "scrub",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "taiga>temperate",
+   "from": "taiga",
+   "to": "temperate",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "taiga>volcanic",
+   "from": "taiga",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "temperate>dune",
+   "from": "temperate",
+   "to": "dune",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "temperate>garden",
+   "from": "temperate",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "temperate>glacial",
+   "from": "temperate",
+   "to": "glacial",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "temperate>grassland",
+   "from": "temperate",
+   "to": "grassland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "temperate>highland",
+   "from": "temperate",
+   "to": "highland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "temperate>hive",
+   "from": "temperate",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "temperate>jungle",
+   "from": "temperate",
+   "to": "jungle",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "temperate>machine",
+   "from": "temperate",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "temperate>oceanic",
+   "from": "temperate",
+   "to": "oceanic",
+   "cost": {
+    "energy": 2000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "temperate>scrub",
+   "from": "temperate",
+   "to": "scrub",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "temperate>taiga",
+   "from": "temperate",
+   "to": "taiga",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "terrestrial-sculpting"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "temperate>volcanic",
+   "from": "temperate",
+   "to": "volcanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "tomb>dune",
+   "from": "tomb",
+   "to": "dune",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>garden",
+   "from": "tomb",
+   "to": "garden",
+   "cost": {
+    "energy": 12500
+   },
+   "days": 9000,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "tomb>glacial",
+   "from": "tomb",
+   "to": "glacial",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>grassland",
+   "from": "tomb",
+   "to": "grassland",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>highland",
+   "from": "tomb",
+   "to": "highland",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>hive",
+   "from": "tomb",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "tomb>jungle",
+   "from": "tomb",
+   "to": "jungle",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>machine",
+   "from": "tomb",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "tomb>oceanic",
+   "from": "tomb",
+   "to": "oceanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>scrub",
+   "from": "tomb",
+   "to": "scrub",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>taiga",
+   "from": "tomb",
+   "to": "taiga",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>temperate",
+   "from": "tomb",
+   "to": "temperate",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "tomb>volcanic",
+   "from": "tomb",
+   "to": "volcanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "has-flag",
+    "value": "allow_terraforming_into_volcanic"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": true
+  },
+  {
+   "id": "toxic>dune",
+   "from": "toxic",
+   "to": "dune",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>glacial",
+   "from": "toxic",
+   "to": "glacial",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>grassland",
+   "from": "toxic",
+   "to": "grassland",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>highland",
+   "from": "toxic",
+   "to": "highland",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>hive",
+   "from": "toxic",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "hive-worlds"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>jungle",
+   "from": "toxic",
+   "to": "jungle",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>oceanic",
+   "from": "toxic",
+   "to": "oceanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>scrub",
+   "from": "toxic",
+   "to": "scrub",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>taiga",
+   "from": "toxic",
+   "to": "taiga",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>temperate",
+   "from": "toxic",
+   "to": "temperate",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "toxic>volcanic",
+   "from": "toxic",
+   "to": "volcanic",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "climate-restoration"
+   ],
+   "potential": {
+    "op": "and",
+    "args": [
+     {
+      "op": "has-feature",
+      "value": "toxic-terraforming-candidate"
+     },
+     {
+      "op": "has-flag",
+      "value": "allow_terraforming_into_volcanic"
+     },
+     {
+      "op": "has-ascension-perk",
+      "value": "detox"
+     }
+    ]
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 5,
+   "gated": false
+  },
+  {
+   "id": "volcanic>dune",
+   "from": "volcanic",
+   "to": "dune",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 1000,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "volcanic>garden",
+   "from": "volcanic",
+   "to": "garden",
+   "cost": {
+    "energy": 7500
+   },
+   "days": 3600,
+   "prerequisites": [],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "world-shaper"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 1,
+   "gated": false
+  },
+  {
+   "id": "volcanic>glacial",
+   "from": "volcanic",
+   "to": "glacial",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "volcanic>grassland",
+   "from": "volcanic",
+   "to": "grassland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "volcanic>highland",
+   "from": "volcanic",
+   "to": "highland",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "volcanic>hive",
+   "from": "volcanic",
+   "to": "hive",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "hive-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "volcanic>jungle",
+   "from": "volcanic",
+   "to": "jungle",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "volcanic>machine",
+   "from": "volcanic",
+   "to": "machine",
+   "cost": {
+    "energy": 10000
+   },
+   "days": 7200,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "has-ascension-perk",
+    "value": "machine-worlds"
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": true,
+   "aiWeight": 10,
+   "gated": false
+  },
+  {
+   "id": "volcanic>oceanic",
+   "from": "volcanic",
+   "to": "oceanic",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 5000,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "volcanic>scrub",
+   "from": "volcanic",
+   "to": "scrub",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 1800,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 1,
+   "gated": true
+  },
+  {
+   "id": "volcanic>taiga",
+   "from": "volcanic",
+   "to": "taiga",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  },
+  {
+   "id": "volcanic>temperate",
+   "from": "volcanic",
+   "to": "temperate",
+   "cost": {
+    "energy": 5000
+   },
+   "days": 3600,
+   "prerequisites": [
+    "volcanic-terraforming"
+   ],
+   "potential": {
+    "op": "const",
+    "value": true
+   },
+   "clearBlockers": false,
+   "rerollDeposits": false,
+   "special": false,
+   "aiWeight": 2,
+   "gated": true
+  }
+ ],
+ "constants": [
+  {
+   "inhabitedTech": "ecological-adaptation"
+  }
+ ]
+}

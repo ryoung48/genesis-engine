@@ -1,0 +1,12 @@
+{
+ "sectorTypes": [
+  {
+   "id": "core",
+   "systemScore": 100
+  },
+  {
+   "id": "outer",
+   "systemScore": 1
+  }
+ ]
+}

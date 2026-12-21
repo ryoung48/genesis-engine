@@ -1,0 +1,241 @@
+{
+ "swaps": [
+  {
+   "authority": "autocrat",
+   "evopred": false,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "job-output:ruler",
+     "value": 0.25
+    },
+    {
+     "key": "happiness:ruler",
+     "value": 0.25
+    },
+    {
+     "key": "stability",
+     "value": 3
+    },
+    {
+     "key": "job-extra:enforcer:unity",
+     "value": 3
+    },
+    {
+     "key": "faction-output",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "authority": "autocrat",
+   "evopred": true,
+   "nomadic": "any",
+   "modifiers": []
+  },
+  {
+   "authority": "corporate",
+   "evopred": false,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "unity-output",
+     "value": 0.1
+    },
+    {
+     "key": "crime",
+     "value": 20
+    },
+    {
+     "key": "happiness",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "authority": "corporate",
+   "evopred": true,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "trade-output",
+     "value": 0.1
+    },
+    {
+     "key": "empire-size:colonies",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "authority": "council",
+   "evopred": false,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "happiness:ruler",
+     "value": 0.25
+    },
+    {
+     "key": "crime",
+     "value": -10
+    },
+    {
+     "key": "faction-output",
+     "value": 0.1
+    },
+    {
+     "key": "research-speed:all",
+     "value": 0.05
+    },
+    {
+     "key": "job-output:specialist",
+     "value": 0.1
+    },
+    {
+     "key": "happiness:specialist",
+     "value": -0.1
+    },
+    {
+     "key": "happiness:worker",
+     "value": -0.15
+    }
+   ]
+  },
+  {
+   "authority": "council",
+   "evopred": true,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "councilor-skill",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "authority": "dynastic",
+   "evopred": false,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "leader-pool",
+     "value": -1
+    },
+    {
+     "key": "leader-xp",
+     "value": 0.1
+    },
+    {
+     "key": "research-speed:all",
+     "value": 0.05
+    },
+    {
+     "key": "job-output:worker",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "authority": "dynastic",
+   "evopred": true,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "pop-growth",
+     "value": -0.1
+    }
+   ]
+  },
+  {
+   "authority": "elected",
+   "evopred": false,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "auto-mod-monthly-mult",
+     "value": 0.5
+    },
+    {
+     "key": "job-output:all",
+     "value": 0.05
+    },
+    {
+     "key": "happiness",
+     "value": 0.1
+    },
+    {
+     "key": "unity-output",
+     "value": 0.1
+    },
+    {
+     "key": "research-speed:all",
+     "value": 0.05
+    },
+    {
+     "key": "leader-pool",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "authority": "elected",
+   "evopred": true,
+   "nomadic": "any",
+   "modifiers": []
+  },
+  {
+   "authority": "hive",
+   "evopred": false,
+   "nomadic": "any",
+   "modifiers": [
+    {
+     "key": "stability",
+     "value": 3
+    },
+    {
+     "key": "empire-size:pops",
+     "value": -0.1
+    },
+    {
+     "key": "habitability",
+     "value": 0.15
+    },
+    {
+     "key": "job-output:worker",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "authority": "hive",
+   "evopred": true,
+   "nomadic": "no",
+   "modifiers": [
+    {
+     "key": "empire-size-penalty",
+     "value": -0.2
+    }
+   ]
+  },
+  {
+   "authority": "hive",
+   "evopred": true,
+   "nomadic": "yes",
+   "modifiers": [
+    {
+     "key": "empire-size:districts",
+     "value": -0.25
+    },
+    {
+     "key": "empire-size:colonies",
+     "value": -0.25
+    },
+    {
+     "key": "empire-size-penalty",
+     "value": -0.2
+    }
+   ]
+  }
+ ]
+}
