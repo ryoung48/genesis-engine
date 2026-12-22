@@ -16,3 +16,9 @@ export interface CultureTraitsParams {
 	inhabited: Uint8Array
 	seed: number
 }
+
+export interface CultureColorsParams {
+	cultures: Pick<GenesisPartition, "count">
+	heritages: Pick<GenesisPartition, "assignment" | "colors">
+	seed: number
+}

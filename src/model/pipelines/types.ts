@@ -50,6 +50,7 @@ import type {
 	ShoreStats,
 } from "@/model/geography/terrain/shore/types"
 import type { GenesisVolcanism } from "@/model/geography/terrain/volcano-edifices/types"
+import type { ColonialDiagnostics } from "@/model/history/sim/culture/colonial/types"
 import type { CultureTraditions } from "@/model/history/sim/culture/traditions/types"
 import type { LanguageShiftDiagnostics } from "@/model/history/sim/language-shift/types"
 import type { TheocracyPlacement } from "@/model/history/sim/nations/government/types"
@@ -289,6 +290,8 @@ export interface GenesisWorld {
 	languages?: GenesisPartition
 	// [JUSTIFICATION] Only procedural worlds shift cultures between language areas; the diagnostics stay on the generating thread.
 	languageShift?: LanguageShiftDiagnostics
+	// [JUSTIFICATION] Only procedural worlds with colonies have colonial cultures; the diagnostics stay on the generating thread.
+	colonialCultures?: ColonialDiagnostics
 	religions?: GenesisPartition
 	/** [JUSTIFICATION] Religion families are only generated after province society is derived. */
 	religionFamilies?: Int32Array

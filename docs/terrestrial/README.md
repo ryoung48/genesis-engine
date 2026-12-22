@@ -11,6 +11,7 @@ History comes from [stored Earth data or detailed simulation](mechanics/history-
 - **Rulers** are the only individuals the simulation tracks: each sovereign realm has exactly one, a row of columns with a name, sex, dynasty, birth and death date and claim. See [rulers and dynasties](politics/rulers-and-dynasties.md). Their families are generated on demand for the wiki, outside the simulation; see [people](people/overview.md).
 - **Population** is the aggregate rural and urban headcount.
 - **De jure hierarchy** is the normative title structure, which may differ from actual territorial ownership.
+- **Culture** is fixed at world generation. Colonies with enough settlers [fork their own](population/colonial-cultures.md) from the colonizer's.
 - **Religion** belongs to a family; both partitions and the one gender preference each religion carries are fixed at world generation.
 
 ## Politics
@@ -49,6 +50,7 @@ History comes from [stored Earth data or detailed simulation](mechanics/history-
 - [Economy: goods, crafts and trade profiles](economy/README.md)
 - [Economic output, taxation and state maintenance](population/output-and-taxation.md)
 - [Cultures and languages](population/cultures-and-languages.md)
+- [Colonial cultures](population/colonial-cultures.md)
 - [Religions](population/religions.md)
 
 ## Mechanics

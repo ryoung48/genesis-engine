@@ -81,6 +81,7 @@ function line(params: LineFixtureParams): PlaceReligionsParams {
 		},
 		cultures: partition(cultureOf),
 		heritages: partition(heritageOfCulture),
+		settlerHome: null,
 		routes,
 		topography: new Uint8Array(count).fill(
 			CLASSIFICATION.genesisTopographyLabels.indexOf("flat"),

@@ -20,6 +20,7 @@ import type {
 	ReligionPlacement,
 	RetainedCandidate,
 	SelectSourcesParams,
+	SettleReligionsParams,
 	SourceSelection,
 	SteeredUnit,
 	SteerTypesParams,
@@ -585,6 +586,24 @@ function buildPartition({
 	}
 }
 
+// Settlers bring their capital's religion. A native religion keeps the province
+// it was born in, so none disappears, and forager land is never converted.
+function settleReligions({
+	assignment,
+	sources,
+	foraging,
+	settlerHome,
+}: SettleReligionsParams): Int32Array {
+	if (!settlerHome) return assignment
+	const birthplaces = new Set(sources)
+	return assignment.map((religion, province) => {
+		const home = settlerHome[province]
+		if (home < 0 || religion < 0) return religion
+		if (foraging[province] || birthplaces.has(province)) return religion
+		return assignment[home] >= 0 ? assignment[home] : religion
+	})
+}
+
 function place(params: PlaceReligionsParams): ReligionPlacement {
 	const { provinces, population, urbanPopulation, seed } = params
 	const count = provinces.count
@@ -776,7 +795,12 @@ function place(params: PlaceReligionsParams): ReligionPlacement {
 	return {
 		religions: buildPartition({
 			provinces,
-			assignment,
+			assignment: settleReligions({
+				assignment,
+				sources,
+				foraging,
+				settlerHome: params.settlerHome,
+			}),
 			sources,
 			religionFamilies,
 			familyCount: folkFamilies.reduce(

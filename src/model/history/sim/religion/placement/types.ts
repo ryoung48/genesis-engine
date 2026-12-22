@@ -11,6 +11,9 @@ export interface PlaceReligionsParams {
 	wayOfLife: WayOfLifeArrays
 	cultures: GenesisPartition
 	heritages: GenesisPartition
+	// Per province with a colonial settler majority, the province its settlers'
+	// religion comes from, else -1. Null in worlds without colonies.
+	settlerHome: Int32Array | null
 	routes: Route[]
 	topography: Uint8Array
 	vegetation: Uint8Array
@@ -20,6 +23,13 @@ export interface PlaceReligionsParams {
 	planetRadiusKm: number
 	leaderLevel: number
 	seed: number
+}
+
+export interface SettleReligionsParams {
+	assignment: Int32Array
+	sources: Int32Array
+	foraging: Uint8Array
+	settlerHome: Int32Array | null
 }
 
 export type CandidateOutcome = "founded" | "branch" | "absorbed" | "thinned"

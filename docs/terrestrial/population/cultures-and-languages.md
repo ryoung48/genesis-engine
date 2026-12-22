@@ -1,6 +1,6 @@
 # Cultures and languages
 
-Scope: `:history`. Procedural worlds nest their peoples as heritage → culture, with language areas grouping whole cultures inside each heritage. Each layer grows over terrain-weighted travel cost and is fixed at world generation. Earth imports keep the culture-adjacency partitions (cultures of about 17 provinces, heritages of 4 adjacent cultures) and have no language areas. Each procedural culture's ethos and traditions are described in [ethos and traditions](../people/ethos-and-traditions.md).
+Scope: `:history`. Procedural worlds nest their peoples as heritage → culture, with language areas grouping whole cultures inside each heritage. Each layer grows over terrain-weighted travel cost and is fixed at world generation. Earth imports keep the culture-adjacency partitions (cultures of about 17 provinces, heritages of 4 adjacent cultures) and have no language areas. Each procedural culture's ethos and traditions are described in [ethos and traditions](../people/ethos-and-traditions.md). These are the native layers; settlers are overlaid on them afterwards, see [colonial cultures](colonial-cultures.md).
 
 ## Travel cost
 
