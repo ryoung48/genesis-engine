@@ -109,6 +109,20 @@ export function getProvinceNeighbors({
 	return result
 }
 
+export function landNeighbors({
+	state,
+	p,
+}: GetProvinceNeighborsParams): number[] {
+	const result: number[] = []
+	for (
+		let i = state.provinceAdjOffset[p];
+		i < state.provinceAdjOffset[p + 1];
+		i++
+	)
+		if (state.provinceLandLink[i]) result.push(state.provinceAdjList[i])
+	return result
+}
+
 function validateParentArray({
 	parent,
 	provinceCount,

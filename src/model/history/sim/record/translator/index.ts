@@ -7,6 +7,7 @@ import type {
 import { PROVINCE_STATUS } from "@/model/history/record/status"
 import type {
 	BattleContribution,
+	Crossing,
 	HistoryEvent,
 	NationIdentity,
 	ParticipantRole,
@@ -465,6 +466,12 @@ const ROLE_BY_RELATION: Record<number, ParticipantRole> = {
 	[RELATION_CODE.ALLY]: "ally",
 }
 
+function crossing(data: Record<string, unknown>): Crossing | null {
+	return (data.embark as number) >= 0
+		? { embark: data.embark as number, landing: data.landing as number }
+		: null
+}
+
 function contributions({
 	translator,
 	data,
@@ -624,6 +631,7 @@ function appendNote({
 			battles: [],
 			sieges: [],
 			mobilization: [],
+			navies: null,
 			warScore: null,
 		}
 		record.events.wars[warId] = war
@@ -632,6 +640,16 @@ function appendNote({
 		const war = record.events.wars[data.war as number]
 		if (!war) return
 		war.mobilization = contributions({ translator, data })
+		war.navies = {
+			attacker: {
+				ships: data.attackerShips as number,
+				port: data.attackerPort as number,
+			},
+			defender: {
+				ships: data.defenderShips as number,
+				port: data.defenderPort as number,
+			},
+		}
 	} else if (note.tag === "battle") {
 		const war = record.events.wars[data.war as number]
 		if (!war) return
@@ -683,8 +701,19 @@ function appendNote({
 								attackerShipsLost: data.attackerShipsLost as number,
 								defenderShipsLost: data.defenderShipsLost as number,
 								crewDeaths: data.crewDeaths as number,
+								convoy:
+									(data.embark as number) >= 0
+										? {
+												embark: data.embark as number,
+												landing: data.landing as number,
+												aboard: data.aboard as number,
+												drowned: data.drowned as number,
+												through: data.through as boolean,
+											}
+										: null,
 							}
 						: null,
+				crossing: data.kind === "naval" ? null : crossing(data),
 			},
 		})
 	} else if (
@@ -707,6 +736,9 @@ function appendNote({
 				garrisonMilitia: data.garrisonMilitia as number,
 				fieldTroops: data.fieldTroops as number,
 				seaSupplied: data.seaSupplied as boolean,
+				crossing: crossing(data),
+				besiegerShips: data.reachingBesiegers as number,
+				defenderShips: data.reachingDefenders as number,
 				contributions: troops,
 				beats: [],
 				outcome: null,

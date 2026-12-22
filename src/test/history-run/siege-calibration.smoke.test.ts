@@ -58,6 +58,8 @@ it("calibrates the production siege loop across ratios, relief and logistics cap
 							seaSupplied: false,
 							shortages: [],
 							breaches: 0,
+							embark: -1,
+							landing: -1,
 						}
 						while (war.siege !== null) {
 							state.time += 30 * 86400000

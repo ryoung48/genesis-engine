@@ -10,6 +10,7 @@ import type {
 } from "@/model/history/sim/engine/events/raid/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { PASSAGE } from "@/model/history/sim/engine/military/passage"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { Relation } from "@/model/history/sim/engine/state/types"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
@@ -55,7 +56,12 @@ function richestBorderProvince({
 }: RaidNationParams): RaidTarget | null {
 	let best: RaidTarget | null = null
 	for (const own of STATE.getNationProvinces({ state, root: nation })) {
-		for (const province of STATE.getProvinceNeighbors({ state, p: own })) {
+		for (
+			let link = state.provinceAdjOffset[own];
+			link < state.provinceAdjOffset[own + 1];
+			link++
+		) {
+			const province = state.provinceAdjList[link]
 			if (state.desolate[province] || state.stateless[province]) continue
 			const victim = STATE.getSovereign({ state, p: province })
 			if (victim === nation) continue
@@ -69,7 +75,15 @@ function richestBorderProvince({
 			if (FIELDS.prov.plunderedUntil.get({ state, p: province }) > state.time)
 				continue
 			const output = ECONOMY.provinceOutput({ state, p: province })
-			if (!best || output > best.output) best = { victim, province, output }
+			if (best && output <= best.output) continue
+			const lift = state.provinceLandLink[link]
+				? Number.POSITIVE_INFINITY
+				: PASSAGE.nationLift({
+						state,
+						nation,
+						waterBody: PASSAGE.oceanOf({ state, link, from: own }),
+					})
+			if (lift > 0) best = { victim, province, output, lift }
 		}
 	}
 	return best
@@ -92,6 +106,7 @@ function runRaid({ state, nation, rng }: RunRaidParams): void {
 		raider: nation,
 		victim: target.victim,
 		province: target.province,
+		lift: target.lift,
 		rng,
 	})
 	const relation = STATE.getDisposition({ state, a: target.victim, b: nation })

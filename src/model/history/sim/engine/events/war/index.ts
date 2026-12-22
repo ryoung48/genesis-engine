@@ -60,6 +60,9 @@ const FRONT_PROVINCES = 15
 
 const MAX_FRONT_FACTOR = 4
 
+// A realm that cannot put one soldier ashore has no war to declare.
+const MIN_LANDING = 1
+
 const ATTACK_THRESHOLD: Record<Disposition, number> = {
 	[STATE.disp.RIVAL]: 0.8,
 	[STATE.disp.SUSPICIOUS]: 0.6,
@@ -100,7 +103,8 @@ function listWarCandidates({
 						war.attacker !== nation &&
 						war.defender !== nation
 					)
-				}),
+				}) &&
+				MILITARY.reach({ state, nation, other: nb }) >= MIN_LANDING,
 		)
 		.map((nb) => {
 			const tie = STATE.getRelation({ state, a: nation, b: nb })
@@ -141,8 +145,9 @@ function getDefenderOccupationCandidates({
 		(province) => {
 			if (province === defender || state.occupationCurrent[province] >= 0)
 				return false
-			const neighbors = STATE.getProvinceNeighbors({ state, p: province })
-			return neighbors.some((neighbor) => attackerTerritory.has(neighbor))
+			return STATE.landNeighbors({ state, p: province }).some((neighbor) =>
+				attackerTerritory.has(neighbor),
+			)
 		},
 	)
 }

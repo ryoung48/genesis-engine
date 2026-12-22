@@ -16,6 +16,7 @@ import type {
 	DrawStackParams,
 	IconParams,
 	PillParams,
+	PlaceParams,
 	SwatchParams,
 } from "@/ui/genesis/renderer/army-badges/types"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
@@ -34,8 +35,7 @@ function swatch({ nation, rebel, data }: SwatchParams): ArmySwatch {
 	}
 }
 
-function badge({ army: unit, data }: BadgeParams): ArmyBadge {
-	const realms = [{ nation: unit.nation, rebel: unit.rebel }, ...unit.allies]
+function badge({ realms, count, losses, icon, data }: BadgeParams): ArmyBadge {
 	return {
 		swatches: realms
 			.slice(0, army.maxSwatches)
@@ -44,42 +44,75 @@ function badge({ army: unit, data }: BadgeParams): ArmyBadge {
 			realms.length > army.maxSwatches
 				? `+${realms.length - army.maxSwatches}`
 				: "",
-		count: formatCount(unit.soldiers),
-		losses: unit.losses >= 1 ? `−${formatCount(unit.losses)}` : "",
-		icon: (
-			unit.role === "none"
-				? unit.side === "attacker"
-				: unit.role === "attacking"
-		)
-			? ARMY_ICON_PATHS.sword
-			: ARMY_ICON_PATHS.shield,
+		count: formatCount(count),
+		losses: losses >= 1 ? `−${formatCount(losses)}` : "",
+		icon,
 	}
 }
 
-function stacks(data: ArmyOverlayData): ArmyStack[] {
-	const byKey = new Map<string, ArmyStack>()
+function place({ stacks, unit, afloat, center, badge: item }: PlaceParams) {
+	const engaged = unit.site >= 0
+	const key = engaged
+		? `${afloat ? "sea" : "land"}:${unit.site}`
+		: `at:${unit.position.join(",")}`
+	let stack = stacks.get(key)
+	if (!stack) {
+		stack = {
+			position: unit.position,
+			engaged,
+			clash: false,
+			center: SWORD_CROSS_ICON_PATH,
+			left: [],
+			right: [],
+		}
+		stacks.set(key, stack)
+	}
+	stack.clash = stack.clash || unit.state === "fighting"
+	if (center !== SWORD_CROSS_ICON_PATH) stack.center = center
+	const column = unit.role === "defending" ? stack.right : stack.left
+	column.push(item)
+}
+
+function build(data: ArmyOverlayData): ArmyStack[] {
+	const stacks = new Map<string, ArmyStack>()
 	for (const unit of data.armies) {
 		if (unit.soldiers < 1) continue
-		const engaged = unit.site >= 0
-		const key = engaged ? `site:${unit.site}` : `at:${unit.position.join(",")}`
-		let stack = byKey.get(key)
-		if (!stack) {
-			stack = {
-				position: unit.position,
-				engaged,
-				clash: false,
-				siege: false,
-				left: [],
-				right: [],
-			}
-			byKey.set(key, stack)
-		}
-		stack.clash = stack.clash || unit.state === "fighting"
-		stack.siege = stack.siege || unit.phase > 0
-		const column = unit.role === "defending" ? stack.right : stack.left
-		column.push(badge({ army: unit, data }))
+		const attacking =
+			unit.role === "none"
+				? unit.side === "attacker"
+				: unit.role === "attacking"
+		place({
+			stacks,
+			unit,
+			afloat: unit.afloat,
+			center: unit.phase > 0 ? ARMY_ICON_PATHS.castle : SWORD_CROSS_ICON_PATH,
+			badge: badge({
+				realms: [unit, ...unit.allies],
+				count: unit.soldiers,
+				losses: unit.losses,
+				icon: attacking ? ARMY_ICON_PATHS.sword : ARMY_ICON_PATHS.shield,
+				data,
+			}),
+		})
 	}
-	return [...byKey.values()]
+	for (const unit of data.fleets)
+		place({
+			stacks,
+			unit,
+			afloat: true,
+			center:
+				unit.state === "blockading"
+					? ARMY_ICON_PATHS.lock
+					: SWORD_CROSS_ICON_PATH,
+			badge: badge({
+				realms: [unit],
+				count: unit.ships,
+				losses: unit.losses,
+				icon: ARMY_ICON_PATHS.ship,
+				data,
+			}),
+		})
+	return [...stacks.values()]
 }
 
 function columnHeight(count: number): number {
@@ -186,7 +219,6 @@ function drawColumn({ context, badges, x, y, align }: DrawColumnParams) {
 
 function create(ctx: GenesisContext) {
 	const overlay = SCREEN_OVERLAY.create(ctx)
-	const swords = SWORD_CROSS_ICON_PATH
 	const point = new THREE.Vector3()
 	let source: ArmyOverlayData | null = null
 	let current: ArmyStack[] = []
@@ -234,7 +266,7 @@ function create(ctx: GenesisContext) {
 		context.fill()
 		drawIcon({
 			context,
-			path: stack.siege ? iconPath(ARMY_ICON_PATHS.castle) : iconPath(swords),
+			path: iconPath(stack.center),
 			x: screen.x,
 			y: screen.y,
 			size: army.clashIconPx,
@@ -245,10 +277,10 @@ function create(ctx: GenesisContext) {
 	function draw() {
 		const frame = overlay.begin()
 		const data = ctx.armiesData
-		if (!frame || !data || data.armies.length === 0) return
+		if (!frame || !data) return
 		if (source !== data) {
 			source = data
-			current = stacks(data)
+			current = build(data)
 		}
 		frame.context.font = style.font
 		frame.context.textAlign = "left"

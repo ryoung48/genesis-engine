@@ -94,6 +94,8 @@ it("translates every siege snapshot and synchronizes coalition changes at siege 
 		war,
 		attacker: war.attacker,
 		province: war.defender,
+		embark: -1,
+		landing: -1,
 	})!
 	let cursor = engine.events.length
 	SIEGE.begin({ state: engine, war, siege })

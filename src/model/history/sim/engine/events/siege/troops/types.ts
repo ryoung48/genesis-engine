@@ -7,6 +7,9 @@ export interface PrepareParams {
 	war: War
 	attacker: number
 	province: number
+	// Provinces the attacker sailed from and landed at; -1 when it walked.
+	embark: number
+	landing: number
 }
 
 export interface LossParams extends SiegeParams {

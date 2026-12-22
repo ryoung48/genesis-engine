@@ -30,6 +30,20 @@ export interface ThreatParams {
 	defender: number
 }
 
+export interface CapTroopsParams {
+	members: CoalitionMember[]
+	limit: number
+}
+
+export interface DrownParams {
+	state: HistoryState
+	war: War
+	side: WarSide
+	site: number
+	// Share of the side's ships that were lost.
+	share: number
+}
+
 export interface RebellionThreatParams {
 	state: HistoryState
 	overlord: number
@@ -59,6 +73,8 @@ export interface CoalitionParams {
 	side: WarSide
 	// Soldiers of each member that are held out of the field.
 	excluded: Record<number, number>
+	// Province the troops are needed at; -1 to count them wherever they are.
+	site: number
 }
 
 export interface CoalitionMember {
@@ -83,13 +99,19 @@ export interface Coalition {
 export interface MemberDeploymentsParams {
 	state: HistoryState
 	war: War
+	side: WarSide
 	nations: number[]
+	// Province the troops are needed at; -1 to count them wherever they are.
+	site: number
+	// Troops already at the site, which need no ships to be there.
+	present: number
 }
 
 export interface FightParams {
 	state: HistoryState
 	war: War
 	eventAttacker: number
+	site: number
 	attackerMultiplier: number
 	defenderMultiplier: number
 	rng: SharedRng
@@ -120,8 +142,11 @@ export interface MemberRolesParams {
 export interface DeploymentsOfParams {
 	state: HistoryState
 	war: War
+	attackerSide: WarSide
 	attackers: Coalition
 	defenders: Coalition
+	site: number
+	present: Record<WarSide, number>
 }
 
 export interface BattleDeployments {
@@ -178,6 +203,8 @@ export interface RaidParams {
 	raider: number
 	victim: number
 	province: number
+	// The most raiders that can get there; infinite where they can walk.
+	lift: number
 	rng: SharedRng
 }
 
@@ -203,6 +230,8 @@ export interface DeploymentDataParams {
 	state: HistoryState
 	war: War
 	attackerSide: WarSide
+	site: number
+	present: Record<WarSide, number>
 }
 export interface ClashParams {
 	attackers: CoalitionMember[]
@@ -258,13 +287,6 @@ export interface NavalBattleResult {
 	deployedShips: number[]
 	deployedRelations: number[]
 	deployedRoles: ("backer" | null)[]
-}
-
-export interface SideFleetParams {
-	state: HistoryState
-	war: War
-	side: WarSide
-	waterBody: number
 }
 
 export interface RuralDeathsParams {

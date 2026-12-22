@@ -16,6 +16,12 @@ export interface NavalTotals {
 	shipsLost: number
 	crewDeaths: number
 	reachViolations: number
+	// Armies that set sail, those the enemy's fleet met, those it turned back,
+	// and soldiers who drowned.
+	crossings: number
+	intercepted: number
+	turnedBack: number
+	drowned: number
 }
 
 export interface NationParams {

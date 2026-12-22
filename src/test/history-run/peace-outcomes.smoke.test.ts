@@ -99,6 +99,8 @@ it("closes a siege exactly once at peace and consumes its queued tick without ef
 			seaSupplied: false,
 			shortages: [],
 			breaches: 0,
+			embark: -1,
+			landing: -1,
 		},
 	})
 	expect(state.heap.peekType()).toBe(EVENT_HEAP.evt.SIEGE)
@@ -300,6 +302,7 @@ it("lets a disloyal overlord back a throne claimant and keeps the bond after vic
 		state,
 		war: throneWar,
 		eventAttacker: child,
+		site: -1,
 		attackerMultiplier: 1,
 		defenderMultiplier: 1,
 		rng,

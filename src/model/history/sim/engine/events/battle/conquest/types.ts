@@ -7,6 +7,15 @@ export interface SettleParams {
 	rng: SharedRng
 }
 
+export interface ScoreParams {
+	war: War
+	winner: number
+	outcome: BattleOutcome
+	loserLossShare: number
+	// Whether the engagement was fought for land rather than at sea.
+	occupies: boolean
+}
+
 export interface ApplyConquestParams {
 	state: HistoryState
 	war: War

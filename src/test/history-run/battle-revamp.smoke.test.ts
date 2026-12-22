@@ -189,6 +189,7 @@ describe("battle odds", () => {
 			state: engine,
 			war,
 			eventAttacker: war.attacker,
+			site: -1,
 			attackerMultiplier: 1,
 			defenderMultiplier: 1,
 			rng: HISTORY_RNG.createHistoryRng(101),
@@ -221,6 +222,7 @@ describe("battle odds", () => {
 				state: engine,
 				war,
 				eventAttacker: war.attacker,
+				site: -1,
 				attackerMultiplier: 1,
 				defenderMultiplier: 1,
 				rng: HISTORY_RNG.createHistoryRng(102),
@@ -261,6 +263,7 @@ describe("battle odds", () => {
 					state: engine,
 					war,
 					eventAttacker: war.attacker,
+					site: -1,
 					attackerMultiplier: 1,
 					defenderMultiplier: 1,
 					rng,
@@ -283,6 +286,7 @@ describe("battle odds", () => {
 			state: engine,
 			war,
 			eventAttacker: war.attacker,
+			site: -1,
 			attackerMultiplier: 1,
 			defenderMultiplier: 1.3,
 			rng,
@@ -306,6 +310,7 @@ describe("battle odds", () => {
 				state: engine,
 				war,
 				eventAttacker: war.attacker,
+				site: -1,
 				attackerMultiplier: 1,
 				defenderMultiplier: 1,
 				rng,
@@ -330,6 +335,7 @@ describe("battle odds", () => {
 					state: engine,
 					war,
 					eventAttacker: war.attacker,
+					site: -1,
 					attackerMultiplier: 1,
 					defenderMultiplier: 1,
 					rng,
@@ -350,6 +356,7 @@ describe("battle odds", () => {
 			state: engine,
 			war,
 			eventAttacker: war.attacker,
+			site: -1,
 			attackerMultiplier: 1,
 			defenderMultiplier: 1,
 			rng: sequenceRng([0.55, 0.99]),
@@ -367,6 +374,7 @@ describe("battle odds", () => {
 			state: engine,
 			war,
 			eventAttacker: war.attacker,
+			site: -1,
 			attackerMultiplier: 1,
 			defenderMultiplier: 1,
 			rng,
@@ -383,6 +391,7 @@ describe("battle odds", () => {
 			state: engine,
 			war,
 			eventAttacker: war.attacker,
+			site: -1,
 			attackerMultiplier: 1,
 			defenderMultiplier: 1,
 			rng: HISTORY_RNG.createHistoryRng(5),
@@ -525,7 +534,7 @@ describe("campaign front", () => {
 
 	function arrived(front: number): void {
 		reset({ attack: 1000, defend: 1000 })
-		war.front = front
+		war.camps = { attacker: front, defender: front }
 		war.frontTime = engine.time - STATE_CLOCK.yearMs
 	}
 
@@ -558,7 +567,7 @@ describe("campaign front", () => {
 			war.occupied.push(front)
 			const target = fought(seed)
 			expect(beside).toContain(target)
-			expect(war.front).toBe(target)
+			expect(war.camps.attacker).toBe(target)
 			expect(war.frontTime).toBe(engine.time)
 		}
 	}, 120_000)
@@ -586,7 +595,7 @@ describe("campaign front", () => {
 	it("postpones a battle until the army could have marched there", () => {
 		setup()
 		reset({ attack: 1000, defend: 1000 })
-		war.front = -1
+		war.camps = { attacker: -1, defender: -1 }
 		war.frontTime = engine.time
 		const march = vi.spyOn(TECH_EFFECTS, "marchDays").mockReturnValue(60)
 		const queue = vi.spyOn(STATE, "queueBattleEvent").mockReturnValue(undefined)
@@ -597,7 +606,7 @@ describe("campaign front", () => {
 			attacker: war.attacker,
 			time: engine.time + 60 * STATE_CLOCK.dayMs,
 		})
-		expect(war.front).toBe(-1)
+		expect(war.camps.attacker).toBe(-1)
 		march.mockReturnValue(0)
 		expect(fought(1)).toBeDefined()
 		march.mockRestore()

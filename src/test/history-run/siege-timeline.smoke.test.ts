@@ -24,6 +24,9 @@ function record(): SiegeRecord {
 		garrisonMilitia: 0,
 		fieldTroops: 0,
 		seaSupplied: false,
+		crossing: null,
+		besiegerShips: 0,
+		defenderShips: 0,
 		contributions: initial,
 		beats: [],
 		outcome: null,
@@ -46,6 +49,7 @@ function warOf(sieges: SiegeRecord[]): WarRecord {
 		battles: [],
 		mobilization: initial,
 		warScore: null,
+		navies: null,
 		sieges,
 	}
 }

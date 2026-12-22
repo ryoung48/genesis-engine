@@ -482,8 +482,13 @@ export function battleDetail({
 			defenderShips,
 			attackerShipsLost,
 			defenderShipsLost,
+			convoy,
 		} = simulated.naval
-		return ` The attacker's ${attackerShips} ships lost ${attackerShipsLost} and the defender's ${defenderShips} lost ${defenderShipsLost}; the attacker's odds were ${odds}% beforehand.`
+		const men = (count: number) => Math.round(count).toLocaleString("en-US")
+		const caught = convoy
+			? ` The fleet was carrying ${men(convoy.aboard)} men; ${men(convoy.drowned)} drowned and the rest ${convoy.through ? "got ashore" : "turned back"}.`
+			: ""
+		return ` The attacker's ${attackerShips} ships lost ${attackerShipsLost} and the defender's ${defenderShips} lost ${defenderShipsLost}; the attacker's odds were ${odds}% beforehand.${caught}`
 	}
 	const kind =
 		simulated.kind === "ambush"
@@ -491,5 +496,6 @@ export function battleDetail({
 			: simulated.kind === "river crossing"
 				? " The attackers fought across a river."
 				: ""
-	return `${kind} Fought on ${simulated.topography} ${simulated.vegetation}; the attacker's odds were ${odds}% beforehand.`
+	const landed = simulated.crossing ? " The attackers came by sea." : ""
+	return `${kind}${landed} Fought on ${simulated.topography} ${simulated.vegetation}; the attacker's odds were ${odds}% beforehand.`
 }

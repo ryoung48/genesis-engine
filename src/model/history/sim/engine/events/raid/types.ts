@@ -22,6 +22,8 @@ export interface RaidTarget {
 	victim: number
 	province: number
 	output: number
+	// The most raiders that can get there; infinite across a land border.
+	lift: number
 }
 
 export interface RaidNationParams {

@@ -1415,7 +1415,7 @@ export const GenesisView: React.FC<{
 		if (!campaignGeometry || !history.state || !history.query) return null
 		const frame = history.query.frame
 		return {
-			armies: CAMPAIGN.armiesAt({
+			...CAMPAIGN.at({
 				wars: history.state.record.events.wars,
 				frame,
 				timeMs: history.selectedTimeMs,

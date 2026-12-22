@@ -4,21 +4,65 @@ import type {
 	ArmyFrame,
 	CampaignGeometry,
 } from "@/model/history/record/campaign/types"
-import type { BattleParticipant, WarRecord } from "@/model/history/record/types"
+import type {
+	Battle,
+	BattleParticipant,
+	SimulatedBattle,
+	WarRecord,
+} from "@/model/history/record/types"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 
 const DAY = 86_400_000
 const RADIUS = 6371
 const STEP = 300 / RADIUS
 
-const geometry: CampaignGeometry = {
-	xyz: new Float32Array(
-		[0, 1, 2, 3].flatMap((i) => [Math.cos(i * STEP), Math.sin(i * STEP), 0]),
-	),
+function line(
+	params: Pick<
+		CampaignGeometry,
+		"adjOffset" | "adjList" | "landLink" | "seeds" | "ports" | "isLand"
+	>,
+): CampaignGeometry {
+	const cells = [...params.isLand.keys()]
+	const neighbors = cells.map((i) =>
+		[i - 1, i + 1].filter((other) => cells.includes(other)),
+	)
+	return {
+		...params,
+		mesh: {
+			r_xyz: new Float32Array(
+				cells.flatMap((i) => [Math.cos(i * STEP), Math.sin(i * STEP), 0]),
+			),
+			adjOffset: new Int32Array(
+				neighbors.reduce(
+					(sums, list) => [...sums, sums.at(-1)! + list.length],
+					[0],
+				),
+			),
+			adjList: new Int32Array(neighbors.flat()),
+		},
+		planetRadiusKm: RADIUS,
+		paths: new Map(),
+	}
+}
+
+const geometry = line({
 	adjOffset: new Int32Array([0, 1, 3, 5, 6]),
 	adjList: new Int32Array([1, 0, 2, 1, 3, 2]),
-	planetRadiusKm: RADIUS,
-}
+	landLink: new Uint8Array(6).fill(1),
+	seeds: new Int32Array([0, 1, 2, 3]),
+	ports: new Int32Array(4).fill(-1),
+	isLand: new Uint8Array(4).fill(1),
+})
+
+// Two provinces on either shore of a strait two cells wide.
+const strait = line({
+	adjOffset: new Int32Array([0, 1, 2]),
+	adjList: new Int32Array([1, 0]),
+	landLink: new Uint8Array(2),
+	seeds: new Int32Array([0, 3]),
+	ports: new Int32Array([1, 2]),
+	isLand: new Uint8Array([1, 0, 0, 1]),
+})
 
 function side(
 	nation: number,
@@ -42,6 +86,7 @@ const war = {
 		{ timeMs: 0, nationId: 0, kind: "warStart", side: "attacker" },
 		{ timeMs: 0, nationId: 3, kind: "warStart", side: "defender" },
 	],
+	navies: null,
 	mobilization: [
 		{ countryId: 0, troops: 1000, role: null },
 		{ countryId: 3, troops: 800, role: null },
@@ -55,7 +100,7 @@ const war = {
 			attackerDeployed: 1000,
 			defenderDeployed: 800,
 			attackerWon: true,
-			simulated: { kind: "open" },
+			simulated: { kind: "open", naval: null, crossing: null },
 		},
 	],
 	sieges: [
@@ -68,6 +113,9 @@ const war = {
 			garrisonTroops: 200,
 			garrisonMilitia: 50,
 			fieldTroops: 400,
+			crossing: null,
+			seaSupplied: false,
+			besiegerShips: 0,
 			beats: [
 				{
 					timeMs: 215 * DAY,
@@ -104,13 +152,13 @@ function at(
 		provinceController: new Int32Array(controllers),
 		wars: [{ id: 0, attackers: [0, 1], defenders: [3], rebels: [3] }],
 	} as unknown as WorldFrame
-	return CAMPAIGN.armiesAt({ wars, frame, timeMs: frame.timeMs, geometry })
+	return CAMPAIGN.at({ wars, frame, timeMs: frame.timeMs, geometry }).armies
 }
 
 function near(army: ArmyFrame, province: number): void {
 	for (let axis = 0; axis < 3; axis++)
 		expect(army.position[axis]).toBeCloseTo(
-			geometry.xyz[province * 3 + axis],
+			geometry.mesh.r_xyz[province * 3 + axis],
 			5,
 		)
 }
@@ -233,5 +281,225 @@ describe("campaign view", () => {
 	it("leaves out an army that has no land and has not fought", () => {
 		const armies = at(10, [war], [-1, -1, -1, -1])
 		expect(armies).toEqual([])
+	})
+})
+
+describe("fleets and crossings", () => {
+	const SIMULATED: SimulatedBattle = {
+		kind: "open",
+		ambusher: "none",
+		contributions: [],
+		outcome: "normal",
+		preBattleWinProbability: 0.5,
+		powerShare: 0.5,
+		topography: "",
+		vegetation: "",
+		naval: null,
+		crossing: null,
+	}
+	const CROSSING = { embark: 0, landing: 1 }
+	const base: Partial<WarRecord> = {
+		id: 0,
+		rebel: false,
+		events: (["attacker", "defender"] as const).map((side, nationId) => ({
+			timeMs: 0,
+			date: 0,
+			nationTag: "",
+			comment: "",
+			nationId,
+			kind: "warStart",
+			side,
+		})),
+		mobilization: [
+			{ countryId: 0, troops: 1000, role: null },
+			{ countryId: 1, troops: 800, role: null },
+		],
+		navies: {
+			attacker: { ships: 20, port: 0 },
+			defender: { ships: 10, port: 1 },
+		},
+		battles: [],
+		sieges: [],
+	}
+	const landing: Battle = {
+		name: "",
+		comment: null,
+		timeMs: 60 * DAY,
+		locationProvinceId: 1,
+		attacker: side(0, 400, 10),
+		defender: side(1, 800, 25),
+		attackerDeployed: 400,
+		defenderDeployed: 800,
+		attackerWon: false,
+		simulated: { ...SIMULATED, crossing: CROSSING },
+	}
+	function convoy(through: boolean): Battle {
+		return {
+			...landing,
+			attackerWon: through,
+			simulated: {
+				...SIMULATED,
+				kind: "naval",
+				naval: {
+					waterBody: 0,
+					attackerShips: 20,
+					defenderShips: 10,
+					attackerShipsLost: 5,
+					defenderShipsLost: 2,
+					crewDeaths: 100,
+					convoy: { ...CROSSING, aboard: 400, drowned: 40, through },
+				},
+			},
+		}
+	}
+	function crossing(day: number, change: object) {
+		const frame = {
+			timeMs: day * DAY,
+			nations: new Map(),
+			provinceTechLevel: new Float32Array(2).fill(3),
+			provinceNation: new Int32Array([0, 1]),
+			provinceController: new Int32Array([0, 1]),
+			wars: [{ id: 0, attackers: [0], defenders: [1], rebels: [] }],
+		} as unknown as WorldFrame
+		const { armies, fleets } = CAMPAIGN.at({
+			wars: [{ ...base, ...change } as unknown as WarRecord],
+			frame,
+			timeMs: frame.timeMs,
+			geometry: strait,
+		})
+		const by = (which: "attacker" | "defender") => ({
+			army: armies.find((unit) => unit.side === which),
+			fleet: fleets.find((unit) => unit.side === which),
+		})
+		return { attacker: by("attacker"), defender: by("defender") }
+	}
+	const cell = (index: number) => [
+		...strait.mesh.r_xyz.subarray(index * 3, index * 3 + 3),
+	]
+
+	it("anchors both fleets in their harbours before anything happens", () => {
+		const { attacker, defender } = crossing(5, { battles: [landing] })
+		expect(attacker.fleet).toMatchObject({ state: "anchored", ships: 20 })
+		expect(attacker.fleet?.position).toEqual(cell(1))
+		expect(defender.fleet?.position).toEqual(cell(2))
+	})
+
+	it("carries an army over water on its fleet and back when it is beaten", () => {
+		const seen = new Set<string>()
+		for (let day = 30; day < 60; day += 0.5) {
+			const { army, fleet } = crossing(day, { battles: [landing] }).attacker
+			seen.add(army?.state ?? "")
+			if (!army?.afloat) continue
+			expect(army.soldiers).toBe(400)
+			expect(fleet?.position).toEqual(army.position)
+		}
+		expect([...seen]).toEqual(["resting", "marching", "sailing"])
+		expect(
+			crossing(60, { battles: [landing] }).attacker.army?.position,
+		).toEqual(cell(3))
+		const after = crossing(95, { battles: [landing] }).attacker
+		expect(after.army?.position).toEqual(cell(0))
+		expect(after.fleet?.position).toEqual(cell(1))
+	})
+
+	it("shows a convoy caught at sea and turned back", () => {
+		const caught = crossing(65, { battles: [convoy(false)] })
+		expect(caught.attacker.fleet).toMatchObject({
+			state: "fighting",
+			role: "attacking",
+			ships: 15,
+			losses: 5,
+		})
+		expect(caught.defender.fleet).toMatchObject({
+			state: "fighting",
+			role: "defending",
+			ships: 8,
+			losses: 2,
+		})
+		expect(caught.attacker.army).toMatchObject({
+			afloat: true,
+			soldiers: 360,
+			losses: 40,
+			site: 1,
+		})
+		const after = crossing(95, { battles: [convoy(false)] })
+		expect(after.attacker.army).toMatchObject({ afloat: false, soldiers: 360 })
+		expect(after.attacker.army?.position).toEqual(cell(0))
+	})
+
+	it("lands a convoy that got through", () => {
+		const battles = [convoy(true), { ...landing, timeMs: 65 * DAY }]
+		expect(crossing(62, { battles }).attacker.army?.afloat).toBe(true)
+		const ashore = crossing(65, { battles }).attacker.army
+		expect(ashore).toMatchObject({ state: "fighting", afloat: false })
+		expect(ashore?.position).toEqual(cell(3))
+	})
+
+	it("keeps a fleet off a blockaded port until the blockade is broken", () => {
+		const siege = {
+			timeMs: 40 * DAY,
+			province: 1,
+			besieger: 0,
+			defender: 1,
+			besiegers: 400,
+			garrisonTroops: 100,
+			garrisonMilitia: 0,
+			fieldTroops: 0,
+			crossing: CROSSING,
+			seaSupplied: false,
+			besiegerShips: 20,
+			defenderShips: 0,
+			beats: [
+				{
+					timeMs: 100 * DAY,
+					beat: "blockade broken",
+					outcome: "normal",
+					effect: "supplied",
+					won: true,
+					besiegerLosses: 0,
+					garrisonLosses: 0,
+					besiegerShips: 20,
+					defenderShips: 10,
+					besiegerShipsLost: 6,
+					defenderShipsLost: 1,
+				},
+			],
+			outcome: "relieved",
+			endTimeMs: 200 * DAY,
+		}
+		const closed = crossing(60, { sieges: [siege] }).attacker.fleet
+		expect(closed).toMatchObject({ state: "blockading", site: 1, ships: 20 })
+		expect(closed?.position).toEqual(cell(2))
+		const broken = crossing(110, { sieges: [siege] })
+		expect(broken.attacker.fleet).toMatchObject({
+			state: "fighting",
+			role: "defending",
+			losses: 6,
+		})
+		expect(crossing(150, { sieges: [siege] }).attacker.fleet).toMatchObject({
+			state: "anchored",
+			ships: 14,
+		})
+	})
+
+	it("ships a defender to a coast its realm cannot reach by land", () => {
+		const abroad = { ...landing, locationProvinceId: 0 }
+		const battles = [{ ...abroad, simulated: SIMULATED }]
+		const positions = new Set<string>()
+		for (let day = 30; day < 60; day += 0.5) {
+			const { army, fleet } = crossing(day, { battles }).defender
+			if (!army?.afloat) continue
+			expect(fleet?.position).toEqual(army.position)
+			positions.add(army.position.join())
+		}
+		expect(positions.size).toBeGreaterThan(2)
+	})
+
+	it("draws no fleet for a side without ships", () => {
+		const navies = {
+			attacker: { ships: 20, port: 0 },
+			defender: { ships: 0, port: -1 },
+		}
+		expect(crossing(5, { navies }).defender.fleet).toBeUndefined()
 	})
 })

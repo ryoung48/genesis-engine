@@ -8,7 +8,7 @@ import type {
 	Eu4ProvinceBorderGeometry,
 	Eu4ProvinceFillGeometry,
 } from "@/model/history/earth/data-source/types"
-import type { ArmyFrame } from "@/model/history/record/campaign/types"
+import type { CampaignFrame } from "@/model/history/record/campaign/types"
 import type { SerializedRouteKind } from "@/model/society/infrastructure/transport/types"
 import type { MigrationRoutes } from "@/model/society/migration/types"
 import type {
@@ -135,8 +135,7 @@ export interface TrunkAnchor {
 	halfWidth: number
 }
 
-export interface ArmyOverlayData {
-	armies: ArmyFrame[]
+export interface ArmyOverlayData extends CampaignFrame {
 	colors: Map<number, readonly [number, number, number]>
 }
 
