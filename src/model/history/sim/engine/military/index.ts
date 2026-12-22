@@ -42,6 +42,8 @@ import type {
 	NavalBattleResult,
 	NavalFightParams,
 	PlunderParams,
+	RaidOdds,
+	RaidOddsParams,
 	RaidParams,
 	RaidResult,
 	RebellionPreview,
@@ -923,6 +925,32 @@ function plunder({
 	return crownLoot
 }
 
+function raidOdds({ state, raider, victim, lift }: RaidOddsParams): RaidOdds {
+	const raiding = fielded({
+		state,
+		nation: raider,
+		soldiers: Math.min(
+			lift,
+			armySize({ state, nation: raider }) * RAID_PARTY_SHARE,
+		),
+	})
+	const preview = previewMember({ state, nation: victim })
+	const responding = {
+		nation: victim,
+		soldiers: preview.soldiers * RESPONSE_SHARE,
+		force: preview.force * RESPONSE_SHARE,
+	}
+	const attack = Math.max(MIN_FORCE, raiding.force)
+	const defense = Math.max(MIN_FORCE, responding.force * DEFENDER_BONUS)
+	return {
+		raiding,
+		responding,
+		attack,
+		defense,
+		threat: forceShare({ a: attack, b: defense, k: RAID_EXPONENT }),
+	}
+}
+
 function raid({
 	state,
 	raider,
@@ -931,28 +959,21 @@ function raid({
 	lift,
 	rng,
 }: RaidParams): RaidResult {
-	const army = armySize({ state, nation: raider })
-	const raiderParty = Math.min(lift, army * RAID_PARTY_SHARE)
-	const raiding = {
-		nation: raider,
-		soldiers: raiderParty,
-		force: RECRUITMENT.force({
-			state,
-			nation: raider,
-			soldiers: raiderParty,
-		}),
-	}
-	const victimPreview = previewMember({ state, nation: victim })
-	const responding = {
-		nation: victim,
-		soldiers: victimPreview.soldiers * RESPONSE_SHARE,
-		force: victimPreview.force * RESPONSE_SHARE,
-	}
+	const {
+		raiding,
+		responding,
+		attack,
+		defense,
+		threat: danger,
+	} = raidOdds({
+		state,
+		raider,
+		victim,
+		lift,
+	})
+	const raiderParty = raiding.soldiers
 	const response = responding.soldiers
-	const attack = Math.max(MIN_FORCE, raiding.force)
-	const defense = Math.max(MIN_FORCE, responding.force * DEFENDER_BONUS)
-	const success =
-		rng.random() < 1 - forceShare({ a: attack, b: defense, k: RAID_EXPONENT })
+	const success = rng.random() < 1 - danger
 	const ratio = success ? attack / defense : defense / attack
 	const loserShare = lossShare({ ratio, multiplier: 1, rng })
 	const winnerShare = lossShare({ ratio: 1 / ratio, multiplier: 1, rng })
@@ -1024,6 +1045,7 @@ export const MILITARY = {
 	upkeep,
 	plunder,
 	raid,
+	raidOdds,
 	threat,
 	rebellionThreat,
 	rebellionPreview,

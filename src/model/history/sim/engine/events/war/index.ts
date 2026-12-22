@@ -642,6 +642,7 @@ function runWar({ state, nation, rng }: RunWarParams): void {
 }
 
 export const WAR = {
+	attackThreshold: ATTACK_THRESHOLD,
 	candidates: listWarCandidates,
 	start,
 	initWar,

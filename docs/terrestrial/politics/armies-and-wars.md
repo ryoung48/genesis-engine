@@ -339,6 +339,7 @@ The reason then sets the terms:
 | Province plunder | 3% of annual province output; same province has a 5-year cooldown. |
 | Capital sack | Also takes 20% of the loser's positive treasury. |
 | Loot credited | Every crown receives 1/3, with no treasury ceiling. |
+| Raid target | The bordering province with the highest `province output × chance of success`. Raiders skip a realm when their chance of being driven off reaches the [attack threshold](#war-starts) of their disposition toward it, the limit wars use, and stay home when nothing is left. |
 | Raid party | 25% of the raider's enrolled troops. |
 | Raid response | 15% of victim's per-war force, with the 1.2 defense multiplier. |
 

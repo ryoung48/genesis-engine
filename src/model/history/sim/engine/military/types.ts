@@ -198,13 +198,25 @@ export interface PlunderParams {
 	sack: boolean
 }
 
-export interface RaidParams {
+export interface RaidOddsParams {
 	state: HistoryState
 	raider: number
 	victim: number
-	province: number
 	// The most raiders that can get there; infinite where they can walk.
 	lift: number
+}
+
+export interface RaidOdds {
+	raiding: CoalitionMember
+	responding: CoalitionMember
+	attack: number
+	defense: number
+	// Chance the raiders are driven off.
+	threat: number
+}
+
+export interface RaidParams extends RaidOddsParams {
+	province: number
 	rng: SharedRng
 }
 
