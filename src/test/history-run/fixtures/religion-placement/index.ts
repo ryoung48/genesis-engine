@@ -81,6 +81,7 @@ function line(params: LineFixtureParams): PlaceReligionsParams {
 		},
 		cultures: partition(cultureOf),
 		heritages: partition(heritageOfCulture),
+		settlerHome: null,
 		routes,
 		topography: new Uint8Array(count).fill(
 			CLASSIFICATION.genesisTopographyLabels.indexOf("flat"),
@@ -104,10 +105,13 @@ function foundedPlacement({ fixture, founders }: FoundedPlacementParams): {
 	for (let seed = 1; seed <= SEED_SEARCH_LIMIT; seed++) {
 		const params = line({ ...fixture, seed })
 		const placement = RELIGION_PLACEMENT.place(params)
-		if (placement.diagnostics.founderCount === founders)
+		const { founderCount, foragerConverted } = placement.diagnostics
+		if (founderCount === founders && foragerConverted.length === 0)
 			return { params, placement }
 	}
-	throw new Error(`No seed founds exactly ${founders} faiths`)
+	throw new Error(
+		`No seed founds exactly ${founders} faiths and converts no foragers`,
+	)
 }
 
 function check({

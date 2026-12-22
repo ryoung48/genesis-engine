@@ -1,5 +1,6 @@
 import type {
 	ComputeCulturesParams,
+	CultureColorsParams,
 	CultureTraitsParams,
 } from "@/model/history/sim/culture/types"
 import { GENDER_SYSTEM } from "@/model/history/sim/gender-system"
@@ -62,7 +63,21 @@ function withCultureTraits({
 	}
 }
 
+function colors({
+	cultures,
+	heritages,
+	seed,
+}: CultureColorsParams): Float32Array {
+	return GRAPH_PARTITION.deriveChildColors({
+		childCount: cultures.count,
+		childToParent: heritages.assignment,
+		parentColors: heritages.colors,
+		seed: seed + 5101,
+	})
+}
+
 export const CULTURE = {
+	colors,
 	computeCultures,
 	withCultureTraits,
 }

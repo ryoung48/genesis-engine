@@ -16,6 +16,7 @@ import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { HAZARDS } from "@/model/geography/terrain/hazards"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
+import { COLONIAL_CULTURE } from "@/model/history/sim/culture/colonial"
 import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { SIM_DERIVE } from "@/model/history/sim/derive"
 import { LANGUAGE_AREA } from "@/model/history/sim/language-area"
@@ -640,6 +641,7 @@ function* generateGenesisSteps({
 	const infrastructureStart = performance.now()
 	const infrastructureTiming: StageTiming[] = []
 	const { nations, landmarks } = provinceSociety
+	const colonyRoot = new Int32Array(nations?.count ?? 0).fill(-1)
 	const urbanization = TIMING.measure({
 		stage: "urbanization",
 		timings: infrastructureTiming,
@@ -701,7 +703,6 @@ function* generateGenesisSteps({
 			)
 			if (!nations) return relative
 			const waterAccess = post.waterAccess ?? new Uint8Array(provinces.count)
-			const colonyRoot = new Int32Array(nations.count).fill(-1)
 			const government = {
 				nations,
 				techLevel: population.techLevel,
@@ -754,6 +755,47 @@ function* generateGenesisSteps({
 	})
 	onProgress?.("urbanization", 80)
 
+	const { cultures: nativeCultures, heritages: nativeHeritages } =
+		provinceSociety
+	const nationColonizer = nations?.nationColonizer
+	const contactYear = population?.contactYear
+	const arrivalYear = population?.arrivalYear
+	const colonial =
+		provinces &&
+		nations &&
+		population &&
+		nationColonizer &&
+		contactYear &&
+		arrivalYear &&
+		nativeCultures &&
+		nativeHeritages
+			? TIMING.measure({
+					stage: "colonial cultures",
+					timings: infrastructureTiming,
+					fn: () =>
+						COLONIAL_CULTURE.settle({
+							cultures: nativeCultures,
+							heritages: nativeHeritages,
+							nations: { ...nations, nationColonizer },
+							colonyRoot,
+							contactYear,
+							arrivalYear,
+							startYear: population.startYear,
+							population: population.population,
+							climateZones: post.climateZones,
+							provinces,
+							waterAccess: post.waterAccess ?? new Uint8Array(provinces.count),
+							r_xyz: mesh.r_xyz,
+							planetRadiusKm: params.planetRadiusKm,
+							seed: params.seed,
+						}),
+				})
+			: null
+	if (colonial) {
+		provinceSociety.cultures = colonial.cultures
+		provinceSociety.heritages = colonial.heritages
+	}
+
 	const routes =
 		provinces && nations && landmarks
 			? TIMING.measure({
@@ -782,13 +824,8 @@ function* generateGenesisSteps({
 						}),
 				})
 			: null
-	const contactYear = population?.contactYear
 	const languageShift =
-		provinces &&
-		population &&
-		contactYear &&
-		provinceSociety.cultures &&
-		provinceSociety.heritages
+		provinces && population && contactYear && nativeCultures && nativeHeritages
 			? TIMING.measure({
 					stage: "language areas",
 					timings: infrastructureTiming,
@@ -808,8 +845,8 @@ function* generateGenesisSteps({
 							inhabited: Uint8Array.from(population.population, (people) =>
 								people > 0 ? 1 : 0,
 							),
-							cultures: provinceSociety.cultures!,
-							heritages: provinceSociety.heritages!,
+							cultures: nativeCultures,
+							heritages: nativeHeritages,
 							population: population.population,
 							contactYear,
 							startYear: population.startYear,
@@ -822,13 +859,16 @@ function* generateGenesisSteps({
 					},
 				})
 			: undefined
-	const languages = languageShift?.languages
+	const languages =
+		languageShift && colonial
+			? COLONIAL_CULTURE.joinLanguages({
+					languages: languageShift.languages,
+					cultures: colonial.cultures,
+					forkParents: colonial.forkParents,
+				})
+			: languageShift?.languages
 	const religionPlacement =
-		provinces &&
-		population &&
-		wayOfLife &&
-		provinceSociety.cultures &&
-		provinceSociety.heritages
+		provinces && population && wayOfLife && nativeCultures && nativeHeritages
 			? TIMING.measure({
 					stage: "religions",
 					timings: infrastructureTiming,
@@ -838,8 +878,9 @@ function* generateGenesisSteps({
 							population,
 							urbanPopulation: urbanization.urbanPopulation,
 							wayOfLife,
-							cultures: provinceSociety.cultures!,
-							heritages: provinceSociety.heritages!,
+							cultures: nativeCultures,
+							heritages: nativeHeritages,
+							settlerHome: colonial?.diagnostics.settlerHome ?? null,
 							routes: routes?.routes ?? [],
 							topography: post.topography,
 							vegetation: post.vegetation,
@@ -975,6 +1016,7 @@ function* generateGenesisSteps({
 		religionGender,
 		seed: params.seed,
 	})
+	if (colonial) COLONIAL_CULTURE.inheritGender(colonial)
 	const { locations, tradeGoods } = post
 	const economy =
 		provinces && nations && population && locations && tradeGoods
@@ -1139,6 +1181,7 @@ function* generateGenesisSteps({
 		heritages: provinceSociety.heritages,
 		languages,
 		languageShift: languageShift?.diagnostics,
+		colonialCultures: colonial?.diagnostics,
 		religions: religionPlacement?.religions,
 		religionFamilies: religionPlacement?.religionFamilies,
 		religionTypes: religionPlacement?.religionTypes,

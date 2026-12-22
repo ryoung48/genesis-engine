@@ -14,7 +14,19 @@ Religion is per province: each inhabited province holds one faith. Procedural wo
 
 **Steered types.** Territories are fixed before types are chosen. The target is the odds table's row at the leading TL, as shares of residents; forager residents count as Animistic first, and if they exceed the Animistic share the other targets are scaled to fill the rest in their row proportions. Source territories and non-forager folk religions are typed largest first, each draw weighting a type by the table at the unit's own TL times how far that type still falls short of its target (channel 4108 for sources, 4110 for folk). On `0uhxys` at TL 3.15 this gives 29 % Polytheistic, 3 % Dualistic, 41 % Monotheistic and 13 % Non-theistic residents against targets of 29, 4, 40 and 13.
 
-**Forager protection.** A province where more than half the residents forage (foraging is the complement of farming plus herding) is Animistic at every TL. A founded faith can travel through such provinces to farmland beyond (transit) but never converts them: travel is not adoption.
+**Forager peoples.** A province where more than half the residents forage (foraging is the complement of farming plus herding) is Animistic unless its people have converted. A founded faith otherwise only travels through such provinces to farmland beyond (transit): travel is not adoption. Colonial land with a settler majority is separate and takes [the settlers' religion](colonial-cultures.md#who-holds-a-province).
+
+**Forager conversion.** The share of forager peoples that convert rises with the leading TL (`CONVERSION`), interpolated between:
+
+| Leading TL | Year | Converted | Basis |
+| ---: | ---: | ---: | --- |
+| 4.1 or less | 1500 | 0% | No overseas missions before the first ocean voyages. |
+| 6.1 | 1900 | 24% | Traditional religions held 76% of sub-Saharan Africans (Pew 2010). |
+| 7.64 or more | 2010 | 87% | They held 13% (Pew 2010). |
+
+Years map to TLs by `LEADER_DATES`. **Assumption:** the African figures cover farmers and herders as well as foragers, and stand in for forager peoples because no comparable series exists for them.
+
+Each native culture draws once (channel 4114), so a people converts as a whole and stays converted at every later start. Its forager provinces take the faith that reaches them at the lowest travel cost, with no distance limit, because missions followed traders and ships rather than neighbours. Land no faith can reach by land or sea link stays Animistic, and forager land still founds no faith of its own. Farmland spread keeps its 1,000 km limit. On `0uhxys` at TL 7.8, 3,766 of 4,435 forager provinces (85%) convert, and Animistic land falls from 44% to 7% of inhabited provinces. At TL 3.15 nothing changes.
 
 **Folk faiths.** Inhabited land no faith reached is grouped into connected components within one heritage and one livelihood class (forager, farming or herding). Forager components are Animistic; the others are typed by the steering above. A component under 4 provinces (CK3's p10 counties per culture) joins the same-livelihood folk component it borders most, or failing that the nearest one of at least 4 provinces over inhabited land. Adjacent folk religions of the same type are grouped about three per family (channel 4109), so neighbouring folk faiths are kin across heritage and livelihood lines, but a forager folk faith never shares a family with a farming or herding one of another type.
 

@@ -4,7 +4,7 @@ Doctrines are generated lazily, outside the history simulation, from the world's
 
 ## Placement and types
 
-Faiths are placed per province from founding cities and cradles, with forager provinces always Animistic and folk faiths covering the remaining inhabited land. Each religion has its own type (Animistic, Polytheistic, Dualistic, Monotheistic or Non-theistic) steered so world type shares follow the leading tech level's odds, and every family holds a single type. See [religion placement and types](../population/religions.md#placement-and-types) for the rules and odds. Doctrines do not influence placement.
+Faiths are placed per province from founding cities and cradles, with forager provinces Animistic until their people [convert](../population/religions.md#placement-and-types) at later tech levels, and folk faiths covering the remaining inhabited land. Each religion has its own type (Animistic, Polytheistic, Dualistic, Monotheistic or Non-theistic) steered so world type shares follow the leading tech level's odds, and every family holds a single type. See [religion placement and types](../population/religions.md#placement-and-types) for the rules and odds. Doctrines do not influence placement.
 
 Faith names use the source province's culture language, so a faith is named in the speech of the place that founded it.
 

@@ -36,6 +36,8 @@ export interface PlacementReport {
 	topFourFamilyShareOfStateResidents: number
 	foragerViolations: number
 	foragerProvincesCrossed: number
+	foragerProvinces: number
+	foragerProvincesConverted: number
 	foundedFaithsWithSeparateTerritories: number
 	separateFoundedTerritories: number
 	multiFaithCultureShare: number

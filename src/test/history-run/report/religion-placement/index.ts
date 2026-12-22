@@ -82,6 +82,8 @@ function summarize({
 	let totalResidents = 0
 	let stateResidents = 0
 	let violations = 0
+	let foragers = 0
+	const converted = new Set(religionPlacement.foragerConverted)
 	let universalProvinces = 0
 	for (let province = 0; province < provinces.count; province++) {
 		const religion = religions.assignment[province]
@@ -96,8 +98,16 @@ function summarize({
 		)
 		totalResidents += residents(province)
 		if (UNIVERSAL.has(type)) universalProvinces++
+		const settled = (world.colonialCultures?.settlerHome[province] ?? -1) >= 0
+		const foraging = FARMING_WAY_OF_LIFE.foraging({
+			field: wayOfLife,
+			province,
+		})
+		if (foraging) foragers++
 		if (
-			FARMING_WAY_OF_LIFE.foraging({ field: wayOfLife, province }) &&
+			!settled &&
+			!converted.has(province) &&
+			foraging &&
 			type !== "Animistic"
 		)
 			violations++
@@ -202,6 +212,8 @@ function summarize({
 		topFourFamilyShareOfStateResidents: topFamilies / stateResidents,
 		foragerViolations: violations,
 		foragerProvincesCrossed: religionPlacement.foragerCrossed.length,
+		foragerProvinces: foragers,
+		foragerProvincesConverted: converted.size,
 		foundedFaithsWithSeparateTerritories: separateFaiths,
 		separateFoundedTerritories: separate,
 		multiFaithCultureShare: multiFaith / cultureReligions.size,

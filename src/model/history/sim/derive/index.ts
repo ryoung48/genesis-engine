@@ -178,11 +178,10 @@ function deriveSociety(params: DeriveSocietyParams): DerivedSociety {
 						seed: params.seed + 6281,
 					})
 				}
-				cultures!.colors = GRAPH_PARTITION.deriveChildColors({
-					childCount: cultures!.count,
-					childToParent: heritages!.assignment,
-					parentColors: heritages!.colors,
-					seed: params.seed + 5101,
+				cultures!.colors = CULTURE.colors({
+					cultures: cultures!,
+					heritages: heritages!,
+					seed: params.seed,
 				})
 				// Organization naming needs the emperor's culture, which isn't known
 				// until cultures are computed -- patch it in now rather than

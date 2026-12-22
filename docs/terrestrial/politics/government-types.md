@@ -84,7 +84,7 @@ Percent of state-held land
 | Year | 1066 | 1492 | 1600 | 1701 | 1836 | 1876 | 1914 | 1939 | 1975 | 2025 |
 | Colonial | 0 | 0.2 | 14 | 19 | 11 | 14 | 27 | 29 | 4 | 1 |
 
-Measured from the [Earth data with colonies as separate tags](distribution-history.md#colonies-as-separate-tags): the area of owned, non-wasteland provinces held by a colony or chartered company, over all such area, on 1 January of the year (1.9.1701 and 28.7.1914 for those two). Procedural provinces are about equal in area, so area is the comparable measure. Self-governing dominions have their own tags and are not counted. The 1836 dip follows American independence.
+Measured from the [Earth data with colonies as separate tags](distribution-history.md#colonies-as-separate-tags): the area of owned, non-wasteland provinces held by a colony or chartered company, over all such area, on 1 January of the year (1.9.1701 and 28.7.1914 for those two). Procedural provinces are about equal in area, so area is the comparable measure. Self-governing dominions have their own tags and are not counted. The 1836 dip follows American independence. What colonies do to culture is in [colonial cultures](../population/colonial-cultures.md).
 
 ### Tribal types
 

@@ -118,6 +118,41 @@ describe("synthetic placement", () => {
 		expect(Array.from(placement.diagnostics.foragerCrossed)).toContain(3)
 	})
 
+	it("converts more forager peoples as the leading tech level rises", () => {
+		const provinces = [
+			CITY,
+			FARM,
+			...Array.from({ length: 60 }, (_, k) => ({
+				...FORAGER,
+				culture: 1 + Math.floor(k / 2),
+			})),
+		]
+		const at = (leaderLevel: number) => {
+			const params = RELIGION_PLACEMENT_FIXTURE.line({
+				...BASE,
+				leaderLevel,
+				provinces,
+				seed: 1,
+			})
+			const { religions, religionTypes, diagnostics } =
+				RELIGION_PLACEMENT.place(params)
+			const converted = new Set(diagnostics.foragerConverted)
+			for (let p = 2; p < provinces.length; p++) {
+				if (converted.has(p))
+					expect(religions.assignment[p]).toBeLessThan(diagnostics.founderCount)
+				else expect(religionTypes[religions.assignment[p]]).toBe(ANIMISTIC)
+			}
+			return converted
+		}
+		expect(at(4.1).size).toBe(0)
+		const early = at(6.1)
+		const late = at(7.8)
+		expect(early.size / 60).toBeGreaterThan(0.05)
+		expect(early.size / 60).toBeLessThan(0.45)
+		expect(late.size / 60).toBeGreaterThan(0.7)
+		for (const province of early) expect(late.has(province)).toBe(true)
+	})
+
 	it("lets a faith cross a culture border and leaves the culture with several faiths", () => {
 		const second: ProvinceSpec = { ...FARM, culture: 1 }
 		const { params, placement } = place({
@@ -516,7 +551,7 @@ describe("synthetic placement", () => {
 const REPORT_LEVELS = [3.15, 7.8]
 
 describe("0uhxys placement report", () => {
-	it("places no faith on forager land at either tech level and writes the report", () => {
+	it("places faiths on forager land only through settlers or conversion and writes the report", () => {
 		const reports = REPORT_LEVELS.map((leaderLevel) => {
 			const world = WORLD_CACHE.generate({
 				params: PLACEMENT_REPORT.worldParams({ leaderLevel }),
@@ -526,6 +561,8 @@ describe("0uhxys placement report", () => {
 				world
 			expect(religions).toBeDefined()
 			expect(report.foragerViolations).toBe(0)
+			if (leaderLevel <= 4.1) expect(report.foragerProvincesConverted).toBe(0)
+			else expect(report.foragerProvincesConverted).toBeGreaterThan(0)
 			const row = RELIGION.typeWeights({ techLevel: leaderLevel })
 			const shares = RELIGION.religionTypeNames.map(
 				(name) => report.typeShareByResident[name],
@@ -558,7 +595,11 @@ describe("0uhxys placement report", () => {
 				expect(religions?.assignment[religions.seeds[religion]]).toBe(religion)
 			expect(farming).toBeDefined()
 			const foundedCost = religionPlacement?.cost
+			const settlerHome = world.colonialCultures?.settlerHome
+			const converted = new Set(religionPlacement?.foragerConverted)
 			for (let province = 0; province < (provinces?.count ?? 0); province++) {
+				if ((settlerHome?.[province] ?? -1) >= 0) continue
+				if (converted.has(province)) continue
 				const religion = religions?.assignment[province] ?? -1
 				if (religion >= 0 && religion < (religionPlacement?.founderCount ?? 0))
 					expect(foundedCost?.[province]).toBeLessThanOrEqual(1000)

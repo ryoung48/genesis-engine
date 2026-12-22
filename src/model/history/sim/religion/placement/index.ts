@@ -1,4 +1,5 @@
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
+import type { WeightedPartitionParams } from "@/model/history/sim/graph-partition/types"
 import { computePartitionBorderBlend } from "@/model/history/sim/partition-blend"
 import { RELIGION } from "@/model/history/sim/religion"
 import type {
@@ -6,6 +7,7 @@ import type {
 	BuildFolkParams,
 	BuildPartitionParams,
 	CandidateSource,
+	ConvertedForagersParams,
 	FindCandidatesParams,
 	FolkReligion,
 	FoundingCandidate,
@@ -20,12 +22,14 @@ import type {
 	ReligionPlacement,
 	RetainedCandidate,
 	SelectSourcesParams,
+	SettleReligionsParams,
 	SourceSelection,
 	SteeredUnit,
 	SteerTypesParams,
 	ThinCandidatesParams,
 } from "@/model/history/sim/religion/placement/types"
 import { TRAVEL_COST } from "@/model/history/sim/travel-cost"
+import { MATH } from "@/model/shared/math/core"
 import { VEC3 } from "@/model/shared/math/vec3"
 import { HASH } from "@/model/shared/random/hash"
 import { IDENTITY_SEEDS } from "@/model/shared/random/identity-seeds"
@@ -47,6 +51,9 @@ const ABSORB_REACH_SHARE = 0.5
 const FOLK_MIN_PROVINCES = 4
 const IDENTITY_CHANNEL = 4108
 const BLEND_CHANNEL = 4111
+const CONVERSION_CHANNEL = 4114
+// Share of forager peoples converted, by leading tech level (1500, 1900, 2010).
+const CONVERSION = { domain: [4.1, 6.1, 7.64], range: [0, 0.24, 0.87] }
 const NAME_SEED_OFFSET = 3109
 const FALLBACK_TECH_LEVEL = 0.5
 const MAJOR_TIER = 0
@@ -585,6 +592,40 @@ function buildPartition({
 	}
 }
 
+// A people converts as a whole, and stays converted at every later tech level.
+function convertedForagers({
+	foraging,
+	cultures,
+	leaderLevel,
+	seed,
+}: ConvertedForagersParams): Uint8Array {
+	const share = MATH.piecewise({ ...CONVERSION, x: leaderLevel })
+	return foraging.map((on, province) => {
+		const culture = cultures.assignment[province]
+		return on &&
+			culture >= 0 &&
+			HASH.unit({ seed, channel: CONVERSION_CHANNEL, salt: culture }) < share
+			? 1
+			: 0
+	})
+}
+
+// Settlers bring their capital's religion. A native religion keeps the province
+// it was born in, so none disappears.
+function settleReligions({
+	assignment,
+	sources,
+	settlerHome,
+}: SettleReligionsParams): Int32Array {
+	if (!settlerHome) return assignment
+	const birthplaces = new Set(sources)
+	return assignment.map((religion, province) => {
+		const home = settlerHome[province]
+		if (home < 0 || religion < 0 || birthplaces.has(province)) return religion
+		return assignment[home] >= 0 ? assignment[home] : religion
+	})
+}
+
 function place(params: PlaceReligionsParams): ReligionPlacement {
 	const { provinces, population, urbanPopulation, seed } = params
 	const count = provinces.count
@@ -643,7 +684,7 @@ function place(params: PlaceReligionsParams): ReligionPlacement {
 			(a, b) =>
 				b.urbanPopulation - a.urbanPopulation || a.province - b.province,
 		)
-	const spread = GRAPH_PARTITION.computeWeightedPartition({
+	const growth: WeightedPartitionParams = {
 		nodeCount: count,
 		adjOffset: edges.adjOffset,
 		adjList: edges.adjList,
@@ -657,7 +698,24 @@ function place(params: PlaceReligionsParams): ReligionPlacement {
 		strength: "uniform",
 		maxCost: ROUTE_TUNING.land.minorMaxLengthKm,
 		seed,
+	}
+	const spread = GRAPH_PARTITION.computeWeightedPartition(growth)
+	const converted = convertedForagers({
+		foraging,
+		cultures: params.cultures,
+		leaderLevel: params.leaderLevel,
+		seed,
 	})
+	// Missions reach converted peoples at any distance; other spread keeps its limit.
+	const missions = converted.includes(1)
+		? GRAPH_PARTITION.computeWeightedPartition({
+				...growth,
+				transit: foraging.map((on, province) =>
+					on && !converted[province] ? 1 : 0,
+				),
+				maxCost: Number.POSITIVE_INFINITY,
+			})
+		: null
 	const founderSources = Int32Array.from(
 		accepted.map((source) => source.province).sort((a, b) => a - b),
 	)
@@ -666,7 +724,10 @@ function place(params: PlaceReligionsParams): ReligionPlacement {
 	)
 	const covered = new Int32Array(count).fill(-1)
 	for (let province = 0; province < count; province++) {
-		const owner = spread.assignment[province]
+		const owner =
+			missions && converted[province]
+				? missions.assignment[province]
+				: spread.assignment[province]
 		if (owner >= 0 && inhabited[province])
 			covered[province] = idOfSource.get(priority[owner].province) as number
 	}
@@ -772,11 +833,18 @@ function place(params: PlaceReligionsParams): ReligionPlacement {
 	for (let province = 0; province < count; province++)
 		if (foraging[province] && Number.isFinite(spread.cost[province]))
 			foragerCrossed.push(province)
+	const foragerConverted = Int32Array.from(converted.keys()).filter(
+		(province) => converted[province] && covered[province] >= 0,
+	)
 
 	return {
 		religions: buildPartition({
 			provinces,
-			assignment,
+			assignment: settleReligions({
+				assignment,
+				sources,
+				settlerHome: params.settlerHome,
+			}),
 			sources,
 			religionFamilies,
 			familyCount: folkFamilies.reduce(
@@ -794,6 +862,7 @@ function place(params: PlaceReligionsParams): ReligionPlacement {
 			folkCount: folk.length,
 			cost: spread.cost,
 			foragerCrossed: Int32Array.from(foragerCrossed),
+			foragerConverted,
 		},
 	}
 }
