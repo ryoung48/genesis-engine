@@ -58,6 +58,13 @@ function snapshot(params: SiegeParams) {
 			state,
 			war,
 			attackerSide: siege.besiegerSide,
+			site: siege.province,
+			present: {
+				attacker: 0,
+				defender: 0,
+				[siege.besiegerSide === "attacker" ? "defender" : "attacker"]:
+					Object.values(siege.garrison).reduce((sum, men) => sum + men, 0),
+			},
 		}),
 	}
 }
@@ -87,7 +94,16 @@ function queue({ state, war }: SiegeParams): void {
 function begin(params: SiegeParams): void {
 	const { state, war, siege } = params
 	war.siege = siege
-	war.front = siege.province
+	war.camps[siege.besiegerSide] = siege.province
+	const held = siege.besiegerSide === "attacker" ? "defender" : "attacker"
+	const field = MILITARY.coalition({
+		state,
+		war,
+		side: held,
+		excluded: siege.garrison,
+		site: siege.province,
+	}).members
+	if (!SIEGE_TROOPS.empty(field)) war.camps[held] = siege.province
 	war.frontTime = state.time
 	const fleet = fleets(params)
 	siege.seaSupplied =
@@ -104,14 +120,9 @@ function begin(params: SiegeParams): void {
 			besieger: siege.besieger,
 			defender: SIEGE_TROOPS.defenderOf(params),
 			garrisonMilitia: siege.militia,
-			fieldTroops: MILITARY.totalTroops(
-				MILITARY.coalition({
-					state,
-					war,
-					side: siege.besiegerSide === "attacker" ? "defender" : "attacker",
-					excluded: siege.garrison,
-				}).members,
-			),
+			fieldTroops: MILITARY.totalTroops(field),
+			embark: siege.embark,
+			landing: siege.landing,
 		},
 	})
 	queue(params)
@@ -138,6 +149,7 @@ function finish(params: FinishParams): void {
 	const { state, war, siege, outcome, reason, rng } = params
 	const fall = outcome !== "lifted" && outcome !== "relieved"
 	const defender = SIEGE_TROOPS.defenderOf(params)
+	if (!fall && siege.embark >= 0) war.camps[siege.besiegerSide] = siege.embark
 	end({ state, war, outcome, reason })
 	if (outcome === "stormed")
 		FIELDS.prov.population.urban.set({
@@ -516,6 +528,7 @@ function tick({ state, warIdx, rng }: TickParams): void {
 		war,
 		side: restoration ? "attacker" : "defender",
 		excluded: siege.garrison,
+		site: siege.province,
 	}).members
 	if (
 		MILITARY.totalForce(relief) >=

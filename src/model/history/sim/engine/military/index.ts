@@ -6,6 +6,8 @@ import { RELATION_CODE } from "@/model/history/sim/engine/fields/relation-code"
 import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
+import { PASSAGE } from "@/model/history/sim/engine/military/passage"
+import type { FleetParams } from "@/model/history/sim/engine/military/passage/types"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import type {
 	ForceParams,
@@ -19,6 +21,7 @@ import type {
 	BattleDeployments,
 	BattleOutcome,
 	BattleResult,
+	CapTroopsParams,
 	CasualtiesParams,
 	ClashParams,
 	ClashResult,
@@ -27,6 +30,7 @@ import type {
 	CoalitionParams,
 	DeploymentDataParams,
 	DeploymentsOfParams,
+	DrownParams,
 	FightParams,
 	ForceShareParams,
 	LeadRelationsParams,
@@ -36,16 +40,16 @@ import type {
 	MobilizeParams,
 	NationParams,
 	NavalBattleResult,
-	NavalCoalition,
 	NavalFightParams,
 	PlunderParams,
+	RaidOdds,
+	RaidOddsParams,
 	RaidParams,
 	RaidResult,
 	RebellionPreview,
 	RebellionThreatParams,
 	RecordArmiesParams,
 	RuralDeathsParams,
-	SideFleetParams,
 	SideMembersParams,
 	ThreatForceParams,
 	ThreatParams,
@@ -95,6 +99,8 @@ const NAVAL_ENGAGEMENT = {
 }
 
 const CREW_DEATH_SHARE = 0.4
+
+const NOBODY = { attacker: 0, defender: 0 }
 
 const MIN_FORCE = 1
 
@@ -199,17 +205,31 @@ function forceShare({ a, b, k }: ForceShareParams): number {
 	return 1 / (1 + Math.exp(k * (Math.log(a) - Math.log(b))))
 }
 
+function capTroops({ members, limit }: CapTroopsParams): CoalitionMember[] {
+	const total = totalTroops(members)
+	if (total <= limit) return members
+	const share = limit / total
+	return members.map((member) => ({
+		...member,
+		force: member.force * share,
+		soldiers: member.soldiers * share,
+	}))
+}
+
 function threat({ state, attacker, defender }: ThreatParams): number {
 	return forceShare({
 		a: Math.max(
 			MIN_FORCE,
 			threatForce({
 				state,
-				members: sideMembers({
-					state,
-					nation: attacker,
-					type: "offensive",
-					target: defender,
+				members: capTroops({
+					members: sideMembers({
+						state,
+						nation: attacker,
+						type: "offensive",
+						target: defender,
+					}),
+					limit: PASSAGE.reach({ state, nation: attacker, other: defender }),
 				}),
 			}),
 		),
@@ -327,7 +347,13 @@ function rebellionThreat(params: RebellionThreatParams): number {
 	return rebellionPreview(params).threat
 }
 
-function coalition({ state, war, side, excluded }: CoalitionParams): Coalition {
+function coalition({
+	state,
+	war,
+	side,
+	excluded,
+	site,
+}: CoalitionParams): Coalition {
 	const nation = side === "attacker" ? war.attacker : war.defender
 	let intended = 0
 	const members = COALITION.sideMembers({ war, side }).map((participant) => {
@@ -347,7 +373,17 @@ function coalition({ state, war, side, excluded }: CoalitionParams): Coalition {
 		intended > 0
 			? MATH.clamp({ value: 1 - deployed / intended, lo: 0, hi: 1 })
 			: 0
-	return { members: attend({ state, nation, members }), shortfall }
+	return {
+		members: attend({
+			state,
+			nation,
+			members: capTroops({
+				members,
+				limit: PASSAGE.carried({ state, war, side, site }),
+			}),
+		}),
+		shortfall,
+	}
 }
 
 function lossShare({ ratio, multiplier, rng }: LossShareParams): number {
@@ -420,15 +456,21 @@ function battleOutcome(margin: number): BattleOutcome {
 function memberDeployments({
 	state,
 	war,
+	side,
 	nations,
+	site,
+	present,
 }: MemberDeploymentsParams): CoalitionMember[] {
-	return nations.map((nation) =>
-		fielded({
-			state,
-			nation,
-			soldiers: COMMITMENT.soldiers({ state, nation, war }),
-		}),
-	)
+	return capTroops({
+		members: nations.map((nation) =>
+			fielded({
+				state,
+				nation,
+				soldiers: COMMITMENT.soldiers({ state, nation, war }),
+			}),
+		),
+		limit: Math.max(present, PASSAGE.carried({ state, war, side, site })),
+	})
 }
 
 function leadRelations({ state, coalitions }: LeadRelationsParams): number[] {
@@ -461,18 +503,28 @@ function memberRoles({
 function deploymentsOf({
 	state,
 	war,
+	attackerSide,
 	attackers,
 	defenders,
+	site,
+	present,
 }: DeploymentsOfParams): BattleDeployments {
+	const defenderSide = attackerSide === "attacker" ? "defender" : "attacker"
 	const attacking = memberDeployments({
 		state,
 		war,
+		side: attackerSide,
 		nations: attackers.members.map((member) => member.nation),
+		site,
+		present: present[attackerSide],
 	})
 	const defending = memberDeployments({
 		state,
 		war,
+		side: defenderSide,
 		nations: defenders.members.map((member) => member.nation),
+		site,
+		present: present[defenderSide],
 	})
 	return {
 		attackerDeployed: totalTroops(attacking),
@@ -489,6 +541,17 @@ function recordArmies({ state }: RecordArmiesParams): void {
 			state.armySizeCurrent[p] = armySize({ state, nation: p })
 }
 
+function navalBases({ state, war }: MobilizeParams) {
+	const attacker = PASSAGE.base({ state, war, side: "attacker" })
+	const defender = PASSAGE.base({ state, war, side: "defender" })
+	return {
+		attackerShips: attacker.ships,
+		attackerPort: attacker.port,
+		defenderShips: defender.ships,
+		defenderPort: defender.port,
+	}
+}
+
 function mobilize({ state, war }: MobilizeParams): void {
 	COALITION.refresh({ state, war })
 	state.events.push({
@@ -496,12 +559,25 @@ function mobilize({ state, war }: MobilizeParams): void {
 		time: state.time,
 		data: {
 			war: war.idx,
-			...deploymentData({ state, war, attackerSide: "attacker" }),
+			...deploymentData({
+				state,
+				war,
+				attackerSide: "attacker",
+				site: -1,
+				present: NOBODY,
+			}),
+			...navalBases({ state, war }),
 		},
 	})
 }
 
-function deploymentData({ state, war, attackerSide }: DeploymentDataParams) {
+function deploymentData({
+	state,
+	war,
+	attackerSide,
+	site,
+	present,
+}: DeploymentDataParams) {
 	const [attackers, defenders] = (
 		attackerSide === "attacker"
 			? (["attacker", "defender"] as const)
@@ -510,11 +586,22 @@ function deploymentData({ state, war, attackerSide }: DeploymentDataParams) {
 		members: memberDeployments({
 			state,
 			war,
+			side,
 			nations: COALITION.sideMembers({ war, side }),
+			site,
+			present: present[side],
 		}),
 		shortfall: 0,
 	}))
-	const data = deploymentsOf({ state, war, attackers, defenders })
+	const data = deploymentsOf({
+		state,
+		war,
+		attackerSide,
+		attackers,
+		defenders,
+		site,
+		present,
+	})
 	return {
 		deployedNations: data.deployments.map((member) => member.nation),
 		deployedTroops: data.deployments.map((member) => member.soldiers),
@@ -602,17 +689,25 @@ function fight({
 	state,
 	war,
 	eventAttacker,
+	site,
 	attackerMultiplier,
 	defenderMultiplier,
 	rng,
 }: FightParams): BattleResult {
 	const attackerSide = eventAttacker === war.attacker ? "attacker" : "defender"
-	const attackers = coalition({ state, war, side: attackerSide, excluded: {} })
+	const attackers = coalition({
+		state,
+		war,
+		side: attackerSide,
+		excluded: {},
+		site,
+	})
 	const defenders = coalition({
 		state,
 		war,
 		side: attackerSide === "attacker" ? "defender" : "attacker",
 		excluded: {},
+		site,
 	})
 	const attackerArmy = totalTroops(attackers.members)
 	const defenderArmy = totalTroops(defenders.members)
@@ -646,7 +741,15 @@ function fight({
 			attackerArmy > 0 ? result.attackerLosses / attackerArmy : 0,
 		defenderLossShare:
 			defenderArmy > 0 ? result.defenderLosses / defenderArmy : 0,
-		...deploymentsOf({ state, war, attackers, defenders }),
+		...deploymentsOf({
+			state,
+			war,
+			attackerSide,
+			attackers,
+			defenders,
+			site,
+			present: NOBODY,
+		}),
 	}
 }
 
@@ -655,32 +758,8 @@ function wholeShips({ loss, rng }: WholeShipsParams): number {
 	return whole + (rng.random() < loss - whole ? 1 : 0)
 }
 
-function sideFleet({
-	state,
-	war,
-	side,
-	waterBody,
-}: SideFleetParams): NavalCoalition {
-	const members: CoalitionMember[] = []
-	const fleets: number[] = []
-	for (const nation of COALITION.sideMembers({ war, side })) {
-		const fleet = COMMITMENT.ships({ state, nation, war })
-		if (fleet <= 0 || !NAVY.reaches({ state, nation, waterBody })) continue
-		const force =
-			fleet *
-			NAVY.crew({ techLevel: ECONOMY.realmTechLevel({ state, p: nation }) })
-		members.push({ nation, soldiers: force, force })
-		fleets.push(fleet)
-	}
-	return {
-		members,
-		fleets,
-		ships: fleets.reduce((sum, fleet) => sum + fleet, 0),
-	}
-}
-
-function reachingShips(params: SideFleetParams): number {
-	return sideFleet(params).ships
+function reachingShips(params: FleetParams): number {
+	return PASSAGE.fleet(params).ships
 }
 
 function fightNaval({
@@ -692,8 +771,8 @@ function fightNaval({
 }: NavalFightParams): NavalBattleResult | null {
 	const attackerSide = eventAttacker === war.attacker ? "attacker" : "defender"
 	const defenderSide = attackerSide === "attacker" ? "defender" : "attacker"
-	const attackers = sideFleet({ state, war, side: attackerSide, waterBody })
-	const defenders = sideFleet({ state, war, side: defenderSide, waterBody })
+	const attackers = PASSAGE.fleet({ state, war, side: attackerSide, waterBody })
+	const defenders = PASSAGE.fleet({ state, war, side: defenderSide, waterBody })
 	if (attackers.ships <= 0 || defenders.ships <= 0) {
 		state.navalTotals.reachViolations++
 		return null
@@ -789,6 +868,23 @@ function fightNaval({
 	}
 }
 
+// Troops aboard share the fate of the crews that carry them.
+function drown({ state, war, side, site, share }: DrownParams): number {
+	const { members } = coalition({ state, war, side, excluded: {}, site })
+	const drowned = Object.values(
+		applyTroopLosses({
+			state,
+			war,
+			losses: casualties({
+				members,
+				losses: totalTroops(members) * share * CREW_DEATH_SHARE,
+			}),
+		}),
+	).reduce((sum, men) => sum + men, 0)
+	state.navalTotals.drowned += drowned
+	return drowned
+}
+
 function plunder({
 	state,
 	raider,
@@ -829,30 +925,55 @@ function plunder({
 	return crownLoot
 }
 
+function raidOdds({ state, raider, victim, lift }: RaidOddsParams): RaidOdds {
+	const raiding = fielded({
+		state,
+		nation: raider,
+		soldiers: Math.min(
+			lift,
+			armySize({ state, nation: raider }) * RAID_PARTY_SHARE,
+		),
+	})
+	const preview = previewMember({ state, nation: victim })
+	const responding = {
+		nation: victim,
+		soldiers: preview.soldiers * RESPONSE_SHARE,
+		force: preview.force * RESPONSE_SHARE,
+	}
+	const attack = Math.max(MIN_FORCE, raiding.force)
+	const defense = Math.max(MIN_FORCE, responding.force * DEFENDER_BONUS)
+	return {
+		raiding,
+		responding,
+		attack,
+		defense,
+		threat: forceShare({ a: attack, b: defense, k: RAID_EXPONENT }),
+	}
+}
+
 function raid({
 	state,
 	raider,
 	victim,
 	province,
+	lift,
 	rng,
 }: RaidParams): RaidResult {
-	const raiderParty = armySize({ state, nation: raider }) * RAID_PARTY_SHARE
-	const raiding = {
-		nation: raider,
-		soldiers: raiderParty,
-		force: RECRUITMENT.strength({ state, nation: raider }) * RAID_PARTY_SHARE,
-	}
-	const victimPreview = previewMember({ state, nation: victim })
-	const responding = {
-		nation: victim,
-		soldiers: victimPreview.soldiers * RESPONSE_SHARE,
-		force: victimPreview.force * RESPONSE_SHARE,
-	}
+	const {
+		raiding,
+		responding,
+		attack,
+		defense,
+		threat: danger,
+	} = raidOdds({
+		state,
+		raider,
+		victim,
+		lift,
+	})
+	const raiderParty = raiding.soldiers
 	const response = responding.soldiers
-	const attack = Math.max(MIN_FORCE, raiding.force)
-	const defense = Math.max(MIN_FORCE, responding.force * DEFENDER_BONUS)
-	const success =
-		rng.random() < 1 - forceShare({ a: attack, b: defense, k: RAID_EXPONENT })
+	const success = rng.random() < 1 - danger
 	const ratio = success ? attack / defense : defense / attack
 	const loserShare = lossShare({ ratio, multiplier: 1, rng })
 	const winnerShare = lossShare({ ratio: 1 / ratio, multiplier: 1, rng })
@@ -924,6 +1045,7 @@ export const MILITARY = {
 	upkeep,
 	plunder,
 	raid,
+	raidOdds,
 	threat,
 	rebellionThreat,
 	rebellionPreview,
@@ -932,5 +1054,7 @@ export const MILITARY = {
 	fight,
 	reachingShips,
 	fightNaval,
+	drown,
 	exhausted,
+	reach: PASSAGE.reach,
 }

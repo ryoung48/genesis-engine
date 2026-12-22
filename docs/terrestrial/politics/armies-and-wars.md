@@ -95,9 +95,9 @@ The chance that a viable declaration happens falls with reach: it is multiplied 
 | After a decisive victory, rout, or uncontested battle | 1–4 months. |
 | Next attacker | The winner with 70% probability, the loser with 30%; an uncontested winner always keeps initiative. |
 | War attacker holding nothing | Keeps attacking; after a loss it regroups for 3–8 months. |
-| Front | The province of the war's last land battle or siege; none before the first. Naval battles leave it unchanged. |
-| March time | A battle cannot run before the attacker could have marched to its target from the front (from the attacker's capital before the first engagement) at 30 km per day times the attacker's [mobility](../population/growth-cities-and-tech.md), counted from the last engagement. A battle due earlier is postponed to the arrival day; the delays above still apply. |
-| Invasion target | Among the candidates below, one bordering the front, picked at random; with none bordering it, the candidate nearest the front; with no front yet, any candidate at random. A candidate is a defender province this war does not already hold, adjacent to the attacker's own provinces or to the war's occupied land. A province under a seat the war holds is already held and is not a target, but it gives access to what lies beyond it. A province another war took is a target again, and gives this war no access. |
+| Front | Each side's camp: the province of its last land battle or siege, or its capital before the first. A side beaten after coming by sea camps at the port it left. Battles between fleets leave camps unchanged. |
+| March time | A battle cannot run before the attacker could have marched to its target from the front (from the attacker's capital before the first engagement) at 30 km per day times the attacker's [mobility](../population/growth-cities-and-tech.md), counted from the last engagement. Water adds sailing, loading and landing days, and needs a fleet; see [crossing water](navies.md#crossing-water). A battle due earlier is postponed to the arrival day; the delays above still apply. |
+| Invasion target | Among the candidates below, one bordering the front, picked at random; with none bordering it, the candidate nearest the front; with no front yet, any candidate at random. A candidate is a defender province this war does not already hold, adjacent to the attacker's own provinces or to the war's occupied land, that the attacker can walk or sail to. A province under a seat the war holds is already held and is not a target, but it gives access to what lies beyond it. A province another war took is a target again, and gives this war no access. |
 | Restoration target | The most recently taken province the war still holds whose parent it does not hold: the defender goes for the seat, because a child retaken under a held seat would stay held through it. |
 | Score check | Before a target is chosen, a war whose score is already at ±100 ends (see [war score](#war-score)). |
 | Target check | When the battle runs; if the queued attacker has no target but the other side does, they swap roles. |
@@ -113,7 +113,7 @@ Once the target and encounter roles are resolved, the encounter becomes an `open
 | Ambush | Always eligible; field weight 0.05. | Ambusher gets ×1.3 combat strength; defender ambushes with 60% chance, attacker with 40%. |
 | River crossing | Eligible only when the target has a river; field weight 0.12. | Defender gets ×1.2 in addition to terrain. |
 | Siege | Target has at least 2,000 urban residents, a garrison of at least one troop, and besiegers stronger than the garrison. | Resolves through monthly phases, with wall defenses during assaults. |
-| Naval | Target is a port and both sides have committed ships that reach its water body; field weight `0.90 ×` the mean port share of the two war leads. | Fleets fight for the sea; no land changes hands. See [naval engagement](navies.md#naval-engagement). |
+| Naval | Target is a port, the attacker did not come by sea, and both sides have committed ships that reach its water body; field weight `0.90 ×` the mean port share of the two war leads. | Fleets fight for the sea; no land changes hands. See [naval engagement](navies.md#naval-engagement). |
 
 When siege is eligible, it has a 95% selection probability. The remaining 5% is split among eligible field kinds by their relative weights. Without an eligible siege, those weights normalize over field kinds alone (the naval weight joins them when eligible; the figures below assume none): without a river, about 93.3% open and 6.7% ambush; with a river, about 80.5% open, 5.7% ambush and 13.8% river crossing. River presence comes from the province's stored generated river data; town eligibility uses current urban population.
 
@@ -339,6 +339,7 @@ The reason then sets the terms:
 | Province plunder | 3% of annual province output; same province has a 5-year cooldown. |
 | Capital sack | Also takes 20% of the loser's positive treasury. |
 | Loot credited | Every crown receives 1/3, with no treasury ceiling. |
+| Raid target | The bordering province with the highest `province output × chance of success`. Raiders skip a realm when their chance of being driven off reaches the [attack threshold](#war-starts) of their disposition toward it, the limit wars use, and stay home when nothing is left. |
 | Raid party | 25% of the raider's enrolled troops. |
 | Raid response | 15% of victim's per-war force, with the 1.2 defense multiplier. |
 
@@ -346,7 +347,7 @@ Raids keep the squared force share and their own random loss shares (10% × forc
 
 ## Campaigns on the map
 
-The Armies layer of the procedural map draws one badge per army: a dark pill with a swatch in the realm's colour and its soldier count, the same style as the holy site badges. Positions are derived from the record alone (`CAMPAIGN.armiesAt`); the simulation stores no army positions beyond the front.
+The Armies, fleets and raids layer of the procedural map draws one badge per army, fleet and raiding party: a dark pill with a swatch in the realm's colour and its soldier or ship count, the same style as the holy site badges. Positions are derived from the record alone (`CAMPAIGN.at`); the simulation stores no positions beyond each side's camp.
 
 Each side of a war is one army on one badge. The badge starts with the lead realm's colour swatch, followed by a swatch for each ally with mobilized troops, largest first; past three swatches the rest are counted as `+n`. Allies are included in the badge's number. Every badge carries a sword or a shield: while resting or marching, a sword for the side that declared the war and a shield for the other; in a battle or siege, a sword for the side that attacked or besieged and a shield for the side that held. A realm fighting the crown in a rebellion or throne war has a black swatch with a white outline.
 
@@ -355,13 +356,35 @@ Before a war's first engagement, if one side already controls a province the oth
 | State | Shown as |
 | --- | --- |
 | Resting | Badge on the province the army holds: its capital before the first engagement, the last site for a winner, one province back toward its capital for a loser. Armies resting on the same province stack in one column. |
-| Marching | Badge moving toward its next site, arriving on the day of the engagement. No line is drawn. |
+| Marching | Badge moving over land cells toward its next site, arriving on the day of the engagement. No line is drawn. |
+| Sailing | Badge moving over water with its fleet's badge below it, between the two ports of the crossing. It waits in port while it loads and off the coast while it lands. The number is the men aboard. |
 | Fighting | The armies that attacked stacked in a column left of the site, each with a sword, the armies that held stacked right of it, each with a shield, and crossed swords between them. Each army's losses follow its count in red. Kept for 30 days after the battle. Armies of other wars fighting over the same province join the same two columns. |
 | Besieging | Besiegers with swords left of a rook icon, the garrison (militia included) with a shield right of it. A sortie or assault turns the rook red and shows losses for 30 days. The defending side's troops outside the walls rest as a second badge on the neighbouring province nearest its capital, losing the soldiers that fall in relief attempts. |
 
-Only realms in an active war have armies on the map. A battle's losses are recorded as a percentage of each army; the layer shows them as soldiers.
+A fleet's badge carries a boat and stands on the water off a port. A side has one fleet, the ships its members commit; a side without ships has no badge.
 
-With the layer on, the timeline steps 10 days instead of a year and playback advances one step every 100 ms plus the time the step takes to draw. Armies with fewer than one soldier, fleets, naval battles, raids, march lines and siege phases are not drawn, and badges of separate stacks can overlap.
+| Fleet | Shown as |
+| --- | --- |
+| Anchored | Off the port of its largest member nearest that realm's capital, or where it last won. |
+| Sailing | Moving over water cells to its next task, or carrying its army. |
+| Fighting | Attackers left and defenders right of crossed swords, ships lost in red, for 30 days. A convoy that was caught shows the army aboard, with its drowned, beside its fleet. Winners stay, losers go home. |
+| Blockading | Off the besieged port beside a padlock, from the day supply is cut until it is restored or the siege ends. |
+
+Only realms in an active war have armies and fleets on the map.
+
+Raids happen outside wars, so they have badges of their own. Each raid records the province the raiders set out from and, over water, the ships that carry them.
+
+| Raid | Shown as |
+| --- | --- |
+| Setting out | Raiders with a torch leave the province they came from and arrive on the day of the raid. Over water a boat badge beneath counts their ships. The force sent against them, with a shield, marches from the raided realm's neighbouring province nearest its capital, or stands in the raided province when there is none. |
+| Clash | Raiders left and defenders right of a fire if the province was plundered, or of crossed swords if the raiders were driven off. Losses in red, for 30 days. |
+| Going home | Both sides go back the way they came and leave the map on arrival. |
+
+The simulation resolves a raid in one moment and does not say where the defenders come from; their march is only drawn.
+
+A battle's losses are recorded as a percentage of each army; the layer shows them as soldiers.
+
+With the layer on, the timeline steps 10 days instead of a year and playback advances one step every 100 ms plus the time the step takes to draw. Armies with fewer than one soldier, march lines and siege phases are not drawn, and badges of separate stacks can overlap.
 
 ## Scope
 

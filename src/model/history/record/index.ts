@@ -186,6 +186,7 @@ function buildEarthRecord(params: BuildEarthRecordParams): HistoryRecord {
 				})
 				.sort((a, b) => a.timeMs - b.timeMs),
 			mobilization: [] as BattleContribution[],
+			navies: null as WarRecord["navies"],
 			warScore: null as number | null,
 			sieges: [] as WarRecord["sieges"],
 			battles: war.battles.map(

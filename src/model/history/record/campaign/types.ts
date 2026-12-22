@@ -1,19 +1,41 @@
-import type { SiegeRecord, WarRecord } from "@/model/history/record/types"
+import type { FleetFrame } from "@/model/history/record/campaign/fleets/types"
+import type { March } from "@/model/history/record/campaign/march/types"
+import type { RaidFrame } from "@/model/history/record/campaign/raids/types"
+import type {
+	Crossing,
+	RaidRecord,
+	SiegeRecord,
+	WarRecord,
+} from "@/model/history/record/types"
 import type { WorldFrame } from "@/model/history/world-frame/types"
+import type { SphereMesh } from "@/model/mesh/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 
-export type ArmyState = "resting" | "marching" | "fighting" | "besieging"
+export type ArmyState =
+	| "resting"
+	| "marching"
+	| "sailing"
+	| "fighting"
+	| "besieging"
 
 export type WarSide = "attacker" | "defender"
 
 export type ArmyRole = "attacking" | "defending" | "none"
 
 export interface CampaignGeometry {
-	xyz: Float32Array
 	adjOffset: Int32Array
 	adjList: Int32Array
+	// Per adjacency entry, 1 when the provinces share a land border.
+	landLink: Uint8Array
+	// Cell each province's army stands on, and the water cell of its harbour.
+	seeds: Int32Array
+	ports: Int32Array
+	mesh: Pick<SphereMesh, "adjOffset" | "adjList" | "r_xyz">
+	isLand: Uint8Array
 	planetRadiusKm: number
+	// Cell paths found so far; null where there is none.
+	paths: Map<string, number[] | null>
 }
 
 export interface GeometryParams {
@@ -62,6 +84,8 @@ export interface ArmyFrame {
 	phase: number
 	// Whether this army is the garrison inside a besieged site.
 	garrison: boolean
+	// Whether it is aboard its fleet.
+	afloat: boolean
 	// Whether its realm fights the crown in a rebellion or throne war.
 	rebel: boolean
 	// Realms with mobilized troops fighting beside it, largest first; counted in its soldiers.
@@ -70,9 +94,16 @@ export interface ArmyFrame {
 
 export interface ArmiesAtParams {
 	wars: WarRecord[]
+	raids: RaidRecord[]
 	frame: WorldFrame
 	timeMs: number
 	geometry: CampaignGeometry
+}
+
+export interface CampaignFrame {
+	armies: ArmyFrame[]
+	fleets: FleetFrame[]
+	raids: RaidFrame[]
 }
 
 export interface HomeParams {
@@ -81,7 +112,8 @@ export interface HomeParams {
 }
 
 export interface Engagement {
-	kind: "battle" | "siege"
+	// A convoy is an army caught at sea by the enemy's fleet.
+	kind: "battle" | "siege" | "convoy"
 	timeMs: number
 	endTimeMs: number
 	site: number
@@ -89,8 +121,12 @@ export interface Engagement {
 	initiative: WarSide
 	// Null while a siege is still running.
 	winner: WarSide | null
+	// Soldiers each side brought, and those it has left.
+	brought: Record<WarSide, number>
 	soldiers: Record<WarSide, number>
 	losses: Record<WarSide, number>
+	// How the side with the initiative crossed the sea; null when it walked.
+	crossing: Crossing | null
 	// Troops of the side that held a siege that stay outside its walls; 0 in battles.
 	field: number
 	clashes: Clash[]
@@ -115,6 +151,12 @@ export interface SideParams {
 	geometry: CampaignGeometry
 }
 
+export interface Stand {
+	province: number
+	// Whether the army is aboard ship off the province.
+	aboard: boolean
+}
+
 export interface RestParams {
 	engagement: Engagement
 	side: WarSide
@@ -122,23 +164,44 @@ export interface RestParams {
 	geometry: CampaignGeometry
 }
 
-export interface BackParams {
+export interface Convoying {
+	// Province the army is bound for, the land cell it boards from and the water
+	// cells it sails between.
 	site: number
-	capital: number
-	geometry: CampaignGeometry
-	// Whether to step off the site even when no neighbour lies nearer the capital.
-	leave: boolean
+	quay: number
+	embark: number
+	landing: number
+	boardMs: number
+	landMs: number
 }
 
-export interface ProvinceVecParams {
+export interface ScheduleParams {
+	stand: Stand
+	next: Engagement
+	side: WarSide
+	free: number
+	techLevel: number
 	geometry: CampaignGeometry
-	province: number
 }
 
-export interface SlerpParams {
-	from: Vec3
-	to: Vec3
-	fraction: number
+export interface Schedule {
+	march: March
+	departMs: number
+	arriveMs: number
+	// The sea leg its own fleet carries it over; null for a march by land.
+	convoying: Convoying | null
+}
+
+export interface AboardParams {
+	army: ArmyFrame
+	fleet: FleetFrame | null
+	convoying: Convoying | null
+	geometry: CampaignGeometry
+}
+
+export interface SideArmies {
+	armies: ArmyFrame[]
+	convoying: Convoying | null
 }
 
 export interface LeadParams {

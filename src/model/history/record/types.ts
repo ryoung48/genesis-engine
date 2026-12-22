@@ -120,6 +120,8 @@ export interface SimulatedBattle {
 	topography: string
 	vegetation: string
 	naval: SimulatedNaval | null
+	// How the attacker crossed the sea to get here; null when it walked.
+	crossing: Crossing | null
 }
 
 export interface SimulatedNaval {
@@ -129,6 +131,28 @@ export interface SimulatedNaval {
 	attackerShipsLost: number
 	defenderShipsLost: number
 	crewDeaths: number
+	// The army this battle caught at sea; null when only fleets met.
+	convoy: Convoy | null
+}
+
+export interface Crossing {
+	// Provinces an army sails from and lands at.
+	embark: number
+	landing: number
+}
+
+export interface Convoy extends Crossing {
+	// Troops the attacker carried and those that drowned.
+	aboard: number
+	drowned: number
+	// Whether it got past the enemy fleet and went ashore.
+	through: boolean
+}
+
+export interface SideNavy {
+	ships: number
+	// Province whose harbour the fleet lies in; -1 without ships.
+	port: number
 }
 
 export interface Battle {
@@ -158,6 +182,8 @@ export interface WarRecord {
 	sieges: SiegeRecord[]
 	// Each realm's troops when the war was declared; empty for Earth wars.
 	mobilization: BattleContribution[]
+	// Each side's fleet when the war was declared; null for Earth wars.
+	navies: { attacker: SideNavy; defender: SideNavy } | null
 	// Final war score, positive for the attacker; null for Earth wars.
 	warScore: number | null
 }
@@ -248,6 +274,9 @@ export interface RaidRecord {
 	raiderId: number
 	victimId: number
 	provinceId: number
+	// Province the raiders set out from, and the ships that carried them; 0 by land.
+	originId: number
+	ships: number
 	success: boolean
 	loot: number
 	raiderParty: number
@@ -371,6 +400,11 @@ export interface SiegeRecord {
 	garrisonMilitia: number
 	fieldTroops: number
 	seaSupplied: boolean
+	// How the besiegers crossed the sea to get here; null when they walked.
+	crossing: Crossing | null
+	// Ships of each side that reach the port when the siege begins.
+	besiegerShips: number
+	defenderShips: number
 	contributions: BattleContribution[]
 	beats: SiegeBeat[]
 	outcome: SiegeOutcome | null

@@ -67,6 +67,7 @@ function besiegersOf({ state, war, siege }: SiegeParams): CoalitionMember[] {
 		war,
 		side: siege.besiegerSide,
 		excluded: {},
+		site: siege.province,
 	}).members
 }
 
@@ -79,6 +80,8 @@ function prepare({
 	war,
 	attacker,
 	province,
+	embark,
+	landing,
 }: PrepareParams): Siege | null {
 	if (!BATTLE_KIND.isTown({ state, province })) return null
 	const besiegerSide = attacker === war.attacker ? "attacker" : "defender"
@@ -112,6 +115,7 @@ function prepare({
 		war,
 		side: besiegerSide,
 		excluded: {},
+		site: province,
 	}).members
 	const siege: Siege = {
 		province,
@@ -126,6 +130,8 @@ function prepare({
 		shortages: [],
 		breaches: 0,
 		seaSupplied: false,
+		embark,
+		landing,
 	}
 	return MILITARY.totalForce(besiegers) >
 		MILITARY.totalForce(garrisonOf({ state, war, siege }))

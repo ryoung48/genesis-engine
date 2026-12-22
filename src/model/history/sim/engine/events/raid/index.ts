@@ -8,8 +8,10 @@ import type {
 	RunRaidParams,
 	ScheduleRaidParams,
 } from "@/model/history/sim/engine/events/raid/types"
+import { WAR } from "@/model/history/sim/engine/events/war"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { PASSAGE } from "@/model/history/sim/engine/military/passage"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { Relation } from "@/model/history/sim/engine/state/types"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
@@ -49,13 +51,17 @@ function initRaid({ state, rng }: InitRaidParams): void {
 	}
 }
 
-function richestBorderProvince({
-	state,
-	nation,
-}: RaidNationParams): RaidTarget | null {
+// The neighbouring province with the most loot to expect, among those the
+// raiders would risk attacking.
+function bestTarget({ state, nation }: RaidNationParams): RaidTarget | null {
 	let best: RaidTarget | null = null
 	for (const own of STATE.getNationProvinces({ state, root: nation })) {
-		for (const province of STATE.getProvinceNeighbors({ state, p: own })) {
+		for (
+			let link = state.provinceAdjOffset[own];
+			link < state.provinceAdjOffset[own + 1];
+			link++
+		) {
+			const province = state.provinceAdjList[link]
 			if (state.desolate[province] || state.stateless[province]) continue
 			const victim = STATE.getSovereign({ state, p: province })
 			if (victim === nation) continue
@@ -69,7 +75,31 @@ function richestBorderProvince({
 			if (FIELDS.prov.plunderedUntil.get({ state, p: province }) > state.time)
 				continue
 			const output = ECONOMY.provinceOutput({ state, p: province })
-			if (!best || output > best.output) best = { victim, province, output }
+			if (best && output <= best.expected) continue
+			const lift = state.provinceLandLink[link]
+				? Number.POSITIVE_INFINITY
+				: PASSAGE.nationLift({
+						state,
+						nation,
+						waterBody: PASSAGE.oceanOf({ state, link, from: own }),
+					})
+			if (lift <= 0) continue
+			const { threat } = MILITARY.raidOdds({
+				state,
+				raider: nation,
+				victim,
+				lift,
+			})
+			if (
+				threat >=
+				WAR.attackThreshold[
+					STATE.getDisposition({ state, a: nation, b: victim })
+				]
+			)
+				continue
+			const expected = output * (1 - threat)
+			if (!best || expected > best.expected)
+				best = { victim, province, origin: own, expected, lift }
 		}
 	}
 	return best
@@ -85,13 +115,14 @@ function runRaid({ state, nation, rng }: RunRaidParams): void {
 	const chance =
 		RAID_CHANCE * (1 - 0.5 * ECONOMY.treasuryFill({ state, p: nation }))
 	if (rng.random() >= chance) return
-	const target = richestBorderProvince({ state, nation })
+	const target = bestTarget({ state, nation })
 	if (!target) return
 	const result = MILITARY.raid({
 		state,
 		raider: nation,
 		victim: target.victim,
 		province: target.province,
+		lift: target.lift,
 		rng,
 	})
 	const relation = STATE.getDisposition({ state, a: target.victim, b: nation })
@@ -113,6 +144,14 @@ function runRaid({ state, nation, rng }: RunRaidParams): void {
 			raider: nation,
 			victim: target.victim,
 			province: target.province,
+			origin: target.origin,
+			ships: Number.isFinite(target.lift)
+				? PASSAGE.vessels({
+						state,
+						nation,
+						soldiers: result.raiderParty,
+					})
+				: 0,
 			success: result.success,
 			loot: result.loot,
 			raiderParty: Math.round(result.raiderParty),

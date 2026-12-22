@@ -26,6 +26,8 @@ function initial({ engine }: BattlefieldReportParams) {
 				war,
 				attacker: war.attacker,
 				province,
+				embark: -1,
+				landing: -1,
 			})
 			if (siege === null) continue
 			const garrison = MILITARY.totalForce(

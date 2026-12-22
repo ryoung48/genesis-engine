@@ -1,4 +1,6 @@
-import type { ArmyFrame } from "@/model/history/record/campaign/types"
+import type { FleetFrame } from "@/model/history/record/campaign/fleets/types"
+import type { RaidFrame } from "@/model/history/record/campaign/raids/types"
+import type { ArmyAlly, ArmyFrame } from "@/model/history/record/campaign/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { ScreenOverlayFrame } from "@/ui/genesis/renderer/screen-overlay/types"
 import type { ArmyOverlayData } from "@/ui/genesis/renderer/types"
@@ -28,14 +30,27 @@ export interface ArmyStack {
 	position: Vec3
 	engaged: boolean
 	clash: boolean
-	siege: boolean
+	// Icon between the two sides; swords unless a place is besieged or blockaded.
+	center: string
 	left: ArmyBadge[]
 	right: ArmyBadge[]
 }
 
 export interface BadgeParams {
-	army: ArmyFrame
+	realms: ArmyAlly[]
+	count: number
+	losses: number
+	icon: string
 	data: ArmyOverlayData
+}
+
+export interface PlaceParams {
+	stacks: Map<string, ArmyStack>
+	unit: ArmyFrame | FleetFrame | RaidFrame
+	// Keeps fights over the same province apart: at sea, ashore or in a raid.
+	theatre: string
+	center: string
+	badge: ArmyBadge
 }
 
 export interface IconParams {

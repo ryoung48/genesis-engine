@@ -18,6 +18,7 @@ import {
 	getNationPopulation,
 	getNationProvinces,
 	getProvinceNeighbors,
+	landNeighbors,
 	occupiedLand,
 	rebuildAssignment,
 	validateLiveHierarchy,
@@ -86,6 +87,7 @@ import { UNITS } from "@/model/shared/units"
 import { DEJURE } from "@/model/society/dejure"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
 import { MIGRATION } from "@/model/society/migration"
+import { PROVINCE_LINKS } from "@/model/society/province-links"
 
 const { deltaMonth, deltaYear, diffYears, yearMs } = STATE_CLOCK
 const { isRebel: isRebelGoal } = WAR_GOAL
@@ -658,8 +660,9 @@ function createActiveWar({
 		claimantRuler:
 			options.goal === "claim" ? state.leaderRuntime.rulerId[attacker] : -1,
 		siege: null,
-		front: -1,
+		camps: { attacker: -1, defender: -1 },
 		frontTime: startTime,
+		landing: null,
 		participants: {},
 		entry: {},
 		occupied: [],
@@ -949,6 +952,10 @@ function createHistoryState({
 			shipsLost: 0,
 			crewDeaths: 0,
 			reachViolations: 0,
+			crossings: 0,
+			intercepted: 0,
+			turnedBack: 0,
+			drowned: 0,
 		},
 		provinceWaterBody:
 			provinceWaterBody?.length === P
@@ -979,6 +986,10 @@ function createHistoryState({
 		provinceSeeds: provinces.seeds.slice(),
 		provinceAdjOffset: provinces.adjOffset.slice(),
 		provinceAdjList: provinces.adjList.slice(),
+		provinceLandLink:
+			regionAdjOffset && regionAdjList
+				? PROVINCE_LINKS.byLand({ provinces, regionAdjOffset, regionAdjList })
+				: new Uint8Array(provinces.adjList.length).fill(1),
 		provinceSize: provinces.size.slice(),
 		desolate: provinces.desolate.slice(),
 		stateless,
@@ -1495,6 +1506,7 @@ export const STATE = {
 	getNationPopulation,
 	getNationNeighbors,
 	getProvinceNeighbors,
+	landNeighbors,
 	releaseProvince,
 	releaseFactions,
 	releaseFaction,

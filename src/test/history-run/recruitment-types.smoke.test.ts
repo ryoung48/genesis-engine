@@ -633,6 +633,7 @@ describe("military transitions and conservation", () => {
 				state,
 				war: active,
 				eventAttacker: nation,
+				site: -1,
 				attackerMultiplier: 1,
 				defenderMultiplier: 1,
 				rng,
@@ -892,6 +893,7 @@ describe("military transitions and conservation", () => {
 			state,
 			war: active,
 			eventAttacker: nation,
+			site: -1,
 			attackerMultiplier: 1,
 			defenderMultiplier: 1,
 			rng,
@@ -1066,6 +1068,46 @@ describe("military transitions and conservation", () => {
 				state.events.filter((note) => note.tag === "raid").length - raids,
 			).toBe(tribal ? 1 : 0)
 		}
+	})
+
+	it("raids only where the odds are good, and prefers safer loot", () => {
+		reset()
+		state.truces.clear()
+		state.plunderedUntil.fill(0)
+		const nation = nations[0]
+		FIELDS.prov.government.set({
+			state,
+			p: nation,
+			value: GOVERNMENT_CATALOG.indexOf("chiefdom"),
+		})
+		const rng = HISTORY_RNG.createHistoryRng(13)
+		rng.random = () => 0
+		const odds = MILITARY.raidOdds
+		const threats = new Map<number, number>()
+		const raidWith = (fallback: number) => {
+			const spy = vi
+				.spyOn(MILITARY, "raidOdds")
+				.mockImplementation((params) => ({
+					...odds(params),
+					threat: threats.get(params.victim) ?? fallback,
+				}))
+			state.plunderedUntil.fill(0)
+			const before = state.events.length
+			try {
+				RAID.runRaid({ state, nation, rng })
+			} finally {
+				spy.mockRestore()
+			}
+			return state.events.slice(before).find((note) => note.tag === "raid")
+				?.data.victim
+		}
+		expect(raidWith(0.8)).toBeUndefined()
+		const first = raidWith(0.05)
+		expect(first).toBeDefined()
+		threats.set(first as number, 0.8)
+		const second = raidWith(0.05)
+		expect(second).toBeDefined()
+		expect(second).not.toBe(first)
 	})
 
 	it("preserves troops on succession and disbands an annexed army without transferring it", () => {

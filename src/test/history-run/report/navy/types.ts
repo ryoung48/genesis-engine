@@ -99,6 +99,12 @@ export interface NavyReport {
 	decommissions: number
 	reachViolations: number
 	blockades: { imposed: BlockadeBeats; broken: BlockadeBeats }
+	crossings: {
+		attempted: number
+		intercepted: number
+		turnedBack: number
+		drowned: number
+	}
 }
 
 export interface NavyLogParams {

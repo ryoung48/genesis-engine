@@ -3,6 +3,7 @@ import type {
 	GreatCircleKmParams,
 	LonLat,
 	RotateAboutParams,
+	SlerpParams,
 	Vec3,
 	Vec3Pair,
 } from "@/model/shared/math/vec3/types"
@@ -40,6 +41,16 @@ function rotateAbout({ p, axis, angle }: RotateAboutParams): Vec3 {
 	]
 }
 
+function slerp({ from, to, fraction }: SlerpParams): Vec3 {
+	const angle = Math.acos(Math.max(-1, Math.min(1, dot({ a: from, b: to }))))
+	if (angle < 1e-9) return to
+	return rotateAbout({
+		p: from,
+		axis: unit(cross({ a: from, b: to })),
+		angle: angle * fraction,
+	})
+}
+
 function greatCircleKm({ a, b, radiusKm }: GreatCircleKmParams): number {
 	return radiusKm * Math.acos(Math.max(-1, Math.min(1, dot({ a, b }))))
 }
@@ -58,6 +69,7 @@ export const VEC3 = {
 	unit,
 	at,
 	rotateAbout,
+	slerp,
 	greatCircleKm,
 	lonLatDeg,
 }

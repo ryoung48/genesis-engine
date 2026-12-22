@@ -59,9 +59,19 @@ const MOBILITY_CURVE = {
 	range: [1, 1, 1, 1, 1, 1, 1, 1, 9, 9, 9, 9],
 }
 
+// Speed of a fleet with troops aboard relative to sail: convoys under steam
+// from TL 6.1.
+const SEA_MOBILITY_CURVE = {
+	domain: LEADER_LEVELS,
+	range: [1, 1, 1, 1, 1, 1, 1, 1, 4, 6, 6, 6],
+}
+
 // A full TL lead over the walls is worth the largest force-ratio modifier.
 const BATTLE_QUALITY_BASE = 2
 const MARCH_KM_PER_DAY = 30
+const SAIL_KM_PER_DAY = 90
+const LOADING_DAYS = 5
+const LANDING_DAYS = 5
 const SIEGE_EDGE_PER_LEVEL = 3
 
 const SIEGE_EDGE_CAP = 3
@@ -114,6 +124,13 @@ function marchDays({ distanceKm, techLevel }: MarchDaysParams): number {
 	return distanceKm / (MARCH_KM_PER_DAY * mobility({ techLevel }))
 }
 
+function sailDays({ distanceKm, techLevel }: MarchDaysParams): number {
+	return (
+		distanceKm /
+		(SAIL_KM_PER_DAY * MATH.piecewise({ ...SEA_MOBILITY_CURVE, x: techLevel }))
+	)
+}
+
 function battleQuality({ techLevel }: TechEffectParams): number {
 	return BATTLE_QUALITY_BASE ** techLevel
 }
@@ -143,4 +160,7 @@ export const TECH_EFFECTS = {
 	siegeEdge,
 	battleQuality,
 	marchDays,
+	sailDays,
+	loadingDays: LOADING_DAYS,
+	landingDays: LANDING_DAYS,
 }

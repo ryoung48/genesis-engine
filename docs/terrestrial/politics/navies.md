@@ -1,8 +1,8 @@
 # Navies and naval warfare
 
-Scope: `:history`. Code: `engine/military/navy` (`NAVY`), with the budget split in `engine/military/recruitment`, naval engagements in `engine/military` (`MILITARY.fightNaval`) and `engine/events/battle`, and blockades in `engine/events/siege`. See [armies, battles and war settlement](armies-and-wars.md) for the land rules these extend.
+Scope: `:history`. Code: `engine/military/navy` (`NAVY`), sea crossings in `engine/military/passage` (`PASSAGE`), with the budget split in `engine/military/recruitment`, naval engagements in `engine/military` (`MILITARY.fightNaval`) and `engine/events/battle`, and blockades in `engine/events/siege`. See [armies, battles and war settlement](armies-and-wars.md) for the land rules these extend.
 
-Every sovereign spends part of its readiness budget on a fleet of whole ships. Fleets commit to wars beside troops, fight naval engagements, and decide whether a besieged port is fed by sea. There are no landings, raids, commerce raiding, hired fleets, storms or sailing seasons.
+Every sovereign spends part of its readiness budget on a fleet of whole ships. Fleets commit to wars beside troops, carry armies over water, fight naval engagements, and decide whether a besieged port is fed by sea. There is no commerce raiding, and there are no hired fleets, storms or sailing seasons.
 
 ## Ports and reach
 
@@ -46,13 +46,34 @@ Billing is `2 × crew × 200 g` per ship-year at home and `2 × crew × 625 g` o
 
 Each member commits whole ships to each war: its whole fleet times the same [commitment fraction](armies-and-wars.md#commitments-and-coalition-strength) its army uses, rounded by largest remainder so a nation's commitments sum to its fleet. The figure is computed when read and never stored. A realm at war pays the campaign price for its whole fleet. A side's ships are its members' committed ships; the army's square-root attendance rule models foraging and does not apply at sea.
 
+## Crossing water
+
+An army walks wherever land takes it and needs a fleet everywhere else.
+
+| Rule | Value |
+| --- | --- |
+| Land route | Provinces that share a border, held by a member of the war or by nobody. Neutral realms do not let an army through. Province adjacency also joins facing coasts; `PROVINCE_LINKS.byLand` tells the two apart. |
+| Sea route | Tried only when no land route exists. It adds links between adjacent provinces on the same ocean. Both ends are ports, so enclosed seas and lakes cannot be crossed. |
+| Ships needed | The side has at least one committed ship that reaches the ocean crossed. Without one the target is out of reach; if neither side can reach any target, the war ends for want of one. |
+| Lift | One soldier per crew member. A side whose lead's capital has no land route to the place it fights at fields at most its fleet's lift, in battles, sieges and relief alike, whether it attacks or defends. A defender with no ships does not appear; its garrison still fights. |
+| Time | 30 km a day × mobility on land, 90 km a day × sea mobility afloat, plus 5 days to load and 5 to land for each crossing. |
+| Interception | If the enemy has a committed ship that reaches the ocean, it catches the convoy with 50% chance. The naval engagement below is fought off the landing province, with the crossing side attacking. |
+| Turned back | A convoy that loses its battle, or every ship, returns to the port it left. |
+| Through | Otherwise it lands 5 days later and fights as planned, with no second interception. |
+| Drowned | The troops aboard fall by the side's ship loss share × the 40% crew death share. |
+| Beaten ashore | An army beaten in a landing, or whose siege overseas fails, goes back to the port it left. |
+
+The same rules bound who fights whom. A realm declares war on a neighbour only if it can bring at least one soldier there, its threat counts no more troops than it could ship, and a raid over water needs ships and takes no more men than they carry. Wars already under way at the start of a history have occupied land only across land borders.
+
+Sea mobility is 1 to TL 5.0, 4 at TL 6.1 and 6 from TL 7.0, interpolated between.
+
 ## Naval engagement
 
 A naval engagement is a battle `kind: "naval"` chosen like the field kinds.
 
 | Rule | Value |
 | --- | --- |
-| Eligible | The war's target province is a port and each side has at least one committed ship that reaches its water body. |
+| Eligible | The war's target province is a port and each side has at least one committed ship that reaches its water body. An attack that itself came by sea is not eligible: it has already run the [interception](#crossing-water). |
 | Weight | `0.90 × c`, `c` the mean port share `S` of the two war leads. Takes part in the same normalization as river crossing, with no terrain and no kind multiplier. A siege stays at 95% when eligible. |
 | Resolution | The field resolver with ship-strength coalitions: each reaching member enters with ships × crew as both its headcount and its strength. Base losses `N × 0.10 × share^1.5`, deployment shortfall 0, the land rout chance, pursuit 30–70% of what remains of the routed side. |
 | Ship losses | A side's loss `x`, scaled to its ships, becomes `floor(x)` ships plus one more with probability `x − floor(x)`. Lost ships are split among members by committed ships. |
@@ -60,7 +81,7 @@ A naval engagement is a battle `kind: "naval"` chosen like the field kinds.
 | Conquest | `CONQUEST.apply` with `occupies: false`: no occupation, restoration, plunder or sack. The war score receives half the loser's loss share. Settlement checks, endings, delay and initiative run as for a land battle. |
 | Location | Off the coast of the war's current target province, on its water body. Nothing in the province changes. |
 
-The `battle` record carries `kind: "naval"`, the province, `waterBody`, ships and crews per side, ships lost and crew deaths. Timelines say "in a naval battle off the coast of <province>". If an engagement finds a side with no ship in reach it is refused and counted as a reach violation; the history report requires zero.
+The `battle` record carries `kind: "naval"`, the province, `waterBody`, ships and crews per side, ships lost and crew deaths; for a convoy also the ports it sailed between, the men aboard, those drowned and whether it got through. Land battles and sieges carry the ports too when the attacker came by sea. Timelines say "in a naval battle off the coast of <province>". If an engagement finds a side with no ship in reach it is refused and counted as a reach violation; the history report requires zero.
 
 ## Sea supply and blockade
 
@@ -79,7 +100,7 @@ At the start of each phase a blockaded siege whose besiegers no longer hold a re
 
 ## Threat
 
-`MILITARY.threat` adds each side member's fleet strength (whole ships × crew, divided across its current wars as troops are) to its attended troop force before the cubed share. Ships count wherever the war would be, with no water-body check. A crew member fights at professional strength but costs twice a professional once the hull is paid for, so moving money from professionals to ships buys about half the threat: a navy is the costlier way to buy force. War declarations, peaceful annexation and alliance checks, buy-off and indemnity chances, and interregnum targets inherit it. A rebellion preview gives the crown and the rebels the ships each would hold after splitting the overlord's current fleet by port-province count. Strength exhaustion, the `no troops` ending and the rule that an unarmed realm cannot join a war stay troop-only.
+`MILITARY.threat` adds each side member's fleet strength (whole ships × crew, divided across its current wars as troops are) to its attended troop force before the cubed share. Ships count wherever the war would be, with no water-body check, but an attacker's troops are capped by its [lift](#crossing-water) when it can only come by sea. A crew member fights at professional strength but costs twice a professional once the hull is paid for, so moving money from professionals to ships buys about half the threat: a navy is the costlier way to buy force. War declarations, peaceful annexation and alliance checks, buy-off and indemnity chances, and interregnum targets inherit it. A rebellion preview gives the crown and the rebels the ships each would hold after splitting the overlord's current fleet by port-province count. Strength exhaustion, the `no troops` ending and the rule that an unarmed realm cannot join a war stay troop-only.
 
 ## Realm changes
 
@@ -88,7 +109,9 @@ At the start of each phase a blockaded siege whose besiegers no longer hold a re
 
 ## Record and reports
 
-Census snapshots carry each realm's whole ships; naval upkeep is the `navalExpenses` budget row. The nation page shows a "Ships" figure and the "Navy maintenance" row. `pnpm report:history` adds a per-window `navy` section: naval share of military spending (mean and p10/p50/p90 over coastal realms), the share of realms with ships, ships per realm, naval upkeep over revenue, engagements (count, share of battles, outcome mix), ships lost and crew deaths, port sieges split by start state and defender fleet, decommissions, reach violations and blockade beats.
+Census snapshots carry each realm's whole ships; naval upkeep is the `navalExpenses` budget row. The nation page shows a "Ships" figure and the "Navy maintenance" row. `pnpm report:history` adds a per-window `navy` section: naval share of military spending (mean and p10/p50/p90 over coastal realms), the share of realms with ships, ships per realm, naval upkeep over revenue, engagements (count, share of battles, outcome mix), ships lost and crew deaths, port sieges split by start state and defender fleet, decommissions, reach violations, blockade beats, and crossings with those intercepted, turned back and the men drowned.
+
+The map draws fleets beside armies; see [campaigns on the map](armies-and-wars.md#campaigns-on-the-map).
 
 ## Constants
 
@@ -108,4 +131,9 @@ Census snapshots carry each realm's whole ships; naval upkeep is the `navalExpen
 | Naval score weight | 0.5 | **Assumption.** At full weight a defender's battle part could win a war at sea alone. Checked by the war-ending mix. |
 | Blockade beat chance | 0.10 per phase | **Assumption.** Mirrors siege relief (0.06), higher because a fleet already present is easier to commit. |
 | Break threshold | 0.5 of besieger ships | **Assumption.** Mirrors relief's 0.25 strength threshold, doubled because a fleet must face the blockaders directly. |
+| Lift | 1 soldier per crew member | The Armada left Lisbon with 19,315 soldiers and 10,138 sailors on 141 ships, and the French sailed for Egypt in 1798 with 35,000–40,000 soldiers and 10,000 sailors, so 2–4 soldiers per sailor; but both counts lean on hired merchantmen, which the model does not have, and its crew figure is that of a warship, which includes marines and gun crews. |
+| Sailing speed | 90 km a day | About 2 knots. Casson (1951) has ancient ships making 4–6 knots over open water with the wind and 2–2.5 or less against it. The low end, because a fleet with troops aboard keeps to its slowest ship and waits for wind. |
+| Sea mobility | 4 / 6 | 8 knots and 12 knots. The slow Atlantic convoys of the Second World War made 8 knots or less, and fast ones seldom passed 12. |
+| Loading, landing | 5 days each | Edward III landed at Saint-Vaast on 12 July 1346 and marched on 18 July. Loading is **assumed** equal. |
+| Interception chance | 0.5 | **Assumption.** Fleets often missed each other: the French reached Egypt in 1798 past Nelson's search. |
 | Shortages suppressed when supplied | Supplies, food | Sea supply replaces both; water stays. |

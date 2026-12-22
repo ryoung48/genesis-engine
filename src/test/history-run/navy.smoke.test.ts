@@ -21,6 +21,7 @@ import { MILITARY } from "@/model/history/sim/engine/military"
 import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
+import { PASSAGE } from "@/model/history/sim/engine/military/passage"
 import { RECOVERY } from "@/model/history/sim/engine/military/recovery"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import type { RecruitmentTargets } from "@/model/history/sim/engine/military/recruitment/types"
@@ -532,6 +533,8 @@ describe("FR5 sea supply and blockade", () => {
 			war: siegeWar,
 			attacker: 0,
 			province: 1,
+			embark: -1,
+			landing: -1,
 		})
 		SIEGE.begin({ state: siegeState, war: siegeWar, siege })
 		return siege
@@ -854,6 +857,9 @@ describe("FR8 threat", () => {
 			})
 		const share = (x: number, y: number) =>
 			1 / (1 + Math.exp(3 * (Math.log(x) - Math.log(y))))
+		const reach = vi
+			.spyOn(PASSAGE, "reach")
+			.mockReturnValue(Number.POSITIVE_INFINITY)
 		expectClose(
 			MILITARY.threat({ state, attacker: a, defender: b }),
 			share(quality(a) * attacking, quality(b) * defending),
@@ -866,6 +872,11 @@ describe("FR8 threat", () => {
 			MILITARY.threat({ state, attacker: a, defender: b }),
 			share(quality(a) * (attacking + 3 * crew), quality(b) * defending),
 		)
+		reach.mockReturnValue(0)
+		expect(MILITARY.threat({ state, attacker: a, defender: b })).toBeLessThan(
+			share(quality(a) * attacking, quality(b) * defending),
+		)
+		reach.mockRestore()
 		state.shipsCurrent[a] = 0
 	})
 

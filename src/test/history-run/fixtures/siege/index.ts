@@ -9,6 +9,7 @@ import type { Siege } from "@/model/history/sim/engine/events/siege/types"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { NAVY } from "@/model/history/sim/engine/military/navy"
+import { PASSAGE } from "@/model/history/sim/engine/military/passage"
 import { STATE } from "@/model/history/sim/engine/state"
 import type {
 	HistoryState,
@@ -61,8 +62,9 @@ function create(): SiegeFixture {
 		dealConsidered: false,
 		allies: new Set(),
 		siege: null,
-		front: -1,
+		camps: { attacker: -1, defender: -1 },
 		frontTime: 0,
+		landing: null,
 	}
 	const state = {
 		time: 0,
@@ -71,6 +73,7 @@ function create(): SiegeFixture {
 		heap: new EventHeap(),
 		events: [],
 		armyCurrent: new Float64Array([200, 200]),
+		shipsCurrent: new Float64Array(2),
 		warsByMember: new Map([
 			[0, [0]],
 			[1, [0]],
@@ -92,6 +95,16 @@ function create(): SiegeFixture {
 			settled: 0,
 			fiscalDiscrepancy: 0,
 		},
+		navalTotals: {
+			decommissions: 0,
+			shipsLost: 0,
+			crewDeaths: 0,
+			reachViolations: 0,
+			crossings: 0,
+			intercepted: 0,
+			turnedBack: 0,
+			drowned: 0,
+		},
 	} as unknown as HistoryState
 	return { state, war, caps: [100000, 100000] }
 }
@@ -107,6 +120,7 @@ function mock({ caps }: SiegeMockParams): void {
 	)
 	vi.spyOn(STATE, "getWarAllies").mockReturnValue([])
 	vi.spyOn(ECONOMY, "realm").mockReturnValue(REALM)
+	vi.spyOn(PASSAGE, "carried").mockReturnValue(Number.POSITIVE_INFINITY)
 	vi.spyOn(NAVY, "exposure").mockReturnValue({ ports: 0, hostile: 0 })
 	vi.spyOn(FIELDS.prov.population.urban, "set").mockImplementation(
 		({ state, p, value }) => {

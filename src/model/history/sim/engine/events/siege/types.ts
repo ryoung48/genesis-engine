@@ -31,6 +31,9 @@ export interface Siege {
 	shortages: Shortage[]
 	breaches: number
 	seaSupplied: boolean
+	// Provinces the besiegers sailed from and landed at; -1 when they walked.
+	embark: number
+	landing: number
 }
 export type SiegeBeatData =
 	| {

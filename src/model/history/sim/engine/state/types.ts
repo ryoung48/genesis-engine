@@ -61,6 +61,7 @@ export interface StartWarParams {
 }
 
 import type { Siege } from "@/model/history/sim/engine/events/siege/types"
+import type { Landing } from "@/model/history/sim/engine/military/passage/types"
 
 export interface War {
 	siege: Siege | null
@@ -87,10 +88,12 @@ export interface War {
 	// Allies in the war's last logged coalition; they stay until exhausted,
 	// while newcomers must also be out of debt to join.
 	allies: Set<number>
-	// Province of the war's last land battle or siege, -1 before the first,
-	// and when the armies were last there.
-	front: number
+	// Province each side's army stands on, -1 while it is still at its lead's
+	// capital, and when the armies last fought.
+	camps: Record<WarSide, number>
 	frontTime: number
+	// A crossing that got past the enemy's fleet and is due to go ashore.
+	landing: Landing | null
 }
 
 export interface Indemnity {
@@ -301,6 +304,9 @@ export interface HistoryState {
 	provinceSeeds: Int32Array
 	provinceAdjOffset: Int32Array
 	provinceAdjList: Int32Array
+	// Per adjacency entry, 1 when the provinces share a land border and 0 when
+	// only water lies between them.
+	provinceLandLink: Uint8Array
 	provinceSize: Int32Array
 	desolate: Uint8Array
 	// Land without a sovereign, settled or not; cleared when a state takes it.

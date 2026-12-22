@@ -1,5 +1,6 @@
 import type {
 	ApplyConquestParams,
+	ScoreParams,
 	SettleParams,
 } from "@/model/history/sim/engine/events/battle/conquest/types"
 import type { NextBattleTimeParams } from "@/model/history/sim/engine/events/battle/types"
@@ -48,6 +49,23 @@ function settle({ state, war, rng }: SettleParams): boolean {
 		return true
 	}
 	return false
+}
+
+function score({
+	war,
+	winner,
+	outcome,
+	loserLossShare,
+	occupies,
+}: ScoreParams): void {
+	if (outcome === "inconclusive") return
+	WAR_SCORE.battle({
+		war,
+		winner,
+		loserLossShare: occupies
+			? loserLossShare
+			: NAVAL_SCORE_WEIGHT * loserLossShare,
+	})
 }
 
 function apply({
@@ -103,14 +121,7 @@ function apply({
 
 	const winner = result.attackerWon ? attacker : defender
 	const loser = result.attackerWon ? defender : attacker
-	if (result.outcome !== "inconclusive")
-		WAR_SCORE.battle({
-			war,
-			winner,
-			loserLossShare: occupies
-				? loserLossShare
-				: NAVAL_SCORE_WEIGHT * loserLossShare,
-		})
+	score({ war, winner, outcome: result.outcome, loserLossShare, occupies })
 
 	record(loot)
 
@@ -169,4 +180,4 @@ function apply({
 		})
 	}
 }
-export const CONQUEST = { apply, settle }
+export const CONQUEST = { apply, score, settle }

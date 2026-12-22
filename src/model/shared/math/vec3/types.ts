@@ -16,6 +16,12 @@ export interface RotateAboutParams {
 	angle: number
 }
 
+export interface SlerpParams {
+	from: Vec3
+	to: Vec3
+	fraction: number
+}
+
 export interface GreatCircleKmParams extends Vec3Pair {
 	radiusKm: number
 }

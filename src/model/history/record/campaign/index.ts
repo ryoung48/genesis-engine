@@ -1,9 +1,14 @@
+import { FLEETS } from "@/model/history/record/campaign/fleets"
+import type { FleetFrame } from "@/model/history/record/campaign/fleets/types"
+import { MARCH } from "@/model/history/record/campaign/march"
+import { RAIDS } from "@/model/history/record/campaign/raids"
 import type {
+	AboardParams,
 	AlliesParams,
 	ArmiesAtParams,
 	ArmyAlly,
 	ArmyFrame,
-	BackParams,
+	CampaignFrame,
 	CampaignGeometry,
 	Engagement,
 	EngagementsParams,
@@ -12,20 +17,20 @@ import type {
 	GeometryParams,
 	HomeParams,
 	LeadParams,
-	ProvinceVecParams,
 	RestParams,
+	Schedule,
+	ScheduleParams,
+	SideArmies,
 	SideParams,
 	SiegeEngagementParams,
-	SlerpParams,
+	Stand,
 	WarSide,
 } from "@/model/history/record/campaign/types"
 import type { BattleParticipant } from "@/model/history/record/types"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
-import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { VEC3 } from "@/model/shared/math/vec3"
-import type { Vec3 } from "@/model/shared/math/vec3/types"
+import { PROVINCE_LINKS } from "@/model/society/province-links"
 
-const HOLD_MS = 30 * STATE_CLOCK.dayMs
 const PHASE_MS = 30 * STATE_CLOCK.dayMs
 const FALLEN = new Set(["surrendered", "starved out", "betrayed", "stormed"])
 
@@ -35,42 +40,23 @@ function other(side: WarSide): WarSide {
 
 function geometry({ world, planetRadiusKm }: GeometryParams): CampaignGeometry {
 	const provinces = world.provinces
-	if (!provinces)
-		return {
-			xyz: new Float32Array(0),
-			adjOffset: new Int32Array(1),
-			adjList: new Int32Array(0),
-			planetRadiusKm,
-		}
-	const xyz = new Float32Array(provinces.count * 3)
-	for (let p = 0; p < provinces.count; p++) {
-		const region = provinces.seeds[p]
-		if (region < 0) continue
-		const v = VEC3.unit(VEC3.at({ xyz: world.mesh.r_xyz, cell: region }))
-		xyz.set(v, p * 3)
-	}
 	return {
-		xyz,
-		adjOffset: provinces.adjOffset,
-		adjList: provinces.adjList,
+		adjOffset: provinces?.adjOffset ?? new Int32Array(1),
+		adjList: provinces?.adjList ?? new Int32Array(0),
+		landLink: provinces
+			? PROVINCE_LINKS.byLand({
+					provinces,
+					regionAdjOffset: world.mesh.adjOffset,
+					regionAdjList: world.mesh.adjList,
+				})
+			: new Uint8Array(0),
+		seeds: provinces?.seeds ?? new Int32Array(0),
+		ports: world.settlementPortRegions ?? new Int32Array(0),
+		mesh: world.mesh,
+		isLand: world.isLand,
 		planetRadiusKm,
+		paths: new Map(),
 	}
-}
-
-function vec({ geometry: g, province }: ProvinceVecParams): Vec3 {
-	return VEC3.at({ xyz: g.xyz, cell: province })
-}
-
-function slerp({ from, to, fraction }: SlerpParams): Vec3 {
-	const angle = Math.acos(
-		Math.max(-1, Math.min(1, VEC3.dot({ a: from, b: to }))),
-	)
-	if (angle < 1e-9) return to
-	return VEC3.rotateAbout({
-		p: from,
-		axis: VEC3.unit(VEC3.cross({ a: from, b: to })),
-		angle: angle * fraction,
-	})
 }
 
 function lead({ war, side }: LeadParams): number {
@@ -122,8 +108,13 @@ function siegeEngagement({
 			: siege.outcome !== null && FALLEN.has(siege.outcome)
 				? initiative
 				: held,
+		brought: {
+			attacker: soldiers.attacker + losses.attacker,
+			defender: soldiers.defender + losses.defender,
+		},
 		soldiers,
 		losses,
+		crossing: siege.crossing,
 		field: Math.max(0, siege.fieldTroops - reliefLosses),
 		clashes,
 	}
@@ -136,19 +127,43 @@ function engagements({
 }: EngagementsParams): Engagement[] {
 	const list: Engagement[] = []
 	for (const battle of war.battles) {
-		if (battle.simulated === null || battle.simulated.kind === "naval") continue
+		if (battle.simulated === null) continue
+		const convoy = battle.simulated.naval?.convoy ?? null
+		if (battle.simulated.naval !== null && convoy === null) continue
 		const initiative: WarSide =
 			battle.attacker.countryId === attacker ? "attacker" : "defender"
 		const held = other(initiative)
 		const losses = { attacker: 0, defender: 0 }
+		const brought = { attacker: 0, defender: 0 }
+		if (convoy) {
+			losses[initiative] = convoy.drowned
+			brought[initiative] = convoy.aboard
+			const soldiers = { attacker: 0, defender: 0 }
+			soldiers[initiative] = Math.max(0, convoy.aboard - convoy.drowned)
+			list.push({
+				kind: "convoy",
+				timeMs: battle.timeMs,
+				endTimeMs: battle.timeMs,
+				site: convoy.landing,
+				initiative,
+				winner: convoy.through ? initiative : held,
+				brought,
+				soldiers,
+				losses,
+				crossing: convoy,
+				field: 0,
+				clashes: [{ timeMs: battle.timeMs, losses }],
+			})
+			continue
+		}
 		losses[initiative] = lost(battle.attacker)
 		losses[held] = lost(battle.defender)
-		const soldiers = { attacker: 0, defender: 0 }
-		soldiers[initiative] = Math.max(
-			0,
-			(battle.attackerDeployed ?? 0) - losses[initiative],
-		)
-		soldiers[held] = Math.max(0, (battle.defenderDeployed ?? 0) - losses[held])
+		brought[initiative] = battle.attackerDeployed ?? 0
+		brought[held] = battle.defenderDeployed ?? 0
+		const soldiers = {
+			attacker: Math.max(0, brought.attacker - losses.attacker),
+			defender: Math.max(0, brought.defender - losses.defender),
+		}
 		list.push({
 			kind: "battle",
 			timeMs: battle.timeMs,
@@ -156,8 +171,10 @@ function engagements({
 			site: battle.locationProvinceId,
 			initiative,
 			winner: battle.attackerWon ? initiative : held,
+			brought,
 			soldiers,
 			losses,
+			crossing: battle.simulated.crossing,
 			field: 0,
 			clashes: [{ timeMs: battle.timeMs, losses }],
 		})
@@ -167,26 +184,73 @@ function engagements({
 	return list.sort((a, b) => a.timeMs - b.timeMs)
 }
 
-function rest({ engagement, side, capital, geometry: g }: RestParams): Vec3 {
-	const site = vec({ geometry: g, province: engagement.site })
-	if (engagement.winner === side || capital < 0) return site
-	return back({ site: engagement.site, capital, geometry: g, leave: false })
+const anywhere = () => true
+
+function rest({ engagement, side, capital, geometry: g }: RestParams): Stand {
+	const { site, winner, initiative, crossing, kind } = engagement
+	if (winner === side) return { province: site, aboard: kind === "convoy" }
+	if (crossing && side === initiative)
+		return { province: crossing.embark, aboard: false }
+	return {
+		province:
+			capital < 0
+				? site
+				: MARCH.back({
+						site,
+						capital,
+						geometry: g,
+						leave: false,
+						open: anywhere,
+					}),
+		aboard: false,
+	}
 }
 
-function back({ site, capital, geometry: g, leave }: BackParams): Vec3 {
-	const at = vec({ geometry: g, province: site })
-	const home = capital >= 0 ? vec({ geometry: g, province: capital }) : at
-	let best = at
-	let bestDot = leave ? Number.NEGATIVE_INFINITY : VEC3.dot({ a: at, b: home })
-	for (let i = g.adjOffset[site]; i < g.adjOffset[site + 1]; i++) {
-		const candidate = vec({ geometry: g, province: g.adjList[i] })
-		const d = VEC3.dot({ a: candidate, b: home })
-		if (d > bestDot) {
-			bestDot = d
-			best = candidate
-		}
+// Leaves in time to arrive on the day of the engagement, or at once and in
+// haste when that day is too near.
+function schedule({
+	stand,
+	next,
+	side,
+	free,
+	techLevel,
+	geometry: g,
+}: ScheduleParams): Schedule {
+	const crossing = next.initiative === side ? next.crossing : null
+	const march = MARCH.plan({
+		geometry: g,
+		from: stand.province,
+		to: next.site,
+		aboard: stand.aboard,
+		crossing,
+		offshore: next.kind === "convoy",
+		techLevel,
+	})
+	const arriveMs = next.timeMs
+	const departMs = Math.min(
+		arriveMs,
+		Math.max(free, arriveMs - march.days * STATE_CLOCK.dayMs),
+	)
+	const at = (day: number) =>
+		departMs + (march.days > 0 ? (day / march.days) * (arriveMs - departMs) : 0)
+	const sea = march.knots.findIndex((knot) => knot.afloat)
+	const ashore = march.knots.findLast((knot) => knot.afloat)
+	return {
+		march,
+		departMs,
+		arriveMs,
+		convoying:
+			sea > 0 && ashore
+				? {
+						site: next.site,
+						quay: march.knots[sea - 1].cell,
+						embark: march.knots[sea].cell,
+						landing: ashore.cell,
+						boardMs: at(march.knots[sea - 1].day),
+						landMs: at(ashore.day),
+					}
+				: null,
 	}
-	return best
 }
 
 function home({ frame, nation }: HomeParams): number {
@@ -240,24 +304,35 @@ function sideArmy({
 	frame,
 	timeMs,
 	geometry: g,
-}: SideParams): ArmyFrame[] {
+}: SideParams): SideArmies {
 	const capital = home({ frame, nation })
 	const techLevel = capital >= 0 ? frame.provinceTechLevel[capital] : 0
 	const started =
 		war.events.find((e) => e.kind === "warStart" && e.nationId === nation)
 			?.timeMs ?? timeMs
-	const index = list.findLastIndex((e) => e.timeMs <= timeMs)
-	const current = index >= 0 ? list[index] : null
-	const next = list[index + 1] ?? null
+	const fought = list.filter((e) => e.brought[side] >= 1)
+	const index = fought.findLastIndex((e) => e.timeMs <= timeMs)
+	const current = index >= 0 ? fought[index] : null
+	const next = fought[index + 1] ?? null
 	const base = start >= 0 ? start : capital
-	if (base < 0 && !current) return []
+	if (base < 0 && !current) return { armies: [], convoying: null }
+	const stand = current
+		? rest({ engagement: current, side, capital, geometry: g })
+		: { province: base, aboard: false }
+	const place = (at: Stand) =>
+		VEC3.at({
+			xyz: g.mesh.r_xyz,
+			cell: at.aboard
+				? MARCH.harbour({ geometry: g, province: at.province })
+				: MARCH.seat({ geometry: g, province: at.province }),
+		})
 	const army: ArmyFrame = {
 		warId: war.id,
 		nation,
 		side,
-		state: "resting",
+		state: stand.aboard ? "sailing" : "resting",
 		role: "none",
-		position: base >= 0 ? vec({ geometry: g, province: base }) : [1, 0, 0],
+		position: place(stand),
 		soldiers:
 			current?.soldiers[side] ??
 			war.mobilization.find((m) => m.countryId === nation)?.troops ??
@@ -266,14 +341,15 @@ function sideArmy({
 		losses: 0,
 		phase: 0,
 		garrison: false,
+		afloat: stand.aboard,
 		rebel,
 		allies: backers,
 	}
 	let free = started
 	if (current) {
-		const site = vec({ geometry: g, province: current.site })
+		const site = place({ province: current.site, aboard: false })
 		const clash = current.clashes.findLast(
-			(c) => c.timeMs <= timeMs && timeMs < c.timeMs + HOLD_MS,
+			(c) => c.timeMs <= timeMs && timeMs < c.timeMs + MARCH.holdMs,
 		)
 		if (current.kind === "siege" && timeMs < current.endTimeMs) {
 			const garrison = side !== current.initiative
@@ -287,69 +363,130 @@ function sideArmy({
 				phase: Math.floor((timeMs - current.timeMs) / PHASE_MS) + 1,
 				garrison,
 			}
-			if (!garrison || current.field < 1) return [besieging]
-			return [
-				besieging,
-				{
-					...army,
-					position: back({
-						site: current.site,
-						capital,
-						geometry: g,
-						leave: true,
-					}),
-					soldiers: current.field,
-				},
-			]
+			if (!garrison || current.field < 1)
+				return { armies: [besieging], convoying: null }
+			return {
+				armies: [
+					besieging,
+					{
+						...army,
+						position: place({
+							province: MARCH.back({
+								site: current.site,
+								capital,
+								geometry: g,
+								leave: true,
+								open: anywhere,
+							}),
+							aboard: false,
+						}),
+						soldiers: current.field,
+					},
+				],
+				convoying: null,
+			}
 		}
 		if (current.kind === "battle" && clash)
-			return [
-				{
-					...army,
-					state: "fighting",
-					role: side === current.initiative ? "attacking" : "defending",
-					position: site,
-					site: current.site,
-					losses: clash.losses[side],
-				},
-			]
-		army.position = rest({ engagement: current, side, capital, geometry: g })
+			return {
+				armies: [
+					{
+						...army,
+						state: "fighting",
+						role: side === current.initiative ? "attacking" : "defending",
+						position: site,
+						site: current.site,
+						losses: clash.losses[side],
+					},
+				],
+				convoying: null,
+			}
+		if (current.kind === "convoy" && clash) {
+			return {
+				armies: [
+					{
+						...army,
+						state: "sailing",
+						role: "attacking",
+						afloat: true,
+						position: place({ province: current.site, aboard: true }),
+						site: current.site,
+						losses: clash.losses[side],
+					},
+				],
+				convoying: null,
+			}
+		}
 		free =
-			current.kind === "battle" ? current.timeMs + HOLD_MS : current.endTimeMs
+			current.kind === "siege"
+				? current.endTimeMs
+				: current.timeMs + MARCH.holdMs
 	}
-	if (!next) return [army]
-	const to = vec({ geometry: g, province: next.site })
-	const days = TECH_EFFECTS.marchDays({
-		distanceKm: VEC3.greatCircleKm({
-			a: army.position,
-			b: to,
-			radiusKm: g.planetRadiusKm,
-		}),
+	if (!next) return { armies: [army], convoying: null }
+	const { march, departMs, arriveMs, convoying } = schedule({
+		stand,
+		next,
+		side,
+		free,
 		techLevel,
+		geometry: g,
 	})
-	const depart = Math.max(free, next.timeMs - days * STATE_CLOCK.dayMs)
-	if (timeMs < depart || next.timeMs <= depart) return [army]
-	const from = army.position
-	return [
-		{
-			...army,
-			state: "marching",
-			position: slerp({
-				from,
-				to,
-				fraction: (timeMs - depart) / (next.timeMs - depart),
-			}),
-		},
-	]
+	if (timeMs < departMs || arriveMs <= departMs)
+		return { armies: [army], convoying }
+	const { position, afloat } = MARCH.locate({
+		geometry: g,
+		march,
+		day: (march.days * (timeMs - departMs)) / (arriveMs - departMs),
+	})
+	return {
+		armies: [
+			{
+				...army,
+				state: afloat ? "sailing" : "marching",
+				soldiers: march.knots.some((knot) => knot.afloat)
+					? next.brought[side]
+					: army.soldiers,
+				position,
+				afloat,
+			},
+		],
+		convoying,
+	}
 }
 
-function armiesAt({
+// An army at sea shares its fleet's battle off the coast it is bound for, and
+// waits on the quay while its fleet is anywhere else.
+function aboard({
+	army,
+	fleet,
+	convoying,
+	geometry: g,
+}: AboardParams): ArmyFrame {
+	if (!army.afloat || army.site >= 0 || !convoying) return army
+	if (fleet?.state === "sailing") return army
+	if (fleet?.state === "fighting" && fleet.site === convoying.site)
+		return {
+			...army,
+			position: fleet.position,
+			site: fleet.site,
+			role: fleet.role,
+		}
+	return {
+		...army,
+		state: "resting",
+		afloat: false,
+		position: VEC3.at({ xyz: g.mesh.r_xyz, cell: convoying.quay }),
+	}
+}
+
+function at({
 	wars,
+	raids,
 	frame,
 	timeMs,
 	geometry: g,
-}: ArmiesAtParams): ArmyFrame[] {
+}: ArmiesAtParams): CampaignFrame {
 	const armies: ArmyFrame[] = []
+	const fleets: FleetFrame[] = []
 	for (const { id, attackers, defenders, rebels } of frame.wars) {
 		const war = wars[id]
 		if (!war) continue
@@ -392,10 +529,32 @@ function armiesAt({
 				timeMs,
 				geometry: g,
 			})
-			armies.push(...sides)
+			const [army, ...field] = sides.armies
+			const fleet = FLEETS.at({
+				war,
+				attacker,
+				side,
+				nation,
+				rebel: rebels.includes(nation),
+				convoying: sides.convoying,
+				army: army ?? null,
+				techLevel: frame.provinceTechLevel[home({ frame, nation })] ?? 0,
+				timeMs,
+				geometry: g,
+			})
+			if (army)
+				armies.push(
+					aboard({ army, fleet, convoying: sides.convoying, geometry: g }),
+				)
+			armies.push(...field)
+			if (fleet) fleets.push(fleet)
 		}
 	}
-	return armies
+	return {
+		armies,
+		fleets,
+		raids: RAIDS.at({ raids, frame, timeMs, geometry: g }),
+	}
 }
 
-export const CAMPAIGN = { armiesAt, geometry }
+export const CAMPAIGN = { at, geometry }

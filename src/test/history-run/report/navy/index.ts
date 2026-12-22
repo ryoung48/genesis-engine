@@ -36,6 +36,10 @@ function tracker(): NavyTracker {
 			shipsLost: 0,
 			crewDeaths: 0,
 			reachViolations: 0,
+			crossings: 0,
+			intercepted: 0,
+			turnedBack: 0,
+			drowned: 0,
 		},
 	}
 }
@@ -280,6 +284,12 @@ function summarize({
 		decommissions: totals.decommissions - current.totals.decommissions,
 		reachViolations: totals.reachViolations - current.totals.reachViolations,
 		blockades,
+		crossings: {
+			attempted: totals.crossings - current.totals.crossings,
+			intercepted: totals.intercepted - current.totals.intercepted,
+			turnedBack: totals.turnedBack - current.totals.turnedBack,
+			drowned: totals.drowned - current.totals.drowned,
+		},
 	}
 	current.totals = { ...totals }
 	return report
@@ -287,11 +297,11 @@ function summarize({
 
 function log({ reports, log: write }: NavyLogParams): void {
 	write(
-		"period      navy share mean/p50/p90  realms with ships  ships p50/p90  largest  top5 ships  top5 navy share  coastal w/ ships  upkeep/revenue  engagements  of battles  ships lost  crew deaths  port sieges  supplied start  decommissions  reach violations  blockades imposed/broken",
+		"period      navy share mean/p50/p90  realms with ships  ships p50/p90  largest  top5 ships  top5 navy share  coastal w/ ships  upkeep/revenue  engagements  of battles  ships lost  crew deaths  port sieges  supplied start  decommissions  reach violations  blockades imposed/broken  crossings/intercepted/turned back  drowned",
 	)
 	for (const { from, to, navy: n } of reports)
 		write(
-			`${`${from}-${to}`.padEnd(11)} ${`${(100 * n.share.mean).toFixed(1)}%/${(100 * n.share.p50).toFixed(1)}%/${(100 * n.share.p90).toFixed(1)}%`.padStart(24)} ${`${(100 * n.realmsWithShips).toFixed(1)}%`.padStart(18)} ${`${n.ships.p50}/${n.ships.p90}`.padStart(14)} ${String(n.largestFleet).padStart(8)} ${`${(100 * n.top5ShipShare).toFixed(0)}%`.padStart(11)} ${`${(100 * n.top5NavalShare).toFixed(0)}%`.padStart(16)} ${`${(100 * n.coastalWithShips).toFixed(0)}%`.padStart(17)} ${`${(100 * n.upkeepShareOfRevenue).toFixed(2)}%`.padStart(15)} ${String(n.engagements.count).padStart(12)} ${`${(100 * n.engagements.shareOfBattles).toFixed(1)}%`.padStart(11)} ${String(n.shipsLost).padStart(11)} ${n.crewDeaths.toFixed(0).padStart(12)} ${String(n.portSieges.count).padStart(12)} ${`${(100 * n.portSieges.startedSuppliedShare).toFixed(0)}%`.padStart(15)} ${String(n.decommissions).padStart(14)} ${String(n.reachViolations).padStart(17)} ${`${n.blockades.imposed.successful}/${n.blockades.imposed.attempted} ${n.blockades.broken.successful}/${n.blockades.broken.attempted}`.padStart(25)}`,
+			`${`${from}-${to}`.padEnd(11)} ${`${(100 * n.share.mean).toFixed(1)}%/${(100 * n.share.p50).toFixed(1)}%/${(100 * n.share.p90).toFixed(1)}%`.padStart(24)} ${`${(100 * n.realmsWithShips).toFixed(1)}%`.padStart(18)} ${`${n.ships.p50}/${n.ships.p90}`.padStart(14)} ${String(n.largestFleet).padStart(8)} ${`${(100 * n.top5ShipShare).toFixed(0)}%`.padStart(11)} ${`${(100 * n.top5NavalShare).toFixed(0)}%`.padStart(16)} ${`${(100 * n.coastalWithShips).toFixed(0)}%`.padStart(17)} ${`${(100 * n.upkeepShareOfRevenue).toFixed(2)}%`.padStart(15)} ${String(n.engagements.count).padStart(12)} ${`${(100 * n.engagements.shareOfBattles).toFixed(1)}%`.padStart(11)} ${String(n.shipsLost).padStart(11)} ${n.crewDeaths.toFixed(0).padStart(12)} ${String(n.portSieges.count).padStart(12)} ${`${(100 * n.portSieges.startedSuppliedShare).toFixed(0)}%`.padStart(15)} ${String(n.decommissions).padStart(14)} ${String(n.reachViolations).padStart(17)} ${`${n.blockades.imposed.successful}/${n.blockades.imposed.attempted} ${n.blockades.broken.successful}/${n.blockades.broken.attempted}`.padStart(25)} ${`${n.crossings.attempted}/${n.crossings.intercepted}/${n.crossings.turnedBack}`.padStart(34)} ${n.crossings.drowned.toFixed(0).padStart(8)}`,
 		)
 }
 

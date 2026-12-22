@@ -22,7 +22,14 @@ function fixture(): void {
 	;({ state, war, caps } = SIEGE_FIXTURE.create())
 }
 function start(): Siege {
-	const siege = SIEGE_FIXTURE.regulars({ state, war, attacker: 0, province: 1 })
+	const siege = SIEGE_FIXTURE.regulars({
+		state,
+		war,
+		attacker: 0,
+		province: 1,
+		embark: -1,
+		landing: -1,
+	})
 	SIEGE.begin({ state, war, siege })
 	return siege
 }
@@ -104,10 +111,10 @@ describe("siege phases", () => {
 		expect(siege.shortages).toEqual([])
 	})
 	it("moves the war's front to the besieged province", () => {
-		expect(war.front).toBe(-1)
+		expect(war.camps.attacker).toBe(-1)
 		state.time += 86400000
 		start()
-		expect(war.front).toBe(1)
+		expect(war.camps.attacker).toBe(1)
 		expect(war.frontTime).toBe(state.time)
 	})
 	it("does not repeat a shortage and counts unlogged stalemate phases", () => {
@@ -262,12 +269,15 @@ describe("siege phases", () => {
 				war,
 				side: "defender",
 				excluded: siege.garrison,
+				site: -1,
 			}).members[0].soldiers,
 		).toBe(9900)
 		const physical = MILITARY.deploymentData({
 			state,
 			war,
 			attackerSide: "defender",
+			site: -1,
+			present: { attacker: 0, defender: 0 },
 		})
 		expect(physical.deployedTroops).toEqual([10000, 200])
 		MILITARY.mobilize({ state, war })
@@ -275,7 +285,14 @@ describe("siege phases", () => {
 	})
 	it("arms a tenth of an invaded town beside its regular garrison", () => {
 		state.armyCurrent[0] = 5000
-		const siege = SIEGE.prepare({ state, war, attacker: 0, province: 1 })!
+		const siege = SIEGE.prepare({
+			state,
+			war,
+			attacker: 0,
+			province: 1,
+			embark: -1,
+			landing: -1,
+		})!
 		expect(siege.garrison).toEqual({ 1: 100 })
 		expect(siege.militia).toBe(500)
 		expect(siege.startGarrison).toBe(600)
@@ -294,7 +311,14 @@ describe("siege phases", () => {
 	})
 	it("charges militia losses to the town and regular losses to the army", () => {
 		state.armyCurrent[0] = 5000
-		const siege = SIEGE.prepare({ state, war, attacker: 0, province: 1 })!
+		const siege = SIEGE.prepare({
+			state,
+			war,
+			attacker: 0,
+			province: 1,
+			embark: -1,
+			landing: -1,
+		})!
 		const lost = SIEGE_TROOPS.lose({
 			state,
 			war,
@@ -318,7 +342,14 @@ describe("siege phases", () => {
 		state.armyCurrent[1] = 1000
 		state.occupationCurrent[1] = 0
 		war.occupied.push(1)
-		const siege = SIEGE.prepare({ state, war, attacker: 1, province: 1 })!
+		const siege = SIEGE.prepare({
+			state,
+			war,
+			attacker: 1,
+			province: 1,
+			embark: -1,
+			landing: -1,
+		})!
 		expect(siege.besiegerSide).toBe("defender")
 		expect(siege.militia).toBe(0)
 		SIEGE.begin({ state, war, siege })
@@ -545,12 +576,14 @@ describe("battle kinds and shared resolver", () => {
 			war,
 			side: "attacker",
 			excluded: {},
+			site: -1,
 		})
 		const defenders = MILITARY.coalition({
 			state,
 			war,
 			side: "defender",
 			excluded: {},
+			site: -1,
 		})
 		const before = state.armyCurrent.slice()
 		const pure = MILITARY.clash({
@@ -568,6 +601,7 @@ describe("battle kinds and shared resolver", () => {
 			state,
 			war,
 			eventAttacker: 0,
+			site: -1,
 			attackerMultiplier: 1,
 			defenderMultiplier: 1.35,
 			rng: HISTORY_RNG.createHistoryRng(2025),
