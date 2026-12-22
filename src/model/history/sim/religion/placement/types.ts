@@ -25,6 +25,13 @@ export interface PlaceReligionsParams {
 	seed: number
 }
 
+export interface ConvertedForagersParams {
+	foraging: Uint8Array
+	cultures: Pick<GenesisPartition, "assignment">
+	leaderLevel: number
+	seed: number
+}
+
 export interface SettleReligionsParams {
 	assignment: Int32Array
 	sources: Int32Array
@@ -49,6 +56,8 @@ export interface ReligionPlacementDiagnostics {
 	folkCount: number
 	cost: Float64Array
 	foragerCrossed: Int32Array
+	// Forager provinces whose people took a founded faith.
+	foragerConverted: Int32Array
 }
 
 export interface ReligionPlacement {
