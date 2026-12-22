@@ -54,7 +54,7 @@ function strait(): void {
 }
 
 function route() {
-	return PASSAGE.warRoutes({ state, war, from: 0, targets: [1] }).get(1)
+	return PASSAGE.route({ state, war, from: 0, target: 1 })
 }
 
 function carried(side: "attacker" | "defender", site: number): number {
@@ -106,6 +106,24 @@ describe("routes", () => {
 		expect(route()).toBeNull()
 		expect(carried("attacker", 1)).toBe(0)
 	})
+	it("sets out from a capital its side no longer holds", () => {
+		state.stateless[2] = 1
+		state.sovereignCurrent[0] = 2
+		expect(route()).toMatchObject({ landKm: 360, embark: -1 })
+	})
+	it("follows land that changes hands and back", () => {
+		expect(route()).toMatchObject({ landKm: 0 })
+		for (const [holder, landKm] of [
+			[1, 360],
+			[2, 0],
+			[0, 360],
+			[2, 0],
+		]) {
+			state.sovereignCurrent[2] = holder
+			state.hierarchyVersion++
+			expect(route()).toMatchObject({ landKm })
+		}
+	})
 	it("adds loading, sailing and landing to the days on the road", () => {
 		const passage = route()
 		if (!passage) throw new Error("no route")
@@ -134,6 +152,7 @@ describe("lift", () => {
 		state.shipsCurrent[0] = 4
 		expect(PASSAGE.reach({ state, nation: 0, other: 1 })).toBe(4 * CREW)
 		state.stateless[2] = 1
+		state.hierarchyVersion++
 		expect(PASSAGE.reach({ state, nation: 0, other: 1 })).toBe(
 			Number.POSITIVE_INFINITY,
 		)

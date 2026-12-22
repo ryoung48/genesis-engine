@@ -44,6 +44,11 @@ export interface InterceptedParams {
 	rng: SharedRng
 }
 
+export interface CampParams {
+	war: War
+	side: WarSide
+}
+
 export interface ReachableParams {
 	state: HistoryState
 	war: War

@@ -18,31 +18,92 @@ export interface Landing {
 	province: number
 }
 
-export interface PassageCache {
-	hierarchyVersion: number
-	participants: War["participants"]
-	routes: Map<number, Map<number, Passage | null>>
-}
-
-export interface RoutesParams {
+export interface OriginParams {
 	state: HistoryState
 	from: number
-	targets: readonly number[]
 	// Realms whose land may be crossed; stateless land always may.
 	holders: ReadonlySet<number>
-	// Whether to stop at the nearest target instead of reaching all of them.
-	nearest: boolean
 }
 
-export interface SearchParams extends RoutesParams {
+export interface Stop {
+	province: number
+	passage: Passage
+}
+
+// Places reached when ships may be used, nearest first, and the walk that
+// finds the rest once something needs them.
+export interface SeaFrontier {
+	settled: Stop[]
+	ahead: Generator<Stop, null>
+}
+
+// Land borders between habitable provinces.
+export interface LandLinks {
+	offset: Int32Array
+	list: Int32Array
+}
+
+// Contiguous land under one realm, or under none.
+export interface Regions {
+	hierarchyVersion: number
+	// Realm holding each province, and each region; -1 for stateless land.
+	holderOf: Int32Array
+	holder: number[]
+	// Region of each province; -1 for desolate land.
+	of: Int32Array
+	members: number[][]
+	neighbors: Set<number>[]
+}
+
+export interface RegroupParams {
+	regions: Regions
+	links: LandLinks
+	pending: readonly number[]
+}
+
+export interface Exploration extends OriginParams {
+	// Regions reached on foot.
+	land: ReadonlySet<number>
+	sea: SeaFrontier
+	// Land passages measured so far, by target.
+	routes: Map<number, Passage>
+}
+
+export interface PassageCache {
+	hierarchyVersion: number
+	participants: War["participants"] | null
+	byOrigin: Map<number, Exploration>
+}
+
+export interface ExplorationsParams {
+	state: HistoryState
+	owner: HistoryState | War
+	participants: War["participants"] | null
+}
+
+export interface PassableParams {
+	state: HistoryState
+	holders: ReadonlySet<number>
+	province: number
+}
+
+export interface WalkParams extends OriginParams {
 	afloat: boolean
 }
 
-export interface WarRoutesParams {
+export interface FirstBySeaParams {
+	exploration: Exploration
+	wanted: (province: number) => boolean
+}
+
+export interface WarOriginParams {
 	state: HistoryState
 	war: War
 	from: number
-	targets: readonly number[]
+}
+
+export interface RouteParams extends WarOriginParams {
+	target: number
 }
 
 export interface BetweenParams {
@@ -70,8 +131,9 @@ export interface CarriedParams extends SideParams {
 	site: number
 }
 
-export interface UsableParams extends SideParams {
-	passage: Passage | null
+export interface ReachesParams extends SideParams {
+	from: number
+	target: number
 }
 
 export interface NationLiftParams {

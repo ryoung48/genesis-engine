@@ -4,6 +4,7 @@ import { BATTLE_KIND } from "@/model/history/sim/engine/events/battle/kind"
 import type {
 	ArrivalParams,
 	BattleTarget,
+	CampParams,
 	FindInvasionTargetParams,
 	FindReconquestTargetParams,
 	InterceptedParams,
@@ -29,23 +30,18 @@ const INTERCEPTION_CHANCE = 0.5
 
 // The provinces a side's army can get to from where it stands: on foot, or
 // aboard a fleet that reaches the ocean between.
-function reachable({
-	state,
-	war,
-	side,
-	provinces,
-}: ReachableParams): Reachable[] {
+function reachable({ state, war, side, provinces }: ReachableParams): number[] {
+	const from = camp({ war, side })
+	return provinces.filter(
+		(target) =>
+			PASSAGE.reaches({ state, war, side, from, target }) &&
+			PASSAGE.carried({ state, war, side, site: target }) > 0,
+	)
+}
+
+function camp({ war, side }: CampParams): number {
 	const home = side === "attacker" ? war.attacker : war.defender
-	const from = war.camps[side] < 0 ? home : war.camps[side]
-	const routes = PASSAGE.warRoutes({ state, war, from, targets: provinces })
-	return provinces.flatMap((province) => {
-		const passage = routes.get(province) ?? null
-		return passage &&
-			PASSAGE.usable({ state, war, side, passage }) &&
-			PASSAGE.carried({ state, war, side, site: province }) > 0
-			? [{ province, passage }]
-			: []
-	})
+	return war.camps[side] < 0 ? home : war.camps[side]
 }
 
 function intercepted({
@@ -86,7 +82,7 @@ function findInvasionTarget({
 	state,
 	war,
 	rng,
-}: FindInvasionTargetParams): Reachable | null {
+}: FindInvasionTargetParams): number | null {
 	const attackerProvinces = STATE.getNationProvinces({
 		state,
 		root: war.attacker,
@@ -105,31 +101,30 @@ function findInvasionTarget({
 		return neighbors.some((nb) => attackerTerritory.has(nb))
 	})
 
-	const routes = new Map(
-		reachable({ state, war, side: "attacker", provinces: bordering }).map(
-			(entry) => [entry.province, entry],
-		),
-	)
-	const pick = (p: number) => routes.get(p) ?? null
-	const candidates = [...routes.keys()]
+	const candidates = reachable({
+		state,
+		war,
+		side: "attacker",
+		provinces: bordering,
+	})
 	if (candidates.length === 0) return null
-	if (war.landing && routes.has(war.landing.province))
-		return pick(war.landing.province)
-	const camp = war.camps.attacker
-	if (camp < 0) return pick(rng.shuffle(candidates)[0])
-	const beside = new Set(STATE.getProvinceNeighbors({ state, p: camp }))
+	if (war.landing && candidates.includes(war.landing.province))
+		return war.landing.province
+	const from = war.camps.attacker
+	if (from < 0) return rng.shuffle(candidates)[0]
+	const beside = new Set(STATE.getProvinceNeighbors({ state, p: from }))
 	const adjacent = candidates.filter((p) => beside.has(p))
-	if (adjacent.length > 0) return pick(rng.shuffle(adjacent)[0])
+	if (adjacent.length > 0) return rng.shuffle(adjacent)[0]
 	let nearest = candidates[0]
 	let best = Number.POSITIVE_INFINITY
 	for (const p of candidates) {
-		const distance = STATE.provinceDistanceSq({ state, a: camp, b: p })
+		const distance = STATE.provinceDistanceSq({ state, a: from, b: p })
 		if (distance < best) {
 			best = distance
 			nearest = p
 		}
 	}
-	return pick(nearest)
+	return nearest
 }
 
 function arrival({ state, war, attacker, passage }: ArrivalParams): number {
@@ -145,7 +140,7 @@ function arrival({ state, war, attacker, passage }: ArrivalParams): number {
 function findReconquestTarget({
 	state,
 	war,
-}: FindReconquestTargetParams): Reachable | null {
+}: FindReconquestTargetParams): number | null {
 	const covered = new Set(STATE.occupiedLand({ state, war }))
 	return (
 		reachable({
@@ -168,9 +163,14 @@ function targetFor({
 	attacker,
 	rng,
 }: ResolveTargetParams): Reachable | null {
-	return attacker === war.attacker
+	const invading = attacker === war.attacker
+	const province = invading
 		? findInvasionTarget({ state, war, rng })
 		: findReconquestTarget({ state, war })
+	if (province === null) return null
+	const from = camp({ war, side: invading ? "attacker" : "defender" })
+	const passage = PASSAGE.route({ state, war, from, target: province })
+	return passage && { province, passage }
 }
 
 // Occupation and sovereignty can change between queueing and fighting, so the

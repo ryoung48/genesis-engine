@@ -7,23 +7,32 @@ import type {
 	BetweenParams,
 	CarriedParams,
 	DaysParams,
+	Exploration,
+	ExplorationsParams,
+	FirstBySeaParams,
 	FleetParams,
+	LandLinks,
 	LinkParams,
 	NationLiftParams,
 	NavalBase,
 	NearestPortParams,
+	OriginParams,
+	PassableParams,
 	Passage,
 	PassageCache,
-	RoutesParams,
-	SearchParams,
+	ReachesParams,
+	Regions,
+	RegroupParams,
+	RouteParams,
 	SideFleet,
 	SideParams,
-	UsableParams,
-	WarRoutesParams,
+	Stop,
+	WalkParams,
+	WarOriginParams,
 } from "@/model/history/sim/engine/military/passage/types"
 import type { CoalitionMember } from "@/model/history/sim/engine/military/types"
 import { STATE } from "@/model/history/sim/engine/state"
-import type { War } from "@/model/history/sim/engine/state/types"
+import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { PriorityHeap } from "@/model/shared/min-heap"
 
@@ -38,7 +47,9 @@ const START: Passage = {
 	waterBody: -1,
 }
 
-const cache = new WeakMap<War, PassageCache>()
+const cache = new WeakMap<HistoryState | War, PassageCache>()
+const landLinkCache = new WeakMap<HistoryState, LandLinks>()
+const regionCache = new WeakMap<HistoryState, Regions>()
 
 function days({ passage, techLevel }: DaysParams): number {
 	return (
@@ -56,28 +67,30 @@ function oceanOf({ state, link, from }: LinkParams): number {
 		: -1
 }
 
-function search({
+// Neutral land can be reached but not crossed.
+function passable({ state, holders, province }: PassableParams): boolean {
+	return (
+		state.stateless[province] === 1 ||
+		holders.has(state.sovereignCurrent[province])
+	)
+}
+
+function* walk({
 	state,
 	from,
-	targets,
 	holders,
-	nearest,
 	afloat,
-}: SearchParams): Map<number, Passage> {
-	const wanted = new Set(targets)
-	const found = new Map<number, Passage>()
+}: WalkParams): Generator<Stop, null> {
 	const settled = new Set<number>()
 	const best = new Map<number, number>([[from, 0]])
-	const heap = new PriorityHeap<{ province: number; passage: Passage }>()
+	const heap = new PriorityHeap<Stop>()
 	heap.push(0, { province: from, passage: START })
 	for (let top = heap.pop(); top; top = heap.pop()) {
 		const { province, passage } = top.value
 		if (settled.has(province)) continue
 		settled.add(province)
-		if (wanted.has(province)) {
-			found.set(province, passage)
-			if (nearest || found.size === wanted.size) break
-		}
+		yield top.value
+		if (province !== from && !passable({ state, holders, province })) continue
 		for (
 			let link = state.provinceAdjOffset[province];
 			link < state.provinceAdjOffset[province + 1];
@@ -85,8 +98,6 @@ function search({
 		) {
 			const next = state.provinceAdjList[link]
 			if (settled.has(next) || state.desolate[next]) continue
-			if (!state.stateless[next] && !holders.has(state.sovereignCurrent[next]))
-				continue
 			const byLand = state.provinceLandLink[link] === 1
 			const waterBody =
 				byLand || !afloat ? -1 : oceanOf({ state, link, from: province })
@@ -108,84 +119,230 @@ function search({
 			heap.push(cost, { province: next, passage: step })
 		}
 	}
-	return found
+	return null
 }
 
-// Armies walk wherever they can; only what no land route reaches is crossed to.
-function routes(params: RoutesParams): Map<number, Passage> {
-	DERIVE.ensureHierarchyClean(params.state)
-	const found = search({ ...params, afloat: false })
-	const missing = params.targets.filter((target) => !found.has(target))
-	if (missing.length === 0 || (params.nearest && found.size > 0)) return found
-	for (const [target, passage] of search({
-		...params,
-		targets: missing,
-		afloat: true,
-	}))
-		found.set(target, passage)
-	return found
+function landLinksOf(state: HistoryState): LandLinks {
+	const known = landLinkCache.get(state)
+	if (known) return known
+	const offset = new Int32Array(state.P + 1)
+	const list: number[] = []
+	for (let p = 0; p < state.P; p++) {
+		if (!state.desolate[p])
+			for (const next of STATE.landNeighbors({ state, p }))
+				if (!state.desolate[next]) list.push(next)
+		offset[p + 1] = list.length
+	}
+	const links = { offset, list: Int32Array.from(list) }
+	landLinkCache.set(state, links)
+	return links
 }
 
-function warRoutes({
-	state,
-	war,
-	from,
-	targets,
-}: WarRoutesParams): Map<number, Passage | null> {
+function regroup({ regions, links, pending }: RegroupParams): void {
+	const { holderOf, of, holder, members, neighbors } = regions
+	for (const p of pending) of[p] = -1
+	for (const start of pending) {
+		if (of[start] >= 0) continue
+		const region = holder.length
+		const own = holderOf[start]
+		const group = [start]
+		const beside = new Set<number>()
+		holder.push(own)
+		members.push(group)
+		neighbors.push(beside)
+		of[start] = region
+		for (const p of group) {
+			for (let link = links.offset[p]; link < links.offset[p + 1]; link++) {
+				const next = links.list[link]
+				const other = of[next]
+				if (other === region) continue
+				if (other >= 0) {
+					beside.add(other)
+					neighbors[other].add(region)
+				} else if (holderOf[next] === own) {
+					of[next] = region
+					group.push(next)
+				}
+			}
+		}
+	}
+}
+
+// Few provinces change hands at a time, so only the regions they leave or
+// join are grouped again.
+function regionsOf(state: HistoryState): Regions {
 	DERIVE.ensureHierarchyClean(state)
-	let entry = cache.get(war)
+	const { P, stateless, sovereignCurrent, desolate, hierarchyVersion } = state
+	const links = landLinksOf(state)
+	let regions = regionCache.get(state)
+	if (regions?.hierarchyVersion === hierarchyVersion) return regions
+	const pending: number[] = []
+	if (!regions) {
+		regions = {
+			hierarchyVersion,
+			holderOf: new Int32Array(P),
+			of: new Int32Array(P).fill(-1),
+			holder: [],
+			members: [],
+			neighbors: [],
+		}
+		regionCache.set(state, regions)
+		for (let p = 0; p < P; p++) {
+			regions.holderOf[p] = stateless[p] ? -1 : sovereignCurrent[p]
+			if (!desolate[p]) pending.push(p)
+		}
+	} else {
+		const { holderOf, of, members, neighbors } = regions
+		const changed: number[] = []
+		for (let p = 0; p < P; p++) {
+			const holder = stateless[p] ? -1 : sovereignCurrent[p]
+			if (holder === holderOf[p]) continue
+			holderOf[p] = holder
+			if (!desolate[p]) changed.push(p)
+		}
+		const stale = new Set<number>()
+		for (const p of changed) {
+			stale.add(of[p])
+			for (let link = links.offset[p]; link < links.offset[p + 1]; link++) {
+				const next = links.list[link]
+				if (holderOf[next] === holderOf[p]) stale.add(of[next])
+			}
+		}
+		for (const region of stale) {
+			for (const next of neighbors[region]) neighbors[next].delete(region)
+			for (const p of members[region]) pending.push(p)
+			neighbors[region].clear()
+			members[region] = []
+		}
+		regions.hierarchyVersion = hierarchyVersion
+	}
+	regroup({ regions, links, pending })
+	return regions
+}
+
+function onFoot({ state, from, holders }: OriginParams): Set<number> {
+	const { of, holder, neighbors } = regionsOf(state)
+	const reached = new Set<number>()
+	if (passable({ state, holders, province: from })) reached.add(of[from])
+	else
+		for (const next of STATE.landNeighbors({ state, p: from }))
+			if (!state.desolate[next]) reached.add(of[next])
+	for (const region of reached)
+		if (holder[region] < 0 || holders.has(holder[region]))
+			for (const next of neighbors[region]) reached.add(next)
+	return reached
+}
+
+function explore(origin: OriginParams): Exploration {
+	return {
+		...origin,
+		land: onFoot(origin),
+		sea: { settled: [], ahead: walk({ ...origin, afloat: true }) },
+		routes: new Map(),
+	}
+}
+
+// The first place reached, by land or sea, that is wanted.
+function firstBySea({ exploration, wanted }: FirstBySeaParams): Passage | null {
+	const { settled, ahead } = exploration.sea
+	const known = settled.find(({ province }) => wanted(province))
+	if (known) return known.passage
+	for (let stop = ahead.next().value; stop; stop = ahead.next().value) {
+		settled.push(stop)
+		if (wanted(stop.province)) return stop.passage
+	}
+	return null
+}
+
+function explorations({
+	state,
+	owner,
+	participants,
+}: ExplorationsParams): Map<number, Exploration> {
+	DERIVE.ensureHierarchyClean(state)
+	let entry = cache.get(owner)
 	if (
 		!entry ||
 		entry.hierarchyVersion !== state.hierarchyVersion ||
-		entry.participants !== war.participants
+		entry.participants !== participants
 	) {
 		entry = {
 			hierarchyVersion: state.hierarchyVersion,
-			participants: war.participants,
-			routes: new Map(),
+			participants,
+			byOrigin: new Map(),
 		}
-		cache.set(war, entry)
+		cache.set(owner, entry)
 	}
-	let known = entry.routes.get(from)
-	if (!known) {
-		known = new Map()
-		entry.routes.set(from, known)
-	}
-	const missing = targets.filter((target) => !known.has(target))
-	if (missing.length > 0) {
-		const found = routes({
+	return entry.byOrigin
+}
+
+function warExploration({ state, war, from }: WarOriginParams): Exploration {
+	const known = explorations({
+		state,
+		owner: war,
+		participants: war.participants,
+	})
+	let exploration = known.get(from)
+	if (!exploration) {
+		exploration = explore({
 			state,
 			from,
-			targets: missing,
 			holders: new Set([
 				war.attacker,
 				war.defender,
 				...Object.keys(war.participants).map(Number),
 			]),
-			nearest: false,
 		})
-		for (const target of missing) known.set(target, found.get(target) ?? null)
+		known.set(from, exploration)
 	}
-	return known
+	return exploration
 }
 
-function between({ state, nation, other }: BetweenParams): Passage | null {
-	const [passage] = routes({
-		state,
-		from: nation,
-		targets: STATE.getNationProvinces({ state, root: other }),
-		holders: new Set([nation, other]),
-		nearest: true,
-	}).values()
-	return passage ?? null
+// The ocean last crossed to a province: -1 on foot, null when out of reach.
+// Armies walk wherever they can; only what no land route reaches is crossed to.
+function access({ state, war, from, target }: RouteParams): number | null {
+	if (target === from) return -1
+	const exploration = warExploration({ state, war, from })
+	if (!passable({ state, holders: exploration.holders, province: target }))
+		return null
+	if (exploration.land.has(regionsOf(state).of[target])) return -1
+	const passage = firstBySea({ exploration, wanted: (p) => p === target })
+	return passage && passage.waterBody
+}
+
+function route({ state, war, from, target }: RouteParams): Passage | null {
+	const waterBody = access({ state, war, from, target })
+	if (waterBody === null) return null
+	const exploration = warExploration({ state, war, from })
+	if (waterBody >= 0)
+		return firstBySea({ exploration, wanted: (p) => p === target })
+	const known = exploration.routes.get(target)
+	if (known) return known
+	for (const { province, passage } of walk({ ...exploration, afloat: false })) {
+		if (province !== target) continue
+		exploration.routes.set(target, passage)
+		return passage
+	}
+	return null
 }
 
 // The most soldiers a realm could bring against another from its capital.
 function reach({ state, nation, other }: BetweenParams): number {
-	const passage = between({ state, nation, other })
-	if (passage === null) return 0
-	return passage.embark < 0
-		? Number.POSITIVE_INFINITY
+	const known = explorations({ state, owner: state, participants: null })
+	let exploration = known.get(nation)
+	if (!exploration) {
+		exploration = explore({ state, from: nation, holders: new Set([nation]) })
+		known.set(nation, exploration)
+	}
+	const { holder } = regionsOf(state)
+	for (const region of exploration.land)
+		if (holder[region] === other) return Number.POSITIVE_INFINITY
+	const passage = firstBySea({
+		exploration,
+		wanted: (p) => !state.stateless[p] && state.sovereignCurrent[p] === other,
+	})
+	return passage === null
+		? 0
 		: nationLift({ state, nation, waterBody: passage.waterBody })
 }
 
@@ -221,11 +378,12 @@ function nationLift({ state, nation, waterBody }: NationLiftParams): number {
 		: 0
 }
 
-function usable({ passage, ...params }: UsableParams): boolean {
+// Whether a side can get from one province to another, on foot or by fleet.
+function reaches({ state, war, side, from, target }: ReachesParams): boolean {
+	const waterBody = access({ state, war, from, target })
 	return (
-		passage !== null &&
-		(passage.embark < 0 ||
-			lift({ ...params, waterBody: passage.waterBody }) > 0)
+		waterBody !== null &&
+		(waterBody < 0 || lift({ state, war, side, waterBody }) > 0)
 	)
 }
 
@@ -234,12 +392,11 @@ function usable({ passage, ...params }: UsableParams): boolean {
 function carried({ state, war, side, site }: CarriedParams): number {
 	if (site < 0) return Number.POSITIVE_INFINITY
 	const home = side === "attacker" ? war.attacker : war.defender
-	const passage =
-		warRoutes({ state, war, from: home, targets: [site] }).get(site) ?? null
-	if (passage === null) return 0
-	return passage.embark < 0
+	const waterBody = access({ state, war, from: home, target: site })
+	if (waterBody === null) return 0
+	return waterBody < 0
 		? Number.POSITIVE_INFINITY
-		: lift({ state, war, side, waterBody: passage.waterBody })
+		: lift({ state, war, side, waterBody })
 }
 
 function nearestPort({ state, nation }: NearestPortParams): number {
@@ -272,11 +429,11 @@ function base({ state, war, side }: SideParams): NavalBase {
 export const PASSAGE = {
 	days,
 	oceanOf,
-	warRoutes,
+	route,
 	reach,
 	fleet,
 	nationLift,
-	usable,
+	reaches,
 	carried,
 	base,
 }
