@@ -38,6 +38,8 @@ export interface ColonyGroup {
 export interface ColonialDiagnostics {
 	// Per province, 0 outside colonies.
 	settlerShare: Float32Array
+	// Per province with a settler majority, the colonizer's capital, else -1.
+	settlerHome: Int32Array
 	groups: ColonyGroup[]
 }
 
@@ -46,8 +48,6 @@ export interface ColonialCultures {
 	heritages: GenesisPartition
 	// The colonizer culture of each fork, in culture order after the native ones.
 	forkParents: Int32Array
-	// Per province with a settler majority, the colonizer's capital, else -1.
-	settlerHome: Int32Array
 	diagnostics: ColonialDiagnostics
 }
 

@@ -76,7 +76,7 @@ describe("colonial cultures", () => {
 		expect(cultures.assignment[FIRST]).toBe(fork)
 		expect(cultures.blendSecondary?.[FIRST]).toBe(1)
 		expect(cultures.blendWeight?.[FIRST]).toBeCloseTo(1 - share[FIRST], 6)
-		expect(result.settlerHome[FIRST]).toBe(0)
+		expect(result.diagnostics.settlerHome[FIRST]).toBe(0)
 		expect(heritages.assignment[fork]).toBe(heritages.assignment[0])
 		expect(cultures.languageSeeds?.[fork]).toBe(cultures.languageSeeds?.[0])
 		expect(cultures.genderSystems?.[fork]).toBe(2)
@@ -94,7 +94,7 @@ describe("colonial cultures", () => {
 		expect(result.cultures.assignment).toEqual(params.cultures.assignment)
 		expect(result.cultures.blendSecondary?.[FIRST]).toBe(0)
 		expect(result.cultures.blendWeight?.[FIRST]).toBe(share[FIRST])
-		expect(result.settlerHome[FIRST]).toBe(-1)
+		expect(result.diagnostics.settlerHome[FIRST]).toBe(-1)
 		checkConsistent({ params, ...result })
 	})
 
@@ -175,7 +175,7 @@ describe("colonial cultures", () => {
 		expect(Array.from(cultures.genderSystems ?? [])).toEqual([1, 0, 1])
 	})
 
-	it("brings the colonizer's religion except to birthplaces and foragers", () => {
+	it("brings the colonizer's religion, to foragers too, but keeps native birthplaces", () => {
 		const params = RELIGION_PLACEMENT_FIXTURE.line({
 			provinces: Array.from({ length: 12 }, (_, p) => ({
 				kind: p < 8 ? ("farm" as const) : ("forager" as const),
@@ -196,7 +196,7 @@ describe("colonial cultures", () => {
 		expect(native.assignment[4]).not.toBe(native.assignment[0])
 		for (let p = 0; p < 12; p++)
 			expect(religions.assignment[p]).toBe(
-				settlerHome[p] >= 0 && p < 8 && !native.seeds.includes(p)
+				settlerHome[p] >= 0 && !native.seeds.includes(p)
 					? native.assignment[0]
 					: native.assignment[p],
 			)

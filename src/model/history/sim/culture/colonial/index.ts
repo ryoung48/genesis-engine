@@ -277,8 +277,7 @@ function settle(params: SettleColonialCulturesParams): ColonialCultures | null {
 	return {
 		...rebuildPartitions({ params, settled, forks, forkParents }),
 		forkParents,
-		settlerHome: settled.settlerHome,
-		diagnostics: { settlerShare, groups },
+		diagnostics: { settlerShare, settlerHome: settled.settlerHome, groups },
 	}
 }
 

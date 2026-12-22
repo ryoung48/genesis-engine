@@ -28,7 +28,6 @@ export interface PlaceReligionsParams {
 export interface SettleReligionsParams {
 	assignment: Int32Array
 	sources: Int32Array
-	foraging: Uint8Array
 	settlerHome: Int32Array | null
 }
 

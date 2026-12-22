@@ -516,7 +516,7 @@ describe("synthetic placement", () => {
 const REPORT_LEVELS = [3.15, 7.8]
 
 describe("0uhxys placement report", () => {
-	it("places no faith on forager land at either tech level and writes the report", () => {
+	it("places no faith on forager land without settlers and writes the report", () => {
 		const reports = REPORT_LEVELS.map((leaderLevel) => {
 			const world = WORLD_CACHE.generate({
 				params: PLACEMENT_REPORT.worldParams({ leaderLevel }),
@@ -558,7 +558,9 @@ describe("0uhxys placement report", () => {
 				expect(religions?.assignment[religions.seeds[religion]]).toBe(religion)
 			expect(farming).toBeDefined()
 			const foundedCost = religionPlacement?.cost
+			const settlerHome = world.colonialCultures?.settlerHome
 			for (let province = 0; province < (provinces?.count ?? 0); province++) {
+				if ((settlerHome?.[province] ?? -1) >= 0) continue
 				const religion = religions?.assignment[province] ?? -1
 				if (religion >= 0 && religion < (religionPlacement?.founderCount ?? 0))
 					expect(foundedCost?.[province]).toBeLessThanOrEqual(1000)

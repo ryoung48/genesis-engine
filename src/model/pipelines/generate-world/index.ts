@@ -880,7 +880,7 @@ function* generateGenesisSteps({
 							wayOfLife,
 							cultures: nativeCultures,
 							heritages: nativeHeritages,
-							settlerHome: colonial?.settlerHome ?? null,
+							settlerHome: colonial?.diagnostics.settlerHome ?? null,
 							routes: routes?.routes ?? [],
 							topography: post.topography,
 							vegetation: post.vegetation,

@@ -96,7 +96,9 @@ function summarize({
 		)
 		totalResidents += residents(province)
 		if (UNIVERSAL.has(type)) universalProvinces++
+		const settled = (world.colonialCultures?.settlerHome[province] ?? -1) >= 0
 		if (
+			!settled &&
 			FARMING_WAY_OF_LIFE.foraging({ field: wayOfLife, province }) &&
 			type !== "Animistic"
 		)

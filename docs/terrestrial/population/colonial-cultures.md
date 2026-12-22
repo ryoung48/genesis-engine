@@ -52,7 +52,7 @@ A fork is a new row after the native cultures:
 
 Provinces outside colonies keep their culture and stripes. A native culture whose seed province was settled moves its seed to its most populous remaining province. A native culture can lose every province as main culture and live on only as a minority.
 
-**Religion.** Religions are [placed](religions.md) over the native cultures. Settler-majority provinces then take the religion of the colonizer's capital, with two exceptions: a religion keeps the province it was born in, so none disappears, and land where most people forage is [never converted](religions.md#placement-and-types). Settled land that still mostly forages therefore keeps its folk religion. Natives in minority-settler provinces are not converted.
+**Religion.** Religions are [placed](religions.md) over the native cultures. Settler-majority provinces then take the religion of the colonizer's capital, including where most people still forage: the settlers bring their faith with them rather than convert anyone. The one exception is that a religion keeps the province it was born in, so none disappears. In the measured worlds 99% of settler-majority land holds the colonizer's religion. Natives in minority-settler provinces are not converted.
 
 ## Measurements
 
