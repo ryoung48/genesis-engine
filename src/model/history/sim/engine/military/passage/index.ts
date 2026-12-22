@@ -27,6 +27,7 @@ import type {
 	SideFleet,
 	SideParams,
 	Stop,
+	VesselsParams,
 	WalkParams,
 	WarOriginParams,
 } from "@/model/history/sim/engine/military/passage/types"
@@ -399,6 +400,11 @@ function carried({ state, war, side, site }: CarriedParams): number {
 		: lift({ state, war, side, waterBody })
 }
 
+function vessels({ state, nation, soldiers }: VesselsParams): number {
+	const techLevel = ECONOMY.realmTechLevel({ state, p: nation })
+	return Math.ceil(soldiers / (TROOPS_PER_CREW * NAVY.crew({ techLevel })))
+}
+
 function nearestPort({ state, nation }: NearestPortParams): number {
 	let port = -1
 	let best = Number.POSITIVE_INFINITY
@@ -433,6 +439,7 @@ export const PASSAGE = {
 	reach,
 	fleet,
 	nationLift,
+	vessels,
 	reaches,
 	carried,
 	base,

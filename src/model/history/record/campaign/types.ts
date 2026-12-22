@@ -1,7 +1,9 @@
 import type { FleetFrame } from "@/model/history/record/campaign/fleets/types"
 import type { March } from "@/model/history/record/campaign/march/types"
+import type { RaidFrame } from "@/model/history/record/campaign/raids/types"
 import type {
 	Crossing,
+	RaidRecord,
 	SiegeRecord,
 	WarRecord,
 } from "@/model/history/record/types"
@@ -92,6 +94,7 @@ export interface ArmyFrame {
 
 export interface ArmiesAtParams {
 	wars: WarRecord[]
+	raids: RaidRecord[]
 	frame: WorldFrame
 	timeMs: number
 	geometry: CampaignGeometry
@@ -100,6 +103,7 @@ export interface ArmiesAtParams {
 export interface CampaignFrame {
 	armies: ArmyFrame[]
 	fleets: FleetFrame[]
+	raids: RaidFrame[]
 }
 
 export interface HomeParams {
@@ -198,14 +202,6 @@ export interface AboardParams {
 export interface SideArmies {
 	armies: ArmyFrame[]
 	convoying: Convoying | null
-}
-
-export interface BackParams {
-	site: number
-	capital: number
-	geometry: CampaignGeometry
-	// Whether to step off the site even when no neighbour lies nearer the capital.
-	leave: boolean
 }
 
 export interface LeadParams {

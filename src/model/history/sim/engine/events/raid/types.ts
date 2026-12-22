@@ -21,6 +21,8 @@ export interface ScheduleRaidParams {
 export interface RaidTarget {
 	victim: number
 	province: number
+	// The raider's own province the party sets out from.
+	origin: number
 	output: number
 	// The most raiders that can get there; infinite across a land border.
 	lift: number

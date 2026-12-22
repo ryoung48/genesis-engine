@@ -1417,6 +1417,7 @@ export const GenesisView: React.FC<{
 		return {
 			...CAMPAIGN.at({
 				wars: history.state.record.events.wars,
+				raids: history.state.record.events.raids,
 				frame,
 				timeMs: history.selectedTimeMs,
 				geometry: campaignGeometry,

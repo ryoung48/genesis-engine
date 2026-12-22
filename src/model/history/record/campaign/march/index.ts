@@ -1,4 +1,5 @@
 import type {
+	BackParams,
 	CellParams,
 	Knot,
 	Located,
@@ -9,9 +10,13 @@ import type {
 	TraceParams,
 	VoyageParams,
 } from "@/model/history/record/campaign/march/types"
+import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { VEC3 } from "@/model/shared/math/vec3"
 import { SPREAD } from "@/model/shared/spread"
+
+// How long a clash stays on the map.
+const holdMs = 30 * STATE_CLOCK.dayMs
 
 function seat({ geometry, province }: CellParams): number {
 	return geometry.seeds[province]
@@ -21,6 +26,25 @@ function seat({ geometry, province }: CellParams): number {
 function harbour({ geometry, province }: CellParams): number {
 	const cell = geometry.ports[province] ?? -1
 	return cell >= 0 ? cell : seat({ geometry, province })
+}
+
+// One province back from a site toward a capital.
+function back({ site, capital, geometry: g, leave, open }: BackParams): number {
+	const vec = (province: number) =>
+		VEC3.at({ xyz: g.mesh.r_xyz, cell: g.seeds[province] })
+	const at = vec(site)
+	const home = capital >= 0 ? vec(capital) : at
+	let best = site
+	let bestDot = leave ? Number.NEGATIVE_INFINITY : VEC3.dot({ a: at, b: home })
+	for (let i = g.adjOffset[site]; i < g.adjOffset[site + 1]; i++) {
+		if (!g.landLink[i] || !open(g.adjList[i])) continue
+		const d = VEC3.dot({ a: vec(g.adjList[i]), b: home })
+		if (d > bestDot) {
+			bestDot = d
+			best = g.adjList[i]
+		}
+	}
+	return best
 }
 
 function trace({ geometry, from, to, medium }: TraceParams): number[] | null {
@@ -176,4 +200,4 @@ function locate({ geometry, march, day }: LocateParams): Located {
 	}
 }
 
-export const MARCH = { seat, harbour, plan, voyage, locate }
+export const MARCH = { holdMs, seat, harbour, back, plan, voyage, locate }

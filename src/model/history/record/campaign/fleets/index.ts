@@ -11,8 +11,6 @@ import type { WarSide } from "@/model/history/record/campaign/types"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { VEC3 } from "@/model/shared/math/vec3"
 
-const HOLD_MS = 30 * STATE_CLOCK.dayMs
-
 function sideOf(attacked: boolean): WarSide {
 	return attacked ? "attacker" : "defender"
 }
@@ -35,7 +33,7 @@ function battles({ war, attacker }: TasksParams): FleetTask[] {
 				{
 					kind: "battle",
 					timeMs: battle.timeMs,
-					endTimeMs: battle.timeMs + HOLD_MS,
+					endTimeMs: battle.timeMs + MARCH.holdMs,
 					port: battle.locationProvinceId,
 					initiative,
 					winner:
@@ -123,7 +121,7 @@ function sieges({ war, attacker }: TasksParams): FleetTask[] {
 					...common,
 					kind: "battle",
 					timeMs: beat.timeMs,
-					endTimeMs: beat.timeMs + HOLD_MS,
+					endTimeMs: beat.timeMs + MARCH.holdMs,
 					initiative: imposing ? initiative : held,
 					winner: beat.won === imposing ? initiative : held,
 					ships: count(left.besiegers, left.defenders),

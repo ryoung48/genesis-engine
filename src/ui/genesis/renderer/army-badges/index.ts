@@ -50,10 +50,10 @@ function badge({ realms, count, losses, icon, data }: BadgeParams): ArmyBadge {
 	}
 }
 
-function place({ stacks, unit, afloat, center, badge: item }: PlaceParams) {
+function place({ stacks, unit, theatre, center, badge: item }: PlaceParams) {
 	const engaged = unit.site >= 0
 	const key = engaged
-		? `${afloat ? "sea" : "land"}:${unit.site}`
+		? `${theatre}:${unit.site}`
 		: `at:${unit.position.join(",")}`
 	let stack = stacks.get(key)
 	if (!stack) {
@@ -69,7 +69,7 @@ function place({ stacks, unit, afloat, center, badge: item }: PlaceParams) {
 	}
 	stack.clash = stack.clash || unit.state === "fighting"
 	if (center !== SWORD_CROSS_ICON_PATH) stack.center = center
-	const column = unit.role === "defending" ? stack.right : stack.left
+	const column = engaged && unit.role === "defending" ? stack.right : stack.left
 	column.push(item)
 }
 
@@ -84,7 +84,7 @@ function build(data: ArmyOverlayData): ArmyStack[] {
 		place({
 			stacks,
 			unit,
-			afloat: unit.afloat,
+			theatre: unit.afloat ? "sea" : "land",
 			center: unit.phase > 0 ? ARMY_ICON_PATHS.castle : SWORD_CROSS_ICON_PATH,
 			badge: badge({
 				realms: [unit, ...unit.allies],
@@ -99,7 +99,7 @@ function build(data: ArmyOverlayData): ArmyStack[] {
 		place({
 			stacks,
 			unit,
-			afloat: true,
+			theatre: "sea",
 			center:
 				unit.state === "blockading"
 					? ARMY_ICON_PATHS.lock
@@ -112,6 +112,43 @@ function build(data: ArmyOverlayData): ArmyStack[] {
 				data,
 			}),
 		})
+	for (const unit of data.raids) {
+		if (unit.soldiers < 1) continue
+		const party = {
+			stacks,
+			unit,
+			theatre: `raid ${unit.raidId}`,
+			center:
+				unit.success && unit.site >= 0
+					? ARMY_ICON_PATHS.fire
+					: SWORD_CROSS_ICON_PATH,
+		}
+		const realms = [{ nation: unit.nation, rebel: false }]
+		place({
+			...party,
+			badge: badge({
+				realms,
+				count: unit.soldiers,
+				losses: unit.losses,
+				icon:
+					unit.role === "attacking"
+						? ARMY_ICON_PATHS.torch
+						: ARMY_ICON_PATHS.shield,
+				data,
+			}),
+		})
+		if (unit.ships > 0)
+			place({
+				...party,
+				badge: badge({
+					realms,
+					count: unit.ships,
+					losses: 0,
+					icon: ARMY_ICON_PATHS.ship,
+					data,
+				}),
+			})
+	}
 	return [...stacks.values()]
 }
 

@@ -83,7 +83,7 @@ function richestBorderProvince({
 						nation,
 						waterBody: PASSAGE.oceanOf({ state, link, from: own }),
 					})
-			if (lift > 0) best = { victim, province, output, lift }
+			if (lift > 0) best = { victim, province, origin: own, output, lift }
 		}
 	}
 	return best
@@ -128,6 +128,14 @@ function runRaid({ state, nation, rng }: RunRaidParams): void {
 			raider: nation,
 			victim: target.victim,
 			province: target.province,
+			origin: target.origin,
+			ships: Number.isFinite(target.lift)
+				? PASSAGE.vessels({
+						state,
+						nation,
+						soldiers: result.raiderParty,
+					})
+				: 0,
 			success: result.success,
 			loot: result.loot,
 			raiderParty: Math.round(result.raiderParty),

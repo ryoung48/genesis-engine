@@ -1,4 +1,5 @@
 import type { FleetFrame } from "@/model/history/record/campaign/fleets/types"
+import type { RaidFrame } from "@/model/history/record/campaign/raids/types"
 import type { ArmyAlly, ArmyFrame } from "@/model/history/record/campaign/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { ScreenOverlayFrame } from "@/ui/genesis/renderer/screen-overlay/types"
@@ -45,9 +46,9 @@ export interface BadgeParams {
 
 export interface PlaceParams {
 	stacks: Map<string, ArmyStack>
-	unit: ArmyFrame | FleetFrame
-	// Whether it is on the water, where fleets meet, and not ashore.
-	afloat: boolean
+	unit: ArmyFrame | FleetFrame | RaidFrame
+	// Keeps fights over the same province apart: at sea, ashore or in a raid.
+	theatre: string
 	center: string
 	badge: ArmyBadge
 }

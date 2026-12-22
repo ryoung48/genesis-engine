@@ -802,6 +802,8 @@ function appendNote({
 			raiderId: translator.identityByRoot.get(data.raider as number) ?? -1,
 			victimId: translator.identityByRoot.get(data.victim as number) ?? -1,
 			provinceId: data.province as number,
+			originId: data.origin as number,
+			ships: data.ships as number,
 			success: data.success as boolean,
 			loot: data.loot as number,
 			raiderParty: data.raiderParty as number,

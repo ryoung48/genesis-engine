@@ -274,6 +274,9 @@ export interface RaidRecord {
 	raiderId: number
 	victimId: number
 	provinceId: number
+	// Province the raiders set out from, and the ships that carried them; 0 by land.
+	originId: number
+	ships: number
 	success: boolean
 	loot: number
 	raiderParty: number

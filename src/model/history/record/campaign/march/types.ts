@@ -66,3 +66,13 @@ export interface CellParams {
 	geometry: CampaignGeometry
 	province: number
 }
+
+export interface BackParams {
+	site: number
+	capital: number
+	geometry: CampaignGeometry
+	// Whether to step off the site even when no neighbour lies nearer the capital.
+	leave: boolean
+	// Provinces it may step to.
+	open: (province: number) => boolean
+}

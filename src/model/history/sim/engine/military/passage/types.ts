@@ -142,6 +142,12 @@ export interface NationLiftParams {
 	waterBody: number
 }
 
+export interface VesselsParams {
+	state: HistoryState
+	nation: number
+	soldiers: number
+}
+
 export interface LinkParams {
 	state: HistoryState
 	// Position in the province adjacency list, and the province it leaves.

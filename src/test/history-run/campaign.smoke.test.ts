@@ -7,6 +7,7 @@ import type {
 import type {
 	Battle,
 	BattleParticipant,
+	RaidRecord,
 	SimulatedBattle,
 	WarRecord,
 } from "@/model/history/record/types"
@@ -152,7 +153,13 @@ function at(
 		provinceController: new Int32Array(controllers),
 		wars: [{ id: 0, attackers: [0, 1], defenders: [3], rebels: [3] }],
 	} as unknown as WorldFrame
-	return CAMPAIGN.at({ wars, frame, timeMs: frame.timeMs, geometry }).armies
+	return CAMPAIGN.at({
+		wars,
+		raids: [],
+		frame,
+		timeMs: frame.timeMs,
+		geometry,
+	}).armies
 }
 
 function near(army: ArmyFrame, province: number): void {
@@ -362,6 +369,7 @@ describe("fleets and crossings", () => {
 			wars: [{ id: 0, attackers: [0], defenders: [1], rebels: [] }],
 		} as unknown as WorldFrame
 		const { armies, fleets } = CAMPAIGN.at({
+			raids: [],
 			wars: [{ ...base, ...change } as unknown as WarRecord],
 			frame,
 			timeMs: frame.timeMs,
@@ -501,5 +509,89 @@ describe("fleets and crossings", () => {
 			defender: { ships: 0, port: -1 },
 		}
 		expect(crossing(5, { navies }).defender.fleet).toBeUndefined()
+	})
+})
+
+describe("raids", () => {
+	const raid: RaidRecord = {
+		timeMs: 100 * DAY,
+		raiderId: 0,
+		victimId: 3,
+		provinceId: 2,
+		originId: 1,
+		ships: 0,
+		success: false,
+		loot: 0,
+		raiderParty: 200,
+		response: 500,
+		raiderLosses: 80,
+		victimLosses: 20,
+	}
+
+	function raidAt(
+		day: number,
+		over: Partial<RaidRecord> = {},
+		map: CampaignGeometry = geometry,
+	) {
+		const holders = map === strait ? [0, 3] : [0, 0, 3, 3]
+		const frame = {
+			nations: new Map([[3, { capitalProvince: holders.length - 1 }]]),
+			provinceTechLevel: new Float32Array(4).fill(3),
+			provinceNation: new Int32Array(holders),
+			provinceController: new Int32Array(holders),
+			wars: [],
+		} as unknown as WorldFrame
+		return CAMPAIGN.at({
+			wars: [],
+			raids: [{ ...raid, ...over }],
+			frame,
+			timeMs: day * DAY,
+			geometry: map,
+		}).raids
+	}
+
+	it("brings raiders and the force against them from their own sides", () => {
+		const [raiders, defenders] = raidAt(97)
+		expect(raiders).toMatchObject({
+			nation: 0,
+			role: "attacking",
+			state: "marching",
+			soldiers: 200,
+			site: -1,
+		})
+		expect(defenders).toMatchObject({
+			nation: 3,
+			role: "defending",
+			state: "marching",
+			soldiers: 500,
+		})
+		const angle = (unit: typeof raiders) =>
+			Math.atan2(unit.position[1], unit.position[0]) / STEP
+		expect(angle(raiders)).toBeGreaterThan(1)
+		expect(angle(raiders)).toBeLessThan(2)
+		expect(angle(defenders)).toBeGreaterThan(2)
+		expect(angle(defenders)).toBeLessThan(3)
+	})
+	it("shows the clash for a month, then sends both home", () => {
+		expect(raidAt(100)).toMatchObject([
+			{ state: "fighting", site: 2, soldiers: 120, losses: 80 },
+			{ state: "fighting", site: 2, soldiers: 480, losses: 20 },
+		])
+		expect(raidAt(133)).toMatchObject([
+			{ state: "marching", site: -1, soldiers: 120, losses: 0 },
+			{ state: "marching", site: -1, soldiers: 480, losses: 0 },
+		])
+		expect(raidAt(1)).toEqual([])
+		expect(raidAt(200)).toEqual([])
+	})
+	it("carries raiders over water by ship and meets them where they land", () => {
+		const over = { provinceId: 1, originId: 0, ships: 4 }
+		expect(raidAt(100 - 7, over, strait)).toMatchObject([
+			{ role: "attacking", state: "sailing", ships: 4 },
+		])
+		expect(raidAt(100, over, strait)).toMatchObject([
+			{ role: "attacking", state: "fighting", ships: 0 },
+			{ role: "defending", state: "fighting" },
+		])
 	})
 })

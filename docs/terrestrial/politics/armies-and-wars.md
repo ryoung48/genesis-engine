@@ -346,7 +346,7 @@ Raids keep the squared force share and their own random loss shares (10% × forc
 
 ## Campaigns on the map
 
-The Armies and fleets layer of the procedural map draws one badge per army and one per fleet: a dark pill with a swatch in the realm's colour and its soldier or ship count, the same style as the holy site badges. Positions are derived from the record alone (`CAMPAIGN.at`); the simulation stores no positions beyond each side's camp.
+The Armies, fleets and raids layer of the procedural map draws one badge per army, fleet and raiding party: a dark pill with a swatch in the realm's colour and its soldier or ship count, the same style as the holy site badges. Positions are derived from the record alone (`CAMPAIGN.at`); the simulation stores no positions beyond each side's camp.
 
 Each side of a war is one army on one badge. The badge starts with the lead realm's colour swatch, followed by a swatch for each ally with mobilized troops, largest first; past three swatches the rest are counted as `+n`. Allies are included in the badge's number. Every badge carries a sword or a shield: while resting or marching, a sword for the side that declared the war and a shield for the other; in a battle or siege, a sword for the side that attacked or besieged and a shield for the side that held. A realm fighting the crown in a rebellion or throne war has a black swatch with a white outline.
 
@@ -369,9 +369,21 @@ A fleet's badge carries a boat and stands on the water off a port. A side has on
 | Fighting | Attackers left and defenders right of crossed swords, ships lost in red, for 30 days. A convoy that was caught shows the army aboard, with its drowned, beside its fleet. Winners stay, losers go home. |
 | Blockading | Off the besieged port beside a padlock, from the day supply is cut until it is restored or the siege ends. |
 
-Only realms in an active war have armies and fleets on the map. A battle's losses are recorded as a percentage of each army; the layer shows them as soldiers.
+Only realms in an active war have armies and fleets on the map.
 
-With the layer on, the timeline steps 10 days instead of a year and playback advances one step every 100 ms plus the time the step takes to draw. Armies with fewer than one soldier, raids, march lines and siege phases are not drawn, and badges of separate stacks can overlap.
+Raids happen outside wars, so they have badges of their own. Each raid records the province the raiders set out from and, over water, the ships that carry them.
+
+| Raid | Shown as |
+| --- | --- |
+| Setting out | Raiders with a torch leave the province they came from and arrive on the day of the raid. Over water a boat badge beneath counts their ships. The force sent against them, with a shield, marches from the raided realm's neighbouring province nearest its capital, or stands in the raided province when there is none. |
+| Clash | Raiders left and defenders right of a fire if the province was plundered, or of crossed swords if the raiders were driven off. Losses in red, for 30 days. |
+| Going home | Both sides go back the way they came and leave the map on arrival. |
+
+The simulation resolves a raid in one moment and does not say where the defenders come from; their march is only drawn.
+
+A battle's losses are recorded as a percentage of each army; the layer shows them as soldiers.
+
+With the layer on, the timeline steps 10 days instead of a year and playback advances one step every 100 ms plus the time the step takes to draw. Armies with fewer than one soldier, march lines and siege phases are not drawn, and badges of separate stacks can overlap.
 
 ## Scope
 

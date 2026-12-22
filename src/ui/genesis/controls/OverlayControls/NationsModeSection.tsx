@@ -132,7 +132,7 @@ export const NationsModeSection: React.FC<NationsModeSectionProps> = ({
 			/>
 			{!isEarthImport && (
 				<ToggleRow
-					label="Armies and fleets"
+					label="Armies, fleets and raids"
 					checked={showArmies}
 					onChange={setShowArmies}
 				/>
