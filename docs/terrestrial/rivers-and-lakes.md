@@ -14,7 +14,7 @@ Rivers build `basinId` first: connected land regions with `waterLevel > elevatio
 
 ## Cut-off sea
 
-Sea patches smaller than 0.1% of the land that the ocean flood did not reach count as land for routing, so rivers cross them (`riverLand`). They sit in basins like any depression. A basin that holds such sea is that sea: its sea regions stay water at sea level (`waterLevel` 0) with `lakeKind` 4, brackish, as a lagoon or relict sea mixing with the ocean through its rim, and its land regions hold no lake or pan. This holds whether the basin is open or terminal, so cut-off sea never dries into a pan. Larger enclosed seas have no basin and keep the open-lake salinity rule below.
+The ocean flood that sets the land mask leaves pockets of sea it could not reach. A pocket smaller than 0.1% of the land (`INLETS.maxPocketRegions`) that lies one land region from the open sea reopens to it: `INLETS.breach` (in `sea-level/inlets`) turns the lowest land region touching both into sea at elevation 0, like a lagoon's inlet, so the pocket joins the ocean. Pockets further inland stay cut off; they count as land for routing (`riverLand`) so rivers cross them, and they take a lake kind from their basin's water balance like any lake.
 
 ## Open basins
 
