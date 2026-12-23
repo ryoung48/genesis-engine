@@ -6,6 +6,7 @@ import type {
 	BasinVerdictParams,
 	BasinWaterBody,
 	EvaporationDeficitParams,
+	HoldsOpenLakeParams,
 	OpenLakeKind,
 	OpenLakeKindParams,
 	WaterBodiesParams,
@@ -45,6 +46,16 @@ function outlets({
 		if (target < 0 || basinId[target] !== bid) out[bid].push(r)
 	}
 	return out
+}
+
+function holdsOpenLake({
+	cells,
+	rainfallAnnual,
+}: HoldsOpenLakeParams): boolean {
+	if (cells.length === 0) return false
+	let rain = 0
+	for (const r of cells) rain += rainfallAnnual[r]
+	return rain / cells.length >= C.openLakeMinRainMm
 }
 
 function evaporationDeficit({
@@ -180,6 +191,7 @@ function waterBodies({
 export const ENDORHEIC = {
 	layout,
 	outlets,
+	holdsOpenLake,
 	evaporationDeficit,
 	verdict,
 	openLakeKind,

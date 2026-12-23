@@ -10,6 +10,8 @@ import { CLIMATEV2_OUTPUTS } from "@/model/climatev2/outputs"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
+import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
+import type { RiverRegime } from "@/model/geography/terrain/rivers/regime/types"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -60,6 +62,10 @@ export interface HoverRiver {
 	flow_monthly: number[]
 	riverId: number
 	lengthKm: number
+	regime: RiverRegime | null
+	floodFrom: number
+	floodTo: number
+	farFed: boolean
 }
 
 export interface HoverTerrainFeature {
@@ -805,6 +811,10 @@ export function getHoverRiver(
 		flow_monthly: monthly,
 		riverId: world.rivers.riverId?.[r] ?? -1,
 		lengthKm: world.rivers.riverLengthKm?.[r] ?? 0,
+		regime: RIVER_REGIME.of(world.rivers.regime[r]),
+		floodFrom: world.rivers.floodFrom[r],
+		floodTo: world.rivers.floodTo[r],
+		farFed: world.rivers.farFed[r] === 1,
 	}
 }
 

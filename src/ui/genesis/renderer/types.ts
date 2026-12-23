@@ -4,6 +4,7 @@ import type { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegments
 import type { Text } from "troika-three-text"
 import type { MoonBody } from "@/model/celestial/moons/types"
 import type { WindArrowData } from "@/model/climate/weather/wind/types"
+import type { RiverVertex } from "@/model/geography/terrain/rivers/types"
 import type {
 	Eu4ProvinceBorderGeometry,
 	Eu4ProvinceFillGeometry,
@@ -251,9 +252,45 @@ export interface GenesisHoverInfo {
 }
 
 export interface RiverData {
-	lines: [number, number, number, number][][]
+	lines: RiverVertex[][]
 	maxFlow: number
 	minFlow: number
+	byRegime: boolean
+}
+
+export interface RiverStyle {
+	color: number
+	dash: { dashSize: number; gapSize: number } | null
+}
+
+export interface RiverBatch {
+	width: number
+	regime: number
+	positions: number[]
+}
+
+export interface RiverSegmentInput {
+	positions: [number, number, number][]
+	flows: number[]
+	regimes: number[]
+}
+
+export interface RiverBatchFlushParams extends RiverSegmentInput {
+	start: number
+	end: number
+	width: number
+	regime: number
+}
+
+export interface RiverMapSegment {
+	points: [number, number, number][]
+	flows: number[]
+	regimes: number[]
+}
+
+export interface RiverBatcherBuildParams {
+	canvas: HTMLCanvasElement
+	materials: LineMaterial[]
 }
 
 /** One international organization's current territory while its wiki page

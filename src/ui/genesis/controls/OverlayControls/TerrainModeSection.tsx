@@ -64,6 +64,8 @@ export interface TerrainModeSectionProps {
 	setShowWaterSymbols: (v: boolean) => void
 	showRivers: boolean
 	setShowRivers: (v: boolean) => void
+	showRiverRegimes: boolean
+	setShowRiverRegimes: (v: boolean) => void
 	showOceanCurrents: boolean
 	setShowOceanCurrents: (v: boolean) => void
 	showElevation: boolean
@@ -100,6 +102,8 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 	setShowWaterSymbols,
 	showRivers,
 	setShowRivers,
+	showRiverRegimes,
+	setShowRiverRegimes,
 	showOceanCurrents,
 	setShowOceanCurrents,
 	showElevation,
@@ -251,6 +255,13 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 				onChange={setShowCoastlines}
 			/>
 			<ToggleRow label="Rivers" checked={showRivers} onChange={setShowRivers} />
+			{showRivers && (
+				<ToggleRow
+					label="Rivers by regime"
+					checked={showRiverRegimes}
+					onChange={setShowRiverRegimes}
+				/>
+			)}
 			<ToggleRow
 				label="Ocean Currents"
 				checked={showOceanCurrents}

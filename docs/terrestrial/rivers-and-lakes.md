@@ -4,17 +4,17 @@ Scope: terrain generation.
 
 Rivers route runoff across the land mesh; lakes fill the depressions that routing finds. Procedural worlds also hold terminal salt lakes and pans in basins whose evaporation outruns their inflow. Earth imports keep their imported lakes and have no lake kinds.
 
-Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, constants in `groundwater-config` ([groundwater overview](groundwater/overview.md)).
+Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, with `rivers/snowpack` and `rivers/regime` for each river's year; constants in `groundwater-config` ([groundwater overview](groundwater/overview.md)).
 
 ## Routing
 
 `DRAINAGE.order({ mesh, elevation, isLand, sinks })` runs a priority flood from the sea. It returns each land region's `drainTarget` (the neighbour it drains to), the processing order, and `waterLevel`, the level the flood filled each region to. A region whose `waterLevel` is above its ground sits in a depression. `sinks` marks land regions that are drainage roots with no target; rivers pass none on their first flood and the floors of the terminal basins on their second, and groundwater passes the pans.
 
-Rivers build `basinId` first: connected land regions with `waterLevel > elevation` share an id. Monthly discharge then accumulates down the drain order from each region's own runoff (rain minus actual evapotranspiration, boosted with elevation), less a small pass-through loss that grows with PET and shrinks with discharge.
+Rivers build `basinId` first: connected land regions with `waterLevel > elevation` share an id. Monthly discharge then accumulates down the drain order from each region's own runoff (rain minus actual evapotranspiration, boosted with elevation, timed by its snowpack) plus its groundwater baseflow, less a small pass-through loss that grows with PET and dryness, shrinks with discharge, and takes all the water of a reach frozen below −20 °C. The outlet of an open basin that holds a lake evens out the year it passes on (see [River regimes](#river-regimes)).
 
 ## Open basins
 
-A basin that is not terminal is handled as before. Basins whose mean rain is under 250 mm a year hold no lake. Otherwise a lake of `ceil(inflow / 1200 mm)` regions is grown over the basin's low ground (`selectConnectedLakeCells`) and its cells become water (`isLand` 0) at one surface level. Every such lake has `lakeKind` 1, fresh. Lake cells that were emerged land above sea level stay land.
+A basin that is not terminal is handled as before. Basins whose mean rain is under 250 mm a year hold no lake (`ENDORHEIC.holdsOpenLake`, shared with the rivers' lake regulation). Otherwise a lake of `ceil(inflow / 1200 mm)` regions is grown over the basin's low ground (`selectConnectedLakeCells`) and its cells become water (`isLand` 0) at one surface level. Every such lake has `lakeKind` 1, fresh. Lake cells that were emerged land above sea level stay land.
 
 Inland water below sea level that is not dry enough to become land has no basin, since routing treats it as an outlet. Its inflow is the river flow reaching its regions and its evaporation is their summed `A · deficit`; the same salinity rule as other open lakes makes it fresh, brackish or salt.
 
@@ -43,6 +43,43 @@ The pan is the connected component containing the lowest region among basin regi
 
 `GenesisRivers.lakeKind`, one byte per region: 0 none, 1 fresh lake, 2 salt lake, 3 pan. Hover shows the kind. In the Topography classification map a flat pan (`CLASSIFICATION.isSaltFlat`) is painted white and hover calls it a salt flat; the model topography code stays flat, so nothing downstream sees a new class. Salt lakes keep the lake colour. The groundwater stage treats pans as drainage roots and salt lakes as sources of inland salt marsh.
 
+## River regimes
+
+Each drawn river point gets a regime from its twelve monthly flows, after World Orogen's (`finish.js` `runoffMonths`, `finish-hydro.js` `riverYears`). A river can change regime along its course: a seasonal tributary can join a permanent river.
+
+**Snow.** `SNOWPACK.timing` runs over each land region's monthly surface runoff (rain minus AET, before baseflow). Runoff in a month below 0 °C goes into the pack; a month above freezing melts up to 90 mm per °C. It runs three repeated years from an empty pack and keeps the last. The result is scaled back to the year's runoff, so snow only moves water between months; land that never thaws keeps its own timing. Groundwater baseflow (`HYDROLOGY.computeHydrologyFields`, 30% of runoff recharged, 5% of the store released a month) is added after, unchanged.
+
+**Lakes.** Where an open basin holds a lake, each of its outlets passes on `0.4 · Q_m + 0.6 · mean(Q)` of the flow that reached it, so the lake keeps the year's water and evens out its months.
+
+**Bed losses.** The existing pass-through loss already varies by month: it grows with the month's PET and dryness, so a dry season's low flow can fall to nothing before the outlet.
+
+**Classes.** `RIVER_REGIME.classify` counts a month dry when its flow is under `max(0.5 m³/s, 3% of the mean)`, then applies, in order:
+
+| Regime | Rule | "Rivers by regime" map style |
+|---|---|---|
+| Dry most of the year | 7 or more dry months | brown, dotted |
+| Seasonal | 1 to 6 dry months | cyan, dashed |
+| Yearly flood season | no dry month, peak at least 2.5 × mean | purple, solid |
+| Permanent | no dry month, peak under 2.5 × mean | blue, solid |
+
+A flood-season river's high water is the run of months around the peak that each carry at least 60% of it (`floodFrom`, `floodTo`, wrapping past December). A permanent or flood-season river is fed from far upstream (`farFed`) where the region's annual rain is under 35% of its annual PET; this is a heuristic for a river crossing dry land, not a measure of where its water came from.
+
+`GenesisRivers.regime` holds one byte per region, 0 off the drawn rivers, otherwise `1 +` the index into `RIVER_REGIME.regimes`; each polyline vertex carries the same code as its fifth value. Earth imports draw real river lines with no simulated flow, so their code is 0 and they draw in the default style. Hover names the regime, the flood months and the far-upstream mark.
+
+These are a modeled typical year at monthly resolution. A dry month is flow under the threshold, not a channel without water, and a flood season is a seasonal peak, not overbank flooding; rain floods and snowmelt floods are not told apart.
+
+### Measured regimes
+
+Three default worlds (seeds 14963991, 20251107, 77031), from `src/test/river-regimes/shares.diagnostic.smoke.test.ts`. Drawn rivers are the map's rivers: the top 5% of land flow, at least 100 m³/s, in systems of 500 km or more. Channels are every region at or above that flow, short systems included. Streams are every land region carrying 0.5 m³/s or more. Shares are of regions.
+
+| Tier | Regions | Permanent | Flood season | Seasonal | Dry most of the year | Fed from far upstream |
+|---|---|---|---|---|---|---|
+| Drawn rivers | 2,559 to 2,796 | 48 to 55% | 24 to 39% | 12 to 23% | 1 to 4% | 7 to 14% |
+| Channels | 3,021 to 3,100 | 49 to 53% | 24 to 39% | 11 to 22% | 1 to 3% | 6 to 12% |
+| Streams | 37,987 to 46,518 | 21 to 27% | 62 to 65% | 5 to 8% | 6% | 4 to 7% |
+
+Against the same classifier on flows without the snowpack and lake regulation, drawn rivers gain 4 to 19 points of permanent, mostly from flood season (lakes evening out the large rivers), and streams lose 7 to 21 points of permanent to flood season (snowmelt peaks in small cold catchments). Terminal depressions change by a few (172 to 167 and 216 to 214 on the first two seeds), probably because reaches near and below freezing lose a different share of a year whose melt has moved. The rivers stage takes about 0.5 to 0.6 s on these worlds, against about 0.76 s before; routing now keeps each region's twelve months together.
+
 ## Constants
 
 | Constant | Value | Source or reason |
@@ -50,7 +87,12 @@ The pan is the connected component containing the lowest region among basin regi
 | `LAKE_EVAP_SHARE` | 1.2 | Upstream; open-water evaporation is commonly 0.8 to 1.3 of a reference PET, so 1.2 sits in that band |
 | `SALT_MIN_REGIONS` | 2 | Two regions at about 2,500 km² each are about 5,000 km², the Great Salt Lake's order |
 | `PAN_FLOOR_FRACTION`, `PAN_DEPTH_M` | 0.5, 0.5 m | Choice: the lower half of the depression is a basin-relative floor proxy; upstream holds pan heads 0.5 m under the surface |
-| open-basin `EVAP_RATE`, `DESERT_THRESHOLD` | 1200 mm, 250 mm | Existing |
+| open-basin `EVAP_RATE`, `openLakeMinRainMm` | 1200 mm, 250 mm | Existing |
+| `MELT_MM_PER_C` | 90 mm per °C per month | World Orogen `snowMeltMmPerC`; about 3 mm/°C/day, inside the 2 to 6 mm/°C/day degree-day factors for snow (Hock 2003) |
+| `LAKE_REGULATION` | 0.6 | World Orogen `lakeRegulation` |
+| `DRY_M3S`, `DRY_SHARE`, `DRY_MONTHS` | 0.5 m³/s, 3%, 7 | World Orogen `dryM3s`, `dryShare`, `ephemeralMonths` |
+| `FLOOD_RATIO`, `FLOOD_SHARE` | 2.5, 60% | World Orogen `floodRatio` and its flood-month rule |
+| `FAR_FED_ARIDITY` | 0.35 | World Orogen `farFedAridity` |
 
 ## Measured
 
@@ -71,4 +113,6 @@ Differences from the expectations. Terminal depressions are a minority of all de
 
 ## Checks
 
-`src/test/terminal-lakes/`: `balance` (the verdict and PET deficit), `water-body` (lake growth, pan floor, disconnected pockets), `routing` (a synthetic bowl on a sphere mesh: wet catchment open, dry terminal, flow below a terminal outlet drops, flow ending at a terminal floor, determinism, kinds in 0 to 3). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:TERMINAL_LAKE_SHARES = '1'` to write `stats/terminal-lakes/<UTC timestamp>-shares/`.
+`src/test/river-regimes/`: `classify` (each rule, both dry thresholds, a flood season wrapping past December, fed from far upstream), `snowpack` (no frost unchanged, a winter released at the thaw, a slow thaw, never-thawing land, the year's total kept). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:RIVER_REGIME_SHARES = '1'` to write `stats/river-regimes/<UTC timestamp>-shares/`.
+
+`src/test/terminal-lakes/`: `balance` (the verdict and PET deficit), `water-body` (lake growth, pan floor, disconnected pockets), `routing` (a synthetic bowl on a sphere mesh: wet catchment open, dry terminal, flow below a terminal outlet drops, flow ending at a terminal floor, an open lake evening out a three-month wet season, determinism, kinds in 0 to 3). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:TERMINAL_LAKE_SHARES = '1'` to write `stats/terminal-lakes/<UTC timestamp>-shares/`.

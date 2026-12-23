@@ -50,6 +50,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	pathfindingResult,
 	showRivers,
 	setShowRivers,
+	showRiverRegimes,
+	setShowRiverRegimes,
 	showClouds,
 	setShowClouds,
 	showContours,
@@ -324,6 +326,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											setShowWaterSymbols={setShowWaterSymbols}
 											showRivers={showRivers}
 											setShowRivers={setShowRivers}
+											showRiverRegimes={showRiverRegimes}
+											setShowRiverRegimes={setShowRiverRegimes}
 											showOceanCurrents={showOceanCurrents}
 											setShowOceanCurrents={setShowOceanCurrents}
 											showElevation={showElevation}

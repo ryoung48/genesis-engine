@@ -255,6 +255,7 @@ export const GenesisView: React.FC<{
 		setTitleBorderTiers,
 		setShowOceanCurrents,
 		setShowRivers,
+		setShowRiverRegimes,
 		setShowSolarSystemAxialTilt,
 		setShowSolarSystemBodyNames,
 		setShowSolarSystemBodyMarkers,
@@ -293,6 +294,7 @@ export const GenesisView: React.FC<{
 		titleBorderTiers,
 		showOceanCurrents,
 		showRivers,
+		showRiverRegimes,
 		showSolarSystemAxialTilt,
 		showSolarSystemBodyNames,
 		showSolarSystemBodyMarkers,
@@ -1467,9 +1469,11 @@ export const GenesisView: React.FC<{
 
 	useEffect(() => {
 		sceneRef.current?.setRivers(
-			showRivers && world?.rivers ? world.rivers : null,
+			showRivers && world?.rivers
+				? { ...world.rivers, byRegime: showRiverRegimes }
+				: null,
 		)
-	}, [world, showRivers])
+	}, [world, showRivers, showRiverRegimes])
 	useEffect(() => {
 		sceneRef.current?.setRiversVisible(showRivers)
 	}, [showRivers])
@@ -2647,6 +2651,8 @@ export const GenesisView: React.FC<{
 								pathfindingResult={pathfindingResult}
 								showRivers={showRivers}
 								setShowRivers={setShowRivers}
+								showRiverRegimes={showRiverRegimes}
+								setShowRiverRegimes={setShowRiverRegimes}
 								showClouds={showClouds}
 								setShowClouds={setShowClouds}
 								showContours={showContours}

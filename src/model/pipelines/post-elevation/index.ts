@@ -325,6 +325,10 @@ function runPostElevationPipeline(
 			basinInflow: new Float32Array(0),
 			basinEvaporation: new Float32Array(0),
 			lakeKind: new Uint8Array(N),
+			regime: new Uint8Array(N),
+			floodFrom: new Uint8Array(N),
+			floodTo: new Uint8Array(N),
+			farFed: new Uint8Array(N),
 		}
 		if (realLakeRegions) {
 			for (let r = 0; r < N; r++) {

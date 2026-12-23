@@ -3,12 +3,15 @@ import type {
 	GenesisHydrology,
 	GenesisRainfall,
 } from "@/model/climate/types"
+import type { GenesisRiverRegimes } from "@/model/geography/terrain/rivers/regime/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { GenesisParams } from "@/model/pipelines/types"
 
-export interface GenesisRivers {
-	/** Each river is a polyline of [lonDeg, latDeg, flow, elevation] quads */
-	lines: [number, number, number, number][][]
+// [lonDeg, latDeg, flow, elevation, regime code]
+export type RiverVertex = [number, number, number, number, number]
+
+export interface GenesisRivers extends GenesisRiverRegimes {
+	lines: RiverVertex[][]
 	/** Maximum flow value for normalization */
 	maxFlow: number
 	/** Flow threshold (minimum flow for a river cell), in m3/s */
@@ -55,6 +58,6 @@ export interface ComputeRiversParams {
 }
 
 export interface PolylineLengthKmParams {
-	line: [number, number, number, number][]
+	line: RiverVertex[]
 	radiusKm: number
 }

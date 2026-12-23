@@ -3,6 +3,7 @@ import { HYDROLOGY } from "@/model/climate/classification/hydrology"
 import { CLOUD_COVER } from "@/model/climate/precipitation/cloud-cover"
 import { HUMIDITY } from "@/model/climate/precipitation/humidity"
 import { CALENDAR } from "@/model/climate/shared/calendar"
+import type { RiverVertex } from "@/model/geography/terrain/rivers/types"
 import { MESH } from "@/model/mesh"
 import type { SphereMesh } from "@/model/mesh/types"
 import type {
@@ -130,7 +131,7 @@ function buildRealRiversData(
 	elevation_km: Float32Array,
 	planetRadiusKm: number,
 ): {
-	lines: [number, number, number, number][][]
+	lines: RiverVertex[][]
 	visible: Uint8Array
 	riverId: Int32Array
 	riverLengthKm: Float32Array
@@ -148,7 +149,7 @@ function buildRealRiversData(
 	for (const line of lines) maxStroke = Math.max(maxStroke, line.strokeweig)
 	if (maxStroke <= 0) maxStroke = 1
 
-	const outLines: [number, number, number, number][][] = []
+	const outLines: RiverVertex[][] = []
 
 	lines.forEach((line, lineIdx) => {
 		const numPoints = line.points.length / 2
@@ -160,7 +161,7 @@ function buildRealRiversData(
 		// (which expects flow-like magnitudes) still produces sensible output.
 		const flow = (line.strokeweig / maxStroke) * 5000
 
-		const quad: [number, number, number, number][] = []
+		const quad: RiverVertex[] = []
 		let lengthKm = 0
 		let prevXyz: [number, number, number] | null = null
 		for (let i = 0; i < numPoints; i++) {
@@ -184,7 +185,7 @@ function buildRealRiversData(
 
 			const region = index.nearest(lonDeg, latDeg)
 			const elevKm = region >= 0 ? elevation_km[region] : 0
-			quad.push([lonDeg, latDeg, flow, elevKm])
+			quad.push([lonDeg, latDeg, flow, elevKm, 0])
 
 			if (region >= 0) {
 				visible[region] = 1
