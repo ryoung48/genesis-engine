@@ -5,7 +5,6 @@ import { CLOUD_COVER } from "@/model/climate/precipitation/cloud-cover"
 import { HUMIDITY_MARINE } from "@/model/climate/precipitation/humidity/marine"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { KARST_CAVES } from "@/model/geography/terrain/karst-caves"
-import { LAKE_SEASON } from "@/model/geography/terrain/lakes/season"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { SHORE } from "@/model/geography/terrain/shore"
@@ -81,6 +80,7 @@ import {
 } from "@/ui/genesis/shared/data-variant"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import { getFarming, getWayOfLife } from "@/ui/genesis/shared/farming-display"
+import { computeLakeSeasonGround } from "@/ui/genesis/shared/lake-season-overlay"
 import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
@@ -100,7 +100,6 @@ import {
 	FROZEN_COLOR,
 	getLakeKindColor,
 	KARST_CLASS_COLORS,
-	LAKE_BED_COLOR,
 	rockColor,
 	SHORE_LABEL_COLORS,
 	soilColor,
@@ -340,6 +339,7 @@ export function computeRegionColors({
 	}
 
 	if (colorMode === "topography" && world.topography) {
+		const lakeGround = computeLakeSeasonGround(world)
 		for (let r = 0; r < N; r++) {
 			const topo = world.topography[r]
 			const isWater = topo === 5 || topo === 6
@@ -347,9 +347,13 @@ export function computeRegionColors({
 				code: topo,
 				lakeKind: world.rivers?.lakeKind?.[r],
 			})
-			const season = LAKE_SEASON.of(world.rivers.lakeSeason[r])
-			if (isWater && (season === "seasonal" || season === "drying")) {
-				const [cr, cg, cb] = LAKE_BED_COLOR
+			const ground = isWater ? lakeGround[r] : -1
+			if (ground >= 0) {
+				const [cr, cg, cb] = getLakeKindColor({
+					code: world.topography[ground],
+					lakeKind: world.rivers.lakeKind[ground],
+				}) ??
+					TOPOGRAPHY_COLORS[world.topography[ground]] ?? [1, 1, 1]
 				rgb[3 * r] = cr
 				rgb[3 * r + 1] = cg
 				rgb[3 * r + 2] = cb

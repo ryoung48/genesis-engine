@@ -189,8 +189,6 @@ export const SALT_PAN_COLOR: [number, number, number] = rgb255(190, 180, 151)
 
 export const FRESH_LAKE_COLOR: [number, number, number] = rgb255(98, 145, 176)
 
-export const LAKE_BED_COLOR: [number, number, number] = rgb255(156, 142, 112)
-
 export function getLakeKindColor({
 	code,
 	lakeKind,

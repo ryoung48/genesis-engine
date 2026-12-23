@@ -28,7 +28,7 @@ function usesSmoothedHeightmapColors(
 	return colorMode === "landHeightmap"
 }
 
-// A striped-border overlay paints a band along each face's outer edge where the region across it lies outside the
+// A bordered overlay draws a dashed line along each face's outer edge where the region across it lies outside the
 // overlay's own cells, so each face keeps the region across its outer edge and which of its corners is the region's centre
 function storeFaceEdges({
 	geometry,
@@ -161,11 +161,13 @@ export function buildTerrainMesh(
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
 				if (vOccMask > 2.5) {
-					float stripe = vOccMask > 3.8
-						? fract((lon - lat) * 100.0)
-						: fract((lon + lat) * 100.0);
+					float stripe = fract((lon + lat) * 100.0);
 					if (stripe > 0.25 && stripe < 0.75) {
 						diffuseColor.rgb = vOccColor;
+					}
+					vec2 dash = step(0.5, fract(vec2(lon, lat) * 60.0));
+					if (vOccMask > 3.9 && dash.x != dash.y) {
+						diffuseColor.rgb = vOccColor * 0.45;
 					}
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vec2(lon, lat) * 80.0) - 0.5;
@@ -296,11 +298,13 @@ export function buildMapMesh(
 				vec3 baseColor = vColor;
 				vec3 finalColor = baseColor * light;
 				if (vOccMask > 2.5) {
-					float stripe = vOccMask > 3.8
-						? fract((vWorldPos.x - vWorldPos.y) * 150.0)
-						: fract((vWorldPos.x + vWorldPos.y) * 150.0);
+					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
 					if (stripe > 0.25 && stripe < 0.75) {
 						finalColor = vOccColor * light;
+					}
+					vec2 dash = step(0.5, fract(vWorldPos * 90.0));
+					if (vOccMask > 3.9 && dash.x != dash.y) {
+						finalColor = vOccColor * 0.45 * light;
 					}
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vWorldPos * 120.0) - 0.5;
