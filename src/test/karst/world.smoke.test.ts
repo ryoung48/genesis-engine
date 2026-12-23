@@ -3,34 +3,13 @@ import { CAVES } from "@/model/geography/terrain/caves"
 import { SPRINGS } from "@/model/geography/terrain/groundwater/springs"
 import { KARST } from "@/model/geography/terrain/karst"
 import { KARST_CAVES } from "@/model/geography/terrain/karst-caves"
+import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import type { GenesisWorld } from "@/model/pipelines/types"
 import { cachedWorld, generateWorld } from "@/test/tectonics/world-cache"
 
 const SEED = 14963991
 const TIMEOUT_MS = 600_000
-const RELATIVE = 1e-9
-
-const BASELINE = {
-	rock: 12645884,
-	youngKind: 1652691,
-	glaciated: 30225,
-	soilFertility: 1618310.9521834096,
-	elevation: -21346146.104027674,
-	waterTable: 530979929.59488523,
-	spring: 273277,
-	shoreLabel: 2419222,
-}
-
-function sum(values: ArrayLike<number>): number {
-	let total = 0
-	for (let i = 0; i < values.length; i++) total += values[i] * ((i % 97) + 1)
-	return total
-}
-
-function relativeError(value: number, expected: number): number {
-	return Math.abs(value / expected - 1)
-}
 
 function sameArray(a: ArrayLike<number>, b: ArrayLike<number>): boolean {
 	if (a.length !== b.length) return false
@@ -52,25 +31,56 @@ describe("karst and caves on a generated world", () => {
 		world = cachedWorld(SEED)
 	}, TIMEOUT_MS)
 
-	it("leaves the existing surface, water and shore layers unchanged", () => {
-		const { rock, groundwater } = layers(world)
-		const { youngKind, glaciated, soilFertility, shore } = world
-		if (!youngKind || !glaciated || !soilFertility || !shore)
+	it("leaves the layers it reads unchanged and rebuilds the same karst from them", () => {
+		const { karst, bedrock, rock, groundwater } = layers(world)
+		const { glaciated, shore, hazards, pastaClimate } = world
+		if (!glaciated || !shore || !pastaClimate)
 			throw new Error("world has no surface layers")
-		expect(sum(rock)).toBe(BASELINE.rock)
-		expect(sum(youngKind)).toBe(BASELINE.youngKind)
-		expect(sum(glaciated)).toBe(BASELINE.glaciated)
-		expect(
-			relativeError(sum(soilFertility), BASELINE.soilFertility),
-		).toBeLessThan(RELATIVE)
-		expect(
-			relativeError(sum(world.elevation_km), BASELINE.elevation),
-		).toBeLessThan(RELATIVE)
-		expect(
-			relativeError(sum(groundwater.waterTableM), BASELINE.waterTable),
-		).toBeLessThan(RELATIVE)
-		expect(sum(groundwater.spring)).toBe(BASELINE.spring)
-		expect(sum(shore.label)).toBe(BASELINE.shoreLabel)
+		const inputs = {
+			mesh: world.mesh,
+			seed: SEED,
+			isLand: world.isLand,
+			openWater: LANDMARKS.openWaterMask({
+				isLand: world.isLand,
+				landmarks: world.landmarks,
+			}),
+			surface: { rock, bedrock, glaciated },
+			groundwater: { spring: groundwater.spring },
+			shore: { label: shore.label, exposureOpenM: shore.exposureOpenM },
+			volcano: hazards.volcano,
+			topography: world.topography,
+			slopeScore: world.slopeScore,
+			iceMinMonthly: world.iceMinMonthly,
+			pastaClimate,
+			climate: world.climate,
+			rainfall: world.rainfall,
+		}
+		const read = [
+			rock,
+			bedrock,
+			glaciated,
+			groundwater.spring,
+			shore.label,
+			shore.exposureOpenM,
+			hazards.volcano,
+			world.topography,
+			world.slopeScore,
+			world.iceMinMonthly,
+			pastaClimate,
+			world.climate.temperature_monthly,
+			world.climate.temperature_avg,
+			world.climate.pet_monthly,
+			world.rainfall.annual,
+			world.isLand,
+		]
+		const before = read.map((layer) => layer.slice())
+		const rebuilt = KARST_CAVES.compute(inputs)
+		read.forEach((layer, i) => {
+			expect(sameArray(layer, before[i])).toBe(true)
+		})
+		expect(sameArray(rebuilt.karst.kind, karst.kind)).toBe(true)
+		expect(sameArray(rebuilt.karst.karstClass, karst.karstClass)).toBe(true)
+		expect(sameArray(rebuilt.karst.potential, karst.potential)).toBe(true)
 	})
 
 	it("keeps bedrock equal to rock off young sediment and never young under land", () => {
