@@ -3,6 +3,7 @@ import type {
 	GenesisLandformSites,
 	LandformType,
 } from "@/model/geography/terrain/landforms/types"
+import { LANDFORM_ICON_PATHS } from "@/ui/components/primitives/icons/landform-icon-paths"
 import { uiLandformBadges } from "@/ui/components/tokens"
 import { HAZARD_BADGES } from "@/ui/genesis/shared/hazard-badges"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
@@ -42,6 +43,7 @@ const LABEL: Record<LandformType, string> = {
 	mountainGlacier: "Glacier",
 	tidewaterGlacier: "Tidewater glacier",
 	trench: "Ocean trench",
+	impactCrater: "Impact crater",
 }
 
 export function buildLandformBadges({
@@ -59,8 +61,8 @@ export function buildLandformBadges({
 			region,
 			text: LABEL[type],
 			swatch: uiLandformBadges[LANDFORMS.groupOf[type]],
-			icon: null,
-			iconColor: null,
+			icon: LANDFORM_ICON_PATHS[type],
+			iconColor: uiLandformBadges.icon,
 			rank: sites.rank[id],
 		})
 	})

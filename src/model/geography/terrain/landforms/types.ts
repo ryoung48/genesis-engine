@@ -1,5 +1,6 @@
 import type { GenesisClimate, GenesisRainfall } from "@/model/climate/types"
 import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
+import type { StampedCrater } from "@/model/geography/terrain/craters/types"
 import type { GroundwaterLayers } from "@/model/geography/terrain/groundwater/types"
 import type { GenesisKarst } from "@/model/geography/terrain/karst-caves/types"
 import type { GenesisRivers } from "@/model/geography/terrain/rivers/types"
@@ -48,6 +49,7 @@ export type LandformType =
 	| "mountainGlacier"
 	| "tidewaterGlacier"
 	| "trench"
+	| "impactCrater"
 
 export type LandformGroup = "coast" | "water" | "karst" | "dry" | "mountain"
 
@@ -79,7 +81,9 @@ export interface LandformVent {
 
 export interface LandformsComputeParams {
 	mesh: SphereMesh
+	seed: number
 	planetRadiusKm: number
+	stampedCraters: StampedCrater[]
 	isLand: Uint8Array
 	elevationKm: Float32Array
 	slopeScore: Float32Array
@@ -111,6 +115,7 @@ export interface LandformRelief {
 
 export interface LandformContext extends LandformsComputeParams {
 	relief: LandformRelief
+	craterKm: Float32Array
 }
 
 export interface LandformRule {

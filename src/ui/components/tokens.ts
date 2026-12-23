@@ -107,6 +107,7 @@ export const uiLandformBadges = {
 	karst: "#a3a3a3",
 	dry: "#fbbf24",
 	mountain: "#a16207",
+	icon: "#ffffff",
 } as const
 
 export const uiHolySiteBadges = {

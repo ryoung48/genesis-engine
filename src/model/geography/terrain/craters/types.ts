@@ -17,3 +17,8 @@ export interface ApplyCratersParams {
 	intensity: number
 	planetRadiusKm?: number
 }
+
+export interface StampedCrater {
+	region: number
+	diameterKm: number
+}

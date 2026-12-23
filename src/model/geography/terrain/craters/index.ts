@@ -1,6 +1,7 @@
 import type {
 	ApplyCratersParams,
 	Crater,
+	StampedCrater,
 } from "@/model/geography/terrain/craters/types"
 import { SimplexNoise } from "@/model/shared/math/simplex-noise"
 import { RNG } from "@/model/shared/random/rng"
@@ -11,8 +12,8 @@ function applyCraters({
 	seed,
 	intensity,
 	planetRadiusKm = 3185,
-}: ApplyCratersParams): void {
-	if (intensity <= 0) return
+}: ApplyCratersParams): StampedCrater[] {
+	if (intensity <= 0) return []
 
 	const { numRegions, r_xyz } = mesh
 	const rng = RNG.createRng({ seed: seed + 4242 })
@@ -24,7 +25,7 @@ function applyCraters({
 
 	// Count scales with √radius — gentle increase so craters stay visible on large planets
 	const count = Math.round(intensity * intensity * 120 * Math.sqrt(radiusRatio))
-	if (count === 0) return
+	if (count === 0) return []
 
 	// Generate crater list
 	const craters: Crater[] = []
@@ -56,6 +57,9 @@ function applyCraters({
 		})
 	}
 
+	const centerDot = new Float64Array(craters.length).fill(-2)
+	const centerRegion = new Int32Array(craters.length).fill(-1)
+
 	// Warp scale for roughening crater edges
 	const warpAmount = 0.012
 
@@ -69,10 +73,15 @@ function applyCraters({
 
 		let totalDelta = 0
 
-		for (const cr of craters) {
+		for (let c = 0; c < craters.length; c++) {
+			const cr = craters[c]
 			const dot = cr.cx * rx + cr.cy * ry + cr.cz * rz
 			// Early out — cell is too far from crater center
 			if (dot < cr.cosThresh) continue
+			if (dot > centerDot[c]) {
+				centerDot[c] = dot
+				centerRegion[c] = r
+			}
 
 			// Great-circle angular distance + noise warp
 			const angDist = Math.acos(Math.min(1, Math.max(-1, dot)))
@@ -106,6 +115,17 @@ function applyCraters({
 			elevation[r] += totalDelta
 		}
 	}
+
+	return craters.flatMap((cr, c) =>
+		centerRegion[c] < 0
+			? []
+			: [
+					{
+						region: centerRegion[c],
+						diameterKm: 2 * cr.radius * planetRadiusKm,
+					},
+				],
+	)
 }
 
 export const CRATERS = {
