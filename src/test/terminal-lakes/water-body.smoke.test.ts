@@ -4,15 +4,22 @@ import { GROUNDWATER_CONFIG } from "@/model/geography/terrain/groundwater-config
 
 const C = GROUNDWATER_CONFIG
 
+const PLANET_RADIUS_KM = 6371
+const SPACING_KM = 10
+
 function lineMesh(n: number) {
 	const adjOffset = new Int32Array(n + 1)
 	const list: number[] = []
+	const r_xyz = new Float32Array(3 * n)
 	for (let r = 0; r < n; r++) {
 		if (r > 0) list.push(r - 1)
 		if (r < n - 1) list.push(r + 1)
 		adjOffset[r + 1] = list.length
+		const angle = (r * SPACING_KM) / PLANET_RADIUS_KM
+		r_xyz[3 * r] = Math.cos(angle)
+		r_xyz[3 * r + 1] = Math.sin(angle)
 	}
-	return { numRegions: n, adjOffset, adjList: Int32Array.from(list) }
+	return { numRegions: n, adjOffset, adjList: Int32Array.from(list), r_xyz }
 }
 
 function bodies({
@@ -33,7 +40,11 @@ function bodies({
 	const sill = Math.max(...elevation)
 	return ENDORHEIC.waterBodies({
 		mesh: lineMesh(n),
+		planetRadiusKm: PLANET_RADIUS_KM,
 		elevation: elev,
+		elevationKm: elev,
+		isLand: new Uint8Array(n).fill(1),
+		basinId: new Int32Array(n),
 		layout,
 		terminal: Uint8Array.of(1),
 		inflowM3s: Float32Array.of(inflow),
@@ -88,7 +99,11 @@ describe("terminal basin water bodies", () => {
 		const elev = Float32Array.from(BOWL)
 		const out = ENDORHEIC.waterBodies({
 			mesh: lineMesh(n),
+			planetRadiusKm: PLANET_RADIUS_KM,
 			elevation: elev,
+			elevationKm: elev,
+			isLand: new Uint8Array(n).fill(1),
+			basinId: new Int32Array(n),
 			layout: ENDORHEIC.layout({ basinId: new Int32Array(n), elevation: elev }),
 			terminal: Uint8Array.of(0),
 			inflowM3s: Float32Array.of(100),
@@ -98,6 +113,50 @@ describe("terminal basin water bodies", () => {
 			secondsPerYear: 1,
 			floorFraction: 0.5,
 		})
-		expect(out[0]).toEqual({ lake: [], pan: [] })
+		expect(out[0]).toEqual({ lake: [], pan: [], kind: "salt" })
+	})
+
+	it("a terminal lake with no lower ground nearby cannot seep and turns salt", () => {
+		expect(bodies({ elevation: BOWL, inflow: 3.5 }).kind).toBe("salt")
+	})
+})
+
+describe("terminal lake seepage", () => {
+	const SECONDS_PER_YEAR = 3.15e7
+	const CELL_M2 = 1e8
+	const DEFICIT_MM = 3000
+
+	function leaky(drainKm: number) {
+		const elevationKm = [...BOWL.map((e) => e / 10), 0.5, drainKm]
+		const n = elevationKm.length
+		const elev = Float32Array.from(elevationKm)
+		const basinId = new Int32Array(n)
+		basinId[n - 2] = -1
+		basinId[n - 1] = -1
+		const evaporationM3s = (CELL_M2 * DEFICIT_MM) / 1000 / SECONDS_PER_YEAR
+		return ENDORHEIC.waterBodies({
+			mesh: lineMesh(n),
+			planetRadiusKm: PLANET_RADIUS_KM,
+			elevation: elev,
+			elevationKm: elev,
+			isLand: new Uint8Array(n).fill(1),
+			basinId,
+			layout: ENDORHEIC.layout({ basinId, elevation: elev }),
+			terminal: Uint8Array.of(1),
+			inflowM3s: Float32Array.of(3.1 * evaporationM3s),
+			sill: Float32Array.of(0.5),
+			deficitMm: new Float32Array(n).fill(DEFICIT_MM),
+			areaM2: new Float64Array(n).fill(CELL_M2),
+			secondsPerYear: SECONDS_PER_YEAR,
+			floorFraction: C.panFloorFraction,
+		})[0]
+	}
+
+	it("lower ground beyond the rim drains the lake, keeping it brackish and smaller", () => {
+		const sealed = leaky(0.5)
+		const draining = leaky(-0.5)
+		expect(sealed.kind).toBe("salt")
+		expect(draining.kind).toBe("brackish")
+		expect(draining.lake.length).toBeLessThan(sealed.lake.length)
 	})
 })

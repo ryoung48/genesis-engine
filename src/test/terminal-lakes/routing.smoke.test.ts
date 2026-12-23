@@ -16,6 +16,7 @@ const BOWL_RAD = 0.12
 const CATCHMENT_RAD = 0.35
 const BOWL_LAT = 50
 const MONTHS = 12
+const MAX_ELEVATION_KM = 6
 
 function build() {
 	const mesh = MESH.buildSphereMesh({
@@ -142,6 +143,15 @@ describe("terminal basin routing", () => {
 	it("the bowl is a depression basin", () => {
 		const { rivers } = run({ world, runoffMmPerMonth: 20 })
 		expect(rivers.basinId[world.bowlRegion]).toBeGreaterThanOrEqual(0)
+	})
+
+	it("a bowl only centimetres deep near sea level holds no basin", () => {
+		const flat = {
+			...world,
+			elevation: Float32Array.from(world.elevation, (e) => e * 0.005),
+		}
+		const { rivers } = run({ world: flat, runoffMmPerMonth: 20 })
+		expect(rivers.basinId[world.bowlRegion]).toBe(-1)
 	})
 
 	it("a wet catchment keeps the bowl open and a dry one makes it terminal", () => {
@@ -274,6 +284,7 @@ describe("terminal basin lakes", () => {
 			flow: rivers.flow,
 			lakeKind: rivers.lakeKind,
 			isLand,
+			elevationKm: Float32Array.from(elevation, (e) => e * MAX_ELEVATION_KM),
 		})
 		return { rivers, isLand }
 	}

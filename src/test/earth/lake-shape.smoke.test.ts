@@ -20,6 +20,7 @@ it("trims a narrow salt flat while keeping its cells on land", () => {
 			adjOffset,
 			adjList: Int32Array.from(neighbors),
 			regionArea: new Float32Array(n).fill(1),
+			r_xyz: new Float32Array(3 * n),
 		},
 		planetRadiusKm: 1,
 		secondsPerYear: 1,
@@ -34,6 +35,7 @@ it("trims a narrow salt flat while keeping its cells on land", () => {
 		flow: new Float32Array(n),
 		lakeKind,
 		isLand,
+		elevationKm: new Float32Array(n),
 	})
 	expect(
 		[...lakeKind].filter((kind) => kind === LAKES.kindCode.pan),

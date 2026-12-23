@@ -1,9 +1,12 @@
 import { DRAINAGE } from "@/model/geography/terrain/drainage"
 import { ENDORHEIC } from "@/model/geography/terrain/endorheic"
+import { HEIGHT_SCALE } from "@/model/geography/terrain/height-scale"
+import { LAKE_SEASON } from "@/model/geography/terrain/lakes/season"
 import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
 import { SNOWPACK } from "@/model/geography/terrain/rivers/snowpack"
 import type {
 	ComputeRiversParams,
+	DropShallowBasinsParams,
 	GenesisRivers,
 	PolylineLengthKmParams,
 	RiverVertex,
@@ -20,6 +23,11 @@ const MIN_RIVER_FLOW_M3S = 100
 // 0.4 of that month's inflow plus 0.6 of the year's mean. World Orogen's lakeRegulation (finish-config.js)
 const LAKE_REGULATION = 0.6
 const MONTHS = 12
+// A depression holds a lake only if its floor lies at least this far below its spill point. Lake Chad, among the
+// shallowest large lakes, averages 1.5 m deep, so a hollow under a metre deep would not hold standing water across a
+// region. Near sea level the height curve is nearly flat, so dips that look deep in normalised elevation are often
+// only centimetres deep
+const MIN_BASIN_DEPTH_M = 1
 
 function polylineLengthKm({ line, radiusKm }: PolylineLengthKmParams): number {
 	let sum = 0
@@ -38,6 +46,35 @@ function polylineLengthKm({ line, radiusKm }: PolylineLengthKmParams): number {
 		sum += Math.acos(Math.max(-1, Math.min(1, cosTheta))) * radiusKm
 	}
 	return sum
+}
+
+function dropShallowBasins({
+	basinId,
+	elevation,
+	waterLevel,
+	params,
+}: DropShallowBasinsParams): void {
+	const maxElevKm = (params?.maxElevation ?? 6000) / 1000
+	const maxDepthKm = UNITS.getMaxOceanDepthKm()
+	const metres = (elev: number) =>
+		HEIGHT_SCALE.elevToHeightKm({ elev, maxElevKm, maxDepthKm }) * 1000
+	const { cells, lowest } = ENDORHEIC.layout({ basinId, elevation })
+	const kept = new Int32Array(cells.length).fill(-1)
+	let next = 0
+	for (let bid = 0; bid < cells.length; bid++) {
+		const floor = lowest[bid]
+		if (
+			metres(waterLevel[floor]) - metres(elevation[floor]) >=
+			MIN_BASIN_DEPTH_M
+		)
+			kept[bid] = next++
+	}
+	for (let r = 0; r < basinId.length; r++) {
+		const bid = basinId[r]
+		if (bid < 0) continue
+		basinId[r] = kept[bid]
+		if (kept[bid] < 0) waterLevel[r] = elevation[r]
+	}
 }
 
 function computeRivers({
@@ -101,6 +138,7 @@ function computeRivers({
 			}
 		}
 	}
+	dropShallowBasins({ basinId, elevation, waterLevel, params })
 	const basins = ENDORHEIC.layout({ basinId, elevation })
 	const basinOutlets = ENDORHEIC.outlets({
 		basinId,
@@ -509,6 +547,7 @@ function computeRivers({
 		basinInflow,
 		basinEvaporation,
 		lakeKind: new Uint8Array(N),
+		...LAKE_SEASON.empty(N),
 		regime,
 		floodFrom,
 		floodTo,
@@ -518,4 +557,5 @@ function computeRivers({
 
 export const RIVERS = {
 	computeRivers,
+	lakeRegulation: LAKE_REGULATION,
 }

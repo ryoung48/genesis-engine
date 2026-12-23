@@ -3,6 +3,7 @@ import type {
 	GenesisHydrology,
 	GenesisRainfall,
 } from "@/model/climate/types"
+import type { GenesisLakeSeasons } from "@/model/geography/terrain/lakes/season/types"
 import type { GenesisRiverRegimes } from "@/model/geography/terrain/rivers/regime/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { GenesisParams } from "@/model/pipelines/types"
@@ -10,7 +11,7 @@ import type { GenesisParams } from "@/model/pipelines/types"
 // [lonDeg, latDeg, flow, elevation, regime code]
 export type RiverVertex = [number, number, number, number, number]
 
-export interface GenesisRivers extends GenesisRiverRegimes {
+export interface GenesisRivers extends GenesisRiverRegimes, GenesisLakeSeasons {
 	lines: RiverVertex[][]
 	/** Maximum flow value for normalization */
 	maxFlow: number
@@ -54,7 +55,17 @@ export interface ComputeRiversParams {
 	climate: GenesisClimate
 	hydrology: GenesisHydrology
 	isLand: Uint8Array
-	params?: Pick<GenesisParams, "planetRadiusKm" | "daysPerYear" | "hoursPerDay">
+	params?: Pick<
+		GenesisParams,
+		"planetRadiusKm" | "daysPerYear" | "hoursPerDay" | "maxElevation"
+	>
+}
+
+export interface DropShallowBasinsParams {
+	basinId: Int32Array
+	elevation: Float32Array
+	waterLevel: Float32Array
+	params: ComputeRiversParams["params"]
 }
 
 export interface PolylineLengthKmParams {

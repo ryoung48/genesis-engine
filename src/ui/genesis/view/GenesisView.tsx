@@ -1250,6 +1250,7 @@ export const GenesisView: React.FC<{
 		historyHoverOverride,
 		historySceneLabelPartitions,
 		historySceneNationOverride,
+		lakeSeasonOverlay,
 		nationFillColorForRawId,
 		occupationOverlay,
 		occupationStripeColorForRawId,
@@ -1306,7 +1307,9 @@ export const GenesisView: React.FC<{
 				: getBaseMapMode(colorMode) === "population" &&
 						["culture", "religion"].includes(populationMode)
 					? cultureBlendOverlay
-					: null,
+					: colorMode === "topography"
+						? lakeSeasonOverlay
+						: null,
 		)
 		// Border LINES and nation LABELS are traced/placed from
 		// world.nations.assignment/seeds independently of the fill colors
@@ -1326,6 +1329,7 @@ export const GenesisView: React.FC<{
 		nationMode,
 		populationMode,
 		occupationOverlay,
+		lakeSeasonOverlay,
 		regionColors,
 		nationFillColorForRawId,
 		occupationStripeColorForRawId,

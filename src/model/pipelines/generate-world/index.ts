@@ -17,6 +17,7 @@ import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { HAZARDS } from "@/model/geography/terrain/hazards"
 import { LANDFORMS } from "@/model/geography/terrain/landforms"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
+import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import { COLONIAL_CULTURE } from "@/model/history/sim/culture/colonial"
 import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { SIM_DERIVE } from "@/model/history/sim/derive"
@@ -490,6 +491,9 @@ function* generateGenesisSteps({
 			if (!flooded[r]) isLand[r] = 1
 		}
 	}
+	// A pocket of sea cut off from the ocean by a single region of land reopens to it through that region, as a lagoon's
+	// inlet does; pockets further inland stay enclosed
+	INLETS.breach({ mesh, isLand, elevation, elevationKm: elevation_km })
 	presentTectonics.record = GEOLOGIC_RECORD.build({
 		space: presentTectonics.space,
 		crust: presentTectonics.crust,
@@ -529,11 +533,7 @@ function* generateGenesisSteps({
 	const smallOcean = new Uint8Array(mesh.numRegions)
 	{
 		const { adjOffset, adjList } = mesh
-		let landCount = 0
-		for (let r = 0; r < mesh.numRegions; r++) {
-			if (isLand[r]) landCount++
-		}
-		const minOceanSize = Math.max(1, Math.floor(landCount * 0.001))
+		const minOceanSize = INLETS.maxPocketRegions(isLand)
 
 		const oceanLabel = new Int32Array(mesh.numRegions).fill(-1)
 		let nextLabel = 0

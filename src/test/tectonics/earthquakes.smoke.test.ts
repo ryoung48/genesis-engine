@@ -21,8 +21,8 @@ const MAX_MAGNITUDE: Record<QuakeSetting, number> = {
 	ridge: 6.9,
 }
 const PARENT_HAZARDS = {
-	earthquake: 525639.6845231056,
-	danger: 545965.2887181342,
+	earthquake: 525529.41587466,
+	danger: 545857.2254434228,
 	volcano: 50106.534279838204,
 }
 const SETTINGS = Object.keys(MAX_MAGNITUDE) as QuakeSetting[]

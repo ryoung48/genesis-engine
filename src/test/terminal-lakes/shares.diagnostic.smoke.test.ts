@@ -143,7 +143,11 @@ function sharesOf(seed: number): Shares {
 	const floorSensitivity = FLOOR_FRACTIONS.map((fraction): FloorRow => {
 		const bodies = ENDORHEIC.waterBodies({
 			mesh,
+			planetRadiusKm: params.planetRadiusKm,
 			elevation: world.elevation,
+			elevationKm: world.elevation_km,
+			isLand: world.riverLand,
+			basinId: rivers.basinId,
 			layout,
 			terminal: rivers.basinTerminal,
 			inflowM3s: rivers.basinInflow,
