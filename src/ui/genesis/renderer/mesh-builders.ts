@@ -11,10 +11,7 @@ import {
 	type TerrainGeometryArrays,
 } from "@/ui/genesis/renderer/terrain-geometry"
 import { TRIANGLE_VALUES } from "@/ui/genesis/renderer/triangle-values"
-import type {
-	MapCloudMeshInput,
-	StoreFaceEdgesParams,
-} from "@/ui/genesis/renderer/types"
+import type { MapCloudMeshInput } from "@/ui/genesis/renderer/types"
 import { getColor } from "@/ui/genesis/shared/colors"
 
 interface MeshBuildResult {
@@ -26,46 +23,6 @@ function usesSmoothedHeightmapColors(
 	colorMode: Parameters<typeof getColor>[1],
 ): boolean {
 	return colorMode === "landHeightmap"
-}
-
-// A bordered overlay draws a dashed line along each face's outer edge where the region across it lies outside the
-// overlay's own cells, so each face keeps the region across its outer edge and which of its corners is the region's centre
-function storeFaceEdges({
-	geometry,
-	world,
-	sides,
-	faceToRegion,
-	positions,
-	mapOrder,
-}: StoreFaceEdgesParams): void {
-	const { s_end_r, r_xyz } = world.mesh
-	const faces = faceToRegion.length
-	const neighbor = new Int32Array(faces)
-	const regionCorner = new Uint8Array(faces)
-	const towardRegion = (face: number, corner: number) => {
-		const at = face * 9 + corner * 3
-		const region = faceToRegion[face]
-		const x = positions[at]
-		const y = positions[at + 1]
-		const z = positions[at + 2]
-		const length = Math.sqrt(x * x + y * y + z * z) || 1
-		return (
-			(x * r_xyz[3 * region] +
-				y * r_xyz[3 * region + 1] +
-				z * r_xyz[3 * region + 2]) /
-			length
-		)
-	}
-	for (let face = 0; face < faces; face++) {
-		neighbor[face] = s_end_r[sides[face]]
-		regionCorner[face] = mapOrder
-			? 2
-			: towardRegion(face, 1) >= towardRegion(face, 2)
-				? 1
-				: 2
-	}
-	geometry.userData.faceNeighbor = neighbor
-	geometry.userData.faceRegionCorner = regionCorner
 }
 
 export function buildTerrainMesh(
@@ -106,14 +63,6 @@ export function buildTerrainMesh(
 		world,
 		geometry,
 		sides: contourSides,
-		mapOrder: false,
-	})
-	storeFaceEdges({
-		geometry,
-		world,
-		sides: contourSides,
-		faceToRegion,
-		positions,
 		mapOrder: false,
 	})
 	geometry.setAttribute(
@@ -161,13 +110,9 @@ export function buildTerrainMesh(
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
 				if (vOccMask > 2.5) {
-					float stripe = fract((lon + lat) * 100.0);
-					if (stripe > 0.25 && stripe < 0.75) {
-						diffuseColor.rgb = vOccColor;
-					}
-					vec2 dash = step(0.5, fract(vec2(lon, lat) * 60.0));
-					if (vOccMask > 3.9 && dash.x != dash.y) {
-						diffuseColor.rgb = vOccColor * 0.45;
+					float stripe = fract((lon + lat) * 50.0);
+					if (stripe < 0.5) {
+						diffuseColor.rgb = mix(diffuseColor.rgb, vOccColor, vOccMask > 3.5 ? 0.45 : 1.0);
 					}
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vec2(lon, lat) * 80.0) - 0.5;
@@ -234,14 +179,6 @@ export function buildMapMesh(
 		sides: contourSides,
 		mapOrder: true,
 	})
-	storeFaceEdges({
-		geometry,
-		world,
-		sides: contourSides,
-		faceToRegion,
-		positions,
-		mapOrder: true,
-	})
 	geometry.setAttribute("lonLat", new THREE.BufferAttribute(lonLat, 2))
 
 	const vertexCount = faceToRegion.length * 3
@@ -298,13 +235,9 @@ export function buildMapMesh(
 				vec3 baseColor = vColor;
 				vec3 finalColor = baseColor * light;
 				if (vOccMask > 2.5) {
-					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
-					if (stripe > 0.25 && stripe < 0.75) {
-						finalColor = vOccColor * light;
-					}
-					vec2 dash = step(0.5, fract(vWorldPos * 90.0));
-					if (vOccMask > 3.9 && dash.x != dash.y) {
-						finalColor = vOccColor * 0.45 * light;
+					float stripe = fract((vWorldPos.x + vWorldPos.y) * 75.0);
+					if (stripe < 0.5) {
+						finalColor = mix(baseColor, vOccColor, vOccMask > 3.5 ? 0.45 : 1.0) * light;
 					}
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vWorldPos * 120.0) - 0.5;
@@ -377,9 +310,6 @@ function applyOccupationOverlayColors(
 
 	const occColorArray = occColorAttribute.array as Float32Array
 	const occMaskArray = occMaskAttribute.array as Float32Array
-	const faceNeighbor: Int32Array | undefined = geometry.userData.faceNeighbor
-	const faceRegionCorner: Uint8Array | undefined =
-		geometry.userData.faceRegionCorner
 	for (let face = 0; face < faceCount; face++) {
 		const region = faceToRegion[face]
 		const faceBase = face * 9
@@ -387,7 +317,16 @@ function applyOccupationOverlayColors(
 		if (occupationOverlay) {
 			const overlayBase = region * 4
 			const alpha = occupationOverlay[overlayBase + 3]
-			const mask = alpha > 2.5 ? 3 : alpha > 1.5 ? 2 : alpha > 0.5 ? 1 : 0
+			const mask =
+				alpha > 3.5
+					? 4
+					: alpha > 2.5
+						? 3
+						: alpha > 1.5
+							? 2
+							: alpha > 0.5
+								? 1
+								: 0
 			const or = occupationOverlay[overlayBase]
 			const og = occupationOverlay[overlayBase + 1]
 			const ob = occupationOverlay[overlayBase + 2]
@@ -399,17 +338,6 @@ function applyOccupationOverlayColors(
 			occMaskArray[maskBase] = mask
 			occMaskArray[maskBase + 1] = mask
 			occMaskArray[maskBase + 2] = mask
-			const across = faceNeighbor?.[face] ?? -1
-			if (
-				mask === 3 &&
-				faceRegionCorner &&
-				(across < 0 || occupationOverlay[across * 4 + 3] < 2.5)
-			) {
-				occMaskArray[maskBase] = 4
-				occMaskArray[maskBase + 1] = 4
-				occMaskArray[maskBase + 2] = 4
-				occMaskArray[maskBase + faceRegionCorner[face]] = 3
-			}
 		} else {
 			for (let vertex = 0; vertex < 9; vertex += 3) {
 				occColorArray[faceBase + vertex] = 0

@@ -4,8 +4,9 @@ import { darkenVegetationAtElevation } from "@/ui/genesis/shared/color-helpers"
 import { OCEAN_LIGHT_BLUE } from "@/ui/genesis/shared/colors/misc"
 import { getLakeKindColor } from "@/ui/genesis/shared/region-colors/palette"
 
-const STRIPES = 1
-const STRIPES_WITH_BORDER = 3
+// Wide lake stripes, solid for a seasonal lake and see-through for a drying one
+const LAKE_STRIPES = 3
+const FAINT_LAKE_STRIPES = 4
 
 const grounds = new WeakMap<SerializedGenesisWorld, Int32Array>()
 
@@ -82,7 +83,7 @@ export function computeLakeSeasonOverlay(
 		overlay[base] = cr
 		overlay[base + 1] = cg
 		overlay[base + 2] = cb
-		overlay[base + 3] = season === "drying" ? STRIPES_WITH_BORDER : STRIPES
+		overlay[base + 3] = season === "drying" ? FAINT_LAKE_STRIPES : LAKE_STRIPES
 		hasAny = true
 	}
 	return hasAny ? overlay : null
