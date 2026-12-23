@@ -16,6 +16,7 @@ const BOWL_RAD = 0.12
 const CATCHMENT_RAD = 0.35
 const BOWL_LAT = 50
 const MONTHS = 12
+const MAX_ELEVATION_KM = 6
 
 function build() {
 	const mesh = MESH.buildSphereMesh({
@@ -274,6 +275,7 @@ describe("terminal basin lakes", () => {
 			flow: rivers.flow,
 			lakeKind: rivers.lakeKind,
 			isLand,
+			elevationKm: Float32Array.from(elevation, (e) => e * MAX_ELEVATION_KM),
 		})
 		return { rivers, isLand }
 	}

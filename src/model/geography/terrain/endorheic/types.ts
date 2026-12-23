@@ -45,11 +45,15 @@ export interface OpenLakeKindParams {
 	evaporationM3s: number
 }
 
-export type OpenLakeKind = "fresh" | "brackish" | "salt"
+export type SalineKind = "fresh" | "brackish" | "salt"
 
 export interface WaterBodiesParams {
-	mesh: Pick<SphereMesh, "numRegions" | "adjOffset" | "adjList">
+	mesh: Pick<SphereMesh, "numRegions" | "adjOffset" | "adjList" | "r_xyz">
+	planetRadiusKm: number
 	elevation: Float32Array
+	elevationKm: Float32Array
+	isLand: Uint8Array
+	basinId: Int32Array
 	layout: BasinLayout
 	terminal: Uint8Array
 	inflowM3s: Float32Array
@@ -63,4 +67,5 @@ export interface WaterBodiesParams {
 export interface BasinWaterBody {
 	lake: number[]
 	pan: number[]
+	kind: SalineKind
 }

@@ -401,7 +401,11 @@ function computeLakes({
 		sill[bid] = waterLevel[layout.lowest[bid]]
 	const bodies = ENDORHEIC.waterBodies({
 		mesh,
+		planetRadiusKm,
 		elevation,
+		elevationKm,
+		isLand,
+		basinId,
 		layout,
 		terminal: basinTerminal,
 		inflowM3s: basinInflow,
@@ -434,7 +438,7 @@ function computeLakes({
 						continue
 					}
 					lakes[c] = 1
-					waterKind[c] = lakeKindCode.salt
+					waterKind[c] = lakeKindCode[bodies[bid].kind]
 					waterLevel[c] = lakeSurface
 				}
 			}
@@ -485,8 +489,7 @@ function computeLakes({
 	}
 	for (let r = 0; r < N; r++) {
 		if (!lakes[r]) continue
-		if (emergedLand?.[r] && elevationKm?.[r] != null && elevationKm[r] > 0)
-			continue
+		if (emergedLand?.[r] && elevationKm[r] > 0) continue
 		isLand[r] = 0
 		lakeKind[r] = waterKind[r]
 	}
@@ -495,6 +498,8 @@ function computeLakes({
 		isLand,
 		lakeKind,
 		basinId,
+		basinTerminal,
+		bodies,
 		basinInflow,
 		basinEvaporation,
 		flow,
@@ -526,6 +531,8 @@ function typeEnclosedWater({
 	isLand,
 	lakeKind,
 	basinId,
+	basinTerminal,
+	bodies,
 	basinInflow,
 	basinEvaporation,
 	flow,
@@ -547,6 +554,10 @@ function typeEnclosedWater({
 	for (const cells of pockets) {
 		if (cells.length === 0) continue
 		const bid = dominantBasin(cells, basinId)
+		if (bid >= 0 && basinTerminal[bid]) {
+			for (const r of cells) lakeKind[r] = lakeKindCode[bodies[bid].kind]
+			continue
+		}
 		let inflowM3s = 0
 		let evaporationM3s = 0
 		if (bid >= 0) {
