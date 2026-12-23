@@ -1,4 +1,5 @@
 import type { GenesisRainfall } from "@/model/climate/types"
+import type { BasinWaterBody } from "@/model/geography/terrain/endorheic/types"
 import type { SphereMesh } from "@/model/mesh/types"
 
 export interface SelectCompactLakeFallbackParams {
@@ -30,7 +31,10 @@ export interface SelectConnectedLakeCellsParams {
 export type LakeKind = "none" | "fresh" | "salt" | "pan" | "brackish"
 
 export interface ComputeLakesParams {
-	mesh: Pick<SphereMesh, "numRegions" | "adjOffset" | "adjList" | "regionArea">
+	mesh: Pick<
+		SphereMesh,
+		"numRegions" | "adjOffset" | "adjList" | "regionArea" | "r_xyz"
+	>
 	planetRadiusKm: number
 	secondsPerYear: number
 	elevation: Float32Array
@@ -45,7 +49,7 @@ export interface ComputeLakesParams {
 	lakeKind: Uint8Array
 	isLand: Uint8Array
 	emergedLand?: Uint8Array
-	elevationKm?: Float32Array
+	elevationKm: Float32Array
 }
 
 export interface TypeEnclosedWaterParams {
@@ -53,6 +57,8 @@ export interface TypeEnclosedWaterParams {
 	isLand: Uint8Array
 	lakeKind: Uint8Array
 	basinId: Int32Array
+	basinTerminal: Uint8Array
+	bodies: BasinWaterBody[]
 	basinInflow: Float32Array
 	basinEvaporation: Float32Array
 	flow: Float32Array

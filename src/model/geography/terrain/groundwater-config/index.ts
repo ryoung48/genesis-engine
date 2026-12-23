@@ -7,6 +7,9 @@ export const GROUNDWATER_CONFIG = {
 	riverSalinityGL: 0.12,
 	brackishMinGL: 0.5,
 	saltMinGL: 30,
+	seepKMs: 1e-6,
+	seepRadiusKm: 300,
+	seepGradientMax: 0.01,
 	logK: {
 		young: -12.5,
 		river: -13,

@@ -2,15 +2,19 @@
 
 Scope: terrain generation.
 
-Rivers route runoff across the land mesh; lakes fill the depressions that routing finds. Procedural worlds also hold terminal salt lakes and pans in basins whose evaporation outruns their inflow. Earth imports keep their imported lakes and have no lake kinds.
+Rivers route runoff across the land mesh; lakes fill the depressions that routing finds. Procedural worlds also hold terminal lakes, salt or brackish by how much they seep, and pans in basins whose evaporation outruns their inflow. Earth imports keep their imported lakes and have no lake kinds.
 
-Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, with `rivers/snowpack` and `rivers/regime` for each river's year and `lakes/season` for each lake's; constants in `groundwater-config` ([groundwater overview](groundwater/overview.md)).
+Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, with `rivers/snowpack` and `rivers/regime` for each river's year and `lakes/season` for each lake's; constants in `groundwater-config` ([groundwater overview](groundwater/overview.md)). Routing works in normalised elevation; [height scale](height-scale.md) maps it to metres.
 
 ## Routing
 
 `DRAINAGE.order({ mesh, elevation, isLand, sinks })` runs a priority flood from the sea. It returns each land region's `drainTarget` (the neighbour it drains to), the processing order, and `waterLevel`, the level the flood filled each region to. A region whose `waterLevel` is above its ground sits in a depression. `sinks` marks land regions that are drainage roots with no target; rivers pass none on their first flood and the floors of the terminal basins on their second, and groundwater passes the pans.
 
-Rivers build `basinId` first: connected land regions with `waterLevel > elevation` share an id. Monthly discharge then accumulates down the drain order from each region's own runoff (rain minus actual evapotranspiration, boosted with elevation, timed by its snowpack) plus its groundwater baseflow, less a small pass-through loss that grows with PET and dryness, shrinks with discharge, and takes all the water of a reach frozen below −20 °C. The outlet of an open basin that holds a lake evens out the year it passes on (see [River regimes](#river-regimes)).
+Rivers build `basinId` first: connected land regions with `waterLevel > elevation` share an id. A depression whose floor lies less than `MIN_BASIN_DEPTH_M` (1 m) below its spill level, both converted to metres by the height curve, is dropped: its regions get no basin and keep `waterLevel = elevation`. Lake Chad, among the shallowest large lakes, averages 1.5 m deep, so a shallower hollow would not hold standing water across a region. The height curve is nearly flat near sea level (0.04 of normalised elevation is about 8 cm), so without this coastal dips centimetres deep held lakes thousands of km² wide. Monthly discharge then accumulates down the drain order from each region's own runoff (rain minus actual evapotranspiration, boosted with elevation, timed by its snowpack) plus its groundwater baseflow, less a small pass-through loss that grows with PET and dryness, shrinks with discharge, and takes all the water of a reach frozen below −20 °C. The outlet of an open basin that holds a lake evens out the year it passes on (see [River regimes](#river-regimes)).
+
+## Cut-off sea
+
+The ocean flood that sets the land mask leaves pockets of sea it could not reach. A pocket smaller than 0.1% of the land (`INLETS.maxPocketRegions`) that lies one land region from the open sea reopens to it: `INLETS.breach` (in `sea-level/inlets`) turns the lowest land region touching both into sea at elevation 0, like a lagoon's inlet, so the pocket joins the ocean. Pockets further inland stay cut off; they count as land for routing (`riverLand`) so rivers cross them, and they take a lake kind from their basin's water balance like any lake.
 
 ## Open basins
 
@@ -35,13 +39,41 @@ The first priority flood drains every depression over its rim, so inside a termi
 
 ### Water bodies
 
-For each terminal basin `ENDORHEIC.waterBodies` grows a candidate lake by priority growth: from the basin's lowest region, repeatedly add the lowest unselected basin neighbour (ties by region index), charging each region's `A · deficit` against `Q`, and stop before the budget is exceeded. A candidate of at least `SALT_MIN_REGIONS` (2) regions becomes a salt lake: `isLand` 0, one surface level, `lakeKind` 2. A smaller one is dropped.
+For each terminal basin `ENDORHEIC.waterBodies` grows a candidate lake by priority growth: from the basin's lowest region, repeatedly add the lowest unselected basin neighbour (ties by region index), charging each region's `A · deficit` plus the whole lake's seepage at the new surface against `Q`, and stop before the budget is exceeded. A candidate of at least `SALT_MIN_REGIONS` (2) regions becomes a terminal lake: `isLand` 0, one surface level, and a `lakeKind` from its seepage salinity (below). A smaller one is dropped.
+
+### Seepage
+
+A terminal lake loses water to evaporation and to groundwater. Evaporation leaves its salt behind; seepage carries lake water, salt included, into the aquifer. At steady state inflow `Q` balances evaporation `E` plus seepage `S`, and the salt the rivers bring (`Q · c_river`, `c_river` 0.12 g/L) leaves only with the seepage, so
+
+```
+c_lake = c_river · Q / S
+```
+
+`SEEPAGE` in `endorheic/seepage` sets `S` by Darcy's law, `S = K · i · A_lake`:
+
+- `i`, the hydraulic gradient: before growth, every region within `SEEP_RADIUS_KM` (300 km) of the basin's lowest region that is outside the basin is a possible drain, at its ground level, or at sea level for the sea. At each lake surface `h` the gradient is the steepest `(h − drain) / distance` over those drains, floored at 0 and capped at `SEEP_GRADIENT_MAX` (0.01). The 300 km is the scale of regional groundwater flow systems (Tóth 1963). The cap keeps a drain beside the shore from implying a steeper water table than regional slopes carry.
+- `K`, the bed conductivity, `SEEP_K_MS` (1e-6 m/s), a silty-sand value in the middle of Freeze & Cherry's (1979) range for silty sand and silt. At a gentle gradient of 0.001 it leaks about 30 mm a year, about 2% of an arid lake's evaporation, which holds `c_lake` near 6 g/L, the salinity of Issyk-Kul.
+
+So a lake at the bottom of its region, with no lower ground near it, cannot seep and turns salt, like the Dead Sea or Great Salt Lake; one sitting above lower ground nearby leaks and stays brackish, or even fresh. The kind follows the open-lake thresholds: brackish from 0.5 g/L, salt from 30 g/L. Seepage also makes the lake smaller, since it now balances `E + S`.
+
+Seepage does not change open lakes: their salt leaves with both the outflow and the seepage, which together are `Q − E`, so `c = c_river · Q / (Q − E)` as before. The terminal verdict above still compares `Q` with evaporation alone, so routing and which basins are terminal do not change. Rock permeability (`logK`) would be the natural control on `K`, but rocks are classified after lakes and depend on river discharge, so `K` is one value everywhere.
 
 The pan is the connected component containing the lowest region among basin regions at or below `z_min + PAN_FLOOR_FRACTION · (sill − z_min)` (0.5, in the normalised elevation unit). Its non-lake regions get `lakeKind` 3, are marked land, and keep `waterLevel = elevation`, so a salt lake can sit inside a pan, and a basin too dry for a lake still has a pan at its lowest region. This is a basin-floor proxy, not a prediction of salt deposits; the diagnostic reports its area at floor fractions 0.25, 0.5 and 0.75.
 
 ## Lake kinds
 
-`GenesisRivers.lakeKind`, one byte per region: 0 none, 1 fresh lake, 2 salt lake, 3 pan. Hover shows the kind. In the Topography classification map a flat pan (`CLASSIFICATION.isSaltFlat`) is painted white and hover calls it a salt flat; the model topography code stays flat, so nothing downstream sees a new class. Salt lakes keep the lake colour. The groundwater stage treats pans as drainage roots and salt lakes as sources of inland salt marsh.
+`GenesisRivers.lakeKind`, one byte per region: 0 none, 1 fresh lake, 2 salt lake, 3 pan, 4 brackish lake. Hover shows the kind. In the Topography classification map a flat pan (`CLASSIFICATION.isSaltFlat`) is painted white and hover calls it a salt flat; the model topography code stays flat, so nothing downstream sees a new class. In that map fresh lakes are slate blue, salt lakes white, and brackish lakes take the sea's colour. The groundwater stage treats pans as drainage roots and salt lakes as sources of inland salt marsh.
+
+### Measured lake kinds
+
+Three default worlds (seeds 14963991, 20251107, 77031), counting each connected water body of one kind once.
+
+| Kind | Bodies | Share of bodies | Share of area |
+|---|---|---|---|
+| Fresh | 318 to 440 | 57 to 69% | 66 to 75% |
+| Brackish | 16 to 17 | 2 to 3% | 3 to 4% |
+| Salt | 17 to 22 | 3% | 5 to 13% |
+| Pan | 162 to 214 | 26 to 37% | 16 to 22% |
 
 ## Lake seasons
 

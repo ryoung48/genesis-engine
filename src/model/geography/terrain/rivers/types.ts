@@ -55,7 +55,17 @@ export interface ComputeRiversParams {
 	climate: GenesisClimate
 	hydrology: GenesisHydrology
 	isLand: Uint8Array
-	params?: Pick<GenesisParams, "planetRadiusKm" | "daysPerYear" | "hoursPerDay">
+	params?: Pick<
+		GenesisParams,
+		"planetRadiusKm" | "daysPerYear" | "hoursPerDay" | "maxElevation"
+	>
+}
+
+export interface DropShallowBasinsParams {
+	basinId: Int32Array
+	elevation: Float32Array
+	waterLevel: Float32Array
+	params: ComputeRiversParams["params"]
 }
 
 export interface PolylineLengthKmParams {

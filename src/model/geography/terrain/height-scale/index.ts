@@ -4,6 +4,11 @@ import type {
 	HeightKmToElevParams,
 } from "@/model/geography/terrain/height-scale/types"
 
+// The share of the height curve that rises in a straight line from sea level. Without it the lowest tenth of land
+// elevation squeezed into the first 3 m, leaving 11 to 14% of land under 10 m where Earth has 2.5%; at 0.05, land under
+// 100 m is 17 to 21% of the default worlds against Earth's 17% (WorldClim 2.1 10-minute elevation, Antarctica excluded)
+const LOWLAND_SHARE = 0.05
+
 function elevToHeightKm({
 	elev,
 	maxElevKm,
@@ -12,7 +17,10 @@ function elevToHeightKm({
 	if (elev <= 0) return elev * maxDepthKm
 	const t = Math.min(elev, 1)
 	const t2 = t * t
-	return maxElevKm * t2 * t2 * (5 - 4 * t)
+	return (
+		maxElevKm *
+		(LOWLAND_SHARE * t + (1 - LOWLAND_SHARE) * t2 * t2 * (5 - 4 * t))
+	)
 }
 
 function heightKmToElev({
