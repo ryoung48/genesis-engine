@@ -20,6 +20,7 @@ import type {
 	GroundwaterStats,
 } from "@/model/geography/terrain/groundwater/types"
 import { LAKES } from "@/model/geography/terrain/lakes"
+import { LAKE_SEASON } from "@/model/geography/terrain/lakes/season"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import type { GenesisLandmarks } from "@/model/geography/terrain/landmarks/types"
 import { LOCATIONS } from "@/model/geography/terrain/locations"
@@ -325,6 +326,7 @@ function runPostElevationPipeline(
 			basinInflow: new Float32Array(0),
 			basinEvaporation: new Float32Array(0),
 			lakeKind: new Uint8Array(N),
+			...LAKE_SEASON.empty(N),
 			regime: new Uint8Array(N),
 			floodFrom: new Uint8Array(N),
 			floodTo: new Uint8Array(N),
@@ -366,6 +368,21 @@ function runPostElevationPipeline(
 			isLand,
 			emergedLand,
 			elevationKm: elevation_km,
+		})
+		LAKE_SEASON.classify({
+			mesh,
+			planetRadiusKm: params.planetRadiusKm,
+			secondsPerYear: UNITS.secondsPerYear(params),
+			elevation,
+			rainfallMonthly: rainfall.monthly,
+			petMonthly: climate.pet_monthly,
+			flow: rivers.flow,
+			flowMonthly: rivers.flow_monthly,
+			basinId: rivers.basinId,
+			basinTerminal: rivers.basinTerminal,
+			lakeKind: rivers.lakeKind,
+			regulation: RIVERS.lakeRegulation,
+			out: rivers,
 		})
 		TIMING.record({ stage: "Post: lakes", startedAt: t0, timings })
 	}

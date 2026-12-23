@@ -271,6 +271,10 @@ export interface SerializedGenesisWorld {
 		floodFrom: Uint8Array
 		floodTo: Uint8Array
 		farFed: Uint8Array
+		lakeSeason: Uint8Array
+		lakeHigh: Uint8Array
+		lakeLow: Uint8Array
+		lakeSwingM: Float32Array
 	}
 	oceanCurrents: GenesisOceanCurrents
 	provinces?: SerializedProvinces

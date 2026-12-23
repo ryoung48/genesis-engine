@@ -257,6 +257,10 @@ function serializeWorld(
 					floodFrom: world.rivers.floodFrom,
 					floodTo: world.rivers.floodTo,
 					farFed: world.rivers.farFed,
+					lakeSeason: world.rivers.lakeSeason,
+					lakeHigh: world.rivers.lakeHigh,
+					lakeLow: world.rivers.lakeLow,
+					lakeSwingM: world.rivers.lakeSwingM,
 					lines: world.rivers.lines,
 					maxFlow: world.rivers.maxFlow,
 					minFlow: world.rivers.minFlow,
@@ -624,6 +628,10 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 			world.rivers.floodFrom.buffer,
 			world.rivers.floodTo.buffer,
 			world.rivers.farFed.buffer,
+			world.rivers.lakeSeason.buffer,
+			world.rivers.lakeHigh.buffer,
+			world.rivers.lakeLow.buffer,
+			world.rivers.lakeSwingM.buffer,
 		)
 	}
 	if (world.nations) add(...nationBuffers(world.nations))

@@ -1,5 +1,6 @@
 import { DRAINAGE } from "@/model/geography/terrain/drainage"
 import { ENDORHEIC } from "@/model/geography/terrain/endorheic"
+import { LAKE_SEASON } from "@/model/geography/terrain/lakes/season"
 import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
 import { SNOWPACK } from "@/model/geography/terrain/rivers/snowpack"
 import type {
@@ -509,6 +510,7 @@ function computeRivers({
 		basinInflow,
 		basinEvaporation,
 		lakeKind: new Uint8Array(N),
+		...LAKE_SEASON.empty(N),
 		regime,
 		floodFrom,
 		floodTo,
@@ -518,4 +520,5 @@ function computeRivers({
 
 export const RIVERS = {
 	computeRivers,
+	lakeRegulation: LAKE_REGULATION,
 }

@@ -50,6 +50,7 @@ import {
 	buildHoverGroundwater,
 	buildHoverKarst,
 	buildHoverLakeKind,
+	buildHoverLakeSeason,
 	buildHoverQuakes,
 	buildHoverSeabed,
 	buildHoverShore,
@@ -415,6 +416,10 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 		colorMode === "topography" || showBasin
 			? buildHoverLakeKind({ world, region: hoverRegion })
 			: null
+	const hoverLakeSeason =
+		colorMode === "topography" || showBasin
+			? buildHoverLakeSeason({ world, region: hoverRegion, unitSystem })
+			: null
 	const hasCurrentImpact =
 		showCurrents &&
 		dataVariant !== "observed" &&
@@ -723,6 +728,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 				{hoverLakeKind && (
 					<Row label="Lake type" value={TEXT.titleCase(hoverLakeKind)} />
 				)}
+				{hoverLakeSeason && <Row label="Lake season" value={hoverLakeSeason} />}
 				{lakeAverageAnnualPrecip !== null && (
 					<Row
 						label="Lake Avg Rain"

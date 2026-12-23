@@ -5,6 +5,7 @@ import { CLOUD_COVER } from "@/model/climate/precipitation/cloud-cover"
 import { HUMIDITY_MARINE } from "@/model/climate/precipitation/humidity/marine"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { KARST_CAVES } from "@/model/geography/terrain/karst-caves"
+import { LAKE_SEASON } from "@/model/geography/terrain/lakes/season"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { SHORE } from "@/model/geography/terrain/shore"
@@ -99,6 +100,7 @@ import {
 	FROZEN_COLOR,
 	getLakeKindColor,
 	KARST_CLASS_COLORS,
+	LAKE_BED_COLOR,
 	rockColor,
 	SHORE_LABEL_COLORS,
 	soilColor,
@@ -345,7 +347,13 @@ export function computeRegionColors({
 				code: topo,
 				lakeKind: world.rivers?.lakeKind?.[r],
 			})
-			if (lakeColor) {
+			const season = LAKE_SEASON.of(world.rivers.lakeSeason[r])
+			if (isWater && (season === "seasonal" || season === "drying")) {
+				const [cr, cg, cb] = LAKE_BED_COLOR
+				rgb[3 * r] = cr
+				rgb[3 * r + 1] = cg
+				rgb[3 * r + 2] = cb
+			} else if (lakeColor) {
 				const [cr, cg, cb] = lakeColor
 				rgb[3 * r] = cr
 				rgb[3 * r + 1] = cg
