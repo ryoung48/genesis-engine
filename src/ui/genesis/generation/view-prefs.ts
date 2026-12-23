@@ -67,6 +67,7 @@ export interface StoredViewPrefs {
 	showCaves: boolean
 	showEruptions: boolean
 	showQuakes: boolean
+	showLandforms: boolean
 	showHolySites: boolean
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
@@ -272,6 +273,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showCaves: true,
 	showEruptions: false,
 	showQuakes: false,
+	showLandforms: false,
 	showHolySites: false,
 	depositsView: DEPOSITS_VIEW.defaultView,
 	tradeGoodsView: TRADE_GOODS_VIEW.defaultView,
@@ -478,6 +480,10 @@ export function parseStoredViewPrefs(
 				DEFAULT_VIEW_PREFS.showEruptions,
 			),
 			showQuakes: readBoolean(parsed.showQuakes, DEFAULT_VIEW_PREFS.showQuakes),
+			showLandforms: readBoolean(
+				parsed.showLandforms,
+				DEFAULT_VIEW_PREFS.showLandforms,
+			),
 			showHolySites: readBoolean(
 				parsed.showHolySites,
 				DEFAULT_VIEW_PREFS.showHolySites,

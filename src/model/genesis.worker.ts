@@ -239,6 +239,8 @@ function serializeWorld(
 		karst: world.karst,
 		caveSites: world.caveSites,
 		karstStats: world.karstStats,
+		landformSites: world.landformSites,
+		landformStats: world.landformStats,
 		deposits: world.deposits,
 		isLand: world.isLand,
 		riverLand: world.riverLand,
@@ -571,6 +573,7 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 	if (world.seabed) add(...layerBuffers(world.seabed))
 	if (world.karst) add(...layerBuffers(world.karst))
 	if (world.caveSites) add(...layerBuffers(world.caveSites))
+	if (world.landformSites) add(...layerBuffers(world.landformSites))
 	if (world.deposits) add(world.deposits.rows.buffer)
 	if (world.dtr_annual) add(world.dtr_annual.buffer)
 	if (world.dtr_monthly) add(world.dtr_monthly.buffer)

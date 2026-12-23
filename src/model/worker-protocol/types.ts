@@ -22,6 +22,10 @@ import type {
 	GenesisKarst,
 	KarstCavesStats,
 } from "@/model/geography/terrain/karst-caves/types"
+import type {
+	GenesisLandformSites,
+	LandformStats,
+} from "@/model/geography/terrain/landforms/types"
 import type { GenesisLocations } from "@/model/geography/terrain/locations/types"
 import type { RiverVertex } from "@/model/geography/terrain/rivers/types"
 import type {
@@ -217,6 +221,10 @@ export interface SerializedGenesisWorld {
 	caveSites?: GenesisCaveSites
 	/** [JUSTIFICATION] Present exactly when karst is. */
 	karstStats?: KarstCavesStats
+	/** [JUSTIFICATION] Landforms read the shore, seabed and karst layers, so only procedural worlds have them. */
+	landformSites?: GenesisLandformSites
+	/** [JUSTIFICATION] Present exactly when landformSites is. */
+	landformStats?: LandformStats
 	/** [JUSTIFICATION] Deposits read the rock layer, which only procedural worlds have. */
 	deposits?: GenesisDeposits
 	isLand: Uint8Array

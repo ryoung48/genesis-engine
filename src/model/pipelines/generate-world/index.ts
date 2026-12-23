@@ -15,6 +15,7 @@ import { CRATERS } from "@/model/geography/terrain/craters"
 import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { HAZARDS } from "@/model/geography/terrain/hazards"
+import { LANDFORMS } from "@/model/geography/terrain/landforms"
 import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
 import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import { COLONIAL_CULTURE } from "@/model/history/sim/culture/colonial"
@@ -604,6 +605,45 @@ function* generateGenesisSteps({
 	})
 	onProgress?.("post-pipeline", 70)
 
+	const landforms = TIMING.measure({
+		stage: "landforms",
+		timings: pipelineTiming,
+		fn: () =>
+			post.shore &&
+			post.seabed &&
+			post.karst &&
+			post.caveSites &&
+			post.groundwater &&
+			post.surface &&
+			terrainFeatures
+				? LANDFORMS.compute({
+						mesh,
+						planetRadiusKm: params.planetRadiusKm,
+						isLand,
+						elevationKm: elevation_km,
+						slopeScore: post.slopeScore,
+						topography: post.topography,
+						featureMask: terrainFeatures.featureMask,
+						surface: post.surface,
+						climate: post.climate,
+						rainfall: post.rainfall,
+						rivers: post.rivers,
+						groundwater: post.groundwater,
+						shore: post.shore,
+						seabed: post.seabed,
+						karst: post.karst,
+						caveSites: post.caveSites,
+						tidalRange: post.tidalRange,
+						volcano: post.hazards.volcano,
+						vents: LANDFORMS.vents({
+							sites: presentTectonics.sites,
+							edifices: presentTectonics.edifices,
+							ventRegion: presentTectonics.volcano?.ventRegion ?? null,
+						}),
+					})
+				: null,
+	})
+
 	// Summarise hotspot exposure using the final isLand (after post-elevation
 	// lake clearing) so the stored count stays consistent with world.isLand.
 	const hotspotExposure = summarizeHotspotExposure({
@@ -1167,6 +1207,8 @@ function* generateGenesisSteps({
 		karst: post.karst,
 		caveSites: post.caveSites,
 		karstStats: post.karstStats,
+		landformSites: landforms?.sites,
+		landformStats: landforms?.stats,
 		deposits: post.deposits,
 		dtr_annual: post.dtr_annual,
 		dtr_monthly: post.dtr_monthly,

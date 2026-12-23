@@ -101,6 +101,14 @@ export const uiHazardBadges = {
 	quakeSeverity: ["#c4b5fd", "#a78bfa", "#e879f9", "#f472b6", "#db2777"],
 } as const
 
+export const uiLandformBadges = {
+	coast: "#38bdf8",
+	water: "#22d3ee",
+	karst: "#a3a3a3",
+	dry: "#fbbf24",
+	mountain: "#a16207",
+} as const
+
 export const uiHolySiteBadges = {
 	eminent: "#ffffff",
 	minor: "#94a3b8",

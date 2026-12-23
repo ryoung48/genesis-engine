@@ -150,6 +150,9 @@ export interface OverlayControlsProps {
 	setShowEruptions: (v: boolean) => void
 	showQuakes: boolean
 	setShowQuakes: (v: boolean) => void
+	hasLandforms: boolean
+	showLandforms: boolean
+	setShowLandforms: (v: boolean) => void
 	showHolySites: boolean
 	setShowHolySites: (v: boolean) => void
 	exportWidthPreset: ExportWidthPreset

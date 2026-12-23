@@ -148,6 +148,9 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setShowHolySites,
 	showQuakes,
 	setShowQuakes,
+	hasLandforms,
+	showLandforms,
+	setShowLandforms,
 	exportWidthPreset,
 	setExportWidthPreset,
 	exportCenterLongitude,
@@ -314,6 +317,9 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											setShowEruptions={setShowEruptions}
 											showQuakes={showQuakes}
 											setShowQuakes={setShowQuakes}
+											hasLandforms={hasLandforms}
+											showLandforms={showLandforms}
+											setShowLandforms={setShowLandforms}
 											hasTidalRange={hasTidalRisk}
 											hasKarst={hasKarst}
 											hasDeposits={hasDeposits}
