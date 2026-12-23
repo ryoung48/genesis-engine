@@ -415,6 +415,20 @@ function computeLakes({
 	const EVAP_RATE = 1200 // mm/cell/yr — hot open-water evaporation
 	for (let bid = 0; bid < nextBasin; bid++) {
 		const allCells = basinCells[bid]
+		// Sea cut off from the ocean, which routing treats as land so rivers cross it, stays sea at sea level and mixes
+		// with the ocean through its rim
+		if (allCells.some((cell) => !isLand[cell])) {
+			for (const cell of allCells) {
+				if (isLand[cell]) {
+					waterLevel[cell] = elevation[cell]
+					continue
+				}
+				lakes[cell] = 1
+				waterKind[cell] = lakeKindCode.brackish
+				waterLevel[cell] = 0
+			}
+			continue
+		}
 		if (basinTerminal[bid]) {
 			const { lake, pan } = bodies[bid]
 			const panCells = [...pan]
