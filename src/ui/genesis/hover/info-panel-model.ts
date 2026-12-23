@@ -11,6 +11,8 @@ import { GROUNDWATER_CONFIG } from "@/model/geography/terrain/groundwater-config
 import { KARST } from "@/model/geography/terrain/karst"
 import { KARST_CAVES } from "@/model/geography/terrain/karst-caves"
 import { LAKES } from "@/model/geography/terrain/lakes"
+import { LAKE_SEASON } from "@/model/geography/terrain/lakes/season"
+import type { LakeSeason } from "@/model/geography/terrain/lakes/season/types"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { SEABED_HABITAT } from "@/model/geography/terrain/seabed/habitat"
@@ -59,6 +61,7 @@ import {
 	vegetationColor,
 	vegetationMapColor,
 } from "@/ui/genesis/shared/colors/vegetation"
+import { monthLabels } from "@/ui/genesis/shared/constants"
 import {
 	getBaseMapMode,
 	getDataVariant,
@@ -702,6 +705,33 @@ export function buildHoverLakeKind({
 	const code = region === null ? 0 : (world?.rivers?.lakeKind?.[region] ?? 0)
 	if (code === 0) return null
 	return LAKES.kinds[code]
+}
+
+const LAKE_SEASON_LABELS: Record<LakeSeason, string> = {
+	permanent: "Permanent",
+	seasonal: "Seasonal",
+	drying: "Dries out",
+}
+
+export function buildHoverLakeSeason({
+	world,
+	region,
+	unitSystem,
+}: {
+	world: SerializedGenesisWorld | null
+	region: number | null
+	unitSystem: UnitSystem
+}): string | null {
+	if (region === null || !world) return null
+	const season = LAKE_SEASON.of(world.rivers.lakeSeason[region])
+	if (!season) return null
+	const high = monthLabels[world.rivers.lakeHigh[region] + 1]
+	const low = monthLabels[world.rivers.lakeLow[region] + 1]
+	const swing = formatHeight({
+		value: world.rivers.lakeSwingM[region],
+		unitSystem,
+	})
+	return `${LAKE_SEASON_LABELS[season]} · high ${high}, low ${low} · swings ${swing}`
 }
 
 export function buildHoverGroundwater({

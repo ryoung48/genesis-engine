@@ -30,6 +30,7 @@ import {
 	computeOrgStripeOverlay,
 	computeTitleStripeOverlay,
 } from "@/ui/genesis/shared/history-region-colors"
+import { computeLakeSeasonOverlay } from "@/ui/genesis/shared/lake-season-overlay"
 import { LAND_STATUS } from "@/ui/genesis/shared/land-status"
 import type { NationMapMode } from "@/ui/genesis/shared/map-modes"
 import { getArrivalYears } from "@/ui/genesis/shared/migration-arrival"
@@ -709,6 +710,11 @@ export function useMapColoring(input: MapColoringInput) {
 
 	const occupationStripeColorForRawId = useMemo<null>(() => null, [])
 
+	const lakeSeasonOverlay = useMemo(
+		() => (worldForDisplay ? computeLakeSeasonOverlay(worldForDisplay) : null),
+		[worldForDisplay],
+	)
+
 	// Earth-imported worlds swap in the real historical culture partition and
 	// have no per-province blend data of their own. Procedural worlds carry a
 	// static border-bleed pass (computePartitionBorderBlend, run once at
@@ -892,6 +898,7 @@ export function useMapColoring(input: MapColoringInput) {
 		historyHoverOverride,
 		historySceneLabelPartitions,
 		historySceneNationOverride,
+		lakeSeasonOverlay,
 		nationFillColorForRawId,
 		occupationOverlay,
 		occupationStripeColorForRawId,

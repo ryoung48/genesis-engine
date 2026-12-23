@@ -80,6 +80,7 @@ import {
 } from "@/ui/genesis/shared/data-variant"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import { getFarming, getWayOfLife } from "@/ui/genesis/shared/farming-display"
+import { computeLakeSeasonGround } from "@/ui/genesis/shared/lake-season-overlay"
 import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
@@ -338,6 +339,7 @@ export function computeRegionColors({
 	}
 
 	if (colorMode === "topography" && world.topography) {
+		const lakeGround = computeLakeSeasonGround(world)
 		for (let r = 0; r < N; r++) {
 			const topo = world.topography[r]
 			const isWater = topo === 5 || topo === 6
@@ -345,7 +347,17 @@ export function computeRegionColors({
 				code: topo,
 				lakeKind: world.rivers?.lakeKind?.[r],
 			})
-			if (lakeColor) {
+			const ground = isWater ? lakeGround[r] : -1
+			if (ground >= 0) {
+				const [cr, cg, cb] = getLakeKindColor({
+					code: world.topography[ground],
+					lakeKind: world.rivers.lakeKind[ground],
+				}) ??
+					TOPOGRAPHY_COLORS[world.topography[ground]] ?? [1, 1, 1]
+				rgb[3 * r] = cr
+				rgb[3 * r + 1] = cg
+				rgb[3 * r + 2] = cb
+			} else if (lakeColor) {
 				const [cr, cg, cb] = lakeColor
 				rgb[3 * r] = cr
 				rgb[3 * r + 1] = cg

@@ -4,7 +4,7 @@ Scope: terrain generation.
 
 Rivers route runoff across the land mesh; lakes fill the depressions that routing finds. Procedural worlds also hold terminal lakes, salt or brackish by how much they seep, and pans in basins whose evaporation outruns their inflow. Earth imports keep their imported lakes and have no lake kinds.
 
-Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, with `rivers/snowpack` and `rivers/regime` for each river's year; constants in `groundwater-config` ([groundwater overview](groundwater/overview.md)). Routing works in normalised elevation; [height scale](height-scale.md) maps it to metres.
+Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, with `rivers/snowpack` and `rivers/regime` for each river's year and `lakes/season` for each lake's; constants in `groundwater-config` ([groundwater overview](groundwater/overview.md)). Routing works in normalised elevation; [height scale](height-scale.md) maps it to metres.
 
 ## Routing
 
@@ -75,6 +75,20 @@ Three default worlds (seeds 14963991, 20251107, 77031), counting each connected 
 | Salt | 17 to 22 | 3% | 5 to 13% |
 | Pan | 162 to 214 | 26 to 37% | 16 to 22% |
 
+## Lake seasons
+
+`LAKE_SEASON.classify` (`lakes/season`) runs after `computeLakes` and labels each connected lake, fresh, brackish or salt, as permanent, seasonal or drying from a year of its water balance. Lakes keep their size on the map; only the label, hover and Topography colouring change. Pans and Earth imports have no season.
+
+**Water in.** A lake's monthly inflow is the routed flow of its basin's whole catchment, so lakes no drawn river reaches are covered too: at the basin floor for a terminal basin, and at the basin's highest-flow region (its outlet) for an open one, with the outlet's lake regulation undone (`(Q_m − 0.6 · mean) / 0.4`). A lake in no basin uses its own highest-flow region. Rain on the lake minus `1.2 · PET` of each month is added.
+
+**Level.** A terminal lake keeps every month's surplus or shortfall, so its level is the running sum of the month's net water less the year's mean, over its area. An open lake spills over its outlet as over a broad-crested weir, `Q = 1.7 · b · h^1.5`, with the outlet as wide as its river, `b = 13.4 · Q̄^0.46`. Its level `h` above the sill steps through 30 steps a month for five years plus one kept year. The swing is the highest month's level less the lowest's, and those two months are kept for hover. Seepage is constant through the year, so it moves no swing.
+
+**Depth.** The mesh has no lake depth: most lake beds are one or two flat regions. An open lake's mean depth is `25 m · (A / 10,000 km²)^0.2`, about 19 m for one region and 47 m for the largest lakes; a lake with no outlet is 2 m deep.
+
+**Label.** Permanent if the swing is under 1 m or under 20% of the depth. Drying if the swing is at least the depth. Seasonal otherwise. In a bowl whose area grows with the square of its depth, a fall of a fifth of the mean depth leaves about 13% of the bed dry, and a fall of the whole mean depth more than half.
+
+**Map and hover.** In Topography a seasonal lake is drawn with stripes in its lake-kind colour over the land around it (the most common topography among the land regions touching the lake shows between the stripes) (slate blue fresh, white salt, the sea's colour brackish); a drying lake has the same stripes at 45% opacity. Lake stripes are twice as wide as the occupation stripes that share the overlay. Hover adds a "Lake season" row with the label, its high and low water months and its swing, wherever it shows the lake type.
+
 ## River regimes
 
 Each drawn river point gets a regime from its twelve monthly flows, after World Orogen's (`finish.js` `runoffMonths`, `finish-hydro.js` `riverYears`). A river can change regime along its course: a seasonal tributary can join a permanent river.
@@ -125,6 +139,13 @@ Against the same classifier on flows without the snowpack and lake regulation, d
 | `DRY_M3S`, `DRY_SHARE`, `DRY_MONTHS` | 0.5 m³/s, 3%, 7 | World Orogen `dryM3s`, `dryShare`, `ephemeralMonths` |
 | `FLOOD_RATIO`, `FLOOD_SHARE` | 2.5, 60% | World Orogen `floodRatio` and its flood-month rule |
 | `FAR_FED_ARIDITY` | 0.35 | World Orogen `farFedAridity` |
+| `MIN_SWING_M` | 1 m | Natural lakes swing about 0.22 m and reservoirs about 0.86 m from season to season (Cooley et al. 2021) |
+| `SEASONAL_DEPTH_SHARE` | 0.2 | About 13% of a bowl-shaped bed left dry at low water, water there only some months (the Global Surface Water dataset's seasonal water); chosen over 0.1 and 0.15 |
+| `DEPTH_AT_REF_M`, `DEPTH_REF_M2`, `DEPTH_EXPONENT` | 25 m, 10,000 km², 0.2 | Mean depth grows with area to the power 0.2 (Cael, Heathcote and Seekell 2017); puts Lake Victoria (about 60,000 km²) at 36 m against its 40 m |
+| `NO_OUTLET_DEPTH_M` | 2 m | Lake Chad is at most about 2 m deep |
+| `WEIR_COEFFICIENT` | 1.7 | Broad-crested weir in SI units |
+| `WIDTH_COEFFICIENT`, `WIDTH_EXPONENT` | 13.4, 0.46 | Mississippi basin channel width against discharge (HESS 18, 4883, 2014) |
+| `STEPS_PER_MONTH`, `SPIN_UP_YEARS` | 30, 5 | Daily steps; five years settle the level from its mean-flow start |
 
 ## Measured
 
@@ -140,11 +161,16 @@ Three default worlds (seeds 14963991, 20251107, 77031; 204,000 regions) from `sh
 | Land downstream of a terminal outlet | 2.8 to 3.7% |
 | Pan area at floor fraction 0.25 / 0.5 / 0.75 | 0.45 to 0.54 / 0.68 to 0.76 / 0.99 to 1.2 million km² |
 | Rivers stage, lakes stage | 0.55 to 0.61 s, 0.14 to 0.24 s |
+| Lakes permanent / seasonal / drying | 264 to 380 / 87 to 99 / 2 to 4 |
+| Lake area seasonal / drying | 12 to 22% / 0 to 1% |
+| Lake swing median / 90th percentile / largest | 1.6 to 1.9 m / 6.1 to 6.4 m / 13.8 to 15.4 m |
 
 Differences from the expectations. Terminal depressions are a minority of all depressions but more than a handful. The pan footprint is sensitive to the floor-fraction proxy: widening it from 0.5 to 0.75 raises pan area by about 45 to 60%, and on seed 77031 the largest single pan from 11 to 59 regions, so the 0.5 setting is a mid-point of a wide range, not a measurement. The rivers stage costs about 0.55 to 0.6 s, inside the 0.2 to 0.6 s estimate. The diagnostic does not record the number of accumulation rounds, the share of regions whose flow changed or the rivers shortened.
 
 ## Checks
 
 `src/test/river-regimes/`: `classify` (each rule, both dry thresholds, a flood season wrapping past December, fed from far upstream), `snowpack` (no frost unchanged, a winter released at the thaw, a slow thaw, never-thawing land, the year's total kept). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:RIVER_REGIME_SHARES = '1'` to write `stats/river-regimes/<UTC timestamp>-shares/`.
+
+`src/test/lake-seasons/`: `classify` (an even river keeps a lake permanent, a short flood makes it seasonal with its high water in the flood, a terminal lake with a long dry season dries out, pans unlabelled). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:LAKE_SEASON_SHARES = '1'` to write `stats/lake-seasons/<UTC timestamp>-shares/`.
 
 `src/test/terminal-lakes/`: `balance` (the verdict and PET deficit), `water-body` (lake growth, pan floor, disconnected pockets), `routing` (a synthetic bowl on a sphere mesh: wet catchment open, dry terminal, flow below a terminal outlet drops, flow ending at a terminal floor, an open lake evening out a three-month wet season, determinism, kinds in 0 to 3). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:TERMINAL_LAKE_SHARES = '1'` to write `stats/terminal-lakes/<UTC timestamp>-shares/`.
