@@ -495,6 +495,15 @@ export interface HistoryLabelPartitions {
 	}
 }
 
+export interface StoreFaceEdgesParams {
+	geometry: THREE.BufferGeometry
+	world: SerializedGenesisWorld
+	sides: Int32Array
+	faceToRegion: Int32Array
+	positions: Float32Array
+	mapOrder: boolean
+}
+
 export interface BuildStripeMeshParams {
 	positions: Float32Array
 	colors: Float32Array

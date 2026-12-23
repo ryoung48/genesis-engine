@@ -5,7 +5,7 @@ import { OCEAN_LIGHT_BLUE } from "@/ui/genesis/shared/colors/misc"
 import { getLakeKindColor } from "@/ui/genesis/shared/region-colors/palette"
 
 const STRIPES = 1
-const DOTS = 2
+const STRIPES_WITH_BORDER = 3
 
 export function computeLakeSeasonOverlay(
 	world: SerializedGenesisWorld,
@@ -26,7 +26,7 @@ export function computeLakeSeasonOverlay(
 		overlay[base] = cr
 		overlay[base + 1] = cg
 		overlay[base + 2] = cb
-		overlay[base + 3] = season === "drying" ? DOTS : STRIPES
+		overlay[base + 3] = season === "drying" ? STRIPES_WITH_BORDER : STRIPES
 		hasAny = true
 	}
 	return hasAny ? overlay : null
