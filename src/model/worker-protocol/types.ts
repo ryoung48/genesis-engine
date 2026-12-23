@@ -23,6 +23,7 @@ import type {
 	KarstCavesStats,
 } from "@/model/geography/terrain/karst-caves/types"
 import type { GenesisLocations } from "@/model/geography/terrain/locations/types"
+import type { RiverVertex } from "@/model/geography/terrain/rivers/types"
 import type {
 	SeabedLayers,
 	SeabedStats,
@@ -254,7 +255,7 @@ export interface SerializedGenesisWorld {
 		real_sst_anomaly_monthly?: Float32Array
 	}
 	rivers: {
-		lines: [number, number, number, number][][]
+		lines: RiverVertex[][]
 		maxFlow: number
 		minFlow: number
 		flow: Float32Array
@@ -266,6 +267,10 @@ export interface SerializedGenesisWorld {
 		basinId: Int32Array
 		waterLevel: Float32Array
 		lakeKind: Uint8Array
+		regime: Uint8Array
+		floodFrom: Uint8Array
+		floodTo: Uint8Array
+		farFed: Uint8Array
 	}
 	oceanCurrents: GenesisOceanCurrents
 	provinces?: SerializedProvinces

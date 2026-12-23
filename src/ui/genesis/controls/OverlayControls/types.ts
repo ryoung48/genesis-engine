@@ -54,6 +54,8 @@ export interface OverlayControlsProps {
 	} | null
 	showRivers: boolean
 	setShowRivers: (v: boolean) => void
+	showRiverRegimes: boolean
+	setShowRiverRegimes: (v: boolean) => void
 	showClouds: boolean
 	setShowClouds: (v: boolean) => void
 	showContours: boolean

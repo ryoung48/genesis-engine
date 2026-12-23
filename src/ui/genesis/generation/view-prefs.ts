@@ -74,6 +74,7 @@ export interface StoredViewPrefs {
 	tradeFlowsView: ManufacturesView
 	showOceanCurrents: boolean
 	showRivers: boolean
+	showRiverRegimes: boolean
 	showInfrastructure: boolean
 	showMigrationRoutes: boolean
 	showArmies: boolean
@@ -278,6 +279,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	tradeFlowsView: MANUFACTURES_VIEW.defaultView,
 	showOceanCurrents: false,
 	showRivers: false,
+	showRiverRegimes: false,
 	showInfrastructure: false,
 	showMigrationRoutes: false,
 	showArmies: false,
@@ -497,6 +499,10 @@ export function parseStoredViewPrefs(
 				DEFAULT_VIEW_PREFS.showOceanCurrents,
 			),
 			showRivers: readBoolean(parsed.showRivers, DEFAULT_VIEW_PREFS.showRivers),
+			showRiverRegimes: readBoolean(
+				parsed.showRiverRegimes,
+				DEFAULT_VIEW_PREFS.showRiverRegimes,
+			),
 			showInfrastructure: readBoolean(
 				parsed.showInfrastructure,
 				DEFAULT_VIEW_PREFS.showInfrastructure,

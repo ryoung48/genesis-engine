@@ -413,7 +413,6 @@ function computeLakes({
 	})
 
 	const EVAP_RATE = 1200 // mm/cell/yr — hot open-water evaporation
-	const DESERT_THRESHOLD = 250 // mm/yr — below this, too arid for lakes
 	for (let bid = 0; bid < nextBasin; bid++) {
 		const allCells = basinCells[bid]
 		if (basinTerminal[bid]) {
@@ -453,8 +452,12 @@ function computeLakes({
 			continue
 		}
 		const inflow = basinRain[bid]
-		const avgRain = inflow / allCells.length
-		if (avgRain < DESERT_THRESHOLD) {
+		if (
+			!ENDORHEIC.holdsOpenLake({
+				cells: allCells,
+				rainfallAnnual: rainfall.annual,
+			})
+		) {
 			for (const cell of allCells) waterLevel[cell] = elevation[cell]
 			continue
 		}

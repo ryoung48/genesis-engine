@@ -30,7 +30,10 @@ import type {
 } from "@/model/geography/terrain/karst-caves/types"
 import type { GenesisLandmarks } from "@/model/geography/terrain/landmarks/types"
 import type { GenesisLocations } from "@/model/geography/terrain/locations/types"
-import type { GenesisRivers } from "@/model/geography/terrain/rivers/types"
+import type {
+	GenesisRivers,
+	RiverVertex,
+} from "@/model/geography/terrain/rivers/types"
 import type { GenesisSurface } from "@/model/geography/terrain/rocks/types"
 import type {
 	SeabedLayers,
@@ -51,7 +54,7 @@ import type { ProvincePopulation } from "@/model/society/population/types"
 import type { GenesisProvinces } from "@/model/society/types"
 
 interface RealRiversInput {
-	lines: [number, number, number, number][][]
+	lines: RiverVertex[][]
 	visible: Uint8Array
 	riverId: Int32Array
 	riverLengthKm: Float32Array

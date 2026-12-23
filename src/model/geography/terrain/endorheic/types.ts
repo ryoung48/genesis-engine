@@ -16,6 +16,11 @@ export interface BasinOutletsParams {
 	basinCount: number
 }
 
+export interface HoldsOpenLakeParams {
+	cells: number[]
+	rainfallAnnual: Float32Array
+}
+
 export interface EvaporationDeficitParams {
 	petMonthly: Float32Array
 	rainfallAnnual: Float32Array

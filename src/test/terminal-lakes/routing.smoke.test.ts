@@ -180,6 +180,54 @@ describe("terminal basin routing", () => {
 		expect(Array.from(closed.flow)).toEqual(Array.from(open.flow))
 	})
 
+	it("an open lake evens out the year it passes on", () => {
+		const inputs = weather({ world, runoffMmPerMonth: 30 })
+		const { rainfall, hydrology } = inputs
+		for (let r = 0; r < world.N; r++) {
+			if (!world.isLand[r] || !isArid({ world, region: r })) continue
+			for (let m = 0; m < MONTHS; m++) {
+				const i = m * world.N + r
+				rainfall.monthly[i] = m < 3 ? 160 : 0
+				hydrology.aet_monthly[i] = m < 3 ? 40 : 0
+			}
+		}
+		const rivers = RIVERS.computeRivers({
+			mesh: world.mesh,
+			elevation: world.elevation,
+			isLand: world.isLand,
+			params: {
+				planetRadiusKm: PLANET_RADIUS_KM,
+				daysPerYear: 365,
+				hoursPerDay: 24,
+			},
+			...inputs,
+		})
+		const bid = rivers.basinId[world.bowlRegion]
+		expect(rivers.basinTerminal[bid]).toBe(0)
+		const peakShare = (r: number) => {
+			let max = 0
+			for (let m = 0; m < MONTHS; m++)
+				max = Math.max(max, rivers.flow_monthly[m * world.N + r])
+			return max / rivers.flow[r]
+		}
+		let outlet = -1
+		// Land slopes up toward the pole, so the land north of the bowl drains into it and its outflow runs south
+		let feeder = -1
+		for (let r = 0; r < world.N; r++) {
+			if (!world.isLand[r]) continue
+			if (rivers.basinId[r] === bid) {
+				if (outlet < 0 || rivers.flow[r] > rivers.flow[outlet]) outlet = r
+			} else if (
+				world.lat[r] > (BOWL_LAT * Math.PI) / 180 &&
+				(feeder < 0 || rivers.flow[r] > rivers.flow[feeder])
+			)
+				feeder = r
+		}
+		// Three wet months carry the year at four times its mean; the lake passes on 0.4 of that peak and 0.6 of the mean
+		expect(peakShare(feeder)).toBeGreaterThan(3.5)
+		expect(peakShare(outlet)).toBeLessThan(2.5)
+	})
+
 	it("verdicts are deterministic", () => {
 		const a = run({ world, runoffMmPerMonth: 1 }).rivers
 		const b = run({ world, runoffMmPerMonth: 1 }).rivers

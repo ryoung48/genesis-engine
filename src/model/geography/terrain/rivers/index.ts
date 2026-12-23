@@ -1,9 +1,12 @@
 import { DRAINAGE } from "@/model/geography/terrain/drainage"
 import { ENDORHEIC } from "@/model/geography/terrain/endorheic"
+import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
+import { SNOWPACK } from "@/model/geography/terrain/rivers/snowpack"
 import type {
 	ComputeRiversParams,
 	GenesisRivers,
 	PolylineLengthKmParams,
+	RiverVertex,
 } from "@/model/geography/terrain/rivers/types"
 import { MATH } from "@/model/shared/math/core"
 import { UNITS } from "@/model/shared/units"
@@ -13,6 +16,10 @@ import { UNITS } from "@/model/shared/units"
 // Earth-like world. On a tidally locked one, the dark side's dry land pulls the share's cutoff down to trickles
 // (9 m³/s at 1 bar) and the wet substellar region filled with rivers
 const MIN_RIVER_FLOW_M3S = 100
+// A lake passes on its year's outflow shaped by its inflow's months, evened out by its storage: each month's outflow is
+// 0.4 of that month's inflow plus 0.6 of the year's mean. World Orogen's lakeRegulation (finish-config.js)
+const LAKE_REGULATION = 0.6
+const MONTHS = 12
 
 function polylineLengthKm({ line, radiusKm }: PolylineLengthKmParams): number {
 	let sum = 0
@@ -130,22 +137,36 @@ function computeRivers({
 	const monthlyPetHigh = 2000 / 12
 	const ownFlow = new Float32Array(12 * N)
 	const passThroughMonth = new Float32Array(12 * N)
-	const flowToTarget = new Float32Array(N)
 	// Reference discharge (m³/s) at which hydraulic-geometry scaling halves the loss.
 	// Loss fraction scales as Q^-0.4, motivated by: wetted perimeter ~ Q^0.5, volume ~ Q^0.9.
 	const Q_REF = 500
+
+	// Surface runoff that falls while the ground is frozen waits in the snowpack and runs off when it melts
+	const surplusMm = new Float64Array(MONTHS)
+	const temperatureC = new Float64Array(MONTHS)
+	const timedMm = new Float64Array(MONTHS)
+	for (let r = 0; r < N; r++) {
+		if (!land[r]) continue
+		for (let month = 0; month < MONTHS; month++) {
+			const idx = month * N + r
+			surplusMm[month] =
+				Math.max(0, rainfall.monthly[idx] - aetMonthly[idx]) * runoffBoost[r]
+			temperatureC[month] = climate.temperature_monthly[idx]
+		}
+		SNOWPACK.timing({ surplusMm, temperatureC, out: timedMm })
+		for (let month = 0; month < MONTHS; month++) {
+			const idx = month * N + r
+			const totalMm = timedMm[month] + baseflowMonthly[idx]
+			ownFlow[idx] =
+				totalMm > 0 ? ((totalMm / 1000) * cellAreaM2[r]) / secondsPerMonth : 0
+		}
+	}
 
 	for (let month = 0; month < 12; month++) {
 		const mOff = month * N
 		for (let r = 0; r < N; r++) {
 			const idx = mOff + r
 			if (!land[r]) continue
-			const runoffMm =
-				Math.max(0, rainfall.monthly[idx] - aetMonthly[idx]) * runoffBoost[r]
-			const baseflowMm = baseflowMonthly[idx]
-			const totalMm = runoffMm + baseflowMm
-			ownFlow[idx] =
-				totalMm > 0 ? ((totalMm / 1000) * cellAreaM2[r]) / secondsPerMonth : 0
 			const pet = climate.pet_monthly[idx]
 			const loss =
 				0.001 +
@@ -162,39 +183,85 @@ function computeRivers({
 	const basinInflow = new Float32Array(basins.cells.length)
 	const basinEvaporation = new Float32Array(basins.cells.length)
 
-	function accumulate(): void {
-		for (let month = 0; month < 12; month++) {
-			const mOff = month * N
-			for (let r = 0; r < N; r++) flowToTarget[r] = ownFlow[mOff + r]
+	const lakeOutlet = new Uint8Array(N)
 
-			// Downstream accumulation for this month
-			for (let i = processOrder.length - 1; i >= 0; i--) {
-				const r = processOrder[i]
-				const target = drainTarget[r]
-				if (target >= 0 && !terminalOutlet[r]) {
-					const temp = climate.temperature_monthly[mOff + target]
-					let pt = passThroughMonth[mOff + target]
-					pt *=
-						0.9 +
-						0.1 *
-							MATH.smoothstep({
-								edge0: 0.2,
-								edge1: 0.9,
-								x: aridityMonthly[mOff + target],
-							})
-					if (temp <= 0)
-						pt *= MATH.smoothstep({ edge0: -20, edge1: 0, x: temp })
-					else if (temp >= 90)
-						pt *= MATH.smoothstep({ edge0: 150, edge1: 90, x: temp })
-					// Larger rivers lose proportionally less: scale loss by Q^-0.4
-					const inFlow = flowToTarget[r]
-					if (inFlow > 0) pt = 1 - (1 - pt) / Math.pow(1 + inFlow / Q_REF, 0.4)
-					flowToTarget[target] += flowToTarget[r] * pt
-				}
-			}
-
-			for (let r = 0; r < N; r++) flow_monthly[mOff + r] = flowToTarget[r]
+	// The open basins that hold a lake: their outlets pass on the lake's evened-out year
+	function markLakeOutlets(): void {
+		lakeOutlet.fill(0)
+		const exits = ENDORHEIC.outlets({
+			basinId,
+			drainTarget,
+			basinCount: basins.cells.length,
+		})
+		for (let bid = 0; bid < basins.cells.length; bid++) {
+			if (basinTerminal[bid]) continue
+			if (
+				!ENDORHEIC.holdsOpenLake({
+					cells: basins.cells[bid],
+					rainfallAnnual: rainfall.annual,
+				})
+			)
+				continue
+			for (const cell of exits[bid]) lakeOutlet[cell] = 1
 		}
+	}
+
+	// The year at each region lies in 12 adjacent slots while routing, so a region's months are read together
+	const routed = new Float32Array(12 * N)
+	const passBase = new Float32Array(12 * N)
+	for (let r = 0; r < N; r++) {
+		for (let month = 0; month < MONTHS; month++) {
+			const idx = month * N + r
+			const temp = climate.temperature_monthly[idx]
+			let pt =
+				passThroughMonth[idx] *
+				(0.9 +
+					0.1 *
+						MATH.smoothstep({
+							edge0: 0.2,
+							edge1: 0.9,
+							x: aridityMonthly[idx],
+						}))
+			if (temp <= 0) pt *= MATH.smoothstep({ edge0: -20, edge1: 0, x: temp })
+			else if (temp >= 90)
+				pt *= MATH.smoothstep({ edge0: 150, edge1: 90, x: temp })
+			passBase[r * MONTHS + month] = pt
+		}
+	}
+
+	function regulate(r: number): void {
+		const at = r * MONTHS
+		let mean = 0
+		for (let month = 0; month < MONTHS; month++) mean += routed[at + month]
+		mean /= MONTHS
+		for (let month = 0; month < MONTHS; month++)
+			routed[at + month] =
+				(1 - LAKE_REGULATION) * routed[at + month] + LAKE_REGULATION * mean
+	}
+
+	function accumulate(): void {
+		for (let r = 0; r < N; r++)
+			for (let month = 0; month < MONTHS; month++)
+				routed[r * MONTHS + month] = ownFlow[month * N + r]
+		for (let i = processOrder.length - 1; i >= 0; i--) {
+			const r = processOrder[i]
+			const target = drainTarget[r]
+			if (target < 0 || terminalOutlet[r]) continue
+			if (lakeOutlet[r]) regulate(r)
+			const from = r * MONTHS
+			const to = target * MONTHS
+			for (let month = 0; month < MONTHS; month++) {
+				const inFlow = routed[from + month]
+				if (inFlow <= 0) continue
+				// Larger rivers lose proportionally less: scale loss by Q^-0.4
+				const pt =
+					1 - (1 - passBase[to + month]) / Math.pow(1 + inFlow / Q_REF, 0.4)
+				routed[to + month] += inFlow * pt
+			}
+		}
+		for (let r = 0; r < N; r++)
+			for (let month = 0; month < MONTHS; month++)
+				flow_monthly[month * N + r] = routed[r * MONTHS + month]
 
 		// Annual average flow (mean of monthly)
 		for (let r = 0; r < N; r++) {
@@ -209,6 +276,7 @@ function computeRivers({
 	// its water; flows below it fall, which can starve basins further down, so
 	// the verdicts repeat until no basin is newly terminal.
 	for (;;) {
+		markLakeOutlets()
 		accumulate()
 		let added = 0
 		for (let bid = 0; bid < basins.cells.length; bid++) {
@@ -243,6 +311,7 @@ function computeRivers({
 			sinks,
 		}))
 		terminalOutlet.fill(0)
+		markLakeOutlets()
 		accumulate()
 	}
 
@@ -274,10 +343,17 @@ function computeRivers({
 		if (flow[r] >= threshold) riverCells.push(r)
 	}
 	riverCells.sort((a, b) => elevation[b] - elevation[a])
+	const { regime, floodFrom, floodTo, farFed } = RIVER_REGIME.classify({
+		flowMonthly: flow_monthly,
+		numRegions: N,
+		cells: riverCells,
+		rainfallAnnual: rainfall.annual,
+		petMonthly: climate.pet_monthly,
+	})
 
 	const traced = new Uint8Array(N)
 	const visible = new Uint8Array(N)
-	const lines: [number, number, number, number][][] = []
+	const lines: RiverVertex[][] = []
 	const lineRiverIds: number[] = []
 	const riverId = new Int32Array(N).fill(-1)
 	const riverLengthKm = new Float32Array(N)
@@ -293,7 +369,7 @@ function computeRivers({
 
 	for (const start of riverCells) {
 		if (traced[start]) continue
-		const line: [number, number, number, number][] = []
+		const line: RiverVertex[] = []
 		lineCells.length = 0
 		let cur = start
 
@@ -308,6 +384,7 @@ function computeRivers({
 				Math.asin(Math.max(-1, Math.min(1, z))) * DEG,
 				f,
 				elevation[cur],
+				regime[cur],
 			])
 			lineCells.push(cur)
 
@@ -327,6 +404,7 @@ function computeRivers({
 					Math.asin(Math.max(-1, Math.min(1, oz))) * DEG,
 					f,
 					elevation[next],
+					regime[cur],
 				])
 				break
 			}
@@ -340,6 +418,7 @@ function computeRivers({
 					Math.asin(Math.max(-1, Math.min(1, oz))) * DEG,
 					flow[next],
 					elevation[next],
+					regime[next],
 				])
 				lineCells.push(next)
 				break
@@ -372,6 +451,10 @@ function computeRivers({
 	for (let r = 0; r < N; r++) {
 		if (visible[r] && riverLengthKm[r] < MIN_VISIBLE_RIVER_LENGTH_KM) {
 			visible[r] = 0
+		}
+		if (!visible[r]) {
+			regime[r] = 0
+			farFed[r] = 0
 		}
 	}
 	const visibleLines = lines.filter(
@@ -426,6 +509,10 @@ function computeRivers({
 		basinInflow,
 		basinEvaporation,
 		lakeKind: new Uint8Array(N),
+		regime,
+		floodFrom,
+		floodTo,
+		farFed,
 	}
 }
 

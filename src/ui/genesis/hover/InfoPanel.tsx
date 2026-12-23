@@ -1,4 +1,5 @@
 import React from "react"
+import type { RiverRegime } from "@/model/geography/terrain/rivers/regime/types"
 import { COLOR } from "@/model/history/earth/color"
 import { TEXT } from "@/model/shared/text"
 import { TIMEZONE } from "@/model/society/timezone"
@@ -114,6 +115,22 @@ import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
 import { PROVINCE_ECONOMY } from "@/ui/genesis/wiki-bridge/province/economy"
 
 const MONTH_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
+
+const RIVER_REGIME_LABELS: Record<RiverRegime, string> = {
+	permanent: "Permanent",
+	flood: "Yearly flood season",
+	seasonal: "Seasonal",
+	dry: "Dry most of the year",
+}
+
+function riverRegimeText(river: HoverRiver): string {
+	if (!river.regime) return ""
+	const parts = [RIVER_REGIME_LABELS[river.regime]]
+	if (river.regime === "flood")
+		parts[0] += ` (${monthLabels[river.floodFrom + 1]} to ${monthLabels[river.floodTo + 1]})`
+	if (river.farFed) parts.push("fed from far upstream")
+	return parts.join(" · ")
+}
 
 interface InfoPanelProps {
 	hoverInfo: HoverInfo
@@ -1389,6 +1406,11 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									Length {formatDistance(hoverRiver.lengthKm, unitSystem)}
 								</div>
 							)}
+						{showBasin && showRivers && hoverRiver?.regime && (
+							<div className="-mt-1 font-mono text-[9px] text-slate-500">
+								{riverRegimeText(hoverRiver)}
+							</div>
+						)}
 						{colorMode === "wind" &&
 							hoverWindMonthly &&
 							(() => {

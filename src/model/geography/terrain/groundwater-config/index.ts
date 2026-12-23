@@ -1,5 +1,6 @@
 export const GROUNDWATER_CONFIG = {
 	lakeEvapShare: 1.2,
+	openLakeMinRainMm: 250,
 	saltMinRegions: 2,
 	panFloorFraction: 0.5,
 	panDepthM: 0.5,

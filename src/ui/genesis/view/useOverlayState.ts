@@ -182,6 +182,9 @@ export function useOverlayState(input: OverlayStateInput) {
 		initialViewPrefs.showOceanCurrents,
 	)
 	const [showRivers, setShowRivers] = useState(initialViewPrefs.showRivers)
+	const [showRiverRegimes, setShowRiverRegimes] = useState(
+		initialViewPrefs.showRiverRegimes,
+	)
 	const [showInfrastructure, setShowInfrastructure] = useState(
 		initialViewPrefs.showInfrastructure,
 	)
@@ -294,6 +297,7 @@ export function useOverlayState(input: OverlayStateInput) {
 			tradeFlowsView,
 			showOceanCurrents,
 			showRivers,
+			showRiverRegimes,
 			showInfrastructure,
 			showMigrationRoutes,
 			showArmies,
@@ -380,6 +384,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		labelMode,
 		showElevation,
 		showRivers,
+		showRiverRegimes,
 		showClouds,
 		showContours,
 		showCoastlines,
@@ -471,6 +476,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		setTitleBorderTiers,
 		setShowOceanCurrents,
 		setShowRivers,
+		setShowRiverRegimes,
 		setShowSolarSystemAxialTilt,
 		setShowSolarSystemBodyNames,
 		setShowSolarSystemBodyMarkers,
@@ -510,6 +516,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		titleBorderTiers,
 		showOceanCurrents,
 		showRivers,
+		showRiverRegimes,
 		showSolarSystemAxialTilt,
 		showSolarSystemBodyNames,
 		showSolarSystemBodyMarkers,
