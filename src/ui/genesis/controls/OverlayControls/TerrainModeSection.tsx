@@ -53,6 +53,9 @@ export interface TerrainModeSectionProps {
 	setShowEruptions: (v: boolean) => void
 	showQuakes: boolean
 	setShowQuakes: (v: boolean) => void
+	hasLandforms: boolean
+	showLandforms: boolean
+	setShowLandforms: (v: boolean) => void
 	hasKarst: boolean
 	hasDeposits: boolean
 	showCaves: boolean
@@ -92,6 +95,9 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 	setShowEruptions,
 	showQuakes,
 	setShowQuakes,
+	hasLandforms,
+	showLandforms,
+	setShowLandforms,
 	hasKarst,
 	hasDeposits,
 	showCaves,
@@ -230,6 +236,13 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 					label="Quakes"
 					checked={showQuakes}
 					onChange={setShowQuakes}
+				/>
+			)}
+			{hasLandforms && (
+				<ToggleRow
+					label="Landforms"
+					checked={showLandforms}
+					onChange={setShowLandforms}
 				/>
 			)}
 			{groundwaterView && hasGroundwater && (

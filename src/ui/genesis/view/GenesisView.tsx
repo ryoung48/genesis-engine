@@ -76,6 +76,7 @@ import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import { SINGLE_PROVINCE_FOCUS_DISTANCE_SCALE } from "@/ui/genesis/renderer/focus"
 import { projectMapMeasurementLabel } from "@/ui/genesis/renderer/measurement-overlay"
 import { buildCaveSymbolData } from "@/ui/genesis/renderer/overlay-builders/cave-symbols"
+import { buildLandformBadges } from "@/ui/genesis/renderer/overlay-builders/landform-symbols"
 import { buildQuakeBadges } from "@/ui/genesis/renderer/overlay-builders/quake-symbols"
 import { buildVolcanoBadges } from "@/ui/genesis/renderer/overlay-builders/volcano-symbols"
 import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/water-symbols"
@@ -92,6 +93,7 @@ import {
 	normalizeGeographyColorMode,
 	normalizeNationMapMode,
 	type TitleBorderTier,
+	terrainViewOf,
 	visibleLabelMode,
 } from "@/ui/genesis/shared/map-modes"
 import { canHandlePlanetClick } from "@/ui/genesis/shared/measurement-click"
@@ -271,6 +273,7 @@ export const GenesisView: React.FC<{
 		setShowEruptions,
 		setShowHolySites,
 		setShowQuakes,
+		setShowLandforms,
 		setTradeGoodsView,
 		setManufacturesView,
 		setTradeFlowsView,
@@ -312,6 +315,7 @@ export const GenesisView: React.FC<{
 		showEruptions,
 		showHolySites,
 		showQuakes,
+		showLandforms,
 		tradeGoodsView,
 		manufacturesView,
 		tradeFlowsView,
@@ -1453,16 +1457,27 @@ export const GenesisView: React.FC<{
 							startYear: world.population?.startYear,
 						})
 					: null
-		if (!showHolySites) return hazardBadges
+		const landformBadges =
+			showLandforms && world.landformSites && terrainViewOf(colorMode)
+				? buildLandformBadges({
+						sites: world.landformSites,
+						r_xyz: world.mesh.r_xyz,
+					})
+				: null
+		if (!showHolySites && !landformBadges) return hazardBadges
 		return [
 			...(hazardBadges ?? []),
-			...HOLY_SITE_DISPLAY.badges({ world, getReligionName }),
+			...(landformBadges ?? []),
+			...(showHolySites
+				? HOLY_SITE_DISPLAY.badges({ world, getReligionName })
+				: []),
 		]
 	}, [
 		colorMode,
 		world,
 		showEruptions,
 		showQuakes,
+		showLandforms,
 		showHolySites,
 		getReligionName,
 	])
@@ -2748,6 +2763,9 @@ export const GenesisView: React.FC<{
 								setShowEruptions={setShowEruptions}
 								showQuakes={showQuakes}
 								setShowQuakes={setShowQuakes}
+								hasLandforms={!!world?.landformSites}
+								showLandforms={showLandforms}
+								setShowLandforms={setShowLandforms}
 								showHolySites={showHolySites}
 								setShowHolySites={setShowHolySites}
 								exportWidthPreset={exportWidthPreset}
