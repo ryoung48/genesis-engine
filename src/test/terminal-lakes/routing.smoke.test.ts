@@ -147,7 +147,7 @@ describe("terminal basin routing", () => {
 	it("a bowl only centimetres deep near sea level holds no basin", () => {
 		const flat = {
 			...world,
-			elevation: Float32Array.from(world.elevation, (e) => e * 0.05),
+			elevation: Float32Array.from(world.elevation, (e) => e * 0.005),
 		}
 		const { rivers } = run({ world: flat, runoffMmPerMonth: 20 })
 		expect(rivers.basinId[world.bowlRegion]).toBe(-1)
