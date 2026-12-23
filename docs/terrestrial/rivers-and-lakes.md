@@ -4,7 +4,7 @@ Scope: terrain generation.
 
 Rivers route runoff across the land mesh; lakes fill the depressions that routing finds. Procedural worlds also hold terminal salt lakes and pans in basins whose evaporation outruns their inflow. Earth imports keep their imported lakes and have no lake kinds.
 
-Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, with `rivers/snowpack` and `rivers/regime` for each river's year; constants in `groundwater-config` ([groundwater overview](groundwater/overview.md)).
+Code: `src/model/geography/terrain/{drainage,rivers,endorheic,lakes}`, with `rivers/snowpack` and `rivers/regime` for each river's year; constants in `groundwater-config` ([groundwater overview](groundwater/overview.md)). Routing works in normalised elevation; [height scale](height-scale.md) maps it to metres.
 
 ## Routing
 
