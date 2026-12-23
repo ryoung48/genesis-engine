@@ -8,7 +8,7 @@ Code: `src/model/geography/terrain/karst` (`KARST`), `caves` (`CAVES`, with one 
 
 ## Pipeline position
 
-`Post: karst and caves` runs in `pipelines/post-elevation` after `Post: shoreline`, because it reads the rock and bedrock layers, the groundwater spring class, the shore label and open-water exposure, the hazards' volcano field, topography, the slope score, ice thickness and the monthly climate. It writes nothing back: rock, groundwater, shore and height are bit-identical with and without it, which `src/test/karst/world.smoke.test.ts` checks against stored checksums for seed 14963991. The world gains optional `karst` layers, `caveSites` and `karstStats`; the layers and sites go to the UI through the worker transfer list. `bedrock` stays in the model and is not transferred.
+`Post: karst and caves` runs in `pipelines/post-elevation` after `Post: shoreline`, because it reads the rock and bedrock layers, the groundwater spring class, the shore label and open-water exposure, the hazards' volcano field, topography, the slope score, ice thickness and the monthly climate. It writes nothing back: `src/test/karst/world.smoke.test.ts` runs the stage again on the layers of a generated world (seed 14963991), checks that every layer it reads is bit-identical afterwards, and checks that it rebuilds the same karst layers. (It used to compare those layers against stored checksums, which went stale whenever an earlier stage changed on purpose.) The world gains optional `karst` layers, `caveSites` and `karstStats`; the layers and sites go to the UI through the worker transfer list. `bedrock` stays in the model and is not transferred.
 
 ## Bedrock
 
