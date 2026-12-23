@@ -55,7 +55,7 @@ The pan is the connected component containing the lowest region among basin regi
 
 **Label.** Permanent if the swing is under 1 m or under 20% of the depth. Drying if the swing is at least the depth. Seasonal otherwise. In a bowl whose area grows with the square of its depth, a fall of a fifth of the mean depth leaves about 13% of the bed dry, and a fall of the whole mean depth more than half.
 
-**Map and hover.** In Topography a seasonal lake is drawn as a dry lake bed with stripes in its lake-kind colour (slate blue fresh, white salt, the sea's colour brackish); a drying lake has the same stripes, with a band of stripes in the other direction along its shore. The renderer keeps, for each face, the region across its outer edge, and paints the band on the outer 35% of faces whose neighbour is not a drying lake. Hover adds a "Lake season" row with the label, its high and low water months and its swing, wherever it shows the lake type.
+**Map and hover.** In Topography a seasonal lake is drawn as a dry lake bed with stripes in its lake-kind colour (slate blue fresh, white salt, the sea's colour brackish); a drying lake has the same stripes, with a band of stripes in the other direction along its shore. The renderer keeps, for each face, the region across its outer edge, and paints the band on the outer fifth of faces whose neighbour is not a drying lake. Hover adds a "Lake season" row with the label, its high and low water months and its swing, wherever it shows the lake type.
 
 ## River regimes
 
