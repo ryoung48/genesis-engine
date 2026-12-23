@@ -1,8 +1,8 @@
 # Landform markers
 
-A procedural world gets a list of notable natural places: canyons, atolls, waterfalls, tower karst and 30 more types. The map shows them as badges, like the eruption and quake badges, when **Landforms** is ticked in any terrain view. Code: `src/model/geography/terrain/landforms` (the rules are in `rules/`, the derived relief fields in `relief/`, the constants in `landform-config`).
+A procedural world gets a list of notable natural places: canyons, atolls, waterfalls, tower karst, impact craters and 30 more types. The map shows them as badges, like the eruption and quake badges, when **Landforms** is ticked in any terrain view. Code: `src/model/geography/terrain/landforms` (the rules are in `rules/`, the derived relief fields in `relief/`, the constants in `landform-config`).
 
-The stage runs in `generate-world` right after the post-elevation pipeline (stage `landforms`, about 200 ms at 204,000 regions), because it reads the shore, seabed, karst and cave layers and the volcano vents, which only exist there. It writes `world.landformSites` (`region`, `type`, `rank`, `sizeCells`) and `world.landformStats`; the sites go to the UI through the worker transfer list. Earth imports have none (they have no rock, shore, karst or seabed layers).
+The stage runs in `generate-world` right after the post-elevation pipeline (stage `landforms`, about 250 to 350 ms at 204,000 regions), because it reads the shore, seabed, karst and cave layers and the volcano vents, which only exist there. It writes `world.landformSites` (`region`, `type`, `rank`, `sizeCells`) and `world.landformStats`; the sites go to the UI through the worker transfer list. Earth imports have none (they have no rock, shore, karst or seabed layers).
 
 ## How a site is chosen
 
@@ -55,6 +55,20 @@ All thresholds are design choices unless a source is named. Spacing is great-cir
 | Glacier | Glaciated land at least 1.5 km high, in an ice body of at most 400 cells (so ice sheets are left out) | 2 | 800 | 15 |
 | Tidewater glacier | Glaciated coastal land | 1 | 800 | 10 |
 | Ocean trench | Ocean in the trench feature, marked at its deepest cell | 3 | 1500 | 10 |
+| Impact crater | A crater at least 5 km across, ranked by diameter (see below) | 1 | 300 | 12 |
+
+## Impact craters
+
+Two sources feed the impact crater rule (`impacts/`):
+
+1. **Stamped craters.** When the `craters` parameter is above 0, `CRATERS.applyCraters` now returns each crater's centre region and diameter, and those count as craters. The parameter is 0 by default, and its craters are the large, heavily cratered kind (hundreds of km across) meant for airless worlds.
+2. **Surviving impact structures.** Every procedural world also gets a seeded record of old impact structures with no terrain change, like the cave sites. The count is Earth's 190 confirmed impact structures (Earth Impact Database) scaled by the world's land area against Earth's 148.9 million km². Each is placed on a land region with weight by how well its rock keeps craters: 3 on old craton rock (shield, greenstone, gneiss, granite), 1 on sedimentary rock and slate, 0.5 on volcanic rock and salt, 0.25 on young cover; doubled where rain is under 250 mm; none under present ice. These weights are choices, set from where Earth's known craters cluster (old shields and deserts, from memory). Diameters follow a Pareto tail, 1 km × u^(−1/0.7) capped at 300 km, so about a fifth exceed 10 km and a few exceed 100 km (a choice, from memory of the confirmed record's sizes, not fitted).
+
+Markers take the largest craters of 5 km or more.
+
+## Icons
+
+Each badge carries a white glyph for its type (`src/ui/components/primitives/icons/landform-icon-paths.ts`, 24-unit filled paths like the weather and holy-site icons), and the swatch colour shows its group (coast, rivers and lakes, karst, dry lands, mountains and plates).
 
 ## Counts
 
@@ -63,46 +77,46 @@ Seeds 14963991, 20251107 and 77031 at default settings, from `src/test/landforms
 | Type | 14963991 | 20251107 | 77031 |
 |---|---|---|---|
 | Atoll | 7 (13) | 3 (4) | 9 (12) |
-| Barrier reef | 6 (41) | 6 (59) | 6 (30) |
-| Fjords | 20 (79) | 20 (86) | 20 (112) |
-| Sea cliffs | 20 (118) | 20 (179) | 20 (124) |
-| Barrier islands | 20 (84) | 20 (58) | 20 (51) |
-| River delta | 20 (32) | 20 (26) | 20 (25) |
-| Black sand beach | 10 (67) | 10 (75) | 10 (74) |
-| Blue holes | 6 (129) | 6 (165) | 6 (180) |
-| Great waterfall | 4 (5) | 6 (15) | 6 (39) |
-| Waterfall | 40 (777) | 40 (820) | 40 (877) |
-| Canyon | 3 (4) | 11 (20) | 9 (12) |
-| Gorge | 4 (6) | 10 (23) | 12 (23) |
-| Inland delta | 6 (97) | 6 (80) | 6 (85) |
-| Rift lake | 6 (90) | 6 (27) | 6 (74) |
-| Salt flat | 8 (26) | 8 (23) | 8 (26) |
-| Salt lake | 8 (21) | 8 (22) | 8 (26) |
-| Below sea level | 4 (30) | 4 (35) | 4 (40) |
-| Tower karst | 8 (99) | 8 (106) | 8 (135) |
-| Stone forest | 4 (137) | 4 (171) | 4 (160) |
-| Sinkholes | 6 (107) | 6 (106) | 6 (122) |
-| Great cave | 5 (863) | 5 (719) | 5 (869) |
-| Travertine terraces | 3 (16) | 3 (15) | 3 (24) |
-| Sand sea | 10 (28) | 15 (46) | 15 (45) |
-| Mesas | 8 (79) | 8 (133) | 8 (99) |
-| Badlands | 8 (290) | 8 (281) | 8 (290) |
-| Inselberg | 15 (101) | 15 (143) | 15 (66) |
-| Great peak | 30 (448) | 30 (555) | 30 (534) |
+| Barrier reef | 6 (45) | 6 (59) | 6 (30) |
+| Fjords | 20 (102) | 20 (105) | 20 (147) |
+| Sea cliffs | 20 (144) | 20 (211) | 20 (158) |
+| Barrier islands | 20 (59) | 18 (31) | 18 (37) |
+| River delta | 17 (20) | 13 (14) | 16 (17) |
+| Black sand beach | 10 (67) | 10 (76) | 10 (75) |
+| Blue holes | 6 (146) | 6 (183) | 6 (193) |
+| Great waterfall | 5 (6) | 6 (17) | 6 (41) |
+| Waterfall | 40 (810) | 40 (859) | 40 (919) |
+| Canyon | 3 (4) | 11 (20) | 10 (14) |
+| Gorge | 6 (8) | 9 (22) | 12 (25) |
+| Inland delta | 6 (98) | 6 (81) | 6 (86) |
+| Rift lake | 6 (74) | 6 (27) | 6 (58) |
+| Salt flat | 8 (23) | 8 (17) | 8 (20) |
+| Salt lake | 6 (8) | 6 (6) | 8 (13) |
+| Below sea level | 4 (11) | 4 (11) | 4 (8) |
+| Tower karst | 8 (100) | 8 (105) | 8 (124) |
+| Stone forest | 4 (135) | 4 (163) | 4 (160) |
+| Sinkholes | 6 (110) | 6 (97) | 6 (128) |
+| Great cave | 5 (856) | 5 (716) | 5 (860) |
+| Travertine terraces | 3 (18) | 3 (14) | 3 (26) |
+| Sand sea | 12 (33) | 15 (44) | 15 (46) |
+| Mesas | 8 (84) | 8 (146) | 8 (110) |
+| Badlands | 8 (284) | 8 (279) | 8 (273) |
+| Inselberg | 15 (100) | 15 (145) | 15 (68) |
+| Great peak | 30 (465) | 30 (588) | 30 (561) |
 | Rift valley | 3 (8) | 4 (8) | 6 (25) |
 | Caldera | 3 (3) | 2 (2) | 3 (3) |
-| Flood basalt | 3 (3) | 1 (1) | 3 (4) |
-| Geysers | 5 (136) | 5 (153) | 5 (167) |
-| Glacier | 1 (1) | 2 (2) | 1 (4) |
-| Tidewater glacier | 3 (12) | 3 (8) | 4 (18) |
-| Ocean trench | 10 (347) | 10 (328) | 10 (356) |
-| Total | 317 | 333 | 344 |
+| Flood basalt | 3 (3) | 0 (0) | 3 (4) |
+| Geysers | 5 (135) | 5 (152) | 5 (167) |
+| Glacier | 1 (1) | 2 (3) | 2 (3) |
+| Tidewater glacier | 3 (12) | 3 (9) | 4 (18) |
+| Ocean trench | 10 (347) | 10 (326) | 10 (356) |
+| Impact crater | 12 (66) | 12 (67) | 12 (68) |
+| Total | 329 | 332 | 352 |
 
-Most types fill their cap, so the cap sets how many show. The rare ones are limited by the world itself: atolls by the few extinct oceanic hotspot vents in warm water, calderas by the three supervolcanoes, flood basalts by the large igneous provinces on land, and glaciers because nearly all present ice sits in ice sheets.
+Most types fill their cap, so the cap sets how many show. The rare ones are limited by the world itself: atolls by the few extinct oceanic hotspot vents in warm water, calderas by the three supervolcanoes, flood basalts by the large igneous provinces on land (none on 20251107), and glaciers because nearly all present ice sits in ice sheets.
 
 ## Not modelled
 
-- Atoll lagoons, barrier-island and dune geometry, and impact crater positions: markers stand in for them, and craters have none.
+- Atoll lagoons and barrier-island and dune geometry: markers stand in for them. Surviving impact structures don't change the terrain.
 - Past ice extent is not kept on the world, so fjords use steep high-latitude coasts as a stand-in.
 - At about 55 km between regions, a waterfall or canyon marks a river reach, not a drawn feature.
-- Badges have no icons yet; the swatch colour shows the group (coast, rivers and lakes, karst, dry lands, mountains and plates).

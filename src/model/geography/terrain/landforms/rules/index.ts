@@ -751,6 +751,20 @@ const rules: LandformRule[] = [
 						: 0,
 			}),
 	},
+	{
+		type: "impactCrater",
+		group: "mountain",
+		minCells: 1,
+		maxCells: Number.POSITIVE_INFINITY,
+		spacingKm: 300,
+		maxCount: 12,
+		score: (context) =>
+			perRegion({
+				context,
+				fn: (r) =>
+					context.craterKm[r] >= C.craterMinMarkerKm ? context.craterKm[r] : 0,
+			}),
+	},
 ]
 
 export const LANDFORM_RULES = { rules }

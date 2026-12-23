@@ -12,6 +12,7 @@ import type {
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import { ARC_CRUST } from "@/model/geography/terrain/arc-crust"
 import { CRATERS } from "@/model/geography/terrain/craters"
+import type { StampedCrater } from "@/model/geography/terrain/craters/types"
 import { EARTHQUAKES } from "@/model/geography/terrain/earthquakes"
 import { ELEVATION } from "@/model/geography/terrain/elevation"
 import { HAZARDS } from "@/model/geography/terrain/hazards"
@@ -425,19 +426,20 @@ function* generateGenesisSteps({
 	}
 
 	// Impact craters (applied after all erosion so they stay crisp)
+	let stampedCraters: StampedCrater[] = []
 	if (params.craters && params.craters > 0) {
-		TIMING.measure({
+		const intensity = params.craters
+		stampedCraters = TIMING.measure({
 			stage: "craters",
 			timings: pipelineTiming,
-			fn: () => {
+			fn: () =>
 				CRATERS.applyCraters({
 					mesh,
 					elevation,
 					seed: params.seed,
-					intensity: params.craters,
+					intensity,
 					planetRadiusKm: params.planetRadiusKm,
-				})
-			},
+				}),
 		})
 		onProgress?.("craters", 39)
 	}
@@ -618,7 +620,9 @@ function* generateGenesisSteps({
 			terrainFeatures
 				? LANDFORMS.compute({
 						mesh,
+						seed: params.seed,
 						planetRadiusKm: params.planetRadiusKm,
+						stampedCraters,
 						isLand,
 						elevationKm: elevation_km,
 						slopeScore: post.slopeScore,

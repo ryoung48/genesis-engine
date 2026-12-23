@@ -1,3 +1,4 @@
+import { LANDFORM_IMPACTS } from "@/model/geography/terrain/landforms/impacts"
 import { LANDFORM_RELIEF } from "@/model/geography/terrain/landforms/relief"
 import { LANDFORM_RULES } from "@/model/geography/terrain/landforms/rules"
 import type {
@@ -114,7 +115,17 @@ function compute(params: LandformsComputeParams): LandformsResult {
 		temperatureMonthly: params.climate.temperature_monthly,
 		flow: params.rivers.flow,
 	})
-	const context = { ...params, relief }
+	const craterKm = LANDFORM_IMPACTS.compute({
+		mesh,
+		seed: params.seed,
+		planetRadiusKm,
+		isLand: params.isLand,
+		rock: params.surface.rock,
+		glaciated: params.surface.glaciated,
+		rainfallAnnual: params.rainfall.annual,
+		stampedCraters: params.stampedCraters,
+	})
+	const context = { ...params, relief, craterKm }
 	const region: number[] = []
 	const type: number[] = []
 	const rank: number[] = []
