@@ -64,7 +64,7 @@ Each drawn river point gets a regime from its twelve monthly flows, after World 
 
 A flood-season river's high water is the run of months around the peak that each carry at least 60% of it (`floodFrom`, `floodTo`, wrapping past December). A permanent or flood-season river is fed from far upstream (`farFed`) where the region's annual rain is under 35% of its annual PET; this is a heuristic for a river crossing dry land, not a measure of where its water came from.
 
-`GenesisRivers.regime` holds one byte per region, 0 off the drawn rivers, otherwise `1 +` the index into `RIVER_REGIME.regimes`; each polyline vertex carries the same code as its fifth value. Earth imports draw real river lines with no simulated flow, so their code is 0 and they draw in the default style. Hover names the regime, the flood months and the far-upstream mark.
+`GenesisRivers.regime` holds one byte per region, 0 off the drawn rivers, otherwise `1 +` the index into `RIVER_REGIME.regimes`; each polyline vertex carries the same code as its fifth value. Earth imports draw real river lines with no simulated flow, so their code is 0 and they draw in the default style. With rivers drawn, hovering a river in any map mode shows its name, its flow by month, its length and its regime, with the flood months and the far-upstream mark.
 
 These are a modeled typical year at monthly resolution. A dry month is flow under the threshold, not a channel without water, and a flood season is a seasonal peak, not overbank flooding; rain floods and snowmelt floods are not told apart.
 

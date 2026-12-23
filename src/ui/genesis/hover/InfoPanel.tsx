@@ -125,7 +125,7 @@ const RIVER_REGIME_LABELS: Record<RiverRegime, string> = {
 
 function riverRegimeText(river: HoverRiver): string {
 	if (!river.regime) return ""
-	const parts = [RIVER_REGIME_LABELS[river.regime]]
+	const parts = [`Regime ${RIVER_REGIME_LABELS[river.regime]}`]
 	if (river.regime === "flood")
 		parts[0] += ` (${monthLabels[river.floodFrom + 1]} to ${monthLabels[river.floodTo + 1]})`
 	if (river.farFed) parts.push("fed from far upstream")
@@ -304,7 +304,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	const hoverRegion = hoverInfo.region
 	const basinId = showBasin ? (world?.rivers?.basinId?.[hoverRegion] ?? -1) : -1
 	const chartData =
-		isClimateColorMode(colorMode) || showCurrents || (showBasin && showRivers)
+		isClimateColorMode(colorMode) || showCurrents
 			? buildHoverChartData({ hoverInfo, world })
 			: null
 	const showObservedPasta = getDataVariant(colorMode) === "observed"
@@ -1367,50 +1367,6 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									/>
 								</div>
 							)}
-						{showBasin &&
-							showRivers &&
-							hoverRiver &&
-							hoverRiver.flow_monthly.length === 12 && (
-								<SeriesBars
-									values={hoverRiver.flow_monthly}
-									labels={MONTH_SHORT}
-									label={
-										hoverRiver.riverId >= 0
-											? `${getRiverName(hoverRiver.riverId)} River`
-											: `River #${hoverRiver.riverId}`
-									}
-									colorForValue={(value) => flowColor(value)}
-									activeIndex={activeBarIndex}
-									summary={buildSummary(hoverRiver.flow, {
-										formatValue: (value) =>
-											formatFlowRate(value, unitSystem, formatCompactNumber),
-									})}
-									formatValue={(value) =>
-										formatFlowRate(
-											value,
-											unitSystem,
-											formatCompactNumber,
-										).replace(/ (m³\/s|ft³\/s)$/, "")
-									}
-									tooltipLabel={({ index, value }) =>
-										`${monthLabels[index + 1]}: ${formatFlowRate(value, unitSystem, formatCompactNumber)}`
-									}
-									showValues
-								/>
-							)}
-						{showBasin &&
-							showRivers &&
-							hoverRiver &&
-							hoverRiver.lengthKm > 0 && (
-								<div className="-mt-1 font-mono text-[9px] text-slate-500">
-									Length {formatDistance(hoverRiver.lengthKm, unitSystem)}
-								</div>
-							)}
-						{showBasin && showRivers && hoverRiver?.regime && (
-							<div className="-mt-1 font-mono text-[9px] text-slate-500">
-								{riverRegimeText(hoverRiver)}
-							</div>
-						)}
 						{colorMode === "wind" &&
 							hoverWindMonthly &&
 							(() => {
@@ -1446,6 +1402,48 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 									/>
 								)
 							})()}
+					</div>
+				)}
+				{showRivers && hoverRiver && (
+					<div className="space-y-2 border-t border-white/5 pt-1">
+						{hoverRiver.flow_monthly.length === 12 && (
+							<SeriesBars
+								values={hoverRiver.flow_monthly}
+								labels={MONTH_SHORT}
+								label={
+									hoverRiver.riverId >= 0
+										? `${getRiverName(hoverRiver.riverId)} River`
+										: `River #${hoverRiver.riverId}`
+								}
+								colorForValue={(value) => flowColor(value)}
+								activeIndex={activeBarIndex}
+								summary={buildSummary(hoverRiver.flow, {
+									formatValue: (value) =>
+										formatFlowRate(value, unitSystem, formatCompactNumber),
+								})}
+								formatValue={(value) =>
+									formatFlowRate(
+										value,
+										unitSystem,
+										formatCompactNumber,
+									).replace(/ (m³\/s|ft³\/s)$/, "")
+								}
+								tooltipLabel={({ index, value }) =>
+									`${monthLabels[index + 1]}: ${formatFlowRate(value, unitSystem, formatCompactNumber)}`
+								}
+								showValues
+							/>
+						)}
+						{hoverRiver.lengthKm > 0 && (
+							<div className="-mt-1 font-mono text-[9px] text-slate-500">
+								Length {formatDistance(hoverRiver.lengthKm, unitSystem)}
+							</div>
+						)}
+						{hoverRiver.regime && (
+							<div className="-mt-1 font-mono text-[9px] text-slate-500">
+								{riverRegimeText(hoverRiver)}
+							</div>
+						)}
 					</div>
 				)}
 			</div>
