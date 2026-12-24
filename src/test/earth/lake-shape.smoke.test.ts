@@ -45,19 +45,35 @@ it("trims a narrow salt flat while keeping its cells on land", () => {
 
 it("trims branching freshwater and salt lakes on seed loylrj", () => {
 	const world = generateWorld({ seed: Number.parseInt("loylrj", 36) })
+	// Terrain changes renumber the basins, so the salt lake is found by where it lies: near 23°S 57°W.
+	const spot = [0.5031, -0.7683, -0.3969]
+	const { r_xyz } = world.mesh
+	let saltBasin = -1
+	let nearest = Math.cos((5 * Math.PI) / 180)
+	world.rivers.lakeKind.forEach((kind, r) => {
+		if (kind !== LAKES.kindCode.salt) return
+		const closeness =
+			spot[0] * r_xyz[3 * r] +
+			spot[1] * r_xyz[3 * r + 1] +
+			spot[2] * r_xyz[3 * r + 2]
+		if (closeness <= nearest) return
+		nearest = closeness
+		saltBasin = world.rivers.basinId[r]
+	})
+	expect(saltBasin).toBeGreaterThanOrEqual(0)
 	const sizes = new Map<number, number>()
 	const saltSizes = new Map<number, number>()
 	let saltPan = 0
 	for (let r = 0; r < world.mesh.numRegions; r++) {
 		const kind = world.rivers.lakeKind[r]
-		if (world.rivers.basinId[r] === 451 && kind === LAKES.kindCode.pan)
+		if (world.rivers.basinId[r] === saltBasin && kind === LAKES.kindCode.pan)
 			saltPan++
 		const id = world.landmarks.regionLandmark[r]
 		if (id < 0 || world.landmarks.type[id] !== LANDMARKS.landmarkTypeLake)
 			continue
 		if (kind === LAKES.kindCode.fresh && world.rivers.basinId[r] >= 0)
 			sizes.set(id, (sizes.get(id) ?? 0) + 1)
-		if (kind === LAKES.kindCode.salt && world.rivers.basinId[r] === 451)
+		if (kind === LAKES.kindCode.salt && world.rivers.basinId[r] === saltBasin)
 			saltSizes.set(id, (saltSizes.get(id) ?? 0) + 1)
 	}
 	expect(sizes.size).toBeGreaterThan(0)
