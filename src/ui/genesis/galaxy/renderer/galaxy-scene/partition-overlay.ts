@@ -2,6 +2,8 @@ import { Delaunay } from "d3-delaunay"
 import * as THREE from "three"
 import { Text } from "troika-three-text"
 import { GALAXY_IDENTITY } from "@/model/celestial/galaxy/galaxy-identity"
+import { GALAXY_STATIONS } from "@/model/celestial/galaxy/stations"
+import type { StationKind } from "@/model/celestial/galaxy/stations/types"
 import type { Galaxy } from "@/model/celestial/galaxy/types"
 import jedarFontUrl from "@/ui/assets/fonts/Jedar.otf"
 import { uiPalette } from "@/ui/components/tokens"
@@ -1165,4 +1167,68 @@ export function buildColonyMarkers(galaxy: Galaxy): PartitionOverlayResult {
 			}
 	}
 	return buildLineMarkers({ positions, color: uiPalette.colony })
+}
+
+type StationGroup = keyof typeof uiPalette.station
+
+const STATION_GROUPS: Record<StationKind, StationGroup> = {
+	mining: "industry",
+	fuel: "industry",
+	trade: "trade",
+	military: "outpost",
+	science: "outpost",
+	habitat: "habitat",
+	independent: "independent",
+	pirate: "pirate",
+}
+
+function polygonSegments(sides: number, startDegrees: number): number[] {
+	return Array.from({ length: sides }, (_, side) =>
+		[side, side + 1].flatMap((corner) => {
+			const angle =
+				THREE.MathUtils.degToRad(startDegrees) + (2 * Math.PI * corner) / sides
+			return [Math.cos(angle), Math.sin(angle)]
+		}),
+	).flat()
+}
+
+const STATION_SHAPES: Record<StationGroup, number[]> = {
+	industry: polygonSegments(3, 90),
+	outpost: polygonSegments(4, 45),
+	trade: polygonSegments(6, 90),
+	habitat: [-1, 0, 1, 0, 0, -1, 0, 1],
+	independent: polygonSegments(3, 270),
+	pirate: [-0.7, -0.7, 0.7, 0.7, -0.7, 0.7, 0.7, -0.7],
+}
+
+export function buildStationMarkers(galaxy: Galaxy): PartitionOverlayResult {
+	const radius = capitalMarkerSize(galaxy)
+	const positions = new Map<StationGroup, number[]>()
+	galaxy.stations.system.forEach((system, station) => {
+		const kind = GALAXY_STATIONS.KINDS[galaxy.stations.kind[station]!]!
+		const group = STATION_GROUPS[kind]
+		const shape = STATION_SHAPES[group]
+		const target = positions.get(group) ?? []
+		positions.set(group, target)
+		for (let index = 0; index < shape.length; index += 2)
+			target.push(
+				galaxy.r_xy[2 * system]! + radius * shape[index]!,
+				galaxy.r_xy[2 * system + 1]! + radius * shape[index + 1]!,
+				0,
+			)
+	})
+	const group = new THREE.Group()
+	const layers = Array.from(positions, ([stationGroup, points]) =>
+		buildLineMarkers({
+			positions: points,
+			color: uiPalette.station[stationGroup],
+		}),
+	)
+	for (const layer of layers) group.add(layer.group)
+	return {
+		group,
+		dispose() {
+			for (const layer of layers) layer.dispose()
+		},
+	}
 }
