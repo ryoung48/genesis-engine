@@ -23,6 +23,10 @@ export interface GoodSpec {
 	rare: boolean
 	// A craft that needs an ocean coast.
 	coastal: boolean
+	// Everyday food, eaten where it is made before any is traded.
+	food: boolean
+	// Dug or made where it is used, never carried between markets.
+	local: boolean
 }
 
 export interface Good extends Omit<GoodSpec, "hex" | "inputs"> {

@@ -7,10 +7,13 @@ export type TradeLinkKind = "land" | "river" | "sea"
 export interface TradeNetworkParams {
 	provinces: Pick<
 		GenesisProvinces,
-		"count" | "seeds" | "adjOffset" | "adjList" | "regionProvince"
+		"count" | "adjOffset" | "adjList" | "regionProvince"
 	>
+	// Region each province is measured from: its town, or its middle.
+	places: Int32Array
 	// Center province of each province's market, -1 for none.
 	markets: Int32Array
+	population: Float32Array
 	urbanPopulation: Float32Array
 	routes: SerializedRoutes | null
 	riverId: Int32Array
@@ -33,6 +36,7 @@ export interface TradeNetwork {
 	centers: Int32Array
 	// Node of each province, -1 for none.
 	nodeOf: Int32Array
+	population: Float64Array
 	townPopulation: Float64Array
 	// Sorted so that every link into a node comes before the links out of it.
 	links: TradeLink[]
@@ -67,23 +71,35 @@ export interface ProvinceLeg {
 	kind: TradeLinkKind
 }
 
+// From one market center to each of the others.
 export interface Reach {
 	roadKm: Float64Array
-	kind: TradeLinkKind[]
+	// Index of the wettest leg on the way: land, river or sea.
+	kind: Uint8Array
+}
+
+export interface LegGraph {
+	// Legs of province p run from offset[p] to offset[p + 1].
+	offset: Int32Array
+	to: Int32Array
+	roadKm: Float64Array
+	kind: Uint8Array
 }
 
 export interface ReachParams {
-	legs: readonly ProvinceLeg[][]
-	markets: Int32Array
+	graph: LegGraph
 	centers: Int32Array
 }
 
-export interface CandidateLinksParams extends ReachParams {
+export interface MarketPairsParams {
+	legs: readonly ProvinceLeg[][]
 	nodeOf: Int32Array
-	reach: Reach
+	count: number
 }
 
-export interface NodeDistanceParams {
-	links: readonly ProvinceLeg[]
-	count: number
+export interface SpareParams {
+	// Value the market has of each good, made there or brought in.
+	has: Float64Array
+	// Value of the food its people use.
+	eaten: number
 }

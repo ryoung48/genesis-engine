@@ -114,3 +114,57 @@ export class PriorityHeap<T> {
 		this._values[b] = tv
 	}
 }
+
+// Cells by distance for repeated searches: read `key`, then `pop` the nearest.
+// It moves entries instead of swapping them, so ties leave in another order than
+// in PriorityHeap.
+export class DistanceHeap {
+	private _keys: number[] = []
+	private _cells: number[] = []
+
+	get size() {
+		return this._keys.length
+	}
+
+	get key() {
+		return this._keys[0]
+	}
+
+	push(key: number, cell: number) {
+		const keys = this._keys
+		const cells = this._cells
+		let i = keys.length
+		keys.push(key)
+		cells.push(cell)
+		while (i > 0) {
+			const parent = (i - 1) >> 1
+			if (keys[parent] <= key) break
+			keys[i] = keys[parent]
+			cells[i] = cells[parent]
+			i = parent
+		}
+		keys[i] = key
+		cells[i] = cell
+	}
+
+	pop(): number {
+		const keys = this._keys
+		const cells = this._cells
+		const top = cells[0]
+		const key = keys.pop()!
+		const cell = cells.pop()!
+		const size = keys.length
+		if (size === 0) return top
+		let i = 0
+		for (let child = 1; child < size; child = 2 * i + 1) {
+			if (child + 1 < size && keys[child + 1] < keys[child]) child++
+			if (keys[child] >= key) break
+			keys[i] = keys[child]
+			cells[i] = cells[child]
+			i = child
+		}
+		keys[i] = key
+		cells[i] = cell
+		return top
+	}
+}

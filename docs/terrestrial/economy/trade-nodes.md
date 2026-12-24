@@ -10,7 +10,7 @@ Code: `src/model/society/economy/trade-nodes` (network and flows) and `src/ui/ge
 
 1. **Ways to move goods.** Neighbouring provinces that belong to markets are joined over land, or by barge where the same river runs through both. Every road and sea route joins the provinces at its ends.
 2. **Cost.** Every way is measured in the kilometres of road that would cost as much. Diocletian's price edict allows 0.035 denarii per kg of wheat and km by wagon, 0.0034 down and 0.0068 up a river, and 0.00067 by sea ([Scheidel 2014](https://orbis.stanford.edu/assets/Scheidel_59.pdf), note 8). So a river costs about 1/7 of a road and the sea about 1/52.
-3. **Between markets.** Two markets that touch or share a route are linked by the cheapest way from center to center. A link is dropped where going through a third market is cheaper.
+3. **Between markets.** Two markets that touch or share a route are linked by the cheapest way between their centers, over all served land and every route. A link is dropped where going through a third market is at most 5% longer (a design value), so a main route is drawn once.
 
 ## Direction
 
@@ -19,8 +19,11 @@ Each node is ranked by the townspeople it can reach: every market's townspeople,
 ## Flows
 
 1. **Made.** A market makes every good of its [locations](goods.md#how-a-location-gets-its-good), crafts included: people × productivity × price, the same weights as [income](goods.md#income).
-2. **Kept and sent.** From the most remote node to the greatest, a market keeps the share its own townspeople pull and sends the rest on. The nodes ahead split it by their townspeople, fading over 300 km.
-3. **Carriage.** Value is lost on the way. Carting wheat 100 Roman miles (148 km) cost 55% of its value (Duncan-Jones 1982). Other goods lose more or less by their carriage cost against value, below.
+2. **Used at home.** A market's own people eat first. Grain, legumes, fruit, livestock, fish, wild game, honey and olives count together as food, and each person eats the average that all markets make per head. Only food beyond that can leave, and food brought in is eaten before any is sent on. Stone, sand, clay, masonry and pottery never leave the market, as in the earlier catalogue.
+3. **Kept and sent.** From the most remote node to the greatest, a market keeps the share of the rest that its own townspeople pull and sends on what remains. The nodes ahead split it by their townspeople, fading over 300 km.
+4. **Carriage.** Value is lost on the way. Carting wheat 100 Roman miles (148 km) cost 55% of its value (Duncan-Jones 1982). Other goods lose more or less by their carriage cost against value, below.
+
+Without step 2 the whole harvest took to the road, and grain led most of the widest routes. In the 16th-century Mediterranean about 10% of grain was sold at all, no more than 8% crossed the sea, and even Sicily exported at most 20% of its output ([Kohn 2001](https://bpb-us-e1.wpmucdn.com/sites.dartmouth.edu/dist/6/1163/files/2017/03/00-06.pdf), after Braudel). Here the food on all links, counted again on every link it takes, is 2 to 6% of the food made up to tech level 5.4 and 6 to 10% at 7.8. That share is a result, not a setting.
 
 The 600 km and 300 km are design values.
 
@@ -71,29 +74,31 @@ Rubber and the five modern crafts are design values: rubber as cocoa, machinery 
 
 Seeds 14963991, 20251107 and 77031 (default size, 2026-12-24):
 
-| Leading tech level | Markets | Links | Markets with their own iron | With iron after trade | Goods per market, own → after trade |
-|---|---:|---:|---:|---:|---:|
-| 2.26 | 33 to 55 | 41 to 94 | 110 of 134 | 127 | 26 to 27 → 34 to 39 |
-| 3.15 | 96 to 130 | 176 to 224 | 229 of 339 | 300 | 25 to 26 → 40 to 43 |
-| 4.4 | 165 to 207 | 307 to 367 | 370 of 551 | 497 | 23 to 24 → 42 to 44 |
-| 5.4 | 214 to 269 | 421 to 489 | 401 of 703 | 611 | 24 → 45 to 48 |
-| 7.8 | 304 to 422 | 601 to 812 | 577 of 1,116 | 959 | 24 to 26 → 48 to 51 |
+| Leading tech level | Markets | Links | Markets with their own iron | With iron after trade | Goods per market, own → after trade | Grain, share of trade |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.26 | 33 to 55 | 43 to 104 | 110 of 134 | 128 | 26 to 27 → 34 to 39 | 3% |
+| 3.15 | 96 to 130 | 190 to 236 | 229 of 339 | 289 | 25 to 26 → 37 to 43 | 2 to 4% |
+| 4.4 | 165 to 207 | 304 to 363 | 370 of 551 | 489 | 23 to 24 → 39 to 41 | 3 to 4% |
+| 5.4 | 214 to 269 | 418 to 513 | 401 of 703 | 611 | 24 → 42 to 46 | 3% |
+| 7.8 | 304 to 422 | 610 to 847 | 577 of 1,116 | 948 | 24 to 26 → 45 to 46 | 4% |
 
 - **Before towns** there is no trade: no nodes at 0.4, and none or one at 1.47.
-- **Direction:** two to nine markets per world are ends, where value stops.
-- **Centers:** 27 to 35% of the value passing through markets at the default start passes through the ten busiest. Five to nine of them have a sea link.
-- **Water:** rivers and the sea carry 58 to 71% of links at the default start.
-- **Crafts** are 6 to 7% of the value on links in the Iron Age, 8 to 9% at the default start and 27 to 33% at 7.8. Grain is the good worth most on more links than any other at the default start.
-- **Time:** building the map takes about 30 to 50 ms at the default start and 80 to 130 ms at 7.8.
+- **Direction:** three to twenty markets per world are ends, where value stops.
+- **Centers:** the ten busiest markets handle 31 to 46% of trade at the default start.
+- **Water:** 63 to 75% of links at the default start use a river or the sea.
+- **Widest routes:** at the default start iron, gold, silk, cotton and dyes lead most of the ten widest. All food together is 5 to 7% of trade.
+- **Crafts** are 12 to 13% of trade at the default start and 37 to 41% at 7.8.
+- **Time:** building the map takes about 0.1 to 0.15 s at the default start, 0.4 to 0.5 s at 5.4 and 0.7 to 1.2 s at 7.8.
 
 ## Limits
 
 - **One way.** Each link runs one way, as in EU4: silk cannot go west while silver goes east.
-- **Yes or no.** A market has a good or it does not. Nothing runs short and prices do not move.
+- **Yes or no.** A market has a good or it does not. Nothing runs short and prices do not move. A market short of food is not fed first.
+- **Only food is used at home.** Other everyday goods, like lumber, wool and iron, are split between home and the road by towns alone.
 - **Same carriage in every age.** Railways and steamships do not make land or sea cheaper.
 - **Outside markets** nothing is traded: stateless land and land without a town nearby.
 - **Goods** are the start date's, as [everywhere](goods.md#limits). Towns, tech, roads and markets follow the date.
 
 ## Map
 
-Select **Economy → Trade flows**. Arrows run between market centers over the dimmed markets, wider for more value and coloured by the good worth most. The dropdown shows one good. Hovering a market shows its share of the world's trade, its local goods, the goods brought in, and where they come from and go on to.
+Select **Economy → Trade flows**. Arrows run between market centers over the dimmed markets, wider for more value and coloured by the good worth most. The dropdown shows one good. Hovering a market shows its share of the world's trade (what comes in and what goes out), its local goods, the goods brought in, and where they come from and go on to.

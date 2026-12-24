@@ -13,8 +13,10 @@ import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 const FORAGER_LEVEL = 0.4
 const LEVELS = [2.26, 3.15, 7.8]
 const G = GOODS.all.length
+const IRON = GOODS.byKey("iron")
 const GRAIN = GOODS.byKey("grain")
 const SILK = GOODS.byKey("silk")
+const CLAY = GOODS.byKey("clay")
 
 function generate(targetTechLevel: number): GenesisWorld {
 	return WORLD_CACHE.generate({
@@ -29,12 +31,15 @@ function generate(targetTechLevel: number): GenesisWorld {
 }
 
 function input(world: GenesisWorld): TradeNetworkParams {
-	const { provinces, markets, urbanPopulation, routes, rivers } = world
-	if (!provinces || !markets || !urbanPopulation)
+	const { provinces, markets, population, urbanPopulation, routes, rivers } =
+		world
+	if (!provinces || !markets || !population || !urbanPopulation)
 		throw new Error("World has no markets")
 	return {
 		provinces,
+		places: provinces.seeds,
 		markets,
+		population: population.population,
 		urbanPopulation,
 		routes: routes ? TRANSPORT.packRoutes(routes.routes) : null,
 		riverId: rivers.riverId,
@@ -79,6 +84,7 @@ function row(): TradeNetwork {
 	return {
 		centers: Int32Array.of(0, 1, 2),
 		nodeOf: Int32Array.of(0, 1, 2),
+		population: Float64Array.of(100_000, 100_000, 100_000),
 		townPopulation: Float64Array.of(1_000, 2_000, 50_000),
 		links: [
 			{ from: 0, to: 1, roadKm: 100, kind: "land" },
@@ -184,20 +190,47 @@ describe("trade nodes", () => {
 		}
 	})
 
-	it("keeps more value where towns are and loses bulky goods sooner", () => {
-		const { passing, carried } = TRADE_NODES.flows({
+	it("trades only the food its people leave over", () => {
+		const network = row()
+		const even = new Float64Array(3 * G)
+		for (let node = 0; node < 3; node++) even[node * G + GRAIN] = 100
+		expect(total(TRADE_NODES.flows({ network, made: even }).carried)).toBe(0)
+		even[GRAIN] = 400
+		const { carried } = TRADE_NODES.flows({ network, made: even })
+		expect(carried[GRAIN]).toBeGreaterThan(0)
+		expect(carried[GRAIN]).toBeLessThan(200)
+	})
+
+	it("keeps everyday food off the roads of a generated world", () => {
+		for (const { flows } of worlds) {
+			const food = total(
+				flows.carried.map((value, i) => (GOODS.all[i % G].food ? value : 0)),
+			)
+			expect(food / total(flows.carried)).toBeLessThan(0.15)
+		}
+	})
+
+	it("never carries what is dug where it is used", () => {
+		const { carried } = TRADE_NODES.flows({
 			network: row(),
-			made: onlyFirst(GRAIN),
+			made: onlyFirst(CLAY),
+		})
+		expect(total(carried)).toBe(0)
+	})
+
+	it("keeps more value where towns are and loses bulky goods sooner", () => {
+		const iron = TRADE_NODES.flows({
+			network: row(),
+			made: onlyFirst(IRON),
 		})
 		const silk = TRADE_NODES.flows({
 			network: row(),
 			made: onlyFirst(SILK),
 		})
-		expect(passing[GRAIN]).toBe(100)
-		expect(passing[G + GRAIN]).toBe(carried[GRAIN])
-		expect(passing[2 * G + GRAIN]).toBeGreaterThan(0)
+		expect(iron.passing[IRON]).toBe(100)
+		expect(iron.passing[G + IRON]).toBe(iron.carried[IRON])
 		expect(silk.passing[2 * G + SILK]).toBeGreaterThan(
-			passing[2 * G + GRAIN] * 1.4,
+			iron.passing[2 * G + IRON] * 1.3,
 		)
 	})
 })

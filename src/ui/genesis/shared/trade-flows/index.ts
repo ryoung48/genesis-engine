@@ -45,9 +45,14 @@ function build(world: SerializedGenesisWorld): TradeMap | null {
 		(best, level) => (level > best ? level : best),
 		0,
 	)
+	const places = provinces.seeds.map((_, province) =>
+		anchor({ world, province }),
+	)
 	const network = TRADE_NODES.network({
 		provinces,
+		places,
 		markets,
+		population: population.population,
 		urbanPopulation,
 		routes: world.routes,
 		riverId: world.rivers.riverId,
@@ -65,9 +70,7 @@ function build(world: SerializedGenesisWorld): TradeMap | null {
 	return {
 		network,
 		made,
-		regions: Array.from(network.centers, (province) =>
-			anchor({ world, province }),
-		),
+		regions: Array.from(network.centers, (province) => places[province]),
 		flows: TRADE_NODES.flows({ network, made }),
 	}
 }
@@ -133,8 +136,13 @@ function hover({
 			})
 			.sort((a, b) => b.value - a.value)
 			.map((partner) => getProvinceName(network.centers[partner.node]))
-	const passing = total(flows.passing, node)
-	const world = network.centers.reduce((all, _, i) => all + total(made, i), 0)
+	let moved = 0
+	let world = 0
+	network.links.forEach(({ from, to }, i) => {
+		const value = total(flows.carried, i)
+		world += value * 2
+		if (from === node || to === node) moved += value
+	})
 	const byPrice = (matches: (index: number) => boolean) =>
 		picked
 			.filter(({ index }) => matches(index))
@@ -152,7 +160,7 @@ function hover({
 	return [
 		{
 			label: "Trade",
-			value: world > 0 ? `${percent(passing / world)} of the world's` : "None",
+			value: world > 0 ? `${percent(moved / world)} of the world's` : "None",
 		},
 		{ label: "Local goods", value: own.length > 0 ? list(own) : "None" },
 		{ label: "Brought in", value: brought.length > 0 ? list(brought) : "None" },
