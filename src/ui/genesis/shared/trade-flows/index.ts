@@ -22,7 +22,6 @@ import { rgbToCss } from "@/ui/genesis/shared/ui-format"
 
 const G = GOODS.all.length
 const LISTED = 3
-const MIN_SHOWN_SHARE = 0.015
 const CURVE_STEP_RAD = 0.03
 const MIN_CURVE_SEGMENTS = 8
 const MAX_CURVE_SEGMENTS = 40
@@ -274,18 +273,20 @@ function layer({ trade, good, r_xyz }: TradeFlowLayerParams): TradeFlowLayer {
 			}
 		})
 		.sort((a, b) => a.share - b.share)
-	const shown = new Set(
-		flows.filter(({ value }) => value >= widest * MIN_SHOWN_SHARE),
-	)
-	// Each market also shows its own largest route, however small: the one out, or
-	// for a market that sends nothing on the one in.
-	const routed = new Set<number>()
+	// Each market shows its main route out. One that sends nothing on and that no
+	// main route reaches shows its largest route in.
+	const left = new Set<number>()
+	const main = flows.filter(({ fromRegion }) => {
+		if (left.has(fromRegion)) return false
+		left.add(fromRegion)
+		return true
+	})
+	const reached = new Set(main.map(({ toRegion }) => toRegion))
+	const shown = new Set(main)
 	for (const flow of flows) {
-		const { fromRegion, toRegion } = flow
-		if (!routed.has(fromRegion)) shown.add(flow)
-		routed.add(fromRegion)
-		if (!sends.has(toRegion) && !routed.has(toRegion)) shown.add(flow)
-		if (!sends.has(toRegion)) routed.add(toRegion)
+		if (sends.has(flow.toRegion) || reached.has(flow.toRegion)) continue
+		reached.add(flow.toRegion)
+		shown.add(flow)
 	}
 	const lines = flows
 		.filter((flow) => shown.has(flow))

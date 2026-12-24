@@ -104,9 +104,9 @@ Seeds 14963991, 20251107 and 77031 (default size, 2026-12-24):
 
 Select an **Economy** map (Markets or Trade goods), open the settings and turn on **Trade flows**. The flows draw over that map, whose land fades while they show.
 
-- **Arrows** run between market centers, wider for more value and coloured by the good worth most. Light goods have a dark edge and dark goods a white one. Routes under 1.5% of the widest are hidden, except each market's own largest route: the one out, or the one in for a market that sends nothing on.
+- **Arrows** run between market centers, wider for more value and coloured by the good worth most. Light goods have a dark edge and dark goods a white one. Trade still splits over every link, but each market shows only its main route out, the one worth most. A market that sends nothing on, and that no main route reaches, shows its largest route in. EU4 draws every link between nodes; this is a design choice that keeps the map clear.
 - **Dots** are the markets, larger for more value passing through. A red dot is where value arrives and goes no further. A dot with no arrow is a market that no road or sea route joins to another, none to two per world at the default start.
 - **Good traded** shows one good alone.
-- **Hovering** a market shows its share of the world's trade (what comes in and what goes out), its local goods, the goods brought in, and its largest routes with the good each one carries.
+- **Hovering** a market shows its share of the world's trade (what comes in and what goes out), its local goods, the goods brought in, and its three largest routes in and out with the good each one carries, side routes included.
 
 There are no market names or legend while the overlay shows. It is drawn on a layer above the map (`src/ui/genesis/renderer/trade-flow-overlay`), like the weather and army badges, so an exported map image leaves it out. The edge, dot, arrow and fading values are design choices.
