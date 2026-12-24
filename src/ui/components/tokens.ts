@@ -107,7 +107,7 @@ export const uiSiteSymbols = {
 
 export const uiTerrainIcons = {
 	relief: { color: "#2b1c12", widthPx: 0.65 },
-	plant: { color: "#4a3022", widthPx: 0.48 },
+	plant: { color: "#4a3022", widthPx: 0.55 },
 	/** Grass, shrubs and sand: fainter than trees, so open country stays quiet. */
 	ground: { color: "#523a2b", widthPx: 0.62 },
 	/** Ink strength of the smallest relief; the largest is 1. */
@@ -119,24 +119,24 @@ export const uiTerrainIcons = {
 		hill: 15,
 		dune: 26,
 		stipple: 2.2,
-		rainforest: 5.9,
-		palm: 6,
-		acacia: 6.4,
-		baobab: 6.9,
-		laurel: 5.2,
-		oak: 5.2,
-		redwood: 6.4,
-		spruce: 5.6,
-		larch: 5.6,
-		cypress: 5.6,
-		snag: 5.6,
+		rainforest: 8,
+		palm: 8,
+		acacia: 8.5,
+		baobab: 9,
+		laurel: 7,
+		oak: 7,
+		redwood: 8.5,
+		spruce: 7.5,
+		larch: 7.5,
+		cypress: 7.5,
+		snag: 7.5,
 		grass: 4.6,
 		tundra: 4.6,
 		scrub: 4.4,
 		cactus: 7,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
-	groveWidth: 5.4,
+	groveWidth: 4,
 	/** Ground cover is drawn in patches this many marks wide. */
 	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28 },
 	spacingPx: {
