@@ -213,6 +213,7 @@ function raise({
 	const edgeKm = DISCS.meshEdgeKm(mesh.numRegions)
 	for (const corona of coronae) {
 		const { region, radiusKm, openAt, openHalf, vents, islet, key } = corona
+		const great = radiusKm > C.crest.minRadiusKm
 		const least = (C.minWidthEdges * edgeKm) / radiusKm
 		const rimWidth = Math.max(C.rimWidth, least)
 		const moatWidth = Math.max(C.moatWidth, least)
@@ -254,13 +255,17 @@ function raise({
 					),
 				0,
 			)
-			const strength = MATH.clamp01(
-				closed * (0.5 + 1.2 * along + 0.3 * streak) + 0.6 * vented,
-			)
+			const force = closed * (0.5 + 1.2 * along + 0.3 * streak) + 0.6 * vented
+			const strength = MATH.clamp01(force)
 			const lift = (topKm: number, weight: number) =>
 				Math.max(0, topKm - heightKm[r]) * weight
 			const dry = heightKm[r] > 0
 			const rim = DISCS.bump({ t, at: 1, width: rimWidth })
+			const crest = great
+				? C.crest.topKm *
+					MATH.ramp({ range: C.crest.from, x: force }) *
+					DISCS.bump({ t, at: 1, width: Math.max(C.crest.width, least) })
+				: 0
 			const moat = DISCS.bump({ t, at: moatAt, width: moatWidth })
 			const swell = DISCS.bump({ t, at: swellAt, width: C.swellWidth })
 			let add = 0
@@ -270,7 +275,7 @@ function raise({
 			else
 				add =
 					lift(
-						MATH.within({ range: C.rimTopKm, at: strength }),
+						MATH.within({ range: C.rimTopKm, at: strength }) + crest,
 						rim * Math.min(1, 0.25 + closed + vented),
 					) +
 					lift(

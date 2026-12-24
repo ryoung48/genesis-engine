@@ -1,18 +1,20 @@
 import { DISCS } from "@/model/geography/lid/discs"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { WALKS } from "@/model/geography/lid/walks"
-import type { Walker } from "@/model/geography/lid/walks/types"
 import type {
 	AddRidgeParams,
 	CoastSideParams,
+	FitPlateauParams,
+	FlareParams,
 	Fold,
 	FoldSite,
-	FollowCoastParams,
 	PlanFoldsParams,
 	RaisedFolds,
 	RaiseFoldsParams,
 	RoomParams,
 	SharpenFoldsParams,
+	SpurParams,
+	WindingTrackParams,
 } from "@/model/geography/squishy-lid/folds/types"
 import { SQUISHY_CONFIG } from "@/model/geography/squishy-lid/squishy-config"
 import { TRACKS } from "@/model/geography/squishy-lid/tracks"
@@ -27,50 +29,86 @@ const P = SQUISHY_CONFIG.plateaus
 const H = SQUISHY_CONFIG.ridges
 const F = SQUISHY_CONFIG.fold
 const FOLD_SALT = 0x5b31
-const STEP_KM = TRACKS.stepKm
-const TURNS = [-2, -1, 0, 1, 2]
+const RAD = Math.PI / 180
 
-function followCoast({
-	site,
-	start,
-	targetKm,
-	lengthKm,
-	halfKm,
-}: FollowCoastParams): Track {
-	const { mesh, rng, inlandAt } = site
+function windingTrack({ site, start, lengthKm }: WindingTrackParams): Track {
+	const { mesh, rng } = site
 	const at = VEC3.at({ xyz: mesh.r_xyz, cell: start })
-	const miss = (walker: Walker) =>
-		Math.abs(
-			Math.min(
-				1.6 * targetKm,
-				inlandAt(WALKS.stride({ ...walker, km: P.lookKm }).at),
-			) - targetKm,
-		)
-	const compass = VEC3.unit(VEC3.cross({ a: at, b: SWELLS.randomPoint(rng) }))
-	const tightest = STEP_KM / (P.leastRadius * halfKm)
-	const steer = (from: Walker) =>
-		TURNS.map((turn) =>
-			TRACKS.turned({ walker: from, angle: 0.5 * turn * tightest }),
-		)
-			.map((walker, i) => ({
-				walker,
-				cost: miss(walker) + P.turnCost * Math.abs(TURNS[i]),
-			}))
-			.reduce((best, option) => (option.cost < best.cost ? option : best))
-			.walker
-	let heading = Array.from({ length: 16 }, (_, i) =>
-		TRACKS.turned({
-			walker: { at, along: compass },
-			angle: (i * Math.PI) / 8,
-		}),
-	).reduce((best, walker) => (miss(walker) < miss(best) ? walker : best))
-	const points = [heading]
-	for (let km = 0; km < lengthKm; km += STEP_KM) {
-		heading = steer(WALKS.stride({ ...heading, km: STEP_KM }))
-		if (inlandAt(heading.at) < 0.45 * targetKm) break
-		points.push(heading)
+	const draw = (range: readonly [number, number]) =>
+		MATH.within({ range, at: rng() })
+	const along = VEC3.unit(VEC3.cross({ a: at, b: SWELLS.randomPoint(rng) }))
+	const swing = (rng() < 0.5 ? -1 : 1) * draw(P.swingDeg) * RAD
+	const cycles = draw(P.cycles)
+	const phase = draw(P.phase)
+	return TRACKS.trace({
+		start: { at, along },
+		lengthKm,
+		bendAt: (km) =>
+			swing * Math.cos(2 * Math.PI * (phase + (cycles * km) / lengthKm)),
+	})
+}
+
+function flareAt({ flare, share }: FlareParams): number {
+	return MATH.within({
+		range: flare,
+		at: MATH.smoothstep({ edge0: 0, edge1: 1, x: share }),
+	})
+}
+
+function fit({
+	site,
+	track,
+	targetKm,
+	halfKm,
+	flare,
+}: FitPlateauParams): number {
+	const last = track.points.length - 1
+	let short = 0
+	let stray = 0
+	let close = 0
+	let count = 0
+	for (let i = 0; i <= last; i += 2) {
+		const { at } = track.points[i]
+		const inland = site.inlandAt(at)
+		const wanted = P.room * halfKm * flareAt({ flare, share: i / last })
+		short += Math.max(0, wanted - inland) / halfKm
+		stray += Math.min(1, Math.abs(inland - targetKm) / targetKm)
+		if (site.riftGapAt(at) < P.riftGapKm) close++
+		count++
 	}
-	return { points, lengthKm: (points.length - 1) * STEP_KM }
+	if (short / count > P.mostShort) return 0
+	return (
+		track.lengthKm *
+		(1 -
+			P.shortCost * (short / count) -
+			P.strayCost * (stray / count) -
+			P.riftCost * (close / count))
+	)
+}
+
+function spur({ site, plateau, side, lane }: SpurParams): Fold {
+	const { rng } = site
+	const { track, halfKm, peakKm } = plateau
+	const draw = (range: readonly [number, number]) =>
+		MATH.within({ range, at: rng() })
+	const root = TRACKS.at({ track, km: track.lengthKm * draw(P.spur.from) })
+	return {
+		track: TRACKS.trace({
+			start: TRACKS.turned({
+				walker: root,
+				angle: side * draw(P.spur.turnDeg) * RAD,
+			}),
+			lengthKm: halfKm * draw(P.spur.length),
+			bendAt: (km) => (side * 0.4 * km) / (4 * halfKm),
+		}),
+		halfKm: P.spur.halfShare * halfKm,
+		flare: [1.2, 0.6],
+		coastSide: 0,
+		peakKm: P.spur.peakShare * peakKm,
+		plateau: true,
+		vents: [],
+		lane,
+	}
 }
 
 function coastSide({ site, track }: CoastSideParams): number {
@@ -87,7 +125,7 @@ function coastSide({ site, track }: CoastSideParams): number {
 }
 
 function plateaus(site: FoldSite): Fold[] {
-	const { mesh, inlandKm, rng, riftGapAt } = site
+	const { mesh, inlandKm, rng } = site
 	const radiusKm2 = SWELLS.earthKm ** 2
 	const lands = SPREAD.components({
 		mesh,
@@ -110,52 +148,52 @@ function plateaus(site: FoldSite): Fold[] {
 			hi: P.inlandKm[1],
 		})
 		const size = Math.sqrt(areaKm2)
-		const lengthKm = MATH.clamp({
+		const longest = MATH.clamp({
 			value: P.lengthShare * size,
-			lo: P.lengthKm[0],
+			lo: 0,
 			hi: P.lengthKm[1],
 		})
-		const halfKm = Math.min(
-			targetKm,
-			MATH.clamp({
-				value: P.halfShare * size,
-				lo: P.halfKm[0],
-				hi: P.halfKm[1],
-			}),
-		)
-		const starts = cells.filter(
-			(r) => Math.abs(inlandKm[r] - targetKm) < 0.25 * targetKm,
-		)
-		if (starts.length === 0) return []
-		let best: Track | null = null
+		const starts = cells.filter((r) => inlandKm[r] > 0.4 * targetKm)
+		let best: Fold | null = null
 		let most = 0
-		for (let i = 0; i < P.tries; i++) {
-			const track = followCoast({
-				site,
-				start: starts[Math.floor(rng() * starts.length)],
-				targetKm,
-				lengthKm,
-				halfKm,
-			})
-			const close = track.points.filter(
-				({ at }) => riftGapAt(at) < P.riftGapKm,
-			).length
-			const score = track.lengthKm - 1.5 * STEP_KM * close
-			if (score <= most) continue
-			most = score
-			best = track
+		for (const scale of P.scales) {
+			const lengthKm = scale * longest
+			if (lengthKm < P.lengthKm[0]) continue
+			const halfKm = P.halfShare * lengthKm
+			for (let i = 0; i < P.tries; i++) {
+				const track = windingTrack({
+					site,
+					start: starts[Math.floor(rng() * starts.length)],
+					lengthKm,
+				})
+				const score = fit({ site, track, targetKm, halfKm, flare: P.flare })
+				if (score <= most) continue
+				most = score
+				best = {
+					track,
+					halfKm,
+					flare: P.flare,
+					coastSide: coastSide({ site, track }),
+					peakKm: 0,
+					plateau: true,
+					vents: [],
+					lane,
+				}
+			}
 		}
-		if (!best || best.lengthKm < 0.7 * P.lengthKm[0]) return []
+		if (!best) return []
+		const plateau = {
+			...best,
+			peakKm: MATH.within({ range: P.peakKm, at: rng() }),
+		}
 		return [
-			{
-				track: best,
-				halfKm,
-				coastSide: coastSide({ site, track: best }),
-				peakKm: MATH.within({ range: P.peakKm, at: rng() }),
-				plateau: true,
-				vents: [],
-				lane,
-			},
+			plateau,
+			spur({
+				site,
+				plateau,
+				side: -(plateau.coastSide || 1),
+				lane: lane + 0.5,
+			}),
 		]
 	})
 }
@@ -222,6 +260,7 @@ function ridge({ site, at, reachKm, lane }: AddRidgeParams): Fold {
 	return {
 		track,
 		halfKm: H.halfShare * reachKm,
+		flare: [1, 1],
 		peakKm:
 			MATH.within({
 				range: H.peakKm,
@@ -297,21 +336,35 @@ function raise({
 	const liftKm = new Float32Array(n)
 	const foldOf = new Int16Array(n).fill(-1)
 	folds.forEach(
-		({ track, halfKm, peakKm, plateau, coastSide: side, lane }, id) => {
+		({ track, halfKm, flare, peakKm, plateau, coastSide: side, lane }, id) => {
 			const { alongKm, acrossKm } = TRACKS.frame({
 				mesh,
 				track,
-				reachKm: F.reach * halfKm,
+				reachKm: F.reach * halfKm * Math.max(...flare),
 			})
 			const scale = plateau ? 1 : 0.55
 			for (let r = 0; r < n; r++) {
 				if (acrossKm[r] === Infinity || inlandKm[r] <= 0) continue
-				const along = alongKm[r]
 				const across = acrossKm[r]
+				const along =
+					alongKm[r] +
+					F.endRagged *
+						halfKm *
+						grain({
+							alongKm: 0,
+							acrossKm: across,
+							longKm: 1,
+							wideKm: F.endWideKm * scale,
+							lane: lane + 0.9,
+						})
 				const beyond = Math.max(-along, along - track.lengthKm, 0)
 				const inset = Math.min(along, track.lengthKm - along) / (1.1 * halfKm)
 				const width =
 					halfKm *
+					flareAt({
+						flare,
+						share: MATH.clamp01(along / track.lengthKm),
+					}) *
 					MATH.within({ range: [0.55, 1], at: MATH.clamp01(inset) ** 0.6 }) *
 					(1 +
 						F.bulge *
@@ -344,12 +397,14 @@ function raise({
 				const top = plateau
 					? 1 - MATH.smoothstep({ edge0: F.flat, edge1: F.edge, x: t })
 					: Math.exp(-(Math.max(0, t) ** 1.7))
+				const inward = plateau && side * across < 0
 				const folded =
 					F.ridgeKm *
 					rough *
+					(inward ? F.foothill : 1) *
 					Math.max(0, streak - 0.05) *
 					MATH.ramp({ range: F.ridgeFrom, x: t }) *
-					(1 - MATH.ramp({ range: F.ridgeTo, x: t }))
+					(1 - MATH.ramp({ range: inward ? F.foothillTo : F.ridgeTo, x: t }))
 				const lift =
 					(peakKm * top + (plateau ? 1.6 : 0.8) * folded) *
 					(1 - Math.exp(-inlandKm[r] / F.gateKm))

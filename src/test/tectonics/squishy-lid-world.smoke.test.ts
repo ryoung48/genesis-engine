@@ -3,6 +3,7 @@ import { SWELLS } from "@/model/geography/lid/swells"
 import { SQUISHY_GROUND } from "@/model/geography/squishy-lid/ground"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
+import { VEC3 } from "@/model/shared/math/vec3"
 import {
 	cutOffRifts,
 	landShare,
@@ -14,6 +15,15 @@ import { generateWorld } from "./world-cache"
 const SEED = 77031
 const FEATURE = TERRAIN_FEATURES.genesisTerrainFeature
 const world = generateWorld({ seed: SEED, worldAge: "squishyLid" })
+
+const PLANNED_SEED = 2
+const planned = generateWorld({ seed: PLANNED_SEED, worldAge: "squishyLid" })
+const ground = SQUISHY_GROUND.build({
+	...DEFAULT_WORLD_PARAMS,
+	mesh: planned.mesh,
+	seed: PLANNED_SEED,
+	maxElevKm: 6,
+})
 
 describe("squishy lid world", () => {
 	it.each([
@@ -28,18 +38,7 @@ describe("squishy lid world", () => {
 	})
 
 	it("brings its new rifts ashore well apart", () => {
-		const { mesh } = generateWorld({ seed: 2, worldAge: "squishyLid" })
-		const { landCoverage, landDistribution, continentSizeVariety, roughness } =
-			DEFAULT_WORLD_PARAMS
-		const { rifts } = SQUISHY_GROUND.build({
-			mesh,
-			seed: 2,
-			landCoverage,
-			landDistribution,
-			continentSizeVariety,
-			roughness,
-			maxElevKm: 6,
-		})
+		const { rifts } = ground
 		const nearCoast = rifts
 			.filter(({ fresh }) => fresh)
 			.map(({ track, halfKm }) => track.points[halfKm.indexOf(0, 1)].at)
@@ -82,6 +81,42 @@ describe("squishy lid world", () => {
 		expect(world.presentTectonics!.crust.type.includes(CRUST.TYPE.ARC)).toBe(
 			false,
 		)
+	})
+
+	it("winds its plateaus instead of running them straight", () => {
+		const plateaus = ground.folds.filter(
+			({ plateau, flare }) => plateau && flare[1] > flare[0],
+		)
+		expect(plateaus.length).toBeGreaterThan(0)
+		for (const { track } of plateaus) {
+			const straightKm = SWELLS.apartKm({
+				a: track.points[0].at,
+				b: track.points[track.points.length - 1].at,
+			})
+			expect(track.lengthKm / straightKm).toBeGreaterThan(1.05)
+		}
+	})
+
+	it("lifts a few crests on its largest corona, with most of it low", () => {
+		const { mesh, elevation_km } = planned
+		const largest = ground.coronae.reduce((a, b) =>
+			b.radiusKm > a.radiusKm ? b : a,
+		)
+		const rim = Array.from({ length: mesh.numRegions }, (_, r) => r).filter(
+			(r) =>
+				elevation_km[r] > 0 &&
+				Math.abs(
+					SWELLS.apartKm({
+						a: largest.at,
+						b: VEC3.at({ xyz: mesh.r_xyz, cell: r }),
+					}) /
+						largest.radiusKm -
+						1,
+				) < 0.18,
+		)
+		const high = rim.filter((r) => elevation_km[r] >= 1).length / rim.length
+		expect(high).toBeGreaterThan(0.03)
+		expect(high).toBeLessThan(0.3)
 	})
 
 	it("has deep rifts in a shallower sea", () => {

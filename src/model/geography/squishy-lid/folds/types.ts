@@ -7,6 +7,7 @@ import type { Vec3 } from "@/model/shared/math/vec3/types"
 export interface Fold {
 	track: Track
 	halfKm: number
+	flare: readonly [number, number]
 	peakKm: number
 	coastSide: number
 	plateau: boolean
@@ -28,12 +29,30 @@ export interface FoldSite extends PlanFoldsParams {
 	riftGapAt: (at: Vec3) => number
 }
 
-export interface FollowCoastParams {
+export interface WindingTrackParams {
 	site: FoldSite
 	start: number
-	targetKm: number
 	lengthKm: number
+}
+
+export interface FlareParams {
+	flare: readonly [number, number]
+	share: number
+}
+
+export interface FitPlateauParams {
+	site: FoldSite
+	track: Track
+	targetKm: number
 	halfKm: number
+	flare: readonly [number, number]
+}
+
+export interface SpurParams {
+	site: FoldSite
+	plateau: Fold
+	side: number
+	lane: number
 }
 
 export interface CoastSideParams {
