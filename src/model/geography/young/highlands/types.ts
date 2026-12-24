@@ -1,26 +1,42 @@
 import type { SphereMesh } from "@/model/mesh/types"
+import type { Vec3 } from "@/model/shared/math/vec3/types"
 
 export interface HighlandsParams {
 	mesh: SphereMesh
-	coarseMesh: SphereMesh
-	coarsePlate: Int32Array
-	coarsePlateIsOcean: Set<number>
 	seed: number
 	landCoverage: number
+	landDistribution: number
+	continentSizeVariety: number
 	roughness: number
 	maxElevKm: number
 }
 
-export interface OutlineParams {
-	coarseMesh: SphereMesh
-	coarsePlate: Int32Array
-	coarsePlateIsOcean: Set<number>
+export interface Lobe {
+	at: Vec3
+	radiusKm: number
 }
 
-export interface CarryOutlineParams {
+export interface Swell {
+	centre: Vec3
+	reachKm: number
+	lobes: Lobe[]
+}
+
+export type PlaceSwellsParams = Pick<
+	HighlandsParams,
+	"seed" | "landCoverage" | "landDistribution" | "continentSizeVariety"
+>
+
+export interface GrowLobesParams {
+	centre: Vec3
+	share: number
+	rng: () => number
+}
+
+export interface OutlineParams {
 	mesh: SphereMesh
-	coarseMesh: SphereMesh
-	outline: Float32Array
+	swells: Swell[]
+	side: 1 | -1
 }
 
 export interface ShoreLevelParams {

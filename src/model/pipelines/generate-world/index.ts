@@ -97,12 +97,26 @@ function summarizeHotspotExposure({
 
 function runMaturePath({
 	mesh,
-	coarse,
 	params,
 	pipelineTiming,
 	elevationTiming,
 	onProgress,
 }: RunMaturePathParams): TectonicPathResult {
+	// 2. Generate coarse plates on fixed 20K mesh
+	onProgress?.("coarse-plates", 5)
+	const coarse = TIMING.measure({
+		stage: "coarse-plates",
+		timings: pipelineTiming,
+		fn: () =>
+			COARSE_PLATES.generateCoarsePlates({
+				seed: params.seed,
+				numPlates: params.numPlates,
+				landDistribution: params.landDistribution,
+				continentSizeVariety: params.continentSizeVariety,
+				landCoverage: params.landCoverage,
+			}),
+	})
+
 	// 3. Project coarse plates → hi-res mesh with FBM noise perturbation
 	onProgress?.("project", 11)
 	const r_plate = TIMING.measure({
@@ -347,27 +361,11 @@ function* generateGenesisSteps({
 	})
 	onProgress?.("mesh", 3)
 
-	// 2. Generate coarse plates on fixed 20K mesh
-	onProgress?.("coarse-plates", 5)
-	const coarse = TIMING.measure({
-		stage: "coarse-plates",
-		timings: pipelineTiming,
-		fn: () =>
-			COARSE_PLATES.generateCoarsePlates({
-				seed: params.seed,
-				numPlates: params.numPlates,
-				landDistribution: params.landDistribution,
-				continentSizeVariety: params.continentSizeVariety,
-				landCoverage: params.landCoverage,
-			}),
-	})
-
 	const path =
 		params.worldAge === "young"
-			? YOUNG_WORLD.run({ mesh, coarse, params, pipelineTiming, onProgress })
+			? YOUNG_WORLD.run({ mesh, params, pipelineTiming, onProgress })
 			: runMaturePath({
 					mesh,
-					coarse,
 					params,
 					pipelineTiming,
 					elevationTiming,

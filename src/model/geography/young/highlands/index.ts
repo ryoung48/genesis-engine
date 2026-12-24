@@ -1,15 +1,19 @@
 import type {
-	CarryOutlineParams,
+	GrowLobesParams,
 	Highlands,
 	HighlandsParams,
+	Lobe,
 	OutlineParams,
+	PlaceSwellsParams,
 	ShoreLevelParams,
+	Swell,
 } from "@/model/geography/young/highlands/types"
 import { YOUNG_CONFIG } from "@/model/geography/young/young-config"
-import { MESH } from "@/model/mesh"
 import { MATH } from "@/model/shared/math/core"
 import { SimplexNoise } from "@/model/shared/math/simplex-noise"
-import { SPREAD } from "@/model/shared/spread"
+import { VEC3 } from "@/model/shared/math/vec3"
+import type { Vec3 } from "@/model/shared/math/vec3/types"
+import { RNG } from "@/model/shared/random/rng"
 
 const OUTLINE = YOUNG_CONFIG.outline
 const HIGH = YOUNG_CONFIG.highland
@@ -17,83 +21,99 @@ const LOW = YOUNG_CONFIG.lowland
 const EARTH_KM = YOUNG_CONFIG.referenceRadiusKm
 const OUTLINE_SALT = 0x70a1
 const HEIGHT_SALT = 0x70a2
+const SWELL_SALT = 0x70a3
 const DEFAULT_ROUGHNESS = 0.4
 
-function outlineKm({
-	coarseMesh,
-	coarsePlate,
-	coarsePlateIsOcean,
-}: OutlineParams): Float32Array {
-	const { numRegions: n, adjOffset, adjList } = coarseMesh
-	const land = Uint8Array.from(coarsePlate, (plate) =>
-		coarsePlateIsOcean.has(plate) ? 0 : 1,
+function placeSwells({
+	seed,
+	landCoverage,
+	landDistribution,
+	continentSizeVariety,
+}: PlaceSwellsParams): Swell[] {
+	const rng = RNG.makeRng((seed ^ SWELL_SALT) >>> 0)
+	const scarceShare = Math.min(landCoverage, 1 - landCoverage)
+	const count = Math.round(1 + landDistribution * (OUTLINE.maxSwells - 1))
+	const weights = Array.from(
+		{ length: count },
+		() => OUTLINE.varietySpan ** (continentSizeVariety * (2 * rng() - 1)),
 	)
-	const from = (side: number) => {
-		const dist = Float64Array.from(land, (value) =>
-			value === side ? 0 : Infinity,
-		)
-		SPREAD.km({
-			mesh: coarseMesh,
-			radiusKm: EARTH_KM,
-			dist,
-			maxKm: OUTLINE.maxInlandKm,
-			canEnter: () => true,
-			onReach: () => undefined,
-		})
-		return dist
-	}
-	const toSea = from(0)
-	const toLand = from(1)
-	let field = Float32Array.from(land, (value, c) =>
-		value
-			? Math.min(OUTLINE.maxInlandKm, toSea[c])
-			: -Math.min(OUTLINE.maxInlandKm, toLand[c]),
-	)
-	for (let pass = 0; pass < OUTLINE.roundPasses; pass++) {
-		const next = new Float32Array(n)
-		for (let c = 0; c < n; c++) {
-			let sum = field[c]
-			for (let k = adjOffset[c]; k < adjOffset[c + 1]; k++)
-				sum += field[adjList[k]]
-			next[c] = sum / (1 + adjOffset[c + 1] - adjOffset[c])
+	const total = weights.reduce((sum, weight) => sum + weight, 0)
+	const swells: Swell[] = []
+	for (const weight of weights.sort((a, b) => b - a)) {
+		const share = (scarceShare * weight) / total
+		const reachKm = capKm(share)
+		let centre: Vec3 = [0, 0, 1]
+		let widest = -Infinity
+		for (let i = 0; i < OUTLINE.placeTries; i++) {
+			const at = randomPoint(rng)
+			const gap = swells.reduce(
+				(least, swell) =>
+					Math.min(
+						least,
+						VEC3.greatCircleKm({ a: at, b: swell.centre, radiusKm: EARTH_KM }) -
+							reachKm -
+							swell.reachKm,
+					),
+				Infinity,
+			)
+			if (gap <= widest) continue
+			widest = gap
+			centre = at
 		}
-		field = next
+		swells.push({ centre, reachKm, lobes: growLobes({ centre, share, rng }) })
 	}
-	return field
+	return swells
 }
 
-function carryOutline({
-	mesh,
-	coarseMesh,
-	outline,
-}: CarryOutlineParams): Float32Array {
-	const { adjOffset, adjList, r_xyz: coarse } = coarseMesh
-	const { r_xyz } = mesh
-	const index = MESH.buildRegionSpatialIndex(coarseMesh)
-	const spacing2 = (4 * Math.PI) / coarseMesh.numRegions
+function randomPoint(rng: () => number): Vec3 {
+	const z = 2 * rng() - 1
+	const angle = 2 * Math.PI * rng()
+	const flat = Math.sqrt(1 - z * z)
+	return [flat * Math.cos(angle), flat * Math.sin(angle), z]
+}
+
+function capKm(share: number): number {
+	return EARTH_KM * Math.acos(1 - 2 * Math.min(1, share))
+}
+
+function growLobes({ centre, share, rng }: GrowLobesParams): Lobe[] {
+	const [fewest, most] = OUTLINE.lobes
+	const count = fewest + Math.floor((most - fewest + 1) * rng())
+	const lobes: Lobe[] = [
+		{ at: centre, radiusKm: capKm(share * OUTLINE.coreShare) },
+	]
+	for (let i = 1; i < count; i++) {
+		const from = lobes[Math.floor(rng() * lobes.length)]
+		const radiusKm =
+			capKm(share) *
+			(OUTLINE.lobeSize[0] +
+				(OUTLINE.lobeSize[1] - OUTLINE.lobeSize[0]) * rng())
+		const pole = VEC3.unit(VEC3.cross({ a: from.at, b: randomPoint(rng) }))
+		lobes.push({
+			at: VEC3.rotateAbout({
+				p: from.at,
+				axis: pole,
+				angle: (OUTLINE.lobeOverlap * (from.radiusKm + radiusKm)) / EARTH_KM,
+			}),
+			radiusKm,
+		})
+	}
+	return lobes
+}
+
+function outlineKm({ mesh, swells, side }: OutlineParams): Float32Array {
+	const lobes = swells.flatMap((swell) => swell.lobes)
 	const out = new Float32Array(mesh.numRegions)
 	for (let r = 0; r < mesh.numRegions; r++) {
-		const x = r_xyz[3 * r]
-		const y = r_xyz[3 * r + 1]
-		const z = r_xyz[3 * r + 2]
-		const c = index.nearest(
-			(Math.atan2(y, x) * 180) / Math.PI,
-			(Math.asin(Math.max(-1, Math.min(1, z))) * 180) / Math.PI,
-		)
+		const at = VEC3.at({ xyz: mesh.r_xyz, cell: r })
 		let sum = 0
-		let total = 0
-		const add = (cell: number) => {
-			const d2 =
-				(coarse[3 * cell] - x) ** 2 +
-				(coarse[3 * cell + 1] - y) ** 2 +
-				(coarse[3 * cell + 2] - z) ** 2
-			const weight = Math.exp((-1.5 * d2) / spacing2)
-			sum += weight * outline[cell]
-			total += weight
+		for (const lobe of lobes) {
+			const km =
+				lobe.radiusKm -
+				VEC3.greatCircleKm({ a: at, b: lobe.at, radiusKm: EARTH_KM })
+			sum += Math.exp(km / OUTLINE.blendKm)
 		}
-		add(c)
-		for (let k = adjOffset[c]; k < adjOffset[c + 1]; k++) add(adjList[k])
-		out[r] = sum / total
+		out[r] = side * OUTLINE.blendKm * Math.log(sum)
 	}
 	return out
 }
@@ -117,19 +137,23 @@ function shoreLevel({
 
 function build({
 	mesh,
-	coarseMesh,
-	coarsePlate,
-	coarsePlateIsOcean,
 	seed,
 	landCoverage,
+	landDistribution,
+	continentSizeVariety,
 	roughness,
 	maxElevKm,
 }: HighlandsParams): Highlands {
 	const { numRegions: n, r_xyz } = mesh
-	const inlandKm = carryOutline({
+	const inlandKm = outlineKm({
 		mesh,
-		coarseMesh,
-		outline: outlineKm({ coarseMesh, coarsePlate, coarsePlateIsOcean }),
+		swells: placeSwells({
+			seed,
+			landCoverage: MATH.clamp01(landCoverage),
+			landDistribution,
+			continentSizeVariety,
+		}),
+		side: landCoverage > 0.5 ? -1 : 1,
 	})
 	const edge = new SimplexNoise((seed ^ OUTLINE_SALT) >>> 0)
 	const relief = new SimplexNoise((seed ^ HEIGHT_SALT) >>> 0)

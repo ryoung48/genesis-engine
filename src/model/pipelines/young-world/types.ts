@@ -1,4 +1,3 @@
-import type { COARSE_PLATES } from "@/model/geography/tectonics/coarse-plates"
 import type { Basin, Impact } from "@/model/geography/young/impacts/types"
 import type { RiftBelt } from "@/model/geography/young/rift-belt/types"
 import type { SphereMesh } from "@/model/mesh/types"
@@ -8,7 +7,6 @@ import type { StageTiming } from "@/model/shared/timing/types"
 
 export interface RunYoungPathParams {
 	mesh: SphereMesh
-	coarse: ReturnType<typeof COARSE_PLATES.generateCoarsePlates>
 	params: GenesisParams
 	pipelineTiming: StageTiming[]
 	onProgress: ProgressFn | undefined

@@ -3,10 +3,7 @@ import type { PlateMotion } from "@/model/geography/tectonics/plate-motion/types
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
-import type {
-	BoundaryInfo,
-	TectonicPlate,
-} from "@/model/geography/tectonics/types"
+import type { BoundaryInfo } from "@/model/geography/tectonics/types"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import type { StampedCrater } from "@/model/geography/terrain/craters/types"
 import { HEIGHT_SCALE } from "@/model/geography/terrain/height-scale"
@@ -198,7 +195,6 @@ function scar({
 
 function run({
 	mesh,
-	coarse,
 	params,
 	pipelineTiming,
 	onProgress,
@@ -210,22 +206,21 @@ function run({
 		fn: () =>
 			HIGHLANDS.build({
 				mesh,
-				coarseMesh: coarse.coarseMesh,
-				coarsePlate: coarse.coarse_r_plate,
-				coarsePlateIsOcean: coarse.coarsePlateIsOcean,
 				seed,
 				landCoverage: params.landCoverage,
+				landDistribution: params.landDistribution,
+				continentSizeVariety: params.continentSizeVariety,
 				roughness: params.roughness,
 				maxElevKm: (params.maxElevation ?? DEFAULT_MAX_ELEVATION_M) / 1000,
 			}),
 	})
-	onProgress?.("distance-fields", 16)
+	onProgress?.("highlands", 16)
 	const belt = TIMING.measure({
 		stage: "rift-belt",
 		timings: pipelineTiming,
 		fn: () => RIFT_BELT.build({ mesh, seed }),
 	})
-	onProgress?.("elevation", 26)
+	onProgress?.("rift-belt", 26)
 	const { basins, craters } = TIMING.measure({
 		stage: "impact-plan",
 		timings: pipelineTiming,
@@ -242,7 +237,7 @@ function run({
 			}
 		},
 	})
-	onProgress?.("peak-compression", 29)
+	onProgress?.("impact-plan", 29)
 	const plan: YoungPlan = { mesh, params, inlandKm, belt, basins, craters }
 	const scale = scales(plan)
 	const elevation = Float32Array.from(heightKm, (km) =>
@@ -252,19 +247,9 @@ function run({
 	const featureMask = new Uint32Array(n)
 	const dominantFeature = new Uint8Array(n)
 	const dominantMagnitude = new Float32Array(n)
-	const plate: TectonicPlate = {
-		id: LID,
-		isOcean: false,
-		pole: belt.points[0].along,
-		omega: 0,
-		regions: new Set(),
-		growthRate: 1,
-		growthDir: [0, 0, 0],
-		dirStrength: 0,
-	}
 	return {
-		plates: [plate],
-		plateAssignment: new Int32Array(n).fill(LID),
+		plates: [],
+		plateAssignment: new Int32Array(n).fill(-1),
 		elevation,
 		terrainFeatures: { featureMask, dominantFeature, dominantMagnitude },
 		boundary: riftBoundary({ plan, elevation }),

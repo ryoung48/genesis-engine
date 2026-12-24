@@ -1,4 +1,3 @@
-import type { COARSE_PLATES } from "@/model/geography/tectonics/coarse-plates"
 import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
 import type {
 	BoundaryInfo,
@@ -87,7 +86,6 @@ export interface GenerateGenesisWorldParams {
 
 export interface RunMaturePathParams {
 	mesh: SphereMesh
-	coarse: ReturnType<typeof COARSE_PLATES.generateCoarsePlates>
 	params: GenesisParams
 	pipelineTiming: StageTiming[]
 	elevationTiming: StageTiming[]

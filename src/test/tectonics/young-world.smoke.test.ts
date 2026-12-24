@@ -70,8 +70,17 @@ describe("young world", () => {
 		expect(world.nations!.count).toBeGreaterThan(50)
 	})
 
-	it("comes out the same for the same seed", () => {
-		const again = generateWorld({ seed: SEED, worldAge: "young" })
+	it("has no plates", () => {
+		expect(world.plates).toEqual([])
+		expect(world.plateAssignment.every((plate) => plate === -1)).toBe(true)
+	})
+
+	it("comes out the same for the same seed, whatever the plate count", () => {
+		const again = generateWorld({
+			seed: SEED,
+			worldAge: "young",
+			numPlates: 20,
+		})
 		expect(again.elevation_km).toEqual(world.elevation_km)
 		expect(again.rock).toEqual(world.rock)
 	})
