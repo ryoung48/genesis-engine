@@ -22,7 +22,6 @@ import { createRiversWindController } from "@/ui/genesis/renderer/genesis-scene/
 import { createSettlementsController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/settlements"
 import { createSiteSymbolsController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/site-symbols"
 import { createSolarTerminatorController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/solar-terminator"
-import { createTradeFlowsController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/trade-flows"
 import { createWaterSymbolsController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/water-symbols"
 import { createOverlayVisibilityController } from "@/ui/genesis/renderer/genesis-scene/overlay-visibility-controller"
 import { buildGenesisSceneSetup } from "@/ui/genesis/renderer/genesis-scene/scene-setup"
@@ -35,6 +34,7 @@ import { disposeScriptTextureCache } from "@/ui/genesis/renderer/nation-script-o
 import { sizeNebulaBackground } from "@/ui/genesis/renderer/nebula-background"
 import type { ArmyOverlayData, GenesisScene } from "@/ui/genesis/renderer/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 
 const CONTROL_SETTLE_FRAMES = 2
 
@@ -290,11 +290,10 @@ export function createGenesisScene(
 		requestRender()
 	}
 
-	const tradeFlowsController = createTradeFlowsController(context, {
-		updateOverlayVisibility: () => updateOverlayVisibility(),
-		requestRender: () => requestRender(),
-	})
-	const { setTradeFlows } = tradeFlowsController
+	function setTradeFlows(layer: TradeFlowLayer | null) {
+		context.tradeFlowLayer = layer
+		requestRender()
+	}
 
 	const overlayVisibilityController = createOverlayVisibilityController(
 		context,
@@ -320,7 +319,6 @@ export function createGenesisScene(
 			rebuildEu4SettlementOverlay: () => rebuildEu4SettlementOverlay(),
 			rebuildTradeRouteOverlay: () => rebuildTradeRouteOverlay(),
 			rebuildMigrationRoutes: () => migrationRoutesController.rebuild(),
-			rebuildTradeFlows: () => tradeFlowsController.rebuild(),
 			rebuildNationLabels: () => rebuildNationLabels(),
 			updateOverlayVisibility: () => updateOverlayVisibility(),
 		},
@@ -375,7 +373,6 @@ export function createGenesisScene(
 		for (const mat of context.riverMaterials) mat.resolution.set(w, h)
 		for (const mat of context.pulseMaterials) mat.resolution.set(w, h)
 		for (const mat of context.infrastructureMaterials) mat.resolution.set(w, h)
-		for (const mat of context.tradeFlowMaterials) mat.resolution.set(w, h)
 		for (const mat of context.nationBorderMaterials) mat.resolution.set(w, h)
 		sizeNebulaBackground({ mesh: context.nebulaBackground, renderer })
 		if (context.selectedProvince >= 0) rebuildSelectedProvinceBorder()

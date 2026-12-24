@@ -4,7 +4,7 @@
 
 Trade does not change income yet. The map and its numbers are for looking at.
 
-Code: `src/model/society/economy/trade-nodes` (network and flows) and `src/ui/genesis/shared/trade-flows` (map and hover). Nothing runs during generation. The app builds the trade map when **Trade flows** is opened, for the towns, roads and markets of the selected date.
+Code: `src/model/society/economy/trade-nodes` (network and flows) and `src/ui/genesis/shared/trade-flows` (overlay and hover). Nothing runs during generation. The app builds the trade map when **Trade flows** is turned on, for the towns, roads and markets of the selected date.
 
 ## Links
 
@@ -99,6 +99,13 @@ Seeds 14963991, 20251107 and 77031 (default size, 2026-12-24):
 - **Outside markets** nothing is traded: stateless land and land without a town nearby.
 - **Goods** are the start date's, as [everywhere](goods.md#limits). Towns, tech, roads and markets follow the date.
 
-## Map
+## Overlay
 
-Select **Economy → Trade flows**. Arrows run between market centers over the dimmed markets, wider for more value and coloured by the good worth most. The dropdown shows one good. Hovering a market shows its share of the world's trade (what comes in and what goes out), its local goods, the goods brought in, and where they come from and go on to.
+Select an **Economy** map (Markets or Trade goods), open the settings and turn on **Trade flows**. The flows draw over that map, whose land fades while they show.
+
+- **Arrows** run between market centers, wider for more value and coloured by the good worth most. Light goods have a dark edge and dark goods a white one. Routes under 1.5% of the widest are hidden.
+- **Dots** are the markets, larger for more value passing through. A red dot is where value arrives and goes no further.
+- **Good traded** shows one good alone.
+- **Hovering** a market shows its share of the world's trade (what comes in and what goes out), its local goods, the goods brought in, and its largest routes with the good each one carries.
+
+There are no market names or legend while the overlay shows. It is drawn on a layer above the map (`src/ui/genesis/renderer/trade-flow-overlay`), like the weather and army badges, so an exported map image leaves it out. The edge, dot, arrow and fading values are design choices.

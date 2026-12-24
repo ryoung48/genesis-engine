@@ -139,15 +139,11 @@ export const ChildModeBar: React.FC<ChildModeBarProps> = ({
 
 	if (isEconomyMapMode({ colorMode, societyMode })) {
 		const options = ECONOMY_MAP_MODE_OPTIONS.filter(([mode]) => {
-			if (mode === "markets" || mode === "tradeFlows") return hasMarkets
+			if (mode === "markets") return hasMarkets
 			return !isEarthImport
 		})
 		const current: EconomyMapMode =
-			colorMode === "tradeGoods"
-				? colorMode
-				: societyMode === "tradeFlows"
-					? societyMode
-					: "markets"
+			colorMode === "tradeGoods" ? colorMode : "markets"
 		return (
 			<ChildModeRow<EconomyMapMode>
 				options={options}
