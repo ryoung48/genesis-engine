@@ -23,6 +23,7 @@ import {
 	SOLAR_TERMINATOR_ELEVATED_RADIUS,
 	SOLAR_TERMINATOR_RADIUS,
 } from "@/ui/genesis/renderer/solar-terminator"
+import { TRADE_FLOW_OVERLAY } from "@/ui/genesis/renderer/trade-flow-overlay"
 import { syncTradeRouteDetail } from "@/ui/genesis/renderer/trade-route-overlay"
 import type { SettlementOverlayFrameParams } from "@/ui/genesis/renderer/types"
 
@@ -57,6 +58,7 @@ export function createAnimationLoopController(
 	let cloudFrame: number | null = null
 	const weatherBadges = MAP_BADGES.create(ctx)
 	const armyBadges = ARMY_BADGES.create(ctx)
+	const tradeFlows = TRADE_FLOW_OVERLAY.create(ctx)
 	const previousCameraPosition = new THREE.Vector3()
 	function updateSettlements({
 		camera,
@@ -127,6 +129,7 @@ export function createAnimationLoopController(
 			if (ctx.solarSystemActive) {
 				weatherBadges.draw()
 				armyBadges.draw()
+				tradeFlows.draw()
 				if (
 					ctx.globeControlsInteracting ||
 					ctx.globeControlActivityFrames > 0
@@ -218,6 +221,7 @@ export function createAnimationLoopController(
 				ctx.renderer.render(ctx.scene, ctx.mapCamera)
 				weatherBadges.draw()
 				armyBadges.draw()
+				tradeFlows.draw()
 				return keepAnimating
 			}
 
@@ -322,6 +326,7 @@ export function createAnimationLoopController(
 			ctx.renderer.render(ctx.scene, ctx.camera)
 			weatherBadges.draw()
 			armyBadges.draw()
+			tradeFlows.draw()
 			return keepAnimating
 		},
 	})
@@ -339,6 +344,7 @@ export function createAnimationLoopController(
 	function dispose() {
 		weatherBadges.dispose()
 		armyBadges.dispose()
+		tradeFlows.dispose()
 		if (cloudFrame !== null) window.clearTimeout(cloudFrame)
 		renderScheduler.dispose()
 	}

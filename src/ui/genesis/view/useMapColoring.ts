@@ -38,6 +38,7 @@ import { supportsOceanClimate } from "@/ui/genesis/shared/ocean-climate"
 import { computeRegionColors } from "@/ui/genesis/shared/region-colors"
 import { RELIGION_SIGILS } from "@/ui/genesis/shared/religion-sigils"
 import { TITLE_TIER_LABELS } from "@/ui/genesis/shared/title-colors"
+import { TRADE_FLOWS } from "@/ui/genesis/shared/trade-flows"
 import {
 	SCENE_REBUILD_THROTTLE_MS,
 	useThrottledValue,
@@ -73,6 +74,7 @@ export function useMapColoring(input: MapColoringInput) {
 		religionMode,
 		depositsView,
 		tradeGoodsView,
+		tradeFlowsShown,
 		viewMode,
 		selectedWikiOrganizationId,
 		windVectors,
@@ -411,7 +413,6 @@ export function useMapColoring(input: MapColoringInput) {
 				worldForDisplay.elevation_km &&
 				populationMode !== "farming" &&
 				populationMode !== "markets" &&
-				populationMode !== "tradeFlows" &&
 				getBaseMapMode(colorMode as ColorMode) === "population"
 				? LAND_STATUS.paintUninhabited({
 						rgb: baseColors,
@@ -448,8 +449,19 @@ export function useMapColoring(input: MapColoringInput) {
 				isLand: worldForDisplay.isLand,
 				field: input.weatherMap,
 			})
+		if (tradeFlowsShown && baseRegionColors && worldForDisplay)
+			return TRADE_FLOWS.mute({
+				rgb: baseRegionColors,
+				elevationKm: worldForDisplay.elevation_km,
+			})
 		return baseRegionColors
-	}, [baseRegionColors, worldForDisplay, colorMode, input.weatherMap])
+	}, [
+		baseRegionColors,
+		worldForDisplay,
+		colorMode,
+		input.weatherMap,
+		tradeFlowsShown,
+	])
 
 	// Earth-import political/demographic fills are temporarily rendered only
 	// via the base region mesh, not the real-EU4-province overlay, to avoid

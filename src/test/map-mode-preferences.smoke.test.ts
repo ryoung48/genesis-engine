@@ -32,4 +32,16 @@ describe("Genesis map modes", () => {
 		expect(prefs?.colorMode).toBe("population")
 		expect(prefs?.societyMode).toBe(DEFAULT_VIEW_PREFS.societyMode)
 	})
+
+	it("turns a saved trade flows mode into the markets map with the overlay on", () => {
+		const prefs = parseStoredViewPrefs(
+			JSON.stringify({ colorMode: "population", societyMode: "tradeFlows" }),
+		)
+		expect(prefs?.societyMode).toBe("markets")
+		expect(prefs?.showTradeFlows).toBe(true)
+		expect(
+			parseStoredViewPrefs(JSON.stringify({ societyMode: "markets" }))
+				?.showTradeFlows,
+		).toBe(false)
+	})
 })

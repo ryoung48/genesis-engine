@@ -73,6 +73,9 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setTradeGoodsView,
 	tradeFlowsView,
 	setTradeFlowsView,
+	hasMarkets,
+	showTradeFlows,
+	setShowTradeFlows,
 	showOceanCurrents,
 	setShowOceanCurrents,
 	showGrid,
@@ -392,6 +395,9 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											setTradeGoodsView={setTradeGoodsView}
 											tradeFlowsView={tradeFlowsView}
 											setTradeFlowsView={setTradeFlowsView}
+											hasMarkets={hasMarkets}
+											showTradeFlows={showTradeFlows}
+											setShowTradeFlows={setShowTradeFlows}
 										/>
 									</>
 								)}

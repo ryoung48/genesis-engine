@@ -9,7 +9,6 @@ import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 
 export type SocietyMapMode =
 	| "markets"
-	| "tradeFlows"
 	| "density"
 	| "provinceTotal"
 	| "nationTotal"
@@ -78,13 +77,12 @@ export type MapModePrimary = "geography" | "society"
 
 export type MapModeOption = ColorMode | SocietyMapOption
 
-export type EconomyMapMode = "markets" | "tradeFlows" | "tradeGoods"
+export type EconomyMapMode = "markets" | "tradeGoods"
 
 export const ECONOMY_MAP_MODE_OPTIONS: ReadonlyArray<
 	readonly [EconomyMapMode, string]
 > = [
 	["markets", "Markets"],
-	["tradeFlows", "Trade flows"],
 	["tradeGoods", "Trade goods"],
 ]
 
@@ -435,8 +433,7 @@ export function isEconomyMapMode({
 }): boolean {
 	return (
 		colorMode === "tradeGoods" ||
-		(colorMode === "population" &&
-			(societyMode === "markets" || societyMode === "tradeFlows"))
+		(colorMode === "population" && societyMode === "markets")
 	)
 }
 

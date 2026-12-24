@@ -43,6 +43,10 @@ const GRAIN_COST_PER_KM = 0.55 / 148
 // this much longer, so main routes are drawn once.
 const DETOUR = 1.05
 
+// Design value, in road-equivalent km: a market whose center lies on the straight
+// way is called at even when its center is this much further inland, there and back.
+const CALL_KM = 100
+
 // A way is named for its wettest leg.
 const KINDS: readonly TradeLinkKind[] = ["land", "river", "sea"]
 
@@ -192,7 +196,7 @@ function marketPairs({ legs, nodeOf, count }: MarketPairsParams): number[][] {
 
 // Markets as trade nodes, linked by the cheapest way between their centers over
 // all served land and routes. A link stays only where every way through a third
-// market is clearly longer. Value always runs toward the node with more city population in
+// market is clearly longer, and stops at the centers it would otherwise pass. Value always runs toward the node with more city population in
 // reach, so it can never run in a circle.
 function network(params: TradeNetworkParams): TradeNetwork {
 	const { markets, population: people, urbanPopulation } = params
@@ -226,15 +230,30 @@ function network(params: TradeNetworkParams): TradeNetwork {
 	order.forEach((node, i) => {
 		rank[node] = i
 	})
+	const points = Array.from(centers, (center) =>
+		VEC3.at({ xyz: params.r_xyz, cell: params.places[center] }),
+	)
+	const kmBetween = (a: number, b: number) =>
+		VEC3.greatCircleKm({
+			a: points[a],
+			b: points[b],
+			radiusKm: params.planetRadiusKm,
+		})
 	const links = marketPairs({ legs, nodeOf, count: centers.length })
-		.filter(([a, b]) =>
-			distance[a].every(
-				(km, via) =>
-					via === a ||
-					via === b ||
-					km + distance[via][b] > distance[a][b] * DETOUR,
-			),
-		)
+		.filter(([a, b]) => {
+			const limit = distance[a][b] * DETOUR
+			const straight = kmBetween(a, b)
+			return distance[a].every((km, via) => {
+				if (via === a || via === b) return true
+				const extra = km + distance[via][b] - limit
+				if (extra <= 0) return false
+				return (
+					extra > CALL_KM ||
+					(rank[via] - rank[a]) * (rank[b] - rank[via]) <= 0 ||
+					kmBetween(a, via) + kmBetween(via, b) > straight * DETOUR
+				)
+			})
+		})
 		.map(([a, b]): TradeLink => {
 			const [from, to] = rank[a] < rank[b] ? [a, b] : [b, a]
 			return {

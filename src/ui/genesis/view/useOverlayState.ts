@@ -75,13 +75,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		useState<EconomyMapMode>("markets")
 	useEffect(() => {
 		if (isEconomyMapMode({ colorMode, societyMode }))
-			setLastEconomyMode(
-				colorMode === "tradeGoods"
-					? colorMode
-					: societyMode === "tradeFlows"
-						? societyMode
-						: "markets",
-			)
+			setLastEconomyMode(colorMode === "tradeGoods" ? colorMode : "markets")
 	}, [colorMode, societyMode])
 	const [religionMode, setReligionMode] = useState<ReligionMapMode>(
 		initialViewPrefs.religionMode,
@@ -174,6 +168,9 @@ export function useOverlayState(input: OverlayStateInput) {
 	)
 	const [tradeGoodsView, setTradeGoodsView] = useState(
 		initialViewPrefs.tradeGoodsView,
+	)
+	const [showTradeFlows, setShowTradeFlows] = useState(
+		initialViewPrefs.showTradeFlows,
 	)
 	const [tradeFlowsView, setTradeFlowsView] = useState(
 		initialViewPrefs.tradeFlowsView,
@@ -295,6 +292,7 @@ export function useOverlayState(input: OverlayStateInput) {
 			depositsView,
 			tradeGoodsView,
 			tradeFlowsView,
+			showTradeFlows,
 			showOceanCurrents,
 			showRivers,
 			showRiverRegimes,
@@ -398,6 +396,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		depositsView,
 		tradeGoodsView,
 		tradeFlowsView,
+		showTradeFlows,
 		showOceanCurrents,
 		unitSystem,
 		viewMode,
@@ -494,6 +493,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		setDepositsView,
 		setTradeGoodsView,
 		setTradeFlowsView,
+		setShowTradeFlows,
 		setSolarSystemControlsExpanded,
 		setSolarSystemTrailDegrees,
 		setSolarSystemViewActive,
@@ -534,6 +534,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		depositsView,
 		tradeGoodsView,
 		tradeFlowsView,
+		showTradeFlows,
 		solarSystemControlsExpanded,
 		solarSystemTrailDegrees,
 		solarSystemViewActive,

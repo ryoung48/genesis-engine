@@ -86,6 +86,7 @@ import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 import { HOLY_SITE_DISPLAY } from "@/ui/genesis/shared/holy-site-display"
 import {
 	DEFAULT_MAP_MODE,
+	isEconomyMapMode,
 	isElevationColorMode,
 	isPopulationSocietyMode,
 	isTitlesNationMode,
@@ -275,6 +276,7 @@ export const GenesisView: React.FC<{
 		setShowLandforms,
 		setTradeGoodsView,
 		setTradeFlowsView,
+		setShowTradeFlows,
 		setSolarSystemControlsExpanded,
 		setSolarSystemViewActive,
 		setTerrainView,
@@ -316,6 +318,7 @@ export const GenesisView: React.FC<{
 		showLandforms,
 		tradeGoodsView,
 		tradeFlowsView,
+		showTradeFlows,
 		solarSystemControlsExpanded,
 		solarSystemViewActive,
 		terrainView,
@@ -1232,6 +1235,10 @@ export const GenesisView: React.FC<{
 	// for an org with no registered schema (organization-categories.ts's
 	// ORG_CATEGORY_SCHEMAS) -- callers fall back to plain solid-member-color/
 	// white-elsewhere coloring with no stripe in that case.
+	const tradeFlowsShown =
+		showTradeFlows &&
+		isEconomyMapMode({ colorMode, societyMode }) &&
+		hasMarketData(worldForDisplay)
 	const {
 		buildOrgCategorizer,
 		cultureBlendOverlay,
@@ -1246,6 +1253,7 @@ export const GenesisView: React.FC<{
 		regionColors,
 	} = useMapColoring({
 		weatherMap: localWeather.map,
+		tradeFlowsShown,
 		hoverProvince,
 		worldForDisplay,
 		history,
@@ -1835,26 +1843,28 @@ export const GenesisView: React.FC<{
 		[labelMode, colorMode, nationMode, societyMode],
 	)
 
-	const showTradeFlows =
-		getBaseMapMode(colorMode) === "population" && societyMode === "tradeFlows"
 	const tradeMap = useMemo(
-		() => (showTradeFlows && sceneWorld ? TRADE_FLOWS.build(sceneWorld) : null),
-		[showTradeFlows, sceneWorld],
+		() =>
+			tradeFlowsShown && sceneWorld ? TRADE_FLOWS.build(sceneWorld) : null,
+		[tradeFlowsShown, sceneWorld],
 	)
 	const tradeFlowsGood = TRADE_GOODS_VIEW.filterIndex(tradeFlowsView)
 	const tradeFlows = useMemo(
 		() =>
-			tradeMap
-				? TRADE_FLOWS.compute({ trade: tradeMap, good: tradeFlowsGood })
+			tradeMap && sceneWorld
+				? TRADE_FLOWS.layer({
+						trade: tradeMap,
+						good: tradeFlowsGood,
+						r_xyz: sceneWorld.mesh.r_xyz,
+					})
 				: null,
-		[tradeMap, tradeFlowsGood],
+		[tradeMap, tradeFlowsGood, sceneWorld],
 	)
 
 	useGenesisSceneSync({
 		getProvinceName,
 		showMarkets:
-			getBaseMapMode(colorMode) === "population" &&
-			(societyMode === "markets" || societyMode === "tradeFlows"),
+			getBaseMapMode(colorMode) === "population" && societyMode === "markets",
 		tradeFlows,
 		sceneRef,
 		worldForDisplay: sceneWorld,
@@ -2679,6 +2689,9 @@ export const GenesisView: React.FC<{
 								setTradeGoodsView={setTradeGoodsView}
 								tradeFlowsView={tradeFlowsView}
 								setTradeFlowsView={setTradeFlowsView}
+								hasMarkets={hasMarketData(worldForDisplay)}
+								showTradeFlows={showTradeFlows}
+								setShowTradeFlows={setShowTradeFlows}
 								showOceanCurrents={showOceanCurrents}
 								setShowOceanCurrents={setShowOceanCurrents}
 								showGrid={showGrid}
@@ -2792,6 +2805,7 @@ export const GenesisView: React.FC<{
 									setShowInfrastructure(false)
 									setShowMigrationRoutes(false)
 									setShowArmies(false)
+									setShowTradeFlows(false)
 									setMeasureMode("off")
 									setPathfindingLand(true)
 									setPathfindingSea(true)

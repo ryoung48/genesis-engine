@@ -466,22 +466,12 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 		getProvinceName?.(id) ?? `Province ${id}`
 	const modeEntries = !showPopulation
 		? []
-		: populationMode === "markets" || populationMode === "tradeFlows"
-			? [
-					...buildMarketDisplayData({
-						world,
-						hoverProvince,
-						getProvinceName: provinceNameForDisplay,
-					}),
-					...(tradeMap && hoverProvince !== null
-						? TRADE_FLOWS.hover({
-								trade: tradeMap,
-								province: hoverProvince,
-								good: tradeFlowsGood,
-								getProvinceName: provinceNameForDisplay,
-							})
-						: []),
-				]
+		: populationMode === "markets"
+			? buildMarketDisplayData({
+					world,
+					hoverProvince,
+					getProvinceName: provinceNameForDisplay,
+				})
 			: populationMode === "farming" || populationMode === "wayOfLife"
 				? buildFarmingDisplayData({
 						populationMode,
@@ -493,7 +483,16 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 				: demographicDisplay
 					? [demographicDisplay]
 					: []
-	const societyEntries = [...modeEntries, ...holySiteRows]
+	const tradeEntries =
+		tradeMap && hoverProvince !== null
+			? TRADE_FLOWS.hover({
+					trade: tradeMap,
+					province: hoverProvince,
+					good: tradeFlowsGood,
+					getProvinceName: provinceNameForDisplay,
+				})
+			: []
+	const societyEntries = [...modeEntries, ...tradeEntries, ...holySiteRows]
 	return (
 		<FloatingPanel
 			className="absolute top-3 right-3 z-20 w-64 px-3 py-2"

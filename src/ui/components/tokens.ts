@@ -96,6 +96,25 @@ export const uiSiteSymbols = {
 	mapDepth: 0.0032,
 } as const
 
+export const uiTradeFlows = {
+	lineMinPx: 0.6,
+	lineGrowthPx: 2.2,
+	headMinPx: 3,
+	headGrowthPx: 4,
+	headHalfWidth: 0.5,
+	headOverlap: 0.7,
+	dotMinPx: 1.4,
+	dotGrowthPx: 3.4,
+	edgePx: 0.6,
+	zoomExponent: 0.4,
+	maxScale: 2,
+	dot: "#26323a",
+	endDot: "#c2452d",
+	dotRing: "#ffffff",
+	lightEdge: "rgba(255, 255, 255, 0.85)",
+	darkEdge: "rgba(38, 50, 58, 0.8)",
+} as const
+
 export const uiHazardBadges = {
 	volcanoSeverity: ["#fde047", "#fb923c", "#f97316", "#ef4444", "#b91c1c"],
 	quakeSeverity: ["#c4b5fd", "#a78bfa", "#e879f9", "#f472b6", "#db2777"],

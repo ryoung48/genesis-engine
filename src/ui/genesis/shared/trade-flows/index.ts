@@ -1,32 +1,35 @@
+import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { GOODS } from "@/model/society/economy/goods"
 import { TRADE_NODES } from "@/model/society/economy/trade-nodes"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type {
 	AnchorParams,
+	MuteParams,
 	TradeFlow,
-	TradeFlowArc,
-	TradeFlowArcParams,
-	TradeFlowArrowParams,
-	TradeFlowLayoutParams,
+	TradeFlowCurveParams,
+	TradeFlowDot,
+	TradeFlowLayer,
+	TradeFlowLayerParams,
 	TradeFlowLine,
 	TradeFlowsParams,
 	TradeHoverLine,
 	TradeHoverParams,
 	TradeMap,
+	TradePartner,
+	UnitParams,
 } from "@/ui/genesis/shared/trade-flows/types"
+import { rgbToCss } from "@/ui/genesis/shared/ui-format"
 
 const G = GOODS.all.length
 const LISTED = 3
-const WIDTHS_PX = [1.5, 2.5, 4, 6]
-const ARC_STEP_RAD = 0.04
-const MIN_ARC_SEGMENTS = 8
-const MAX_ARC_SEGMENTS = 64
-const ARC_BULGE = 0.02
-const ARROW_POSITION = 0.9
-const ARROW_BASE_SIZE = 0.006
-const ARROW_SIZE_PER_LEVEL = 0.002
-const ARROW_WING_RATIO = 0.6
-const STRIDE = 4
+const CURVE_STEP_RAD = 0.03
+const MIN_CURVE_SEGMENTS = 8
+const MAX_CURVE_SEGMENTS = 40
+const CURVE_BEND = 0.07
+const MUTED_LAND: Vec3 = [0.945, 0.906, 0.788]
+const MUTED_SHARE = 0.68
+const LUMA: Vec3 = [0.2126, 0.7152, 0.0722]
+const LIGHT_COLOR = 0.6
 
 function anchor({ world, province }: AnchorParams): number {
 	const settled = world.settlementRegions?.[province] ?? -1
@@ -128,14 +131,35 @@ function hover({
 		picked.reduce((all, { index }) => all + values[row * G + index], 0)
 	const partners = (end: "from" | "to") =>
 		network.links
-			.flatMap((link, i) => {
+			.flatMap((link, i): TradePartner[] => {
 				const value = total(flows.carried, i)
-				return link[end] === node && value > 0
-					? [{ node: link[end === "from" ? "to" : "from"], value }]
-					: []
+				if (link[end] !== node || value <= 0) return []
+				const other = link[end === "from" ? "to" : "from"]
+				return [
+					{
+						name: getProvinceName(network.centers[other]),
+						value,
+						good: good ?? largest(flows.carried.subarray(i * G, (i + 1) * G)),
+					},
+				]
 			})
 			.sort((a, b) => b.value - a.value)
-			.map((partner) => getProvinceName(network.centers[partner.node]))
+	const routes = (prefix: string, list: TradePartner[]): TradeHoverLine[] => [
+		...list.slice(0, LISTED).map((partner) => ({
+			label: `${prefix} ${partner.name}`,
+			value: GOODS.all[partner.good].name,
+			color: rgbToCss(GOODS.all[partner.good].color),
+		})),
+		...(list.length > LISTED
+			? [
+					{
+						label: `${prefix} others`,
+						value: `${list.length - LISTED} smaller routes`,
+						color: null,
+					},
+				]
+			: []),
+	]
 	let moved = 0
 	let world = 0
 	network.links.forEach(({ from, to }, i) => {
@@ -155,24 +179,43 @@ function hover({
 	const brought = byPrice(
 		(g) => made[node * G + g] === 0 && flows.passing[node * G + g] > 0,
 	)
-	const from = partners("to")
 	const to = partners("from")
 	return [
 		{
 			label: "Trade",
 			value: world > 0 ? `${percent(moved / world)} of the world's` : "None",
+			color: null,
 		},
-		{ label: "Local goods", value: own.length > 0 ? list(own) : "None" },
-		{ label: "Brought in", value: brought.length > 0 ? list(brought) : "None" },
-		...(from.length > 0 ? [{ label: "Comes from", value: list(from) }] : []),
 		{
-			label: "Goes on to",
-			value: to.length > 0 ? list(to) : "Nowhere, it is sold here",
+			label: "Local goods",
+			value: own.length > 0 ? list(own) : "None",
+			color: null,
 		},
-	].map((line): TradeHoverLine => ({ ...line, color: null }))
+		{
+			label: "Brought in",
+			value: brought.length > 0 ? list(brought) : "None",
+			color: null,
+		},
+		...routes("From", partners("to")),
+		...(to.length > 0
+			? routes("To", to)
+			: [{ label: "Sends on", value: "Nothing", color: null }]),
+	]
 }
 
-function unit(r_xyz: Float32Array, region: number): number[] {
+function mute({ rgb, elevationKm }: MuteParams): Float32Array {
+	const muted = Float32Array.from(rgb)
+	elevationKm.forEach((km, region) => {
+		if (km <= 0) return
+		for (let c = 0; c < 3; c++) {
+			const i = region * 3 + c
+			muted[i] = rgb[i] + (MUTED_LAND[c] - rgb[i]) * MUTED_SHARE
+		}
+	})
+	return muted
+}
+
+function unit({ r_xyz, region }: UnitParams): Vec3 {
 	const x = r_xyz[region * 3]
 	const y = r_xyz[region * 3 + 1]
 	const z = r_xyz[region * 3 + 2]
@@ -180,84 +223,90 @@ function unit(r_xyz: Float32Array, region: number): number[] {
 	return [x / length, y / length, z / length]
 }
 
-function arc({ from, to }: TradeFlowArcParams): TradeFlowArc {
+function curve({ from, to }: TradeFlowCurveParams): Vec3[] {
 	const dot = from[0] * to[0] + from[1] * to[1] + from[2] * to[2]
 	const omega = Math.acos(Math.max(-1, Math.min(1, dot)))
-	const segments = Math.max(
-		MIN_ARC_SEGMENTS,
-		Math.min(MAX_ARC_SEGMENTS, Math.ceil(omega / ARC_STEP_RAD)),
-	)
-	const sinOmega = Math.sin(omega) || 1
-	const bulge = ARC_BULGE * Math.sqrt(omega / Math.PI)
-	const points: number[] = []
-	for (let i = 0; i <= segments; i++) {
-		const t = i / segments
-		const a = Math.sin((1 - t) * omega) / sinOmega
-		const b = Math.sin(t * omega) / sinOmega
-		points.push(
-			a * from[0] + b * to[0],
-			a * from[1] + b * to[1],
-			a * from[2] + b * to[2],
-			bulge * Math.sin(Math.PI * t),
-		)
-	}
-	return { points, tipIndex: Math.round(ARROW_POSITION * segments) }
-}
-
-function arrow({ points, tipIndex, size }: TradeFlowArrowParams): number[] {
-	const at = (i: number) => points.slice(i * STRIDE, i * STRIDE + 3)
-	const tip = at(tipIndex)
-	const before = at(tipIndex - 1)
-	const after = at(tipIndex + 1)
-	const radial = Math.hypot(tip[0], tip[1], tip[2]) || 1
-	const normal = tip.map((c) => c / radial)
-	const along = after.map((c, k) => c - before[k])
-	const lift =
-		along[0] * normal[0] + along[1] * normal[1] + along[2] * normal[2]
-	const tangent = along.map((c, k) => c - lift * normal[k])
-	const length = Math.hypot(tangent[0], tangent[1], tangent[2]) || 1
-	const direction = tangent.map((c) => c / length)
+	const sin = Math.sin(omega) || 1
 	const side = [
-		normal[1] * direction[2] - normal[2] * direction[1],
-		normal[2] * direction[0] - normal[0] * direction[2],
-		normal[0] * direction[1] - normal[1] * direction[0],
+		(from[1] * to[2] - from[2] * to[1]) / sin,
+		(from[2] * to[0] - from[0] * to[2]) / sin,
+		(from[0] * to[1] - from[1] * to[0]) / sin,
 	]
-	const height = points[tipIndex * STRIDE + 3]
-	const barb = (sign: number) => {
-		const p = tip.map(
-			(c, k) =>
-				c - direction[k] * size + side[k] * size * ARROW_WING_RATIO * sign,
-		)
-		const norm = Math.hypot(p[0], p[1], p[2]) || 1
-		return [p[0] / norm, p[1] / norm, p[2] / norm, height]
-	}
-	return [...barb(1), ...tip, height, ...barb(-1)]
-}
-
-function layout({ flows, r_xyz }: TradeFlowLayoutParams): TradeFlowLine[] {
-	const highest = flows.reduce((max, flow) => Math.max(max, flow.value), 0)
-	const levels = WIDTHS_PX.length
-	return flows.map((flow) => {
-		const level = Math.min(
-			levels - 1,
-			Math.floor(Math.sqrt(flow.value / highest) * levels),
-		)
-		const { points, tipIndex } = arc({
-			from: unit(r_xyz, flow.fromRegion),
-			to: unit(r_xyz, flow.toRegion),
-		})
-		return {
-			color: GOODS.all[flow.good].color,
-			widthPx: WIDTHS_PX[level],
-			arc: points,
-			tipIndex,
-			arrow: arrow({
-				points,
-				tipIndex,
-				size: ARROW_BASE_SIZE + ARROW_SIZE_PER_LEVEL * level,
-			}),
-		}
+	const segments = Math.max(
+		MIN_CURVE_SEGMENTS,
+		Math.min(MAX_CURVE_SEGMENTS, Math.ceil(omega / CURVE_STEP_RAD)),
+	)
+	return Array.from({ length: segments + 1 }, (_, i): Vec3 => {
+		const t = i / segments
+		const a = Math.sin((1 - t) * omega) / sin
+		const b = Math.sin(t * omega) / sin
+		const bend = CURVE_BEND * omega * 4 * t * (1 - t)
+		const x = a * from[0] + b * to[0] + bend * side[0]
+		const y = a * from[1] + b * to[1] + bend * side[1]
+		const z = a * from[2] + b * to[2] + bend * side[2]
+		const length = Math.hypot(x, y, z) || 1
+		return [x / length, y / length, z / length]
 	})
 }
 
-export const TRADE_FLOWS = { build, compute, hover, layout }
+// Everything the overlay draws, smallest first so that the largest ends on top.
+function layer({ trade, good, r_xyz }: TradeFlowLayerParams): TradeFlowLayer {
+	const flows = compute({ trade, good })
+	const widest = flows[0]?.value ?? 0
+	const passing = new Map<number, number>()
+	const sends = new Set<number>()
+	for (const { fromRegion, toRegion, value } of flows) {
+		passing.set(fromRegion, (passing.get(fromRegion) ?? 0) + value)
+		passing.set(toRegion, (passing.get(toRegion) ?? 0) + value)
+		sends.add(fromRegion)
+	}
+	const busiest = Math.max(0, ...passing.values())
+	const dots = trade.regions
+		.filter((region) => region >= 0 && (good === null || passing.has(region)))
+		.map((region): TradeFlowDot => {
+			const value = passing.get(region) ?? 0
+			return {
+				region,
+				position: unit({ r_xyz, region }),
+				share: busiest > 0 ? value / busiest : 0,
+				end: value > 0 && !sends.has(region),
+			}
+		})
+		.sort((a, b) => a.share - b.share)
+	// Each market shows its main route out. One that sends nothing on and that no
+	// main route reaches shows its largest route in.
+	const left = new Set<number>()
+	const main = flows.filter(({ fromRegion }) => {
+		if (left.has(fromRegion)) return false
+		left.add(fromRegion)
+		return true
+	})
+	const reached = new Set(main.map(({ toRegion }) => toRegion))
+	const shown = new Set(main)
+	for (const flow of flows) {
+		if (sends.has(flow.toRegion) || reached.has(flow.toRegion)) continue
+		reached.add(flow.toRegion)
+		shown.add(flow)
+	}
+	const lines = flows
+		.filter((flow) => shown.has(flow))
+		.map((flow): TradeFlowLine => {
+			const { color } = GOODS.all[flow.good]
+			return {
+				points: curve({
+					from: unit({ r_xyz, region: flow.fromRegion }),
+					to: unit({ r_xyz, region: flow.toRegion }),
+				}),
+				toRegion: flow.toRegion,
+				share: flow.value / widest,
+				color: rgbToCss(color),
+				light:
+					color[0] * LUMA[0] + color[1] * LUMA[1] + color[2] * LUMA[2] >
+					LIGHT_COLOR,
+			}
+		})
+		.reverse()
+	return { lines, dots }
+}
+
+export const TRADE_FLOWS = { build, compute, hover, layer, mute }
