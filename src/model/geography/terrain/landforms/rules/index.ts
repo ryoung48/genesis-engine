@@ -1,7 +1,6 @@
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { CAVES } from "@/model/geography/terrain/caves"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
-import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import { KARST } from "@/model/geography/terrain/karst"
 import { KARST_CAVES } from "@/model/geography/terrain/karst-caves"
 import { LANDFORM_CONFIG } from "@/model/geography/terrain/landform-config"
@@ -36,33 +35,11 @@ const HARD_ROCK = new Set([
 	ROCK.volcanic,
 	ROCK.ophiolite,
 ])
-const INSELBERG_ROCK = new Set([
-	ROCK.granite,
-	ROCK.gneiss,
-	ROCK.shield,
-	ROCK.sandstone,
-])
-const INLAND_WETLAND = new Set([
-	WETLANDS.code.floodplain,
-	WETLANDS.code.marsh,
-	WETLANDS.code.swampForest,
-])
 
 function perRegion({ context, fn }: LandformRegionScoreParams): Float32Array {
 	const out = new Float32Array(context.mesh.numRegions)
 	for (let r = 0; r < out.length; r++) out[r] = fn(r)
 	return out
-}
-
-function touchesSea({ context, r }: LandformRegionParams): boolean {
-	const { adjOffset, adjList } = context.mesh
-	for (let j = adjOffset[r]; j < adjOffset[r + 1]; j++)
-		if (
-			!context.isLand[adjList[j]] &&
-			context.rivers.lakeKind[adjList[j]] === 0
-		)
-			return true
-	return false
 }
 
 function quantile({ values, q }: LandformQuantileParams): number {
@@ -205,24 +182,6 @@ const rules: LandformRule[] = [
 		},
 	},
 	{
-		type: "barrierIslands",
-		group: "coast",
-		minCells: 5,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 1000,
-		maxCount: 20,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.shore.label[r] === SHORE.labelCode.sandyBeach &&
-					context.shore.relief[r] === SHORE_RELIEF.code.low &&
-					context.tidalRange[r] < C.barrierTideM
-						? 1
-						: 0,
-			}),
-	},
-	{
 		type: "riverDelta",
 		group: "coast",
 		minCells: 1,
@@ -239,20 +198,6 @@ const rules: LandformRule[] = [
 						context.shore.label[r] === SHORE.labelCode.deltaCoast)
 						? context.rivers.flow[r]
 						: 0,
-			}),
-	},
-	{
-		type: "blackSandBeach",
-		group: "coast",
-		minCells: 1,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 800,
-		maxCount: 10,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.shore.label[r] === SHORE.labelCode.blackSandBeach ? 1 : 0,
 			}),
 	},
 	{
@@ -348,42 +293,6 @@ const rules: LandformRule[] = [
 			}),
 	},
 	{
-		type: "inlandDelta",
-		group: "water",
-		minCells: 6,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 1000,
-		maxCount: 6,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.isLand[r] &&
-					INLAND_WETLAND.has(context.groundwater.wetlandKind[r]) &&
-					context.rivers.flow[r] >= C.inlandDeltaFlowM3s &&
-					!touchesSea({ context, r: r })
-						? 1
-						: 0,
-			}),
-	},
-	{
-		type: "riftLake",
-		group: "water",
-		minCells: 1,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 500,
-		maxCount: 6,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.rivers.lakeKind[r] === 1 &&
-					(context.featureMask[r] & bit(FEATURE.RIFT_VALLEY)) !== 0
-						? 1
-						: 0,
-			}),
-	},
-	{
 		type: "saltFlat",
 		group: "water",
 		minCells: 3,
@@ -407,22 +316,6 @@ const rules: LandformRule[] = [
 			perRegion({
 				context,
 				fn: (r) => (context.rivers.lakeKind[r] === 2 ? 1 : 0),
-			}),
-	},
-	{
-		type: "depression",
-		group: "water",
-		minCells: 1,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 1000,
-		maxCount: 4,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.isLand[r] && context.elevationKm[r] <= -C.depressionMinKm
-						? -context.elevationKm[r]
-						: 0,
 			}),
 	},
 	{
@@ -511,23 +404,6 @@ const rules: LandformRule[] = [
 		},
 	},
 	{
-		type: "travertine",
-		group: "karst",
-		minCells: 1,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 1500,
-		maxCount: 3,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.karst.activity[r] === KARST.activityCode.spring &&
-					context.volcano[r] >= C.travertineVolcano
-						? context.volcano[r]
-						: 0,
-			}),
-	},
-	{
 		type: "sandSea",
 		group: "dry",
 		minCells: 10,
@@ -592,27 +468,6 @@ const rules: LandformRule[] = [
 			}),
 	},
 	{
-		type: "inselberg",
-		group: "dry",
-		minCells: 1,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 600,
-		maxCount: 15,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) => {
-					if (!context.isLand[r]) return 0
-					if (!INSELBERG_ROCK.has(context.surface.rock[r])) return 0
-					if (context.rainfall.annual[r] >= C.inselbergRainMm) return 0
-					if (context.relief.coldestC[r] < C.inselbergColdestC) return 0
-					if (!isLocalMax({ context, r: r })) return 0
-					const rise = -incision({ context, r: r })
-					return rise >= C.inselbergReliefKm ? rise : 0
-				},
-			}),
-	},
-	{
 		type: "greatPeak",
 		group: "mountain",
 		minCells: 1,
@@ -662,24 +517,6 @@ const rules: LandformRule[] = [
 			}),
 	},
 	{
-		type: "floodBasalt",
-		group: "mountain",
-		minCells: 5,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 1000,
-		maxCount: 6,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.isLand[r] &&
-					context.surface.rock[r] === ROCK.basalt &&
-					(context.featureMask[r] & bit(FEATURE.LARGE_IGNEOUS_PROVINCE)) !== 0
-						? 1
-						: 0,
-			}),
-	},
-	{
 		type: "geyserField",
 		group: "mountain",
 		minCells: 1,
@@ -712,24 +549,6 @@ const rules: LandformRule[] = [
 					context.isLand[r] &&
 					context.surface.glaciated[r] &&
 					context.elevationKm[r] >= C.glacierMinKm
-						? 1
-						: 0,
-			}),
-	},
-	{
-		type: "tidewaterGlacier",
-		group: "mountain",
-		minCells: 1,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 800,
-		maxCount: 10,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.isLand[r] &&
-					context.surface.glaciated[r] &&
-					context.shore.label[r] !== 0
 						? 1
 						: 0,
 			}),
