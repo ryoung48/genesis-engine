@@ -31,6 +31,7 @@ const LABEL: Record<LandformType, string> = {
 	greatPeak: "Great peak",
 	riftValley: "Rift valley",
 	caldera: "Caldera",
+	volcano: "Volcano",
 	geyserField: "Geysers",
 	mountainGlacier: "Glacier",
 	trench: "Ocean trench",

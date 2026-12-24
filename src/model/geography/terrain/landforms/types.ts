@@ -36,6 +36,7 @@ export type LandformType =
 	| "greatPeak"
 	| "riftValley"
 	| "caldera"
+	| "volcano"
 	| "geyserField"
 	| "mountainGlacier"
 	| "trench"
@@ -127,6 +128,12 @@ export interface LandformFeaturesParams {
 	score: Float32Array
 	minCells: number
 	maxCells: number
+}
+
+export interface LandformClearOfParams {
+	mesh: SphereMesh
+	features: LandformFeature[]
+	taken: LandformFeature[]
 }
 
 export interface LandformPickParams {
