@@ -2,11 +2,8 @@ import type {
 	GalaxyColonies,
 	MeasureCapitalLanesParams,
 	PlaceColoniesParams,
-	SurveySystemParams,
-	SystemSurvey,
 } from "@/model/celestial/galaxy/colonies/types"
 import type { TechScale } from "@/model/celestial/galaxy/nations/types"
-import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
 
 const MIN_HABITABILITY: Record<TechScale, number> = {
 	"early-ftl": 7,
@@ -39,54 +36,8 @@ function measureCapitalLanes({
 	return lanes
 }
 
-function survey({
-	galaxySeed,
-	packed,
-	systemIndex,
-	isCapital,
-}: SurveySystemParams): SystemSurvey {
-	const { stars } = GALAXY_SYSTEMS.generate({
-		galaxySeed,
-		systemIndex,
-		isCapital,
-		packed,
-		skipNaming: true,
-	})
-	const best: SystemSurvey = {
-		starIndex: 0,
-		bodyIndex: -1,
-		moonIndex: -1,
-		habitability: -1,
-		hasRichBelt: false,
-	}
-	for (const [starIndex, star] of stars.entries())
-		for (const [bodyIndex, body] of star.bodies.entries()) {
-			if ((body.belt?.resourceRating ?? 0) >= RICH_BELT_RATING)
-				best.hasRichBelt = true
-			const worlds = [
-				{ moonIndex: -1, world: body, isHomeworld: body.isMainWorld },
-				...body.moons.map((moon, moonIndex) => ({
-					moonIndex,
-					world: moon,
-					isHomeworld: false,
-				})),
-			]
-			for (const { moonIndex, world, isHomeworld } of worlds) {
-				if (isCapital && !isHomeworld) continue
-				const habitability = world.habitability?.code ?? 0
-				if (habitability <= best.habitability) continue
-				best.starIndex = starIndex
-				best.bodyIndex = bodyIndex
-				best.moonIndex = moonIndex
-				best.habitability = habitability
-			}
-		}
-	return best
-}
-
 function place({
-	galaxySeed,
-	packed,
+	survey,
 	ownership,
 	capitals,
 	techScale,
@@ -94,33 +45,26 @@ function place({
 	adjList,
 }: PlaceColoniesParams): GalaxyColonies {
 	const lanes = measureCapitalLanes({ ownership, capitals, adjOffset, adjList })
-	const sites = Array.from(capitals, (system) => ({
-		system,
-		...survey({ galaxySeed, packed, systemIndex: system, isCapital: true }),
-	}))
 	const capitalSystems = new Set(capitals)
+	const systems = Array.from(capitals)
 	for (let system = 0; system < ownership.length; system++) {
 		if (ownership[system]! < 0 || capitalSystems.has(system)) continue
-		const site = survey({
-			galaxySeed,
-			packed,
-			systemIndex: system,
-			isCapital: false,
-		})
+		const row = survey.row[system]!
 		const required =
 			MIN_HABITABILITY[techScale] +
 			Math.floor(lanes[system]! / LANES_PER_HABITABILITY_POINT) -
-			(site.hasRichBelt ? RICH_BELT_BONUS : 0)
-		if (site.habitability >= required) sites.push({ system, ...site })
+			(survey.beltRating[row]! >= RICH_BELT_RATING ? RICH_BELT_BONUS : 0)
+		if (survey.habitability[row]! >= required) systems.push(system)
 	}
+	const rows = systems.map((system) => survey.row[system]!)
 	return {
-		system: Int32Array.from(sites, (site) => site.system),
-		nation: Int32Array.from(sites, (site) => ownership[site.system]!),
-		starIndex: Uint8Array.from(sites, (site) => site.starIndex),
-		bodyIndex: Int32Array.from(sites, (site) => site.bodyIndex),
-		moonIndex: Int32Array.from(sites, (site) => site.moonIndex),
-		habitability: Uint8Array.from(sites, (site) => site.habitability),
-		lanesFromCapital: Uint16Array.from(sites, (site) => lanes[site.system]!),
+		system: Int32Array.from(systems),
+		nation: Int32Array.from(systems, (system) => ownership[system]!),
+		starIndex: Uint8Array.from(rows, (row) => survey.worldStar[row]!),
+		bodyIndex: Int32Array.from(rows, (row) => survey.worldBody[row]!),
+		moonIndex: Int32Array.from(rows, (row) => survey.worldMoon[row]!),
+		habitability: Uint8Array.from(rows, (row) => survey.habitability[row]!),
+		lanesFromCapital: Uint16Array.from(systems, (system) => lanes[system]!),
 	}
 }
 

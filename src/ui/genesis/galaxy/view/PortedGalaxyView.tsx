@@ -22,6 +22,7 @@ import {
 	buildNationCapitalMarkers,
 	buildNationOverlay,
 	buildSectorCapitalMarkers,
+	buildStationMarkers,
 } from "@/ui/genesis/galaxy/renderer/galaxy-scene/partition-overlay"
 import { pickNearestSystem } from "@/ui/genesis/galaxy/renderer/galaxy-scene/picking"
 import {
@@ -134,9 +135,17 @@ function settledWorldAddress({
 	galaxy: Galaxy
 	systemIndex: number
 }): OrbitAddress | null {
-	const { colonies } = galaxy
+	const { colonies, stations } = galaxy
 	const colony = colonies.system.indexOf(systemIndex)
-	if (colony < 0) return null
+	if (colony < 0) {
+		const station = stations.system.indexOf(systemIndex)
+		if (station < 0 || stations.bodyIndex[station]! < 0) return null
+		return {
+			kind: "body",
+			starIndex: stations.starIndex[station]!,
+			bodyIdx: stations.bodyIndex[station]!,
+		}
+	}
 	const body = {
 		starIndex: colonies.starIndex[colony]!,
 		bodyIdx: colonies.bodyIndex[colony]!,
@@ -190,6 +199,9 @@ export const PortedGalaxyView: React.FC<{
 	const colonyMarkersRef = useRef<ReturnType<typeof buildColonyMarkers> | null>(
 		null,
 	)
+	const stationMarkersRef = useRef<ReturnType<
+		typeof buildStationMarkers
+	> | null>(null)
 	const nationMarkersRef = useRef<ReturnType<
 		typeof buildNationCapitalMarkers
 	> | null>(null)
@@ -310,6 +322,11 @@ export const PortedGalaxyView: React.FC<{
 			colonyMarkersRef.current.dispose()
 			colonyMarkersRef.current = null
 		}
+		if (stationMarkersRef.current) {
+			renderer.scene.remove(stationMarkersRef.current.group)
+			stationMarkersRef.current.dispose()
+			stationMarkersRef.current = null
+		}
 		if (nationMarkersRef.current) {
 			renderer.scene.remove(nationMarkersRef.current.group)
 			nationMarkersRef.current.dispose()
@@ -349,6 +366,9 @@ export const PortedGalaxyView: React.FC<{
 		const colonyMarkers = buildColonyMarkers(nextGalaxy)
 		renderer.scene.add(colonyMarkers.group)
 		colonyMarkersRef.current = colonyMarkers
+		const stationMarkers = buildStationMarkers(nextGalaxy)
+		renderer.scene.add(stationMarkers.group)
+		stationMarkersRef.current = stationMarkers
 		const nationMarkers = buildNationCapitalMarkers(nextGalaxy)
 		renderer.scene.add(nationMarkers.group)
 		nationMarkersRef.current = nationMarkers
@@ -539,6 +559,11 @@ export const PortedGalaxyView: React.FC<{
 				renderer.scene.remove(colonyMarkersRef.current.group)
 				colonyMarkersRef.current.dispose()
 				colonyMarkersRef.current = null
+			}
+			if (stationMarkersRef.current) {
+				renderer.scene.remove(stationMarkersRef.current.group)
+				stationMarkersRef.current.dispose()
+				stationMarkersRef.current = null
 			}
 			if (nationMarkersRef.current) {
 				renderer.scene.remove(nationMarkersRef.current.group)
@@ -750,10 +775,13 @@ export const PortedGalaxyView: React.FC<{
 			sectorMarkersRef.current.group.visible = displayFlags.showCapitalMarkers
 		if (colonyMarkersRef.current)
 			colonyMarkersRef.current.group.visible = displayFlags.showColonyMarkers
+		if (stationMarkersRef.current)
+			stationMarkersRef.current.group.visible = displayFlags.showStationMarkers
 	}, [
 		galaxy,
 		displayFlags.showCapitalMarkers,
 		displayFlags.showColonyMarkers,
+		displayFlags.showStationMarkers,
 		displayFlags.showSectorBoundaries,
 	])
 
@@ -874,6 +902,7 @@ export const PortedGalaxyView: React.FC<{
 					mode={mapMode}
 					showCapitalMarkers={displayFlags.showCapitalMarkers}
 					showColonyMarkers={displayFlags.showColonyMarkers}
+					showStationMarkers={displayFlags.showStationMarkers}
 					showSectorBoundaries={displayFlags.showSectorBoundaries}
 					onModeChange={handleMapModeChange}
 				/>

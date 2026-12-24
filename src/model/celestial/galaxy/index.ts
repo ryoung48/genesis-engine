@@ -8,6 +8,8 @@ import type {
 	RebuildSectorsParams,
 	Sector,
 } from "@/model/celestial/galaxy/sectors/types"
+import { GALAXY_STATIONS } from "@/model/celestial/galaxy/stations"
+import { GALAXY_SURVEY } from "@/model/celestial/galaxy/survey"
 import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
 import { GALAXY_TOPOLOGY } from "@/model/celestial/galaxy/topology"
 import type {
@@ -115,10 +117,21 @@ function spawn(
 	timings.push({ stage: "Star tree packing", ms: performance.now() - t0 })
 	t0 = performance.now()
 
-	progressCb?.("Settling colonies...", 90)
-	const colonies = GALAXY_COLONIES.place({
+	progressCb?.("Surveying worlds...", 90)
+	const survey = GALAXY_SURVEY.build({
 		galaxySeed: seed,
 		packed: packedStars,
+		systems: Array.from(nations.assignment.keys()).filter(
+			(system) => nations.assignment[system]! >= 0,
+		),
+		capitals: nations.seeds,
+	})
+	timings.push({ stage: "World survey", ms: performance.now() - t0 })
+	t0 = performance.now()
+
+	progressCb?.("Settling colonies...", 95)
+	const colonies = GALAXY_COLONIES.place({
+		survey,
 		ownership: nations.assignment,
 		capitals: nations.seeds,
 		techScale,
@@ -126,6 +139,22 @@ function spawn(
 		adjList: laneAdjList,
 	})
 	timings.push({ stage: "Colonies", ms: performance.now() - t0 })
+	t0 = performance.now()
+
+	const stations = GALAXY_STATIONS.place({
+		galaxySeed: seed,
+		packed: packedStars,
+		r_edge: packing.r_edge,
+		survey,
+		colonies,
+		ownership: nations.assignment,
+		capitals: nations.seeds,
+		nationSize: nations.size,
+		techScale,
+		adjOffset: laneAdjOffset,
+		adjList: laneAdjList,
+	})
+	timings.push({ stage: "Stations", ms: performance.now() - t0 })
 	const settled: Colony[] = Array.from(colonies.system, (systemId, id) => ({
 		id,
 		empireId: colonies.nation[id]!,
@@ -180,6 +209,7 @@ function spawn(
 			nationSize: nations.size,
 			nationColors: nations.colors,
 			colonies,
+			stations,
 			sectorState,
 			cultureAssignment: cultures.assignment,
 			cultureSeeds: cultures.seeds,
