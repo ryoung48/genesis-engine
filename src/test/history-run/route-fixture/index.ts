@@ -1,9 +1,30 @@
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
 import type {
+	RouteBatch,
 	RouteInputs,
 	RouteWorldInput,
 } from "@/model/society/infrastructure/trade/routing/types"
-import type { RouteFixtureParams } from "@/test/history-run/route-fixture/types"
+import type {
+	FixtureAdvanceParams,
+	RouteFixtureParams,
+} from "@/test/history-run/route-fixture/types"
+
+const OPEN_OCEAN_LEVEL = 5
+
+function centers(count: number): Int32Array {
+	return Int32Array.from({ length: count }, (_, province) => province)
+}
+
+// Every town is a market center and ships may cross any ocean unless a test
+// says otherwise.
+function advance({
+	state,
+	urbanPopulation,
+	leaderLevel = OPEN_OCEAN_LEVEL,
+	markets = centers(state.world.P),
+}: FixtureAdvanceParams): RouteBatch {
+	return ROUTES.advance({ state, urbanPopulation, leaderLevel, markets })
+}
 
 function create({ sea, landCount }: RouteFixtureParams) {
 	const angles = sea
@@ -54,6 +75,7 @@ function create({ sea, landCount }: RouteFixtureParams) {
 	}
 	const inputs: RouteInputs = {
 		urbanPopulation: new Float32Array(provinces).fill(2000),
+		markets: centers(provinces),
 		settlementRegions: Int32Array.from(
 			sea ? [0, count - 1] : Array.from(Array(provinces).keys()),
 		),
@@ -66,4 +88,4 @@ function create({ sea, landCount }: RouteFixtureParams) {
 	}
 	return { world, inputs, state: ROUTES.createState({ world, inputs }) }
 }
-export const ROUTE_FIXTURE = { create }
+export const ROUTE_FIXTURE = { create, advance }

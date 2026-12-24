@@ -1,3 +1,4 @@
+import type { OpenWater } from "@/model/society/infrastructure/trade/routing/sea/open-water/types"
 import type {
 	RoutePairWork,
 	RouteWorld,
@@ -11,6 +12,8 @@ export interface AppendSeaRoutesParams {
 	state: RouteWorld
 	candidateGroups: SeaCandidateGroup[]
 	waterDepthPenalty: Float32Array
+	openWater: OpenWater
+	openWaterLimitKm: number
 	workspace: SearchWorkspace
 	neighborWorkspace: SeaNeighborWorkspace
 	seaUsage: Uint32Array
@@ -41,6 +44,20 @@ export interface SeaNeighborPairsParams {
 	candidates: SeaCandidateGroup["candidates"]
 	waterDepthPenalty: Float32Array
 	workspace: SeaNeighborWorkspace
+	openWater: OpenWater
+	openWaterLimitKm: number
+}
+
+export interface SeaPathParams {
+	state: RouteWorld
+	workspace: SearchWorkspace
+	startRegion: number
+	endRegion: number
+	waterLandmark: number
+	edgeUsed: Uint32Array
+	waterDepthPenalty: Float32Array
+	openWater: OpenWater
+	openWaterLimitKm: number
 }
 
 export interface WaterDepthPenaltyParams {

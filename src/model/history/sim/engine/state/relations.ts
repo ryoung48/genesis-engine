@@ -8,6 +8,7 @@ import type {
 	GetRulerRelationParams,
 	GetSovereignParams,
 	IsSovereignParams,
+	LandSovereignsParams,
 	Relation,
 	SetDispositionParams,
 	SetRelationParams,
@@ -170,6 +171,12 @@ export function getRulerRelation({
 
 export function getSovereign({ state, p }: GetSovereignParams): number {
 	return DERIVE.sovereign({ state, p })
+}
+
+export function landSovereigns({ state }: LandSovereignsParams): Int32Array {
+	return Int32Array.from({ length: state.P }, (_, p) =>
+		state.desolate[p] || state.stateless[p] ? -1 : getSovereign({ state, p }),
+	)
 }
 
 export function isSovereign({ state, p }: IsSovereignParams): boolean {

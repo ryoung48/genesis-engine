@@ -40,3 +40,18 @@ it("roots a single major port and skips the backbone", () => {
 		[1, 2],
 	])
 })
+
+it("gives waters that no crossing joins a root of their own", () => {
+	expect(
+		Array.from(
+			SEA_HIERARCHY.roots({
+				edges: [
+					[0, 1],
+					[2, 3],
+				],
+				flags: new Uint8Array([1, 0, 0, 0, 0]),
+				weights: [9, 1, 2, 3, 1],
+			}),
+		),
+	).toEqual([1, 0, 0, 1, 1])
+})

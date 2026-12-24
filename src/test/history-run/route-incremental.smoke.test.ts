@@ -12,10 +12,10 @@ it("promotes, demotes and releases with exact reference counts and transition co
 		state.world.leaderLevel,
 	).majorSettlementMin
 	inputs.urbanPopulation[0] = threshold + 1
-	ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation })
+	ROUTE_FIXTURE.advance({ state, urbanPopulation: inputs.urbanPopulation })
 	expect(ROUTES.stored(state).map((r) => r.kind)).toEqual([1])
 	inputs.urbanPopulation[1] = threshold + 1
-	const promotion = ROUTES.advance({
+	const promotion = ROUTE_FIXTURE.advance({
 		state,
 		urbanPopulation: inputs.urbanPopulation,
 	})
@@ -23,8 +23,8 @@ it("promotes, demotes and releases with exact reference counts and transition co
 	expect(promotion.transitions[1][2]).toBe(1)
 	expect(ROUTES.stored(state).map((r) => r.kind)).toEqual([0])
 	inputs.urbanPopulation[1] = 2000
-	ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation })
-	const demotion = ROUTES.advance({
+	ROUTE_FIXTURE.advance({ state, urbanPopulation: inputs.urbanPopulation })
+	const demotion = ROUTE_FIXTURE.advance({
 		state,
 		urbanPopulation: inputs.urbanPopulation,
 	})
@@ -32,7 +32,7 @@ it("promotes, demotes and releases with exact reference counts and transition co
 	expect(demotion.transitions[2][1]).toBe(1)
 	expect(ROUTES.stored(state).map((r) => r.kind)).toEqual([1])
 	inputs.urbanPopulation.fill(0)
-	const release = ROUTES.advance({
+	const release = ROUTE_FIXTURE.advance({
 		state,
 		urbanPopulation: inputs.urbanPopulation,
 	})
@@ -44,7 +44,7 @@ it("promotes, demotes and releases with exact reference counts and transition co
 		ROUTE_FIXTURE.create({ sea: false, landCount: 2 }),
 		ROUTE_FIXTURE.create({ sea: true, landCount: 2 }),
 	]) {
-		ROUTES.advance({
+		ROUTE_FIXTURE.advance({
 			state: fixture.state,
 			urbanPopulation: fixture.inputs.urbanPopulation,
 		})
@@ -74,9 +74,9 @@ it("promotes, demotes and releases with exact reference counts and transition co
 })
 it("keeps stored paths and does no searching on an unchanged batch", () => {
 	const { state, inputs } = ROUTE_FIXTURE.create({ sea: false, landCount: 2 })
-	ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation })
+	ROUTE_FIXTURE.advance({ state, urbanPopulation: inputs.urbanPopulation })
 	const route = ROUTES.stored(state)[0]
-	const batch = ROUTES.advance({
+	const batch = ROUTE_FIXTURE.advance({
 		state,
 		urbanPopulation: inputs.urbanPopulation,
 	})
@@ -87,13 +87,14 @@ it("keeps stored paths and does no searching on an unchanged batch", () => {
 it("retries sea rejections only when the length limit first rises", () => {
 	const { state, inputs } = ROUTE_FIXTURE.create({ sea: true, landCount: 2 })
 	expect(
-		ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation }).searched,
+		ROUTE_FIXTURE.advance({ state, urbanPopulation: inputs.urbanPopulation })
+			.searched,
 	).toBe(1)
 	expect(state.pairs[2].rejected.get(1)).toBe(2500)
 	inputs.urbanPopulation[0] = routePopulationThresholds(
 		state.world.leaderLevel,
 	).shortRouteMaxPop
-	const retry = ROUTES.advance({
+	const retry = ROUTE_FIXTURE.advance({
 		state,
 		urbanPopulation: inputs.urbanPopulation,
 	})
@@ -102,13 +103,15 @@ it("retries sea rejections only when the length limit first rises", () => {
 	expect(state.pairs[2].rejected.get(1)).toBe(5000)
 	inputs.urbanPopulation[0] = 2000
 	expect(
-		ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation }).searched,
+		ROUTE_FIXTURE.advance({ state, urbanPopulation: inputs.urbanPopulation })
+			.searched,
 	).toBe(0)
 	inputs.urbanPopulation[0] = routePopulationThresholds(
 		state.world.leaderLevel,
 	).shortRouteMaxPop
 	expect(
-		ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation }).searched,
+		ROUTE_FIXTURE.advance({ state, urbanPopulation: inputs.urbanPopulation })
+			.searched,
 	).toBe(0)
 })
 it("projects surviving points identically through a fixed group centre", () => {
@@ -135,8 +138,8 @@ it("projects surviving points identically through a fixed group centre", () => {
 
 it("searches replacements before releasing departing settlement edges", () => {
 	const { state, inputs } = ROUTE_FIXTURE.create({ sea: false, landCount: 3 })
-	ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation })
-	ROUTES.advance({ state, urbanPopulation: inputs.urbanPopulation })
+	ROUTE_FIXTURE.advance({ state, urbanPopulation: inputs.urbanPopulation })
+	ROUTE_FIXTURE.advance({ state, urbanPopulation: inputs.urbanPopulation })
 	const oldUsage = state.landUsage.slice()
 	inputs.urbanPopulation[1] = 0
 	const search = ROUTE_SEARCH.findPath
@@ -150,7 +153,7 @@ it("searches replacements before releasing departing settlement edges", () => {
 			return search(params)
 		})
 	try {
-		const batch = ROUTES.advance({
+		const batch = ROUTE_FIXTURE.advance({
 			state,
 			urbanPopulation: inputs.urbanPopulation,
 		})
@@ -171,17 +174,20 @@ it("leaves unrelated groups untouched and finds the same desired sets in stages"
 	fixture.world.landmarks.count = 2
 	fixture.inputs.urbanPopulation[1] = 0
 	const state = ROUTES.createState(fixture)
-	ROUTES.advance({ state, urbanPopulation: fixture.inputs.urbanPopulation })
+	ROUTE_FIXTURE.advance({
+		state,
+		urbanPopulation: fixture.inputs.urbanPopulation,
+	})
 	const survivor = ROUTES.stored(state)[0]
 	fixture.inputs.urbanPopulation[1] = 2000
-	const batch = ROUTES.advance({
+	const batch = ROUTE_FIXTURE.advance({
 		state,
 		urbanPopulation: fixture.inputs.urbanPopulation,
 	})
 	expect(batch.searched).toBe(1)
 	expect(ROUTES.stored(state)).toContain(survivor)
 	const fresh = ROUTES.createState(fixture)
-	ROUTES.advance({
+	ROUTE_FIXTURE.advance({
 		state: fresh,
 		urbanPopulation: fixture.inputs.urbanPopulation,
 	})
@@ -194,14 +200,17 @@ it("counts sea construction and removal once each", () => {
 	fixture.world.mesh.r_xyz[6] = Math.cos(0.1)
 	fixture.world.mesh.r_xyz[7] = Math.sin(0.1)
 	const state = ROUTES.createState(fixture)
-	const built = ROUTES.advance({
+	const built = ROUTE_FIXTURE.advance({
 		state,
 		urbanPopulation: fixture.inputs.urbanPopulation,
 	})
 	expect(built.transitions[0][3]).toBe(1)
-	ROUTES.advance({ state, urbanPopulation: fixture.inputs.urbanPopulation })
+	ROUTE_FIXTURE.advance({
+		state,
+		urbanPopulation: fixture.inputs.urbanPopulation,
+	})
 	fixture.inputs.urbanPopulation.fill(0)
-	const removed = ROUTES.advance({
+	const removed = ROUTE_FIXTURE.advance({
 		state,
 		urbanPopulation: fixture.inputs.urbanPopulation,
 	})

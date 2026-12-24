@@ -1,5 +1,6 @@
 import { SPACING } from "@/model/shared/spacing"
 import type {
+	MarketCenterParams,
 	MembershipChanges,
 	MembershipParams,
 	SpacedTierParams,
@@ -10,13 +11,17 @@ import {
 	routePopulationThresholds,
 } from "@/model/society/infrastructure/trade/routing/route-tuning"
 
+// Every town above the major size bar, market center or not. It has no roads of
+// its own; it keeps the largest towns among the minor ends.
+const LARGE_TIER = 3
+
 function spacingKm({ tier, techLevel }: SpacingKmParams): number {
 	const { referenceTechLevel, maxTechLevel, minorKm, techGrowth, majorRatio } =
 		ROUTE_TUNING.membership.spacing
 	const base =
 		minorKm *
 		techGrowth ** (Math.min(techLevel, maxTechLevel) - referenceTechLevel)
-	return tier === 0 ? base * majorRatio : base
+	return tier === 0 || tier === LARGE_TIER ? base * majorRatio : base
 }
 
 function spacedTier({
@@ -50,10 +55,9 @@ function spacedTier({
 		xyz[3 * i] = r_xyz[3 * region]
 		xyz[3 * i + 1] = r_xyz[3 * region + 1]
 		xyz[3 * i + 2] = r_xyz[3 * region + 2]
-		minDistanceKm[i] = spacingKm({
-			tier,
-			techLevel: techLevel[ranked[i]],
-		})
+		minDistanceKm[i] = priority?.[ranked[i]]
+			? 0
+			: spacingKm({ tier, techLevel: techLevel[ranked[i]] })
 	}
 	const accepted = SPACING.select({ xyz, minDistanceKm, radiusKm })
 	for (let i = 0; i < ranked.length; i++)
@@ -61,28 +65,39 @@ function spacedTier({
 	return spaced
 }
 
+// A road outlives its market center by the usual dwell, so a center that moves
+// away and back between batches keeps it.
+function isCenter({ state, province, was }: MarketCenterParams): boolean {
+	const since = state.batch - state.centerBatch[province]
+	return was ? since < ROUTE_TUNING.membership.minDwellBatches : since === 0
+}
+
 function advance({
 	state,
 	urbanPopulation,
 	techLevel,
+	markets,
 }: MembershipParams): MembershipChanges {
 	const thresholds = routePopulationThresholds(state.world.leaderLevel)
 	const limits = [
 		thresholds.majorSettlementMin,
 		thresholds.minorSettlementMin,
 		thresholds.portSettlementMin,
+		thresholds.majorSettlementMin,
 	]
 	const land = new Set<number>()
 	const sea = new Set<number>()
 	const count = state.world.P
 	const eligible = limits.map(() => new Uint8Array(count))
 	for (let p = 0; p < count; p++) {
+		if (markets[p] === p) state.centerBatch[p] = state.batch
 		const population = urbanPopulation[p] ?? 0
-		for (let tier = 0; tier < 3; tier++) {
+		for (let tier = 0; tier < limits.length; tier++) {
 			const group = tier === 2 ? state.seaGroups[p] : state.landGroups[p]
 			if (group < 0) continue
 			const was = state.membership[tier][p]
 			const entered = state.enteredBatch[tier][p]
+			if (tier === 0 && !isCenter({ state, province: p, was })) continue
 			eligible[tier][p] = Number(
 				was
 					? !(
@@ -90,7 +105,7 @@ function advance({
 								limits[tier] * ROUTE_TUNING.membership.releaseShare &&
 							state.batch - entered >= ROUTE_TUNING.membership.minDwellBatches
 						)
-					: tier === 0
+					: tier === 0 || tier === LARGE_TIER
 						? population > limits[tier]
 						: population >= limits[tier],
 			)
@@ -105,12 +120,20 @@ function advance({
 		priority: null,
 		population: urbanPopulation,
 	})
+	next[LARGE_TIER] = spacedTier({
+		state,
+		techLevel,
+		tier: LARGE_TIER,
+		eligible: eligible[LARGE_TIER],
+		priority: null,
+		population: urbanPopulation,
+	})
 	next[1] = spacedTier({
 		state,
 		techLevel,
 		tier: 1,
 		eligible: eligible[1],
-		priority: next[0],
+		priority: next[0].map((major, p) => major | next[LARGE_TIER][p]),
 		population: urbanPopulation,
 	})
 	next[2] = spacedTier({
@@ -123,12 +146,13 @@ function advance({
 	})
 	let changes = 0
 	for (let p = 0; p < count; p++) {
-		for (let tier = 0; tier < 3; tier++) {
+		for (let tier = 0; tier < limits.length; tier++) {
 			const group = tier === 2 ? state.seaGroups[p] : state.landGroups[p]
 			if (group < 0) continue
 			if (next[tier][p] === state.membership[tier][p]) continue
 			state.membership[tier][p] = next[tier][p]
 			state.enteredBatch[tier][p] = next[tier][p] ? state.batch : -1
+			if (tier === LARGE_TIER) continue
 			if (tier === 2) sea.add(group)
 			else land.add(group)
 			changes++

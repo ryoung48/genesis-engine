@@ -40,3 +40,20 @@ export interface NextNodeParams {
 	queue: BucketQueue
 	settled: Int32Array
 }
+
+export interface StraightenPathParams {
+	state: RouteWorld
+	path: number[]
+	passable: (region: number) => boolean
+	edgeUsed: Uint32Array
+	waterDepthPenalty: Float32Array | null
+	kind: "land" | "sea"
+}
+
+export interface StraightenSeaParams {
+	state: RouteWorld
+	path: number[]
+	groupId: number
+	edgeUsed: Uint32Array
+	waterDepthPenalty: Float32Array
+}

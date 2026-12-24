@@ -27,14 +27,6 @@ function totalPopulation({ state }: TechCensusParams): Float32Array {
 	)
 }
 
-function sovereigns({ state }: TechCensusParams): Int32Array {
-	return Int32Array.from({ length: state.P }, (_, p) =>
-		state.desolate[p] || state.stateless[p]
-			? -1
-			: STATE.getSovereign({ state, p }),
-	)
-}
-
 function target({ state }: TechCensusParams): CensusTarget {
 	const leaderLevel = leader({ state })
 	const year = Math.floor(state.time / STATE.yearMs)
@@ -46,7 +38,7 @@ function target({ state }: TechCensusParams): CensusTarget {
 		waterAccess: state.waterAccess,
 	}
 	const population = totalPopulation({ state })
-	const sovereign = sovereigns({ state })
+	const sovereign = STATE.landSovereigns({ state })
 	const even = new Float32Array(state.P).fill(leaderLevel)
 	const wayOfLife = state.farming
 		? FARMING_WAY_OF_LIFE.wayOfLife({

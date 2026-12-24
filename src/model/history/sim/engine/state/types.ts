@@ -441,6 +441,10 @@ export interface CanAllyParams {
 	b: number
 }
 
+export interface LandSovereignsParams {
+	state: HistoryState
+}
+
 export interface GetSovereignParams {
 	state: HistoryState
 	p: number

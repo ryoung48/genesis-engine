@@ -3,6 +3,7 @@ import type { SphereMesh } from "@/model/mesh/types"
 import type { GenesisParams } from "@/model/pipelines/types"
 import type { BucketQueue } from "@/model/shared/bucket-queue/types"
 import type { StageTiming } from "@/model/shared/timing/types"
+import type { OpenWater } from "@/model/society/infrastructure/trade/routing/sea/open-water/types"
 import type {
 	Route,
 	RouteEdge,
@@ -38,16 +39,21 @@ export interface RouteWorld {
 	landmarks: GenesisLandmarks
 }
 
-export interface RouteInputs {
-	urbanPopulation: Float32Array
-	// [JUSTIFICATION] Fixtures and worlds without a techLevel field keep every eligible settlement.
-	techLevel?: Float32Array
+export interface RouteSettlementInputs {
 	// [JUSTIFICATION] Imported worlds have no procedural settlements.
 	settlementRegions?: Int32Array
 	// [JUSTIFICATION] Inland worlds can lack port water bodies.
 	settlementWaterLandmarks?: Int32Array
 	// [JUSTIFICATION] Worlds without ports have no port anchors.
 	settlementPortRegions?: Int32Array
+}
+
+export interface RouteInputs extends RouteSettlementInputs {
+	urbanPopulation: Float32Array
+	// Center province of each province's market, -1 for none.
+	markets: Int32Array
+	// [JUSTIFICATION] Fixtures and worlds without a techLevel field keep every eligible settlement.
+	techLevel?: Float32Array
 	// [JUSTIFICATION] Timing collection is enabled only by diagnostic callers.
 	timings?: StageTiming[]
 }
@@ -127,6 +133,8 @@ export interface RouteState extends RouteSettlements {
 	provinceClusters: Int32Array
 	groupIds: Float64Array
 	waterDepthPenalty: Float32Array
+	openWater: OpenWater
+	openWaterLimitKm: number
 	workspace: SearchWorkspace
 	neighborWorkspace: SeaNeighborWorkspace
 	landUsage: Uint32Array
@@ -134,8 +142,11 @@ export interface RouteState extends RouteSettlements {
 	seaUsage: Uint32Array
 	pairs: RoutePairWork[]
 	batch: number
+	// By tier: major, minor, port and large, the towns above the major size bar.
 	membership: Uint8Array[]
 	enteredBatch: Int32Array[]
+	// Last batch in which the province was a market center.
+	centerBatch: Int32Array
 	landGroups: Float64Array
 	seaGroups: Int32Array
 	longSea: Uint8Array
@@ -144,9 +155,10 @@ export interface RouteState extends RouteSettlements {
 }
 export interface CreateRouteStateParams {
 	world: RouteWorldInput
-	inputs: RouteInputs
+	inputs: RouteSettlementInputs
 }
 export interface ComputeRoutesParams extends CreateRouteStateParams {
+	inputs: RouteInputs
 	// [JUSTIFICATION] Only a caller that starts a history from the world keeps the state.
 	onReady?: (start: RouteStart) => void
 }
@@ -155,7 +167,10 @@ export interface ResumeRoutesParams extends CreateRouteStateParams {
 }
 export interface AdvanceRoutesParams {
 	state: RouteState
+	// Leading tech level now; the population bars keep the level at the build.
+	leaderLevel: number
 	urbanPopulation: Float32Array
+	markets: Int32Array
 	// [JUSTIFICATION] Fixtures and worlds without a techLevel field keep every eligible settlement.
 	techLevel?: Float32Array
 }

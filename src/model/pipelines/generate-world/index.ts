@@ -824,8 +824,16 @@ function* generateGenesisSteps({
 		provinceSociety.heritages = colonial.heritages
 	}
 
+	const markets =
+		provinces && nations
+			? MARKETS.assign({
+					graph: provinces,
+					urbanPopulation: urbanization.urbanPopulation,
+					provinceNation: nations.sovereign,
+				})
+			: null
 	const routes =
-		provinces && nations && landmarks
+		provinces && nations && landmarks && markets
 			? TIMING.measure({
 					stage: "routes",
 					timings: infrastructureTiming,
@@ -844,6 +852,7 @@ function* generateGenesisSteps({
 							inputs: {
 								urbanPopulation: urbanization.urbanPopulation,
 								techLevel: population.techLevel,
+								markets,
 								settlementRegions: provinceSociety.settlementRegions,
 								settlementWaterLandmarks:
 									provinceSociety.settlementWaterLandmarks,
@@ -1047,20 +1056,13 @@ function* generateGenesisSteps({
 	})
 	if (colonial) COLONIAL_CULTURE.inheritGender(colonial)
 	const { locations, tradeGoods } = post
-	const economy =
-		provinces && nations && population && locations && tradeGoods
+	const goods =
+		provinces && nations && population && locations && tradeGoods && markets
 			? TIMING.measure({
 					stage: "location goods",
 					timings: infrastructureTiming,
-					fn: () => {
-						const { sovereign } = nations
-						const { urbanPopulation } = urbanization
-						const markets = MARKETS.assign({
-							graph: provinces,
-							urbanPopulation,
-							provinceNation: sovereign,
-						})
-						const goods = LOCATION_GOODS.assign({
+					fn: () =>
+						LOCATION_GOODS.assign({
 							provinces,
 							locations,
 							material: tradeGoods.material,
@@ -1069,16 +1071,14 @@ function* generateGenesisSteps({
 							techLevel: population.techLevel,
 							leaderLevel,
 							waterAccess: post.waterAccess ?? new Uint8Array(provinces.count),
-							sovereign,
-							urbanPopulation,
+							sovereign: nations.sovereign,
+							urbanPopulation: urbanization.urbanPopulation,
 							markets,
 							settlementRegions: provinceSociety.settlementRegions,
 							population: population.population,
 							r_xyz: mesh.r_xyz,
 							wayOfLife,
-						})
-						return { markets, goods }
-					},
+						}),
 				})
 			: null
 	const routeDetails = infrastructureTiming.filter((entry) =>
@@ -1238,13 +1238,13 @@ function* generateGenesisSteps({
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
 		farming: post.farming,
-		locationGoods: economy?.goods.good,
-		goodShares: economy?.goods.shares,
+		locationGoods: goods?.good,
+		goodShares: goods?.shares,
 		settlementRegions: provinceSociety.settlementRegions,
 		settlementWaterLandmarks: provinceSociety.settlementWaterLandmarks,
 		settlementPortRegions: provinceSociety.settlementPortRegions,
 		routes,
-		markets: economy?.markets ?? null,
+		markets: goods ? markets : null,
 		urbanPopulation: urbanization.urbanPopulation,
 		development: urbanization.development,
 		oceanCurrents: post.oceanCurrents,
