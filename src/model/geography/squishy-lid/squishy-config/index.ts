@@ -74,7 +74,6 @@ export const SQUISHY_CONFIG = {
 		floorKm: [-0.8, -0.3],
 		fray: 0.45,
 		frayLongKm: 320,
-		frayWideKm: 120,
 	},
 	graben: {
 		halfKm: 75,

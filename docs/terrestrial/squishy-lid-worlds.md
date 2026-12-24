@@ -14,7 +14,7 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 2. **Rifts** (`rifts`). Three or four bands of 9,500 to 17,000 km, about 2,000 to 2,900 km wide. The first is the best of 70 tries at a line that stays off the high land. Each later one crosses an earlier band at 40 to 80 degrees and runs on beyond it, so all of them join. They bend gently, their edges fray along their own direction, and both ends taper. The land outline is pushed down along them, so continents tend to stand beside rifts.
 3. **Large coronae** (`coronae`). One or two rings of 1,700 to 2,850 km radius and one or two of 850 to 1,350 km, each where the sea has the most room. Land is kept out of them.
 4. **Islands** (`geography/lid/islands`, shared with drip-and-plume worlds). Six to nine of 380 to 1,150 km radius that take at most 20% of the land.
-5. **New rifts** (also `rifts`). Two to four narrower bands run from a main rift to a coast and 1,500 to 3,600 km on into the land. Wherever any rift meets a coast, a gulf is cut along it, 450 to 1,150 km long and narrowing inland. A neck of land under 700 km is cut through.
+5. **New rifts** (also `rifts`). Two to four narrower bands run from a main rift to a coast and 1,500 to 3,600 km on into the land. They come ashore at least 2,400 km apart, so each has its own gulf. Wherever any rift meets a coast, a gulf is cut along it, 450 to 1,150 km long and narrowing inland. A neck of land under 700 km is cut through.
 6. **Plateaus and highlands** (`folds`). Each of the three largest lands over 7 million km² gets one plateau: a line that follows the coast some 500 to 1,250 km inland, away from the new rifts, with a flat top of 2.9 to 3.5 km above the plain, a steeper side toward the sea, and folds that run along its length. Shorter ridges of 0.6 to 3 km stand on the free land and on the islands, about one for every 5 million km².
 7. **Sea floor**. A shelf of 350 km, a floor near 2.1 km deep, and the rift bands 1.6 km deeper. Most rift volcanoes at sea stand on a shoal drawn out along the rift.
 
@@ -47,13 +47,13 @@ All are in `geography/squishy-lid/squishy-config`. They were tuned by eye and by
 
 ## Limits
 
-- Measured on the source picture at 50 km a pixel and sampled every 400 km, its two long rifts run 1.016 and 1.022 times their straight length, their heading strays 10 and 12 degrees (root mean square), and they are 2,100 and 2,700 km wide. Over 52 rifts on 16 worlds the medians are 1.018, 11.5 degrees and 2,200 km.
+- Measured on the source picture at 50 km a pixel and sampled every 400 km, its two long rifts run 1.016 and 1.022 times their straight length, their heading strays 10 and 12 degrees (root mean square), and they are 2,100 and 2,700 km wide. Over 107 rifts on 29 worlds the medians are 1.017, 11.2 degrees and 2,200 km.
 - On 16 worlds at 30% and 85% land no flooded rift is cut off from the sea, and none is with Sea Level at 0.9, 1.03 or 1.1 on seed 2. Land comes out within half a point of Land Coverage.
-- The picture has 44 volcanoes and 18% of its sea in the deep bands. Four default worlds have 47 to 49 and 18 to 20%. Ground between 1 and 2 km covers 19% of the picture's land and 10 to 12% here.
+- The picture has 44 volcanoes and 18% of its sea in the deep bands. Four default worlds have 46 to 52 and 18 to 21%. Ground between 1 and 2 km covers 19% of the picture's land and 10 to 12% here.
 - Above about 80% land there is no room for a large corona, so only small ones appear. At 85% land the migration stage takes about two minutes on one thread, because people must be routed around one great desolate region. Stagnant lid worlds have the same cost.
 - Each large land gets its own plateau, so a world with several continents has two or three where the picture has one.
 - The history simulation, climate and air are those of a mature world.
 
 ## Checks
 
-`src/test/tectonics/squishy-lid-world.smoke.test.ts`: land share at several coverages, the features present and absent, deep rifts in a shallower sea, flooded rifts that reach the sea, volcanoes of three settings, rocks, settlement, earthquakes without plates, and the same world twice for one seed whatever the plate count.
+`src/test/tectonics/squishy-lid-world.smoke.test.ts`: land share at several coverages, the features present and absent, deep rifts in a shallower sea, flooded rifts that reach the sea, new rifts that land apart, volcanoes of three settings, rocks, settlement, earthquakes without plates, and the same world twice for one seed whatever the plate count.

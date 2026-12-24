@@ -226,12 +226,6 @@ function planFresh({ rifts, ...params }: PlanFreshParams): Rift[] {
 			const landKm = MATH.within({ range: F.landKm, at: rng() })
 			const seaKm = SWELLS.apartKm({ a: from, b: landing })
 			if (seaKm < F.seaKm[0] || seaKm > F.seaKm[1]) continue
-			if (
-				landings.some(
-					(other) => SWELLS.apartKm({ a: other, b: landing }) < F.apartKm,
-				)
-			)
-				continue
 			const track = drawTrack({
 				site,
 				start: { at: from, along: WALKS.toward({ from, to: landing }) },
@@ -239,6 +233,13 @@ function planFresh({ rifts, ...params }: PlanFreshParams): Rift[] {
 			})
 			const { coast, end } = landfall({ track, inlandAt })
 			if (coast < 0 || coast * STEP_KM < 0.6 * F.seaKm[0]) continue
+			const ashore = track.points[coast].at
+			if (
+				landings.some(
+					(other) => SWELLS.apartKm({ a: other, b: ashore }) < F.apartKm,
+				)
+			)
+				continue
 			const crossedKm = (end - coast) * STEP_KM
 			if (crossedKm < F.leastLandKm) continue
 			const deepest = Math.max(
@@ -252,7 +253,7 @@ function planFresh({ rifts, ...params }: PlanFreshParams): Rift[] {
 			most = score
 			best = {
 				coast,
-				landing: track.points[coast].at,
+				landing: ashore,
 				track: {
 					points: track.points.slice(0, end + 1),
 					lengthKm: end * STEP_KM,
@@ -378,10 +379,10 @@ function cutCoasts(params: CutCoastsParams): Float32Array {
 					G.fray *
 						grain({
 							alongKm: alongKm[r],
-							acrossKm: acrossKm[r],
+							acrossKm: 0,
 							longKm: G.frayLongKm,
-							wideKm: G.frayWideKm,
-							lane,
+							wideKm: 1,
+							lane: lane + (acrossKm[r] > 0 ? 0.7 : 0.2),
 						}))
 			const half = Math.max(least, wide)
 			const edge = across - half

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest"
+import { SWELLS } from "@/model/geography/lid/swells"
+import { SQUISHY_GROUND } from "@/model/geography/squishy-lid/ground"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import {
@@ -23,6 +25,29 @@ describe("squishy lid world", () => {
 		)
 		expect(open).toBeGreaterThan(0)
 		expect(cutOff).toBe(0)
+	})
+
+	it("brings its new rifts ashore well apart", () => {
+		const { mesh } = generateWorld({ seed: 2, worldAge: "squishyLid" })
+		const { landCoverage, landDistribution, continentSizeVariety, roughness } =
+			DEFAULT_WORLD_PARAMS
+		const { rifts } = SQUISHY_GROUND.build({
+			mesh,
+			seed: 2,
+			landCoverage,
+			landDistribution,
+			continentSizeVariety,
+			roughness,
+			maxElevKm: 6,
+		})
+		const nearCoast = rifts
+			.filter(({ fresh }) => fresh)
+			.map(({ track, halfKm }) => track.points[halfKm.indexOf(0, 1)].at)
+		expect(nearCoast.length).toBeGreaterThan(1)
+		nearCoast.forEach((a, i) => {
+			for (const b of nearCoast.slice(i + 1))
+				expect(SWELLS.apartKm({ a, b })).toBeGreaterThan(1700)
+		})
 	})
 
 	it.each([
