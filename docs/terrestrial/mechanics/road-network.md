@@ -66,15 +66,15 @@ Stretch 2 is the value at which the start-year major graph falls from 5.3 to 2.8
 
 | Seed | Major roads | Towns they join | Median major road | Minor roads | Sea routes | Longest open stretch | Trade links |
 |---|---|---|---|---|---|---|---|
-| `v5tp7z` | 327 → 74 | 242 → 60 | 234 → 712 km | 965 → 1,044 | 194 → 193 | 4,665 → 1,000 km | 171 → 164 |
-| 14963991 | 423 → 89 | 302 → 74 | 219 → 711 km | 1,068 → 1,210 | 169 → 166 | 4,599 → 995 km | 190 → 184 |
-| 20251107 | 322 → 107 | 247 → 89 | 348 → 696 km | 1,192 → 1,247 | 206 → 208 | 4,576 → 999 km | 236 → 235 |
-| 77031 | 346 → 110 | 255 → 87 | 300 → 703 km | 1,302 → 1,353 | 160 → 159 | 2,661 → 997 km | 226 → 226 |
+| `v5tp7z` | 327 → 74 | 242 → 60 | 234 → 712 km | 965 → 1,044 | 194 → 193 | 4,665 → 1,000 km | 169 → 162 |
+| 14963991 | 423 → 89 | 302 → 74 | 219 → 711 km | 1,068 → 1,210 | 169 → 166 | 4,599 → 995 km | 187 → 181 |
+| 20251107 | 322 → 107 | 247 → 89 | 348 → 696 km | 1,192 → 1,247 | 206 → 208 | 4,576 → 999 km | 235 → 234 |
+| 77031 | 346 → 110 | 255 → 87 | 300 → 703 km | 1,302 → 1,353 | 160 → 159 | 2,661 → 997 km | 225 → 226 |
 
 - **Towns.** At TL 2.26, 3.15 and 4.4 every town that had a road or sea route still has one, and at every level so does every town that had a major road. At 5.4 and 7.8 up to six other towns per world drop out under the minor spacing, next to a center that is now a major end.
 - **Lengths.** The 3,000 km bar for major roads still fits: the longest are 2,900 to 2,990 km at 3.15. Centers with no other center on their landmass within that reach, six of 66 on `v5tp7z`, have no major road.
 - **From TL 4.09** sea routes are the same as without the limit.
-- **Elsewhere.** Realm borders and cultures are the same in all twenty worlds (four seeds, TL 2.26 to 7.8), and language areas in all but one. Faiths change in 1 to 5% of provinces up to 3.15 and in up to 16% at 7.8, where the road rule alone moves them, and some theocracies move with their holy sites. One more market has no trade link on `v5tp7z` at 3.15, none elsewhere.
+- **Elsewhere.** Realm borders and cultures are the same in all twenty worlds (four seeds, TL 2.26 to 7.8), and language areas in all but one. Faiths change in 1 to 5% of provinces up to 3.15 and in up to 16% at 7.8, where the road rule alone moves them, and some theocracies move with their holy sites. One more market has no trade link on `v5tp7z` at 3.15, none elsewhere, and the value that trade moves changes by at most 5%.
 - **Time.** Routes take 1.4 s instead of 0.6 s of a 27 s generation at 3.15. Over 200 years of history a road batch takes about 0.45 s instead of 0.25 s until oceans open (single runs on a shared machine).
 - **History.** Market centers move often. On `v5tp7z` 9 of 74 major roads at the start are still there after 200 years, against 156 of 327 before. About 20 major roads are added and 18 released per decade, as many as before but out of a much smaller network.
 
