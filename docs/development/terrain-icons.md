@@ -7,7 +7,7 @@
 The same switch draws short, slightly wavy pen strokes on the sea along every ocean coast. Lakes have none. The code is `src/ui/genesis/renderer/coast-waves`, and the look is `uiCoastWaves` in `src/ui/components/tokens.ts`.
 
 - The strokes are part of the terrain shader, so they stop exactly at the shore. Each sea vertex holds its distance to the nearest coast, found by passing the nearest coast point from region to region.
-- Stroke size and the width of the band are set in screen pixels. The spacing changes in half-octave steps with zoom, so strokes don't slide while zooming.
+- Stroke size and the width of the band are set in screen pixels for the whole-world view. Closer in they grow, at half the pace of the coast, up to four times that size. The spacing changes in half-octave steps with zoom, so strokes don't slide while zooming.
 - On the flat map strokes follow the page. On the globe they lie level with the screen, like the upright icons, and are laid out again once the globe has turned far enough for them to look tilted.
 
 ## What each region shows

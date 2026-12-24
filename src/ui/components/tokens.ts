@@ -190,6 +190,9 @@ export const uiCoastWaves = {
 	missing: 0.04,
 	/** On the globe, how far strokes may turn from level, as a sine, before they are laid out again. */
 	maxRoll: 0.2,
+	/** Strokes start to grow once a pixel covers fewer radians than this, and stop at maxGrowth times their size. */
+	growthStart: 0.0045,
+	maxGrowth: 4,
 } as const
 
 export const uiParchment = {
