@@ -197,6 +197,29 @@ describe("tech level", () => {
 		expect(levels[2]).toBeCloseTo(1, 5)
 	})
 
+	it("keeps undeveloped farmland at the Copper Age once an early world has a town", () => {
+		for (const leaderLevel of [0.84, 1.47, 2.26, 3.15]) {
+			const levels = TECH_LEVEL.assign({
+				provinces: {
+					count: 3,
+					desolate: new Uint8Array(3),
+					adjOffset: new Int32Array(4),
+					adjList: new Int32Array(0),
+				},
+				population: Float32Array.of(5000, 5000, 5000),
+				development: Float32Array.of(0.9, 0.45, 0.05),
+				urbanPopulation: Float32Array.of(5000, 0, 0),
+				sovereign: new Int32Array(3).fill(-1),
+				farming: null,
+				year: 1000,
+				leaderLevel,
+			})
+			expect(levels[0]).toBeCloseTo(leaderLevel, 5)
+			expect(levels[1]).toBeGreaterThanOrEqual(levels[2])
+			expect(levels[2]).toBeCloseTo(Math.min(leaderLevel, 1), 5)
+		}
+	})
+
 	it("repeats the same levels for the same world", () => {
 		const { provinces, population, development, sovereign, urbanPopulation } =
 			ring()
