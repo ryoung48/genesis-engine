@@ -345,11 +345,11 @@ describe("full world smoke generation", () => {
 				`  max ocean tidal: ${oMax.toFixed(2)} m  avg: ${oTotal > 0 ? (oSum / oTotal).toFixed(2) : "–"} m`,
 			)
 		}
-		if (world.provinceGoods) {
-			console.info("Trade good distribution (provinces)")
+		if (world.locationGoods) {
+			console.info("Trade good distribution (locations)")
 			console.table(
 				summarizeDistribution(
-					world.provinceGoods.filter((good) => good >= 0),
+					world.locationGoods.filter((good) => good >= 0),
 					GOODS.all.map((good) => good.name),
 				),
 			)

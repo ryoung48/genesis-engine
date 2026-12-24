@@ -375,7 +375,7 @@ export interface SerializedGenesisWorld {
 		sourceIndex: Int32Array
 	}
 	// [JUSTIFICATION] Worlds without provinces or nations have no trade goods.
-	provinceGoods?: Int8Array
+	locationGoods?: Int8Array
 	settlementRegions?: Int32Array
 	settlementWaterLandmarks?: Int32Array
 	settlementPortRegions?: Int32Array

@@ -31,10 +31,14 @@ function plainOutput(p: number): number {
 }
 
 function price(p: number): number {
-	return GOODS.price({
-		good: engine.provinceGoods?.[p] ?? 0,
-		leaderLevel: engine.leaderLevel,
-	})
+	const { goodShares, leaderLevel } = engine
+	return GOODS.all.reduce(
+		(sum, { index }) =>
+			sum +
+			(goodShares?.[p * GOODS.all.length + index] ?? 0) *
+				GOODS.price({ good: index, leaderLevel }),
+		0,
+	)
 }
 
 describe("income from trade goods", () => {

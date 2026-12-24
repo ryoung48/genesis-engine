@@ -65,30 +65,35 @@ function provinceOutput({ state, p }: EconomyLookupParams): number {
 	)
 }
 
-// Weights each province's output by the price of its good, scaled so that the
+// Weights each province's output by the mean price of its goods, scaled so that the
 // world's total output stays what population and techLevel alone give.
 function refreshGoods({ state }: GoodsParams): void {
-	const { provinceGoods, leaderLevel, provinceEconomyCache: cache } = state
-	if (!provinceGoods) return
+	const { goodShares, leaderLevel, provinceEconomyCache: cache } = state
+	if (!goodShares) return
 	const prices = GOODS.all.map((good) =>
 		GOODS.price({ good: good.index, leaderLevel }),
+	)
+	const price = Float64Array.from({ length: state.P }, (_, p) =>
+		prices.reduce(
+			(sum, of, g) => sum + of * goodShares[p * prices.length + g],
+			0,
+		),
 	)
 	let output = 0
 	let value = 0
 	for (let p = 0; p < state.P; p++) {
-		if (state.desolate[p] || provinceGoods[p] < 0) continue
+		if (state.desolate[p] || price[p] <= 0) continue
 		refreshOutputFactors({ state, p })
 		const plain =
 			(state.popRuralCurrent[p] + state.popUrbanCurrent[p]) *
 			cache.techFactor[p]
 		if (!(plain > 0)) continue
 		output += plain
-		value += plain * prices[provinceGoods[p]]
+		value += plain * price[p]
 	}
 	if (value <= 0) return
 	for (let p = 0; p < state.P; p++)
-		if (provinceGoods[p] >= 0)
-			cache.goodFactor[p] = (prices[provinceGoods[p]] * output) / value
+		if (price[p] > 0) cache.goodFactor[p] = (price[p] * output) / value
 }
 
 function travelDays({ state, capital, p }: TravelDaysParams): number {

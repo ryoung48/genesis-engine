@@ -11,41 +11,26 @@ function good(key: string): number {
 describe("trade goods list", () => {
 	it("maps every drawn label to exactly one good", () => {
 		TRADE_GOODS_TABLE.tradeGoodLabels.forEach((label, index) => {
-			const owners = GOODS.all.filter(
-				({ labels, fallbackLabels }) =>
-					labels.includes(label) || fallbackLabels.includes(label),
-			)
+			const owners = GOODS.all.filter(({ labels }) => labels.includes(label))
 			expect(owners.length, label).toBe(label === "none" ? 0 : 1)
-			const listed =
-				GOODS.byLabel[index] >= 0
-					? GOODS.byLabel[index]
-					: GOODS.fallbackByLabel[index]
-			expect(listed, label).toBe(owners[0]?.index ?? -1)
+			expect(GOODS.byLabel[index], label).toBe(owners[0]?.index ?? -1)
 		})
 	})
 
 	it("gives every raw good a source and every made good traded materials", () => {
-		for (const {
-			key,
-			index,
-			labels,
-			fallbackLabels,
-			ores,
-			inputs,
-		} of GOODS.all) {
-			const sources = labels.length + fallbackLabels.length + ores.length
+		for (const { key, index, labels, ores, inputs } of GOODS.all) {
+			const sources = labels.length + ores.length
 			if (GOODS.made.includes(index)) {
 				expect(sources, key).toBe(0)
 				for (const group of inputs) expect(group.length, key).toBeGreaterThan(0)
-			} else if (key !== "naval_supplies")
-				expect(sources, key).toBeGreaterThan(0)
+			} else expect(sources, key).toBeGreaterThan(0)
 		}
 	})
 
 	it("reads the price of the leading tech level", () => {
 		const price = (key: string, leaderLevel: number) =>
 			GOODS.price({ good: good(key), leaderLevel })
-		expect(price("coal", 3.15)).toBe(2.25)
+		expect(price("coal", 3.15)).toBe(2)
 		expect(price("coal", 5)).toBe(7)
 		expect(price("copper", 3.692)).toBe(4.5)
 		expect(price("copper", 4.5)).toBe(3)

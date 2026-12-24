@@ -56,8 +56,8 @@ import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
+import { LOCATION_GOODS } from "@/model/society/economy/location-goods"
 import { MARKETS } from "@/model/society/economy/markets"
-import { PROVINCE_GOODS } from "@/model/society/economy/province-goods"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
@@ -1054,7 +1054,7 @@ function* generateGenesisSteps({
 	const economy =
 		provinces && nations && population && locations && tradeGoods
 			? TIMING.measure({
-					stage: "province goods",
+					stage: "location goods",
 					timings: infrastructureTiming,
 					fn: () => {
 						const { sovereign } = nations
@@ -1064,7 +1064,7 @@ function* generateGenesisSteps({
 							urbanPopulation,
 							provinceNation: sovereign,
 						})
-						const goods = PROVINCE_GOODS.assign({
+						const goods = LOCATION_GOODS.assign({
 							provinces,
 							locations,
 							material: tradeGoods.material,
@@ -1076,7 +1076,8 @@ function* generateGenesisSteps({
 							sovereign,
 							urbanPopulation,
 							markets,
-							seeds: provinces.seeds,
+							settlementRegions: provinceSociety.settlementRegions,
+							population: population.population,
 							r_xyz: mesh.r_xyz,
 							wayOfLife,
 						})
@@ -1241,7 +1242,8 @@ function* generateGenesisSteps({
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
 		farming: post.farming,
-		provinceGoods: economy?.goods,
+		locationGoods: economy?.goods.good,
+		goodShares: economy?.goods.shares,
 		settlementRegions: provinceSociety.settlementRegions,
 		settlementWaterLandmarks: provinceSociety.settlementWaterLandmarks,
 		settlementPortRegions: provinceSociety.settlementPortRegions,
