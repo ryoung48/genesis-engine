@@ -319,6 +319,27 @@ export const PortedGalaxyView: React.FC<{
 		selectionPulseRef.current = null
 	}
 
+	// Builds each overlay the first time its map mode is shown, since either one
+	// takes seconds to build on the largest galaxies.
+	const showMapModeOverlay = () => {
+		const renderer = rendererRef.current
+		const currentGalaxy = galaxyRef.current
+		if (!renderer || !currentGalaxy) return
+		const mode = mapModeRef.current
+		if (mode === "nations" && !nationOverlayRef.current) {
+			nationOverlayRef.current = buildNationOverlay(currentGalaxy)
+			renderer.scene.add(nationOverlayRef.current.group)
+		}
+		if (mode === "cultures" && !cultureOverlayRef.current) {
+			cultureOverlayRef.current = buildCultureOverlay(currentGalaxy)
+			renderer.scene.add(cultureOverlayRef.current.group)
+		}
+		if (nationOverlayRef.current)
+			nationOverlayRef.current.group.visible = mode === "nations"
+		if (cultureOverlayRef.current)
+			cultureOverlayRef.current.group.visible = mode === "cultures"
+	}
+
 	/** Swaps a freshly worker-generated old-model galaxy's points/lanes into
 	 * the renderer's scene, disposing whatever was there before. */
 	const applyOldGalaxy = (renderer: GalaxyRenderer, nextGalaxy: Galaxy) => {
@@ -384,15 +405,7 @@ export const PortedGalaxyView: React.FC<{
 		pointsRef.current = built
 		lanesRef.current = lanes
 
-		const nationOverlay = buildNationOverlay(nextGalaxy)
-		nationOverlay.group.visible = mapModeRef.current === "nations"
-		renderer.scene.add(nationOverlay.group)
-		nationOverlayRef.current = nationOverlay
-
-		const cultureOverlay = buildCultureOverlay(nextGalaxy)
-		cultureOverlay.group.visible = mapModeRef.current === "cultures"
-		renderer.scene.add(cultureOverlay.group)
-		cultureOverlayRef.current = cultureOverlay
+		showMapModeOverlay()
 		const sectorMarkers = buildSectorCapitalMarkers(nextGalaxy)
 		renderer.scene.add(sectorMarkers.group)
 		sectorMarkersRef.current = sectorMarkers
@@ -549,6 +562,15 @@ export const PortedGalaxyView: React.FC<{
 					pointSizePx,
 				})
 			}
+			for (const overlay of [
+				nationOverlayRef.current,
+				cultureOverlayRef.current,
+			])
+				if (overlay?.group.visible)
+					overlay.updateLabels({
+						camera: renderer.camera,
+						canvasHeightPx: canvas.clientHeight,
+					})
 			const selectionPulse = selectionPulseRef.current
 			if (selectionPulse) {
 				const elapsed = performance.now() - selectionPulse.startedAt
@@ -635,10 +657,7 @@ export const PortedGalaxyView: React.FC<{
 	const handleMapModeChange = (next: GalaxyMapMode) => {
 		setMapMode(next)
 		mapModeRef.current = next
-		if (nationOverlayRef.current)
-			nationOverlayRef.current.group.visible = next === "nations"
-		if (cultureOverlayRef.current)
-			cultureOverlayRef.current.group.visible = next === "cultures"
+		showMapModeOverlay()
 	}
 
 	const handleTimeStepChange = (value: number) => {
@@ -759,6 +778,7 @@ export const PortedGalaxyView: React.FC<{
 			stationMarkersRef.current.group.visible = displayFlags.showStationMarkers
 	}, [
 		galaxy,
+		mapMode,
 		displayFlags.showCapitalMarkers,
 		displayFlags.showColonyMarkers,
 		displayFlags.showStationMarkers,
