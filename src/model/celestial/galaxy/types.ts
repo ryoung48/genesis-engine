@@ -1,3 +1,4 @@
+import type { TechScale } from "@/model/celestial/galaxy/nations/types"
 import type {
 	Colony,
 	SectorState,
@@ -13,6 +14,7 @@ export interface GalaxyParams {
 	seed: number
 	radius: { min: number; max: number }
 	dimensions: { w: number; h: number }
+	techScale: TechScale
 	/** When set, the worker eagerly generates full bodies (planets/moons, no
 	 * climate) for every non-edge system right after the galaxy layout itself,
 	 * instead of leaving that to whenever a system is actually opened -- see
@@ -73,7 +75,7 @@ export interface Galaxy {
 	starTemperature: Float32Array
 	starLuminosity: Float32Array
 	starMao: Float32Array
-	/** Nation index per system, -1 for edge/boundary systems -- see
+	/** Nation index per system, -1 for edge and unclaimed systems -- see
 	 * GALAXY_NATIONS.build. */
 	nationAssignment: Int32Array
 	/** Capital system index per nation. */

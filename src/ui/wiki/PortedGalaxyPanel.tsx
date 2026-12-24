@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react"
+import type { TechScale } from "@/model/celestial/galaxy/nations/types"
 import type {
 	GalaxyStar,
 	GalaxySystem,
@@ -15,8 +16,10 @@ import { DisclosureButton } from "@/ui/components/primitives/DisclosureButton"
 import { IconButton } from "@/ui/components/primitives/IconButton"
 import { DiceMultipleOutlineIcon } from "@/ui/components/primitives/icons/DiceMultipleOutlineIcon"
 import { ProgressBar } from "@/ui/components/primitives/ProgressBar"
+import { SegmentedControl } from "@/ui/components/primitives/SegmentedControl"
 import { Slider } from "@/ui/components/primitives/Slider"
 import { Surface } from "@/ui/components/primitives/Surface"
+import { uiTokens } from "@/ui/components/tokens"
 import type { PortedGalaxyParams } from "@/ui/genesis/galaxy/view/portedGalaxyParams"
 import { SPECTRAL_CLASS_COLORS } from "@/ui/genesis/generation/star-utils"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay/types"
@@ -204,6 +207,28 @@ interface SystemSearchResults {
 type SystemSearchTab = "systems" | "stars" | "planets" | "moons"
 type SystemBodyCountComparator = "greaterThan" | "lessThan"
 
+const TECH_SCALE_OPTIONS: ReadonlyArray<{
+	value: TechScale
+	label: string
+	title: string
+}> = [
+	{
+		value: "early-ftl",
+		label: "Early FTL",
+		title: "Small nations scattered through mostly unclaimed space",
+	},
+	{
+		value: "established-ftl",
+		label: "Established",
+		title: "Large nations with unclaimed frontier between them",
+	},
+	{
+		value: "mature-ftl",
+		label: "Mature",
+		title: "Every system belongs to a nation",
+	},
+]
+
 const MIN_SYSTEM_COUNT = 50
 const MAX_SYSTEM_COUNT = 200_000
 const SEARCH_RESULTS_PER_PAGE = 5
@@ -334,6 +359,8 @@ interface PortedGalaxyPanelProps {
 	setSeed: (v: number) => void
 	systemCount: number
 	setSystemCount: (v: number) => void
+	techScale: TechScale
+	setTechScale: (v: TechScale) => void
 	params: PortedGalaxyParams
 	onParamsChange: (params: PortedGalaxyParams) => void
 	generating: boolean
@@ -385,6 +412,8 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 	setSeed,
 	systemCount,
 	setSystemCount,
+	techScale,
+	setTechScale,
 	params,
 	onParamsChange,
 	generating,
@@ -1285,6 +1314,20 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 								{renderStatGrid(stats)}
 							</div>
 						</Surface>
+					</div>
+
+					<div className="space-y-1 px-0.5">
+						<div
+							className={`${uiTokens.type.labelWide} ${uiTokens.text.muted}`}
+						>
+							Tech scale
+						</div>
+						<SegmentedControl
+							options={TECH_SCALE_OPTIONS}
+							value={techScale}
+							onChange={setTechScale}
+							fullWidth
+						/>
 					</div>
 
 					<div className="flex items-center justify-between gap-2 px-0.5">

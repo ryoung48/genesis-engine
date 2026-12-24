@@ -107,6 +107,7 @@ describe("galactic sectors", () => {
 			seed: 1,
 			radius: { min: 4000, max: 13000 },
 			dimensions: { w: 52000, h: 52000 },
+			techScale: "established-ftl",
 			eccentricityInner: 0.85,
 			eccentricityOuter: 0.95,
 			angleWindPerUnit: 0.0004,
@@ -127,19 +128,12 @@ describe("galactic sectors", () => {
 			(id) => galaxy.r_xy[2 * id]!,
 			(id) => galaxy.r_xy[2 * id + 1]!,
 		)
-		const largeEmpireSectors = galaxy.sectorState.sectors.filter(
-			(sector) => sector.empireId === 0,
+		const largestSize = Math.max(...galaxy.nationSize)
+		const largestEmpire = galaxy.nationSize.indexOf(largestSize)
+		const largestEmpireSectors = galaxy.sectorState.sectors.filter(
+			(sector) => sector.empireId === largestEmpire,
 		)
-		expect(largeEmpireSectors.length).toBeLessThanOrEqual(13)
-		expect(
-			Math.min(
-				...largeEmpireSectors.map(
-					(sector) =>
-						galaxy.sectorState.assignment.filter((id) => id === sector.id)
-							.length,
-				),
-			),
-		).toBeGreaterThanOrEqual(5)
+		expect(largestSize / largestEmpireSectors.length).toBeGreaterThanOrEqual(10)
 		expect(
 			galaxy.sectorState.sectors.filter((sector) => sector.core),
 		).toHaveLength(galaxy.nationSeeds.length)

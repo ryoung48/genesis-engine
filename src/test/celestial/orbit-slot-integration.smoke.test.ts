@@ -250,6 +250,7 @@ describe("Orbit slot -> generated body integration", () => {
 							seed: 42,
 							radius: { min: 0, max: 1 },
 							dimensions: { w: 1, h: 1 },
+							techScale: "established-ftl",
 							pregenerateAllSystems: true,
 						},
 					},

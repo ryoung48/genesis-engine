@@ -17,6 +17,7 @@ import type {
 	SectorLeaderAtColonyParams,
 	SectorPriorityParams,
 	SectorState,
+	SystemsWithinReachParams,
 } from "@/model/celestial/galaxy/sectors/types"
 import { RNG } from "@/model/shared/random/rng"
 
@@ -68,6 +69,36 @@ function distances({
 	return distance
 }
 
+function systemsWithinReach({
+	start,
+	ownership,
+	laneAdjOffset,
+	laneAdjList,
+}: SystemsWithinReachParams): number[] {
+	if (ownership[start]! < 0) return []
+	const systems = [start]
+	const seen = new Set(systems)
+	let ringStart = 0
+	for (let distance = 1; distance <= MAX_LANES; distance++) {
+		const ringEnd = systems.length
+		for (; ringStart < ringEnd; ringStart++) {
+			const systemId = systems[ringStart]!
+			for (
+				let edge = laneAdjOffset[systemId]!;
+				edge < laneAdjOffset[systemId + 1]!;
+				edge++
+			) {
+				const neighbor = laneAdjList[edge]!
+				if (ownership[neighbor] !== ownership[start] || seen.has(neighbor))
+					continue
+				seen.add(neighbor)
+				systems.push(neighbor)
+			}
+		}
+	}
+	return systems
+}
+
 function seedProvisionalAnchors({
 	ownership,
 	empireCapitals,
@@ -87,15 +118,23 @@ function seedProvisionalAnchors({
 	const order = RNG.createRng({ seed: seed ^ 0x5ec70f }).shuffle(
 		Array.from({ length: ownership.length }, (_, systemId) => systemId),
 	)
-	for (;;) {
-		const nearest = new Int32Array(ownership.length).fill(-1)
-		const queue: number[] = []
-		for (const colony of colonies) {
-			nearest[colony.systemId] = 0
-			queue.push(colony.systemId)
+	const reach = Array.from(ownership, (_, start) =>
+		systemsWithinReach({ start, ownership, laneAdjOffset, laneAdjList }),
+	)
+	const uncovered = Int32Array.from(reach, (systems) => systems.length)
+	const nearest = new Int32Array(ownership.length).fill(-1)
+	const coverage = new Int16Array(ownership.length)
+	const addAnchor = (anchor: number) => {
+		for (const systemId of reach[anchor]!) {
+			coverage[systemId]!++
+			if (coverage[systemId] !== 1) continue
+			for (const other of reach[systemId]!) uncovered[other]!--
 		}
+		const queue = [anchor]
+		nearest[anchor] = 0
 		for (let head = 0; head < queue.length; head++) {
 			const systemId = queue[head]!
+			const laneDistance = nearest[systemId]! + 1
 			for (
 				let edge = laneAdjOffset[systemId]!;
 				edge < laneAdjOffset[systemId + 1]!;
@@ -103,46 +142,32 @@ function seedProvisionalAnchors({
 			) {
 				const neighbor = laneAdjList[edge]!
 				if (
-					nearest[neighbor] >= 0 ||
-					ownership[neighbor] !== ownership[systemId]
+					ownership[neighbor] !== ownership[systemId] ||
+					(nearest[neighbor]! >= 0 && nearest[neighbor]! <= laneDistance)
 				)
 					continue
-				nearest[neighbor] = nearest[systemId]! + 1
+				nearest[neighbor] = laneDistance
 				queue.push(neighbor)
 			}
 		}
+	}
+	for (const colony of colonies) addAnchor(colony.systemId)
+	for (;;) {
 		let bestSystem = -1
 		let bestCoverage = -1
 		let bestDistance = -1
 		for (const systemId of order) {
-			const empireId = ownership[systemId]!
-			const laneDistance = nearest[systemId]!
-			if (empireId < 0 || (laneDistance >= 0 && laneDistance <= MAX_LANES))
-				continue
-			const candidateDistance = laneDistance < 0 ? Infinity : laneDistance
-			const reachable = distances({
-				start: systemId,
-				empireId,
-				ownership,
-				laneAdjOffset,
-				laneAdjList,
-				allowed: () => true,
-			})
-			let uncovered = 0
-			for (let index = 0; index < reachable.length; index++) {
-				if (
-					reachable[index] >= 0 &&
-					(nearest[index] < 0 || nearest[index] > MAX_LANES)
-				)
-					uncovered++
-			}
+			if (ownership[systemId]! < 0 || coverage[systemId]! > 0) continue
+			const candidateDistance =
+				nearest[systemId]! < 0 ? Infinity : nearest[systemId]!
 			if (
-				uncovered > bestCoverage ||
-				(uncovered === bestCoverage && candidateDistance > bestDistance)
+				uncovered[systemId]! > bestCoverage ||
+				(uncovered[systemId] === bestCoverage &&
+					candidateDistance > bestDistance)
 			) {
 				bestSystem = systemId
 				bestDistance = candidateDistance
-				bestCoverage = uncovered
+				bestCoverage = uncovered[systemId]!
 			}
 		}
 		if (bestSystem < 0) break
@@ -152,32 +177,15 @@ function seedProvisionalAnchors({
 			systemId: bestSystem,
 			provisional: true,
 		})
+		addAnchor(bestSystem)
 	}
-	const coverage = new Int16Array(ownership.length)
-	const reaches = colonies.map((colony) => {
-		const reachable = distances({
-			start: colony.systemId,
-			empireId: colony.empireId,
-			ownership,
-			laneAdjOffset,
-			laneAdjList,
-			allowed: () => true,
-		})
-		const systems: number[] = []
-		for (let systemId = 0; systemId < reachable.length; systemId++) {
-			if (reachable[systemId] < 0) continue
-			coverage[systemId]++
-			systems.push(systemId)
-		}
-		return systems
-	})
 	const retained = new Uint8Array(colonies.length).fill(1)
 	for (
 		let index = colonies.length - 1;
 		index >= empireCapitals.length;
 		index--
 	) {
-		const systems = reaches[index]!
+		const systems = reach[colonies[index]!.systemId]!
 		if (!systems.every((systemId) => coverage[systemId] > 1)) continue
 		retained[index] = 0
 		for (const systemId of systems) coverage[systemId]--

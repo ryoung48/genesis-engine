@@ -43,6 +43,7 @@ function spawn(
 		angleWindPerUnit,
 		pertN,
 		pertAmp,
+		techScale,
 	}: GalaxyParams,
 	progressCb?: (label: string, pct: number) => void,
 ): { galaxy: Galaxy; timings: GalaxyStageTiming[] } {
@@ -78,9 +79,9 @@ function spawn(
 
 	progressCb?.("Assigning nations...", 75)
 	const nations = GALAXY_NATIONS.build({
-		numSystems: size,
 		r_edge: packing.r_edge,
-		r_xy: packing.r_xy,
+		mapNeighbors: { adjOffset, adjList },
+		techScale,
 		adjOffset: laneAdjOffset,
 		adjList: laneAdjList,
 		seed,
