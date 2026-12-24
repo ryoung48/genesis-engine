@@ -1,22 +1,15 @@
-import type { GalaxyColonies } from "@/model/celestial/galaxy/colonies/types"
 import type { TechScale } from "@/model/celestial/galaxy/nations/types"
-import type { PackedGalaxyStars } from "@/model/celestial/galaxy/systems/types"
-import type { OrbitBody } from "@/model/celestial/orbit-body/types"
-
-export type PopulatedWorld = Pick<
-	OrbitBody,
-	"diameterKm" | "landCoverage" | "habitability"
->
+import type { GalaxySurvey } from "@/model/celestial/galaxy/survey/types"
 
 export interface WorldPopulationParams {
-	world: PopulatedWorld
+	diameterKm: number
+	landCoverage: number
+	habitability: number
 	techLevel: number
 }
 
 export interface HomeworldPopulationsParams {
-	galaxySeed: number
-	packed: PackedGalaxyStars
+	survey: GalaxySurvey
 	capitals: Int32Array
-	colonies: GalaxyColonies
 	techScale: TechScale
 }

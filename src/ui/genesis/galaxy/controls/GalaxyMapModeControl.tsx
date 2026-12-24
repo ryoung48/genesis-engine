@@ -9,10 +9,20 @@ const OPTIONS: ReadonlyArray<{ value: GalaxyMapMode; label: string }> = [
 	{ value: "cultures", label: "Cultures" },
 ]
 
+const STATION_LEGEND = [
+	{ group: "industry", glyph: "△", label: "Mining or fuel" },
+	{ group: "outpost", glyph: "□", label: "Outpost" },
+	{ group: "trade", glyph: "⬡", label: "Trade hub" },
+	{ group: "habitat", glyph: "+", label: "Habitat" },
+	{ group: "independent", glyph: "▽", label: "Independent" },
+	{ group: "pirate", glyph: "×", label: "Pirate haven" },
+] as const
+
 interface GalaxyMapModeControlProps {
 	mode: GalaxyMapMode
 	showCapitalMarkers: boolean
 	showColonyMarkers: boolean
+	showStationMarkers: boolean
 	showSectorBoundaries: boolean
 	onModeChange: (mode: GalaxyMapMode) => void
 }
@@ -21,6 +31,7 @@ export const GalaxyMapModeControl: React.FC<GalaxyMapModeControlProps> = ({
 	mode,
 	showCapitalMarkers,
 	showColonyMarkers,
+	showStationMarkers,
 	showSectorBoundaries,
 	onModeChange,
 }) => (
@@ -62,5 +73,17 @@ export const GalaxyMapModeControl: React.FC<GalaxyMapModeControlProps> = ({
 					)}
 				</div>
 			)}
+		{mode === "nations" && showStationMarkers && (
+			<div
+				className={`${uiTokens.surface.overlay} ${uiTokens.type.controlSm} ${uiTokens.radius.sm} flex items-center gap-3 whitespace-nowrap px-2 py-1`}
+			>
+				{STATION_LEGEND.map(({ group, glyph, label }) => (
+					<span key={group} className="flex items-center gap-1">
+						<span className={uiTokens.text.station[group]}>{glyph}</span>
+						{label}
+					</span>
+				))}
+			</div>
+		)}
 	</div>
 )

@@ -4,6 +4,7 @@ import type {
 	Colony,
 	SectorState,
 } from "@/model/celestial/galaxy/sectors/types"
+import type { GalaxyStations } from "@/model/celestial/galaxy/stations/types"
 
 export interface GalaxyStageTiming {
 	stage: string
@@ -89,6 +90,8 @@ export interface Galaxy {
 	colonies: GalaxyColonies
 	/** People on each nation's homeworld, in nation order. */
 	homeworldPopulation: Float64Array
+	/** Off-world settlements -- see GALAXY_STATIONS.place. */
+	stations: GalaxyStations
 	sectorState: SectorState
 	/** Culture index per system, -1 for edge/boundary systems -- see
 	 * GALAXY_CULTURES.build (mirrors history/sim's province culture pass). */

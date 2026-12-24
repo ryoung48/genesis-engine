@@ -2,11 +2,10 @@ import type {
 	LaneNetwork,
 	TechScale,
 } from "@/model/celestial/galaxy/nations/types"
-import type { PackedGalaxyStars } from "@/model/celestial/galaxy/systems/types"
+import type { GalaxySurvey } from "@/model/celestial/galaxy/survey/types"
 
 export interface PlaceColoniesParams extends LaneNetwork {
-	galaxySeed: number
-	packed: PackedGalaxyStars
+	survey: GalaxySurvey
 	ownership: Int32Array
 	capitals: Int32Array
 	techScale: TechScale
@@ -15,21 +14,6 @@ export interface PlaceColoniesParams extends LaneNetwork {
 export interface MeasureCapitalLanesParams extends LaneNetwork {
 	ownership: Int32Array
 	capitals: Int32Array
-}
-
-export interface SurveySystemParams {
-	galaxySeed: number
-	packed: PackedGalaxyStars
-	systemIndex: number
-	isCapital: boolean
-}
-
-export interface SystemSurvey {
-	starIndex: number
-	bodyIndex: number
-	moonIndex: number
-	habitability: number
-	hasRichBelt: boolean
 }
 
 export interface GalaxyColonies {

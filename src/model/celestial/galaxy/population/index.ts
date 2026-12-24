@@ -3,7 +3,6 @@ import type {
 	HomeworldPopulationsParams,
 	WorldPopulationParams,
 } from "@/model/celestial/galaxy/population/types"
-import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 
@@ -16,14 +15,17 @@ const EARTH_LAND_COVERAGE = 0.3
 const EARTH_HABITABILITY = 10
 const MIN_HABITABILITY = 1
 
-function ofWorld({ world, techLevel }: WorldPopulationParams): number {
+function ofWorld({
+	diameterKm,
+	landCoverage,
+	habitability,
+	techLevel,
+}: WorldPopulationParams): number {
 	const landArea =
-		((world.diameterKm / ORBIT_BODY.earthDiameterKm) ** 2 *
-			world.landCoverage) /
+		((diameterKm / ORBIT_BODY.earthDiameterKm) ** 2 * landCoverage) /
 		EARTH_LAND_COVERAGE
 	const climateQuality =
-		Math.max(MIN_HABITABILITY, world.habitability?.code ?? 0) /
-		EARTH_HABITABILITY
+		Math.max(MIN_HABITABILITY, habitability) / EARTH_HABITABILITY
 	return (
 		TECH_LEVEL.worldPopulation({ leaderLevel: techLevel }) *
 		landArea *
@@ -32,24 +34,19 @@ function ofWorld({ world, techLevel }: WorldPopulationParams): number {
 }
 
 function ofHomeworlds({
-	galaxySeed,
-	packed,
+	survey,
 	capitals,
-	colonies,
 	techScale,
 }: HomeworldPopulationsParams): Float64Array {
 	const techLevel = TECH_LEVELS[techScale]
-	return Float64Array.from(capitals, (systemIndex, nation) => {
-		const { stars } = GALAXY_SYSTEMS.generate({
-			galaxySeed,
-			systemIndex,
-			isCapital: true,
-			packed,
-			skipNaming: true,
+	return Float64Array.from(capitals, (system) => {
+		const row = survey.row[system]!
+		return ofWorld({
+			diameterKm: survey.diameterKm[row]!,
+			landCoverage: survey.landCoverage[row]!,
+			habitability: survey.habitability[row]!,
+			techLevel,
 		})
-		const world =
-			stars[colonies.starIndex[nation]!]!.bodies[colonies.bodyIndex[nation]!]!
-		return ofWorld({ world, techLevel })
 	})
 }
 
