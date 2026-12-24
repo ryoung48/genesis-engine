@@ -53,8 +53,8 @@ float coastWaves(vec2 page, float convergence) {
 	float cell = floor(x);
 	float along = x - cell;
 	if (waveHash(row, cell, 2.0) < ${glsl(style.missing)}) return 0.0;
-	float start = 0.04 + 0.3 * waveHash(row, cell, 3.0);
-	float end = 0.96 - 0.3 * waveHash(row, cell, 4.0);
+	float start = 0.04 + 0.2 * waveHash(row, cell, 3.0);
+	float end = 0.98 - 0.2 * waveHash(row, cell, 4.0);
 	float bend = sin(6.2832 * (along * 1.2 + waveHash(row, cell, 5.0)));
 	float tilt = (along - 0.5) * (waveHash(row, cell, 6.0) - 0.5) * 2.0;
 	float line = height * (row + 0.5 + ${glsl(style.wobble)} * (0.6 * bend + tilt));
@@ -62,7 +62,7 @@ float coastWaves(vec2 page, float convergence) {
 	float stack = waveHash(floor(row / 4.0), floor(page.x / span), 7.0);
 	float reach = px * mix(${glsl(style.reachPx[0])}, ${glsl(style.reachPx[1])}, 0.55 * stack + 0.45 * waveHash(row, cell, 8.0));
 	float body = smoothstep(start, start + 0.08, along) * (1.0 - smoothstep(end - 0.22, end, along));
-	body *= smoothstep(${glsl(style.gapPx)} * px, ${glsl(style.gapPx + 1.5)} * px, vShoreDistance);
+	body *= smoothstep(${glsl(style.gapPx)} * px, ${glsl(style.gapPx + 1)} * px, vShoreDistance);
 	body *= 1.0 - smoothstep(0.7 * reach, reach, vShoreDistance);
 	float width = ${glsl(style.widthPx)} * px * body * (0.75 + 0.5 * waveHash(row, cell, 9.0));
 	float coverage = clamp((0.5 * width - abs(page.y - line)) / aa + 0.5, 0.0, 1.0);

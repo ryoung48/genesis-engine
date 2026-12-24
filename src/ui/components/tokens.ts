@@ -176,18 +176,18 @@ export const uiTerrainIcons = {
 
 export const uiCoastWaves = {
 	color: "#33261d",
-	ink: 0.8,
-	widthPx: 1.2,
-	rowPx: 3.7,
-	strokePx: 21,
+	ink: 0.88,
+	widthPx: 0.8,
+	rowPx: 2.7,
+	strokePx: 8.5,
 	/** How far a stroke strays up and down from its row, as a share of the row. */
 	wobble: 0.2,
 	/** Clear water between the coast and the first ink. */
-	gapPx: 1.2,
+	gapPx: 0.5,
 	/** Distance from the coast where the longest and shortest strokes end. */
-	reachPx: [11, 27],
+	reachPx: [4.5, 9.5],
 	/** Share of strokes left out. */
-	missing: 0.08,
+	missing: 0.04,
 	/** On the globe, how far strokes may turn from level, as a sine, before they are laid out again. */
 	maxRoll: 0.2,
 } as const
