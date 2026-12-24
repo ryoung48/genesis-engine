@@ -91,6 +91,7 @@ function meanK({
 			luminositySol: seismologyContext.starLuminositySol,
 		}),
 		context: seismologyContext,
+		withTrace: false,
 	})!.climate.temperatureEstimate.mean
 }
 
@@ -171,7 +172,7 @@ function withoutHottestMoon({
 
 // Distance only changes the heat a homeworld gets from its star. When a close
 // or massive moon heats it past the band at any distance, that moon is dropped,
-// as enforceMoonTidalSafety already does for moons that can't survive.
+// as rollSafeMoonEccentricity already does for moons that can't survive.
 function settle(params: SettleHomeworldInput): SystemBody {
 	const settled = moveToTemperateOrbit(params)
 	if (settled) return settled

@@ -30,6 +30,7 @@ import type {
 	SettledBody,
 	SettledWorld,
 	SettleMoonInput,
+	SettleSystemInput,
 	SystemSeismologyInput,
 	WorldClimate,
 } from "@/model/celestial/planet/seismology/types"
@@ -114,6 +115,7 @@ function withTemperatureEstimate(params: {
 // the body and moon seismology passes, and by applySystemSeismology's body
 // reclassify branch.
 function withBiosphere(params: {
+	withTrace: boolean
 	starAgeGyr: number
 	atmosphere?: AtmosphereProfile | null
 	temperatureMeanK: number
@@ -132,6 +134,7 @@ function withBiosphere(params: {
 }): { biosphere: BiosphereProfile; atmosphere?: AtmosphereProfile } {
 	if (params.preset) return { biosphere: params.preset }
 	return BIOSPHERE.get({
+		withTrace: params.withTrace,
 		rng: RNG.createRng({ seed: params.seed }),
 		starAgeGyr: params.starAgeGyr,
 		atmosphere: params.atmosphere,
@@ -158,6 +161,7 @@ function settleClimate({
 	starLuminositySol,
 	seed,
 	preset,
+	withTrace,
 }: SettleClimateInput): WorldClimate {
 	const { temperatureEstimate, hydrosphereCode, hydrosphere } =
 		withTemperatureEstimate({
@@ -177,6 +181,7 @@ function settleClimate({
 			seed,
 		})
 	const { biosphere, atmosphere: convertedAtmosphere } = withBiosphere({
+		withTrace,
 		starAgeGyr,
 		atmosphere: environment.atmosphere,
 		temperatureMeanK: temperatureEstimate.mean,
@@ -203,6 +208,7 @@ function settleBody({
 	body,
 	deviation,
 	context,
+	withTrace,
 }: SettleBodyInput): SettledWorld | null {
 	if (body.group === "asteroid belt") return null
 	const { starAgeGyr, starLuminositySol, spectralClass } = context
@@ -221,6 +227,7 @@ function settleBody({
 	const totalHeating = residualHeating + surfaceTidesHeating
 	const seed = seedForBody(body)
 	const formed = settleClimate({
+		withTrace,
 		world: body,
 		environment: body,
 		orbitalDistanceAU: body.orbitalDistanceAU,
@@ -261,6 +268,7 @@ function settleBody({
 				})
 	const climate = reclassified
 		? settleClimate({
+				withTrace,
 				world: body,
 				environment: reclassified,
 				orbitalDistanceAU: body.orbitalDistanceAU,
@@ -284,6 +292,7 @@ function settleBody({
 		formed,
 		climate,
 		habitability: HABITABILITY.get({
+			withTrace,
 			sizeClass: body.sizeClass,
 			atmosphere: climate.atmosphere,
 			hydrosphereCode: climate.hydrosphereCode,
@@ -304,6 +313,7 @@ function settleMoon({
 	moon,
 	deviation,
 	context,
+	withTrace,
 }: SettleMoonInput): SettledWorld {
 	const { starAgeGyr, starLuminositySol, spectralClass } = context
 	const surfaceTidesHeating =
@@ -353,6 +363,7 @@ function settleMoon({
 	// planet's eccentricity around the star, not the moon's own (much
 	// smaller) eccentricity around the planet.
 	const climate = settleClimate({
+		withTrace,
 		world: moon,
 		environment: reclassified
 			? {
@@ -382,6 +393,7 @@ function settleMoon({
 		formed: climate,
 		climate,
 		habitability: HABITABILITY.get({
+			withTrace,
 			sizeClass,
 			atmosphere: climate.atmosphere,
 			hydrosphereCode: climate.hydrosphereCode,
@@ -402,8 +414,9 @@ function settleMoon({
 
 function settleSystem({
 	bodies,
+	withTrace,
 	...context
-}: SystemSeismologyInput): SettledBody[] {
+}: SettleSystemInput): SettledBody[] {
 	return bodies.map((body) => {
 		const deviation = TEMPERATURE.estimateDeviationFromOrbitalDistance({
 			orbitalDistanceAU: body.orbitalDistanceAU,
@@ -411,9 +424,9 @@ function settleSystem({
 		})
 		return {
 			body,
-			settled: settleBody({ body, deviation, context }),
+			settled: settleBody({ body, deviation, context, withTrace }),
 			moons: body.moons.map((moon) =>
-				settleMoon({ parent: body, moon, deviation, context }),
+				settleMoon({ parent: body, moon, deviation, context, withTrace }),
 			),
 		}
 	})
@@ -585,22 +598,23 @@ function describeMoon({
 
 function applySystemSeismology(params: SystemSeismologyInput): SystemBody[] {
 	const { starAgeGyr, starLuminositySol } = params
-	return settleSystem(params).map(({ body, settled, moons }) =>
-		describeBody({
-			body,
-			settled,
-			moons: moons.map((settledMoon, index) =>
-				describeMoon({
-					parent: body,
-					moon: body.moons[index]!,
-					settled: settledMoon,
-					starAgeGyr,
-					starLuminositySol,
-				}),
-			),
-			starAgeGyr,
-			starLuminositySol,
-		}),
+	return settleSystem({ ...params, withTrace: true }).map(
+		({ body, settled, moons }) =>
+			describeBody({
+				body,
+				settled,
+				moons: moons.map((settledMoon, index) =>
+					describeMoon({
+						parent: body,
+						moon: body.moons[index]!,
+						settled: settledMoon,
+						starAgeGyr,
+						starLuminositySol,
+					}),
+				),
+				starAgeGyr,
+				starLuminositySol,
+			}),
 	)
 }
 

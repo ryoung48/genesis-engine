@@ -278,19 +278,23 @@ const MAX_MOON_ECCENTRICITY_SAFETY_ATTEMPTS = 8
 // moon's orbit geometrically stable; it says nothing about whether that
 // orbit's *tidal heating* would tear the moon apart. Rerolls the cheapest
 // knob (eccentricity, which the heating formula is most sensitive to) a
-// bounded number of times and drops the moon entirely if no safe orbit is
-// found, exactly like galaxy-gen's discard-and-reroll loop.
-function enforceMoonTidalSafety({
+// bounded number of times and returns null (the moon is dropped) if no safe
+// orbit is found, exactly like galaxy-gen's discard-and-reroll loop.
+function rollSafeMoonEccentricity({
 	rng,
 	parentMassKg,
 	parentDiameterKm,
 	moon,
+	densityEarthRelative,
+	eccentricity: rolledEccentricity,
 }: {
 	rng: ReturnType<typeof RNG.createRng>
 	parentMassKg: number
 	parentDiameterKm: number
 	moon: MoonBody
-}): MoonBody | null {
+	densityEarthRelative: number
+	eccentricity: number
+}): number | null {
 	const heatingFor = (eccentricity: number) =>
 		PLANET.computeMoonTidalHeatingRaw({
 			parentMassKg,
@@ -300,9 +304,9 @@ function enforceMoonTidalSafety({
 			semiMajorAxisPlanetDiameters: moon.semiMajorAxisPlanetDiameters ?? 0,
 			orbitalPeriodDays: moon.orbitalPeriodDays,
 			eccentricity,
-			densityEarthRelative: moon.density?.earthRelative ?? 0,
+			densityEarthRelative,
 		})
-	let eccentricity = moon.eccentricity
+	let eccentricity = rolledEccentricity
 	let heating = heatingFor(eccentricity)
 	let attempts = 0
 	while (
@@ -314,7 +318,7 @@ function enforceMoonTidalSafety({
 		attempts += 1
 	}
 	if (heating > PLANET.MAX_SAFE_MOON_TIDAL_HEATING) return null
-	return { ...moon, eccentricity }
+	return eccentricity
 }
 
 export const ENVIRONMENT = {
@@ -324,5 +328,5 @@ export const ENVIRONMENT = {
 	buildBodyEnvironment,
 	buildForcedClassificationEnvironment,
 	buildMoonEnvironment,
-	enforceMoonTidalSafety,
+	rollSafeMoonEccentricity,
 }

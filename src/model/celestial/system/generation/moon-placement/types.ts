@@ -24,6 +24,8 @@ export interface MoonPlacementInput {
 	/** Inherited unchanged from the parent planet's own impactZone flag -- see
 	 * PLANET.classifyBody's impactZone doc. */
 	impactZone: boolean
+	parentIdx: number
+	withTrace: boolean
 }
 
 export type MoonPlacementResult = MoonBody[]

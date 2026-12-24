@@ -45,12 +45,17 @@ export interface SystemSeismologyInput extends SeismologyContext {
 	bodies: SystemBody[]
 }
 
+export interface SettleSystemInput extends SystemSeismologyInput {
+	withTrace: boolean
+}
+
 export type ClimateEnvironment = Pick<
 	OrbitBody,
 	"atmosphere" | "hydrosphereCode" | "hydrosphere" | "greenhouseFactor"
 >
 
 export interface SettleClimateInput {
+	withTrace: boolean
 	world: SystemBody | MoonBody
 	environment: ClimateEnvironment
 	orbitalDistanceAU: number
@@ -99,12 +104,14 @@ export interface SettledBody {
 }
 
 export interface SettleBodyInput {
+	withTrace: boolean
 	body: SystemBody
 	deviation: number
 	context: SeismologyContext
 }
 
 export interface SettleMoonInput extends SeedForMoonInput {
+	withTrace: boolean
 	deviation: number
 	context: SeismologyContext
 }

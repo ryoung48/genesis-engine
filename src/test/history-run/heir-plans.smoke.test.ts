@@ -194,7 +194,7 @@ it("clips inherited bins, rejects empty windows and enforces the exclusive mater
 		p,
 		dynasty: ruler.dynasty,
 		age: "fresh",
-		rng: { ...constant(0.5), uniform: () => 100 },
+		rng: Object.assign(constant(0.5), { uniform: () => 100 }),
 	})
 	expect(old.deathMs).toBeGreaterThan(state.time)
 })

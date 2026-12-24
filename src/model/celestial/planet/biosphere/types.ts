@@ -8,6 +8,7 @@ import type { SharedRng } from "@/model/shared/random/rng"
 export type { BiosphereProfile }
 
 export interface BiosphereInput {
+	withTrace: boolean
 	rng: SharedRng
 	starAgeGyr: number
 	/** Null/undefined (e.g. an asteroid belt) is treated as vacuum (code 0). */
