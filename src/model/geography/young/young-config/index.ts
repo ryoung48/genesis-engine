@@ -99,6 +99,7 @@ export const YOUNG_CONFIG = {
 		peakFromKm: 260,
 		ringFromKm: 620,
 		peakShare: 0.5,
+		shape: { floorShare: 1, rimLow: 0.35 },
 	},
 	basins: {
 		greatDiameterKm: [4200, 5400],
