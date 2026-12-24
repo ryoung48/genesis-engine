@@ -15,6 +15,7 @@ import type {
 	GalaxyWorkerResponse,
 } from "@/model/celestial/galaxy/worker-protocol/types"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
+import { PLANET } from "@/model/celestial/planet"
 import { STAR } from "@/model/celestial/star"
 import type { HostStarAttributes } from "@/model/celestial/star/types"
 import { SYSTEM_GENERATION } from "@/model/celestial/system/generation"
@@ -402,6 +403,62 @@ describe("Orbit slot -> generated body integration", () => {
 		expect(
 			system.stars[0]!.bodies.filter(({ isMainWorld }) => isMainWorld),
 		).toEqual([expect.objectContaining({ zone: "inner" })])
+	})
+
+	it("settles every capital homeworld on a temperate orbit clear of its neighbours", () => {
+		const galaxySeed = 42
+		const numSystems = 300
+		const packed = GALAXY_SYSTEMS.forceCapitalsMainWorldCapable({
+			galaxySeed,
+			capitalSystemIndices: Int32Array.from(
+				{ length: numSystems },
+				(_, index) => index,
+			),
+			packed: GALAXY_SYSTEMS.buildPackedGalaxyStars({
+				galaxySeed,
+				numSystems,
+				r_edge: new Uint8Array(numSystems),
+			}),
+		})
+		let homeworldCount = 0
+		for (let systemIndex = 0; systemIndex < numSystems; systemIndex++) {
+			const star = GALAXY_SYSTEMS.generate({
+				galaxySeed,
+				systemIndex,
+				isCapital: true,
+				skipNaming: true,
+				packed,
+			}).stars[0]!
+			const homeworld = star.bodies.find(({ isMainWorld }) => isMainWorld)
+			if (!homeworld) continue
+			homeworldCount++
+			const { minK, maxK } = PLANET.temperateBandK
+			expect(homeworld.temperatureEstimate!.mean).toBeGreaterThan(minK)
+			expect(homeworld.temperatureEstimate!.mean).toBeLessThanOrEqual(maxK)
+			expect(homeworld.orbitalDistanceAU).toBeGreaterThanOrEqual(star.mao)
+			expect(homeworld.orbitalPeriodDays).toBeCloseTo(
+				STAR.getKeplerYearYears({
+					orbitalDistanceAU: homeworld.orbitalDistanceAU,
+					massSol: star.massSol,
+				}) * TIME.astronomicalDaysPerYear,
+			)
+			const outerNeighbour = star.bodies.find(
+				(body) =>
+					body.orbitalDistanceAU > homeworld.orbitalDistanceAU &&
+					body.massKg > 0 &&
+					body.beltOfIdx === undefined,
+			)
+			if (!outerNeighbour) continue
+			expect(outerNeighbour.orbitalDistanceAU).toBeGreaterThanOrEqual(
+				ORBIT_BODY.minimumSpacedOrbitAU({
+					innerOrbitalDistanceAU: homeworld.orbitalDistanceAU,
+					innerMassKg: homeworld.massKg,
+					outerMassKg: outerNeighbour.massKg,
+					starMassKg: star.massSol * ORBIT_BODY.solarMassKg,
+				}) * 0.999,
+			)
+		}
+		expect(homeworldCount).toBeGreaterThan(0)
 	})
 
 	it.each([
