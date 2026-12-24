@@ -69,31 +69,53 @@ type SelectionPulse = {
 	startedAt: number
 }
 
-function createWorker(
-	onProgress: (label: string, pct: number) => void,
-	onDone: (galaxy: Galaxy, worlds: PackedWorlds | null) => void,
-	onError: (message: string) => void,
-): Worker {
-	const worker = new Worker(
+type GalaxyWorkerHandle = {
+	worker: Worker
+	busy: boolean
+}
+
+function createWorker(): Worker {
+	return new Worker(
 		new URL(
 			"../../../../model/celestial/galaxy/galaxy.worker.ts",
 			import.meta.url,
 		),
 		{ type: "module" },
 	)
-	worker.onmessage = (event: MessageEvent<GalaxyWorkerResponse>) => {
+}
+
+// An idle worker is reused because its code is already compiled, which makes
+// later galaxies much faster. A busy one can only be cancelled by ending it.
+function idleWorker(current: GalaxyWorkerHandle | null): GalaxyWorkerHandle {
+	if (current && !current.busy) return current
+	current?.worker.terminate()
+	return { worker: createWorker(), busy: false }
+}
+
+function listen({
+	handle,
+	onProgress,
+	onDone,
+	onError,
+}: {
+	handle: GalaxyWorkerHandle
+	onProgress: (label: string, pct: number) => void
+	onDone: (galaxy: Galaxy, worlds: PackedWorlds | null) => void
+	onError: (message: string) => void
+}): void {
+	handle.worker.onmessage = (event: MessageEvent<GalaxyWorkerResponse>) => {
 		const message = event.data
 		if (message.type === "progress") {
 			onProgress(message.label, message.pct)
 			return
 		}
+		handle.busy = false
 		if (message.type === "done") {
 			onDone(message.galaxy, message.worlds)
 			return
 		}
 		onError(message.message)
 	}
-	return worker
 }
 
 function settledWorldAddress({
@@ -193,7 +215,7 @@ export const PortedGalaxyView: React.FC<{
 }> = ({ onOpenSystem }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null)
 	const rendererRef = useRef<GalaxyRenderer | null>(null)
-	const workerRef = useRef<Worker | null>(null)
+	const workerRef = useRef<GalaxyWorkerHandle | null>(null)
 	const galaxyRef = useRef<Galaxy | null>(null)
 	const pointsRef = useRef<ReturnType<typeof buildGalaxyPoints> | null>(null)
 	const lanesRef = useRef<ReturnType<typeof buildGalaxyLanes> | null>(null)
@@ -387,19 +409,21 @@ export const PortedGalaxyView: React.FC<{
 
 	const regenerate = (shapeParams: PortedGalaxyParams) => {
 		const radius = { min: shapeParams.coreRad, max: shapeParams.rad }
-		workerRef.current?.terminate()
+		const handle = idleWorker(workerRef.current)
+		workerRef.current = handle
 		setGenerating(true)
 		setGenerationLabel("Starting...")
 		setGenerationProgress(0)
 		setWorlds(null)
-		console.time("[galaxy] worker create + generate")
-		const worker = createWorker(
-			(label, pct) => {
+		console.time("[galaxy] worker generate")
+		listen({
+			handle,
+			onProgress: (label, pct) => {
 				setGenerationLabel(label)
 				setGenerationProgress(pct)
 			},
-			(nextGalaxy, nextWorlds) => {
-				console.timeEnd("[galaxy] worker create + generate")
+			onDone: (nextGalaxy, nextWorlds) => {
+				console.timeEnd("[galaxy] worker generate")
 				setGenerating(false)
 				setGalaxyState(nextGalaxy)
 				setWorlds(nextWorlds)
@@ -407,13 +431,12 @@ export const PortedGalaxyView: React.FC<{
 				if (rendererRef.current) applyOldGalaxy(rendererRef.current, nextGalaxy)
 				console.timeEnd("[galaxy] applyOldGalaxy (points/lanes build)")
 			},
-			(message) => {
+			onError: (message) => {
 				console.error("Galaxy worker failed", message)
 				setGenerating(false)
 				setGenerationLabel("Failed")
 			},
-		)
-		workerRef.current = worker
+		})
 		const dimensions = { w: radius.max * 4, h: radius.max * 4 }
 		const workerParams: GalaxyParams = {
 			size: systemCount,
@@ -424,7 +447,8 @@ export const PortedGalaxyView: React.FC<{
 			pregenerateAllSystems,
 			...densityWaveShapeFor(shapeParams, radius.max),
 		}
-		worker.postMessage({ type: "generate", params: workerParams })
+		handle.busy = true
+		handle.worker.postMessage({ type: "generate", params: workerParams })
 	}
 
 	const handleGenerate = () => {
@@ -549,7 +573,8 @@ export const PortedGalaxyView: React.FC<{
 			cancelAnimationFrame(clusterFrame)
 			window.removeEventListener("resize", handleResize)
 			ro.disconnect()
-			workerRef.current?.terminate()
+			workerRef.current?.worker.terminate()
+			workerRef.current = null
 			disposeSelectionPulse()
 			if (nationOverlayRef.current) {
 				renderer.scene.remove(nationOverlayRef.current.group)
