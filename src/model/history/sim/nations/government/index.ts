@@ -464,7 +464,7 @@ function fix({
 		)
 	}
 	for (const [nation, root] of colonyRoot.entries())
-		if (root >= 0) types[nation] = types[root]
+		if (root >= 0 && nationColonizer[nation] >= 0) types[nation] = types[root]
 	writeProvinceTypes({ assignment, nationTypes: types, governmentType })
 }
 

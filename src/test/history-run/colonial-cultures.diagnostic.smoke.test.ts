@@ -6,7 +6,7 @@ import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 
 const SEED = Number(process.env.HISTORY_SEED ?? 14963991)
 const POINTS = Number(process.env.HISTORY_POINTS ?? 204000)
-const TECH_LEVELS = (process.env.HISTORY_TECH_LEVEL ?? "4.66,6.2")
+const TECH_LEVELS = (process.env.HISTORY_TECH_LEVEL ?? "4.66,5.64,6.2,7.08,7.8")
 	.split(",")
 	.map(Number)
 const QUANTILES = [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1]
@@ -63,6 +63,8 @@ function measure(techLevel: number) {
 	const inContact = land.filter((p) => isolation(p) === 0)
 	const isolated = land.filter((p) => isolation(p) >= 500)
 	const forks = groups.filter((group) => group.forked)
+	const colony = (p: number) =>
+		(nations.nationColonizer?.[nations.assignment[p]] ?? -1) >= 0
 	return {
 		...base,
 		colonies: true,
@@ -71,7 +73,10 @@ function measure(techLevel: number) {
 		forkCount: forks.length,
 		emptyCultures: cultures.size.filter((size) => size === 0).length,
 		stateProvinces: nations.assignment.filter((nation) => nation >= 0).length,
-		colonyProvinces: land.length,
+		colonyProvinces: land.filter(colony).length,
+		formerColonyProvinces: land.filter((p) => !colony(p)).length,
+		settlerMajorityInColonies: settled.filter(colony).length,
+		settlerMajorityInFormerColonies: settled.filter((p) => !colony(p)).length,
 		uninhabited: land.filter((p) => !(population.population[p] > 0)).length,
 		takeoverShare: settled.length / land.length,
 		takeoverShareIsolated:

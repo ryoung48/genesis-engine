@@ -125,6 +125,9 @@ it("colonises less advanced realms that share no land border", () => {
 		regionAdjList: new Int32Array(0),
 		colonialFraction: 1,
 		olderColonyShare: 1,
+		formerColonizer: new Int32Array(seeds.length).fill(-1),
+		formerFraction: 0,
+		olderFormerShare: 0,
 		newestLandShare: 0,
 		contactYear: new Int32Array(seeds.length),
 		arrivalYear: new Int32Array(seeds.length),
@@ -246,6 +249,9 @@ it("bars tribal realms from colonising and lets them be colonised", () => {
 		regionAdjList: new Int32Array(0),
 		colonialFraction: 1,
 		olderColonyShare: 1,
+		formerColonizer: new Int32Array(seeds.length).fill(-1),
+		formerFraction: 0,
+		olderFormerShare: 0,
 		newestLandShare: 0,
 		contactYear: new Int32Array(seeds.length),
 		arrivalYear: new Int32Array(seeds.length),
@@ -261,6 +267,95 @@ it("bars tribal realms from colonising and lets them be colonised", () => {
 		governmentType: Uint8Array.of(monarchy, chiefdom, chiefdom),
 	})
 	expect(Array.from(nationColonizer)).toEqual([-1, 0, -1])
+})
+
+it("keeps the settlers' homes of former colonies that are now independent", () => {
+	const seeds = Int32Array.from({ length: 8 }, (_, nation) => nation)
+	const size = Int32Array.of(8, 8, 20, 4, 4, 4, 4, 8)
+	const absolute = GOVERNMENT_CATALOG.indexOf("absolute_monarchy")
+	const governmentType = new Uint8Array(seeds.length).fill(absolute)
+	governmentType[6] = GOVERNMENT_CATALOG.indexOf("chiefdom")
+	const relations = (shares: {
+		colonialFraction: number
+		olderFormerShare: number
+	}) => {
+		const colonyRoot = new Int32Array(seeds.length).fill(-1)
+		const nationColonizer = colonyRoot.slice()
+		const formerColonizer = colonyRoot.slice()
+		COLONIAL.assignColonialRelations({
+			seeds,
+			size,
+			assignment: seeds,
+			regionProvince: seeds,
+			// Realm 2 borders inland realm 3. Realms 4 and 7 border each other.
+			regionAdjOffset: Int32Array.of(0, 0, 0, 1, 2, 3, 3, 3, 4),
+			regionAdjList: Int32Array.of(3, 2, 7, 4),
+			olderColonyShare: 1,
+			formerFraction: 1,
+			// Realms 2, 3 and 6 are the newest.
+			newestLandShare: 28 / 60,
+			contactYear: Int32Array.of(0, 0, 100, 100, 0, 0, 100, 0),
+			arrivalYear: new Int32Array(seeds.length),
+			waterAccess: Uint8Array.of(2, 2, 2, 0, 2, 2, 2, 2),
+			// Realm 2 has overtaken every older realm.
+			techLevel: Float32Array.of(7, 6, 7.5, 5, 5, 7, 4, 6.5),
+			provinceSeeds: seeds,
+			r_xyz: Float32Array.from(
+				[0, 0.6, 2, 2.1, 1.1, 3, 2.5, 1.2].flatMap((angle) => [
+					Math.cos(angle),
+					Math.sin(angle),
+					0,
+				]),
+			),
+			maxSpreadRad: 0.3,
+			governmentType,
+			nationColonizer,
+			formerColonizer,
+			colonyRoot,
+			...shares,
+		})
+		return { nationColonizer, formerColonizer, colonyRoot }
+	}
+
+	const newestOnly = relations({ colonialFraction: 0, olderFormerShare: 0 })
+	expect(Array.from(newestOnly.nationColonizer)).toEqual(
+		new Array(seeds.length).fill(-1),
+	)
+	expect(Array.from(newestOnly.formerColonizer)).toEqual([
+		-1, -1, 7, 7, -1, -1, -1, -1,
+	])
+	expect(newestOnly.colonyRoot[3]).toBe(2)
+
+	const government = {
+		seeds,
+		size,
+		assignment: seeds,
+		governmentType: governmentType.slice(),
+		nationColonizer: newestOnly.nationColonizer,
+	}
+	GOVERNMENT.fix({
+		nations: government,
+		colonyRoot: newestOnly.colonyRoot,
+		techLevel: new Float32Array(seeds.length).fill(7),
+		leadingTechLevel: 7.8,
+		seed: SEEDS[0],
+		waterAccess: new Uint8Array(seeds.length).fill(2),
+	})
+	expect(government.governmentType).toEqual(governmentType)
+
+	const older = relations({ colonialFraction: 0, olderFormerShare: 1 })
+	expect(older.formerColonizer[2]).toBe(-1)
+	for (const colonizer of older.formerColonizer)
+		if (colonizer >= 0) expect(older.formerColonizer[colonizer]).toBe(-1)
+	expect(older.formerColonizer.some((colonizer) => colonizer >= 0)).toBe(true)
+
+	const both = relations({ colonialFraction: 0.05, olderFormerShare: 1 })
+	expect(both.nationColonizer.some((colonizer) => colonizer >= 0)).toBe(true)
+	for (const [nation, colonizer] of both.nationColonizer.entries()) {
+		if (colonizer < 0) continue
+		expect(both.formerColonizer[nation]).toBe(-1)
+		expect(both.formerColonizer[colonizer]).toBe(-1)
+	}
 })
 
 it("extends colonies inland under the same overlord and government", () => {
@@ -279,6 +374,9 @@ it("extends colonies inland under the same overlord and government", () => {
 		regionAdjList: Int32Array.of(2, 1, 3, 2),
 		colonialFraction: 1,
 		olderColonyShare: 1,
+		formerColonizer: new Int32Array(seeds.length).fill(-1),
+		formerFraction: 0,
+		olderFormerShare: 0,
 		newestLandShare: 0,
 		contactYear: new Int32Array(seeds.length),
 		arrivalYear: new Int32Array(seeds.length),

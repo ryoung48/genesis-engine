@@ -1,12 +1,12 @@
 # Colonial cultures
 
-Scope: `:history`. At world generation, right after [colonies are assigned](../politics/government-types.md#colonial-land), `COLONIAL_CULTURE.settle` (`src/model/history/sim/culture/colonial`) works out how many settlers each colony province holds and which culture they carry. It overlays the native layers described in [cultures and languages](cultures-and-languages.md). Earth imports and worlds without colonies are unchanged, and nothing spreads or assimilates after the start.
+Scope: `:history`. At world generation, right after [colonies are assigned](../politics/government-types.md#colonial-land), `COLONIAL_CULTURE.settle` (`src/model/history/sim/culture/colonial`) works out how many settlers each colony province holds and which culture they carry. It treats [former colonies](../politics/government-types.md#former-colonies), realms that have since become independent, exactly like live ones, so later eras keep the cultures of earlier settlers. It overlays the native layers described in [cultures and languages](cultures-and-languages.md). Earth imports and worlds without colonies are unchanged, and nothing spreads or assimilates after the start.
 
 Settlers become the majority almost only where the natives were long isolated from the colonizers' diseases, the New World case. Colonies in long contact with the colonizers, the Old World case, keep a native majority. Isolation decides this, not climate alone: Algeria and South Africa had a temperate climate and kept native majorities.
 
 ## Settler share
 
-For province `p` in colony nation `n` of colonizer `c`:
+For province `p` in colony or former colony `n` of colonizer `c`:
 
 ```text
 isolation = max(0, contactYear[p] − arrivalYear[p])
@@ -20,7 +20,7 @@ natives   = survival × population[p] / median inhabited population
 share[p]  = settlers / (settlers + natives)
 ```
 
-`distanceKm` is the shortest path over province seeds from the colonizer's ocean-coastal colony provinces, through its colonies only, so inland colonies are settled through the coast. Procedural provinces are about equal in area, so population stands for density. Native collapse enters only this share: population counts do not change.
+`distanceKm` is the shortest path over province seeds from the ocean-coastal provinces of the colonizer's colonies and former colonies, through those only, so inland colonies are settled through the coast. Procedural provinces are about equal in area, so population stands for density. Native collapse enters only this share: population counts do not change.
 
 | Constant | Value | Basis |
 |---|---|---|
@@ -47,26 +47,40 @@ A fork is a new row after the native cultures:
 
 ## Who holds a province
 
-- **Settler majority** (share above 0.5): the settlers' culture becomes the main one, and the native culture becomes the secondary with weight `1 − share`.
-- **Settler minority**: the native culture stays, and the settlers' culture becomes the secondary with weight `share`. It replaces any border-bleed stripe.
+- **Settler majority** (share above 0.5): the province takes the settlers' culture alone. It has no secondary culture, so the map draws no stripes there.
+- **Settler minority**: the native culture stays, with whatever border stripe it already had. The settlers draw nothing.
 
-Provinces outside colonies keep their culture and stripes. A native culture whose seed province was settled moves its seed to its most populous remaining province. A native culture can lose every province as main culture and live on only as a minority.
+Either way the culture that lost out is kept as data in `colonialCultures.minorityCulture`, next to `settlerShare`. Provinces outside colonies and former colonies keep their culture and stripes. A native culture whose seed province was settled moves its seed to its most populous remaining province. A native culture can lose every province as main culture and live on only as a minority.
 
 **Religion.** Religions are [placed](religions.md) over the native cultures. Settler-majority provinces then take the religion of the colonizer's capital, including where most people still forage: the settlers bring their faith with them rather than convert anyone. The one exception is that a religion keeps the province it was born in, so none disappears. In the measured worlds 99% of settler-majority land holds the colonizer's religion. Natives in minority-settler provinces are not converted.
 
 ## Measurements
 
-Seed 14963991 on the 204k-point world, from `src/test/history-run/colonial-cultures.diagnostic.smoke.test.ts`, which writes `stats/colonial-cultures.json`. These are recorded, not gated.
+Share of state-held land with a settler majority on the 204k-point world, for seeds 14963991, 20251107 and 77031, against the Earth data. "Live colonies only" is the rule before former colonies were added.
 
-| Statistic | TL 4.66 | TL 6.2 |
-|---|---:|---:|
-| Colony provinces (share of state land) | 2,080 (28%) | 3,673 (32%) |
-| Provinces with a settler majority | 58% | 59% |
-| Same, on land isolated 500 years or more | 59% | 66% |
-| Same, on land never isolated | 7% | 10% |
-| Median settler share on land never isolated | 19% | 5% |
-| Forked cultures (all cultures) | 4 (687) | 7 (689) |
-| Native cultures left only as minorities | 25 | 58 |
-| Stage time | 19 ms | 21 ms |
+| Leading TL | Year | Live colonies only | With former colonies | Earth |
+|---:|---:|---:|---:|---:|
+| 5.64 | 1836 | 5, 3, 7% | 21, 14, 18% | 24% |
+| 6.2 | 1914 | 4, 2, 1% | 24, 22, 17% | 27% |
+| 7.08 | 1975 | 2, 2, 2% | 31, 33, 30% | 26% |
+| 7.8 | 2025 | 0, 0, 1% | 36, 26, 25% | 26% |
+
+The Earth column is `python scripts/measure-eu4-colonies.py`: land whose EU4 province culture became a western European one after 1402, over all state-held land. It counts a province by its one main culture, so mixed Latin American provinces count as settled. It is a comparison, not a calibration target: no settler constant was fitted to it.
+
+Former colonies hold 25–26%, 30–37%, 47–65% and 47–67% of state land in those four rows, against table values of 23, 35, 61 and 64%.
+
+Seed 14963991 in more detail, from `src/test/history-run/colonial-cultures.diagnostic.smoke.test.ts`, which writes `stats/colonial-cultures.json`. Rows from "settler majority" down cover colonies and former colonies together. All of this is recorded, not gated.
+
+| Statistic | TL 4.66 | TL 5.64 | TL 6.2 | TL 7.08 | TL 7.8 |
+|---|---:|---:|---:|---:|---:|
+| Colony provinces | 1,452 | 1,671 | 1,542 | 589 | 127 |
+| Former colony provinces | 0 | 2,636 | 3,463 | 7,460 | 7,644 |
+| Provinces with a settler majority | 48% | 49% | 55% | 44% | 53% |
+| Same, on land isolated 500 years or more | 51% | 60% | 66% | 49% | 57% |
+| Same, on land never isolated | 0% | 8% | 14% | 12% | 22% |
+| Forked cultures (all cultures) | 13 (695) | 11 (695) | 18 (700) | 40 (722) | 36 (717) |
+| Native cultures left only as minorities | 11 | 34 | 48 | 52 | 100 |
+| Settler-majority land with the colonizer's religion | 99% | 99% | 99% | 99% | 99% |
+| Stage time | 11 ms | 24 ms | 21 ms | 10 ms | 12 ms |
 
 `src/test/history-run/colonial-cultures.smoke.test.ts` checks the rules on small synthetic colonies.
