@@ -279,6 +279,7 @@ export const GenesisView: React.FC<{
 		setShowQuakes,
 		setShowLandforms,
 		setShowTerrainIcons,
+		setShowParchment,
 		setTradeGoodsView,
 		setTradeFlowsView,
 		setShowTradeFlows,
@@ -322,6 +323,7 @@ export const GenesisView: React.FC<{
 		showQuakes,
 		showLandforms,
 		showTerrainIcons,
+		showParchment,
 		tradeGoodsView,
 		tradeFlowsView,
 		showTradeFlows,
@@ -1425,6 +1427,10 @@ export const GenesisView: React.FC<{
 	useEffect(() => {
 		sceneRef.current?.setTerrainIcons(terrainIconSites)
 	}, [terrainIconSites])
+
+	useEffect(() => {
+		sceneRef.current?.setParchmentVisible(showParchment)
+	}, [showParchment])
 
 	const armiesShown = showArmies && !!world && !world.isEarthImport
 	const campaignGeometry = useMemo(
@@ -2792,6 +2798,8 @@ export const GenesisView: React.FC<{
 								setShowLandforms={setShowLandforms}
 								showTerrainIcons={showTerrainIcons}
 								setShowTerrainIcons={setShowTerrainIcons}
+								showParchment={showParchment}
+								setShowParchment={setShowParchment}
 								showHolySites={showHolySites}
 								setShowHolySites={setShowHolySites}
 								exportWidthPreset={exportWidthPreset}

@@ -3,6 +3,7 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { CONTOURS } from "@/ui/genesis/renderer/contours"
 import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import { PAPER } from "@/ui/genesis/renderer/paper"
 import { SURFACE_LIGHTING_GLSL } from "@/ui/genesis/renderer/surface-lighting"
 import {
 	computeMapGeometryArrays,
@@ -81,7 +82,9 @@ export function buildTerrainMesh(
 		vertexColors: true,
 		dithering: true,
 	})
+	const paperStyle = PAPER.uniform(material)
 	material.onBeforeCompile = (shader) => {
+		shader.uniforms.uPaperStyle = paperStyle
 		// Normals now come from the geometry's own (properly smoothed)
 		// "normal" attribute — no need to fake one from raw position here.
 		shader.vertexShader = shader.vertexShader.replace(
@@ -91,7 +94,9 @@ export function buildTerrainMesh(
 			varying vec3 vOccColor;
 			varying float vOccMask;
 			varying vec3 vWorldPos;
+			${PAPER.vertexDeclarations}
 			void main() {
+				vPaper = paper;
 				vOccColor = occColor;
 				vOccMask = occMask;
 				vWorldPos = position;`,
@@ -101,28 +106,32 @@ export function buildTerrainMesh(
 			`varying vec3 vOccColor;
 			varying float vOccMask;
 			varying vec3 vWorldPos;
+			${PAPER.fragmentDeclarations}
 			void main() {`,
 		)
 		shader.fragmentShader = shader.fragmentShader.replace(
 			"#include <color_fragment>",
 			`#include <color_fragment>
+			vec3 paperPoint = normalize(vWorldPos);
+			vec3 occupied = paperTint(vOccColor, paperPoint);
+			diffuseColor.rgb = paperSurface(diffuseColor.rgb, paperPoint);
 			if (vOccMask > 0.5) {
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
 				if (vOccMask > 2.5) {
 					float stripe = fract((lon + lat) * 100.0);
 					if (stripe < 0.5) {
-						diffuseColor.rgb = mix(diffuseColor.rgb, vOccColor, vOccMask > 3.5 ? 0.45 : 1.0);
+						diffuseColor.rgb = mix(diffuseColor.rgb, occupied, vOccMask > 3.5 ? 0.45 : 1.0);
 					}
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vec2(lon, lat) * 80.0) - 0.5;
 					if (dot(cell, cell) < 0.09) {
-						diffuseColor.rgb = vOccColor;
+						diffuseColor.rgb = occupied;
 					}
 				} else {
 					float stripe = fract((lon + lat) * 100.0);
 					if (stripe > 0.25 && stripe < 0.75) {
-						diffuseColor.rgb = vOccColor;
+						diffuseColor.rgb = occupied;
 					}
 				}
 			}`,
@@ -208,7 +217,9 @@ export function buildMapMesh(
 			varying float vOccMask;
 			varying vec2 vWorldPos;
 			varying vec2 vLonLat;
+			${PAPER.vertexDeclarations}
 			void main() {
+				vPaper = paper;
 				vColor = color;
 				vOccColor = occColor;
 				vOccMask = occMask;
@@ -224,6 +235,7 @@ export function buildMapMesh(
 			varying float vOccMask;
 			varying vec2 vWorldPos;
 			varying vec2 vLonLat;
+			${PAPER.fragmentDeclarations}
 			void main() {
 				float cosLat = cos(vLonLat.y);
 				vec3 surfaceNormal = vec3(
@@ -232,28 +244,30 @@ export function buildMapMesh(
 					sin(vLonLat.y)
 				);
 				vec3 light = surfaceLight(sunlightAt(surfaceNormal));
-				vec3 baseColor = vColor;
+				vec3 baseColor = paperSurface(vColor, surfaceNormal);
+				vec3 occupied = paperTint(vOccColor, surfaceNormal);
 				vec3 finalColor = baseColor * light;
 				if (vOccMask > 2.5) {
 					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
 					if (stripe < 0.5) {
-						finalColor = mix(baseColor, vOccColor, vOccMask > 3.5 ? 0.45 : 1.0) * light;
+						finalColor = mix(baseColor, occupied, vOccMask > 3.5 ? 0.45 : 1.0) * light;
 					}
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vWorldPos * 120.0) - 0.5;
 					if (dot(cell, cell) < 0.09) {
-						finalColor = vOccColor * light;
+						finalColor = occupied * light;
 					}
 				} else if (vOccMask > 0.5) {
 					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
 					if (stripe > 0.25 && stripe < 0.75) {
-						finalColor = vOccColor * light;
+						finalColor = occupied * light;
 					}
 				}
 				gl_FragColor = linearToOutputTexel(vec4(finalColor, 1.0));
 			}
 		`,
 	})
+	material.uniforms.uPaperStyle = PAPER.uniform(material)
 
 	CONTOURS.attach({
 		material,

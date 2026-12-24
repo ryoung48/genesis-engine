@@ -219,6 +219,7 @@ export function buildGenesisSceneSetup(
 		currentMapCenterLongitudeDeg: 0,
 		currentMapProjectionLatitudeDeg: 0,
 		contours: { visible: false, field: "elevation" },
+		parchmentVisible: false,
 		elevationVisible: true,
 		riverMaterials: [],
 		globeCoastlineOverlay: null,

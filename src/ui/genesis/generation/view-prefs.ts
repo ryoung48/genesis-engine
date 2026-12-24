@@ -66,6 +66,7 @@ export interface StoredViewPrefs {
 	showQuakes: boolean
 	showLandforms: boolean
 	showTerrainIcons: boolean
+	showParchment: boolean
 	showHolySites: boolean
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
@@ -271,6 +272,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showQuakes: false,
 	showLandforms: false,
 	showTerrainIcons: false,
+	showParchment: false,
 	showHolySites: false,
 	depositsView: DEPOSITS_VIEW.defaultView,
 	tradeGoodsView: TRADE_GOODS_VIEW.defaultView,
@@ -488,6 +490,10 @@ export function parseStoredViewPrefs(
 			showTerrainIcons: readBoolean(
 				parsed.showTerrainIcons,
 				DEFAULT_VIEW_PREFS.showTerrainIcons,
+			),
+			showParchment: readBoolean(
+				parsed.showParchment,
+				DEFAULT_VIEW_PREFS.showParchment,
 			),
 			showHolySites: readBoolean(
 				parsed.showHolySites,

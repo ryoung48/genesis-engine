@@ -1,3 +1,4 @@
+import { uiParchment } from "@/ui/components/tokens"
 import {
 	buildCoastlineGlobeLines,
 	buildCoastlineMapLines,
@@ -74,6 +75,9 @@ export function createCoastlineController(
 		// default Object3D.clone() behavior for Mesh-derived objects), so
 		// updating it here also updates both slide clones.
 		ctx.coastlineMaterials = [globeLines.material, mapLines.material]
+		if (ctx.parchmentVisible)
+			for (const material of ctx.coastlineMaterials)
+				material.color.set(uiParchment.coastline)
 		deps.updateOverlayVisibility()
 	}
 

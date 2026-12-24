@@ -17,6 +17,7 @@ import {
 	buildMapMesh,
 	buildTerrainMesh,
 } from "@/ui/genesis/renderer/mesh-builders"
+import { PAPER } from "@/ui/genesis/renderer/paper"
 import { TERRAIN_PREVIEW } from "@/ui/genesis/renderer/terrain-preview"
 import type {
 	GenesisHoverInfo,
@@ -217,6 +218,38 @@ export function createTerrainController(
 		deps.requestRender()
 	}
 
+	function syncPaper() {
+		const { currentWorld: world, parchmentVisible } = ctx
+		if (!world) return
+		const surface = isColoredTerrainMode(ctx.currentColorMode)
+			? "surface"
+			: "tint"
+		const style = parchmentVisible ? surface : "off"
+		if (ctx.terrainMesh)
+			PAPER.setStyle({
+				mesh: ctx.terrainMesh,
+				world,
+				faceToRegion: ctx.terrainFaceToRegion,
+				style,
+			})
+		if (ctx.mapMesh)
+			PAPER.setStyle({
+				mesh: ctx.mapMesh,
+				world,
+				faceToRegion: ctx.mapFaceToRegion,
+				style,
+			})
+	}
+
+	function setParchmentVisible(visible: boolean) {
+		if (ctx.parchmentVisible === visible) return
+		ctx.parchmentVisible = visible
+		syncPaper()
+		// Coastlines and rivers switch between their usual colours and ink.
+		deps.rebuildOverlays()
+		deps.requestRender()
+	}
+
 	function showTerrainPreview(prepared: PreparedGeometry) {
 		updateWorld(null)
 		const preview = TERRAIN_PREVIEW.create(prepared)
@@ -255,6 +288,7 @@ export function createTerrainController(
 		ctx.mapMesh = mapBuild.mesh
 		ctx.mapFaceToRegion = mapBuild.faceToRegion
 		setContours(ctx.contours)
+		syncPaper()
 		ctx.globeGroup.add(ctx.terrainMesh)
 		ctx.scene.add(ctx.mapMesh)
 		ctx.clouds.mapRotation.copy(
@@ -287,6 +321,7 @@ export function createTerrainController(
 	}
 
 	function refreshMeshColors() {
+		syncPaper()
 		if (ctx.currentRegionColors) {
 			if (!recolorMeshesInPlace()) rebuildTerrain()
 			else deps.requestRender()
@@ -378,5 +413,6 @@ export function createTerrainController(
 		setDisplayColors,
 		setOccupationOverlay,
 		setContours,
+		setParchmentVisible,
 	}
 }

@@ -164,6 +164,23 @@ export const uiTerrainIcons = {
 	renderOrder: 3,
 } as const
 
+export const uiParchment = {
+	land: "#bcb098",
+	highland: "#8d7b61",
+	shallows: "#9da092",
+	deep: "#777c74",
+	/** Paper that other map colours are laid over. */
+	tint: "#e2d5b9",
+	tintSaturation: 0.86,
+	/** How much of the ordinary terrain colour still shows through. */
+	colorTrace: 0.06,
+	shoreShade: 0.22,
+	stain: 0.34,
+	grain: 0.2,
+	coastline: "#35241a",
+	river: "#4d5552",
+} as const
+
 export const uiTradeFlows = {
 	lineMinPx: 0.6,
 	lineGrowthPx: 2.2,

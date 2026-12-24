@@ -387,6 +387,7 @@ export interface GenesisScene {
 	setAtmospherePressure(pressureBar: number): void
 	setClouds(display: CloudDisplay): void
 	setContours(contours: ContourDisplay): void
+	setParchmentVisible(visible: boolean): void
 	setCoastlineOverlayVisible(visible: boolean): void
 	setFullAmbient(enabled: boolean): void
 	focusOnProvince(provinceId: number, opts?: FocusOnProvinceOptions): void

@@ -1,3 +1,4 @@
+import { uiParchment } from "@/ui/components/tokens"
 import { disposeGroup, disposeObject3D } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
@@ -78,6 +79,9 @@ export function createRiversWindController(
 			ctx.riversVisible,
 			ctx.currentViewMode,
 		)
+		if (ctx.parchmentVisible && !ctx.riverData.byRegime)
+			for (const material of ctx.riverMaterials)
+				material.color.set(uiParchment.river)
 		ctx.globeGroup.add(ctx.globeRivers)
 		addMapSlideClones(ctx.mapRivers)
 		ctx.scene.add(ctx.mapRivers)

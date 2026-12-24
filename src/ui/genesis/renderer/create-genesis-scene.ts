@@ -74,6 +74,7 @@ export function createGenesisScene(
 		setDisplayColors,
 		setOccupationOverlay,
 		setContours,
+		setParchmentVisible,
 		showTerrainPreview,
 	} = createTerrainController(context, {
 		rebuildOverlays: () => rebuildOverlays(),
@@ -480,6 +481,7 @@ export function createGenesisScene(
 		setNationOccupationStripeColorForRawId,
 		setOccupationOverlay,
 		setContours,
+		setParchmentVisible,
 		setHoveredRegion,
 		setNationBordersVisible,
 		setEarthHistoryNationOverride,
