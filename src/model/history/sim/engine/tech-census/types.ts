@@ -14,6 +14,7 @@ export interface CensusTarget {
 	>
 	population: Float32Array
 	sovereign: Int32Array
+	foraging: Uint8Array
 	urbanPopulation: Float32Array
 	development: Float32Array
 }

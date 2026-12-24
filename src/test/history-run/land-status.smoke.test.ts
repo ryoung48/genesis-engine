@@ -6,6 +6,7 @@ import { JOURNAL } from "@/model/history/sim/engine/journal"
 import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
+import { FORAGER_LIMIT } from "@/model/history/sim/forager-limit"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
 import { MIGRATION } from "@/model/society/migration"
@@ -169,8 +170,33 @@ describe("state emergence", () => {
 		const before = Uint8Array.from(engine.uninhabited)
 		engine.land.habitable = Math.round(engine.land.habitable * 1.3)
 		const start = Math.round(engine.time / STATE.yearMs)
+		const unheld = Uint8Array.from(engine.stateless)
 		stepTo(engine, start + 1)
 		expect(engine.land.counters.absorptions).toBeGreaterThan(0)
+		const { areaKm2, foraging } = engine.land
+		const realms = new Map<
+			number,
+			{ foragerKm2: number; agrarianKm2: number; absorbed: boolean }
+		>()
+		for (let p = 0; p < engine.P; p++) {
+			if (!held(engine, p)) continue
+			const nation = engine.sovereignCurrent[p]
+			const land = realms.get(nation) ?? {
+				foragerKm2: 0,
+				agrarianKm2: 0,
+				absorbed: false,
+			}
+			if (foraging[p]) land.foragerKm2 += areaKm2[p]
+			else land.agrarianKm2 += areaKm2[p]
+			if (unheld[p] && foraging[p]) land.absorbed = true
+			realms.set(nation, land)
+		}
+		const grown = [...realms.values()].filter((land) => land.absorbed)
+		expect(grown.length).toBeGreaterThan(0)
+		for (const land of grown)
+			expect(
+				FORAGER_LIMIT.allows({ ...land, leaderLevel: engine.leaderLevel }),
+			).toBe(true)
 		expect(engine.land.counters.absorptionViolations).toBe(0)
 		for (let p = 0; p < engine.P; p++)
 			if (before[p] && engine.settledYear[p] > start + 1) {

@@ -110,6 +110,7 @@ function bestClaim({
 	noise,
 	maxSpreadRad,
 	sharedBorderWeight,
+	accepts,
 }: BestClaimParams): number {
 	let best = -1
 	let bestScore = -Infinity
@@ -118,6 +119,7 @@ function bestClaim({
 			frontier.delete(candidate)
 			continue
 		}
+		if (!accepts(candidate)) continue
 		let sharedBorder = 0
 		for (
 			let j = adjOffset[candidate], jEnd = adjOffset[candidate + 1];

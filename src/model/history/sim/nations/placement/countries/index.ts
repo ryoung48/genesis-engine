@@ -1,7 +1,10 @@
 import type {
 	PlaceCountriesParams,
 	PlacedCountries,
+	SharePocketParams,
 } from "@/model/history/sim/nations/placement/countries/types"
+import { PLACEMENT_FORAGER_LAND } from "@/model/history/sim/nations/placement/forager-land"
+import type { RealmLandParams } from "@/model/history/sim/nations/placement/forager-land/types"
 import { PLACEMENT_FRONTIER } from "@/model/history/sim/nations/placement/frontier"
 import { TITLE_CLAIM } from "@/model/history/sim/nations/title-claim"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
@@ -11,8 +14,63 @@ import { SimplexNoise } from "@/model/shared/math/simplex-noise"
 // exists; this outweighs any placement score, which stays within a few units.
 // When every neighbour would cross a bucket edge, the pocket founds its own
 // realm if it has an eligible capital and otherwise joins the largest
-// neighbour, where a few extra provinces move the size profile least.
+// neighbour, where a few extra provinces move the size profile least. A pocket
+// its new owner has no room for under the forager limit is shared out instead.
 const BUCKET_CROSSING_PENALTY = 1000
+
+// Hands a pocket out one province at a time, each to the realm it lies closest
+// to for that realm's size. Land no neighbour has room for stays unassigned.
+function sharePocket({
+	members,
+	provinces,
+	assignment,
+	seeds,
+	sizes,
+	r_xyz,
+	foragerLand,
+	claim,
+}: SharePocketParams): void {
+	const { adjOffset, adjList } = provinces
+	const open = new Set(members)
+	const border = new Set(
+		members.filter((p) => {
+			for (let j = adjOffset[p]; j < adjOffset[p + 1]; j++)
+				if (assignment[adjList[j]] >= 0) return true
+			return false
+		}),
+	)
+	for (;;) {
+		let nearest = Infinity
+		let taken = -1
+		let recipient = -1
+		for (const province of border)
+			for (let j = adjOffset[province]; j < adjOffset[province + 1]; j++) {
+				const nation = assignment[adjList[j]]
+				if (nation < 0) continue
+				const reach =
+					PLACEMENT_FRONTIER.provinceSeedDistance({
+						aProvince: seeds[nation],
+						bProvince: province,
+						provinceSeeds: provinces.seeds,
+						r_xyz,
+					}) / Math.sqrt(sizes[nation] + 1)
+				if (
+					reach < nearest &&
+					foragerLand.fitsWith({ nation, provinces: [province] })
+				) {
+					nearest = reach
+					taken = province
+					recipient = nation
+				}
+			}
+		if (taken < 0) return
+		claim({ nation: recipient, provinces: [taken] })
+		open.delete(taken)
+		border.delete(taken)
+		for (let j = adjOffset[taken]; j < adjOffset[taken + 1]; j++)
+			if (open.has(adjList[j])) border.add(adjList[j])
+	}
+}
 
 function placeCountries({
 	provinces,
@@ -28,6 +86,7 @@ function placeCountries({
 	targetAreasKm2,
 	policy,
 	agrarian,
+	leaderLevel,
 }: PlaceCountriesParams): PlacedCountries {
 	const provinceCount = provinces.count
 	const active = baseActive
@@ -44,6 +103,11 @@ function placeCountries({
 	const seeds: number[] = []
 	const sizes: number[] = []
 	const claimedArea: number[] = []
+	const foragerLand = PLACEMENT_FORAGER_LAND.track({
+		provinces,
+		agrarian,
+		leaderLevel,
+	})
 	let assigned = 0
 
 	for (let targetIdx = 0; targetIdx < targets.length; targetIdx++) {
@@ -73,7 +137,7 @@ function placeCountries({
 		if (seedProvince < 0) continue
 
 		const nation = seeds.length
-		const seedUnit = TITLE_CLAIM.unitFor({
+		const homeUnit = TITLE_CLAIM.unitFor({
 			titles: policy.titles,
 			members: policy.titleMembers,
 			provinceCount,
@@ -81,6 +145,12 @@ function placeCountries({
 			province: seedProvince,
 			remaining: target,
 		})
+		const seedUnit = foragerLand.fitsWith({
+			nation,
+			provinces: homeUnit.provinces,
+		})
+			? homeUnit
+			: { provinces: [seedProvince], title: -1 }
 		const seat =
 			seedUnit.title >= 0 ? policy.titles.seat[seedUnit.title] : seedProvince
 		const root = PLACEMENT_FRONTIER.capitalEligible({
@@ -95,6 +165,7 @@ function placeCountries({
 
 		const frontier = new Set<number>()
 		const claimUnit = (unit: number[]) => {
+			foragerLand.claim({ nation, provinces: unit })
 			for (const province of unit) {
 				claimedArea[nation] += provinces.areaKm2?.[province] ?? 0
 				PLACEMENT_FRONTIER.claimProvinceDynamic({
@@ -133,17 +204,20 @@ function placeCountries({
 				noise,
 				maxSpreadRad,
 				sharedBorderWeight: PLACEMENT_FRONTIER.sharedBorderWeight,
+				accepts: (province) =>
+					foragerLand.fitsWith({ nation, provinces: [province] }),
 			})
 			if (claim < 0) break
+			const unit = TITLE_CLAIM.unitFor({
+				titles: policy.titles,
+				members: policy.titleMembers,
+				provinceCount,
+				assignment,
+				province: claim,
+				remaining: Math.max(1, target - sizes[nation]),
+			}).provinces
 			claimUnit(
-				TITLE_CLAIM.unitFor({
-					titles: policy.titles,
-					members: policy.titleMembers,
-					provinceCount,
-					assignment,
-					province: claim,
-					remaining: Math.max(1, target - sizes[nation]),
-				}).provinces,
+				foragerLand.fitsWith({ nation, provinces: unit }) ? unit : [claim],
 			)
 		}
 
@@ -172,6 +246,14 @@ function placeCountries({
 			if (cid >= 0) componentMembers[cid].push(p)
 		}
 
+		const join = ({ nation, provinces: joining }: RealmLandParams) => {
+			foragerLand.claim({ nation, provinces: joining })
+			for (const p of joining) {
+				assignment[p] = nation
+				claimedArea[nation] += provinces.areaKm2?.[p] ?? 0
+			}
+			sizes[nation] += joining.length
+		}
 		for (let cid = 0; cid < componentMembers.length; cid++) {
 			const members = componentMembers[cid]
 			if (members.length === 0) continue
@@ -252,23 +334,31 @@ function placeCountries({
 					: seedProvince < 0
 						? largestNation
 						: -1
-			if (recipient >= 0) {
-				for (let i = 0; i < members.length; i++) {
-					assignment[members[i]] = recipient
-				}
-				sizes[recipient] += members.length
-				claimedArea[recipient] += memberArea
-				assigned += members.length
+			if (recipient < 0 && seedProvince >= 0) {
+				seeds.push(seedProvince)
+				sizes.push(0)
+				claimedArea.push(0)
+			}
+			const holder =
+				recipient >= 0 ? recipient : seedProvince >= 0 ? nation : -1
+			if (
+				holder >= 0 &&
+				foragerLand.fitsWith({ nation: holder, provinces: members })
+			) {
+				join({ nation: holder, provinces: members })
 				continue
 			}
-			if (seedProvince < 0) continue
-			seeds.push(seedProvince)
-			sizes.push(members.length)
-			claimedArea.push(memberArea)
-			for (let i = 0; i < members.length; i++) {
-				assignment[members[i]] = nation
-			}
-			assigned += members.length
+			if (holder === nation) join({ nation, provinces: [seedProvince] })
+			sharePocket({
+				members: members.filter((p) => assignment[p] < 0),
+				provinces,
+				assignment,
+				seeds,
+				sizes,
+				r_xyz,
+				foragerLand,
+				claim: join,
+			})
 		}
 	}
 

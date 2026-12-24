@@ -69,7 +69,7 @@ The uninhabited share is not steered; it is an output of the [arrival field](../
 
 The start settles every province whose arrival year is the start year or earlier. `MIGRATION.heldCore` picks `round(h × settled)` settled provinces as state-held, and the rest of the settled world starts stateless. `h` and the size weights come from the requested [tech level](../population/tech-levels.md#state-held-land-and-realm-sizes); at the default 2.35 they equal the first row of the target profile. Nations are placed inside that mask with the unchanged placement rules. The in-run target profile is keyed by years since the start.
 
-State land prefers farming and herding. Each settled province's suitability, site score and contact weight are multiplied by `0.05 + 0.95 × share`, where share is the fraction of its people who farm or herd at the start (`FARMING_WAY_OF_LIFE.wayOfLife`). Foraging land is still taken where the target needs it. On the verification world (seed 14963991, 204,000 points) this cut mostly-foraging held provinces from 1,860 to 394, and left 52 of the 5,077 target provinces stateless (1%): pockets with no eligible capital. Every one of the 356 starting capitals is in a province where at least half the people farm or herd (mean 91%), and every realm-size bucket is within 0.015 of the first profile row.
+State land prefers farming and herding. Each settled province's suitability, site score and contact weight are multiplied by `0.05 + 0.95 × share`, where share is the fraction of its people who farm or herd at the start (`FARMING_WAY_OF_LIFE.wayOfLife`). Foraging land is still taken where the target needs it, up to what the [forager limit](#forager-limit) lets each realm hold. On the verification world (seed 14963991, 204,000 points) this cut mostly-foraging held provinces from 1,860 to 394, and left 52 of the 5,077 target provinces stateless (1%): pockets with no eligible capital. Every one of the 356 starting capitals is in a province where at least half the people farm or herd (mean 91%), and every realm-size bucket is within 0.015 of the first profile row.
 
 The held provinces grow from core seeds spread over all settled land, so every landmass gets states and the stateless share sits on the poorest ground of each one:
 
@@ -80,9 +80,30 @@ The held provinces grow from core seeds spread over all settled land, so every l
 
 An earlier version split the count by whether a landmass held a cradle (EU4's 91.6% against 28.0%). That treated land with centuries of contact like land with none, and with one seed per landmass it left large stateless patches of good land, so contact years replaced it.
 
+### Forager limit
+
+A realm may hold at most `max(500,000 km², 1.5 × its farming and herding land)` of foraging land (`FORAGER_LIMIT` in `src/model/history/sim/forager-limit`), so a realm past 500,000 km² of foraging land is at most 60% foraging. A province is foraging when most of its people forage. From leading TL 4.662 (1701) the 1.5 rises, evenly in its logarithm, to 100 at 6.19 (1914), where the limit ends because states hold all settled land.
+
+The limit applies wherever a realm gains land without a war: claims while it is placed, leftover pockets, cuts that split a realm, and absorption. Conquest, inheritance, revolts and vassals are not limited, so forager-heavy realms can still form as history runs. Land no neighbouring realm has room for stays stateless, so a world with little farmland starts below the state-held target. On seed `v5tp7z`, where 81% of settled land is foraging, states start with 35% of settled land instead of 40%.
+
+The values come from Earth. Each generated province of the observed-climate Earth import (the setup of the farming diagnostic, [farming](../population/farming.md)) took its way of life at the date and its owner from the EU4 extended timeline, with colonies as their own tags:
+
+| Date | Settled land that is foraging % | Largest state at least 80% foraging | Largest state at least 50% foraging |
+|---|---:|---|---|
+| 867 | 65 | 0.74 million km² | the same state |
+| 1492 | 54 | 0.90 million km² | Inca, 1.8 million km², 64% |
+| 1701 | 31 | 1.34 million km² | Russia, 12.5 million km², 61% |
+| 1836 | 28 | 0.55 million km² | Russia, 16.4 million km², 55% |
+| 1914 | 25 | 1.17 million km² (Alaska) | Canada, 6.1 million km², 56% |
+
+- **1.5** is Russia in 1701, 61% foraging, the most forager-heavy state over 2 million km² at these dates.
+- **500,000 km²** is a design value, a little under the largest almost wholly foraging states of 476 and 867 (0.64 and 0.74 million km²).
+
+The way-of-life field reads some herding land as foraging (Tibet is 96%), so the measured shares are, if anything, too high.
+
 ## Absorption
 
-`STATEHOOD.run` follows each census (after settlement and the share refresh). While the state-held share of habitable provinces is below `h`, it takes settled stateless land. Each claim is a weighted draw over (realm, adjacent stateless province) with weight `contactShare(year − contact year) × enclosure² × exp(−3 × max(0, stretch − 1))`, so long-contacted land is claimed first. Earth imports have no contact years and use the migration start, which makes the factor a constant. Enclosure is the number of the realm's provinces next to the candidate. Stretch is the distance from the realm's capital to the candidate over `spacing × sqrt((size + 1) / π)`, with spacing the mean distance between adjacent provinces; the factor 3 cuts a claim to 5% at stretch 2. The province joins through the ordinary ownership path (`repartitionNation`), not by array writes. No new states are founded: a world whose settled stateless land has no neighbouring state leaves the shortfall unmet, and the report records it.
+`STATEHOOD.run` follows each census (after settlement and the share refresh). While the state-held share of habitable provinces is below `h`, it takes settled stateless land. Each claim is a weighted draw over (realm, adjacent stateless province) with weight `contactShare(year − contact year) × enclosure² × exp(−3 × max(0, stretch − 1))`, so long-contacted land is claimed first. Earth imports have no contact years and use the migration start, which makes the factor a constant. Enclosure is the number of the realm's provinces next to the candidate. Stretch is the distance from the realm's capital to the candidate over `spacing × sqrt((size + 1) / π)`, with spacing the mean distance between adjacent provinces; the factor 3 cuts a claim to 5% at stretch 2. The province joins through the ordinary ownership path (`repartitionNation`), not by array writes. A realm at its [forager limit](#forager-limit) makes no claim on foraging land. No new states are founded: a world whose settled stateless land has no neighbouring state with room for it leaves the shortfall unmet, and the report records it.
 
 ## Natural brakes on consolidation
 
