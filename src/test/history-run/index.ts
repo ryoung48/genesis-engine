@@ -110,7 +110,7 @@ function build({
 		population,
 		urbanPopulation: generated.urbanPopulation,
 		development: generated.development,
-		provinceGoods: generated.provinceGoods,
+		goodShares: generated.goodShares,
 		startLeader: generated.params.targetTechLevel,
 		farming: generated.farming,
 		coastal: generated.coastal,

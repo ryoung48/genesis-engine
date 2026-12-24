@@ -25,7 +25,7 @@ export interface ProvinceEconomyGood {
 export interface ProvinceEconomyData {
 	settlement: string
 	market: ProvinceWikiLink | null
-	good: ProvinceEconomyGood
+	goods: ProvinceEconomyGood[]
 }
 
 export interface ProvinceWikiData {

@@ -262,8 +262,9 @@ export interface HistoryState {
 	techLevelCurrent: Float32Array
 	startLeader: number
 	farming: FarmingResult | null
-	// Good each province makes, -1 for none; null in fixtures without goods.
-	provinceGoods: Int8Array | null
+	// Province × good, the part of its people who make it; null in fixtures
+	// without goods.
+	goodShares: Float32Array | null
 	migrationWave: Float32Array | null
 	// Bumped at each census; realmCache entries from an older census are stale.
 	censusVersion: number

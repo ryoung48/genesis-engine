@@ -1,6 +1,6 @@
 # Location goods
 
-Every non-desolate land location draws one good that its climate, vegetation and land could yield (`TRADE_GOODS.computeTradeGoods`, stage `Post: trade goods` at the end of `pipelines/post-elevation`). [Province goods](economy/goods.md#how-a-province-gets-its-good) then folds the drawn labels into its 39 goods and picks one per province.
+Every non-desolate land location draws one good that its climate, vegetation and land could yield (`TRADE_GOODS.computeTradeGoods`, stage `Post: trade goods` at the end of `pipelines/post-elevation`). [Trade goods](economy/goods.md#how-a-location-gets-its-good) then adds ores and city crafts, and settles what each location makes.
 
 Where the world has a [deposits layer](deposits/overview.md), ores are left out of the draw and come from the deposits instead: salt, copper, tin, lead, iron, gold, silver, gems, coal, and oil and gas. Only Earth imports still draw them.
 

@@ -1224,11 +1224,11 @@ export function computeRegionColors({
 		return rgb
 	}
 
-	if (colorMode === "tradeGoods" && world.provinceGoods && world.provinces) {
-		const { regionProvince } = world.provinces
+	if (colorMode === "tradeGoods" && world.locationGoods && world.locations) {
+		const { regionLocation } = world.locations
 		const filter = TRADE_GOODS_VIEW.filterIndex(tradeGoodsView)
 		for (let r = 0; r < N; r++) {
-			const good = world.provinceGoods[regionProvince[r]] ?? -1
+			const good = world.locationGoods[regionLocation[r]] ?? -1
 			rgb.set(
 				isOceanRegion(r)
 					? oceanRgb(r)

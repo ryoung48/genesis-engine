@@ -351,7 +351,7 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 	}, [world])
 
 	const tradeGoodsDistribution = useMemo(() => {
-		const goods = world?.provinceGoods
+		const goods = world?.locationGoods
 		if (!goods) return []
 		return GOODS.all
 			.map((good) => ({
@@ -361,7 +361,7 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 			}))
 			.filter(({ count }) => count > 0)
 			.sort((a, b) => a.label.localeCompare(b.label))
-	}, [world?.provinceGoods])
+	}, [world?.locationGoods])
 
 	return {
 		techLevelDistribution,

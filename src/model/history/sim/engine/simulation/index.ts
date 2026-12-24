@@ -87,7 +87,7 @@ function initHistory(params: InitHistoryParams): HistoryState {
 	LAND_SHARES.refresh({ state })
 	state.startLeader = params.startLeader
 	state.farming = params.farming
-	state.provinceGoods = params.provinceGoods?.slice() ?? null
+	state.goodShares = params.goodShares?.slice() ?? null
 
 	// Seed colony dependencies before init passes so subordinate colonies are
 	// excluded from independent diplomacy and subject formation.

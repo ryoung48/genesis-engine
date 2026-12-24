@@ -930,7 +930,7 @@ function createHistoryState({
 		techLevelCurrent: new Float32Array(P),
 		startLeader: 0,
 		farming: null,
-		provinceGoods: null,
+		goodShares: null,
 		migrationWave: population.migrationWave ?? null,
 		censusVersion: 0,
 		realmCache: new Map(),

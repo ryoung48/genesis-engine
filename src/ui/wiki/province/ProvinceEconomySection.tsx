@@ -9,7 +9,7 @@ const GOOD_LABEL = `w-16 shrink-0 ${uiTokens.type.caption} ${uiTokens.text.subtl
 export function ProvinceEconomySection({
 	economy,
 }: ProvinceEconomySectionProps) {
-	const { settlement, good, market } = economy
+	const { settlement, goods, market } = economy
 	return (
 		<div className="space-y-3">
 			<div className={uiTokens.wiki.stats}>
@@ -18,12 +18,19 @@ export function ProvinceEconomySection({
 			</div>
 			<div className={`flex items-baseline gap-2 ${uiTokens.wiki.body}`}>
 				<span className={GOOD_LABEL}>Makes</span>
-				<EntityChip
-					name={good.name}
-					color={good.color}
-					title={good.title}
-					trailing={<span className={uiTokens.text.subtle}>{good.detail}</span>}
-				/>
+				<div className="flex flex-wrap gap-x-3 gap-y-1">
+					{goods.map((good) => (
+						<EntityChip
+							key={good.name}
+							name={good.name}
+							color={good.color}
+							title={good.title}
+							trailing={
+								<span className={uiTokens.text.subtle}>{good.detail}</span>
+							}
+						/>
+					))}
+				</div>
 			</div>
 		</div>
 	)

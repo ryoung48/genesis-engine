@@ -13,12 +13,14 @@ export interface GoodSpec {
 	maxTechLevel: number
 	// Trade goods table labels a location may draw for it.
 	labels: readonly string[]
-	// Labels that name the province only when nothing else is there.
-	fallbackLabels: readonly string[]
 	// Deposits it is mined from.
 	ores: readonly CommodityId[]
 	// Materials a town needs, one of each group; empty for raw goods.
 	inputs: readonly (readonly string[])[]
+	// A craft only great cities make.
+	rare: boolean
+	// A craft that needs an ocean coast.
+	coastal: boolean
 }
 
 export interface Good extends Omit<GoodSpec, "hex" | "inputs"> {

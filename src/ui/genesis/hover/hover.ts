@@ -905,7 +905,7 @@ export function getHoverTradeGood(
 	hoverInfo: HoverInfo | null,
 	world: SerializedGenesisWorld | null,
 ): Good | null {
-	if (!hoverInfo || !world?.provinceGoods || !world.provinces) return null
-	const province = world.provinces.regionProvince[hoverInfo.region]
-	return GOODS.all[world.provinceGoods[province]] ?? null
+	if (!hoverInfo || !world?.locationGoods || !world.locations) return null
+	const location = world.locations.regionLocation[hoverInfo.region]
+	return GOODS.all[world.locationGoods[location]] ?? null
 }

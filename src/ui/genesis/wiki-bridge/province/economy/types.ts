@@ -6,3 +6,8 @@ export interface ProvinceEconomyDescribeParams {
 	getProvinceName: (province: number) => string
 	onSelectProvince: (province: number) => void
 }
+
+export interface ProvinceGoodsParams {
+	world: SerializedGenesisWorld
+	province: number
+}
