@@ -17,10 +17,16 @@ export interface GoodSpec {
 	ores: readonly CommodityId[]
 	// Materials a town needs, one of each group; empty for raw goods.
 	inputs: readonly (readonly string[])[]
+	// Carriage cost over value, against grain's.
+	freight: number
 	// A craft only great cities make.
 	rare: boolean
 	// A craft that needs an ocean coast.
 	coastal: boolean
+	// Everyday food, eaten where it is made before any is traded.
+	food: boolean
+	// Dug or made where it is used, never carried between markets.
+	local: boolean
 }
 
 export interface Good extends Omit<GoodSpec, "hex" | "inputs"> {

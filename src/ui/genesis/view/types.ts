@@ -40,6 +40,7 @@ import type {
 	SocietyMapMode,
 	TitleBorderTier,
 } from "@/ui/genesis/shared/map-modes"
+import type { TradeFlow } from "@/ui/genesis/shared/trade-flows/types"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 
 /** The live `GenesisScene` handle shared by every GenesisView concern hook. */
@@ -341,6 +342,7 @@ export type PathfindingResult = {
 
 export type GenesisSceneSyncInput = {
 	showMarkets: boolean
+	tradeFlows: TradeFlow[] | null
 	getProvinceName: (province: number) => string
 	sceneRef: SceneRef
 	worldForDisplay: SerializedGenesisWorld | null

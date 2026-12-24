@@ -68,6 +68,7 @@ export interface StoredViewPrefs {
 	showHolySites: boolean
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
+	tradeFlowsView: TradeGoodsView
 	showOceanCurrents: boolean
 	showRivers: boolean
 	showRiverRegimes: boolean
@@ -210,6 +211,7 @@ const NATION_MAP_MODES = new Set<NationMapMode>([
 
 const SOCIETY_MAP_MODES = new Set<SocietyMapMode>([
 	"markets",
+	"tradeFlows",
 	"density",
 	"provinceTotal",
 	"nationTotal",
@@ -270,6 +272,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showHolySites: false,
 	depositsView: DEPOSITS_VIEW.defaultView,
 	tradeGoodsView: TRADE_GOODS_VIEW.defaultView,
+	tradeFlowsView: TRADE_GOODS_VIEW.defaultView,
 	showOceanCurrents: false,
 	showRivers: false,
 	showRiverRegimes: false,
@@ -485,6 +488,9 @@ export function parseStoredViewPrefs(
 			tradeGoodsView: TRADE_GOODS_VIEW.isView(parsed.tradeGoodsView)
 				? parsed.tradeGoodsView
 				: DEFAULT_VIEW_PREFS.tradeGoodsView,
+			tradeFlowsView: TRADE_GOODS_VIEW.isView(parsed.tradeFlowsView)
+				? parsed.tradeFlowsView
+				: DEFAULT_VIEW_PREFS.tradeFlowsView,
 			showOceanCurrents: readBoolean(
 				parsed.showOceanCurrents,
 				DEFAULT_VIEW_PREFS.showOceanCurrents,

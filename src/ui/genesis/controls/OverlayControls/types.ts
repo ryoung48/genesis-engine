@@ -71,6 +71,8 @@ export interface OverlayControlsProps {
 	setDepositsView: (v: DepositsView) => void
 	tradeGoodsView: TradeGoodsView
 	setTradeGoodsView: (v: TradeGoodsView) => void
+	tradeFlowsView: TradeGoodsView
+	setTradeFlowsView: (v: TradeGoodsView) => void
 	showOceanCurrents: boolean
 	setShowOceanCurrents: (v: boolean) => void
 	showGrid: boolean
@@ -170,6 +172,8 @@ export interface EconomyModeSectionProps {
 	populationMode: SocietyMapMode
 	tradeGoodsView: TradeGoodsView
 	setTradeGoodsView: (value: TradeGoodsView) => void
+	tradeFlowsView: TradeGoodsView
+	setTradeFlowsView: (value: TradeGoodsView) => void
 }
 
 export interface SwatchDropdownOption<T extends string> {

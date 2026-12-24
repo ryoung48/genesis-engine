@@ -36,6 +36,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		showInfrastructure,
 		showMarkets,
 		showMigrationRoutes,
+		tradeFlows,
 		showElevation,
 		eu4GhslSettlements,
 		labelMode,
@@ -215,6 +216,10 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 				: null,
 		)
 	}, [showMigrationRoutes, worldForDisplay])
+	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
+	useEffect(() => {
+		sceneRef.current?.setTradeFlows(tradeFlows)
+	}, [tradeFlows])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
 		sceneRef.current?.setEu4SettlementsVisible(

@@ -307,6 +307,7 @@ function serializeWorld(
 		observedWind: world.observedWind,
 		observedCurrent: world.observedCurrent,
 		locationGoods: world.locationGoods,
+		goodShares: world.goodShares,
 		...(world.markets ? { markets: world.markets } : {}),
 		settlementRegions: world.settlementRegions,
 		settlementWaterLandmarks: world.settlementWaterLandmarks,
@@ -716,6 +717,7 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 		if (world.population.contactYear) add(world.population.contactYear.buffer)
 	}
 	if (world.locationGoods) add(world.locationGoods.buffer)
+	if (world.goodShares) add(world.goodShares.buffer)
 
 	return Array.from(transfer)
 }
