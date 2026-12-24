@@ -1076,6 +1076,7 @@ function generate({
 	isCapital = false,
 	packed,
 	skipNaming,
+	onSettled,
 }: GalaxySystemParams & { packed?: PackedGalaxyStars }): GalaxySystem {
 	const seed = seedForSystem({ galaxySeed, systemIndex })
 	const previews = packed
@@ -1294,6 +1295,7 @@ function generate({
 						: "procedural",
 					exactHZC: false,
 					skipNaming,
+					onSettled,
 				})
 				const indices = new Map(
 					regionBodies.map((body, offset) => [

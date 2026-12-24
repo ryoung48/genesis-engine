@@ -3,6 +3,7 @@ import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import type {
 	AtmosphereProfile,
 	BiosphereProfile,
+	CloudCoverProfile,
 	OrbitClassification,
 	OrbitGroup,
 	TemperatureEstimate,
@@ -19,11 +20,20 @@ import { MAGNETIC_FIELD } from "@/model/celestial/planet/magnetic-field"
 import { HEATING } from "@/model/celestial/planet/seismology/heating"
 import { RECLASSIFY } from "@/model/celestial/planet/seismology/reclassify"
 import type {
+	DescribeBodyInput,
+	DescribeCloudCoverInput,
+	DescribeMoonInput,
 	SeedForMoonInput,
 	SeismologyProfile,
+	SettleBodyInput,
+	SettleClimateInput,
+	SettledBody,
+	SettledWorld,
+	SettleMoonInput,
+	SystemSeismologyInput,
+	WorldClimate,
 } from "@/model/celestial/planet/seismology/types"
 import { WEATHER } from "@/model/celestial/planet/weather"
-import type { SpectralClass } from "@/model/celestial/star/types"
 import type { SystemBody } from "@/model/celestial/system/types"
 import { RNG } from "@/model/shared/random/rng"
 
@@ -136,30 +146,309 @@ function withBiosphere(params: {
 	})
 }
 
-function withHabitability(params: {
-	sizeClass: number
-	atmosphere?: AtmosphereProfile | null
-	hydrosphereCode: number
-	temperatureMeanK: number
-	temperatureHighK: number
-	temperatureLowK: number
-	gravityG: number
-	tideLockedToStar?: boolean
-	seismologyTotal: number
-	surfaceTidesHeating: number
-	asteroidImpacts?: boolean
-}): BiosphereProfile {
-	return HABITABILITY.get(params)
+function settleClimate({
+	world,
+	environment,
+	orbitalDistanceAU,
+	eccentricity,
+	classification,
+	group,
+	seismologyTotal,
+	starAgeGyr,
+	starLuminositySol,
+	seed,
+	preset,
+}: SettleClimateInput): WorldClimate {
+	const { temperatureEstimate, hydrosphereCode, hydrosphere } =
+		withTemperatureEstimate({
+			starLuminositySol,
+			orbitalDistanceAU,
+			eccentricity,
+			albedo: world.albedo,
+			greenhouseFactor: environment.greenhouseFactor,
+			hydrosphereCode: environment.hydrosphereCode,
+			pressureBar: environment.atmosphere?.pressureBar,
+			axialTiltDeg: world.axialTiltDeg,
+			orbitalPeriodDays: world.orbitalPeriodDays,
+			siderealDayHours: world.siderealDayHours,
+			tideLock: world.tideLock,
+			seismologyTotal,
+			group,
+			seed,
+		})
+	const { biosphere, atmosphere: convertedAtmosphere } = withBiosphere({
+		starAgeGyr,
+		atmosphere: environment.atmosphere,
+		temperatureMeanK: temperatureEstimate.mean,
+		temperatureHighK: temperatureEstimate.high,
+		temperatureLowK: temperatureEstimate.low,
+		hydrosphereCode,
+		classification,
+		impactZone: world.impactZone,
+		isMainWorld: world.isMainWorld,
+		seed,
+		preset,
+		asteroidImpacts: world.asteroidImpacts,
+	})
+	return {
+		temperatureEstimate,
+		hydrosphereCode,
+		hydrosphere: hydrosphere ?? environment.hydrosphere,
+		atmosphere: convertedAtmosphere ?? environment.atmosphere,
+		biosphere,
+	}
 }
 
-function applyBodySeismology(params: {
-	body: SystemBody
-	starAgeGyr: number
-	starLuminositySol: number
-	surfaceTidesHeating: number
-}): SystemBody {
-	const { body, starAgeGyr, starLuminositySol, surfaceTidesHeating } = params
-	if (body.group === "asteroid belt") {
+function settleBody({
+	body,
+	deviation,
+	context,
+}: SettleBodyInput): SettledWorld | null {
+	if (body.group === "asteroid belt") return null
+	const { starAgeGyr, starLuminositySol, spectralClass } = context
+	const surfaceTidesHeating = context.getSurfaceTidesHeatingForBody?.(body) ?? 0
+	const residualHeating = HEATING.computeResidualHeating({
+		sizeClass: body.sizeClass,
+		starAgeGyr,
+		densityEarthRelative: body.density?.earthRelative ?? 0,
+		moonSizeClassTotal: body.moons.reduce(
+			(sum, moon) => sum + (moon.sizeClass ?? 0),
+			0,
+		),
+		isMoon: false,
+		group: body.group,
+	})
+	const totalHeating = residualHeating + surfaceTidesHeating
+	const seed = seedForBody(body)
+	const formed = settleClimate({
+		world: body,
+		environment: body,
+		orbitalDistanceAU: body.orbitalDistanceAU,
+		eccentricity: body.eccentricity,
+		classification: body.classification,
+		group: body.group,
+		seismologyTotal: totalHeating,
+		starAgeGyr,
+		starLuminositySol,
+		seed,
+		preset: body.biosphere,
+	})
+	const zone = TEMPERATURE.zoneFromDeviation(deviation)
+	const classification = RECLASSIFY.nextSeismologyClass({
+		current: body.classification,
+		group: body.group,
+		zone,
+		tidalHeating: 0,
+		totalHeating,
+		seed,
+	})
+	const reclassified =
+		classification === body.classification
+			? null
+			: ENVIRONMENT.buildClassificationEnvironment({
+					rng: RNG.createRng({ seed }),
+					group: body.group,
+					classification,
+					sizeClass: body.sizeClass,
+					zone,
+					deviation,
+					spectralClass,
+					diameterKm: body.diameterKm,
+					massKg: body.massKg,
+					isPrimaryWorld: body.isMainWorld,
+					greenhouseMode: body.isMainWorld ? "estimate" : "roll",
+					starAgeGyr,
+				})
+	const climate = reclassified
+		? settleClimate({
+				world: body,
+				environment: reclassified,
+				orbitalDistanceAU: body.orbitalDistanceAU,
+				eccentricity: body.eccentricity,
+				classification,
+				group: body.group,
+				seismologyTotal: totalHeating,
+				starAgeGyr,
+				starLuminositySol,
+				seed,
+				preset: formed.biosphere,
+			})
+		: formed
+	return {
+		classification,
+		reclassified,
+		residualHeating,
+		tidalHeating: 0,
+		surfaceTidesHeating,
+		totalHeating,
+		formed,
+		climate,
+		habitability: HABITABILITY.get({
+			sizeClass: body.sizeClass,
+			atmosphere: climate.atmosphere,
+			hydrosphereCode: climate.hydrosphereCode,
+			temperatureMeanK: climate.temperatureEstimate.mean,
+			temperatureHighK: climate.temperatureEstimate.high,
+			temperatureLowK: climate.temperatureEstimate.low,
+			gravityG: body.gravityG,
+			tideLockedToStar: body.tideLock?.type === "solar",
+			seismologyTotal: totalHeating,
+			surfaceTidesHeating,
+			asteroidImpacts: reclassified ? undefined : body.asteroidImpacts,
+		}),
+	}
+}
+
+function settleMoon({
+	parent,
+	moon,
+	deviation,
+	context,
+}: SettleMoonInput): SettledWorld {
+	const { starAgeGyr, starLuminositySol, spectralClass } = context
+	const surfaceTidesHeating =
+		context.getSurfaceTidesHeatingForMoon?.({ parent, moon }) ?? 0
+	const sizeClass = moon.sizeClass ?? 0
+	const group = moon.group ?? ENVIRONMENT.classifyGroup({ sizeClass })
+	const residualHeating = HEATING.computeResidualHeating({
+		sizeClass,
+		starAgeGyr,
+		densityEarthRelative: moon.density?.earthRelative ?? 0,
+		moonSizeClassTotal: 0,
+		isMoon: true,
+		group,
+	})
+	const tidalHeating = HEATING.computeMoonTidalHeating({ parent, moon })
+	const totalHeating = residualHeating + tidalHeating + surfaceTidesHeating
+	const zone = TEMPERATURE.zoneFromDeviation(deviation)
+	const currentClassification = moon.classification ?? "rockball"
+	const seed = seedForMoon({ parent, moon })
+	const classification = RECLASSIFY.nextSeismologyClass({
+		current: currentClassification,
+		group,
+		zone,
+		tidalHeating,
+		totalHeating,
+		seed,
+	})
+	const reclassified =
+		classification === currentClassification
+			? null
+			: ENVIRONMENT.buildClassificationEnvironment({
+					rng: RNG.createRng({ seed }),
+					group,
+					classification,
+					sizeClass,
+					zone,
+					deviation,
+					spectralClass,
+					diameterKm: moon.diameterKm,
+					massKg: moon.massKg,
+					isPrimaryWorld: moon.isMainWorld === true,
+					greenhouseMode: moon.isMainWorld ? "estimate" : "roll",
+					starAgeGyr,
+				})
+	// Ported from galaxy-gen's finalize using `parent?.eccentricity ??
+	// orbit.eccentricity` -- a moon's temperature swing is driven by its
+	// planet's eccentricity around the star, not the moon's own (much
+	// smaller) eccentricity around the planet.
+	const climate = settleClimate({
+		world: moon,
+		environment: reclassified
+			? {
+					atmosphere: reclassified.atmosphere ?? moon.atmosphere,
+					hydrosphereCode: reclassified.hydrosphereCode,
+					hydrosphere: reclassified.hydrosphere,
+					greenhouseFactor: reclassified.greenhouseFactor,
+				}
+			: moon,
+		orbitalDistanceAU: parent.orbitalDistanceAU,
+		eccentricity: parent.eccentricity,
+		classification,
+		group,
+		seismologyTotal: totalHeating,
+		starAgeGyr,
+		starLuminositySol,
+		seed,
+		preset: moon.biosphere,
+	})
+	return {
+		classification,
+		reclassified,
+		residualHeating,
+		tidalHeating,
+		surfaceTidesHeating,
+		totalHeating,
+		formed: climate,
+		climate,
+		habitability: HABITABILITY.get({
+			sizeClass,
+			atmosphere: climate.atmosphere,
+			hydrosphereCode: climate.hydrosphereCode,
+			temperatureMeanK: climate.temperatureEstimate.mean,
+			temperatureHighK: climate.temperatureEstimate.high,
+			temperatureLowK: climate.temperatureEstimate.low,
+			gravityG: ORBIT_BODY.computeGravityG({
+				massKg: moon.massKg,
+				diameterKm: moon.diameterKm,
+			}),
+			tideLockedToStar: moon.tideLock?.type === "solar",
+			seismologyTotal: totalHeating,
+			surfaceTidesHeating,
+			asteroidImpacts: moon.asteroidImpacts,
+		}),
+	}
+}
+
+function settleSystem({
+	bodies,
+	...context
+}: SystemSeismologyInput): SettledBody[] {
+	return bodies.map((body) => {
+		const deviation = TEMPERATURE.estimateDeviationFromOrbitalDistance({
+			orbitalDistanceAU: body.orbitalDistanceAU,
+			luminositySol: context.starLuminositySol,
+		})
+		return {
+			body,
+			settled: settleBody({ body, deviation, context }),
+			moons: body.moons.map((moon) =>
+				settleMoon({ parent: body, moon, deviation, context }),
+			),
+		}
+	})
+}
+
+function describeSeismology(settled: SettledWorld): SeismologyProfile {
+	return {
+		residualHeating: settled.residualHeating,
+		tidalHeating: settled.tidalHeating,
+		surfaceTidesHeating: settled.surfaceTidesHeating,
+		totalHeating: settled.totalHeating,
+		regime: RECLASSIFY.describeRegime(settled.totalHeating),
+	}
+}
+
+function describeCloudCover({
+	landCoverage,
+	climate,
+}: DescribeCloudCoverInput): CloudCoverProfile {
+	return CLOUD_COVER.compute({
+		waterFraction: 1 - landCoverage,
+		temperatureMeanK: climate.temperatureEstimate.mean,
+		atmosphereType: climate.atmosphere?.type,
+		pressureBar: climate.atmosphere?.pressureBar,
+	})
+}
+
+function describeBody({
+	body,
+	settled,
+	moons,
+	starAgeGyr,
+	starLuminositySol,
+}: DescribeBodyInput): SystemBody {
+	if (!settled) {
 		return {
 			...body,
 			seismology: {
@@ -169,472 +458,156 @@ function applyBodySeismology(params: {
 				totalHeating: 0,
 				regime: "dead",
 			},
+			moons,
 		}
 	}
-
-	const densityEarthRelative = body.density?.earthRelative ?? 0
-	const residualHeating = HEATING.computeResidualHeating({
-		sizeClass: body.sizeClass,
-		starAgeGyr,
-		densityEarthRelative,
-		moonSizeClassTotal: body.moons.reduce(
-			(sum, moon) => sum + (moon.sizeClass ?? 0),
-			0,
-		),
-		isMoon: false,
-		group: body.group,
-	})
-	const totalHeating = residualHeating + surfaceTidesHeating
-	const seismology: SeismologyProfile = {
-		residualHeating,
-		tidalHeating: 0,
-		surfaceTidesHeating,
-		totalHeating,
-		regime: RECLASSIFY.describeRegime(totalHeating),
-	}
-	const { temperatureEstimate, hydrosphereCode, hydrosphere } =
-		withTemperatureEstimate({
-			starLuminositySol,
-			orbitalDistanceAU: body.orbitalDistanceAU,
-			eccentricity: body.eccentricity,
-			albedo: body.albedo,
-			greenhouseFactor: body.greenhouseFactor,
-			hydrosphereCode: body.hydrosphereCode,
-			pressureBar: body.atmosphere?.pressureBar,
-			axialTiltDeg: body.axialTiltDeg,
-			orbitalPeriodDays: body.orbitalPeriodDays,
-			siderealDayHours: body.siderealDayHours,
-			tideLock: body.tideLock,
-			seismologyTotal: totalHeating,
-			group: body.group,
-			seed: seedForBody(body),
-		})
-	const { biosphere, atmosphere: convertedAtmosphere } = withBiosphere({
-		starAgeGyr,
-		atmosphere: body.atmosphere,
-		temperatureMeanK: temperatureEstimate.mean,
-		temperatureHighK: temperatureEstimate.high,
-		temperatureLowK: temperatureEstimate.low,
-		hydrosphereCode,
-		classification: body.classification,
-		impactZone: body.impactZone,
-		isMainWorld: body.isMainWorld,
-		seed: seedForBody(body),
-		preset: body.biosphere,
-		asteroidImpacts: body.asteroidImpacts,
-	})
-	const habitability = withHabitability({
-		sizeClass: body.sizeClass,
-		atmosphere: convertedAtmosphere ?? body.atmosphere,
-		hydrosphereCode,
-		temperatureMeanK: temperatureEstimate.mean,
-		temperatureHighK: temperatureEstimate.high,
-		temperatureLowK: temperatureEstimate.low,
-		gravityG: body.gravityG,
-		tideLockedToStar: body.tideLock?.type === "solar",
-		seismologyTotal: totalHeating,
-		surfaceTidesHeating,
-		asteroidImpacts: body.asteroidImpacts,
-	})
-	const magneticField = MAGNETIC_FIELD.compute({
-		densityDescription: body.density?.description,
-		densityEarthRelative,
-		massKg: body.massKg,
-		siderealDayHours: body.siderealDayHours,
-		starAgeGyr,
-	})
-	const cloudCover = CLOUD_COVER.compute({
-		waterFraction: 1 - body.landCoverage,
-		temperatureMeanK: temperatureEstimate.mean,
-		atmosphereType: (convertedAtmosphere ?? body.atmosphere)?.type,
-		pressureBar: (convertedAtmosphere ?? body.atmosphere)?.pressureBar,
-	})
-	const light = LIGHT.computeLightProfile({
-		luminositySol: starLuminositySol,
-		orbitalDistanceAU: body.orbitalDistanceAU,
-		cloudCoverFraction: cloudCover.coverFraction,
-	})
-	const weather = WEATHER.computeProfile({
-		pressureBar: (convertedAtmosphere ?? body.atmosphere)?.pressureBar ?? 0,
-		siderealDayHours: body.siderealDayHours,
-		axialTiltDeg: body.axialTiltDeg,
-		orbitalPeriodDays: body.orbitalPeriodDays,
-		eccentricity: body.eccentricity,
-		diameterKm: body.diameterKm,
-		group: body.group,
-		orbitalDistanceAU: body.orbitalDistanceAU,
-		luminositySol: starLuminositySol,
-		totalHeating,
+	const { reclassified, formed, climate } = settled
+	const density = reclassified ? reclassified.density : body.density
+	const formedCloudCover = describeCloudCover({
+		landCoverage: body.landCoverage,
+		climate: formed,
 	})
 	return {
 		...body,
-		hydrosphereCode,
-		hydrosphere: hydrosphere ?? body.hydrosphere,
-		atmosphere: convertedAtmosphere ?? body.atmosphere,
-		seismology,
-		temperatureEstimate,
-		biosphere,
-		habitability,
-		magneticField,
-		cloudCover,
-		light,
-		weather,
+		hydrosphereCode: climate.hydrosphereCode,
+		hydrosphere: climate.hydrosphere ?? body.hydrosphere,
+		atmosphere: climate.atmosphere ?? null,
+		seismology: describeSeismology(settled),
+		temperatureEstimate: climate.temperatureEstimate,
+		biosphere: climate.biosphere,
+		habitability: settled.habitability,
+		magneticField: MAGNETIC_FIELD.compute({
+			densityDescription: density?.description,
+			densityEarthRelative: density?.earthRelative,
+			massKg: body.massKg,
+			siderealDayHours: body.siderealDayHours,
+			starAgeGyr,
+		}),
+		cloudCover: reclassified
+			? describeCloudCover({
+					landCoverage: reclassified.landCoverage,
+					climate,
+				})
+			: formedCloudCover,
+		light: LIGHT.computeLightProfile({
+			luminositySol: starLuminositySol,
+			orbitalDistanceAU: body.orbitalDistanceAU,
+			cloudCoverFraction: formedCloudCover.coverFraction,
+		}),
+		weather: WEATHER.computeProfile({
+			pressureBar: formed.atmosphere?.pressureBar ?? 0,
+			siderealDayHours: body.siderealDayHours,
+			axialTiltDeg: body.axialTiltDeg,
+			orbitalPeriodDays: body.orbitalPeriodDays,
+			eccentricity: body.eccentricity,
+			diameterKm: body.diameterKm,
+			group: body.group,
+			orbitalDistanceAU: body.orbitalDistanceAU,
+			luminositySol: starLuminositySol,
+			totalHeating: settled.totalHeating,
+		}),
 		texturePath: authoredSolPath(body.texturePath),
 		cloudsTexturePath: authoredSolPath(body.cloudsTexturePath),
+		...(reclassified && {
+			classification: settled.classification,
+			density: reclassified.density,
+			subtype: reclassified.subtype,
+			composition: reclassified.composition,
+			chemistry: reclassified.chemistry,
+			landCoverage: reclassified.landCoverage,
+			greenhouseFactor: reclassified.greenhouseFactor,
+		}),
+		moons,
 	}
 }
 
-function applyMoonSeismology(params: {
-	parent: SystemBody
-	moon: MoonBody
-	starAgeGyr: number
-	starLuminositySol: number
-	spectralClass: SpectralClass
-	surfaceTidesHeating: number
-}): MoonBody {
-	const {
-		parent,
-		moon,
-		starAgeGyr,
-		starLuminositySol,
-		spectralClass,
-		surfaceTidesHeating,
-	} = params
-	const sizeClass = moon.sizeClass ?? 0
-	const group = moon.group ?? ENVIRONMENT.classifyGroup({ sizeClass })
-	const densityEarthRelative = moon.density?.earthRelative ?? 0
-	const residualHeating = HEATING.computeResidualHeating({
-		sizeClass,
-		starAgeGyr,
-		densityEarthRelative,
-		moonSizeClassTotal: 0,
-		isMoon: true,
-		group,
-	})
-	const tidalHeating = HEATING.computeMoonTidalHeating({ parent, moon })
-	const totalHeating = residualHeating + tidalHeating + surfaceTidesHeating
-	const deviation = TEMPERATURE.estimateDeviationFromOrbitalDistance({
-		orbitalDistanceAU: parent.orbitalDistanceAU,
-		luminositySol: starLuminositySol,
-	})
-	const zone = TEMPERATURE.zoneFromDeviation(deviation)
-	const currentClassification =
-		(moon.classification as OrbitClassification | undefined) ?? "rockball"
-	const nextClassification = RECLASSIFY.nextSeismologyClass({
-		current: currentClassification,
-		group,
-		zone,
-		tidalHeating,
-		totalHeating,
-		seed: seedForMoon({ parent, moon }),
-	})
-	const shouldReclassify = nextClassification !== currentClassification
-	const nextGroup = group
-	const rerolled = shouldReclassify
-		? ENVIRONMENT.buildClassificationEnvironment({
-				rng: RNG.createRng({ seed: seedForMoon({ parent, moon }) }),
-				group: nextGroup,
-				classification: nextClassification,
-				sizeClass,
-				zone,
-				deviation,
-				spectralClass,
-				diameterKm: moon.diameterKm,
-				massKg: moon.massKg,
-				isPrimaryWorld: moon.isMainWorld === true,
-				greenhouseMode: moon.isMainWorld ? "estimate" : "roll",
-				starAgeGyr,
-			})
-		: null
-
-	const resolvedHydrosphereCode =
-		rerolled?.hydrosphereCode ?? moon.hydrosphereCode
-	const resolvedGreenhouseFactor =
-		rerolled?.greenhouseFactor ?? moon.greenhouseFactor
-	const resolvedAtmosphere = rerolled?.atmosphere ?? moon.atmosphere
-	// Ported from galaxy-gen's finalize using `parent?.eccentricity ??
-	// orbit.eccentricity` -- a moon's temperature swing is driven by its
-	// planet's eccentricity around the star, not the moon's own (much
-	// smaller) eccentricity around the planet.
-	const { temperatureEstimate, hydrosphereCode, hydrosphere } =
-		withTemperatureEstimate({
-			starLuminositySol,
-			orbitalDistanceAU: parent.orbitalDistanceAU,
-			eccentricity: parent.eccentricity,
-			albedo: moon.albedo,
-			greenhouseFactor: resolvedGreenhouseFactor,
-			hydrosphereCode: resolvedHydrosphereCode,
-			pressureBar: resolvedAtmosphere?.pressureBar,
-			axialTiltDeg: moon.axialTiltDeg,
-			orbitalPeriodDays: moon.orbitalPeriodDays,
-			siderealDayHours: moon.siderealDayHours,
-			tideLock: moon.tideLock,
-			seismologyTotal: totalHeating,
-			group: nextGroup,
-			seed: seedForMoon({ parent, moon }),
-		})
-
-	const { biosphere, atmosphere: convertedAtmosphere } = withBiosphere({
-		starAgeGyr,
-		atmosphere: resolvedAtmosphere,
-		temperatureMeanK: temperatureEstimate.mean,
-		temperatureHighK: temperatureEstimate.high,
-		temperatureLowK: temperatureEstimate.low,
-		hydrosphereCode,
-		classification: nextClassification,
-		impactZone: moon.impactZone,
-		isMainWorld: moon.isMainWorld,
-		seed: seedForMoon({ parent, moon }),
-		preset: moon.biosphere,
-		asteroidImpacts: moon.asteroidImpacts,
-	})
-	const habitability = withHabitability({
-		sizeClass,
-		atmosphere: convertedAtmosphere ?? resolvedAtmosphere,
-		hydrosphereCode,
-		temperatureMeanK: temperatureEstimate.mean,
-		temperatureHighK: temperatureEstimate.high,
-		temperatureLowK: temperatureEstimate.low,
-		gravityG: ORBIT_BODY.computeGravityG({
-			massKg: moon.massKg,
-			diameterKm: moon.diameterKm,
-		}),
-		tideLockedToStar: moon.tideLock?.type === "solar",
-		seismologyTotal: totalHeating,
-		surfaceTidesHeating,
-		asteroidImpacts: moon.asteroidImpacts,
-	})
-
-	const resolvedDensity = rerolled?.density ?? moon.density
-	const magneticField = MAGNETIC_FIELD.compute({
-		densityDescription: resolvedDensity?.description,
-		densityEarthRelative: resolvedDensity?.earthRelative,
-		massKg: moon.massKg,
-		siderealDayHours: moon.siderealDayHours,
-		starAgeGyr,
-	})
-	const resolvedLandCoverage = rerolled?.landCoverage ?? moon.landCoverage
-	const cloudCover = CLOUD_COVER.compute({
-		waterFraction: 1 - resolvedLandCoverage,
-		temperatureMeanK: temperatureEstimate.mean,
-		atmosphereType: (convertedAtmosphere ?? resolvedAtmosphere)?.type,
-		pressureBar: (convertedAtmosphere ?? resolvedAtmosphere)?.pressureBar,
-	})
-	// A moon shares its parent planet's star-orbit rather than having its own
-	// -- same convention withTemperatureEstimate already uses above
-	// (parent.orbitalDistanceAU/eccentricity, not the moon's own).
-	const light = LIGHT.computeLightProfile({
-		luminositySol: starLuminositySol,
-		orbitalDistanceAU: parent.orbitalDistanceAU,
-		cloudCoverFraction: cloudCover.coverFraction,
-	})
-	// Tilt/rotation/atmosphere are the moon's own, but the season-driving
-	// year is its parent's orbit around the star, not the moon's own short
-	// orbit around the parent -- same convention as light above.
-	const weather = WEATHER.computeProfile({
-		pressureBar: (convertedAtmosphere ?? resolvedAtmosphere)?.pressureBar ?? 0,
-		siderealDayHours: moon.siderealDayHours,
-		axialTiltDeg: moon.axialTiltDeg,
-		orbitalPeriodDays: parent.orbitalPeriodDays,
-		eccentricity: parent.eccentricity,
-		diameterKm: moon.diameterKm,
-		group: nextGroup,
-		orbitalDistanceAU: parent.orbitalDistanceAU,
-		luminositySol: starLuminositySol,
-		totalHeating,
-	})
+function describeMoon({
+	parent,
+	moon,
+	settled,
+	starAgeGyr,
+	starLuminositySol,
+}: DescribeMoonInput): MoonBody {
+	const { reclassified, climate } = settled
+	const group =
+		moon.group ?? ENVIRONMENT.classifyGroup({ sizeClass: moon.sizeClass ?? 0 })
+	const density = reclassified?.density ?? moon.density
+	const landCoverage = reclassified?.landCoverage ?? moon.landCoverage
+	const cloudCover = describeCloudCover({ landCoverage, climate })
 	return {
 		...moon,
-		group: nextGroup,
-		classification: nextClassification,
-		density: resolvedDensity,
-		subtype: rerolled?.subtype ?? moon.subtype,
-		composition: rerolled?.composition ?? moon.composition,
-		chemistry: rerolled?.chemistry ?? moon.chemistry,
-		hydrosphereCode,
-		hydrosphere: hydrosphere ?? rerolled?.hydrosphere ?? moon.hydrosphere,
-		landCoverage: resolvedLandCoverage,
-		atmosphere: convertedAtmosphere ?? resolvedAtmosphere,
-		greenhouseFactor: resolvedGreenhouseFactor,
-		seismology: {
-			residualHeating,
-			tidalHeating,
-			surfaceTidesHeating,
-			totalHeating,
-			regime: RECLASSIFY.describeRegime(totalHeating),
-		},
-		temperatureEstimate,
-		biosphere,
-		habitability,
-		magneticField,
+		group,
+		classification: settled.classification,
+		density,
+		subtype: reclassified?.subtype ?? moon.subtype,
+		composition: reclassified?.composition ?? moon.composition,
+		chemistry: reclassified?.chemistry ?? moon.chemistry,
+		hydrosphereCode: climate.hydrosphereCode,
+		hydrosphere: climate.hydrosphere,
+		landCoverage,
+		atmosphere: climate.atmosphere,
+		greenhouseFactor: reclassified?.greenhouseFactor ?? moon.greenhouseFactor,
+		seismology: describeSeismology(settled),
+		temperatureEstimate: climate.temperatureEstimate,
+		biosphere: climate.biosphere,
+		habitability: settled.habitability,
+		magneticField: MAGNETIC_FIELD.compute({
+			densityDescription: density?.description,
+			densityEarthRelative: density?.earthRelative,
+			massKg: moon.massKg,
+			siderealDayHours: moon.siderealDayHours,
+			starAgeGyr,
+		}),
 		cloudCover,
-		light,
-		weather,
+		// A moon shares its parent planet's star-orbit rather than having its own,
+		// so its light and its season-driving year come from the parent.
+		light: LIGHT.computeLightProfile({
+			luminositySol: starLuminositySol,
+			orbitalDistanceAU: parent.orbitalDistanceAU,
+			cloudCoverFraction: cloudCover.coverFraction,
+		}),
+		weather: WEATHER.computeProfile({
+			pressureBar: climate.atmosphere?.pressureBar ?? 0,
+			siderealDayHours: moon.siderealDayHours,
+			axialTiltDeg: moon.axialTiltDeg,
+			orbitalPeriodDays: parent.orbitalPeriodDays,
+			eccentricity: parent.eccentricity,
+			diameterKm: moon.diameterKm,
+			group,
+			orbitalDistanceAU: parent.orbitalDistanceAU,
+			luminositySol: starLuminositySol,
+			totalHeating: settled.totalHeating,
+		}),
 		texturePath: authoredSolPath(moon.texturePath),
 		cloudsTexturePath: authoredSolPath(moon.cloudsTexturePath),
 	}
 }
 
-function applySystemSeismology(params: {
-	bodies: SystemBody[]
-	starAgeGyr: number
-	starLuminositySol: number
-	spectralClass: SpectralClass
-	/** Optional hooks for folding each body/moon's theoretical-max surface
-	 * tide into totalHeating/regime alongside residual and tidal heating.
-	 * Callbacks rather than a direct import of climate/tidal-schedule.ts's
-	 * computeSurfaceTidesM/computeMoonSurfaceTidesM, which would otherwise
-	 * create a module cycle: tidal-schedule.ts -> orbital-mechanics.ts ->
-	 * sol-system.ts -> system-seismology.ts. Omit for callers (e.g.
-	 * sol-system.ts's own top-level SOL_SYSTEM_BODIES, which every real
-	 * caller re-runs this over anyway once real generation params are known)
-	 * that can't supply real numbers yet -- surfaceTidesHeating is then 0. */
-	getSurfaceTidesHeatingForBody?: (body: SystemBody) => number
-	getSurfaceTidesHeatingForMoon?: (params: {
-		parent: SystemBody
-		moon: MoonBody
-	}) => number
-}): SystemBody[] {
-	return params.bodies.map((body) => {
-		const seismologyBody = applyBodySeismology({
+function applySystemSeismology(params: SystemSeismologyInput): SystemBody[] {
+	const { starAgeGyr, starLuminositySol } = params
+	return settleSystem(params).map(({ body, settled, moons }) =>
+		describeBody({
 			body,
-			starAgeGyr: params.starAgeGyr,
-			starLuminositySol: params.starLuminositySol,
-			surfaceTidesHeating: params.getSurfaceTidesHeatingForBody?.(body) ?? 0,
-		})
-		const moons = body.moons.map((moon) =>
-			applyMoonSeismology({
-				parent: seismologyBody,
-				moon,
-				starAgeGyr: params.starAgeGyr,
-				starLuminositySol: params.starLuminositySol,
-				spectralClass: params.spectralClass,
-				surfaceTidesHeating:
-					params.getSurfaceTidesHeatingForMoon?.({
-						parent: seismologyBody,
-						moon,
-					}) ?? 0,
-			}),
-		)
-		const currentClassification = seismologyBody.classification
-		const nextClassification = RECLASSIFY.nextSeismologyClass({
-			current: currentClassification,
-			group: seismologyBody.group,
-			zone: TEMPERATURE.zoneFromDeviation(
-				TEMPERATURE.estimateDeviationFromOrbitalDistance({
-					orbitalDistanceAU: seismologyBody.orbitalDistanceAU,
-					luminositySol: params.starLuminositySol,
+			settled,
+			moons: moons.map((settledMoon, index) =>
+				describeMoon({
+					parent: body,
+					moon: body.moons[index]!,
+					settled: settledMoon,
+					starAgeGyr,
+					starLuminositySol,
 				}),
 			),
-			tidalHeating: 0,
-			totalHeating: seismologyBody.seismology?.totalHeating ?? 0,
-			seed: seedForBody(seismologyBody),
-		})
-		if (nextClassification === currentClassification) {
-			return { ...seismologyBody, moons }
-		}
-		const deviation = TEMPERATURE.estimateDeviationFromOrbitalDistance({
-			orbitalDistanceAU: seismologyBody.orbitalDistanceAU,
-			luminositySol: params.starLuminositySol,
-		})
-		const rerolled = ENVIRONMENT.buildClassificationEnvironment({
-			rng: RNG.createRng({ seed: seedForBody(seismologyBody) }),
-			group: seismologyBody.group,
-			classification: nextClassification,
-			sizeClass: seismologyBody.sizeClass,
-			zone: TEMPERATURE.zoneFromDeviation(deviation),
-			deviation,
-			spectralClass: params.spectralClass,
-			diameterKm: seismologyBody.diameterKm,
-			massKg: seismologyBody.massKg,
-			isPrimaryWorld: seismologyBody.isMainWorld,
-			greenhouseMode: seismologyBody.isMainWorld ? "estimate" : "roll",
-			starAgeGyr: params.starAgeGyr,
-		})
-		// Re-run the temperature estimate: this reclassify can change
-		// hydrosphereCode/atmosphere/greenhouseFactor after applyBodySeismology
-		// already computed one against the pre-reclassify values.
-		const { temperatureEstimate, hydrosphereCode, hydrosphere } =
-			withTemperatureEstimate({
-				starLuminositySol: params.starLuminositySol,
-				orbitalDistanceAU: seismologyBody.orbitalDistanceAU,
-				eccentricity: seismologyBody.eccentricity,
-				albedo: seismologyBody.albedo,
-				greenhouseFactor: rerolled.greenhouseFactor,
-				hydrosphereCode: rerolled.hydrosphereCode,
-				pressureBar: rerolled.atmosphere?.pressureBar,
-				axialTiltDeg: seismologyBody.axialTiltDeg,
-				orbitalPeriodDays: seismologyBody.orbitalPeriodDays,
-				siderealDayHours: seismologyBody.siderealDayHours,
-				tideLock: seismologyBody.tideLock,
-				seismologyTotal: seismologyBody.seismology?.totalHeating ?? 0,
-				group: seismologyBody.group,
-				seed: seedForBody(seismologyBody),
-			})
-		const { biosphere, atmosphere: convertedAtmosphere } = withBiosphere({
-			starAgeGyr: params.starAgeGyr,
-			atmosphere: rerolled.atmosphere,
-			temperatureMeanK: temperatureEstimate.mean,
-			temperatureHighK: temperatureEstimate.high,
-			temperatureLowK: temperatureEstimate.low,
-			hydrosphereCode,
-			classification: nextClassification,
-			impactZone: seismologyBody.impactZone,
-			isMainWorld: seismologyBody.isMainWorld,
-			seed: seedForBody(seismologyBody),
-			preset: seismologyBody.biosphere,
-		})
-		const habitability = withHabitability({
-			sizeClass: seismologyBody.sizeClass,
-			atmosphere: convertedAtmosphere ?? rerolled.atmosphere,
-			hydrosphereCode,
-			temperatureMeanK: temperatureEstimate.mean,
-			temperatureHighK: temperatureEstimate.high,
-			temperatureLowK: temperatureEstimate.low,
-			gravityG: seismologyBody.gravityG,
-			tideLockedToStar: seismologyBody.tideLock?.type === "solar",
-			seismologyTotal: seismologyBody.seismology?.totalHeating ?? 0,
-			surfaceTidesHeating: seismologyBody.seismology?.surfaceTidesHeating ?? 0,
-		})
-		const magneticField = MAGNETIC_FIELD.compute({
-			densityDescription: rerolled.density?.description,
-			densityEarthRelative: rerolled.density?.earthRelative,
-			massKg: seismologyBody.massKg,
-			siderealDayHours: seismologyBody.siderealDayHours,
-			starAgeGyr: params.starAgeGyr,
-		})
-		const cloudCover = CLOUD_COVER.compute({
-			waterFraction: 1 - rerolled.landCoverage,
-			temperatureMeanK: temperatureEstimate.mean,
-			atmosphereType: (convertedAtmosphere ?? rerolled.atmosphere)?.type,
-			pressureBar: (convertedAtmosphere ?? rerolled.atmosphere)?.pressureBar,
-		})
-		return {
-			...seismologyBody,
-			classification: nextClassification,
-			density: rerolled.density,
-			subtype: rerolled.subtype,
-			composition: rerolled.composition,
-			chemistry: rerolled.chemistry,
-			hydrosphereCode,
-			hydrosphere: hydrosphere ?? rerolled.hydrosphere,
-			landCoverage: rerolled.landCoverage,
-			atmosphere: convertedAtmosphere ?? rerolled.atmosphere,
-			greenhouseFactor: rerolled.greenhouseFactor,
-			moons,
-			temperatureEstimate,
-			biosphere,
-			habitability,
-			magneticField,
-			cloudCover,
-			texturePath: authoredSolPath(seismologyBody.texturePath),
-			cloudsTexturePath: authoredSolPath(seismologyBody.cloudsTexturePath),
-		}
-	})
+			starAgeGyr,
+			starLuminositySol,
+		}),
+	)
 }
 
 export const SEISMOLOGY = {
 	applySystemSeismology,
+	settleBody,
+	settleSystem,
 	computeMoonTidalHeatingRaw: HEATING.computeMoonTidalHeatingRaw,
 	MAX_SAFE_MOON_TIDAL_HEATING: HEATING.MAX_SAFE_MOON_TIDAL_HEATING,
 }

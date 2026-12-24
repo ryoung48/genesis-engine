@@ -2,7 +2,13 @@
 
 Generated planets, belts and moons are kept for a whole galaxy as flat typed arrays, one entry per world, instead of as `GalaxySystem` objects. `GALAXY_WORLDS` in `src/model/celestial/galaxy/worlds` builds and reads them.
 
-Each system is still generated as objects by `GALAXY_SYSTEMS.generate`, copied into the arrays and then dropped. Opening a system regenerates it in full from its seed, so only the fields that whole-galaxy features read are packed.
+Opening a system regenerates it in full from its seed, so only the fields that whole-galaxy features read are packed.
+
+## How a system is packed
+
+- `GALAXY_SYSTEMS.generate` still rolls each system's planets and moons as objects, which are dropped once their rows are written.
+- `SEISMOLOGY.settleSystem` then works out each world's internal heat, final classification, water, atmosphere, temperature, life and habitability. With `onSettled` set, generation hands these values over and stops there, and they go straight into the arrays.
+- `SEISMOLOGY.applySystemSeismology` uses the same settled values for an opened system, then adds what only the system view shows, such as weather, light, cloud cover and magnetic field. Both paths therefore always agree on a world.
 
 ## Layout
 

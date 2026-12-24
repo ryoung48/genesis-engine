@@ -3,6 +3,7 @@ import type {
 	AtmosphereProfile,
 	TideLock,
 } from "@/model/celestial/orbit-body/types"
+import type { SettledBody } from "@/model/celestial/planet/seismology/types"
 import type {
 	HostStarAttributes,
 	MainSequenceClass,
@@ -145,6 +146,10 @@ export interface GenerateSystemBodiesParams {
 	 * actually opened. A "temperate-native" system keeps the tide heating,
 	 * since its homeworld's orbit depends on it. */
 	skipNaming?: boolean
+	/** [JUSTIFICATION] Only bulk generation packs its worlds straight from the
+	 * settled values. When set, the returned bodies stay as they were rolled,
+	 * without the climate and display fields an opened system needs. */
+	onSettled?: (bodies: SettledBody[]) => void
 }
 
 export interface RegionalBodyPlacement {

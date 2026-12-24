@@ -1,5 +1,6 @@
 import type { BinaryOrbit } from "@/model/celestial/galaxy/systems/binary-orbit/types"
 import type { OrbitRegion } from "@/model/celestial/orbit-body/types"
+import type { SettledBody } from "@/model/celestial/planet/seismology/types"
 import type {
 	HostStarAttributes,
 	LuminosityClass,
@@ -37,6 +38,8 @@ export interface GalaxySystemParams {
 	 * PRIMARY star reserves a guaranteed procedural temperate homeworld
 	 * (MainWorldMode "temperate-native"). */
 	isCapital?: boolean
+	// [JUSTIFICATION] Only bulk generation sets it; see GenerateSystemBodiesParams.
+	onSettled?: (bodies: SettledBody[]) => void
 }
 
 /** How a star relates to the star it orbits, mirroring galaxy-gen's
