@@ -9,6 +9,10 @@ import type {
 	OrbitZone,
 	TideLock,
 } from "@/model/celestial/orbit-body/types"
+import type {
+	SettledBody,
+	SettledWorld,
+} from "@/model/celestial/planet/seismology/types"
 import type { SystemBody } from "@/model/celestial/system/types"
 
 export type WorldComposition =
@@ -101,14 +105,19 @@ export interface BuildWorldsParams {
 	onSystem: (order: number) => void
 }
 
+export type SettledBodies = Map<SystemBody, SettledBody>
+
 export interface AppendStarParams {
 	table: WorldTable
 	star: GalaxyStar
+	settledBodies: SettledBodies
 }
 
 export interface AppendWorldParams {
 	table: WorldTable
 	body: SystemBody | MoonBody
+	// Null for an asteroid belt.
+	settled: SettledWorld | null
 	parent: number
 	position: number
 	flags: number

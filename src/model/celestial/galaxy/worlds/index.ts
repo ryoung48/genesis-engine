@@ -6,6 +6,7 @@ import type {
 	BuildWorldsParams,
 	PackedWorlds,
 	ResizeColumnsParams,
+	SettledBodies,
 	WorldColumns,
 	WorldComposition,
 	WorldFlagParams,
@@ -82,6 +83,7 @@ function planetFlags(body: SystemBody): number {
 function appendWorld({
 	table,
 	body,
+	settled,
 	parent,
 	position,
 	flags,
@@ -91,15 +93,19 @@ function appendWorld({
 		table.columns = resizeColumns({ columns: table.columns, length: row * 2 })
 	const { columns } = table
 	const { absentLevel } = WORLD_CODES
+	const climate = settled?.climate
+	const environment = climate ?? body
+	const reclassified = settled?.reclassified
+	const density = reclassified?.density ?? body.density
 	columns.parent[row] = parent
 	columns.position[row] = position
 	columns.classification[row] = WORLD_CODES.classification.encode(
-		body.classification,
+		settled?.classification ?? body.classification,
 	)
 	columns.group[row] = WORLD_CODES.group.encode(body.group)
 	columns.zone[row] = WORLD_CODES.zone.encode(body.zone)
 	columns.composition[row] = WORLD_CODES.composition.encode(
-		body.density?.description as WorldComposition | undefined,
+		density?.description as WorldComposition | undefined,
 	)
 	columns.orbitRange[row] = WORLD_CODES.orbitRange.encode(
 		"orbitRange" in body ? body.orbitRange : undefined,
@@ -111,29 +117,32 @@ function appendWorld({
 	columns.tideLockStatus[row] = WORLD_CODES.tideLockStatus.encode(
 		body.tideLockStatus,
 	)
-	columns.atmosphereCode[row] = body.atmosphere?.code ?? absentLevel
-	columns.hydrosphereCode[row] = body.hydrosphere?.code ?? absentLevel
-	columns.biosphereCode[row] = body.biosphere?.code ?? absentLevel
-	columns.habitabilityCode[row] = body.habitability?.code ?? absentLevel
+	columns.atmosphereCode[row] = environment.atmosphere?.code ?? absentLevel
+	columns.hydrosphereCode[row] = environment.hydrosphere?.code ?? absentLevel
+	columns.biosphereCode[row] = climate?.biosphere.code ?? absentLevel
+	columns.habitabilityCode[row] = settled?.habitability.code ?? absentLevel
 	columns.resourceRating[row] =
 		("belt" in body ? body.belt?.resourceRating : undefined) ?? absentLevel
-	columns.flags[row] = body.atmosphere?.breathable
+	columns.flags[row] = environment.atmosphere?.breathable
 		? flags | WORLD_CODES.flags.breathable
 		: flags
 	columns.diameterKm[row] = body.diameterKm
-	columns.landCoverage[row] = body.landCoverage
+	columns.landCoverage[row] = reclassified?.landCoverage ?? body.landCoverage
 	columns.eccentricity[row] = body.eccentricity
 	columns.axialTiltDeg[row] = body.axialTiltDeg
 	columns.siderealDayHours[row] = body.siderealDayHours
-	columns.temperatureMeanK[row] = body.temperatureEstimate?.mean ?? Number.NaN
+	columns.temperatureMeanK[row] =
+		climate?.temperatureEstimate.mean ?? Number.NaN
 	return row
 }
 
-function appendStar({ table, star }: AppendStarParams): void {
+function appendStar({ table, star, settledBodies }: AppendStarParams): void {
 	star.bodies.forEach((body, position) => {
+		const { settled, moons } = settledBodies.get(body)!
 		const parent = appendWorld({
 			table,
 			body,
+			settled,
 			parent: -1,
 			position,
 			flags: planetFlags(body),
@@ -142,6 +151,7 @@ function appendStar({ table, star }: AppendStarParams): void {
 			appendWorld({
 				table,
 				body: moon,
+				settled: moons[moonPosition]!,
 				parent,
 				position: moonPosition,
 				flags: 0,
@@ -172,15 +182,20 @@ function build({
 		const systemIndex = systemIndices[order]!
 		const firstStar = systemStarOffset[systemIndex]!
 		starWorldOffset.fill(table.count, nextStar, firstStar + 1)
+		const settledBodies: SettledBodies = new Map()
 		const system = GALAXY_SYSTEMS.generate({
 			galaxySeed,
 			systemIndex,
 			isCapital: capitals.has(systemIndex),
 			packed,
 			skipNaming: true,
+			onSettled: (bodies) => {
+				for (const settledBody of bodies)
+					settledBodies.set(settledBody.body, settledBody)
+			},
 		})
 		for (const star of system.stars) {
-			appendStar({ table, star })
+			appendStar({ table, star, settledBodies })
 			starWorldOffset[firstStar + star.index + 1] = table.count
 		}
 		nextStar = systemStarOffset[systemIndex + 1]!

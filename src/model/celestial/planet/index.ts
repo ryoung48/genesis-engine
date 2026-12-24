@@ -31,6 +31,8 @@ export const PLANET = {
 	zoneFromDeviation: TEMPERATURE.zoneFromDeviation,
 	MAX_SAFE_MOON_TIDAL_HEATING: SEISMOLOGY.MAX_SAFE_MOON_TIDAL_HEATING,
 	applySystemSeismology: SEISMOLOGY.applySystemSeismology,
+	settleBody: SEISMOLOGY.settleBody,
+	settleSystem: SEISMOLOGY.settleSystem,
 	rollBiosphere: BIOSPHERE.get,
 	rollHabitability: HABITABILITY.get,
 }

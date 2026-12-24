@@ -84,10 +84,14 @@ function meanK({
 	homeworld,
 	seismologyContext,
 }: HomeworldTemperatureInput): number {
-	return PLANET.applySystemSeismology({
-		...seismologyContext,
-		bodies: [homeworld],
-	})[0]!.temperatureEstimate!.mean
+	return PLANET.settleBody({
+		body: homeworld,
+		deviation: PLANET.estimateDeviationFromOrbitalDistance({
+			orbitalDistanceAU: homeworld.orbitalDistanceAU,
+			luminositySol: seismologyContext.starLuminositySol,
+		}),
+		context: seismologyContext,
+	})!.climate.temperatureEstimate.mean
 }
 
 function moveToTemperateOrbit({

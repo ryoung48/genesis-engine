@@ -7,6 +7,10 @@ import type {
 	TideLockTraceEntry,
 } from "@/model/celestial/orbit-body/types"
 import { PLANET } from "@/model/celestial/planet"
+import type {
+	SeismologyContext,
+	SystemSeismologyInput,
+} from "@/model/celestial/planet/seismology/types"
 import { STAR } from "@/model/celestial/star"
 import { ASTEROID_BELT } from "@/model/celestial/system/generation/asteroid-belt"
 import type { BeltCrossingInput } from "@/model/celestial/system/generation/asteroid-belt/types"
@@ -20,7 +24,6 @@ import type {
 import { ENVIRONMENT } from "@/model/celestial/system/generation/environment"
 import type { Slot } from "@/model/celestial/system/generation/environment/types"
 import { HOMEWORLD_ORBIT } from "@/model/celestial/system/generation/homeworld-orbit"
-import type { SeismologyContext } from "@/model/celestial/system/generation/homeworld-orbit/types"
 import { IMPACT_EXPOSURE } from "@/model/celestial/system/generation/impact-exposure"
 import type { ImpactExposureBeltInput } from "@/model/celestial/system/generation/impact-exposure/types"
 import { MOON_PLACEMENT } from "@/model/celestial/system/generation/moon-placement"
@@ -2005,8 +2008,8 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		orbitalDistanceAU: belt.orbitalDistanceAU,
 		spanOrbitNumber: belt.belt.spanOrbitNumber,
 	}))
-	const bodiesWithImpactExposure = bodies.map((body) => {
-		if (body.group === "asteroid belt") return body
+	for (const body of bodies) {
+		if (body.group === "asteroid belt") continue
 		// A moon shares its parent planet's star-orbit rather than having its
 		// own, so it inherits this unchanged -- same pattern as impactZone.
 		const asteroidImpacts = ASTEROID_BELT.crossesAnyBelt({
@@ -2014,23 +2017,21 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 			bodyEccentricity: body.eccentricity,
 			belts: beltsForCrossing,
 		})
-		return {
-			...body,
-			impactExposure: IMPACT_EXPOSURE.computeForBody({
-				bodyOrbitalDistanceAU: body.orbitalDistanceAU,
-				belts: beltsForImpactExposure,
-			}),
-			asteroidImpacts,
-			moons: body.moons.map((moon) => ({ ...moon, asteroidImpacts })),
-		}
-	})
+		body.impactExposure = IMPACT_EXPOSURE.computeForBody({
+			bodyOrbitalDistanceAU: body.orbitalDistanceAU,
+			belts: beltsForImpactExposure,
+		})
+		body.asteroidImpacts = asteroidImpacts
+		for (const moon of body.moons) moon.asteroidImpacts = asteroidImpacts
+	}
 
-	return PLANET.applySystemSeismology({
-		bodies: bodiesWithImpactExposure.sort(
-			(a, b) => a.orbitalDistanceAU - b.orbitalDistanceAU,
-		),
+	const seismologyInput: SystemSeismologyInput = {
+		bodies: bodies.sort((a, b) => a.orbitalDistanceAU - b.orbitalDistanceAU),
 		...seismologyContext,
-	})
+	}
+	if (!params.onSettled) return PLANET.applySystemSeismology(seismologyInput)
+	params.onSettled(PLANET.settleSystem(seismologyInput))
+	return seismologyInput.bodies
 }
 
 export const BODY_GENERATION = {
