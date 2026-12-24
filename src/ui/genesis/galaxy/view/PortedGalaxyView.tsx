@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react"
 import * as THREE from "three"
 import { GALAXY_IDENTITY } from "@/model/celestial/galaxy/galaxy-identity"
 import type { TechScale } from "@/model/celestial/galaxy/nations/types"
+import { GALAXY_STATIONS } from "@/model/celestial/galaxy/stations"
 import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
 import type { GalaxySystem } from "@/model/celestial/galaxy/systems/types"
 import type { Galaxy, GalaxyParams } from "@/model/celestial/galaxy/types"
@@ -172,10 +173,32 @@ function generateSystem({
 		isCapital,
 		packed: galaxy,
 	})
-	for (const star of system.stars)
-		for (const body of star.bodies)
-			if (body.isMainWorld)
-				body.population = galaxy.homeworldPopulation[nationIndex]
+	const { colonies, stations } = galaxy
+	const colony = colonies.system.indexOf(systemIndex)
+	if (colony >= 0) {
+		const planet =
+			system.stars[colonies.starIndex[colony]!]!.bodies[
+				colonies.bodyIndex[colony]!
+			]!
+		const moonIndex = colonies.moonIndex[colony]!
+		const world = moonIndex < 0 ? planet : planet.moons[moonIndex]!
+		world.population = galaxy.colonyPopulation[colony]
+	}
+	stations.system.forEach((stationSystem, station) => {
+		if (stationSystem !== systemIndex || stations.bodyIndex[station]! < 0)
+			return
+		const body =
+			system.stars[stations.starIndex[station]!]!.bodies[
+				stations.bodyIndex[station]!
+			]!
+		body.stations = [
+			...(body.stations ?? []),
+			{
+				kind: GALAXY_STATIONS.KINDS[stations.kind[station]!]!,
+				population: galaxy.stationPopulation[station]!,
+			},
+		]
+	})
 	return system
 }
 
