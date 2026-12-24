@@ -1,10 +1,5 @@
 export type TechScale = "early-ftl" | "established-ftl" | "mature-ftl"
 
-export interface TechScaleProfile {
-	homeworldSpacingLanes: number
-	reachLanes: number
-}
-
 export interface LaneNetwork {
 	adjOffset: Int32Array
 	adjList: Int32Array
@@ -14,16 +9,12 @@ export interface BuildGalaxyNationsParams extends LaneNetwork {
 	numSystems: number
 	/** 1 = boundary/decorative ring system, excluded from nation claims. */
 	r_edge: Uint8Array
-	/** Habitability of each system's best natural homeworld, 0 for none. */
-	homeworldHabitability: Uint8Array
 	techScale: TechScale
 	seed: number
 }
 
-export interface SelectHomeworldsParams extends LaneNetwork {
+export interface SelectCapitalsParams extends LaneNetwork {
 	r_edge: Uint8Array
-	homeworldHabitability: Uint8Array
-	spacingLanes: number
 	seed: number
 }
 

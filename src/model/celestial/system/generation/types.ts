@@ -138,13 +138,13 @@ export interface GenerateSystemBodiesParams {
 	 * system's forced Earth-clone main world reading as Sol-like. */
 	starAgeGyrOverride?: number
 	/** Skips per-system LANGUAGE.spawn and every body/moon name roll (returning
-	 * "" for each name instead) -- for bulk pre-generation passes, where names
-	 * only matter once a system is actually opened. */
+	 * "" for each name instead), and skips the surface-tide heating precompute
+	 * (TIDAL_SCHEDULE.buildSurfaceTidesSeismologyCallbacks) -- for bulk
+	 * pre-generation passes (e.g. a whole galaxy's worth of systems up front)
+	 * where both are pure flavor/refinement that only matter once a system is
+	 * actually opened. A "temperate-native" system keeps the tide heating,
+	 * since its homeworld's orbit depends on it. */
 	skipNaming?: boolean
-	/** Skips the surface-tide heating precompute
-	 * (TIDAL_SCHEDULE.buildSurfaceTidesSeismologyCallbacks). [JUSTIFICATION]
-	 * Only bulk galaxy passes skip it; every other caller gets the full model. */
-	skipSurfaceTides?: boolean
 }
 
 export interface RegionalBodyPlacement {

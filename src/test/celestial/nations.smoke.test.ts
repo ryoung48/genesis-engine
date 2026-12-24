@@ -65,33 +65,46 @@ describe("galaxy nations", () => {
 		})
 	})
 
-	it("seats every nation on a naturally habitable temperate homeworld", () => {
+	it("keeps capitals at least four lanes apart and in place at every tech scale", () => {
+		const galaxies = SCALES.map((techScale) =>
+			spawn({ seed: 1, size: 2000, techScale }),
+		)
+		const galaxy = galaxies[0]!
+		for (const other of galaxies)
+			expect(other.nationSeeds).toEqual(galaxy.nationSeeds)
+		const { laneAdjOffset, laneAdjList } = GALAXY_TOPOLOGY.buildLaneCSR(galaxy)
+		const capitals = new Set(galaxy.nationSeeds)
+		for (const capital of capitals) {
+			const near = new Set([capital])
+			for (let step = 0; step < 3; step++)
+				for (const system of [...near])
+					for (const neighbor of laneAdjList.subarray(
+						laneAdjOffset[system]!,
+						laneAdjOffset[system + 1]!,
+					))
+						near.add(neighbor)
+			expect([...near].filter((system) => capitals.has(system))).toEqual([
+				capital,
+			])
+		}
+	})
+
+	it("gives every nation a temperate homeworld around a lone star", () => {
 		const galaxy = spawn({ seed: 1, size: 2000, techScale: "established-ftl" })
-		const natural = GALAXY_SYSTEMS.buildPackedGalaxyStars({
-			galaxySeed: galaxy.seed,
-			numSystems: galaxy.numSystems,
-			r_edge: galaxy.r_edge,
-		})
-		expect(galaxy.starSpectralClass).toEqual(natural.starSpectralClass)
 		const { minK, maxK } = PLANET.temperateBandK
 		for (const systemIndex of galaxy.nationSeeds) {
-			const [bulk, opened] = [true, false].map((skipNaming) =>
-				GALAXY_SYSTEMS.generate({
-					galaxySeed: galaxy.seed,
-					systemIndex,
-					isCapital: true,
-					skipNaming,
-					packed: galaxy,
-				}).stars[0]!.bodies.filter((body) => body.isMainWorld),
-			)
-			expect(bulk).toHaveLength(1)
-			const homeworld = bulk![0]!
-			expect(homeworld.idx).toBe(-1)
-			expect(homeworld.habitability!.code).toBeGreaterThanOrEqual(5)
-			expect(homeworld.temperatureEstimate!.mean).toBeGreaterThan(minK)
-			expect(homeworld.temperatureEstimate!.mean).toBeLessThanOrEqual(maxK)
-			expect(opened![0]!.orbitalDistanceAU).toBe(homeworld.orbitalDistanceAU)
-			expect(opened![0]!.habitability).toEqual(homeworld.habitability)
+			const { stars } = GALAXY_SYSTEMS.generate({
+				galaxySeed: galaxy.seed,
+				systemIndex,
+				isCapital: true,
+				skipNaming: true,
+				packed: galaxy,
+			})
+			expect(stars).toHaveLength(1)
+			const homeworlds = stars[0]!.bodies.filter((body) => body.isMainWorld)
+			expect(homeworlds).toHaveLength(1)
+			expect(homeworlds[0]!.temperatureEstimate!.mean).toBeGreaterThan(minK)
+			expect(homeworlds[0]!.temperatureEstimate!.mean).toBeLessThanOrEqual(maxK)
 		}
 	})
 

@@ -1,20 +1,14 @@
 # Nation placement
 
-Nations are placed after the galaxy's worlds are known, so each one starts on a world that can support its people. Two steps follow: homeworlds are chosen, then nations grow outward along hyperlanes.
+Nations are placed in three steps: capitals are chosen, nations grow outward along hyperlanes, and each capital is given a homeworld.
+
+## Capitals
+
+There is one nation for every 36 systems, so a 2,000-system galaxy has 55. Capitals are drawn in seeded random order, and each one rules out others within three lanes. A galaxy too cramped to fit them all gets fewer.
 
 ## Homeworlds
 
-Every system whose primary is a main-sequence F, G, K or M star at least 3 billion years old is generated once in memory and searched for a natural homeworld. A natural homeworld is a planet of the primary that:
-
-- is terrestrial, temperate and not tidally locked to its star
-- has a breathable atmosphere and life
-- has a habitability of at least 5 ("Regionally Habitable")
-
-The most habitable candidates are taken first, with ties in seeded random order. Each chosen homeworld rules out others within the tech scale's spacing. About 2% of systems hold a candidate, so a 2,000-system galaxy has roughly 30 to 45 nations.
-
-The chosen planet becomes the capital system's main world, with the full biosphere every homeworld gets. The rest of the system is left as it was rolled, including companion stars.
-
-A small galaxy can have no natural homeworld. One system then becomes the only capital and gets a reserved homeworld, with its star rewritten to a Sun-like one if needed.
+Homeworlds are built rather than found. A capital whose star isn't already a lone main-sequence F, G, K or M star is given one, and a temperate homeworld is reserved in orbit around it.
 
 ## Growth
 
@@ -22,14 +16,14 @@ All nations grow at once from their capitals. Each has its own expansion factor,
 
 ## Tech scale
 
-The galaxy panel sets the tech scale. It applies the next time the galaxy is generated.
+The galaxy panel sets the tech scale. It applies the next time the galaxy is generated. Capitals stay in the same places at every scale.
 
-| Tech scale | Homeworld spacing (lanes) | Reach (lanes) | Galaxy claimed |
-| --- | --- | --- | --- |
-| Early FTL | 3 | 3 | about 23% |
-| Established FTL (default) | 4 | 7 | about 75% |
-| Mature FTL | 4 | unlimited | 100% |
+| Tech scale | Reach (lanes) | Galaxy claimed |
+| --- | --- | --- |
+| Early FTL | 2 | about 21% |
+| Established FTL (default) | 5 | about 73% |
+| Mature FTL | unlimited | 100% |
 
-The claimed shares were measured over seeds 1 to 10 with 2,000 systems and the default galaxy shape. Spacing and reach are design choices made to produce those shares. They are not drawn from a source.
+The claimed shares were measured over seeds 1 to 10 with 2,000 systems and the default galaxy shape. The nation count, spacing and reach are design choices made to produce those shares. They are not drawn from a source.
 
 Sector capitals inside a nation are still stand-ins that ignore which worlds are habitable.

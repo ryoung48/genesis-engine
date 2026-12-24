@@ -1778,11 +1778,16 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		}
 		return memberBody
 	})
+	// Surface-tide heating is itself just a display/classification refinement
+	// on top of residual heating -- skipped under skipNaming along with naming,
+	// since a bulk pre-generation pass has no more use for it than for names
+	// until the system is actually opened. A homeworld system always includes
+	// it: tides can decide how far out its homeworld has to sit.
 	const seismologyContext: SeismologyContext = {
 		starAgeGyr,
 		starLuminositySol: luminositySol,
 		spectralClass,
-		...(params.skipSurfaceTides
+		...(params.skipNaming && mainWorldMode !== "temperate-native"
 			? {}
 			: TIDAL_SCHEDULE.buildSurfaceTidesSeismologyCallbacks({
 					spectralClass,

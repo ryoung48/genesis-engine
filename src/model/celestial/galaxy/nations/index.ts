@@ -3,21 +3,22 @@ import type {
 	BuildGalaxyNationsParams,
 	GalaxyNations,
 	GrowNationsParams,
-	SelectHomeworldsParams,
+	SelectCapitalsParams,
 	TechScale,
-	TechScaleProfile,
 } from "@/model/celestial/galaxy/nations/types"
 import { GRAPH_PARTITION } from "@/model/history/sim/graph-partition"
 import { NORMAL } from "@/model/shared/math/normal"
 import { PriorityHeap } from "@/model/shared/min-heap"
 import { RNG } from "@/model/shared/random/rng"
 
-const TECH_SCALES: Record<TechScale, TechScaleProfile> = {
-	"early-ftl": { homeworldSpacingLanes: 3, reachLanes: 3 },
-	"established-ftl": { homeworldSpacingLanes: 4, reachLanes: 7 },
-	"mature-ftl": { homeworldSpacingLanes: 4, reachLanes: Infinity },
+const REACH_LANES: Record<TechScale, number> = {
+	"early-ftl": 2,
+	"established-ftl": 5,
+	"mature-ftl": Infinity,
 }
 
+const SYSTEMS_PER_NATION = 36
+const CAPITAL_SPACING_LANES = 4
 const EXPANSION_SPREAD = 0.5
 const MIN_EXPANSION = 0.4
 const MAX_EXPANSION = 1.6
@@ -46,31 +47,25 @@ function blockNearby({
 	}
 }
 
-function selectHomeworlds({
+function selectCapitals({
 	r_edge,
-	homeworldHabitability,
-	spacingLanes,
 	seed,
 	adjOffset,
 	adjList,
-}: SelectHomeworldsParams): number[] {
+}: SelectCapitalsParams): number[] {
 	const systems = RNG.createRng({ seed: seed ^ 0xdeadbeef }).shuffle(
 		Array.from(r_edge.keys()).filter((system) => !r_edge[system]),
 	)
-	const natural = systems
-		.filter((system) => homeworldHabitability[system]! > 0)
-		.sort((a, b) => homeworldHabitability[b]! - homeworldHabitability[a]!)
-	// A small galaxy can roll no natural homeworld at all; its one nation then
-	// gets a reserved homeworld instead.
-	if (natural.length === 0) return systems.slice(0, 1)
+	const target = Math.ceil(systems.length / SYSTEMS_PER_NATION)
 	const blocked = new Uint8Array(r_edge.length)
 	const chosen: number[] = []
-	for (const system of natural) {
+	for (const system of systems) {
+		if (chosen.length === target) break
 		if (blocked[system]) continue
 		chosen.push(system)
 		blockNearby({
 			start: system,
-			lanes: spacingLanes - 1,
+			lanes: CAPITAL_SPACING_LANES - 1,
 			blocked,
 			adjOffset,
 			adjList,
@@ -120,17 +115,13 @@ function grow({
 function build({
 	numSystems,
 	r_edge,
-	homeworldHabitability,
 	techScale,
 	adjOffset,
 	adjList,
 	seed,
 }: BuildGalaxyNationsParams): GalaxyNations {
-	const { homeworldSpacingLanes, reachLanes } = TECH_SCALES[techScale]
-	const capitals = selectHomeworlds({
+	const capitals = selectCapitals({
 		r_edge,
-		homeworldHabitability,
-		spacingLanes: homeworldSpacingLanes,
 		seed,
 		adjOffset,
 		adjList,
@@ -138,7 +129,7 @@ function build({
 	const assignment = grow({
 		r_edge,
 		capitals,
-		reachLanes,
+		reachLanes: REACH_LANES[techScale],
 		seed,
 		adjOffset,
 		adjList,

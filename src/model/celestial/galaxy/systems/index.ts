@@ -8,7 +8,6 @@ import {
 	encodeSpectralClass,
 	encodeStarRole,
 } from "@/model/celestial/galaxy/systems/codes"
-import { HOMEWORLD } from "@/model/celestial/galaxy/systems/homeworld"
 import type {
 	GalaxyOrbitAllocation,
 	GalaxyStar,
@@ -19,7 +18,6 @@ import type {
 	MutablePackedGalaxyStarData,
 	PackedGalaxyStars,
 	PackedSystemStarSlice,
-	RollSystemParams,
 	StarPreview,
 	StarRole,
 } from "@/model/celestial/galaxy/systems/types"
@@ -513,8 +511,6 @@ const CAPITAL_CLASSES = new Set<SpectralClass>(
 	CAPITAL_CLASS_WEIGHTS.map(([cls]) => cls),
 )
 
-const MIN_HOMEWORLD_AGE_GYR = 3
-
 function isLoneCapitalClassStar({
 	packed,
 	systemIndex,
@@ -545,10 +541,9 @@ function rollCapitalClass(rng: SharedRng): MainSequenceClass {
 	return "G"
 }
 
-// A capital without a natural homeworld needs a star that can hold a reserved
-// one, so any that isn't already a lone F/G/K/M V star is rewritten into one
-// here: companions stripped, a fresh Sun-like primary rolled from the system
-// seed, original age kept.
+// GALAXY_NATIONS picks capitals on geography alone, so any capital that isn't
+// already a lone F/G/K/M V star is rewritten into one here: companions stripped,
+// a fresh Sun-like primary rolled from the system seed, original age kept.
 function forceCapitalsMainWorldCapable({
 	packed,
 	capitalSystemIndices,
@@ -570,8 +565,7 @@ function forceCapitalsMainWorldCapable({
 	// young (proto/primordial) primary would give that world an unstable
 	// climate/seismology, so a capital's whole star tree (age is shared across
 	// a companion tree) is clamped to a settled main-sequence window.
-	const clampCapitalAge = (age: number): number =>
-		Math.min(8, Math.max(MIN_HOMEWORLD_AGE_GYR, age))
+	const clampCapitalAge = (age: number): number => Math.min(8, Math.max(3, age))
 
 	for (let i = 0; i < numSystems; i++) {
 		const start = packed.systemStarOffset[i]!
@@ -1071,19 +1065,18 @@ function resolvePlanetVsCompanionStarOverlaps({
  * pipeline a single-star system already uses), normally with
  * `mainWorldMode: "procedural"` (see plans/galaxy-view-port.md) so no body
  * is ever forced into a guaranteed-habitable slot or cloned from Earth. The
- * sole exception: with `reserveHomeworld`, the PRIMARY star uses
+ * sole exception: a nation CAPITAL system's PRIMARY star uses
  * `"temperate-native"`, which reserves the HZ-center slot for a normally
  * rolled body constrained to friendly ranges (see MainWorldMode).
  */
-function roll({
+function generate({
 	galaxySeed,
 	systemIndex,
 	nationIndex = -1,
-	reserveHomeworld,
+	isCapital = false,
 	packed,
 	skipNaming,
-	skipSurfaceTides,
-}: RollSystemParams): GalaxySystem {
+}: GalaxySystemParams & { packed?: PackedGalaxyStars }): GalaxySystem {
 	const seed = seedForSystem({ galaxySeed, systemIndex })
 	const previews = packed
 		? unpackStarPreviews(getPackedSystemStarSlice(packed, systemIndex))
@@ -1093,7 +1086,7 @@ function roll({
 	const binaryOrbits = BINARY_ORBIT.resolve(previews)
 	const fitted = binaryOrbits.length > 0 && previews[1]?.role === "epistellar"
 	const reservesHomeworld = (starIndex: number) =>
-		reserveHomeworld && !fitted && previews[starIndex]!.parentIndex === null
+		isCapital && !fitted && previews[starIndex]!.parentIndex === null
 	const worldTypeCounts = WORLD_TYPE_COUNTS.roll({
 		rng: RNG.createStringRng({ seed: `world-type-counts:${seed}` }),
 		primarySpectralClass: primary.spectralClass,
@@ -1301,7 +1294,6 @@ function roll({
 						: "procedural",
 					exactHZC: false,
 					skipNaming,
-					skipSurfaceTides,
 				})
 				const indices = new Map(
 					regionBodies.map((body, offset) => [
@@ -1388,58 +1380,10 @@ function roll({
 	}
 }
 
-function canHoldNaturalHomeworld({
-	galaxySeed,
-	systemIndex,
-	packed,
-}: GalaxySystemParams): boolean {
-	const primary = previewStars({ galaxySeed, systemIndex, packed })[0]!
-	return (
-		primary.luminosityClass === "V" &&
-		CAPITAL_CLASSES.has(primary.spectralClass) &&
-		primary.ageGyr >= MIN_HOMEWORLD_AGE_GYR
-	)
-}
-
-function generateWithNaturalHomeworld(
-	params: GalaxySystemParams,
-): GalaxySystem | null {
-	if (!canHoldNaturalHomeworld(params)) return null
-	const system = roll({
-		...params,
-		reserveHomeworld: false,
-		skipSurfaceTides: false,
-	})
-	const homeworld = HOMEWORLD.find({ system })
-	if (!homeworld) return null
-	HOMEWORLD.promote({ system, homeworld })
-	return system
-}
-
-function naturalHomeworldHabitability(params: GalaxySystemParams): number {
-	const system = generateWithNaturalHomeworld({ ...params, skipNaming: true })
-	const homeworld = system?.stars[0]?.bodies.find((body) => body.isMainWorld)
-	return homeworld?.habitability?.code ?? 0
-}
-
-function generate(params: GalaxySystemParams): GalaxySystem {
-	if (!params.isCapital)
-		return roll({
-			...params,
-			reserveHomeworld: false,
-			skipSurfaceTides: params.skipNaming === true,
-		})
-	return (
-		generateWithNaturalHomeworld(params) ??
-		roll({ ...params, reserveHomeworld: true, skipSurfaceTides: false })
-	)
-}
-
 export const GALAXY_SYSTEMS = {
 	seedForSystem,
 	previewStars,
 	generate,
-	naturalHomeworldHabitability,
 	buildPackedGalaxyStars,
 	forceCapitalsMainWorldCapable,
 	getPackedSystemStarSlice,
