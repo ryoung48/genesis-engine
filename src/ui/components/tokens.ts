@@ -142,7 +142,7 @@ export const uiTerrainIcons = {
 		bare: 18,
 	},
 	/** Spacing in forest and woodland by group; single trees only fill coasts too narrow for a grove. */
-	woodSpacingPx: { single: 8, few: 11.5, grove: 17 },
+	woodSpacingPx: { single: 8, few: 9.5, grove: 11 },
 	/** Icons scattered inside one mesh region, so close-up forests and ranges stay packed. */
 	perRegion: {
 		mountain: 3,

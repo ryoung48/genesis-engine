@@ -7,11 +7,14 @@ import { uiTerrainIcons } from "@/ui/components/tokens"
 import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
 import type {
 	BuildTerrainIconSitesParams,
+	ClearingPattern,
 	ClimatePlants,
 	GroupAtParams,
 	IconAtParams,
 	IconCover,
+	InClearingParams,
 	PlantGroup,
+	RanksParams,
 	ScatteredPoint,
 	ScatterParams,
 	SiteIcon,
@@ -264,8 +267,27 @@ const REACH_CHANNEL = 7
 const SCATTER_REACH = 0.48
 const MOST_PER_REGION = Math.max(...Object.values(uiTerrainIcons.perRegion))
 const SCALE_CHANNEL = 8
-const CLEARING_FREQUENCY = 60
-const CLEARING_LEVEL = -0.04
+/** Waves that part the trees, as frequency and strength; places below `level` stay clear. */
+const CLEARINGS: Record<"forest" | "woodland", ClearingPattern> = {
+	forest: {
+		waves: [
+			[24, 1],
+			[70, 0.5],
+			[260, 0.35],
+		],
+		level: -0.14,
+	},
+	woodland: {
+		waves: [
+			[60, 1],
+			[240, 1],
+		],
+		level: -0.04,
+	},
+}
+/** Smoothing passes that spread each region's height over its surroundings, about one mountain range wide. */
+const RANGE_SMOOTHING = 30
+const PEAK_HEIGHT_SHARE = 0.85
 const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"mountain",
 	"snowPeak",
@@ -340,18 +362,74 @@ function scatter({ world, region, copy }: ScatterParams): ScatteredPoint {
 	}
 }
 
-function inClearing([x, y, z]: ScatteredPoint["xyz"]): boolean {
-	const grove = (frequency: number) =>
+function inClearing({
+	xyz: [x, y, z],
+	pattern: { waves, level },
+}: InClearingParams): boolean {
+	const wave = (frequency: number) =>
 		Math.sin(frequency * x + 3 * Math.sin(0.37 * frequency * z)) *
 		Math.sin(frequency * y + 3 * Math.sin(0.41 * frequency * x)) *
 		Math.sin(frequency * z + 3 * Math.sin(0.33 * frequency * y))
 	return (
-		grove(CLEARING_FREQUENCY) + grove(4 * CLEARING_FREQUENCY) < CLEARING_LEVEL
+		waves.reduce(
+			(sum, [frequency, strength]) => sum + strength * wave(frequency),
+			0,
+		) < level
 	)
 }
 
-function sizeScale({ id, kind }: SizeScaleParams): number {
-	const roll = HASH.unit({ seed: 0, channel: SCALE_CHANNEL, salt: id })
+/** Rank of each listed region by value, from 0 for the lowest to 1 for the highest. */
+function ranks({ regions, values }: RanksParams): Float32Array {
+	const rank = new Float32Array(values.length)
+	const last = Math.max(1, regions.length - 1)
+	Int32Array.from(regions)
+		.sort((a, b) => values[a] - values[b])
+		.forEach((region, k) => {
+			rank[region] = k / last
+		})
+	return rank
+}
+
+/** How tall each mountain region stands, 0 to 1: half its true height, half how far it rises above its surroundings. */
+function peakHeights({
+	mesh: { numRegions, adjOffset, adjList },
+	topography,
+	elevation,
+}: Pick<
+	IconAtParams["world"],
+	"mesh" | "topography" | "elevation"
+>): Float32Array {
+	let around = Float32Array.from(elevation, (height) => Math.max(0, height))
+	for (let pass = 0; pass < RANGE_SMOOTHING; pass++) {
+		const next = new Float32Array(numRegions)
+		for (let region = 0; region < numRegions; region++) {
+			let sum = around[region]
+			for (let k = adjOffset[region]; k < adjOffset[region + 1]; k++)
+				sum += around[adjList[k]]
+			next[region] = sum / (1 + adjOffset[region + 1] - adjOffset[region])
+		}
+		around = next
+	}
+	const regions = Array.from(topography.keys()).filter(
+		(region) => topography[region] === CLASSIFICATION.topoMountain,
+	)
+	const height = ranks({ regions, values: elevation })
+	const rise = ranks({
+		regions,
+		values: elevation.map((value, region) => value - around[region]),
+	})
+	return ranks({
+		regions,
+		values: height.map((value, region) => value + rise[region]),
+	})
+}
+
+function sizeScale({ id, kind, peakHeight }: SizeScaleParams): number {
+	const chance = HASH.unit({ seed: 0, channel: SCALE_CHANNEL, salt: id })
+	const roll =
+		kind === "mountain" || kind === "snowPeak"
+			? chance + (peakHeight - chance) * PEAK_HEIGHT_SHARE
+			: chance
 	const [least, most] = RELIEF_KINDS.has(kind)
 		? uiTerrainIcons.reliefScale
 		: uiTerrainIcons.plantScale
@@ -400,6 +478,7 @@ function build({
 	const group: number[] = []
 	const seaDistance: number[] = []
 	const toSea = seaDistances(world)
+	const peakHeight = peakHeights(world)
 	const spacingPx: number[] = []
 	const scale: number[] = []
 	const xyz: number[] = []
@@ -415,8 +494,16 @@ function build({
 			const loner = WOODED_COVERS.has(icon.cover) && plants === "single"
 			if (loner && toSea[region] > SHORE_REGIONS) continue
 			const point = scatter({ world, region, copy })
-			if (WOODED_COVERS.has(icon.cover) && inClearing(point.xyz)) continue
-			const size = sizeScale({ id: iconId, kind: icon.kind })
+			if (
+				(icon.cover === "forest" || icon.cover === "woodland") &&
+				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
+			)
+				continue
+			const size = sizeScale({
+				id: iconId,
+				kind: icon.kind,
+				peakHeight: peakHeight[region],
+			})
 			id.push(iconId)
 			copies.push(loner ? 0 : copy)
 			scale.push(size)

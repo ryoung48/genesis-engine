@@ -80,10 +80,27 @@ export interface IconAtParams {
 export interface SizeScaleParams {
 	id: number
 	kind: TerrainIconKind
+	/** 0 to 1; only mountains use it. */
+	peakHeight: number
 }
 
 export interface GroupAtParams {
 	cover: IconCover
 	copy: number
 	id: number
+}
+
+export interface ClearingPattern {
+	waves: readonly (readonly [frequency: number, strength: number])[]
+	level: number
+}
+
+export interface InClearingParams {
+	xyz: ScatteredPoint["xyz"]
+	pattern: ClearingPattern
+}
+
+export interface RanksParams {
+	regions: readonly number[]
+	values: Float32Array
 }
