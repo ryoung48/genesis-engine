@@ -8,8 +8,10 @@ import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
 import type {
 	BuildTerrainIconSitesParams,
 	ClimatePlants,
+	GroupAtParams,
 	IconAtParams,
 	IconCover,
+	PlantGroup,
 	ScatteredPoint,
 	ScatterParams,
 	SiteIcon,
@@ -270,6 +272,13 @@ const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"hill",
 	"dune",
 ])
+const PLANT_GROUPS: readonly PlantGroup[] = ["single", "few", "grove"]
+const GROUP_CHANNEL = 9
+const LONE_SHARE = 0.4
+const SMALL_GROVE_SHARE = 0.25
+const FAR_FROM_SEA = 16
+/** Single trees fill only this strip, or they would crowd out the groves. */
+const SHORE_REGIONS = 2
 const WOODED_COVERS: ReadonlySet<IconCover> = new Set(["forest", "woodland"])
 const MIXED_SHARE = 0.25
 const FOREST_HILL_SHARE = 0.35
@@ -349,6 +358,36 @@ function sizeScale({ id, kind }: SizeScaleParams): number {
 	return least + (most - least) * roll ** 2
 }
 
+function groupAt({ cover, copy, id }: GroupAtParams): PlantGroup {
+	const roll = HASH.unit({ seed: 0, channel: GROUP_CHANNEL, salt: id })
+	if (WOODED_COVERS.has(cover)) {
+		if (copy === uiTerrainIcons.perRegion[cover] - 1) return "single"
+		return cover === "forest" && roll > SMALL_GROVE_SHARE ? "grove" : "few"
+	}
+	return roll < LONE_SHARE ? "single" : "few"
+}
+
+/** Regions to the sea, counted up to FAR_FROM_SEA. */
+function seaDistances({
+	mesh: { numRegions, adjOffset, adjList },
+	isLand,
+}: Pick<IconAtParams["world"], "mesh" | "isLand">): Uint8Array {
+	const distance = new Uint8Array(numRegions).fill(FAR_FROM_SEA)
+	let edge = Array.from(distance.keys()).filter((region) => !isLand[region])
+	for (const region of edge) distance[region] = 0
+	for (let step = 1; step < FAR_FROM_SEA; step++) {
+		const next: number[] = []
+		for (const region of edge)
+			for (let k = adjOffset[region]; k < adjOffset[region + 1]; k++)
+				if (distance[adjList[k]] === FAR_FROM_SEA) {
+					distance[adjList[k]] = step
+					next.push(adjList[k])
+				}
+		edge = next
+	}
+	return distance
+}
+
 function build({
 	world,
 	observed,
@@ -358,6 +397,9 @@ function build({
 	const id: number[] = []
 	const copies: number[] = []
 	const kind: number[] = []
+	const group: number[] = []
+	const seaDistance: number[] = []
+	const toSea = seaDistances(world)
 	const spacingPx: number[] = []
 	const scale: number[] = []
 	const xyz: number[] = []
@@ -367,15 +409,27 @@ function build({
 		const icon = iconAt({ world, pasta, region })
 		if (!icon) continue
 		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
+			const iconId = region * MOST_PER_REGION + copy
+			const relief = RELIEF_KINDS.has(icon.kind)
+			const plants = groupAt({ cover: icon.cover, copy, id: iconId })
+			const loner = WOODED_COVERS.has(icon.cover) && plants === "single"
+			if (loner && toSea[region] > SHORE_REGIONS) continue
 			const point = scatter({ world, region, copy })
 			if (WOODED_COVERS.has(icon.cover) && inClearing(point.xyz)) continue
-			const iconId = region * MOST_PER_REGION + copy
 			const size = sizeScale({ id: iconId, kind: icon.kind })
 			id.push(iconId)
-			copies.push(copy)
+			copies.push(loner ? 0 : copy)
 			scale.push(size)
+			group.push(relief ? 0 : PLANT_GROUPS.indexOf(plants))
+			seaDistance.push(
+				toSea[region] === FAR_FROM_SEA ? Infinity : toSea[region],
+			)
 			kind.push(KINDS.indexOf(icon.kind))
-			spacingPx.push(uiTerrainIcons.spacingPx[icon.cover] * size)
+			spacingPx.push(
+				(icon.cover === "forest" || icon.cover === "woodland"
+					? uiTerrainIcons.woodSpacingPx[plants]
+					: uiTerrainIcons.spacingPx[icon.cover]) * size,
+			)
 			xyz.push(...point.xyz)
 			elevation.push(point.elevation)
 		}
@@ -384,6 +438,8 @@ function build({
 		id: Int32Array.from(id),
 		copy: Uint8Array.from(copies),
 		kind: Uint8Array.from(kind),
+		group: Uint8Array.from(group),
+		seaDistance: Float32Array.from(seaDistance),
 		spacingPx: Float32Array.from(spacingPx),
 		scale: Float32Array.from(scale),
 		xyz: Float32Array.from(xyz),
@@ -392,4 +448,9 @@ function build({
 	}
 }
 
-export const TERRAIN_ICONS = { kinds: KINDS, reliefKinds: RELIEF_KINDS, build }
+export const TERRAIN_ICONS = {
+	kinds: KINDS,
+	groups: PLANT_GROUPS,
+	reliefKinds: RELIEF_KINDS,
+	build,
+}

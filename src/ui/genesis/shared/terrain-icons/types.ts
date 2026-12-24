@@ -20,7 +20,10 @@ type ReliefIconKind = "mountain" | "snowPeak" | "hill" | "dune"
 
 export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
 
-export type IconCover = keyof typeof uiTerrainIcons.spacingPx
+/** How many plants one icon shows. */
+export type PlantGroup = "single" | "few" | "grove"
+
+export type IconCover = keyof typeof uiTerrainIcons.perRegion
 
 export interface ClimatePlants {
 	main: TreeIconKind | GroundIconKind
@@ -39,6 +42,10 @@ export interface TerrainIconSites {
 	/** Which of its region's icons this is; 0 is the first. */
 	copy: Uint8Array
 	kind: Uint8Array
+	/** Index into the plant groups; 0 for relief. */
+	group: Uint8Array
+	/** Distance to the sea, in region widths. */
+	seaDistance: Float32Array
 	spacingPx: Float32Array
 	/** Size of each icon relative to its kind. */
 	scale: Float32Array
@@ -73,4 +80,10 @@ export interface IconAtParams {
 export interface SizeScaleParams {
 	id: number
 	kind: TerrainIconKind
+}
+
+export interface GroupAtParams {
+	cover: IconCover
+	copy: number
+	id: number
 }

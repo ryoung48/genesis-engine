@@ -2,62 +2,96 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
 import type {
+	ClumpParams,
 	ConiferParams,
 	CrownParams,
 	DrawGlyphParams,
+	DrawTileParams,
 	Glyph,
 	GlyphPart,
 	PalmParams,
 	PeakParams,
 	SnowPeakParams,
+	TileParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
+import type {
+	PenPoint,
+	Shading,
+} from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
-import type { TerrainIconKind } from "@/ui/genesis/shared/terrain-icons/types"
+import type {
+	PlantGroup,
+	TerrainIconKind,
+} from "@/ui/genesis/shared/terrain-icons/types"
 
 const UNITS = 100
 /** Marks the inside of a drawing, which hides icons behind it without showing. */
 const SILHOUETTE_ALPHA = 0.15
 const PEN_SEED = 7
-const VARIANTS = 6
-const COLUMNS = 12
+/** Closest two plants in a clump stand, and how far it spreads, in plant widths. */
+const CLUMP_SPACING = 0.66
+const CLUMP_REACH = 1.45
+const GROUPS = TERRAIN_ICONS.groups
+const COLUMNS = 16
+/** Columns of the atlas that hold one plant, a few, and a whole grove. Relief uses every column. */
+const GROUP_COLUMNS: Record<PlantGroup, readonly [number, number]> = {
+	single: [0, 2],
+	few: [2, 7],
+	grove: [7, COLUMNS],
+}
+const GROUP_PLANTS: Record<PlantGroup, readonly [number, number]> = {
+	single: [1, 1],
+	few: [2, 4],
+	grove: [4, 10],
+}
+const CLIFF: Shading = {
+	tone: 0.6,
+	from: [0.5, 0],
+	to: [0.45, 1.05],
+	lines: { slope: 0.42, gap: 1.7 },
+}
+const SLIP_FACE: Shading = {
+	tone: 0.3,
+	from: [0.4, 0],
+	to: [0.6, 1],
+	lines: { slope: 0.7, gap: 2.2 },
+}
+const CROWN: Shading = {
+	tone: 0.55,
+	from: [0.9, 1],
+	to: [0.45, 0.35],
+	lines: null,
+}
+
 const outlined = (path: string): GlyphPart => ({
 	path,
 	solid: true,
 	inked: true,
-	hatchFrom: null,
+	shading: null,
 })
 const shaded = (path: string): GlyphPart => ({
 	...outlined(path),
-	hatchFrom: 0.6,
+	shading: CROWN,
 })
 const line = (path: string): GlyphPart => ({ ...outlined(path), solid: false })
 const silhouette = (path: string): GlyphPart => ({
 	...outlined(path),
 	inked: false,
 })
-const hatching = (path: string): GlyphPart => ({
+const shadow = (path: string, shading: Shading): GlyphPart => ({
 	path,
 	solid: false,
 	inked: false,
-	hatchFrom: 0,
+	shading,
 })
 
-function peak({ ridge, face, creases }: PeakParams): Glyph {
-	return [silhouette(`${ridge}Z`), hatching(face), line(ridge), line(creases)]
+function peak({ ridge, face }: PeakParams): Glyph {
+	return [silhouette(`${ridge}Z`), shadow(face, CLIFF), line(ridge)]
 }
 
-function snowPeak({
-	peak: { ridge, face, creases },
-	cap,
-}: SnowPeakParams): Glyph {
-	return [
-		silhouette(`${ridge}Z`),
-		hatching(face),
-		line(cap),
-		line(ridge),
-		line(creases),
-	]
+function snowPeak({ ridge, face, cap }: SnowPeakParams): Glyph {
+	return [silhouette(`${ridge}Z`), shadow(face, CLIFF), line(cap), line(ridge)]
 }
 
 function crown({ x, y, rx, ry, bumps }: CrownParams): string {
@@ -119,43 +153,50 @@ function palm({ lean, height }: PalmParams): Glyph {
 const trunk = (top: number): GlyphPart =>
 	line(`M46 94V${top}M54 94V${top}M28 95H76`)
 
-const TWIN_PEAK: PeakParams = {
-	ridge:
-		"M1 75Q12 72 20 62L30 48L37 56L45 58L54 46L60 43L68 33L75 46L82 55Q90 69 99 73",
-	face: "M68 33L75 46L82 55L93 71L64 77L69 66L61 56L69 45ZM30 48L37 56L45 58L52 66L42 75L36 66L39 58Z",
-	creases: "M68 33L69 45L61 56L69 66L64 77M30 48L39 58L36 66L42 75M54 46L52 56",
-}
-
 const HIGH_PEAK: PeakParams = {
 	ridge:
-		"M1 76Q12 74 20 66L27 64L35 55L41 53L49 42L54 39L61 28L67 38L74 46L80 58Q88 70 97 74",
-	face: "M61 28L67 38L74 46L80 58L91 72L58 78L62 66L55 56L62 44Z",
-	creases: "M61 28L62 44L55 56L62 66L58 78M35 55L40 64L36 72M49 42L47 53",
+		"M2 76Q10 74 17 67L25 64L32 57L40 56L47 45L52 42L58 30Q64 36 68 44L76 53Q85 66 98 72",
+	face: "M58 30Q64 36 68 44L76 53L88 67L78 76L44 74L50 62L54 48Z",
+}
+
+const SHOULDER_PEAK: PeakParams = {
+	ridge:
+		"M1 77Q8 75 15 68L24 60L31 54L38 58L46 55L54 45L62 36Q67 42 71 50L80 59Q88 69 99 74",
+	face: "M62 36Q67 42 71 50L80 59L90 69L80 78L50 76L55 65L59 52Z",
 }
 
 const LOW_PEAK: PeakParams = {
-	ridge: "M2 76Q18 72 30 62L40 58L52 45L58 42L66 52L74 58Q86 71 98 75",
-	face: "M58 42L66 52L74 58L88 73L54 77L59 67L53 58L59 52Z",
-	creases: "M58 42L59 52L53 58L59 67L54 77M40 58L44 67",
+	ridge: "M2 76Q16 73 26 64L36 60L46 50L54 43Q61 48 66 56L76 63Q86 71 98 75",
+	face: "M54 43Q61 48 66 56L76 63L86 72L76 79L42 77L47 66L51 55Z",
+}
+
+const LEANING_PEAK: PeakParams = {
+	ridge:
+		"M3 75L12 68L20 66L28 55L36 48L42 36L46 33Q53 40 57 48L66 55L74 64Q84 71 97 74",
+	face: "M46 33Q53 40 57 48L66 55L78 69L68 77L34 75L39 63L43 48Z",
 }
 
 const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
-	mountain: [peak(HIGH_PEAK), peak(TWIN_PEAK), peak(LOW_PEAK)],
+	mountain: [
+		peak(HIGH_PEAK),
+		peak(LOW_PEAK),
+		peak(SHOULDER_PEAK),
+		peak(LEANING_PEAK),
+	],
 	snowPeak: [
 		snowPeak({
-			peak: HIGH_PEAK,
-			cap: "M43 50L48 48L52 53L56 46L60 52L65 45L69 48L74 46",
+			ridge: HIGH_PEAK.ridge,
+			face: "M71 48L76 53L88 67L78 76L44 74L49 56L55 54L60 47L65 52Z",
+			cap: "M42 52L47 54L51 49L55 54L60 47L65 52L71 48",
 		}),
 		snowPeak({
-			peak: TWIN_PEAK,
-			cap: "M52 48L57 52L61 47L66 53L70 47L75 46M25 55L30 58L34 54L37 56",
+			ridge: LEANING_PEAK.ridge,
+			face: "M60 50L66 55L78 69L68 77L34 75L39 63L44 53L49 47L54 52Z",
+			cap: "M31 52L36 55L40 48L44 53L49 47L54 52L60 50",
 		}),
 	],
 	hill: [
-		[
-			line("M4 64Q24 36 52 58M40 50Q64 34 97 62M26 76Q46 60 74 76"),
-			line("M40 47L46 56M76 46L84 56"),
-		],
+		[line("M4 64Q24 36 52 58M40 50Q64 34 97 62M26 76Q46 60 74 76")],
 		[
 			line("M10 72Q34 44 66 66M50 56Q70 42 94 66"),
 			line("M48 53L56 62M78 51L85 60"),
@@ -164,12 +205,12 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 	],
 	dune: [
 		[
-			hatching("M42 38Q54 54 62 54L74 68L40 66Q32 52 42 38Z"),
+			shadow("M42 38Q54 54 62 54L74 68L40 66Q32 52 42 38Z", SLIP_FACE),
 			line("M1 62Q22 60 34 44Q41 34 48 42Q58 56 66 52Q74 42 82 50Q90 58 99 60"),
 			line("M42 38Q32 52 42 66M74 47Q70 54 78 62"),
 		],
 		[
-			hatching("M50 40Q62 54 78 60L66 72Q48 66 50 40Z"),
+			shadow("M50 40Q62 54 78 60L66 72Q48 66 50 40Z", SLIP_FACE),
 			line("M4 64Q32 60 50 40Q64 56 96 64M50 40Q44 54 58 70"),
 			line("M10 78Q34 70 50 78"),
 		],
@@ -333,81 +374,140 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 	],
 }
 
-const ATLAS_ROWS = Math.ceil((TERRAIN_ICONS.kinds.length * VARIANTS) / COLUMNS)
+const isRelief = (kind: TerrainIconKind) => TERRAIN_ICONS.reliefKinds.has(kind)
 
-function draw({
-	context,
-	glyph,
-	kind,
-	variant,
-	column,
-	row,
-}: DrawGlyphParams): void {
-	const scale = style.tilePx / (UNITS + 2 * style.tileMargin)
-	context.setTransform(
-		scale,
-		0,
-		0,
-		scale,
-		column * style.tilePx + style.tileMargin * scale,
-		row * style.tilePx + style.tileMargin * scale,
-	)
-	context.lineJoin = "round"
-	context.lineCap = "round"
-	const ink = TERRAIN_ICONS.reliefKinds.has(kind) ? style.relief : style.plant
+/** Grows a loose clump from one plant outward, back to front; positions are in plant widths. */
+function clump({ count, roll }: ClumpParams): PenPoint[] {
+	const plants: PenPoint[] = [[0, 0]]
+	for (let tries = 0; tries < 200 && plants.length < count; tries++) {
+		const [x, y] = plants[Math.floor(roll() * plants.length)]
+		const angle = 2 * Math.PI * roll()
+		const next: PenPoint = [
+			x + Math.cos(angle) * (0.65 + 0.5 * roll()),
+			y + Math.sin(angle) * (0.45 + 0.35 * roll()),
+		]
+		const clear = plants.every(
+			([px, py]) =>
+				Math.hypot(next[0] - px, (next[1] - py) * 1.4) >= CLUMP_SPACING,
+		)
+		if (clear && Math.hypot(next[0], next[1] * 1.5) <= CLUMP_REACH)
+			plants.push(next)
+	}
+	const middle = (axis: 0 | 1) =>
+		plants.reduce((sum, plant) => sum + plant[axis], 0) / plants.length
+	const [x, y] = [middle(0), middle(1)]
+	return plants
+		.map((plant): PenPoint => [plant[0] - x, plant[1] - y])
+		.sort((a, b) => a[1] - b[1])
+}
+
+function draw({ context, glyph, kind, pen }: DrawGlyphParams): void {
+	const relief = isRelief(kind)
+	const ink = relief ? style.relief : style.plant
 	context.strokeStyle = ink.color
+	context.fillStyle = ink.color
 	const width = (ink.widthPx * UNITS) / style.sizePx[kind]
-	const channel = TERRAIN_ICONS.kinds.indexOf(kind) * VARIANTS + variant
-	let salt = 0
-	const roll = () => HASH.unit({ seed: PEN_SEED, channel, salt: salt++ })
-	for (const { path, solid, inked, hatchFrom } of glyph) {
-		const pen = { context, roll, width, path }
+	for (const { path, solid, inked, shading } of glyph) {
+		const params = { context, roll: pen, width, path }
 		if (solid) {
-			context.fillStyle = context.strokeStyle
+			context.globalCompositeOperation = "destination-out"
+			PEN.fill(params)
+			context.globalCompositeOperation = "source-over"
 			context.globalAlpha = SILHOUETTE_ALPHA
-			PEN.fill(pen)
+			PEN.fill(params)
 			context.globalAlpha = 1
 		}
-		if (hatchFrom !== null) PEN.hatch({ ...pen, from: hatchFrom })
-		if (inked) PEN.stroke(pen)
+		if (shading) PEN.shade({ ...params, shading, ink: ink.color })
+		context.fillStyle = ink.color
+		if (inked) PEN.stroke(params)
 	}
+}
+
+function drawTile({ context, kind, row, column }: DrawTileParams): void {
+	const glyphs = GLYPHS[kind]
+	let salt = 0
+	const roll = () =>
+		HASH.unit({ seed: PEN_SEED, channel: row * COLUMNS + column, salt: salt++ })
+	const place = (x: number, y: number, scale: number) =>
+		context.setTransform(
+			scale,
+			0,
+			0,
+			scale,
+			column * style.tilePx + x,
+			row * style.tilePx + y,
+		)
+	context.save()
+	context.setTransform(1, 0, 0, 1, 0, 0)
+	context.beginPath()
+	context.rect(
+		column * style.tilePx,
+		row * style.tilePx,
+		style.tilePx,
+		style.tilePx,
+	)
+	context.clip()
+	if (isRelief(kind)) {
+		const scale = style.tilePx / (UNITS + 2 * style.tileMargin)
+		place(style.tileMargin * scale, style.tileMargin * scale, scale)
+		draw({ context, kind, glyph: glyphs[column % glyphs.length], pen: roll })
+	} else {
+		const group = GROUPS.find((name) => column < GROUP_COLUMNS[name][1])
+		const [fewest, most] = GROUP_PLANTS[group ?? "single"]
+		const count = Math.round(fewest + (most - fewest) * roll())
+		const plantPx = style.tilePx / style.groveWidth
+		for (const [x, y] of clump({ count, roll })) {
+			const size = plantPx * (0.85 + 0.3 * roll())
+			place(
+				style.tilePx * 0.5 + x * plantPx - size / 2,
+				style.tilePx * 0.66 + y * plantPx - size * 0.7,
+				size / UNITS,
+			)
+			const glyph = glyphs[Math.floor(roll() * glyphs.length)]
+			draw({ context, kind, glyph, pen: roll })
+		}
+	}
+	context.restore()
 }
 
 function atlas(): THREE.CanvasTexture {
 	const canvas = document.createElement("canvas")
 	canvas.width = COLUMNS * style.tilePx
-	canvas.height = ATLAS_ROWS * style.tilePx
+	canvas.height = TERRAIN_ICONS.kinds.length * style.tilePx
 	const context = canvas.getContext("2d")
-	if (context)
-		TERRAIN_ICONS.kinds.forEach((kind, index) => {
-			for (let variant = 0; variant < VARIANTS; variant++) {
-				const [column, row] = tile({ kind: index, variant })
-				const glyph = GLYPHS[kind][variant % GLYPHS[kind].length]
-				draw({ context, glyph, kind, variant, column, row })
-			}
+	if (context) {
+		context.lineJoin = "round"
+		context.lineCap = "round"
+		TERRAIN_ICONS.kinds.forEach((kind, row) => {
+			for (let column = 0; column < COLUMNS; column++)
+				drawTile({ context, kind, row, column })
 		})
+	}
 	const texture = new THREE.CanvasTexture(canvas)
 	texture.colorSpace = THREE.SRGBColorSpace
 	texture.flipY = false
 	return texture
 }
 
-function tile({
-	kind,
-	variant,
-}: {
-	kind: number
-	variant: number
-}): [number, number] {
-	const index = kind * VARIANTS + variant
-	return [index % COLUMNS, Math.floor(index / COLUMNS)]
+/** Atlas column and row of one drawing; `pick` runs from 0 to 1. */
+function tile({ kind, group, pick }: TileParams): [number, number] {
+	const [from, to] = isRelief(TERRAIN_ICONS.kinds[kind])
+		? [0, COLUMNS]
+		: GROUP_COLUMNS[GROUPS[group]]
+	return [from + Math.floor(pick * (to - from)), kind]
+}
+
+/** Width of a drawing's tile on screen. */
+function tileWidthPx(kind: number): number {
+	const name = TERRAIN_ICONS.kinds[kind]
+	return style.sizePx[name] * (isRelief(name) ? 1 : style.groveWidth)
 }
 
 export const TERRAIN_GLYPHS = {
 	silhouetteAlpha: SILHOUETTE_ALPHA,
-	variants: VARIANTS,
 	columns: COLUMNS,
-	rows: ATLAS_ROWS,
+	rows: TERRAIN_ICONS.kinds.length,
 	tile,
+	tileWidthPx,
 	atlas,
 }

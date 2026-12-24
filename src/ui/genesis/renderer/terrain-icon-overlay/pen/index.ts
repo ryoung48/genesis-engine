@@ -1,17 +1,20 @@
 import type {
-	HatchParams,
 	PenLineParams,
 	PenPathParams,
 	PenPoint,
 	PenStyle,
+	ShadeParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 
 const STEP = 2.5
 const SVG = "http://www.w3.org/2000/svg"
-const HATCH_SLANT = 0.45
+
+const traced = new Map<string, PenPoint[][]>()
 
 function trace(path: string): PenPoint[][] {
-	return path
+	const known = traced.get(path)
+	if (known) return known
+	const lines = path
 		.split("M")
 		.filter(Boolean)
 		.map((part) => {
@@ -24,6 +27,8 @@ function trace(path: string): PenPoint[][] {
 				return [x, y]
 			})
 		})
+	traced.set(path, lines)
+	return lines
 }
 
 function wave(roll: PenStyle["roll"]): (distance: number) => number {
@@ -78,39 +83,57 @@ function fill(params: PenPathParams): void {
 	params.context.fill()
 }
 
-function hatch({ path, from, ...style }: HatchParams): void {
+/** A soft tone, densest at `from` and gone at `to`, under slanted lines that thin out the same way. */
+function shade({ path, shading, ...style }: ShadeParams): void {
 	const { context, roll, width } = style
 	const points = trace(path).flat()
 	const xs = points.map(([x]) => x)
 	const ys = points.map(([, y]) => y)
 	const left = Math.min(...xs)
-	const right = Math.max(...xs)
 	const top = Math.min(...ys)
-	const bottom = Math.max(...ys)
-	const lean = (bottom - top) * HATCH_SLANT
+	const across = Math.max(...xs) - left
+	const down = Math.max(...ys) - top
+	const { tone, from, to, lines } = shading
+	const gradient = context.createLinearGradient(
+		left + across * from[0],
+		top + down * from[1],
+		left + across * to[0],
+		top + down * to[1],
+	)
+	const alpha = Math.round(tone * 255)
+		.toString(16)
+		.padStart(2, "0")
+	gradient.addColorStop(0, `${style.ink}${alpha}`)
+	gradient.addColorStop(1, `${style.ink}00`)
 	context.save()
 	context.clip(new Path2D(path))
-	for (
-		let x = left - lean + (right - left) * from;
-		x < right;
-		x += width * (2.5 + roll() * 1)
-	) {
-		const start = top + (bottom - top) * 0.15 * roll()
-		const steps = Math.max(2, Math.ceil((bottom - start) / STEP))
-		line({
-			context,
-			roll,
-			width: width * 0.65,
-			points: Array.from(
-				{ length: steps + 1 },
-				(_, k): PenPoint => [
-					x + (lean * k) / steps,
-					start + ((bottom - start) * k) / steps,
-				],
-			),
-		})
+	context.fillStyle = gradient
+	context.fillRect(left, top, across, down)
+	if (lines) {
+		const drop = across * lines.slope
+		for (
+			let y = top - drop;
+			y < top + down;
+			y += width * (lines.gap + 0.5 * roll())
+		) {
+			const depth = Math.max(0, (y + drop / 2 - top) / down)
+			const reach = across * (1 - 0.25 * roll())
+			const steps = Math.max(2, Math.ceil(reach / STEP))
+			line({
+				context,
+				roll,
+				width: width * (0.75 - 0.4 * depth),
+				points: Array.from(
+					{ length: steps + 1 },
+					(_, k): PenPoint => [
+						left + (reach * k) / steps,
+						y + (reach * lines.slope * k) / steps,
+					],
+				),
+			})
+		}
 	}
 	context.restore()
 }
 
-export const PEN = { stroke, fill, hatch }
+export const PEN = { stroke, fill, shade }

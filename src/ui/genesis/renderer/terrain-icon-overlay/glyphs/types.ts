@@ -1,3 +1,4 @@
+import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 import type { TerrainIconKind } from "@/ui/genesis/shared/terrain-icons/types"
 
 export interface GlyphPart {
@@ -5,8 +6,7 @@ export interface GlyphPart {
 	/** Hides the icons behind it. */
 	solid: boolean
 	inked: boolean
-	/** Where hatching starts across the shape, from 0 at the left edge; null for none. */
-	hatchFrom: number | null
+	shading: Shading | null
 }
 
 export type Glyph = readonly GlyphPart[]
@@ -21,12 +21,12 @@ export interface CrownParams {
 
 export interface PeakParams {
 	ridge: string
+	/** Shaded side, from the summit down. */
 	face: string
-	creases: string
 }
 
-export interface SnowPeakParams {
-	peak: PeakParams
+export interface SnowPeakParams extends PeakParams {
+	/** Lower edge of the snow; the shading starts below it. */
 	cap: string
 }
 
@@ -43,11 +43,28 @@ export interface PalmParams {
 	height: number
 }
 
+export interface ClumpParams {
+	count: number
+	roll: () => number
+}
+
 export interface DrawGlyphParams {
 	context: CanvasRenderingContext2D
 	glyph: Glyph
 	kind: TerrainIconKind
-	variant: number
-	column: number
+	/** Rolls the unevenness of the lines. */
+	pen: () => number
+}
+
+export interface DrawTileParams {
+	context: CanvasRenderingContext2D
+	kind: TerrainIconKind
 	row: number
+	column: number
+}
+
+export interface TileParams {
+	kind: number
+	group: number
+	pick: number
 }
