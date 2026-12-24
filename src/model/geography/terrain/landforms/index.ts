@@ -2,6 +2,7 @@ import { LANDFORM_IMPACTS } from "@/model/geography/terrain/landforms/impacts"
 import { LANDFORM_RELIEF } from "@/model/geography/terrain/landforms/relief"
 import { LANDFORM_RULES } from "@/model/geography/terrain/landforms/rules"
 import type {
+	LandformClearOfParams,
 	LandformFeature,
 	LandformFeaturesParams,
 	LandformGroup,
@@ -14,6 +15,10 @@ import type {
 } from "@/model/geography/terrain/landforms/types"
 
 const rules = LANDFORM_RULES.rules
+const YIELDS_TO: Partial<Record<LandformType, LandformType>> = {
+	volcano: "caldera",
+	greatPeak: "volcano",
+}
 const types: readonly LandformType[] = rules.map((rule) => rule.type)
 const typeCode = Object.fromEntries(
 	types.map((type, i) => [type, i]),
@@ -105,6 +110,21 @@ function vents({
 	return out
 }
 
+function clearOf({
+	mesh,
+	features: candidates,
+	taken,
+}: LandformClearOfParams): LandformFeature[] {
+	const { adjOffset, adjList } = mesh
+	const near = new Set<number>()
+	for (const { region } of taken) {
+		near.add(region)
+		for (let j = adjOffset[region]; j < adjOffset[region + 1]; j++)
+			near.add(adjList[j])
+	}
+	return candidates.filter((candidate) => !near.has(candidate.region))
+}
+
 function compute(params: LandformsComputeParams): LandformsResult {
 	const startedAt = performance.now()
 	const { mesh, planetRadiusKm } = params
@@ -133,6 +153,7 @@ function compute(params: LandformsComputeParams): LandformsResult {
 	const sizeCells: number[] = []
 	const counts = {} as Record<LandformType, number>
 	const candidates = {} as Record<LandformType, number>
+	const markers = new Map<LandformType, LandformFeature[]>()
 	for (const rule of rules) {
 		const found = features({
 			mesh,
@@ -141,13 +162,19 @@ function compute(params: LandformsComputeParams): LandformsResult {
 			maxCells: rule.maxCells,
 		})
 		candidates[rule.type] = found.length
+		const winner = YIELDS_TO[rule.type]
 		const kept = pick({
 			mesh,
 			planetRadiusKm,
-			features: found,
+			features: clearOf({
+				mesh,
+				features: found,
+				taken: winner ? (markers.get(winner) ?? []) : [],
+			}),
 			spacingKm: rule.spacingKm,
 			maxCount: rule.maxCount,
 		})
+		markers.set(rule.type, kept)
 		counts[rule.type] = kept.length
 		kept.forEach((feature, i) => {
 			region.push(feature.region)
