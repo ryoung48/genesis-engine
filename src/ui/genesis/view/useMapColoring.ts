@@ -73,7 +73,6 @@ export function useMapColoring(input: MapColoringInput) {
 		religionMode,
 		depositsView,
 		tradeGoodsView,
-		manufacturesView,
 		viewMode,
 		selectedWikiOrganizationId,
 		windVectors,
@@ -401,7 +400,6 @@ export function useMapColoring(input: MapColoringInput) {
 			religionMode,
 			depositsView,
 			tradeGoodsView,
-			manufacturesView,
 			year: displayYear({
 				timeMs: historyFrame?.timeMs ?? null,
 				world: worldForDisplay,
@@ -413,7 +411,6 @@ export function useMapColoring(input: MapColoringInput) {
 				worldForDisplay.elevation_km &&
 				populationMode !== "farming" &&
 				populationMode !== "markets" &&
-				populationMode !== "tradeFlows" &&
 				getBaseMapMode(colorMode as ColorMode) === "population"
 				? LAND_STATUS.paintUninhabited({
 						rgb: baseColors,
@@ -441,7 +438,6 @@ export function useMapColoring(input: MapColoringInput) {
 		religionMode,
 		depositsView,
 		tradeGoodsView,
-		manufacturesView,
 		organizationKindById,
 	])
 

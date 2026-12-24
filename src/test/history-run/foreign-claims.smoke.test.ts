@@ -53,7 +53,8 @@ beforeAll(() => {
 		!state.desolate[p] &&
 		STATE.isSovereign({ state, p }) &&
 		state.leaderRuntime.rulerId[p] >= 0 &&
-		!STATE.getRulerRelation({ state, nation: p })
+		!STATE.getRulerRelation({ state, nation: p }) &&
+		!STATE.hasSubjects({ state, nation: p })
 	const pair = Array.from({ length: state.P }, (_, p) => p)
 		.filter(free)
 		.flatMap((p) =>

@@ -47,7 +47,7 @@ History comes from [stored Earth data or detailed simulation](mechanics/history-
 - [Tech levels](population/tech-levels.md)
 - [Population growth, cities, tech level and development](population/growth-cities-and-tech.md)
 - [Market regions](population/market-regions.md)
-- [Economy: goods, crafts and trade profiles](economy/README.md)
+- [Economy: trade goods and what they earn](economy/README.md)
 - [Economic output, taxation and state maintenance](population/output-and-taxation.md)
 - [Cultures and languages](population/cultures-and-languages.md)
 - [Colonial cultures](population/colonial-cultures.md)

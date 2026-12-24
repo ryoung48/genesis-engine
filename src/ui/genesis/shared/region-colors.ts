@@ -11,7 +11,6 @@ import { SHORE } from "@/model/geography/terrain/shore"
 import { RELIGION } from "@/model/history/sim/religion"
 import { MESH } from "@/model/mesh"
 import { GOODS } from "@/model/society/economy/goods"
-import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -81,7 +80,6 @@ import {
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import { getFarming, getWayOfLife } from "@/ui/genesis/shared/farming-display"
 import { computeLakeSeasonGround } from "@/ui/genesis/shared/lake-season-overlay"
-import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
 	isHazardColorMode,
@@ -122,7 +120,6 @@ import type {
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 
 const CULTURE_ELEVATION_BUMP_SCALE = 1.6
-const TRADE_FLOWS_BASE_DIM = 0.5
 
 function hasPartitionElevationBump(populationMode: SocietyMapMode): boolean {
 	return populationMode === "culture" || populationMode === "religion"
@@ -188,7 +185,6 @@ export function computeRegionColors({
 	religionMode,
 	depositsView,
 	tradeGoodsView,
-	manufacturesView,
 	year,
 }: RegionColorsInput): Float32Array | null {
 	if (colorMode === "landHeightmap") return null
@@ -218,19 +214,16 @@ export function computeRegionColors({
 		)
 
 	if (
-		(populationMode === "markets" || populationMode === "tradeFlows") &&
+		populationMode === "markets" &&
 		getBaseMapMode(colorMode) === "population"
 	) {
 		const colors = MARKET_DISPLAY.colors(world)
-		const marketDim = populationMode === "tradeFlows" ? TRADE_FLOWS_BASE_DIM : 1
 		for (let region = 0; region < N; region++) {
 			const province = world.provinces?.regionProvince[region] ?? -1
 			rgb.set(
 				isOceanRegion(region)
 					? oceanRgb(region)
-					: (colors[province] ?? UNOWNED_GRAY).map(
-							(channel) => channel * marketDim,
-						),
+					: (colors[province] ?? UNOWNED_GRAY),
 				region * 3,
 			)
 		}
@@ -1231,69 +1224,19 @@ export function computeRegionColors({
 		return rgb
 	}
 
-	if (
-		colorMode === "manufactures" &&
-		world.tradeProfiles &&
-		world.provinces &&
-		world.locations
-	) {
-		const profiles = world.tradeProfiles
+	if (colorMode === "tradeGoods" && world.provinceGoods && world.provinces) {
 		const { regionProvince } = world.provinces
-		const { regionLocation } = world.locations
-		const filter = MANUFACTURES_VIEW.filterIndex(manufacturesView)
-		const provinceColor = Array.from(
-			{ length: world.provinces.count },
-			(_, p) => {
-				const good = MANUFACTURES_VIEW.provinceGood({
-					profiles,
-					province: p,
-					filter,
-				})
-				return good >= 0 ? GOODS.all[good].color : UNOWNED_GRAY
-			},
-		)
-		for (let r = 0; r < N; r++) {
-			const p = regionProvince[r]
-			const [cr, cg, cb] = isOceanRegion(r)
-				? oceanRgb(r)
-				: p >= 0 &&
-						MANUFACTURES_VIEW.isTown({
-							world,
-							province: p,
-							location: regionLocation[r],
-						})
-					? provinceColor[p]
-					: UNOWNED_GRAY
-			rgb[3 * r] = cr
-			rgb[3 * r + 1] = cg
-			rgb[3 * r + 2] = cb
-		}
-		return rgb
-	}
-
-	// Terrain / heightmap modes
-	if (colorMode === "rawMaterials" && world.tradeGoods && world.locations) {
-		const { regionLocation } = world.locations
 		const filter = TRADE_GOODS_VIEW.filterIndex(tradeGoodsView)
 		for (let r = 0; r < N; r++) {
-			if (isOceanRegion(r)) {
-				const [cr, cg, cb] = oceanRgb(r)
-				rgb[3 * r] = cr
-				rgb[3 * r + 1] = cg
-				rgb[3 * r + 2] = cb
-			} else {
-				const l = regionLocation[r]
-				const tgIdx = l != null && l >= 0 ? (world.tradeGoods[l] ?? 0) : 0
-				const [cr, cg, cb] = TRADE_GOODS_VIEW.paint({
-					filter,
-					good: tgIdx,
-					color: TRADE_GOODS.tradeGoodColor(tgIdx),
-					base: UNOWNED_GRAY,
-				})
-				rgb[3 * r] = cr
-				rgb[3 * r + 1] = cg
-				rgb[3 * r + 2] = cb
-			}
+			const good = world.provinceGoods[regionProvince[r]] ?? -1
+			rgb.set(
+				isOceanRegion(r)
+					? oceanRgb(r)
+					: good >= 0 && (filter === null || filter === good)
+						? GOODS.all[good].color
+						: UNOWNED_GRAY,
+				3 * r,
+			)
 		}
 		return rgb
 	}

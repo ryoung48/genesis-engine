@@ -3,10 +3,6 @@ import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import type {
-	ManufacturesView,
-	ManufacturesViewOption,
-} from "@/ui/genesis/shared/manufactures-view/types"
-import type {
 	ElevationSubMode,
 	GeologySubMode,
 	NationMapMode,
@@ -74,11 +70,7 @@ export interface OverlayControlsProps {
 	depositsView: DepositsView
 	setDepositsView: (v: DepositsView) => void
 	tradeGoodsView: TradeGoodsView
-	manufacturesView: ManufacturesView
 	setTradeGoodsView: (v: TradeGoodsView) => void
-	setManufacturesView: (v: ManufacturesView) => void
-	tradeFlowsView: ManufacturesView
-	setTradeFlowsView: (v: ManufacturesView) => void
 	showOceanCurrents: boolean
 	setShowOceanCurrents: (v: boolean) => void
 	showGrid: boolean
@@ -171,21 +163,13 @@ export interface OverlayControlsProps {
 	setShowDaylight?: (v: boolean) => void
 	onEnterSolarSystem?: () => void
 	isEarthImport?: boolean
-	manufacturesOptions: ManufacturesViewOption[]
-	tradeFlowsOptions: ManufacturesViewOption[]
 }
 
 export interface EconomyModeSectionProps {
 	colorMode: ColorMode
 	populationMode: SocietyMapMode
 	tradeGoodsView: TradeGoodsView
-	manufacturesView: ManufacturesView
 	setTradeGoodsView: (value: TradeGoodsView) => void
-	setManufacturesView: (value: ManufacturesView) => void
-	manufacturesOptions: ManufacturesViewOption[]
-	tradeFlowsView: ManufacturesView
-	setTradeFlowsView: (value: ManufacturesView) => void
-	tradeFlowsOptions: ManufacturesViewOption[]
 }
 
 export interface SwatchDropdownOption<T extends string> {
@@ -214,11 +198,4 @@ export interface PopulationModeSectionProps {
 	setLabelMode: (value: LabelMode) => void
 	showHolySites: boolean
 	setShowHolySites: (value: boolean) => void
-}
-
-export interface ManufacturesModeSectionProps {
-	label: string
-	manufacturesView: ManufacturesView
-	setManufacturesView: (value: ManufacturesView) => void
-	options: ManufacturesViewOption[]
 }

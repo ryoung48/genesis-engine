@@ -33,7 +33,6 @@ import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
-import type { ManufacturesView } from "@/ui/genesis/shared/manufactures-view/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type {
 	NationMapMode,
@@ -41,7 +40,6 @@ import type {
 	SocietyMapMode,
 	TitleBorderTier,
 } from "@/ui/genesis/shared/map-modes"
-import type { TradeFlow } from "@/ui/genesis/shared/trade-flows/types"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 
 /** The live `GenesisScene` handle shared by every GenesisView concern hook. */
@@ -261,7 +259,6 @@ export type MapColoringInput = {
 	religionMode: ReligionMapMode
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
-	manufacturesView: ManufacturesView
 	viewMode: GenesisViewMode
 	showElevation: boolean
 	selectedWikiOrganizationId: string | null
@@ -344,7 +341,6 @@ export type PathfindingResult = {
 
 export type GenesisSceneSyncInput = {
 	showMarkets: boolean
-	tradeFlows: TradeFlow[] | null
 	getProvinceName: (province: number) => string
 	sceneRef: SceneRef
 	worldForDisplay: SerializedGenesisWorld | null

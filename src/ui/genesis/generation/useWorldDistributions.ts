@@ -9,9 +9,8 @@ import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { GOVERNMENT } from "@/model/history/earth/government"
 import { RELIGION } from "@/model/history/sim/religion"
+import { GOODS } from "@/model/society/economy/goods"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
-import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
-import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { DistributionBucket } from "@/ui/genesis/details/shared"
 import { GOVERNMENT_COLORS_CSS } from "@/ui/genesis/political/government-colors"
@@ -352,29 +351,17 @@ export function useWorldDistributions(input: WorldDistributionsInput) {
 	}, [world])
 
 	const tradeGoodsDistribution = useMemo(() => {
-		const material = world?.tradeGoods
-		if (!material) return []
-		const counts = new Array<number>(
-			TRADE_GOODS_TABLE.tradeGoodLabels.length,
-		).fill(0)
-		for (let i = 0; i < material.length; i++) {
-			const idx = material[i]!
-			if (idx > 0 && idx < counts.length) counts[idx]++
-		}
-		return TRADE_GOODS_TABLE.tradeGoodLabels
-			.flatMap((label, index) => {
-				if (index === 0 || counts[index] === 0) return []
-				const [r, g, b] = TRADE_GOODS.tradeGoodColor(index)
-				return [
-					{
-						label: TRADE_GOODS.tradeGoodDisplayName(label),
-						count: counts[index]!,
-						color: rgbToCss([r!, g!, b!]),
-					},
-				]
-			})
+		const goods = world?.provinceGoods
+		if (!goods) return []
+		return GOODS.all
+			.map((good) => ({
+				label: good.name,
+				count: goods.reduce((sum, g) => sum + (g === good.index ? 1 : 0), 0),
+				color: rgbToCss(good.color),
+			}))
+			.filter(({ count }) => count > 0)
 			.sort((a, b) => a.label.localeCompare(b.label))
-	}, [world?.tradeGoods])
+	}, [world?.provinceGoods])
 
 	return {
 		techLevelDistribution,

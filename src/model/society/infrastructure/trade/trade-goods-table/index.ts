@@ -42,6 +42,7 @@ const tradeGoodLabels: readonly string[] = [
 	"wild_game",
 	"wine",
 	"wool",
+	"rubber",
 ] as const
 
 export const TRADE_GOODS_TABLE: Readonly<

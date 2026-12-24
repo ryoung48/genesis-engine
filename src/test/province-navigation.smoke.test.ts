@@ -50,7 +50,7 @@ it("routes Nations to the owner and all other modes to a province without requir
 		PROVINCE_SELECTION.clickTarget({ ...base, toolActive: true }).kind,
 	).toBe("none")
 	expect(
-		PROVINCE_SELECTION.clickTarget({ ...base, colorMode: "manufactures" }),
+		PROVINCE_SELECTION.clickTarget({ ...base, colorMode: "tradeGoods" }),
 	).toEqual({ kind: "province", id: 3 })
 	expect(PROVINCE_SELECTION.clickTarget({ ...base, province: null }).kind).toBe(
 		"none",

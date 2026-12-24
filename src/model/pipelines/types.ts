@@ -64,10 +64,8 @@ import type { ReligionTenets } from "@/model/history/sim/religion/tenets/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type { StageTiming } from "@/model/shared/timing/types"
-import type { TradeProfiles } from "@/model/society/economy/trade-profile/types"
 import type { FarmingResult } from "@/model/society/farming/types"
 import type { RouteComputation } from "@/model/society/infrastructure/trade/routing/types"
-import type { LocationTradeGoods } from "@/model/society/infrastructure/trade/trade-goods/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
 import type {
 	GenesisNationHierarchy,
@@ -150,7 +148,6 @@ export interface GenesisParams {
 
 export interface GenesisWorld {
 	routes: RouteComputation | null
-	tradeProfiles: TradeProfiles | null
 	markets: Int32Array | null
 	farming: FarmingResult | null
 	mesh: SphereMesh
@@ -318,7 +315,8 @@ export interface GenesisWorld {
 	theocracyPlacement?: TheocracyPlacement
 	landmarks?: GenesisLandmarks
 	population?: ProvincePopulation
-	tradeGoods?: LocationTradeGoods
+	// [JUSTIFICATION] Worlds without provinces or nations have no trade goods.
+	provinceGoods?: Int8Array
 	settlementRegions?: Int32Array
 	settlementWaterLandmarks?: Int32Array
 	settlementPortRegions?: Int32Array

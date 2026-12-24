@@ -20,6 +20,8 @@ export interface TradeGoodsParams {
 	r_xyz: Float32Array
 	regionLandmark: Int32Array
 	leaderTechLevel: number
+	// Whether the world has a deposits layer, which then places every ore.
+	minedByDeposits: boolean
 	// [JUSTIFICATION] null where the world has no farming clock (imported
 	// heightmaps and the distribution history pipeline): no farmland or
 	// livelihood gates then.
@@ -78,3 +80,8 @@ export interface DrawParams {
 	options: LocationOptions
 	pick: Uint8Array
 }
+
+export type AvailableRowsParams = Pick<
+	TradeGoodsParams,
+	"leaderTechLevel" | "minedByDeposits"
+>

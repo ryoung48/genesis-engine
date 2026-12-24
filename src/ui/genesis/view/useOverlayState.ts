@@ -75,13 +75,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		useState<EconomyMapMode>("markets")
 	useEffect(() => {
 		if (isEconomyMapMode({ colorMode, societyMode }))
-			setLastEconomyMode(
-				colorMode === "rawMaterials" || colorMode === "manufactures"
-					? colorMode
-					: societyMode === "tradeFlows"
-						? societyMode
-						: "markets",
-			)
+			setLastEconomyMode(colorMode === "tradeGoods" ? colorMode : "markets")
 	}, [colorMode, societyMode])
 	const [religionMode, setReligionMode] = useState<ReligionMapMode>(
 		initialViewPrefs.religionMode,
@@ -174,12 +168,6 @@ export function useOverlayState(input: OverlayStateInput) {
 	)
 	const [tradeGoodsView, setTradeGoodsView] = useState(
 		initialViewPrefs.tradeGoodsView,
-	)
-	const [manufacturesView, setManufacturesView] = useState(
-		initialViewPrefs.manufacturesView,
-	)
-	const [tradeFlowsView, setTradeFlowsView] = useState(
-		initialViewPrefs.tradeFlowsView,
 	)
 	const [showOceanCurrents, setShowOceanCurrents] = useState(
 		initialViewPrefs.showOceanCurrents,
@@ -297,8 +285,6 @@ export function useOverlayState(input: OverlayStateInput) {
 			showLandforms,
 			depositsView,
 			tradeGoodsView,
-			manufacturesView,
-			tradeFlowsView,
 			showOceanCurrents,
 			showRivers,
 			showRiverRegimes,
@@ -401,8 +387,6 @@ export function useOverlayState(input: OverlayStateInput) {
 		showLandforms,
 		depositsView,
 		tradeGoodsView,
-		manufacturesView,
-		tradeFlowsView,
 		showOceanCurrents,
 		unitSystem,
 		viewMode,
@@ -498,8 +482,6 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowLandforms,
 		setDepositsView,
 		setTradeGoodsView,
-		setManufacturesView,
-		setTradeFlowsView,
 		setSolarSystemControlsExpanded,
 		setSolarSystemTrailDegrees,
 		setSolarSystemViewActive,
@@ -539,8 +521,6 @@ export function useOverlayState(input: OverlayStateInput) {
 		showLandforms,
 		depositsView,
 		tradeGoodsView,
-		manufacturesView,
-		tradeFlowsView,
 		solarSystemControlsExpanded,
 		solarSystemTrailDegrees,
 		solarSystemViewActive,

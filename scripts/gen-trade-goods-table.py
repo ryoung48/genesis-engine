@@ -31,7 +31,7 @@ LABELS = [
     "lead", "legumes", "livestock", "lumber", "marble", "medicaments",
     "mercury", "oil_and_gas", "olives", "pearls", "salt", "saltpeter", "sand",
     "silk", "silver", "spices", "stone", "sugar", "tea", "tin", "tobacco",
-    "wild_game", "wine", "wool",
+    "wild_game", "wine", "wool", "rubber",
 ]
 
 # EU5 goods left out: their locations are not counted, so each row spreads

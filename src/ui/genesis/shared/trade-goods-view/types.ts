@@ -5,10 +5,3 @@ export interface TradeGoodsViewOption {
 	label: string
 	rgb: [number, number, number] | null
 }
-
-export interface TradeGoodsPaintParams {
-	filter: number | null
-	good: number
-	color: [number, number, number]
-	base: [number, number, number]
-}

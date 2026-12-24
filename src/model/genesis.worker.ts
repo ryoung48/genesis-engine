@@ -306,9 +306,8 @@ function serializeWorld(
 		observedHumidity: world.observedHumidity,
 		observedWind: world.observedWind,
 		observedCurrent: world.observedCurrent,
-		tradeGoods: world.tradeGoods?.material,
+		provinceGoods: world.provinceGoods,
 		...(world.markets ? { markets: world.markets } : {}),
-		...(world.tradeProfiles ? { tradeProfiles: world.tradeProfiles } : {}),
 		settlementRegions: world.settlementRegions,
 		settlementWaterLandmarks: world.settlementWaterLandmarks,
 		settlementPortRegions: world.settlementPortRegions,
@@ -716,7 +715,7 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 			add(world.population.settlementOrder.buffer)
 		if (world.population.contactYear) add(world.population.contactYear.buffer)
 	}
-	if (world.tradeGoods) add(world.tradeGoods.buffer)
+	if (world.provinceGoods) add(world.provinceGoods.buffer)
 
 	return Array.from(transfer)
 }
@@ -874,6 +873,7 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 				population: generated.population,
 				urbanPopulation: generated.urbanPopulation,
 				development: generated.development,
+				provinceGoods: generated.provinceGoods,
 				startLeader: generated.params.targetTechLevel,
 				farming: generated.farming,
 				coastal: generated.coastal,

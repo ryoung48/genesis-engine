@@ -1,56 +1,39 @@
-export type NeedCategory =
-	| "food"
-	| "utilities"
-	| "construction"
-	| "military"
-	| "luxury"
+import type { CommodityId } from "@/model/geography/terrain/deposits/commodities/types"
 
-export type GoodCoverage = Readonly<Partial<Record<NeedCategory, number>>>
+export type PriceStep = readonly [number, number]
 
-export interface RawGoodSpec {
+export interface GoodSpec {
 	key: string
-	value: number
-	transportCost: number
-	unit: string
-	coverage: GoodCoverage
-	minTechLevel: number
-}
-
-export type RecipeInputSpec = readonly [string, number]
-
-export interface RecipeSpec {
-	inputs: readonly RecipeInputSpec[]
-	minTechLevel: number
-}
-
-export interface MadeGoodSpec extends RawGoodSpec {
 	name: string
 	hex: string
-	recipes: readonly RecipeSpec[]
-}
-
-export interface CatalogueSpec extends RawGoodSpec {
-	name: string
-	color: [number, number, number]
-	recipes: readonly RecipeSpec[]
-}
-
-export interface Good {
-	index: number
-	key: string
-	name: string
-	placementLabel: number
-	value: number
-	transportCost: number
-	unit: string
-	coverage: Float64Array
+	// Price from each leading tech level on, lowest level first.
+	prices: readonly PriceStep[]
 	minTechLevel: number
-	depositTechLevel: number
-	recipes: readonly Int32Array[]
-	recipeTechLevel: Float64Array
-	coastal: boolean
-	local: boolean
-	tasteRural: number
-	tasteUrban: number
+	// Leading tech level from which the good is no longer traded.
+	maxTechLevel: number
+	// Trade goods table labels a location may draw for it.
+	labels: readonly string[]
+	// Labels that name the province only when nothing else is there.
+	fallbackLabels: readonly string[]
+	// Deposits it is mined from.
+	ores: readonly CommodityId[]
+	// Materials a town needs, one of each group; empty for raw goods.
+	inputs: readonly (readonly string[])[]
+}
+
+export interface Good extends Omit<GoodSpec, "hex" | "inputs"> {
+	index: number
 	color: [number, number, number]
+	inputs: readonly Int32Array[]
+}
+
+export interface PriceParams {
+	good: number
+	leaderLevel: number
+}
+
+export interface TradedParams {
+	good: number
+	techLevel: number
+	leaderLevel: number
 }

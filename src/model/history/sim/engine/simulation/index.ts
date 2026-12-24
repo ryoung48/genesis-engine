@@ -87,6 +87,7 @@ function initHistory(params: InitHistoryParams): HistoryState {
 	LAND_SHARES.refresh({ state })
 	state.startLeader = params.startLeader
 	state.farming = params.farming
+	state.provinceGoods = params.provinceGoods?.slice() ?? null
 
 	// Seed colony dependencies before init passes so subordinate colonies are
 	// excluded from independent diplomacy and subject formation.
@@ -249,6 +250,7 @@ function processEventsUntil({
 				break
 			case EVENT_HEAP.evt.CENSUS:
 				POPULATION.runPopulation({ state, previousTime: time2 })
+				ECONOMY.refreshGoods({ state })
 				STATEHOOD.run({ state, rng })
 				ROADS.advance({ state })
 				TAX.previewBudget({ state })
