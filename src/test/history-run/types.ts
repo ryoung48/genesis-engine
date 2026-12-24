@@ -1,6 +1,6 @@
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
+import type { GenerateGenesisWorldParams } from "@/model/pipelines/generate-world/types"
 import type { GenesisWorld } from "@/model/pipelines/types"
-import type { CachedWorldParams } from "@/test/history-run/world-cache/types"
 
 export interface HistoryRunOptions {
 	seed: number
@@ -54,7 +54,7 @@ export interface CreateEngineParams {
 }
 
 export interface BuildEngineParams extends CreateEngineParams {
-	generate: (params: CachedWorldParams) => GenesisWorld
+	generate: (params: GenerateGenesisWorldParams) => GenesisWorld
 }
 
 export interface CreatedEngine {

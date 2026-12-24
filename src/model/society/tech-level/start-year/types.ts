@@ -1,3 +1,4 @@
+import type { SharedFloatArray } from "@/model/shared/parallel/types"
 import type {
 	ProvinceGraph,
 	WayOfLifeAtParams,
@@ -10,7 +11,7 @@ export interface FarmingAgeParams extends TimelineAtParams {
 
 export interface TimelineParams {
 	farming: WayOfLifeAtParams["farming"]
-	areaKm2: ArrayLike<number>
+	areaKm2: SharedFloatArray
 	graph: ProvinceGraph
 	leaderLevel: number
 }
@@ -28,6 +29,7 @@ export interface FirstYearParams {
 	target: number
 	from: number
 	to: number
+	stride: number
 }
 
 export interface TargetYearParams {
@@ -44,7 +46,6 @@ export interface SolveStartYearParams extends StartYearParams {
 }
 
 export interface TargetYearsParams extends Omit<TargetYearParams, "target"> {
-	areaKm2: Float32Array
 	targets: number[]
 }
 

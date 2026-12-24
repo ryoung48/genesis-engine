@@ -6,10 +6,14 @@ export interface ComputeOceanDistanceBFSParams {
 	planetRadiusKm: number
 }
 
-export interface ComputeCoastDistancesParams {
+export interface ComputeCoastDistanceParams {
 	mesh: SphereMesh
 	isLand: Uint8Array
 	planetRadiusKm?: number
+}
+
+export interface CoastDistanceParams extends ComputeOceanDistanceBFSParams {
+	landOnly: boolean
 }
 
 export interface CountContinentsParams {

@@ -1,4 +1,5 @@
 import { PLACEMENT } from "@/model/history/sim/nations/placement"
+import { MATH } from "@/model/shared/math/core"
 import { PriorityHeap } from "@/model/shared/min-heap"
 import { HASH } from "@/model/shared/random/hash"
 import { UNITS } from "@/model/shared/units"
@@ -70,6 +71,10 @@ const SPREAD_GROWTH_START_YEAR = -10000
 const SPREAD_GROWTH_END_YEAR = 1500
 const SPREAD_GROWTH_FACTOR = LATE_SPEED_KM_PER_YEAR / EARLY_SPEED_KM_PER_YEAR
 const PROGRESS_MARGIN = 0.001
+const YEAR_HALVINGS = 50
+const SKIPPED_HALVINGS = 32
+const NEWTON_STEPS = 12
+const NEWTON_TOLERANCE_YEARS = 1e-7
 const TARGET_REFERENCE_KM2 = 1_000_000
 const TARGET_GAIN = 2
 
@@ -158,9 +163,36 @@ function yearAtSpreadProgress(progress: number): number {
 		return (
 			SPREAD_GROWTH_END_YEAR + (progress - endProgress) / SPREAD_GROWTH_FACTOR
 		)
-	let low = SPREAD_GROWTH_START_YEAR
-	let high = SPREAD_GROWTH_END_YEAR
-	for (let i = 0; i < 50; i++) {
+	const width = SPREAD_GROWTH_END_YEAR - SPREAD_GROWTH_START_YEAR
+	let guess =
+		SPREAD_GROWTH_START_YEAR +
+		(width * (progress - SPREAD_GROWTH_START_YEAR)) /
+			(endProgress - SPREAD_GROWTH_START_YEAR)
+	for (let i = 0; i < NEWTON_STEPS; i++) {
+		const x = (guess - SPREAD_GROWTH_START_YEAR) / width
+		const slope = 1 + (SPREAD_GROWTH_FACTOR - 1) * x * x * (3 - 2 * x)
+		const step = (spreadProgress(guess) - progress) / slope
+		guess = MATH.clamp({
+			value: guess - step,
+			lo: SPREAD_GROWTH_START_YEAR,
+			hi: SPREAD_GROWTH_END_YEAR,
+		})
+		if (Math.abs(step) < NEWTON_TOLERANCE_YEARS) break
+	}
+	// The interval that halving would reach on its own after the skipped
+	// halvings, so the result is the same to the last bit.
+	const cell = width / 2 ** SKIPPED_HALVINGS
+	let low =
+		SPREAD_GROWTH_START_YEAR +
+		cell * Math.floor((guess - SPREAD_GROWTH_START_YEAR) / cell)
+	let high = low + cell
+	let halvings = SKIPPED_HALVINGS
+	if (spreadProgress(low) >= progress || spreadProgress(high) < progress) {
+		low = SPREAD_GROWTH_START_YEAR
+		high = SPREAD_GROWTH_END_YEAR
+		halvings = 0
+	}
+	for (; halvings < YEAR_HALVINGS; halvings++) {
 		const mid = (low + high) / 2
 		if (spreadProgress(mid) < progress) low = mid
 		else high = mid

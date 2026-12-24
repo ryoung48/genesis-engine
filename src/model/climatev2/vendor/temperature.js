@@ -33,6 +33,7 @@ import { LATENT, MELT_MM_PER_C_MONTH, snowShare } from './rain.js';
 import { dayCycle } from './diurnal.js';
 import { tropicsWeight, gaussianSmooth } from './circulation.js';
 import { FastNoise } from './fast-noise.js';
+import { PARALLEL } from '../../shared/parallel/index.ts';
 
 const EARTH_SECONDS_PER_YEAR = 3.156e7;
 const AIR_COLUMN_HEAT_CAP = 1.0e7;          // J/m²/K — the atmosphere's heat capacity per unit area
@@ -436,17 +437,12 @@ export function energyBalanceTemperature() {
             const dt = 365 * orbit.yearScale / n, hMax = 6 * P.TEMP_SEA_ICE_H0, st = P.TEMP_SEA_ICE_STEFAN_M;
             // the sea's temperature through the year, averaged over the sea within TEMP_SEA_ICE_SPREAD_KM (a warm current's
             // water spreads well out from its coast, and the ice drifts)
-            const Tn = new Float64Array(n * G), wS = new Float64Array(G), tmpS = new Float64Array(G), sp = P.TEMP_SEA_ICE_SPREAD_KM;
+            const Tn = PARALLEL.shared(new Float64Array(n * G)), wS = new Float64Array(G), tmpS = new Float64Array(G), sp = P.TEMP_SEA_ICE_SPREAD_KM;
             for (let c = 0; c < G; c++) wS[c] = 1 - landFrac[c];
             if (sp > 0) gaussianSmooth(g, wS, tmpS, sp);
-            for (let k = 0; k < n; k++) {
-                const th = 2 * Math.PI * (k + phase) / n, f = Tn.subarray(k * G, (k + 1) * G);
-                const co = Math.cos(th), sn = Math.sin(th), co2 = Math.cos(2 * th), sn2 = Math.sin(2 * th);
-                for (let c = 0; c < G; c++) f[c] = (1 - landFrac[c]) * (c0[c] + 2 * (c1r[c] * co - c1i[c] * sn) + 2 * (c2r[c] * co2 - c2i[c] * sn2));
-                if (sp > 0) { gaussianSmooth(g, f, tmpS, sp); for (let c = 0; c < G; c++) f[c] = wS[c] > 1e-3 ? f[c] / wS[c] : 0; }
-                else for (let c = 0; c < G; c++) f[c] = landFrac[c] < 1 ? f[c] / (1 - landFrac[c]) : 0;
-                for (let c = 0; c < G; c++) f[c] += offset[c];
-            }
+            PARALLEL.mapItems({ task: 'seaIceMonths', kernel: seaMonths, count: n, payload: { grid: { step: g.step, w: g.w, h: g.h, radiusM: g.radiusM, lat: g.lat }, G, n, phase, sp,
+                landFrac: PARALLEL.shared(landFrac), wS: PARALLEL.shared(wS), offset: PARALLEL.shared(Float64Array.from(offset)),
+                c0: PARALLEL.shared(c0), c1r: PARALLEL.shared(c1r), c1i: PARALLEL.shared(c1i), c2r: PARALLEL.shared(c2r), c2i: PARALLEL.shared(c2i), Tn } });
             for (let c = 0; c < G; c++) {
                 if (landFrac[c] >= 1) continue;
                 let hh = 0;
@@ -514,7 +510,7 @@ export function energyBalanceTemperature() {
         // (the sunlight reaching the land's surface and what it takes of it, W/m² of land at the sample times — the rain
         // stage's evaporation and convection)
         const sunDown = new Float64Array(NT * G), sunTaken = new Float64Array(NT * G);
-        const stats = [];
+        const stats = [], sharedLand = PARALLEL.shared(landFrac), absorbT = PARALLEL.shared(new Float64Array(NT * G)), spaceT = PARALLEL.shared(new Float64Array(NT * G));
         const prof = { setup: performance.now() - t0, forcing: 0, operator: 0, solve: 0, harmonics: 0, output: 0 };
         let tp;
         // (the planet's sunlight and what reflects it, over the last outer iteration: diagnostics only)
@@ -538,10 +534,13 @@ export function energyBalanceTemperature() {
                 lapseEff[c] = P.TEMP_PLATEAU_LAPSE + (P.TEMP_ICE_LAPSE - P.TEMP_PLATEAU_LAPSE) * perennial[c];
                 surfKm[c] = Math.max(landKm[c], P.TEMP_ICE_DOME_KM * perennial[c]);
             }
+            PARALLEL.mapCells({ task: 'forcingTables', kernel: forcingTables, count: G, payload: { G,
+                c0: PARALLEL.shared(c0), c1r: PARALLEL.shared(c1r), c1i: PARALLEL.shared(c1i), c2r: PARALLEL.shared(c2r), c2i: PARALLEL.shared(c2i),
+                landFrac: sharedLand, lapseEff: PARALLEL.shared(lapseEff), surfKm: PARALLEL.shared(surfKm), olr: { A: olrCold.A, B: olrCold.B }, absorb: absorbT, space: spaceT } });
             forcingSweep(G, w, h, c0, c1r, c1i, c2r, c2i, Tk, Q, albBase, g.lat, dRad, g.radiusM, airKm, olrCold, landFrac, lapseEff, surfKm, perennial,
                 albVary, cloudT, snowYear, !!(winds && gamma), uT, vT, gamma, qAt, F0, F1r, F1i, F2r, F2i, iceYear, seaIceYear, Fk, sunDown, sunTaken,
                 P.TEMP_ICE_WARM_C, P.TEMP_ICE_COLD_C, it === outer - 1 ? budgetSums : null, surf, { extra: albExtra, absorb: airAbsorbExtra(orbit.pressureScale) },
-                snowCoverOf());
+                snowCoverOf(), absorbT, spaceT);
             if (surf) lockedSurface({ surf, Tk, harmonics: { c0, c1r, c1i, c2r, c2i }, Q, landFrac, lat: g.lat, w, h, olr: olrCold, gEarth, nightK, convK, relax: it === 0 && !warm ? 1 : 0.5, final: it === outer - 1 });
             if (dayRect) for (let k = 0; k < NT; k++) {
                 const th = 2 * Math.PI * k / NT, co = Math.cos(th), sn = Math.sin(th), co2 = Math.cos(2 * th), sn2 = Math.sin(2 * th), t = 12 * k / NT;
@@ -995,10 +994,36 @@ function monthsToSamples(G, qm, qAt) {
     }
 }
 
+// Per cell and sample: the harmonics' temperature, what the air absorbs there and the heat to space beyond the line's
+function forcingTables({ start, end, G, c0, c1r, c1i, c2r, c2i, landFrac, lapseEff, surfKm, olr, absorb, space }) {
+    const toSpace = coldOlr(olr).toSpace;
+    for (let k = 0; k < NT; k++) {
+        const co = SAMPLE_COS[k], sn = SAMPLE_SIN[k], co2 = SAMPLE_COS2[k], sn2 = SAMPLE_SIN2[k], o = k * G;
+        for (let c = start; c < end; c++) {
+            const T = c0[c] + 2 * (c1r[c] * co - c1i[c] * sn) + 2 * (c2r[c] * co2 - c2i[c] * sn2);
+            absorb[o + c] = airAbsorb(T - landFrac[c] * lapseEff[c] * surfKm[c]);
+            space[o + c] = toSpace(T);
+        }
+    }
+}
+// Each month's sea temperature, averaged over the sea around it
+function seaMonths({ start, end, grid: g, G, n, phase, sp, landFrac, wS, offset, c0, c1r, c1i, c2r, c2i, Tn }) {
+    const tmpS = new Float64Array(G), f = new Float64Array(G);
+    for (let k = start; k < end; k++) {
+        const th = 2 * Math.PI * (k + phase) / n;
+        const co = Math.cos(th), sn = Math.sin(th), co2 = Math.cos(2 * th), sn2 = Math.sin(2 * th);
+        for (let c = 0; c < G; c++) f[c] = (1 - landFrac[c]) * (c0[c] + 2 * (c1r[c] * co - c1i[c] * sn) + 2 * (c2r[c] * co2 - c2i[c] * sn2));
+        if (sp > 0) { gaussianSmooth(g, f, tmpS, sp); for (let c = 0; c < G; c++) f[c] = wS[c] > 1e-3 ? f[c] / wS[c] : 0; }
+        else for (let c = 0; c < G; c++) f[c] = landFrac[c] < 1 ? f[c] / (1 - landFrac[c]) : 0;
+        for (let c = 0; c < G; c++) Tn[k * G + c] = f[c] + offset[c];
+    }
+}
+export const TEMPERATURE_KERNELS = { forcingTables, seaMonths };
+
 function forcingSweep(G, w, h, c0, c1r, c1i, c2r, c2i, Tk, Q, albBase, lat, dRad, R_PLANET, airKm, olrCold, landFrac, lapseEff, surfKm, perennial,
     albVary, cloudT, snowYear, windsOn, uT, vT, gamma, qAt, F0, F1r, F1i, F2r, F2i, iceYear, seaIceYear, Fk, sunDown, sunTaken,
-    iceWarmC, iceColdC, budget, lockedSurf, pressureSun, snowCover) {
-    const iceSpan = iceWarmC - iceColdC, olrA = olrCold.A, olrB = olrCold.B, toSpace = olrCold.toSpace, seaIceOn = PARAMS.TEMP_SEA_ICE > 0;
+    iceWarmC, iceColdC, budget, lockedSurf, pressureSun, snowCover, absorbT, spaceT) {
+    const iceSpan = iceWarmC - iceColdC, olrA = olrCold.A, olrB = olrCold.B, seaIceOn = PARAMS.TEMP_SEA_ICE > 0;
     const dLandA = lockedSurf?.dLand, dSeaA = lockedSurf?.dSea, windowA = lockedSurf?.window;
     const sunLandA = lockedSurf?.sunLand, sunSeaA = lockedSurf?.sunSea, seaIceA = lockedSurf?.seaIce;
     // (what holds all year at a cell: its height's lapse, the air left above it, its snow's brightness by the treeline)
@@ -1041,7 +1066,7 @@ function forcingSweep(G, w, h, c0, c1r, c1i, c2r, c2i, Tk, Q, albBase, lat, dRad
                 const landS = SURF_LAND + (snowA + (SURF_SHEET - snowA) * perennial[c] - SURF_LAND) * sLa;
                 const seaS = SURF_SEA + (iceA - SURF_SEA) * sO;
                 // (the air's own temperature at the ground — on land at its height, an ice sheet's dome included)
-                const absorb = airAbsorb(T - f * lapseEff[c] * surfKm[c]) + pressureSun.absorb, as = f * landS + (1 - f) * seaS, tr = Math.max(0, 1 - R - absorb);
+                const absorb = absorbT[k * G + c] + pressureSun.absorb, as = f * landS + (1 - f) * seaS, tr = Math.max(0, 1 - R - absorb);
                 const surf = tr * tr * as / (1 - R * as);
                 let alb = R + albVary[c] + surf;
                 const cloudAlbedo = cloudT ? f * (1 - sLa) * cloudT.land[k * G + c] + (1 - f) * (1 - sO) * cloudT.sea[k * G + c] : 0;
@@ -1067,7 +1092,7 @@ function forcingSweep(G, w, h, c0, c1r, c1i, c2r, c2i, Tk, Q, albBase, lat, dRad
                 }
                 snowYear[c] += sL / NT;
                 let gF = q * (1 - alb) + cloudLongwave;
-                gF -= toSpace(T) - olrA - olrB * T;
+                gF -= spaceT[k * G + c] - olrA - olrB * T;
                 if (lockedSurf) {
                     const o = k * G + c, downAll = Math.max(0, q * tr / (1 - R * as) - q * cloudAlbedo);
                     sunLandA[o] = downAll * (1 - landS); sunSeaA[o] = downAll * (1 - seaS); seaIceA[o] = sO;

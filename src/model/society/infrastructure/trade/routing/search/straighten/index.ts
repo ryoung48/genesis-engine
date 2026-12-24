@@ -91,13 +91,11 @@ function shortcutPass({
 	let changed = true
 	while (changed) {
 		changed = false
+		const position = new Map(result.map((region, at) => [region, at]))
 		for (let i = 0; i < result.length - 2 && !changed; i++) {
 			for (let j = Math.min(result.length - 1, i + reach); j >= i + 2; j--) {
 				const start = result[i]
 				const end = result[j]
-				const interior = new Set(result.slice(i + 1, j))
-				const outside = new Set(result)
-				for (const region of interior) outside.delete(region)
 				let oldCost = 0
 				let oldLength = 0
 				for (let k = i; k < j; k++) {
@@ -118,7 +116,9 @@ function shortcutPass({
 						slot++
 					) {
 						const n = adjList[slot]
-						if (n !== end && (outside.has(n) || walk.includes(n))) continue
+						const at = position.get(n)
+						const outside = at !== undefined && (at <= i || at >= j)
+						if (n !== end && (outside || walk.includes(n))) continue
 						if (n !== end && !passable(n)) continue
 						const d = distance(n, end)
 						if (d < best) {

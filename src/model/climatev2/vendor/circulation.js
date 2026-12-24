@@ -374,7 +374,18 @@ export function gaussianSmooth(g, f, tmp, sigmaKm) {
     for (let j = 0; j < h; j++) {
         const { r, wt, norm } = K.lon[j], o = j * w;
         for (let k = 0; k < w + 2 * r; k++) row[k] = f[o + (((k - r) % w) + w) % w];
-        for (let i = 0; i < w; i++) {
+        let i = 0;
+        for (; i + 3 < w; i += 4) {
+            const m = i + r, w0 = wt[0];
+            let s0 = row[m] * w0, s1 = row[m + 1] * w0, s2 = row[m + 2] * w0, s3 = row[m + 3] * w0;
+            for (let d = 1, up = m + 1, dn = m - 1; d <= r; d++, up++, dn--) {
+                const wd = wt[d];
+                s0 += (row[up] + row[dn]) * wd; s1 += (row[up + 1] + row[dn + 1]) * wd;
+                s2 += (row[up + 2] + row[dn + 2]) * wd; s3 += (row[up + 3] + row[dn + 3]) * wd;
+            }
+            tmp[o + i] = s0 / norm; tmp[o + i + 1] = s1 / norm; tmp[o + i + 2] = s2 / norm; tmp[o + i + 3] = s3 / norm;
+        }
+        for (; i < w; i++) {
             let s = row[i + r] * wt[0];
             for (let d = 1; d <= r; d++) s += (row[i + r + d] + row[i + r - d]) * wt[d];
             tmp[o + i] = s / norm;

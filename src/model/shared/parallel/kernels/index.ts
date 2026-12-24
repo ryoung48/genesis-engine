@@ -4,8 +4,11 @@ import { PASTA } from "@/model/climate/classification/pasta"
 import { SURFACE_FLOW } from "@/model/climate/ocean/surface-flow"
 import { DTR } from "@/model/climate/temperature/dtr"
 import { CLIMATEV2_AIR_MASSES } from "@/model/climatev2/air-masses"
+import { CLIMATEV2_CLOUDS } from "@/model/climatev2/clouds"
 import { CLIMATEV2_HARMONICS } from "@/model/climatev2/harmonics"
+import { CLIMATEV2_OUTPUTS } from "@/model/climatev2/outputs"
 import { DIURNAL_KERNELS } from "@/model/climatev2/vendor/diurnal.js"
+import { TEMPERATURE_KERNELS } from "@/model/climatev2/vendor/temperature.js"
 import { DEPOSITS } from "@/model/geography/terrain/deposits"
 import { SHORE_EXPOSURE } from "@/model/geography/terrain/shore/exposure"
 import { OFF_PATH } from "@/model/pipelines/post-elevation/off-path"
@@ -26,6 +29,10 @@ export const KERNELS: Record<string, (params: never) => void> = {
 	sstFlowMonths: SURFACE_FLOW.sstFlowMonths,
 	temperatureHarmonics: CLIMATEV2_HARMONICS.kernel,
 	temperatureAirMasses: CLIMATEV2_AIR_MASSES.kernel,
+	cloudMonths: CLIMATEV2_CLOUDS.monthsKernel,
+	seaIceMonths: TEMPERATURE_KERNELS.seaMonths,
+	forcingTables: TEMPERATURE_KERNELS.forcingTables,
+	sampleMonths: CLIMATEV2_OUTPUTS.monthsKernel,
 	dayCycleTiles: DIURNAL_KERNELS.tiles,
 	tidal: TIDAL.kernel,
 	offPath: OFF_PATH.kernel,

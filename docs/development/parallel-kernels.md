@@ -21,11 +21,19 @@ The `Post: migration` stage runs three more kinds of independent work in the poo
 
 - **Desolate crossings:** one item per province that touches desolate land. The number of crossings is not known in advance, so threads append records to one shared buffer. If the buffer is too small, the batch runs again at the size it asked for.
 - **Livestock routes:** one item per coastal province, each writing its own row of nearest shores.
-- **Tech-year searches:** one item per distinct farming-age level in a `TECH_START.targetYears` call (the crossing gates, then the livestock voyage knots).
+- **Tech-year searches:** four items per distinct farming-age level, for `TECH_START.targetYears` (the crossing gates, then the livestock voyage knots) and for the single level of `TECH_START.startYear`. A level's scan checks every 50th year for the first at its target. Each item scans every fourth of those years and refines its own first hit, and the earliest of the four is the level's year.
 
 ## Temperature harmonics
 
 Each energy-balance iteration solves the annual mean and the first two seasonal harmonics. The three solves are independent, so `src/model/climatev2/harmonics` runs them as one batch. Each thread keeps its own solver and scratch buffers. All three finish before the next iteration. Temperature, circulation and ocean feedback rounds remain sequential, and so does the ocean's gyre solve.
+
+## Temperature forcing and sea ice
+
+Each forcing sweep reads, per cell and sample time, what the air absorbs and the heat lost to space. `TEMPERATURE_KERNELS.forcingTables` in the vendor implementation fills both tables across cells before the sweep, which then runs serially. `TEMPERATURE_KERNELS.seaMonths` averages each month's sea temperature for the sea-ice cycle, one item per month.
+
+## Clouds and cell outputs
+
+`CLIMATEV2_CLOUDS.estimate` and `CLIMATEV2_OUTPUTS.sampleCells`, which maps grid fields to terrain cells, both run one item per month.
 
 ## Temperature output
 

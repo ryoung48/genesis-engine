@@ -38,6 +38,7 @@ const YEARS_AFTER_AGRARIAN = {
 }
 const FIRST_FARMING_LEVEL = 0.5
 const SCAN_STEP_YEARS = 50
+const SCAN_STRIDES = 4
 
 function measureFarmingAge({
 	farming,
@@ -90,20 +91,27 @@ function settledShareAt({
 	return land > 0 ? settled / land : 0
 }
 
-function firstYear({ measure, target, from, to }: FirstYearParams): number {
-	let previous = from
-	for (let year = from; year <= to; year += SCAN_STEP_YEARS) {
-		if (measure(year) >= target) {
-			let low = previous
-			let high = year
-			while (high - low > 1) {
-				const mid = Math.floor((low + high) / 2)
-				if (measure(mid) >= target) high = mid
-				else low = mid
-			}
-			return high
+function firstYear({
+	measure,
+	target,
+	from,
+	to,
+	stride,
+}: FirstYearParams): number {
+	for (
+		let year = from + stride * SCAN_STEP_YEARS;
+		year <= to;
+		year += SCAN_STRIDES * SCAN_STEP_YEARS
+	) {
+		if (measure(year) < target) continue
+		let low = Math.max(from, year - SCAN_STEP_YEARS)
+		let high = year
+		while (high - low > 1) {
+			const mid = Math.floor((low + high) / 2)
+			if (measure(mid) >= target) high = mid
+			else low = mid
 		}
-		previous = year
+		return high
 	}
 	return to
 }
@@ -124,15 +132,6 @@ function firstFarmingYear({
 
 function farms(params: FarmsParams): boolean {
 	return firstFarmingYear(params) !== params.horizonYear
-}
-
-function agrarianYear({ horizonYear, ...timeline }: StartYearParams): number {
-	return firstYear({
-		measure: farmingAgeMeasure(timeline),
-		target: MATH.piecewise({ ...FARMING_AGE_TARGET, x: timeline.leaderLevel }),
-		from: firstFarmingYear({ ...timeline, horizonYear }),
-		to: horizonYear,
-	})
 }
 
 function solveStartYear({
@@ -168,13 +167,13 @@ function solveStartYear({
 	const agrarianLevel = Math.min(leaderLevel, AGRARIAN_LIMIT)
 	const agrarian =
 		solved.get(agrarianLevel) ??
-		agrarianYear({
+		solveAgrarianYears({
 			farming,
 			areaKm2,
 			graph,
 			horizonYear,
-			leaderLevel: agrarianLevel,
-		})
+			levels: [agrarianLevel],
+		})[0]
 	solved.set(agrarianLevel, agrarian)
 	return leaderLevel <= AGRARIAN_LIMIT
 		? agrarian
@@ -191,27 +190,39 @@ function agrarianYearsKernel({
 	start,
 	end,
 	levels,
+	horizonYear,
 	years,
 	...timeline
 }: AgrarianYearsKernelParams): void {
-	for (let i = start; i < end; i++)
-		years[i] = agrarianYear({ ...timeline, leaderLevel: levels[i] })
+	const from = firstFarmingYear({ ...timeline, horizonYear })
+	for (let i = start; i < end; i++) {
+		const leaderLevel = levels[i % levels.length]
+		years[i] = firstYear({
+			measure: farmingAgeMeasure({ ...timeline, leaderLevel }),
+			target: MATH.piecewise({ ...FARMING_AGE_TARGET, x: leaderLevel }),
+			from,
+			to: horizonYear,
+			stride: Math.floor(i / levels.length),
+		})
+	}
 }
 
-// The farming-age searches are independent, so each level can take its own
-// worker.
+// Each level's scan is split into strides that workers search independently.
+// A stride other than the one holding the first scanned year at the target
+// can only find a later year, so the earliest of them is the level's year.
 function solveAgrarianYears({
 	farming,
 	areaKm2,
 	graph,
 	horizonYear,
 	levels,
-}: SolveAgrarianYearsParams): Map<number, number> {
-	const years = PARALLEL.shared(new Int32Array(levels.length))
+}: SolveAgrarianYearsParams): number[] {
+	const count = levels.length * SCAN_STRIDES
+	const years = PARALLEL.shared(new Int32Array(count))
 	PARALLEL.mapItems({
 		task: "agrarianYears",
 		kernel: agrarianYearsKernel,
-		count: levels.length,
+		count,
 		payload: {
 			farming: {
 				settledYear: PARALLEL.shared(farming.settledYear),
@@ -238,18 +249,26 @@ function solveAgrarianYears({
 			years,
 		},
 	})
-	return new Map(levels.map((level, i) => [level, years[i]]))
+	return levels.map((_, level) => {
+		let first = horizonYear
+		for (let i = level; i < count; i += levels.length)
+			first = Math.min(first, years[i])
+		return first
+	})
 }
 
 function targetYears({ targets, ...timeline }: TargetYearsParams): number[] {
-	const levels = new Set(
-		targets
-			.filter((leaderLevel) => leaderLevel >= FIRST_FARMING_LEVEL)
-			.map((leaderLevel) => Math.min(leaderLevel, AGRARIAN_LIMIT)),
-	)
-	const solved = farms(timeline)
-		? solveAgrarianYears({ ...timeline, levels: [...levels] })
-		: new Map<number, number>()
+	const levels = [
+		...new Set(
+			targets
+				.filter((leaderLevel) => leaderLevel >= FIRST_FARMING_LEVEL)
+				.map((leaderLevel) => Math.min(leaderLevel, AGRARIAN_LIMIT)),
+		),
+	]
+	const years = farms(timeline)
+		? solveAgrarianYears({ ...timeline, levels })
+		: []
+	const solved = new Map(years.map((year, i) => [levels[i], year]))
 	return targets.map((leaderLevel) =>
 		solveStartYear({ ...timeline, leaderLevel, solved }),
 	)

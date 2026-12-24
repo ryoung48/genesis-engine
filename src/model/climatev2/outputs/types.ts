@@ -4,6 +4,7 @@ import type { CirculationResult } from "@/model/climatev2/vendor/circulation.js"
 import type { TemperatureStageResult } from "@/model/climatev2/vendor/core.js"
 import type { OceanResult } from "@/model/climatev2/vendor/ocean.js"
 import type { SphereMesh } from "@/model/mesh/types"
+import type { CellRange, SharedFloatArray } from "@/model/shared/parallel/types"
 
 export interface BilinearWeights {
 	index: Int32Array
@@ -17,16 +18,20 @@ export interface BilinearWeightsParams {
 
 export interface SampleCellsParams {
 	weights: BilinearWeights
-	field: ArrayLike<number>
+	field: SharedFloatArray
 	fieldSize: number
 	months: number
 	out: Float32Array
 	cells: Uint8Array | null
 }
 
+export interface SampleMonthsParams
+	extends CellRange,
+		Omit<SampleCellsParams, "months"> {}
+
 export interface MonthlyCellsParams {
 	weights: BilinearWeights
-	field: ArrayLike<number>
+	field: SharedFloatArray
 	fieldSize: number
 }
 

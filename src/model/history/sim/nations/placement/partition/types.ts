@@ -19,8 +19,23 @@ export interface PartitionRealmsParams {
 	agrarian: Float32Array | null
 }
 
-export interface PartitionPiece {
+export interface ProvinceGroup {
 	owner: number
 	members: number[]
+	size: number
+	best: number
+	order: number
 	gain: number
+}
+
+export interface GroupProvincesParams {
+	members: number[]
+	// Place in the tie order: title slots from the highest, then single provinces.
+	rank: number
+}
+
+export interface RegroupParams {
+	members: number[]
+	owner: number
+	nation: number
 }

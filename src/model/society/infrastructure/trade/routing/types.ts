@@ -52,6 +52,11 @@ export interface RouteInputs {
 	timings?: StageTiming[]
 }
 
+export interface RouteStart {
+	state: RouteState
+	batch: RouteBatch
+}
+
 export interface RouteComputation {
 	routes: Route[]
 	network: RouteEdge[]
@@ -110,11 +115,13 @@ export interface RoutePairWork {
 	neighborMs: number
 	attempted: number
 }
-export interface RouteState {
-	world: RouteWorld
+export interface RouteSettlements {
 	settlementRegions: Int32Array
 	settlementWaterLandmarks: Int32Array
 	settlementPortRegions: Int32Array
+}
+export interface RouteState extends RouteSettlements {
+	world: RouteWorld
 	planetRadiusKm: number | undefined
 	landPassable: Uint8Array
 	provinceClusters: Int32Array
@@ -138,6 +145,13 @@ export interface RouteState {
 export interface CreateRouteStateParams {
 	world: RouteWorldInput
 	inputs: RouteInputs
+}
+export interface ComputeRoutesParams extends CreateRouteStateParams {
+	// [JUSTIFICATION] Only a caller that starts a history from the world keeps the state.
+	onReady?: (start: RouteStart) => void
+}
+export interface ResumeRoutesParams extends CreateRouteStateParams {
+	start: RouteStart
 }
 export interface AdvanceRoutesParams {
 	state: RouteState
