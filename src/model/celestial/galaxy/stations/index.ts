@@ -12,6 +12,7 @@ import type {
 } from "@/model/celestial/galaxy/stations/types"
 import { GALAXY_SURVEY } from "@/model/celestial/galaxy/survey"
 import { decodeSpectralClass } from "@/model/celestial/galaxy/systems/codes"
+import { GALAXY_WORLDS } from "@/model/celestial/galaxy/worlds"
 import { RNG } from "@/model/shared/random/rng"
 
 const KINDS: StationKind[] = [
@@ -306,10 +307,16 @@ function place({
 	})
 
 	const freeSites = [...independents, ...havens]
+	const freeSystems = freeSites.map((site) => site.system).sort((a, b) => a - b)
 	const freeSurvey = GALAXY_SURVEY.build({
-		galaxySeed,
-		packed,
-		systems: freeSites.map((site) => site.system),
+		worlds: GALAXY_WORLDS.build({
+			galaxySeed,
+			packed,
+			capitalSystemIndices: capitals,
+			systemIndices: freeSystems,
+			onSystem: () => undefined,
+		}),
+		systems: freeSystems,
 		capitals,
 	})
 	const sites = [

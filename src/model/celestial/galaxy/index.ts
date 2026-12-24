@@ -23,8 +23,10 @@ import type {
 	GalaxyMoveSectorCapitalAction,
 	GalaxyOwnershipAction,
 	GalaxyParams,
+	GalaxySpawnResult,
 	GalaxyStageTiming,
 } from "@/model/celestial/galaxy/types"
+import { GALAXY_WORLDS } from "@/model/celestial/galaxy/worlds"
 
 /**
  * Places and connects a galaxy's star systems, then rolls every system's
@@ -49,9 +51,10 @@ function spawn(
 		pertN,
 		pertAmp,
 		techScale,
+		pregenerateAllSystems = false,
 	}: GalaxyParams,
 	progressCb?: (label: string, pct: number) => void,
-): { galaxy: Galaxy; timings: GalaxyStageTiming[] } {
+): GalaxySpawnResult {
 	const timings: GalaxyStageTiming[] = []
 	let t0 = performance.now()
 
@@ -118,10 +121,30 @@ function spawn(
 	timings.push({ stage: "Star tree packing", ms: performance.now() - t0 })
 	t0 = performance.now()
 
-	progressCb?.("Surveying worlds...", 90)
-	const survey = GALAXY_SURVEY.build({
+	const systemIndices = Array.from(packing.r_edge.keys()).filter(
+		(systemIndex) =>
+			pregenerateAllSystems
+				? !packing.r_edge[systemIndex]
+				: nations.assignment[systemIndex]! >= 0,
+	)
+	const worlds = GALAXY_WORLDS.build({
 		galaxySeed: seed,
 		packed: packedStars,
+		capitalSystemIndices: nations.seeds,
+		systemIndices,
+		onSystem: (order) => {
+			if (order % 25 !== 0) return
+			progressCb?.(
+				`Generating systems... (${order.toLocaleString()}/${systemIndices.length.toLocaleString()})`,
+				(order / systemIndices.length) * 100,
+			)
+		},
+	})
+	timings.push({ stage: "Worlds", ms: performance.now() - t0 })
+	t0 = performance.now()
+
+	const survey = GALAXY_SURVEY.build({
+		worlds,
 		systems: Array.from(nations.assignment.keys()).filter(
 			(system) => nations.assignment[system]! >= 0,
 		),
@@ -130,7 +153,7 @@ function spawn(
 	timings.push({ stage: "World survey", ms: performance.now() - t0 })
 	t0 = performance.now()
 
-	progressCb?.("Settling colonies...", 95)
+	progressCb?.("Settling colonies...", 99)
 	const colonies = GALAXY_COLONIES.place({
 		survey,
 		ownership: nations.assignment,
@@ -240,6 +263,7 @@ function spawn(
 			dimensions,
 		},
 		timings,
+		worlds,
 	}
 }
 

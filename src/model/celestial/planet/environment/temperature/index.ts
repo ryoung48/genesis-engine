@@ -60,6 +60,10 @@ function deviationToCelsius(deviation: number): number {
 	return DEVIATION_RANGE[lastIndex]
 }
 
+const DEVIATION_STEP_CELSIUS = Float64Array.from({ length: 71 }, (_, step) =>
+	deviationToCelsius((step - 45) / 10),
+)
+
 function celsiusForOrbitalDistance({
 	orbitalDistanceAU,
 	luminositySol,
@@ -89,17 +93,16 @@ function estimateDeviationFromOrbitalDistance({
 		orbitalDistanceAU,
 		luminositySol,
 	})
-	let closestDeviation = 0
+	let closestStep = 45
 	let closestDelta = Number.POSITIVE_INFINITY
-	for (let step = -45; step <= 25; step++) {
-		const deviation = step / 10
-		const delta = Math.abs(deviationToCelsius(deviation) - targetCelsius)
+	for (let step = 0; step < DEVIATION_STEP_CELSIUS.length; step++) {
+		const delta = Math.abs(DEVIATION_STEP_CELSIUS[step]! - targetCelsius)
 		if (delta < closestDelta) {
 			closestDelta = delta
-			closestDeviation = deviation
+			closestStep = step
 		}
 	}
-	return closestDeviation
+	return (closestStep - 45) / 10
 }
 
 function zoneFromDeviation(deviation: number): Zone {

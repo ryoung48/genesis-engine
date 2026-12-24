@@ -1,6 +1,4 @@
-import type { GalaxySystem } from "@/model/celestial/galaxy/systems/types"
-import type { MoonBody } from "@/model/celestial/moons/types"
-import type { SystemBody } from "@/model/celestial/system/types"
+import type { PackedWorlds } from "@/model/celestial/galaxy/worlds/types"
 import type { SpecialCircumstance } from "@/ui/wiki/galaxy-generation-panel/types"
 
 export type SystemFilterOperator = "and" | "or"
@@ -88,26 +86,27 @@ export interface SystemFilterStarEntry {
 }
 
 export interface SystemFilterData {
-	systems: GalaxySystem[] | null
+	worlds: PackedWorlds | null
 	starEntries: SystemFilterStarEntry[]
 	bodyEntries: SystemFilterBodyEntry[] | null
 }
 
 export interface SystemFilterBodyTargetsInput {
 	node: SystemFilterNode
-	system: GalaxySystem
+	worlds: PackedWorlds
 	entry: SystemFilterBodyEntry
 }
 
+interface SystemFilterWorldTarget {
+	starIndex: number
+	bodyIdx: number
+	row: number
+	classification: string
+}
+
 export type SystemFilterBodyTarget =
-	| { kind: "planet"; starIndex: number; bodyIdx: number; body: SystemBody }
-	| {
-			kind: "moon"
-			starIndex: number
-			bodyIdx: number
-			moonIdx: number
-			body: MoonBody
-	  }
+	| (SystemFilterWorldTarget & { kind: "planet" })
+	| (SystemFilterWorldTarget & { kind: "moon"; moonIdx: number })
 
 export interface SystemFilterOptions {
 	spectralClasses: string[]

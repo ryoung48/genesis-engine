@@ -1,7 +1,7 @@
+import { GALAXY_WORLDS } from "@/model/celestial/galaxy/worlds"
 import {
 	ATMOSPHERE_CATEGORIES,
 	BIOSPHERE_CATEGORIES,
-	countSystemBodies,
 	HABITABILITY_CATEGORY_LABELS,
 	HYDROSPHERE_CATEGORIES,
 	TEMPERATURE_CATEGORIES,
@@ -115,33 +115,46 @@ export function objectFilterScope(
 
 export function* matchingBodyTargets({
 	node,
-	system,
+	worlds,
 	entry,
 }: SystemFilterBodyTargetsInput): Generator<SystemFilterBodyTarget> {
 	const matchPlanets = hasBodyFilterForKind(node, "planet")
 	const matchMoons = hasBodyFilterForKind(node, "moon")
+	const { systemIndex } = entry
+	const firstStar = worlds.systemStarOffset[systemIndex]!
+	const starCount = worlds.systemStarOffset[systemIndex + 1]! - firstStar
 	let planetIndex = 0
 	let moonIndex = 0
-	for (const star of system.stars) {
-		for (const [bodyIdx, body] of star.bodies.entries()) {
-			const pair = entry.planetClassificationTemperaturePairs[planetIndex++]
-			if (matchPlanets && pair && matchesBodyFilter(node, "planet", pair)) {
-				yield { kind: "planet", starIndex: star.index, bodyIdx, body }
-			}
-			for (const [moonIdx, moon] of body.moons.entries()) {
-				const moonPair = entry.moonClassificationTemperaturePairs[moonIndex++]
-				if (
-					matchMoons &&
-					moonPair &&
-					matchesBodyFilter(node, "moon", moonPair)
-				) {
+	for (let starIndex = 0; starIndex < starCount; starIndex++) {
+		const { start, end } = GALAXY_WORLDS.starRange({
+			worlds,
+			systemIndex,
+			starIndex,
+		})
+		for (let row = start; row < end; row++) {
+			const parent = worlds.parent[row]!
+			if (parent < 0) {
+				const pair = entry.planetClassificationTemperaturePairs[planetIndex++]
+				if (matchPlanets && pair && matchesBodyFilter(node, "planet", pair)) {
 					yield {
-						kind: "moon",
-						starIndex: star.index,
-						bodyIdx,
-						moonIdx,
-						body: moon,
+						kind: "planet",
+						starIndex,
+						bodyIdx: worlds.position[row]!,
+						row,
+						classification: pair.classification,
 					}
+				}
+				continue
+			}
+			const pair = entry.moonClassificationTemperaturePairs[moonIndex++]
+			if (matchMoons && pair && matchesBodyFilter(node, "moon", pair)) {
+				yield {
+					kind: "moon",
+					starIndex,
+					bodyIdx: worlds.position[parent]!,
+					moonIdx: worlds.position[row]!,
+					row,
+					classification: pair.classification,
 				}
 			}
 		}
@@ -313,11 +326,11 @@ function matchesCondition(
 	systemIndex: number,
 ): boolean {
 	if (condition.field === "systemBodyCount") {
-		const system = data.systems?.find(
-			(entry) => entry.systemIndex === systemIndex,
-		)
-		if (!system) return false
-		const count = countSystemBodies(system)
+		if (!data.worlds) return false
+		const count = GALAXY_WORLDS.systemCount({
+			worlds: data.worlds,
+			systemIndex,
+		})
 		const threshold = Number(condition.value)
 		if (condition.comparison === "is") return count === threshold
 		if (condition.comparison === "isNot") return count !== threshold
@@ -405,7 +418,6 @@ export function filterSystemIndices(
 	const systemIndices = new Set<number>(
 		data.starEntries.map((entry) => entry.systemIndex),
 	)
-	for (const system of data.systems ?? []) systemIndices.add(system.systemIndex)
 	const scope = objectFilterScope(root)
 	if (scope === "body") {
 		const entries = new Map(

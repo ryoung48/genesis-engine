@@ -41,7 +41,7 @@ const root: SystemFilterRoot = {
 }
 
 const data: SystemFilterData = {
-	systems: null,
+	worlds: null,
 	bodyEntries: null,
 	starEntries: [
 		{
@@ -117,7 +117,7 @@ function bodyPair(pair: Partial<SystemFilterBodyPair>): SystemFilterBodyPair {
 }
 
 const bodyData: SystemFilterData = {
-	systems: null,
+	worlds: null,
 	starEntries: [
 		{ systemIndex: 1, stars: [] },
 		{ systemIndex: 2, stars: [] },
