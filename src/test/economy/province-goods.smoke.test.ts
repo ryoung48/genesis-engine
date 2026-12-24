@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest"
 import { DEPOSIT_CONFIG } from "@/model/geography/terrain/deposit-config"
 import { COMMODITIES } from "@/model/geography/terrain/deposits/commodities"
+import { SYSTEMS } from "@/model/geography/terrain/deposits/systems"
 import type { GenesisWorld } from "@/model/pipelines/types"
 import { GOODS } from "@/model/society/economy/goods"
 import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
@@ -134,13 +135,49 @@ describe("province goods", () => {
 		}
 	})
 
+	it("tells petroleum from natural gas by the depth they formed at", () => {
+		const world = worlds.get(MODERN_LEVEL)
+		if (!world) throw new Error("No modern world")
+		const { provinceGoods, provinces, locations, deposits } = society(world)
+		const { numRegions } = world.mesh
+		const richest = (system: "oil" | "gas" | "bitumen") => {
+			const best = new Uint8Array(provinces.count)
+			const row = SYSTEMS.index[system] * numRegions
+			for (let region = 0; region < numRegions; region++) {
+				const l = locations.regionLocation[region]
+				if (l < 0) continue
+				const p = locations.locationProvince[l]
+				best[p] = Math.max(best[p], deposits.rows[row + region])
+			}
+			return best
+		}
+		const gas = richest("gas")
+		const oil = richest("oil")
+		const bitumen = richest("bitumen")
+		const grade = DEPOSIT_CONFIG.grades[1] * 255
+		const makers = { petroleum: 0, natural_gas: 0 }
+		provinceGoods.forEach((good, p) => {
+			if (good === GOODS.byKey("natural_gas")) {
+				makers.natural_gas++
+				expect(gas[p]).toBeGreaterThanOrEqual(grade)
+			}
+			if (good === GOODS.byKey("petroleum")) {
+				makers.petroleum++
+				expect(Math.max(oil[p], bitumen[p])).toBeGreaterThanOrEqual(grade)
+			}
+		})
+		expect(makers.petroleum).toBeGreaterThan(0)
+		expect(makers.natural_gas).toBeGreaterThan(0)
+	})
+
 	it("mines Bronze Age metals", () => {
 		const world = worlds.get(BRONZE_LEVEL)
 		if (!world) throw new Error("No Bronze Age world")
 		const { provinceGoods } = society(world)
 		const makers = (key: string) =>
 			provinceGoods.filter((good) => good === GOODS.byKey(key)).length
-		for (const key of ["copper", "tin_and_lead", "gold_and_silver"])
+		// This world's tin lies where nobody mines until the industrial age.
+		for (const key of ["copper", "lead", "gold"])
 			expect(makers(key), key).toBeGreaterThan(0)
 		expect(makers("iron")).toBe(0)
 	})
@@ -154,7 +191,8 @@ describe("province goods", () => {
 		)
 		expect([...found].sort()).toEqual([
 			"fish",
-			"furs_and_game",
+			"furs",
+			"game",
 			"gems",
 			"ivory",
 			"salt",

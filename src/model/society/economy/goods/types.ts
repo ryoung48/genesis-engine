@@ -1,4 +1,5 @@
 import type { CommodityId } from "@/model/geography/terrain/deposits/commodities/types"
+import type { SystemId } from "@/model/geography/terrain/deposits/systems/types"
 
 export type PriceStep = readonly [number, number]
 
@@ -17,6 +18,8 @@ export interface GoodSpec {
 	fallbackLabels: readonly string[]
 	// Deposits it is mined from.
 	ores: readonly CommodityId[]
+	// Deposit systems of those ores that count; empty for all of them.
+	systems: readonly SystemId[]
 	// Materials a town needs, one of each group; empty for raw goods.
 	inputs: readonly (readonly string[])[]
 }
