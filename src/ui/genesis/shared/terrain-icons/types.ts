@@ -1,0 +1,110 @@
+import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import type { uiTerrainIcons } from "@/ui/components/tokens"
+
+type TreeIconKind =
+	| "rainforest"
+	| "palm"
+	| "acacia"
+	| "baobab"
+	| "laurel"
+	| "oak"
+	| "redwood"
+	| "spruce"
+	| "larch"
+	| "cypress"
+	| "snag"
+
+type GroundIconKind = "grass" | "tundra" | "scrub" | "cactus" | "stipple"
+
+type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
+
+export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
+
+/** How many plants one icon shows, or how large a patch of ground cover. */
+export type PlantGroup = "single" | "few" | "grove"
+
+export type IconCover = keyof typeof uiTerrainIcons.perRegion
+
+export interface ClimatePlants {
+	main: TreeIconKind | GroundIconKind
+	mixedIn: TreeIconKind | GroundIconKind
+	cover: IconCover
+}
+
+export interface SiteIcon {
+	kind: TerrainIconKind
+	cover: IconCover
+}
+
+export interface TerrainIconSites {
+	/** Stable number of each icon, so its look survives a rebuild. */
+	id: Int32Array
+	/** Which of its region's icons this is; 0 is the first. */
+	copy: Uint8Array
+	kind: Uint8Array
+	/** Index into the plant groups; 0 for relief. */
+	group: Uint8Array
+	/** Distance to the sea, in region widths. */
+	seaDistance: Float32Array
+	spacingPx: Float32Array
+	/** Size of each icon relative to its kind. */
+	scale: Float32Array
+	/** Unit vector of each icon. */
+	xyz: Float32Array
+	elevation: Float32Array
+	numRegions: number
+}
+
+export interface ScatterParams {
+	world: SerializedGenesisWorld
+	region: number
+	copy: number
+}
+
+export interface ScatteredPoint {
+	xyz: [number, number, number]
+	elevation: number
+}
+
+export interface BuildTerrainIconSitesParams {
+	world: SerializedGenesisWorld
+	observed: boolean
+}
+
+export interface IconAtParams {
+	world: SerializedGenesisWorld
+	volcanoes: ReadonlySet<number>
+	pasta: Uint8Array
+	region: number
+}
+
+export interface SizeScaleParams {
+	id: number
+	kind: TerrainIconKind
+	/** 0 to 1; only mountains use it. */
+	peakHeight: number
+}
+
+export interface SpacingParams extends SiteIcon {
+	group: PlantGroup
+}
+
+export interface GroupAtParams extends SiteIcon {
+	copy: number
+	id: number
+}
+
+export interface ClearingPattern {
+	waves: readonly (readonly [frequency: number, strength: number])[]
+	level: number
+}
+
+export interface InClearingParams {
+	xyz: ScatteredPoint["xyz"]
+	pattern: ClearingPattern
+}
+
+export interface RanksParams {
+	regions: readonly number[]
+	values: Float32Array
+}

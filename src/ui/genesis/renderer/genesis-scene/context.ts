@@ -101,6 +101,8 @@ export interface GenesisContext {
 	currentMapCenterLongitudeDeg: number
 	currentMapProjectionLatitudeDeg: number
 	contours: ContourDisplay
+	parchmentVisible: boolean
+	coastWavesVisible: boolean
 	elevationVisible: boolean
 	/** River line materials, recolored by terrain-controller's
 	 * applyWaterMaterialForMode whenever the color mode changes; rebuilt by
@@ -181,6 +183,8 @@ export interface GenesisContext {
 	globeSiteSymbols: THREE.Group | null
 	mapSiteSymbols: THREE.Group | null
 	siteSymbolSet: SiteSymbolSet | null
+	globeTerrainIcons: THREE.Mesh | null
+	mapTerrainIcons: THREE.Mesh | null
 	globeRivers: THREE.Group | null
 	mapRivers: THREE.Group | null
 	riverData: RiverData | null

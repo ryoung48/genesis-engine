@@ -56,6 +56,10 @@ export interface TerrainModeSectionProps {
 	hasLandforms: boolean
 	showLandforms: boolean
 	setShowLandforms: (v: boolean) => void
+	showTerrainIcons: boolean
+	setShowTerrainIcons: (v: boolean) => void
+	showParchment: boolean
+	setShowParchment: (v: boolean) => void
 	hasKarst: boolean
 	hasDeposits: boolean
 	showCaves: boolean
@@ -98,6 +102,10 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 	hasLandforms,
 	showLandforms,
 	setShowLandforms,
+	showTerrainIcons,
+	setShowTerrainIcons,
+	showParchment,
+	setShowParchment,
 	hasKarst,
 	hasDeposits,
 	showCaves,
@@ -252,6 +260,16 @@ export const TerrainModeSection: React.FC<TerrainModeSectionProps> = ({
 					onChange={setShowWaterSymbols}
 				/>
 			)}
+			<ToggleRow
+				label="Terrain icons"
+				checked={showTerrainIcons}
+				onChange={setShowTerrainIcons}
+			/>
+			<ToggleRow
+				label="Parchment"
+				checked={showParchment}
+				onChange={setShowParchment}
+			/>
 			<ToggleRow
 				label="3D Relief"
 				checked={showElevation}

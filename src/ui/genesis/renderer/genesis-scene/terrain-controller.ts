@@ -1,5 +1,6 @@
 import type * as THREE from "three"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import { COAST_WAVES } from "@/ui/genesis/renderer/coast-waves"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
 import { disposeObject3D } from "@/ui/genesis/renderer/disposal"
@@ -9,7 +10,10 @@ import type { SameFloatsParams } from "@/ui/genesis/renderer/genesis-scene/types
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import { applyLakeShores } from "@/ui/genesis/renderer/lake-shore"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
-import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import {
+	createMapProjection,
+	MAP_UNITS_PER_RADIAN,
+} from "@/ui/genesis/renderer/map-projection"
 import {
 	applyFaceRegionColors,
 	applyMapColorModeColors,
@@ -18,6 +22,7 @@ import {
 	buildMapMesh,
 	buildTerrainMesh,
 } from "@/ui/genesis/renderer/mesh-builders"
+import { PAPER } from "@/ui/genesis/renderer/paper"
 import { TERRAIN_PREVIEW } from "@/ui/genesis/renderer/terrain-preview"
 import type {
 	GenesisHoverInfo,
@@ -234,6 +239,64 @@ export function createTerrainController(
 		deps.requestRender()
 	}
 
+	function syncPaper() {
+		const { currentWorld: world, parchmentVisible } = ctx
+		if (!world) return
+		const surface = isColoredTerrainMode(ctx.currentColorMode)
+			? "surface"
+			: "tint"
+		const style = parchmentVisible ? surface : "off"
+		if (ctx.terrainMesh)
+			PAPER.setStyle({
+				mesh: ctx.terrainMesh,
+				world,
+				faceToRegion: ctx.terrainFaceToRegion,
+				style,
+			})
+		if (ctx.mapMesh)
+			PAPER.setStyle({
+				mesh: ctx.mapMesh,
+				world,
+				faceToRegion: ctx.mapFaceToRegion,
+				style,
+			})
+	}
+
+	function setParchmentVisible(visible: boolean) {
+		if (ctx.parchmentVisible === visible) return
+		ctx.parchmentVisible = visible
+		syncPaper()
+		// Coastlines and rivers switch between their usual colours and ink.
+		deps.rebuildOverlays()
+		deps.requestRender()
+	}
+
+	function syncCoastWaves() {
+		const { currentWorld: world, coastWavesVisible: visible } = ctx
+		if (!world) return
+		if (ctx.terrainMesh)
+			COAST_WAVES.setVisible({
+				mesh: ctx.terrainMesh,
+				world,
+				worldPerRadian: 1,
+				visible,
+			})
+		if (ctx.mapMesh)
+			COAST_WAVES.setVisible({
+				mesh: ctx.mapMesh,
+				world,
+				worldPerRadian: MAP_UNITS_PER_RADIAN,
+				visible,
+			})
+	}
+
+	function setCoastWavesVisible(visible: boolean) {
+		if (ctx.coastWavesVisible === visible) return
+		ctx.coastWavesVisible = visible
+		syncCoastWaves()
+		deps.requestRender()
+	}
+
 	function showTerrainPreview(prepared: PreparedGeometry) {
 		updateWorld(null)
 		const preview = TERRAIN_PREVIEW.create(prepared)
@@ -272,6 +335,8 @@ export function createTerrainController(
 		ctx.mapMesh = mapBuild.mesh
 		ctx.mapFaceToRegion = mapBuild.faceToRegion
 		setContours(ctx.contours)
+		syncPaper()
+		syncCoastWaves()
 		ctx.globeGroup.add(ctx.terrainMesh)
 		ctx.scene.add(ctx.mapMesh)
 		ctx.clouds.mapRotation.copy(
@@ -304,6 +369,7 @@ export function createTerrainController(
 	}
 
 	function refreshMeshColors() {
+		syncPaper()
 		if (ctx.currentRegionColors) {
 			if (!recolorMeshesInPlace()) rebuildTerrain()
 			else deps.requestRender()
@@ -395,5 +461,7 @@ export function createTerrainController(
 		setDisplayColors,
 		setOccupationOverlay,
 		setContours,
+		setParchmentVisible,
+		setCoastWavesVisible,
 	}
 }

@@ -1,9 +1,11 @@
 ﻿import * as THREE from "three"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import { COAST_WAVES } from "@/ui/genesis/renderer/coast-waves"
 import { CONTOURS } from "@/ui/genesis/renderer/contours"
 import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
 import { LAKE_SHORE_GLSL } from "@/ui/genesis/renderer/lake-shore"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import { PAPER } from "@/ui/genesis/renderer/paper"
 import { SURFACE_LIGHTING_GLSL } from "@/ui/genesis/renderer/surface-lighting"
 import {
 	computeMapGeometryArrays,
@@ -82,7 +84,12 @@ export function buildTerrainMesh(
 		vertexColors: true,
 		dithering: true,
 	})
+	const paperStyle = PAPER.uniform(material)
+	const waves = COAST_WAVES.uniforms(material)
 	material.onBeforeCompile = (shader) => {
+		shader.uniforms.uPaperStyle = paperStyle
+		shader.uniforms.uWavePixel = waves.pixel
+		shader.uniforms.uWaveFrame = waves.frame
 		// Normals now come from the geometry's own (properly smoothed)
 		// "normal" attribute — no need to fake one from raw position here.
 		shader.vertexShader = shader.vertexShader.replace(
@@ -92,7 +99,11 @@ export function buildTerrainMesh(
 			varying vec3 vOccColor;
 			varying float vOccMask;
 			varying vec3 vWorldPos;
+			${PAPER.vertexDeclarations}
+			${COAST_WAVES.vertexDeclarations}
 			void main() {
+				vPaper = paper;
+				vShoreDistance = shoreDistance;
 				vOccColor = occColor;
 				vOccMask = occMask;
 				vWorldPos = position;`,
@@ -102,26 +113,32 @@ export function buildTerrainMesh(
 			`varying vec3 vOccColor;
 			varying float vOccMask;
 			varying vec3 vWorldPos;
+			${PAPER.fragmentDeclarations}
+			${COAST_WAVES.fragmentDeclarations}
 			${LAKE_SHORE_GLSL}
 			void main() {`,
 		)
 		shader.fragmentShader = shader.fragmentShader.replace(
 			"#include <color_fragment>",
 			`#include <color_fragment>
+			vec3 paperPoint = normalize(vWorldPos);
+			vec3 occupied = paperTint(vOccColor, paperPoint);
+			diffuseColor.rgb = paperSurface(diffuseColor.rgb, paperPoint);
+			diffuseColor.rgb = withGlobeCoastWaves(diffuseColor.rgb, paperPoint);
 			if (vOccMask > 0.5) {
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
 				if (vOccMask > 2.5) {
-					diffuseColor.rgb = withLakeShore(diffuseColor.rgb, vOccColor);
+					diffuseColor.rgb = withLakeShore(diffuseColor.rgb, paperTint(EXPOSED_SHORE, paperPoint), vOccColor);
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vec2(lon, lat) * 80.0) - 0.5;
 					if (dot(cell, cell) < 0.09) {
-						diffuseColor.rgb = vOccColor;
+						diffuseColor.rgb = occupied;
 					}
 				} else {
 					float stripe = fract((lon + lat) * 100.0);
 					if (stripe > 0.25 && stripe < 0.75) {
-						diffuseColor.rgb = vOccColor;
+						diffuseColor.rgb = occupied;
 					}
 				}
 			}`,
@@ -134,7 +151,9 @@ export function buildTerrainMesh(
 		fragmentTarget: "#include <opaque_fragment>",
 		colorExpression: "outgoingLight",
 	})
-	return { mesh: new THREE.Mesh(geometry, material), faceToRegion }
+	const mesh = new THREE.Mesh(geometry, material)
+	mesh.userData.faceSides = contourSides
+	return { mesh, faceToRegion }
 }
 
 export function buildMapMesh(
@@ -207,7 +226,11 @@ export function buildMapMesh(
 			varying float vOccMask;
 			varying vec2 vWorldPos;
 			varying vec2 vLonLat;
+			${PAPER.vertexDeclarations}
+			${COAST_WAVES.vertexDeclarations}
 			void main() {
+				vPaper = paper;
+				vShoreDistance = shoreDistance;
 				vColor = color;
 				vOccColor = occColor;
 				vOccMask = occMask;
@@ -224,6 +247,8 @@ export function buildMapMesh(
 			varying float vOccMask;
 			varying vec2 vWorldPos;
 			varying vec2 vLonLat;
+			${PAPER.fragmentDeclarations}
+			${COAST_WAVES.fragmentDeclarations}
 			void main() {
 				float cosLat = cos(vLonLat.y);
 				vec3 surfaceNormal = vec3(
@@ -232,25 +257,31 @@ export function buildMapMesh(
 					sin(vLonLat.y)
 				);
 				vec3 light = surfaceLight(sunlightAt(surfaceNormal));
-				vec3 baseColor = vColor;
+				vec3 baseColor = paperSurface(vColor, surfaceNormal);
+				baseColor = withMapCoastWaves(baseColor, vWorldPos);
+				vec3 occupied = paperTint(vOccColor, surfaceNormal);
 				vec3 finalColor = baseColor * light;
 				if (vOccMask > 2.5) {
-					finalColor = withLakeShore(baseColor, vOccColor) * light;
+					finalColor = withLakeShore(baseColor, paperTint(EXPOSED_SHORE, surfaceNormal), vOccColor) * light;
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vWorldPos * 120.0) - 0.5;
 					if (dot(cell, cell) < 0.09) {
-						finalColor = vOccColor * light;
+						finalColor = occupied * light;
 					}
 				} else if (vOccMask > 0.5) {
 					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
 					if (stripe > 0.25 && stripe < 0.75) {
-						finalColor = vOccColor * light;
+						finalColor = occupied * light;
 					}
 				}
 				gl_FragColor = linearToOutputTexel(vec4(finalColor, 1.0));
 			}
 		`,
 	})
+	material.uniforms.uPaperStyle = PAPER.uniform(material)
+	const waves = COAST_WAVES.uniforms(material)
+	material.uniforms.uWavePixel = waves.pixel
+	material.uniforms.uWaveFrame = waves.frame
 
 	CONTOURS.attach({
 		material,
@@ -264,6 +295,7 @@ export function buildMapMesh(
 	cloneL.position.x = -projection.repeatWidth
 	cloneR.position.x = projection.repeatWidth
 	meshObject.add(cloneL, cloneR)
+	meshObject.userData.faceSides = contourSides
 	meshObject.userData.builtCenterLonDeg = centerLongitudeDeg
 	return {
 		mesh: meshObject,

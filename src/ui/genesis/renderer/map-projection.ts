@@ -4,7 +4,7 @@ import type {
 	SplitMapPointsParams,
 } from "@/ui/genesis/renderer/types"
 
-const MAP_X_SCALE = 2 / Math.PI
+export const MAP_UNITS_PER_RADIAN = 2 / Math.PI
 export const MAP_LONGITUDE_COPY_OFFSETS = [
 	0,
 	-2 * Math.PI,
@@ -119,7 +119,11 @@ export function createMapProjection(
 			}
 		},
 		projectRadians(lon: number, lat: number, z = 0) {
-			return [lon * MAP_X_SCALE, lat * MAP_X_SCALE, z] as const
+			return [
+				lon * MAP_UNITS_PER_RADIAN,
+				lat * MAP_UNITS_PER_RADIAN,
+				z,
+			] as const
 		},
 		projectDegrees(lonDeg: number, latDeg: number, z = 0) {
 			const lon = THREE.MathUtils.degToRad(lonDeg)

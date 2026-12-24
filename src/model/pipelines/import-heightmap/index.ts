@@ -8,6 +8,7 @@ import { SEA_LEVEL } from "@/model/geography/terrain/sea-level"
 import { SIM_DERIVE } from "@/model/history/sim/derive"
 import { MESH } from "@/model/mesh"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
+import { EARTH_VOLCANOES } from "@/model/pipelines/import-heightmap/earth-volcanoes"
 import { REAL_EARTH_DATA } from "@/model/pipelines/import-heightmap/real-earth-data"
 import { SAMPLING } from "@/model/pipelines/import-heightmap/sampling"
 import type { ImportGenesisWorldParams } from "@/model/pipelines/import-heightmap/types"
@@ -684,6 +685,7 @@ function importGenesisWorld({
 		circulationBelts: post.circulationBelts,
 		cloudCoverMonthly: post.cloudCoverMonthly,
 		volcanism: {
+			volcanoes: EARTH_VOLCANOES.regions({ mesh, isLand }),
 			hotspot: new Float32Array(mesh.numRegions),
 			eruptions: [],
 		},

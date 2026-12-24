@@ -582,6 +582,11 @@ function* generateGenesisSteps({
 	distFields.distCoast = post.distances.coast
 	onProgress?.("post-pipeline", 70)
 
+	const vents = LANDFORMS.vents({
+		sites: presentTectonics.sites,
+		edifices: presentTectonics.edifices,
+		ventRegion: presentTectonics.volcano?.ventRegion ?? null,
+	})
 	const landforms = TIMING.measure({
 		stage: "landforms",
 		timings: pipelineTiming,
@@ -610,11 +615,7 @@ function* generateGenesisSteps({
 						seabed: post.seabed,
 						karst: post.karst,
 						caveSites: post.caveSites,
-						vents: LANDFORMS.vents({
-							sites: presentTectonics.sites,
-							edifices: presentTectonics.edifices,
-							ventRegion: presentTectonics.volcano?.ventRegion ?? null,
-						}),
+						vents,
 					})
 				: null,
 	})
@@ -1166,6 +1167,13 @@ function* generateGenesisSteps({
 		tidalRange: post.tidalRange,
 		tidalSchedule: post.tidalSchedule,
 		volcanism: {
+			volcanoes: Int32Array.from(
+				vents
+					.filter(
+						(vent) => vent.active && !vent.supervolcano && isLand[vent.region],
+					)
+					.map((vent) => vent.region),
+			),
 			hotspot: r_hotspot,
 			hotspotExposure,
 			eruptions: PRESENT_TECTONICS.eruptionHistory({

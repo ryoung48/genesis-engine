@@ -1,0 +1,588 @@
+import { PASTA } from "@/model/climate/classification/pasta"
+import { CLASSIFICATION } from "@/model/geography/terrain/classification"
+import { OASES } from "@/model/geography/terrain/groundwater/oases"
+import { ROCKS } from "@/model/geography/terrain/rocks"
+import { HASH } from "@/model/shared/random/hash"
+import { uiTerrainIcons } from "@/ui/components/tokens"
+import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
+import type {
+	BuildTerrainIconSitesParams,
+	ClearingPattern,
+	ClimatePlants,
+	GroupAtParams,
+	IconAtParams,
+	IconCover,
+	InClearingParams,
+	PlantGroup,
+	RanksParams,
+	ScatteredPoint,
+	ScatterParams,
+	SiteIcon,
+	SizeScaleParams,
+	SpacingParams,
+	TerrainIconKind,
+	TerrainIconSites,
+} from "@/ui/genesis/shared/terrain-icons/types"
+
+const KINDS: readonly TerrainIconKind[] = [
+	"mountain",
+	"snowPeak",
+	"volcano",
+	"hill",
+	"dune",
+	"stipple",
+	"rainforest",
+	"palm",
+	"acacia",
+	"baobab",
+	"laurel",
+	"oak",
+	"redwood",
+	"spruce",
+	"larch",
+	"cypress",
+	"snag",
+	"grass",
+	"tundra",
+	"scrub",
+	"cactus",
+]
+
+const JUNGLE: ClimatePlants = {
+	main: "rainforest",
+	mixedIn: "palm",
+	cover: "forest",
+}
+const TROPICAL_FOREST: ClimatePlants = {
+	main: "palm",
+	mixedIn: "rainforest",
+	cover: "forest",
+}
+const TROPICAL_SAVANNA: ClimatePlants = {
+	main: "grass",
+	mixedIn: "acacia",
+	cover: "open",
+}
+const SUBTROPICAL_FOREST: ClimatePlants = {
+	main: "laurel",
+	mixedIn: "palm",
+	cover: "forest",
+}
+const SUBTROPICAL_SAVANNA: ClimatePlants = {
+	main: "grass",
+	mixedIn: "laurel",
+	cover: "open",
+}
+const TEMPERATE_FOREST: ClimatePlants = {
+	main: "oak",
+	mixedIn: "oak",
+	cover: "forest",
+}
+const MIXED_FOREST: ClimatePlants = {
+	main: "oak",
+	mixedIn: "spruce",
+	cover: "forest",
+}
+const TEMPERATE_RAINFOREST: ClimatePlants = {
+	main: "redwood",
+	mixedIn: "spruce",
+	cover: "forest",
+}
+const BOREAL_FOREST: ClimatePlants = {
+	main: "spruce",
+	mixedIn: "spruce",
+	cover: "forest",
+}
+const LARCH_FOREST: ClimatePlants = {
+	main: "larch",
+	mixedIn: "spruce",
+	cover: "woodland",
+}
+const MEDITERRANEAN_WOODS: ClimatePlants = {
+	main: "cypress",
+	mixedIn: "oak",
+	cover: "woodland",
+}
+const MEDITERRANEAN_SCRUB: ClimatePlants = {
+	main: "scrub",
+	mixedIn: "cypress",
+	cover: "open",
+}
+const SWELTER_FOREST: ClimatePlants = {
+	main: "baobab",
+	mixedIn: "acacia",
+	cover: "woodland",
+}
+const DRY_SAVANNA: ClimatePlants = {
+	main: "grass",
+	mixedIn: "oak",
+	cover: "open",
+}
+const STEPPE: ClimatePlants = { main: "grass", mixedIn: "scrub", cover: "open" }
+const TUNDRA: ClimatePlants = {
+	main: "tundra",
+	mixedIn: "stipple",
+	cover: "open",
+}
+const PARCH: ClimatePlants = { main: "scrub", mixedIn: "snag", cover: "bare" }
+const WARM_SEMIDESERT: ClimatePlants = {
+	main: "scrub",
+	mixedIn: "cactus",
+	cover: "open",
+}
+const COLD_SEMIDESERT: ClimatePlants = {
+	main: "scrub",
+	mixedIn: "stipple",
+	cover: "open",
+}
+const DESERT: ClimatePlants = {
+	main: "stipple",
+	mixedIn: "stipple",
+	cover: "bare",
+}
+
+const CLIMATE_PLANTS: Record<
+	(typeof PASTA.pastaLabels)[number],
+	ClimatePlants | null
+> = {
+	ocean: null,
+	Ofi: null,
+	Ofd: null,
+	Ofg: null,
+	Og: null,
+	Oc: null,
+	Ot: null,
+	Oh: null,
+	Or: null,
+	Oe: null,
+	TUr: JUNGLE,
+	TUrp: JUNGLE,
+	TUf: TROPICAL_FOREST,
+	TUfp: TROPICAL_FOREST,
+	TUs: TROPICAL_SAVANNA,
+	TUsp: TROPICAL_SAVANNA,
+	TUA: TROPICAL_SAVANNA,
+	TUAp: TROPICAL_SAVANNA,
+	TQf: TROPICAL_FOREST,
+	TQfp: TROPICAL_FOREST,
+	TQs: TROPICAL_SAVANNA,
+	TQsp: TROPICAL_SAVANNA,
+	TQA: TROPICAL_SAVANNA,
+	TQAp: TROPICAL_SAVANNA,
+	TF: TUNDRA,
+	TG: null,
+	CTf: SUBTROPICAL_FOREST,
+	CTfp: SUBTROPICAL_FOREST,
+	CTs: SUBTROPICAL_SAVANNA,
+	CTsp: SUBTROPICAL_SAVANNA,
+	CDa: TEMPERATE_FOREST,
+	CDap: TEMPERATE_RAINFOREST,
+	CDb: MIXED_FOREST,
+	CDbp: TEMPERATE_RAINFOREST,
+	CEa: BOREAL_FOREST,
+	CEap: BOREAL_FOREST,
+	CEb: BOREAL_FOREST,
+	CEbp: BOREAL_FOREST,
+	CEc: LARCH_FOREST,
+	CEcp: LARCH_FOREST,
+	CMa: MEDITERRANEAN_WOODS,
+	CMb: MEDITERRANEAN_WOODS,
+	CAMa: MEDITERRANEAN_SCRUB,
+	CAMb: MEDITERRANEAN_SCRUB,
+	CAa: DRY_SAVANNA,
+	CAap: DRY_SAVANNA,
+	CAb: STEPPE,
+	CAbp: STEPPE,
+	CFa: TUNDRA,
+	CFb: TUNDRA,
+	CG: null,
+	CI: null,
+	HTf: TROPICAL_FOREST,
+	HTfp: TROPICAL_FOREST,
+	HTs: TROPICAL_SAVANNA,
+	HTsp: TROPICAL_SAVANNA,
+	HDa: SWELTER_FOREST,
+	HDap: SWELTER_FOREST,
+	HDb: SWELTER_FOREST,
+	HDbp: SWELTER_FOREST,
+	HDc: SWELTER_FOREST,
+	HDcp: SWELTER_FOREST,
+	HMa: MEDITERRANEAN_WOODS,
+	HMb: MEDITERRANEAN_WOODS,
+	HMc: MEDITERRANEAN_WOODS,
+	HAMa: MEDITERRANEAN_SCRUB,
+	HAMb: MEDITERRANEAN_SCRUB,
+	HAMc: MEDITERRANEAN_SCRUB,
+	HAa: TROPICAL_SAVANNA,
+	HAap: TROPICAL_SAVANNA,
+	HAb: STEPPE,
+	HAbp: STEPPE,
+	HAc: STEPPE,
+	HAcp: STEPPE,
+	HFa: PARCH,
+	HFb: PARCH,
+	HFc: PARCH,
+	HG: null,
+	ETf: SUBTROPICAL_FOREST,
+	ETfp: SUBTROPICAL_FOREST,
+	ETs: SUBTROPICAL_SAVANNA,
+	ETsp: SUBTROPICAL_SAVANNA,
+	EDa: MIXED_FOREST,
+	EDap: TEMPERATE_RAINFOREST,
+	EDb: LARCH_FOREST,
+	EDbp: TEMPERATE_RAINFOREST,
+	EMa: MEDITERRANEAN_WOODS,
+	EMb: MEDITERRANEAN_WOODS,
+	EAMa: MEDITERRANEAN_SCRUB,
+	EAMb: MEDITERRANEAN_SCRUB,
+	EAa: DRY_SAVANNA,
+	EAap: DRY_SAVANNA,
+	EAb: STEPPE,
+	EAbp: STEPPE,
+	EFa: TUNDRA,
+	EFb: TUNDRA,
+	EG: null,
+	Ada: WARM_SEMIDESERT,
+	Adc: COLD_SEMIDESERT,
+	Adh: WARM_SEMIDESERT,
+	Ade: COLD_SEMIDESERT,
+	Aha: DESERT,
+	Ahc: DESERT,
+	Ahh: DESERT,
+	Ahe: DESERT,
+}
+
+const SNOWY_CLIMATES: ReadonlySet<string> = new Set(["CFa", "CFb", "CG", "CI"])
+const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
+	"Ada",
+	"Adh",
+	"Aha",
+	"Ahh",
+])
+const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
+const NO_OASIS = OASES.kinds.indexOf("none")
+const PLANT_CHANNEL = 1
+const HILL_CHANNEL = 2
+const TURN_CHANNEL = 6
+const REACH_CHANNEL = 7
+/** Just under half way to the neighbour, so an icon stays inside its own region. */
+const SCATTER_REACH = 0.48
+const MOST_PER_REGION = Math.max(...Object.values(uiTerrainIcons.perRegion))
+const SCALE_CHANNEL = 8
+/** Gathers sparse icons into drifts, with drifts inside drifts as the map is enlarged. */
+const DRIFTS: ClearingPattern["waves"] = [
+	[20, 1],
+	[63, 0.7],
+	[210, 0.5],
+]
+/** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
+const CLEARINGS: Record<
+	Exclude<IconCover, "mountain" | "volcano" | "hill">,
+	ClearingPattern
+> = {
+	forest: {
+		waves: [
+			[24, 1],
+			[70, 0.5],
+			[260, 0.35],
+		],
+		level: -0.14,
+	},
+	woodland: {
+		waves: [
+			[60, 1],
+			[240, 1],
+		],
+		level: -0.04,
+	},
+	open: { waves: DRIFTS, level: -0.1 },
+	bare: { waves: DRIFTS, level: -0.03 },
+	dune: { waves: DRIFTS, level: -0.08 },
+}
+/** Smoothing passes that spread each region's height over its surroundings, about one mountain range wide. */
+const RANGE_SMOOTHING = 30
+const PEAK_HEIGHT_SHARE = 0.85
+const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
+	"mountain",
+	"snowPeak",
+	"volcano",
+	"hill",
+	"dune",
+])
+const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
+	"grass",
+	"tundra",
+	"scrub",
+	"stipple",
+])
+const PATCH_SHARES = { single: 0.1, few: 0.25 }
+const PLANT_GROUPS: readonly PlantGroup[] = ["single", "few", "grove"]
+const GROUP_CHANNEL = 9
+const LONE_SHARE = 0.4
+const SMALL_GROVE_SHARE = 0.25
+const FAR_FROM_SEA = 16
+/** Single trees fill only this strip, or they would crowd out the groves. */
+const SHORE_REGIONS = 2
+const WOODED_COVERS: ReadonlySet<IconCover> = new Set(["forest", "woodland"])
+const MIXED_SHARE = 0.25
+/** Fewer in open country, so trees stand among the grass instead of covering it. */
+const OPEN_MIXED_SHARE = 0.18
+const FOREST_HILL_SHARE = 0.35
+
+function hasDunes({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	if (world.youngKind) return world.youngKind[region] === ROCKS.youngCode.erg
+	return world.eu5Topography?.[region] === DUNE_TOPOGRAPHY
+}
+
+function iconAt({
+	world,
+	volcanoes,
+	pasta,
+	region,
+}: IconAtParams): SiteIcon | null {
+	if (volcanoes.has(region)) return { kind: "volcano", cover: "volcano" }
+	const climate = PASTA.pastaLabels[pasta[region]]
+	const topography = world.topography[region]
+	if (topography === CLASSIFICATION.topoMountain)
+		return {
+			kind: SNOWY_CLIMATES.has(climate) ? "snowPeak" : "mountain",
+			cover: "mountain",
+		}
+	const oasis = world.groundwater?.oasis[region] ?? NO_OASIS
+	if (oasis !== NO_OASIS && PALM_OASIS_CLIMATES.has(climate))
+		return { kind: "palm", cover: "woodland" }
+	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
+	if (
+		topography === CLASSIFICATION.topoHill &&
+		HASH.unit({ seed: 0, channel: HILL_CHANNEL, salt: region }) <
+			FOREST_HILL_SHARE
+	)
+		return { kind: "hill", cover: "hill" }
+	const plants = CLIMATE_PLANTS[climate]
+	if (!plants) return null
+	const mixed =
+		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) <
+		(plants.cover === "open" ? OPEN_MIXED_SHARE : MIXED_SHARE)
+	return { kind: mixed ? plants.mixedIn : plants.main, cover: plants.cover }
+}
+
+function scatter({ world, region, copy }: ScatterParams): ScatteredPoint {
+	const { r_xyz, adjOffset, adjList } = world.mesh
+	const id = region * MOST_PER_REGION + copy
+	const neighbors = adjOffset[region + 1] - adjOffset[region]
+	const turn = HASH.unit({ seed: 0, channel: TURN_CHANNEL, salt: region })
+	const neighbor =
+		adjList[
+			adjOffset[region] +
+				(Math.floor((turn + copy / MOST_PER_REGION) * neighbors) % neighbors)
+		]
+	const reach =
+		SCATTER_REACH * HASH.unit({ seed: 0, channel: REACH_CHANNEL, salt: id })
+	const mix = (values: Float32Array, a: number, b: number) =>
+		values[a] + (values[b] - values[a]) * reach
+	const at = (axis: number) =>
+		mix(r_xyz, 3 * region + axis, 3 * neighbor + axis)
+	const [x, y, z] = [at(0), at(1), at(2)]
+	const length = Math.hypot(x, y, z)
+	return {
+		xyz: [x / length, y / length, z / length],
+		elevation: mix(world.elevation, region, neighbor),
+	}
+}
+
+function inClearing({
+	xyz: [x, y, z],
+	pattern: { waves, level },
+}: InClearingParams): boolean {
+	const wave = (frequency: number) =>
+		Math.sin(frequency * x + 3 * Math.sin(0.37 * frequency * z)) *
+		Math.sin(frequency * y + 3 * Math.sin(0.41 * frequency * x)) *
+		Math.sin(frequency * z + 3 * Math.sin(0.33 * frequency * y))
+	return (
+		waves.reduce(
+			(sum, [frequency, strength]) => sum + strength * wave(frequency),
+			0,
+		) < level
+	)
+}
+
+/** Rank of each listed region by value, from 0 for the lowest to 1 for the highest. */
+function ranks({ regions, values }: RanksParams): Float32Array {
+	const rank = new Float32Array(values.length)
+	const last = Math.max(1, regions.length - 1)
+	Int32Array.from(regions)
+		.sort((a, b) => values[a] - values[b])
+		.forEach((region, k) => {
+			rank[region] = k / last
+		})
+	return rank
+}
+
+/** How tall each mountain region stands, 0 to 1: half its true height, half how far it rises above its surroundings. */
+function peakHeights({
+	mesh: { numRegions, adjOffset, adjList },
+	topography,
+	elevation,
+}: Pick<
+	IconAtParams["world"],
+	"mesh" | "topography" | "elevation"
+>): Float32Array {
+	let around = Float32Array.from(elevation, (height) => Math.max(0, height))
+	for (let pass = 0; pass < RANGE_SMOOTHING; pass++) {
+		const next = new Float32Array(numRegions)
+		for (let region = 0; region < numRegions; region++) {
+			let sum = around[region]
+			for (let k = adjOffset[region]; k < adjOffset[region + 1]; k++)
+				sum += around[adjList[k]]
+			next[region] = sum / (1 + adjOffset[region + 1] - adjOffset[region])
+		}
+		around = next
+	}
+	const regions = Array.from(topography.keys()).filter(
+		(region) => topography[region] === CLASSIFICATION.topoMountain,
+	)
+	const height = ranks({ regions, values: elevation })
+	const rise = ranks({
+		regions,
+		values: elevation.map((value, region) => value - around[region]),
+	})
+	return ranks({
+		regions,
+		values: height.map((value, region) => value + rise[region]),
+	})
+}
+
+function sizeScale({ id, kind, peakHeight }: SizeScaleParams): number {
+	const chance = HASH.unit({ seed: 0, channel: SCALE_CHANNEL, salt: id })
+	const roll =
+		kind === "mountain" || kind === "snowPeak"
+			? chance + (peakHeight - chance) * PEAK_HEIGHT_SHARE
+			: chance
+	if (kind === "volcano") {
+		const [least, most] = uiTerrainIcons.volcanoScale
+		return least + (most - least) * chance
+	}
+	const [least, most] = RELIEF_KINDS.has(kind)
+		? uiTerrainIcons.reliefScale
+		: uiTerrainIcons.plantScale
+	return least + (most - least) * roll ** 2
+}
+
+function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
+	const roll = HASH.unit({ seed: 0, channel: GROUP_CHANNEL, salt: id })
+	if (PATCH_KINDS.has(kind)) {
+		if (roll < PATCH_SHARES.single) return "single"
+		return roll < PATCH_SHARES.single + PATCH_SHARES.few ? "few" : "grove"
+	}
+	if (WOODED_COVERS.has(cover)) {
+		if (copy === uiTerrainIcons.perRegion[cover] - 1) return "single"
+		return cover === "forest" && roll > SMALL_GROVE_SHARE ? "grove" : "few"
+	}
+	return roll < LONE_SHARE ? "single" : "few"
+}
+
+function spacingFor({ kind, cover, group }: SpacingParams): number {
+	if (PATCH_KINDS.has(kind)) return uiTerrainIcons.patchSpacingPx[group]
+	if (cover === "forest" || cover === "woodland")
+		return uiTerrainIcons.woodSpacingPx[group]
+	return uiTerrainIcons.spacingPx[cover]
+}
+
+/** Regions to the sea, counted up to FAR_FROM_SEA. */
+function seaDistances({
+	mesh: { numRegions, adjOffset, adjList },
+	isLand,
+}: Pick<IconAtParams["world"], "mesh" | "isLand">): Uint8Array {
+	const distance = new Uint8Array(numRegions).fill(FAR_FROM_SEA)
+	let edge = Array.from(distance.keys()).filter((region) => !isLand[region])
+	for (const region of edge) distance[region] = 0
+	for (let step = 1; step < FAR_FROM_SEA; step++) {
+		const next: number[] = []
+		for (const region of edge)
+			for (let k = adjOffset[region]; k < adjOffset[region + 1]; k++)
+				if (distance[adjList[k]] === FAR_FROM_SEA) {
+					distance[adjList[k]] = step
+					next.push(adjList[k])
+				}
+		edge = next
+	}
+	return distance
+}
+
+function build({
+	world,
+	observed,
+}: BuildTerrainIconSitesParams): TerrainIconSites {
+	const pasta =
+		(observed ? world.realPastaClimate : undefined) ?? world.pastaClimate
+	const id: number[] = []
+	const copies: number[] = []
+	const kind: number[] = []
+	const group: number[] = []
+	const seaDistance: number[] = []
+	const toSea = seaDistances(world)
+	const peakHeight = peakHeights(world)
+	const volcanoes = new Set(world.volcanism.volcanoes)
+	const spacingPx: number[] = []
+	const scale: number[] = []
+	const xyz: number[] = []
+	const elevation: number[] = []
+	for (let region = 0; region < world.mesh.numRegions; region++) {
+		if (!world.isLand[region]) continue
+		const icon = iconAt({ world, volcanoes, pasta, region })
+		if (!icon) continue
+		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
+			const iconId = region * MOST_PER_REGION + copy
+			const relief = RELIEF_KINDS.has(icon.kind)
+			const plants = groupAt({ ...icon, copy, id: iconId })
+			const loner = WOODED_COVERS.has(icon.cover) && plants === "single"
+			if (loner && toSea[region] > SHORE_REGIONS) continue
+			const point = scatter({ world, region, copy })
+			if (
+				icon.cover !== "mountain" &&
+				icon.cover !== "volcano" &&
+				icon.cover !== "hill" &&
+				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
+			)
+				continue
+			const size = sizeScale({
+				id: iconId,
+				kind: icon.kind,
+				peakHeight: peakHeight[region],
+			})
+			id.push(iconId)
+			copies.push(loner ? 0 : copy)
+			scale.push(size)
+			group.push(relief ? 0 : PLANT_GROUPS.indexOf(plants))
+			seaDistance.push(
+				toSea[region] === FAR_FROM_SEA ? Infinity : toSea[region],
+			)
+			kind.push(KINDS.indexOf(icon.kind))
+			spacingPx.push(spacingFor({ ...icon, group: plants }) * size)
+			xyz.push(...point.xyz)
+			elevation.push(point.elevation)
+		}
+	}
+	return {
+		id: Int32Array.from(id),
+		copy: Uint8Array.from(copies),
+		kind: Uint8Array.from(kind),
+		group: Uint8Array.from(group),
+		seaDistance: Float32Array.from(seaDistance),
+		spacingPx: Float32Array.from(spacingPx),
+		scale: Float32Array.from(scale),
+		xyz: Float32Array.from(xyz),
+		elevation: Float32Array.from(elevation),
+		numRegions: world.mesh.numRegions,
+	}
+}
+
+export const TERRAIN_ICONS = {
+	kinds: KINDS,
+	groups: PLANT_GROUPS,
+	reliefKinds: RELIEF_KINDS,
+	build,
+}

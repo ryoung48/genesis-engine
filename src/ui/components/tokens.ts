@@ -105,6 +105,110 @@ export const uiSiteSymbols = {
 	mapDepth: 0.0032,
 } as const
 
+export const uiTerrainIcons = {
+	relief: { color: "#2b1c12", widthPx: 0.65 },
+	plant: { color: "#4a3022", widthPx: 0.55 },
+	/** Grass, shrubs and sand: fainter than trees, so open country stays quiet. */
+	ground: { color: "#523a2b", widthPx: 0.62 },
+	/** Ink strength of the smallest relief; the largest is 1. */
+	faintestInk: 0.82,
+	sizePx: {
+		mountain: 17,
+		snowPeak: 17,
+		volcano: 14,
+		hill: 15,
+		dune: 26,
+		stipple: 2.2,
+		rainforest: 8,
+		palm: 8,
+		acacia: 8.5,
+		baobab: 9,
+		laurel: 7,
+		oak: 7,
+		redwood: 8.5,
+		spruce: 7.5,
+		larch: 7.5,
+		cypress: 7.5,
+		snag: 7.5,
+		grass: 4.6,
+		tundra: 4.6,
+		scrub: 4.4,
+		cactus: 7,
+	},
+	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
+	groveWidth: 4,
+	/** Ground cover is drawn in patches this many marks wide. */
+	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28 },
+	spacingPx: {
+		mountain: 5.2,
+		volcano: 7,
+		hill: 10,
+		dune: 14,
+		open: 13,
+		bare: 10,
+	},
+	/** Spacing of grass, shrub and sand patches; close enough that large ones run together. */
+	patchSpacingPx: { single: 9, few: 16, grove: 25 },
+	/** Spacing in forest and woodland by group; single trees only fill coasts too narrow for a grove. */
+	woodSpacingPx: { single: 8, few: 9.5, grove: 11 },
+	/** Icons scattered inside one mesh region, so close-up forests and ranges stay packed. */
+	perRegion: {
+		mountain: 3,
+		volcano: 1,
+		hill: 1,
+		dune: 1,
+		forest: 3,
+		woodland: 3,
+		open: 2,
+		bare: 2,
+	},
+	reliefScale: [0.68, 1.75],
+	volcanoScale: [0.9, 1.2],
+	plantScale: [0.9, 1.15],
+	tilePx: 160,
+	tileMargin: 6,
+	/** Icons keep their pixel size until the mesh runs out of regions, then grow with the map up to this factor. */
+	maxGrowth: 3,
+	mapDepth: 0.0025,
+	globeLift: 0.002,
+	renderOrder: 3,
+} as const
+
+export const uiCoastWaves = {
+	color: "#33261d",
+	ink: 0.88,
+	widthPx: 0.8,
+	rowPx: 2.7,
+	strokePx: 8.5,
+	/** How far a stroke strays up and down from its row, as a share of the row. */
+	wobble: 0.2,
+	/** Clear water between the coast and the first ink. */
+	gapPx: 0.5,
+	/** Distance from the coast where the longest and shortest strokes end. */
+	reachPx: [4.5, 9.5],
+	/** Share of strokes left out. */
+	missing: 0.04,
+	/** On the globe, how far strokes may turn from level, as a sine, before they are laid out again. */
+	maxRoll: 0.2,
+} as const
+
+export const uiParchment = {
+	land: "#bcb098",
+	highland: "#8d7b61",
+	shallows: "#9da092",
+	deep: "#777c74",
+	/** Paper that other map colours are laid over. */
+	tint: "#e2d5b9",
+	tintSaturation: 0.86,
+	/** How much of the ordinary terrain colour still shows through. */
+	colorTrace: 0.06,
+	shoreShade: 0.22,
+	stain: 0.34,
+	grain: 0.2,
+	coastline: "#35241a",
+	river: "#4d5552",
+} as const
+
 export const uiTradeFlows = {
 	lineMinPx: 0.6,
 	lineGrowthPx: 2.2,

@@ -44,6 +44,7 @@ export function buildGenesisSceneSetup(
 	const renderer = new THREE.WebGLRenderer({
 		canvas,
 		antialias: true,
+		stencil: true,
 	})
 	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 	renderer.setSize(canvas.clientWidth, canvas.clientHeight, false)
@@ -218,6 +219,8 @@ export function buildGenesisSceneSetup(
 		currentMapCenterLongitudeDeg: 0,
 		currentMapProjectionLatitudeDeg: 0,
 		contours: { visible: false, field: "elevation" },
+		parchmentVisible: false,
+		coastWavesVisible: false,
 		elevationVisible: true,
 		riverMaterials: [],
 		globeCoastlineOverlay: null,
@@ -271,6 +274,8 @@ export function buildGenesisSceneSetup(
 		globeSiteSymbols: null,
 		mapSiteSymbols: null,
 		siteSymbolSet: null,
+		globeTerrainIcons: null,
+		mapTerrainIcons: null,
 		globeWindArrows: null,
 		mapWindArrows: null,
 		windArrowData: null,

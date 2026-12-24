@@ -82,7 +82,10 @@ import { buildVolcanoBadges } from "@/ui/genesis/renderer/overlay-builders/volca
 import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/water-symbols"
 import { buildWindArrowData } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
 import { scaleClockDialHourToDayLength } from "@/ui/genesis/shared/clock"
-import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
+import {
+	getAvailableVariants,
+	getBaseMapMode,
+} from "@/ui/genesis/shared/data-variant"
 import { HOLY_SITE_DISPLAY } from "@/ui/genesis/shared/holy-site-display"
 import {
 	DEFAULT_MAP_MODE,
@@ -103,6 +106,7 @@ import {
 	hasMarketData,
 } from "@/ui/genesis/shared/population-mode-availability"
 import { PROVINCE_SELECTION } from "@/ui/genesis/shared/province-selection"
+import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
 import { TRADE_FLOWS } from "@/ui/genesis/shared/trade-flows"
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 import { formatDistance } from "@/ui/genesis/shared/ui-format"
@@ -274,6 +278,8 @@ export const GenesisView: React.FC<{
 		setShowHolySites,
 		setShowQuakes,
 		setShowLandforms,
+		setShowTerrainIcons,
+		setShowParchment,
 		setTradeGoodsView,
 		setTradeFlowsView,
 		setShowTradeFlows,
@@ -316,6 +322,8 @@ export const GenesisView: React.FC<{
 		showHolySites,
 		showQuakes,
 		showLandforms,
+		showTerrainIcons,
+		showParchment,
 		tradeGoodsView,
 		tradeFlowsView,
 		showTradeFlows,
@@ -1404,6 +1412,25 @@ export const GenesisView: React.FC<{
 	useEffect(() => {
 		sceneRef.current?.setSiteSymbols(siteSymbolData)
 	}, [siteSymbolData])
+
+	const observedTerrain =
+		dataVariant === "observed" ||
+		!getAvailableVariants(colorMode).includes("observed")
+	const terrainIconSites = useMemo(
+		() =>
+			showTerrainIcons && world
+				? TERRAIN_ICONS.build({ world, observed: observedTerrain })
+				: null,
+		[showTerrainIcons, world, observedTerrain],
+	)
+
+	useEffect(() => {
+		sceneRef.current?.setTerrainIcons(terrainIconSites)
+	}, [terrainIconSites])
+
+	useEffect(() => {
+		sceneRef.current?.setParchmentVisible(showParchment)
+	}, [showParchment])
 
 	const armiesShown = showArmies && !!world && !world.isEarthImport
 	const campaignGeometry = useMemo(
@@ -2769,6 +2796,10 @@ export const GenesisView: React.FC<{
 								hasLandforms={!!world?.landformSites}
 								showLandforms={showLandforms}
 								setShowLandforms={setShowLandforms}
+								showTerrainIcons={showTerrainIcons}
+								setShowTerrainIcons={setShowTerrainIcons}
+								showParchment={showParchment}
+								setShowParchment={setShowParchment}
 								showHolySites={showHolySites}
 								setShowHolySites={setShowHolySites}
 								exportWidthPreset={exportWidthPreset}

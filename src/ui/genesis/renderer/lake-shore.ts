@@ -13,10 +13,11 @@ import { EXPOSED_SHORE_COLOR } from "@/ui/genesis/shared/region-colors/palette"
 const NO_SHORE = 1000
 
 export const LAKE_SHORE_GLSL = `
-	vec3 withLakeShore(vec3 water, vec3 shoreDistances) {
+	const vec3 EXPOSED_SHORE = vec3(${EXPOSED_SHORE_COLOR.map((c) => c.toFixed(4)).join(", ")});
+	vec3 withLakeShore(vec3 water, vec3 shore, vec3 shoreDistances) {
 		float d = min(shoreDistances.x, min(shoreDistances.y, shoreDistances.z));
 		float inWater = clamp((d - 1.0) / max(fwidth(d), 1e-5) + 0.5, 0.0, 1.0);
-		return mix(vec3(${EXPOSED_SHORE_COLOR.map((c) => c.toFixed(4)).join(", ")}), water, inWater);
+		return mix(shore, water, inWater);
 	}
 `
 
