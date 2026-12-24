@@ -62,7 +62,9 @@ export interface HomeWorldParams {
  * modes, but builds it as a NORMALLY ROLLED body forced into
  * guaranteed-habitable ranges (tectonic, standard non-tainted atmosphere,
  * sane tilt/eccentricity/rotation, liquid hydrosphere) -- a real roll, not
- * an Earth clone. Used for galaxy nation-capital primary stars. */
+ * an Earth clone. If its final mean temperature misses the temperate band,
+ * its orbit is moved until it fits (see HOMEWORLD_ORBIT.settle). Used for
+ * galaxy nation-capital primary stars. */
 export type MainWorldMode =
 	| "earth-clone"
 	| "moon-system"
@@ -140,7 +142,8 @@ export interface GenerateSystemBodiesParams {
 	 * (TIDAL_SCHEDULE.buildSurfaceTidesSeismologyCallbacks) -- for bulk
 	 * pre-generation passes (e.g. a whole galaxy's worth of systems up front)
 	 * where both are pure flavor/refinement that only matter once a system is
-	 * actually opened. */
+	 * actually opened. A "temperate-native" system keeps the tide heating,
+	 * since its homeworld's orbit depends on it. */
 	skipNaming?: boolean
 }
 

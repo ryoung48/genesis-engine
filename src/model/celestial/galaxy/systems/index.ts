@@ -1085,6 +1085,8 @@ function generate({
 	const primary = previews[0]!
 	const binaryOrbits = BINARY_ORBIT.resolve(previews)
 	const fitted = binaryOrbits.length > 0 && previews[1]?.role === "epistellar"
+	const reservesHomeworld = (starIndex: number) =>
+		isCapital && !fitted && previews[starIndex]!.parentIndex === null
 	const worldTypeCounts = WORLD_TYPE_COUNTS.roll({
 		rng: RNG.createStringRng({ seed: `world-type-counts:${seed}` }),
 		primarySpectralClass: primary.spectralClass,
@@ -1147,20 +1149,26 @@ function generate({
 	const baselineWorldTypes = worldTypeAllocations.map((allocation, index) => {
 		const owner = owners[index]!
 		const preview = previews[owner]!
+		const rolledBaselineNumber = BASELINE_NUMBER.roll({
+			rng: RNG.createStringRng({
+				seed: `baseline-number:${regionSeeds[index]}`,
+			}),
+			totalWorlds: allocation.totalWorlds,
+			otherStarCount: previews.length - 1,
+			hasEpistellarCompanion: previews.some(
+				(star) => star.parentIndex === owner && star.role === "epistellar",
+			),
+			hostSpectralClass: preview.spectralClass,
+			hostLuminosityClass: preview.luminosityClass,
+		})
 		return {
 			...allocation,
-			baselineNumber: BASELINE_NUMBER.roll({
-				rng: RNG.createStringRng({
-					seed: `baseline-number:${regionSeeds[index]}`,
-				}),
-				totalWorlds: allocation.totalWorlds,
-				otherStarCount: previews.length - 1,
-				hasEpistellarCompanion: previews.some(
-					(star) => star.parentIndex === owner && star.role === "epistellar",
-				),
-				hostSpectralClass: preview.spectralClass,
-				hostLuminosityClass: preview.luminosityClass,
-			}),
+			baselineNumber: reservesHomeworld(owner)
+				? BASELINE_NUMBER.clampToSlot({
+						baselineNumber: rolledBaselineNumber,
+						totalWorlds: allocation.totalWorlds,
+					})
+				: rolledBaselineNumber,
 		}
 	})
 	const baselineOrbitWorldTypes = baselineWorldTypes.map(
@@ -1281,10 +1289,9 @@ function generate({
 								previews,
 							}),
 					orbitSlots: allocation.orbitSlots,
-					mainWorldMode:
-						isCapital && preview.parentIndex === null && !fitted
-							? "temperate-native"
-							: "procedural",
+					mainWorldMode: reservesHomeworld(index)
+						? "temperate-native"
+						: "procedural",
 					exactHZC: false,
 					skipNaming,
 				})

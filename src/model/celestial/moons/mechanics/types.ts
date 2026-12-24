@@ -37,6 +37,12 @@ export interface RocheLimitInput {
 	moonDiameterM: number
 }
 
+export interface MaxStableMoonDistanceInput {
+	orbitalDistanceAU: number
+	planetMassKg: number
+	starMassKg: number
+}
+
 export interface MoonPeriodBoundsInput {
 	moon: MoonBody
 	planetMassKg: number

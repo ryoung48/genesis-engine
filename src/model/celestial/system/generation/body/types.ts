@@ -5,9 +5,15 @@ import type {
 	SpectralClass,
 } from "@/model/celestial/star/types"
 import type { GenerateSystemBodiesParams } from "@/model/celestial/system/generation/types"
+import type { SystemBody } from "@/model/celestial/system/types"
 import type { RNG } from "@/model/shared/random/rng"
 
-export type BodyGenerationParams = GenerateSystemBodiesParams
+export interface BodyGenerationParams extends GenerateSystemBodiesParams {
+	/** [JUSTIFICATION] Set only on the second pass, once a "temperate-native"
+	 * homeworld has been moved to a temperate orbit: the siblings are placed
+	 * again around it. */
+	settledHomeworld?: SystemBody
+}
 
 /** A belt-embedded resident's full physical/orbital roll -- shared by the
  * natural Ceres/Pallas-style belt dwarf loop and the protostar size-cap
