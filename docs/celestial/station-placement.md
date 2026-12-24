@@ -1,6 +1,6 @@
 # Station placement
 
-Stations are placed after colonies, from the same survey of claimed systems. Each has a job, and the job decides where it goes. No populations are set yet.
+Stations are placed after colonies, from the same survey of claimed systems. Each has a job, and the job decides where it goes. See [galaxy populations](population.md) for how many people live there.
 
 | Kind | Where it goes |
 | --- | --- |

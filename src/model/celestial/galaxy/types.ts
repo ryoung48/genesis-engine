@@ -5,6 +5,7 @@ import type {
 	SectorState,
 } from "@/model/celestial/galaxy/sectors/types"
 import type { GalaxyStations } from "@/model/celestial/galaxy/stations/types"
+import type { PackedWorlds } from "@/model/celestial/galaxy/worlds/types"
 
 export interface GalaxyStageTiming {
 	stage: string
@@ -20,7 +21,7 @@ export interface GalaxyParams {
 	/** When set, the worker eagerly generates full bodies (planets/moons, no
 	 * climate) for every non-edge system right after the galaxy layout itself,
 	 * instead of leaving that to whenever a system is actually opened -- see
-	 * GalaxyWorkerDoneResponse.systems. */
+	 * GalaxyWorkerDoneResponse.worlds. */
 	pregenerateAllSystems?: boolean
 	/** Density-wave shape knobs forwarded straight to GALAXY_PACKING.place --
 	 * see packing/index.ts's own doc comment. Left optional (falling back to
@@ -88,10 +89,12 @@ export interface Galaxy {
 	nationColors: Float32Array
 	/** Settled worlds, homeworlds first -- see GALAXY_COLONIES.place. */
 	colonies: GalaxyColonies
-	/** People on each nation's homeworld, in nation order. */
-	homeworldPopulation: Float64Array
+	/** People per entry in `colonies`, so homeworlds come first in nation order. */
+	colonyPopulation: Float64Array
 	/** Off-world settlements -- see GALAXY_STATIONS.place. */
 	stations: GalaxyStations
+	/** People per entry in `stations`. */
+	stationPopulation: Float64Array
 	sectorState: SectorState
 	/** Culture index per system, -1 for edge/boundary systems -- see
 	 * GALAXY_CULTURES.build (mirrors history/sim's province culture pass). */
@@ -109,6 +112,13 @@ export interface Galaxy {
 	cultureBlendWeight: Float32Array
 	radius: { min: number; max: number }
 	dimensions: { w: number; h: number }
+}
+
+export interface GalaxySpawnResult {
+	galaxy: Galaxy
+	timings: GalaxyStageTiming[]
+	// Every system when pregenerateAllSystems is set, otherwise claimed ones only.
+	worlds: PackedWorlds
 }
 
 export interface GalaxyColonyAction {

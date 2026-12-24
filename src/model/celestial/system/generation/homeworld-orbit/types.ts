@@ -1,11 +1,6 @@
 import type { MoonBody } from "@/model/celestial/moons/types"
-import type { PLANET } from "@/model/celestial/planet"
+import type { SeismologyContext } from "@/model/celestial/planet/seismology/types"
 import type { SystemBody } from "@/model/celestial/system/types"
-
-export type SeismologyContext = Omit<
-	Parameters<typeof PLANET.applySystemSeismology>[0],
-	"bodies"
->
 
 export interface SettleHomeworldInput {
 	homeworld: SystemBody

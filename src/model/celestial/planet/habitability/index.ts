@@ -16,16 +16,16 @@ function get(params: HabitabilityInput): HabitabilityProfile {
 		seismologyTotal,
 		surfaceTidesHeating,
 		asteroidImpacts,
+		withTrace,
 	} = params
 	const atmosphereCode = params.atmosphere?.code ?? 0
 
 	let habitability = 10
-	const trace: TemperatureTraceEntry[] = [
-		{ value: 10, description: "base habitability" },
-	]
+	const trace: TemperatureTraceEntry[] = []
+	if (withTrace) trace.push({ value: 10, description: "base habitability" })
 	const add = (value: number, description: string) => {
 		habitability += value
-		trace.push({ value, description })
+		if (withTrace) trace.push({ value, description })
 	}
 
 	if (sizeClass <= 4) {

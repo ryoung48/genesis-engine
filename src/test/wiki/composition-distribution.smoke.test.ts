@@ -1,26 +1,25 @@
 import { describe, expect, it } from "vitest"
-import type { OrbitBody } from "@/model/celestial/orbit-body/types"
+import { GALAXY_WORLDS } from "@/model/celestial/galaxy/worlds"
+import type {
+	PackedWorlds,
+	WorldComposition,
+} from "@/model/celestial/galaxy/worlds/types"
 import {
 	buildCompositionDistribution,
 	COMPOSITION_CATEGORIES,
 	compositionSwatchColor,
 } from "@/ui/wiki/stats/galaxy/galaxy-body-distributions"
 
-function testBody(description: string): OrbitBody {
+function selection(compositions: WorldComposition[]) {
+	const { codes } = GALAXY_WORLDS
 	return {
-		idx: 0,
-		massKg: 1,
-		diameterKm: 1,
-		group: "terrestrial",
-		density: { earthRelative: 1, description },
-		landCoverage: 0,
-		orbitalPeriodDays: 1,
-		siderealDayHours: 24,
-		eccentricity: 0,
-		inclinationDeg: 0,
-		longitudeOfAscendingNodeDeg: 0,
-		longitudeOfPerihelionDeg: 0,
-		axialTiltDeg: 0,
+		worlds: {
+			group: Uint8Array.from(compositions, () =>
+				codes.group.encode("terrestrial"),
+			),
+			composition: Uint8Array.from(compositions, codes.composition.encode),
+		} as PackedWorlds,
+		rows: compositions.map((_, row) => row),
 	}
 }
 
@@ -31,11 +30,9 @@ describe("composition categories", () => {
 	})
 
 	it("buckets carbon worlds ahead of gas envelopes in the distribution", () => {
-		const buckets = buildCompositionDistribution([
-			testBody("Hydrogen-Helium Envelope"),
-			testBody("Carbon"),
-			testBody("Mostly Rock"),
-		])
+		const buckets = buildCompositionDistribution(
+			selection(["Hydrogen-Helium Envelope", "Carbon", "Mostly Rock"]),
+		)
 		expect(buckets.map((bucket) => bucket.label)).toEqual([
 			"Mostly Rock",
 			"Carbon",

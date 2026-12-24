@@ -98,6 +98,62 @@ function vents({ context, fn }: LandformVentScoreParams): Float32Array {
 	return out
 }
 
+function isClearOfMountains({ context, r }: LandformRegionParams): boolean {
+	const { topography, relief } = context
+	return (
+		(topography[r] === CLASSIFICATION.topoHill ||
+			topography[r] === CLASSIFICATION.topoPlateau) &&
+		relief.mountainSteps[r] >= 2
+	)
+}
+
+function blueHoleScore({ context, r }: LandformRegionParams): number {
+	const { topography, elevationKm, karst, relief } = context
+	if (topography[r] !== CLASSIFICATION.topoOcean) return 0
+	if (elevationKm[r] < -C.blueHoleMaxDepthKm) return 0
+	if (relief.coldestC[r] < C.blueHoleColdestC) return 0
+	const { adjOffset, adjList } = context.mesh
+	let best = 0
+	for (let j = adjOffset[r]; j < adjOffset[r + 1]; j++) {
+		const a = adjList[j]
+		if (karst.kind[a] !== KARST.kindCode.carbonate) continue
+		if (karst.activity[a] === KARST.activityCode.relict) continue
+		best = Math.max(best, karst.potential[a])
+	}
+	return best
+}
+
+function volcanoRiseKm({ context, r }: LandformRegionParams): number {
+	const { adjOffset, adjList } = context.mesh
+	const around = new Set<number>()
+	for (let j = adjOffset[r]; j < adjOffset[r + 1]; j++) {
+		const a = adjList[j]
+		around.add(a)
+		for (let k = adjOffset[a]; k < adjOffset[a + 1]; k++) around.add(adjList[k])
+	}
+	around.delete(r)
+	let sum = 0
+	for (const a of around) sum += Math.max(0, context.elevationKm[a])
+	return context.elevationKm[r] - sum / around.size
+}
+
+function badlandsScore({ context, r }: LandformRegionParams): number {
+	const { surface, relief, rainfall } = context
+	const rock = surface.rock[r]
+	if (
+		rock !== ROCK.shale &&
+		(rock !== ROCK.young || surface.youngKind[r] === ROCKS.youngCode.erg)
+	)
+		return 0
+	if (!isClearOfMountains({ context, r })) return 0
+	const rain = rainfall.annual[r]
+	if (rain < C.badlandsRainMm[0] || rain >= C.badlandsRainMm[1]) return 0
+	const slope = context.slopeScore[r]
+	if (slope < C.badlandsSlope[0] || slope >= C.badlandsSlope[1]) return 0
+	if (context.elevationKm[r] > C.badlandsMaxKm) return 0
+	return relief.mountainSteps[r] === 2 ? slope * C.badlandsFootBoost : slope
+}
+
 const rules: LandformRule[] = [
 	{
 		type: "atoll",
@@ -111,6 +167,8 @@ const rules: LandformRule[] = [
 				context,
 				fn: (vent) => {
 					const top = context.elevationKm[vent.region]
+					if (context.topography[vent.region] !== CLASSIFICATION.topoOcean)
+						return 0
 					if (vent.kind !== "hotspot" || vent.active) return 0
 					if (top < C.atollTopKm[0] || top > C.atollTopKm[1]) return 0
 					if (context.relief.coldestC[vent.region] < C.coralColdestC) return 0
@@ -210,14 +268,7 @@ const rules: LandformRule[] = [
 		score: (context) =>
 			perRegion({
 				context,
-				fn: (r) =>
-					context.shore.label[r] !== 0 &&
-					context.karst.kind[r] === KARST.kindCode.carbonate &&
-					context.karst.activity[r] !== KARST.activityCode.relict &&
-					context.topography[r] === CLASSIFICATION.topoFlat &&
-					context.relief.coldestC[r] >= C.blueHoleColdestC
-						? context.karst.potential[r]
-						: 0,
+				fn: (r) => blueHoleScore({ context, r }),
 			}),
 	},
 	{
@@ -432,8 +483,9 @@ const rules: LandformRule[] = [
 				context,
 				fn: (r) => {
 					const slope = context.slopeScore[r]
-					return (context.surface.rock[r] === ROCK.sandstone ||
-						context.surface.rock[r] === ROCK.limestone) &&
+					return isClearOfMountains({ context, r }) &&
+						(context.surface.rock[r] === ROCK.sandstone ||
+							context.surface.rock[r] === ROCK.limestone) &&
 						context.rainfall.annual[r] < C.mesaRainMm &&
 						context.elevationKm[r] >= C.mesaMinKm &&
 						slope >= C.mesaSlope[0] &&
@@ -453,36 +505,7 @@ const rules: LandformRule[] = [
 		score: (context) =>
 			perRegion({
 				context,
-				fn: (r) => {
-					const rock = context.surface.rock[r]
-					const rain = context.rainfall.annual[r]
-					return (rock === ROCK.shale ||
-						(rock === ROCK.young &&
-							context.surface.youngKind[r] !== ROCKS.youngCode.erg)) &&
-						rain >= C.badlandsRainMm[0] &&
-						rain < C.badlandsRainMm[1] &&
-						context.slopeScore[r] >= C.badlandsSlope
-						? context.slopeScore[r]
-						: 0
-				},
-			}),
-	},
-	{
-		type: "greatPeak",
-		group: "mountain",
-		minCells: 1,
-		maxCells: Number.POSITIVE_INFINITY,
-		spacingKm: 800,
-		maxCount: 30,
-		score: (context) =>
-			perRegion({
-				context,
-				fn: (r) =>
-					context.isLand[r] &&
-					context.elevationKm[r] >= C.peakMinKm &&
-					isLocalMax({ context, r: r })
-						? context.elevationKm[r]
-						: 0,
+				fn: (r) => badlandsScore({ context, r: r }),
 			}),
 	},
 	{
@@ -514,6 +537,43 @@ const rules: LandformRule[] = [
 				context,
 				fn: (vent) =>
 					vent.supervolcano && context.isLand[vent.region] ? 1 : 0,
+			}),
+	},
+	{
+		type: "volcano",
+		group: "mountain",
+		minCells: 1,
+		maxCells: Number.POSITIVE_INFINITY,
+		spacingKm: 800,
+		maxCount: 20,
+		score: (context) =>
+			vents({
+				context,
+				fn: (vent) => {
+					if (vent.supervolcano) return 0
+					if (context.topography[vent.region] !== CLASSIFICATION.topoMountain)
+						return 0
+					const rise = volcanoRiseKm({ context, r: vent.region })
+					return rise >= C.volcanoRiseKm ? rise : 0
+				},
+			}),
+	},
+	{
+		type: "greatPeak",
+		group: "mountain",
+		minCells: 1,
+		maxCells: Number.POSITIVE_INFINITY,
+		spacingKm: 800,
+		maxCount: 30,
+		score: (context) =>
+			perRegion({
+				context,
+				fn: (r) =>
+					context.topography[r] === CLASSIFICATION.topoMountain &&
+					context.elevationKm[r] >= C.peakMinKm &&
+					isLocalMax({ context, r: r })
+						? context.elevationKm[r]
+						: 0,
 			}),
 	},
 	{

@@ -19,17 +19,24 @@ import { TIME } from "@/model/shared/time"
 // show exactly why a body did or didn't end up tide-locked.
 type DmBreakdown = { value: number; trace: TideLockTraceEntry[] }
 
-function createDmCollector() {
+function createDmCollector(withTrace: boolean) {
 	let value = 0
 	const trace: TideLockTraceEntry[] = []
-	const addEntry = (entry: TideLockTraceEntry) => {
-		value += entry.value
-		if (entry.value !== 0) trace.push(entry)
-	}
 	return {
-		add: (delta: number, description: string) =>
-			addEntry({ value: delta, description }),
-		addEntry,
+		add: (
+			delta: number,
+			describe: () => string,
+			// [JUSTIFICATION] Only a moon's own orbit modifier has a distance to show.
+			moonOrbitDistanceKm?: number,
+		) => {
+			value += delta
+			if (!withTrace || delta === 0) return
+			trace.push({
+				value: delta,
+				description: describe(),
+				...(moonOrbitDistanceKm !== undefined && { moonOrbitDistanceKm }),
+			})
+		},
 		result: (): DmBreakdown => ({ value, trace }),
 	}
 }
@@ -79,29 +86,36 @@ function deriveTideLockStatus(params: {
 // -- how hard THIS body itself resists being spun down, independent of what
 // it might lock to.
 function rollGeneralLockDM(params: {
+	withTrace: boolean
 	sizeClass: number
 	eccentricity: number
 	axialTiltDeg: number
 	atmospherePressureBar: number
 	starAgeGyr: number
 }): DmBreakdown {
-	const dm = createDmCollector()
+	const dm = createDmCollector(params.withTrace)
 	if (params.sizeClass > 0)
-		dm.add(Math.ceil(params.sizeClass / 3), `Planet size (${params.sizeClass})`)
+		dm.add(
+			Math.ceil(params.sizeClass / 3),
+			() => `Planet size (${params.sizeClass})`,
+		)
 	if (params.eccentricity > 0.1)
 		dm.add(
 			-Math.floor(params.eccentricity * 10),
-			`Eccentric (${params.eccentricity.toFixed(1)})`,
+			() => `Eccentric (${params.eccentricity.toFixed(1)})`,
 		)
 	if (params.axialTiltDeg > 30)
-		dm.add(-2, `Axial tilt (${params.axialTiltDeg.toFixed(0)}°)`)
+		dm.add(-2, () => `Axial tilt (${params.axialTiltDeg.toFixed(0)}°)`)
 	if (params.axialTiltDeg >= 60 && params.axialTiltDeg <= 120)
-		dm.add(-4, "Axial tilt 60°-120°")
+		dm.add(-4, () => "Axial tilt 60°-120°")
 	if (params.axialTiltDeg >= 80 && params.axialTiltDeg <= 100)
-		dm.add(-4, "Axial tilt 80°-100°")
+		dm.add(-4, () => "Axial tilt 80°-100°")
 	if (params.atmospherePressureBar > 2.5)
-		dm.add(-2, `Atmosphere (${params.atmospherePressureBar.toFixed(1)} bar)`)
-	const systemNote = `System age (${params.starAgeGyr.toFixed(1)} Gyr)`
+		dm.add(
+			-2,
+			() => `Atmosphere (${params.atmospherePressureBar.toFixed(1)} bar)`,
+		)
+	const systemNote = () => `System age (${params.starAgeGyr.toFixed(1)} Gyr)`
 	if (params.starAgeGyr < 1) dm.add(-2, systemNote)
 	else if (params.starAgeGyr < 10) dm.add(2, systemNote)
 	else dm.add(4, systemNote)
@@ -111,30 +125,31 @@ function rollGeneralLockDM(params: {
 // Ported from galaxy-gen's ROTATION.locks.planet.star -- the DM for this
 // planet locking to its STAR (as opposed to one of its own moons, below).
 function rollStarLockDM(params: {
+	withTrace: boolean
 	orbitalDistanceAU: number
 	starMassSol: number
 	totalMoonSizeClass: number
 }): DmBreakdown {
-	const dm = createDmCollector()
-	dm.add(-4, "Star modifier")
+	const dm = createDmCollector(params.withTrace)
+	dm.add(-4, () => "Star modifier")
 
 	const orbitNumber = ORBIT_BODY.auToOrbitNumber({
 		au: params.orbitalDistanceAU,
 	})
-	const orbitNote = `Distance (orbit #${orbitNumber.toFixed(1)})`
+	const orbitNote = () => `Distance (orbit #${orbitNumber.toFixed(1)})`
 	if (orbitNumber < 1) dm.add(4 + Math.floor(10 * (1 - orbitNumber)), orbitNote)
 	else if (orbitNumber < 2) dm.add(4, orbitNote)
 	else if (orbitNumber < 3) dm.add(1, orbitNote)
 	else dm.add(-Math.floor(orbitNumber * 2), orbitNote)
 
-	const starMassNote = `Star mass (${params.starMassSol.toFixed(1)} M☉)`
+	const starMassNote = () => `Star mass (${params.starMassSol.toFixed(1)} M☉)`
 	if (params.starMassSol < 0.5) dm.add(-2, starMassNote)
 	else if (params.starMassSol < 1) dm.add(-1, starMassNote)
 	else if (params.starMassSol < 5) dm.add(1, starMassNote)
 	else dm.add(2, starMassNote)
 
 	if (params.totalMoonSizeClass > 0)
-		dm.add(-params.totalMoonSizeClass, "Large moons")
+		dm.add(-params.totalMoonSizeClass, () => "Large moons")
 	return dm.result()
 }
 
@@ -142,13 +157,17 @@ function rollStarLockDM(params: {
 // planet locking to one of its own (already planet-locked, e.g. a
 // Pluto/Charon-style mutual lock) moons instead of its star.
 function rollMoonLockDM(params: {
+	withTrace: boolean
 	moonSizeClass: number
 	moonSemiMajorAxisPlanetDiameters: number
 	planetDiameterKm: number
 	siblingMoonCount: number
 }): DmBreakdown {
-	const dm = createDmCollector()
-	dm.add(-10 + params.moonSizeClass, `Moon size (${params.moonSizeClass})`)
+	const dm = createDmCollector(params.withTrace)
+	dm.add(
+		-10 + params.moonSizeClass,
+		() => `Moon size (${params.moonSizeClass})`,
+	)
 	const pd = params.moonSemiMajorAxisPlanetDiameters
 	let orbitModifier = 0
 	if (pd < 5) orbitModifier = 5 + Math.ceil((5 - pd) * 5)
@@ -156,15 +175,11 @@ function rollMoonLockDM(params: {
 	else if (pd < 20) orbitModifier = 2
 	else if (pd < 40) orbitModifier = 1
 	else if (pd > 60) orbitModifier = -6
-	dm.addEntry({
-		value: orbitModifier,
-		description: "Moon orbit",
-		moonOrbitDistanceKm: pd * params.planetDiameterKm,
-	})
+	dm.add(orbitModifier, () => "Moon orbit", pd * params.planetDiameterKm)
 	if (params.siblingMoonCount > 0)
 		dm.add(
 			-2 * params.siblingMoonCount,
-			`Sibling moons (${params.siblingMoonCount})`,
+			() => `Sibling moons (${params.siblingMoonCount})`,
 		)
 	return dm.result()
 }
@@ -177,6 +192,7 @@ function rollMoonLockDM(params: {
 // forced for a homeworld, or a 1-in-36 chance otherwise -- knocks it back
 // down to a lower outcome instead).
 function rollTideLockEffect(params: {
+	withTrace: boolean
 	rng: ReturnType<typeof RNG.createRng>
 	dm: number
 	periodHours: number
@@ -191,15 +207,28 @@ function rollTideLockEffect(params: {
 	 * comparison against the stashed orbit.rotation.roll. */
 	prevRoll?: number
 }): TideLockEffectResult {
-	const { rng, dm, periodHours, homeworld, baseSiderealDayHours, broke } =
-		params
+	const {
+		rng,
+		dm,
+		periodHours,
+		homeworld,
+		baseSiderealDayHours,
+		broke,
+		withTrace,
+	} = params
 	const roll = DICE.roll2d6(rng) + dm
 	const trace: TideLockTraceEntry[] = []
-	if (broke && params.prevRoll !== undefined && params.prevRoll !== roll)
+	if (
+		withTrace &&
+		broke &&
+		params.prevRoll !== undefined &&
+		params.prevRoll !== roll
+	)
 		trace.push({ value: roll - params.prevRoll, description: "Broken lock" })
 
 	if (roll <= 4) {
-		trace.push({ value: roll - dm, description: "Base roll (2d6)" })
+		if (withTrace)
+			trace.push({ value: roll - dm, description: "Base roll (2d6)" })
 		return {
 			siderealDayHours: baseSiderealDayHours,
 			axialTiltDeg: params.axialTiltDeg,
@@ -244,7 +273,8 @@ function rollTideLockEffect(params: {
 		locked = true
 	}
 
-	trace.push({ value: roll - dm, description: "Base roll (2d6)" })
+	if (withTrace)
+		trace.push({ value: roll - dm, description: "Base roll (2d6)" })
 
 	if (roll === 10 && axialTiltDeg < 90) axialTiltDeg = 180 - axialTiltDeg
 	if (roll >= 11 && axialTiltDeg > 3) {
@@ -273,6 +303,7 @@ function rollTideLockEffect(params: {
  * built `orbit` at the point it calls ROTATION.locks.get.
  */
 function rollPlanetTideLock(params: {
+	withTrace: boolean
 	rng: ReturnType<typeof RNG.createRng>
 	sizeClass: number
 	eccentricity: number
@@ -289,6 +320,7 @@ function rollPlanetTideLock(params: {
 	rerollEccentricity: () => number
 }): PlanetTideLockResult {
 	const general = rollGeneralLockDM({
+		withTrace: params.withTrace,
 		sizeClass: params.sizeClass,
 		eccentricity: params.eccentricity,
 		axialTiltDeg: params.axialTiltDeg,
@@ -300,6 +332,7 @@ function rollPlanetTideLock(params: {
 		0,
 	)
 	const star = rollStarLockDM({
+		withTrace: params.withTrace,
 		orbitalDistanceAU: params.orbitalDistanceAU,
 		starMassSol: params.starMassSol,
 		totalMoonSizeClass,
@@ -323,6 +356,7 @@ function rollPlanetTideLock(params: {
 	lockedMoons.forEach((moon, index) => {
 		const siblingMoonCount = lockedMoons.length - 1
 		const moonBreakdown = rollMoonLockDM({
+			withTrace: params.withTrace,
 			moonSizeClass: moon.sizeClass ?? 0,
 			moonSemiMajorAxisPlanetDiameters: moon.semiMajorAxisPlanetDiameters ?? 0,
 			planetDiameterKm: params.planetDiameterKm,
@@ -339,6 +373,7 @@ function rollPlanetTideLock(params: {
 	})
 
 	const effect = rollTideLockEffect({
+		withTrace: params.withTrace,
 		rng: params.rng,
 		dm: winnerDM,
 		periodHours: winnerPeriodHours,
@@ -368,22 +403,24 @@ function rollPlanetTideLock(params: {
 // removed) with the same DM+roll mechanic every other lock in this file
 // uses.
 function rollMoonToPlanetLockDM(params: {
+	withTrace: boolean
 	moonSemiMajorAxisPlanetDiameters: number
 	planetDiameterKm: number
 	moonRetrograde: boolean
 	planetMassEarths: number
 }): DmBreakdown {
-	const dm = createDmCollector()
-	dm.add(6, "Planet modifier")
+	const dm = createDmCollector(params.withTrace)
+	dm.add(6, () => "Planet modifier")
 	const pd = params.moonSemiMajorAxisPlanetDiameters
 	if (pd > 20)
-		dm.addEntry({
-			value: -Math.floor(pd / 20),
-			description: "Moon orbit",
-			moonOrbitDistanceKm: pd * params.planetDiameterKm,
-		})
-	if (params.moonRetrograde) dm.add(-2, "Retrograde")
-	const planetMassNote = `Planet mass (${params.planetMassEarths.toFixed(0)} M⊕)`
+		dm.add(
+			-Math.floor(pd / 20),
+			() => "Moon orbit",
+			pd * params.planetDiameterKm,
+		)
+	if (params.moonRetrograde) dm.add(-2, () => "Retrograde")
+	const planetMassNote = () =>
+		`Planet mass (${params.planetMassEarths.toFixed(0)} M⊕)`
 	if (params.planetMassEarths <= 10) dm.add(2, planetMassNote)
 	else if (params.planetMassEarths < 100) dm.add(4, planetMassNote)
 	else if (params.planetMassEarths < 1000) dm.add(6, planetMassNote)
@@ -406,6 +443,7 @@ function rollMoonToPlanetLockDM(params: {
  * moons to decide whether the PLANET should lock back to one of them.
  */
 function rollMoonTideLock(params: {
+	withTrace: boolean
 	rng: ReturnType<typeof RNG.createRng>
 	sizeClass: number
 	eccentricity: number
@@ -420,6 +458,7 @@ function rollMoonTideLock(params: {
 	rerollEccentricity: () => number
 }): MoonTideLockResult {
 	const general = rollGeneralLockDM({
+		withTrace: params.withTrace,
 		sizeClass: params.sizeClass,
 		eccentricity: params.eccentricity,
 		axialTiltDeg: params.axialTiltDeg,
@@ -427,6 +466,7 @@ function rollMoonTideLock(params: {
 		starAgeGyr: params.starAgeGyr,
 	})
 	const moon = rollMoonToPlanetLockDM({
+		withTrace: params.withTrace,
 		moonSemiMajorAxisPlanetDiameters: params.semiMajorAxisPlanetDiameters,
 		planetDiameterKm: params.planetDiameterKm,
 		moonRetrograde: params.axialTiltDeg > 90,
@@ -434,6 +474,7 @@ function rollMoonTideLock(params: {
 	})
 
 	const effect = rollTideLockEffect({
+		withTrace: params.withTrace,
 		rng: params.rng,
 		dm: general.value + moon.value,
 		periodHours: params.orbitalPeriodDays * TIME.hoursPerDay,

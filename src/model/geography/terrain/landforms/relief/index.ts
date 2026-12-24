@@ -1,13 +1,36 @@
-import type { LandformReliefParams } from "@/model/geography/terrain/landforms/relief/types"
+import { CLASSIFICATION } from "@/model/geography/terrain/classification"
+import type {
+	LandformMountainStepsParams,
+	LandformReliefParams,
+} from "@/model/geography/terrain/landforms/relief/types"
 import type { LandformRelief } from "@/model/geography/terrain/landforms/types"
 import { MATH } from "@/model/shared/math/core"
 
 const MONTHS = 12
+const RINGS = 2
+
+function stepsToMountain({
+	mesh,
+	topography,
+}: LandformMountainStepsParams): Uint8Array {
+	const { adjOffset, adjList } = mesh
+	const steps = new Uint8Array(mesh.numRegions)
+	for (let r = 0; r < steps.length; r++)
+		steps[r] = topography[r] === CLASSIFICATION.topoMountain ? 0 : RINGS + 1
+	for (let ring = 1; ring <= RINGS; ring++)
+		for (let r = 0; r < steps.length; r++) {
+			if (steps[r] !== ring - 1) continue
+			for (let j = adjOffset[r]; j < adjOffset[r + 1]; j++)
+				steps[adjList[j]] = Math.min(steps[adjList[j]], ring)
+		}
+	return steps
+}
 
 function compute({
 	mesh,
 	isLand,
 	elevationKm,
+	topography,
 	temperatureMonthly,
 	flow,
 }: LandformReliefParams): LandformRelief {
@@ -57,7 +80,8 @@ function compute({
 		}
 		downstream[r] = best
 	}
-	return { coldestC, absLatDeg, ringMeanKm, downstream }
+	const mountainSteps = stepsToMountain({ mesh, topography })
+	return { coldestC, absLatDeg, ringMeanKm, mountainSteps, downstream }
 }
 
 export const LANDFORM_RELIEF = { compute }

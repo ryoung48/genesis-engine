@@ -2,11 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from "react"
 import * as THREE from "three"
 import { GALAXY_IDENTITY } from "@/model/celestial/galaxy/galaxy-identity"
 import type { TechScale } from "@/model/celestial/galaxy/nations/types"
+import { GALAXY_STATIONS } from "@/model/celestial/galaxy/stations"
 import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
 import type { GalaxySystem } from "@/model/celestial/galaxy/systems/types"
 import type { Galaxy, GalaxyParams } from "@/model/celestial/galaxy/types"
 import type { GalaxyWorkerResponse } from "@/model/celestial/galaxy/worker-protocol/types"
-import type { SystemBody } from "@/model/celestial/system/types"
+import type { PackedWorlds } from "@/model/celestial/galaxy/worlds/types"
 import { IconButton } from "@/ui/components/primitives/IconButton"
 import { DetailsIcon } from "@/ui/components/primitives/icons/DetailsIcon"
 import { Tooltip } from "@/ui/components/primitives/Tooltip"
@@ -44,18 +45,10 @@ import {
 } from "@/ui/genesis/galaxy/view/portedGalaxyParams"
 import { GALAXY_OVERLAY_PREFS_STORAGE_KEY } from "@/ui/genesis/generation/defaults"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay/types"
-import type { SpecialCircumstance } from "@/ui/wiki/galaxy-generation-panel/types"
 import { PortedGalaxyPanel } from "@/ui/wiki/PortedGalaxyPanel"
-import {
-	atmosphereCategory,
-	biosphereCategory,
-	compositionCategory,
-	hydrosphereCategory,
-	temperatureCategory,
-} from "@/ui/wiki/stats/galaxy/galaxy-body-distributions"
-import { habitabilityCategoryLabel } from "@/ui/wiki/stats/orbit/formatters"
 import { filterSystemIndices } from "@/ui/wiki/system-filter/evaluate-system-filter"
 import type { SystemFilterRoot } from "@/ui/wiki/system-filter/types"
+import { WORLD_ENTRIES } from "@/ui/wiki/system-filter/world-entries"
 
 const EMPTY_SYSTEM_FILTER: SystemFilterRoot = {
 	kind: "group",
@@ -66,7 +59,6 @@ const EMPTY_SYSTEM_FILTER: SystemFilterRoot = {
 const DEFAULT_SEED = 1
 const DEFAULT_SYSTEM_COUNT = 2000
 const DEFAULT_TECH_SCALE: TechScale = "established-ftl"
-const MAJOR_RING_MINIMUM_WIDTH = 0.4
 const SELECTED_SYSTEM_ZOOM_FACTOR = 12
 const SELECTION_PULSE_COUNT = 2
 const SELECTION_PULSE_DURATION_MS = 260
@@ -77,55 +69,53 @@ type SelectionPulse = {
 	startedAt: number
 }
 
-function specialCircumstances(body: SystemBody): SpecialCircumstance[] {
-	const circumstances: SpecialCircumstance[] = []
-	if (
-		body.orbitRegion?.center.kind === "binary" &&
-		body.group !== "asteroid belt"
-	) {
-		circumstances.push("Circumbinary")
-	}
-	if (body.trojan) circumstances.push("Trojan Orbit")
-	if (body.rings) {
-		const ringWidth =
-			body.rings.outerRadiusRelative - body.rings.innerRadiusRelative
-		circumstances.push(
-			ringWidth >= MAJOR_RING_MINIMUM_WIDTH ? "Major Rings" : "Minor Rings",
-		)
-	}
-	if (body.moons.some((moon) => moon.sizeClass === body.sizeClass)) {
-		circumstances.push("Twin Moon")
-	}
-	if (body.beltOfIdx !== undefined) circumstances.push("Asteroid Body")
-	if (body.coOrbital) circumstances.push("Co-Orbital Planet")
-	return circumstances
+type GalaxyWorkerHandle = {
+	worker: Worker
+	busy: boolean
 }
 
-function createWorker(
-	onProgress: (label: string, pct: number) => void,
-	onDone: (galaxy: Galaxy, systems: GalaxySystem[] | undefined) => void,
-	onError: (message: string) => void,
-): Worker {
-	const worker = new Worker(
+function createWorker(): Worker {
+	return new Worker(
 		new URL(
 			"../../../../model/celestial/galaxy/galaxy.worker.ts",
 			import.meta.url,
 		),
 		{ type: "module" },
 	)
-	worker.onmessage = (event: MessageEvent<GalaxyWorkerResponse>) => {
+}
+
+// An idle worker is reused because its code is already compiled, which makes
+// later galaxies much faster. A busy one can only be cancelled by ending it.
+function idleWorker(current: GalaxyWorkerHandle | null): GalaxyWorkerHandle {
+	if (current && !current.busy) return current
+	current?.worker.terminate()
+	return { worker: createWorker(), busy: false }
+}
+
+function listen({
+	handle,
+	onProgress,
+	onDone,
+	onError,
+}: {
+	handle: GalaxyWorkerHandle
+	onProgress: (label: string, pct: number) => void
+	onDone: (galaxy: Galaxy, worlds: PackedWorlds | null) => void
+	onError: (message: string) => void
+}): void {
+	handle.worker.onmessage = (event: MessageEvent<GalaxyWorkerResponse>) => {
 		const message = event.data
 		if (message.type === "progress") {
 			onProgress(message.label, message.pct)
 			return
 		}
+		handle.busy = false
 		if (message.type === "done") {
-			onDone(message.galaxy, message.systems)
+			onDone(message.galaxy, message.worlds)
 			return
 		}
 		onError(message.message)
 	}
-	return worker
 }
 
 function settledWorldAddress({
@@ -172,10 +162,32 @@ function generateSystem({
 		isCapital,
 		packed: galaxy,
 	})
-	for (const star of system.stars)
-		for (const body of star.bodies)
-			if (body.isMainWorld)
-				body.population = galaxy.homeworldPopulation[nationIndex]
+	const { colonies, stations } = galaxy
+	const colony = colonies.system.indexOf(systemIndex)
+	if (colony >= 0) {
+		const planet =
+			system.stars[colonies.starIndex[colony]!]!.bodies[
+				colonies.bodyIndex[colony]!
+			]!
+		const moonIndex = colonies.moonIndex[colony]!
+		const world = moonIndex < 0 ? planet : planet.moons[moonIndex]!
+		world.population = galaxy.colonyPopulation[colony]
+	}
+	stations.system.forEach((stationSystem, station) => {
+		if (stationSystem !== systemIndex || stations.bodyIndex[station]! < 0)
+			return
+		const body =
+			system.stars[stations.starIndex[station]!]!.bodies[
+				stations.bodyIndex[station]!
+			]!
+		body.stations = [
+			...(body.stations ?? []),
+			{
+				kind: GALAXY_STATIONS.KINDS[stations.kind[station]!]!,
+				population: galaxy.stationPopulation[station]!,
+			},
+		]
+	})
 	return system
 }
 
@@ -203,7 +215,7 @@ export const PortedGalaxyView: React.FC<{
 }> = ({ onOpenSystem }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null)
 	const rendererRef = useRef<GalaxyRenderer | null>(null)
-	const workerRef = useRef<Worker | null>(null)
+	const workerRef = useRef<GalaxyWorkerHandle | null>(null)
 	const galaxyRef = useRef<Galaxy | null>(null)
 	const pointsRef = useRef<ReturnType<typeof buildGalaxyPoints> | null>(null)
 	const lanesRef = useRef<ReturnType<typeof buildGalaxyLanes> | null>(null)
@@ -296,9 +308,7 @@ export const PortedGalaxyView: React.FC<{
 	const [generationProgress, setGenerationProgress] = useState(0)
 	const [galaxy, setGalaxyState] = useState<Galaxy | null>(null)
 	const [pregenerateAllSystems, setPregenerateAllSystems] = useState(false)
-	const [pregeneratedSystems, setPregeneratedSystems] = useState<
-		GalaxySystem[] | null
-	>(null)
+	const [worlds, setWorlds] = useState<PackedWorlds | null>(null)
 
 	function disposeSelectionPulse() {
 		const pulse = selectionPulseRef.current
@@ -307,6 +317,27 @@ export const PortedGalaxyView: React.FC<{
 		pulse.ring.geometry.dispose()
 		;(pulse.ring.material as THREE.Material).dispose()
 		selectionPulseRef.current = null
+	}
+
+	// Builds each overlay the first time its map mode is shown, since either one
+	// takes seconds to build on the largest galaxies.
+	const showMapModeOverlay = () => {
+		const renderer = rendererRef.current
+		const currentGalaxy = galaxyRef.current
+		if (!renderer || !currentGalaxy) return
+		const mode = mapModeRef.current
+		if (mode === "nations" && !nationOverlayRef.current) {
+			nationOverlayRef.current = buildNationOverlay(currentGalaxy)
+			renderer.scene.add(nationOverlayRef.current.group)
+		}
+		if (mode === "cultures" && !cultureOverlayRef.current) {
+			cultureOverlayRef.current = buildCultureOverlay(currentGalaxy)
+			renderer.scene.add(cultureOverlayRef.current.group)
+		}
+		if (nationOverlayRef.current)
+			nationOverlayRef.current.group.visible = mode === "nations"
+		if (cultureOverlayRef.current)
+			cultureOverlayRef.current.group.visible = mode === "cultures"
 	}
 
 	/** Swaps a freshly worker-generated old-model galaxy's points/lanes into
@@ -374,15 +405,7 @@ export const PortedGalaxyView: React.FC<{
 		pointsRef.current = built
 		lanesRef.current = lanes
 
-		const nationOverlay = buildNationOverlay(nextGalaxy)
-		nationOverlay.group.visible = mapModeRef.current === "nations"
-		renderer.scene.add(nationOverlay.group)
-		nationOverlayRef.current = nationOverlay
-
-		const cultureOverlay = buildCultureOverlay(nextGalaxy)
-		cultureOverlay.group.visible = mapModeRef.current === "cultures"
-		renderer.scene.add(cultureOverlay.group)
-		cultureOverlayRef.current = cultureOverlay
+		showMapModeOverlay()
 		const sectorMarkers = buildSectorCapitalMarkers(nextGalaxy)
 		renderer.scene.add(sectorMarkers.group)
 		sectorMarkersRef.current = sectorMarkers
@@ -399,33 +422,34 @@ export const PortedGalaxyView: React.FC<{
 
 	const regenerate = (shapeParams: PortedGalaxyParams) => {
 		const radius = { min: shapeParams.coreRad, max: shapeParams.rad }
-		workerRef.current?.terminate()
+		const handle = idleWorker(workerRef.current)
+		workerRef.current = handle
 		setGenerating(true)
 		setGenerationLabel("Starting...")
 		setGenerationProgress(0)
-		setPregeneratedSystems(null)
-		console.time("[galaxy] worker create + generate")
-		const worker = createWorker(
-			(label, pct) => {
+		setWorlds(null)
+		console.time("[galaxy] worker generate")
+		listen({
+			handle,
+			onProgress: (label, pct) => {
 				setGenerationLabel(label)
 				setGenerationProgress(pct)
 			},
-			(nextGalaxy, systems) => {
-				console.timeEnd("[galaxy] worker create + generate")
+			onDone: (nextGalaxy, nextWorlds) => {
+				console.timeEnd("[galaxy] worker generate")
 				setGenerating(false)
 				setGalaxyState(nextGalaxy)
-				setPregeneratedSystems(systems ?? null)
+				setWorlds(nextWorlds)
 				console.time("[galaxy] applyOldGalaxy (points/lanes build)")
 				if (rendererRef.current) applyOldGalaxy(rendererRef.current, nextGalaxy)
 				console.timeEnd("[galaxy] applyOldGalaxy (points/lanes build)")
 			},
-			(message) => {
+			onError: (message) => {
 				console.error("Galaxy worker failed", message)
 				setGenerating(false)
 				setGenerationLabel("Failed")
 			},
-		)
-		workerRef.current = worker
+		})
 		const dimensions = { w: radius.max * 4, h: radius.max * 4 }
 		const workerParams: GalaxyParams = {
 			size: systemCount,
@@ -436,7 +460,8 @@ export const PortedGalaxyView: React.FC<{
 			pregenerateAllSystems,
 			...densityWaveShapeFor(shapeParams, radius.max),
 		}
-		worker.postMessage({ type: "generate", params: workerParams })
+		handle.busy = true
+		handle.worker.postMessage({ type: "generate", params: workerParams })
 	}
 
 	const handleGenerate = () => {
@@ -537,6 +562,15 @@ export const PortedGalaxyView: React.FC<{
 					pointSizePx,
 				})
 			}
+			for (const overlay of [
+				nationOverlayRef.current,
+				cultureOverlayRef.current,
+			])
+				if (overlay?.group.visible)
+					overlay.updateLabels({
+						camera: renderer.camera,
+						canvasHeightPx: canvas.clientHeight,
+					})
 			const selectionPulse = selectionPulseRef.current
 			if (selectionPulse) {
 				const elapsed = performance.now() - selectionPulse.startedAt
@@ -561,7 +595,8 @@ export const PortedGalaxyView: React.FC<{
 			cancelAnimationFrame(clusterFrame)
 			window.removeEventListener("resize", handleResize)
 			ro.disconnect()
-			workerRef.current?.terminate()
+			workerRef.current?.worker.terminate()
+			workerRef.current = null
 			disposeSelectionPulse()
 			if (nationOverlayRef.current) {
 				renderer.scene.remove(nationOverlayRef.current.group)
@@ -622,10 +657,7 @@ export const PortedGalaxyView: React.FC<{
 	const handleMapModeChange = (next: GalaxyMapMode) => {
 		setMapMode(next)
 		mapModeRef.current = next
-		if (nationOverlayRef.current)
-			nationOverlayRef.current.group.visible = next === "nations"
-		if (cultureOverlayRef.current)
-			cultureOverlayRef.current.group.visible = next === "cultures"
+		showMapModeOverlay()
 	}
 
 	const handleTimeStepChange = (value: number) => {
@@ -695,68 +727,18 @@ export const PortedGalaxyView: React.FC<{
 		[galaxy],
 	)
 	const systemBodySearchEntries = useMemo(
-		() =>
-			pregeneratedSystems?.map((system) => ({
-				systemIndex: system.systemIndex,
-				planetClassifications: system.stars.flatMap((star) =>
-					star.bodies.map((body) => body.classification),
-				),
-				moonClassifications: system.stars.flatMap((star) =>
-					star.bodies.flatMap((body) =>
-						body.moons.map((moon) => moon.classification),
-					),
-				),
-				planetClassificationTemperaturePairs: system.stars.flatMap((star) =>
-					star.bodies.map((body) => ({
-						classification: body.classification,
-						compositionClass: compositionCategory(body),
-						zone: body.zone,
-						temperatureClass: temperatureCategory(body),
-						hydrosphereClass: hydrosphereCategory(body),
-						atmosphereClass: atmosphereCategory(body),
-						breathable: body.atmosphere?.breathable ?? false,
-						biosphereClass: biosphereCategory(body),
-						habitabilityClass: body.habitability
-							? habitabilityCategoryLabel(body.habitability.code)
-							: undefined,
-						specialCircumstances: specialCircumstances(body),
-					})),
-				),
-				moonClassificationTemperaturePairs: system.stars.flatMap((star) =>
-					star.bodies.flatMap((body) =>
-						body.moons.map((moon) => ({
-							classification: moon.classification,
-							compositionClass: compositionCategory(moon),
-							zone: moon.zone,
-							temperatureClass: temperatureCategory(moon),
-							hydrosphereClass: hydrosphereCategory(moon),
-							atmosphereClass: atmosphereCategory(moon),
-							breathable: moon.atmosphere?.breathable ?? false,
-							biosphereClass: biosphereCategory(moon),
-							habitabilityClass: moon.habitability
-								? habitabilityCategoryLabel(moon.habitability.code)
-								: undefined,
-							specialCircumstances: [] as SpecialCircumstance[],
-						})),
-					),
-				),
-			})) ?? null,
-		[pregeneratedSystems],
+		() => (worlds ? WORLD_ENTRIES.build(worlds) : null),
+		[worlds],
 	)
 
 	const advancedFilterSystemIndices = useMemo(
 		() =>
 			filterSystemIndices(advancedFilter, {
-				systems: pregeneratedSystems,
+				worlds,
 				starEntries: systemSearchEntries,
 				bodyEntries: systemBodySearchEntries,
 			}),
-		[
-			advancedFilter,
-			pregeneratedSystems,
-			systemSearchEntries,
-			systemBodySearchEntries,
-		],
+		[advancedFilter, worlds, systemSearchEntries, systemBodySearchEntries],
 	)
 	useEffect(() => {
 		const renderer = rendererRef.current
@@ -796,6 +778,7 @@ export const PortedGalaxyView: React.FC<{
 			stationMarkersRef.current.group.visible = displayFlags.showStationMarkers
 	}, [
 		galaxy,
+		mapMode,
 		displayFlags.showCapitalMarkers,
 		displayFlags.showColonyMarkers,
 		displayFlags.showStationMarkers,
@@ -857,7 +840,7 @@ export const PortedGalaxyView: React.FC<{
 					generationProgress={generationProgress}
 					pregenerateAllSystems={pregenerateAllSystems}
 					setPregenerateAllSystems={setPregenerateAllSystems}
-					pregeneratedSystems={pregeneratedSystems}
+					worlds={worlds}
 					onGenerate={handleGenerate}
 					onClose={() => setPanelOpen(false)}
 					systemSearchEntries={systemSearchEntries}

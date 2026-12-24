@@ -187,6 +187,12 @@ export const FROZEN_COLOR: [number, number, number] = rgb255(255, 255, 255)
 
 export const SALT_PAN_COLOR: [number, number, number] = rgb255(190, 180, 151)
 
+export const EXPOSED_SHORE_COLOR: [number, number, number] = rgb255(
+	219,
+	184,
+	120,
+)
+
 export const FRESH_LAKE_COLOR: [number, number, number] = rgb255(98, 145, 176)
 
 export function getLakeKindColor({

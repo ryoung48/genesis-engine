@@ -7,6 +7,7 @@ import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context
 import { DEFAULT_WATER_SPECULAR } from "@/ui/genesis/renderer/genesis-scene/scene-setup"
 import type { SameFloatsParams } from "@/ui/genesis/renderer/genesis-scene/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
+import { applyLakeShores } from "@/ui/genesis/renderer/lake-shore"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import {
@@ -101,6 +102,11 @@ function reapplyMeshOverlayState(params: {
 			regionColors,
 			occupationOverlay,
 		)
+		for (const { meshObject, faceToRegion } of [
+			{ meshObject: terrainMesh, faceToRegion: terrainFaceToRegion },
+			{ meshObject: mapMesh, faceToRegion: mapFaceToRegion },
+		])
+			applyLakeShores({ meshObject, faceToRegion, world, occupationOverlay })
 		return
 	}
 
@@ -145,6 +151,17 @@ export function createTerrainController(
 			ctx.currentRegionColors,
 			ctx.currentOccupationOverlay,
 		)
+		if (ctx.currentWorld)
+			for (const { meshObject, faceToRegion } of [
+				{ meshObject: ctx.terrainMesh, faceToRegion: ctx.terrainFaceToRegion },
+				{ meshObject: ctx.mapMesh, faceToRegion: ctx.mapFaceToRegion },
+			])
+				applyLakeShores({
+					meshObject,
+					faceToRegion,
+					world: ctx.currentWorld,
+					occupationOverlay: ctx.currentOccupationOverlay,
+				})
 		return terrainUpdated || mapUpdated
 	}
 

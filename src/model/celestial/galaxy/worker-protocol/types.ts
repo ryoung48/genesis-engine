@@ -1,9 +1,9 @@
-import type { GalaxySystem } from "@/model/celestial/galaxy/systems/types"
 import type {
 	Galaxy,
 	GalaxyParams,
 	GalaxyStageTiming,
 } from "@/model/celestial/galaxy/types"
+import type { PackedWorlds } from "@/model/celestial/galaxy/worlds/types"
 
 export interface GalaxyWorkerGenerateRequest {
 	type: "generate"
@@ -22,10 +22,8 @@ export interface GalaxyWorkerDoneResponse {
 	type: "done"
 	galaxy: Galaxy
 	timings: GalaxyStageTiming[]
-	/** Present only when the request had `params.pregenerateAllSystems` set --
-	 * every non-edge system's fully generated bodies (no climate), indexed by
-	 * systemIndex order (edge systems omitted). */
-	systems?: GalaxySystem[]
+	// Null unless the request had params.pregenerateAllSystems set.
+	worlds: PackedWorlds | null
 }
 
 export interface GalaxyWorkerErrorResponse {

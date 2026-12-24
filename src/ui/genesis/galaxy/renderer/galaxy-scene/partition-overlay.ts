@@ -45,6 +45,11 @@ const LABEL_BASE_FONT_FRACTION = 0.008
 // so small labels clear the fixed-size marker and large labels sit closer.
 const LABEL_VERTICAL_BASE_FRACTION = 0.006
 const LABEL_VERTICAL_OFFSET_SCALE = 0.6
+// Each label is its own draw call, so ones too small to read are skipped.
+const LABEL_MIN_READABLE_PX = 3
+// Longer than half of any generated name, so a label is only skipped once it
+// is fully outside the view.
+const LABEL_CULL_MARGIN_EMS = 10
 
 // No geometric clip is applied to a cell's polygon or a border segment (see
 // this file's own build doc comment on why a real boundary/gap-edge system's
@@ -497,6 +502,19 @@ function buildChainRibbon(
 export interface PartitionOverlayResult {
 	group: THREE.Group
 	dispose(): void
+}
+
+export interface LabelView {
+	camera: THREE.OrthographicCamera
+	canvasHeightPx: number
+}
+
+interface PartitionLabel {
+	partition: number
+	fontSize: number
+	x: number
+	y: number
+	text: Text | null
 }
 
 export interface PartitionOverlayInput {
@@ -981,7 +999,7 @@ export function buildPartitionOverlay(input: PartitionOverlayInput) {
 	const baseFontSize = densityScaledRadius * LABEL_BASE_FONT_FRACTION
 	const baseLabelOffset = densityScaledRadius * LABEL_VERTICAL_BASE_FRACTION
 
-	const labels: Text[] = []
+	const labels: PartitionLabel[] = []
 	for (let partition = 0; partition < partitionCount; partition++) {
 		const partitionSize = size[partition]!
 		if (partitionSize <= 0) continue
@@ -995,31 +1013,53 @@ export function buildPartitionOverlay(input: PartitionOverlayInput) {
 		const fontSize =
 			baseFontSize *
 			(LABEL_MIN_FONT_SCALE + (LABEL_MAX_FONT_SCALE - LABEL_MIN_FONT_SCALE) * t)
-		const label = new Text()
-		label.text = labelText(partition)
-		label.font = jedarFontUrl
-		label.fontWeight = 600
-		label.color = LABEL_COLOR
-		label.anchorX = "center"
-		label.anchorY = "middle"
-		label.fontSize = fontSize
-		label.textRenderingMode = "distanceField"
-		label.renderOrder = 5
-		label.frustumCulled = false
-		label.position.set(
-			r_xy[2 * capital]!,
-			r_xy[2 * capital + 1]! +
+		labels.push({
+			partition,
+			fontSize,
+			x: r_xy[2 * capital]!,
+			y:
+				r_xy[2 * capital + 1]! +
 				baseLabelOffset +
 				fontSize * LABEL_VERTICAL_OFFSET_SCALE,
-			1,
-		)
-		group.add(label)
-		labels.push(label)
+			text: null,
+		})
+	}
+
+	function createLabelText({ partition, fontSize, x, y }: PartitionLabel) {
+		const text = new Text()
+		text.text = labelText(partition)
+		text.font = jedarFontUrl
+		text.fontWeight = 600
+		text.color = LABEL_COLOR
+		text.anchorX = "center"
+		text.anchorY = "middle"
+		text.fontSize = fontSize
+		text.textRenderingMode = "distanceField"
+		text.renderOrder = 5
+		text.frustumCulled = false
+		text.position.set(x, y, 1)
+		group.add(text)
+		return text
 	}
 
 	return {
 		group,
 		sectorBoundaries,
+		updateLabels({ camera, canvasHeightPx }: LabelView) {
+			const halfHeight = (camera.top - camera.bottom) / 2 / camera.zoom
+			const halfWidth = (camera.right - camera.left) / 2 / camera.zoom
+			const minFontSize =
+				(LABEL_MIN_READABLE_PX * 2 * halfHeight) / Math.max(1, canvasHeightPx)
+			for (const label of labels) {
+				const margin = label.fontSize * LABEL_CULL_MARGIN_EMS
+				const visible =
+					label.fontSize >= minFontSize &&
+					Math.abs(label.x - camera.position.x) < halfWidth + margin &&
+					Math.abs(label.y - camera.position.y) < halfHeight + margin
+				if (visible) label.text ??= createLabelText(label)
+				if (label.text) label.text.visible = visible
+			}
+		},
 		dispose() {
 			fillGeometry.dispose()
 			fillMaterial.dispose()
@@ -1027,7 +1067,7 @@ export function buildPartitionOverlay(input: PartitionOverlayInput) {
 			borderMaterial?.dispose()
 			sectorGeometry?.dispose()
 			sectorMaterial?.dispose()
-			for (const label of labels) label.dispose()
+			for (const label of labels) label.text?.dispose()
 		},
 	}
 }
@@ -1048,7 +1088,7 @@ export function buildNationOverlay(galaxy: Galaxy) {
 
 /** The cultures map mode: per-culture fill (colored by heritage family --
  * see GALAXY_CULTURES.build) plus diagonal border-bleed stripes. */
-export function buildCultureOverlay(galaxy: Galaxy): PartitionOverlayResult {
+export function buildCultureOverlay(galaxy: Galaxy) {
 	return buildPartitionOverlay({
 		galaxy,
 		assignment: galaxy.cultureAssignment,
@@ -1113,10 +1153,11 @@ export function buildSectorCapitalMarkers(
 	const outer = capitalMarkerSize(galaxy)
 	const arm = outer * 0.65
 	const nationCapitals = new Set(galaxy.nationSeeds)
+	const colonyById = new Map(
+		galaxy.sectorState.colonies.map((colony) => [colony.id, colony]),
+	)
 	for (const sector of galaxy.sectorState.sectors) {
-		const colony = galaxy.sectorState.colonies.find(
-			(candidate) => candidate.id === sector.capitalColonyId,
-		)
+		const colony = colonyById.get(sector.capitalColonyId)
 		if (!colony) continue
 		if (nationCapitals.has(colony.systemId)) continue
 		const x = galaxy.r_xy[2 * colony.systemId]!

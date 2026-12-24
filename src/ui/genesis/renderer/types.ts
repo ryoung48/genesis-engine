@@ -755,3 +755,15 @@ export interface SetNameLabelOpacityInput {
 	leader: THREE.Line
 	opacity: number
 }
+
+export interface ApplyLakeShoresParams {
+	meshObject: THREE.Mesh | null
+	faceToRegion: Int32Array
+	world: SerializedGenesisWorld
+	occupationOverlay: Float32Array | null
+}
+
+export interface FaceDirectionsParams {
+	geometry: THREE.BufferGeometry
+	face: number
+}

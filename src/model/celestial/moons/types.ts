@@ -69,6 +69,11 @@ export interface PlaceMoonOrbitsInput {
 	maxStablePd: number
 	minimumSpacingPd: number
 }
+export interface ParentTideLockInput {
+	siderealDayHours: number
+	orbitalPeriodDays: number
+	parentIdx: number
+}
 export interface AttachParentTideLocksInput {
 	moons: MoonBody[]
 	parentIdx: number

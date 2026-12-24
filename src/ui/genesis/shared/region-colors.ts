@@ -79,7 +79,7 @@ import {
 } from "@/ui/genesis/shared/data-variant"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import { getFarming, getWayOfLife } from "@/ui/genesis/shared/farming-display"
-import { computeLakeSeasonGround } from "@/ui/genesis/shared/lake-season-overlay"
+import { computeLakeSeasonShores } from "@/ui/genesis/shared/lake-season-overlay"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
 	isHazardColorMode,
@@ -95,6 +95,7 @@ import { getProvincePopulationDensity } from "@/ui/genesis/shared/population-den
 import { getRainfallSeasonality } from "@/ui/genesis/shared/rainfall-seasonality"
 import {
 	basinColor,
+	EXPOSED_SHORE_COLOR,
 	FROZEN_COLOR,
 	getLakeKindColor,
 	KARST_CLASS_COLORS,
@@ -332,7 +333,7 @@ export function computeRegionColors({
 	}
 
 	if (colorMode === "topography" && world.topography) {
-		const lakeGround = computeLakeSeasonGround(world)
+		const { isBed } = computeLakeSeasonShores(world)
 		for (let r = 0; r < N; r++) {
 			const topo = world.topography[r]
 			const isWater = topo === 5 || topo === 6
@@ -340,13 +341,8 @@ export function computeRegionColors({
 				code: topo,
 				lakeKind: world.rivers?.lakeKind?.[r],
 			})
-			const ground = isWater ? lakeGround[r] : -1
-			if (ground >= 0) {
-				const [cr, cg, cb] = getLakeKindColor({
-					code: world.topography[ground],
-					lakeKind: world.rivers.lakeKind[ground],
-				}) ??
-					TOPOGRAPHY_COLORS[world.topography[ground]] ?? [1, 1, 1]
+			if (isBed[r]) {
+				const [cr, cg, cb] = EXPOSED_SHORE_COLOR
 				rgb[3 * r] = cr
 				rgb[3 * r + 1] = cg
 				rgb[3 * r + 2] = cb
