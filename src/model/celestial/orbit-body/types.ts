@@ -397,7 +397,7 @@ export interface OrbitBody {
 	 * atmosphere. Structurally identical to BiosphereProfile (code + trace),
 	 * so it's typed with the same interface rather than a separate one. */
 	habitability?: BiosphereProfile
-	// [JUSTIFICATION] Only a galaxy nation's homeworld has a resident population.
+	// [JUSTIFICATION] Only settled worlds in a galaxy have a resident population.
 	population?: number
 	/** Terrain-generation controls -- only ever supplied for the main world's
 	 * planet card, but live here (rather than only on SystemBody) since

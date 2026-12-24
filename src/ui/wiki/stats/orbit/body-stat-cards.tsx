@@ -1,4 +1,5 @@
 import type React from "react"
+import type { StationKind } from "@/model/celestial/galaxy/stations/types"
 import type { MoonBody, MoonOrbitRange } from "@/model/celestial/moons/types"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import type {
@@ -12,7 +13,10 @@ import type {
 	FinalizeTemperatureInput,
 	TemperatureFinalizeResult,
 } from "@/model/celestial/planet/environment/temperature/types"
-import type { SystemBody } from "@/model/celestial/system/types"
+import type {
+	OrbitingStation,
+	SystemBody,
+} from "@/model/celestial/system/types"
 import type { SurfaceTidesBreakdown } from "@/model/climate/ocean/tides/tidal-schedule/types"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { TraceTooltipContent } from "@/ui/components/composites/TraceTooltipContent"
@@ -285,6 +289,32 @@ function buildAtmosphereStat(
 	}
 }
 
+const STATION_LABELS: Record<StationKind, string> = {
+	mining: "Mining Town",
+	fuel: "Fuel Station",
+	trade: "Trade Hub",
+	military: "Military Outpost",
+	science: "Science Outpost",
+	habitat: "Habitat",
+	independent: "Independent Station",
+	pirate: "Pirate Haven",
+}
+
+function buildPopulationStat(population: number | undefined): StatEntry[] {
+	return population === undefined
+		? []
+		: [{ label: "Population", value: formatCompactNumber(population) }]
+}
+
+function buildStationStats(
+	stations: OrbitingStation[] | undefined,
+): StatEntry[] {
+	return (stations ?? []).map(({ kind, population }) => ({
+		label: STATION_LABELS[kind],
+		value: `${formatCompactNumber(population)} people`,
+	}))
+}
+
 function buildBodyStats({
 	group,
 	classification,
@@ -380,7 +410,7 @@ function buildBodyStats({
 	/** Structurally identical to BiosphereProfile (code + trace) -- see
 	 * OrbitBody's habitability doc. */
 	habitability?: BiosphereProfile
-	// [JUSTIFICATION] Only a galaxy nation's homeworld has a resident population.
+	// [JUSTIFICATION] Only settled worlds in a galaxy have a resident population.
 	population?: number
 	// [JUSTIFICATION] Only a procedural world's main world exposes an editable tech level; Earth keeps its TL in the generation controls.
 	techLevelEditor?: StatEntry["editor"]
@@ -572,9 +602,7 @@ function buildBodyStats({
 					},
 				]
 			: []),
-		...(population !== undefined
-			? [{ label: "Population", value: formatCompactNumber(population) }]
-			: []),
+		...buildPopulationStat(population),
 		...(biosphere !== undefined
 			? [
 					(() => {
@@ -645,6 +673,7 @@ function buildMoonStats({
 	editors,
 	biosphere,
 	habitability,
+	population,
 	luminositySol,
 	orbitalDistanceAU,
 }: {
@@ -692,6 +721,8 @@ function buildMoonStats({
 	}
 	biosphere?: BiosphereProfile
 	habitability?: BiosphereProfile
+	// [JUSTIFICATION] Only settled worlds in a galaxy have a resident population.
+	population?: number
 	// [JUSTIFICATION] The estimate tooltip needs stellar luminosity and orbital distance.
 	luminositySol?: number
 	orbitalDistanceAU?: number
@@ -750,6 +781,7 @@ function buildMoonStats({
 		albedo,
 		biosphere,
 		habitability,
+		population,
 		luminositySol,
 		orbitalDistanceAU,
 		pressureBar: atmosphere?.pressureBar,
@@ -815,6 +847,7 @@ export function buildOrbitBodyStats(params: {
 				value: body.zone ? ` · ${formatClassificationLabel(body.zone)}` : "",
 			},
 			{ label: "Period", value: formatDays(body.orbitalPeriodDays) },
+			...buildStationStats(body.stations),
 		]
 	}
 	const substellarLonStat =
@@ -845,7 +878,7 @@ export function buildOrbitBodyStats(params: {
 							: undefined,
 					}) as StatEntry)
 			: undefined
-	return buildBodyStats({
+	const stats = buildBodyStats({
 		estimateTempK: body.temperatureEstimate?.mean,
 		estimateTempDeltaK: body.temperatureEstimate?.deltaK ?? null,
 		group: body.group,
@@ -1048,6 +1081,7 @@ export function buildOrbitBodyStats(params: {
 		orbitalDistanceAU: body.orbitalDistanceAU,
 		pressureBar: pressureSlider?.value ?? body.atmosphere?.pressureBar,
 	})
+	return [...stats, ...buildStationStats(body.stations)]
 }
 
 // Shares buildMoonStats with every other moon card in this panel (the main
@@ -1121,6 +1155,7 @@ export function buildOrbitMoonStats(params: {
 		substellarLon: moon.substellarLon,
 		biosphere: moon.biosphere,
 		habitability: moon.habitability,
+		population: moon.population,
 		luminositySol,
 		orbitalDistanceAU,
 		editors: onUpdateMoon
