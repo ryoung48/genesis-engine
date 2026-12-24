@@ -182,7 +182,8 @@ function raise({ mesh, belt, seed, heightKm }: RaiseRiftParams): RaisedRift {
 					5.3,
 				),
 			})
-		const sea = heightKm[r] <= 0
+		const ground = heightKm[r]
+		const sea = ground <= 0
 		if (sea) {
 			const floor =
 				-C.floorKm * (1 + 0.6 * noise.noise3D(across / 400, along / 900, lane))
@@ -192,6 +193,8 @@ function raise({ mesh, belt, seed, heightKm }: RaiseRiftParams): RaisedRift {
 		heightKm[r] += crest * (sea ? C.ridgeSeaKm : C.ridgeLandKm)
 		const trough = inBelt * Math.exp(-((across / C.valleyHalfKm) ** 2))
 		heightKm[r] -= C.valleyKm * trough
+		if (!sea)
+			heightKm[r] = Math.max(heightKm[r], Math.min(ground, C.dryFloorKm))
 		if (crest > 0.35) ridge[r] = 1
 		if (trough > 0.4) valley[r] = 1
 	}
