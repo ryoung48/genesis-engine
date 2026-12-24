@@ -1,30 +1,17 @@
 import { describe, expect, it } from "vitest"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
-import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
-import type { GenesisWorld } from "@/model/pipelines/types"
-import { landShare, rockShare } from "@/test/tectonics/world-shares"
+import {
+	cutOffRifts,
+	landShare,
+	rockShare,
+} from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
 const SEED = 77031
 const FEATURE = TERRAIN_FEATURES.genesisTerrainFeature
 const world = generateWorld({ seed: SEED, worldAge: "stagnantLid" })
-
-function cutOffRifts({ mesh, elevation_km, terrainFeatures }: GenesisWorld) {
-	const rift = 1 << (FEATURE.RIFT_VALLEY - 1)
-	const isLand = Uint8Array.from(elevation_km, (km) => (km > 0 ? 1 : 0))
-	const { label, size } = INLETS.waterComponents({ mesh, isLand })
-	const flooded = new Map<number, number>()
-	terrainFeatures!.featureMask.forEach((mask, r) => {
-		if (mask & rift && !isLand[r])
-			flooded.set(label[r], (flooded.get(label[r]) ?? 0) + 1)
-	})
-	const open = [...flooded].filter(
-		([id, cells]) => size[id] - cells >= INLETS.maxPocketRegions(isLand),
-	)
-	return { open: open.length, cutOff: flooded.size - open.length }
-}
 
 describe("stagnant lid world", () => {
 	it.each([
