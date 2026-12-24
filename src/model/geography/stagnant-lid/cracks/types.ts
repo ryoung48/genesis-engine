@@ -37,6 +37,12 @@ export interface GrowForkParams {
 	floorKm: number
 	leadKm: number
 	depth: number
+	spacingKm: [number, number]
+}
+
+export interface InlandShareParams {
+	site: CrackSite
+	path: Walker[]
 }
 
 export interface CutRiftParams {
