@@ -5,3 +5,9 @@ export interface RecordUsageParams {
 	route: Route
 	delta: number
 }
+
+export interface LiftOpenWaterLimitParams {
+	state: RouteState
+	leaderLevel: number
+	affected: Set<number>
+}

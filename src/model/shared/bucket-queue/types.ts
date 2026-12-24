@@ -6,6 +6,6 @@ export interface BucketQueue {
 }
 
 export interface CreateBucketQueueParams {
-	distance: Float32Array
+	distance: ArrayLike<number>
 	bucketCount: number
 }

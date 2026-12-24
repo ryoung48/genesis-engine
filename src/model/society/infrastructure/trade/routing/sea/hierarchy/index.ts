@@ -1,9 +1,42 @@
 import { PriorityHeap } from "@/model/shared/min-heap"
 import { SPANNER } from "@/model/shared/spanner"
+import { SPANNING_TREE } from "@/model/shared/spanning-tree"
 import type {
 	BackboneCandidate,
 	HierarchyPairsParams,
+	SeaRootsParams,
 } from "@/model/society/infrastructure/trade/routing/sea/hierarchy/types"
+
+// Ports that no crossing joins are waters of their own, each with its own root.
+function roots({ edges, flags, weights }: SeaRootsParams): Uint8Array {
+	const neighbors = Array.from(flags, (): number[] => [])
+	for (const [a, b] of edges) {
+		neighbors[a].push(b)
+		neighbors[b].push(a)
+	}
+	const result = new Uint8Array(flags.length)
+	const seen = new Uint8Array(flags.length)
+	for (let first = 0; first < flags.length; first++) {
+		if (seen[first]) continue
+		seen[first] = 1
+		const waters = [first]
+		for (const port of waters)
+			for (const next of neighbors[port]) {
+				if (seen[next]) continue
+				seen[next] = 1
+				waters.push(next)
+			}
+		waters.sort((a, b) => a - b)
+		const anchored = SPANNING_TREE.anchoredRoots({
+			flags: Uint8Array.from(waters, (port) => flags[port]),
+			weights: waters.map((port) => weights[port]),
+		})
+		waters.forEach((port, i) => {
+			result[port] = anchored[i]
+		})
+	}
+	return result
+}
 
 function pairs({
 	count,
@@ -81,4 +114,4 @@ function pairs({
 	return result
 }
 
-export const SEA_HIERARCHY = { pairs }
+export const SEA_HIERARCHY = { pairs, roots }

@@ -187,6 +187,7 @@ describe("full world smoke generation", () => {
 			inputs: {
 				urbanPopulation: world.urbanPopulation,
 				techLevel: world.population!.techLevel,
+				markets: world.markets!,
 				settlementRegions: world.settlementRegions,
 				settlementWaterLandmarks: world.settlementWaterLandmarks,
 				settlementPortRegions: world.settlementPortRegions,

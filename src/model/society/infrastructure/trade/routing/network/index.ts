@@ -6,9 +6,13 @@ import { LAND_ELIGIBILITY } from "@/model/society/infrastructure/trade/routing/l
 import { LAND_ROUTES } from "@/model/society/infrastructure/trade/routing/land/index"
 import { ROUTE_MEMBERSHIP } from "@/model/society/infrastructure/trade/routing/membership"
 import { ROUTE_EDGES } from "@/model/society/infrastructure/trade/routing/network/edges/index"
-import type { RecordUsageParams } from "@/model/society/infrastructure/trade/routing/network/types"
+import type {
+	LiftOpenWaterLimitParams,
+	RecordUsageParams,
+} from "@/model/society/infrastructure/trade/routing/network/types"
 import { ROUTE_TUNING } from "@/model/society/infrastructure/trade/routing/route-tuning"
 import { SEA_ROUTES } from "@/model/society/infrastructure/trade/routing/sea/index"
+import { OPEN_WATER } from "@/model/society/infrastructure/trade/routing/sea/open-water"
 import type {
 	AdvanceRoutesParams,
 	ComputeRoutesParams,
@@ -120,10 +124,11 @@ function createState({ world, inputs }: CreateRouteStateParams): RouteState {
 		landGroups,
 		seaGroups,
 		longSea: new Uint8Array(state.P),
-		membership: Array.from({ length: 3 }, () => new Uint8Array(state.P)),
-		enteredBatch: Array.from({ length: 3 }, () =>
+		membership: Array.from({ length: 4 }, () => new Uint8Array(state.P)),
+		enteredBatch: Array.from({ length: 4 }, () =>
 			new Int32Array(state.P).fill(-1),
 		),
+		centerBatch: new Int32Array(state.P).fill(-1),
 		batches: [],
 		world: state,
 		...anchors,
@@ -139,6 +144,11 @@ function createState({ world, inputs }: CreateRouteStateParams): RouteState {
 			state,
 			planetRadiusKm: world.params.planetRadiusKm,
 		}),
+		openWater: OPEN_WATER.field({
+			state,
+			planetRadiusKm: world.params.planetRadiusKm,
+		}),
+		openWaterLimitKm: 0,
 		workspace: createSearchWorkspace(state.regionProvince.length),
 		neighborWorkspace: SEA_ROUTES.createSeaNeighborWorkspace(
 			state.regionProvince.length,
@@ -175,10 +185,23 @@ function recordUsage({ state, route, delta }: RecordUsageParams): void {
 	if (route.kind === TRANSPORT.ROUTE_LAND_MAJOR)
 		EDGE_USAGE.recordPath({ ...params, counts: state.landMajorUsage })
 }
+function liftOpenWaterLimit({
+	state,
+	leaderLevel,
+	affected,
+}: LiftOpenWaterLimitParams): void {
+	const limitKm = OPEN_WATER.limitKm({ leaderLevel })
+	if (limitKm === state.openWaterLimitKm) return
+	state.openWaterLimitKm = limitKm
+	state.pairs[TRANSPORT.ROUTE_SEA].rejected.clear()
+	for (const group of state.seaGroups) if (group >= 0) affected.add(group)
+}
 function advance({
 	state,
+	leaderLevel,
 	urbanPopulation,
 	techLevel,
+	markets,
 }: AdvanceRoutesParams): RouteBatch {
 	const started = performance.now()
 	const world = state.world
@@ -187,7 +210,9 @@ function advance({
 		state,
 		urbanPopulation,
 		techLevel,
+		markets,
 	})
+	liftOpenWaterLimit({ state, leaderLevel, affected: changes.sea })
 	const landStart = performance.now()
 	const landCandidates = LAND_ROUTES.collectLandCandidatesByKind({
 		state: world,
@@ -278,6 +303,8 @@ function advance({
 			membership: state.membership[2],
 		}).filter((group) => changes.sea.has(group.waterLandmark)),
 		waterDepthPenalty: state.waterDepthPenalty,
+		openWater: state.openWater,
+		openWaterLimitKm: state.openWaterLimitKm,
 		workspace: state.workspace,
 		neighborWorkspace: state.neighborWorkspace,
 		seaUsage: state.seaUsage,
@@ -370,8 +397,10 @@ function computeRoutes({
 	const state = createState(params)
 	const batch = advance({
 		state,
+		leaderLevel: params.world.leaderLevel,
 		urbanPopulation: params.inputs.urbanPopulation,
 		techLevel: params.inputs.techLevel,
+		markets: params.inputs.markets,
 	})
 	TIMING.append({
 		stage: "computeRoutes:appendLandRoutes",

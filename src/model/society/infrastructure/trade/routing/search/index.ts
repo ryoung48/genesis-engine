@@ -6,10 +6,42 @@ import type {
 	BackwardWorkspace,
 	FindPathParams,
 	NextNodeParams,
+	StraightenPathParams,
+	StraightenSeaParams,
 } from "@/model/society/infrastructure/trade/routing/search/types"
 import type { SearchWorkspace } from "@/model/society/infrastructure/trade/routing/types"
 
 const cached = new WeakMap<SearchWorkspace, BackwardWorkspace>()
+
+function straighten({
+	state: { r_xyz, regionAdjOffset, regionAdjList },
+	path,
+	passable,
+	edgeUsed,
+	waterDepthPenalty,
+	kind,
+}: StraightenPathParams): number[] {
+	const { costScale } = ROUTE_TUNING.search
+	const newEdgeCost = ROUTE_TUNING[kind].newEdgeCost * costScale
+	const existingEdgeCost = ROUTE_TUNING[kind].existingEdgeCost * costScale
+	return STRAIGHTEN.path({
+		path,
+		r_xyz,
+		adjOffset: regionAdjOffset,
+		adjList: regionAdjList,
+		passable,
+		stepCost: ({ from, to }: StepCostParams) => {
+			let slot = regionAdjOffset[from]
+			while (regionAdjList[slot] !== to) slot++
+			const base = edgeUsed[slot] !== 0 ? existingEdgeCost : newEdgeCost
+			const penalty = waterDepthPenalty
+				? (waterDepthPenalty[from] + waterDepthPenalty[to]) * (costScale / 2)
+				: 0
+			return base + penalty
+		},
+		reach: ROUTE_TUNING.search.straightenReach,
+	})
+}
 
 function findPath({
 	state,
@@ -157,24 +189,31 @@ function findPath({
 		region = back.prev[region]
 		path.push(region)
 	}
-	const stepCost = ({ from, to }: StepCostParams) => {
-		let slot = regionAdjOffset[from]
-		while (regionAdjList[slot] !== to) slot++
-		const base = edgeUsed[slot] !== 0 ? existingEdgeCost : newEdgeCost
-		const penalty = isLand
-			? 0
-			: (waterDepthPenalty[from] + waterDepthPenalty[to]) * (costScale / 2)
-		return base + penalty
-	}
-	return STRAIGHTEN.path({
+	return straighten({
+		state,
 		path,
-		r_xyz: state.r_xyz,
-		adjOffset: regionAdjOffset,
-		adjList: regionAdjList,
 		passable,
-		stepCost,
-		reach: ROUTE_TUNING.search.straightenReach,
+		edgeUsed,
+		waterDepthPenalty,
+		kind,
 	})
 }
 
-export const ROUTE_SEARCH = { findPath }
+function straightenSea({
+	state,
+	path,
+	groupId,
+	edgeUsed,
+	waterDepthPenalty,
+}: StraightenSeaParams): number[] {
+	return straighten({
+		state,
+		path,
+		passable: (region) => state.landmarks.regionLandmark[region] === groupId,
+		edgeUsed,
+		waterDepthPenalty,
+		kind: "sea",
+	})
+}
+
+export const ROUTE_SEARCH = { findPath, straightenSea }

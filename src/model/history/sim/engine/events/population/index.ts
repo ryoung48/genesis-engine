@@ -26,11 +26,7 @@ function urbanization({ state, yearFraction }: UrbanizationParams): void {
 	)
 	const limits = URBANIZATION.cityLimits({
 		nations: {
-			sovereign: Int32Array.from({ length: state.P }, (_, p) =>
-				state.desolate[p] || state.stateless[p]
-					? -1
-					: STATE.getSovereign({ state, p }),
-			),
+			sovereign: STATE.landSovereigns({ state }),
 			governmentType: state.governmentType,
 		},
 		population: { population: total, techLevel: state.techLevelCurrent },

@@ -171,7 +171,8 @@ describe("trade nodes", () => {
 			const linked = new Set(
 				network.links.flatMap(({ from, to }) => [from, to]),
 			)
-			expect(linked.size).toBeGreaterThan(network.centers.length * 0.9)
+			// Before ocean navigation a market across the ocean has no partner.
+			expect(linked.size).toBeGreaterThan(network.centers.length * 0.8)
 			expect(new Set(network.links.map(({ kind }) => kind))).toEqual(
 				new Set(["land", "river", "sea"]),
 			)

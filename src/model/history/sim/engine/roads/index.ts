@@ -4,6 +4,7 @@ import type {
 	RecordRoadsParams,
 } from "@/model/history/sim/engine/roads/types"
 import { STATE } from "@/model/history/sim/engine/state"
+import { MARKETS } from "@/model/society/economy/markets"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
 import { ROUTE_TUNING } from "@/model/society/infrastructure/trade/routing/route-tuning"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
@@ -22,8 +23,18 @@ function build({ state }: AdvanceRoadsParams): void {
 		state,
 		batch: ROUTES.advance({
 			state: state.roads,
+			leaderLevel: state.leaderLevel,
 			urbanPopulation: state.popUrbanCurrent,
 			techLevel: state.techLevelCurrent,
+			markets: MARKETS.assign({
+				graph: {
+					adjOffset: state.provinceAdjOffset,
+					adjList: state.provinceAdjList,
+					desolate: state.desolate,
+				},
+				urbanPopulation: state.popUrbanCurrent,
+				provinceNation: STATE.landSovereigns({ state }),
+			}),
 		}),
 	})
 }

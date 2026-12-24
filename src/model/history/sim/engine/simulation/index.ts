@@ -146,7 +146,6 @@ function initHistory(params: InitHistoryParams): HistoryState {
 						isLand: state.regionIsLand,
 					},
 					inputs: {
-						urbanPopulation: state.popUrbanCurrent,
 						settlementRegions: params.settlementRegions?.slice(),
 						settlementWaterLandmarks: params.settlementWaterLandmarks?.slice(),
 						settlementPortRegions: params.settlementPortRegions?.slice(),

@@ -36,6 +36,13 @@ export const ROUTE_TUNING = {
 		coastalPenalty: 10,
 		nearCoastPenalty: 1,
 		clearanceKm: 150,
+		openWater: {
+			nearLandKm: 100,
+			levels: [2, 3.15],
+			limitsKm: [350, 1_000],
+			stepKm: 50,
+			oceanLevel: 4.09,
+		},
 		newEdgeCost: 1,
 		existingEdgeCost: 0.25,
 	},

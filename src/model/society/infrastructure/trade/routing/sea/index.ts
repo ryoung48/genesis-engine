@@ -1,5 +1,4 @@
 import { BUCKET_QUEUE } from "@/model/shared/bucket-queue"
-import { SPANNING_TREE } from "@/model/shared/spanning-tree"
 import { UNITS } from "@/model/shared/units"
 import { PATHFIND } from "@/model/society/infrastructure/pathfinding"
 import { EDGE_USAGE } from "@/model/society/infrastructure/trade/routing/edge-usage"
@@ -8,10 +7,12 @@ import {
 	routePopulationThresholds,
 } from "@/model/society/infrastructure/trade/routing/route-tuning"
 import { SEA_HIERARCHY } from "@/model/society/infrastructure/trade/routing/sea/hierarchy"
+import { OPEN_WATER } from "@/model/society/infrastructure/trade/routing/sea/open-water"
 import type {
 	AppendSeaRoutesParams,
 	SeaCandidatesParams,
 	SeaNeighborPairsParams,
+	SeaPathParams,
 	SeaRouteLimitParams,
 	WaterDepthPenaltyParams,
 } from "@/model/society/infrastructure/trade/routing/sea/types"
@@ -143,13 +144,13 @@ function computeSeaRouteMaxLengthKm({
 		: ROUTE_TUNING.sea.maxLengthKm
 }
 
-function collectSeaNeighborPairs({
+function floodPairKeys({
 	state,
 	waterLandmark,
 	candidates,
 	waterDepthPenalty,
 	workspace,
-}: SeaNeighborPairsParams): Array<[number, number]> {
+}: SeaNeighborPairsParams): Set<number> {
 	workspace.stamp++
 	if (workspace.stamp === 0x7fffffff) {
 		workspace.queued.fill(0)
@@ -223,24 +224,67 @@ function collectSeaNeighborPairs({
 		}
 	}
 
+	return pairKeys
+}
+
+function collectSeaNeighborPairs(
+	params: SeaNeighborPairsParams,
+): Array<[number, number]> {
+	const span = params.candidates.length
+	const pairKeys = Number.isFinite(params.openWaterLimitKm)
+		? OPEN_WATER.neighborPairKeys({
+				...params,
+				limitKm: params.openWaterLimitKm,
+			})
+		: floodPairKeys(params)
 	return [...pairKeys]
-		.map(
-			(key) =>
-				[Math.floor(key / candidateSpan), key % candidateSpan] as [
-					number,
-					number,
-				],
-		)
+		.map((key) => [Math.floor(key / span), key % span] as [number, number])
 		.sort(
 			([sourceA, targetA], [sourceB, targetB]) =>
 				sourceA - sourceB || targetA - targetB,
 		)
 }
 
+// The unlimited search is faster, so the limited one runs only where its way
+// crosses too much open water.
+function findSeaPath({
+	workspace,
+	openWater,
+	openWaterLimitKm: limitKm,
+	...sea
+}: SeaPathParams): number[] {
+	const { state, waterLandmark, edgeUsed } = sea
+	const direct = ROUTE_SEARCH.findPath({
+		...sea,
+		workspace,
+		groupId: waterLandmark,
+		groupIds: null,
+		kind: "sea",
+	})
+	const stretchKm = (pathRegions: number[]) =>
+		OPEN_WATER.longestKm({ state, openWater, pathRegions })
+	if (!Number.isFinite(limitKm) || stretchKm(direct) <= limitKm) return direct
+	const path = OPEN_WATER.findPath({
+		...sea,
+		openWater,
+		limitKm,
+	})
+	const straight = ROUTE_SEARCH.straightenSea({
+		state,
+		waterDepthPenalty: sea.waterDepthPenalty,
+		edgeUsed,
+		groupId: waterLandmark,
+		path,
+	})
+	return stretchKm(straight) <= limitKm ? straight : path
+}
+
 function appendSeaRoutes({
 	state,
 	candidateGroups,
 	waterDepthPenalty,
+	openWater,
+	openWaterLimitKm,
 	workspace,
 	neighborWorkspace,
 	seaUsage,
@@ -264,6 +308,8 @@ function appendSeaRoutes({
 			candidates,
 			waterDepthPenalty,
 			workspace: neighborWorkspace,
+			openWater,
+			openWaterLimitKm,
 		})
 		work.neighborMs += performance.now() - neighborStart
 		const candidatePairs = SEA_HIERARCHY.pairs({
@@ -277,7 +323,8 @@ function appendSeaRoutes({
 					planetRadiusKm,
 				}),
 			),
-			roots: SPANNING_TREE.anchoredRoots({
+			roots: SEA_HIERARCHY.roots({
+				edges: neighborPairs,
 				flags: Uint8Array.from(candidatePopulation, (population) =>
 					Number(population >= thresholds.shortRouteMaxPop),
 				),
@@ -323,16 +370,16 @@ function appendSeaRoutes({
 				continue
 			}
 			work.searched++
-			const waterPath = ROUTE_SEARCH.findPath({
+			const waterPath = findSeaPath({
 				state,
 				workspace,
 				startRegion: source.portRegion,
 				endRegion: target.portRegion,
-				groupId: waterLandmark,
-				groupIds: null,
+				waterLandmark,
 				edgeUsed: seaUsage,
 				waterDepthPenalty,
-				kind: "sea",
+				openWater,
+				openWaterLimitKm,
 			})
 			if (waterPath.length < 2) continue
 			const pathRegions = [

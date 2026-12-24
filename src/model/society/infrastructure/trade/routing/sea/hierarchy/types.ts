@@ -6,6 +6,12 @@ export interface HierarchyPairsParams {
 	stretch: number
 }
 
+export interface SeaRootsParams {
+	edges: Array<[number, number]>
+	flags: Uint8Array
+	weights: ArrayLike<number>
+}
+
 export interface BackboneCandidate {
 	a: number
 	b: number
