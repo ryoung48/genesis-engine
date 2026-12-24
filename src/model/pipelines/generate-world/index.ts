@@ -28,6 +28,7 @@ import { RELIGION_PLACEMENT } from "@/model/history/sim/religion/placement"
 import { RELIGION_TENETS } from "@/model/history/sim/religion/tenets"
 import { MESH } from "@/model/mesh"
 import { RELIGION_DOCTRINE } from "@/model/people/doctrine"
+import { DEFORMABLE_LID_WORLD } from "@/model/pipelines/deformable-lid-world"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import { DRIP_PLUME_WORLD } from "@/model/pipelines/drip-plume-world"
 import type {
@@ -351,6 +352,7 @@ const PATHS: Record<
 	dripPlume: DRIP_PLUME_WORLD.run,
 	stagnantLid: STAGNANT_LID_WORLD.run,
 	squishyLid: SQUISHY_LID_WORLD.run,
+	deformableLid: DEFORMABLE_LID_WORLD.run,
 }
 
 function* generateGenesisSteps({
