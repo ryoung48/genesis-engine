@@ -18,7 +18,12 @@ const VALID_MAIN_WORLD_MODES = new Set<MainWorldMode>([
 	"temperate-native",
 ])
 
-const VALID_WORLD_AGES = new Set<WorldAge>(["mature", "young", "dripPlume"])
+const VALID_WORLD_AGES = new Set<WorldAge>([
+	"mature",
+	"young",
+	"dripPlume",
+	"stagnantLid",
+])
 
 /** Present only when this system was opened from galaxy mode (see
  * GenesisView's handleOpenGalaxySystem) -- its presence is what lets the

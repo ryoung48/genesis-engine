@@ -101,6 +101,7 @@ function scar({ plan, heightKm, mark }: ScarYoungParams): StampedCrater[] {
 		heightKm,
 		basins,
 		craters,
+		shape: YOUNG_CONFIG.craters.shape,
 	})
 	for (let r = 0; r < mesh.numRegions; r++) {
 		if (inlandKm[r] > YOUNG_CONFIG.crust.highlandFromKm)

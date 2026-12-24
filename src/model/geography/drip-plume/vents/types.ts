@@ -19,12 +19,6 @@ export interface DripVents {
 	sites: VolcanoSite[]
 }
 
-export interface MoveParams {
-	from: Vec3
-	bearing: number
-	km: number
-}
-
 export interface AddVentParams {
 	at: Vec3
 	small: boolean

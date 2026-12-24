@@ -67,6 +67,7 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 
 - [Young worlds](young-worlds.md): the world age setting, with cratered highlands and shallow seas in place of plates
 - [Drip-and-plume worlds](drip-and-plume-worlds.md): the world age setting, with volcanic highlands over plumes in place of plates
+- [Stagnant lid worlds](stagnant-lid-worlds.md): the world age setting, with a few huge old bulges, rifts and worn craters in place of plates
 - [Rivers and lakes, terminal salt lakes and pans](rivers-and-lakes.md)
 - [Rocks and soil](rocks-and-soil.md)
 - [Shoreline](shoreline.md)

@@ -45,6 +45,11 @@ export interface DrawPlaceParams {
 	nearest: (lon: number, lat: number) => number
 }
 
+export interface CraterShape {
+	floorShare: number
+	rimLow: number
+}
+
 export interface StampImpactsParams {
 	mesh: SphereMesh
 	planetRadiusKm: number
@@ -52,6 +57,7 @@ export interface StampImpactsParams {
 	heightKm: Float32Array
 	basins: Basin[]
 	craters: Impact[]
+	shape: CraterShape
 }
 
 export interface StampedImpacts {
@@ -66,4 +72,8 @@ export interface StampOneParams<T> {
 	impact: T
 	edgeKm: number
 	wobble: Wobble
+}
+
+export interface StampCraterParams extends StampOneParams<Impact> {
+	shape: CraterShape
 }

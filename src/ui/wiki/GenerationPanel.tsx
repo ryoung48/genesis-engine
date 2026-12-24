@@ -355,6 +355,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"Volcanic highlands over hot plumes, long worn slopes and a few craters, with no plates.",
 								},
+								{
+									value: "stagnantLid",
+									label: "Stagnant Lid",
+									title:
+										"A cooling, unbroken crust: a few huge old volcanic bulges, long rifts, worn craters and round-bitten seas, with no plates.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}
