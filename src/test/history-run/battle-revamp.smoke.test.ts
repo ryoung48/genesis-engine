@@ -31,6 +31,48 @@ function isolated(p: number): boolean {
 	)
 }
 
+function borderOf({
+	attacker,
+	defender,
+}: {
+	attacker: number
+	defender: number
+}): number[] {
+	const own = new Set(
+		STATE.getNationProvinces({ state: engine, root: attacker }),
+	)
+	return STATE.getNationProvinces({ state: engine, root: defender }).filter(
+		(p) =>
+			STATE.getProvinceNeighbors({ state: engine, p }).some((nb) =>
+				own.has(nb),
+			),
+	)
+}
+
+// Defender provinces beside this one, or none where its capital is among them.
+function inlandOf({ p, defender }: { p: number; defender: number }): number[] {
+	const held = new Set(
+		STATE.getNationProvinces({ state: engine, root: defender }),
+	)
+	const beside = STATE.getProvinceNeighbors({ state: engine, p }).filter((nb) =>
+		held.has(nb),
+	)
+	return p === defender || beside.includes(defender) ? [] : beside
+}
+
+// The front tests need a border the defender can fall back from and an attacker
+// capital that does not touch it.
+function hasFront(pair: { attacker: number; defender: number }): boolean {
+	const border = borderOf(pair)
+	const { attacker, defender } = pair
+	return (
+		border.some((p) => inlandOf({ p, defender }).length > 0) &&
+		!STATE.getProvinceNeighbors({ state: engine, p: attacker }).some((p) =>
+			border.includes(p),
+		)
+	)
+}
+
 function setup(): void {
 	engine = HISTORY_RUN.createEngine({
 		seed: 14963991,
@@ -49,7 +91,7 @@ function setup(): void {
 	for (let p = 0; p < engine.P && defender < 0; p++) {
 		if (!isolated(p)) continue
 		for (const nb of STATE.getNationNeighbors({ state: engine, nation: p }))
-			if (isolated(nb)) {
+			if (isolated(nb) && hasFront({ attacker: p, defender: nb })) {
 				attacker = p
 				defender = nb
 				break
@@ -500,19 +542,7 @@ describe("battle progress", () => {
 })
 
 describe("campaign front", () => {
-	function candidates(): number[] {
-		const own = new Set(
-			STATE.getNationProvinces({ state: engine, root: war.attacker }),
-		)
-		return STATE.getNationProvinces({
-			state: engine,
-			root: war.defender,
-		}).filter((p) =>
-			STATE.getProvinceNeighbors({ state: engine, p }).some((nb) =>
-				own.has(nb),
-			),
-		)
-	}
+	const candidates = () => borderOf(war)
 
 	function fought(seed: number): number | undefined {
 		const kind = vi.spyOn(BATTLE_KIND, "choose").mockReturnValue({
@@ -549,16 +579,8 @@ describe("campaign front", () => {
 
 	it("attacks beside the front when a neighbouring target exists", () => {
 		setup()
-		const held = new Set(
-			STATE.getNationProvinces({ state: engine, root: war.defender }),
-		)
-		const inland = (p: number) =>
-			STATE.getProvinceNeighbors({ state: engine, p }).filter(
-				(nb) => held.has(nb) && nb !== war.defender,
-			)
-		const front = candidates().find(
-			(p) => p !== war.defender && inland(p).length > 0,
-		)
+		const inland = (p: number) => inlandOf({ p, defender: war.defender })
+		const front = candidates().find((p) => inland(p).length > 0)
 		if (front === undefined) throw new Error("defender has no depth")
 		const beside = inland(front)
 		for (let seed = 1; seed <= 12; seed++) {

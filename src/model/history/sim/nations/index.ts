@@ -103,6 +103,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 		targetAreasKm2,
 		policy: { kind: "simulation", titles, titleMembers },
 		agrarian: params.agrarian,
+		leaderLevel: params.leadingTechLevel,
 	})
 	if (
 		(globalThis as { process?: { env: Record<string, string | undefined> } })
@@ -121,6 +122,7 @@ function computeNations(params: ComputeNationsParams): GenesisNationHierarchy {
 			habitability,
 			coastal,
 			agrarian: params.agrarian,
+			leaderLevel: params.leadingTechLevel,
 		})
 
 	compactZeroSizeNations({ seeds, sizes, assignment })

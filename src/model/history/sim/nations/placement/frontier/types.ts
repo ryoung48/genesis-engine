@@ -46,6 +46,7 @@ export interface BestClaimParams {
 	noise: SimplexNoise
 	maxSpreadRad: number
 	sharedBorderWeight: number
+	accepts: (province: number) => boolean
 }
 
 export interface ClaimProvinceDynamicParams {

@@ -253,6 +253,7 @@ function shatterPatchwork(
 				noise,
 				maxSpreadRad,
 				sharedBorderWeight: PLACEMENT_FRONTIER.sharedBorderWeight,
+				accepts: () => true,
 			})
 			if (claim < 0) break
 			PLACEMENT_FRONTIER.claimProvinceDynamic({

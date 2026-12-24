@@ -32,6 +32,22 @@ export interface ClaimOptionsParams {
 	state: HistoryState
 	frontier: Set<number>
 	members: Int32Array
+	holdings: LandHoldings
+}
+
+export interface LandHoldings {
+	foragerKm2: Float64Array
+	agrarianKm2: Float64Array
+}
+
+export interface HoldingsParams {
+	state: HistoryState
+}
+
+export interface HoldingParams extends HoldingsParams {
+	holdings: LandHoldings
+	nation: number
+	province: number
 }
 
 export interface StretchParams {

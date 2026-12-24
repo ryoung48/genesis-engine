@@ -45,6 +45,7 @@ it("lets large states grow by proximity and habitability without a water bonus",
 		noise: new SimplexNoise(1),
 		maxSpreadRad: Math.PI,
 		sharedBorderWeight: PLACEMENT_FRONTIER.sharedBorderWeight,
+		accepts: () => true,
 	}
 	expect(
 		PLACEMENT_FRONTIER.bestClaim({

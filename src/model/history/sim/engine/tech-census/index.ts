@@ -84,6 +84,7 @@ function target({ state }: TechCensusParams): CensusTarget {
 		provinces,
 		population,
 		sovereign,
+		foraging,
 		urbanPopulation: relative.urbanPopulation,
 		development: URBANIZATION.stateDevelopment({
 			provinces,
@@ -115,6 +116,7 @@ function assign({ state, target: at }: AssignCensusParams): void {
 function start({ state }: TechCensusParams): void {
 	const at = target({ state })
 	state.leaderLevel = at.leaderLevel
+	state.land.foraging = at.foraging
 	for (let p = 0; p < state.P; p++)
 		if (!state.desolate[p] && !state.uninhabited[p])
 			state.developmentCurrent[p] = at.development[p]
@@ -123,6 +125,7 @@ function start({ state }: TechCensusParams): void {
 function recompute({ state }: TechCensusParams): void {
 	const at = target({ state })
 	state.leaderLevel = at.leaderLevel
+	state.land.foraging = at.foraging
 	for (let p = 0; p < state.P; p++) {
 		if (state.desolate[p] || state.uninhabited[p]) continue
 		const gap = at.development[p] - state.developmentCurrent[p]

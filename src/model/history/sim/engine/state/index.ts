@@ -82,6 +82,7 @@ import type {
 } from "@/model/history/sim/engine/state/types"
 import { WAR_GOAL } from "@/model/history/sim/engine/state/war-goal"
 import { TERRAIN } from "@/model/history/sim/engine/terrain"
+import { FORAGER_LIMIT } from "@/model/history/sim/forager-limit"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
 import { UNITS } from "@/model/shared/units"
 import { DEJURE } from "@/model/society/dejure"
@@ -1009,6 +1010,8 @@ function createHistoryState({
 			order: settlementOrder,
 			cursor: settlementCursor,
 			habitable,
+			areaKm2: FORAGER_LIMIT.provinceAreas({ provinces }).slice(),
+			foraging: new Uint8Array(P),
 			spacingKm,
 			stateHeldTarget: 0,
 			shares: new Float64Array(TARGET_PROFILE.bucketCount),

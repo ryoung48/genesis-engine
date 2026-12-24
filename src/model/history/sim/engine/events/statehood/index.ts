@@ -4,12 +4,16 @@ import type {
 	ClaimOption,
 	ClaimOptionsParams,
 	DistanceParams,
+	HoldingParams,
+	HoldingsParams,
+	LandHoldings,
 	ProvinceParams,
 	StatehoodRunParams,
 	StretchParams,
 } from "@/model/history/sim/engine/events/statehood/types"
 import { LAND_SHARES } from "@/model/history/sim/engine/land-shares"
 import { STATE } from "@/model/history/sim/engine/state"
+import { FORAGER_LIMIT } from "@/model/history/sim/forager-limit"
 import { TARGET_PROFILE } from "@/model/history/sim/targets"
 import { UNITS } from "@/model/shared/units"
 
@@ -49,10 +53,50 @@ function stretch({ state, nation, province, members }: StretchParams): number {
 	)
 }
 
+function landHoldings({ state }: HoldingsParams): LandHoldings {
+	const holdings = {
+		foragerKm2: new Float64Array(state.P),
+		agrarianKm2: new Float64Array(state.P),
+	}
+	for (let p = 0; p < state.P; p++)
+		if (isHeld({ state, p }))
+			addHolding({
+				state,
+				holdings,
+				nation: state.sovereignCurrent[p],
+				province: p,
+			})
+	return holdings
+}
+
+function addHolding({
+	state,
+	holdings,
+	nation,
+	province,
+}: HoldingParams): void {
+	const land = state.land.foraging[province]
+		? holdings.foragerKm2
+		: holdings.agrarianKm2
+	land[nation] += state.land.areaKm2[province]
+}
+
+function hasRoom({ state, holdings, nation, province }: HoldingParams) {
+	return (
+		!state.land.foraging[province] ||
+		FORAGER_LIMIT.allows({
+			foragerKm2: holdings.foragerKm2[nation] + state.land.areaKm2[province],
+			agrarianKm2: holdings.agrarianKm2[nation],
+			leaderLevel: state.leaderLevel,
+		})
+	)
+}
+
 function claimOptions({
 	state,
 	frontier,
 	members,
+	holdings,
 }: ClaimOptionsParams): ClaimOption[] {
 	DERIVE.ensureHierarchyClean(state)
 	const year = state.time / STATE.yearMs
@@ -72,7 +116,8 @@ function claimOptions({
 			const nation = state.sovereignCurrent[neighbor]
 			enclosure.set(nation, (enclosure.get(nation) ?? 0) + 1)
 		}
-		for (const [nation, count] of enclosure)
+		for (const [nation, count] of enclosure) {
+			if (!hasRoom({ state, holdings, nation, province })) continue
 			options.push({
 				nation,
 				province,
@@ -92,6 +137,7 @@ function claimOptions({
 							),
 					),
 			})
+		}
 	}
 	return options
 }
@@ -105,12 +151,13 @@ function absorb({ state, rng, held, wanted }: AbsorbParams): void {
 	const members = new Int32Array(state.P)
 	for (let p = 0; p < state.P; p++)
 		if (isHeld({ state, p })) members[state.sovereignCurrent[p]]++
+	const holdings = landHoldings({ state })
 	const frontier = new Set<number>()
 	for (let p = 0; p < state.P; p++)
 		if (isOpen({ state, p }) && hasStateNeighbor({ state, p })) frontier.add(p)
 	while (deficit > 0 && frontier.size > 0) {
 		const choice = rng.weightedChoice(
-			claimOptions({ state, frontier, members }).map((option) => ({
+			claimOptions({ state, frontier, members, holdings }).map((option) => ({
 				v: option,
 				w: option.weight,
 			})),
@@ -125,6 +172,7 @@ function absorb({ state, rng, held, wanted }: AbsorbParams): void {
 		})
 		land.counters.absorptions++
 		members[choice.nation]++
+		addHolding({ state, holdings, ...choice })
 		frontier.delete(choice.province)
 		for (
 			let j = state.provinceAdjOffset[choice.province];
