@@ -2,6 +2,7 @@
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { CONTOURS } from "@/ui/genesis/renderer/contours"
 import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
+import { LAKE_SHORE_GLSL } from "@/ui/genesis/renderer/lake-shore"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import { SURFACE_LIGHTING_GLSL } from "@/ui/genesis/renderer/surface-lighting"
 import {
@@ -101,6 +102,7 @@ export function buildTerrainMesh(
 			`varying vec3 vOccColor;
 			varying float vOccMask;
 			varying vec3 vWorldPos;
+			${LAKE_SHORE_GLSL}
 			void main() {`,
 		)
 		shader.fragmentShader = shader.fragmentShader.replace(
@@ -110,10 +112,7 @@ export function buildTerrainMesh(
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
 				if (vOccMask > 2.5) {
-					float stripe = fract((lon + lat) * 100.0);
-					if (stripe < 0.5) {
-						diffuseColor.rgb = mix(diffuseColor.rgb, vOccColor, vOccMask > 3.5 ? 0.45 : 1.0);
-					}
+					diffuseColor.rgb = withLakeShore(diffuseColor.rgb, vOccColor);
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vec2(lon, lat) * 80.0) - 0.5;
 					if (dot(cell, cell) < 0.09) {
@@ -219,6 +218,7 @@ export function buildMapMesh(
 		`,
 		fragmentShader: `
 			${SURFACE_LIGHTING_GLSL}
+			${LAKE_SHORE_GLSL}
 			varying vec3 vColor;
 			varying vec3 vOccColor;
 			varying float vOccMask;
@@ -235,10 +235,7 @@ export function buildMapMesh(
 				vec3 baseColor = vColor;
 				vec3 finalColor = baseColor * light;
 				if (vOccMask > 2.5) {
-					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
-					if (stripe < 0.5) {
-						finalColor = mix(baseColor, vOccColor, vOccMask > 3.5 ? 0.45 : 1.0) * light;
-					}
+					finalColor = withLakeShore(baseColor, vOccColor) * light;
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vWorldPos * 120.0) - 0.5;
 					if (dot(cell, cell) < 0.09) {
@@ -317,16 +314,7 @@ function applyOccupationOverlayColors(
 		if (occupationOverlay) {
 			const overlayBase = region * 4
 			const alpha = occupationOverlay[overlayBase + 3]
-			const mask =
-				alpha > 3.5
-					? 4
-					: alpha > 2.5
-						? 3
-						: alpha > 1.5
-							? 2
-							: alpha > 0.5
-								? 1
-								: 0
+			const mask = alpha > 2.5 ? 3 : alpha > 1.5 ? 2 : alpha > 0.5 ? 1 : 0
 			const or = occupationOverlay[overlayBase]
 			const og = occupationOverlay[overlayBase + 1]
 			const ob = occupationOverlay[overlayBase + 2]

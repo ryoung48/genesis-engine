@@ -87,7 +87,7 @@ Three default worlds (seeds 14963991, 20251107, 77031), counting each connected 
 
 **Label.** Permanent if the swing is under 1 m or under 20% of the depth. Drying if the swing is at least the depth. Seasonal otherwise. In a bowl whose area grows with the square of its depth, a fall of a fifth of the mean depth leaves about 13% of the bed dry, and a fall of the whole mean depth more than half.
 
-**Map and hover.** In Topography a seasonal lake is drawn with stripes in its lake-kind colour over the land around it (the most common topography among the land regions touching the lake shows between the stripes) (slate blue fresh, white salt, the sea's colour brackish); a drying lake has the same stripes at 45% opacity. Lake stripes are as wide as the occupation stripes that share the overlay. Hover adds a "Lake season" row with the label, its high and low water months and its swing, wherever it shows the lake type.
+**Map and hover.** In Topography a seasonal lake keeps its lake-kind colour (slate blue fresh, white salt, the sea's colour brackish) inside a sand ring along its shore. The ring is 0.3 of the mean region spacing wide, or half the lake's widest half-width if that is less. A drying lake's bed is sand, with water left only in the regions more than halfway in from the shore and a wider ring (0.42 of the spacing, or 0.7 of the half-width) around that pool; one with no interior regions keeps water in all of them behind the wider ring. The rings are drawn in the terrain shaders and add no outline, because the coastline and border overlays already outline lakes. Hover adds a "Lake season" row with the label, its high and low water months and its swing, wherever it shows the lake type.
 
 ## River regimes
 
