@@ -58,6 +58,7 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 		setDataVariant,
 		setters,
 		targetTechLevel,
+		worldAge,
 		numPoints,
 		numPlates,
 		jitter,
@@ -162,6 +163,7 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 	const currentParams = useMemo<GenerationParams>(
 		() => ({
 			seed,
+			worldAge,
 			numPoints,
 			numPlates,
 			landDistribution,
@@ -211,6 +213,7 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 		}),
 		[
 			seed,
+			worldAge,
 			numPoints,
 			numPlates,
 			landDistribution,

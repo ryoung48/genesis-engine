@@ -50,6 +50,7 @@ const GEO = {
 	SLAB_CHANGE: 16,
 	SHELF: 32,
 	EPEIRIC: 64,
+	ANORTHOSITE: 128,
 } as const
 
 function create(numCells: number): CrustRaster {

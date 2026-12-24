@@ -1,15 +1,15 @@
 import type { COARSE_PLATES } from "@/model/geography/tectonics/coarse-plates"
+import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
 import type {
 	BoundaryInfo,
 	DistanceFields,
 	GenesisTerrainFeatures,
+	TectonicPlate,
 } from "@/model/geography/tectonics/types"
 import type { ArcCrustRun } from "@/model/geography/terrain/arc-crust/types"
+import type { StampedCrater } from "@/model/geography/terrain/craters/types"
 import type { SphereMesh } from "@/model/mesh/types"
-import type {
-	BuildPresentTectonicsParams,
-	PresentTectonics,
-} from "@/model/pipelines/present-tectonics/types"
+import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type {
 	TerrainProcessingInput,
 	TerrainProcessingResult,
@@ -27,13 +27,23 @@ export interface TectonicPathResult {
 	terrainFeatures: GenesisTerrainFeatures | undefined
 	boundary: BoundaryInfo
 	distFields: DistanceFields
-	arcRun: ArcCrustRun
-	tectonics: BuildPresentTectonicsParams
+	arcRun: ArcCrustRun | undefined
+	plates: TectonicPlate[]
+	plateAssignment: Int32Array
+	quakeShare: number
+	prepareTectonics: () => PresentTectonics
+	scar: (elevation: Float32Array) => StampedCrater[]
+	recordGeology: (params: RecordGeologyParams) => GeologicRecord
+}
+
+export interface RecordGeologyParams {
+	present: PresentTectonics
+	land: Uint8Array
 }
 
 export interface GenerationPreparation {
 	terrain: TerrainProcessingInput
-	tectonics: BuildPresentTectonicsParams
+	prepareTectonics: () => PresentTectonics
 	timings: StageTiming[]
 }
 
@@ -75,10 +85,8 @@ export interface GenerateGenesisWorldParams {
 	onRoutesReady?: (start: RouteStart) => void
 }
 
-export interface RunActivePathParams {
+export interface RunMaturePathParams {
 	mesh: SphereMesh
-	r_plate: Int32Array
-	plateIds: number[]
 	coarse: ReturnType<typeof COARSE_PLATES.generateCoarsePlates>
 	params: GenesisParams
 	pipelineTiming: StageTiming[]

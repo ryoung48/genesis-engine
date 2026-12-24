@@ -205,7 +205,13 @@ describe("present tectonics: plumes and volcano sites", () => {
 				sample,
 				field: world.arcRun!.crust.arcFront,
 			})
-			const counts = { arc: 0, andean: 0, hotspot: 0, landHotspot: 0 }
+			const counts = {
+				arc: 0,
+				andean: 0,
+				hotspot: 0,
+				landHotspot: 0,
+				rift: 0,
+			}
 			for (const site of sites) {
 				counts[site.kind]++
 				if (site.kind === "arc") {

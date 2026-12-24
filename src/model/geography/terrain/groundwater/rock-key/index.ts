@@ -24,6 +24,7 @@ const keys: readonly HydraulicKey[] = [
 	"shield",
 	"greenstone",
 	"ophiolite",
+	"anorthosite",
 ]
 
 const NO_KEY = 255

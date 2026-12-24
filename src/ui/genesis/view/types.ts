@@ -16,6 +16,7 @@ import type { OrgCategorizer } from "@/model/history/earth/organization-categori
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { PersonKey } from "@/model/people/query/types"
+import type { WorldAge } from "@/model/pipelines/types"
 import type {
 	ProceduralHistoryInitial,
 	SerializedGenesisWorld,
@@ -302,6 +303,7 @@ export type WorldGenerationInput = {
 	setDataVariant: (variant: "generated" | "observed") => void
 	setters: Parameters<typeof resetWorldDefaults>[0]
 	targetTechLevel: number
+	worldAge: WorldAge
 	numPoints: number
 	numPlates: number
 	jitter: number

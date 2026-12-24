@@ -9,6 +9,7 @@ export const GALAXY_OVERLAY_PREFS_STORAGE_KEY = "genesis:galaxyOverlayPrefs"
 export const GENERATION_SESSION_STORAGE_KEY = "genesis:generationSession"
 
 export const DEFAULT_WORLD_PARAMS = {
+	worldAge: "mature",
 	numPoints: 204000,
 	jitter: 0.75,
 	numPlates: 80,

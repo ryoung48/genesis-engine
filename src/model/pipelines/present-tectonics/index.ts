@@ -23,12 +23,43 @@ import type {
 	BuildEruptionHistoryParams,
 	BuildPresentTectonicsParams,
 	MarkVolcanoFeaturesParams,
+	PlacedVolcanoes,
+	PlaceVolcanoesParams,
 	PresentTectonics,
 	StampVolcanoesParams,
 	VolcanoStamp,
 } from "@/model/pipelines/present-tectonics/types"
 
 const FRONT_MIN_CELLS = 3
+
+function placeVolcanoes({
+	space,
+	crust,
+	motion,
+	seed,
+	seaAgeMyr,
+	numRegions,
+	leadingSites,
+}: PlaceVolcanoesParams): PlacedVolcanoes {
+	const plumes = PLUMES.build({ space, crust, motion, seed })
+	const sites = VOLCANO_EDIFICES.chooseSupervolcanoes({
+		crust,
+		sites: [
+			...leadingSites(),
+			...VOLCANO_EDIFICES.hotspotSites({ crust, seaAgeMyr }),
+			...VOLCANO_EDIFICES.landHotspotSites({ crust, plumes }),
+		],
+		seed,
+	})
+	const edifices = VOLCANO_EDIFICES.build({
+		space,
+		sites,
+		seed,
+		meshEdgeKm:
+			Math.sqrt((8 * Math.PI) / (Math.sqrt(3) * numRegions)) * space.radiusKm,
+	})
+	return { plumes, sites, edifices }
+}
 
 function build({
 	mesh,
@@ -105,30 +136,21 @@ function build({
 		featureMask: WORLD_SAMPLE.anyBits({ sample, field: featureMask }),
 		arc: simArc,
 	})
-	const plumes = PLUMES.build({ space, crust, motion, seed })
-	const baseSites = [
-		...ARC_SITES.build({
-			space,
-			crust,
-			arcFront: simArc.arcFront,
-			formedAtMyr: simArc.formedAtMyr,
-			seed,
-		}),
-		...VOLCANO_EDIFICES.hotspotSites({ crust, seaAgeMyr: simSeaAge }),
-		...VOLCANO_EDIFICES.landHotspotSites({ crust, plumes }),
-	]
-	const sites = VOLCANO_EDIFICES.chooseSupervolcanoes({
-		crust,
-		sites: baseSites,
-		seed,
-	})
-	const edifices = VOLCANO_EDIFICES.build({
+	const { plumes, sites, edifices } = placeVolcanoes({
 		space,
-		sites,
+		crust,
+		motion,
 		seed,
-		meshEdgeKm:
-			Math.sqrt((8 * Math.PI) / (Math.sqrt(3) * mesh.numRegions)) *
-			planetRadiusKm,
+		seaAgeMyr: simSeaAge,
+		numRegions: mesh.numRegions,
+		leadingSites: () =>
+			ARC_SITES.build({
+				space,
+				crust,
+				arcFront: simArc.arcFront,
+				formedAtMyr: simArc.formedAtMyr,
+				seed,
+			}),
 	})
 	return {
 		simMesh,
@@ -214,7 +236,13 @@ function markVolcanoFeatures({
 			dominantFeature[r] = feature
 		}
 	}
-	const featureOfKind = [0, F.VOLCANIC_ARC, F.VOLCANIC_ARC, F.HOTSPOT_VOLCANO]
+	const featureOfKind = [
+		0,
+		F.VOLCANIC_ARC,
+		F.VOLCANIC_ARC,
+		F.HOTSPOT_VOLCANO,
+		F.EXPANSION_RIDGE,
+	]
 	const { cellOfRegion } = present.sample
 	const { crust } = present
 	for (let r = 0; r < result.addedKm.length; r++) {
@@ -229,6 +257,7 @@ const SETTING_OF_KIND: Record<VolcanoKind, VolcanoSetting> = {
 	andean: "andean",
 	hotspot: "hotspot",
 	landHotspot: "continentalHotspot",
+	rift: "rift",
 }
 
 function eruptionHistory({
@@ -254,4 +283,9 @@ function eruptionHistory({
 	return ERUPTIONS.history({ vents, planetRadiusKm, seed })
 }
 
-export const PRESENT_TECTONICS = { build, stampVolcanoes, eruptionHistory }
+export const PRESENT_TECTONICS = {
+	build,
+	placeVolcanoes,
+	stampVolcanoes,
+	eruptionHistory,
+}
