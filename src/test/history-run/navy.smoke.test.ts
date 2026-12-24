@@ -127,6 +127,15 @@ function regularOutlay(targets: RecruitmentTargets): number {
 
 function port({ nation, body }: { nation: number; body: number }): void {
 	state.provinceWaterBody[nation] = body
+	town(nation)
+}
+
+function town(p: number): void {
+	FIELDS.prov.population.urban.set({
+		state,
+		p,
+		value: Math.max(1_000, state.popUrbanCurrent[p]),
+	})
 }
 
 function rural(roots: number[]): number {
@@ -190,6 +199,37 @@ describe("FR1 naval budget", () => {
 		expect(small.ships).toBe(0)
 		expect(small.uncapped).toBe(none.uncapped)
 		expect(small.professionalShare).toBe(none.professionalShare)
+	})
+
+	it("gives a realm no ports without an urban center on an ocean coast", () => {
+		const nation = seafarer
+		const provinces = STATE.getNationProvinces({ state, root: nation })
+		const coast = provinces.filter((p) => state.provinceWaterBody[p] >= 0)
+		const waterBody = state.provinceWaterBody[coast[0]]
+		const urban = provinces.map((p) => state.popUrbanCurrent[p])
+		const target = RECRUITMENT.realmTargets({ state, nation }).ships
+		const settle = (value: (p: number) => number) => {
+			for (const p of provinces)
+				FIELDS.prov.population.urban.set({ state, p, value: value(p) })
+			return {
+				ports: NAVY.portCount({ state, provinces }),
+				share: NAVY.share({ exposure: NAVY.exposure({ state, nation }) }),
+				ships: RECRUITMENT.realmTargets({ state, nation }).ships,
+				reaches: NAVY.reaches({ state, nation, waterBody }),
+			}
+		}
+		const none = { ports: 0, share: 0, ships: 0, reaches: false }
+		expect(settle((p) => (coast.includes(p) ? 999 : 50_000))).toEqual(none)
+		expect(settle((p) => (p === coast[0] ? 1_000 : 0))).toMatchObject({
+			ports: coast.length,
+			reaches: true,
+		})
+		expect(NAVY.exposure({ state, nation }).ports).toBe(
+			coast.length / provinces.length,
+		)
+		expect(
+			settle((p) => urban[provinces.indexOf(p)]),
+		).toMatchObject({ ports: coast.length, ships: target, reaches: true })
 	})
 
 	it("counts only unrelated and warring neighbours as hostile", () => {
@@ -726,6 +766,8 @@ describe("FR6 realm changes", () => {
 		)
 		const crownProvinces = STATE.getNationProvinces({ state, root: crown })
 		for (const p of crownProvinces) state.provinceWaterBody[p] = 800
+		town(crown)
+		town(child)
 		state.shipsCurrent[crown] = 10.4
 		state.shipsCurrent[child] = 0
 		NAVY.release({ state, from: crown, to: [child] })
@@ -915,8 +957,8 @@ describe("FR8 threat", () => {
 	})
 })
 
-describe("landlocked realms", () => {
-	it("hold no navy at the start or after five years", () => {
+describe("realms without an ocean city", () => {
+	it("hold no navy when landlocked and build none otherwise, at the start and after five years", () => {
 		const { engine } = HISTORY_RUN.createEngine({
 			seed: 14963991,
 			leaderLevel: 3.15,
@@ -934,9 +976,21 @@ describe("landlocked realms", () => {
 			const navies = sovereigns.filter(
 				(nation) => NAVY.ships({ state: engine, nation }) > 0,
 			)
+			const cityless = sovereigns.filter((root) =>
+				STATE.getNationProvinces({ state: engine, root }).every(
+					(p) =>
+						engine.provinceWaterBody[p] < 0 ||
+						engine.popUrbanCurrent[p] < 1_000,
+				),
+			)
 			expect(landlocked.length).toBeGreaterThan(0)
 			expect(navies.length).toBeGreaterThan(0)
 			expect(navies.filter((nation) => landlocked.includes(nation))).toEqual([])
+			expect(cityless.length).toBeGreaterThan(landlocked.length)
+			for (const nation of cityless)
+				expect(RECRUITMENT.realmTargets({ state: engine, nation }).ships).toBe(
+					0,
+				)
 		}
 		census()
 		SIM_ENGINE.simulateUntil({

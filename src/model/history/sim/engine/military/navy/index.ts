@@ -5,7 +5,7 @@ import type {
 	NationParams,
 	NavalExposure,
 	NavalExposureCacheEntry,
-	PortCountParams,
+	PortsParams,
 	ReachParams,
 	ReleaseParams,
 	ShareParams,
@@ -15,6 +15,7 @@ import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MATH } from "@/model/shared/math/core"
+import { SETTLEMENT_TIER } from "@/model/society/economy/settlement-tier"
 
 const NAVAL_SHARE_CAP = 0.35
 const LAND_BORDER_WEIGHT = 1
@@ -35,6 +36,15 @@ function isHostile({ state, nation, other }: NationParams & { other: number }) {
 	return relation === "NONE" || relation === "WAR"
 }
 
+// Without an urban center on an ocean coast a realm can keep no navy, so its
+// other ocean provinces are no ports to it.
+function ports({ state, provinces }: PortsParams): number[] {
+	const coast = provinces.filter((p) => state.provinceWaterBody[p] >= 0)
+	return coast.some((p) => SETTLEMENT_TIER.index(state.popUrbanCurrent[p]) > 0)
+		? coast
+		: []
+}
+
 function exposureOf({
 	state,
 	nation,
@@ -43,11 +53,9 @@ function exposureOf({
 	if (provinces.length === 0) return { ports: 0, hostile: 0 }
 	const inside = new Set(provinces)
 	const former = STATE.getSovereign({ state, p: provinces[0] })
-	let ports = 0
 	let hostile = 0
-	const { provinceAdjOffset, provinceAdjList, provinceWaterBody } = state
+	const { provinceAdjOffset, provinceAdjList } = state
 	for (const p of provinces) {
-		if (provinceWaterBody[p] >= 0) ports++
 		for (let i = provinceAdjOffset[p]; i < provinceAdjOffset[p + 1]; i++) {
 			const neighbor = provinceAdjList[i]
 			if (inside.has(neighbor)) continue
@@ -62,7 +70,7 @@ function exposureOf({
 		}
 	}
 	return {
-		ports: ports / provinces.length,
+		ports: portCount({ state, provinces }) / provinces.length,
 		hostile: hostile / provinces.length,
 	}
 }
@@ -95,16 +103,15 @@ function share({ exposure: { ports, hostile } }: ShareParams): number {
 		: 0
 }
 
-function portCount({ state, provinces }: PortCountParams): number {
-	let count = 0
-	for (const p of provinces) if (state.provinceWaterBody[p] >= 0) count++
-	return count
+function portCount(params: PortsParams): number {
+	return ports(params).length
 }
 
 function reaches({ state, nation, waterBody }: ReachParams): boolean {
-	for (const p of STATE.getNationProvinces({ state, root: nation }))
-		if (state.provinceWaterBody[p] === waterBody) return true
-	return false
+	return ports({
+		state,
+		provinces: STATE.getNationProvinces({ state, root: nation }),
+	}).some((p) => state.provinceWaterBody[p] === waterBody)
 }
 
 function strength({ state, nation }: NationParams): number {
@@ -151,6 +158,7 @@ export const NAVY = {
 	crew,
 	ships,
 	strength,
+	ports,
 	portCount,
 	reaches,
 	clear,
