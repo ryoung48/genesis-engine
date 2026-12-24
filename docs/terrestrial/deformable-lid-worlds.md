@@ -47,8 +47,8 @@ All are in `geography/deformable-lid/deformable-config`. They were tuned by eye 
 
 ## Limits
 
-- Measured on the source picture at 50 km a pixel, against five worlds with the same 20% of land or the default 30% (seeds 77031, 20251107, 2 and 5): folds run 1.036 times their straight length over 2,400 km (1.02 to 1.08 here), and their heading strays 15 degrees (12 to 22). Ground between 1 and 2 km covers 13% of the picture's land (8 to 13% here), and sea deeper than 1 km covers 32% of its sea (28 to 37%). The six largest lands hold 67% of its land (71 to 83%). It has 80 volcanoes (75 to 91).
-- Streaks at sea are less regular than in the picture: neighboring streaks point the same way with a score of 0.36, against 0.51 there. On land it is 0.41 to 0.46 against 0.50.
+- Measured on the source picture at 50 km a pixel, against six worlds with the same 20% of land or the default 30% (seeds 77031, 20251107, 2 and 5): folds run 1.036 times their straight length over 2,400 km (1.02 to 1.08 here), and their heading strays 15 degrees (12 to 22). Ground between 1 and 2 km covers 13% of the picture's land (8 to 13% here), and sea deeper than 1 km covers 32% of its sea (28 to 37%). The six largest lands hold 67% of its land (71 to 83%). It has 80 volcanoes (75 to 91).
+- Streaks at sea are less regular than in the picture: neighboring streaks point the same way with a score of 0.35 to 0.38, against 0.51 there. On land it is 0.41 to 0.46 against 0.50.
 - Coronae are rounder than in the picture, and there are nine to thirteen where it shows about eight.
 - Land comes out within one point of Land Coverage from 20% to 85%. The seas are so shallow that Sea Level acts strongly: on seed 2, 30% of land becomes about 4% at 1.1 and about 81% at 0.9.
 - With Land Concentration full, one mass holds 64 to 78% of the land on four seeds, against 25 to 28% at the default. Size Variety moves the largest from 33% to 43% on average, less than on other kinds, because belts often touch.
