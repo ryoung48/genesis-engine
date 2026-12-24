@@ -156,6 +156,29 @@ function settledWorldAddress({
 		: { kind: "moon", ...body, moonIdx }
 }
 
+function generateSystem({
+	galaxy,
+	systemIndex,
+}: {
+	galaxy: Galaxy
+	systemIndex: number
+}): GalaxySystem {
+	const nationIndex = galaxy.nationAssignment[systemIndex] ?? -1
+	const isCapital = galaxy.nationSeeds.includes(systemIndex)
+	const system = GALAXY_SYSTEMS.generate({
+		galaxySeed: galaxy.seed,
+		systemIndex,
+		nationIndex,
+		isCapital,
+		packed: galaxy,
+	})
+	for (const star of system.stars)
+		for (const body of star.bodies)
+			if (body.isMainWorld)
+				body.population = galaxy.homeworldPopulation[nationIndex]
+	return system
+}
+
 /** Mounts the user-supplied beltoforion.de renderer port (src/ui/genesis/
  * galaxy/renderer/GalaxyRendererThree.ts -- a three.js port of that codebase's
  * rendering layer, see its own doc comment) directly in a React component
@@ -643,13 +666,7 @@ export const PortedGalaxyView: React.FC<{
 		})
 		if (systemIndex < 0 || currentGalaxy.r_edge[systemIndex]) return
 		onOpenSystem(
-			GALAXY_SYSTEMS.generate({
-				galaxySeed: currentGalaxy.seed,
-				systemIndex,
-				nationIndex: currentGalaxy.nationAssignment[systemIndex] ?? -1,
-				isCapital: currentGalaxy.nationSeeds.includes(systemIndex),
-				packed: currentGalaxy,
-			}),
+			generateSystem({ galaxy: currentGalaxy, systemIndex }),
 			settledWorldAddress({ galaxy: currentGalaxy, systemIndex }) ?? {
 				kind: "star",
 				starIndex: 0,
@@ -853,13 +870,7 @@ export const PortedGalaxyView: React.FC<{
 						const currentGalaxy = galaxyRef.current
 						if (!currentGalaxy || !onOpenSystem) return
 						onOpenSystem(
-							GALAXY_SYSTEMS.generate({
-								galaxySeed: currentGalaxy.seed,
-								systemIndex,
-								nationIndex: currentGalaxy.nationAssignment[systemIndex] ?? -1,
-								isCapital: currentGalaxy.nationSeeds.includes(systemIndex),
-								packed: currentGalaxy,
-							}),
+							generateSystem({ galaxy: currentGalaxy, systemIndex }),
 							focus,
 						)
 					}}

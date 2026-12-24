@@ -88,6 +88,8 @@ export interface Galaxy {
 	nationColors: Float32Array
 	/** Settled worlds, homeworlds first -- see GALAXY_COLONIES.place. */
 	colonies: GalaxyColonies
+	/** People on each nation's homeworld, in nation order. */
+	homeworldPopulation: Float64Array
 	/** Off-world settlements -- see GALAXY_STATIONS.place. */
 	stations: GalaxyStations
 	sectorState: SectorState

@@ -17,6 +17,8 @@ function build({
 		worldBody: new Int32Array(count).fill(-1),
 		worldMoon: new Int32Array(count).fill(-1),
 		habitability: new Uint8Array(count),
+		diameterKm: new Float64Array(count),
+		landCoverage: new Float64Array(count),
 		beltStar: new Uint8Array(count),
 		beltBody: new Int32Array(count).fill(-1),
 		beltRating: new Uint8Array(count),
@@ -59,6 +61,8 @@ function build({
 					survey.worldBody[row] = bodyIndex
 					survey.worldMoon[row] = index - 1
 					survey.habitability[row] = habitability
+					survey.diameterKm[row] = world.diameterKm
+					survey.landCoverage[row] = world.landCoverage
 				}
 			}
 	}
