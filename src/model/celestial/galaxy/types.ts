@@ -1,3 +1,4 @@
+import type { GalaxyColonies } from "@/model/celestial/galaxy/colonies/types"
 import type { TechScale } from "@/model/celestial/galaxy/nations/types"
 import type {
 	Colony,
@@ -84,6 +85,8 @@ export interface Galaxy {
 	nationSize: Int32Array
 	/** Interleaved rgb (0-1) per nation. */
 	nationColors: Float32Array
+	/** Settled worlds, homeworlds first -- see GALAXY_COLONIES.place. */
+	colonies: GalaxyColonies
 	sectorState: SectorState
 	/** Culture index per system, -1 for edge/boundary systems -- see
 	 * GALAXY_CULTURES.build (mirrors history/sim's province culture pass). */

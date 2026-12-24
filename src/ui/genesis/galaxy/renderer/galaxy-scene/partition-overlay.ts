@@ -24,6 +24,7 @@ const BORDER_HALF_WIDTH_FRACTION = 0.0018
 const SECTOR_BORDER_HALF_WIDTH_FRACTION = 0.0015
 const SECTOR_DOT_PERIOD_FRACTION = 0.008
 const CAPITAL_MARKER_SIZE_FRACTION = 0.005
+const COLONY_MARKER_SIDES = 12
 // Diagonal culture-blend stripe wavelength, as a fraction of the galaxy's
 // own radius -- one light + one dark band per this much world distance.
 const STRIPE_PERIOD_FRACTION = 0.012
@@ -1144,4 +1145,24 @@ export function buildNationCapitalMarkers(
 		positions.push(x, y - radius, 0, x + radius, y, 0)
 	}
 	return buildLineMarkers({ positions, color: uiPalette.nationCapital })
+}
+
+export function buildColonyMarkers(galaxy: Galaxy): PartitionOverlayResult {
+	const positions: number[] = []
+	const radius = capitalMarkerSize(galaxy)
+	const systems = galaxy.colonies.system.subarray(galaxy.nationSeeds.length)
+	for (const system of systems) {
+		const x = galaxy.r_xy[2 * system]!
+		const y = galaxy.r_xy[2 * system + 1]!
+		for (let side = 0; side < COLONY_MARKER_SIDES; side++)
+			for (const corner of [side, side + 1]) {
+				const angle = (2 * Math.PI * corner) / COLONY_MARKER_SIDES
+				positions.push(
+					x + radius * Math.cos(angle),
+					y + radius * Math.sin(angle),
+					0,
+				)
+			}
+	}
+	return buildLineMarkers({ positions, color: uiPalette.colony })
 }

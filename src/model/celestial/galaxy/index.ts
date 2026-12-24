@@ -1,8 +1,10 @@
+import { GALAXY_COLONIES } from "@/model/celestial/galaxy/colonies"
 import { GALAXY_CULTURES } from "@/model/celestial/galaxy/cultures"
 import { GALAXY_NATIONS } from "@/model/celestial/galaxy/nations"
 import { GALAXY_PACKING } from "@/model/celestial/galaxy/packing"
 import { SECTORS } from "@/model/celestial/galaxy/sectors"
 import type {
+	Colony,
 	RebuildSectorsParams,
 	Sector,
 } from "@/model/celestial/galaxy/sectors/types"
@@ -111,7 +113,26 @@ function spawn(
 		galaxySeed: seed,
 	})
 	timings.push({ stage: "Star tree packing", ms: performance.now() - t0 })
-	const sectorAnchors = SECTORS.seedProvisionalAnchors({
+	t0 = performance.now()
+
+	progressCb?.("Settling colonies...", 90)
+	const colonies = GALAXY_COLONIES.place({
+		galaxySeed: seed,
+		packed: packedStars,
+		ownership: nations.assignment,
+		capitals: nations.seeds,
+		techScale,
+		adjOffset: laneAdjOffset,
+		adjList: laneAdjList,
+	})
+	timings.push({ stage: "Colonies", ms: performance.now() - t0 })
+	const settled: Colony[] = Array.from(colonies.system, (systemId, id) => ({
+		id,
+		empireId: colonies.nation[id]!,
+		systemId,
+	}))
+	const sectorAnchors = SECTORS.seedAnchors({
+		colonies: settled,
 		ownership: nations.assignment,
 		empireCapitals: nations.seeds,
 		laneAdjOffset,
@@ -123,11 +144,14 @@ function spawn(
 		empireId: colony.empireId,
 		capitalColonyId: colony.id,
 		leaderId: null as number | null,
-		core: !colony.provisional,
+		core: colony.id < nations.count,
 	}))
 	const sectorState = SECTORS.rebuild({
 		state: {
-			colonies: sectorAnchors,
+			colonies: [
+				...settled,
+				...sectorAnchors.filter((anchor) => anchor.provisional),
+			],
 			sectors: initialSectors,
 			assignment: new Int32Array(size).fill(-1),
 			nextSectorId: initialSectors.length,
@@ -155,6 +179,7 @@ function spawn(
 			nationSeeds: nations.seeds,
 			nationSize: nations.size,
 			nationColors: nations.colors,
+			colonies,
 			sectorState,
 			cultureAssignment: cultures.assignment,
 			cultureSeeds: cultures.seeds,

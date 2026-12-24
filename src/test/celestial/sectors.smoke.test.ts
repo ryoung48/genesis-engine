@@ -53,15 +53,16 @@ describe("galactic sectors", () => {
 			numSystems: 15,
 		})
 		const params = {
+			colonies: [{ id: 0, empireId: 0, systemId: 0 }],
 			ownership,
 			empireCapitals: Int32Array.of(0),
 			laneAdjOffset,
 			laneAdjList,
 			seed: 42,
 		}
-		const colonies = SECTORS.seedProvisionalAnchors(params)
-		expect(SECTORS.seedProvisionalAnchors(params)).toEqual(colonies)
-		expect(colonies[0]?.provisional).toBe(false)
+		const colonies = SECTORS.seedAnchors(params)
+		expect(SECTORS.seedAnchors(params)).toEqual(colonies)
+		expect(colonies[0]).toEqual({ id: 0, empireId: 0, systemId: 0 })
 		expect(
 			colonies.filter((colony) => colony.provisional).length,
 		).toBeGreaterThan(0)

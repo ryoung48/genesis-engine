@@ -17,6 +17,7 @@ import { GalaxyRenderer } from "@/ui/genesis/galaxy/renderer/GalaxyRendererThree
 import { updateClusterPositions } from "@/ui/genesis/galaxy/renderer/galaxy-scene/cluster"
 import { buildGalaxyLanes } from "@/ui/genesis/galaxy/renderer/galaxy-scene/lanes"
 import {
+	buildColonyMarkers,
 	buildCultureOverlay,
 	buildNationCapitalMarkers,
 	buildNationOverlay,
@@ -126,6 +127,26 @@ function createWorker(
 	return worker
 }
 
+function settledWorldAddress({
+	galaxy,
+	systemIndex,
+}: {
+	galaxy: Galaxy
+	systemIndex: number
+}): OrbitAddress | null {
+	const { colonies } = galaxy
+	const colony = colonies.system.indexOf(systemIndex)
+	if (colony < 0) return null
+	const body = {
+		starIndex: colonies.starIndex[colony]!,
+		bodyIdx: colonies.bodyIndex[colony]!,
+	}
+	const moonIdx = colonies.moonIndex[colony]!
+	return moonIdx < 0
+		? { kind: "body", ...body }
+		: { kind: "moon", ...body, moonIdx }
+}
+
 /** Mounts the user-supplied beltoforion.de renderer port (src/ui/genesis/
  * galaxy/renderer/GalaxyRendererThree.ts -- a three.js port of that codebase's
  * rendering layer, see its own doc comment) directly in a React component
@@ -166,6 +187,9 @@ export const PortedGalaxyView: React.FC<{
 	const sectorMarkersRef = useRef<ReturnType<
 		typeof buildSectorCapitalMarkers
 	> | null>(null)
+	const colonyMarkersRef = useRef<ReturnType<typeof buildColonyMarkers> | null>(
+		null,
+	)
 	const nationMarkersRef = useRef<ReturnType<
 		typeof buildNationCapitalMarkers
 	> | null>(null)
@@ -281,6 +305,11 @@ export const PortedGalaxyView: React.FC<{
 			sectorMarkersRef.current.dispose()
 			sectorMarkersRef.current = null
 		}
+		if (colonyMarkersRef.current) {
+			renderer.scene.remove(colonyMarkersRef.current.group)
+			colonyMarkersRef.current.dispose()
+			colonyMarkersRef.current = null
+		}
 		if (nationMarkersRef.current) {
 			renderer.scene.remove(nationMarkersRef.current.group)
 			nationMarkersRef.current.dispose()
@@ -317,6 +346,9 @@ export const PortedGalaxyView: React.FC<{
 		const sectorMarkers = buildSectorCapitalMarkers(nextGalaxy)
 		renderer.scene.add(sectorMarkers.group)
 		sectorMarkersRef.current = sectorMarkers
+		const colonyMarkers = buildColonyMarkers(nextGalaxy)
+		renderer.scene.add(colonyMarkers.group)
+		colonyMarkersRef.current = colonyMarkers
 		const nationMarkers = buildNationCapitalMarkers(nextGalaxy)
 		renderer.scene.add(nationMarkers.group)
 		nationMarkersRef.current = nationMarkers
@@ -503,6 +535,11 @@ export const PortedGalaxyView: React.FC<{
 				sectorMarkersRef.current.dispose()
 				sectorMarkersRef.current = null
 			}
+			if (colonyMarkersRef.current) {
+				renderer.scene.remove(colonyMarkersRef.current.group)
+				colonyMarkersRef.current.dispose()
+				colonyMarkersRef.current = null
+			}
 			if (nationMarkersRef.current) {
 				renderer.scene.remove(nationMarkersRef.current.group)
 				nationMarkersRef.current.dispose()
@@ -588,7 +625,10 @@ export const PortedGalaxyView: React.FC<{
 				isCapital: currentGalaxy.nationSeeds.includes(systemIndex),
 				packed: currentGalaxy,
 			}),
-			{ kind: "star", starIndex: 0 },
+			settledWorldAddress({ galaxy: currentGalaxy, systemIndex }) ?? {
+				kind: "star",
+				starIndex: 0,
+			},
 		)
 	}
 
@@ -708,9 +748,12 @@ export const PortedGalaxyView: React.FC<{
 			nationMarkersRef.current.group.visible = displayFlags.showCapitalMarkers
 		if (sectorMarkersRef.current)
 			sectorMarkersRef.current.group.visible = displayFlags.showCapitalMarkers
+		if (colonyMarkersRef.current)
+			colonyMarkersRef.current.group.visible = displayFlags.showColonyMarkers
 	}, [
 		galaxy,
 		displayFlags.showCapitalMarkers,
+		displayFlags.showColonyMarkers,
 		displayFlags.showSectorBoundaries,
 	])
 
@@ -830,6 +873,7 @@ export const PortedGalaxyView: React.FC<{
 				<GalaxyMapModeControl
 					mode={mapMode}
 					showCapitalMarkers={displayFlags.showCapitalMarkers}
+					showColonyMarkers={displayFlags.showColonyMarkers}
 					showSectorBoundaries={displayFlags.showSectorBoundaries}
 					onModeChange={handleMapModeChange}
 				/>
