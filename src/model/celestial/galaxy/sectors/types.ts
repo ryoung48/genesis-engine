@@ -71,13 +71,6 @@ export interface SectorDistancesParams {
 	allowed: (systemId: number) => boolean
 }
 
-export interface SystemsWithinReachParams {
-	start: number
-	ownership: Int32Array
-	laneAdjOffset: Int32Array
-	laneAdjList: Int32Array
-}
-
 export interface SectorPriorityParams {
 	sector: Sector
 	other: Sector
