@@ -590,7 +590,6 @@ function* generateGenesisSteps({
 			post.seabed &&
 			post.karst &&
 			post.caveSites &&
-			post.groundwater &&
 			post.surface &&
 			terrainFeatures
 				? LANDFORMS.compute({
@@ -607,13 +606,10 @@ function* generateGenesisSteps({
 						climate: post.climate,
 						rainfall: post.rainfall,
 						rivers: post.rivers,
-						groundwater: post.groundwater,
 						shore: post.shore,
 						seabed: post.seabed,
 						karst: post.karst,
 						caveSites: post.caveSites,
-						tidalRange: post.tidalRange,
-						volcano: post.hazards.volcano,
 						vents: LANDFORMS.vents({
 							sites: presentTectonics.sites,
 							edifices: presentTectonics.edifices,
