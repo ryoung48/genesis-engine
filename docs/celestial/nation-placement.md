@@ -28,4 +28,4 @@ The galaxy panel sets the tech scale. It applies the next time the galaxy is gen
 
 These figures are averages over seeds 1 to 10 with 2,000 systems and the default galaxy shape. The nation count, spacing, reach and expansion spread are design choices made to produce them. They are not drawn from a source.
 
-Colonies follow the same setting. See [colony placement](colony-placement.md).
+Colonies follow the same setting. See [colony placement](colony-placement.md). It also sets each homeworld's tech level. See [homeworld populations](population.md).

@@ -87,6 +87,8 @@ export interface Galaxy {
 	nationColors: Float32Array
 	/** Settled worlds, homeworlds first -- see GALAXY_COLONIES.place. */
 	colonies: GalaxyColonies
+	/** People on each nation's homeworld, in nation order. */
+	homeworldPopulation: Float64Array
 	sectorState: SectorState
 	/** Culture index per system, -1 for edge/boundary systems -- see
 	 * GALAXY_CULTURES.build (mirrors history/sim's province culture pass). */

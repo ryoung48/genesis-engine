@@ -2,6 +2,7 @@ import { GALAXY_COLONIES } from "@/model/celestial/galaxy/colonies"
 import { GALAXY_CULTURES } from "@/model/celestial/galaxy/cultures"
 import { GALAXY_NATIONS } from "@/model/celestial/galaxy/nations"
 import { GALAXY_PACKING } from "@/model/celestial/galaxy/packing"
+import { GALAXY_POPULATION } from "@/model/celestial/galaxy/population"
 import { SECTORS } from "@/model/celestial/galaxy/sectors"
 import type {
 	Colony,
@@ -126,6 +127,16 @@ function spawn(
 		adjList: laneAdjList,
 	})
 	timings.push({ stage: "Colonies", ms: performance.now() - t0 })
+	t0 = performance.now()
+
+	const homeworldPopulation = GALAXY_POPULATION.ofHomeworlds({
+		galaxySeed: seed,
+		packed: packedStars,
+		capitals: nations.seeds,
+		colonies,
+		techScale,
+	})
+	timings.push({ stage: "Homeworld populations", ms: performance.now() - t0 })
 	const settled: Colony[] = Array.from(colonies.system, (systemId, id) => ({
 		id,
 		empireId: colonies.nation[id]!,
@@ -180,6 +191,7 @@ function spawn(
 			nationSize: nations.size,
 			nationColors: nations.colors,
 			colonies,
+			homeworldPopulation,
 			sectorState,
 			cultureAssignment: cultures.assignment,
 			cultureSeeds: cultures.seeds,

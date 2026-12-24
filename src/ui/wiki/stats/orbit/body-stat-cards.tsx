@@ -22,6 +22,7 @@ import type { SliderDef } from "@/ui/genesis/generation/sliders"
 import { techLevelColor } from "@/ui/genesis/shared/colors/tech-level"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 import {
+	formatCompactNumber,
 	formatDistance,
 	formatTemperatureDelta,
 	rgbToCss,
@@ -312,6 +313,7 @@ function buildBodyStats({
 	albedo,
 	biosphere,
 	habitability,
+	population,
 	techLevelEditor,
 	luminositySol,
 	orbitalDistanceAU,
@@ -378,6 +380,8 @@ function buildBodyStats({
 	/** Structurally identical to BiosphereProfile (code + trace) -- see
 	 * OrbitBody's habitability doc. */
 	habitability?: BiosphereProfile
+	// [JUSTIFICATION] Only a galaxy nation's homeworld has a resident population.
+	population?: number
 	// [JUSTIFICATION] Only a procedural world's main world exposes an editable tech level; Earth keeps its TL in the generation controls.
 	techLevelEditor?: StatEntry["editor"]
 	// [JUSTIFICATION] The estimate tooltip needs stellar luminosity and orbital distance.
@@ -567,6 +571,9 @@ function buildBodyStats({
 						valueHelpTarget: "prefix" as const,
 					},
 				]
+			: []),
+		...(population !== undefined
+			? [{ label: "Population", value: formatCompactNumber(population) }]
 			: []),
 		...(biosphere !== undefined
 			? [
@@ -1035,6 +1042,7 @@ export function buildOrbitBodyStats(params: {
 
 		biosphere: body.biosphere,
 		habitability: body.habitability,
+		population: body.population,
 		techLevelEditor,
 		luminositySol: starLuminositySol,
 		orbitalDistanceAU: body.orbitalDistanceAU,
