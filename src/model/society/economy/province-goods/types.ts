@@ -1,5 +1,6 @@
 import type { GenesisDeposits } from "@/model/geography/terrain/deposits/types"
 import type { GenesisLocations } from "@/model/geography/terrain/locations/types"
+import type { WayOfLifeArrays } from "@/model/society/farming/types"
 import type { GenesisProvinces } from "@/model/society/types"
 
 export interface RawGoodsParams {
@@ -38,7 +39,15 @@ export interface ProvinceGoodsParams extends RawGoodsParams {
 	markets: Int32Array
 	seeds: Int32Array
 	r_xyz: Float32Array
+	// [JUSTIFICATION] null where the world has no farming clock: ores then wait
+	// for the tech level of the province's market.
+	wayOfLife: WayOfLifeArrays | null
 }
+
+export type MiningLevelParams = Pick<
+	ProvinceGoodsParams,
+	"markets" | "techLevel" | "leaderLevel" | "wayOfLife"
+>
 
 export interface NearestParams {
 	town: number

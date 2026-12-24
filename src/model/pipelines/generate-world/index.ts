@@ -1078,6 +1078,7 @@ function* generateGenesisSteps({
 							markets,
 							seeds: provinces.seeds,
 							r_xyz: mesh.r_xyz,
+							wayOfLife,
 						})
 						return { markets, goods }
 					},

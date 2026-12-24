@@ -2,6 +2,7 @@ import { DEPOSIT_CONFIG } from "@/model/geography/terrain/deposit-config"
 import { COMMODITIES } from "@/model/geography/terrain/deposits/commodities"
 import { GOODS } from "@/model/society/economy/goods"
 import type {
+	MiningLevelParams,
 	NearestParams,
 	ProvinceGoodsParams,
 	RawGoods,
@@ -183,18 +184,26 @@ function townGoods({
 	return result
 }
 
-// Miners follow trade: a province can dig what the most advanced province of
-// its market can.
+// Farmers and herders dig what the leading provinces can, as they grow any crop
+// the leaders trade: Bronze Age Europe mined copper with villages and no states
+// (O'Brien 2015). Among foragers, miners follow trade: a province digs what the
+// most advanced province of its market can.
 function miningLevel({
 	markets,
 	techLevel,
-}: Pick<ProvinceGoodsParams, "markets" | "techLevel">): Float32Array {
+	leaderLevel,
+	wayOfLife,
+}: MiningLevelParams): Float32Array {
 	const best = new Map<number, number>()
 	markets.forEach((market, p) => {
 		if (market >= 0 && techLevel[p] > (best.get(market) ?? 0))
 			best.set(market, techLevel[p])
 	})
-	return techLevel.map((own, p) => best.get(markets[p]) ?? own)
+	return techLevel.map((own, p) =>
+		wayOfLife && wayOfLife.farm[p] + wayOfLife.herd[p] > wayOfLife.forage[p]
+			? leaderLevel
+			: (best.get(markets[p]) ?? own),
+	)
 }
 
 function assign(params: ProvinceGoodsParams): Int8Array {

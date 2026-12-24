@@ -8,6 +8,7 @@ import { WORLD_CACHE } from "@/test/history-run/world-cache"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 
 const FORAGER_LEVEL = 0.4
+const BRONZE_LEVEL = 1.47
 const DEFAULT_LEVEL = 3.15
 const MODERN_LEVEL = 7.8
 
@@ -57,7 +58,12 @@ function made(good: number): boolean {
 describe("province goods", () => {
 	const worlds = new Map<number, GenesisWorld>()
 	beforeAll(() => {
-		for (const level of [FORAGER_LEVEL, DEFAULT_LEVEL, MODERN_LEVEL])
+		for (const level of [
+			FORAGER_LEVEL,
+			BRONZE_LEVEL,
+			DEFAULT_LEVEL,
+			MODERN_LEVEL,
+		])
 			worlds.set(level, generate(level))
 	}, 300_000)
 
@@ -126,6 +132,17 @@ describe("province goods", () => {
 				} else if (large) expect(population.techLevel[p]).toBeLessThan(0.625)
 			})
 		}
+	})
+
+	it("mines Bronze Age metals", () => {
+		const world = worlds.get(BRONZE_LEVEL)
+		if (!world) throw new Error("No Bronze Age world")
+		const { provinceGoods } = society(world)
+		const makers = (key: string) =>
+			provinceGoods.filter((good) => good === GOODS.byKey(key)).length
+		for (const key of ["copper", "tin_and_lead", "gold_and_silver"])
+			expect(makers(key), key).toBeGreaterThan(0)
+		expect(makers("iron")).toBe(0)
 	})
 
 	it("has only wild and dug goods before farming", () => {

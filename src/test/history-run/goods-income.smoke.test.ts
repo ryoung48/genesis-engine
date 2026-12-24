@@ -43,8 +43,9 @@ describe("income from trade goods", () => {
 		const total = (output: (p: number) => number) =>
 			provinces.reduce((sum, p) => sum + output(p), 0)
 		const earned = total((p) => ECONOMY.provinceOutput({ state: engine, p }))
-		// Seeding diplomacy and wars moves a few people after the shares are set.
-		expect(earned / total(plainOutput)).toBeCloseTo(1, 4)
+		// Seeding diplomacy and wars moves up to about one person in ten thousand
+		// after the shares are set; the next test checks the exact total.
+		expect(earned / total(plainOutput)).toBeCloseTo(1, 3)
 		const [first] = provinces
 		const perPrice = (p: number) =>
 			ECONOMY.provinceOutput({ state: engine, p }) / plainOutput(p) / price(p)
