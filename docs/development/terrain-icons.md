@@ -2,6 +2,14 @@
 
 **Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, dunes and plants over the land, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
 
+## Coast waves
+
+The same switch draws short, slightly wavy pen strokes on the sea along every ocean coast. Lakes have none. The code is `src/ui/genesis/renderer/coast-waves`, and the look is `uiCoastWaves` in `src/ui/components/tokens.ts`.
+
+- The strokes are part of the terrain shader, so they stop exactly at the shore. Each sea vertex holds its distance to the nearest coast, found by passing the nearest coast point from region to region.
+- Stroke size and the width of the band are set in screen pixels. The spacing changes in half-octave steps with zoom, so strokes don't slide while zooming.
+- On the flat map strokes follow the page. On the globe they lie level with the screen, like the upright icons, and are laid out again once the globe has turned far enough for them to look tilted.
+
 ## What each region shows
 
 `src/ui/genesis/shared/terrain-icons` picks one kind of icon per land region, first match wins:

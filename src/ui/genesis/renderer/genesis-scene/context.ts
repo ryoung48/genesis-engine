@@ -102,6 +102,7 @@ export interface GenesisContext {
 	currentMapProjectionLatitudeDeg: number
 	contours: ContourDisplay
 	parchmentVisible: boolean
+	coastWavesVisible: boolean
 	elevationVisible: boolean
 	/** River line materials, recolored by terrain-controller's
 	 * applyWaterMaterialForMode whenever the color mode changes; rebuilt by

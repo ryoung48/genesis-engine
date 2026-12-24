@@ -1,5 +1,6 @@
 ﻿import * as THREE from "three"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import { COAST_WAVES } from "@/ui/genesis/renderer/coast-waves"
 import { CONTOURS } from "@/ui/genesis/renderer/contours"
 import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
 import { LAKE_SHORE_GLSL } from "@/ui/genesis/renderer/lake-shore"
@@ -84,8 +85,11 @@ export function buildTerrainMesh(
 		dithering: true,
 	})
 	const paperStyle = PAPER.uniform(material)
+	const waves = COAST_WAVES.uniforms(material)
 	material.onBeforeCompile = (shader) => {
 		shader.uniforms.uPaperStyle = paperStyle
+		shader.uniforms.uWavePixel = waves.pixel
+		shader.uniforms.uWaveFrame = waves.frame
 		// Normals now come from the geometry's own (properly smoothed)
 		// "normal" attribute — no need to fake one from raw position here.
 		shader.vertexShader = shader.vertexShader.replace(
@@ -96,8 +100,10 @@ export function buildTerrainMesh(
 			varying float vOccMask;
 			varying vec3 vWorldPos;
 			${PAPER.vertexDeclarations}
+			${COAST_WAVES.vertexDeclarations}
 			void main() {
 				vPaper = paper;
+				vShoreDistance = shoreDistance;
 				vOccColor = occColor;
 				vOccMask = occMask;
 				vWorldPos = position;`,
@@ -108,6 +114,7 @@ export function buildTerrainMesh(
 			varying float vOccMask;
 			varying vec3 vWorldPos;
 			${PAPER.fragmentDeclarations}
+			${COAST_WAVES.fragmentDeclarations}
 			${LAKE_SHORE_GLSL}
 			void main() {`,
 		)
@@ -117,6 +124,7 @@ export function buildTerrainMesh(
 			vec3 paperPoint = normalize(vWorldPos);
 			vec3 occupied = paperTint(vOccColor, paperPoint);
 			diffuseColor.rgb = paperSurface(diffuseColor.rgb, paperPoint);
+			diffuseColor.rgb = withGlobeCoastWaves(diffuseColor.rgb, paperPoint);
 			if (vOccMask > 0.5) {
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
@@ -143,7 +151,9 @@ export function buildTerrainMesh(
 		fragmentTarget: "#include <opaque_fragment>",
 		colorExpression: "outgoingLight",
 	})
-	return { mesh: new THREE.Mesh(geometry, material), faceToRegion }
+	const mesh = new THREE.Mesh(geometry, material)
+	mesh.userData.faceSides = contourSides
+	return { mesh, faceToRegion }
 }
 
 export function buildMapMesh(
@@ -217,8 +227,10 @@ export function buildMapMesh(
 			varying vec2 vWorldPos;
 			varying vec2 vLonLat;
 			${PAPER.vertexDeclarations}
+			${COAST_WAVES.vertexDeclarations}
 			void main() {
 				vPaper = paper;
+				vShoreDistance = shoreDistance;
 				vColor = color;
 				vOccColor = occColor;
 				vOccMask = occMask;
@@ -236,6 +248,7 @@ export function buildMapMesh(
 			varying vec2 vWorldPos;
 			varying vec2 vLonLat;
 			${PAPER.fragmentDeclarations}
+			${COAST_WAVES.fragmentDeclarations}
 			void main() {
 				float cosLat = cos(vLonLat.y);
 				vec3 surfaceNormal = vec3(
@@ -245,6 +258,7 @@ export function buildMapMesh(
 				);
 				vec3 light = surfaceLight(sunlightAt(surfaceNormal));
 				vec3 baseColor = paperSurface(vColor, surfaceNormal);
+				baseColor = withMapCoastWaves(baseColor, vWorldPos);
 				vec3 occupied = paperTint(vOccColor, surfaceNormal);
 				vec3 finalColor = baseColor * light;
 				if (vOccMask > 2.5) {
@@ -265,6 +279,9 @@ export function buildMapMesh(
 		`,
 	})
 	material.uniforms.uPaperStyle = PAPER.uniform(material)
+	const waves = COAST_WAVES.uniforms(material)
+	material.uniforms.uWavePixel = waves.pixel
+	material.uniforms.uWaveFrame = waves.frame
 
 	CONTOURS.attach({
 		material,
@@ -278,6 +295,7 @@ export function buildMapMesh(
 	cloneL.position.x = -projection.repeatWidth
 	cloneR.position.x = projection.repeatWidth
 	meshObject.add(cloneL, cloneR)
+	meshObject.userData.faceSides = contourSides
 	meshObject.userData.builtCenterLonDeg = centerLongitudeDeg
 	return {
 		mesh: meshObject,

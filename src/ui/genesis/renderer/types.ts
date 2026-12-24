@@ -763,6 +763,11 @@ export interface ApplyLakeShoresParams {
 	occupationOverlay: Float32Array | null
 }
 
+export interface WorldPerPixelParams {
+	renderer: THREE.WebGLRenderer
+	camera: THREE.Camera
+}
+
 export interface FaceDirectionsParams {
 	geometry: THREE.BufferGeometry
 	face: number

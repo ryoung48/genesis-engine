@@ -75,6 +75,7 @@ export function createGenesisScene(
 		setOccupationOverlay,
 		setContours,
 		setParchmentVisible,
+		setCoastWavesVisible,
 		showTerrainPreview,
 	} = createTerrainController(context, {
 		rebuildOverlays: () => rebuildOverlays(),
@@ -131,6 +132,7 @@ export function createGenesisScene(
 	const { setSiteSymbols } = siteSymbolsController
 
 	const terrainIconsController = createTerrainIconsController(context, {
+		setCoastWavesVisible: (visible) => setCoastWavesVisible(visible),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 	})
 	const { setTerrainIcons } = terrainIconsController

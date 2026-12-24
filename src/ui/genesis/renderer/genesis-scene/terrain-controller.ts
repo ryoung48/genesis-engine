@@ -1,5 +1,6 @@
 import type * as THREE from "three"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import { COAST_WAVES } from "@/ui/genesis/renderer/coast-waves"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
 import { disposeObject3D } from "@/ui/genesis/renderer/disposal"
@@ -9,7 +10,10 @@ import type { SameFloatsParams } from "@/ui/genesis/renderer/genesis-scene/types
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import { applyLakeShores } from "@/ui/genesis/renderer/lake-shore"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
-import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import {
+	createMapProjection,
+	MAP_UNITS_PER_RADIAN,
+} from "@/ui/genesis/renderer/map-projection"
 import {
 	applyFaceRegionColors,
 	applyMapColorModeColors,
@@ -267,6 +271,32 @@ export function createTerrainController(
 		deps.requestRender()
 	}
 
+	function syncCoastWaves() {
+		const { currentWorld: world, coastWavesVisible: visible } = ctx
+		if (!world) return
+		if (ctx.terrainMesh)
+			COAST_WAVES.setVisible({
+				mesh: ctx.terrainMesh,
+				world,
+				worldPerRadian: 1,
+				visible,
+			})
+		if (ctx.mapMesh)
+			COAST_WAVES.setVisible({
+				mesh: ctx.mapMesh,
+				world,
+				worldPerRadian: MAP_UNITS_PER_RADIAN,
+				visible,
+			})
+	}
+
+	function setCoastWavesVisible(visible: boolean) {
+		if (ctx.coastWavesVisible === visible) return
+		ctx.coastWavesVisible = visible
+		syncCoastWaves()
+		deps.requestRender()
+	}
+
 	function showTerrainPreview(prepared: PreparedGeometry) {
 		updateWorld(null)
 		const preview = TERRAIN_PREVIEW.create(prepared)
@@ -306,6 +336,7 @@ export function createTerrainController(
 		ctx.mapFaceToRegion = mapBuild.faceToRegion
 		setContours(ctx.contours)
 		syncPaper()
+		syncCoastWaves()
 		ctx.globeGroup.add(ctx.terrainMesh)
 		ctx.scene.add(ctx.mapMesh)
 		ctx.clouds.mapRotation.copy(
@@ -431,5 +462,6 @@ export function createTerrainController(
 		setOccupationOverlay,
 		setContours,
 		setParchmentVisible,
+		setCoastWavesVisible,
 	}
 }

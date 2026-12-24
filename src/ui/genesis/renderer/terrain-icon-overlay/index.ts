@@ -1,7 +1,10 @@
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
-import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import {
+	createMapProjection,
+	MAP_UNITS_PER_RADIAN,
+} from "@/ui/genesis/renderer/map-projection"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/terrain-geometry"
 import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs"
 import { ICON_LAYOUT } from "@/ui/genesis/renderer/terrain-icon-overlay/layout"
@@ -12,6 +15,7 @@ import type {
 	IconSizeParams,
 	MapIconsParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/types"
+import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
 
 const REFERENCE_PX = 24
@@ -28,7 +32,6 @@ const VOLCANO_PRIORITY = 6
 const RANGE_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
-const MAP_UNITS_PER_RADIAN = 2 / Math.PI
 const VERTEX = `
 attribute vec3 anchor;
 attribute vec2 tile;
@@ -71,26 +74,6 @@ void main() {
 	gl_FragColor = vec4(texel.rgb, ink * vInk * vAlpha);
 	#include <colorspace_fragment>
 }`
-
-function worldPerPixel({
-	renderer,
-	camera,
-}: Pick<IconSizeParams, "renderer" | "camera">): number {
-	const target = renderer.getRenderTarget()
-	const height = target
-		? target.height
-		: renderer.domElement.height / renderer.getPixelRatio()
-	if (camera instanceof THREE.OrthographicCamera)
-		return (camera.top - camera.bottom) / camera.zoom / height
-	if (camera instanceof THREE.PerspectiveCamera)
-		return (
-			(2 *
-				Math.max(camera.position.length() - 1, camera.near) *
-				Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) /
-			height
-		)
-	return 0
-}
 
 function iconSize({ renderer, camera, regionSpacing }: IconSizeParams): number {
 	const natural = REFERENCE_PX * worldPerPixel({ renderer, camera })

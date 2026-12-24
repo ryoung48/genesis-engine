@@ -8,6 +8,7 @@ import type { TerrainIconSites } from "@/ui/genesis/shared/terrain-icons/types"
 
 interface TerrainIconsControllerDeps {
 	updateOverlayVisibility: () => void
+	setCoastWavesVisible: (visible: boolean) => void
 }
 
 export function createTerrainIconsController(
@@ -66,6 +67,7 @@ export function createTerrainIconsController(
 		clear()
 		sites = next
 		rebuild()
+		deps.setCoastWavesVisible(next !== null)
 		deps.updateOverlayVisibility()
 	}
 
