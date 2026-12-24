@@ -1,84 +1,47 @@
-import type { GalaxySystem } from "@/model/celestial/galaxy/systems/types"
-import type { MoonBody, MoonOrbitRange } from "@/model/celestial/moons/types"
-import type { OrbitBody } from "@/model/celestial/orbit-body/types"
-import type { SystemBody } from "@/model/celestial/system/types"
+import { GALAXY_WORLDS } from "@/model/celestial/galaxy/worlds"
+import type { WorldRowParams } from "@/model/celestial/galaxy/worlds/types"
+import type { MoonOrbitRange } from "@/model/celestial/moons/types"
 import type { DistributionChartBucket } from "@/ui/components/composites/DistributionChart"
 import { classificationSwatchColor } from "@/ui/genesis/solar-system/overlay/constants"
 import type {
-	BodyClassificationSelection,
-	ClassifiedBodies,
+	RotationInput,
+	SystemSelection,
+	TiltInput,
+	WorldClassificationSelection,
+	WorldSelection,
 } from "@/ui/wiki/stats/galaxy/types"
 import { habitabilityCategoryLabel } from "@/ui/wiki/stats/orbit/formatters"
 
 const FALLBACK_COLOR = "#94a3b8"
 
-function isGalaxySystem(
-	value: GalaxySystem | OrbitBody | undefined,
-): value is GalaxySystem {
-	return value !== undefined && "stars" in value
+const ABSENT_LEVEL = GALAXY_WORLDS.codes.absentLevel
+
+function knownLevel(code: number): number | undefined {
+	return code === ABSENT_LEVEL ? undefined : code
 }
 
-function collectStarBodies(
-	systems: readonly GalaxySystem[] | readonly SystemBody[],
-): SystemBody[] {
-	if (systems.length === 0 || !isGalaxySystem(systems[0])) {
-		return [...(systems as readonly SystemBody[])]
-	}
-	const galaxySystems = systems as readonly GalaxySystem[]
-	const planets: SystemBody[] = []
-	for (const system of galaxySystems) {
-		for (const star of system.stars) {
-			for (const body of star.bodies) {
-				planets.push(body)
-			}
-		}
-	}
-	return planets
+function isBelt({ worlds, row }: WorldRowParams): boolean {
+	return (
+		GALAXY_WORLDS.codes.group.decode(worlds.group[row]!) === "asteroid belt"
+	)
 }
 
-function collectMoons(
-	systems: readonly GalaxySystem[] | readonly MoonBody[],
-): MoonBody[] {
-	if (systems.length === 0 || !isGalaxySystem(systems[0])) {
-		return [...(systems as readonly MoonBody[])]
-	}
-	const galaxySystems = systems as readonly GalaxySystem[]
-	const moons: MoonBody[] = []
-	for (const system of galaxySystems) {
-		for (const star of system.stars) {
-			for (const body of star.bodies) {
-				for (const moon of body.moons) {
-					if (moon.classification !== "asteroid belt") moons.push(moon)
-				}
-			}
-		}
-	}
-	return moons
+function nonBeltRows({ worlds, rows }: WorldSelection): number[] {
+	return rows.filter((row) => !isBelt({ worlds, row }))
 }
 
-export function collectBodiesByClassification(
-	selection: BodyClassificationSelection,
-): ClassifiedBodies {
-	const planets: SystemBody[] = []
-	const moons: MoonBody[] = []
-	for (const system of selection.systems) {
-		for (const star of system.stars) {
-			for (const body of star.bodies) {
-				if (
-					selection.bodyKind === "planet" &&
-					body.classification === selection.classification
-				)
-					planets.push(body)
-				if (selection.bodyKind === "moon") {
-					for (const moon of body.moons) {
-						if (moon.classification === selection.classification)
-							moons.push(moon)
-					}
-				}
-			}
-		}
-	}
-	return { planets, moons }
+export function rowsByClassification({
+	worlds,
+	rows,
+	bodyKind,
+	classification,
+}: WorldClassificationSelection): number[] {
+	return rows.filter(
+		(row) =>
+			worlds.parent[row]! >= 0 === (bodyKind === "moon") &&
+			GALAXY_WORLDS.codes.classification.decode(worlds.classification[row]!) ===
+				classification,
+	)
 }
 
 const SYSTEM_SIZE_CATEGORIES = [
@@ -89,29 +52,21 @@ const SYSTEM_SIZE_CATEGORIES = [
 	{ label: "40+ bodies", color: "#4c1d95", maximum: Number.POSITIVE_INFINITY },
 ] as const
 
-export function countSystemBodies(system: GalaxySystem): number {
-	let count = 0
-	for (const star of system.stars) {
-		count += star.bodies.length
-		for (const body of star.bodies) count += body.moons.length
-	}
-	return count
-}
-
-function systemSizeCategory(system: GalaxySystem): string {
-	const count = countSystemBodies(system)
+function systemSizeCategory(count: number): string {
 	return (
 		SYSTEM_SIZE_CATEGORIES.find((category) => count <= category.maximum)
 			?.label ?? "40+ bodies"
 	)
 }
 
-export function buildSystemSizeDistribution(
-	systems: readonly GalaxySystem[],
-): DistributionChartBucket[] {
+export function buildSystemSizeDistribution({
+	worlds,
+	systemIndices,
+}: SystemSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		systems,
-		systemSizeCategory,
+		systemIndices,
+		(systemIndex) =>
+			systemSizeCategory(GALAXY_WORLDS.systemCount({ worlds, systemIndex })),
 		(key) => key,
 		(key) =>
 			SYSTEM_SIZE_CATEGORIES.find((category) => category.label === key)
@@ -120,33 +75,6 @@ export function buildSystemSizeDistribution(
 	return SYSTEM_SIZE_CATEGORIES.map((category) =>
 		buckets.find((bucket) => bucket.label === category.label),
 	).filter((bucket): bucket is DistributionChartBucket => bucket !== undefined)
-}
-
-// Planets + moons together, excluding whole asteroid-belt bodies -- the same
-// combined population galaxy-gen's Size/Eccentricity/AxialTilt/Rotation
-// charts draw from (window.galaxy.orbits filtered by group !== "asteroid
-// belt").
-function collectNonBeltBodies(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): OrbitBody[] {
-	if (systems.length === 0 || !isGalaxySystem(systems[0])) {
-		return (systems as readonly OrbitBody[]).filter(
-			(body) => body.group !== "asteroid belt",
-		)
-	}
-	const galaxySystems = systems as readonly GalaxySystem[]
-	const bodies: OrbitBody[] = []
-	for (const system of galaxySystems) {
-		for (const star of system.stars) {
-			for (const body of star.bodies) {
-				if (body.group !== "asteroid belt") bodies.push(body)
-				for (const moon of body.moons) {
-					if (moon.group !== "asteroid belt") bodies.push(moon)
-				}
-			}
-		}
-	}
-	return bodies
 }
 
 function bucketBy<T>(
@@ -170,32 +98,22 @@ function bucketBy<T>(
 		.sort((a, b) => b.count - a.count)
 }
 
-export function buildPlanetClassificationDistribution(
-	systems: readonly GalaxySystem[] | readonly SystemBody[],
-): DistributionChartBucket[] {
-	return buildClassificationDistribution(collectStarBodies(systems))
-}
-
-export function buildClassificationDistribution(
-	bodies: readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildClassificationDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	return bucketBy(
-		bodies,
-		(body) => body.classification,
+		rows,
+		(row) =>
+			GALAXY_WORLDS.codes.classification.decode(worlds.classification[row]!),
 		(key) => key,
 		(key) => classificationSwatchColor(key) ?? FALLBACK_COLOR,
 	)
 }
 
-export function buildMoonClassificationDistribution(
-	systems: readonly GalaxySystem[] | readonly MoonBody[],
-): DistributionChartBucket[] {
-	return buildClassificationDistribution(collectMoons(systems))
-}
-
 // Ported from galaxy-gen's SIZE.colors/label (model/system/orbits/index.ts)
 // -- sizeClass -1 (asteroid belt) never reaches here since
-// collectNonBeltBodies already excludes the whole group.
+// nonBeltRows already excludes the whole group.
 const SIZE_COLOR: Record<number, string> = {
 	[-1]: "#8b4513",
 	0: "#a0522d",
@@ -248,12 +166,13 @@ export function sizeSwatchColor(
 	return SIZE_COLOR[sizeClass] ?? FALLBACK_COLOR
 }
 
-export function buildSizeDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildSizeDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		(body) => body.sizeClass?.toString(),
+		nonBeltRows({ worlds, rows }),
+		(row) => knownLevel(worlds.sizeClass[row]!)?.toString(),
 		(key) => SIZE_LABEL[Number(key)] ?? `Size ${key}`,
 		(key) => SIZE_COLOR[Number(key)] ?? FALLBACK_COLOR,
 	)
@@ -298,12 +217,13 @@ export function eccentricitySwatchColor(eccentricity: number): string {
 	)
 }
 
-export function buildEccentricityDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildEccentricityDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		(body) => eccentricityCategory(body.eccentricity),
+		nonBeltRows({ worlds, rows }),
+		(row) => eccentricityCategory(worlds.eccentricity[row]!),
 		(key) => key,
 		(key) => ECCENTRICITY_COLORS[key] ?? FALLBACK_COLOR,
 	)
@@ -334,9 +254,7 @@ const TILT_COLORS: Record<string, string> = {
 	"Inverted (>135 deg)": "#f06778",
 }
 
-function tiltCategory(
-	body: Pick<OrbitBody, "tideLockStatus" | "axialTiltDeg">,
-): string {
+function tiltCategory(body: TiltInput): string {
 	if (body.tideLockStatus === "1:1" || body.axialTiltDeg < 1)
 		return "Minimal (<1 deg)"
 	const tilt = body.axialTiltDeg
@@ -349,18 +267,23 @@ function tiltCategory(
 	return "Polar (65-90 deg)"
 }
 
-export function axialTiltSwatchColor(
-	body: Pick<OrbitBody, "tideLockStatus" | "axialTiltDeg">,
-): string {
+export function axialTiltSwatchColor(body: TiltInput): string {
 	return TILT_COLORS[tiltCategory(body)] ?? FALLBACK_COLOR
 }
 
-export function buildAxialTiltDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildAxialTiltDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		tiltCategory,
+		nonBeltRows({ worlds, rows }),
+		(row) =>
+			tiltCategory({
+				tideLockStatus: GALAXY_WORLDS.codes.tideLockStatus.decode(
+					worlds.tideLockStatus[row]!,
+				),
+				axialTiltDeg: worlds.axialTiltDeg[row]!,
+			}),
 		(key) => key,
 		(key) => TILT_COLORS[key] ?? FALLBACK_COLOR,
 	)
@@ -385,12 +308,8 @@ const TEMPERATURE_COLORS: Record<string, string> = {
 	"Scorching (>100C)": "#e0524f",
 }
 
-// Mean estimate is stored in Kelvin (OrbitBody.temperatureEstimate) -- bodies
-// without a computed estimate (e.g. skipped-naming bulk pre-generation) are
-// excluded rather than guessed at.
-export function temperatureCategory(body: OrbitBody): string | undefined {
-	const meanK = body.temperatureEstimate?.mean
-	if (meanK === undefined) return undefined
+export function temperatureCategory(meanK: number): string | undefined {
+	if (Number.isNaN(meanK)) return undefined
 	const celsius = meanK - 273.15
 	if (celsius < -50) return "Frozen (<-50C)"
 	if (celsius < 0) return "Cold (-50-0C)"
@@ -399,12 +318,13 @@ export function temperatureCategory(body: OrbitBody): string | undefined {
 	return "Scorching (>100C)"
 }
 
-export function buildTemperatureDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildTemperatureDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		temperatureCategory,
+		nonBeltRows({ worlds, rows }),
+		(row) => temperatureCategory(worlds.temperatureMeanK[row]!),
 		(key) => key,
 		(key) => TEMPERATURE_COLORS[key] ?? FALLBACK_COLOR,
 	)
@@ -444,11 +364,9 @@ const ROTATION_COLORS: Record<string, string> = {
 // tideLock.type: "solar" (locked to the star), "planet" (a moon locked to
 // its parent planet), "lunar" (a planet locked to one of its own moons) --
 // see TideLock's doc in orbit-body/types.ts.
-function rotationCategory(
-	body: Pick<OrbitBody, "tideLockStatus" | "tideLock" | "siderealDayHours">,
-): string {
+function rotationCategory(body: RotationInput): string {
 	if (body.tideLockStatus === "1:1") {
-		const lockType = body.tideLock?.type
+		const lockType = body.tideLockType
 		if (lockType === "solar") return "1:1 Tidal Lock (Star)"
 		if (lockType === "planet") return "1:1 Tidal Lock (Planet)"
 		if (lockType === "lunar") return "1:1 Tidal Lock (Moon)"
@@ -464,18 +382,26 @@ function rotationCategory(
 	return "Long Days (>240h)"
 }
 
-export function rotationSwatchColor(
-	body: Pick<OrbitBody, "tideLockStatus" | "tideLock" | "siderealDayHours">,
-): string {
+export function rotationSwatchColor(body: RotationInput): string {
 	return ROTATION_COLORS[rotationCategory(body)] ?? FALLBACK_COLOR
 }
 
-export function buildRotationDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildRotationDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		rotationCategory,
+		nonBeltRows({ worlds, rows }),
+		(row) =>
+			rotationCategory({
+				tideLockStatus: GALAXY_WORLDS.codes.tideLockStatus.decode(
+					worlds.tideLockStatus[row]!,
+				),
+				tideLockType: GALAXY_WORLDS.codes.tideLockType.decode(
+					worlds.tideLockType[row]!,
+				),
+				siderealDayHours: worlds.siderealDayHours[row]!,
+			}),
 		(key) => key,
 		(key) => ROTATION_COLORS[key] ?? FALLBACK_COLOR,
 	)
@@ -536,20 +462,18 @@ export function atmosphereSwatchColor(
 
 export const ATMOSPHERE_CATEGORIES = Object.values(ATMOSPHERE_LABEL)
 
-export function atmosphereCategory(
-	body: Pick<OrbitBody, "atmosphere">,
-): string | undefined {
-	const code = body.atmosphere?.code
-	if (code === undefined) return undefined
+export function atmosphereCategory(code: number): string | undefined {
+	if (code === ABSENT_LEVEL) return undefined
 	return ATMOSPHERE_LABEL[code] ?? `Code ${code}`
 }
 
-export function buildAtmosphereDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildAtmosphereDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		(body) => body.atmosphere?.code.toString(),
+		nonBeltRows({ worlds, rows }),
+		(row) => knownLevel(worlds.atmosphereCode[row]!)?.toString(),
 		(key) => ATMOSPHERE_LABEL[Number(key)] ?? `Code ${key}`,
 		(key) => ATMOSPHERE_COLOR[Number(key)] ?? FALLBACK_COLOR,
 	)
@@ -598,18 +522,13 @@ export function compositionSwatchColor(
 	return COMPOSITION_COLOR[description] ?? FALLBACK_COLOR
 }
 
-export function compositionCategory(
-	body: Pick<OrbitBody, "density">,
-): string | undefined {
-	return body.density?.description
-}
-
-export function buildCompositionDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildCompositionDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		compositionCategory,
+		nonBeltRows({ worlds, rows }),
+		(row) => GALAXY_WORLDS.codes.composition.decode(worlds.composition[row]!),
 		(key) => key,
 		(key) => COMPOSITION_COLOR[key] ?? FALLBACK_COLOR,
 	)
@@ -666,20 +585,18 @@ export function hydrosphereSwatchColor(
 
 export const HYDROSPHERE_CATEGORIES = Object.values(HYDROSPHERE_LABEL)
 
-export function hydrosphereCategory(
-	body: Pick<OrbitBody, "hydrosphere">,
-): string | undefined {
-	const code = body.hydrosphere?.code
-	if (code === undefined) return undefined
+export function hydrosphereCategory(code: number): string | undefined {
+	if (code === ABSENT_LEVEL) return undefined
 	return HYDROSPHERE_LABEL[code] ?? `Level ${code}`
 }
 
-export function buildHydrosphereDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildHydrosphereDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		(body) => body.hydrosphere?.code.toString(),
+		nonBeltRows({ worlds, rows }),
+		(row) => knownLevel(worlds.hydrosphereCode[row]!)?.toString(),
 		(key) => HYDROSPHERE_LABEL[Number(key)] ?? `Level ${key}`,
 		(key) => HYDROSPHERE_COLOR[Number(key)] ?? FALLBACK_COLOR,
 	)
@@ -718,11 +635,8 @@ const BIOSPHERE_LABEL: Record<number, string> = {
 }
 export const BIOSPHERE_CATEGORIES = Object.values(BIOSPHERE_LABEL)
 
-export function biosphereCategory(
-	body: Pick<OrbitBody, "biosphere">,
-): string | undefined {
-	const code = body.biosphere?.code
-	if (code === undefined) return undefined
+export function biosphereCategory(code: number): string | undefined {
+	if (code === ABSENT_LEVEL) return undefined
 	return BIOSPHERE_LABEL[code] ?? `Code ${code}`
 }
 const BIOSPHERE_COLOR: Record<number, string> = {
@@ -799,34 +713,28 @@ const HABITABILITY_CATEGORY_CODE: Record<string, number> = Object.fromEntries(
 	HABITABILITY_CATEGORIES.map((category) => [category.label, category.code]),
 )
 
-function collectSystemMaxHabitability(
-	systems: readonly GalaxySystem[],
-): number[] {
+function collectSystemMaxHabitability({
+	worlds,
+	systemIndices,
+}: SystemSelection): number[] {
 	const maxes: number[] = []
-	for (const system of systems) {
-		let max: number | undefined
-		for (const star of system.stars) {
-			for (const body of star.bodies) {
-				if (body.group !== "asteroid belt" && body.habitability) {
-					max = Math.max(max ?? -Infinity, body.habitability.code)
-				}
-				for (const moon of body.moons) {
-					if (moon.group !== "asteroid belt" && moon.habitability) {
-						max = Math.max(max ?? -Infinity, moon.habitability.code)
-					}
-				}
-			}
+	for (const systemIndex of systemIndices) {
+		const { start, end } = GALAXY_WORLDS.systemRange({ worlds, systemIndex })
+		let max = ABSENT_LEVEL
+		for (let row = start; row < end; row++) {
+			if (!isBelt({ worlds, row }))
+				max = Math.max(max, worlds.habitabilityCode[row]!)
 		}
-		if (max !== undefined) maxes.push(max)
+		if (max !== ABSENT_LEVEL) maxes.push(max)
 	}
 	return maxes
 }
 
 export function buildSystemHabitabilityDistribution(
-	systems: readonly GalaxySystem[],
+	selection: SystemSelection,
 ): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectSystemMaxHabitability(systems),
+		collectSystemMaxHabitability(selection),
 		(code) => habitabilityCategoryLabel(code),
 		(key) => key,
 		(key) =>
@@ -865,12 +773,13 @@ export function moonOrbitRangeSwatchColor(
 	return MOON_ORBIT_RANGE_COLORS[range] ?? FALLBACK_COLOR
 }
 
-export function buildMoonOrbitRangeDistribution(
-	systems: readonly GalaxySystem[] | readonly MoonBody[],
-): DistributionChartBucket[] {
+export function buildMoonOrbitRangeDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectMoons(systems),
-		(moon) => moon.orbitRange,
+		rows,
+		(row) => GALAXY_WORLDS.codes.orbitRange.decode(worlds.orbitRange[row]!),
 		moonOrbitRangeLabel,
 		(key) => MOON_ORBIT_RANGE_COLORS[key] ?? FALLBACK_COLOR,
 	)
@@ -885,14 +794,16 @@ export function buildMoonOrbitRangeDistribution(
 	)
 }
 
-export function buildMoonCountDistribution(
-	systems: readonly GalaxySystem[] | readonly SystemBody[],
-): DistributionChartBucket[] {
+export function buildMoonCountDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectStarBodies(systems).filter(
-			(body) => body.classification !== "asteroid belt",
-		),
-		(body) => (body.moons.length > 4 ? "5+" : body.moons.length.toString()),
+		nonBeltRows({ worlds, rows }),
+		(row) => {
+			const count = GALAXY_WORLDS.moonCount({ worlds, row })
+			return count > 4 ? "5+" : count.toString()
+		},
 		(key) => `${key} moons`,
 		(key) =>
 			({
@@ -909,12 +820,13 @@ export function buildMoonCountDistribution(
 	)
 }
 
-export function buildBiosphereDistribution(
-	systems: readonly GalaxySystem[] | readonly OrbitBody[],
-): DistributionChartBucket[] {
+export function buildBiosphereDistribution({
+	worlds,
+	rows,
+}: WorldSelection): DistributionChartBucket[] {
 	const buckets = bucketBy(
-		collectNonBeltBodies(systems),
-		(body) => body.biosphere?.code.toString(),
+		nonBeltRows({ worlds, rows }),
+		(row) => knownLevel(worlds.biosphereCode[row]!)?.toString(),
 		(key) => BIOSPHERE_LABEL[Number(key)] ?? `Code ${key}`,
 		(key) => BIOSPHERE_COLOR[Number(key)] ?? BIOSPHERE_OVERFLOW_COLOR,
 	)

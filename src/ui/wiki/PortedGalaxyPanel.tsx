@@ -1,11 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react"
 import type { TechScale } from "@/model/celestial/galaxy/nations/types"
-import type {
-	GalaxyStar,
-	GalaxySystem,
-} from "@/model/celestial/galaxy/systems/types"
-import type { MoonBody } from "@/model/celestial/moons/types"
-import type { SystemBody } from "@/model/celestial/system/types"
+import { GALAXY_WORLDS } from "@/model/celestial/galaxy/worlds"
+import type { PackedWorlds } from "@/model/celestial/galaxy/worlds/types"
 import { DistributionChart } from "@/ui/components/composites/DistributionChart"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { Popover } from "@/ui/components/composites/Popover"
@@ -31,23 +27,21 @@ import {
 	buildAtmosphereDistribution,
 	buildAxialTiltDistribution,
 	buildBiosphereDistribution,
+	buildClassificationDistribution,
 	buildCompositionDistribution,
 	buildEccentricityDistribution,
 	buildHydrosphereDistribution,
-	buildMoonClassificationDistribution,
 	buildMoonCountDistribution,
 	buildMoonOrbitRangeDistribution,
-	buildPlanetClassificationDistribution,
 	buildRotationDistribution,
 	buildSizeDistribution,
 	buildSystemHabitabilityDistribution,
 	buildSystemSizeDistribution,
 	buildTemperatureDistribution,
 	COMPOSITION_CATEGORIES,
-	collectBodiesByClassification,
-	countSystemBodies,
 	HABITABILITY_CATEGORY_LABELS,
 	HYDROSPHERE_CATEGORIES,
+	rowsByClassification,
 	TEMPERATURE_CATEGORIES,
 } from "@/ui/wiki/stats/galaxy/galaxy-body-distributions"
 import {
@@ -59,7 +53,11 @@ import {
 	objectFilterScope,
 } from "@/ui/wiki/system-filter/evaluate-system-filter"
 import { SystemFilterBuilder } from "@/ui/wiki/system-filter/SystemFilterBuilder"
-import type { SystemFilterRoot } from "@/ui/wiki/system-filter/types"
+import type {
+	SystemFilterBodyEntry,
+	SystemFilterBodyPair,
+	SystemFilterRoot,
+} from "@/ui/wiki/system-filter/types"
 
 // The built-in preset table (GalaxyRendererThree.ts's initSimulation) has no
 // names of its own -- these are original descriptive labels picked from
@@ -93,26 +91,6 @@ interface GalaxySystemSearchEntry {
 	stars: GalaxySystemSearchStar[]
 }
 
-interface AdvancedStarFilterMatchInput {
-	star: GalaxyStar
-	filter: SystemFilterRoot
-}
-
-function matchesAdvancedStarFilter({
-	star,
-	filter,
-}: AdvancedStarFilterMatchInput): boolean {
-	return matchesStarFilter({
-		node: filter,
-		star: {
-			spectralClass: star.spectralClass,
-			luminosityClass: star.luminosityClass,
-			proto: star.ageGyr < 0.01 && star.massSol < 8,
-			primordial: star.ageGyr < 0.1,
-		},
-	})
-}
-
 type StarYouthFilter = "all" | "proto" | "primordial"
 type StarCountFilter = "all" | "1" | "2" | "3" | "4+"
 
@@ -135,27 +113,6 @@ const SPECIAL_CIRCUMSTANCE_OPTIONS: SpecialCircumstance[] = [
 	"Co-Orbital Planet",
 ]
 
-interface GalaxyBodyClassificationTemperaturePair {
-	classification: string
-	compositionClass: string | undefined
-	zone: string | undefined
-	temperatureClass: string | undefined
-	hydrosphereClass: string | undefined
-	atmosphereClass: string | undefined
-	breathable: boolean
-	biosphereClass: string | undefined
-	habitabilityClass: string | undefined
-	specialCircumstances: SpecialCircumstance[]
-}
-
-interface GalaxySystemBodySearchEntry {
-	systemIndex: number
-	planetClassifications: string[]
-	moonClassifications: string[]
-	planetClassificationTemperaturePairs: GalaxyBodyClassificationTemperaturePair[]
-	moonClassificationTemperaturePairs: GalaxyBodyClassificationTemperaturePair[]
-}
-
 interface SimpleBodyFilter {
 	classification: string
 	temperature: string
@@ -168,7 +125,7 @@ function matchesSimpleBodyFilter({
 	pair,
 	filter,
 }: {
-	pair: GalaxyBodyClassificationTemperaturePair
+	pair: SystemFilterBodyPair
 	filter: SimpleBodyFilter
 }): boolean {
 	return (
@@ -370,16 +327,14 @@ interface PortedGalaxyPanelProps {
 	 * no climate) for every system up front instead of only on entering one. */
 	pregenerateAllSystems: boolean
 	setPregenerateAllSystems: (v: boolean) => void
-	/** Bodies-only (unnamed) systems from the last generate() that had
-	 * pregenerateAllSystems on -- feeds the body-stat distribution charts
-	 * below. Null before that's ever run for the current galaxy. */
-	pregeneratedSystems: GalaxySystem[] | null
+	// Null until this galaxy is generated with pregenerateAllSystems on.
+	worlds: PackedWorlds | null
 	onGenerate: () => void
 	onClose?: () => void
 	systemSearchEntries: GalaxySystemSearchEntry[]
 	/** [JUSTIFICATION] Planet and moon classifications only exist after the
 	 * user has requested all systems be pre-generated. */
-	systemBodySearchEntries: GalaxySystemBodySearchEntry[] | null
+	systemBodySearchEntries: SystemFilterBodyEntry[] | null
 	advancedFilter: SystemFilterRoot
 	advancedFilterSystemIndices: number[] | null
 	onAdvancedFilterChange: (filter: SystemFilterRoot) => void
@@ -421,7 +376,7 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 	generationProgress,
 	pregenerateAllSystems,
 	setPregenerateAllSystems,
-	pregeneratedSystems,
+	worlds,
 	onGenerate,
 	onClose,
 	systemSearchEntries,
@@ -690,8 +645,10 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 		() =>
 			[
 				...new Set(
-					(systemBodySearchEntries ?? []).flatMap(
-						(entry) => entry.planetClassifications,
+					(systemBodySearchEntries ?? []).flatMap((entry) =>
+						entry.planetClassificationTemperaturePairs.map(
+							(pair) => pair.classification,
+						),
 					),
 				),
 			].sort(),
@@ -701,8 +658,10 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 		() =>
 			[
 				...new Set(
-					(systemBodySearchEntries ?? []).flatMap(
-						(entry) => entry.moonClassifications,
+					(systemBodySearchEntries ?? []).flatMap((entry) =>
+						entry.moonClassificationTemperaturePairs.map(
+							(pair) => pair.classification,
+						),
 					),
 				),
 			].sort(),
@@ -852,17 +811,14 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 					: [],
 			) ?? []
 	const bodyTargets = (systemIndex: number): SystemSearchTarget[] => {
-		const system = pregeneratedSystems?.find(
-			(entry) => entry.systemIndex === systemIndex,
-		)
 		const entry = systemBodySearchEntries?.find(
 			(entry) => entry.systemIndex === systemIndex,
 		)
-		if (!system || !entry) return []
+		if (!worlds || !entry) return []
 		return Array.from(
-			matchingBodyTargets({ node: advancedFilter, system, entry }),
+			matchingBodyTargets({ node: advancedFilter, worlds, entry }),
 			(target) => {
-				const { starIndex, bodyIdx, body } = target
+				const { starIndex, bodyIdx, classification } = target
 				const parent = `Star ${starIndex + 1} · Orbit ${bodyIdx + 1}`
 				return target.kind === "moon"
 					? {
@@ -872,11 +828,11 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 								bodyIdx,
 								moonIdx: target.moonIdx,
 							},
-							label: `${parent} · Moon ${target.moonIdx + 1} · ${body.classification}`,
+							label: `${parent} · Moon ${target.moonIdx + 1} · ${classification}`,
 						}
 					: {
 							address: { kind: "body", starIndex, bodyIdx },
-							label: `${parent} · ${body.classification}`,
+							label: `${parent} · ${classification}`,
 						}
 			},
 		)
@@ -892,13 +848,10 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 		if (advancedFilterSystemIndices !== null) {
 			return {
 				matches: advancedFilterSystemIndices.slice(0, 8).map((systemIndex) => {
-					const system = pregeneratedSystems?.find(
-						(entry) => entry.systemIndex === systemIndex,
-					)
 					return {
 						systemIndex,
-						match: system
-							? `${countSystemBodies(system).toLocaleString()} bodies`
+						match: worlds
+							? `${GALAXY_WORLDS.systemCount({ worlds, systemIndex }).toLocaleString()} bodies`
 							: "Matches active rules",
 					}
 				}),
@@ -908,27 +861,29 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 			}
 		}
 		if (searchTab === "systems") {
-			if (pregeneratedSystems === null)
+			if (worlds === null)
 				return {
 					matches: [],
 					matchingSystemIndices: [],
 					isFiltered: false,
 					total: 0,
 				}
-			const matches = (pregeneratedSystems ?? []).flatMap((system) => {
-				const bodyCount = countSystemBodies(system)
-				const matchesComparator =
-					systemBodyCountComparator === "greaterThan"
-						? bodyCount > systemBodyCount
-						: bodyCount < systemBodyCount
-				if (!matchesComparator) return []
-				return [
-					{
-						systemIndex: system.systemIndex,
-						match: `${bodyCount} bodies`,
-					},
-				]
-			})
+			const matches = GALAXY_WORLDS.systemIndices(worlds).flatMap(
+				(systemIndex) => {
+					const bodyCount = GALAXY_WORLDS.systemCount({ worlds, systemIndex })
+					const matchesComparator =
+						systemBodyCountComparator === "greaterThan"
+							? bodyCount > systemBodyCount
+							: bodyCount < systemBodyCount
+					if (!matchesComparator) return []
+					return [
+						{
+							systemIndex,
+							match: `${bodyCount} bodies`,
+						},
+					]
+				},
+			)
 			return {
 				matches: matches.slice(0, 8),
 				matchingSystemIndices: matches.map((match) => match.systemIndex),
@@ -1073,7 +1028,7 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 		moonSpecialCircumstancesFilter,
 		systemSearchEntries,
 		systemBodySearchEntries,
-		pregeneratedSystems,
+		worlds,
 	])
 	const filteredSystemIndices = useMemo(
 		() => new Set(systemSearchResults.matchingSystemIndices),
@@ -1117,117 +1072,98 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 		advancedFilter,
 	])
 	const bodyDistributions = useMemo(() => {
-		if (!pregeneratedSystems || pregeneratedSystems.length === 0) return null
-		const systems = systemSearchResults.isFiltered
-			? pregeneratedSystems.filter((system) =>
-					filteredSystemIndices.has(system.systemIndex),
+		if (!worlds) return null
+		const generated = GALAXY_WORLDS.systemIndices(worlds)
+		if (generated.length === 0) return null
+		const systemIndices = systemSearchResults.isFiltered
+			? generated.filter((systemIndex) =>
+					filteredSystemIndices.has(systemIndex),
 				)
-			: pregeneratedSystems
-		const stars = systems.flatMap((system) =>
-			system.stars.filter(
-				(star) =>
-					!hasAdvancedStarFilter ||
-					matchesAdvancedStarFilter({ star, filter: advancedFilter }),
-			),
-		)
-		const scopedPlanets = stars.flatMap((star) => star.bodies)
-		const scopedMoons = scopedPlanets
-			.flatMap((body) => body.moons)
-			.filter((moon) => moon.classification !== "asteroid belt")
-		const scopedPlanetSet = new Set(scopedPlanets)
-		const scopedMoonSet = new Set(scopedMoons)
-		const classifiedBodies = bodyClassificationSelections.map((selection) =>
-			collectBodiesByClassification({ systems, ...selection }),
-		)
-		const planets: SystemBody[] = []
-		const moons: MoonBody[] = []
+			: generated
+		const matchesStar = (systemIndex: number, starIndex: number) =>
+			!hasAdvancedStarFilter ||
+			matchesStarFilter({
+				node: advancedFilter,
+				star: systemSearchEntries[systemIndex]!.stars[starIndex]!,
+			})
+		let planets: number[] = []
+		let moons: number[] = []
 		if (hasAdvancedBodyFilter) {
-			for (const system of systems) {
-				const entry = systemBodySearchEntries?.find(
-					(candidate) => candidate.systemIndex === system.systemIndex,
+			for (const entry of systemBodySearchEntries ?? []) {
+				if (
+					systemSearchResults.isFiltered &&
+					!filteredSystemIndices.has(entry.systemIndex)
 				)
-				if (!entry) continue
+					continue
 				for (const target of matchingBodyTargets({
 					node: advancedFilter,
-					system,
+					worlds,
 					entry,
 				})) {
-					const star = system.stars[target.starIndex]!
-					if (
-						hasAdvancedStarFilter &&
-						!matchesAdvancedStarFilter({ star, filter: advancedFilter })
-					)
-						continue
-					if (target.kind === "planet") planets.push(target.body)
-					else moons.push(target.body)
+					if (!matchesStar(entry.systemIndex, target.starIndex)) continue
+					if (target.kind === "planet") planets.push(target.row)
+					else moons.push(target.row)
 				}
 			}
 		} else {
-			if (bodyClassificationSelections.length === 0) {
-				planets.push(...scopedPlanets)
-				moons.push(...scopedMoons)
-			} else {
-				planets.push(
-					...classifiedBodies
-						.flatMap((bodies) => bodies.planets)
-						.filter((body) => scopedPlanetSet.has(body)),
-				)
-				moons.push(
-					...classifiedBodies
-						.flatMap((bodies) => bodies.moons)
-						.filter((moon) => scopedMoonSet.has(moon)),
-				)
+			for (const systemIndex of systemIndices) {
+				const { stars } = systemSearchEntries[systemIndex]!
+				for (let starIndex = 0; starIndex < stars.length; starIndex++) {
+					if (!matchesStar(systemIndex, starIndex)) continue
+					const { start, end } = GALAXY_WORLDS.starRange({
+						worlds,
+						systemIndex,
+						starIndex,
+					})
+					for (let row = start; row < end; row++) {
+						if (worlds.parent[row]! < 0) planets.push(row)
+						else moons.push(row)
+					}
+				}
+			}
+			if (bodyClassificationSelections.length > 0) {
+				const rows = [...planets, ...moons]
+				const selected = (bodyKind: "planet" | "moon") =>
+					bodyClassificationSelections
+						.filter((selection) => selection.bodyKind === bodyKind)
+						.flatMap(({ classification }) =>
+							rowsByClassification({
+								worlds,
+								rows,
+								bodyKind,
+								classification,
+							}),
+						)
+				planets = selected("planet")
+				moons = selected("moon")
 			}
 		}
-		const bodies =
-			hasAdvancedBodyFilter ||
-			hasAdvancedStarFilter ||
-			bodyClassificationSelections.length > 0
-				? [...planets, ...moons]
-				: systems
+		const planetSelection = { worlds, rows: planets }
+		const moonSelection = { worlds, rows: moons }
+		const selection = { worlds, rows: planets.concat(moons) }
 		return {
-			systemSize: buildSystemSizeDistribution(systems),
-			planetClassification: buildPlanetClassificationDistribution(
-				hasAdvancedBodyFilter ||
-					hasAdvancedStarFilter ||
-					bodyClassificationSelections.length > 0
-					? planets
-					: systems,
-			),
-			moonClassification: buildMoonClassificationDistribution(
-				hasAdvancedBodyFilter ||
-					hasAdvancedStarFilter ||
-					bodyClassificationSelections.length > 0
-					? moons
-					: systems,
-			),
-			moonOrbitRange: buildMoonOrbitRangeDistribution(
-				hasAdvancedBodyFilter ||
-					hasAdvancedStarFilter ||
-					bodyClassificationSelections.length > 0
-					? moons
-					: systems,
-			),
-			moonCount: buildMoonCountDistribution(
-				hasAdvancedBodyFilter ||
-					hasAdvancedStarFilter ||
-					bodyClassificationSelections.length > 0
-					? planets
-					: systems,
-			),
-			size: buildSizeDistribution(bodies),
-			eccentricity: buildEccentricityDistribution(bodies),
-			axialTilt: buildAxialTiltDistribution(bodies),
-			rotation: buildRotationDistribution(bodies),
-			atmosphere: buildAtmosphereDistribution(bodies),
-			composition: buildCompositionDistribution(bodies),
-			hydrosphere: buildHydrosphereDistribution(bodies),
-			biosphere: buildBiosphereDistribution(bodies),
-			temperature: buildTemperatureDistribution(bodies),
-			systemHabitability: buildSystemHabitabilityDistribution(systems),
+			systemSize: buildSystemSizeDistribution({ worlds, systemIndices }),
+			planetClassification: buildClassificationDistribution(planetSelection),
+			moonClassification: buildClassificationDistribution(moonSelection),
+			moonOrbitRange: buildMoonOrbitRangeDistribution(moonSelection),
+			moonCount: buildMoonCountDistribution(planetSelection),
+			size: buildSizeDistribution(selection),
+			eccentricity: buildEccentricityDistribution(selection),
+			axialTilt: buildAxialTiltDistribution(selection),
+			rotation: buildRotationDistribution(selection),
+			atmosphere: buildAtmosphereDistribution(selection),
+			composition: buildCompositionDistribution(selection),
+			hydrosphere: buildHydrosphereDistribution(selection),
+			biosphere: buildBiosphereDistribution(selection),
+			temperature: buildTemperatureDistribution(selection),
+			systemHabitability: buildSystemHabitabilityDistribution({
+				worlds,
+				systemIndices,
+			}),
 		}
 	}, [
-		pregeneratedSystems,
+		worlds,
+		systemSearchEntries,
 		systemSearchResults.isFiltered,
 		filteredSystemIndices,
 		bodyClassificationSelections,
@@ -1249,18 +1185,15 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 			.map((systemIndex) => {
 				const match = matchesBySystemIndex.get(systemIndex)
 				if (match) return match
-				const system = pregeneratedSystems?.find(
-					(entry) => entry.systemIndex === systemIndex,
-				)
 				return {
 					systemIndex,
-					match: system
-						? `${countSystemBodies(system).toLocaleString()} bodies`
+					match: worlds
+						? `${GALAXY_WORLDS.systemCount({ worlds, systemIndex }).toLocaleString()} bodies`
 						: "Matches active rules",
 				}
 			})
 	}, [
-		pregeneratedSystems,
+		worlds,
 		searchResultsPage,
 		systemSearchResults.matches,
 		systemSearchResults.matchingSystemIndices,
@@ -1573,7 +1506,7 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 															event.target.value as SystemBodyCountComparator,
 														)
 													}
-													disabled={generating || pregeneratedSystems === null}
+													disabled={generating || worlds === null}
 													aria-label="System body count comparison"
 													className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-slate-400 disabled:bg-slate-100"
 												>
@@ -1594,7 +1527,7 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 															Number.isFinite(count) ? Math.max(0, count) : 0,
 														)
 													}}
-													disabled={generating || pregeneratedSystems === null}
+													disabled={generating || worlds === null}
 													aria-label="System body count"
 													className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-700 outline-none focus:border-slate-400 disabled:bg-slate-100"
 												/>
@@ -1602,7 +1535,7 @@ export const PortedGalaxyPanel: React.FC<PortedGalaxyPanelProps> = ({
 											<p className="text-[10px] text-slate-500">
 												Counts bodies and moons across companion-star systems.
 											</p>
-											{pregeneratedSystems === null ? (
+											{worlds === null ? (
 												<p className="text-[10px] text-slate-500">
 													Generate with “Pre-generate all systems” enabled to
 													search system size.

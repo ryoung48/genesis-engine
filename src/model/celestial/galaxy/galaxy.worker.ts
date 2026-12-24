@@ -1,13 +1,12 @@
 /// <reference lib="webworker" />
 
 import { GALAXY } from "@/model/celestial/galaxy"
-import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
-import type { GalaxySystem } from "@/model/celestial/galaxy/systems/types"
 import type { Galaxy } from "@/model/celestial/galaxy/types"
 import type {
 	GalaxyWorkerRequest,
 	GalaxyWorkerResponse,
 } from "@/model/celestial/galaxy/worker-protocol/types"
+import { GALAXY_WORLDS } from "@/model/celestial/galaxy/worlds"
 
 declare const self: DedicatedWorkerGlobalScope
 
@@ -72,38 +71,16 @@ self.onmessage = (event: MessageEvent<GalaxyWorkerRequest>) => {
 	}
 
 	try {
-		const { galaxy, timings } = GALAXY.spawn(message.params, progressCb)
-		let systems: GalaxySystem[] | undefined
-		if (message.params.pregenerateAllSystems) {
-			systems = []
-			const capitalSystems = new Set(galaxy.nationSeeds)
-			for (
-				let systemIndex = 0;
-				systemIndex < galaxy.numSystems;
-				systemIndex++
-			) {
-				if (galaxy.r_edge[systemIndex]) continue
-				systems.push(
-					GALAXY_SYSTEMS.generate({
-						galaxySeed: galaxy.seed,
-						systemIndex,
-						nationIndex: galaxy.nationAssignment[systemIndex] ?? -1,
-						isCapital: capitalSystems.has(systemIndex),
-						packed: galaxy,
-						skipNaming: true,
-					}),
-				)
-				if (systemIndex % 25 === 0) {
-					progressCb(
-						`Generating systems... (${systemIndex.toLocaleString()}/${galaxy.numSystems.toLocaleString()})`,
-						(systemIndex / galaxy.numSystems) * 100,
-					)
-				}
-			}
-		}
+		const spawned = GALAXY.spawn(message.params, progressCb)
+		const { galaxy, timings } = spawned
+		const worlds = message.params.pregenerateAllSystems ? spawned.worlds : null
+		const transfers = new Set([
+			...buildTransferList(galaxy),
+			...(worlds ? GALAXY_WORLDS.transferables(worlds) : []),
+		])
 		self.postMessage(
-			{ type: "done", galaxy, timings, systems } satisfies GalaxyWorkerResponse,
-			buildTransferList(galaxy),
+			{ type: "done", galaxy, timings, worlds } satisfies GalaxyWorkerResponse,
+			[...transfers],
 		)
 	} catch (error) {
 		const err = error instanceof Error ? error : new Error(String(error))

@@ -1,8 +1,7 @@
-import type { PackedGalaxyStars } from "@/model/celestial/galaxy/systems/types"
+import type { PackedWorlds } from "@/model/celestial/galaxy/worlds/types"
 
 export interface SurveyParams {
-	galaxySeed: number
-	packed: PackedGalaxyStars
+	worlds: PackedWorlds
 	systems: number[]
 	capitals: Int32Array
 }
