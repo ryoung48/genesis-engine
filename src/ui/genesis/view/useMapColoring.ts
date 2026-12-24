@@ -411,6 +411,7 @@ export function useMapColoring(input: MapColoringInput) {
 				worldForDisplay.elevation_km &&
 				populationMode !== "farming" &&
 				populationMode !== "markets" &&
+				populationMode !== "tradeFlows" &&
 				getBaseMapMode(colorMode as ColorMode) === "population"
 				? LAND_STATUS.paintUninhabited({
 						rgb: baseColors,

@@ -102,6 +102,8 @@ import {
 	hasMarketData,
 } from "@/ui/genesis/shared/population-mode-availability"
 import { PROVINCE_SELECTION } from "@/ui/genesis/shared/province-selection"
+import { TRADE_FLOWS } from "@/ui/genesis/shared/trade-flows"
+import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 import { formatDistance } from "@/ui/genesis/shared/ui-format"
 import {
 	SCENE_REBUILD_THROTTLE_MS,
@@ -272,6 +274,7 @@ export const GenesisView: React.FC<{
 		setShowQuakes,
 		setShowLandforms,
 		setTradeGoodsView,
+		setTradeFlowsView,
 		setSolarSystemControlsExpanded,
 		setSolarSystemViewActive,
 		setTerrainView,
@@ -312,6 +315,7 @@ export const GenesisView: React.FC<{
 		showQuakes,
 		showLandforms,
 		tradeGoodsView,
+		tradeFlowsView,
 		solarSystemControlsExpanded,
 		solarSystemViewActive,
 		terrainView,
@@ -1831,10 +1835,27 @@ export const GenesisView: React.FC<{
 		[labelMode, colorMode, nationMode, societyMode],
 	)
 
+	const showTradeFlows =
+		getBaseMapMode(colorMode) === "population" && societyMode === "tradeFlows"
+	const tradeMap = useMemo(
+		() => (showTradeFlows && sceneWorld ? TRADE_FLOWS.build(sceneWorld) : null),
+		[showTradeFlows, sceneWorld],
+	)
+	const tradeFlowsGood = TRADE_GOODS_VIEW.filterIndex(tradeFlowsView)
+	const tradeFlows = useMemo(
+		() =>
+			tradeMap
+				? TRADE_FLOWS.compute({ trade: tradeMap, good: tradeFlowsGood })
+				: null,
+		[tradeMap, tradeFlowsGood],
+	)
+
 	useGenesisSceneSync({
 		getProvinceName,
 		showMarkets:
-			getBaseMapMode(colorMode) === "population" && societyMode === "markets",
+			getBaseMapMode(colorMode) === "population" &&
+			(societyMode === "markets" || societyMode === "tradeFlows"),
+		tradeFlows,
 		sceneRef,
 		worldForDisplay: sceneWorld,
 		history,
@@ -2501,6 +2522,8 @@ export const GenesisView: React.FC<{
 								hoverInfo={hoverInfo}
 								depositsView={depositsView}
 								tradeGoodsView={tradeGoodsView}
+								tradeMap={tradeMap}
+								tradeFlowsGood={tradeFlowsGood}
 								hoverElevationKm={hoverElevationKm}
 								hoverTopography={hoverTopography}
 								hoverCoordinates={hoverCoordinates}
@@ -2654,6 +2677,8 @@ export const GenesisView: React.FC<{
 								setDepositsView={setDepositsView}
 								tradeGoodsView={tradeGoodsView}
 								setTradeGoodsView={setTradeGoodsView}
+								tradeFlowsView={tradeFlowsView}
+								setTradeFlowsView={setTradeFlowsView}
 								showOceanCurrents={showOceanCurrents}
 								setShowOceanCurrents={setShowOceanCurrents}
 								showGrid={showGrid}

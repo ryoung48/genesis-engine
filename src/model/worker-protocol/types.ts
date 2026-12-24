@@ -376,6 +376,9 @@ export interface SerializedGenesisWorld {
 	}
 	// [JUSTIFICATION] Worlds without provinces or nations have no trade goods.
 	locationGoods?: Int8Array
+	// [JUSTIFICATION] Province × good, the part of its people who make it; only
+	// worlds with nations earn income from goods.
+	goodShares?: Float32Array
 	settlementRegions?: Int32Array
 	settlementWaterLandmarks?: Int32Array
 	settlementPortRegions?: Int32Array

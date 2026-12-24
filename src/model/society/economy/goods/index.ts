@@ -9,7 +9,7 @@ import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-go
 const FOREVER = Number.POSITIVE_INFINITY
 const DEFAULTS: Omit<
 	GoodSpec,
-	"key" | "name" | "hex" | "prices" | "minTechLevel"
+	"key" | "freight" | "name" | "hex" | "prices" | "minTechLevel"
 > = {
 	maxTechLevel: FOREVER,
 	labels: [],
@@ -27,6 +27,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "grain",
+		freight: 1,
 		name: "Grain",
 		hex: "#8f8b2e",
 		prices: [[0, 2.5]],
@@ -36,6 +37,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "legumes",
+		freight: 1,
 		name: "Legumes",
 		hex: "#4e9a3a",
 		prices: [[0, 2.1]],
@@ -45,6 +47,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "fruit",
+		freight: 0.75,
 		name: "Fruit",
 		hex: "#d2485a",
 		prices: [[0, 2.1]],
@@ -54,6 +57,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "livestock",
+		freight: 0.45,
 		name: "Livestock",
 		hex: "#7a6a3f",
 		prices: [
@@ -66,6 +70,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "horses",
+		freight: 0.4,
 		name: "Horses",
 		hex: "#7a4e2a",
 		prices: [[0, 3]],
@@ -75,6 +80,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "fish",
+		freight: 1.2,
 		name: "Fish",
 		hex: "#1f6a99",
 		prices: [[0, 2.5]],
@@ -84,6 +90,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "wild_game",
+		freight: 0.75,
 		name: "Wild game",
 		hex: "#7e5a48",
 		prices: [[0, 2.1]],
@@ -93,6 +100,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "honey",
+		freight: 0.45,
 		name: "Honey",
 		hex: "#c4922a",
 		prices: [[0, 2]],
@@ -102,6 +110,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "olives",
+		freight: 0.6,
 		name: "Olives",
 		hex: "#5e7a2c",
 		prices: [[0, 2.1]],
@@ -111,6 +120,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "wine",
+		freight: 0.11,
 		name: "Wine",
 		hex: "#6d1a36",
 		prices: [[0, 2.5]],
@@ -120,6 +130,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "salt",
+		freight: 0.6,
 		name: "Salt",
 		hex: "#5a8fc4",
 		prices: [[0, 3]],
@@ -130,6 +141,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "fur",
+		freight: 0.3,
 		name: "Furs",
 		hex: "#8b7055",
 		prices: [
@@ -142,6 +154,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "wool",
+		freight: 0.6,
 		name: "Wool",
 		hex: "#a9a08c",
 		prices: [
@@ -154,6 +167,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "cotton",
+		freight: 0.6,
 		name: "Cotton",
 		hex: "#7fa79a",
 		prices: [
@@ -166,6 +180,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "fiber_crops",
+		freight: 3,
 		name: "Fiber crops",
 		hex: "#9cb04a",
 		prices: [[0, 2]],
@@ -175,6 +190,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "silk",
+		freight: 0.13,
 		name: "Silk",
 		hex: "#a4243b",
 		prices: [[0, 4]],
@@ -184,6 +200,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "lumber",
+		freight: 1.5,
 		name: "Lumber",
 		hex: "#b58a5e",
 		prices: [[0, 2]],
@@ -193,6 +210,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "stone",
+		freight: 2,
 		name: "Stone",
 		hex: "#5c5246",
 		prices: [[0, 1]],
@@ -202,6 +220,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "marble",
+		freight: 0.67,
 		name: "Marble",
 		hex: "#7d7a8c",
 		prices: [[0, 5]],
@@ -211,6 +230,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "clay",
+		freight: 1,
 		name: "Clay",
 		hex: "#a65e4e",
 		prices: [[0, 0.5]],
@@ -220,6 +240,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "sand",
+		freight: 1.5,
 		name: "Sand",
 		hex: "#c0a46c",
 		prices: [[0, 0.5]],
@@ -229,6 +250,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "alum",
+		freight: 0.33,
 		name: "Alum",
 		hex: "#4f86a8",
 		prices: [[0, 3]],
@@ -238,6 +260,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "copper",
+		freight: 0.52,
 		name: "Copper",
 		hex: "#c2692f",
 		prices: [
@@ -252,6 +275,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "tin",
+		freight: 0.47,
 		name: "Tin",
 		hex: "#6a8594",
 		prices: [[0, 2]],
@@ -262,6 +286,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "lead",
+		freight: 0.47,
 		name: "Lead",
 		hex: "#4a5a8a",
 		prices: [[0, 2]],
@@ -272,6 +297,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "iron",
+		freight: 0.7,
 		name: "Iron",
 		hex: "#3e4448",
 		prices: [
@@ -286,6 +312,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "gold",
+		freight: 0.18,
 		name: "Gold",
 		hex: "#a8800a",
 		prices: [[0, 8]],
@@ -296,6 +323,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "silver",
+		freight: 0.3,
 		name: "Silver",
 		hex: "#96a4c0",
 		prices: [[0, 6]],
@@ -306,6 +334,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "gems",
+		freight: 0.15,
 		name: "Gems",
 		hex: "#0f8593",
 		prices: [[0, 4]],
@@ -316,6 +345,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "pearls",
+		freight: 0.12,
 		name: "Pearls",
 		hex: "#b57c8e",
 		prices: [[0, 4]],
@@ -325,6 +355,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "ivory",
+		freight: 0.06,
 		name: "Ivory",
 		hex: "#d8c7a3",
 		prices: [
@@ -338,6 +369,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "dyes",
+		freight: 0.33,
 		name: "Dyes",
 		hex: "#7e3c9c",
 		prices: [
@@ -350,6 +382,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "incense",
+		freight: 0.22,
 		name: "Incense",
 		hex: "#b5793a",
 		prices: [[0, 2.5]],
@@ -359,6 +392,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "medicaments",
+		freight: 0.22,
 		name: "Medicaments",
 		hex: "#3fa0a0",
 		prices: [[0, 1]],
@@ -368,6 +402,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "spices",
+		freight: 0.18,
 		name: "Spices",
 		hex: "#e0781b",
 		prices: [
@@ -381,6 +416,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "sugar",
+		freight: 0.38,
 		name: "Sugar",
 		hex: "#e6d9b8",
 		prices: [
@@ -393,6 +429,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "tea",
+		freight: 0.21,
 		name: "Tea",
 		hex: "#1f5c3a",
 		prices: [
@@ -405,6 +442,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "coffee",
+		freight: 0.21,
 		name: "Coffee",
 		hex: "#3a2318",
 		prices: [
@@ -418,6 +456,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "cocoa",
+		freight: 0.21,
 		name: "Cocoa",
 		hex: "#6e4128",
 		prices: [[0, 4]],
@@ -427,6 +466,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "tobacco",
+		freight: 0.5,
 		name: "Tobacco",
 		hex: "#4f6b3a",
 		prices: [
@@ -439,6 +479,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "coal",
+		freight: 0.22,
 		name: "Coal",
 		hex: "#22232a",
 		prices: [
@@ -452,6 +493,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "petroleum",
+		freight: 0.26,
 		name: "Petroleum",
 		hex: "#1e9664",
 		prices: [
@@ -465,6 +507,7 @@ const RAW: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "rubber",
+		freight: 0.21,
 		name: "Rubber",
 		hex: "#5b4a6b",
 		prices: [[0, 3]],
@@ -479,6 +522,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "tar",
+		freight: 0.6,
 		name: "Tar",
 		hex: "#6c6c6c",
 		prices: [[0, 2]],
@@ -488,6 +532,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "tools",
+		freight: 0.22,
 		name: "Tools",
 		hex: "#88887a",
 		prices: [[0, 3]],
@@ -497,6 +542,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "pottery",
+		freight: 1,
 		name: "Pottery",
 		hex: "#c1440e",
 		prices: [[0, 1]],
@@ -506,6 +552,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "masonry",
+		freight: 1,
 		name: "Masonry",
 		hex: "#b2b2b2",
 		prices: [[0, 1]],
@@ -515,6 +562,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "leather",
+		freight: 0.2,
 		name: "Leather",
 		hex: "#964218",
 		prices: [[0, 3]],
@@ -524,6 +572,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "weaponry",
+		freight: 0.23,
 		name: "Weaponry",
 		hex: "#425e6c",
 		prices: [[0, 3]],
@@ -533,6 +582,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "beer",
+		freight: 0.2,
 		name: "Beer",
 		hex: "#fbb117",
 		prices: [[0, 2]],
@@ -542,6 +592,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "cloth",
+		freight: 0.15,
 		name: "Cloth",
 		hex: "#e8e69c",
 		prices: [[0, 3]],
@@ -551,6 +602,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "furniture",
+		freight: 0.33,
 		name: "Furniture",
 		hex: "#965e18",
 		prices: [[0, 3]],
@@ -560,6 +612,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "jewelry",
+		freight: 0.14,
 		name: "Jewelry",
 		hex: "#81d8d0",
 		prices: [[0, 5]],
@@ -573,6 +626,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "fine_cloth",
+		freight: 0.08,
 		name: "Fine cloth",
 		hex: "#bd21ec",
 		prices: [[0, 6]],
@@ -586,6 +640,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "naval_supplies",
+		freight: 0.27,
 		name: "Naval supplies",
 		hex: "#5e5018",
 		prices: [
@@ -602,6 +657,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "lacquerware",
+		freight: 0.1,
 		name: "Lacquerware",
 		hex: "#c01826",
 		prices: [[0, 5]],
@@ -612,6 +668,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "paper",
+		freight: 0.22,
 		name: "Paper",
 		hex: "#f5f5dc",
 		prices: [[0, 3.5]],
@@ -621,6 +678,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "books",
+		freight: 0.09,
 		name: "Books",
 		hex: "#dcb27a",
 		prices: [[0, 3]],
@@ -631,6 +689,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "glass",
+		freight: 0.6,
 		name: "Glass",
 		hex: "#a0c8e8",
 		prices: [[0, 3]],
@@ -640,6 +699,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "porcelain",
+		freight: 0.27,
 		name: "Porcelain",
 		hex: "#e8f0ff",
 		prices: [
@@ -653,6 +713,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "liquor",
+		freight: 0.13,
 		name: "Liquor",
 		hex: "#8a0303",
 		prices: [[0, 2.5]],
@@ -663,6 +724,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "artillery",
+		freight: 0.45,
 		name: "Artillery",
 		hex: "#26506c",
 		prices: [[0, 4]],
@@ -673,6 +735,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "steel",
+		freight: 0.35,
 		name: "Steel",
 		hex: "#7a7ab2",
 		prices: [[0, 3.75]],
@@ -682,6 +745,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "machinery",
+		freight: 0.23,
 		name: "Machinery",
 		hex: "#dc5e42",
 		prices: [[0, 4.5]],
@@ -691,6 +755,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "chemicals",
+		freight: 0.33,
 		name: "Chemicals",
 		hex: "#9acd32",
 		prices: [[0, 3]],
@@ -700,6 +765,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "vehicles",
+		freight: 0.23,
 		name: "Vehicles",
 		hex: "#ea3434",
 		prices: [[0, 7.5]],
@@ -709,6 +775,7 @@ const MADE: readonly GoodSpec[] = [
 	{
 		...DEFAULTS,
 		key: "electronics",
+		freight: 0.1,
 		name: "Electronics",
 		hex: "#7b5cff",
 		prices: [[0, 5.6]],

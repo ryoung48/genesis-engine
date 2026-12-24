@@ -147,6 +147,12 @@ export function createOverlayVisibilityController(
 			if (ctx.mapMesh)
 				ctx.mapMigrationRoutes.position.copy(ctx.mapMesh.position)
 		}
+		if (ctx.globeTradeFlows)
+			ctx.globeTradeFlows.visible = ctx.currentViewMode === "globe"
+		if (ctx.mapTradeFlows) {
+			ctx.mapTradeFlows.visible = showMap
+			if (ctx.mapMesh) ctx.mapTradeFlows.position.copy(ctx.mapMesh.position)
+		}
 		if (ctx.globeNationLabels)
 			ctx.globeNationLabels.visible =
 				(ctx.labelMode.nations ||

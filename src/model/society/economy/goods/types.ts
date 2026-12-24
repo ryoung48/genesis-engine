@@ -17,6 +17,8 @@ export interface GoodSpec {
 	ores: readonly CommodityId[]
 	// Materials a town needs, one of each group; empty for raw goods.
 	inputs: readonly (readonly string[])[]
+	// Carriage cost over value, against grain's.
+	freight: number
 	// A craft only great cities make.
 	rare: boolean
 	// A craft that needs an ocean coast.

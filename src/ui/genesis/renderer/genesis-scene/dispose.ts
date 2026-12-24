@@ -67,6 +67,8 @@ export function createDisposeController(
 		disposeGroup(ctx.scene, ctx.mapInfrastructure)
 		disposeGroup(ctx.globeGroup, ctx.globeMigrationRoutes)
 		disposeGroup(ctx.scene, ctx.mapMigrationRoutes)
+		disposeGroup(ctx.globeGroup, ctx.globeTradeFlows)
+		disposeGroup(ctx.scene, ctx.mapTradeFlows)
 		disposeGroup(ctx.globeGroup, ctx.globeNationLabels)
 		disposeGroup(ctx.scene, ctx.mapNationLabels)
 		disposeGroup(ctx.globeGroup, ctx.globeOrgLabel)

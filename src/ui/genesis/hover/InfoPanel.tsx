@@ -95,6 +95,8 @@ import { supportsOceanClimate } from "@/ui/genesis/shared/ocean-climate"
 import { getRainfallSeasonality } from "@/ui/genesis/shared/rainfall-seasonality"
 import { getHeadcounts } from "@/ui/genesis/shared/region-colors"
 import { basinColor } from "@/ui/genesis/shared/region-colors/palette"
+import { TRADE_FLOWS } from "@/ui/genesis/shared/trade-flows"
+import type { TradeMap } from "@/ui/genesis/shared/trade-flows/types"
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 import {
@@ -183,6 +185,8 @@ interface InfoPanelProps {
 	unitSystem: UnitSystem
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
+	tradeMap: TradeMap | null
+	tradeFlowsGood: number | null
 	world: SerializedGenesisWorld | null
 	hoverCardRef: React.RefObject<HTMLDivElement | null>
 	getProvinceName?: (provinceId: number) => string
@@ -267,6 +271,8 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	unitSystem,
 	depositsView,
 	tradeGoodsView,
+	tradeMap,
+	tradeFlowsGood,
 	selectedTimeMs,
 	world,
 	hoverCardRef,
@@ -460,12 +466,22 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 		getProvinceName?.(id) ?? `Province ${id}`
 	const modeEntries = !showPopulation
 		? []
-		: populationMode === "markets"
-			? buildMarketDisplayData({
-					world,
-					hoverProvince,
-					getProvinceName: provinceNameForDisplay,
-				})
+		: populationMode === "markets" || populationMode === "tradeFlows"
+			? [
+					...buildMarketDisplayData({
+						world,
+						hoverProvince,
+						getProvinceName: provinceNameForDisplay,
+					}),
+					...(tradeMap && hoverProvince !== null
+						? TRADE_FLOWS.hover({
+								trade: tradeMap,
+								province: hoverProvince,
+								good: tradeFlowsGood,
+								getProvinceName: provinceNameForDisplay,
+							})
+						: []),
+				]
 			: populationMode === "farming" || populationMode === "wayOfLife"
 				? buildFarmingDisplayData({
 						populationMode,
