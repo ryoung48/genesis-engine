@@ -86,6 +86,18 @@ Percent of state-held land
 
 Measured from the [Earth data with colonies as separate tags](distribution-history.md#colonies-as-separate-tags): the area of owned, non-wasteland provinces held by a colony or chartered company, over all such area, on 1 January of the year (1.9.1701 and 28.7.1914 for those two). Procedural provinces are about equal in area, so area is the comparable measure. Self-governing dominions have their own tags and are not counted. The 1836 dip follows American independence. What colonies do to culture is in [colonial cultures](../population/colonial-cultures.md).
 
+### Former colonial land
+
+Independent realms whose capital was once a colony, in percent of state-held land, and the older states' part of that land.
+
+| Leading TL | 4.66 | 5.64 | 5.93 | 6.2 | 6.56 | 7.08 | 7.8 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| Year | 1701 | 1836 | 1876 | 1914 | 1939 | 1975 | 2025 |
+| Former colonies | 0 | 23 | 30 | 35 | 35 | 61 | 64 |
+| Of which Old World | | 4 | 3 | 5 | 7 | 44 | 46 |
+
+Measured from the same data and dates by `python scripts/measure-eu4-colonies.py`: a realm counts whole when a colony or chartered company held its capital province at any earlier date, so the United States and Canada count with all their land. Self-governing dominions count here. The 1701 value is 0.2, rounded to 0.
+
 ### Tribal types
 
 Percent within each family
@@ -229,6 +241,19 @@ The budget is split between the two groups. Every step colonizes the first realm
 | 6.2 | 97 |
 
 The Earth data's Old World share of newly colonised provinces, counting each province's first colonisation: 20% before 1650, 30% for 1650-1759, 72% for 1760-1869 and 97% from 1870. The colony boundaries behind these tables are estimates.
+
+#### Former colonies
+
+Independent realms that were once colonies are chosen in the same step, right after the live colonies, which they never change. `COLONIAL.assignColonialRelations` writes their colonizer to `formerColonizer`. They are ordinary realms: they keep the government they already had, have no overlord and start with no tie to their colonizer. Only their [cultures](../population/colonial-cultures.md) and religion remember the settlers.
+
+The budget is the [former colonial share](#former-colonial-land), split between newest and older states by its Old World row. Ranking, coastal and inland rules are those of live colonies, with these differences:
+
+- **Colonizers** are the potential colonizers among the older states. A former colony never has colonies or former colonies of its own.
+- **Targets** are all other realms, including large ones that could have been colonizers. Live colonies, their overlords and tribal realms are left out.
+- **Tech.** A realm on the newest land may be as advanced as its old colonizer or more, as the United States is. Older states must still have the lower capital tech.
+- **Borders.** A former colony may not share a land border with its own colonizer, but may border other colonizers.
+
+A share that a group cannot fill stays empty.
 
 ### Capital tech adjustment
 

@@ -74,8 +74,9 @@ describe("colonial cultures", () => {
 		expect(Array.from(forkParents)).toEqual([0])
 		expect(cultures.count).toBe(fork + 1)
 		expect(cultures.assignment[FIRST]).toBe(fork)
-		expect(cultures.blendSecondary?.[FIRST]).toBe(1)
-		expect(cultures.blendWeight?.[FIRST]).toBeCloseTo(1 - share[FIRST], 6)
+		expect(cultures.blendSecondary?.[FIRST]).toBe(-1)
+		expect(cultures.blendWeight?.[FIRST]).toBe(0)
+		expect(diagnostics.minorityCulture[FIRST]).toBe(1)
 		expect(result.diagnostics.settlerHome[FIRST]).toBe(0)
 		expect(heritages.assignment[fork]).toBe(heritages.assignment[0])
 		expect(cultures.languageSeeds?.[fork]).toBe(cultures.languageSeeds?.[0])
@@ -92,8 +93,11 @@ describe("colonial cultures", () => {
 		expect(share[FIRST]).toBeLessThan(0.02)
 		expect(result.cultures.count).toBe(params.cultures.count)
 		expect(result.cultures.assignment).toEqual(params.cultures.assignment)
-		expect(result.cultures.blendSecondary?.[FIRST]).toBe(0)
-		expect(result.cultures.blendWeight?.[FIRST]).toBe(share[FIRST])
+		params.cultures.blendSecondary?.fill(1, 0, FIRST).fill(0, FIRST)
+		expect(COLONIAL_CULTURE.settle(params)?.cultures.blendSecondary).toEqual(
+			params.cultures.blendSecondary,
+		)
+		expect(result.diagnostics.minorityCulture[FIRST]).toBe(0)
 		expect(result.diagnostics.settlerHome[FIRST]).toBe(-1)
 		checkConsistent({ params, ...result })
 	})
@@ -109,7 +113,8 @@ describe("colonial cultures", () => {
 		expect(result.cultures.assignment[FIRST]).toBe(0)
 		const minority = build([{ provinces: 5, isolation: 0, density: 1 }]).result
 		expect(minority.cultures.assignment[FIRST]).toBe(1)
-		expect(minority.cultures.blendSecondary?.[FIRST]).toBe(0)
+		expect(minority.cultures.blendSecondary?.[FIRST]).toBe(-1)
+		expect(minority.diagnostics.minorityCulture[FIRST]).toBe(0)
 		checkConsistent({ params, ...result })
 	})
 

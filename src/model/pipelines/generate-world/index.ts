@@ -686,6 +686,7 @@ function* generateGenesisSteps({
 	const infrastructureTiming: StageTiming[] = []
 	const { nations, landmarks } = provinceSociety
 	const colonyRoot = new Int32Array(nations?.count ?? 0).fill(-1)
+	const formerColonizer = new Int32Array(nations?.count ?? 0).fill(-1)
 	const urbanization = TIMING.measure({
 		stage: "urbanization",
 		timings: infrastructureTiming,
@@ -774,11 +775,18 @@ function* generateGenesisSteps({
 					olderColonyShare: GOVERNMENT_TABLES.olderColonialShare({
 						leadingTechLevel: params.targetTechLevel,
 					}),
+					formerFraction: GOVERNMENT_TABLES.formerColonyFraction({
+						leadingTechLevel: params.targetTechLevel,
+					}),
+					olderFormerShare: GOVERNMENT_TABLES.olderFormerShare({
+						leadingTechLevel: params.targetTechLevel,
+					}),
 					newestLandShare: COLONIAL.newestLandShare({ leaderLevel }),
 					contactYear: population.contactYear,
 					arrivalYear: population.arrivalYear,
 					nationColonizer: nations.nationColonizer,
 					governmentType: nations.governmentType,
+					formerColonizer,
 					colonyRoot,
 					techLevel: population.techLevel,
 					waterAccess,
@@ -820,7 +828,12 @@ function* generateGenesisSteps({
 						COLONIAL_CULTURE.settle({
 							cultures: nativeCultures,
 							heritages: nativeHeritages,
-							nations: { ...nations, nationColonizer },
+							nations: {
+								...nations,
+								nationColonizer: nationColonizer.map((colonizer, nation) =>
+									colonizer >= 0 ? colonizer : formerColonizer[nation],
+								),
+							},
 							colonyRoot,
 							contactYear,
 							arrivalYear,

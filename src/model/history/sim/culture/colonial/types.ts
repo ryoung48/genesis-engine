@@ -7,6 +7,7 @@ export interface SettleColonialCulturesParams {
 	nations: {
 		seeds: ArrayLike<number>
 		assignment: Int32Array
+		// The colonizer of each colony and former colony, else -1.
 		nationColonizer: Int32Array
 	}
 	// Per nation, the coastal colony an inland colony grew from, else -1.
@@ -40,6 +41,8 @@ export interface ColonialDiagnostics {
 	settlerShare: Float32Array
 	// Per province with a settler majority, the colonizer's capital, else -1.
 	settlerHome: Int32Array
+	// Per province with settlers, the culture that is not the majority, else -1.
+	minorityCulture: Int32Array
 	groups: ColonyGroup[]
 }
 
@@ -72,6 +75,7 @@ export interface SettledAssignment {
 	blendSecondary: Int32Array
 	blendWeight: Float32Array
 	settlerHome: Int32Array
+	minorityCulture: Int32Array
 }
 
 export interface CultureSeedsParams {

@@ -40,6 +40,20 @@ const colonial: ShareTable<"colonial"> = {
 	rows: [[0], [0.2], [14], [19], [11], [14], [27], [29], [4], [1]],
 }
 
+// Share of state-held land in independent realms whose capital was once a colony.
+const former: ShareTable<"former"> = {
+	columns: ["former"],
+	anchors: [4.66, 5.64, 5.93, 6.2, 6.56, 7.08, 7.8],
+	rows: [[0], [23], [30], [35], [35], [61], [64]],
+}
+
+// Share of that land in older states rather than the newest ones.
+const olderFormer: ShareTable<"older"> = {
+	columns: ["older"],
+	anchors: [5.64, 6.56, 7.08, 7.8],
+	rows: [[4], [7], [44], [46]],
+}
+
 // Share of the colonial land taken from older states rather than the newest ones.
 const olderColonies: ShareTable<"older"> = {
 	columns: ["older"],
@@ -172,6 +186,14 @@ function olderColonialShare({ leadingTechLevel }: LeadingTechParams): number {
 	return lookup({ table: olderColonies, leadingTechLevel })[0].share / 100
 }
 
+function formerColonyFraction({ leadingTechLevel }: LeadingTechParams): number {
+	return lookup({ table: former, leadingTechLevel })[0].share / 100
+}
+
+function olderFormerShare({ leadingTechLevel }: LeadingTechParams): number {
+	return lookup({ table: olderFormer, leadingTechLevel })[0].share / 100
+}
+
 function typeShares({ family, leadingTechLevel }: FamilyTypeSharesParams) {
 	return lookup({ table: types[family], leadingTechLevel })
 }
@@ -184,5 +206,7 @@ export const GOVERNMENT_TABLES = {
 	familyShares,
 	colonialFraction,
 	olderColonialShare,
+	formerColonyFraction,
+	olderFormerShare,
 	typeShares,
 }

@@ -161,17 +161,22 @@ function assignSettlers({
 		blendSecondary: blendSecondary.slice(),
 		blendWeight: blendWeight.slice(),
 		settlerHome: new Int32Array(cultures.assignment.length).fill(-1),
+		minorityCulture: new Int32Array(cultures.assignment.length).fill(-1),
 	}
 	for (const { provinces, culture, colonizer } of groups)
 		for (const province of provinces) {
 			const native = cultures.assignment[province]
 			const share = settlerShare[province]
 			if (share <= 0 || native < 0 || native === culture) continue
-			const takeover = share > TAKEOVER_SHARE
-			settled.assignment[province] = takeover ? culture : native
-			settled.blendSecondary[province] = takeover ? native : culture
-			settled.blendWeight[province] = takeover ? 1 - share : share
-			if (takeover) settled.settlerHome[province] = nations.seeds[colonizer]
+			if (share <= TAKEOVER_SHARE) {
+				settled.minorityCulture[province] = culture
+				continue
+			}
+			settled.assignment[province] = culture
+			settled.minorityCulture[province] = native
+			settled.blendSecondary[province] = -1
+			settled.blendWeight[province] = 0
+			settled.settlerHome[province] = nations.seeds[colonizer]
 		}
 	return settled
 }
@@ -274,10 +279,11 @@ function settle(params: SettleColonialCulturesParams): ColonialCultures | null {
 		group.forked = true
 	})
 	const settled = assignSettlers({ params, settlerShare, groups })
+	const { settlerHome, minorityCulture } = settled
 	return {
 		...rebuildPartitions({ params, settled, forks, forkParents }),
 		forkParents,
-		diagnostics: { settlerShare, settlerHome: settled.settlerHome, groups },
+		diagnostics: { settlerShare, settlerHome, minorityCulture, groups },
 	}
 }
 
