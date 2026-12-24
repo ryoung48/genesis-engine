@@ -107,6 +107,10 @@ export const TERRAIN_FEATURE_COLORS: Record<number, [number, number, number]> =
 		[TERRAIN_FEATURES.genesisTerrainFeature.ANORTHOSITE_HIGHLAND]: [
 			0.86, 0.82, 0.72,
 		],
+		[TERRAIN_FEATURES.genesisTerrainFeature.VOLCANIC_HIGHLAND]: [
+			0.62, 0.34, 0.2,
+		],
+		[TERRAIN_FEATURES.genesisTerrainFeature.CORONA]: [0.3, 0.62, 0.6],
 	}
 
 export const TOPOGRAPHY_COLORS: Record<number, [number, number, number]> = {

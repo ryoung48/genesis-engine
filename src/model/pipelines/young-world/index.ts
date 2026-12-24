@@ -1,4 +1,3 @@
-import type { PlateFronts } from "@/model/geography/tectonics/plate-fronts/types"
 import type { PlateMotion } from "@/model/geography/tectonics/plate-motion/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
@@ -6,7 +5,6 @@ import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import type { BoundaryInfo } from "@/model/geography/tectonics/types"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import type { StampedCrater } from "@/model/geography/terrain/craters/types"
-import { HEIGHT_SCALE } from "@/model/geography/terrain/height-scale"
 import { YOUNG_CRUST } from "@/model/geography/young/crust"
 import { HIGHLANDS } from "@/model/geography/young/highlands"
 import { IMPACTS } from "@/model/geography/young/impacts"
@@ -14,6 +12,7 @@ import { RIFT_BELT } from "@/model/geography/young/rift-belt"
 import { YOUNG_VENTS } from "@/model/geography/young/vents"
 import { YOUNG_CONFIG } from "@/model/geography/young/young-config"
 import type { TectonicPathResult } from "@/model/pipelines/generate-world/types"
+import { LID_WORLD } from "@/model/pipelines/lid-world"
 import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type {
@@ -27,31 +26,6 @@ import { UNITS } from "@/model/shared/units"
 
 const LID = 0
 const FEATURE = TERRAIN_FEATURES.genesisTerrainFeature
-const DEFAULT_MAX_ELEVATION_M = 6000
-const NO_FRONTS: PlateFronts = {
-	edges: {
-		count: 0,
-		cellA: new Int32Array(0),
-		cellB: new Int32Array(0),
-		plateA: new Int32Array(0),
-		plateB: new Int32Array(0),
-		closingCmYr: new Float32Array(0),
-		alongCmYr: new Float32Array(0),
-		overA: new Uint8Array(0),
-	},
-	subduction: [],
-	ridge: [],
-	collision: [],
-	rift: [],
-	transform: [],
-}
-
-function scales(plan: YoungPlan) {
-	return {
-		maxElevKm: (plan.params.maxElevation ?? DEFAULT_MAX_ELEVATION_M) / 1000,
-		maxDepthKm: UNITS.getMaxOceanDepthKm(),
-	}
-}
 
 function riftBoundary({ plan, elevation }: RiftBoundaryParams): BoundaryInfo {
 	const { mesh, belt } = plan
@@ -105,39 +79,18 @@ function prepareTectonics(plan: YoungPlan): PresentTectonics {
 			YOUNG_VENTS.sites({ space, seed: params.seed, belt, basins }),
 	})
 	YOUNG_CRUST.calmPlumes({ crust })
-	return {
+	return LID_WORLD.present({
 		simMesh,
 		sample,
-		motion,
-		fronts: NO_FRONTS,
-		simFronts: [],
 		space,
 		crust,
-		belts: { footprint: new Uint8Array(crust.numCells), reports: [] },
-		past: {
-			events: [],
-			terraneAge: new Map(),
-			seamKm: new Float32Array(crust.numCells),
-			cores: 0,
-		},
-		record: null,
-		...volcanoes,
-		volcano: null,
-	}
+		motion,
+		volcanoes,
+	})
 }
 
-function scar({
-	plan,
-	elevation,
-	featureMask,
-	dominantFeature,
-	dominantMagnitude,
-}: ScarYoungParams): StampedCrater[] {
+function scar({ plan, heightKm, mark }: ScarYoungParams): StampedCrater[] {
 	const { mesh, params, belt, inlandKm, basins, craters } = plan
-	const scale = scales(plan)
-	const heightKm = Float32Array.from(elevation, (elev) =>
-		HEIGHT_SCALE.elevToHeightKm({ elev, ...scale }),
-	)
 	const eroded = heightKm.slice()
 	const raised = RIFT_BELT.raise({ mesh, belt, seed: params.seed, heightKm })
 	const before = heightKm.slice()
@@ -149,26 +102,7 @@ function scar({
 		basins,
 		craters,
 	})
-	const mark = ({
-		region,
-		feature,
-		magnitude,
-	}: {
-		region: number
-		feature: number
-		magnitude: number
-	}) => {
-		featureMask[region] |= 1 << (feature - 1)
-		if (magnitude <= dominantMagnitude[region]) return
-		dominantMagnitude[region] = magnitude
-		dominantFeature[region] = feature
-	}
 	for (let r = 0; r < mesh.numRegions; r++) {
-		if (heightKm[r] !== eroded[r])
-			elevation[r] = HEIGHT_SCALE.heightKmToElev({
-				heightKm: heightKm[r],
-				...scale,
-			})
 		if (inlandKm[r] > YOUNG_CONFIG.crust.highlandFromKm)
 			mark({
 				region: r,
@@ -211,7 +145,7 @@ function run({
 				landDistribution: params.landDistribution,
 				continentSizeVariety: params.continentSizeVariety,
 				roughness: params.roughness,
-				maxElevKm: (params.maxElevation ?? DEFAULT_MAX_ELEVATION_M) / 1000,
+				maxElevKm: LID_WORLD.heightRange(params).maxElevKm,
 			}),
 	})
 	onProgress?.("highlands", 16)
@@ -233,45 +167,24 @@ function run({
 					seed,
 					inlandKm,
 					basins: planned,
+					rain: YOUNG_CONFIG.rain,
 				}),
 			}
 		},
 	})
 	onProgress?.("impact-plan", 29)
 	const plan: YoungPlan = { mesh, params, inlandKm, belt, basins, craters }
-	const scale = scales(plan)
-	const elevation = Float32Array.from(heightKm, (km) =>
-		HEIGHT_SCALE.heightKmToElev({ heightKm: km, ...scale }),
-	)
-	const n = mesh.numRegions
-	const featureMask = new Uint32Array(n)
-	const dominantFeature = new Uint8Array(n)
-	const dominantMagnitude = new Float32Array(n)
-	return {
-		plates: [],
-		plateAssignment: new Int32Array(n).fill(-1),
-		elevation,
-		terrainFeatures: { featureMask, dominantFeature, dominantMagnitude },
-		boundary: riftBoundary({ plan, elevation }),
-		distFields: SYNTHETIC_PLATES.computeSimpleDistanceFields({
-			mesh,
-			elevation,
-			planetRadiusKm: params.planetRadiusKm,
-		}),
-		arcRun: undefined,
+	return LID_WORLD.path({
+		mesh,
+		params,
+		heightKm,
+		boundary: (elevation) => riftBoundary({ plan, elevation }),
 		quakeShare: YOUNG_CONFIG.rift.quakeShare,
 		prepareTectonics: () => prepareTectonics(plan),
-		scar: (surface) =>
-			scar({
-				plan,
-				elevation: surface,
-				featureMask,
-				dominantFeature,
-				dominantMagnitude,
-			}),
+		scar: (surface) => scar({ plan, ...surface }),
 		recordGeology: ({ present, land }) =>
 			YOUNG_CRUST.record({ crust: present.crust, land }),
-	}
+	})
 }
 
 export const YOUNG_WORLD = { run }

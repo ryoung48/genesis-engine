@@ -1,5 +1,7 @@
+import { SWELLS } from "@/model/geography/lid/swells"
+
 export const YOUNG_CONFIG = {
-	referenceRadiusKm: 6371,
+	referenceRadiusKm: SWELLS.earthKm,
 	featureFloor: 0.05,
 	outline: {
 		maxSwells: 12,
@@ -63,9 +65,8 @@ export const YOUNG_CONFIG = {
 		crustShare: 0.4,
 		quakeShare: 0.1,
 	},
+	rain: { count: 800, diameterKm: [190, 1500], freshest: 1 },
 	craters: {
-		count: 800,
-		diameterKm: [190, 1500],
 		sizeSlope: 1.55,
 		minMeshEdges: 3.5,
 		highlandFromKm: -150,

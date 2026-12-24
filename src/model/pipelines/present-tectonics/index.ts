@@ -26,6 +26,7 @@ import type {
 	PlacedVolcanoes,
 	PlaceVolcanoesParams,
 	PresentTectonics,
+	RaiseVolcanoesParams,
 	StampVolcanoesParams,
 	VolcanoStamp,
 } from "@/model/pipelines/present-tectonics/types"
@@ -42,13 +43,31 @@ function placeVolcanoes({
 	leadingSites,
 }: PlaceVolcanoesParams): PlacedVolcanoes {
 	const plumes = PLUMES.build({ space, crust, motion, seed })
-	const sites = VOLCANO_EDIFICES.chooseSupervolcanoes({
+	return raiseVolcanoes({
+		space,
 		crust,
+		plumes,
 		sites: [
 			...leadingSites(),
 			...VOLCANO_EDIFICES.hotspotSites({ crust, seaAgeMyr }),
 			...VOLCANO_EDIFICES.landHotspotSites({ crust, plumes }),
 		],
+		seed,
+		numRegions,
+	})
+}
+
+function raiseVolcanoes({
+	space,
+	crust,
+	plumes,
+	sites: candidates,
+	seed,
+	numRegions,
+}: RaiseVolcanoesParams): PlacedVolcanoes {
+	const sites = VOLCANO_EDIFICES.chooseSupervolcanoes({
+		crust,
+		sites: candidates,
 		seed,
 	})
 	const edifices = VOLCANO_EDIFICES.build({
@@ -286,6 +305,7 @@ function eruptionHistory({
 export const PRESENT_TECTONICS = {
 	build,
 	placeVolcanoes,
+	raiseVolcanoes,
 	stampVolcanoes,
 	eruptionHistory,
 }

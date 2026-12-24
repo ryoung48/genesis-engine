@@ -58,6 +58,15 @@ export type PlacedVolcanoes = Pick<
 	"plumes" | "sites" | "edifices"
 >
 
+export interface RaiseVolcanoesParams
+	extends Pick<
+		PlaceVolcanoesParams,
+		"space" | "crust" | "seed" | "numRegions"
+	> {
+	plumes: PlumeRecord
+	sites: VolcanoSite[]
+}
+
 export interface StampVolcanoesParams {
 	present: PresentTectonics
 	mesh: SphereMesh

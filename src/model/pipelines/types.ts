@@ -89,7 +89,7 @@ export type TerrainSnapshot = {
 	elevation_km: Float32Array
 }
 
-export type WorldAge = "mature" | "young"
+export type WorldAge = "mature" | "young" | "dripPlume"
 
 export interface GenesisParams {
 	seed: number
