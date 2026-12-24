@@ -150,6 +150,8 @@ export interface OverlayControlsProps {
 	hasLandforms: boolean
 	showLandforms: boolean
 	setShowLandforms: (v: boolean) => void
+	showTerrainIcons: boolean
+	setShowTerrainIcons: (v: boolean) => void
 	showHolySites: boolean
 	setShowHolySites: (v: boolean) => void
 	exportWidthPreset: ExportWidthPreset

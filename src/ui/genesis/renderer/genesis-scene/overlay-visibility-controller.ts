@@ -94,6 +94,12 @@ export function createOverlayVisibilityController(
 			ctx.mapSiteSymbols.visible = showMap
 			if (ctx.mapMesh) ctx.mapSiteSymbols.position.copy(ctx.mapMesh.position)
 		}
+		if (ctx.globeTerrainIcons)
+			ctx.globeTerrainIcons.visible = ctx.currentViewMode === "globe"
+		if (ctx.mapTerrainIcons) {
+			ctx.mapTerrainIcons.visible = showMap
+			if (ctx.mapMesh) ctx.mapTerrainIcons.position.copy(ctx.mapMesh.position)
+		}
 		if (ctx.globeRivers)
 			ctx.globeRivers.visible =
 				ctx.riversVisible && ctx.currentViewMode === "globe"

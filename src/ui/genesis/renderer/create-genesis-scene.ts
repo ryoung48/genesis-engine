@@ -22,6 +22,7 @@ import { createRiversWindController } from "@/ui/genesis/renderer/genesis-scene/
 import { createSettlementsController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/settlements"
 import { createSiteSymbolsController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/site-symbols"
 import { createSolarTerminatorController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/solar-terminator"
+import { createTerrainIconsController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/terrain-icons"
 import { createWaterSymbolsController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/water-symbols"
 import { createOverlayVisibilityController } from "@/ui/genesis/renderer/genesis-scene/overlay-visibility-controller"
 import { buildGenesisSceneSetup } from "@/ui/genesis/renderer/genesis-scene/scene-setup"
@@ -127,6 +128,11 @@ export function createGenesisScene(
 		rebuildOverlays: () => rebuildOverlays(),
 	})
 	const { setSiteSymbols } = siteSymbolsController
+
+	const terrainIconsController = createTerrainIconsController(context, {
+		updateOverlayVisibility: () => updateOverlayVisibility(),
+	})
+	const { setTerrainIcons } = terrainIconsController
 
 	const orgLabelPools = createNationLabelPools()
 
@@ -310,6 +316,7 @@ export function createGenesisScene(
 			rebuildWindArrows: () => riversWindController.rebuildWindArrows(),
 			rebuildWaterSymbols: () => waterSymbolsController.rebuild(),
 			rebuildSiteSymbols: () => siteSymbolsController.rebuild(),
+			rebuildTerrainIcons: () => terrainIconsController.rebuild(),
 			rebuildRivers: () => riversWindController.rebuildRivers(),
 			applyWaterMaterialForMode: (mode) => applyWaterMaterialForMode(mode),
 			rebuildNationBorders: () => rebuildNationBorders(),
@@ -425,6 +432,7 @@ export function createGenesisScene(
 			canvas.removeEventListener("dblclick", handleSolarSystemDoubleClick)
 		},
 		disposeLabelPools: () => labelsController.disposePools(),
+		disposeTerrainIcons: () => terrainIconsController.dispose(),
 		orgLabelPools,
 	})
 
@@ -498,6 +506,7 @@ export function createGenesisScene(
 		setWindArrows,
 		setWaterSymbols,
 		setSiteSymbols,
+		setTerrainIcons,
 		setRivers,
 		setRiversVisible,
 		setRealmBorders,

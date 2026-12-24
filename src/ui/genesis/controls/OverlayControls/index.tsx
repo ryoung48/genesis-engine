@@ -152,6 +152,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	hasLandforms,
 	showLandforms,
 	setShowLandforms,
+	showTerrainIcons,
+	setShowTerrainIcons,
 	exportWidthPreset,
 	setExportWidthPreset,
 	exportCenterLongitude,
@@ -319,6 +321,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											hasLandforms={hasLandforms}
 											showLandforms={showLandforms}
 											setShowLandforms={setShowLandforms}
+											showTerrainIcons={showTerrainIcons}
+											setShowTerrainIcons={setShowTerrainIcons}
 											hasTidalRange={hasTidalRisk}
 											hasKarst={hasKarst}
 											hasDeposits={hasDeposits}

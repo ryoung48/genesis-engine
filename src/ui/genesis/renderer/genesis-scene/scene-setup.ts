@@ -271,6 +271,8 @@ export function buildGenesisSceneSetup(
 		globeSiteSymbols: null,
 		mapSiteSymbols: null,
 		siteSymbolSet: null,
+		globeTerrainIcons: null,
+		mapTerrainIcons: null,
 		globeWindArrows: null,
 		mapWindArrows: null,
 		windArrowData: null,

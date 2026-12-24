@@ -15,6 +15,7 @@ export interface OverlayAggregatorControllerDeps {
 	rebuildWindArrows: () => void
 	rebuildWaterSymbols: () => void
 	rebuildSiteSymbols: () => void
+	rebuildTerrainIcons: () => void
 	rebuildRivers: () => void
 	applyWaterMaterialForMode: (mode: ColorMode) => void
 	rebuildNationBorders: () => void
@@ -117,6 +118,7 @@ export function createOverlayAggregatorController(
 		deps.rebuildWindArrows()
 		deps.rebuildWaterSymbols()
 		deps.rebuildSiteSymbols()
+		deps.rebuildTerrainIcons()
 		deps.rebuildRivers()
 		deps.applyWaterMaterialForMode(ctx.currentColorMode)
 		deps.rebuildNationBorders()

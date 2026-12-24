@@ -160,6 +160,9 @@ export function useOverlayState(input: OverlayStateInput) {
 	const [showLandforms, setShowLandforms] = useState(
 		initialViewPrefs.showLandforms,
 	)
+	const [showTerrainIcons, setShowTerrainIcons] = useState(
+		initialViewPrefs.showTerrainIcons,
+	)
 	const [showHolySites, setShowHolySites] = useState(
 		initialViewPrefs.showHolySites,
 	)
@@ -289,6 +292,7 @@ export function useOverlayState(input: OverlayStateInput) {
 			showHolySites,
 			showQuakes,
 			showLandforms,
+			showTerrainIcons,
 			depositsView,
 			tradeGoodsView,
 			tradeFlowsView,
@@ -393,6 +397,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		showHolySites,
 		showQuakes,
 		showLandforms,
+		showTerrainIcons,
 		depositsView,
 		tradeGoodsView,
 		tradeFlowsView,
@@ -490,6 +495,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowHolySites,
 		setShowQuakes,
 		setShowLandforms,
+		setShowTerrainIcons,
 		setDepositsView,
 		setTradeGoodsView,
 		setTradeFlowsView,
@@ -531,6 +537,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		showHolySites,
 		showQuakes,
 		showLandforms,
+		showTerrainIcons,
 		depositsView,
 		tradeGoodsView,
 		tradeFlowsView,

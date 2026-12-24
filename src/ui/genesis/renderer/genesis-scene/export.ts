@@ -45,6 +45,7 @@ export function createExportController(
 			ctx.mapGrid,
 			ctx.mapSolarTerminator,
 			ctx.mapRivers,
+			ctx.mapTerrainIcons,
 			ctx.mapMeasureLine,
 			ctx.mapMeasureDots,
 			ctx.mapRealmBorders,
@@ -74,6 +75,7 @@ export function createExportController(
 			{ object: ctx.atmosMesh, visible: false },
 			{ object: ctx.globeGrid, visible: false },
 			{ object: ctx.globeRivers, visible: false },
+			{ object: ctx.globeTerrainIcons, visible: false },
 			{ object: ctx.globeNationBorders, visible: false },
 			{ object: ctx.globeSelectedProvinceBorder, visible: false },
 			{ object: ctx.globeMeasureLine, visible: false },
@@ -99,6 +101,7 @@ export function createExportController(
 				visible: ctx.solarTerminatorVisible,
 			},
 			{ object: ctx.mapRivers, visible: ctx.riversVisible },
+			{ object: ctx.mapTerrainIcons, visible: true },
 			{
 				object: ctx.mapNationBorders,
 				visible: ctx.nationBordersVisible,

@@ -27,6 +27,7 @@ import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { TerrainIconSites } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
 	OrbitAddress,
@@ -419,6 +420,7 @@ export interface GenesisScene {
 	setWindArrows(data: WindArrowData | null): void
 	setWaterSymbols(data: DotSymbolData | null): void
 	setSiteSymbols(set: SiteSymbolSet | null): void
+	setTerrainIcons(sites: TerrainIconSites | null): void
 	setMoonOrbitOverlay(
 		moons: MoonBody[] | null,
 		planetRadiusKm: number,

@@ -1,0 +1,318 @@
+import { PASTA } from "@/model/climate/classification/pasta"
+import { CLASSIFICATION } from "@/model/geography/terrain/classification"
+import { OASES } from "@/model/geography/terrain/groundwater/oases"
+import { ROCKS } from "@/model/geography/terrain/rocks"
+import { HASH } from "@/model/shared/random/hash"
+import { uiTerrainIcons } from "@/ui/components/tokens"
+import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
+import type {
+	BuildTerrainIconSitesParams,
+	ClimatePlants,
+	IconAtParams,
+	SiteIcon,
+	TerrainIconKind,
+	TerrainIconSites,
+} from "@/ui/genesis/shared/terrain-icons/types"
+
+const KINDS: readonly TerrainIconKind[] = [
+	"mountain",
+	"snowPeak",
+	"hill",
+	"dune",
+	"stones",
+	"rainforest",
+	"palm",
+	"acacia",
+	"baobab",
+	"laurel",
+	"oak",
+	"redwood",
+	"spruce",
+	"larch",
+	"cypress",
+	"snag",
+	"grass",
+	"tundra",
+	"scrub",
+	"cactus",
+]
+
+const JUNGLE: ClimatePlants = {
+	main: "rainforest",
+	mixedIn: "palm",
+	cover: "forest",
+}
+const TROPICAL_FOREST: ClimatePlants = {
+	main: "palm",
+	mixedIn: "rainforest",
+	cover: "forest",
+}
+const TROPICAL_SAVANNA: ClimatePlants = {
+	main: "acacia",
+	mixedIn: "grass",
+	cover: "open",
+}
+const SUBTROPICAL_FOREST: ClimatePlants = {
+	main: "laurel",
+	mixedIn: "palm",
+	cover: "forest",
+}
+const SUBTROPICAL_SAVANNA: ClimatePlants = {
+	main: "laurel",
+	mixedIn: "grass",
+	cover: "open",
+}
+const TEMPERATE_FOREST: ClimatePlants = {
+	main: "oak",
+	mixedIn: "oak",
+	cover: "forest",
+}
+const MIXED_FOREST: ClimatePlants = {
+	main: "oak",
+	mixedIn: "spruce",
+	cover: "forest",
+}
+const TEMPERATE_RAINFOREST: ClimatePlants = {
+	main: "redwood",
+	mixedIn: "spruce",
+	cover: "forest",
+}
+const BOREAL_FOREST: ClimatePlants = {
+	main: "spruce",
+	mixedIn: "spruce",
+	cover: "forest",
+}
+const LARCH_FOREST: ClimatePlants = {
+	main: "larch",
+	mixedIn: "spruce",
+	cover: "woodland",
+}
+const MEDITERRANEAN_WOODS: ClimatePlants = {
+	main: "cypress",
+	mixedIn: "oak",
+	cover: "woodland",
+}
+const MEDITERRANEAN_SCRUB: ClimatePlants = {
+	main: "cypress",
+	mixedIn: "scrub",
+	cover: "open",
+}
+const SWELTER_FOREST: ClimatePlants = {
+	main: "baobab",
+	mixedIn: "acacia",
+	cover: "woodland",
+}
+const DRY_SAVANNA: ClimatePlants = {
+	main: "grass",
+	mixedIn: "oak",
+	cover: "open",
+}
+const STEPPE: ClimatePlants = { main: "grass", mixedIn: "scrub", cover: "open" }
+const TUNDRA: ClimatePlants = {
+	main: "tundra",
+	mixedIn: "tundra",
+	cover: "open",
+}
+const PARCH: ClimatePlants = { main: "snag", mixedIn: "scrub", cover: "bare" }
+const WARM_SEMIDESERT: ClimatePlants = {
+	main: "cactus",
+	mixedIn: "scrub",
+	cover: "open",
+}
+const COLD_SEMIDESERT: ClimatePlants = {
+	main: "scrub",
+	mixedIn: "stones",
+	cover: "open",
+}
+const DESERT: ClimatePlants = {
+	main: "stones",
+	mixedIn: "stones",
+	cover: "bare",
+}
+
+const CLIMATE_PLANTS: Record<
+	(typeof PASTA.pastaLabels)[number],
+	ClimatePlants | null
+> = {
+	ocean: null,
+	Ofi: null,
+	Ofd: null,
+	Ofg: null,
+	Og: null,
+	Oc: null,
+	Ot: null,
+	Oh: null,
+	Or: null,
+	Oe: null,
+	TUr: JUNGLE,
+	TUrp: JUNGLE,
+	TUf: TROPICAL_FOREST,
+	TUfp: TROPICAL_FOREST,
+	TUs: TROPICAL_SAVANNA,
+	TUsp: TROPICAL_SAVANNA,
+	TUA: TROPICAL_SAVANNA,
+	TUAp: TROPICAL_SAVANNA,
+	TQf: TROPICAL_FOREST,
+	TQfp: TROPICAL_FOREST,
+	TQs: TROPICAL_SAVANNA,
+	TQsp: TROPICAL_SAVANNA,
+	TQA: TROPICAL_SAVANNA,
+	TQAp: TROPICAL_SAVANNA,
+	TF: TUNDRA,
+	TG: null,
+	CTf: SUBTROPICAL_FOREST,
+	CTfp: SUBTROPICAL_FOREST,
+	CTs: SUBTROPICAL_SAVANNA,
+	CTsp: SUBTROPICAL_SAVANNA,
+	CDa: TEMPERATE_FOREST,
+	CDap: TEMPERATE_RAINFOREST,
+	CDb: MIXED_FOREST,
+	CDbp: TEMPERATE_RAINFOREST,
+	CEa: BOREAL_FOREST,
+	CEap: BOREAL_FOREST,
+	CEb: BOREAL_FOREST,
+	CEbp: BOREAL_FOREST,
+	CEc: LARCH_FOREST,
+	CEcp: LARCH_FOREST,
+	CMa: MEDITERRANEAN_WOODS,
+	CMb: MEDITERRANEAN_WOODS,
+	CAMa: MEDITERRANEAN_SCRUB,
+	CAMb: MEDITERRANEAN_SCRUB,
+	CAa: DRY_SAVANNA,
+	CAap: DRY_SAVANNA,
+	CAb: STEPPE,
+	CAbp: STEPPE,
+	CFa: TUNDRA,
+	CFb: TUNDRA,
+	CG: null,
+	CI: null,
+	HTf: TROPICAL_FOREST,
+	HTfp: TROPICAL_FOREST,
+	HTs: TROPICAL_SAVANNA,
+	HTsp: TROPICAL_SAVANNA,
+	HDa: SWELTER_FOREST,
+	HDap: SWELTER_FOREST,
+	HDb: SWELTER_FOREST,
+	HDbp: SWELTER_FOREST,
+	HDc: SWELTER_FOREST,
+	HDcp: SWELTER_FOREST,
+	HMa: MEDITERRANEAN_WOODS,
+	HMb: MEDITERRANEAN_WOODS,
+	HMc: MEDITERRANEAN_WOODS,
+	HAMa: MEDITERRANEAN_SCRUB,
+	HAMb: MEDITERRANEAN_SCRUB,
+	HAMc: MEDITERRANEAN_SCRUB,
+	HAa: TROPICAL_SAVANNA,
+	HAap: TROPICAL_SAVANNA,
+	HAb: STEPPE,
+	HAbp: STEPPE,
+	HAc: STEPPE,
+	HAcp: STEPPE,
+	HFa: PARCH,
+	HFb: PARCH,
+	HFc: PARCH,
+	HG: null,
+	ETf: SUBTROPICAL_FOREST,
+	ETfp: SUBTROPICAL_FOREST,
+	ETs: SUBTROPICAL_SAVANNA,
+	ETsp: SUBTROPICAL_SAVANNA,
+	EDa: MIXED_FOREST,
+	EDap: TEMPERATE_RAINFOREST,
+	EDb: LARCH_FOREST,
+	EDbp: TEMPERATE_RAINFOREST,
+	EMa: MEDITERRANEAN_WOODS,
+	EMb: MEDITERRANEAN_WOODS,
+	EAMa: MEDITERRANEAN_SCRUB,
+	EAMb: MEDITERRANEAN_SCRUB,
+	EAa: DRY_SAVANNA,
+	EAap: DRY_SAVANNA,
+	EAb: STEPPE,
+	EAbp: STEPPE,
+	EFa: TUNDRA,
+	EFb: TUNDRA,
+	EG: null,
+	Ada: WARM_SEMIDESERT,
+	Adc: COLD_SEMIDESERT,
+	Adh: WARM_SEMIDESERT,
+	Ade: COLD_SEMIDESERT,
+	Aha: DESERT,
+	Ahc: DESERT,
+	Ahh: DESERT,
+	Ahe: DESERT,
+}
+
+const SNOWY_CLIMATES: ReadonlySet<string> = new Set(["CFa", "CFb", "CG", "CI"])
+const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
+	"Ada",
+	"Adh",
+	"Aha",
+	"Ahh",
+])
+const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
+const NO_OASIS = OASES.kinds.indexOf("none")
+const PLANT_CHANNEL = 1
+const HILL_CHANNEL = 2
+const MIXED_SHARE = 0.25
+const FOREST_HILL_SHARE = 0.35
+
+function hasDunes({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	if (world.youngKind) return world.youngKind[region] === ROCKS.youngCode.erg
+	return world.eu5Topography?.[region] === DUNE_TOPOGRAPHY
+}
+
+function iconAt({ world, pasta, region }: IconAtParams): SiteIcon | null {
+	const climate = PASTA.pastaLabels[pasta[region]]
+	const topography = world.topography[region]
+	if (topography === CLASSIFICATION.topoMountain)
+		return {
+			kind: SNOWY_CLIMATES.has(climate) ? "snowPeak" : "mountain",
+			cover: "mountain",
+		}
+	const oasis = world.groundwater?.oasis[region] ?? NO_OASIS
+	if (oasis !== NO_OASIS && PALM_OASIS_CLIMATES.has(climate))
+		return { kind: "palm", cover: "woodland" }
+	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
+	if (
+		topography === CLASSIFICATION.topoHill &&
+		HASH.unit({ seed: 0, channel: HILL_CHANNEL, salt: region }) <
+			FOREST_HILL_SHARE
+	)
+		return { kind: "hill", cover: "hill" }
+	const plants = CLIMATE_PLANTS[climate]
+	if (!plants) return null
+	const mixed =
+		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) < MIXED_SHARE
+	return { kind: mixed ? plants.mixedIn : plants.main, cover: plants.cover }
+}
+
+function build({
+	world,
+	observed,
+}: BuildTerrainIconSitesParams): TerrainIconSites {
+	const pasta =
+		(observed ? world.realPastaClimate : undefined) ?? world.pastaClimate
+	const region: number[] = []
+	const kind: number[] = []
+	const spacingPx: number[] = []
+	for (let r = 0; r < world.mesh.numRegions; r++) {
+		if (!world.isLand[r]) continue
+		const icon = iconAt({ world, pasta, region: r })
+		if (!icon) continue
+		region.push(r)
+		kind.push(KINDS.indexOf(icon.kind))
+		spacingPx.push(uiTerrainIcons.spacingPx[icon.cover])
+	}
+	return {
+		region: Int32Array.from(region),
+		kind: Uint8Array.from(kind),
+		spacingPx: Float32Array.from(spacingPx),
+		r_xyz: world.mesh.r_xyz,
+		elevation: world.elevation,
+		numRegions: world.mesh.numRegions,
+	}
+}
+
+export const TERRAIN_ICONS = { kinds: KINDS, build }
