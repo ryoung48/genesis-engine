@@ -11,6 +11,7 @@ import { YOUNG_CRUST } from "@/model/geography/young/crust"
 import { HIGHLANDS } from "@/model/geography/young/highlands"
 import { IMPACTS } from "@/model/geography/young/impacts"
 import { RIFT_BELT } from "@/model/geography/young/rift-belt"
+import { RIFT_MOUTHS } from "@/model/geography/young/rift-mouths"
 import { YOUNG_VENTS } from "@/model/geography/young/vents"
 import { YOUNG_CONFIG } from "@/model/geography/young/young-config"
 import type { TectonicPathResult } from "@/model/pipelines/generate-world/types"
@@ -148,6 +149,15 @@ function scar({
 		heightKm,
 		basins,
 		craters,
+	})
+	RIFT_MOUTHS.open({
+		mesh,
+		belt,
+		raised,
+		seed: params.seed,
+		eroded,
+		cratered: stamped.mark,
+		heightKm,
 	})
 	const mark = ({
 		region,
