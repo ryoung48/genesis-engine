@@ -137,6 +137,7 @@ export interface SerializedGenesisWorld {
 		danger: Float32Array
 	}
 	volcanism: {
+		volcanoes: Int32Array
 		hotspot: Float32Array
 		eruptions: Eruption[]
 		hotspotExposure?: {

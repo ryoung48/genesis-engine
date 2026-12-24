@@ -27,6 +27,7 @@ describe("terrain icon layout", () => {
 		largestConsidered: new Float32Array(COUNT).fill(LARGEST),
 		largest: LARGEST,
 		smallest: SMALLEST,
+		rank: new Uint8Array(COUNT),
 	})
 
 	it("keeps shown icons clear of each other at every size", () => {
@@ -46,6 +47,24 @@ describe("terrain icon layout", () => {
 				}
 			expect(crowded).toBe(0)
 		}
+	})
+
+	it("lets a higher rank stand among icons that settled first", () => {
+		const pair = {
+			positions: new Float32Array([0, 0, 0, 0.001, 0, 0]),
+			spacing: new Float32Array([1, 1]),
+			order: Int32Array.from([0, 1]),
+			largestConsidered: new Float32Array([LARGEST, LARGEST]),
+			largest: LARGEST,
+			smallest: SMALLEST,
+		}
+		const fitOfSecond = (rank: number) =>
+			ICON_LAYOUT.largestFittingSize({
+				...pair,
+				rank: Uint8Array.from([0, rank]),
+			})[1]
+		expect(fitOfSecond(0)).toBe(0)
+		expect(fitOfSecond(1)).toBeCloseTo(LARGEST)
 	})
 
 	it("always shows the first icon and adds more as icons shrink", () => {

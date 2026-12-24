@@ -16,7 +16,7 @@ type TreeIconKind =
 
 type GroundIconKind = "grass" | "tundra" | "scrub" | "cactus" | "stipple"
 
-type ReliefIconKind = "mountain" | "snowPeak" | "hill" | "dune"
+type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
 
 export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
 
@@ -73,6 +73,7 @@ export interface BuildTerrainIconSitesParams {
 
 export interface IconAtParams {
 	world: SerializedGenesisWorld
+	volcanoes: ReadonlySet<number>
 	pasta: Uint8Array
 	region: number
 }

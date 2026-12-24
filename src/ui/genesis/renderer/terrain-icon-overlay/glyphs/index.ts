@@ -105,6 +105,21 @@ function snowPeak({ ridge, face, cap }: SnowPeakParams): Glyph {
 	return [silhouette(`${ridge}Z`), shadow(face, CLIFF), line(cap), line(ridge)]
 }
 
+/** A cone that steepens to an open crater, under a plume of smoke. */
+function volcano(smoke: string): Glyph {
+	const slopes = "M1 80Q20 75 30 58Q36 47 39 36L45 39L52 37L61 36"
+	return [
+		silhouette(`${slopes}Q65 48 72 59Q82 75 99 80Z`),
+		shadow(
+			"M52 37L61 36Q65 48 72 59Q80 72 92 78L74 82L48 78Q55 58 52 37Z",
+			CLIFF,
+		),
+		line(`${slopes}Q65 48 72 59Q82 75 99 80`),
+		line("M39 36Q50 30 61 36"),
+		line(smoke),
+	]
+}
+
 function crown({ x, y, rx, ry, bumps }: CrownParams): string {
 	const point = (k: number) => {
 		const angle = (2 * Math.PI * k) / bumps - Math.PI / 2
@@ -205,6 +220,14 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 			face: "M60 50L66 55L78 69L68 77L34 75L39 63L44 53L49 47L54 52Z",
 			cap: "M31 52L36 55L40 48L44 53L49 47L54 52L60 50",
 		}),
+	],
+	volcano: [
+		volcano(
+			"M47 33Q37 26 44 19Q51 13 43 4M54 33Q65 27 58 19Q54 12 66 6Q70 3 68 0",
+		),
+		volcano(
+			"M46 33Q42 24 52 20Q48 11 60 8Q68 7 70 1M55 33Q58 26 66 27Q66 18 76 18Q84 17 87 10",
+		),
 	],
 	hill: [
 		[line("M4 64Q24 36 52 58M40 50Q64 34 97 62M26 76Q46 60 74 76")],

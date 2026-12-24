@@ -96,6 +96,8 @@ export interface HotspotExposureSummary {
 }
 
 export interface GenesisVolcanism {
+	/** Land regions that hold an active volcano; supervolcanoes are left out, because they are calderas, not cones. */
+	volcanoes: Int32Array
 	hotspot: Float32Array
 	eruptions: Eruption[]
 	// [JUSTIFICATION]: filled after the final land mask exists, so the stamper cannot supply it.

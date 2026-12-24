@@ -18,6 +18,7 @@ function largestFittingSize({
 	positions,
 	spacing,
 	order,
+	rank,
 	largestConsidered,
 	largest,
 	smallest,
@@ -76,7 +77,7 @@ function largestFittingSize({
 					for (let y = fromY; y <= toY; y++)
 						for (let z = fromZ; z <= toZ; z++)
 							for (let j = head[bucket(level, x, y, z)]; j >= 0; j = next[j])
-								if (tooClose(i, j)) {
+								if (rank[j] >= rank[i] && tooClose(i, j)) {
 									blocker[i] = j
 									return true
 								}

@@ -6,11 +6,12 @@
 
 `src/ui/genesis/shared/terrain-icons` picks one kind of icon per land region, first match wins:
 
-1. Mountain topography: a mountain, or a snowy peak in tundra, cold barren and ice climates.
-2. An oasis in a warm or hot desert or semidesert: a palm.
-3. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
-4. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
-5. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
+1. An active volcano: a smoking cone (see [Volcanoes](#volcanoes)).
+2. Mountain topography: a mountain, or a snowy peak in tundra, cold barren and ice climates.
+3. An oasis in a warm or hot desert or semidesert: a palm.
+4. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
+5. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
+6. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
 
 | Pasta climates | Main plant | Mixed in | Cover |
 |---|---|---|---|
@@ -45,6 +46,12 @@ Grass, tundra shrubs, scrub and sand speckles are drawn as patches: one icon is 
 A region holds up to three icons of its kind (`perRegion`), scattered toward its neighbours, so ranges and forests stay full close up. Each icon also gets its own size. A mountain's size follows its place among all mountain regions, half by elevation and half by how far it rises above its surroundings, with a little chance mixed in. So the tallest peaks run along the crest of a range and small ones trail off as foothills, and a lower range still has a visible crest.
 
 One plant icon can show a single plant, a clump of two to four, or a grove of four to ten. Forests are mostly groves with some clumps between them, woodland is clumps, and trees in open country are clumps and single plants. A clump or grove waits until it fits on its side of the coast; single trees fill the two regions next to the sea. Forest groves stand close enough to merge into large masses. Clearings come from a wave pattern over the globe (`CLEARINGS`): broad with ragged edges in forest, small and frequent in woodland. Open country, desert and dunes share one pattern (`DRIFTS`), so sparse icons gather and leave empty ground between them.
+
+## Volcanoes
+
+`world.volcanism.volcanoes` lists the land regions that hold an active volcano. Generated worlds take them from the vents the terrain was built with ([volcanism](../terrestrial/volcanism.md)), leaving out extinct ones and supervolcanoes, which are broad calderas. Earth has no vent data, so `src/model/pipelines/import-heightmap/earth-volcanoes` holds a hand-written list of well-known volcanoes that are active or could erupt again. Their positions are from memory; each was checked against the Earth elevation grid to lie on land. A volcano whose nearest region is sea moves to a neighbouring land region, or is left out.
+
+Volcanoes are laid out ahead of the mountains and may stand among peaks that settled first (`rank` in the layout), so ranges don't crowd them out. Neighbouring volcanoes still keep clear of each other, so more appear as you zoom in.
 
 ## Drawing
 

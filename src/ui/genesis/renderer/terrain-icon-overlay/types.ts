@@ -29,3 +29,8 @@ export interface IconSizeParams {
 	camera: THREE.Camera
 	regionSpacing: number
 }
+
+export interface HeadStartParams {
+	sites: BuildIconMeshParams["sites"]
+	i: number
+}

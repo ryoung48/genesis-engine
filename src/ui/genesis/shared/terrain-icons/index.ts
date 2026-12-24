@@ -27,6 +27,7 @@ import type {
 const KINDS: readonly TerrainIconKind[] = [
 	"mountain",
 	"snowPeak",
+	"volcano",
 	"hill",
 	"dune",
 	"stipple",
@@ -276,7 +277,7 @@ const DRIFTS: ClearingPattern["waves"] = [
 ]
 /** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
 const CLEARINGS: Record<
-	Exclude<IconCover, "mountain" | "hill">,
+	Exclude<IconCover, "mountain" | "volcano" | "hill">,
 	ClearingPattern
 > = {
 	forest: {
@@ -304,6 +305,7 @@ const PEAK_HEIGHT_SHARE = 0.85
 const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"mountain",
 	"snowPeak",
+	"volcano",
 	"hill",
 	"dune",
 ])
@@ -335,7 +337,13 @@ function hasDunes({
 	return world.eu5Topography?.[region] === DUNE_TOPOGRAPHY
 }
 
-function iconAt({ world, pasta, region }: IconAtParams): SiteIcon | null {
+function iconAt({
+	world,
+	volcanoes,
+	pasta,
+	region,
+}: IconAtParams): SiteIcon | null {
+	if (volcanoes.has(region)) return { kind: "volcano", cover: "volcano" }
 	const climate = PASTA.pastaLabels[pasta[region]]
 	const topography = world.topography[region]
 	if (topography === CLASSIFICATION.topoMountain)
@@ -453,6 +461,10 @@ function sizeScale({ id, kind, peakHeight }: SizeScaleParams): number {
 		kind === "mountain" || kind === "snowPeak"
 			? chance + (peakHeight - chance) * PEAK_HEIGHT_SHARE
 			: chance
+	if (kind === "volcano") {
+		const [least, most] = uiTerrainIcons.volcanoScale
+		return least + (most - least) * chance
+	}
 	const [least, most] = RELIEF_KINDS.has(kind)
 		? uiTerrainIcons.reliefScale
 		: uiTerrainIcons.plantScale
@@ -513,13 +525,14 @@ function build({
 	const seaDistance: number[] = []
 	const toSea = seaDistances(world)
 	const peakHeight = peakHeights(world)
+	const volcanoes = new Set(world.volcanism.volcanoes)
 	const spacingPx: number[] = []
 	const scale: number[] = []
 	const xyz: number[] = []
 	const elevation: number[] = []
 	for (let region = 0; region < world.mesh.numRegions; region++) {
 		if (!world.isLand[region]) continue
-		const icon = iconAt({ world, pasta, region })
+		const icon = iconAt({ world, volcanoes, pasta, region })
 		if (!icon) continue
 		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
 			const iconId = region * MOST_PER_REGION + copy
@@ -530,6 +543,7 @@ function build({
 			const point = scatter({ world, region, copy })
 			if (
 				icon.cover !== "mountain" &&
+				icon.cover !== "volcano" &&
 				icon.cover !== "hill" &&
 				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
 			)

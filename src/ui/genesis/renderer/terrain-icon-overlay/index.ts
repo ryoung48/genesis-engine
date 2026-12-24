@@ -8,6 +8,7 @@ import { ICON_LAYOUT } from "@/ui/genesis/renderer/terrain-icon-overlay/layout"
 import type {
 	BuildIconMeshParams,
 	GlobeIconsParams,
+	HeadStartParams,
 	IconSizeParams,
 	MapIconsParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/types"
@@ -22,7 +23,8 @@ const EXTRA_COPY_SPACINGS = 1.6
 const CLUMP_REACH = 0.35
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
-/** Ranges settle before everything else. */
+/** Volcanoes settle first, then ranges, then everything else. */
+const VOLCANO_PRIORITY = 6
 const RANGE_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
@@ -103,6 +105,10 @@ function isRange(kind: number): boolean {
 	return name === "mountain" || name === "snowPeak"
 }
 
+function isVolcano(kind: number): boolean {
+	return TERRAIN_ICONS.kinds[kind] === "volcano"
+}
+
 function isRelief(kind: number): boolean {
 	return TERRAIN_ICONS.reliefKinds.has(TERRAIN_ICONS.kinds[kind])
 }
@@ -117,14 +123,18 @@ function inkStrength(scale: number): number {
 	)
 }
 
+function headStart({ sites, i }: HeadStartParams): number {
+	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
+	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
+	return GROVE_PRIORITY * sites.group[i]
+}
+
 function drawOrder(sites: BuildIconMeshParams["sites"]): Int32Array {
 	const priority = Float32Array.from(
 		sites.id,
 		(id, i) =>
 			HASH.unit({ seed: 0, channel: ORDER_CHANNEL, salt: id }) -
-			(isRange(sites.kind[i])
-				? RANGE_PRIORITY + sites.scale[i]
-				: GROVE_PRIORITY * sites.group[i]),
+			headStart({ sites, i }),
 	)
 	return Int32Array.from(priority.keys()).sort(
 		(a, b) => priority[a] - priority[b],
@@ -146,6 +156,8 @@ function build({
 		positions,
 		spacing,
 		order: drawOrder(sites),
+		// Volcanoes stand among the peaks of a range, whichever settled first.
+		rank: sites.kind.map((kind) => (isVolcano(kind) ? 1 : 0)),
 		largestConsidered: spacing.map((clear, i) => {
 			// While icons are wider than regions, one candidate per region is enough.
 			const crowd =
