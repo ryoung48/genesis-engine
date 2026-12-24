@@ -1,7 +1,6 @@
 import type { GenesisClimate, GenesisRainfall } from "@/model/climate/types"
 import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
 import type { StampedCrater } from "@/model/geography/terrain/craters/types"
-import type { GroundwaterLayers } from "@/model/geography/terrain/groundwater/types"
 import type { GenesisKarst } from "@/model/geography/terrain/karst-caves/types"
 import type { GenesisRivers } from "@/model/geography/terrain/rivers/types"
 import type { GenesisSurface } from "@/model/geography/terrain/rocks/types"
@@ -19,35 +18,26 @@ export type LandformType =
 	| "barrierReef"
 	| "fjordCoast"
 	| "seaCliffs"
-	| "barrierIslands"
 	| "riverDelta"
-	| "blackSandBeach"
 	| "blueHole"
 	| "greatWaterfall"
 	| "waterfall"
 	| "canyon"
 	| "gorge"
-	| "inlandDelta"
-	| "riftLake"
 	| "saltFlat"
 	| "saltLake"
-	| "depression"
 	| "towerKarst"
 	| "stoneForest"
 	| "sinkholeField"
 	| "greatCave"
-	| "travertine"
 	| "sandSea"
 	| "mesas"
 	| "badlands"
-	| "inselberg"
 	| "greatPeak"
 	| "riftValley"
 	| "caldera"
-	| "floodBasalt"
 	| "geyserField"
 	| "mountainGlacier"
-	| "tidewaterGlacier"
 	| "trench"
 	| "impactCrater"
 
@@ -96,13 +86,10 @@ export interface LandformsComputeParams {
 		GenesisRivers,
 		"flow" | "terminalCoastal" | "lakeKind" | "visible"
 	>
-	groundwater: Pick<GroundwaterLayers, "wetlandKind">
 	shore: Pick<ShoreLayers, "label" | "setting" | "relief" | "exposureOpenM">
 	seabed: Pick<SeabedLayers, "habitat" | "share">
 	karst: Pick<GenesisKarst, "kind" | "karstClass" | "activity" | "potential">
 	caveSites: Pick<GenesisCaveSites, "region" | "type" | "lengthM">
-	tidalRange: Float32Array
-	volcano: Float32Array
 	vents: LandformVent[]
 }
 
