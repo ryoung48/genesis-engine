@@ -43,6 +43,7 @@ function buildTransferList(galaxy: Galaxy): Transferable[] {
 		galaxy.colonies.moonIndex.buffer,
 		galaxy.colonies.habitability.buffer,
 		galaxy.colonies.lanesFromCapital.buffer,
+		galaxy.homeworldPopulation.buffer,
 		galaxy.stations.system.buffer,
 		galaxy.stations.kind.buffer,
 		galaxy.stations.nation.buffer,

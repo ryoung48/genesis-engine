@@ -38,6 +38,8 @@ function createColumns(length: number): WorldColumns {
 		habitabilityCode: new Int8Array(length),
 		resourceRating: new Int8Array(length),
 		flags: new Uint16Array(length),
+		diameterKm: new Float64Array(length),
+		landCoverage: new Float64Array(length),
 		eccentricity: new Float64Array(length),
 		axialTiltDeg: new Float64Array(length),
 		siderealDayHours: new Float64Array(length),
@@ -118,6 +120,8 @@ function appendWorld({
 	columns.flags[row] = body.atmosphere?.breathable
 		? flags | WORLD_CODES.flags.breathable
 		: flags
+	columns.diameterKm[row] = body.diameterKm
+	columns.landCoverage[row] = body.landCoverage
 	columns.eccentricity[row] = body.eccentricity
 	columns.axialTiltDeg[row] = body.axialTiltDeg
 	columns.siderealDayHours[row] = body.siderealDayHours

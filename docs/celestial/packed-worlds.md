@@ -10,7 +10,7 @@ Each system is still generated as objects by `GALAXY_SYSTEMS.generate`, copied i
 - `systemStarOffset` is the galaxy's own star offset array. `starWorldOffset` gives the first row of each star, so a star's or a system's worlds are one contiguous range.
 - `parent` is the planet's row for a moon and -1 for anything else. `position` is the index into the star's bodies or the planet's moons.
 - Categories such as classification and zone are stored as codes, with 255 for an absent value. Levels such as habitability use -128 for absent. Temperature uses NaN.
-- Eccentricity, tilt, day length and mean temperature stay 64-bit, because rounding could move a world across a category boundary.
+- Diameter, land coverage, eccentricity, tilt, day length and mean temperature stay 64-bit, because rounding could change a population or move a world across a category boundary.
 
 ## When it runs
 

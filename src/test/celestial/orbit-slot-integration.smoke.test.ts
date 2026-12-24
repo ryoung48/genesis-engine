@@ -243,6 +243,7 @@ describe("Orbit slot -> generated body integration", () => {
 						habitability: new Uint8Array(),
 						lanesFromCapital: new Uint16Array(),
 					},
+					homeworldPopulation: new Float64Array(),
 					stations: {
 						system: new Int32Array(),
 						kind: new Uint8Array(),

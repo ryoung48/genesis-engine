@@ -68,7 +68,9 @@ export interface WorldColumns {
 	habitabilityCode: Int8Array
 	resourceRating: Int8Array
 	flags: Uint16Array
-	// Category boundaries are compared exactly, so these four stay 64-bit.
+	// 64-bit because category boundaries and populations use the exact values.
+	diameterKm: Float64Array
+	landCoverage: Float64Array
 	eccentricity: Float64Array
 	axialTiltDeg: Float64Array
 	siderealDayHours: Float64Array

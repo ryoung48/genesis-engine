@@ -12,6 +12,8 @@ function build({ worlds, systems, capitals }: SurveyParams): GalaxySurvey {
 		worldBody: new Int32Array(count).fill(-1),
 		worldMoon: new Int32Array(count).fill(-1),
 		habitability: new Uint8Array(count),
+		diameterKm: new Float64Array(count),
+		landCoverage: new Float64Array(count),
 		beltStar: new Uint8Array(count),
 		beltBody: new Int32Array(count).fill(-1),
 		beltRating: new Uint8Array(count),
@@ -61,6 +63,8 @@ function build({ worlds, systems, capitals }: SurveyParams): GalaxySurvey {
 				survey.worldBody[row] = parent < 0 ? position : worlds.position[parent]!
 				survey.worldMoon[row] = parent < 0 ? -1 : position
 				survey.habitability[row] = habitability
+				survey.diameterKm[row] = worlds.diameterKm[world]!
+				survey.landCoverage[row] = worlds.landCoverage[world]!
 			}
 		}
 	}

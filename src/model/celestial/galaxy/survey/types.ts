@@ -16,6 +16,8 @@ export interface GalaxySurvey {
 	/** -1 when the best world is a planet rather than a moon. */
 	worldMoon: Int32Array
 	habitability: Uint8Array
+	diameterKm: Float64Array
+	landCoverage: Float64Array
 	beltStar: Uint8Array
 	beltBody: Int32Array
 	beltRating: Uint8Array
