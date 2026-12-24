@@ -6,7 +6,9 @@ export interface LaneNetwork {
 }
 
 export interface BuildGalaxyNationsParams extends LaneNetwork {
-	numSystems: number
+	/** Which systems sit side by side on the map, whether or not a lane joins
+	 * them. */
+	mapNeighbors: LaneNetwork
 	/** 1 = boundary/decorative ring system, excluded from nation claims. */
 	r_edge: Uint8Array
 	techScale: TechScale
@@ -15,7 +17,20 @@ export interface BuildGalaxyNationsParams extends LaneNetwork {
 
 export interface SelectCapitalsParams extends LaneNetwork {
 	r_edge: Uint8Array
+	mapNeighbors: LaneNetwork
 	seed: number
+}
+
+export interface PlaceCapitalsParams extends LaneNetwork {
+	candidates: number[]
+	placed: number[]
+	count: number
+}
+
+export interface FindNestedParams {
+	assignment: Int32Array
+	mapNeighbors: LaneNetwork
+	count: number
 }
 
 export interface BlockNearbyParams extends LaneNetwork {

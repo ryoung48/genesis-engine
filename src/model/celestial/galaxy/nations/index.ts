@@ -1,8 +1,10 @@
 import type {
 	BlockNearbyParams,
 	BuildGalaxyNationsParams,
+	FindNestedParams,
 	GalaxyNations,
 	GrowNationsParams,
+	PlaceCapitalsParams,
 	SelectCapitalsParams,
 	TechScale,
 } from "@/model/celestial/galaxy/nations/types"
@@ -22,6 +24,8 @@ const CAPITAL_SPACING_LANES = 4
 const EXPANSION_SPREAD = 0.7
 const MIN_EXPANSION = 0.2
 const MAX_EXPANSION = 4
+const NESTED_BORDER_SHARE = 0.7
+const MAX_RELOCATION_ROUNDS = 30
 
 function blockNearby({
 	start,
@@ -47,29 +51,29 @@ function blockNearby({
 	}
 }
 
-function selectCapitals({
-	r_edge,
-	seed,
+function placeCapitals({
+	candidates,
+	placed,
+	count,
 	adjOffset,
 	adjList,
-}: SelectCapitalsParams): number[] {
-	const systems = RNG.createRng({ seed: seed ^ 0xdeadbeef }).shuffle(
-		Array.from(r_edge.keys()).filter((system) => !r_edge[system]),
-	)
-	const target = Math.ceil(systems.length / SYSTEMS_PER_NATION)
-	const blocked = new Uint8Array(r_edge.length)
-	const chosen: number[] = []
-	for (const system of systems) {
-		if (chosen.length === target) break
-		if (blocked[system]) continue
-		chosen.push(system)
+}: PlaceCapitalsParams): number[] {
+	const blocked = new Uint8Array(adjOffset.length - 1)
+	const block = (start: number) =>
 		blockNearby({
-			start: system,
+			start,
 			lanes: CAPITAL_SPACING_LANES - 1,
 			blocked,
 			adjOffset,
 			adjList,
 		})
+	placed.forEach(block)
+	const chosen: number[] = []
+	for (const system of candidates) {
+		if (chosen.length === count) break
+		if (blocked[system]) continue
+		chosen.push(system)
+		block(system)
 	}
 	return chosen
 }
@@ -112,9 +116,98 @@ function grow({
 	return assignment
 }
 
-function build({
-	numSystems,
+function systemCounts({
+	assignment,
+	count,
+}: Pick<FindNestedParams, "assignment" | "count">): Int32Array {
+	const size = new Int32Array(count)
+	for (const nation of assignment) if (nation >= 0) size[nation]!++
+	return size
+}
+
+function findNested({
+	assignment,
+	mapNeighbors,
+	count,
+}: FindNestedParams): Set<number> {
+	const { adjOffset, adjList } = mapNeighbors
+	const size = systemCounts({ assignment, count })
+	const borders = Array.from({ length: count }, () => new Map<number, number>())
+	assignment.forEach((nation, system) => {
+		if (nation < 0) return
+		const border = borders[nation]!
+		for (let j = adjOffset[system]!; j < adjOffset[system + 1]!; j++) {
+			const other = assignment[adjList[j]!]!
+			if (other !== nation) border.set(other, (border.get(other) ?? 0) + 1)
+		}
+	})
+	const nested = new Set<number>()
+	borders.forEach((border, nation) => {
+		const total = [...border.values()].reduce((sum, length) => sum + length, 0)
+		for (const [other, length] of border)
+			if (
+				other >= 0 &&
+				size[other]! > size[nation]! &&
+				length >= total * NESTED_BORDER_SHARE
+			)
+				nested.add(nation)
+	})
+	return nested
+}
+
+function selectCapitals({
 	r_edge,
+	mapNeighbors,
+	seed,
+	adjOffset,
+	adjList,
+}: SelectCapitalsParams): number[] {
+	const systems = RNG.createRng({ seed: seed ^ 0xdeadbeef }).shuffle(
+		Array.from(r_edge.keys()).filter((system) => !r_edge[system]),
+	)
+	const capitals = placeCapitals({
+		candidates: systems,
+		placed: [],
+		count: Math.ceil(systems.length / SYSTEMS_PER_NATION),
+		adjOffset,
+		adjList,
+	})
+	const tried = new Set(capitals)
+	for (let round = 0; round < MAX_RELOCATION_ROUNDS; round++) {
+		// Growth without a reach limit shows who would end up inside whom, so
+		// capitals stay in the same places at every tech scale.
+		const nested = findNested({
+			assignment: grow({
+				r_edge,
+				capitals,
+				reachLanes: Infinity,
+				seed,
+				adjOffset,
+				adjList,
+			}),
+			mapNeighbors,
+			count: capitals.length,
+		})
+		const moved = placeCapitals({
+			candidates: systems.filter((system) => !tried.has(system)),
+			placed: capitals,
+			count: nested.size,
+			adjOffset,
+			adjList,
+		})
+		if (moved.length === 0) break
+		const relocated = [...nested]
+		moved.forEach((system, index) => {
+			capitals[relocated[index]!] = system
+			tried.add(system)
+		})
+	}
+	return capitals
+}
+
+function build({
+	r_edge,
+	mapNeighbors,
 	techScale,
 	adjOffset,
 	adjList,
@@ -122,6 +215,7 @@ function build({
 }: BuildGalaxyNationsParams): GalaxyNations {
 	const capitals = selectCapitals({
 		r_edge,
+		mapNeighbors,
 		seed,
 		adjOffset,
 		adjList,
@@ -134,13 +228,10 @@ function build({
 		adjOffset,
 		adjList,
 	})
-	const size = new Int32Array(capitals.length)
-	for (let system = 0; system < numSystems; system++)
-		if (assignment[system]! >= 0) size[assignment[system]!]!++
 	return {
 		assignment,
 		seeds: Int32Array.from(capitals),
-		size,
+		size: systemCounts({ assignment, count: capitals.length }),
 		// The same palette the galaxy cultures overlay uses, so both read as one
 		// family of colors.
 		colors: GRAPH_PARTITION.generatePartitionColors({

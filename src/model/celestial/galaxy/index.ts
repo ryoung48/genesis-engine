@@ -79,8 +79,8 @@ function spawn(
 
 	progressCb?.("Assigning nations...", 75)
 	const nations = GALAXY_NATIONS.build({
-		numSystems: size,
 		r_edge: packing.r_edge,
+		mapNeighbors: { adjOffset, adjList },
 		techScale,
 		adjOffset: laneAdjOffset,
 		adjList: laneAdjList,

@@ -89,6 +89,31 @@ describe("galaxy nations", () => {
 		}
 	})
 
+	it("leaves no nation mostly surrounded by one larger neighbor", () => {
+		for (const seed of [1, 6, 7])
+			for (const techScale of SCALES) {
+				const galaxy = spawn({ seed, size: 2000, techScale })
+				const { nationAssignment, nationSize, adjOffset, adjList } = galaxy
+				const borders = Array.from(nationSize, () => [] as number[])
+				nationAssignment.forEach((nation, system) => {
+					if (nation < 0) return
+					for (const neighbor of adjList.subarray(
+						adjOffset[system]!,
+						adjOffset[system + 1]!,
+					))
+						if (nationAssignment[neighbor] !== nation)
+							borders[nation]!.push(nationAssignment[neighbor]!)
+				})
+				borders.forEach((border, nation) => {
+					for (const other of new Set(border)) {
+						if (other < 0 || nationSize[other]! <= nationSize[nation]!) continue
+						const shared = border.filter((entry) => entry === other).length
+						expect(shared / border.length).toBeLessThan(0.75)
+					}
+				})
+			}
+	})
+
 	it("gives every nation a temperate homeworld around a lone star", () => {
 		const galaxy = spawn({ seed: 1, size: 2000, techScale: "established-ftl" })
 		const { minK, maxK } = PLANET.temperateBandK
