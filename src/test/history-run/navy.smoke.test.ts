@@ -227,9 +227,11 @@ describe("FR1 naval budget", () => {
 		expect(NAVY.exposure({ state, nation }).ports).toBe(
 			coast.length / provinces.length,
 		)
-		expect(
-			settle((p) => urban[provinces.indexOf(p)]),
-		).toMatchObject({ ports: coast.length, ships: target, reaches: true })
+		expect(settle((p) => urban[provinces.indexOf(p)])).toMatchObject({
+			ports: coast.length,
+			ships: target,
+			reaches: true,
+		})
 	})
 
 	it("counts only unrelated and warring neighbours as hostile", () => {
