@@ -542,7 +542,7 @@ describe("tech level", () => {
 		if (!farming || !provinces) throw new Error("world has no farming")
 		const fromClock = TECH_START.startYear({
 			farming: farming.startClock,
-			areaKm2: provinces.areaKm2 ?? [],
+			areaKm2: provinces.areaKm2 ?? new Float32Array(0),
 			graph: provinces,
 			horizonYear: 10000,
 			leaderLevel: 7.8,

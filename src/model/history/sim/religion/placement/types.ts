@@ -127,7 +127,13 @@ export interface SelectSourcesParams {
 	edges: TravelEdges
 	inhabited: Uint8Array
 	foraging: Uint8Array
-	seed: number
+}
+
+export interface ReachableCostsParams {
+	source: number
+	edges: TravelEdges
+	inhabited: Uint8Array
+	maxCost: number
 }
 
 export interface SourceSelection {

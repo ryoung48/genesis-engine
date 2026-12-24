@@ -58,18 +58,10 @@ it("replays exact route paths at and before each ten-year batch", () => {
 })
 
 it("retains routing inputs after generation buffers and journals transfer to the UI", () => {
-	const original = HISTORY_RUN.createEngine({
-		seed: 42,
-		leaderLevel: 3.15,
-		numPoints: 12000,
-	})
-	const generated = structuredClone(original.generated)
-	const control = HISTORY_RUN.build({
-		seed: 42,
-		leaderLevel: 3.15,
-		numPoints: 12000,
-		generate: () => generated,
-	})
+	const params = { seed: 42, leaderLevel: 3.15, numPoints: 12000 }
+	// The original continues generation's routes; the cached control rebuilds them.
+	const original = HISTORY_RUN.createFreshEngine(params)
+	const control = HISTORY_RUN.createEngine(params)
 	const world = original.generated
 	const buffers = [
 		...new Set([

@@ -20,6 +20,7 @@ import type {
 	TerrainSnapshot,
 } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
+import type { RouteStart } from "@/model/society/infrastructure/trade/routing/types"
 
 export interface TectonicPathResult {
 	elevation: Float32Array
@@ -70,6 +71,8 @@ export interface GenerateGenesisWorldParams {
 	onProgress?: ProgressFn
 	// [JUSTIFICATION] Headless generation does not prepare a browser terrain preview.
 	onTerrainReady?: (terrain: TerrainSnapshot) => void
+	// [JUSTIFICATION] Only a caller that starts a history from the world keeps the state.
+	onRoutesReady?: (start: RouteStart) => void
 }
 
 export interface RunActivePathParams {

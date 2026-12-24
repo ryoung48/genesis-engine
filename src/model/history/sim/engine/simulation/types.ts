@@ -3,6 +3,7 @@ import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import type { SharedRng } from "@/model/shared/random/rng"
 import type { StageTiming } from "@/model/shared/timing/types"
 import type { FarmingResult } from "@/model/society/farming/types"
+import type { RouteStart } from "@/model/society/infrastructure/trade/routing/types"
 import type { ProvincePopulation } from "@/model/society/population/types"
 import type {
 	GenesisNationHierarchy,
@@ -80,6 +81,7 @@ export interface InitHistoryParams {
 	settlementWaterLandmarks?: Int32Array
 	// [JUSTIFICATION] Worlds without ports omit port anchors.
 	settlementPortRegions?: Int32Array
+	routeStart: RouteStart | null
 	// [JUSTIFICATION] Omitted, wars use the tuned reach of 400 km.
 	reachKm?: number
 	// [JUSTIFICATION] Omitted, rebellions use the tuned cohesion step of 0.1.

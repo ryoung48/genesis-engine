@@ -1,5 +1,6 @@
 import type {
-	ComputeCoastDistancesParams,
+	CoastDistanceParams,
+	ComputeCoastDistanceParams,
 	ComputeOceanDistanceBFSParams,
 	CountContinentsParams,
 } from "@/model/shared/math/stats/types"
@@ -110,85 +111,80 @@ function computeOceanDistanceBFS({
 	return oceanDist
 }
 
-function computeCoastDistances({
+function coastDistance({
 	mesh,
 	isLand,
-	planetRadiusKm = UNITS.defaultPlanetRadiusKm,
-}: ComputeCoastDistancesParams): {
-	distCoast: Float32Array
-	distCoastLand: Float32Array
-} {
+	planetRadiusKm,
+	landOnly,
+}: CoastDistanceParams): Float64Array {
 	const N = mesh.numRegions
 	const { adjOffset, adjList, neighborDist } = mesh
-
-	const coastSources: number[] = []
-	const landCoastSources: number[] = []
+	// Full-precision working distances — see computeOceanDistanceBFS for why
+	// comparing against a Float32Array-rounded "current best" at real km
+	// scale silently drops the entry that should settle a node.
+	const dist = new Float64Array(N).fill(Infinity)
+	const settled = new Uint8Array(N)
+	const queue = new PriorityHeap<number>()
 	for (let r = 0; r < N; r++) {
-		const r_isLand = isLand[r]
+		if (landOnly && !isLand[r]) continue
 		for (let j = adjOffset[r], jEnd = adjOffset[r + 1]; j < jEnd; j++) {
-			if (isLand[adjList[j]] !== r_isLand) {
-				coastSources.push(r)
-				if (r_isLand) landCoastSources.push(r)
+			if (isLand[adjList[j]] !== isLand[r]) {
+				dist[r] = 0
+				queue.push(0, r)
 				break
 			}
 		}
 	}
-
-	// Full-precision working distances — see computeOceanDistanceBFS for why
-	// comparing against a Float32Array-rounded "current best" at real km
-	// scale silently drops the entry that should settle a node.
-	function dijkstra(sources: number[], restrictToLand: boolean): Float64Array {
-		const dist = new Float64Array(N).fill(Infinity)
-		const settled = new Uint8Array(N)
-		const queue = new PriorityHeap<number>()
-		for (const r of sources) {
-			dist[r] = 0
-			queue.push(0, r)
-		}
-		while (queue.size > 0) {
-			const next = queue.pop()
-			if (!next) break
-			const { key: d, value: r } = next
-			if (settled[r]) continue
-			if (d > dist[r] + 1e-6) continue
-			settled[r] = 1
-			for (let j = adjOffset[r], jEnd = adjOffset[r + 1]; j < jEnd; j++) {
-				const nb = adjList[j]
-				if (settled[nb]) continue
-				if (restrictToLand && !isLand[nb]) continue
-				const candidate = d + neighborDist[j] * planetRadiusKm
-				if (candidate < dist[nb]) {
-					dist[nb] = candidate
-					queue.push(candidate, nb)
-				}
+	while (queue.size > 0) {
+		const next = queue.pop()
+		if (!next) break
+		const { key: d, value: r } = next
+		if (settled[r]) continue
+		if (d > dist[r] + 1e-6) continue
+		settled[r] = 1
+		for (let j = adjOffset[r], jEnd = adjOffset[r + 1]; j < jEnd; j++) {
+			const nb = adjList[j]
+			if (settled[nb]) continue
+			if (landOnly && !isLand[nb]) continue
+			const candidate = d + neighborDist[j] * planetRadiusKm
+			if (candidate < dist[nb]) {
+				dist[nb] = candidate
+				queue.push(candidate, nb)
 			}
 		}
-		return dist
 	}
+	return dist
+}
 
-	const coastDistWorking = dijkstra(coastSources, false)
-	const landCoastDistWorking = dijkstra(landCoastSources, true)
-
-	const distCoast = new Float32Array(N)
-	const distCoastLand = new Float32Array(N)
-	for (let r = 0; r < N; r++) {
-		distCoast[r] = Number.isFinite(coastDistWorking[r])
-			? coastDistWorking[r]
-			: 0
-		distCoastLand[r] = landCoastDistWorking[r] // Infinity for water cells, by design
-	}
-
+function computeCoastDistance({
+	mesh,
+	isLand,
+	planetRadiusKm = UNITS.defaultPlanetRadiusKm,
+}: ComputeCoastDistanceParams): Float32Array {
+	const dist = coastDistance({ mesh, isLand, planetRadiusKm, landOnly: false })
 	let unreachable = 0
-	for (let r = 0; r < N; r++) {
-		if (!Number.isFinite(coastDistWorking[r])) unreachable++
-	}
+	const distCoast = Float32Array.from(dist, (km) => {
+		if (Number.isFinite(km)) return km
+		unreachable++
+		return 0
+	})
 	if (unreachable > 0) {
 		console.warn(
-			`computeCoastDistances: ${unreachable} region(s) unreachable from any coastline — mesh graph is disconnected; this should not happen for a well-formed planet.`,
+			`computeCoastDistance: ${unreachable} region(s) unreachable from any coastline — mesh graph is disconnected; this should not happen for a well-formed planet.`,
 		)
 	}
+	return distCoast
+}
 
-	return { distCoast, distCoastLand }
+// Infinity for water cells, by design
+function computeLandCoastDistance({
+	mesh,
+	isLand,
+	planetRadiusKm = UNITS.defaultPlanetRadiusKm,
+}: ComputeCoastDistanceParams): Float32Array {
+	return Float32Array.from(
+		coastDistance({ mesh, isLand, planetRadiusKm, landOnly: true }),
+	)
 }
 
 function countContinents({ mesh, isLand }: CountContinentsParams): number {
@@ -230,6 +226,7 @@ function countContinents({ mesh, isLand }: CountContinentsParams): number {
 
 export const STATS = {
 	computeOceanDistanceBFS,
-	computeCoastDistances,
+	computeCoastDistance,
+	computeLandCoastDistance,
 	countContinents,
 }

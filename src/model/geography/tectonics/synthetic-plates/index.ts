@@ -113,17 +113,13 @@ function computeSimpleDistanceFields({
 	const N = mesh.numRegions
 	const isLand = new Uint8Array(N)
 	for (let r = 0; r < N; r++) isLand[r] = elevation[r] > 0 ? 1 : 0
-	const { distCoast, distCoastLand } = STATS.computeCoastDistances({
-		mesh,
-		isLand,
-		planetRadiusKm,
-	})
+	const coast = { mesh, isLand, planetRadiusKm }
 	return {
 		distMountain: new Float32Array(N),
 		distOcean: new Float32Array(N),
 		distCoastline: new Float32Array(N),
-		distCoast,
-		distCoastLand,
+		distCoast: STATS.computeCoastDistance(coast),
+		distCoastLand: STATS.computeLandCoastDistance(coast),
 	}
 }
 

@@ -11,9 +11,12 @@ import { ROUTE_TUNING } from "@/model/society/infrastructure/trade/routing/route
 import { SEA_ROUTES } from "@/model/society/infrastructure/trade/routing/sea/index"
 import type {
 	AdvanceRoutesParams,
+	ComputeRoutesParams,
 	CreateRouteStateParams,
+	ResumeRoutesParams,
 	RouteBatch,
 	RouteComputation,
+	RouteSettlements,
 	RouteState,
 	RouteWorld,
 	RouteWorldInput,
@@ -61,6 +64,18 @@ function createSearchWorkspace(size: number): SearchWorkspace {
 	}
 }
 
+function settlements({
+	world,
+	inputs,
+}: CreateRouteStateParams): RouteSettlements {
+	const none = () => new Int32Array(world.provinces.count).fill(-1)
+	return {
+		settlementRegions: inputs.settlementRegions ?? none(),
+		settlementWaterLandmarks: inputs.settlementWaterLandmarks ?? none(),
+		settlementPortRegions: inputs.settlementPortRegions ?? none(),
+	}
+}
+
 function createState({ world, inputs }: CreateRouteStateParams): RouteState {
 	const state = toRouteWorld(world)
 	const landPassable = LAND_ROUTES.computeLandPassableMask(state)
@@ -69,10 +84,10 @@ function createState({ world, inputs }: CreateRouteStateParams): RouteState {
 		landPassable,
 	})
 	const centers = new Map<number, readonly [number, number, number]>()
+	const anchors = settlements({ world, inputs })
 	const eligible = LAND_ROUTES.collectLandCandidatesByKind({
 		state,
-		settlementRegions:
-			inputs.settlementRegions ?? new Int32Array(state.P).fill(-1),
+		settlementRegions: anchors.settlementRegions,
 		provinceClusters,
 		urbanPopulation: new Float32Array(state.P).fill(Infinity),
 		membership: null,
@@ -93,12 +108,7 @@ function createState({ world, inputs }: CreateRouteStateParams): RouteState {
 	const seaGroups = new Int32Array(state.P).fill(-1)
 	const eligibleSea = SEA_ROUTES.collectSeaCandidates({
 		state,
-		settlementRegions:
-			inputs.settlementRegions ?? new Int32Array(state.P).fill(-1),
-		settlementWaterLandmarks:
-			inputs.settlementWaterLandmarks ?? new Int32Array(state.P).fill(-1),
-		settlementPortRegions:
-			inputs.settlementPortRegions ?? new Int32Array(state.P).fill(-1),
+		...anchors,
 		urbanPopulation: new Float32Array(state.P).fill(Infinity),
 		membership: null,
 	})
@@ -116,12 +126,7 @@ function createState({ world, inputs }: CreateRouteStateParams): RouteState {
 		),
 		batches: [],
 		world: state,
-		settlementRegions:
-			inputs.settlementRegions ?? new Int32Array(state.P).fill(-1),
-		settlementWaterLandmarks:
-			inputs.settlementWaterLandmarks ?? new Int32Array(state.P).fill(-1),
-		settlementPortRegions:
-			inputs.settlementPortRegions ?? new Int32Array(state.P).fill(-1),
+		...anchors,
 		planetRadiusKm: world.params.planetRadiusKm,
 		landPassable,
 		provinceClusters,
@@ -358,7 +363,10 @@ function stored(state: RouteState): Route[] {
 		TRANSPORT.ROUTE_SEA,
 	].flatMap((kind) => [...state.pairs[kind].stored.values()])
 }
-function computeRoutes(params: CreateRouteStateParams): RouteComputation {
+function computeRoutes({
+	onReady,
+	...params
+}: ComputeRoutesParams): RouteComputation {
 	const state = createState(params)
 	const batch = advance({
 		state,
@@ -377,6 +385,7 @@ function computeRoutes(params: CreateRouteStateParams): RouteComputation {
 		ms: batch.seaMs,
 		children: [],
 	})
+	onReady?.({ state, batch })
 	const routes = stored(state)
 	return {
 		routes,
@@ -387,8 +396,22 @@ function computeRoutes(params: CreateRouteStateParams): RouteComputation {
 		}),
 	}
 }
+// Generation hands its buffers to the page, so the state continues on the
+// caller's copies of the same world.
+function resume({
+	start: { state },
+	world,
+	inputs,
+}: ResumeRoutesParams): RouteState {
+	return {
+		...state,
+		world: toRouteWorld(world),
+		...settlements({ world, inputs }),
+	}
+}
 export const ROUTES = {
 	computeRoutes,
+	resume,
 	createState,
 	advance,
 	stored,

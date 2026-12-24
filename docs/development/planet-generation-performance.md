@@ -65,3 +65,27 @@ Both variants used four helpers. The worker instrumentation recorded eight air-m
 A compiled production build was then served locally through Vite preview and exercised in Edge. It generated the same seed in 21.611 s with four helpers, the same sixteen hashes, both isolation headers, and no reported browser errors. These are single shared-machine samples per configuration, with reversed execution order for the second two-helper seed; the percentages are observed results, not confidence bounds or promises across hardware. Peak memory and other browsers were not measured. The additional helpers own JavaScript modules and solver scratch; large batch inputs and outputs use shared backing rather than per-helper copies.
 
 Evidence, including dispatch counts, headers, hashes and nested timings, is saved in `stats/planet-generation-parallelism.json`. The final four-helper regression run passed all 22 tests across the existing climate/timing checks, `src/test/browser-parallel.smoke.test.ts` and `src/test/earth/air-masses.smoke.test.ts`. The latter checks uneven thirteen-item partitioning against the serial kernel and verifies that input harmonics are unchanged.
+
+## Repeated work and further kernels
+
+Measured on 2026-12-24 in Node 22 on a four-core 2.8 GHz cloud machine with three helpers, default settings and 204,000 cells. Each of the seeds 14963991, 20251107 and 77031 ran three times in one process per variant. Times include history initialization and exclude the browser's geometry, rendering and page load.
+
+| Measurement, median of nine runs | Before | After |
+| --- | ---: | ---: |
+| Generation and history start | 28.2 s | 23.9 s |
+| Climate | 10.6 s | 8.6 s |
+| Nations | 1.5 s | 1.0 s |
+| History start | 1.0 s | 0.5 s |
+
+The machine's speed drifted by 10–15% between runs, so stages that did not change also moved. Climate's share is the least certain: its changed stages account for about 1 s.
+
+- **Climate:** forcing tables, sea-ice months, cloud months and cell sampling run over [the pool](parallel-kernels.md). The Gaussian smoothing pass along a row works on four cells at a time and keeps each cell's addition order.
+- **Nations:** `partitionRealms` keeps its title groups between cuts and rebuilds only those a cut touches.
+- **Roads:** the history [continues generation's network](../terrestrial/mechanics/road-network.md) instead of building it again.
+- **Repeated or unused work:** coast and ocean distances are computed once, after lakes. Evaporation, temperature extremes and hydrology no longer repeat after lakes, except hydrology in heightmap imports without real rivers, where the lakes change the mask it reads.
+- **Years:** the start-year scan runs over the pool, and `yearAtSpreadProgress` finds its interval with Newton's method before the last 18 halvings.
+- **Religions:** each source search stops at its reach instead of filling arrays for the whole world.
+
+Every world field and the initialized history state matched bit for bit: the three seeds above and seed 42 at the default size, 60,000 and 500,000 cells, no helpers, eight other tech levels, two tide-locked worlds, and four heightmap imports of Earth (all observed data, rivers and lakes only, elevation only, tide-locked). Driving `genesis.worker.ts` itself, including the buffer transfer, also matched through 25 simulated years at the default size. Two things were left out of the comparison: stage timings, and `distFields.distCoastLand`, which nothing reads after elevation.
+
+No browser was measured. Without helpers the changes were not slower: 23.8 and 18.6 s before, 19.8 and 17.9 s after, at 60,000 cells.

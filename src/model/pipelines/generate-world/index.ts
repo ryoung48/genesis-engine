@@ -263,6 +263,7 @@ function* generateGenesisSteps({
 	params,
 	onProgress,
 	onTerrainReady,
+	onRoutesReady,
 }: GenerateGenesisWorldParams): GenerationSteps {
 	const startedAt = performance.now()
 	PARALLEL.warm()
@@ -505,32 +506,6 @@ function* generateGenesisSteps({
 			field: isLand,
 		}),
 	})
-	const finalCoastDist = TIMING.measure({
-		stage: "coastDist",
-		timings: pipelineTiming,
-		fn: () =>
-			STATS.computeCoastDistances({
-				mesh,
-				isLand,
-				planetRadiusKm: params.planetRadiusKm,
-			}),
-	})
-	distFields.distCoast = finalCoastDist.distCoast
-	distFields.distCoastLand = finalCoastDist.distCoastLand
-	onProgress?.("coastDist", 39)
-
-	// 13. Ocean distance (BFS hop count → km)
-	const oceanDist = TIMING.measure({
-		stage: "oceanDist",
-		timings: pipelineTiming,
-		fn: () =>
-			STATS.computeOceanDistanceBFS({
-				mesh,
-				isLand,
-				planetRadiusKm: params.planetRadiusKm,
-			}),
-	})
-	onProgress?.("oceanDist", 39)
 	// 17. Small ocean detection — patches < 0.1% of land become lakes so rivers drain through them
 	const smallOcean = new Uint8Array(mesh.numRegions)
 	{
@@ -587,8 +562,6 @@ function* generateGenesisSteps({
 				elevation_km,
 				isLand,
 				riverLand,
-				distCoast: distFields.distCoast,
-				oceanDist,
 				params,
 				emergedLand,
 				tectonicMode: "active" as const,
@@ -605,6 +578,7 @@ function* generateGenesisSteps({
 		stage: "post-pipeline",
 		children: post.timings,
 	})
+	distFields.distCoast = post.distances.coast
 	onProgress?.("post-pipeline", 70)
 
 	const landforms = TIMING.measure({
@@ -860,6 +834,7 @@ function* generateGenesisSteps({
 					timings: infrastructureTiming,
 					fn: () =>
 						ROUTES.computeRoutes({
+							onReady: onRoutesReady,
 							world: {
 								mesh,
 								params,
@@ -1171,7 +1146,7 @@ function* generateGenesisSteps({
 		climate: post.climate,
 		wind: post.wind,
 		windMonthly: post.windMonthly,
-		oceanDist,
+		oceanDist: post.distances.ocean,
 		rainfall: post.rainfall,
 		hazards: post.hazards,
 		cycloneRisk: post.cycloneRisk,

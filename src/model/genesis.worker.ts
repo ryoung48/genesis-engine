@@ -11,6 +11,7 @@ import { PARALLEL } from "@/model/shared/parallel"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { PATHFIND } from "@/model/society/infrastructure/pathfinding"
+import type { RouteStart } from "@/model/society/infrastructure/trade/routing/types"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import type {
 	GenesisWorkerRequest,
@@ -58,11 +59,6 @@ function getProgressLabel(label: string): string {
 			return "Distance fields"
 		case "peak-compression":
 			return "Peak compression"
-		case "coastDist":
-			return "Coast distance"
-		case "oceanDist":
-		case "import:oceanDist":
-			return "Ocean distance"
 		case "post-pipeline":
 		case "import:post-pipeline":
 			return "World features"
@@ -821,6 +817,7 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 
 	try {
 		let generated: ReturnType<typeof GENERATE_WORLD.generateGenesisWorld>
+		let routeStart: RouteStart | null = null
 		if (message.type === "generate") {
 			generated = await GENERATE_WORLD.generateGenesisWorldAsync({
 				params: message.params,
@@ -831,6 +828,9 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 						type: "terrain-ready",
 						terrain: GEOMETRY_DATA.snapshot(terrain),
 					} satisfies GenesisWorkerResponse)
+				},
+				onRoutesReady: (start) => {
+					routeStart = start
 				},
 			})
 		} else if (message.type === "import") {
@@ -896,6 +896,7 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 				settlementRegions: generated.settlementRegions,
 				settlementWaterLandmarks: generated.settlementWaterLandmarks,
 				settlementPortRegions: generated.settlementPortRegions,
+				routeStart,
 			})
 			TIMING.append({
 				stage: "History initialization",

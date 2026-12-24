@@ -1,8 +1,10 @@
 import type {
 	CloudEstimateParams,
 	CloudFields,
+	CloudMonthsParams,
 } from "@/model/climatev2/clouds/types"
 import { MATH } from "@/model/shared/math/core"
+import { PARALLEL } from "@/model/shared/parallel"
 
 const MONTHS = 12
 const SECONDS_PER_DAY = 86400
@@ -31,13 +33,54 @@ function estimate({
 	const { grid, anchorMonths } = ctx
 	const G = grid.size
 	const K = anchorMonths.length
-	const cover = new Float32Array(MONTHS * G)
-	const low = new Float32Array(MONTHS * G)
-	const high = new Float32Array(MONTHS * G)
-	const lowThermalContrast = new Float32Array(MONTHS * G)
-	const highThermalContrast = new Float32Array(MONTHS * G)
-	for (let m = 0; m < MONTHS; m++) {
-		const pos = (((m - anchorMonths[0]) * K) / MONTHS + K) % K
+	const field = () => PARALLEL.shared(new Float32Array(MONTHS * G))
+	const out = {
+		cover: field(),
+		low: field(),
+		high: field(),
+		lowThermalContrast: field(),
+		highThermalContrast: field(),
+	}
+	PARALLEL.mapItems({
+		task: "cloudMonths",
+		kernel: monthsKernel,
+		count: MONTHS,
+		payload: {
+			...out,
+			G,
+			K,
+			firstAnchor: anchorMonths[0],
+			conv: PARALLEL.shared(winds.conv),
+			rainfall: PARALLEL.shared(rainfall),
+			yearScale,
+			humidity: PARALLEL.shared(humidity),
+			stability: PARALLEL.shared(stability),
+			temperatureMonthly: PARALLEL.shared(temperatureMonthly),
+		},
+	})
+	return out
+}
+
+function monthsKernel({
+	start,
+	end,
+	G,
+	K,
+	firstAnchor,
+	conv,
+	rainfall,
+	yearScale,
+	humidity,
+	stability,
+	temperatureMonthly,
+	cover,
+	low,
+	high,
+	lowThermalContrast,
+	highThermalContrast,
+}: CloudMonthsParams): void {
+	for (let m = start; m < end; m++) {
+		const pos = (((m - firstAnchor) * K) / MONTHS + K) % K
 		const a = Math.floor(pos)
 		const b = (a + 1) % K
 		const f = pos - a
@@ -48,7 +91,7 @@ function estimate({
 			const moisture = MATH.clamp01((rh - MOISTURE_FLOOR) / MOISTURE_SPAN)
 			const stable = MATH.clamp01(stableK / STABILITY_SCALE_K)
 			const ascent = MATH.clamp01(
-				(winds.conv[idx] * SECONDS_PER_DAY) / CONVERGENCE_SCALE_PER_DAY,
+				(conv[idx] * SECONDS_PER_DAY) / CONVERGENCE_SCALE_PER_DAY,
 			)
 			low[idx] =
 				moisture *
@@ -81,7 +124,6 @@ function estimate({
 						4
 		}
 	}
-	return { cover, low, high, lowThermalContrast, highThermalContrast }
 }
 
-export const CLIMATEV2_CLOUDS = { estimate }
+export const CLIMATEV2_CLOUDS = { estimate, monthsKernel }
