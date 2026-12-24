@@ -95,6 +95,7 @@ export type WorldAge =
 	| "dripPlume"
 	| "stagnantLid"
 	| "squishyLid"
+	| "deformableLid"
 
 export interface GenesisParams {
 	seed: number
