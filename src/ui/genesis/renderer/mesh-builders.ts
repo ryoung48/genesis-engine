@@ -110,7 +110,7 @@ export function buildTerrainMesh(
 				float lon = atan(vWorldPos.y, vWorldPos.x);
 				float lat = asin(clamp(vWorldPos.z / length(vWorldPos), -1.0, 1.0));
 				if (vOccMask > 2.5) {
-					float stripe = fract((lon + lat) * 50.0);
+					float stripe = fract((lon + lat) * 100.0);
 					if (stripe < 0.5) {
 						diffuseColor.rgb = mix(diffuseColor.rgb, vOccColor, vOccMask > 3.5 ? 0.45 : 1.0);
 					}
@@ -235,7 +235,7 @@ export function buildMapMesh(
 				vec3 baseColor = vColor;
 				vec3 finalColor = baseColor * light;
 				if (vOccMask > 2.5) {
-					float stripe = fract((vWorldPos.x + vWorldPos.y) * 75.0);
+					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
 					if (stripe < 0.5) {
 						finalColor = mix(baseColor, vOccColor, vOccMask > 3.5 ? 0.45 : 1.0) * light;
 					}
