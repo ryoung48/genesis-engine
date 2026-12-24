@@ -33,7 +33,7 @@ const SILHOUETTE_ALPHA = 0.15
 const PEN_SEED = 7
 /** Closest two plants in a clump stand, and how far it spreads, in plant widths. */
 const CLUMP_SPACING = 0.66
-const CLUMP_REACH = 1.45
+const CLUMP_REACH = 2.1
 const GROUPS = TERRAIN_ICONS.groups
 const COLUMNS = 16
 /** Columns of the atlas that hold one plant, a few, and a whole grove. Relief uses every column. */
@@ -44,8 +44,8 @@ const GROUP_COLUMNS: Record<PlantGroup, readonly [number, number]> = {
 }
 const GROUP_PLANTS: Record<PlantGroup, readonly [number, number]> = {
 	single: [1, 1],
-	few: [2, 4],
-	grove: [4, 10],
+	few: [4, 7],
+	grove: [10, 19],
 }
 /** Largest reach of a patch in its tile, by group, and the gap between its marks in mark widths. */
 const PATCH_REACH: Record<PlantGroup, number> = {
