@@ -406,7 +406,7 @@ describe("Orbit slot -> generated body integration", () => {
 		).toEqual([expect.objectContaining({ zone: "inner" })])
 	})
 
-	it("settles every capital homeworld on a temperate orbit with stable moons, clear of its neighbours", () => {
+	it("gives every capital a homeworld on a temperate orbit with stable moons, clear of its neighbours", () => {
 		const galaxySeed = 42
 		const numSystems = 300
 		const packed = GALAXY_SYSTEMS.forceCapitalsMainWorldCapable({
@@ -421,7 +421,6 @@ describe("Orbit slot -> generated body integration", () => {
 				r_edge: new Uint8Array(numSystems),
 			}),
 		})
-		let homeworldCount = 0
 		for (let systemIndex = 0; systemIndex < numSystems; systemIndex++) {
 			const star = GALAXY_SYSTEMS.generate({
 				galaxySeed,
@@ -430,9 +429,9 @@ describe("Orbit slot -> generated body integration", () => {
 				skipNaming: true,
 				packed,
 			}).stars[0]!
-			const homeworld = star.bodies.find(({ isMainWorld }) => isMainWorld)
-			if (!homeworld) continue
-			homeworldCount++
+			const homeworlds = star.bodies.filter(({ isMainWorld }) => isMainWorld)
+			expect(homeworlds).toHaveLength(1)
+			const homeworld = homeworlds[0]!
 			const { minK, maxK } = PLANET.temperateBandK
 			expect(homeworld.temperatureEstimate!.mean).toBeGreaterThan(minK)
 			expect(homeworld.temperatureEstimate!.mean).toBeLessThanOrEqual(maxK)
@@ -469,7 +468,6 @@ describe("Orbit slot -> generated body integration", () => {
 				}) * 0.999,
 			)
 		}
-		expect(homeworldCount).toBeGreaterThan(0)
 	})
 
 	it.each([
