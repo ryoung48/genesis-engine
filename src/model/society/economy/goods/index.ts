@@ -9,18 +9,21 @@ import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-go
 const FOREVER = Number.POSITIVE_INFINITY
 const DEFAULTS: Pick<
 	GoodSpec,
-	"maxTechLevel" | "labels" | "fallbackLabels" | "ores" | "inputs"
+	"maxTechLevel" | "labels" | "fallbackLabels" | "ores" | "systems" | "inputs"
 > = {
 	maxTechLevel: FOREVER,
 	labels: [],
 	fallbackLabels: [],
 	ores: [],
+	systems: [],
 	inputs: [],
 }
 
 // Prices are Europa Universalis IV base prices and its dated price events. A
 // good EU4 lacks takes its Victoria 3 base price × 0.075, the mean EU4 to
-// Victoria 3 ratio over the 14 goods both games price. Every price, its source
+// Victoria 3 ratio over the 14 goods both games price. A good neither prices
+// takes its partner's price × the ratio of their Europa Universalis V prices.
+// Every price, its source
 // and the design values among them are listed in docs/terrestrial/economy/goods.md.
 const RAW: readonly GoodSpec[] = [
 	{
@@ -55,8 +58,8 @@ const RAW: readonly GoodSpec[] = [
 	},
 	{
 		...DEFAULTS,
-		key: "furs_and_game",
-		name: "Furs and game",
+		key: "furs",
+		name: "Furs",
 		hex: "#8b7055",
 		prices: [
 			[0, 2],
@@ -64,6 +67,14 @@ const RAW: readonly GoodSpec[] = [
 		],
 		minTechLevel: 0,
 		labels: ["fur"],
+	},
+	{
+		...DEFAULTS,
+		key: "game",
+		name: "Game",
+		hex: "#2f7d1e",
+		prices: [[0, 1]],
+		minTechLevel: 0,
 		fallbackLabels: ["wild_game"],
 	},
 	{
@@ -96,12 +107,21 @@ const RAW: readonly GoodSpec[] = [
 	},
 	{
 		...DEFAULTS,
-		key: "wine_and_oil",
-		name: "Wine and oil",
+		key: "wine",
+		name: "Wine",
 		hex: "#6d1a36",
 		prices: [[0, 2.5]],
 		minTechLevel: 0.625,
-		labels: ["wine", "olives"],
+		labels: ["wine"],
+	},
+	{
+		...DEFAULTS,
+		key: "olive_oil",
+		name: "Olive oil",
+		hex: "#9fae2e",
+		prices: [[0, 1.25]],
+		minTechLevel: 1,
+		labels: ["olives"],
 	},
 	{
 		...DEFAULTS,
@@ -117,15 +137,24 @@ const RAW: readonly GoodSpec[] = [
 	},
 	{
 		...DEFAULTS,
-		key: "cotton_and_flax",
-		name: "Cotton and flax",
-		hex: "#7fa79a",
+		key: "cotton",
+		name: "Cotton",
+		hex: "#a8dfe4",
 		prices: [
 			[0, 3],
 			[4.667, 4.35],
 		],
+		minTechLevel: 1,
+		labels: ["cotton"],
+	},
+	{
+		...DEFAULTS,
+		key: "flax",
+		name: "Flax",
+		hex: "#7fa79a",
+		prices: [[0, 2]],
 		minTechLevel: 0.625,
-		labels: ["cotton", "fiber_crops"],
+		labels: ["fiber_crops"],
 	},
 	{
 		...DEFAULTS,
@@ -155,13 +184,23 @@ const RAW: readonly GoodSpec[] = [
 	},
 	{
 		...DEFAULTS,
-		key: "tin_and_lead",
-		name: "Tin and lead",
-		hex: "#4a5a8a",
+		key: "tin",
+		name: "Tin",
+		hex: "#8fa3d6",
 		prices: [[0, 3]],
 		minTechLevel: 1,
-		labels: ["tin", "lead"],
-		ores: ["tin", "leadZinc"],
+		labels: ["tin"],
+		ores: ["tin"],
+	},
+	{
+		...DEFAULTS,
+		key: "lead",
+		name: "Lead",
+		hex: "#4a5a8a",
+		prices: [[0, 3]],
+		minTechLevel: 1.333,
+		labels: ["lead"],
+		ores: ["leadZinc"],
 	},
 	{
 		...DEFAULTS,
@@ -179,13 +218,23 @@ const RAW: readonly GoodSpec[] = [
 	},
 	{
 		...DEFAULTS,
-		key: "gold_and_silver",
-		name: "Gold and silver",
+		key: "gold",
+		name: "Gold",
 		hex: "#c79a10",
 		prices: [[0, 7.5]],
 		minTechLevel: 1,
-		labels: ["goods_gold", "silver"],
-		ores: ["gold", "silver"],
+		labels: ["goods_gold"],
+		ores: ["gold"],
+	},
+	{
+		...DEFAULTS,
+		key: "silver",
+		name: "Silver",
+		hex: "#bcc3d6",
+		prices: [[0, 5.6]],
+		minTechLevel: 1,
+		labels: ["silver"],
+		ores: ["silver"],
 	},
 	{
 		...DEFAULTS,
@@ -304,12 +353,21 @@ const RAW: readonly GoodSpec[] = [
 	},
 	{
 		...DEFAULTS,
-		key: "incense_and_medicines",
-		name: "Incense and medicines",
+		key: "incense",
+		name: "Incense",
 		hex: "#3fa0a0",
 		prices: [[0, 2.5]],
 		minTechLevel: 1.333,
-		labels: ["incense", "medicaments"],
+		labels: ["incense"],
+	},
+	{
+		...DEFAULTS,
+		key: "medicines",
+		name: "Medicines",
+		hex: "#d58fb8",
+		prices: [[0, 1]],
+		minTechLevel: 1.333,
+		labels: ["medicaments"],
 	},
 	{
 		...DEFAULTS,
@@ -326,8 +384,8 @@ const RAW: readonly GoodSpec[] = [
 	},
 	{
 		...DEFAULTS,
-		key: "oil_and_gas",
-		name: "Oil and gas",
+		key: "petroleum",
+		name: "Petroleum",
 		hex: "#1e9664",
 		prices: [
 			[0, 3],
@@ -336,6 +394,17 @@ const RAW: readonly GoodSpec[] = [
 		minTechLevel: 5,
 		labels: ["oil_and_gas"],
 		ores: ["oilAndGas"],
+		systems: ["oil", "bitumen"],
+	},
+	{
+		...DEFAULTS,
+		key: "natural_gas",
+		name: "Natural gas",
+		hex: "#6fd9a0",
+		prices: [[0, 2.7]],
+		minTechLevel: 6,
+		ores: ["oilAndGas"],
+		systems: ["gas"],
 	},
 	{
 		...DEFAULTS,
@@ -356,7 +425,7 @@ const MADE: readonly GoodSpec[] = [
 		hex: "#3f6fd1",
 		prices: [[0, 3]],
 		minTechLevel: 0.625,
-		inputs: [["wool", "cotton_and_flax", "silk"]],
+		inputs: [["wool", "cotton", "flax", "silk"]],
 	},
 	{
 		...DEFAULTS,
@@ -389,7 +458,7 @@ const MADE: readonly GoodSpec[] = [
 		hex: "#e8c94f",
 		prices: [[0, 3.5]],
 		minTechLevel: 2.333,
-		inputs: [["timber", "cotton_and_flax"]],
+		inputs: [["timber", "cotton", "flax"]],
 	},
 	{
 		...DEFAULTS,
@@ -398,7 +467,10 @@ const MADE: readonly GoodSpec[] = [
 		hex: "#8c3b2e",
 		prices: [[0, 3]],
 		minTechLevel: 1,
-		inputs: [["iron", "copper", "tin_and_lead"]],
+		inputs: [
+			["iron", "copper"],
+			["iron", "tin", "lead"],
+		],
 	},
 	{
 		...DEFAULTS,
@@ -425,7 +497,7 @@ const MADE: readonly GoodSpec[] = [
 		hex: "#9acd32",
 		prices: [[0, 3]],
 		minTechLevel: 5.5,
-		inputs: [["coal", "oil_and_gas", "salt"]],
+		inputs: [["coal", "petroleum", "natural_gas", "salt"]],
 	},
 	{
 		...DEFAULTS,
@@ -434,7 +506,7 @@ const MADE: readonly GoodSpec[] = [
 		hex: "#e03c4a",
 		prices: [[0, 7.5]],
 		minTechLevel: 6,
-		inputs: [["iron"], ["oil_and_gas", "rubber"]],
+		inputs: [["iron"], ["petroleum", "rubber"]],
 	},
 	{
 		...DEFAULTS,
@@ -443,10 +515,7 @@ const MADE: readonly GoodSpec[] = [
 		hex: "#7b5cff",
 		prices: [[0, 5.6]],
 		minTechLevel: 6,
-		inputs: [
-			["copper", "tin_and_lead"],
-			["oil_and_gas", "gold_and_silver"],
-		],
+		inputs: [["copper"], ["tin", "silver", "gold"]],
 	},
 ]
 

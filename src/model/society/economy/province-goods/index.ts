@@ -1,9 +1,12 @@
 import { DEPOSIT_CONFIG } from "@/model/geography/terrain/deposit-config"
 import { COMMODITIES } from "@/model/geography/terrain/deposits/commodities"
+import { SYSTEMS } from "@/model/geography/terrain/deposits/systems"
 import { GOODS } from "@/model/society/economy/goods"
 import type {
 	MiningLevelParams,
 	NearestParams,
+	Ore,
+	OreAtParams,
 	ProvinceGoodsParams,
 	RawGoods,
 	RawGoodsParams,
@@ -14,16 +17,23 @@ import { SETTLEMENT_TUNING } from "@/model/society/settlement-tuning"
 const G = GOODS.all.length
 const TIMBER = GOODS.byKey("timber")
 const NAVAL_SUPPLIES = GOODS.byKey("naval_supplies")
-const FURS_AND_GAME = GOODS.byKey("furs_and_game")
+const GAME = GOODS.byKey("game")
 const OCEAN_ACCESS = 2
+const BYTE = 255
 
 // A deposit is mined from the moderate grade up.
 const MIN_GRADE = DEPOSIT_CONFIG.grades[1]
-const ORES = GOODS.all.flatMap((good) =>
-	good.ores.map((ore) => ({
-		good: good.index,
-		commodity: COMMODITIES.index[ore],
-	})),
+const ORES: readonly Ore[] = GOODS.all.flatMap((good) =>
+	good.ores.map((ore) => {
+		const commodity = COMMODITIES.index[ore]
+		return {
+			good: good.index,
+			commodity,
+			sources: COMMODITIES.list[commodity].sources
+				.filter(([system]) => good.systems.includes(system))
+				.map(([system, weight]) => ({ row: SYSTEMS.index[system], weight })),
+		}
+	}),
 )
 
 // A town makes goods for the world from twice the size a city starts at; a
@@ -36,6 +46,19 @@ const NEIGHBOUR_COUNT = 6
 // good leave of its price when a town chooses.
 const MISSING_MATERIAL = 0.35
 const SAME_AS_NEIGHBOUR = 0.5
+
+// A good that counts only some of its ore's deposit systems is as rich as the
+// best of those: oil and gas share a commodity but form at different depths.
+function richness({ ore, rows, numRegions, region }: OreAtParams): number {
+	const { commodity, sources } = ore
+	if (sources.length === 0)
+		return COMMODITIES.richness({ rows, numRegions, region, commodity })
+	return sources.reduce(
+		(best, { row, weight }) =>
+			Math.max(best, (weight * rows[row * numRegions + region]) / BYTE),
+		0,
+	)
+}
 
 // The location draw already leaves out goods the leading provinces do not trade
 // yet; an ore also waits until someone in reach can mine it.
@@ -56,14 +79,15 @@ function yields(params: RawGoodsParams): Uint8Array {
 		if (l < 0) continue
 		const province = locations.locationProvince[l]
 		if (province < 0 || provinces.desolate[province]) continue
-		for (const { good, commodity } of ORES)
+		for (const ore of ORES) {
+			const { good } = ore
 			if (
 				!result[province * G + good] &&
 				GOODS.traded({ good, techLevel: techLevel[province], leaderLevel }) &&
-				COMMODITIES.richness({ rows, numRegions, region, commodity }) >=
-					MIN_GRADE
+				richness({ ore, rows, numRegions, region }) >= MIN_GRADE
 			)
 				result[province * G + good] = 1
+		}
 	}
 	return result
 }
@@ -75,7 +99,7 @@ function fallbacks({
 	locations,
 	material,
 }: RawGoodsParams): Int8Array {
-	const good = new Int8Array(provinces.count).fill(FURS_AND_GAME)
+	const good = new Int8Array(provinces.count).fill(GAME)
 	const size = new Int32Array(provinces.count)
 	for (let l = 0; l < locations.count; l++) {
 		const drawn = GOODS.fallbackByLabel[material[l]]

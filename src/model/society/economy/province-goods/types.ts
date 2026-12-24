@@ -17,6 +17,20 @@ export interface RawGoodsParams {
 	waterAccess: Uint8Array
 }
 
+export interface Ore {
+	good: number
+	commodity: number
+	// Byte rows of the deposit systems that count; empty for the whole commodity.
+	sources: readonly { row: number; weight: number }[]
+}
+
+export interface OreAtParams {
+	ore: Ore
+	rows: Uint8Array
+	numRegions: number
+	region: number
+}
+
 export interface RawGoods {
 	// Per province × good, 1 where some location yields it.
 	yields: Uint8Array
