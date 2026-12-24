@@ -44,7 +44,7 @@ All are in `geography/stagnant-lid/stagnant-config`. They were tuned by eye agai
 ## Limits
 
 - Rifts bend and branch like the one in the source picture. Traced at 50 km a pixel and sampled every 200 km, its path is 1.034 times its straight length, its heading strays 14 degrees (root mean square), and it carries about 1.2 cracks per 1,000 km. Over 64 rifts the medians are 1.033 and 15 degrees, with 1.3 cracks per 1,000 km.
-- On 32 worlds at 30% and 85% land no flooded rift is cut off from the sea. With Sea Level at its lowest a rift can still end up behind a dried shelf: 1 of the 13 flooded ones on 8 worlds.
+- On 32 worlds at 30% and 85% land no flooded rift is cut off from the sea. With Sea Level at its lowest none of the 9 flooded ones on 8 worlds is, though a dried shelf could still cut one off.
 - The drawing is about 85% land. At the default 30% the same forms stand on two or three continents in a wide sea.
 - The history simulation, climate and air are those of a mature world.
 

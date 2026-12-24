@@ -37,7 +37,7 @@ export interface GrowForkParams {
 	floorKm: number
 	leadKm: number
 	depth: number
-	spacingKm: [number, number]
+	spacingKm: readonly [number, number]
 }
 
 export interface InlandShareParams {
