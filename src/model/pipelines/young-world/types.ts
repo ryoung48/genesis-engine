@@ -2,6 +2,7 @@ import type { Basin, Impact } from "@/model/geography/young/impacts/types"
 import type { RiftBelt } from "@/model/geography/young/rift-belt/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { ProgressFn } from "@/model/pipelines/generate-world/types"
+import type { ScarLidParams } from "@/model/pipelines/lid-world/types"
 import type { GenesisParams } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 
@@ -26,10 +27,6 @@ export interface RiftBoundaryParams {
 	elevation: Float32Array
 }
 
-export interface ScarYoungParams {
+export interface ScarYoungParams extends ScarLidParams {
 	plan: YoungPlan
-	elevation: Float32Array
-	featureMask: Uint32Array
-	dominantFeature: Uint8Array
-	dominantMagnitude: Float32Array
 }

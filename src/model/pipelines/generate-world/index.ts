@@ -29,6 +29,7 @@ import { RELIGION_TENETS } from "@/model/history/sim/religion/tenets"
 import { MESH } from "@/model/mesh"
 import { RELIGION_DOCTRINE } from "@/model/people/doctrine"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
+import { DRIP_PLUME_WORLD } from "@/model/pipelines/drip-plume-world"
 import type {
 	ApplyPeakCompressionParams,
 	FinishGenerationParams,
@@ -44,7 +45,7 @@ import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import { TERRAIN_PROCESSING } from "@/model/pipelines/terrain-processing"
 import { TERRAIN_PROCESSING_WORKER } from "@/model/pipelines/terrain-processing/worker"
-import type { GenesisWorld } from "@/model/pipelines/types"
+import type { GenesisWorld, WorldAge } from "@/model/pipelines/types"
 import { YOUNG_WORLD } from "@/model/pipelines/young-world"
 import { STATS } from "@/model/shared/math/stats"
 import { PARALLEL } from "@/model/shared/parallel"
@@ -339,6 +340,15 @@ function runMaturePath({
 	}
 }
 
+const PATHS: Record<
+	WorldAge,
+	(params: RunMaturePathParams) => TectonicPathResult
+> = {
+	mature: runMaturePath,
+	young: YOUNG_WORLD.run,
+	dripPlume: DRIP_PLUME_WORLD.run,
+}
+
 function* generateGenesisSteps({
 	params,
 	onProgress,
@@ -361,16 +371,13 @@ function* generateGenesisSteps({
 	})
 	onProgress?.("mesh", 3)
 
-	const path =
-		params.worldAge === "young"
-			? YOUNG_WORLD.run({ mesh, params, pipelineTiming, onProgress })
-			: runMaturePath({
-					mesh,
-					params,
-					pipelineTiming,
-					elevationTiming,
-					onProgress,
-				})
+	const path = PATHS[params.worldAge]({
+		mesh,
+		params,
+		pipelineTiming,
+		elevationTiming,
+		onProgress,
+	})
 	const { elevation, terrainFeatures, boundary, distFields } = path
 
 	const preparationTimings: StageTiming[] = []

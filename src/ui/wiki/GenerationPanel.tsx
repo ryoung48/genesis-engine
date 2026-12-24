@@ -349,6 +349,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"Cratered highlands, ringed impact basins, a rift belt and shallow seas, with no plates yet.",
 								},
+								{
+									value: "dripPlume",
+									label: "Drip and Plume",
+									title:
+										"Volcanic highlands over hot plumes, long worn slopes and a few craters, with no plates.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}

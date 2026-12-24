@@ -8,6 +8,7 @@ import type {
 	PiecewiseParams,
 	RampParams,
 	SmoothstepParams,
+	WithinParams,
 } from "@/model/shared/math/core/types"
 
 const RAD2DEG = 180 / Math.PI
@@ -27,6 +28,10 @@ function normalize(values: number[]): number[] {
 
 function lerp({ start, end, position }: LerpParams): number {
 	return start + (end - start) * position
+}
+
+function within({ range, at }: WithinParams): number {
+	return range[0] + (range[1] - range[0]) * at
 }
 
 function smoothstep({ edge0, edge1, x }: SmoothstepParams): number {
@@ -116,6 +121,7 @@ export const MATH = {
 	clamp,
 	clamp01,
 	lerp,
+	within,
 	normalize,
 	smoothstep,
 	ramp,
