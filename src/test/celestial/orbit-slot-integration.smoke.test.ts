@@ -14,6 +14,7 @@ import type {
 	GalaxyWorkerRequest,
 	GalaxyWorkerResponse,
 } from "@/model/celestial/galaxy/worker-protocol/types"
+import { MECHANICS } from "@/model/celestial/moons/mechanics"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import { PLANET } from "@/model/celestial/planet"
 import { STAR } from "@/model/celestial/star"
@@ -405,7 +406,7 @@ describe("Orbit slot -> generated body integration", () => {
 		).toEqual([expect.objectContaining({ zone: "inner" })])
 	})
 
-	it("settles every capital homeworld on a temperate orbit clear of its neighbours", () => {
+	it("settles every capital homeworld on a temperate orbit with stable moons, clear of its neighbours", () => {
 		const galaxySeed = 42
 		const numSystems = 300
 		const packed = GALAXY_SYSTEMS.forceCapitalsMainWorldCapable({
@@ -442,6 +443,16 @@ describe("Orbit slot -> generated body integration", () => {
 					massSol: star.massSol,
 				}) * TIME.astronomicalDaysPerYear,
 			)
+			const maxMoonDistanceM = MECHANICS.maxStableMoonDistanceM({
+				orbitalDistanceAU: homeworld.orbitalDistanceAU,
+				planetMassKg: MECHANICS.derivePlanetMassKg(homeworld.diameterKm / 2),
+				starMassKg: star.massSol * ORBIT_BODY.solarMassKg,
+			})
+			for (const moon of homeworld.moons) {
+				expect(
+					moon.semiMajorAxisPlanetDiameters! * homeworld.diameterKm * 1000,
+				).toBeLessThanOrEqual(maxMoonDistanceM)
+			}
 			const outerNeighbour = star.bodies.find(
 				(body) =>
 					body.orbitalDistanceAU > homeworld.orbitalDistanceAU &&

@@ -1,7 +1,9 @@
+import { MECHANICS } from "@/model/celestial/moons/mechanics"
 import { PLANET } from "@/model/celestial/planet"
 import { STAR } from "@/model/celestial/star"
 import type {
 	HomeworldAtDistanceInput,
+	HomeworldMoonsInput,
 	HomeworldTemperatureInput,
 	SettleHomeworldInput,
 } from "@/model/celestial/system/generation/homeworld-orbit/types"
@@ -15,9 +17,28 @@ const SEARCH_STEP = 1.05
 const MAX_SEARCH_STEPS = 60
 const BISECTION_STEPS = 20
 
+function withMoons({ homeworld, moons }: HomeworldMoonsInput): SystemBody {
+	const { tideLock } = homeworld
+	const lostLockPartner =
+		tideLock?.type === "lunar" &&
+		!moons.some((moon) => moon.idx === tideLock.target)
+	if (!lostLockPartner) return { ...homeworld, moons }
+	return {
+		...homeworld,
+		moons,
+		tideLock: null,
+		tideLockStatus: PLANET.deriveTideLockStatus({
+			siderealDayHours: homeworld.siderealDayHours,
+			orbitalPeriodDays: homeworld.orbitalPeriodDays,
+			tideLock: null,
+		}),
+	}
+}
+
 function atDistance({
 	homeworld,
 	starMassSol,
+	starMassKg,
 	orbitalDistanceAU,
 }: HomeworldAtDistanceInput): SystemBody {
 	const orbitalPeriodDays =
@@ -30,17 +51,33 @@ function atDistance({
 		? homeworld.siderealDayHours *
 			(orbitalPeriodDays / homeworld.orbitalPeriodDays)
 		: homeworld.siderealDayHours
-	return {
-		...homeworld,
+	// Moving closer to the star shrinks the region where a moon stays bound, by
+	// the same limit MOON.generateMoons places moons within.
+	const maxMoonDistanceM = MECHANICS.maxStableMoonDistanceM({
 		orbitalDistanceAU,
-		orbitalPeriodDays,
-		siderealDayHours,
-		tideLockStatus: PLANET.deriveTideLockStatus({
-			siderealDayHours,
+		planetMassKg: MECHANICS.derivePlanetMassKg(homeworld.diameterKm / 2),
+		starMassKg,
+	})
+	return withMoons({
+		homeworld: {
+			...homeworld,
+			orbitalDistanceAU,
 			orbitalPeriodDays,
-			tideLock: homeworld.tideLock,
-		}),
-	}
+			siderealDayHours,
+			tideLockStatus: PLANET.deriveTideLockStatus({
+				siderealDayHours,
+				orbitalPeriodDays,
+				tideLock: homeworld.tideLock,
+			}),
+		},
+		moons: homeworld.moons.filter(
+			(moon) =>
+				(moon.semiMajorAxisPlanetDiameters ?? 0) *
+					homeworld.diameterKm *
+					1000 <=
+				maxMoonDistanceM,
+		),
+	})
 }
 
 function meanK({
@@ -56,6 +93,7 @@ function meanK({
 function moveToTemperateOrbit({
 	homeworld,
 	starMassSol,
+	starMassKg,
 	minimumAU,
 	maximumAU,
 	seismologyContext,
@@ -68,7 +106,12 @@ function moveToTemperateOrbit({
 	const tooHot = originalMean > maxK
 	const isSettled = (orbitalDistanceAU: number) => {
 		const mean = meanK({
-			homeworld: atDistance({ homeworld, starMassSol, orbitalDistanceAU }),
+			homeworld: atDistance({
+				homeworld,
+				starMassSol,
+				starMassKg,
+				orbitalDistanceAU,
+			}),
 			seismologyContext,
 		})
 		return tooHot ? mean <= maxK - BAND_MARGIN_K : mean >= minK + BAND_MARGIN_K
@@ -95,7 +138,12 @@ function moveToTemperateOrbit({
 		if (isSettled(middleAU)) settledAU = middleAU
 		else unsettledAU = middleAU
 	}
-	return atDistance({ homeworld, starMassSol, orbitalDistanceAU: settledAU })
+	return atDistance({
+		homeworld,
+		starMassSol,
+		starMassKg,
+		orbitalDistanceAU: settledAU,
+	})
 }
 
 function withoutHottestMoon({
@@ -103,20 +151,10 @@ function withoutHottestMoon({
 	seismologyContext,
 }: HomeworldTemperatureInput): SystemBody {
 	const candidates = homeworld.moons.map((dropped) => {
-		const lockedToDropped =
-			homeworld.tideLock?.type === "lunar" &&
-			homeworld.tideLock.target === dropped.idx
-		const tideLock = lockedToDropped ? null : homeworld.tideLock
-		const candidate = {
-			...homeworld,
-			tideLock,
-			tideLockStatus: PLANET.deriveTideLockStatus({
-				siderealDayHours: homeworld.siderealDayHours,
-				orbitalPeriodDays: homeworld.orbitalPeriodDays,
-				tideLock,
-			}),
+		const candidate = withMoons({
+			homeworld,
 			moons: homeworld.moons.filter((moon) => moon !== dropped),
-		}
+		})
 		return {
 			candidate,
 			mean: meanK({ homeworld: candidate, seismologyContext }),

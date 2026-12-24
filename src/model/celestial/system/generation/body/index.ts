@@ -1801,6 +1801,7 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 			HOMEWORLD_ORBIT.settle({
 				homeworld,
 				starMassSol,
+				starMassKg,
 				minimumAU: maoAu,
 				maximumAU: maxOrbitalDistanceAU,
 				seismologyContext,

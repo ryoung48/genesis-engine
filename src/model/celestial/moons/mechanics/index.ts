@@ -1,5 +1,6 @@
 import type {
 	KeplerEquationInput,
+	MaxStableMoonDistanceInput,
 	MoonPeriodBounds,
 	MoonPeriodBoundsInput,
 	MoonPeriodFromAxisInput,
@@ -142,6 +143,21 @@ function rocheLimitM({
 	)
 }
 
+function maxStableMoonDistanceM({
+	orbitalDistanceAU,
+	planetMassKg,
+	starMassKg,
+}: MaxStableMoonDistanceInput): number {
+	return (
+		0.5 *
+		ORBIT_BODY.hillSphereM({
+			planetOrbitalDistanceM: orbitalDistanceAU * ORBIT_BODY.astronomicalUnitM,
+			planetMassKg,
+			starMassKg,
+		})
+	)
+}
+
 function moonPeriodBoundsDay({
 	moon,
 	planetMassKg,
@@ -151,19 +167,16 @@ function moonPeriodBoundsDay({
 }: MoonPeriodBoundsInput): MoonPeriodBounds {
 	const planetRadiusM = planetRadiusKm * 1000
 	const moonDiameterM = moon.diameterKm * 1000
-	const planetOrbitalDistanceM =
-		orbitalDistanceAU * ORBIT_BODY.astronomicalUnitM
 	const roche = rocheLimitM({
 		planetRadiusM,
 		moonMassKg: moon.massKg,
 		moonDiameterM,
 	})
-	const hill = ORBIT_BODY.hillSphereM({
-		planetOrbitalDistanceM,
+	const maxStable = maxStableMoonDistanceM({
+		orbitalDistanceAU,
 		planetMassKg,
 		starMassKg,
 	})
-	const maxStable = 0.5 * hill
 	if (roche >= maxStable) return { minDays: 0, maxDays: 0, valid: false }
 	const periodFromDist = (distM: number) =>
 		(TWO_PI *
@@ -211,6 +224,7 @@ export const MECHANICS = {
 	moonSemiMajorAxisM,
 	moonOrbitalPeriodDaysFromSemiMajorAxisM,
 	rocheLimitM,
+	maxStableMoonDistanceM,
 	moonPeriodBoundsDay,
 	keplerMoonPosition,
 	keplerMoonPositionCartesian,

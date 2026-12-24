@@ -363,15 +363,11 @@ export const MOON = {
 		const planetRadiusM = planetRadiusKm * 1000
 		const planetDiameterM = planetRadiusM * 2
 		const planetDiameterKm = planetRadiusKm * 2
-		const planetOrbitalDistanceM =
-			orbitalDistanceAU * ORBIT_BODY.astronomicalUnitM
-
-		const hill = ORBIT_BODY.hillSphereM({
-			planetOrbitalDistanceM,
+		const maxStableM = MECHANICS.maxStableMoonDistanceM({
+			orbitalDistanceAU,
 			planetMassKg,
 			starMassKg,
 		})
-		const maxStableM = 0.5 * hill
 		const maxStablePd = maxStableM / planetDiameterM
 		if (maxStablePd <= ROCHE_PD) return []
 		// Ported from galaxy-gen's `orbit.mor = Math.min(hillLimit - 2, 200 +
