@@ -115,7 +115,7 @@ export const uiTerrainIcons = {
 	sizePx: {
 		mountain: 17,
 		snowPeak: 17,
-		volcano: 15,
+		volcano: 14,
 		hill: 15,
 		dune: 26,
 		stipple: 2.2,
@@ -141,7 +141,7 @@ export const uiTerrainIcons = {
 	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28 },
 	spacingPx: {
 		mountain: 5.2,
-		volcano: 9,
+		volcano: 7,
 		hill: 10,
 		dune: 14,
 		open: 13,
@@ -163,7 +163,7 @@ export const uiTerrainIcons = {
 		bare: 2,
 	},
 	reliefScale: [0.68, 1.75],
-	volcanoScale: [1.05, 1.4],
+	volcanoScale: [0.9, 1.2],
 	plantScale: [0.9, 1.15],
 	tilePx: 160,
 	tileMargin: 6,
