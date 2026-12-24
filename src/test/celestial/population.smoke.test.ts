@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { GALAXY } from "@/model/celestial/galaxy"
 import type { TechScale } from "@/model/celestial/galaxy/nations/types"
 import { GALAXY_POPULATION } from "@/model/celestial/galaxy/population"
+import { GALAXY_STATIONS } from "@/model/celestial/galaxy/stations"
 import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
 import { PLANET } from "@/model/celestial/planet"
 import { SOL_SYSTEM } from "@/model/celestial/system/sol-system"
@@ -51,7 +52,9 @@ describe("homeworld populations", () => {
 
 	it("fills one entry per nation from the homeworld the system view shows", () => {
 		for (const [index, galaxy] of galaxies.entries()) {
-			expect(galaxy.homeworldPopulation).toHaveLength(galaxy.nationSeeds.length)
+			expect(galaxy.colonyPopulation).toHaveLength(
+				galaxy.colonies.system.length,
+			)
 			galaxy.nationSeeds.forEach((systemIndex, nationIndex) => {
 				const world = GALAXY_SYSTEMS.generate({
 					galaxySeed: galaxy.seed,
@@ -61,8 +64,8 @@ describe("homeworld populations", () => {
 					packed: galaxy,
 					skipNaming: true,
 				}).stars[0]!.bodies.find((body) => body.isMainWorld)!
-				expect(galaxy.homeworldPopulation[nationIndex]).toBeGreaterThan(0)
-				expect(galaxy.homeworldPopulation[nationIndex]).toBe(
+				expect(galaxy.colonyPopulation[nationIndex]).toBeGreaterThan(0)
+				expect(galaxy.colonyPopulation[nationIndex]).toBe(
 					GALAXY_POPULATION.ofWorld({
 						diameterKm: world.diameterKm,
 						landCoverage: world.landCoverage,
@@ -72,5 +75,29 @@ describe("homeworld populations", () => {
 				)
 			})
 		}
+	})
+
+	it("grows colonies from founders up to what the world can hold", () => {
+		const grow = GALAXY_POPULATION.growColony
+		const remote = { lanesFromCapital: 9, capacity: 5e9 }
+		expect(grow({ ...remote, ageYears: 0 })).toBeCloseTo(40_000)
+		expect(grow({ ...remote, ageYears: 200 }) / 1e6).toBeCloseTo(3.8, 0)
+		const near = { lanesFromCapital: 2, capacity: 5e9 }
+		expect(grow({ ...near, ageYears: 200 })).toBeGreaterThan(3e7)
+		expect(grow({ ...near, ageYears: 5000 })).toBeCloseTo(5e9, 0)
+		expect(grow({ ...near, capacity: 0, ageYears: 100 })).toBe(40_000)
+	})
+
+	it("sizes stations by their job", () => {
+		for (const galaxy of galaxies)
+			galaxy.stationPopulation.forEach((people, station) => {
+				const kind = GALAXY_STATIONS.KINDS[galaxy.stations.kind[station]!]!
+				const homeworld =
+					galaxy.colonyPopulation[galaxy.stations.nation[station]!]!
+				expect(people).toBeGreaterThanOrEqual(100)
+				if (kind === "habitat")
+					expect(people).toBeLessThanOrEqual(homeworld * 0.005)
+				else expect(people).toBeLessThanOrEqual(1e7)
+			})
 	})
 })

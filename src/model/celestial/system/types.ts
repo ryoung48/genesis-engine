@@ -1,3 +1,4 @@
+import type { StationKind } from "@/model/celestial/galaxy/stations/types"
 import type { MoonBody } from "@/model/celestial/moons/types"
 import type { OrbitBody, OrbitRegion } from "@/model/celestial/orbit-body/types"
 
@@ -48,6 +49,11 @@ export interface ImpactExposure {
 	score: number
 }
 
+export interface OrbitingStation {
+	kind: StationKind
+	population: number
+}
+
 type GeneratedBodyFields =
 	| "sizeClass"
 	| "density"
@@ -91,6 +97,8 @@ export type SystemBody = Omit<OrbitBody, GeneratedBodyFields> &
 		 * the reference (equatorial) plane heading "north". No existing table to
 		 * port for this, so it's just a uniform 0–360° roll like the moons use. */
 		moons: MoonBody[]
+		// [JUSTIFICATION] Only bodies in a generated galaxy can have stations.
+		stations?: OrbitingStation[]
 		/** EBM internalHeatTempK (residual/formation heat), relevant for gas
 		 * giants — see sol-system.ts's SolPlanetSeed.greenhouseFactor doc.
 		 * Unset (no known excess) for everything else. */

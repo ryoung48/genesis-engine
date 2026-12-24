@@ -165,14 +165,6 @@ function spawn(
 	timings.push({ stage: "Colonies", ms: performance.now() - t0 })
 	t0 = performance.now()
 
-	const homeworldPopulation = GALAXY_POPULATION.ofHomeworlds({
-		survey,
-		capitals: nations.seeds,
-		techScale,
-	})
-	timings.push({ stage: "Homeworld populations", ms: performance.now() - t0 })
-	t0 = performance.now()
-
 	const stations = GALAXY_STATIONS.place({
 		galaxySeed: seed,
 		packed: packedStars,
@@ -187,6 +179,22 @@ function spawn(
 		adjList: laneAdjList,
 	})
 	timings.push({ stage: "Stations", ms: performance.now() - t0 })
+	t0 = performance.now()
+
+	const colonyPopulation = GALAXY_POPULATION.ofColonies({
+		survey,
+		colonies,
+		capitals: nations.seeds,
+		techScale,
+		seed,
+	})
+	const stationPopulation = GALAXY_POPULATION.ofStations({
+		stations,
+		colonyPopulation,
+		techScale,
+		seed,
+	})
+	timings.push({ stage: "Populations", ms: performance.now() - t0 })
 	const settled: Colony[] = Array.from(colonies.system, (systemId, id) => ({
 		id,
 		empireId: colonies.nation[id]!,
@@ -241,8 +249,9 @@ function spawn(
 			nationSize: nations.size,
 			nationColors: nations.colors,
 			colonies,
-			homeworldPopulation,
+			colonyPopulation,
 			stations,
+			stationPopulation,
 			sectorState,
 			cultureAssignment: cultures.assignment,
 			cultureSeeds: cultures.seeds,
