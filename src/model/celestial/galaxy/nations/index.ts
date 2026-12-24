@@ -12,16 +12,16 @@ import { PriorityHeap } from "@/model/shared/min-heap"
 import { RNG } from "@/model/shared/random/rng"
 
 const REACH_LANES: Record<TechScale, number> = {
-	"early-ftl": 2,
-	"established-ftl": 5,
+	"early-ftl": 1.5,
+	"established-ftl": 4,
 	"mature-ftl": Infinity,
 }
 
 const SYSTEMS_PER_NATION = 36
 const CAPITAL_SPACING_LANES = 4
-const EXPANSION_SPREAD = 0.5
-const MIN_EXPANSION = 0.4
-const MAX_EXPANSION = 1.6
+const EXPANSION_SPREAD = 0.7
+const MIN_EXPANSION = 0.2
+const MAX_EXPANSION = 4
 
 function blockNearby({
 	start,

@@ -12,18 +12,18 @@ Homeworlds are built rather than found. A capital whose star isn't already a lon
 
 ## Growth
 
-All nations grow at once from their capitals. Each has its own expansion factor, a log-normal roll with a spread of 0.5, limited to 0.4 to 1.6. A nation takes `1 / expansion` steps to cross each lane, and a system belongs to the nation that arrives first. Growth stops after the tech scale's reach, so strong nations hold more space than weak ones. Systems nobody reaches are unclaimed.
+All nations grow at once from their capitals. Each has its own expansion factor, a log-normal roll with a spread of 0.7, limited to 0.2 to 4. A nation takes `1 / expansion` steps to cross each lane, and a system belongs to the nation that arrives first. Growth stops after the tech scale's reach, multiplied by the nation's expansion factor. A few strong nations therefore hold far more space than the rest, and weak ones stay hemmed in. Systems nobody reaches are unclaimed.
 
 ## Tech scale
 
 The galaxy panel sets the tech scale. It applies the next time the galaxy is generated. Capitals stay in the same places at every scale.
 
-| Tech scale | Reach (lanes) | Galaxy claimed |
-| --- | --- | --- |
-| Early FTL | 2 | about 21% |
-| Established FTL (default) | 5 | about 73% |
-| Mature FTL | unlimited | 100% |
+| Tech scale | Reach (lanes) | Galaxy claimed | Largest nation | Median nation |
+| --- | --- | --- | --- | --- |
+| Early FTL | 1.5 | about 19% | 49 systems | 4 systems |
+| Established FTL (default) | 4 | about 73% | 179 systems | 14 systems |
+| Mature FTL | unlimited | 100% | 222 systems | 19 systems |
 
-The claimed shares were measured over seeds 1 to 10 with 2,000 systems and the default galaxy shape. The nation count, spacing and reach are design choices made to produce those shares. They are not drawn from a source.
+These figures are averages over seeds 1 to 10 with 2,000 systems and the default galaxy shape. The nation count, spacing, reach and expansion spread are design choices made to produce them. They are not drawn from a source.
 
 Sector capitals inside a nation are still stand-ins that ignore which worlds are habitable.
