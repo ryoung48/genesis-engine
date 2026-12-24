@@ -43,6 +43,17 @@ it("draws and describes the trade of a generated world", () => {
 	expect(ends.length).toBeGreaterThan(0)
 	expect(ends.some(({ region }) => senders.has(region))).toBe(false)
 	const ironLayer = TRADE_FLOWS.layer({ trade, good: iron, r_xyz })
+	for (const { flows, lines } of [
+		{ flows: all, lines: layer.lines },
+		{ flows: onlyIron, lines: ironLayer.lines },
+	]) {
+		const arrived = new Set(lines.map(({ toRegion }) => toRegion))
+		const key = (point: number[]) => point.map((c) => c.toFixed(6)).join()
+		const left = new Set(lines.map(({ points }) => key(points[0])))
+		for (const { region, position } of layer.dots)
+			if (flows.some((f) => f.fromRegion === region || f.toRegion === region))
+				expect(arrived.has(region) || left.has(key(position))).toBe(true)
+	}
 	expect(ironLayer.dots.length).toBeLessThan(layer.dots.length)
 
 	const getProvinceName = (province: number) => `Province ${province}`

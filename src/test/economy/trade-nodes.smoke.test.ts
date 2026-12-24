@@ -93,6 +93,43 @@ function row(): TradeNetwork {
 	}
 }
 
+// Two ports 10 degrees apart with a sea route between them, and a third market in
+// the middle whose harbor lies on the way and whose center lies inland.
+function ports(inlandDeg: number): TradeNetworkParams {
+	const at = (lon: number, lat: number) => {
+		const [x, y] = [lon, lat].map((deg) => (deg * Math.PI) / 180)
+		return [Math.cos(y) * Math.cos(x), Math.cos(y) * Math.sin(x), Math.sin(y)]
+	}
+	const sea = (fromProvince: number, toProvince: number) => ({
+		fromProvince,
+		toProvince,
+		kind: 2 as const,
+		pathRegions: [fromProvince, toProvince],
+	})
+	return {
+		provinces: {
+			count: 4,
+			adjOffset: Int32Array.of(0, 0, 0, 1, 2),
+			adjList: Int32Array.of(3, 2),
+			regionProvince: Int32Array.of(0, 1, 2, 3),
+		},
+		places: Int32Array.of(0, 1, 2, 3),
+		markets: Int32Array.of(0, 1, 2, 2),
+		population: Float32Array.of(50_000, 200_000, 100_000, 10_000),
+		urbanPopulation: Float32Array.of(1_000, 100_000, 60_000, 0),
+		routes: TRANSPORT.packRoutes([sea(0, 1), sea(0, 3), sea(3, 1)]),
+		riverId: Int32Array.of(-1, -1, -1, -1),
+		riverVisible: Uint8Array.of(0, 0, 0, 0),
+		r_xyz: Float32Array.from([
+			...at(0, 0),
+			...at(10, 0),
+			...at(5, inlandDeg),
+			...at(5, 0),
+		]),
+		planetRadiusKm: 6371,
+	}
+}
+
 describe("trade nodes", () => {
 	const worlds: ReturnType<typeof trade>[] = []
 	beforeAll(() => {
@@ -143,6 +180,15 @@ describe("trade nodes", () => {
 				expect(Number.isFinite(roadKm)).toBe(true)
 			}
 		}
+	})
+
+	it("stops at a center on the way, unless its center lies far inland", () => {
+		const pairs = (inlandDeg: number) =>
+			TRADE_NODES.network(ports(inlandDeg)).links.map(
+				({ from, to }) => `${from}-${to}`,
+			)
+		expect(pairs(0.2)).toEqual(["0-2", "2-1"])
+		expect(pairs(1)).toContain("0-1")
 	})
 
 	it("brings value to the greatest cities", () => {

@@ -274,8 +274,21 @@ function layer({ trade, good, r_xyz }: TradeFlowLayerParams): TradeFlowLayer {
 			}
 		})
 		.sort((a, b) => a.share - b.share)
+	const shown = new Set(
+		flows.filter(({ value }) => value >= widest * MIN_SHOWN_SHARE),
+	)
+	// Each market also shows its own largest route, however small: the one out, or
+	// for a market that sends nothing on the one in.
+	const routed = new Set<number>()
+	for (const flow of flows) {
+		const { fromRegion, toRegion } = flow
+		if (!routed.has(fromRegion)) shown.add(flow)
+		routed.add(fromRegion)
+		if (!sends.has(toRegion) && !routed.has(toRegion)) shown.add(flow)
+		if (!sends.has(toRegion)) routed.add(toRegion)
+	}
 	const lines = flows
-		.filter(({ value }) => value >= widest * MIN_SHOWN_SHARE)
+		.filter((flow) => shown.has(flow))
 		.map((flow): TradeFlowLine => {
 			const { color } = GOODS.all[flow.good]
 			return {
