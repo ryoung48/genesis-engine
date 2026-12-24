@@ -24,6 +24,7 @@ describe("terrain icon layout", () => {
 		positions,
 		spacing,
 		order: Int32Array.from({ length: COUNT }, (_, i) => i),
+		largestConsidered: new Float32Array(COUNT).fill(LARGEST),
 		largest: LARGEST,
 		smallest: SMALLEST,
 	})

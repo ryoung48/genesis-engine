@@ -14,7 +14,7 @@ type TreeIconKind =
 	| "cypress"
 	| "snag"
 
-type GroundIconKind = "grass" | "tundra" | "scrub" | "cactus" | "stones"
+type GroundIconKind = "grass" | "tundra" | "scrub" | "cactus" | "stipple"
 
 type ReliefIconKind = "mountain" | "snowPeak" | "hill" | "dune"
 
@@ -34,12 +34,29 @@ export interface SiteIcon {
 }
 
 export interface TerrainIconSites {
-	region: Int32Array
+	/** Stable number of each icon, so its look survives a rebuild. */
+	id: Int32Array
+	/** Which of its region's icons this is; 0 is the first. */
+	copy: Uint8Array
 	kind: Uint8Array
 	spacingPx: Float32Array
-	r_xyz: Float32Array
+	/** Size of each icon relative to its kind. */
+	scale: Float32Array
+	/** Unit vector of each icon. */
+	xyz: Float32Array
 	elevation: Float32Array
 	numRegions: number
+}
+
+export interface ScatterParams {
+	world: SerializedGenesisWorld
+	region: number
+	copy: number
+}
+
+export interface ScatteredPoint {
+	xyz: [number, number, number]
+	elevation: number
 }
 
 export interface BuildTerrainIconSitesParams {
@@ -51,4 +68,9 @@ export interface IconAtParams {
 	world: SerializedGenesisWorld
 	pasta: Uint8Array
 	region: number
+}
+
+export interface SizeScaleParams {
+	id: number
+	kind: TerrainIconKind
 }

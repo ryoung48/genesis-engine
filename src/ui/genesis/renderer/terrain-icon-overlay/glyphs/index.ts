@@ -1,31 +1,64 @@
 import * as THREE from "three"
+import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
 import type {
 	ConiferParams,
 	CrownParams,
 	DrawGlyphParams,
 	Glyph,
-	GlyphFill,
 	GlyphPart,
 	PalmParams,
+	PeakParams,
+	SnowPeakParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
+import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
 import type { TerrainIconKind } from "@/ui/genesis/shared/terrain-icons/types"
 
 const UNITS = 100
-const VARIANTS = 2
-
-const filled = (path: string, fill: GlyphFill): GlyphPart => ({
+/** Marks the inside of a drawing, which hides icons behind it without showing. */
+const SILHOUETTE_ALPHA = 0.15
+const PEN_SEED = 7
+const VARIANTS = 6
+const COLUMNS = 12
+const outlined = (path: string): GlyphPart => ({
 	path,
-	fill,
+	solid: true,
 	inked: true,
+	hatchFrom: null,
 })
-const shade = (path: string, fill: GlyphFill): GlyphPart => ({
-	path,
-	fill,
+const shaded = (path: string): GlyphPart => ({
+	...outlined(path),
+	hatchFrom: 0.6,
+})
+const line = (path: string): GlyphPart => ({ ...outlined(path), solid: false })
+const silhouette = (path: string): GlyphPart => ({
+	...outlined(path),
 	inked: false,
 })
-const line = (path: string): GlyphPart => ({ path, fill: null, inked: true })
+const hatching = (path: string): GlyphPart => ({
+	path,
+	solid: false,
+	inked: false,
+	hatchFrom: 0,
+})
+
+function peak({ ridge, face, creases }: PeakParams): Glyph {
+	return [silhouette(`${ridge}Z`), hatching(face), line(ridge), line(creases)]
+}
+
+function snowPeak({
+	peak: { ridge, face, creases },
+	cap,
+}: SnowPeakParams): Glyph {
+	return [
+		silhouette(`${ridge}Z`),
+		hatching(face),
+		line(cap),
+		line(ridge),
+		line(creases),
+	]
+}
 
 function crown({ x, y, rx, ry, bumps }: CrownParams): string {
 	const point = (k: number) => {
@@ -52,8 +85,8 @@ function conifer({
 	const left: string[] = []
 	for (let tier = 1; tier <= tiers; tier++) {
 		const y = top + step * tier
-		const wide = halfWidth * (0.35 + (0.65 * tier) / tiers)
-		const inner = tier === tiers ? 0 : wide * 0.45
+		const wide = halfWidth * (0.1 + (0.9 * tier) / tiers)
+		const inner = tier === tiers ? 0 : wide * 0.6
 		right.push(`L${50 + wide} ${y + droop}L${50 + inner} ${y}`)
 		left.unshift(`L${50 - inner} ${y}L${50 - wide} ${y + droop}`)
 	}
@@ -64,228 +97,191 @@ function palm({ lean, height }: PalmParams): Glyph {
 	const x = 50 + lean
 	const y = 94 - height
 	const frond = (dx: number, dy: number, lift: number) =>
-		shade(
-			`M${x} ${y}Q${x + dx * 0.5} ${y - lift} ${x + dx} ${y + dy}Q${x + dx * 0.4} ${y - lift + 26} ${x} ${y + 5}Z`,
-			"palm",
-		)
+		`M${x} ${y}Q${x + dx * 0.55} ${y - lift} ${x + dx} ${y + dy}`
 	return [
-		filled(
-			`M46 94Q${48 + lean * 0.2} ${94 - height * 0.5} ${x - 2} ${y}L${x + 3} ${y}Q${55 + lean * 0.3} ${94 - height * 0.5} 54 94Z`,
-			"trunk",
+		line(`M50 94Q${50 + lean * 0.2} ${94 - height * 0.5} ${x} ${y}`),
+		line(
+			[
+				frond(-38, 22, 14),
+				frond(38, 22, 14),
+				frond(-36, 0, 20),
+				frond(36, 0, 20),
+				frond(-20, -20, 18),
+				frond(20, -20, 18),
+				frond(-20, 32, -2),
+				frond(20, 32, -2),
+			].join(""),
 		),
-		frond(-40, 22, 14),
-		frond(40, 22, 14),
-		frond(-27, -8, 26),
-		frond(27, -8, 26),
+		line("M34 94H68"),
 	]
 }
 
-const trunk = (top: number, half: number): GlyphPart =>
-	filled(
-		`M${50 - half} 94L${50 - half} ${top}H${50 + half}L${50 + half} 94Z`,
-		"trunk",
-	)
+const trunk = (top: number): GlyphPart =>
+	line(`M46 94V${top}M54 94V${top}M28 95H76`)
 
-function mountain(peaks: string, shadow: string, ridges: string): Glyph {
-	return [filled(peaks, "rock"), shade(shadow, "rockShade"), line(ridges)]
+const TWIN_PEAK: PeakParams = {
+	ridge:
+		"M1 75Q12 72 20 62L30 48L37 56L45 58L54 46L60 43L68 33L75 46L82 55Q90 69 99 73",
+	face: "M68 33L75 46L82 55L93 71L64 77L69 66L61 56L69 45ZM30 48L37 56L45 58L52 66L42 75L36 66L39 58Z",
+	creases: "M68 33L69 45L61 56L69 66L64 77M30 48L39 58L36 66L42 75M54 46L52 56",
 }
 
-const GLYPHS: Record<TerrainIconKind, readonly [Glyph, Glyph]> = {
-	mountain: [
-		mountain(
-			"M2 88L22 54L31 60L52 14L66 38L73 34L98 88Q50 82 2 88Z",
-			"M52 14L66 38L73 34L98 88Q80 85 62 85L56 62L60 46Z",
-			"M52 14L58 44L53 60L60 84M73 34L76 54L84 84M22 54L26 70",
-		),
-		mountain(
-			"M4 88L30 32L42 50L50 44L62 26L97 88Q50 82 4 88Z",
-			"M62 26L97 88Q82 85 70 85L62 64L66 48ZM30 32L42 50L44 84L36 84L32 58Z",
-			"M30 32L33 56L37 84M62 26L65 48L61 64L70 85M50 44L52 62",
-		),
-	],
+const HIGH_PEAK: PeakParams = {
+	ridge:
+		"M1 76Q12 74 20 66L27 64L35 55L41 53L49 42L54 39L61 28L67 38L74 46L80 58Q88 70 97 74",
+	face: "M61 28L67 38L74 46L80 58L91 72L58 78L62 66L55 56L62 44Z",
+	creases: "M61 28L62 44L55 56L62 66L58 78M35 55L40 64L36 72M49 42L47 53",
+}
+
+const LOW_PEAK: PeakParams = {
+	ridge: "M2 76Q18 72 30 62L40 58L52 45L58 42L66 52L74 58Q86 71 98 75",
+	face: "M58 42L66 52L74 58L88 73L54 77L59 67L53 58L59 52Z",
+	creases: "M58 42L59 52L53 58L59 67L54 77M40 58L44 67",
+}
+
+const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
+	mountain: [peak(HIGH_PEAK), peak(TWIN_PEAK), peak(LOW_PEAK)],
 	snowPeak: [
-		[
-			...mountain(
-				"M2 88L22 54L31 60L52 14L66 38L73 34L98 88Q50 82 2 88Z",
-				"M52 14L66 38L73 34L98 88Q80 85 62 85L56 62L60 46Z",
-				"M56 62L62 84M76 60L84 84M22 54L26 70",
-			),
-			filled(
-				"M52 14L66 38L73 34L84 58L77 53L72 62L65 51L58 60L51 48L44 56L36 49Z",
-				"snow",
-			),
-		],
-		[
-			...mountain(
-				"M4 88L30 32L42 50L50 44L62 26L97 88Q50 82 4 88Z",
-				"M62 26L97 88Q82 85 70 85L62 64L66 48Z",
-				"M33 66L37 84M64 66L70 85",
-			),
-			filled(
-				"M30 32L42 50L50 44L62 26L79 57L72 53L66 63L59 53L51 60L43 54L36 62L30 53L20 54Z",
-				"snow",
-			),
-		],
+		snowPeak({
+			peak: HIGH_PEAK,
+			cap: "M43 50L48 48L52 53L56 46L60 52L65 45L69 48L74 46",
+		}),
+		snowPeak({
+			peak: TWIN_PEAK,
+			cap: "M52 48L57 52L61 47L66 53L70 47L75 46M25 55L30 58L34 54L37 56",
+		}),
 	],
 	hill: [
 		[
-			filled("M4 84Q32 28 60 80Q76 52 96 84Q50 78 4 84Z", "hill"),
-			line("M38 56Q46 60 50 72M76 68Q82 70 86 78"),
+			line("M4 64Q24 36 52 58M40 50Q64 34 97 62M26 76Q46 60 74 76"),
+			line("M40 47L46 56M76 46L84 56"),
 		],
 		[
-			filled("M6 84Q22 54 40 74Q62 30 95 84Q50 78 6 84Z", "hill"),
-			line("M66 55Q76 60 80 74M24 66Q29 68 32 76"),
+			line("M10 72Q34 44 66 66M50 56Q70 42 94 66"),
+			line("M48 53L56 62M78 51L85 60"),
 		],
+		[line("M4 70Q28 48 54 68M34 54Q58 38 84 56M54 72Q74 56 98 72")],
 	],
 	dune: [
 		[
-			filled("M2 84Q30 74 46 38Q62 70 98 84Q50 78 2 84Z", "sand"),
-			shade("M46 38Q62 70 98 84Q72 80 56 80Q42 66 46 38Z", "sandShade"),
-			line("M46 38Q40 64 56 80M12 92Q40 87 66 92"),
+			hatching("M42 38Q54 54 62 54L74 68L40 66Q32 52 42 38Z"),
+			line("M1 62Q22 60 34 44Q41 34 48 42Q58 56 66 52Q74 42 82 50Q90 58 99 60"),
+			line("M42 38Q32 52 42 66M74 47Q70 54 78 62"),
 		],
 		[
-			filled("M20 72Q52 64 66 36Q78 62 98 74Q60 70 20 72Z", "sand"),
-			filled("M2 88Q26 80 38 54Q52 78 82 88Q42 82 2 88Z", "sand"),
-			shade("M38 54Q52 78 82 88Q62 84 46 84Q36 72 38 54Z", "sandShade"),
-			line("M38 54Q36 72 46 84M66 36Q62 54 72 66"),
+			hatching("M50 40Q62 54 78 60L66 72Q48 66 50 40Z"),
+			line("M4 64Q32 60 50 40Q64 56 96 64M50 40Q44 54 58 70"),
+			line("M10 78Q34 70 50 78"),
+		],
+		[
+			line("M2 56Q26 52 40 42Q58 54 98 50M40 42Q34 50 44 58"),
+			line("M26 74Q46 70 58 62Q72 74 96 74M58 62Q54 68 62 76"),
 		],
 	],
-	stones: [
+	stipple: [
 		[
-			filled("M12 84Q14 62 34 62Q52 64 52 84Z", "rock"),
-			filled("M58 88Q60 74 72 74Q86 76 88 88Z", "rock"),
+			line(
+				"M12 40l4 1M28 62l4 1M34 30l4 1M46 50l4 1M52 78l4 1M64 36l4 1M70 60l4 1M84 46l4 1M88 74l4 1M18 80l4 1",
+			),
 		],
 		[
-			filled("M36 82Q40 58 60 58Q80 62 82 82Z", "rock"),
-			filled("M10 90Q14 76 26 76Q38 78 40 90Z", "rock"),
+			line(
+				"M10 60l4 1M22 46l4 1M36 54l4 1M42 74l4 1M56 34l4 1M60 60l4 1M76 72l4 1M80 40l4 1M92 56l4 1",
+			),
 		],
 	],
 	rainforest: [
 		[
-			filled("M42 94Q48 70 46 44H56Q54 70 60 94Z", "trunk"),
-			filled(crown({ x: 50, y: 58, rx: 34, ry: 12, bumps: 9 }), "jungle"),
-			filled(crown({ x: 50, y: 28, rx: 27, ry: 16, bumps: 8 }), "jungle"),
+			line("M45 94Q49 76 46 60M55 94Q52 76 55 60M26 95H78"),
+			shaded(crown({ x: 50, y: 56, rx: 36, ry: 13, bumps: 8 })),
+			shaded(crown({ x: 50, y: 30, rx: 27, ry: 17, bumps: 7 })),
 		],
 		[
-			filled("M42 94Q48 70 46 40H56Q54 70 60 94Z", "trunk"),
-			filled(crown({ x: 34, y: 52, rx: 22, ry: 14, bumps: 7 }), "jungle"),
-			filled(crown({ x: 68, y: 44, rx: 22, ry: 14, bumps: 7 }), "jungle"),
-			filled(crown({ x: 50, y: 26, rx: 22, ry: 15, bumps: 7 }), "jungle"),
+			line("M45 94Q49 76 46 56M55 94Q52 76 55 56M26 95H78"),
+			shaded(crown({ x: 31, y: 52, rx: 22, ry: 15, bumps: 6 })),
+			shaded(crown({ x: 69, y: 47, rx: 22, ry: 15, bumps: 6 })),
+			shaded(crown({ x: 50, y: 28, rx: 23, ry: 16, bumps: 7 })),
 		],
 	],
-	palm: [palm({ lean: 8, height: 58 }), palm({ lean: -8, height: 50 })],
+	palm: [palm({ lean: 7, height: 54 }), palm({ lean: -8, height: 46 })],
 	acacia: [
 		[
-			line("M50 94Q52 72 46 62L26 46M47 64L58 54L76 44M50 94L50 74"),
-			filled(
-				"M6 46Q14 24 48 24Q86 22 95 44Q70 52 50 48Q26 54 6 46Z",
-				"savanna",
-			),
+			line("M50 94Q52 72 46 62L26 46M47 64L58 54L76 44M32 95H70"),
+			shaded("M6 46Q14 24 48 24Q86 22 95 44Q70 52 50 48Q26 54 6 46Z"),
 		],
 		[
-			line("M48 94Q46 72 54 62L74 50M53 64L34 52M48 94L49 74"),
-			filled("M4 54Q10 38 36 38Q60 38 62 52Q34 60 4 54Z", "savanna"),
-			filled("M42 40Q50 24 70 24Q92 26 96 40Q68 48 42 40Z", "savanna"),
+			line("M48 94Q46 72 54 62L74 50M53 64L34 52M30 95H68"),
+			shaded("M4 54Q10 38 36 38Q60 38 62 52Q34 60 4 54Z"),
+			shaded("M42 40Q50 24 70 24Q92 26 96 40Q68 48 42 40Z"),
 		],
 	],
 	baobab: [
 		[
-			filled(
+			shaded(
 				"M32 94Q38 70 34 48L20 32L38 42L44 24L50 42L62 24L62 42L82 32L66 50Q62 70 70 94Z",
-				"trunk",
 			),
-			filled(crown({ x: 20, y: 26, rx: 13, ry: 8, bumps: 6 }), "savanna"),
-			filled(crown({ x: 80, y: 26, rx: 13, ry: 8, bumps: 6 }), "savanna"),
-			filled(crown({ x: 50, y: 17, rx: 19, ry: 9, bumps: 7 }), "savanna"),
-		],
-		[
-			filled(
-				"M30 94Q36 72 35 54L22 40L40 46L50 28L58 46L78 38L65 54Q64 72 72 94Z",
-				"trunk",
-			),
-			filled(crown({ x: 23, y: 34, rx: 15, ry: 8, bumps: 6 }), "savanna"),
-			filled(crown({ x: 77, y: 32, rx: 15, ry: 8, bumps: 6 }), "savanna"),
-			filled(crown({ x: 50, y: 21, rx: 16, ry: 9, bumps: 6 }), "savanna"),
+			outlined(crown({ x: 20, y: 27, rx: 14, ry: 9, bumps: 5 })),
+			outlined(crown({ x: 80, y: 27, rx: 14, ry: 9, bumps: 5 })),
+			outlined(crown({ x: 50, y: 17, rx: 20, ry: 10, bumps: 6 })),
 		],
 	],
 	laurel: [
+		[trunk(70), shaded(crown({ x: 50, y: 48, rx: 36, ry: 23, bumps: 7 }))],
 		[
-			trunk(66, 5),
-			filled(crown({ x: 50, y: 48, rx: 34, ry: 21, bumps: 9 }), "laurel"),
-			line("M34 50Q42 42 50 48M56 40Q64 38 68 46"),
-		],
-		[
-			trunk(66, 5),
-			filled(crown({ x: 34, y: 54, rx: 21, ry: 16, bumps: 7 }), "laurel"),
-			filled(crown({ x: 63, y: 46, rx: 25, ry: 20, bumps: 8 }), "laurel"),
+			trunk(70),
+			shaded(crown({ x: 33, y: 54, rx: 22, ry: 17, bumps: 6 })),
+			shaded(crown({ x: 63, y: 46, rx: 26, ry: 21, bumps: 7 })),
 		],
 	],
 	oak: [
-		[
-			trunk(62, 5),
-			filled(crown({ x: 50, y: 40, rx: 26, ry: 26, bumps: 8 }), "leaf"),
-			line("M40 44Q46 36 53 43M55 30Q60 30 62 36"),
-		],
-		[
-			trunk(64, 5),
-			filled(crown({ x: 50, y: 42, rx: 23, ry: 29, bumps: 8 }), "leaf"),
-			line("M42 36Q48 30 54 36M46 54Q53 48 59 54"),
-		],
+		[trunk(72), shaded(crown({ x: 50, y: 44, rx: 30, ry: 29, bumps: 7 }))],
+		[trunk(72), shaded(crown({ x: 50, y: 46, rx: 27, ry: 27, bumps: 6 }))],
 	],
 	redwood: [
 		[
-			trunk(76, 6),
-			filled(
-				conifer({ top: 2, bottom: 80, halfWidth: 22, tiers: 5, droop: 2 }),
-				"redwood",
+			trunk(82),
+			shaded(
+				conifer({ top: 2, bottom: 82, halfWidth: 24, tiers: 4, droop: 3 }),
 			),
 		],
 		[
-			trunk(66, 6),
-			filled(
-				conifer({ top: 2, bottom: 70, halfWidth: 20, tiers: 4, droop: 3 }),
-				"redwood",
+			trunk(74),
+			shaded(
+				conifer({ top: 2, bottom: 74, halfWidth: 20, tiers: 4, droop: 3 }),
 			),
 		],
 	],
 	spruce: [
 		[
-			trunk(76, 4),
-			filled(
-				conifer({ top: 12, bottom: 78, halfWidth: 28, tiers: 3, droop: 5 }),
-				"spruce",
+			trunk(82),
+			shaded(
+				conifer({ top: 8, bottom: 82, halfWidth: 27, tiers: 3, droop: 4 }),
 			),
 		],
 		[
-			trunk(76, 4),
-			filled(
-				conifer({ top: 18, bottom: 78, halfWidth: 25, tiers: 3, droop: 4 }),
-				"spruce",
+			trunk(82),
+			shaded(
+				conifer({ top: 14, bottom: 82, halfWidth: 24, tiers: 3, droop: 4 }),
 			),
 		],
 	],
 	larch: [
 		[
-			line("M50 94V10"),
-			filled("M50 10L58 36H42Z", "larch"),
-			filled("M50 30L66 58H34Z", "larch"),
-			filled("M50 52L72 80H28Z", "larch"),
+			line("M50 95V8M32 95H68"),
+			line(
+				"M50 24L38 34M50 24L62 34M50 40L32 53M50 40L68 53M50 57L26 73M50 57L74 73",
+			),
 		],
 		[
-			line("M50 94V16"),
-			filled("M50 16L60 44H40Z", "larch"),
-			filled("M50 40L70 74H30Z", "larch"),
+			line("M50 95V16M32 95H68"),
+			line("M50 32L36 44M50 32L64 44M50 52L29 68M50 52L71 68"),
 		],
 	],
 	cypress: [
+		[trunk(80), shaded("M50 6Q72 44 64 74Q50 88 36 74Q28 44 50 6Z")],
 		[
-			trunk(78, 4),
-			filled("M50 6Q70 44 63 74Q50 88 37 74Q30 44 50 6Z", "cypress"),
-			line("M50 26Q55 50 51 70"),
-		],
-		[
-			line("M50 94Q53 72 49 52M50 66L36 50M50 62L66 50"),
-			filled("M12 50Q18 28 50 26Q84 28 88 50Q50 58 12 50Z", "cypress"),
+			line("M50 94Q53 72 49 52M50 66L36 50M50 62L66 50M32 95H70"),
+			shaded("M12 50Q18 28 50 26Q84 28 88 50Q50 58 12 50Z"),
 		],
 	],
 	snag: [
@@ -309,47 +305,44 @@ const GLYPHS: Record<TerrainIconKind, readonly [Glyph, Glyph]> = {
 		],
 	],
 	tundra: [
-		[
-			filled(crown({ x: 36, y: 74, rx: 20, ry: 9, bumps: 6 }), "moss"),
-			filled(crown({ x: 70, y: 80, rx: 14, ry: 6, bumps: 5 }), "moss"),
-		],
-		[
-			filled(crown({ x: 58, y: 74, rx: 22, ry: 9, bumps: 6 }), "moss"),
-			line("M20 86L16 72M22 86V68M24 86L29 74"),
-		],
+		[line("M16 82Q34 58 54 82M52 86Q68 68 86 86M34 70V60M68 77V68")],
+		[line("M38 82Q58 56 80 82M20 86L16 72M22 86V68M24 86L29 74")],
 	],
 	scrub: [
 		[
-			line("M50 90L42 70M50 90V66M50 90L60 70"),
-			filled(crown({ x: 50, y: 60, rx: 26, ry: 13, bumps: 7 }), "scrub"),
+			line("M50 92L42 74M50 92V70M50 92L60 74"),
+			outlined(crown({ x: 50, y: 60, rx: 28, ry: 15, bumps: 6 })),
 		],
 		[
-			line("M36 90V74M68 90V78"),
-			filled(crown({ x: 36, y: 66, rx: 18, ry: 11, bumps: 6 }), "scrub"),
-			filled(crown({ x: 69, y: 73, rx: 14, ry: 8, bumps: 5 }), "scrub"),
+			line("M36 92V76M68 92V80"),
+			outlined(crown({ x: 35, y: 66, rx: 20, ry: 13, bumps: 5 })),
+			outlined(crown({ x: 70, y: 73, rx: 16, ry: 10, bumps: 5 })),
 		],
 	],
 	cactus: [
 		[
-			filled(
+			outlined(
 				"M42 94V62H32Q20 62 20 50V38Q25 32 30 38V50Q30 53 34 53H42V20Q50 8 58 20V60H66Q70 60 70 56V44Q75 38 80 44V58Q80 70 68 70H58V94Z",
-				"cactus",
 			),
 		],
 		[
-			filled(
+			outlined(
 				"M42 94V72H34Q22 72 22 60V52Q27 46 32 52V60Q32 63 35 63H42V28Q50 16 58 28V94Z",
-				"cactus",
 			),
 		],
 	],
 }
 
-const rows = TERRAIN_ICONS.kinds.length
-const COLUMNS = 8
-const ATLAS_ROWS = Math.ceil((rows * VARIANTS) / COLUMNS)
+const ATLAS_ROWS = Math.ceil((TERRAIN_ICONS.kinds.length * VARIANTS) / COLUMNS)
 
-function draw({ context, glyph, kind, column, row }: DrawGlyphParams): void {
+function draw({
+	context,
+	glyph,
+	kind,
+	variant,
+	column,
+	row,
+}: DrawGlyphParams): void {
 	const scale = style.tilePx / (UNITS + 2 * style.tileMargin)
 	context.setTransform(
 		scale,
@@ -359,17 +352,24 @@ function draw({ context, glyph, kind, column, row }: DrawGlyphParams): void {
 		column * style.tilePx + style.tileMargin * scale,
 		row * style.tilePx + style.tileMargin * scale,
 	)
-	context.lineWidth = (style.inkPx * UNITS) / style.sizePx[kind]
 	context.lineJoin = "round"
 	context.lineCap = "round"
-	context.strokeStyle = style.ink
-	for (const part of glyph) {
-		const path = new Path2D(part.path)
-		if (part.fill) {
-			context.fillStyle = style.fills[part.fill]
-			context.fill(path)
+	const ink = TERRAIN_ICONS.reliefKinds.has(kind) ? style.relief : style.plant
+	context.strokeStyle = ink.color
+	const width = (ink.widthPx * UNITS) / style.sizePx[kind]
+	const channel = TERRAIN_ICONS.kinds.indexOf(kind) * VARIANTS + variant
+	let salt = 0
+	const roll = () => HASH.unit({ seed: PEN_SEED, channel, salt: salt++ })
+	for (const { path, solid, inked, hatchFrom } of glyph) {
+		const pen = { context, roll, width, path }
+		if (solid) {
+			context.fillStyle = context.strokeStyle
+			context.globalAlpha = SILHOUETTE_ALPHA
+			PEN.fill(pen)
+			context.globalAlpha = 1
 		}
-		if (part.inked) context.stroke(path)
+		if (hatchFrom !== null) PEN.hatch({ ...pen, from: hatchFrom })
+		if (inked) PEN.stroke(pen)
 	}
 }
 
@@ -380,10 +380,11 @@ function atlas(): THREE.CanvasTexture {
 	const context = canvas.getContext("2d")
 	if (context)
 		TERRAIN_ICONS.kinds.forEach((kind, index) => {
-			GLYPHS[kind].forEach((glyph, variant) => {
+			for (let variant = 0; variant < VARIANTS; variant++) {
 				const [column, row] = tile({ kind: index, variant })
-				draw({ context, glyph, kind, column, row })
-			})
+				const glyph = GLYPHS[kind][variant % GLYPHS[kind].length]
+				draw({ context, glyph, kind, variant, column, row })
+			}
 		})
 	const texture = new THREE.CanvasTexture(canvas)
 	texture.colorSpace = THREE.SRGBColorSpace
@@ -403,6 +404,7 @@ function tile({
 }
 
 export const TERRAIN_GLYPHS = {
+	silhouetteAlpha: SILHOUETTE_ALPHA,
 	variants: VARIANTS,
 	columns: COLUMNS,
 	rows: ATLAS_ROWS,

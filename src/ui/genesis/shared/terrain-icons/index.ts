@@ -9,7 +9,11 @@ import type {
 	BuildTerrainIconSitesParams,
 	ClimatePlants,
 	IconAtParams,
+	IconCover,
+	ScatteredPoint,
+	ScatterParams,
 	SiteIcon,
+	SizeScaleParams,
 	TerrainIconKind,
 	TerrainIconSites,
 } from "@/ui/genesis/shared/terrain-icons/types"
@@ -19,7 +23,7 @@ const KINDS: readonly TerrainIconKind[] = [
 	"snowPeak",
 	"hill",
 	"dune",
-	"stones",
+	"stipple",
 	"rainforest",
 	"palm",
 	"acacia",
@@ -121,12 +125,12 @@ const WARM_SEMIDESERT: ClimatePlants = {
 }
 const COLD_SEMIDESERT: ClimatePlants = {
 	main: "scrub",
-	mixedIn: "stones",
+	mixedIn: "stipple",
 	cover: "open",
 }
 const DESERT: ClimatePlants = {
-	main: "stones",
-	mixedIn: "stones",
+	main: "stipple",
+	mixedIn: "stipple",
 	cover: "bare",
 }
 
@@ -252,6 +256,21 @@ const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
 const NO_OASIS = OASES.kinds.indexOf("none")
 const PLANT_CHANNEL = 1
 const HILL_CHANNEL = 2
+const TURN_CHANNEL = 6
+const REACH_CHANNEL = 7
+/** Just under half way to the neighbour, so an icon stays inside its own region. */
+const SCATTER_REACH = 0.48
+const MOST_PER_REGION = Math.max(...Object.values(uiTerrainIcons.perRegion))
+const SCALE_CHANNEL = 8
+const CLEARING_FREQUENCY = 60
+const CLEARING_LEVEL = -0.04
+const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
+	"mountain",
+	"snowPeak",
+	"hill",
+	"dune",
+])
+const WOODED_COVERS: ReadonlySet<IconCover> = new Set(["forest", "woodland"])
 const MIXED_SHARE = 0.25
 const FOREST_HILL_SHARE = 0.35
 
@@ -288,31 +307,89 @@ function iconAt({ world, pasta, region }: IconAtParams): SiteIcon | null {
 	return { kind: mixed ? plants.mixedIn : plants.main, cover: plants.cover }
 }
 
+function scatter({ world, region, copy }: ScatterParams): ScatteredPoint {
+	const { r_xyz, adjOffset, adjList } = world.mesh
+	const id = region * MOST_PER_REGION + copy
+	const neighbors = adjOffset[region + 1] - adjOffset[region]
+	const turn = HASH.unit({ seed: 0, channel: TURN_CHANNEL, salt: region })
+	const neighbor =
+		adjList[
+			adjOffset[region] +
+				(Math.floor((turn + copy / MOST_PER_REGION) * neighbors) % neighbors)
+		]
+	const reach =
+		SCATTER_REACH * HASH.unit({ seed: 0, channel: REACH_CHANNEL, salt: id })
+	const mix = (values: Float32Array, a: number, b: number) =>
+		values[a] + (values[b] - values[a]) * reach
+	const at = (axis: number) =>
+		mix(r_xyz, 3 * region + axis, 3 * neighbor + axis)
+	const [x, y, z] = [at(0), at(1), at(2)]
+	const length = Math.hypot(x, y, z)
+	return {
+		xyz: [x / length, y / length, z / length],
+		elevation: mix(world.elevation, region, neighbor),
+	}
+}
+
+function inClearing([x, y, z]: ScatteredPoint["xyz"]): boolean {
+	const grove = (frequency: number) =>
+		Math.sin(frequency * x + 3 * Math.sin(0.37 * frequency * z)) *
+		Math.sin(frequency * y + 3 * Math.sin(0.41 * frequency * x)) *
+		Math.sin(frequency * z + 3 * Math.sin(0.33 * frequency * y))
+	return (
+		grove(CLEARING_FREQUENCY) + grove(4 * CLEARING_FREQUENCY) < CLEARING_LEVEL
+	)
+}
+
+function sizeScale({ id, kind }: SizeScaleParams): number {
+	const roll = HASH.unit({ seed: 0, channel: SCALE_CHANNEL, salt: id })
+	const [least, most] = RELIEF_KINDS.has(kind)
+		? uiTerrainIcons.reliefScale
+		: uiTerrainIcons.plantScale
+	return least + (most - least) * roll ** 2
+}
+
 function build({
 	world,
 	observed,
 }: BuildTerrainIconSitesParams): TerrainIconSites {
 	const pasta =
 		(observed ? world.realPastaClimate : undefined) ?? world.pastaClimate
-	const region: number[] = []
+	const id: number[] = []
+	const copies: number[] = []
 	const kind: number[] = []
 	const spacingPx: number[] = []
-	for (let r = 0; r < world.mesh.numRegions; r++) {
-		if (!world.isLand[r]) continue
-		const icon = iconAt({ world, pasta, region: r })
+	const scale: number[] = []
+	const xyz: number[] = []
+	const elevation: number[] = []
+	for (let region = 0; region < world.mesh.numRegions; region++) {
+		if (!world.isLand[region]) continue
+		const icon = iconAt({ world, pasta, region })
 		if (!icon) continue
-		region.push(r)
-		kind.push(KINDS.indexOf(icon.kind))
-		spacingPx.push(uiTerrainIcons.spacingPx[icon.cover])
+		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
+			const point = scatter({ world, region, copy })
+			if (WOODED_COVERS.has(icon.cover) && inClearing(point.xyz)) continue
+			const iconId = region * MOST_PER_REGION + copy
+			const size = sizeScale({ id: iconId, kind: icon.kind })
+			id.push(iconId)
+			copies.push(copy)
+			scale.push(size)
+			kind.push(KINDS.indexOf(icon.kind))
+			spacingPx.push(uiTerrainIcons.spacingPx[icon.cover] * size)
+			xyz.push(...point.xyz)
+			elevation.push(point.elevation)
+		}
 	}
 	return {
-		region: Int32Array.from(region),
+		id: Int32Array.from(id),
+		copy: Uint8Array.from(copies),
 		kind: Uint8Array.from(kind),
 		spacingPx: Float32Array.from(spacingPx),
-		r_xyz: world.mesh.r_xyz,
-		elevation: world.elevation,
+		scale: Float32Array.from(scale),
+		xyz: Float32Array.from(xyz),
+		elevation: Float32Array.from(elevation),
 		numRegions: world.mesh.numRegions,
 	}
 }
 
-export const TERRAIN_ICONS = { kinds: KINDS, build }
+export const TERRAIN_ICONS = { kinds: KINDS, reliefKinds: RELIEF_KINDS, build }

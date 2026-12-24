@@ -28,30 +28,37 @@ export function createTerrainIconsController(
 		builtLatitude = null
 	}
 
-	function rebuild() {
-		if (!sites) return
+	function buildGlobe() {
+		if (!sites || builtRaised === ctx.elevationVisible) return
 		atlas ??= TERRAIN_GLYPHS.atlas()
-		if (builtRaised !== ctx.elevationVisible) {
-			disposeObject3D(ctx.globeGroup, ctx.globeTerrainIcons)
-			builtRaised = ctx.elevationVisible
-			ctx.globeTerrainIcons = TERRAIN_ICON_OVERLAY.globe({
-				sites,
-				atlas,
-				raised: builtRaised,
-			})
-			ctx.globeGroup.add(ctx.globeTerrainIcons)
-		}
-		if (builtLatitude !== ctx.currentMapProjectionLatitudeDeg) {
-			disposeObject3D(ctx.scene, ctx.mapTerrainIcons)
-			builtLatitude = ctx.currentMapProjectionLatitudeDeg
-			ctx.mapTerrainIcons = TERRAIN_ICON_OVERLAY.map({
-				sites,
-				atlas,
-				projectionLatitudeDeg: builtLatitude,
-			})
-			addMapSlideClones(ctx.mapTerrainIcons)
-			ctx.scene.add(ctx.mapTerrainIcons)
-		}
+		disposeObject3D(ctx.globeGroup, ctx.globeTerrainIcons)
+		builtRaised = ctx.elevationVisible
+		ctx.globeTerrainIcons = TERRAIN_ICON_OVERLAY.globe({
+			sites,
+			atlas,
+			raised: builtRaised,
+		})
+		ctx.globeGroup.add(ctx.globeTerrainIcons)
+	}
+
+	function buildMap() {
+		if (!sites || builtLatitude === ctx.currentMapProjectionLatitudeDeg) return
+		atlas ??= TERRAIN_GLYPHS.atlas()
+		disposeObject3D(ctx.scene, ctx.mapTerrainIcons)
+		builtLatitude = ctx.currentMapProjectionLatitudeDeg
+		ctx.mapTerrainIcons = TERRAIN_ICON_OVERLAY.map({
+			sites,
+			atlas,
+			projectionLatitudeDeg: builtLatitude,
+		})
+		addMapSlideClones(ctx.mapTerrainIcons)
+		ctx.scene.add(ctx.mapTerrainIcons)
+	}
+
+	/** Lays out only the view on screen; the other waits until it is shown. */
+	function rebuild() {
+		if (ctx.currentViewMode === "map") buildMap()
+		else buildGlobe()
 	}
 
 	function setTerrainIcons(next: TerrainIconSites | null) {
@@ -67,5 +74,5 @@ export function createTerrainIconsController(
 		atlas?.dispose()
 	}
 
-	return { rebuild, setTerrainIcons, dispose }
+	return { rebuild, buildMap, setTerrainIcons, dispose }
 }

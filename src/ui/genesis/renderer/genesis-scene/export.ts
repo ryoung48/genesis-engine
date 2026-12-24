@@ -25,6 +25,7 @@ import { TRADE_ROUTE_DETAIL_LAYER } from "@/ui/genesis/renderer/trade-route-over
 export interface ExportControllerDeps {
 	requestRender: () => void
 	setMapCenterLongitude: (longitudeDeg: number) => void
+	buildMapTerrainIcons: () => void
 	mapExportDependencies: MapExportDependencies
 }
 
@@ -167,6 +168,7 @@ export function createExportController(
 		if (shouldRecenterForExport) {
 			deps.setMapCenterLongitude(requestedCenterLongitude)
 		}
+		deps.buildMapTerrainIcons()
 		syncMapExportObjectPositions()
 		const restoreVisibility = applyMapExportVisibility(
 			buildMapExportVisibilityTargets(),
@@ -213,7 +215,9 @@ export function createExportController(
 				createRenderTarget:
 					deps.mapExportDependencies.createRenderTarget ??
 					((tileWidth, tileHeight) =>
-						new THREE.WebGLRenderTarget(tileWidth, tileHeight)),
+						new THREE.WebGLRenderTarget(tileWidth, tileHeight, {
+							stencilBuffer: true,
+						})),
 				yieldToMainThread,
 			})
 		} finally {

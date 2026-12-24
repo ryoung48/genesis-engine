@@ -1,13 +1,16 @@
 import type { IconLayoutParams } from "@/ui/genesis/renderer/terrain-icon-overlay/layout/types"
 
-const LEVEL_RATIO = 0.84
-const BUCKETS = 1 << 16
+const LEVEL_RATIO = 0.8
+const CLASS_STEP = 1.5
+const BUCKETS = 1 << 20
 
-function bucket(x: number, y: number, z: number): number {
-	return (
-		(Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) &
-		(BUCKETS - 1)
-	)
+function bucket(level: number, x: number, y: number, z: number): number {
+	const mixed =
+		Math.imul(x, 73856093) ^
+		Math.imul(y, 19349663) ^
+		Math.imul(z, 83492791) ^
+		Math.imul(level, 50331653)
+	return (mixed ^ (mixed >>> 15)) & (BUCKETS - 1)
 }
 
 /** Largest icon size at which each icon still fits; 0 when it never does. */
@@ -15,12 +18,17 @@ function largestFittingSize({
 	positions,
 	spacing,
 	order,
+	largestConsidered,
 	largest,
 	smallest,
 }: IconLayoutParams): Float32Array {
 	const count = spacing.length
 	const fits = new Float32Array(count)
-	const widest = spacing.reduce((max, value) => Math.max(max, value), 0)
+	// One grid per spacing class, so tight forests never search dune-sized cells.
+	const classOf = Int8Array.from(spacing, (value) =>
+		Math.ceil(Math.log2(value) / CLASS_STEP),
+	)
+	const classes = [...new Set(classOf)]
 	const head = new Int32Array(BUCKETS)
 	const next = new Int32Array(count)
 	const blocker = new Int32Array(count).fill(-1)
@@ -31,11 +39,14 @@ function largestFittingSize({
 		size >= smallest && waiting.length > 0;
 		size *= LEVEL_RATIO
 	) {
-		const cell = size * widest
-		const at = (i: number, axis: number) =>
-			Math.floor(positions[3 * i + axis] / cell)
 		const insert = (i: number) => {
-			const key = bucket(at(i, 0), at(i, 1), at(i, 2))
+			const cell = size * 2 ** (CLASS_STEP * classOf[i])
+			const key = bucket(
+				classOf[i],
+				Math.floor(positions[3 * i] / cell),
+				Math.floor(positions[3 * i + 1] / cell),
+				Math.floor(positions[3 * i + 2] / cell),
+			)
 			next[i] = head[key]
 			head[key] = i
 		}
@@ -49,27 +60,33 @@ function largestFittingSize({
 		}
 		const blocked = (i: number) => {
 			if (blocker[i] >= 0 && tooClose(i, blocker[i])) return true
-			const x = at(i, 0)
-			const y = at(i, 1)
-			const z = at(i, 2)
-			for (let dx = -1; dx <= 1; dx++)
-				for (let dy = -1; dy <= 1; dy++)
-					for (let dz = -1; dz <= 1; dz++)
-						for (
-							let j = head[bucket(x + dx, y + dy, z + dz)];
-							j >= 0;
-							j = next[j]
-						)
-							if (tooClose(i, j)) {
-								blocker[i] = j
-								return true
-							}
+			for (const level of classes) {
+				const cell = size * 2 ** (CLASS_STEP * level)
+				const reach = (size * spacing[i] + cell) / 2
+				const from = (axis: number) =>
+					Math.floor((positions[3 * i + axis] - reach) / cell)
+				const to = (axis: number) =>
+					Math.floor((positions[3 * i + axis] + reach) / cell)
+				const toX = to(0)
+				const toY = to(1)
+				const toZ = to(2)
+				const fromY = from(1)
+				const fromZ = from(2)
+				for (let x = from(0); x <= toX; x++)
+					for (let y = fromY; y <= toY; y++)
+						for (let z = fromZ; z <= toZ; z++)
+							for (let j = head[bucket(level, x, y, z)]; j >= 0; j = next[j])
+								if (tooClose(i, j)) {
+									blocker[i] = j
+									return true
+								}
+			}
 			return false
 		}
 		head.fill(-1)
 		for (const i of placed) insert(i)
 		waiting = waiting.filter((i) => {
-			if (blocked(i)) return true
+			if (size > largestConsidered[i] || blocked(i)) return true
 			fits[i] = size
 			placed.push(i)
 			insert(i)

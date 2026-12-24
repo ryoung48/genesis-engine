@@ -44,6 +44,7 @@ export function buildGenesisSceneSetup(
 	const renderer = new THREE.WebGLRenderer({
 		canvas,
 		antialias: true,
+		stencil: true,
 	})
 	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 	renderer.setSize(canvas.clientWidth, canvas.clientHeight, false)

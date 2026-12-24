@@ -4,6 +4,8 @@ export interface IconLayoutParams {
 	spacing: Float32Array
 	/** Icons placed first keep their spot when the map is zoomed out. */
 	order: Int32Array
+	/** Largest size at which each icon is tried; above it the icon stays hidden. */
+	largestConsidered: Float32Array
 	largest: number
 	smallest: number
 }

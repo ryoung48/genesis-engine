@@ -11,6 +11,7 @@ export interface ViewStateControllerDeps {
 	updateOverlayVisibility: () => void
 	syncAnimationState: () => void
 	rebuildOverlays: () => void
+	rebuildTerrainIcons: () => void
 	rebuildNationBorders: () => void
 	rebuildNationLabels: () => void
 	rebuildTerrain: () => void
@@ -81,6 +82,7 @@ export function createViewStateController(
 		ctx.atmosMesh.visible = !isMap && ctx.sun.intensity > 0
 		if (ctx.globeSolarTerminator) ctx.globeSolarTerminator.visible = !isMap
 		if (ctx.mapSolarTerminator) ctx.mapSolarTerminator.visible = isMap
+		deps.rebuildTerrainIcons()
 		deps.updateOverlayVisibility()
 		deps.syncAnimationState()
 	}

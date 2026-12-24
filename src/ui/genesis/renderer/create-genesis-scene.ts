@@ -274,6 +274,10 @@ export function createGenesisScene(
 		requestRender: () => requestRender(),
 		setMapCenterLongitude: (longitudeDeg) =>
 			setMapCenterLongitude(longitudeDeg),
+		buildMapTerrainIcons: () => {
+			terrainIconsController.buildMap()
+			updateOverlayVisibility()
+		},
 		mapExportDependencies: dependencies,
 	})
 	const { exportMapPng } = exportController
@@ -336,6 +340,7 @@ export function createGenesisScene(
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 		syncAnimationState: () => syncAnimationState(),
 		rebuildOverlays: () => rebuildOverlays(),
+		rebuildTerrainIcons: () => terrainIconsController.rebuild(),
 		rebuildNationBorders: () => rebuildNationBorders(),
 		rebuildNationLabels: () => rebuildNationLabels(),
 		rebuildTerrain: () => rebuildTerrain(),

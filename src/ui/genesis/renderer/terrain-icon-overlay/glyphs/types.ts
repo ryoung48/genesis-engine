@@ -1,12 +1,12 @@
-import type { uiTerrainIcons } from "@/ui/components/tokens"
 import type { TerrainIconKind } from "@/ui/genesis/shared/terrain-icons/types"
-
-export type GlyphFill = keyof typeof uiTerrainIcons.fills
 
 export interface GlyphPart {
 	path: string
-	fill: GlyphFill | null
+	/** Hides the icons behind it. */
+	solid: boolean
 	inked: boolean
+	/** Where hatching starts across the shape, from 0 at the left edge; null for none. */
+	hatchFrom: number | null
 }
 
 export type Glyph = readonly GlyphPart[]
@@ -17,6 +17,17 @@ export interface CrownParams {
 	rx: number
 	ry: number
 	bumps: number
+}
+
+export interface PeakParams {
+	ridge: string
+	face: string
+	creases: string
+}
+
+export interface SnowPeakParams {
+	peak: PeakParams
+	cap: string
 }
 
 export interface ConiferParams {
@@ -36,6 +47,7 @@ export interface DrawGlyphParams {
 	context: CanvasRenderingContext2D
 	glyph: Glyph
 	kind: TerrainIconKind
+	variant: number
 	column: number
 	row: number
 }
