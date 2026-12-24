@@ -98,6 +98,28 @@ function vents({ context, fn }: LandformVentScoreParams): Float32Array {
 	return out
 }
 
+function badlandsScore({ context, r }: LandformRegionParams): number {
+	const { surface, topography, relief, rainfall } = context
+	const rock = surface.rock[r]
+	if (
+		rock !== ROCK.shale &&
+		(rock !== ROCK.young || surface.youngKind[r] === ROCKS.youngCode.erg)
+	)
+		return 0
+	if (
+		topography[r] !== CLASSIFICATION.topoHill &&
+		topography[r] !== CLASSIFICATION.topoPlateau
+	)
+		return 0
+	const rain = rainfall.annual[r]
+	if (rain < C.badlandsRainMm[0] || rain >= C.badlandsRainMm[1]) return 0
+	const slope = context.slopeScore[r]
+	if (slope < C.badlandsSlope[0] || slope >= C.badlandsSlope[1]) return 0
+	if (context.elevationKm[r] > C.badlandsMaxKm) return 0
+	if (relief.mountainSteps[r] < 2) return 0
+	return relief.mountainSteps[r] === 2 ? slope * C.badlandsFootBoost : slope
+}
+
 const rules: LandformRule[] = [
 	{
 		type: "atoll",
@@ -453,18 +475,7 @@ const rules: LandformRule[] = [
 		score: (context) =>
 			perRegion({
 				context,
-				fn: (r) => {
-					const rock = context.surface.rock[r]
-					const rain = context.rainfall.annual[r]
-					return (rock === ROCK.shale ||
-						(rock === ROCK.young &&
-							context.surface.youngKind[r] !== ROCKS.youngCode.erg)) &&
-						rain >= C.badlandsRainMm[0] &&
-						rain < C.badlandsRainMm[1] &&
-						context.slopeScore[r] >= C.badlandsSlope
-						? context.slopeScore[r]
-						: 0
-				},
+				fn: (r) => badlandsScore({ context, r: r }),
 			}),
 	},
 	{
@@ -478,7 +489,7 @@ const rules: LandformRule[] = [
 			perRegion({
 				context,
 				fn: (r) =>
-					context.isLand[r] &&
+					context.topography[r] === CLASSIFICATION.topoMountain &&
 					context.elevationKm[r] >= C.peakMinKm &&
 					isLocalMax({ context, r: r })
 						? context.elevationKm[r]

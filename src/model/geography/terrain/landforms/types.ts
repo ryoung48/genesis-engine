@@ -97,6 +97,7 @@ export interface LandformRelief {
 	coldestC: Float32Array
 	absLatDeg: Float32Array
 	ringMeanKm: Float32Array
+	mountainSteps: Uint8Array
 	downstream: Int32Array
 }
 
