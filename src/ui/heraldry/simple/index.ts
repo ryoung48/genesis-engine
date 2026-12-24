@@ -1,6 +1,4 @@
 import { HASH } from "@/model/shared/random/hash"
-import { IDENTICON_HERALDRY } from "@/ui/heraldry/identicon"
-import { ORGANIC_IDENTICON_HERALDRY } from "@/ui/heraldry/organic-identicon"
 import { HERALDRY_SHIELD } from "@/ui/heraldry/shield"
 import { AFRICAN_HERALDRY } from "@/ui/heraldry/simple/african"
 import { COMPOSITE_HERALDRY } from "@/ui/heraldry/simple/composite"
@@ -22,12 +20,9 @@ import type {
 	FlagSampleParams,
 	FlagSize,
 	FlagStar,
-	PickPatternParams,
 } from "@/ui/heraldry/simple/types"
 
 const patterns: readonly { value: FlagPattern; label: string }[] = [
-	{ value: "identicon", label: "Jdenticon" },
-	{ value: "organic-identicon", label: "Organic identicon" },
 	{ value: "horizontal-bicolor", label: "Horizontal bicolor" },
 	{ value: "vertical-bicolor", label: "Vertical bicolor" },
 	{ value: "horizontal-tricolor", label: "Horizontal tricolor" },
@@ -104,15 +99,7 @@ const hues: readonly {
 	{ value: "pink", label: "Pink", degrees: 330 },
 ]
 
-const IDENTICON_SHARE = 1 / 2
-const IDENTICON_VARIANTS: readonly FlagPattern[] = [
-	"identicon",
-	"organic-identicon",
-]
-
 const MAP_PATTERNS: ReadonlySet<FlagPattern> = new Set([
-	"identicon",
-	"organic-identicon",
 	"horizontal-bicolor",
 	"vertical-bicolor",
 	"horizontal-tricolor",
@@ -172,7 +159,6 @@ const QUARTER_PATTERNS: readonly FlagPattern[] = [
 	"double-chevron",
 	"chief",
 	"cross-pattee",
-	"identicon",
 	"outlined-lozenge",
 	"diagonal-striped-saltire",
 	"horizontal-stripes",
@@ -193,16 +179,6 @@ const QUARTER_PATTERNS: readonly FlagPattern[] = [
 	"vertical-tricolor",
 ]
 
-function pickPattern({ roll, pool }: PickPatternParams): FlagPattern {
-	if (roll < IDENTICON_SHARE)
-		return IDENTICON_VARIANTS[
-			Math.floor((roll / IDENTICON_SHARE) * IDENTICON_VARIANTS.length)
-		]
-	const others = pool.filter((entry) => !IDENTICON_VARIANTS.includes(entry))
-	const scaled = (roll - IDENTICON_SHARE) / (1 - IDENTICON_SHARE)
-	return others[Math.floor(scaled * others.length)]
-}
-
 function sampleDesign({
 	seed,
 	pattern,
@@ -213,14 +189,12 @@ function sampleDesign({
 	const hash = HASH.keyed({ seed: 0, key: seed }) >>> 0
 	const unit = (channel: number) => HASH.unit({ seed: hash, channel, salt: 0 })
 	const reversed = unit(2) < 0.5
+	const pool = patterns
+		.map((entry) => entry.value)
+		.filter((value) => !restricted || MAP_PATTERNS.has(value))
 	const selected =
 		pattern === "all" || pattern === "map"
-			? pickPattern({
-					roll: unit(0),
-					pool: patterns
-						.map((entry) => entry.value)
-						.filter((value) => !restricted || MAP_PATTERNS.has(value)),
-				})
+			? pool[Math.floor(unit(0) * pool.length)]
 			: pattern
 	const palette = PALETTE.fit({
 		unit: unit(1),
@@ -260,7 +234,6 @@ function sampleDesign({
 		stripeCount: unit(3) < 0.5 ? 5 : 7,
 		roundelRadius: 0.18 + unit(4) * 0.1,
 		reversed,
-		hueDegrees: hue,
 		quarters,
 	}
 }
@@ -341,20 +314,6 @@ function paint({ ctx, design, width, height, centerY }: FlagPaintParams) {
 		}
 		polygon(vertices)
 	}
-	const fieldAtSquareScale = (draw: () => void) => {
-		ctx.fillStyle = IDENTICON_HERALDRY.style({
-			name: design.seed,
-			forcedHue: design.hueDegrees,
-		}).backColor
-		ctx.fillRect(0, 0, 1, 1)
-		const scale = height / HERALDRY_SHIELD.fieldHeight
-		const fieldWidth = HERALDRY_SHIELD.fieldWidth * scale
-		ctx.save()
-		ctx.translate((width - fieldWidth) / 2 / width, 0)
-		ctx.scale(scale / width, scale / height)
-		draw()
-		ctx.restore()
-	}
 	const drawPattern = () => {
 		switch (design.pattern) {
 			case "double-chevron":
@@ -387,28 +346,6 @@ function paint({ ctx, design, width, height, centerY }: FlagPaintParams) {
 				break
 			case "inti-sun":
 				SUN_DISC_HERALDRY.paint({ ctx, design, centerY, ...extent })
-				break
-			case "identicon":
-				fieldAtSquareScale(() =>
-					IDENTICON_HERALDRY.paint({
-						ctx,
-						seed: design.seed,
-						width: HERALDRY_SHIELD.fieldWidth,
-						height: HERALDRY_SHIELD.fieldHeight,
-						hue: design.hueDegrees,
-					}),
-				)
-				break
-			case "organic-identicon":
-				fieldAtSquareScale(() =>
-					ORGANIC_IDENTICON_HERALDRY.paint({
-						ctx,
-						seed: design.seed,
-						width: HERALDRY_SHIELD.fieldWidth,
-						height: HERALDRY_SHIELD.fieldHeight,
-						hue: design.hueDegrees,
-					}),
-				)
 				break
 			case "quartered-patterns":
 			case "nested-quarterly":
