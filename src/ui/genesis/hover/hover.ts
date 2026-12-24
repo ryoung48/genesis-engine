@@ -12,7 +12,8 @@ import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
 import type { RiverRegime } from "@/model/geography/terrain/rivers/regime/types"
-import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
+import { GOODS } from "@/model/society/economy/goods"
+import type { Good } from "@/model/society/economy/goods/types"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type {
@@ -742,15 +743,6 @@ export function getHoverBiome(
 		: null
 }
 
-export function getHoverProvince(
-	hoverInfo: HoverInfo | null,
-	world: SerializedGenesisWorld | null,
-): number | null {
-	return hoverInfo && world?.provinces
-		? world.provinces.regionProvince[hoverInfo.region]
-		: null
-}
-
 export function getHoverLandmark(
 	hoverInfo: HoverInfo | null,
 	world: SerializedGenesisWorld | null,
@@ -909,20 +901,11 @@ export function getHoverClimateDisplay({
 	return hoverClimateZone
 }
 
-/**
- * Returns the trade good name and its 1-based material index for the
- * location that contains the hovered region, or null if unavailable.
- */
 export function getHoverTradeGood(
 	hoverInfo: HoverInfo | null,
 	world: SerializedGenesisWorld | null,
-): { name: string; materialIndex: number } | null {
-	if (!(hoverInfo && world?.tradeGoods && world?.locations)) return null
-	const l = world.locations.regionLocation[hoverInfo.region]
-	if (l == null || l < 0 || l >= world.tradeGoods.length) return null
-	const idx = world.tradeGoods[l]
-	if (!idx) return null
-	const raw = TRADE_GOODS_TABLE.tradeGoodLabels[idx] ?? "unknown"
-	const name = raw.replace(/^goods_/, "").replace(/_/g, " ")
-	return { name, materialIndex: idx }
+): Good | null {
+	if (!hoverInfo || !world?.provinceGoods || !world.provinces) return null
+	const province = world.provinces.regionProvince[hoverInfo.region]
+	return GOODS.all[world.provinceGoods[province]] ?? null
 }

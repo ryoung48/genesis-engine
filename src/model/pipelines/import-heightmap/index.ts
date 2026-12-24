@@ -18,6 +18,7 @@ import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
+import { PROVINCE_GOODS } from "@/model/society/economy/province-goods"
 import type { OriginHint } from "@/model/society/migration/types"
 
 // Omo Kibish / Lake Turkana basin: earliest anatomically modern human fossils (about 233 ka; Vidal et al. 2022, Nature).
@@ -622,6 +623,20 @@ function importGenesisWorld({
 		TIMING.record({ stage: "Real lake name matching", startedAt: t0, timings })
 	}
 
+	const provinceGoods =
+		post.provinces && post.locations && post.tradeGoods && post.population
+			? PROVINCE_GOODS.raw({
+					provinces: post.provinces,
+					locations: post.locations,
+					material: post.tradeGoods.material,
+					deposits: post.deposits ?? null,
+					numRegions: mesh.numRegions,
+					techLevel: post.population.techLevel,
+					leaderLevel: genesisParams.targetTechLevel,
+					waterAccess: post.waterAccess ?? new Uint8Array(post.provinces.count),
+				})
+			: undefined
+
 	const parts: StageTiming[] = []
 	TIMING.append({
 		stage: "Terrain",
@@ -717,12 +732,11 @@ function importGenesisWorld({
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
 		farming: post.farming,
-		tradeGoods: post.tradeGoods,
+		provinceGoods,
 		settlementRegions: provinceSociety.settlementRegions,
 		settlementWaterLandmarks: provinceSociety.settlementWaterLandmarks,
 		settlementPortRegions: provinceSociety.settlementPortRegions,
 		oceanCurrents: post.oceanCurrents,
-		tradeProfiles: null,
 		markets: null,
 		continentCount: STATS.countContinents({ mesh, isLand }),
 		timings,

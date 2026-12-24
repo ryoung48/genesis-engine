@@ -11,7 +11,7 @@ export interface TravelDaysParams {
 	p: number
 }
 
-export interface InitEconomyParams {
+export interface GoodsParams {
 	state: HistoryState
 }
 

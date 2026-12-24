@@ -46,6 +46,8 @@ export interface InitHistoryParams {
 	population: ProvincePopulation
 	urbanPopulation: Float32Array
 	development: Float32Array
+	// [JUSTIFICATION] Fixtures without trade goods earn the same output everywhere.
+	provinceGoods?: Int8Array
 	startLeader: number
 	farming: FarmingResult | null
 	coastal: Uint8Array

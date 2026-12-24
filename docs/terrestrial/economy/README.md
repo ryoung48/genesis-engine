@@ -1,8 +1,10 @@
 # Economy
 
-Generated worlds get one trade-profile stage after roads are built. It divides state-held land into [markets](../population/market-regions.md) and gives every settlement a short list of exports and imports by fixed rules: raw goods from its own deposits, crafts chosen for local ingredients and distinctness from neighbours, and imports for food, needs, luxury and ingredients, each with a named partner. There are no prices, quantities or iterations.
+Every province makes one trade good, and the good's price sets how much the province earns. The model follows *Europa Universalis IV*: a fixed list of goods, one per province, each with one price for the whole world.
 
-- [Goods and crafts](manufactures.md): the goods catalogue, settlement tiers and slots, and the Crafts map mode
-- [Trade profiles](trade-profiles.md): sourcing, the supply graph, crafts, imports, partners, the Trade flows map and the stats
+- [Trade goods](goods.md): the 39 goods, their prices and dates, how a province gets its good, and what each age makes
+- [Output and taxation](../population/output-and-taxation.md): how the good's price enters income
+- [Market regions](../population/market-regions.md): the areas towns draw materials from
+- [Location goods](../trade-goods.md): the climate draw behind every good that is not mined
 
-Earth imports have no trade profiles.
+Nothing moves between provinces yet. There are no trade routes, shortages or imports.

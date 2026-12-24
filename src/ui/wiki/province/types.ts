@@ -16,23 +16,16 @@ export interface ProvinceWikiLink {
 }
 
 export interface ProvinceEconomyGood {
-	key: string
 	name: string
 	color: string
 	detail: string
 	title: string
 }
 
-export interface ProvinceEconomyFlow {
-	label: string
-	goods: ProvinceEconomyGood[]
-}
-
 export interface ProvinceEconomyData {
 	settlement: string
 	market: ProvinceWikiLink | null
-	stats: StatEntry[]
-	flows: ProvinceEconomyFlow[]
+	good: ProvinceEconomyGood
 }
 
 export interface ProvinceWikiData {

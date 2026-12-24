@@ -1,1113 +1,454 @@
-import { TASTE } from "@/model/society/economy/goods/taste"
 import type {
-	CatalogueSpec,
 	Good,
-	MadeGoodSpec,
-	NeedCategory,
-	RawGoodSpec,
+	GoodSpec,
+	PriceParams,
+	TradedParams,
 } from "@/model/society/economy/goods/types"
-import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 
-const NEED_CATEGORIES: readonly NeedCategory[] = [
-	"food",
-	"utilities",
-	"construction",
-	"military",
-	"luxury",
-]
+const FOREVER = Number.POSITIVE_INFINITY
+const DEFAULTS: Pick<
+	GoodSpec,
+	"maxTechLevel" | "labels" | "fallbackLabels" | "ores" | "inputs"
+> = {
+	maxTechLevel: FOREVER,
+	labels: [],
+	fallbackLabels: [],
+	ores: [],
+	inputs: [],
+}
 
-// FMG src/data/goods.ts (MIT) through plans/market-economy-port.md DP2: value,
-// transport cost, unit and demand coverage per placed label; minTechLevel is FMG's
-// development converted to TL. Tin is lowered to TL 1 (Bronze Age anchor).
-// Values and transport cost are FMG value units, converted to ducats when built.
-// Oil and gas waits for TL 5: commercial oil wells began in the 1850s. Raw
-// goods have no recipes. Iron is bought directly for nails and fittings in
-// building: construction 1.4 gives it 8.7% of construction spending at value
-// prices, its share of the deferred demand plan's urban rates at EU5 prices
-// (0.0048 × 3 of 0.165 in EU5 price units over iron, clay, stone, marble, lead, masonry,
-// pottery, glass and two thirds of lumber).
-const RAW: readonly RawGoodSpec[] = [
+// Prices are Europa Universalis IV base prices and its dated price events. A
+// good EU4 lacks takes its Victoria 3 base price × 0.075, the mean EU4 to
+// Victoria 3 ratio over the 14 goods both games price. Every price, its source
+// and the design values among them are listed in docs/terrestrial/economy/goods.md.
+const RAW: readonly GoodSpec[] = [
 	{
-		key: "alum",
-		value: 4.5,
-		transportCost: 0.5,
-		unit: "bag",
-		coverage: {},
-		minTechLevel: 1.333,
-	},
-	{
-		key: "honey",
-		value: 2,
-		transportCost: 0.3,
-		unit: "barrel",
-		coverage: { food: 0.6 },
-		minTechLevel: 0,
-	},
-	{
-		key: "clay",
-		value: 1.5,
-		transportCost: 0.5,
-		unit: "wain",
-		coverage: { construction: 1 },
-		minTechLevel: 0,
-	},
-	{
-		key: "coal",
-		value: 8,
-		transportCost: 0.6,
-		unit: "wain",
-		coverage: { utilities: 0.55 },
-		minTechLevel: 1,
-	},
-	{
-		key: "cocoa",
-		value: 7,
-		transportCost: 0.5,
-		unit: "bag",
-		coverage: { luxury: 1 },
-		minTechLevel: 2.333,
-	},
-	{
-		key: "coffee",
-		value: 7,
-		transportCost: 0.5,
-		unit: "bag",
-		coverage: { luxury: 1 },
-		minTechLevel: 2.333,
-	},
-	{
-		key: "copper",
-		value: 4,
-		transportCost: 0.7,
-		unit: "wagon",
-		coverage: {},
-		minTechLevel: 1,
-	},
-	{
-		key: "cotton",
-		value: 2,
-		transportCost: 0.4,
-		unit: "bale",
-		coverage: {},
-		minTechLevel: 1,
-	},
-	{
-		key: "dyes",
-		value: 4.5,
-		transportCost: 0.5,
-		unit: "bag",
-		coverage: {},
-		minTechLevel: 1.333,
-	},
-	{
-		key: "fiber_crops",
-		value: 0.5,
-		transportCost: 0.5,
-		unit: "wain",
-		coverage: {},
-		minTechLevel: 0.625,
-	},
-	{
-		key: "fish",
-		value: 1.5,
-		transportCost: 0.6,
-		unit: "wain",
-		coverage: { food: 0.75 },
-		minTechLevel: 0,
-	},
-	{
-		key: "fruit",
-		value: 2,
-		transportCost: 0.5,
-		unit: "wain",
-		coverage: { food: 1 },
-		minTechLevel: 0.625,
-	},
-	{
-		key: "fur",
-		value: 3,
-		transportCost: 0.3,
-		unit: "pelt",
-		coverage: { utilities: 0.25, luxury: 0.75 },
-		minTechLevel: 0,
-	},
-	{
-		key: "gems",
-		value: 16,
-		transportCost: 0.8,
-		unit: "gem",
-		coverage: { luxury: 0.5 },
-		minTechLevel: 0.625,
-	},
-	{
-		key: "goods_gold",
-		value: 13,
-		transportCost: 0.8,
-		unit: "bullion",
-		coverage: {},
-		minTechLevel: 1,
-	},
-	{
+		...DEFAULTS,
 		key: "grain",
-		value: 1.5,
-		transportCost: 0.5,
-		unit: "wain",
-		coverage: { food: 0.4 },
+		name: "Grain",
+		hex: "#8f8b2e",
+		prices: [[0, 2.5]],
 		minTechLevel: 0.625,
+		labels: ["grain", "legumes", "fruit"],
 	},
 	{
-		key: "horses",
-		value: 3,
-		transportCost: 0.4,
-		unit: "head",
-		coverage: { utilities: 0.45, military: 0.9 },
-		minTechLevel: 1.333,
-	},
-	{
-		key: "incense",
-		value: 11,
-		transportCost: 0.8,
-		unit: "chest",
-		coverage: { luxury: 1 },
-		minTechLevel: 1.333,
-	},
-	{
-		key: "iron",
-		value: 3,
-		transportCost: 0.7,
-		unit: "wagon",
-		coverage: { construction: 1.4 },
-		minTechLevel: 2,
-	},
-	{
-		key: "ivory",
-		value: 15,
-		transportCost: 0.3,
-		unit: "tusk",
-		coverage: { luxury: 0.55 },
-		minTechLevel: 0,
-	},
-	{
-		key: "lead",
-		value: 4.5,
-		transportCost: 0.7,
-		unit: "wagon",
-		coverage: { construction: 0.75 },
-		minTechLevel: 1.333,
-	},
-	{
-		key: "legumes",
-		value: 1.5,
-		transportCost: 0.5,
-		unit: "wain",
-		coverage: { food: 0.4 },
-		minTechLevel: 0.625,
-	},
-	{
+		...DEFAULTS,
 		key: "livestock",
-		value: 2,
-		transportCost: 0.3,
-		unit: "head",
-		coverage: { food: 1 },
+		name: "Livestock",
+		hex: "#7a6a3f",
+		prices: [
+			[0, 2],
+			[4.667, 2.7],
+		],
 		minTechLevel: 0.625,
+		labels: ["livestock", "horses"],
 	},
 	{
-		key: "lumber",
-		value: 1,
-		transportCost: 0.5,
-		unit: "pile",
-		coverage: { utilities: 0.4, construction: 0.8 },
+		...DEFAULTS,
+		key: "fish",
+		name: "Fish",
+		hex: "#1f6a99",
+		prices: [[0, 2.5]],
 		minTechLevel: 0,
+		labels: ["fish"],
 	},
 	{
-		key: "marble",
-		value: 4.5,
-		transportCost: 1,
-		unit: "pallet",
-		coverage: { construction: 0.75, luxury: 0.6 },
-		minTechLevel: 1.333,
-	},
-	{
-		key: "medicaments",
-		value: 11,
-		transportCost: 0.8,
-		unit: "chest",
-		coverage: { luxury: 1 },
-		minTechLevel: 1.333,
-	},
-	{
-		key: "oil_and_gas",
-		value: 8,
-		transportCost: 0.7,
-		unit: "barrel",
-		coverage: { utilities: 0.65 },
-		minTechLevel: 5,
-	},
-	{
-		key: "olives",
-		value: 1.5,
-		transportCost: 0.3,
-		unit: "barrel",
-		coverage: { food: 0.4 },
-		minTechLevel: 1,
-	},
-	{
-		key: "pearls",
-		value: 15,
-		transportCost: 0.6,
-		unit: "pearl",
-		coverage: { luxury: 0.6 },
-		minTechLevel: 0.625,
-	},
-	{
-		key: "salt",
-		value: 2,
-		transportCost: 0.4,
-		unit: "bag",
-		coverage: { utilities: 1 },
-		minTechLevel: 0.625,
-	},
-	{
-		key: "sand",
-		value: 1,
-		transportCost: 0.5,
-		unit: "wain",
-		coverage: {},
+		...DEFAULTS,
+		key: "furs_and_game",
+		name: "Furs and game",
+		hex: "#8b7055",
+		prices: [
+			[0, 2],
+			[4.333, 2.7],
+		],
 		minTechLevel: 0,
+		labels: ["fur"],
+		fallbackLabels: ["wild_game"],
 	},
 	{
-		key: "silk",
-		value: 9,
-		transportCost: 0.4,
-		unit: "bolt",
-		coverage: { luxury: 1 },
-		minTechLevel: 1,
+		...DEFAULTS,
+		key: "timber",
+		name: "Timber",
+		hex: "#b58a5e",
+		prices: [[0, 2]],
+		minTechLevel: 0,
+		labels: ["lumber", "honey"],
 	},
 	{
-		key: "silver",
-		value: 7,
-		transportCost: 0.7,
-		unit: "bullion",
-		coverage: {},
-		minTechLevel: 1,
-	},
-	{
-		key: "spices",
-		value: 17,
-		transportCost: 1,
-		unit: "chest",
-		coverage: { luxury: 1 },
-		minTechLevel: 1.667,
-	},
-	{
+		...DEFAULTS,
 		key: "stone",
-		value: 1.5,
-		transportCost: 1,
-		unit: "pallet",
-		coverage: { construction: 1 },
+		name: "Stone",
+		hex: "#7d7a8c",
+		prices: [[0, 2]],
 		minTechLevel: 0,
+		fallbackLabels: ["stone", "marble", "clay", "sand"],
 	},
 	{
-		key: "sugar",
-		value: 4,
-		transportCost: 0.5,
-		unit: "bag",
-		coverage: { food: 0.3, luxury: 0.7 },
-		minTechLevel: 1.333,
-	},
-	{
-		key: "tea",
-		value: 7,
-		transportCost: 0.5,
-		unit: "bag",
-		coverage: { luxury: 1 },
-		minTechLevel: 2.333,
-	},
-	{
-		key: "tin",
-		value: 4.5,
-		transportCost: 0.7,
-		unit: "wagon",
-		coverage: {},
-		minTechLevel: 1,
-	},
-	{
-		key: "tobacco",
-		value: 3,
-		transportCost: 0.5,
-		unit: "bag",
-		coverage: { luxury: 1 },
-		minTechLevel: 0.625,
-	},
-	{
-		key: "wild_game",
-		value: 2,
-		transportCost: 0.5,
-		unit: "wain",
-		coverage: { food: 1 },
+		...DEFAULTS,
+		key: "salt",
+		name: "Salt",
+		hex: "#5a8fc4",
+		prices: [[0, 3]],
 		minTechLevel: 0,
+		labels: ["salt"],
+		ores: ["salt"],
 	},
 	{
-		key: "wine",
-		value: 8,
-		transportCost: 0.3,
-		unit: "barrel",
-		coverage: { food: 1, luxury: 0.5 },
+		...DEFAULTS,
+		key: "wine_and_oil",
+		name: "Wine and oil",
+		hex: "#6d1a36",
+		prices: [[0, 2.5]],
 		minTechLevel: 0.625,
+		labels: ["wine", "olives"],
 	},
 	{
+		...DEFAULTS,
 		key: "wool",
-		value: 2,
-		transportCost: 0.4,
-		unit: "bale",
-		coverage: {},
+		name: "Wool",
+		hex: "#a9a08c",
+		prices: [
+			[0, 2.5],
+			[4.667, 3.4],
+		],
 		minTechLevel: 1,
+		labels: ["wool"],
+	},
+	{
+		...DEFAULTS,
+		key: "cotton_and_flax",
+		name: "Cotton and flax",
+		hex: "#7fa79a",
+		prices: [
+			[0, 3],
+			[4.667, 4.35],
+		],
+		minTechLevel: 0.625,
+		labels: ["cotton", "fiber_crops"],
+	},
+	{
+		...DEFAULTS,
+		key: "naval_supplies",
+		name: "Naval supplies",
+		hex: "#2f6f73",
+		prices: [
+			[0, 2],
+			[4.667, 3],
+		],
+		minTechLevel: 1.333,
+		maxTechLevel: 6,
+	},
+	{
+		...DEFAULTS,
+		key: "copper",
+		name: "Copper",
+		hex: "#c2692f",
+		prices: [
+			[0, 3],
+			[3.692, 4.5],
+			[4.5, 3],
+		],
+		minTechLevel: 1,
+		labels: ["copper"],
+		ores: ["copper"],
+	},
+	{
+		...DEFAULTS,
+		key: "tin_and_lead",
+		name: "Tin and lead",
+		hex: "#4a5a8a",
+		prices: [[0, 3]],
+		minTechLevel: 1,
+		labels: ["tin", "lead"],
+		ores: ["tin", "leadZinc"],
+	},
+	{
+		...DEFAULTS,
+		key: "iron",
+		name: "Iron",
+		hex: "#3e4448",
+		prices: [
+			[0, 3],
+			[4.5, 4.5],
+			[5, 3],
+		],
+		minTechLevel: 2,
+		labels: ["iron"],
+		ores: ["iron"],
+	},
+	{
+		...DEFAULTS,
+		key: "gold_and_silver",
+		name: "Gold and silver",
+		hex: "#c79a10",
+		prices: [[0, 7.5]],
+		minTechLevel: 1,
+		labels: ["goods_gold", "silver"],
+		ores: ["gold", "silver"],
+	},
+	{
+		...DEFAULTS,
+		key: "gems",
+		name: "Gems",
+		hex: "#0f8593",
+		prices: [[0, 4]],
+		minTechLevel: 0,
+		labels: ["gems", "pearls"],
+		ores: ["gems"],
+	},
+	{
+		...DEFAULTS,
+		key: "ivory",
+		name: "Ivory",
+		hex: "#d8c7a3",
+		prices: [
+			[0, 4],
+			[4.667, 5],
+		],
+		minTechLevel: 0,
+		maxTechLevel: 7,
+		labels: ["ivory"],
+	},
+	{
+		...DEFAULTS,
+		key: "spices",
+		name: "Spices",
+		hex: "#e0781b",
+		prices: [
+			[0, 3],
+			[4.167, 4.5],
+			[4.333, 3],
+		],
+		minTechLevel: 1.667,
+		labels: ["spices"],
+	},
+	{
+		...DEFAULTS,
+		key: "sugar",
+		name: "Sugar",
+		hex: "#e6d9b8",
+		prices: [
+			[0, 3],
+			[4.333, 4.5],
+		],
+		minTechLevel: 1.333,
+		labels: ["sugar"],
+	},
+	{
+		...DEFAULTS,
+		key: "tea",
+		name: "Tea",
+		hex: "#1f5c3a",
+		prices: [
+			[0, 2],
+			[4.333, 2.5],
+		],
+		minTechLevel: 2.333,
+		labels: ["tea"],
+	},
+	{
+		...DEFAULTS,
+		key: "coffee",
+		name: "Coffee",
+		hex: "#3a2318",
+		prices: [
+			[0, 3],
+			[4.167, 4.5],
+			[4.333, 3],
+		],
+		minTechLevel: 4,
+		labels: ["coffee"],
+	},
+	{
+		...DEFAULTS,
+		key: "cocoa",
+		name: "Cocoa",
+		hex: "#6e4128",
+		prices: [[0, 4]],
+		minTechLevel: 1.333,
+		labels: ["cocoa"],
+	},
+	{
+		...DEFAULTS,
+		key: "tobacco",
+		name: "Tobacco",
+		hex: "#4f6b3a",
+		prices: [
+			[0, 3],
+			[4.333, 4.5],
+		],
+		minTechLevel: 0.625,
+		labels: ["tobacco"],
+	},
+	{
+		...DEFAULTS,
+		key: "silk",
+		name: "Silk",
+		hex: "#a4243b",
+		prices: [[0, 4]],
+		minTechLevel: 1,
+		labels: ["silk"],
+	},
+	{
+		...DEFAULTS,
+		key: "dyes",
+		name: "Dyes",
+		hex: "#7e3c9c",
+		prices: [
+			[0, 4],
+			[5.5, 2],
+		],
+		minTechLevel: 1.333,
+		labels: ["dyes", "alum"],
+	},
+	{
+		...DEFAULTS,
+		key: "incense_and_medicines",
+		name: "Incense and medicines",
+		hex: "#3fa0a0",
+		prices: [[0, 2.5]],
+		minTechLevel: 1.333,
+		labels: ["incense", "medicaments"],
+	},
+	{
+		...DEFAULTS,
+		key: "coal",
+		name: "Coal",
+		hex: "#22232a",
+		prices: [
+			[0, 2.25],
+			[4.667, 7],
+		],
+		minTechLevel: 2,
+		labels: ["coal"],
+		ores: ["coal"],
+	},
+	{
+		...DEFAULTS,
+		key: "oil_and_gas",
+		name: "Oil and gas",
+		hex: "#1e9664",
+		prices: [
+			[0, 3],
+			[6, 7],
+		],
+		minTechLevel: 5,
+		labels: ["oil_and_gas"],
+		ores: ["oilAndGas"],
+	},
+	{
+		...DEFAULTS,
+		key: "rubber",
+		name: "Rubber",
+		hex: "#5b4a6b",
+		prices: [[0, 3]],
+		minTechLevel: 5,
+		labels: ["rubber"],
 	},
 ]
 
-// The produced goods and recipe ingredient sets of the EU5 1.3 Goods and Urban
-// buildings tables (plans/deferred/market-demand-model.md), mapped onto placed
-// labels: wheat, maize, sturdy grains, rice and potato are grain; beeswax is
-// honey. Amber and mercury recipes, the gold and silver refining rows and the
-// apothecary medicaments rows are dropped, so no good is both raw and made.
-// Goods carried over from FMG keep FMG value, transport cost, coverage and TL
-// (garments → fine cloth, ceramics → pottery, sails → naval supplies, arms →
-// weaponry); new goods take 3× their EU5 default price, the fine cloth to
-// garments ratio. Stone tools and stone-tipped weapons need no metal, so tools
-// and weaponry start at TL 0; lacquer at TL 2 (Zhou China); porcelain with
-// gunpowder at TL 3.231 (Tang China). Each recipe keeps its EU5 input amounts;
-// a recipe that became a duplicate keeps the first row's (wheat's for grain).
-// Recipe gates, on the tech-level ages: copper tools at the Copper Age (1),
-// bronze at the Bronze Age (1.333), iron smithing at the Iron Age (2); printed books with movable metal type at the Renaissance (4,
-// Gutenberg c. 1450); coal-fired glass at the Age of Discovery (4.167, English
-// glasshouses from the 1610s); lead crystal at the Scientific Revolution
-// (4.333, Ravenscroft 1676); wood-pulp paper at the Industrial Revolution (5,
-// Keller 1844). Steel is left out: iron goes straight into tools and weaponry.
-// Smithing fuel before coke is implicit: raw coal's sulphur spoils iron, so
-// EU5's coal-fired tools and weaponry wait for coke smelting (4.5, Darby 1709)
-// and each has an Iron Age twin with the coal dropped. Artillery has no EU5 production method
-// (EU5 1.3 lists cannons only as an input to coastal forts and naval
-// batteries), so its amounts are ours; each recipe has a cost share near 0.80,
-// inside the 0.74-0.83 band of the EU5 recipes. Gates on the tech-level ages:
-// cast bronze and wrought iron at the Late Middle Ages (3.692: the earliest
-// European guns, Milemete 1326 and Crecy 1346, were bronze; Mons Meg, 1449, was
-// forged from iron bars); cast iron at the Age of Discovery (4.167, Ralph
-// Hogge's first English iron guns, 1543); coke-fired cast iron with coke
-// smelting (4.5, Darby 1709). Lumber stands for gun carriages.
-
-const MADE: readonly MadeGoodSpec[] = [
+const MADE: readonly GoodSpec[] = [
 	{
-		key: "tar",
-		name: "Tar",
-		value: 3,
-		transportCost: 0.6,
-		unit: "barrel",
-		coverage: { utilities: 0.1 },
-		minTechLevel: 0,
-		recipes: [{ inputs: [["lumber", 1.111]], minTechLevel: 0 }],
-		hex: "#727272",
-	},
-	{
-		key: "tools",
-		name: "Tools",
-		value: 16,
-		transportCost: 1.2,
-		unit: "set",
-		coverage: { utilities: 0.6 },
-		minTechLevel: 0,
-		recipes: [
-			{
-				inputs: [
-					["coal", 0.159],
-					["iron", 0.635],
-				],
-				minTechLevel: 4.5,
-			},
-			{ inputs: [["iron", 0.8]], minTechLevel: 2 },
-			{ inputs: [["copper", 0.833]], minTechLevel: 1 },
-			{ inputs: [["stone", 2.5]], minTechLevel: 0 },
-			{
-				inputs: [
-					["copper", 0.792],
-					["tin", 0.063],
-				],
-				minTechLevel: 1.333,
-			},
-		],
-		hex: "#808080",
-	},
-	{
-		key: "pottery",
-		name: "Pottery",
-		value: 3,
-		transportCost: 1,
-		unit: "crate",
-		coverage: { utilities: 0.8, construction: 0.3 },
-		minTechLevel: 0,
-		recipes: [
-			{
-				inputs: [
-					["clay", 0.967],
-					["lumber", 0.086],
-					["tools", 0.043],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#c1440e",
-	},
-	{
-		key: "masonry",
-		name: "Masonry",
-		value: 3,
-		transportCost: 1,
-		unit: "pallet",
-		coverage: { construction: 1 },
-		minTechLevel: 0,
-		recipes: [
-			{
-				inputs: [
-					["lumber", 0.38],
-					["tools", 0.088],
-				],
-				minTechLevel: 0,
-			},
-			{ inputs: [["clay", 1.666]], minTechLevel: 0 },
-			{ inputs: [["stone", 0.834]], minTechLevel: 0 },
-		],
-		hex: "#b0a89a",
-	},
-	{
-		key: "leather",
-		name: "Leather",
-		value: 6,
-		transportCost: 0.4,
-		unit: "roll",
-		coverage: { utilities: 0.6, military: 0.4 },
-		minTechLevel: 0,
-		recipes: [
-			{
-				inputs: [
-					["sand", 0.407],
-					["tar", 0.049],
-					["tools", 0.098],
-					["wild_game", 1.628],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["livestock", 1.054],
-					["sand", 0.439],
-					["tar", 0.053],
-					["tools", 0.106],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#8b5a2b",
-	},
-	{
+		...DEFAULTS,
 		key: "cloth",
 		name: "Cloth",
-		value: 6,
-		transportCost: 0.3,
-		unit: "bolt",
-		coverage: { utilities: 0.6 },
+		hex: "#3f6fd1",
+		prices: [[0, 3]],
 		minTechLevel: 0.625,
-		recipes: [
-			{
-				inputs: [
-					["dyes", 0.098],
-					["wool", 0.732],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["dyes", 0.092],
-					["fiber_crops", 0.926],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["cotton", 0.629],
-					["dyes", 0.084],
-				],
-				minTechLevel: 0,
-			},
-			{ inputs: [["cotton", 0.8]], minTechLevel: 0 },
-			{ inputs: [["fiber_crops", 1.2]], minTechLevel: 0 },
-			{ inputs: [["wool", 0.96]], minTechLevel: 0 },
-		],
-		hex: "#e8e69c",
+		inputs: [["wool", "cotton_and_flax", "silk"]],
 	},
 	{
-		key: "fine_cloth",
-		name: "Fine Cloth",
-		value: 18,
-		transportCost: 0.5,
-		unit: "bolt",
-		coverage: { utilities: 0.5, luxury: 0.7 },
-		minTechLevel: 1.333,
-		recipes: [
-			{
-				inputs: [
-					["cloth", 1.359],
-					["dyes", 0.092],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["dyes", 0.091],
-					["silk", 1.02],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["alum", 0.04],
-					["cloth", 1.282],
-					["dyes", 0.162],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["alum", 0.04],
-					["dyes", 0.162],
-					["silk", 0.962],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["cloth", 1.129],
-					["fur", 0.706],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["dyes", 0.2],
-					["wool", 1.6],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["fur", 0.571],
-					["silk", 0.914],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["fur", 0.706],
-					["wool", 1.355],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["alum", 0.068],
-					["dyes", 0.302],
-					["wool", 1.355],
-				],
-				minTechLevel: 0,
-			},
+		...DEFAULTS,
+		key: "fine_wares",
+		name: "Fine wares",
+		hex: "#c2508f",
+		prices: [
+			[0, 3],
+			[4.667, 1.5],
 		],
-		hex: "#bd21ec",
+		minTechLevel: 0.625,
+		inputs: [
+			["timber", "stone"],
+			["dyes", "stone"],
+		],
 	},
 	{
-		key: "furniture",
-		name: "Furniture",
-		value: 9,
-		transportCost: 1,
-		unit: "piece",
-		coverage: { utilities: 0.5, luxury: 0.4 },
-		minTechLevel: 1,
-		recipes: [
-			{
-				inputs: [
-					["dyes", 0.112],
-					["lumber", 0.959],
-					["tools", 0.112],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#8b5e3c",
-	},
-	{
-		key: "lacquerware",
-		name: "Lacquerware",
-		value: 15,
-		transportCost: 0.5,
-		unit: "piece",
-		coverage: { luxury: 1 },
-		minTechLevel: 2,
-		recipes: [
-			{
-				inputs: [
-					["dyes", 0.452],
-					["lumber", 1.131],
-					["tools", 0.113],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#a52a2a",
-	},
-	{
+		...DEFAULTS,
 		key: "glass",
 		name: "Glass",
-		value: 5,
-		transportCost: 1,
-		unit: "wain",
-		coverage: { construction: 0.3, luxury: 0.5 },
+		hex: "#6fc7d9",
+		prices: [[0, 3]],
 		minTechLevel: 2.667,
-		recipes: [
-			{
-				inputs: [
-					["alum", 0.036],
-					["coal", 0.209],
-					["lumber", 0.139],
-					["sand", 0.834],
-					["stone", 0.07],
-					["tools", 0.334],
-				],
-				minTechLevel: 4.167,
-			},
-			{
-				inputs: [
-					["alum", 0.038],
-					["lead", 0.086],
-					["lumber", 0.306],
-					["sand", 0.956],
-					["tools", 0.392],
-				],
-				minTechLevel: 4.333,
-			},
-			{
-				inputs: [
-					["lumber", 0.258],
-					["sand", 1.288],
-					["tools", 0.49],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#a0c8e8",
+		inputs: [["stone"]],
 	},
 	{
-		key: "porcelain",
-		name: "Porcelain",
-		value: 9,
-		transportCost: 0.8,
-		unit: "crate",
-		coverage: { luxury: 1 },
-		minTechLevel: 3.231,
-		recipes: [
-			{
-				inputs: [
-					["clay", 2.462],
-					["coal", 0.308],
-					["tools", 0.154],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#e8f0ff",
-	},
-	{
+		...DEFAULTS,
 		key: "paper",
 		name: "Paper",
-		value: 4,
-		transportCost: 0.3,
-		unit: "ream",
-		coverage: { utilities: 0.3 },
+		hex: "#e8c94f",
+		prices: [[0, 3.5]],
 		minTechLevel: 2.333,
-		recipes: [
-			{
-				inputs: [
-					["cloth", 0.064],
-					["fiber_crops", 0.644],
-				],
-				minTechLevel: 0,
-			},
-			{ inputs: [["lumber", 0.988]], minTechLevel: 5 },
-			{
-				inputs: [
-					["cloth", 0.123],
-					["fiber_crops", 0.492],
-					["lumber", 0.123],
-				],
-				minTechLevel: 0,
-			},
-			{ inputs: [["fiber_crops", 0.8]], minTechLevel: 0 },
-			{
-				inputs: [
-					["cloth", 0.48],
-					["lumber", 0.107],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["fiber_crops", 0.667],
-					["lumber", 0.222],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["leather", 0.37],
-					["lumber", 0.37],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#f5f5dc",
+		inputs: [["timber", "cotton_and_flax"]],
 	},
 	{
-		key: "books",
-		name: "Books",
-		value: 21,
-		transportCost: 0.6,
-		unit: "volume",
-		coverage: { luxury: 0.7 },
-		minTechLevel: 2.333,
-		recipes: [
-			{
-				inputs: [
-					["lead", 0.142],
-					["lumber", 0.226],
-					["paper", 0.779],
-					["tools", 0.014],
-				],
-				minTechLevel: 4,
-			},
-			{
-				inputs: [
-					["dyes", 0.168],
-					["lumber", 0.333],
-					["paper", 0.665],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#deb887",
-	},
-	{
-		key: "naval_supplies",
-		name: "Naval Supplies",
-		value: 11,
-		transportCost: 1,
-		unit: "load",
-		coverage: { military: 1 },
-		minTechLevel: 1.333,
-		recipes: [
-			{
-				inputs: [
-					["cloth", 0.057],
-					["fiber_crops", 0.342],
-					["lumber", 0.456],
-					["tar", 0.342],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#704a24",
-	},
-	{
-		key: "weaponry",
-		name: "Weaponry",
-		value: 21,
-		transportCost: 1.6,
-		unit: "set",
-		coverage: { military: 2 },
-		minTechLevel: 0,
-		recipes: [
-			{
-				inputs: [
-					["iron", 0.222],
-					["lumber", 0.278],
-					["tools", 0.222],
-				],
-				minTechLevel: 2,
-			},
-			{
-				inputs: [
-					["coal", 0.278],
-					["iron", 0.222],
-					["lumber", 0.278],
-					["tools", 0.222],
-				],
-				minTechLevel: 4.5,
-			},
-			{
-				inputs: [
-					["lumber", 0.252],
-					["tools", 0.505],
-				],
-				minTechLevel: 2,
-			},
-			{
-				inputs: [
-					["coal", 0.303],
-					["lumber", 0.252],
-					["tools", 0.505],
-				],
-				minTechLevel: 4.5,
-			},
-			{
-				inputs: [
-					["lumber", 0.158],
-					["stone", 2.263],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["gems", 0.232],
-					["lumber", 0.277],
-					["stone", 1.157],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#555555",
-	},
-	{
-		key: "artillery",
-		name: "Artillery",
-		value: 12,
-		transportCost: 1.8,
-		unit: "gun",
-		coverage: { military: 1.15 },
-		minTechLevel: 3.692,
-		recipes: [
-			{
-				inputs: [
-					["copper", 0.6],
-					["tin", 0.25],
-					["lumber", 0.2],
-				],
-				minTechLevel: 3.692,
-			},
-			{
-				inputs: [
-					["iron", 0.6],
-					["lumber", 0.2],
-					["tools", 0.1],
-				],
-				minTechLevel: 3.692,
-			},
-			{
-				inputs: [
-					["iron", 0.7],
-					["lumber", 0.2],
-				],
-				minTechLevel: 4.167,
-			},
-			{
-				inputs: [
-					["iron", 0.7],
-					["coal", 0.4],
-					["lumber", 0.2],
-				],
-				minTechLevel: 4.5,
-			},
-		],
-		hex: "#4a4a52",
-	},
-	{
-		key: "jewelry",
-		name: "Jewelry",
-		value: 31,
-		transportCost: 1.4,
-		unit: "piece",
-		coverage: { luxury: 1.2 },
+		...DEFAULTS,
+		key: "metalwares",
+		name: "Metalwares",
+		hex: "#8c3b2e",
+		prices: [[0, 3]],
 		minTechLevel: 1,
-		recipes: [
-			{
-				inputs: [
-					["gems", 0.095],
-					["goods_gold", 0.473],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["gems", 0.095],
-					["silver", 0.631],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["goods_gold", 0.473],
-					["ivory", 0.095],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["goods_gold", 0.473],
-					["pearls", 0.095],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["ivory", 0.095],
-					["silver", 0.631],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["pearls", 0.095],
-					["silver", 0.631],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["copper", 1.263],
-					["gems", 0.095],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["copper", 1.263],
-					["ivory", 0.095],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["copper", 1.263],
-					["pearls", 0.095],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#81d8d0",
+		inputs: [["iron", "copper", "tin_and_lead"]],
 	},
 	{
-		key: "beer",
-		name: "Beer",
-		value: 9,
-		transportCost: 0.6,
-		unit: "barrel",
-		coverage: { food: 1.2 },
-		minTechLevel: 0.625,
-		recipes: [
-			{
-				inputs: [
-					["grain", 1.104],
-					["lumber", 0.126],
-					["tools", 0.063],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["grain", 1.3],
-					["pottery", 0.3],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["grain", 0.5],
-					["honey", 0.25],
-					["lumber", 0.2],
-					["tools", 0.1],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["fruit", 1],
-					["lumber", 0.2],
-					["tools", 0.1],
-				],
-				minTechLevel: 0,
-			},
-		],
-		hex: "#fbb117",
+		...DEFAULTS,
+		key: "steel",
+		name: "Steel",
+		hex: "#5f7f9f",
+		prices: [[0, 3.75]],
+		minTechLevel: 5.5,
+		inputs: [["iron"], ["coal"]],
 	},
 	{
-		key: "liquor",
-		name: "Liquor",
-		value: 14,
-		transportCost: 0.6,
-		unit: "vessel",
-		coverage: { luxury: 1 },
-		minTechLevel: 3.231,
-		recipes: [
-			{
-				inputs: [
-					["glass", 0.133],
-					["grain", 1.418],
-					["pottery", 0.033],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["glass", 0.106],
-					["pottery", 0.028],
-					["sugar", 0.502],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["beer", 0.809],
-					["glass", 0.095],
-					["pottery", 0.095],
-				],
-				minTechLevel: 0,
-			},
-			{
-				inputs: [
-					["glass", 0.095],
-					["pottery", 0.095],
-					["wine", 0.809],
-				],
-				minTechLevel: 0,
-			},
+		...DEFAULTS,
+		key: "machinery",
+		name: "Machinery",
+		hex: "#d9622b",
+		prices: [[0, 4.5]],
+		minTechLevel: 5,
+		inputs: [["iron"], ["coal", "timber"]],
+	},
+	{
+		...DEFAULTS,
+		key: "chemicals",
+		name: "Chemicals",
+		hex: "#9acd32",
+		prices: [[0, 3]],
+		minTechLevel: 5.5,
+		inputs: [["coal", "oil_and_gas", "salt"]],
+	},
+	{
+		...DEFAULTS,
+		key: "vehicles",
+		name: "Vehicles",
+		hex: "#e03c4a",
+		prices: [[0, 7.5]],
+		minTechLevel: 6,
+		inputs: [["iron"], ["oil_and_gas", "rubber"]],
+	},
+	{
+		...DEFAULTS,
+		key: "electronics",
+		name: "Electronics",
+		hex: "#7b5cff",
+		prices: [[0, 5.6]],
+		minTechLevel: 6,
+		inputs: [
+			["copper", "tin_and_lead"],
+			["oil_and_gas", "gold_and_silver"],
 		],
-		hex: "#8a0303",
 	},
 ]
-
-// Naval supplies outfit seagoing fleets: only settlements with ocean access
-// make them.
-const COASTAL_GOODS: ReadonlySet<string> = new Set(["naval_supplies"])
-
-// Cheap, bulky goods dug or made where they are used: never traded between
-// provinces.
-const LOCAL_GOODS: ReadonlySet<string> = new Set([
-	"stone",
-	"sand",
-	"clay",
-	"masonry",
-	"pottery",
-])
-
-// 1 ducat is 50 kg of silver (docs/terrestrial/population/output-and-taxation.md):
-// a rural point of 1,000 people yields 1,000 × 300 g = 6 ducats a year, which
-// fixes FMG's 67.9 value units per point at 6 ÷ 67.9 ducats per unit.
-const DUCATS_PER_FMG_VALUE = 6 / 67.9
 
 function hexColor(hex: string): [number, number, number] {
 	const n = Number.parseInt(hex.slice(1), 16)
@@ -1115,101 +456,56 @@ function hexColor(hex: string): [number, number, number] {
 }
 
 function buildCatalogue(): readonly Good[] {
-	const labels = TRADE_GOODS_TABLE.tradeGoodLabels
-	const specs: CatalogueSpec[] = [
-		...RAW.map(
-			(spec): CatalogueSpec => ({
-				...spec,
-				name: TRADE_GOODS.tradeGoodDisplayName(spec.key),
-				color: TRADE_GOODS.tradeGoodColor(labels.indexOf(spec.key)),
-				recipes: [],
+	const specs = [...RAW, ...MADE]
+	const indexOf = new Map(specs.map((spec, index) => [spec.key, index]))
+	return specs.map(({ hex, inputs, ...spec }, index) => ({
+		...spec,
+		index,
+		color: hexColor(hex),
+		inputs: inputs.map((group) =>
+			Int32Array.from(group, (key) => {
+				const input = indexOf.get(key)
+				if (input === undefined) throw new Error(`Unknown material ${key}`)
+				return input
 			}),
 		),
-		...MADE.map((spec) => ({ ...spec, color: hexColor(spec.hex) })),
-	]
-	const indexOf = new Map(specs.map((spec, index) => [spec.key, index]))
-	const ingredientIndex = (key: string) => {
-		const index = indexOf.get(key)
-		if (index === undefined) throw new Error(`Unknown recipe ingredient ${key}`)
-		return index
-	}
-	const tasteGoods = specs.map((spec) => ({
-		key: spec.key,
-		luxuryCoverage: spec.coverage.luxury ?? 0,
 	}))
-	const tasteRural = TASTE.weights({ goods: tasteGoods, urban: false })
-	const tasteUrban = TASTE.weights({ goods: tasteGoods, urban: true })
-	return specs.map((spec, index) => {
-		const placementLabel = labels.indexOf(spec.key)
-		const coverage = Float64Array.from(
-			NEED_CATEGORIES,
-			(category) => spec.coverage[category] ?? 0,
-		)
-		return {
-			index,
-			key: spec.key,
-			name: spec.name,
-			placementLabel,
-			value: spec.value * DUCATS_PER_FMG_VALUE,
-			transportCost: spec.transportCost * DUCATS_PER_FMG_VALUE,
-			unit: spec.unit,
-			coverage,
-			minTechLevel: spec.minTechLevel,
-			depositTechLevel:
-				placementLabel >= 0
-					? Math.max(spec.minTechLevel, TRADE_GOODS.minTechLevel(spec.key))
-					: Number.POSITIVE_INFINITY,
-			recipes: spec.recipes.map((recipe) =>
-				Int32Array.from(recipe.inputs, ([key]) => ingredientIndex(key)),
-			),
-			recipeTechLevel: Float64Array.from(spec.recipes, (recipe) =>
-				Math.max(spec.minTechLevel, recipe.minTechLevel),
-			),
-			coastal: COASTAL_GOODS.has(spec.key),
-			local: LOCAL_GOODS.has(spec.key),
-			tasteRural: tasteRural[index],
-			tasteUrban: tasteUrban[index],
-			color: spec.color,
-		}
-	})
 }
 
 const ALL = buildCatalogue()
 
-function recipeOrder(goods: readonly Good[]): readonly number[] {
-	const depth = new Int32Array(goods.length).fill(-1)
-	const open = new Uint8Array(goods.length)
-	const visit = (g: number): number => {
-		if (depth[g] >= 0) return depth[g]
-		if (open[g]) throw new Error(`Recipe cycle at ${goods[g].key}`)
-		open[g] = 1
-		let deepest = -1
-		for (const recipe of goods[g].recipes)
-			for (const ingredient of recipe)
-				deepest = Math.max(deepest, visit(ingredient))
-		open[g] = 0
-		depth[g] = deepest + 1
-		return depth[g]
-	}
-	return goods
-		.map((good) => (visit(good.index), good.index))
-		.sort((a, b) => depth[a] - depth[b] || a - b)
+function labelGoods(fallback: boolean): Int8Array {
+	return Int8Array.from(TRADE_GOODS_TABLE.tradeGoodLabels, (label) =>
+		ALL.findIndex((good) =>
+			(fallback ? good.fallbackLabels : good.labels).includes(label),
+		),
+	)
 }
 
-const ORDER = recipeOrder(ALL)
+const MADE_GOODS = ALL.filter((good) => good.inputs.length > 0).map(
+	(good) => good.index,
+)
 
-const BY_LABEL: Int32Array = (() => {
-	const byLabel = new Int32Array(TRADE_GOODS_TABLE.tradeGoodLabels.length).fill(
-		-1,
-	)
-	for (const good of ALL)
-		if (good.placementLabel >= 0) byLabel[good.placementLabel] = good.index
-	return byLabel
-})()
+function price({ good, leaderLevel }: PriceParams): number {
+	const { prices } = ALL[good]
+	return (prices.findLast(([from]) => leaderLevel >= from) ?? prices[0])[1]
+}
+
+function traded({ good, techLevel, leaderLevel }: TradedParams): boolean {
+	const { minTechLevel, maxTechLevel } = ALL[good]
+	return techLevel >= minTechLevel && leaderLevel < maxTechLevel
+}
+
+function byKey(key: string): number {
+	return ALL.findIndex((good) => good.key === key)
+}
 
 export const GOODS = {
 	all: ALL,
-	order: ORDER,
-	categories: NEED_CATEGORIES,
-	byLabel: BY_LABEL,
+	made: MADE_GOODS,
+	byLabel: labelGoods(false),
+	fallbackByLabel: labelGoods(true),
+	byKey,
+	price,
+	traded,
 }

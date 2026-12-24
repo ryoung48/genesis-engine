@@ -1,188 +1,68 @@
 import { describe, expect, it } from "vitest"
 import { GOODS } from "@/model/society/economy/goods"
-import { TASTE } from "@/model/society/economy/goods/taste"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 
-function key(index: number): string {
-	return GOODS.all[index].key
+function good(key: string): number {
+	const index = GOODS.byKey(key)
+	if (index < 0) throw new Error(`Unknown good ${key}`)
+	return index
 }
 
-function reachable(techLevel: number): Set<string> {
-	const ready = new Set(
-		GOODS.all
-			.filter(
-				(good) =>
-					good.placementLabel >= 0 && good.depositTechLevel <= techLevel,
+describe("trade goods list", () => {
+	it("maps every drawn label to exactly one good", () => {
+		TRADE_GOODS_TABLE.tradeGoodLabels.forEach((label, index) => {
+			const owners = GOODS.all.filter(
+				({ labels, fallbackLabels }) =>
+					labels.includes(label) || fallbackLabels.includes(label),
 			)
-			.map((good) => good.key),
-	)
-	let changed = true
-	while (changed) {
-		changed = false
-		for (const good of GOODS.all) {
-			if (
-				ready.has(good.key) &&
-				good.placementLabel >= 0 &&
-				good.recipes.length === 0
-			)
-				continue
-			if (good.minTechLevel > techLevel) continue
-			const ok = good.recipes.some(
-				(recipe, r) =>
-					good.recipeTechLevel[r] <= techLevel &&
-					Array.from(recipe).every(
-						(ingredient) =>
-							ready.has(key(ingredient)) &&
-							GOODS.all[ingredient].minTechLevel <= techLevel,
-					),
-			)
-			if (ok && !ready.has(good.key)) {
-				ready.add(good.key)
-				changed = true
-			}
-		}
-	}
-	return ready
-}
-
-describe("goods catalogue", () => {
-	it("covers every placed label with a unit", () => {
-		const labels = TRADE_GOODS_TABLE.tradeGoodLabels.filter(
-			(label) => label !== "none",
-		)
-		expect(labels).toHaveLength(42)
-		for (const label of labels) {
-			const good = GOODS.all.find((entry) => entry.key === label)
-			expect(good?.unit, label).toBeTruthy()
-		}
-		expect(GOODS.all.filter((good) => good.placementLabel < 0)).toHaveLength(19)
+			expect(owners.length, label).toBe(label === "none" ? 0 : 1)
+			const listed =
+				GOODS.byLabel[index] >= 0
+					? GOODS.byLabel[index]
+					: GOODS.fallbackByLabel[index]
+			expect(listed, label).toBe(owners[0]?.index ?? -1)
+		})
 	})
 
-	it("gives every good direct demand or a recipe that consumes it", () => {
-		const consumed = new Set(
-			GOODS.all.flatMap((good) =>
-				good.recipes.flatMap((recipe) => Array.from(recipe, key)),
-			),
-		)
-		const unused = GOODS.all
-			.filter(
-				(good) =>
-					good.coverage.every((value) => value === 0) &&
-					!consumed.has(good.key),
-			)
-			.map((good) => good.key)
-		expect(unused).toEqual([])
-	})
-
-	it("keeps raw goods recipe-free and every recipe makeable at its good's TL", () => {
-		for (const good of GOODS.all)
-			if (good.placementLabel >= 0)
-				expect(good.recipes, good.key).toHaveLength(0)
-		const ready = reachable(8)
-		for (const good of GOODS.all)
-			expect(ready.has(good.key), good.key).toBe(true)
-		const atZero = reachable(0)
-		for (const good of ["tools", "weaponry", "masonry", "pottery", "leather"])
-			expect(atZero.has(good), good).toBe(true)
-	})
-
-	it("gates oil to the industrial era, has no metal intermediates and makes naval supplies on the coast", () => {
-		const find = (wanted: string) =>
-			GOODS.all.find((good) => good.key === wanted)
-		expect(find("oil_and_gas")?.minTechLevel).toBe(5)
-		for (const good of GOODS.all)
-			for (const recipe of good.recipes)
-				expect(Array.from(recipe, key), good.key).not.toContain("oil_and_gas")
-		expect(find("steel")).toBeUndefined()
-		for (const good of GOODS.all)
-			for (const recipe of good.recipes)
-				expect(Array.from(recipe, key), good.key).not.toContain("bronze")
-		expect(
-			GOODS.all.filter((good) => good.coastal).map((good) => good.key),
-		).toEqual(["naval_supplies"])
-	})
-
-	it("gates recipes by age and keeps EU5 cost shares", () => {
-		const find = (wanted: string) => {
-			const good = GOODS.all.find((entry) => entry.key === wanted)
-			if (!good) throw new Error(`${wanted} missing`)
-			return good
+	it("gives every raw good a source and every made good traded materials", () => {
+		for (const {
+			key,
+			index,
+			labels,
+			fallbackLabels,
+			ores,
+			inputs,
+		} of GOODS.all) {
+			const sources = labels.length + fallbackLabels.length + ores.length
+			if (GOODS.made.includes(index)) {
+				expect(sources, key).toBe(0)
+				for (const group of inputs) expect(group.length, key).toBeGreaterThan(0)
+			} else if (key !== "naval_supplies")
+				expect(sources, key).toBeGreaterThan(0)
 		}
-		const gate = (good: string, inputs: string[]) => {
-			const spec = find(good)
-			const r = spec.recipes.findIndex(
-				(recipe) => Array.from(recipe, key).join() === inputs.join(),
-			)
-			return spec.recipeTechLevel[r]
-		}
-		expect(gate("tools", ["stone"])).toBe(0)
-		expect(gate("tools", ["copper"])).toBe(1)
-		expect(gate("tools", ["copper", "tin"])).toBe(1.333)
-		expect(gate("tools", ["iron"])).toBe(2)
-		expect(gate("paper", ["lumber"])).toBe(5)
-		expect(gate("tools", ["coal", "iron"])).toBe(4.5)
-		expect(gate("books", ["lead", "lumber", "paper", "tools"])).toBe(4)
 	})
 
-	it("keeps the recipe graph acyclic and orders ingredients before their products", () => {
-		const position = new Map(GOODS.order.map((index, at) => [index, at]))
-		expect(position.size).toBe(GOODS.all.length)
-		for (const good of GOODS.all)
-			for (const recipe of good.recipes)
-				for (const ingredient of recipe)
-					expect(position.get(ingredient), good.key).toBeLessThan(
-						position.get(good.index) ?? -1,
-					)
-		const state = new Map<number, "open" | "done">()
-		const visit = (index: number) => {
-			expect(state.get(index), GOODS.all[index].key).not.toBe("open")
-			if (state.get(index) === "done") return
-			state.set(index, "open")
-			for (const recipe of GOODS.all[index].recipes)
-				for (const ingredient of recipe) visit(ingredient)
-			state.set(index, "done")
+	it("reads the price of the leading tech level", () => {
+		const price = (key: string, leaderLevel: number) =>
+			GOODS.price({ good: good(key), leaderLevel })
+		expect(price("coal", 3.15)).toBe(2.25)
+		expect(price("coal", 5)).toBe(7)
+		expect(price("copper", 3.692)).toBe(4.5)
+		expect(price("copper", 4.5)).toBe(3)
+		expect(price("grain", 0)).toBe(2.5)
+		for (const { key, prices } of GOODS.all) {
+			expect(prices[0][0], key).toBe(0)
+			const levels = prices.map(([from]) => from)
+			expect(levels, key).toEqual(levels.toSorted((a, b) => a - b))
 		}
-		for (const good of GOODS.all) visit(good.index)
 	})
 
-	it("adds artillery with tech-gated gun recipes and military coverage", () => {
-		const artillery = GOODS.all.find((good) => good.key === "artillery")
-		if (!artillery) throw new Error("artillery missing")
-		const military = GOODS.categories.indexOf("military")
-		expect(artillery.coverage[military]).toBe(1.15)
-		expect(artillery.transportCost / artillery.value).toBeCloseTo(1.8 / 12, 12)
-		expect(artillery.recipes).toHaveLength(4)
-		expect(Array.from(artillery.recipeTechLevel)).toEqual([
-			3.692, 3.692, 4.167, 4.5,
-		])
-		expect(reachable(3.6).has("artillery")).toBe(false)
-		expect(reachable(3.692).has("artillery")).toBe(true)
-	})
-
-	it("weights luxury taste per good and sums the four spices", () => {
-		const find = (wanted: string) => {
-			const good = GOODS.all.find((entry) => entry.key === wanted)
-			if (!good) throw new Error(`${wanted} missing`)
-			return good
-		}
-		const luxury = GOODS.categories.indexOf("luxury")
-		const noRate = new Set(["gems", "ivory", "pearls", "silk"])
-		for (const good of GOODS.all) {
-			if (good.coverage[luxury] <= 0) continue
-			if (noRate.has(good.key)) {
-				expect(good.tasteRural, good.key).toBe(0)
-				expect(good.tasteUrban, good.key).toBe(0)
-			} else expect(good.tasteUrban, good.key).toBeGreaterThan(0)
-		}
-		expect(find("wine").tasteRural).toBeGreaterThan(0)
-		expect(TASTE.rates.spices[0]).toBeCloseTo(
-			0.00005 + 0.0001 + 0.00001 + 0.0002,
-			12,
-		)
-		expect(TASTE.rates.spices[1]).toBeCloseTo(
-			0.0003 + 0.0005 + 0.00015 + 0.0006,
-			12,
-		)
-		expect(find("spices").tasteUrban).toBeCloseTo(TASTE.rates.spices[1], 12)
+	it("opens and closes goods by tech level", () => {
+		const traded = (key: string, techLevel: number, leaderLevel: number) =>
+			GOODS.traded({ good: good(key), techLevel, leaderLevel })
+		expect(traded("iron", 1.9, 3.15)).toBe(false)
+		expect(traded("iron", 2, 3.15)).toBe(true)
+		expect(traded("ivory", 0, 6.9)).toBe(true)
+		expect(traded("ivory", 7.8, 7.8)).toBe(false)
 	})
 })

@@ -23,21 +23,17 @@ import { SHORE_RELIEF } from "@/model/geography/terrain/shore/relief"
 import { SHORE_SETTING } from "@/model/geography/terrain/shore/setting"
 import { SOILS } from "@/model/geography/terrain/soils"
 import { DATE } from "@/model/history/earth/date"
-import { GOODS } from "@/model/society/economy/goods"
 import type { WayOfLifeShares } from "@/model/society/farming/types"
-import { TRADE_GOODS } from "@/model/society/infrastructure/trade/trade-goods"
 import { MIGRATION } from "@/model/society/migration"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import {
-	getHoverProvince,
 	type HoverInfo,
 	type HoverTerrainFeature,
 } from "@/ui/genesis/hover/hover"
 import type {
 	HoverChartInput,
 	HoverDemographicHistory,
-	ManufacturesHoverParams,
 	MarketHoverParams,
 } from "@/ui/genesis/hover/types"
 import {
@@ -74,7 +70,6 @@ import {
 	getWayOfLife,
 } from "@/ui/genesis/shared/farming-display"
 import { HOLY_SITE_DISPLAY } from "@/ui/genesis/shared/holy-site-display"
-import { MANUFACTURES_VIEW } from "@/ui/genesis/shared/manufactures-view"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
 	getArrivalRampYears,
@@ -109,7 +104,6 @@ import {
 	rgbToCss,
 	type UnitSystem,
 } from "@/ui/genesis/shared/ui-format"
-import { PROVINCE_ECONOMY } from "@/ui/genesis/wiki-bridge/province/economy"
 
 interface HoverChartData {
 	temps: number[]
@@ -416,29 +410,6 @@ export function buildFarmingDisplayData(params: {
 	]
 }
 
-export function buildManufacturesSwatches({
-	hoverInfo,
-	world,
-	manufacturesView,
-}: ManufacturesHoverParams) {
-	const profiles = world?.tradeProfiles
-	const province = getHoverProvince(hoverInfo, world)
-	if (!world || !profiles || !hoverInfo || province == null || province < 0)
-		return []
-	const location = world.locations?.regionLocation[hoverInfo.region] ?? -1
-	if (!MANUFACTURES_VIEW.isTown({ world, province, location })) return []
-
-	const filter = MANUFACTURES_VIEW.filterIndex(manufacturesView)
-	const goods =
-		filter === null
-			? MANUFACTURES_VIEW.crafts({ profiles, province })
-			: [MANUFACTURES_VIEW.provinceGood({ profiles, province, filter })]
-	return goods.flatMap((index) => {
-		const good = GOODS.all[index]
-		return good ? [{ label: good.name, color: rgbToCss(good.color) }] : []
-	})
-}
-
 export function buildMarketDisplayData({
 	world,
 	hoverProvince,
@@ -459,20 +430,6 @@ export function buildMarketDisplayData({
 			value: center < 0 ? "Unserved" : getProvinceName(center),
 			color: null,
 		},
-	]
-}
-
-export function buildTradeFlowsDisplayData(
-	params: MarketHoverParams,
-): HoverDemographicDisplayData[] {
-	return [
-		...buildMarketDisplayData(params),
-		...PROVINCE_ECONOMY.hover({
-			world: params.world,
-			province: params.hoverProvince,
-			mode: "trade",
-			getProvinceName: params.getProvinceName,
-		}).filter((line) => line.label !== "Market"),
 	]
 }
 
@@ -631,17 +588,6 @@ export function buildDemographicDisplayData(params: {
 	}
 
 	return null
-}
-
-/**
- * Returns the CSS color string for the given trade good material index,
- * or null if the index is 0 (unassigned).
- */
-export function buildTradeGoodSwatchColor(
-	materialIndex: number,
-): string | null {
-	if (materialIndex <= 0) return null
-	return rgbToCss(TRADE_GOODS.tradeGoodColor(materialIndex))
 }
 
 interface HoverGeology {

@@ -37,7 +37,6 @@ export interface ModeBarProps {
 	societyMode: SocietyMapMode
 	setSocietyMode: (v: SocietyMapMode) => void
 	hasMarkets: boolean
-	hasManufactures: boolean
 	hasTimezones: boolean
 	vegetationSubMode: VegetationSubMode
 	elevationSubMode: ElevationSubMode
@@ -77,7 +76,6 @@ export interface ChildModeBarProps {
 	hasCycloneRisk: boolean
 	hasTornadoRisk: boolean
 	hasMarkets: boolean
-	hasManufactures: boolean
 	isEarthImport: boolean
 }
 

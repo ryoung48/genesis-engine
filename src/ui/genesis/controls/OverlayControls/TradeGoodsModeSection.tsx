@@ -3,18 +3,19 @@ import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 import type { TradeGoodsView } from "@/ui/genesis/shared/trade-goods-view/types"
 import { SwatchDropdown } from "./SwatchDropdown"
 
-export interface RawMaterialsModeSectionProps {
+export interface TradeGoodsModeSectionProps {
 	tradeGoodsView: TradeGoodsView
 	setTradeGoodsView: (v: TradeGoodsView) => void
 }
 
-export const RawMaterialsModeSection: React.FC<
-	RawMaterialsModeSectionProps
-> = ({ tradeGoodsView, setTradeGoodsView }) => {
+export const TradeGoodsModeSection: React.FC<TradeGoodsModeSectionProps> = ({
+	tradeGoodsView,
+	setTradeGoodsView,
+}) => {
 	const options = useMemo(() => TRADE_GOODS_VIEW.options(), [])
 	return (
 		<SwatchDropdown
-			label="Raw Materials"
+			label="Trade goods"
 			options={options}
 			value={tradeGoodsView}
 			onChange={setTradeGoodsView}

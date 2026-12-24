@@ -7,8 +7,8 @@ import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import { IMPORT_HEIGHTMAP } from "@/model/pipelines/import-heightmap"
 import type { GenesisParams, GenesisWorld } from "@/model/pipelines/types"
 import { TIMING } from "@/model/shared/timing"
+import { GOODS } from "@/model/society/economy/goods"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
-import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import { TECH_PRESETS } from "@/model/society/tech-level/presets"
 import { loadEarthGrayscale } from "@/test/earth/assets"
@@ -345,15 +345,12 @@ describe("full world smoke generation", () => {
 				`  max ocean tidal: ${oMax.toFixed(2)} m  avg: ${oTotal > 0 ? (oSum / oTotal).toFixed(2) : "–"} m`,
 			)
 		}
-		if (world.tradeGoods) {
-			console.info(
-				`Trade good distribution (${world.locations?.count ?? 0} locations, ${world.tradeGoods.material.filter((v) => v > 0).length} assigned)`,
-			)
+		if (world.provinceGoods) {
+			console.info("Trade good distribution (provinces)")
 			console.table(
 				summarizeDistribution(
-					world.tradeGoods.material,
-					TRADE_GOODS_TABLE.tradeGoodLabels,
-					[0],
+					world.provinceGoods.filter((good) => good >= 0),
+					GOODS.all.map((good) => good.name),
 				),
 			)
 		}

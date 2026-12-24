@@ -56,7 +56,8 @@ import { RNG } from "@/model/shared/random/rng"
 import { TIMING } from "@/model/shared/timing"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { UNITS } from "@/model/shared/units"
-import { TRADE_PROFILE } from "@/model/society/economy/trade-profile"
+import { MARKETS } from "@/model/society/economy/markets"
+import { PROVINCE_GOODS } from "@/model/society/economy/province-goods"
 import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { GOVERNMENT_TABLES } from "@/model/society/government/tables"
 import { ROUTES } from "@/model/society/infrastructure/trade/routing/network"
@@ -1053,22 +1054,34 @@ function* generateGenesisSteps({
 	const economy =
 		provinces && nations && population && locations && tradeGoods
 			? TIMING.measure({
-					stage: "trade-profiles",
+					stage: "province goods",
 					timings: infrastructureTiming,
-					fn: () =>
-						TRADE_PROFILE.build({
+					fn: () => {
+						const { sovereign } = nations
+						const { urbanPopulation } = urbanization
+						const markets = MARKETS.assign({
+							graph: provinces,
+							urbanPopulation,
+							provinceNation: sovereign,
+						})
+						const goods = PROVINCE_GOODS.assign({
 							provinces,
 							locations,
-							mesh,
-							sovereign: nations.sovereign,
-							urbanPopulation: urbanization.urbanPopulation,
-							ruralPopulation: population.population,
-							techLevel: population.techLevel,
 							material: tradeGoods.material,
-							settlementRegions: provinceSociety.settlementRegions ?? null,
-							routes: routes?.routes ?? [],
-							planetRadiusKm: params.planetRadiusKm,
-						}),
+							deposits: post.deposits ?? null,
+							numRegions: mesh.numRegions,
+							techLevel: population.techLevel,
+							leaderLevel,
+							waterAccess: post.waterAccess ?? new Uint8Array(provinces.count),
+							sovereign,
+							urbanPopulation,
+							markets,
+							seeds: provinces.seeds,
+							r_xyz: mesh.r_xyz,
+							wayOfLife,
+						})
+						return { markets, goods }
+					},
 				})
 			: null
 	const routeDetails = infrastructureTiming.filter((entry) =>
@@ -1228,12 +1241,11 @@ function* generateGenesisSteps({
 		landmarks: provinceSociety.landmarks,
 		population: post.population,
 		farming: post.farming,
-		tradeGoods: post.tradeGoods,
+		provinceGoods: economy?.goods,
 		settlementRegions: provinceSociety.settlementRegions,
 		settlementWaterLandmarks: provinceSociety.settlementWaterLandmarks,
 		settlementPortRegions: provinceSociety.settlementPortRegions,
 		routes,
-		tradeProfiles: economy?.tradeProfiles ?? null,
 		markets: economy?.markets ?? null,
 		urbanPopulation: urbanization.urbanPopulation,
 		development: urbanization.development,

@@ -14,7 +14,7 @@ The core size is not a limit on market size. A market is smaller where centers c
 
 ## History
 
-Each detailed-history frame rebuilds markets from state ownership at its selected date and the latest recorded census. Boundaries move when land gains or loses a state, and centers move when a census changes which urban centers are largest. Generated worlds also build markets once, from start-date ownership. They are the sourcing areas of [trade profiles](../economy/trade-profiles.md): a settlement takes a good from anywhere in its own market before looking further. Earth imports and fast-history frames have no market assignment.
+Each detailed-history frame rebuilds markets from state ownership at its selected date and the latest recorded census. Boundaries move when land gains or loses a state, and centers move when a census changes which urban centers are largest. Generated worlds also build markets once, from start-date ownership. They are the areas big towns draw materials from, and an ore can be mined once any province of the market has the tech level for it; see [trade goods](../economy/goods.md#how-a-province-gets-its-good). Earth imports and fast-history frames have no market assignment.
 
 ## Map and wiki
 

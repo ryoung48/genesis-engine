@@ -128,11 +128,13 @@ Generation runs in this order:
 
        About 1/km² is early Neolithic farming or mobile pastoralism; 10/km² is tribal Bronze and Iron Age Europe (5-15/km²); 50/km² and up is the densest pre-state chiefdoms. Caps apply only to the province itself; an earlier easing that spread caps +0.5 TL per hop into neighbouring land was removed because it capped capitals near forager pockets and realm edges below their own countryside.
    - **Shape.** The process decides it: development through the stretch, way-of-life caps and rural smoothing, long tails included. Generation TL uses no diffusion.
-   - **Lag.** The typical province trails the leader by an amount interpolated from these anchors, which are estimates from Earth dates (`LEADER_LAG`):
+   - **Lag.** The typical province trails the leader by an amount interpolated from these anchors, which from 3.15 up are estimates from Earth dates (`LEADER_LAG`):
 
-     | Leading TL | 0 | 0.5 | 1.4 | 2 | 2.5 | 3.15 | 4.1 | 5 | 6.1 | 7 | 8.2 | 8.8 | 12 |
-     |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-     | Lag | 0.5 | 0.5 | 0.9 | 1 | 0.7 | 0.8 | 1.1 | 1.2 | 1.1 | 1 | 0.9 | 1 | 0 |
+     | Leading TL | ≤ 1 | 3.15 | 4.1 | 5 | 6.1 | 7 | 8.2 | 8.8 | 12 |
+     |---|---|---|---|---|---|---|---|---|---|
+     | Lag | 0 | 0.8 | 1.1 | 1.2 | 1.1 | 1 | 0.9 | 1 | 0 |
+
+     Below 3.15 the lag narrows in a straight line, so the floor of the stretch stays at TL 1, where the user set it for the default. Earth's lag there is wider (about 0.9 at 1.4), and it was once used in the stretch too. That put the floor below TL 0, so as soon as an early world had one town, every province without one read TL 0, farmers included: at 1.47 the average person on seed 14963991 lived at TL 0.01. Foragers and stateless farmers still trail through their caps. Measured on seeds 14963991, 20251107 and 77031 (2026-12-24), the median province at 1.47 sits at TL 0.52 to 0.67, 0.8 to 0.95 behind the leader, and the average person at 0.9 to 1.2. The default start is unchanged.
 
 ## Energy and Kardashev
 

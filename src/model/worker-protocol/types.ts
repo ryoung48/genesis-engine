@@ -42,7 +42,6 @@ import type { HolySites } from "@/model/history/sim/religion/holy-sites/types"
 import type { ReligionTenets } from "@/model/history/sim/religion/tenets/types"
 import type { GenesisParams, TerrainSnapshot } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
-import type { TradeProfiles } from "@/model/society/economy/trade-profile/types"
 import type { FarmingResult } from "@/model/society/farming/types"
 import type { SerializedRoutes } from "@/model/society/infrastructure/transport/types"
 import type {
@@ -106,8 +105,6 @@ export interface SerializedGenesisWorld {
 	routes: SerializedRoutes | null
 	// [JUSTIFICATION] Generated worlds and history frames carry markets; Earth imports and heightmap imports have none.
 	markets?: Int32Array
-	// [JUSTIFICATION] Trade profiles exist only on generated worlds with provinces, nations and trade goods.
-	tradeProfiles?: TradeProfiles
 	network: SerializedNetwork | null
 	farming: FarmingResult | null
 	mesh: SerializedSphereMesh
@@ -377,8 +374,8 @@ export interface SerializedGenesisWorld {
 		 * population carrier. */
 		sourceIndex: Int32Array
 	}
-	/** Per-location trade good index (0=unassigned, 1-based into TRADE_GOOD_LABELS). */
-	tradeGoods?: Uint8Array
+	// [JUSTIFICATION] Worlds without provinces or nations have no trade goods.
+	provinceGoods?: Int8Array
 	settlementRegions?: Int32Array
 	settlementWaterLandmarks?: Int32Array
 	settlementPortRegions?: Int32Array

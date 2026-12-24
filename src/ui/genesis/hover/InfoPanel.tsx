@@ -55,13 +55,10 @@ import {
 	buildHoverSeabed,
 	buildHoverShore,
 	buildHoverVolcanoes,
-	buildManufacturesSwatches,
 	buildMarketDisplayData,
 	buildPastaMonthlyData,
 	buildTerrainFeatureSwatches,
 	buildTopographySwatchColor,
-	buildTradeFlowsDisplayData,
-	buildTradeGoodSwatchColor,
 	buildVegetationSwatchColor,
 } from "@/ui/genesis/hover/info-panel-model"
 import {
@@ -85,7 +82,6 @@ import {
 	getDataVariant,
 } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
-import type { ManufacturesView } from "@/ui/genesis/shared/manufactures-view/types"
 import {
 	isClimateColorMode,
 	isHazardColorMode,
@@ -113,7 +109,6 @@ import {
 	type UnitSystem,
 } from "@/ui/genesis/shared/ui-format"
 import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
-import { PROVINCE_ECONOMY } from "@/ui/genesis/wiki-bridge/province/economy"
 
 const MONTH_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
 
@@ -188,7 +183,6 @@ interface InfoPanelProps {
 	unitSystem: UnitSystem
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
-	manufacturesView: ManufacturesView
 	world: SerializedGenesisWorld | null
 	hoverCardRef: React.RefObject<HTMLDivElement | null>
 	getProvinceName?: (provinceId: number) => string
@@ -273,7 +267,6 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	unitSystem,
 	depositsView,
 	tradeGoodsView,
-	manufacturesView,
 	selectedTimeMs,
 	world,
 	hoverCardRef,
@@ -444,12 +437,8 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 			[showPopulation, populationMode, world, colorMode, provinceNation],
 		)?.values[hoverProvince ?? -1] ?? null
 	const hoverTradeGood =
-		colorMode === "rawMaterials" ? getHoverTradeGood(hoverInfo, world) : null
+		colorMode === "tradeGoods" ? getHoverTradeGood(hoverInfo, world) : null
 	const tradeGoodFilter = TRADE_GOODS_VIEW.filterIndex(tradeGoodsView)
-	const manufacturesSwatches =
-		colorMode === "manufactures"
-			? buildManufacturesSwatches({ hoverInfo, world, manufacturesView })
-			: []
 	const demographicDisplay =
 		showPopulation && !historyHoverOverride?.landStatus?.uninhabited
 			? buildDemographicDisplayData({
@@ -469,39 +458,25 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 		: []
 	const provinceNameForDisplay = (id: number) =>
 		getProvinceName?.(id) ?? `Province ${id}`
-	const economyMode = colorMode === "manufactures" ? "manufactures" : null
-	const modeEntries = economyMode
-		? PROVINCE_ECONOMY.hover({
-				world,
-				province: hoverProvince,
-				mode: economyMode,
-				getProvinceName: provinceNameForDisplay,
-			})
-		: !showPopulation
-			? []
-			: populationMode === "markets"
-				? buildMarketDisplayData({
-						world,
+	const modeEntries = !showPopulation
+		? []
+		: populationMode === "markets"
+			? buildMarketDisplayData({
+					world,
+					hoverProvince,
+					getProvinceName: provinceNameForDisplay,
+				})
+			: populationMode === "farming" || populationMode === "wayOfLife"
+				? buildFarmingDisplayData({
+						populationMode,
 						hoverProvince,
+						world,
+						timeMs: selectedTimeMs,
 						getProvinceName: provinceNameForDisplay,
 					})
-				: populationMode === "tradeFlows"
-					? buildTradeFlowsDisplayData({
-							world,
-							hoverProvince,
-							getProvinceName: provinceNameForDisplay,
-						})
-					: populationMode === "farming" || populationMode === "wayOfLife"
-						? buildFarmingDisplayData({
-								populationMode,
-								hoverProvince,
-								world,
-								timeMs: selectedTimeMs,
-								getProvinceName: provinceNameForDisplay,
-							})
-						: demographicDisplay
-							? [demographicDisplay]
-							: []
+				: demographicDisplay
+					? [demographicDisplay]
+					: []
 	const societyEntries = [...modeEntries, ...holySiteRows]
 	return (
 		<FloatingPanel
@@ -787,16 +762,13 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 				)}
 				{hoverTradeGood &&
 					(tradeGoodFilter === null ||
-						tradeGoodFilter === hoverTradeGood.materialIndex) && (
+						tradeGoodFilter === hoverTradeGood.index) && (
 						<SwatchRow
 							label="Trade Good"
 							value={hoverTradeGood.name}
-							color={buildTradeGoodSwatchColor(hoverTradeGood.materialIndex)}
+							color={rgbToCss(hoverTradeGood.color)}
 						/>
 					)}
-				{manufacturesSwatches.length > 0 && (
-					<MultiSwatchRow label="Crafts" values={manufacturesSwatches} />
-				)}
 				{colorMode === "timezone" && hoverTimezone && (
 					<SwatchRow
 						label="Timezone"

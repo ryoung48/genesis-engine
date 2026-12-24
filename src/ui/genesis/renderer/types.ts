@@ -28,10 +28,6 @@ import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparatio
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type {
-	TradeFlow,
-	TradeFlowLine,
-} from "@/ui/genesis/shared/trade-flows/types"
-import type {
 	OrbitAddress,
 	SolarSystemOverlayParams,
 } from "@/ui/genesis/solar-system/overlay"
@@ -143,26 +139,6 @@ export interface ArmyOverlayData extends CampaignFrame {
 export interface MigrationRoutesOverlay {
 	globe: THREE.Group
 	map: THREE.Group
-}
-
-export interface BuildTradeFlowOverlayInput {
-	lines: readonly TradeFlowLine[]
-	canvasSize: [number, number]
-	centerLongitudeDeg: number
-	projectionLatitudeDeg: number
-	viewMode: GenesisViewMode
-}
-
-export interface TradeFlowOverlay {
-	globe: THREE.Group
-	map: THREE.Group
-	materials: LineMaterial[]
-}
-
-export interface TradeFlowSegmentBuffers {
-	globe: number[]
-	map: number[]
-	colors: number[]
 }
 
 export interface FocusOnProvinceOptions {
@@ -427,7 +403,6 @@ export interface GenesisScene {
 	setInfrastructureVisible(visible: boolean): void
 	setMigrationRoutes(routes: MigrationRoutes | null): void
 	setArmies(data: ArmyOverlayData | null): void
-	setTradeFlows(flows: TradeFlow[] | null): void
 	setLabelMode(mode: LabelMode): void
 	setNationNames(names: string[] | null): void
 	setDynastyNames(names: string[] | null): void

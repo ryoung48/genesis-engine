@@ -76,7 +76,6 @@ export const ChildModeBar: React.FC<ChildModeBarProps> = ({
 	hasCycloneRisk,
 	hasTornadoRisk,
 	hasMarkets,
-	hasManufactures,
 	isEarthImport,
 }) => {
 	const terrainView = terrainViewOf(colorMode)
@@ -141,22 +140,16 @@ export const ChildModeBar: React.FC<ChildModeBarProps> = ({
 	if (isEconomyMapMode({ colorMode, societyMode })) {
 		const options = ECONOMY_MAP_MODE_OPTIONS.filter(([mode]) => {
 			if (mode === "markets") return hasMarkets
-			if (mode === "tradeFlows") return hasMarkets && hasManufactures
-			if (mode === "manufactures") return hasManufactures
 			return !isEarthImport
 		})
 		const current: EconomyMapMode =
-			colorMode === "rawMaterials" || colorMode === "manufactures"
-				? colorMode
-				: societyMode === "tradeFlows"
-					? "tradeFlows"
-					: "markets"
+			colorMode === "tradeGoods" ? colorMode : "markets"
 		return (
 			<ChildModeRow<EconomyMapMode>
 				options={options}
 				value={current}
 				onChange={(mode) => {
-					if (mode === "rawMaterials" || mode === "manufactures") {
+					if (mode === "tradeGoods") {
 						setColorMode(mode)
 						return
 					}

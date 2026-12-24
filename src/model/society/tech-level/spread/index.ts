@@ -8,11 +8,14 @@ import type {
 } from "@/model/society/tech-level/spread/types"
 
 // How far the typical settled province trails the leading province, by leading
-// TL: Earth's wide lead in the Paleolithic and Bronze Age narrows to about 0.7
-// around 2 CE and widens again to about 1.1 in the industrial era.
+// TL. Below 3.15 it narrows so that the floor of the stretch stays at TL 1,
+// where the user set it for 3.15: a wider lead put every province without a
+// town at TL 0, farmers included, as soon as a Bronze Age world had one town.
+// How far behind foragers and stateless farmers fall there is set by their
+// caps. From 3.15 up the lags are estimates from Earth dates.
 const LEADER_LAG = {
-	domain: [0, 0.5, 1.4, 2, 2.5, 3.15, 4.1, 5, 6.1, 7, 8.2, 8.8, 12],
-	range: [0.5, 0.5, 0.9, 1, 0.7, 0.8, 1.1, 1.2, 1.1, 1, 0.9, 1, 0],
+	domain: [1, 3.15, 4.1, 5, 6.1, 7, 8.2, 8.8, 12],
+	range: [0, 0.8, 1.1, 1.2, 1.1, 1, 0.9, 1, 0],
 }
 // Forager caps by the land's own foraging density (people/km2), read on a log
 // scale: sparse desert and tundra bands (about 0.01-0.03/km2, e.g. Western

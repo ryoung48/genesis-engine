@@ -1223,6 +1223,7 @@ function runPostElevationPipeline(
 				r_xyz: mesh.r_xyz,
 				regionLandmark: landmarks.regionLandmark,
 				leaderTechLevel: leaderLevel,
+				minedByDeposits: offPathTerrain !== null,
 				wayOfLife: wayOfLife
 					? {
 							farm: wayOfLife.farm,

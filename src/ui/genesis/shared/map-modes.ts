@@ -9,7 +9,6 @@ import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
 
 export type SocietyMapMode =
 	| "markets"
-	| "tradeFlows"
 	| "density"
 	| "provinceTotal"
 	| "nationTotal"
@@ -78,19 +77,13 @@ export type MapModePrimary = "geography" | "society"
 
 export type MapModeOption = ColorMode | SocietyMapOption
 
-export type EconomyMapMode =
-	| "markets"
-	| "tradeFlows"
-	| "rawMaterials"
-	| "manufactures"
+export type EconomyMapMode = "markets" | "tradeGoods"
 
 export const ECONOMY_MAP_MODE_OPTIONS: ReadonlyArray<
 	readonly [EconomyMapMode, string]
 > = [
 	["markets", "Markets"],
-	["tradeFlows", "Trade flows"],
-	["rawMaterials", "Raw Materials"],
-	["manufactures", "Crafts"],
+	["tradeGoods", "Trade goods"],
 ]
 
 export type ElevationSubMode = "natural" | "grayscale" | "atlas" | "red"
@@ -426,8 +419,7 @@ export function getMapModePrimary(colorMode: ColorMode): MapModePrimary {
 		colorMode === "population" ||
 		colorMode === "realPopulation" ||
 		colorMode === "populationDiff" ||
-		colorMode === "rawMaterials" ||
-		colorMode === "manufactures"
+		colorMode === "tradeGoods"
 		? "society"
 		: "geography"
 }
@@ -440,10 +432,8 @@ export function isEconomyMapMode({
 	societyMode: SocietyMapMode
 }): boolean {
 	return (
-		colorMode === "rawMaterials" ||
-		colorMode === "manufactures" ||
-		(colorMode === "population" &&
-			(societyMode === "markets" || societyMode === "tradeFlows"))
+		colorMode === "tradeGoods" ||
+		(colorMode === "population" && societyMode === "markets")
 	)
 }
 

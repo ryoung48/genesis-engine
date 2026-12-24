@@ -1,8 +1,10 @@
 import { PASTA } from "@/model/climate/classification/pasta"
 import { RNG } from "@/model/shared/random/rng"
+import { GOODS } from "@/model/society/economy/goods"
 import { LIVESTOCK_VOYAGES } from "@/model/society/farming/livestock-voyages"
 import { REGIONAL_GOODS } from "@/model/society/infrastructure/trade/trade-goods/regional"
 import type {
+	AvailableRowsParams,
 	DominantClassParams,
 	DrawParams,
 	FarmlandParams,
@@ -15,13 +17,6 @@ import type {
 	TradeGoodsParams,
 } from "@/model/society/infrastructure/trade/trade-goods/types"
 import { TRADE_GOODS_TABLE } from "@/model/society/infrastructure/trade/trade-goods-table"
-
-function tradeGoodDisplayName(label: string): string {
-	return label
-		.replace(/^goods_/, "")
-		.replace(/_/g, " ")
-		.replace(/\b\w/g, (c) => c.toUpperCase())
-}
 
 const ZONE_TO_CLIMATE: readonly (string | null)[] = [
 	null, // 0 ocean
@@ -124,6 +119,7 @@ const CROP_GOODS = new Set([
 	"fruit",
 	"fiber_crops",
 	"silk",
+	"rubber",
 ])
 // Goods from herd animals: only where herds have arrived, weighted by farm
 // plus herd share (mixed farming keeps livestock too).
@@ -134,17 +130,14 @@ const ANIMAL_GOODS = new Set(["livestock", "wool", "horses"])
 // cross the open ocean (the Columbian Exchange level livestock voyages use) and
 // the crops travel world-wide.
 const REGIONAL = ["tobacco", "cocoa", "tea", "coffee"]
-// Lowest leader tech level a good appears at, on the tech-level scale's ages
-// (society/tech-level DESCRIPTORS): copper and tin with copper smelting and
-// bronze (TL 1, Copper Age); iron with the Iron Age (TL 2); coal at TL 2 too,
-// burnt as fuel in Han China; oil and gas with the first commercial wells of
-// the 1850s (TL 5, Industrial Revolution).
-const GOOD_MIN_TECH_LEVEL: Readonly<Record<string, number>> = {
-	copper: 1,
-	tin: 1,
-	iron: 2,
-	coal: 2,
-	oil_and_gas: 5,
+// World harvested area against cocoa's, FAOSTAT 2023: coffee 12.2, natural
+// rubber 13.6 and cocoa 11.7 million ha. From the industrial age every table
+// row that grows cocoa also grows these plantation crops in that proportion;
+// EU5's 1337 map has almost no coffee and no rubber.
+const PLANTATION_TECH_LEVEL = 5
+const PLANTATION_PER_COCOA: Readonly<Record<string, number>> = {
+	coffee: 1.05,
+	rubber: 1.16,
 }
 // Wild goods keep full weight in forager land and fall to this share of it in
 // fully farmed or herded land: EU5's share of the good in farmed Europe over
@@ -172,6 +165,14 @@ const FORAGER_SHARE: Readonly<Record<string, number>> = {
 	tropical: 0.086,
 	mediterranean: 0.057,
 }
+
+const COCOA = TRADE_GOODS_TABLE.tradeGoodLabels.indexOf("cocoa")
+const PLANTATION = Object.entries(PLANTATION_PER_COCOA).map(
+	([label, perCocoa]) => ({
+		label: TRADE_GOODS_TABLE.tradeGoodLabels.indexOf(label),
+		perCocoa,
+	}),
+)
 
 const CLIMATES = [
 	"arctic",
@@ -343,20 +344,45 @@ function draw({ seed, options, pick }: DrawParams): Uint8Array {
 	return material
 }
 
-// Table rows without the goods the world's tech level has not reached, cached
-// per key; a row left empty is no row.
-function availableRows(
-	leaderTechLevel: number,
-): (key: string) => TableRow | null {
-	const allowed = TRADE_GOODS_TABLE.tradeGoodLabels.map(
-		(label) => (GOOD_MIN_TECH_LEVEL[label] ?? 0) <= leaderTechLevel,
-	)
+function plantationRow(row: TableRow): TableRow {
+	const cocoa = row.find(([label]) => label === COCOA)?.[1] ?? 0
+	if (cocoa === 0) return row
+	const added = PLANTATION.map(({ label, perCocoa }): [number, number] => [
+		label,
+		Math.max(
+			row.find(([other]) => other === label)?.[1] ?? 0,
+			cocoa * perCocoa,
+		),
+	])
+	return [
+		...row.filter(([label]) => added.every(([other]) => other !== label)),
+		...added,
+	]
+}
+
+// Table rows without the goods the world's tech level does not trade, or the
+// ones its deposits place instead, cached per key; a row left empty is no row.
+function availableRows({
+	leaderTechLevel,
+	minedByDeposits,
+}: AvailableRowsParams): (key: string) => TableRow | null {
+	const allowed = Array.from(GOODS.byLabel, (good) => {
+		if (good < 0) return true
+		if (minedByDeposits && GOODS.all[good].ores.length > 0) return false
+		return GOODS.traded({
+			good,
+			techLevel: leaderTechLevel,
+			leaderLevel: leaderTechLevel,
+		})
+	})
 	const cache = new Map<string, TableRow | null>()
 	return (key) => {
 		let row = cache.get(key)
 		if (row === undefined) {
 			const full = (TRADE_GOODS_TABLE[key] as TableRow | undefined) ?? []
-			const kept = full.filter(([good]) => allowed[good])
+			const grown =
+				leaderTechLevel >= PLANTATION_TECH_LEVEL ? plantationRow(full) : full
+			const kept = grown.filter(([label]) => allowed[label])
 			row = kept.length > 0 ? kept : null
 			cache.set(key, row)
 		}
@@ -380,7 +406,7 @@ function computeTradeGoods(params: TradeGoodsParams): LocationTradeGoods {
 			: dominantClass({ regions, params }),
 	)
 	const isFarmland = farmland({ classes, params })
-	const tableRow = availableRows(params.leaderTechLevel)
+	const tableRow = availableRows(params)
 	const rows = classes.map((cls, l) => {
 		if (!cls) return null
 		const { climate, topography, coast } = cls
@@ -456,64 +482,4 @@ function computeTradeGoods(params: TradeGoodsParams): LocationTradeGoods {
 	return { material }
 }
 
-function tradeGoodColor(materialIndex: number): [number, number, number] {
-	const label = TRADE_GOODS_TABLE.tradeGoodLabels[materialIndex] ?? "none"
-	return TRADE_GOOD_COLORS[label] ?? TRADE_GOOD_COLORS.none!
-}
-
-const TRADE_GOOD_COLORS: Readonly<Record<string, [number, number, number]>> = {
-	alum: [0.31, 0.525, 0.659], // #4F86A8
-	honey: [0.769, 0.573, 0.165], // #C4922A
-	clay: [0.651, 0.369, 0.306], // #A65E4E
-	coal: [0.133, 0.137, 0.165], // #22232A
-	cocoa: [0.431, 0.255, 0.157], // #6E4128
-	coffee: [0.227, 0.137, 0.094], // #3A2318
-	copper: [0.761, 0.412, 0.184], // #C2692F
-	cotton: [0.498, 0.655, 0.604], // #7FA79A
-	dyes: [0.494, 0.235, 0.612], // #7E3C9C
-	fiber_crops: [0.612, 0.69, 0.29], // #9CB04A
-	fish: [0.122, 0.416, 0.6], // #1F6A99
-	fruit: [0.824, 0.282, 0.353], // #D2485A
-	fur: [0.545, 0.439, 0.333], // #8B7055
-	gems: [0.059, 0.522, 0.576], // #0F8593
-	goods_gold: [0.659, 0.502, 0.039], // #A8800A
-	grain: [0.561, 0.545, 0.18], // #8F8B2E
-	horses: [0.478, 0.306, 0.165], // #7A4E2A
-	incense: [0.71, 0.475, 0.227], // #B5793A
-	iron: [0.243, 0.267, 0.282], // #3E4448
-	ivory: [0.639, 0.541, 0.416], // #A38A6A
-	lead: [0.29, 0.353, 0.541], // #4A5A8A
-	legumes: [0.306, 0.604, 0.227], // #4E9A3A
-	livestock: [0.478, 0.416, 0.247], // #7A6A3F
-	lumber: [0.71, 0.541, 0.369], // #B58A5E
-	marble: [0.49, 0.478, 0.549], // #7D7A8C
-	medicaments: [0.247, 0.627, 0.627], // #3FA0A0
-	none: [0.549, 0.549, 0.549], // #8C8C8C
-	oil_and_gas: [0.118, 0.588, 0.392], // #1E9664, the deposits map colour
-	olives: [0.369, 0.478, 0.173], // #5E7A2C
-	pearls: [0.71, 0.486, 0.557], // #B57C8E
-	salt: [0.353, 0.561, 0.769], // #5A8FC4
-	sand: [0.722, 0.604, 0.369], // #B89A5E
-	silk: [0.643, 0.141, 0.231], // #A4243B
-	silver: [0.604, 0.639, 0.671], // #9AA3AB
-	spices: [0.878, 0.471, 0.106], // #E0781B
-	stone: [0.361, 0.322, 0.275], // #5C5246
-	sugar: [0.612, 0.573, 0.463], // #9C9276
-	tea: [0.122, 0.361, 0.227], // #1F5C3A
-	tin: [0.416, 0.522, 0.58], // #6A8594
-	tobacco: [0.31, 0.42, 0.227], // #4F6B3A
-	wild_game: [0.494, 0.353, 0.282], // #7E5A48
-	wine: [0.427, 0.102, 0.212], // #6D1A36
-	wool: [0.663, 0.627, 0.549], // #A9A08C
-}
-
-function minTechLevel(label: string): number {
-	return GOOD_MIN_TECH_LEVEL[label] ?? 0
-}
-
-export const TRADE_GOODS = {
-	minTechLevel,
-	tradeGoodDisplayName,
-	computeTradeGoods,
-	tradeGoodColor,
-}
+export const TRADE_GOODS = { computeTradeGoods }

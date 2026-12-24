@@ -1,7 +1,7 @@
 import { DERIVE } from "@/model/history/sim/engine/derive"
 import type {
 	EconomyLookupParams,
-	InitEconomyParams,
+	GoodsParams,
 	InvalidateRealmParams,
 	TerritoryParams,
 	TravelDaysParams,
@@ -11,6 +11,7 @@ import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MATH } from "@/model/shared/math/core"
+import { GOODS } from "@/model/society/economy/goods"
 
 const DUCATS_PER_GRAM = 1 / 50_000
 
@@ -58,8 +59,36 @@ function provinceOutput({ state, p }: EconomyLookupParams): number {
 	refreshOutputFactors({ state, p })
 	const cache = state.provinceEconomyCache
 	return (
-		(state.popRuralCurrent[p] + state.popUrbanCurrent[p]) * cache.techFactor[p]
+		(state.popRuralCurrent[p] + state.popUrbanCurrent[p]) *
+		cache.techFactor[p] *
+		cache.goodFactor[p]
 	)
+}
+
+// Weights each province's output by the price of its good, scaled so that the
+// world's total output stays what population and techLevel alone give.
+function refreshGoods({ state }: GoodsParams): void {
+	const { provinceGoods, leaderLevel, provinceEconomyCache: cache } = state
+	if (!provinceGoods) return
+	const prices = GOODS.all.map((good) =>
+		GOODS.price({ good: good.index, leaderLevel }),
+	)
+	let output = 0
+	let value = 0
+	for (let p = 0; p < state.P; p++) {
+		if (state.desolate[p] || provinceGoods[p] < 0) continue
+		refreshOutputFactors({ state, p })
+		const plain =
+			(state.popRuralCurrent[p] + state.popUrbanCurrent[p]) *
+			cache.techFactor[p]
+		if (!(plain > 0)) continue
+		output += plain
+		value += plain * prices[provinceGoods[p]]
+	}
+	if (value <= 0) return
+	for (let p = 0; p < state.P; p++)
+		if (provinceGoods[p] >= 0)
+			cache.goodFactor[p] = (prices[provinceGoods[p]] * output) / value
 }
 
 function travelDays({ state, capital, p }: TravelDaysParams): number {
@@ -113,7 +142,10 @@ function territory({ state, p, provinces }: TerritoryParams): RealmCacheEntry {
 			popRuralCurrent[province] + popUrbanCurrent[province]
 		if (cache.techLevel[province] !== techLevelCurrent[province])
 			refreshOutputFactors({ state, p: province })
-		const provinceOut = provincePopulation * cache.techFactor[province]
+		const provinceOut =
+			provincePopulation *
+			cache.techFactor[province] *
+			cache.goodFactor[province]
 		const provinceRevenue = provinceOut * collected
 		output += provinceOut
 		population += provincePopulation
@@ -190,7 +222,8 @@ function treasuryFill({ state, p }: EconomyLookupParams): number {
 	})
 }
 
-function initEconomy({ state }: InitEconomyParams): void {
+function initEconomy({ state }: GoodsParams): void {
+	refreshGoods({ state })
 	for (let p = 0; p < state.P; p++) {
 		if (state.desolate[p] || !STATE.isSovereign({ state, p })) continue
 		FIELDS.prov.treasury.set({
@@ -209,6 +242,7 @@ export const ECONOMY = {
 	invalidateRealm,
 	ducatsPerGram: DUCATS_PER_GRAM,
 	provinceOutput,
+	refreshGoods,
 	realmPopulation,
 	revenue,
 	realmTechLevel,
