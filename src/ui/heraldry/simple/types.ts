@@ -1,8 +1,6 @@
 import type { HeraldryShape } from "@/ui/heraldry/shield/types"
 
 export type FlagPattern =
-	| "identicon"
-	| "organic-identicon"
 	| "horizontal-bicolor"
 	| "vertical-bicolor"
 	| "horizontal-tricolor"
@@ -63,18 +61,12 @@ export interface FlagDesign {
 	stripeCount: number
 	roundelRadius: number
 	reversed: boolean
-	hueDegrees: number | null
 	quarters: readonly FlagDesign[]
 }
 
 export interface FlagDesignSampleParams extends FlagSampleParams {
 	depth: number
 	restricted: boolean
-}
-
-export interface PickPatternParams {
-	roll: number
-	pool: readonly FlagPattern[]
 }
 
 export interface FlagPaintParams {
