@@ -52,7 +52,7 @@ All thresholds are design choices unless a source is named. Spacing is great-cir
 
 Two sources feed the impact crater rule (`impacts/`):
 
-1. **Stamped craters.** When the `craters` parameter is above 0, `CRATERS.applyCraters` now returns each crater's centre region and diameter, and those count as craters. The parameter is 0 by default, and its craters are the large, heavily cratered kind (hundreds of km across) meant for airless worlds.
+1. **Stamped craters.** On a [young world](young-worlds.md), and when the `craters` parameter is above 0, `CRATERS.applyCraters` now returns each crater's centre region and diameter, and those count as craters. The parameter is 0 by default, and its craters are the large, heavily cratered kind (hundreds of km across) meant for airless worlds.
 2. **Surviving impact structures.** Every procedural world also gets a seeded record of old impact structures with no terrain change, like the cave sites. The count is Earth's 190 confirmed impact structures (Earth Impact Database) scaled by the world's land area against Earth's 148.9 million km². Each is placed on a land region with weight by how well its rock keeps craters: 3 on old craton rock (shield, greenstone, gneiss, granite), 1 on sedimentary rock and slate, 0.5 on volcanic rock and salt, 0.25 on young cover; doubled where rain is under 250 mm; none under present ice. These weights are choices, set from where Earth's known craters cluster (old shields and deserts, from memory). Diameters follow a Pareto tail, 1 km × u^(−1/0.7) capped at 300 km, so about a fifth exceed 10 km and a few exceed 100 km (a choice, from memory of the confirmed record's sizes, not fitted).
 
 Markers take the largest craters of 5 km or more.

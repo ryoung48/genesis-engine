@@ -574,7 +574,7 @@ export const GenesisView: React.FC<{
 		DEFAULT_WORLD_PARAMS.numPoints,
 	)
 	const [worldAge, setWorldAge] = useState<WorldAge>(
-		DEFAULT_WORLD_PARAMS.worldAge,
+		initialGenerationSession?.worldAge ?? DEFAULT_WORLD_PARAMS.worldAge,
 	)
 	const jitter = DEFAULT_WORLD_PARAMS.jitter
 	const numPlates = DEFAULT_WORLD_PARAMS.numPlates
@@ -2299,6 +2299,8 @@ export const GenesisView: React.FC<{
 		starSubtype,
 		mainWorldMode,
 		setMainWorldMode,
+		worldAge,
+		setWorldAge,
 		starName,
 		namesEnabled,
 		seed,

@@ -26,6 +26,9 @@ The rules are ported from World Orogen (`v2/js/geology/rocks.js`, `geology-confi
 | 11 | shield | metamorphic |
 | 12 | greenstone | metamorphic |
 | 13 | ophiolite | metamorphic |
+| 14 | anorthosite | plutonic |
+
+Anorthosite forms only on the highlands of [young worlds](young-worlds.md).
 
 Young sediment carries a tag in `youngKind`: `river` (1), `loess` (2), `till` (3) or `erg` (4, dune sand); every other region has tag 0.
 

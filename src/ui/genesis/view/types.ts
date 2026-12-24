@@ -166,6 +166,8 @@ export type SolarSystemViewInput = SolarSystemBodiesInput & {
 	starSubtype: number
 	mainWorldMode: MainWorldMode
 	setMainWorldMode: (mode: MainWorldMode) => void
+	worldAge: WorldAge
+	setWorldAge: (value: WorldAge) => void
 	// [JUSTIFICATION] Sol's star uses its own hardcoded "Sol" name instead of
 	// a generated one, so there is no generated name to pass for that system.
 	starName: string | undefined
