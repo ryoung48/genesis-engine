@@ -95,6 +95,21 @@ export interface BuildMigrationRoutesInput {
 	centerLongitudeDeg: number
 	projectionLatitudeDeg: number
 	viewMode: GenesisViewMode
+	parchment: boolean
+}
+
+export interface MigrationRoutePalette {
+	early: string
+	late: string
+	label: string
+	labelHalo: string
+	labelFont: string
+}
+
+export interface MigrationLabelInput {
+	text: string
+	aspect: number
+	palette: MigrationRoutePalette
 }
 
 export interface TrunkCurveInput {
@@ -121,6 +136,7 @@ export interface TrunkArrowInput {
 	spherical: boolean
 	scale: number
 	buffers: ArrowBuffers
+	palette: MigrationRoutePalette
 }
 
 export interface ArrowMeshInput {

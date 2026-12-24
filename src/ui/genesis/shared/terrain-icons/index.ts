@@ -269,10 +269,13 @@ const REACH_CHANNEL = 7
 const SCATTER_REACH = 0.48
 const MOST_PER_REGION = Math.max(...Object.values(uiTerrainIcons.perRegion))
 const SCALE_CHANNEL = 8
-/** Gathers sparse icons into drifts, with drifts inside drifts as the map is enlarged. */
+/**
+ * Gathers sparse icons into drifts, with drifts inside drifts as the map is enlarged. The broadest wave is weak: on its own
+ * it leaves country-sized holes.
+ */
 const DRIFTS: ClearingPattern["waves"] = [
-	[20, 1],
-	[63, 0.7],
+	[20, 0.35],
+	[55, 0.9],
 	[210, 0.5],
 ]
 /** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
@@ -282,11 +285,11 @@ const CLEARINGS: Record<
 > = {
 	forest: {
 		waves: [
-			[24, 1],
-			[70, 0.5],
-			[260, 0.35],
+			[24, 0.4],
+			[75, 0.9],
+			[260, 0.4],
 		],
-		level: -0.14,
+		level: -0.16,
 	},
 	woodland: {
 		waves: [

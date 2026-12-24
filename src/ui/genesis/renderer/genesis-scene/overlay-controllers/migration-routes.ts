@@ -33,6 +33,7 @@ export function createMigrationRoutesController(
 			centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 			viewMode: ctx.currentViewMode,
+			parchment: ctx.parchmentVisible,
 		})
 		ctx.globeMigrationRoutes = overlay.globe
 		ctx.mapMigrationRoutes = overlay.map

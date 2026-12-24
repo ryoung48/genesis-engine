@@ -169,6 +169,7 @@ export function buildTradeRouteLines(
 			...(style.dashed ? SEA_ROUTE_DASH_STYLE : {}),
 		})
 		material.userData.baseWidth = style.baseWidth
+		material.userData.routeKind = kind
 		material.resolution.set(resolution.width, resolution.height)
 		materials.push(material)
 		let dashSource: LineSegmentsGeometry | null = null

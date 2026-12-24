@@ -308,6 +308,7 @@ export function createLabelsController(
 			showHeraldry: ctx.labelMode.heraldry,
 			showNames: showNationLabels,
 			showScript: ctx.globeNationScripts !== null,
+			parchment: ctx.parchmentVisible,
 		})
 		deps.updateOverlayVisibility()
 	}

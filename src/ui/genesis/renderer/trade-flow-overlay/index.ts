@@ -1,5 +1,5 @@
 import * as THREE from "three"
-import { uiTradeFlows as style } from "@/ui/components/tokens"
+import { uiTradeFlows as style, uiParchment } from "@/ui/components/tokens"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { SCREEN_OVERLAY } from "@/ui/genesis/renderer/screen-overlay"
 import type { ScreenPoint } from "@/ui/genesis/renderer/screen-overlay/types"
@@ -56,7 +56,16 @@ function trim({ points, distance }: TrimParams): ScreenPoint[] {
 	return points.slice(0, 1)
 }
 
-function paint({ context, scene, shiftX }: PaintParams): void {
+const parchmentInk = new THREE.Color(uiParchment.tradeFlow.ink)
+
+function inkedColor(color: string): string {
+	return new THREE.Color(color)
+		.lerp(parchmentInk, uiParchment.tradeFlow.fade)
+		.getStyle()
+}
+
+function paint({ context, scene, shiftX, parchment }: PaintParams): void {
+	const colors = parchment ? uiParchment.tradeFlow : style
 	const { lines, dots, radii, scale } = scene
 	context.lineCap = "round"
 	context.lineJoin = "round"
@@ -64,7 +73,8 @@ function paint({ context, scene, shiftX }: PaintParams): void {
 		const size = Math.sqrt(line.share)
 		const width = (style.lineMinPx + style.lineGrowthPx * size) * scale
 		const head = (style.headMinPx + style.headGrowthPx * size) * scale
-		const edge = line.light ? style.darkEdge : style.lightEdge
+		const edge = line.light ? colors.darkEdge : colors.lightEdge
+		const color = parchment ? inkedColor(line.color) : line.color
 		context.beginPath()
 		const headPath = new Path2D()
 		pieces.forEach((piece, i) => {
@@ -95,18 +105,18 @@ function paint({ context, scene, shiftX }: PaintParams): void {
 		context.stroke()
 		context.lineWidth = style.edgePx * 2
 		context.stroke(headPath)
-		context.strokeStyle = line.color
-		context.fillStyle = line.color
+		context.strokeStyle = color
+		context.fillStyle = color
 		context.lineWidth = width
 		context.stroke()
 		context.fill(headPath)
 	}
-	context.strokeStyle = style.dotRing
+	context.strokeStyle = colors.dotRing
 	context.lineWidth = style.edgePx
 	for (const { dot, at } of dots) {
 		context.beginPath()
 		context.arc(at.x + shiftX, at.y, radii.get(dot.region) ?? 0, 0, Math.PI * 2)
-		context.fillStyle = dot.end ? style.endDot : style.dot
+		context.fillStyle = dot.end ? colors.endDot : colors.dot
 		context.fill()
 		context.stroke()
 	}
@@ -118,6 +128,7 @@ function create(ctx: GenesisContext) {
 	let drawn = false
 
 	function draw() {
+		const parchment = ctx.parchmentVisible
 		const layer = ctx.tradeFlowLayer
 		if (!layer && !drawn) return
 		drawn = layer !== null
@@ -152,7 +163,7 @@ function create(ctx: GenesisContext) {
 			scale,
 		}
 		if (repeatPx <= 0) {
-			paint({ context, scene, shiftX: 0 })
+			paint({ context, scene, shiftX: 0, parchment })
 			return
 		}
 		const margin = repeatPx * COPY_MARGIN
@@ -160,7 +171,7 @@ function create(ctx: GenesisContext) {
 		const first = Math.ceil((-margin - Math.max(...xs)) / repeatPx)
 		const last = Math.floor((width + margin - Math.min(...xs)) / repeatPx)
 		for (let copy = first; copy <= last; copy++)
-			paint({ context, scene, shiftX: copy * repeatPx })
+			paint({ context, scene, shiftX: copy * repeatPx, parchment })
 	}
 
 	return { draw, dispose: overlay.dispose }
