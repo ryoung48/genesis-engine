@@ -55,10 +55,12 @@ function roll({
 		hostSpectralClass: hostStar.spectralClass,
 		hostLuminosityClass: hostStar.luminosityClass,
 	})
-	const baselineNumber =
-		exactHZC && rolledBaselineNumber !== null
-			? Math.min(totalWorlds, Math.max(1, rolledBaselineNumber))
-			: rolledBaselineNumber
+	const baselineNumber = exactHZC
+		? BASELINE_NUMBER.clampToSlot({
+				baselineNumber: rolledBaselineNumber,
+				totalWorlds,
+			})
+		: rolledBaselineNumber
 	const habitableZoneOrbitNumber = ORBIT_BODY.auToOrbitNumber({
 		au: STAR.getHabitableZoneAU(hostStar.luminositySol),
 	})

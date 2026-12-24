@@ -19,6 +19,8 @@ import type {
 } from "@/model/celestial/system/generation/body/types"
 import { ENVIRONMENT } from "@/model/celestial/system/generation/environment"
 import type { Slot } from "@/model/celestial/system/generation/environment/types"
+import { HOMEWORLD_ORBIT } from "@/model/celestial/system/generation/homeworld-orbit"
+import type { SeismologyContext } from "@/model/celestial/system/generation/homeworld-orbit/types"
 import { IMPACT_EXPOSURE } from "@/model/celestial/system/generation/impact-exposure"
 import type { ImpactExposureBeltInput } from "@/model/celestial/system/generation/impact-exposure/types"
 import { MOON_PLACEMENT } from "@/model/celestial/system/generation/moon-placement"
@@ -393,7 +395,14 @@ function rollYouthBeltWrapper({
  * orbitalDistanceAU — siblings are generated around it, never replacing it.
  */
 function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
-	const { seed, mainWorldMode, starMassKgOverride, exactHZC } = params
+	const {
+		seed,
+		mainWorldMode,
+		starMassKgOverride,
+		exactHZC,
+		settledHomeworld,
+	} = params
+	const initialAcceptedSlotCount = params.placement?.acceptedSlots.length ?? 0
 	const region = params.placement?.region
 	const fitted = region?.fitted === true
 	const hostStar = params.hostStar
@@ -625,6 +634,13 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		if (mainWorldMode === "procedural") return null
 		const slotIndex = list.findIndex((slot) => slot.isMainWorld === true)
 		if (slotIndex < 0) return null
+		if (settledHomeworld) {
+			return {
+				slotIndex,
+				orbitalDistanceAU: settledHomeworld.orbitalDistanceAU,
+				massKg: settledHomeworld.massKg,
+			}
+		}
 		const pinnedSlot = list[slotIndex]!
 		const deviationAU = PLANET.deviationToAU({
 			deviation: pinnedSlot.deviation,
@@ -875,6 +891,38 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		})
 		if (slot.orbitalDistanceAU !== undefined) {
 			orbitalDistanceAU = slot.orbitalDistanceAU
+		}
+		if (isHomeworld && settledHomeworld) {
+			orbitalDistanceAU = settledHomeworld.orbitalDistanceAU
+			const deviation = PLANET.estimateDeviationFromOrbitalDistance({
+				orbitalDistanceAU,
+				luminositySol,
+			})
+			const zone = PLANET.zoneFromDeviation(deviation)
+			if (slot.source && params.placement) {
+				params.placement.acceptedSlots.push({
+					...slot.source,
+					orbitalDistanceAU,
+					orbitNumber: ORBIT_BODY.auToOrbitNumber({ au: orbitalDistanceAU }),
+					zone,
+					deviation,
+				})
+			}
+			lastPlacedAU = Math.max(lastPlacedAU, orbitalDistanceAU)
+			previousSpacedBody = {
+				orbitalDistanceAU,
+				massKg: settledHomeworld.massKg,
+			}
+			return {
+				...settledHomeworld,
+				idx: siblingIdx,
+				zone,
+				moons: settledHomeworld.moons.map((moon) =>
+					moon.tideLock?.type === "planet"
+						? { ...moon, tideLock: { ...moon.tideLock, target: siblingIdx } }
+						: moon,
+				),
+			}
 		}
 		// Ported from galaxy-gen's forced-meltball roll (orbits/index.ts) -- a
 		// close-in epistellar dwarf beyond the star's dust-clearing boundary
@@ -1730,6 +1778,39 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		}
 		return memberBody
 	})
+	// Surface-tide heating is itself just a display/classification refinement
+	// on top of residual heating -- skipped under skipNaming along with naming,
+	// since a bulk pre-generation pass has no more use for it than for names
+	// until the system is actually opened. A homeworld system always includes
+	// it: tides can decide how far out its homeworld has to sit.
+	const seismologyContext: SeismologyContext = {
+		starAgeGyr,
+		starLuminositySol: luminositySol,
+		spectralClass,
+		...(params.skipNaming && mainWorldMode !== "temperate-native"
+			? {}
+			: TIDAL_SCHEDULE.buildSurfaceTidesSeismologyCallbacks({
+					spectralClass,
+					starSubtype,
+				})),
+	}
+	if (mainWorldMode === "temperate-native" && !settledHomeworld) {
+		const homeworld = proposedBodies.find((body) => body?.isMainWorld)
+		const settled =
+			homeworld &&
+			HOMEWORLD_ORBIT.settle({
+				homeworld,
+				starMassSol,
+				starMassKg,
+				minimumAU: maoAu,
+				maximumAU: maxOrbitalDistanceAU,
+				seismologyContext,
+			})
+		if (settled && settled !== homeworld) {
+			params.placement?.acceptedSlots.splice(initialAcceptedSlotCount)
+			return generateSystemBodies({ ...params, settledHomeworld: settled })
+		}
+	}
 	// Pushed before the belt-dwarf loop below so its own bodies.length-based
 	// idx math (dwarfIdx) already accounts for these -- see youthAppendages'
 	// own idx precomputation (slots.length + youthAppendages.length at push
@@ -1944,23 +2025,11 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		}
 	})
 
-	// Surface-tide heating is itself just a display/classification refinement
-	// on top of residual heating -- skipped under skipNaming along with naming,
-	// since a bulk pre-generation pass has no more use for it than for names
-	// until the system is actually opened (real generate always includes it).
 	return PLANET.applySystemSeismology({
 		bodies: bodiesWithImpactExposure.sort(
 			(a, b) => a.orbitalDistanceAU - b.orbitalDistanceAU,
 		),
-		starAgeGyr,
-		starLuminositySol: luminositySol,
-		spectralClass,
-		...(params.skipNaming
-			? {}
-			: TIDAL_SCHEDULE.buildSurfaceTidesSeismologyCallbacks({
-					spectralClass,
-					starSubtype,
-				})),
+		...seismologyContext,
 	})
 }
 

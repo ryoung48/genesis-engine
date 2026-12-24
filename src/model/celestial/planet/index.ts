@@ -27,6 +27,7 @@ export const PLANET = {
 	rollClassificationAssignment: DICE_TABLE.rollClassificationAssignment,
 	rollMoonTideLock: TIDE_LOCK.rollMoonTideLock,
 	rollPlanetTideLock: TIDE_LOCK.rollPlanetTideLock,
+	temperateBandK: TEMPERATURE.temperateBandK,
 	zoneFromDeviation: TEMPERATURE.zoneFromDeviation,
 	MAX_SAFE_MOON_TIDAL_HEATING: SEISMOLOGY.MAX_SAFE_MOON_TIDAL_HEATING,
 	applySystemSeismology: SEISMOLOGY.applySystemSeismology,

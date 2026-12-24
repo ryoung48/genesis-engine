@@ -12,6 +12,11 @@ export interface BaselineNumberInput {
 	hostLuminosityClass: LuminosityClass
 }
 
+export interface BaselineSlotInput {
+	baselineNumber: number | null
+	totalWorlds: number
+}
+
 export interface BaselineNumberRollInput extends BaselineNumberInput {
 	rng: SharedRng
 }

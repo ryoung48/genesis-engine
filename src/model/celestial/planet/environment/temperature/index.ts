@@ -609,14 +609,16 @@ function trace(params: FinalizeTemperatureInput): TemperatureTraceResult {
 	}
 }
 
+const temperateBandK = { minK: 273.15, maxK: 303.15 }
+
 // Ported from galaxy-gen's TEMPERATURE.describe -- climate banding off a mean
 // Kelvin temperature, used by BIOSPHERE's temperature modifiers.
 function describe(
 	kelvin: number,
 ): "frozen" | "cold" | "temperate" | "hot" | "burning" {
 	if (kelvin <= 223) return "frozen"
-	if (kelvin <= 273.15) return "cold"
-	if (kelvin <= 303.15) return "temperate"
+	if (kelvin <= temperateBandK.minK) return "cold"
+	if (kelvin <= temperateBandK.maxK) return "temperate"
 	if (kelvin <= 353.15) return "hot"
 	return "burning"
 }
@@ -628,6 +630,7 @@ export const TEMPERATURE = {
 	estimateDeviationFromOrbitalDistance,
 	zoneFromDeviation,
 	describe,
+	temperateBandK,
 	finalize,
 	trace,
 }

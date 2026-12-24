@@ -1,5 +1,9 @@
 import { STAR } from "@/model/celestial/star"
-import type { BaselineNumberRollInput } from "@/model/celestial/system/generation/baseline-number/types"
+import type {
+	BaselineNumberRollInput,
+	BaselineSlotInput,
+} from "@/model/celestial/system/generation/baseline-number/types"
+import { MATH } from "@/model/shared/math/core"
 import { DICE } from "@/model/shared/random/dice"
 
 function worldCountDM(totalWorlds: number): number {
@@ -46,6 +50,17 @@ function roll({
 	return DICE.roll2d6(rng) + dm
 }
 
+// A number outside 1..totalWorlds means no world sits at the habitable zone,
+// so a system that must reserve one there clamps it onto a real slot.
+function clampToSlot({
+	baselineNumber,
+	totalWorlds,
+}: BaselineSlotInput): number | null {
+	if (baselineNumber === null) return null
+	return MATH.clamp({ value: baselineNumber, lo: 1, hi: totalWorlds })
+}
+
 export const BASELINE_NUMBER = {
+	clampToSlot,
 	roll,
 }
