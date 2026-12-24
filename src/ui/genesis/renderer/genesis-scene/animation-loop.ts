@@ -73,12 +73,19 @@ export function createAnimationLoopController(
 			height: ctx.canvas.clientHeight,
 		}
 		const visibility = new Map<string, boolean>()
+		const rises = new Map<string, number>()
 		for (const group of markers)
-			applySettlementMarkerCollisionCulling({ group, viewport, visibility })
+			applySettlementMarkerCollisionCulling({
+				group,
+				viewport,
+				visibility,
+				rises,
+			})
 		applySettlementLabelCulling({
 			group: labels,
 			isGlobe: camera === ctx.camera,
 			visibility,
+			rises,
 		})
 		const inView = settlementLabelsInView({ group: labels, frustum })
 		if (!inView.length) return false

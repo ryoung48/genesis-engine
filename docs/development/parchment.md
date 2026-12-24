@@ -18,6 +18,10 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
 - **Heraldry:** shields are painted as usual, then aged (`HERALDRY_AGING` in
   `heraldry-overlay/aging`): muted, tinted by the paper, worn in specks, black
   softened to brown ink, and hatched on the right.
+- **Settlements:** the dots become pen drawings (`SETTLEMENT_ICONS`), a cluster
+  of houses for a town and a castle for a capital. They are larger than the
+  dots, so settlement names are lifted to clear them. Which settlements show at
+  each zoom doesn't change.
 
 Stains and grain are noise on the unit sphere, so the globe and the flat map
 show the same paper with no seam. Grain frequency follows the pixel size, so it

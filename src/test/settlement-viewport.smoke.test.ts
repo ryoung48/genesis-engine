@@ -46,8 +46,14 @@ it("keeps partially visible circles, skips off-screen collisions and separates m
 		group: markers,
 		viewport,
 		visibility,
+		rises: new Map(),
 	})
-	applySettlementLabelCulling({ group: labels, isGlobe: false, visibility })
+	applySettlementLabelCulling({
+		group: labels,
+		isGlobe: false,
+		visibility,
+		rises: new Map(),
+	})
 	expect([...visibility.keys()]).toEqual(["capital:0", "town:0", "edge:0"])
 	expect(labels.children.map((label) => label.visible)).toEqual([
 		false,
@@ -62,6 +68,7 @@ it("keeps partially visible circles, skips off-screen collisions and separates m
 		group: markers,
 		viewport: { ...viewport, frustum: createSettlementFrustum(camera) },
 		visibility: new Map(),
+		rises: new Map(),
 	})
 	expect(markers.children[1].visible).toBe(true)
 })
@@ -127,10 +134,56 @@ it("filters globe sprites against the perspective camera after it moves", () => 
 				height: 400,
 			},
 			visibility,
+			rises: new Map(),
 		})
 		return [...visibility.keys()]
 	}
 	expect(cull()).toEqual(["town0:0"])
 	camera.position.x = 0.3
 	expect(cull()).toEqual(["town0.3:0"])
+})
+
+it("keeps a name above a tall marker without drifting, and starts over when the name is placed again", () => {
+	const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
+	camera.position.z = 2
+	const markers = new THREE.Group()
+	const marker = new THREE.Mesh(new THREE.CircleGeometry(1))
+	marker.userData = { settlementId: "castle", iconScale: 3 }
+	markers.add(marker)
+	const labels = new THREE.Group()
+	const label = new THREE.Object3D()
+	label.userData.settlementId = "castle"
+	labels.add(label)
+	const riseAt = (zoom: number) => {
+		camera.zoom = zoom
+		camera.updateProjectionMatrix()
+		const visibility = new Map<string, boolean>()
+		const rises = new Map<string, number>()
+		applySettlementMarkerCollisionCulling({
+			group: markers,
+			viewport: {
+				camera,
+				frustum: createSettlementFrustum(camera),
+				width: 400,
+				height: 400,
+			},
+			visibility,
+			rises,
+		})
+		applySettlementLabelCulling({
+			group: labels,
+			isGlobe: false,
+			visibility,
+			rises,
+		})
+		return label.position.y
+	}
+	const far = riseAt(1)
+	expect(far).toBeGreaterThan(0)
+	expect(riseAt(1)).toBeCloseTo(far)
+	expect(riseAt(4)).toBeCloseTo(far / 2)
+	label.position.y = 0.5
+	expect(riseAt(1)).toBeCloseTo(0.5 + far)
+	marker.userData.iconScale = 1
+	expect(riseAt(1)).toBeCloseTo(0.5)
 })

@@ -213,6 +213,16 @@ export const uiParchment = {
 	road: "#7c2a1a",
 	track: "#8f5a30",
 	seaRoute: "#35444d",
+	settlement: {
+		ink: "#2c1c12",
+		roof: "#74402a",
+		tilePx: 128,
+		/** Line and paper edge widths in hundredths of the icon. */
+		lineWidth: 4.5,
+		haloWidth: 13,
+		/** Size against the plain dots, which are too small to hold a drawing. */
+		scale: { town: 2.5, capital: 2.5 },
+	},
 	migration: {
 		early: "#4f2114",
 		late: "#b07a4e",

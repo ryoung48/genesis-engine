@@ -729,11 +729,17 @@ export interface SettlementMarkerCullingParams {
 	group: THREE.Group | null
 	viewport: SettlementViewport
 	visibility: Map<string, boolean>
+	rises: Map<string, number>
+}
+export interface RaiseLabelParams {
+	label: THREE.Object3D
+	rise: number
 }
 export interface SettlementLabelCullingParams {
 	group: THREE.Group | null
 	isGlobe: boolean
 	visibility: ReadonlyMap<string, boolean>
+	rises: ReadonlyMap<string, number>
 }
 export interface SettlementLabelViewportParams {
 	group: THREE.Group | null
