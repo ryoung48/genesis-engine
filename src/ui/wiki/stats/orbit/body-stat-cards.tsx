@@ -423,7 +423,7 @@ function buildBodyStats({
 					substellarLonStat,
 					rotationColor: rotationSwatchColor({
 						tideLockStatus: dayLength.tideLocked ? "1:1" : undefined,
-						tideLock: dayLength.tideLock,
+						tideLockType: dayLength.tideLock?.type,
 						siderealDayHours: dayLength.siderealDayHours,
 					}),
 				})

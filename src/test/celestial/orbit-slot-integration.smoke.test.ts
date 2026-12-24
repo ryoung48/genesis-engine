@@ -14,6 +14,7 @@ import type {
 	GalaxyWorkerRequest,
 	GalaxyWorkerResponse,
 } from "@/model/celestial/galaxy/worker-protocol/types"
+import { GALAXY_WORLDS } from "@/model/celestial/galaxy/worlds"
 import { MECHANICS } from "@/model/celestial/moons/mechanics"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import { PLANET } from "@/model/celestial/planet"
@@ -201,7 +202,7 @@ describe("Orbit slot -> generated body integration", () => {
 		)
 	})
 
-	it("transfers resolved binary and triple catalogs through the galaxy worker", async () => {
+	it("transfers packed binary and triple worlds through the galaxy worker", async () => {
 		const messages: GalaxyWorkerResponse[] = []
 		const workerScope = {
 			onmessage: null as
@@ -258,7 +259,14 @@ describe("Orbit slot -> generated body integration", () => {
 					cultureBlendSecondary: new Int32Array(),
 					cultureBlendWeight: new Float32Array(),
 				} as unknown as Galaxy
-				spawn.mockReturnValue({ galaxy, timings: [] })
+				const worlds = GALAXY_WORLDS.build({
+					galaxySeed: 42,
+					packed,
+					capitalSystemIndices: new Int32Array(),
+					systemIndices: [0],
+					onSystem: vi.fn(),
+				})
+				spawn.mockReturnValue({ galaxy, timings: [], worlds })
 				workerScope.onmessage!({
 					data: {
 						type: "generate",
@@ -276,14 +284,8 @@ describe("Orbit slot -> generated body integration", () => {
 				expect(reply?.type).toBe("done")
 				if (reply?.type !== "done")
 					throw new Error("Worker failed to generate the fixture")
-				expect(reply.systems).toEqual([
-					GALAXY_SYSTEMS.generate({
-						galaxySeed: 42,
-						systemIndex: 0,
-						skipNaming: true,
-						packed,
-					}),
-				])
+				expect(reply.worlds).toEqual(worlds)
+				expect(reply.worlds?.count).toBeGreaterThan(0)
 			}
 		} finally {
 			spawn.mockRestore()

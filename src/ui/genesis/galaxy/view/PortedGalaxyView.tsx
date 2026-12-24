@@ -6,7 +6,7 @@ import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
 import type { GalaxySystem } from "@/model/celestial/galaxy/systems/types"
 import type { Galaxy, GalaxyParams } from "@/model/celestial/galaxy/types"
 import type { GalaxyWorkerResponse } from "@/model/celestial/galaxy/worker-protocol/types"
-import type { SystemBody } from "@/model/celestial/system/types"
+import type { PackedWorlds } from "@/model/celestial/galaxy/worlds/types"
 import { IconButton } from "@/ui/components/primitives/IconButton"
 import { DetailsIcon } from "@/ui/components/primitives/icons/DetailsIcon"
 import { Tooltip } from "@/ui/components/primitives/Tooltip"
@@ -44,18 +44,10 @@ import {
 } from "@/ui/genesis/galaxy/view/portedGalaxyParams"
 import { GALAXY_OVERLAY_PREFS_STORAGE_KEY } from "@/ui/genesis/generation/defaults"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay/types"
-import type { SpecialCircumstance } from "@/ui/wiki/galaxy-generation-panel/types"
 import { PortedGalaxyPanel } from "@/ui/wiki/PortedGalaxyPanel"
-import {
-	atmosphereCategory,
-	biosphereCategory,
-	compositionCategory,
-	hydrosphereCategory,
-	temperatureCategory,
-} from "@/ui/wiki/stats/galaxy/galaxy-body-distributions"
-import { habitabilityCategoryLabel } from "@/ui/wiki/stats/orbit/formatters"
 import { filterSystemIndices } from "@/ui/wiki/system-filter/evaluate-system-filter"
 import type { SystemFilterRoot } from "@/ui/wiki/system-filter/types"
+import { WORLD_ENTRIES } from "@/ui/wiki/system-filter/world-entries"
 
 const EMPTY_SYSTEM_FILTER: SystemFilterRoot = {
 	kind: "group",
@@ -66,7 +58,6 @@ const EMPTY_SYSTEM_FILTER: SystemFilterRoot = {
 const DEFAULT_SEED = 1
 const DEFAULT_SYSTEM_COUNT = 2000
 const DEFAULT_TECH_SCALE: TechScale = "established-ftl"
-const MAJOR_RING_MINIMUM_WIDTH = 0.4
 const SELECTED_SYSTEM_ZOOM_FACTOR = 12
 const SELECTION_PULSE_COUNT = 2
 const SELECTION_PULSE_DURATION_MS = 260
@@ -77,33 +68,9 @@ type SelectionPulse = {
 	startedAt: number
 }
 
-function specialCircumstances(body: SystemBody): SpecialCircumstance[] {
-	const circumstances: SpecialCircumstance[] = []
-	if (
-		body.orbitRegion?.center.kind === "binary" &&
-		body.group !== "asteroid belt"
-	) {
-		circumstances.push("Circumbinary")
-	}
-	if (body.trojan) circumstances.push("Trojan Orbit")
-	if (body.rings) {
-		const ringWidth =
-			body.rings.outerRadiusRelative - body.rings.innerRadiusRelative
-		circumstances.push(
-			ringWidth >= MAJOR_RING_MINIMUM_WIDTH ? "Major Rings" : "Minor Rings",
-		)
-	}
-	if (body.moons.some((moon) => moon.sizeClass === body.sizeClass)) {
-		circumstances.push("Twin Moon")
-	}
-	if (body.beltOfIdx !== undefined) circumstances.push("Asteroid Body")
-	if (body.coOrbital) circumstances.push("Co-Orbital Planet")
-	return circumstances
-}
-
 function createWorker(
 	onProgress: (label: string, pct: number) => void,
-	onDone: (galaxy: Galaxy, systems: GalaxySystem[] | undefined) => void,
+	onDone: (galaxy: Galaxy, worlds: PackedWorlds | null) => void,
 	onError: (message: string) => void,
 ): Worker {
 	const worker = new Worker(
@@ -120,7 +87,7 @@ function createWorker(
 			return
 		}
 		if (message.type === "done") {
-			onDone(message.galaxy, message.systems)
+			onDone(message.galaxy, message.worlds)
 			return
 		}
 		onError(message.message)
@@ -296,9 +263,7 @@ export const PortedGalaxyView: React.FC<{
 	const [generationProgress, setGenerationProgress] = useState(0)
 	const [galaxy, setGalaxyState] = useState<Galaxy | null>(null)
 	const [pregenerateAllSystems, setPregenerateAllSystems] = useState(false)
-	const [pregeneratedSystems, setPregeneratedSystems] = useState<
-		GalaxySystem[] | null
-	>(null)
+	const [worlds, setWorlds] = useState<PackedWorlds | null>(null)
 
 	function disposeSelectionPulse() {
 		const pulse = selectionPulseRef.current
@@ -403,18 +368,18 @@ export const PortedGalaxyView: React.FC<{
 		setGenerating(true)
 		setGenerationLabel("Starting...")
 		setGenerationProgress(0)
-		setPregeneratedSystems(null)
+		setWorlds(null)
 		console.time("[galaxy] worker create + generate")
 		const worker = createWorker(
 			(label, pct) => {
 				setGenerationLabel(label)
 				setGenerationProgress(pct)
 			},
-			(nextGalaxy, systems) => {
+			(nextGalaxy, nextWorlds) => {
 				console.timeEnd("[galaxy] worker create + generate")
 				setGenerating(false)
 				setGalaxyState(nextGalaxy)
-				setPregeneratedSystems(systems ?? null)
+				setWorlds(nextWorlds)
 				console.time("[galaxy] applyOldGalaxy (points/lanes build)")
 				if (rendererRef.current) applyOldGalaxy(rendererRef.current, nextGalaxy)
 				console.timeEnd("[galaxy] applyOldGalaxy (points/lanes build)")
@@ -695,68 +660,18 @@ export const PortedGalaxyView: React.FC<{
 		[galaxy],
 	)
 	const systemBodySearchEntries = useMemo(
-		() =>
-			pregeneratedSystems?.map((system) => ({
-				systemIndex: system.systemIndex,
-				planetClassifications: system.stars.flatMap((star) =>
-					star.bodies.map((body) => body.classification),
-				),
-				moonClassifications: system.stars.flatMap((star) =>
-					star.bodies.flatMap((body) =>
-						body.moons.map((moon) => moon.classification),
-					),
-				),
-				planetClassificationTemperaturePairs: system.stars.flatMap((star) =>
-					star.bodies.map((body) => ({
-						classification: body.classification,
-						compositionClass: compositionCategory(body),
-						zone: body.zone,
-						temperatureClass: temperatureCategory(body),
-						hydrosphereClass: hydrosphereCategory(body),
-						atmosphereClass: atmosphereCategory(body),
-						breathable: body.atmosphere?.breathable ?? false,
-						biosphereClass: biosphereCategory(body),
-						habitabilityClass: body.habitability
-							? habitabilityCategoryLabel(body.habitability.code)
-							: undefined,
-						specialCircumstances: specialCircumstances(body),
-					})),
-				),
-				moonClassificationTemperaturePairs: system.stars.flatMap((star) =>
-					star.bodies.flatMap((body) =>
-						body.moons.map((moon) => ({
-							classification: moon.classification,
-							compositionClass: compositionCategory(moon),
-							zone: moon.zone,
-							temperatureClass: temperatureCategory(moon),
-							hydrosphereClass: hydrosphereCategory(moon),
-							atmosphereClass: atmosphereCategory(moon),
-							breathable: moon.atmosphere?.breathable ?? false,
-							biosphereClass: biosphereCategory(moon),
-							habitabilityClass: moon.habitability
-								? habitabilityCategoryLabel(moon.habitability.code)
-								: undefined,
-							specialCircumstances: [] as SpecialCircumstance[],
-						})),
-					),
-				),
-			})) ?? null,
-		[pregeneratedSystems],
+		() => (worlds ? WORLD_ENTRIES.build(worlds) : null),
+		[worlds],
 	)
 
 	const advancedFilterSystemIndices = useMemo(
 		() =>
 			filterSystemIndices(advancedFilter, {
-				systems: pregeneratedSystems,
+				worlds,
 				starEntries: systemSearchEntries,
 				bodyEntries: systemBodySearchEntries,
 			}),
-		[
-			advancedFilter,
-			pregeneratedSystems,
-			systemSearchEntries,
-			systemBodySearchEntries,
-		],
+		[advancedFilter, worlds, systemSearchEntries, systemBodySearchEntries],
 	)
 	useEffect(() => {
 		const renderer = rendererRef.current
@@ -857,7 +772,7 @@ export const PortedGalaxyView: React.FC<{
 					generationProgress={generationProgress}
 					pregenerateAllSystems={pregenerateAllSystems}
 					setPregenerateAllSystems={setPregenerateAllSystems}
-					pregeneratedSystems={pregeneratedSystems}
+					worlds={worlds}
 					onGenerate={handleGenerate}
 					onClose={() => setPanelOpen(false)}
 					systemSearchEntries={systemSearchEntries}
