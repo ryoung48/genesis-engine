@@ -10,13 +10,13 @@ import type {
 	GalaxyColonyLossParams,
 	GalaxyTerritoryEventParams,
 	MoveSectorCapitalParams,
-	ProvisionalSectorAnchorsParams,
 	RebuildSectorsParams,
 	Sector,
 	SectorDistancesParams,
 	SectorLeaderAtColonyParams,
 	SectorPriorityParams,
 	SectorState,
+	SeedAnchorsParams,
 	SystemsWithinReachParams,
 } from "@/model/celestial/galaxy/sectors/types"
 import { RNG } from "@/model/shared/random/rng"
@@ -99,21 +99,17 @@ function systemsWithinReach({
 	return systems
 }
 
-function seedProvisionalAnchors({
+function seedAnchors({
+	colonies,
 	ownership,
 	empireCapitals,
 	laneAdjOffset,
 	laneAdjList,
 	seed,
-}: ProvisionalSectorAnchorsParams): Colony[] {
-	const colonies: Colony[] = Array.from(
-		empireCapitals,
-		(systemId, empireId) => ({
-			id: empireId,
-			empireId,
-			systemId,
-			provisional: false,
-		}),
+}: SeedAnchorsParams): Colony[] {
+	const anchors = colonies.slice(0, empireCapitals.length)
+	const colonyBySystem = new Map(
+		colonies.map((colony) => [colony.systemId, colony]),
 	)
 	const order = RNG.createRng({ seed: seed ^ 0x5ec70f }).shuffle(
 		Array.from({ length: ownership.length }, (_, systemId) => systemId),
@@ -151,47 +147,55 @@ function seedProvisionalAnchors({
 			}
 		}
 	}
-	for (const colony of colonies) addAnchor(colony.systemId)
-	for (;;) {
-		let bestSystem = -1
-		let bestCoverage = -1
-		let bestDistance = -1
-		for (const systemId of order) {
-			if (ownership[systemId]! < 0 || coverage[systemId]! > 0) continue
-			const candidateDistance =
-				nearest[systemId]! < 0 ? Infinity : nearest[systemId]!
-			if (
-				uncovered[systemId]! > bestCoverage ||
-				(uncovered[systemId] === bestCoverage &&
-					candidateDistance > bestDistance)
-			) {
-				bestSystem = systemId
-				bestDistance = candidateDistance
-				bestCoverage = uncovered[systemId]!
+	for (const anchor of anchors) addAnchor(anchor.systemId)
+	let provisionalId = colonies.length
+	const candidates = [
+		order.filter((systemId) => colonyBySystem.has(systemId)),
+		order,
+	]
+	for (const systems of candidates)
+		for (;;) {
+			let bestSystem = -1
+			let bestCoverage = -1
+			let bestDistance = -1
+			for (const systemId of systems) {
+				if (ownership[systemId]! < 0 || coverage[systemId]! > 0) continue
+				const candidateDistance =
+					nearest[systemId]! < 0 ? Infinity : nearest[systemId]!
+				if (
+					uncovered[systemId]! > bestCoverage ||
+					(uncovered[systemId] === bestCoverage &&
+						candidateDistance > bestDistance)
+				) {
+					bestSystem = systemId
+					bestDistance = candidateDistance
+					bestCoverage = uncovered[systemId]!
+				}
 			}
+			if (bestSystem < 0) break
+			anchors.push(
+				colonyBySystem.get(bestSystem) ?? {
+					id: provisionalId++,
+					empireId: ownership[bestSystem]!,
+					systemId: bestSystem,
+					provisional: true,
+				},
+			)
+			addAnchor(bestSystem)
 		}
-		if (bestSystem < 0) break
-		colonies.push({
-			id: colonies.length,
-			empireId: ownership[bestSystem]!,
-			systemId: bestSystem,
-			provisional: true,
-		})
-		addAnchor(bestSystem)
-	}
-	const retained = new Uint8Array(colonies.length).fill(1)
+	const retained = new Uint8Array(anchors.length).fill(1)
 	for (
-		let index = colonies.length - 1;
+		let index = anchors.length - 1;
 		index >= empireCapitals.length;
 		index--
 	) {
-		const systems = reach[colonies[index]!.systemId]!
+		const systems = reach[anchors[index]!.systemId]!
 		if (!systems.every((systemId) => coverage[systemId] > 1)) continue
 		retained[index] = 0
 		for (const systemId of systems) coverage[systemId]--
 	}
-	return colonies.flatMap((colony, index) =>
-		retained[index] === 1 ? [colony] : [],
+	return anchors.flatMap((anchor, index) =>
+		retained[index] === 1 ? [anchor] : [],
 	)
 }
 
@@ -530,7 +534,7 @@ function leaderAtColony({
 }
 
 export const SECTORS = {
-	seedProvisionalAnchors,
+	seedAnchors,
 	rebuild,
 	create,
 	moveCapital,

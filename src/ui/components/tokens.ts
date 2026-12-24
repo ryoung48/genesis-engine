@@ -21,6 +21,7 @@ export const uiPalette = {
 	accent: "#4f46e5",
 	sectorBoundary: "#cbd5e1",
 	sectorCapital: "#38bdf8",
+	colony: "#f0abfc",
 	nationCapital: "#fbbf24",
 	galaxySearchMatch: "#4ade80",
 	rebel: "#000000",
@@ -373,6 +374,7 @@ export const uiTokens = {
 		inverseMuted: "text-slate-400",
 		inverseSubtle: "text-slate-500",
 		sectorCapital: "text-sky-400",
+		colony: "text-fuchsia-300",
 		nationCapital: "text-amber-400",
 	},
 	radius: {

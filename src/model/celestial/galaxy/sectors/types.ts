@@ -108,7 +108,9 @@ export interface SectorLeaderAtColonyParams {
 	colonyId: number
 }
 
-export interface ProvisionalSectorAnchorsParams {
+export interface SeedAnchorsParams {
+	/** One capital colony per empire first, in empire order. */
+	colonies: Colony[]
 	ownership: Int32Array
 	empireCapitals: Int32Array
 	laneAdjOffset: Int32Array

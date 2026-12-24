@@ -37,6 +37,7 @@ export interface PortedGalaxyDisplayFlags {
 	showStarOverlay: boolean
 	showSearchMatches: boolean
 	showCapitalMarkers: boolean
+	showColonyMarkers: boolean
 	showSectorBoundaries: boolean
 }
 
@@ -79,6 +80,7 @@ export const DEFAULT_PORTED_GALAXY_DISPLAY_FLAGS: PortedGalaxyDisplayFlags = {
 	showStarOverlay: true,
 	showSearchMatches: true,
 	showCapitalMarkers: true,
+	showColonyMarkers: true,
 	showSectorBoundaries: true,
 }
 
