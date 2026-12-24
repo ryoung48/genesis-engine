@@ -2,19 +2,23 @@
 
 Scope: `:history`. Code: `engine/military/navy` (`NAVY`), sea crossings in `engine/military/passage` (`PASSAGE`), with the budget split in `engine/military/recruitment`, naval engagements in `engine/military` (`MILITARY.fightNaval`) and `engine/events/battle`, and blockades in `engine/events/siege`. See [armies, battles and war settlement](armies-and-wars.md) for the land rules these extend.
 
-Every sovereign spends part of its readiness budget on a fleet of whole ships. Fleets commit to wars beside troops, carry armies over water, fight naval engagements, and decide whether a besieged port is fed by sea. There is no commerce raiding, and there are no hired fleets, storms or sailing seasons.
+Every sovereign with an urban center on an ocean coast spends part of its readiness budget on a fleet of whole ships. Fleets commit to wars beside troops, carry armies over water, fight naval engagements, and decide whether a besieged port is fed by sea. There is no commerce raiding, and there are no hired fleets, storms or sailing seasons.
 
 ## Ports and reach
 
-A province is a **port** when its coast touches an ocean: `provinceWaterBody[p] ≥ 0` holds that ocean, taken from the generated `settlementWaterLandmarks`. Lakes and enclosed seas make no ports, so a realm without an ocean coast keeps no navy. Earth imports carry no such data, so they have no ports and no navies.
+A province is a **port** when its coast touches an ocean: `provinceWaterBody[p] ≥ 0` holds that ocean, taken from the generated `settlementWaterLandmarks`. Lakes and enclosed seas make no ports, so a realm without an ocean coast keeps no navy.
 
-A realm's ships **reach** an ocean when it owns at least one port on it. Ships belong to the realm and are committed to wars, never to a province or ocean. An engagement or blockade uses only committed ships of realms that reach the ocean concerned.
+A realm can keep a navy only if at least one of its ports is an **urban center**, a province with 1,000 or more urban residents (the town tier of `SETTLEMENT_TIER`, also the [market center](../population/market-regions.md#centers-and-territory) threshold). A port's settlement stands on the ocean shore itself, so its town faces the ocean. Without such a town the realm's ports count for nothing below: its port share and port count are 0, it builds no ships and it reaches no ocean. With one, all its ports count, whatever their size. The check follows every census, conquest and sack. A realm that loses its last ocean town reaches no ocean from then on and decommissions its ships at its next yearly army step.
+
+Earth imports carry no such data, so they have no ports and no navies.
+
+A realm's ships **reach** an ocean when it can keep a navy and owns at least one port on it. Ships belong to the realm and are committed to wars, never to a province or ocean. An engagement or blockade uses only committed ships of realms that reach the ocean concerned.
 
 ## Naval share and whole-ship targets
 
 For each sovereign, over its realm provinces:
 
-- `S` is the share of provinces that are ports.
+- `S` is the share of provinces that are ports, or 0 when none of them is an urban center.
 - `L` is the share of provinces adjacent by land to a province of another sovereign whose relation is `NONE` or `WAR`. Allies, subjects, overlords, union partners and colonies do not count.
 
 ```text
@@ -105,11 +109,11 @@ At the start of each phase a blockaded siege whose besiegers no longer hold a re
 ## Realm changes
 
 - **Annexation.** The fleet and war commitments disappear (peace terms, peaceful annexation, any other loss of sovereignty).
-- **Splits.** Rebellion and faction release, partition, interregnum and cut-off districts divide the old realm's whole ships among it and the new realms by port-province count, largest remainder. New realms start at their share; the old realm keeps `h` minus the ships given away, with its fractional part. Each then builds or decommissions toward its own target.
+- **Splits.** Rebellion and faction release, partition, interregnum and cut-off districts divide the old realm's whole ships among it and the new realms by port-province count, largest remainder; a part without an ocean town counts no ports, so it gets no ships unless no part has one. New realms start at their share; the old realm keeps `h` minus the ships given away, with its fractional part. Each then builds or decommissions toward its own target.
 
 ## Record and reports
 
-Census snapshots carry each realm's whole ships; naval upkeep is the `navalExpenses` budget row. The nation page shows a "Ships" figure and the "Navy maintenance" row. `pnpm report:history` adds a per-window `navy` section: naval share of military spending (mean and p10/p50/p90 over coastal realms), the share of realms with ships, ships per realm, naval upkeep over revenue, engagements (count, share of battles, outcome mix), ships lost and crew deaths, port sieges split by start state and defender fleet, decommissions, reach violations, blockade beats, and crossings with those intercepted, turned back and the men drowned.
+Census snapshots carry each realm's whole ships; naval upkeep is the `navalExpenses` budget row. The nation page shows a "Ships" figure and the "Navy maintenance" row. `pnpm report:history` adds a per-window `navy` section: naval share of military spending (mean and p10/p50/p90 over realms with an ocean town), the share of realms with ships, ships per realm, naval upkeep over revenue, engagements (count, share of battles, outcome mix), ships lost and crew deaths, port sieges split by start state and defender fleet, decommissions, reach violations, blockade beats, and crossings with those intercepted, turned back and the men drowned.
 
 The map draws fleets beside armies; see [campaigns on the map](armies-and-wars.md#campaigns-on-the-map).
 

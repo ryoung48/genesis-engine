@@ -41,7 +41,7 @@ export interface CrewParams {
 	techLevel: number
 }
 
-export interface PortCountParams {
+export interface PortsParams {
 	state: HistoryState
 	provinces: number[]
 }

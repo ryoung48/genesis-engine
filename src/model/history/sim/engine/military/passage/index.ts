@@ -408,8 +408,8 @@ function vessels({ state, nation, soldiers }: VesselsParams): number {
 function nearestPort({ state, nation }: NearestPortParams): number {
 	let port = -1
 	let best = Number.POSITIVE_INFINITY
-	for (const p of STATE.getNationProvinces({ state, root: nation })) {
-		if (state.provinceWaterBody[p] < 0) continue
+	const provinces = STATE.getNationProvinces({ state, root: nation })
+	for (const p of NAVY.ports({ state, provinces })) {
 		const distance = STATE.provinceDistanceSq({ state, a: nation, b: p })
 		if (distance >= best) continue
 		best = distance
