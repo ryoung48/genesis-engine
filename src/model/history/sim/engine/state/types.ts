@@ -181,6 +181,9 @@ export interface LandRuntime {
 	order: Int32Array
 	cursor: number
 	habitable: number
+	areaKm2: Float32Array
+	// 1 where most people foraged at the last census.
+	foraging: Uint8Array
 	// Mean distance between adjacent habitable provinces.
 	spacingKm: number
 	// Target share of habitable provinces that is state-held at the last census.

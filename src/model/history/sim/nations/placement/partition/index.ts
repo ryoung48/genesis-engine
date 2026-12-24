@@ -1,3 +1,4 @@
+import { PLACEMENT_FORAGER_LAND } from "@/model/history/sim/nations/placement/forager-land"
 import { PLACEMENT_FRONTIER } from "@/model/history/sim/nations/placement/frontier"
 import type {
 	PartitionPiece,
@@ -20,6 +21,7 @@ function partitionRealms({
 	habitability,
 	coastal,
 	agrarian,
+	leaderLevel,
 }: PartitionRealmsParams) {
 	const n = provinces.count
 	const { adjOffset, adjList } = provinces
@@ -29,6 +31,14 @@ function partitionRealms({
 	}
 	const measure = (province: number) =>
 		areaWeighted ? (provinces.areaKm2?.[province] ?? 0) / 10000 : 1
+	const foragerLand = PLACEMENT_FORAGER_LAND.track({
+		provinces,
+		agrarian,
+		leaderLevel,
+	})
+	for (let p = 0; p < n; p++)
+		if (assignment[p] >= 0)
+			foragerLand.claim({ nation: assignment[p], provinces: [p] })
 	const realmSizes = sizes.map(() => 0)
 	for (let p = 0; p < n; p++)
 		if (assignment[p] >= 0) realmSizes[assignment[p]] += measure(p)
@@ -144,7 +154,14 @@ function partitionRealms({
 				sizes[owner] - members.length
 			)
 				continue
+			if (
+				!foragerLand.fitsWithout({ nation: owner, provinces: members }) ||
+				!foragerLand.fitsWith({ nation: seeds.length, provinces: members })
+			)
+				continue
 			const nation = seeds.length
+			foragerLand.release({ nation: owner, provinces: members })
+			foragerLand.claim({ nation, provinces: members })
 			const pieceSize = members.reduce((sum, p) => sum + measure(p), 0)
 			land[bucketOf(realmSizes[owner])] -= realmSizes[owner]
 			realmSizes[owner] -= pieceSize

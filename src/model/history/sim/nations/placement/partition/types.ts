@@ -17,6 +17,7 @@ export interface PartitionRealmsParams {
 	coastal: Uint8Array
 	// [JUSTIFICATION] null where any province may hold a capital (Earth imports).
 	agrarian: Float32Array | null
+	leaderLevel: number
 }
 
 export interface PartitionPiece {

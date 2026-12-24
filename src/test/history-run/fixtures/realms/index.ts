@@ -18,7 +18,8 @@ function endWars(state: HistoryState): void {
 		})
 }
 
-// Free feudal neighbours, each with a ruler of a house of its own.
+// Free feudal neighbours without subjects, each with a ruler of a house of its
+// own.
 function neighbours({ neighbours: count }: RealmsFixtureParams): RealmsFixture {
 	const { engine: state } = HISTORY_RUN.createEngine({
 		seed: 14963991,
@@ -30,7 +31,8 @@ function neighbours({ neighbours: count }: RealmsFixtureParams): RealmsFixture {
 		!state.desolate[p] &&
 		!state.stateless[p] &&
 		STATE.isSovereign({ state, p }) &&
-		!STATE.getRulerRelation({ state, nation: p })
+		!STATE.getRulerRelation({ state, nation: p }) &&
+		!STATE.hasSubjects({ state, nation: p })
 	const size = (p: number) =>
 		STATE.getNationProvinces({ state, root: p }).length
 	let hub = -1

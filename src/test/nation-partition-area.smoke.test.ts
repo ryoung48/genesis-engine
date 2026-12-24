@@ -35,6 +35,7 @@ it("splits toward area targets without exceeding the planned nation count", () =
 			habitability: Float32Array.of(1, 1),
 			coastal: Uint8Array.of(1, 1),
 			agrarian: null,
+			leaderLevel: 3.15,
 		})
 		return { assignment: Array.from(assignment), count: seeds.length }
 	}
