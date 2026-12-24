@@ -97,15 +97,15 @@ export const uiSiteSymbols = {
 } as const
 
 export const uiTradeFlows = {
-	lineMinPx: 1,
-	lineGrowthPx: 4.5,
-	headMinPx: 5,
-	headGrowthPx: 8,
+	lineMinPx: 0.6,
+	lineGrowthPx: 2.2,
+	headMinPx: 3,
+	headGrowthPx: 4,
 	headHalfWidth: 0.5,
 	headOverlap: 0.7,
-	dotMinPx: 2.5,
-	dotGrowthPx: 7,
-	edgePx: 1,
+	dotMinPx: 1.4,
+	dotGrowthPx: 3.4,
+	edgePx: 0.6,
 	zoomExponent: 0.4,
 	maxScale: 2,
 	dot: "#26323a",
