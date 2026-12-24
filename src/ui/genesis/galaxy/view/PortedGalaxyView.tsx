@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import * as THREE from "three"
 import { GALAXY_IDENTITY } from "@/model/celestial/galaxy/galaxy-identity"
+import type { TechScale } from "@/model/celestial/galaxy/nations/types"
 import { GALAXY_SYSTEMS } from "@/model/celestial/galaxy/systems"
 import type { GalaxySystem } from "@/model/celestial/galaxy/systems/types"
 import type { Galaxy, GalaxyParams } from "@/model/celestial/galaxy/types"
@@ -62,6 +63,7 @@ const EMPTY_SYSTEM_FILTER: SystemFilterRoot = {
 }
 const DEFAULT_SEED = 1
 const DEFAULT_SYSTEM_COUNT = 2000
+const DEFAULT_TECH_SCALE: TechScale = "established-ftl"
 const MAJOR_RING_MINIMUM_WIDTH = 0.4
 const SELECTED_SYSTEM_ZOOM_FACTOR = 12
 const SELECTION_PULSE_COUNT = 2
@@ -229,6 +231,7 @@ export const PortedGalaxyView: React.FC<{
 
 	const [seed, setSeed] = useState(DEFAULT_SEED)
 	const [systemCount, setSystemCount] = useState(DEFAULT_SYSTEM_COUNT)
+	const [techScale, setTechScale] = useState<TechScale>(DEFAULT_TECH_SCALE)
 	const [generating, setGenerating] = useState(false)
 	const [generationLabel, setGenerationLabel] = useState("")
 	const [generationProgress, setGenerationProgress] = useState(0)
@@ -354,6 +357,7 @@ export const PortedGalaxyView: React.FC<{
 			seed,
 			radius,
 			dimensions,
+			techScale,
 			pregenerateAllSystems,
 			...densityWaveShapeFor(shapeParams, radius.max),
 		}
@@ -756,6 +760,8 @@ export const PortedGalaxyView: React.FC<{
 					setSeed={setSeed}
 					systemCount={systemCount}
 					setSystemCount={setSystemCount}
+					techScale={techScale}
+					setTechScale={setTechScale}
 					params={params}
 					onParamsChange={handleParamsChange}
 					generating={generating}

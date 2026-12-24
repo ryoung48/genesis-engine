@@ -33,10 +33,20 @@ export interface GalaxySystemParams {
 	skipNaming?: boolean
 	/** [JUSTIFICATION] Only the galaxy pregen worker and the galaxy view's
 	 * open-system handlers know the capital set (Galaxy.nationSeeds); the
-	 * single-system editor has no galaxy/capitals. When true, this system's
-	 * PRIMARY star reserves a guaranteed procedural temperate homeworld
-	 * (MainWorldMode "temperate-native"). */
+	 * single-system editor has no galaxy/capitals. When true, the system's best
+	 * natural homeworld becomes its main world; without one, its PRIMARY star
+	 * reserves a guaranteed procedural temperate homeworld (MainWorldMode
+	 * "temperate-native"). */
 	isCapital?: boolean
+	/** [JUSTIFICATION] Absent when no galaxy has been packed yet; the star tree
+	 * is then rolled from the system's own seed. */
+	packed?: PackedGalaxyStars
+}
+
+export interface RollSystemParams
+	extends Omit<GalaxySystemParams, "isCapital"> {
+	reserveHomeworld: boolean
+	skipSurfaceTides: boolean
 }
 
 /** How a star relates to the star it orbits, mirroring galaxy-gen's

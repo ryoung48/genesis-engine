@@ -43,6 +43,7 @@ function spawn(
 		angleWindPerUnit,
 		pertN,
 		pertAmp,
+		techScale,
 	}: GalaxyParams,
 	progressCb?: (label: string, pct: number) => void,
 ): { galaxy: Galaxy; timings: GalaxyStageTiming[] } {
@@ -76,19 +77,54 @@ function spawn(
 	timings.push({ stage: "Topology + hyperlanes", ms: performance.now() - t0 })
 	t0 = performance.now()
 
-	progressCb?.("Assigning nations...", 75)
+	progressCb?.("Rolling star trees...", 65)
+	const naturalStars = GALAXY_SYSTEMS.buildPackedGalaxyStars({
+		galaxySeed: seed,
+		numSystems: size,
+		r_edge: packing.r_edge,
+	})
+	timings.push({ stage: "Star tree packing", ms: performance.now() - t0 })
+	t0 = performance.now()
+
+	const homeworldHabitability = new Uint8Array(size)
+	for (let systemIndex = 0; systemIndex < size; systemIndex++) {
+		if (packing.r_edge[systemIndex]) continue
+		homeworldHabitability[systemIndex] =
+			GALAXY_SYSTEMS.naturalHomeworldHabitability({
+				galaxySeed: seed,
+				systemIndex,
+				packed: naturalStars,
+			})
+		if (systemIndex % 250 === 0)
+			progressCb?.(
+				`Surveying homeworlds... (${systemIndex.toLocaleString()}/${size.toLocaleString()})`,
+				65 + (systemIndex / size) * 20,
+			)
+	}
+	timings.push({ stage: "Homeworld survey", ms: performance.now() - t0 })
+	t0 = performance.now()
+
+	progressCb?.("Assigning nations...", 85)
 	const nations = GALAXY_NATIONS.build({
 		numSystems: size,
 		r_edge: packing.r_edge,
-		r_xy: packing.r_xy,
+		homeworldHabitability,
+		techScale,
 		adjOffset: laneAdjOffset,
 		adjList: laneAdjList,
 		seed,
 	})
+	const packedStars = GALAXY_SYSTEMS.forceCapitalsMainWorldCapable({
+		packed: naturalStars,
+		capitalSystemIndices: nations.seeds.filter(
+			(system) => homeworldHabitability[system] === 0,
+		),
+		galaxySeed: seed,
+	})
 	timings.push({ stage: "Nations", ms: performance.now() - t0 })
 	t0 = performance.now()
 
-	progressCb?.("Assigning cultures...", 80)
+	progressCb?.("Assigning cultures...", 90)
 	const cultures = GALAXY_CULTURES.build({
 		numSystems: size,
 		r_edge: packing.r_edge,
@@ -99,17 +135,6 @@ function spawn(
 	timings.push({ stage: "Cultures", ms: performance.now() - t0 })
 	t0 = performance.now()
 
-	progressCb?.("Rolling star trees...", 85)
-	const packedStars = GALAXY_SYSTEMS.forceCapitalsMainWorldCapable({
-		packed: GALAXY_SYSTEMS.buildPackedGalaxyStars({
-			galaxySeed: seed,
-			numSystems: size,
-			r_edge: packing.r_edge,
-		}),
-		capitalSystemIndices: nations.seeds,
-		galaxySeed: seed,
-	})
-	timings.push({ stage: "Star tree packing", ms: performance.now() - t0 })
 	const sectorAnchors = SECTORS.seedProvisionalAnchors({
 		ownership: nations.assignment,
 		empireCapitals: nations.seeds,
