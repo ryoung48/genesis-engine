@@ -13,7 +13,7 @@ The stage runs in `generate-world` right after the post-elevation pipeline (stag
 
 `rank` is the position within its type, so the renderer's greedy de-clutter keeps each type's best marker first when zoomed out.
 
-Derived fields (`relief/`): the coldest monthly mean temperature, absolute latitude, the mean elevation of land regions within two mesh rings (for canyon and gorge depth), and a downstream neighbour for river cells (the lowest land neighbour carrying at least as much flow).
+Derived fields (`relief/`): the coldest monthly mean temperature, absolute latitude, the mean elevation of land regions within two mesh rings (for canyon and gorge depth), how many mesh steps away the nearest cell classed mountains is (0, 1, 2, or 3 for farther), and a downstream neighbour for river cells (the lowest land neighbour carrying at least as much flow).
 
 ## Rules
 
@@ -39,14 +39,23 @@ All thresholds are design choices unless a source is named. Spacing is great-cir
 | Great cave | Longest solution or lava cave sites | 1 | 500 | 5 |
 | Sand sea | Dune sand (young kind erg); 85% of moving sand sits in ergs over 32,000 km², about 13 cells (Wikipedia, Erg) | 10 | 1000 | 15 |
 | Mesas | Sandstone or limestone, rain under 400 mm, ≥ 0.8 km high, slope score 0.15 to 0.6 | 3 | 1000 | 8 |
-| Badlands | Shale or young non-dune rock, rain 150 to 500 mm, slope score ≥ 0.35 | 2 | 1000 | 8 |
-| Great peak | Local high at least 2.5 km | 1 | 800 | 30 |
+| Badlands | Shale or young non-dune rock classed hill or plateau, rain 150 to 500 mm, slope score 0.2 to 0.6, at most 2 km high, no neighbour classed mountains; scores double two steps from a mountain cell (see below) | 2 | 1000 | 8 |
+| Great peak | Local high at least 2.5 km, classed mountains | 1 | 800 | 30 |
 | Rift valley | Land in the rift-valley terrain feature | 3 | 1500 | 6 |
 | Caldera | Supervolcano vent on land | 1 | 500 | 5 |
 | Geysers | Active land vent (not an oceanic hotspot) with rain ≥ 500 mm; supervolcano first, then land hotspot, then arc (about half of Earth's geysers are at Yellowstone, NPS) | 1 | 1500 | 5 |
 | Glacier | Glaciated land at least 1.5 km high, in an ice body of at most 400 cells (so ice sheets are left out) | 2 | 800 | 15 |
 | Ocean trench | Ocean in the trench feature, marked at its deepest cell | 3 | 1500 | 10 |
 | Impact crater | A crater at least 5 km across, ranked by diameter (see below) | 1 | 300 | 12 |
+
+## Badlands, great peaks and the topography class
+
+Both rules go by the topography class the map shows (`CLASSIFICATION.classifyTopography`), so a marker never contradicts the ground under it.
+
+- **Badlands** form where soft, clay-rich rock is cut into gullies: on plains and plateaus, and in the basins beside ranges. The South Dakota badlands are cut into mudstone, claystone and ash washed out of the Black Hills and top out at 1,020 m; the Painted Desert badlands lie on the Colorado Plateau at 1,630 to 1,900 m. That sets the 2 km ceiling. The lowest slope score, 0.2, is the one the classifier uses for hills, and the highest, 0.6, is the one that makes ground above 0.5 km a mountain. Flat and marsh cells are left out, because their only ground this steep is coast below 0.1 km. Doubling the score at two steps (about 100 km) from a range is a choice.
+- **Great peaks** must be classed mountains. A volcano standing alone counts when its own cell is classed so; a high point on a level plateau doesn't.
+
+Over six worlds (seeds 14963991, 20251107, 77031, 424242, v5tp7z and k3n8qa), 41 of 48 badlands sat on mountain cells before these checks and none do now (47 on hills, 1 on a plateau). For great peaks, 10 of 180 sat on plateau cells and none do now.
 
 ## Impact craters
 
@@ -85,8 +94,8 @@ Seeds 14963991, 20251107 and 77031 at default settings, from `src/test/landforms
 | Great cave | 5 (856) | 5 (716) | 5 (860) |
 | Sand sea | 12 (33) | 15 (44) | 15 (46) |
 | Mesas | 8 (84) | 8 (146) | 8 (110) |
-| Badlands | 8 (284) | 8 (279) | 8 (273) |
-| Great peak | 30 (465) | 30 (588) | 30 (561) |
+| Badlands | 8 (206) | 8 (197) | 8 (201) |
+| Great peak | 30 (437) | 30 (519) | 30 (537) |
 | Rift valley | 3 (8) | 4 (8) | 6 (25) |
 | Caldera | 3 (3) | 2 (2) | 3 (3) |
 | Geysers | 5 (135) | 5 (152) | 5 (167) |

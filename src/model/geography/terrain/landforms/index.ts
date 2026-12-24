@@ -112,6 +112,7 @@ function compute(params: LandformsComputeParams): LandformsResult {
 		mesh,
 		isLand: params.isLand,
 		elevationKm: params.elevationKm,
+		topography: params.topography,
 		temperatureMonthly: params.climate.temperature_monthly,
 		flow: params.rivers.flow,
 	})
