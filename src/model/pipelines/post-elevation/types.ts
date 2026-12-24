@@ -73,8 +73,6 @@ export interface PostPipelineInput {
 	isLand: Uint8Array
 	/** Land mask used for river routing (may include small ocean patches) */
 	riverLand: Uint8Array
-	distCoast: Float32Array
-	oceanDist: Float32Array
 	params: GenesisParams
 	/** Cells that emerged above the baseline shoreline after sea-level lowering. */
 	emergedLand?: Uint8Array
@@ -166,6 +164,8 @@ export interface PostPipelineInput {
 
 export interface PostPipelineOutput {
 	farming: FarmingResult | null
+	// Final km to the nearest coastline and to open ocean, once lakes are placed.
+	distances: { coast: Float32Array; ocean: Float32Array }
 	climate: GenesisClimate
 	wind: WindVectors
 	windMonthly: GenesisWindMonthly

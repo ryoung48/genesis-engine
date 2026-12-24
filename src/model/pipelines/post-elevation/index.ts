@@ -126,8 +126,6 @@ function runPostElevationPipeline(
 		elevation_km,
 		isLand,
 		riverLand,
-		distCoast,
-		oceanDist,
 		params,
 		emergedLand,
 		boundary,
@@ -384,6 +382,14 @@ function runPostElevationPipeline(
 			regulation: RIVERS.lakeRegulation,
 			out: rivers,
 		})
+		// Imports route rivers over the land mask itself, which the lakes just
+		// changed.
+		if (riverLand === isLand)
+			hydrology = HYDROLOGY.computeHydrologyFields({
+				climate,
+				rainfall,
+				isLand: riverLand,
+			})
 		TIMING.record({ stage: "Post: lakes", startedAt: t0, timings })
 	}
 	onProgress?.("Post: rivers", 62)
@@ -406,33 +412,15 @@ function runPostElevationPipeline(
 			landmarks,
 		},
 	})
-	distCoast.set(
-		STATS.computeCoastDistances({
-			mesh,
-			isLand,
-			planetRadiusKm: params.planetRadiusKm,
-		}).distCoast,
-	)
-	oceanDist.set(
-		STATS.computeOceanDistanceBFS({
-			mesh,
-			isLand,
-			planetRadiusKm: params.planetRadiusKm,
-		}),
-	)
-	if (!isLocked)
-		HYDROLOGY.fillPetMonthlyHargreaves({
-			temperatureMonthly: climate.temperature_monthly,
-			rangeMonthly: dtr_monthly,
-			insolationMonthly: climate.insolation_monthly,
-			petMonthly: climate.pet_monthly,
-			dpm: CALENDAR.earthDaysPerMonth(params),
-		})
-	CLIMATE.applyDtrToClimateMinMax({ climate, dtr_monthly, N })
-	hydrology = HYDROLOGY.computeHydrologyFields({
-		climate,
-		rainfall,
-		isLand: riverLand,
+	const distCoast = STATS.computeCoastDistance({
+		mesh,
+		isLand,
+		planetRadiusKm: params.planetRadiusKm,
+	})
+	const oceanDist = STATS.computeOceanDistanceBFS({
+		mesh,
+		isLand,
+		planetRadiusKm: params.planetRadiusKm,
 	})
 	TIMING.record({
 		stage: "Post: landmarks + distances + temperature (post-lake)",
@@ -1270,6 +1258,7 @@ function runPostElevationPipeline(
 	return {
 		climate,
 		wind,
+		distances: { coast: distCoast, ocean: oceanDist },
 		windMonthly: { u: climateV2.windUMonthly, v: climateV2.windVMonthly },
 		observedCloudCover,
 		rainfall,

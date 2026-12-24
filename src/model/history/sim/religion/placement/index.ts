@@ -19,6 +19,7 @@ import type {
 	NearSource,
 	PlaceReligionsParams,
 	ProvinceTechLevelParams,
+	ReachableCostsParams,
 	ReligionPlacement,
 	RetainedCandidate,
 	SelectSourcesParams,
@@ -31,6 +32,7 @@ import type {
 import { TRAVEL_COST } from "@/model/history/sim/travel-cost"
 import { MATH } from "@/model/shared/math/core"
 import { VEC3 } from "@/model/shared/math/vec3"
+import { PriorityHeap } from "@/model/shared/min-heap"
 import { HASH } from "@/model/shared/random/hash"
 import { IDENTITY_SEEDS } from "@/model/shared/random/identity-seeds"
 import { RNG } from "@/model/shared/random/rng"
@@ -361,12 +363,43 @@ function buildFolk({ params, inhabited, foraging, covered }: BuildFolkParams): {
 	return { assignment, folk }
 }
 
+function reachableCosts({
+	source,
+	edges,
+	inhabited,
+	maxCost,
+}: ReachableCostsParams): Map<number, number> {
+	const costs = new Map([[source, 0]])
+	const heap = new PriorityHeap<number>()
+	heap.push(0, source)
+	for (let next = heap.pop(); next; next = heap.pop()) {
+		const { key: cost, value: province } = next
+		if (cost !== costs.get(province)) continue
+		for (
+			let j = edges.adjOffset[province];
+			j < edges.adjOffset[province + 1];
+			j++
+		) {
+			const neighbor = edges.adjList[j]
+			const reached = cost + edges.cost[j]
+			if (
+				!inhabited[neighbor] ||
+				reached > maxCost ||
+				reached >= (costs.get(neighbor) ?? Infinity)
+			)
+				continue
+			costs.set(neighbor, reached)
+			heap.push(reached, neighbor)
+		}
+	}
+	return costs
+}
+
 function selectSources({
 	candidates,
 	edges,
 	inhabited,
 	foraging,
-	seed,
 }: SelectSourcesParams): SourceSelection {
 	const reachKm = ROUTE_TUNING.land.minorMaxLengthKm
 	const order = candidates
@@ -381,22 +414,20 @@ function selectSources({
 	const near = new Map<number, NearSource[]>()
 	for (const candidate of order) {
 		const links: NearSource[] = []
-		if (accepted.length > 0) {
-			const reach = GRAPH_PARTITION.computeWeightedPartition({
-				nodeCount: inhabited.length,
-				adjOffset: edges.adjOffset,
-				adjList: edges.adjList,
-				edgeCost: edges.cost,
-				active: inhabited,
-				transit: foraging,
-				seeding: { kind: "fixed", seeds: Int32Array.of(candidate.province) },
-				strength: "uniform",
+		if (
+			accepted.length > 0 &&
+			inhabited[candidate.province] &&
+			!foraging[candidate.province]
+		) {
+			const costs = reachableCosts({
+				source: candidate.province,
+				edges,
+				inhabited,
 				maxCost: reachKm,
-				seed,
 			})
 			for (const other of accepted) {
-				const cost = reach.cost[other.province]
-				if (Number.isFinite(cost)) links.push({ source: other.province, cost })
+				const cost = costs.get(other.province)
+				if (cost !== undefined) links.push({ source: other.province, cost })
 			}
 			if (links.some((link) => link.cost <= reachKm * ABSORB_REACH_SHARE))
 				continue
@@ -675,7 +706,6 @@ function place(params: PlaceReligionsParams): ReligionPlacement {
 		edges,
 		inhabited,
 		foraging,
-		seed,
 	})
 
 	const priority = accepted

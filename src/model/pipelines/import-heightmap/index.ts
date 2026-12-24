@@ -267,15 +267,13 @@ function importGenesisWorld({
 	})
 	onProgress?.("import:plates", 25)
 
-	// Ocean distance
-	t0 = performance.now()
 	const isLand = new Uint8Array(mesh.numRegions)
 	for (let r = 0; r < mesh.numRegions; r++) {
 		if (elevation[r] > 0) isLand[r] = 1
 	}
 
 	// Real lake cells (vector lake polygons) carve water out of `isLand` the
-	// same way the coastline mask does for ocean — before oceanDist/plates
+	// same way the coastline mask does for ocean — before plates
 	// are computed, so downstream stages see the final water geometry from
 	// the start rather than only after a later reconciliation pass.
 	let realLakeRegions: Uint8Array | undefined
@@ -290,14 +288,6 @@ function importGenesisWorld({
 			if (realLakeRegions[r]) isLand[r] = 0
 		}
 	}
-
-	const oceanDist = STATS.computeOceanDistanceBFS({
-		mesh,
-		isLand,
-		planetRadiusKm: params.planetRadiusKm ?? UNITS.defaultPlanetRadiusKm,
-	})
-	TIMING.record({ stage: "Ocean distance (BFS)", startedAt: t0, timings })
-	onProgress?.("import:oceanDist", 28)
 
 	// Build GenesisParams from ImportParams
 	const genesisParams: GenesisParams = {
@@ -486,8 +476,6 @@ function importGenesisWorld({
 		elevation_km,
 		isLand,
 		riverLand: isLand,
-		distCoast: distFields.distCoast,
-		oceanDist,
 		params: genesisParams,
 		tectonicMode: "active",
 		boundary,
@@ -552,6 +540,7 @@ function importGenesisWorld({
 		stage: "Post-elevation pipeline",
 		children: post.timings,
 	})
+	distFields.distCoast = post.distances.coast
 	onProgress?.("import:post-pipeline", 70)
 
 	if (post.climate.real_temperature_monthly) {
@@ -675,7 +664,7 @@ function importGenesisWorld({
 		climate: post.climate,
 		wind: post.wind,
 		windMonthly: post.windMonthly,
-		oceanDist,
+		oceanDist: post.distances.ocean,
 		rainfall: post.rainfall,
 		hazards: post.hazards,
 		circulationBelts: post.circulationBelts,

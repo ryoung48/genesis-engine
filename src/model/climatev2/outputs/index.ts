@@ -7,6 +7,7 @@ import type {
 	MonthlyCellsParams,
 	RainBeltCellsParams,
 	SampleCellsParams,
+	SampleMonthsParams,
 	SeaStateParams,
 	SeaSurface,
 	SeaSurfaceParams,
@@ -15,6 +16,7 @@ import type {
 } from "@/model/climatev2/outputs/types"
 import { SEA_ICE_PATCHES } from "@/model/climatev2/sea-ice-patches"
 import { SST_NOISE } from "@/model/climatev2/sst-noise"
+import { PARALLEL } from "@/model/shared/parallel"
 
 // v2's warm/cold sea anomaly (°C vs the latitude's mean sea) that fills the ±1 display scale
 const SST_ANOMALY_SATURATION_C = 9
@@ -54,7 +56,7 @@ function bilinearWeights({
 		weight[k + 2] = (1 - fx) * fy
 		weight[k + 3] = fx * fy
 	}
-	return { index, weight }
+	return { index: PARALLEL.shared(index), weight: PARALLEL.shared(weight) }
 }
 
 function sampleCells({
@@ -65,9 +67,33 @@ function sampleCells({
 	out,
 	cells,
 }: SampleCellsParams): void {
-	const { index, weight } = weights
+	const sampled = PARALLEL.shared(out)
+	PARALLEL.mapItems({
+		task: "sampleMonths",
+		kernel: monthsKernel,
+		count: months,
+		payload: {
+			weights,
+			field: PARALLEL.shared(field),
+			fieldSize,
+			out: sampled,
+			cells: cells ? PARALLEL.shared(cells) : null,
+		},
+	})
+	if (sampled !== out) out.set(sampled)
+}
+
+function monthsKernel({
+	start,
+	end,
+	weights: { index, weight },
+	field,
+	fieldSize,
+	out,
+	cells,
+}: SampleMonthsParams): void {
 	const N = index.length / 4
-	for (let m = 0; m < months; m++) {
+	for (let m = start; m < end; m++) {
 		const off = m * fieldSize
 		const outOff = m * N
 		for (let r = 0; r < N; r++) {
@@ -244,6 +270,7 @@ export const CLIMATEV2_OUTPUTS = {
 	seaIceExtentConcentration: SEA_ICE_EXTENT_CONCENTRATION,
 	bilinearWeights,
 	sampleCells,
+	monthsKernel,
 	annualMean,
 	monthlyCells,
 	seaState,

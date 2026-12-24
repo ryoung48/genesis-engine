@@ -150,6 +150,7 @@ function initHistory(params: InitHistoryParams): HistoryState {
 						settlementWaterLandmarks: params.settlementWaterLandmarks?.slice(),
 						settlementPortRegions: params.settlementPortRegions?.slice(),
 					},
+					start: params.routeStart,
 				}),
 		})
 	TIMING.measure({

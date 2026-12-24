@@ -1,7 +1,9 @@
 import { PLACEMENT_FRONTIER } from "@/model/history/sim/nations/placement/frontier"
 import type {
-	PartitionPiece,
+	GroupProvincesParams,
 	PartitionRealmsParams,
+	ProvinceGroup,
+	RegroupParams,
 } from "@/model/history/sim/nations/placement/partition/types"
 
 const TITLE_SLOTS = [1, 0]
@@ -84,34 +86,77 @@ function partitionRealms({
 		return seen.size
 	}
 
+	const grouped = ({
+		members,
+		rank,
+	}: GroupProvincesParams): ProvinceGroup | null => {
+		const owner = assignment[members[0]]
+		if (members.includes(seeds[owner])) return null
+		return {
+			owner,
+			members,
+			size: members.reduce((sum, p) => sum + measure(p), 0),
+			best: members.reduce((top, p) => Math.max(top, habitability[p]), 0),
+			order: rank * n + members[0],
+			gain: 0,
+		}
+	}
+	const byTitle = ({ members, rank }: GroupProvincesParams) => {
+		const found = new Map<number, number[]>()
+		for (const p of members) {
+			const owner = assignment[p]
+			const title = titles.regionOf[TITLE_SLOTS[rank] * n + p]
+			if (owner < 0 || title < 0) continue
+			const key = title * n + owner
+			const list = found.get(key)
+			if (list) list.push(p)
+			else found.set(key, [p])
+		}
+		return found
+	}
+	// Groups are kept between cuts, since a cut only changes those that hold a
+	// province it moves. A realm's own capital keeps a group from being cut, so
+	// such groups are null. Ties go to the higher title, then to the lowest
+	// province, with single provinces last.
+	const everyProvince = Array.from({ length: n }, (_, p) => p)
+	const titleGroups = TITLE_SLOTS.map((_, rank) => {
+		const groups = new Map<number, ProvinceGroup | null>()
+		for (const [key, members] of byTitle({ members: everyProvince, rank }))
+			groups.set(key, grouped({ members, rank }))
+		return groups
+	})
+	const singles = everyProvince.map((p) =>
+		assignment[p] < 0
+			? null
+			: grouped({ members: [p], rank: TITLE_SLOTS.length }),
+	)
+	const regroup = ({ members, owner, nation }: RegroupParams) => {
+		const moved = new Set(members)
+		for (const [rank, groups] of titleGroups.entries())
+			for (const [key, taken] of byTitle({ members, rank })) {
+				groups.set(key, grouped({ members: taken, rank }))
+				const ownerKey = key - nation + owner
+				const kept = groups.get(ownerKey)?.members.filter((p) => !moved.has(p))
+				if (kept?.length === 0) groups.delete(ownerKey)
+				else if (kept) groups.set(ownerKey, grouped({ members: kept, rank }))
+			}
+		for (const p of members)
+			singles[p] = grouped({ members: [p], rank: TITLE_SLOTS.length })
+	}
+
 	for (;;) {
 		if (maxNations !== undefined && seeds.length >= maxNations) break
-		const groups = new Map<number, number[]>()
-		for (const slot of TITLE_SLOTS)
-			for (let p = 0; p < n; p++) {
-				const owner = assignment[p]
-				const title = titles.regionOf[slot * n + p]
-				if (owner < 0 || title < 0) continue
-				const key = (slot * titles.count + title) * seeds.length + owner
-				const list = groups.get(key)
-				if (list) list.push(p)
-				else groups.set(key, [p])
-			}
-		const pieces: PartitionPiece[] = []
-		for (let p = 0; p < n; p++) if (assignment[p] >= 0) groups.set(-1 - p, [p])
-		for (const members of groups.values()) {
-			const owner = assignment[members[0]]
-			if (members.length >= sizes[owner] || members.includes(seeds[owner]))
-				continue
-			const gain = gainOf(
-				owner,
-				members.reduce((sum, p) => sum + measure(p), 0),
-			)
-			if (gain > 0) pieces.push({ owner, members, gain })
+		const pieces: ProvinceGroup[] = []
+		const consider = (group: ProvinceGroup | null) => {
+			if (!group || group.members.length >= sizes[group.owner]) return
+			group.gain = gainOf(group.owner, group.size)
+			if (group.gain > 0) pieces.push(group)
 		}
-		const best = (members: number[]) =>
-			members.reduce((top, p) => Math.max(top, habitability[p]), 0)
-		pieces.sort((a, b) => b.gain - a.gain || best(b.members) - best(a.members))
+		for (const groups of titleGroups) groups.forEach(consider)
+		singles.forEach(consider)
+		pieces.sort(
+			(a, b) => b.gain - a.gain || b.best - a.best || a.order - b.order,
+		)
 		let cut = false
 		for (const { owner, members } of pieces) {
 			let capital = -1
@@ -155,6 +200,7 @@ function partitionRealms({
 			sizes.push(members.length)
 			realmSizes.push(pieceSize)
 			for (const p of members) assignment[p] = nation
+			regroup({ members, owner, nation })
 			cut = true
 			break
 		}

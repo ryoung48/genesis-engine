@@ -23,7 +23,7 @@ function coastBoostOf({
 	const N = mesh.numRegions
 	// Near-coast ocean freezes easier (shallow water, land sheltering).
 	// Boost fades over ~8 mesh-edge-lengths from coastline (distCoast is real
-	// km — see computeCoastDistances — so this converts the old "~8 hops"
+	// km — see computeCoastDistance — so this converts the old "~8 hops"
 	// heuristic into an equivalent km distance rather than comparing hops
 	// against km directly).
 	const avgEdgeKm = UNITS.meanEdgeLengthKm({ mesh, planetRadiusKm })

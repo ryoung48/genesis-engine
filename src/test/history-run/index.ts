@@ -8,6 +8,7 @@ import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState as EngineState } from "@/model/history/sim/engine/state/types"
 import { SIM_RECORD } from "@/model/history/sim/record"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
+import type { RouteStart } from "@/model/society/infrastructure/trade/routing/types"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_OUTPUT } from "@/test/history-run/output"
@@ -73,7 +74,11 @@ function build({
 	generate,
 }: BuildEngineParams): CreatedEngine {
 	const generationStart = performance.now()
+	let routeStart: RouteStart | null = null
 	const generated = generate({
+		onRoutesReady: (start) => {
+			routeStart = start
+		},
 		params: {
 			...DEFAULT_WORLD_PARAMS,
 			seed,
@@ -129,6 +134,7 @@ function build({
 		settlementRegions: generated.settlementRegions,
 		settlementWaterLandmarks: generated.settlementWaterLandmarks,
 		settlementPortRegions: generated.settlementPortRegions,
+		routeStart,
 	})
 	return {
 		generated,
