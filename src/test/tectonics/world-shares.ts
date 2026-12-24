@@ -1,5 +1,7 @@
+import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import type { RockKind } from "@/model/geography/terrain/rocks/types"
+import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import type { GenesisWorld } from "@/model/pipelines/types"
 
 export function landShare({ mesh, isLand }: GenesisWorld): number {
@@ -25,4 +27,23 @@ export function rockShare({
 		if (world.rock![r] === code) found++
 	}
 	return found / land
+}
+
+export function cutOffRifts({
+	mesh,
+	elevation_km,
+	terrainFeatures,
+}: GenesisWorld): { open: number; cutOff: number } {
+	const rift = 1 << (TERRAIN_FEATURES.genesisTerrainFeature.RIFT_VALLEY - 1)
+	const isLand = Uint8Array.from(elevation_km, (km) => (km > 0 ? 1 : 0))
+	const { label, size } = INLETS.waterComponents({ mesh, isLand })
+	const flooded = new Map<number, number>()
+	terrainFeatures!.featureMask.forEach((mask, r) => {
+		if (mask & rift && !isLand[r])
+			flooded.set(label[r], (flooded.get(label[r]) ?? 0) + 1)
+	})
+	const open = [...flooded].filter(
+		([id, cells]) => size[id] - cells >= INLETS.maxPocketRegions(isLand),
+	)
+	return { open: open.length, cutOff: flooded.size - open.length }
 }

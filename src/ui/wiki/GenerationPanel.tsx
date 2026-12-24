@@ -336,6 +336,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 							tone="panel"
 							size="xs"
 							fullWidth
+							columns={3}
 							options={[
 								{
 									value: "mature",
@@ -360,6 +361,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									label: "Stagnant Lid",
 									title:
 										"A cooling, unbroken crust: a few huge old volcanic bulges, long rifts, worn craters and round-bitten seas, with no plates.",
+								},
+								{
+									value: "squishyLid",
+									label: "Squishy Lid",
+									title:
+										"A soft, stretching crust: high folded plateaus, crossing sea rifts, huge ringed coronae and many volcanoes, with no plates.",
 								},
 							]}
 							value={worldAge}

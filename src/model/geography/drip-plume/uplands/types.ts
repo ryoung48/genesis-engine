@@ -1,3 +1,4 @@
+import type { Island } from "@/model/geography/lid/islands/types"
 import type { LandShape, WaveField } from "@/model/geography/lid/swells/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
@@ -18,18 +19,6 @@ export interface Dome {
 	island: boolean
 }
 
-export interface Island {
-	at: Vec3
-	radiusKm: number
-}
-
-export interface PlaceIslandsParams {
-	mesh: SphereMesh
-	seed: number
-	inlandKm: Float32Array
-	landCoverage: number
-}
-
 export interface PlaceDomesParams {
 	mesh: SphereMesh
 	seed: number
@@ -37,12 +26,6 @@ export interface PlaceDomesParams {
 	landCoverage: number
 	landDistribution: number
 	islands: Island[]
-}
-
-export interface IslandShoreParams {
-	mesh: SphereMesh
-	islands: Island[]
-	edge: WaveField
 }
 
 export interface RaiseDomesParams {

@@ -1,8 +1,6 @@
 import type { PlateMotion } from "@/model/geography/tectonics/plate-motion/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
-import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
-import type { BoundaryInfo } from "@/model/geography/tectonics/types"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import type { StampedCrater } from "@/model/geography/terrain/craters/types"
 import { YOUNG_CRUST } from "@/model/geography/young/crust"
@@ -17,7 +15,6 @@ import { LID_WORLD } from "@/model/pipelines/lid-world"
 import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type {
-	RiftBoundaryParams,
 	RunYoungPathParams,
 	ScarYoungParams,
 	YoungPlan,
@@ -28,23 +25,17 @@ import { UNITS } from "@/model/shared/units"
 const LID = 0
 const FEATURE = TERRAIN_FEATURES.genesisTerrainFeature
 
-function riftBoundary({ plan, elevation }: RiftBoundaryParams): BoundaryInfo {
-	const { mesh, belt } = plan
-	const boundary = SYNTHETIC_PLATES.buildDummyBoundary({ mesh, elevation })
+function riftStress({ mesh, belt }: YoungPlan): Float32Array {
 	const edgeKm = UNITS.meanEdgeLengthKm({
 		mesh,
 		planetRadiusKm: YOUNG_CONFIG.referenceRadiusKm,
 	})
-	for (let r = 0; r < mesh.numRegions; r++) {
-		if (Math.abs(belt.acrossKm[r]) > 0.6 * edgeKm) continue
-		if (belt.strength[r] < YOUNG_CONFIG.rift.stressShare) continue
-		boundary.r_boundaryType[r] = 2
-		boundary.r_stress[r] = belt.strength[r]
-		if (elevation[r] > 0) continue
-		boundary.r_hasOcean[r] = 1
-		boundary.r_bothOcean[r] = 1
-	}
-	return boundary
+	return belt.strength.map((strength, r) =>
+		Math.abs(belt.acrossKm[r]) <= 0.6 * edgeKm &&
+		strength >= YOUNG_CONFIG.rift.stressShare
+			? strength
+			: 0,
+	)
 }
 
 function prepareTectonics(plan: YoungPlan): PresentTectonics {
@@ -189,7 +180,8 @@ function run({
 		mesh,
 		params,
 		heightKm,
-		boundary: (elevation) => riftBoundary({ plan, elevation }),
+		boundary: (elevation) =>
+			LID_WORLD.riftBoundary({ mesh, elevation, stress: riftStress(plan) }),
 		quakeShare: YOUNG_CONFIG.rift.quakeShare,
 		prepareTectonics: () => prepareTectonics(plan),
 		scar: (surface) => scar({ plan, ...surface }),

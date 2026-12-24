@@ -1,23 +1,21 @@
 import { DRIP_PLUME_CONFIG } from "@/model/geography/drip-plume/drip-plume-config"
 import type {
 	Dome,
-	Island,
-	IslandShoreParams,
 	PlaceDomesParams,
-	PlaceIslandsParams,
 	RaiseDomesParams,
 	RaisedDomes,
 	Uplands,
 	UplandsParams,
 } from "@/model/geography/drip-plume/uplands/types"
 import { DISCS } from "@/model/geography/lid/discs"
+import { ISLANDS } from "@/model/geography/lid/islands"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { MATH } from "@/model/shared/math/core"
 import { VEC3 } from "@/model/shared/math/vec3"
 import { RNG } from "@/model/shared/random/rng"
 
 const OUTLINE = DRIP_PLUME_CONFIG.outline
-const ISLANDS = DRIP_PLUME_CONFIG.islands
+const ISLES = DRIP_PLUME_CONFIG.islands
 const PLAIN = DRIP_PLUME_CONFIG.plain
 const DOMES = DRIP_PLUME_CONFIG.domes
 const SWELL_SALT = 0x3d10
@@ -27,64 +25,6 @@ const ISLAND_SALT = 0x3d13
 const DOME_SALT = 0x3d14
 const DEFAULT_ROUGHNESS = 0.4
 const SPHERE = 4 * Math.PI
-
-function placeIslands({
-	mesh,
-	seed,
-	inlandKm,
-	landCoverage,
-}: PlaceIslandsParams): Island[] {
-	const rng = RNG.makeRng((seed ^ ISLAND_SALT) >>> 0)
-	const nearest = DISCS.nearest(mesh)
-	const wanted = Math.round(MATH.within({ range: ISLANDS.count, at: rng() }))
-	const budget = ISLANDS.landShare * Math.min(landCoverage, 1 - landCoverage)
-	const islands: Island[] = []
-	let used = 0
-	for (let i = 0; i < ISLANDS.tries && islands.length < wanted; i++) {
-		const at = SWELLS.randomPoint(rng)
-		const radiusKm = MATH.within({
-			range: ISLANDS.radiusKm,
-			at: rng() ** ISLANDS.smallPower,
-		})
-		const share = 0.25 * (radiusKm / SWELLS.earthKm) ** 2
-		if (used + share > budget) continue
-		if (inlandKm[nearest(at)] > -radiusKm - ISLANDS.clearKm) continue
-		if (
-			islands.some(
-				(other) =>
-					SWELLS.apartKm({ a: at, b: other.at }) <
-					ISLANDS.gapKm + radiusKm + other.radiusKm,
-			)
-		)
-			continue
-		used += share
-		islands.push({ at, radiusKm })
-	}
-	return islands
-}
-
-function islandShore({ mesh, islands, edge }: IslandShoreParams): Float32Array {
-	const out = new Float32Array(mesh.numRegions).fill(-Infinity)
-	if (islands.length === 0) return out
-	for (let r = 0; r < mesh.numRegions; r++) {
-		const p = VEC3.at({ xyz: mesh.r_xyz, cell: r })
-		for (const { at, radiusKm } of islands) {
-			const km = SWELLS.apartKm({ a: p, b: at })
-			if (km > 8 * radiusKm) continue
-			const inland =
-				radiusKm *
-				(1 -
-					km / radiusKm +
-					ISLANDS.edgeShare * edge({ r, km: 1.6 * radiusKm, octaves: 4 }))
-			const seaward =
-				(DRIP_PLUME_CONFIG.seabed.shelfReachKm /
-					(ISLANDS.shelfReach * radiusKm)) *
-				inland
-			out[r] = Math.max(out[r], inland > 0 ? inland : seaward)
-		}
-	}
-	return out
-}
 
 function placeDomes({
 	mesh,
@@ -154,8 +94,8 @@ function placeDomes({
 			peakKm: MATH.within({
 				range: DOMES.islandPeakKm,
 				at:
-					(radiusKm - ISLANDS.radiusKm[0]) /
-					(ISLANDS.radiusKm[1] - ISLANDS.radiusKm[0]),
+					(radiusKm - ISLES.radiusKm[0]) /
+					(ISLES.radiusKm[1] - ISLES.radiusKm[0]),
 			}),
 			island: true,
 		})),
@@ -241,8 +181,20 @@ function build({
 		for (let r = 0; r < n; r++) inlandKm[r] -= shore
 	}
 	settle(landCoverage)
-	const islands = placeIslands({ mesh, seed, inlandKm, landCoverage })
-	const offshore = islandShore({ mesh, islands, edge })
+	const islands = ISLANDS.place({
+		mesh,
+		seed: (seed ^ ISLAND_SALT) >>> 0,
+		inlandKm,
+		landCoverage,
+		shape: ISLES,
+	})
+	const offshore = ISLANDS.shoreKm({
+		mesh,
+		islands,
+		edge,
+		shape: ISLES,
+		shelfReachKm: DRIP_PLUME_CONFIG.seabed.shelfReachKm,
+	})
 	let islandArea = 0
 	for (let r = 0; r < n; r++)
 		if (offshore[r] > 0) islandArea += mesh.regionArea[r]

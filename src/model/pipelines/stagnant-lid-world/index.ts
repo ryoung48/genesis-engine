@@ -1,4 +1,5 @@
 import { SWELLS } from "@/model/geography/lid/swells"
+import { WATERLINE } from "@/model/geography/lid/waterline"
 import { CRACKS } from "@/model/geography/stagnant-lid/cracks"
 import { STAGNANT_CRUST } from "@/model/geography/stagnant-lid/crust"
 import { GROUND } from "@/model/geography/stagnant-lid/ground"
@@ -9,8 +10,6 @@ import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import type { StampedCrater } from "@/model/geography/terrain/craters/types"
-import { DRAINAGE } from "@/model/geography/terrain/drainage"
-import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import { IMPACTS } from "@/model/geography/young/impacts"
 import type { Impact } from "@/model/geography/young/impacts/types"
 import type { TectonicPathResult } from "@/model/pipelines/generate-world/types"
@@ -18,12 +17,9 @@ import { LID_WORLD } from "@/model/pipelines/lid-world"
 import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type {
-	DrainParams,
 	PlanStagnantCratersParams,
 	RunStagnantLidPathParams,
 	ScarStagnantLidParams,
-	SettleParams,
-	SiltParams,
 	StagnantLidPlan,
 } from "@/model/pipelines/stagnant-lid-world/types"
 import { VEC3 } from "@/model/shared/math/vec3"
@@ -81,49 +77,6 @@ function prepareTectonics({
 	})
 }
 
-function settle({ mesh, heightKm, landCoverage, touched }: SettleParams): void {
-	if (landCoverage <= 0 || landCoverage >= 1) return
-	const shoreKm = SWELLS.shoreLevel({ mesh, inlandKm: heightKm, landCoverage })
-	const { adjOffset, adjList } = mesh
-	const drowned: number[] = []
-	for (let r = 0; r < mesh.numRegions; r++) {
-		const dry = heightKm[r] > 0
-		heightKm[r] -= shoreKm
-		if (!dry || heightKm[r] > 0) continue
-		drowned.push(r)
-		touched[r] = 1
-	}
-	const narrow = drowned.filter((r) => {
-		const around = adjList.subarray(adjOffset[r], adjOffset[r + 1])
-		const wet = around.filter((nb) => heightKm[nb] <= 0).length
-		return wet <= STAGNANT_CONFIG.narrowShare * around.length
-	})
-	for (const r of narrow) heightKm[r] = STAGNANT_CONFIG.narrowKm
-}
-
-function drain({ mesh, heightKm, touched }: DrainParams): void {
-	const isLand = Uint8Array.from(heightKm, (km) => (km > 0 ? 1 : 0))
-	const { label, size } = INLETS.waterComponents({ mesh, isLand })
-	const open = new Int32Array(size.length)
-	for (let r = 0; r < mesh.numRegions; r++)
-		if (!isLand[r] && !touched[r]) open[label[r]]++
-	const least = INLETS.maxPocketRegions(isLand)
-	for (let r = 0; r < mesh.numRegions; r++)
-		if (!isLand[r] && touched[r] && open[label[r]] < least)
-			heightKm[r] = STAGNANT_CONFIG.narrowKm
-}
-
-function silt({ mesh, heightKm }: SiltParams): void {
-	const { waterLevel } = DRAINAGE.order({
-		mesh,
-		elevation: heightKm,
-		isLand: Uint8Array.from(heightKm, (km) => (km > 0 ? 1 : 0)),
-		sinks: new Uint8Array(mesh.numRegions),
-	})
-	for (let r = 0; r < mesh.numRegions; r++)
-		if (heightKm[r] > 0) heightKm[r] = Math.max(heightKm[r], waterLevel[r])
-}
-
 function scar({
 	plan,
 	heightKm,
@@ -144,9 +97,17 @@ function scar({
 	const carved = CRACKS.carve({ mesh, heightKm, cracks })
 	const carvedKm = heightKm.slice()
 	const { touched } = carved
-	settle({ mesh, heightKm, landCoverage: params.landCoverage, touched })
-	drain({ mesh, heightKm, touched })
-	silt({ mesh, heightKm })
+	const dryKm = STAGNANT_CONFIG.narrowKm
+	WATERLINE.settle({
+		mesh,
+		heightKm,
+		landCoverage: params.landCoverage,
+		touched,
+		narrowShare: STAGNANT_CONFIG.narrowShare,
+		dryKm,
+	})
+	WATERLINE.drain({ mesh, heightKm, touched, dryKm })
+	WATERLINE.silt({ mesh, heightKm })
 	for (let region = 0; region < mesh.numRegions; region++) {
 		if (ground.liftKm[region] > STAGNANT_CONFIG.bulges.highlandFromKm)
 			mark({

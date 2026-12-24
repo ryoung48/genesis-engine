@@ -23,6 +23,7 @@ const VALID_WORLD_AGES = new Set<WorldAge>([
 	"young",
 	"dripPlume",
 	"stagnantLid",
+	"squishyLid",
 ])
 
 /** Present only when this system was opened from galaxy mode (see

@@ -29,6 +29,12 @@ export interface LidPresentParams {
 	volcanoes: PlacedVolcanoes
 }
 
+export interface RiftBoundaryParams {
+	mesh: SphereMesh
+	elevation: Float32Array
+	stress: Float32Array
+}
+
 export interface MarkFeatureParams {
 	region: number
 	feature: number
