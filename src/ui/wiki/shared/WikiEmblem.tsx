@@ -1,12 +1,12 @@
 import { toSvg } from "jdenticon"
 import { Color, SRGBColorSpace } from "three"
 import { uiTokens } from "@/ui/components/tokens"
-import { IDENTICON_HERALDRY } from "@/ui/heraldry/identicon"
+import { WIKI_IDENTICON } from "@/ui/wiki/shared/identicon"
 import type { WikiEmblemProps } from "@/ui/wiki/shared/types"
 
 export function WikiEmblem({ kind, name, color, size }: WikiEmblemProps) {
 	const seed = `${kind}:${name}`
-	const config = IDENTICON_HERALDRY.configuration({
+	const config = WIKI_IDENTICON.configuration({
 		name: seed,
 		forcedHue:
 			new Color(color).getHSL({ h: 0, s: 0, l: 0 }, SRGBColorSpace).h * 360,
