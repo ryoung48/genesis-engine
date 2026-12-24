@@ -1,3 +1,4 @@
+import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type {
 	TradeFlows,
 	TradeNetwork,
@@ -42,31 +43,52 @@ export interface AnchorParams {
 	province: number
 }
 
-export interface TradeFlowLine {
-	color: [number, number, number]
-	widthPx: number
-	arc: number[]
-	tipIndex: number
-	arrow: number[]
+export interface TradePartner {
+	name: string
+	value: number
+	// The good chosen, or the one worth most on the link.
+	good: number
 }
 
-export interface TradeFlowLayoutParams {
-	flows: readonly TradeFlow[]
+export interface UnitParams {
+	r_xyz: Float32Array
+	region: number
+}
+
+export interface MuteParams {
+	rgb: Float32Array
+	elevationKm: Float32Array
+}
+
+export interface TradeFlowCurveParams {
+	from: Vec3
+	to: Vec3
+}
+
+export interface TradeFlowLayerParams extends TradeFlowsParams {
 	r_xyz: Float32Array
 }
 
-export interface TradeFlowArcParams {
-	from: readonly number[]
-	to: readonly number[]
+export interface TradeFlowLine {
+	points: Vec3[]
+	toRegion: number
+	// Value against the widest route.
+	share: number
+	color: string
+	// Light goods get a dark edge and dark goods a white one.
+	light: boolean
 }
 
-export interface TradeFlowArc {
-	points: number[]
-	tipIndex: number
+export interface TradeFlowDot {
+	region: number
+	position: Vec3
+	// Value passing through, against the busiest market.
+	share: number
+	// Value arrives and goes no further.
+	end: boolean
 }
 
-export interface TradeFlowArrowParams {
-	points: readonly number[]
-	tipIndex: number
-	size: number
+export interface TradeFlowLayer {
+	lines: TradeFlowLine[]
+	dots: TradeFlowDot[]
 }

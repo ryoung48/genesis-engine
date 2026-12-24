@@ -146,15 +146,16 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 						heritage: false,
 						religion: false,
 						settlements:
-							labelMode.nations ||
-							labelMode.dynasty ||
-							labelMode.culture ||
-							labelMode.heritage ||
-							labelMode.religion ||
-							labelMode.settlements,
+							!tradeFlows &&
+							(labelMode.nations ||
+								labelMode.dynasty ||
+								labelMode.culture ||
+								labelMode.heritage ||
+								labelMode.religion ||
+								labelMode.settlements),
 					}
 				: labelMode,
-		[labelMode, showMarkets],
+		[labelMode, showMarkets, tradeFlows],
 	)
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {

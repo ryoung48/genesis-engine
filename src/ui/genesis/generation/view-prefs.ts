@@ -69,6 +69,7 @@ export interface StoredViewPrefs {
 	depositsView: DepositsView
 	tradeGoodsView: TradeGoodsView
 	tradeFlowsView: TradeGoodsView
+	showTradeFlows: boolean
 	showOceanCurrents: boolean
 	showRivers: boolean
 	showRiverRegimes: boolean
@@ -211,7 +212,6 @@ const NATION_MAP_MODES = new Set<NationMapMode>([
 
 const SOCIETY_MAP_MODES = new Set<SocietyMapMode>([
 	"markets",
-	"tradeFlows",
 	"density",
 	"provinceTotal",
 	"nationTotal",
@@ -273,6 +273,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	depositsView: DEPOSITS_VIEW.defaultView,
 	tradeGoodsView: TRADE_GOODS_VIEW.defaultView,
 	tradeFlowsView: TRADE_GOODS_VIEW.defaultView,
+	showTradeFlows: false,
 	showOceanCurrents: false,
 	showRivers: false,
 	showRiverRegimes: false,
@@ -368,6 +369,8 @@ export function parseStoredViewPrefs(
 	if (!stored) return null
 	try {
 		const parsed = JSON.parse(stored) as Record<string, unknown>
+		// Trade flows used to be a map mode of its own.
+		const savedTradeFlowsMode = parsed.societyMode === "tradeFlows"
 		return {
 			colorMode: isColorMode(parsed.colorMode)
 				? parsed.colorMode
@@ -382,7 +385,9 @@ export function parseStoredViewPrefs(
 				: DEFAULT_VIEW_PREFS.nationMode,
 			societyMode: isSocietyMapMode(parsed.societyMode)
 				? parsed.societyMode
-				: DEFAULT_VIEW_PREFS.societyMode,
+				: savedTradeFlowsMode
+					? "markets"
+					: DEFAULT_VIEW_PREFS.societyMode,
 			religionMode:
 				parsed.religionMode === "religions" || parsed.religionMode === "types"
 					? parsed.religionMode
@@ -491,6 +496,7 @@ export function parseStoredViewPrefs(
 			tradeFlowsView: TRADE_GOODS_VIEW.isView(parsed.tradeFlowsView)
 				? parsed.tradeFlowsView
 				: DEFAULT_VIEW_PREFS.tradeFlowsView,
+			showTradeFlows: readBoolean(parsed.showTradeFlows, savedTradeFlowsMode),
 			showOceanCurrents: readBoolean(
 				parsed.showOceanCurrents,
 				DEFAULT_VIEW_PREFS.showOceanCurrents,

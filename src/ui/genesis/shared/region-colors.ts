@@ -120,7 +120,6 @@ import type {
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
 
 const CULTURE_ELEVATION_BUMP_SCALE = 1.6
-const TRADE_FLOWS_BASE_DIM = 0.5
 
 function hasPartitionElevationBump(populationMode: SocietyMapMode): boolean {
 	return populationMode === "culture" || populationMode === "religion"
@@ -215,17 +214,16 @@ export function computeRegionColors({
 		)
 
 	if (
-		(populationMode === "markets" || populationMode === "tradeFlows") &&
+		populationMode === "markets" &&
 		getBaseMapMode(colorMode) === "population"
 	) {
 		const colors = MARKET_DISPLAY.colors(world)
-		const dim = populationMode === "tradeFlows" ? TRADE_FLOWS_BASE_DIM : 1
 		for (let region = 0; region < N; region++) {
 			const province = world.provinces?.regionProvince[region] ?? -1
 			rgb.set(
 				isOceanRegion(region)
 					? oceanRgb(region)
-					: (colors[province] ?? UNOWNED_GRAY).map((c) => c * dim),
+					: (colors[province] ?? UNOWNED_GRAY),
 				region * 3,
 			)
 		}
