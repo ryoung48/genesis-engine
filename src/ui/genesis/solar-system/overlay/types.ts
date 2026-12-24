@@ -7,6 +7,7 @@ import type {
 import type { CompanionStar, SystemBody } from "@/model/celestial/system/types"
 import type { EclipseShadowState } from "@/ui/genesis/renderer/eclipse-shadow/types"
 import type { MoonOrbitState } from "@/ui/genesis/renderer/moon-orbit-overlay"
+import type { StationOrbitState } from "@/ui/genesis/renderer/station-orbit/types"
 
 /** Addresses any node in a solar system's orbit tree -- the parent of any
  * node is always either a star or a planet, so this is the whole address
@@ -51,6 +52,12 @@ export interface CompanionBand {
 export interface ComputeBodyScaleInput {
 	drawnSemiMajor: Map<PlacedBody, number>
 	companionBands: CompanionBand[]
+}
+
+export interface CircularPeriodInput {
+	// In radii of the body.
+	orbitRadius: number
+	body: SystemBody
 }
 
 export interface DistanceMapping {
@@ -281,6 +288,8 @@ export interface PlacedBody {
 	meshRestQuaternion?: THREE.Quaternion
 	baseQuaternion?: THREE.Quaternion
 	moonState?: MoonOrbitState
+	// [JUSTIFICATION] Only bodies and belts that host stations have one.
+	stationState?: StationOrbitState
 	/** [JUSTIFICATION] Outlined circle shown while the body is drawn too small
 	 * to find; belts have none, like `mesh`. */
 	marker?: THREE.Sprite

@@ -59,4 +59,4 @@ The founder count, growth rates and station ranges come from the demographics re
 
 ## Data
 
-`galaxy.colonyPopulation` holds one number per entry in `galaxy.colonies`, so homeworlds come first in nation order. `galaxy.stationPopulation` matches `galaxy.stations`. The system view shows a world's population on its card, and lists the stations that orbit a body with their populations. Stations that orbit a star directly are not listed.
+`galaxy.colonyPopulation` holds one number per entry in `galaxy.colonies`, so homeworlds come first in nation order. `galaxy.stationPopulation` matches `galaxy.stations`. The system view shows a world's population on its card, and lists the stations that orbit a planet, belt or star with their populations.

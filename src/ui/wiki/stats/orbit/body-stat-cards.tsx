@@ -1,5 +1,4 @@
 import type React from "react"
-import type { StationKind } from "@/model/celestial/galaxy/stations/types"
 import type { MoonBody, MoonOrbitRange } from "@/model/celestial/moons/types"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import type {
@@ -23,6 +22,7 @@ import { TraceTooltipContent } from "@/ui/components/composites/TraceTooltipCont
 import { Slider } from "@/ui/components/primitives/Slider"
 import { Tooltip } from "@/ui/components/primitives/Tooltip"
 import type { SliderDef } from "@/ui/genesis/generation/sliders"
+import { STATION_STYLE } from "@/ui/genesis/renderer/station-style"
 import { techLevelColor } from "@/ui/genesis/shared/colors/tech-level"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 import {
@@ -289,28 +289,17 @@ function buildAtmosphereStat(
 	}
 }
 
-const STATION_LABELS: Record<StationKind, string> = {
-	mining: "Mining Town",
-	fuel: "Fuel Station",
-	trade: "Trade Hub",
-	military: "Military Outpost",
-	science: "Science Outpost",
-	habitat: "Habitat",
-	independent: "Independent Station",
-	pirate: "Pirate Haven",
-}
-
 function buildPopulationStat(population: number | undefined): StatEntry[] {
 	return population === undefined
 		? []
 		: [{ label: "Population", value: formatCompactNumber(population) }]
 }
 
-function buildStationStats(
+export function buildStationStats(
 	stations: OrbitingStation[] | undefined,
 ): StatEntry[] {
 	return (stations ?? []).map(({ kind, population }) => ({
-		label: STATION_LABELS[kind],
+		label: STATION_STYLE.LABELS[kind],
 		value: `${formatCompactNumber(population)} people`,
 	}))
 }

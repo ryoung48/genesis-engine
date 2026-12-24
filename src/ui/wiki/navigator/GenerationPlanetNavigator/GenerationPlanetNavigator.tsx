@@ -46,6 +46,7 @@ import {
 	buildMoonPreviewDataProps,
 	buildOrbitBodyStats,
 	buildOrbitMoonStats,
+	buildStationStats,
 } from "@/ui/wiki/stats/orbit/body-stat-cards"
 import {
 	appendSizeToTitle,
@@ -794,6 +795,9 @@ export function GenerationPlanetNavigator({
 						eccentricity: isPrimary ? undefined : companion!.eccentricity,
 						inclinationDeg: isPrimary ? undefined : companion!.inclinationDeg,
 					}),
+					...buildStationStats(
+						(isPrimary ? hostStar : companion!.hostStar)?.stations,
+					),
 				],
 				children: starChildren.filter((entry) => entry.title),
 				emptyChildrenLabel: "No child orbits.",

@@ -174,14 +174,11 @@ function generateSystem({
 		world.population = galaxy.colonyPopulation[colony]
 	}
 	stations.system.forEach((stationSystem, station) => {
-		if (stationSystem !== systemIndex || stations.bodyIndex[station]! < 0)
-			return
-		const body =
-			system.stars[stations.starIndex[station]!]!.bodies[
-				stations.bodyIndex[station]!
-			]!
-		body.stations = [
-			...(body.stations ?? []),
+		if (stationSystem !== systemIndex) return
+		const star = system.stars[stations.starIndex[station]!]!
+		const host = star.bodies[stations.bodyIndex[station]!] ?? star
+		host.stations = [
+			...(host.stations ?? []),
 			{
 				kind: GALAXY_STATIONS.KINDS[stations.kind[station]!]!,
 				population: galaxy.stationPopulation[station]!,

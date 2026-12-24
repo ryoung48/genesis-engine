@@ -222,6 +222,17 @@ export const BODY_LOD_SEGMENTS: readonly { width: number; height: number }[] = [
 // threshold).
 export const BODY_LOD_THRESHOLDS: readonly number[] = [0.05, 0.22]
 
+// Real stations are far too small to see, so they are drawn oversized: a
+// tenth of the radius of the planet or star they circle, just above its
+// surface, rings or corona.
+export const STATION_SIZE = 0.1
+export const STATION_ORBIT_CLEARANCE = 1.4
+export const STATION_PLANE_INCLINATION = 0.35
+// A belt has no body to size against, so its stations use a fraction of the
+// belt's radius small enough to sit among the rocks.
+export const BELT_STATION_SIZE = 3e-4
+export const STAR_STATION_PERIOD_DAYS = 30
+
 // Golden angle — an irrational fraction of a full turn, so successive bodies
 // land at well-spread-out starting angles instead of clustering.
 export const GOLDEN_ANGLE_RAD = Math.PI * (3 - Math.sqrt(5))

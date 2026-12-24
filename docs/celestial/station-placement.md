@@ -41,3 +41,13 @@ Counts are averages over seeds 1 to 10 with 2,000 systems and the default galaxy
 ## Data
 
 `galaxy.stations` holds one entry per station in flat arrays: system, kind, nation, star and body. The kind is an index into `GALAXY_STATIONS.KINDS`. A system can hold several stations. Opening a system with stations but no colony focuses the body its first station orbits.
+
+## In the system view
+
+Every kind has its own model, coloured like its marker on the galaxy map. Real stations would be too small to see, so they are drawn oversized at both the readable and the true scale.
+
+- **Planets:** the station circles just above the surface or the rings, at a tenth of the planet's radius. Its period is that of a real circular orbit at that height.
+- **Belts:** the station sits in the middle of the belt and moves with it. Focusing the belt focuses its first station.
+- **Stars:** the station circles outside the corona or accretion disc every 30 days.
+
+A coloured ring marks a station that is too small to find, and a label gives its kind. The body marker and body name settings control both.

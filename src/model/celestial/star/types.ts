@@ -1,3 +1,4 @@
+import type { OrbitingStation } from "@/model/celestial/system/types"
 import type { SharedRng } from "@/model/shared/random/rng"
 export const MAIN_SEQUENCE_CLASSES = [
 	"O",
@@ -72,7 +73,10 @@ export interface RolledStarAttributes {
 
 /** Physical host attributes needed by planetary generation. `hzco` remains a
  * star-catalog/rendering value and is not consumed by that pipeline. */
-export type HostStarAttributes = Omit<RolledStarAttributes, "hzco">
+export type HostStarAttributes = Omit<RolledStarAttributes, "hzco"> & {
+	// [JUSTIFICATION] Only stars in a generated galaxy can have stations.
+	stations?: OrbitingStation[]
+}
 
 /** Mirrors galaxy-gen's ParentStarLike (stars/generation.ts) -- the subset of
  * a rolled star's own attributes a companion roll needs to know about its

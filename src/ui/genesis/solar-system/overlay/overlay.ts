@@ -2,7 +2,10 @@ import * as THREE from "three"
 import type { Text } from "troika-three-text"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import { STAR } from "@/model/celestial/star"
-import type { SystemBody } from "@/model/celestial/system/types"
+import type {
+	OrbitingStation,
+	SystemBody,
+} from "@/model/celestial/system/types"
 import { uiPalette } from "@/ui/components/tokens"
 import { buildBodyAtmosphereShell } from "@/ui/genesis/renderer/atmosphere-shell"
 import { BODY_MARKER } from "@/ui/genesis/renderer/body-marker"
@@ -37,11 +40,13 @@ import {
 	buildStarSurfaceLayers,
 	STAR_GLOW_RADIUS_SCALE,
 } from "@/ui/genesis/renderer/star-surface-material"
+import { STATION_ORBIT } from "@/ui/genesis/renderer/station-orbit"
 import {
 	buildAsteroidField,
 	updateAsteroidField,
 } from "@/ui/genesis/solar-system/overlay/asteroid-field"
 import {
+	BELT_STATION_SIZE,
 	BODY_GAP_FRACTION,
 	BODY_LOD_SEGMENTS,
 	BODY_LOD_THRESHOLDS,
@@ -71,6 +76,10 @@ import {
 	STAR_LIGHT_CUTOFF_OUTER_EDGE_FACTOR,
 	STAR_LOG_SLOPE,
 	STAR_MAX_INNER_PERIAPSIS_FRACTION,
+	STAR_STATION_PERIOD_DAYS,
+	STATION_ORBIT_CLEARANCE,
+	STATION_PLANE_INCLINATION,
+	STATION_SIZE,
 	SUN_DRAWN_RADIUS,
 	TWO_PI,
 } from "@/ui/genesis/solar-system/overlay/constants"
@@ -82,6 +91,7 @@ import {
 import { ORBIT_TRAIL } from "@/ui/genesis/solar-system/overlay/orbit-trail"
 import { loadBodyTexture } from "@/ui/genesis/solar-system/overlay/textures"
 import type {
+	CircularPeriodInput,
 	CompanionBand,
 	ComputeBodyScaleInput,
 	DistanceMapping,
@@ -95,6 +105,21 @@ import type {
 	SolarSystemOverlayParams,
 	SolarSystemOverlayState,
 } from "@/ui/genesis/solar-system/overlay/types"
+
+const STANDARD_GRAVITY = 9.80665
+const SECONDS_PER_DAY = 86_400
+
+function circularPeriodDays({
+	orbitRadius,
+	body,
+}: CircularPeriodInput): number {
+	const radiusM = (body.diameterKm / 2) * 1000
+	const gravity = Math.max(body.gravityG, 1e-3) * STANDARD_GRAVITY
+	return (
+		(TWO_PI * Math.sqrt((orbitRadius ** 3 * radiusM) / gravity)) /
+		SECONDS_PER_DAY
+	)
+}
 
 const NEUTRON_STAR_SURFACE_FACTOR = 0.28
 // The black-hole disc shader's torus reaches ~1.8 local units; its bounding
@@ -608,6 +633,28 @@ export function buildSolarSystemOverlay(
 		starFrame.add(starNameLeader)
 	}
 
+	const buildStations = (stations: OrbitingStation[] | undefined) =>
+		stations?.length
+			? STATION_ORBIT.build({
+					stations,
+					showNames: showBodyNames,
+					showMarkers: showBodyMarkers,
+				})
+			: undefined
+	const starStations = buildStations(hostStar?.stations)
+	if (starStations) {
+		const extent = isBlackHole ? BLACK_HOLE_BOUNDS_RADIUS : 1
+		starStations.layout({
+			unit: starRadius,
+			orbitRadius:
+				STATION_ORBIT_CLEARANCE * Math.max(STAR_GLOW_RADIUS_SCALE, extent),
+			size: STATION_SIZE * extent,
+			planeInclination: STATION_PLANE_INCLINATION,
+			periodDays: STAR_STATION_PERIOD_DAYS,
+		})
+		starFrame.add(starStations.group)
+	}
+
 	// Per-group ordinal (1-indexed), matching GenerationPanel's own sibling
 	// numbering, so a label like "Terrestrial Planet 2" here matches the same
 	// body's title in the stat panel.
@@ -625,8 +672,11 @@ export function buildSolarSystemOverlay(
 	const placed: PlacedBody[] = bodies.map((body) => {
 		groupCounters[body.group] += 1
 		if (body.group === "asteroid belt") {
+			const stationState = buildStations(body.stations)
+			if (stationState) bodyFrame(body).add(stationState.group)
 			return {
 				body,
+				stationState,
 				sceneRadius: 0,
 				isBelt: true,
 				lodTier: 0,
@@ -799,6 +849,8 @@ export function buildSolarSystemOverlay(
 		)
 		moonState.group.scale.setScalar(sceneRadius)
 		bodyGroup.add(moonState.group)
+		const stationState = buildStations(body.stations)
+		if (stationState) bodyGroup.add(stationState.group)
 		// Moons and the ring shade the planet's surface and clouds; the planet
 		// shades its ring (moons get their shadows from their own overlay).
 		const eclipse = ECLIPSE_SHADOW.createState()
@@ -854,6 +906,7 @@ export function buildSolarSystemOverlay(
 			meshRestQuaternion: mesh.quaternion.clone(),
 			baseQuaternion: mesh.quaternion.clone(),
 			moonState,
+			stationState,
 			marker,
 			eclipse,
 			ringEclipse,
@@ -1316,6 +1369,13 @@ export function buildSolarSystemOverlay(
 		lastPlanetOuterEdge = starRadius
 		for (const p of placed) {
 			if (p.isBelt) {
+				p.stationState?.layout({
+					unit: p.orbitRadius,
+					orbitRadius: 1,
+					size: BELT_STATION_SIZE,
+					planeInclination: bodyPlaneInclination(p.body),
+					periodDays: periodDaysFor(p.body),
+				})
 				if (p.beltEdges) {
 					outerEdge = Math.max(outerEdge, p.beltEdges.outer)
 					lastPlanetOuterEdge = Math.max(lastPlanetOuterEdge, p.beltEdges.outer)
@@ -1335,6 +1395,19 @@ export function buildSolarSystemOverlay(
 				p.ringMesh?.scale.setScalar(p.sceneRadius)
 				p.moonState?.group.scale.setScalar(p.sceneRadius)
 			}
+
+			const stationOrbitRadius =
+				STATION_ORBIT_CLEARANCE * (p.body.rings?.outerRadiusRelative ?? 1)
+			p.stationState?.layout({
+				unit: p.sceneRadius,
+				orbitRadius: stationOrbitRadius,
+				size: STATION_SIZE,
+				planeInclination: STATION_PLANE_INCLINATION,
+				periodDays: circularPeriodDays({
+					orbitRadius: stationOrbitRadius,
+					body: p.body,
+				}),
+			})
 
 			const e = eccentricityOf(p.body.eccentricity)
 			const inc = (showInclination ? p.body.inclinationDeg : 0) * DEG2RAD
@@ -1583,6 +1656,7 @@ export function buildSolarSystemOverlay(
 
 	function setDay(day: number) {
 		currentDay = day
+		starStations?.setDay(day)
 		for (const track of binaryTracks) {
 			const { a, b, ae, P, Q, e } = track.kepler
 			const anomaly = solveKepler(mod2pi((TWO_PI * day) / track.periodDays), e)
@@ -1607,9 +1681,11 @@ export function buildSolarSystemOverlay(
 						centerPeriodDays: periodDaysFor(p.body),
 					})
 				}
+				p.stationState?.setDay(day)
 				continue
 			}
 			if (!p.bodyGroup || !p.kepler) continue
+			p.stationState?.setDay(day)
 			const period = periodDaysFor(p.body)
 			const M = mod2pi(
 				p.body.meanAnomalyAtEpochDeg * DEG2RAD + (TWO_PI * day) / period,
@@ -1679,7 +1755,11 @@ export function buildSolarSystemOverlay(
 	setDay(initialDay)
 
 	function dispose() {
-		for (const p of placed) p.moonState?.dispose()
+		starStations?.dispose()
+		for (const p of placed) {
+			p.moonState?.dispose()
+			p.stationState?.dispose()
+		}
 		for (const c of placedCompanions) c.overlay.dispose()
 		// troika Text's own dispose() releases its SDF glyph atlas/font
 		// ref-count too - the generic Mesh handling below only disposes the
@@ -1885,6 +1965,7 @@ export function buildSolarSystemOverlay(
 				camera,
 			)
 		}
+		starStations?.updateForCamera(camera)
 		const halfHeightTangent = Math.tan((camera.fov * DEG2RAD) / 2)
 		for (const { mount, trail } of stellarTrails) {
 			mount.getWorldPosition(screenBodyWorld)
@@ -1898,6 +1979,7 @@ export function buildSolarSystemOverlay(
 			})
 		}
 		for (const p of placed) {
+			p.stationState?.updateForCamera(camera)
 			let labelRadius = p.sceneRadius
 			p.bodyGroup?.getWorldPosition(screenBodyWorld)
 			const screenUnit = Math.max(
@@ -1980,6 +2062,7 @@ export function buildSolarSystemOverlay(
 			}
 		}
 		if (p.isBelt) {
+			if (p.stationState) return p.stationState.focus()
 			return {
 				position: bodyFrame(p.body).localToWorld(
 					new THREE.Vector3(0, p.orbitRadius, 0).applyAxisAngle(
@@ -2033,10 +2116,16 @@ export function buildSolarSystemOverlay(
 	}
 
 	function resolveHitBodyIndex(object: THREE.Object3D): OrbitAddress | null {
-		if (object === starMesh || object === blackHoleMesh)
+		if (
+			object === starMesh ||
+			object === blackHoleMesh ||
+			starStations?.owns(object)
+		)
 			return { kind: "star", starIndex: 0 }
 		for (let i = 0; i < placed.length; i++) {
 			const p = placed[i]!
+			if (p.stationState?.owns(object))
+				return { kind: "body", starIndex: 0, bodyIdx: i }
 			// A belt itself is never a click target (see listAddresses' matching
 			// doc below) -- its asteroidField mesh intentionally isn't matched
 			// here, so a raycast hit on a stray rock falls through unresolved
@@ -2070,7 +2159,8 @@ export function buildSolarSystemOverlay(
 		const addresses: OrbitAddress[] = [{ kind: "star", starIndex: 0 }]
 		for (let i = 0; i < placed.length; i++) {
 			const p = placed[i]!
-			if (!p.isBelt) addresses.push({ kind: "body", starIndex: 0, bodyIdx: i })
+			if (!p.isBelt || p.stationState)
+				addresses.push({ kind: "body", starIndex: 0, bodyIdx: i })
 			for (let m = 0; m < p.body.moons.length; m++) {
 				addresses.push({ kind: "moon", starIndex: 0, bodyIdx: i, moonIdx: m })
 			}
@@ -2102,6 +2192,7 @@ export function buildSolarSystemOverlay(
 			if (p.body.group !== nextBody.group) return false
 			if (!!p.body.rings !== !!nextBody.rings) return false
 			if (p.body.texturePath !== nextBody.texturePath) return false
+			if (p.body.stations !== nextBody.stations) return false
 			// The atmosphere shell's colour, thickness and strength are all
 			// baked in at build time, so an edited atmosphere needs a full
 			// rebuild rather than the in-place update below.

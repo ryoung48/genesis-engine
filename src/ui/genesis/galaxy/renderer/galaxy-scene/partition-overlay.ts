@@ -3,11 +3,12 @@ import * as THREE from "three"
 import { Text } from "troika-three-text"
 import { GALAXY_IDENTITY } from "@/model/celestial/galaxy/galaxy-identity"
 import { GALAXY_STATIONS } from "@/model/celestial/galaxy/stations"
-import type { StationKind } from "@/model/celestial/galaxy/stations/types"
 import type { Galaxy } from "@/model/celestial/galaxy/types"
 import jedarFontUrl from "@/ui/assets/fonts/Jedar.otf"
 import { uiPalette } from "@/ui/components/tokens"
 import { computeGalaxyDensityScale } from "@/ui/genesis/galaxy/renderer/galaxy-scene/density-scale"
+import { STATION_STYLE } from "@/ui/genesis/renderer/station-style"
+import type { StationGroup } from "@/ui/genesis/renderer/station-style/types"
 import { applyBorderShadow } from "@/ui/genesis/shared/colors/border-shadow"
 
 // Nation-overlay defaults (unchanged). The cultures overlay passes higher
@@ -1210,19 +1211,6 @@ export function buildColonyMarkers(galaxy: Galaxy): PartitionOverlayResult {
 	return buildLineMarkers({ positions, color: uiPalette.colony })
 }
 
-type StationGroup = keyof typeof uiPalette.station
-
-const STATION_GROUPS: Record<StationKind, StationGroup> = {
-	mining: "industry",
-	fuel: "industry",
-	trade: "trade",
-	military: "outpost",
-	science: "outpost",
-	habitat: "habitat",
-	independent: "independent",
-	pirate: "pirate",
-}
-
 function polygonSegments(sides: number, startDegrees: number): number[] {
 	return Array.from({ length: sides }, (_, side) =>
 		[side, side + 1].flatMap((corner) => {
@@ -1247,7 +1235,7 @@ export function buildStationMarkers(galaxy: Galaxy): PartitionOverlayResult {
 	const positions = new Map<StationGroup, number[]>()
 	galaxy.stations.system.forEach((system, station) => {
 		const kind = GALAXY_STATIONS.KINDS[galaxy.stations.kind[station]!]!
-		const group = STATION_GROUPS[kind]
+		const group = STATION_STYLE.GROUPS[kind]
 		const shape = STATION_SHAPES[group]
 		const target = positions.get(group) ?? []
 		positions.set(group, target)
