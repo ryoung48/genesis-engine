@@ -20,7 +20,7 @@ type ReliefIconKind = "mountain" | "snowPeak" | "hill" | "dune"
 
 export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
 
-/** How many plants one icon shows. */
+/** How many plants one icon shows, or how large a patch of ground cover. */
 export type PlantGroup = "single" | "few" | "grove"
 
 export type IconCover = keyof typeof uiTerrainIcons.perRegion
@@ -84,8 +84,11 @@ export interface SizeScaleParams {
 	peakHeight: number
 }
 
-export interface GroupAtParams {
-	cover: IconCover
+export interface SpacingParams extends SiteIcon {
+	group: PlantGroup
+}
+
+export interface GroupAtParams extends SiteIcon {
 	copy: number
 	id: number
 }

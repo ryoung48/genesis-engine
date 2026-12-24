@@ -19,6 +19,7 @@ import type {
 	ScatterParams,
 	SiteIcon,
 	SizeScaleParams,
+	SpacingParams,
 	TerrainIconKind,
 	TerrainIconSites,
 } from "@/ui/genesis/shared/terrain-icons/types"
@@ -57,8 +58,8 @@ const TROPICAL_FOREST: ClimatePlants = {
 	cover: "forest",
 }
 const TROPICAL_SAVANNA: ClimatePlants = {
-	main: "acacia",
-	mixedIn: "grass",
+	main: "grass",
+	mixedIn: "acacia",
 	cover: "open",
 }
 const SUBTROPICAL_FOREST: ClimatePlants = {
@@ -67,8 +68,8 @@ const SUBTROPICAL_FOREST: ClimatePlants = {
 	cover: "forest",
 }
 const SUBTROPICAL_SAVANNA: ClimatePlants = {
-	main: "laurel",
-	mixedIn: "grass",
+	main: "grass",
+	mixedIn: "laurel",
 	cover: "open",
 }
 const TEMPERATE_FOREST: ClimatePlants = {
@@ -102,8 +103,8 @@ const MEDITERRANEAN_WOODS: ClimatePlants = {
 	cover: "woodland",
 }
 const MEDITERRANEAN_SCRUB: ClimatePlants = {
-	main: "cypress",
-	mixedIn: "scrub",
+	main: "scrub",
+	mixedIn: "cypress",
 	cover: "open",
 }
 const SWELTER_FOREST: ClimatePlants = {
@@ -119,13 +120,13 @@ const DRY_SAVANNA: ClimatePlants = {
 const STEPPE: ClimatePlants = { main: "grass", mixedIn: "scrub", cover: "open" }
 const TUNDRA: ClimatePlants = {
 	main: "tundra",
-	mixedIn: "tundra",
+	mixedIn: "stipple",
 	cover: "open",
 }
-const PARCH: ClimatePlants = { main: "snag", mixedIn: "scrub", cover: "bare" }
+const PARCH: ClimatePlants = { main: "scrub", mixedIn: "snag", cover: "bare" }
 const WARM_SEMIDESERT: ClimatePlants = {
-	main: "cactus",
-	mixedIn: "scrub",
+	main: "scrub",
+	mixedIn: "cactus",
 	cover: "open",
 }
 const COLD_SEMIDESERT: ClimatePlants = {
@@ -267,8 +268,17 @@ const REACH_CHANNEL = 7
 const SCATTER_REACH = 0.48
 const MOST_PER_REGION = Math.max(...Object.values(uiTerrainIcons.perRegion))
 const SCALE_CHANNEL = 8
-/** Waves that part the trees, as frequency and strength; places below `level` stay clear. */
-const CLEARINGS: Record<"forest" | "woodland", ClearingPattern> = {
+/** Gathers sparse icons into drifts, with drifts inside drifts as the map is enlarged. */
+const DRIFTS: ClearingPattern["waves"] = [
+	[20, 1],
+	[63, 0.7],
+	[210, 0.5],
+]
+/** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
+const CLEARINGS: Record<
+	Exclude<IconCover, "mountain" | "hill">,
+	ClearingPattern
+> = {
 	forest: {
 		waves: [
 			[24, 1],
@@ -284,6 +294,9 @@ const CLEARINGS: Record<"forest" | "woodland", ClearingPattern> = {
 		],
 		level: -0.04,
 	},
+	open: { waves: DRIFTS, level: -0.1 },
+	bare: { waves: DRIFTS, level: -0.03 },
+	dune: { waves: DRIFTS, level: -0.08 },
 }
 /** Smoothing passes that spread each region's height over its surroundings, about one mountain range wide. */
 const RANGE_SMOOTHING = 30
@@ -294,6 +307,13 @@ const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"hill",
 	"dune",
 ])
+const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
+	"grass",
+	"tundra",
+	"scrub",
+	"stipple",
+])
+const PATCH_SHARES = { single: 0.1, few: 0.25 }
 const PLANT_GROUPS: readonly PlantGroup[] = ["single", "few", "grove"]
 const GROUP_CHANNEL = 9
 const LONE_SHARE = 0.4
@@ -303,6 +323,8 @@ const FAR_FROM_SEA = 16
 const SHORE_REGIONS = 2
 const WOODED_COVERS: ReadonlySet<IconCover> = new Set(["forest", "woodland"])
 const MIXED_SHARE = 0.25
+/** Fewer in open country, so trees stand among the grass instead of covering it. */
+const OPEN_MIXED_SHARE = 0.18
 const FOREST_HILL_SHARE = 0.35
 
 function hasDunes({
@@ -334,7 +356,8 @@ function iconAt({ world, pasta, region }: IconAtParams): SiteIcon | null {
 	const plants = CLIMATE_PLANTS[climate]
 	if (!plants) return null
 	const mixed =
-		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) < MIXED_SHARE
+		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) <
+		(plants.cover === "open" ? OPEN_MIXED_SHARE : MIXED_SHARE)
 	return { kind: mixed ? plants.mixedIn : plants.main, cover: plants.cover }
 }
 
@@ -436,13 +459,24 @@ function sizeScale({ id, kind, peakHeight }: SizeScaleParams): number {
 	return least + (most - least) * roll ** 2
 }
 
-function groupAt({ cover, copy, id }: GroupAtParams): PlantGroup {
+function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 	const roll = HASH.unit({ seed: 0, channel: GROUP_CHANNEL, salt: id })
+	if (PATCH_KINDS.has(kind)) {
+		if (roll < PATCH_SHARES.single) return "single"
+		return roll < PATCH_SHARES.single + PATCH_SHARES.few ? "few" : "grove"
+	}
 	if (WOODED_COVERS.has(cover)) {
 		if (copy === uiTerrainIcons.perRegion[cover] - 1) return "single"
 		return cover === "forest" && roll > SMALL_GROVE_SHARE ? "grove" : "few"
 	}
 	return roll < LONE_SHARE ? "single" : "few"
+}
+
+function spacingFor({ kind, cover, group }: SpacingParams): number {
+	if (PATCH_KINDS.has(kind)) return uiTerrainIcons.patchSpacingPx[group]
+	if (cover === "forest" || cover === "woodland")
+		return uiTerrainIcons.woodSpacingPx[group]
+	return uiTerrainIcons.spacingPx[cover]
 }
 
 /** Regions to the sea, counted up to FAR_FROM_SEA. */
@@ -490,12 +524,13 @@ function build({
 		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
 			const iconId = region * MOST_PER_REGION + copy
 			const relief = RELIEF_KINDS.has(icon.kind)
-			const plants = groupAt({ cover: icon.cover, copy, id: iconId })
+			const plants = groupAt({ ...icon, copy, id: iconId })
 			const loner = WOODED_COVERS.has(icon.cover) && plants === "single"
 			if (loner && toSea[region] > SHORE_REGIONS) continue
 			const point = scatter({ world, region, copy })
 			if (
-				(icon.cover === "forest" || icon.cover === "woodland") &&
+				icon.cover !== "mountain" &&
+				icon.cover !== "hill" &&
 				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
 			)
 				continue
@@ -512,11 +547,7 @@ function build({
 				toSea[region] === FAR_FROM_SEA ? Infinity : toSea[region],
 			)
 			kind.push(KINDS.indexOf(icon.kind))
-			spacingPx.push(
-				(icon.cover === "forest" || icon.cover === "woodland"
-					? uiTerrainIcons.woodSpacingPx[plants]
-					: uiTerrainIcons.spacingPx[icon.cover]) * size,
-			)
+			spacingPx.push(spacingFor({ ...icon, group: plants }) * size)
 			xyz.push(...point.xyz)
 			elevation.push(point.elevation)
 		}

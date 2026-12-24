@@ -21,7 +21,9 @@ const EXTRA_COPY_SPACINGS = 1.6
 /** Half a clump, as a share of its tile. */
 const CLUMP_REACH = 0.35
 /** Groves settle before smaller clumps, which then fill the gaps. */
-const GROVE_PRIORITY = 0.5
+const GROVE_PRIORITY = 0.9
+/** Ranges settle before everything else. */
+const RANGE_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 const MAP_UNITS_PER_RADIAN = 2 / Math.PI
@@ -121,7 +123,7 @@ function drawOrder(sites: BuildIconMeshParams["sites"]): Int32Array {
 		(id, i) =>
 			HASH.unit({ seed: 0, channel: ORDER_CHANNEL, salt: id }) -
 			(isRange(sites.kind[i])
-				? 1 + sites.scale[i]
+				? RANGE_PRIORITY + sites.scale[i]
 				: GROVE_PRIORITY * sites.group[i]),
 	)
 	return Int32Array.from(priority.keys()).sort(

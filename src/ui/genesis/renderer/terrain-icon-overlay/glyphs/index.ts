@@ -10,6 +10,8 @@ import type {
 	Glyph,
 	GlyphPart,
 	PalmParams,
+	PatchKind,
+	PatchParams,
 	PeakParams,
 	SnowPeakParams,
 	TileParams,
@@ -45,6 +47,15 @@ const GROUP_PLANTS: Record<PlantGroup, readonly [number, number]> = {
 	few: [2, 4],
 	grove: [4, 10],
 }
+/** Largest reach of a patch in its tile, by group, and the gap between its marks in mark widths. */
+const PATCH_REACH: Record<PlantGroup, number> = {
+	single: 0.2,
+	few: 0.32,
+	grove: 0.46,
+}
+const PATCH_FLATTENING = 0.62
+const PATCH_GAP = { grass: 0.9, tundra: 1, scrub: 1.05, stipple: 1.5 }
+const PATCH_TRIES = 1200
 const CLIFF: Shading = {
 	tone: 0.6,
 	from: [0.5, 0],
@@ -52,7 +63,7 @@ const CLIFF: Shading = {
 	lines: { slope: 0.42, gap: 1.7 },
 }
 const SLIP_FACE: Shading = {
-	tone: 0.3,
+	tone: 0.16,
 	from: [0.4, 0],
 	to: [0.6, 1],
 	lines: { slope: 0.7, gap: 2.2 },
@@ -205,32 +216,27 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 	],
 	dune: [
 		[
-			shadow("M42 38Q54 54 62 54L74 68L40 66Q32 52 42 38Z", SLIP_FACE),
-			line("M1 62Q22 60 34 44Q41 34 48 42Q58 56 66 52Q74 42 82 50Q90 58 99 60"),
-			line("M42 38Q32 52 42 66M74 47Q70 54 78 62"),
+			shadow("M44 34Q54 46 66 52L78 66L46 70Q30 58 44 34Z", SLIP_FACE),
+			line("M1 62Q20 56 32 42Q40 30 47 36Q58 50 70 53Q86 58 99 60"),
+			line("M44 34Q30 52 46 70M62 78Q74 68 82 70Q90 76 98 77"),
 		],
 		[
-			shadow("M50 40Q62 54 78 60L66 72Q48 66 50 40Z", SLIP_FACE),
-			line("M4 64Q32 60 50 40Q64 56 96 64M50 40Q44 54 58 70"),
-			line("M10 78Q34 70 50 78"),
+			shadow("M62 12Q74 24 56 36Q42 44 54 56L78 62L90 40Z", SLIP_FACE),
+			line("M62 12Q76 24 56 36Q40 45 54 55Q70 64 54 86"),
+			line("M62 12Q42 18 24 32M56 36Q32 40 8 58M54 55Q36 62 18 78"),
 		],
 		[
-			line("M2 56Q26 52 40 42Q58 54 98 50M40 42Q34 50 44 58"),
-			line("M26 74Q46 70 58 62Q72 74 96 74M58 62Q54 68 62 76"),
+			shadow("M34 40Q44 52 56 54L62 64L34 66Q24 54 34 40Z", SLIP_FACE),
+			shadow("M72 46Q78 56 90 58L92 66L70 66Q64 56 72 46Z", SLIP_FACE),
+			line("M2 60Q20 56 30 43Q35 36 40 45Q50 56 60 53Q68 40 74 47Q82 58 99 59"),
+			line("M34 40Q24 54 36 66M72 46Q64 56 72 66M8 78Q22 70 40 76"),
+		],
+		[
+			line("M4 52Q24 50 38 38Q50 50 74 50M38 38Q30 48 40 56"),
+			line("M34 76Q52 72 64 60Q76 72 98 73M64 60Q58 68 66 78"),
 		],
 	],
-	stipple: [
-		[
-			line(
-				"M12 40l4 1M28 62l4 1M34 30l4 1M46 50l4 1M52 78l4 1M64 36l4 1M70 60l4 1M84 46l4 1M88 74l4 1M18 80l4 1",
-			),
-		],
-		[
-			line(
-				"M10 60l4 1M22 46l4 1M36 54l4 1M42 74l4 1M56 34l4 1M60 60l4 1M76 72l4 1M80 40l4 1M92 56l4 1",
-			),
-		],
-	],
+	stipple: [[line("M42 50L58 52")]],
 	rainforest: [
 		[
 			line("M45 94Q49 76 46 60M55 94Q52 76 55 60M26 95H78"),
@@ -334,31 +340,22 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 		[line("M48 94L52 26M50 70L74 52V38M51 52L30 36L28 24M74 52L86 50")],
 	],
 	grass: [
-		[
-			line(
-				"M50 88Q48 62 36 48M50 88Q50 60 52 40M50 88Q54 64 68 50M42 88Q36 74 22 66M58 88Q64 74 80 68",
-			),
-		],
-		[
-			line(
-				"M46 88Q42 64 28 54M46 88Q48 62 46 42M50 88Q56 66 66 46M54 88Q64 76 78 70",
-			),
-		],
+		[line("M50 88V34M38 88Q36 62 20 48M62 88Q64 62 80 48")],
+		[line("M44 88Q46 60 40 38M56 88Q58 64 74 44M34 88Q32 72 18 64")],
+		[line("M34 88L26 58M50 88V50M66 88L74 58")],
+		[line("M40 88L32 62M58 88L66 60")],
 	],
 	tundra: [
-		[line("M16 82Q34 58 54 82M52 86Q68 68 86 86M34 70V60M68 77V68")],
-		[line("M38 82Q58 56 80 82M20 86L16 72M22 86V68M24 86L29 74")],
+		[line("M12 80Q50 66 88 80M38 72V52M60 72V56")],
+		[line("M22 78Q48 68 76 78M50 70V50")],
+		[line("M20 74H52M44 88H80")],
+		[line("M34 80H64")],
 	],
 	scrub: [
-		[
-			line("M50 92L42 74M50 92V70M50 92L60 74"),
-			outlined(crown({ x: 50, y: 60, rx: 28, ry: 15, bumps: 6 })),
-		],
-		[
-			line("M36 92V76M68 92V80"),
-			outlined(crown({ x: 35, y: 66, rx: 20, ry: 13, bumps: 5 })),
-			outlined(crown({ x: 70, y: 73, rx: 16, ry: 10, bumps: 5 })),
-		],
+		[line("M16 86Q8 62 30 60Q38 38 58 50Q84 46 84 86")],
+		[line("M24 86Q18 60 46 56Q76 54 76 86M50 86V74")],
+		[line("M30 86Q28 66 50 64Q70 66 70 86")],
+		[line("M38 86L34 68M54 86L60 66")],
 	],
 	cactus: [
 		[
@@ -374,6 +371,8 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 	],
 }
 
+const isPatch = (kind: TerrainIconKind): kind is PatchKind =>
+	kind in style.patchWidth
 const isRelief = (kind: TerrainIconKind) => TERRAIN_ICONS.reliefKinds.has(kind)
 
 /** Grows a loose clump from one plant outward, back to front; positions are in plant widths. */
@@ -401,9 +400,36 @@ function clump({ count, roll }: ClumpParams): PenPoint[] {
 		.sort((a, b) => a[1] - b[1])
 }
 
+/** Marks strewn over a ragged patch that thins toward its edge, back to front; positions are in tile widths. */
+function patch({ kind, group, roll }: PatchParams): PenPoint[] {
+	const gap = PATCH_GAP[kind] / style.patchWidth[kind]
+	const turns = [2 * Math.PI * roll(), 2 * Math.PI * roll()]
+	const marks: PenPoint[] = []
+	for (let tries = 0; tries < PATCH_TRIES; tries++) {
+		const angle = 2 * Math.PI * roll()
+		const share = Math.sqrt(roll())
+		const edge =
+			PATCH_REACH[group] *
+			(0.72 +
+				0.16 * Math.sin(2 * angle + turns[0]) +
+				0.12 * Math.sin(5 * angle + turns[1]))
+		const x = Math.cos(angle) * share * edge
+		const y = Math.sin(angle) * share * edge * PATCH_FLATTENING
+		const clear = marks.every(
+			([px, py]) => Math.hypot(x - px, (y - py) * 1.35) >= gap,
+		)
+		if (clear && roll() > share ** 4) marks.push([x, y])
+	}
+	return marks.sort((a, b) => a[1] - b[1])
+}
+
+function inkFor(kind: TerrainIconKind) {
+	if (isRelief(kind)) return style.relief
+	return isPatch(kind) ? style.ground : style.plant
+}
+
 function draw({ context, glyph, kind, pen }: DrawGlyphParams): void {
-	const relief = isRelief(kind)
-	const ink = relief ? style.relief : style.plant
+	const ink = inkFor(kind)
 	context.strokeStyle = ink.color
 	context.fillStyle = ink.color
 	const width = (ink.widthPx * UNITS) / style.sizePx[kind]
@@ -421,6 +447,11 @@ function draw({ context, glyph, kind, pen }: DrawGlyphParams): void {
 		context.fillStyle = ink.color
 		if (inked) PEN.stroke(params)
 	}
+}
+
+/** Width of a plant tile, in plants. */
+function plantsAcross(kind: TerrainIconKind): number {
+	return isPatch(kind) ? style.patchWidth[kind] : style.groveWidth
 }
 
 function drawTile({ context, kind, row, column }: DrawTileParams): void {
@@ -452,11 +483,18 @@ function drawTile({ context, kind, row, column }: DrawTileParams): void {
 		place(style.tileMargin * scale, style.tileMargin * scale, scale)
 		draw({ context, kind, glyph: glyphs[column % glyphs.length], pen: roll })
 	} else {
-		const group = GROUPS.find((name) => column < GROUP_COLUMNS[name][1])
-		const [fewest, most] = GROUP_PLANTS[group ?? "single"]
+		const group =
+			GROUPS.find((name) => column < GROUP_COLUMNS[name][1]) ?? "single"
+		const [fewest, most] = GROUP_PLANTS[group]
 		const count = Math.round(fewest + (most - fewest) * roll())
-		const plantPx = style.tilePx / style.groveWidth
-		for (const [x, y] of clump({ count, roll })) {
+		const plantPx = style.tilePx / plantsAcross(kind)
+		const plants = isPatch(kind)
+			? patch({ kind, group, roll }).map(([x, y]) => [
+					x * plantsAcross(kind),
+					y * plantsAcross(kind),
+				])
+			: clump({ count, roll })
+		for (const [x, y] of plants) {
 			const size = plantPx * (0.85 + 0.3 * roll())
 			place(
 				style.tilePx * 0.5 + x * plantPx - size / 2,
@@ -500,7 +538,7 @@ function tile({ kind, group, pick }: TileParams): [number, number] {
 /** Width of a drawing's tile on screen. */
 function tileWidthPx(kind: number): number {
 	const name = TERRAIN_ICONS.kinds[kind]
-	return style.sizePx[name] * (isRelief(name) ? 1 : style.groveWidth)
+	return style.sizePx[name] * (isRelief(name) ? 1 : plantsAcross(name))
 }
 
 export const TERRAIN_GLYPHS = {

@@ -10,28 +10,28 @@
 2. An oasis in a warm or hot desert or semidesert: a palm.
 3. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
 4. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
-5. The plant for the Pasta climate, with a second plant on 25% of regions.
+5. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
 
 | Pasta climates | Main plant | Mixed in | Cover |
 |---|---|---|---|
 | Tropical rainforest (TUr) | Rainforest tree | Palm | Forest |
 | Tropical, quasitropical and supertropical forest (TUf, TQf, HTf) | Palm | Rainforest tree | Forest |
-| Tropical, quasitropical and supertropical savanna, hot dry savanna (TUs, TUA, TQs, TQA, HTs, HAa) | Acacia | Grass | Open |
+| Tropical, quasitropical and supertropical savanna, hot dry savanna (TUs, TUA, TQs, TQA, HTs, HAa) | Grass | Acacia | Open |
 | Subtropical and extratropical forest (CTf, ETf) | Laurel | Palm | Forest |
-| Subtropical and extratropical moist savanna (CTs, ETs) | Laurel | Grass | Open |
+| Subtropical and extratropical moist savanna (CTs, ETs) | Grass | Laurel | Open |
 | Oceanic temperate (CDa) | Oak | none | Forest |
 | Continental temperate, superseasonal extracontinental (CDb, EDa) | Oak | Spruce | Forest |
 | Temperate and extracontinental rainforest (CDap, CDbp, EDap, EDbp) | Redwood | Spruce | Forest |
 | Oceanic and continental boreal (CEa, CEb) | Spruce | none | Forest |
 | Percontinental boreal, hyperseasonal extracontinental (CEc, EDb) | Larch | Spruce | Woodland |
 | Submediterranean types (CM, HM, EM) | Cypress or umbrella pine | Oak | Woodland |
-| Mediterranean types (CAM, HAM, EAM) | Cypress or umbrella pine | Scrub | Open |
+| Mediterranean types (CAM, HAM, EAM) | Scrub | Cypress or umbrella pine | Open |
 | Swelter (HD) | Baobab | Acacia | Woodland |
 | Cool and superseasonal dry savanna (CAa, EAa) | Grass | Oak | Open |
 | Steppes (CAb, HAb, HAc, EAb) | Grass | Scrub | Open |
-| Tundra, pulse, tropical twilight (CF, EF, TF) | Tundra shrub | none | Open |
-| Parch (HF) | Dead tree | Scrub | Bare |
-| Warm and hot semidesert (Ada, Adh) | Cactus | Scrub | Open |
+| Tundra, pulse, tropical twilight (CF, EF, TF) | Tundra shrub | Sand speckles | Open |
+| Parch (HF) | Scrub | Dead tree | Bare |
+| Warm and hot semidesert (Ada, Adh) | Scrub | Cactus | Open |
 | Cold and hyperseasonal semidesert (Adc, Ade) | Scrub | Sand speckles | Open |
 | Deserts (Ah) | Sand speckles | none | Bare |
 | Barren, ice, tropical dark (CG, HG, EG, CI, TG) | none | none | none |
@@ -40,13 +40,15 @@ Monsoon, pluvial and hyperpluvial variants (the `p` suffix) follow their base cl
 
 Earth imports use the observed Pasta climate, except in a map mode that offers modelled and observed data, where the icons follow the variant on screen.
 
+Grass, tundra shrubs, scrub and sand speckles are drawn as patches: one icon is a ragged patch of small tufts, humps or dots that thins toward its edge, in three sizes. They use a fainter ink than trees. Large patches stand close enough to run together into meadows and dotted drifts, and the trees of open country stand in clumps among them.
+
 A region holds up to three icons of its kind (`perRegion`), scattered toward its neighbours, so ranges and forests stay full close up. Each icon also gets its own size. A mountain's size follows its place among all mountain regions, half by elevation and half by how far it rises above its surroundings, with a little chance mixed in. So the tallest peaks run along the crest of a range and small ones trail off as foothills, and a lower range still has a visible crest.
 
-One plant icon can show a single plant, a clump of two to four, or a grove of four to ten. Forests are mostly groves with some clumps between them, woodland is clumps, and open country mixes clumps with single plants. A clump or grove waits until it fits on its side of the coast; single trees fill the two regions next to the sea. Forest groves stand close enough to merge into large masses. Clearings come from a wave pattern over the globe (`CLEARINGS`): broad with ragged edges in forest, small and frequent in woodland.
+One plant icon can show a single plant, a clump of two to four, or a grove of four to ten. Forests are mostly groves with some clumps between them, woodland is clumps, and trees in open country are clumps and single plants. A clump or grove waits until it fits on its side of the coast; single trees fill the two regions next to the sea. Forest groves stand close enough to merge into large masses. Clearings come from a wave pattern over the globe (`CLEARINGS`): broad with ragged edges in forest, small and frequent in woodland. Open country, desert and dunes share one pattern (`DRIFTS`), so sparse icons gather and leave empty ground between them.
 
 ## Drawing
 
-`src/ui/genesis/renderer/terrain-icon-overlay` draws all icons in one instanced draw call per view, from a texture atlas painted once on a canvas. `glyphs/` holds the shapes, one to four per kind, and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump or a grove. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
+`src/ui/genesis/renderer/terrain-icon-overlay` draws all icons in one instanced draw call per view, from a texture atlas painted once on a canvas. `glyphs/` holds the shapes, one to four per kind, and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
 
 Shading copies how old engraved maps do it, in three layers. The lit left side stays empty. The shaded side gets a soft tone that is darkest at the summit and fades out toward the foot, so a mountain has no hard base. Fine slanted lines lie over the tone and thin out the same way. Tree crowns get the tone only, from the lower right. Small relief is also drawn fainter than large (`faintestInk`), so the big peaks lead the eye.
 
@@ -54,4 +56,4 @@ Icons overlap without any fill colour. Each drawing's silhouette is stored in th
 
 Icons keep a constant size on screen. `layout/` places them once per world: it steps the icon size down from the whole-planet view to the mesh spacing, and at each step adds the icons that fit without crowding those already placed, mountains first and the biggest peaks before smaller ones. Each icon stores the largest size at which it fits, and the shader hides it above that, so zooming in only ever adds icons and needs no new layout. Once every icon is shown, icons grow with the map, up to `maxGrowth` times.
 
-The flat map has its own layout, measured in map distance, so high latitudes fill evenly. It is rebuilt when the projection latitude changes; the globe layout is rebuilt when 3D relief is switched. Only the view on screen is laid out; the other is laid out when first shown or exported. On Earth, choosing the icons took about 0.3 seconds, one layout of 172,000 icons about 0.6 seconds, and painting the atlas once another 0.6 seconds, in headless Chrome on a 4-core cloud machine.
+The flat map has its own layout, measured in map distance, so high latitudes fill evenly. It is rebuilt when the projection latitude changes; the globe layout is rebuilt when 3D relief is switched. Only the view on screen is laid out; the other is laid out when first shown or exported. On Earth, choosing the icons took about 0.3 seconds, one layout of 172,000 icons about 0.6 seconds, and painting the atlas once another 0.7 seconds, in headless Chrome on a 4-core cloud machine.

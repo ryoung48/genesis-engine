@@ -1,5 +1,9 @@
+import type { uiTerrainIcons } from "@/ui/components/tokens"
 import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
-import type { TerrainIconKind } from "@/ui/genesis/shared/terrain-icons/types"
+import type {
+	PlantGroup,
+	TerrainIconKind,
+} from "@/ui/genesis/shared/terrain-icons/types"
 
 export interface GlyphPart {
 	path: string
@@ -45,6 +49,14 @@ export interface PalmParams {
 
 export interface ClumpParams {
 	count: number
+	roll: () => number
+}
+
+export type PatchKind = keyof typeof uiTerrainIcons.patchWidth
+
+export interface PatchParams {
+	kind: PatchKind
+	group: PlantGroup
 	roll: () => number
 }
 

@@ -108,6 +108,8 @@ export const uiSiteSymbols = {
 export const uiTerrainIcons = {
 	relief: { color: "#2b1c12", widthPx: 0.65 },
 	plant: { color: "#4a3022", widthPx: 0.55 },
+	/** Grass, shrubs and sand: fainter than trees, so open country stays quiet. */
+	ground: { color: "#523a2b", widthPx: 0.62 },
 	/** Ink strength of the smallest relief; the largest is 1. */
 	faintestInk: 0.82,
 	sizePx: {
@@ -115,7 +117,7 @@ export const uiTerrainIcons = {
 		snowPeak: 17,
 		hill: 15,
 		dune: 26,
-		stipple: 4.7,
+		stipple: 2.2,
 		rainforest: 8,
 		palm: 8,
 		acacia: 8.5,
@@ -127,20 +129,24 @@ export const uiTerrainIcons = {
 		larch: 7.5,
 		cypress: 7.5,
 		snag: 7.5,
-		grass: 6,
-		tundra: 6,
-		scrub: 6,
+		grass: 4.6,
+		tundra: 4.6,
+		scrub: 4.4,
 		cactus: 7,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
 	groveWidth: 4,
+	/** Ground cover is drawn in patches this many marks wide. */
+	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28 },
 	spacingPx: {
 		mountain: 5.2,
 		hill: 10,
-		dune: 16,
-		open: 15,
-		bare: 18,
+		dune: 14,
+		open: 13,
+		bare: 10,
 	},
+	/** Spacing of grass, shrub and sand patches; close enough that large ones run together. */
+	patchSpacingPx: { single: 9, few: 16, grove: 25 },
 	/** Spacing in forest and woodland by group; single trees only fill coasts too narrow for a grove. */
 	woodSpacingPx: { single: 8, few: 9.5, grove: 11 },
 	/** Icons scattered inside one mesh region, so close-up forests and ranges stay packed. */
@@ -150,8 +156,8 @@ export const uiTerrainIcons = {
 		dune: 1,
 		forest: 3,
 		woodland: 3,
-		open: 1,
-		bare: 1,
+		open: 2,
+		bare: 2,
 	},
 	reliefScale: [0.68, 1.75],
 	plantScale: [0.9, 1.15],
