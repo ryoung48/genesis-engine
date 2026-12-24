@@ -75,4 +75,4 @@ function breach({
 	return opened
 }
 
-export const INLETS = { maxPocketRegions, breach }
+export const INLETS = { waterComponents, maxPocketRegions, breach }

@@ -1,7 +1,7 @@
 import { DISCS } from "@/model/geography/lid/discs"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { WALKS } from "@/model/geography/lid/walks"
-import type { Walker } from "@/model/geography/lid/walks/types"
+import type { StrideParams, Walker } from "@/model/geography/lid/walks/types"
 import type {
 	CarveCracksParams,
 	CarvedCracks,
@@ -13,6 +13,7 @@ import type {
 	RiftRoute,
 	SeedValleysParams,
 	ShieldGapParams,
+	TraceRiftParams,
 	TurnedParams,
 	UphillParams,
 	WindParams,
@@ -46,6 +47,7 @@ function growFork({
 	lengthKm,
 	halfKm,
 	floorKm,
+	leadKm,
 	depth,
 }: GrowForkParams): void {
 	const { rng, ground, regionAt, points, wander } = site
@@ -56,16 +58,17 @@ function growFork({
 	let side = rng() < 0.5 ? -1 : 1
 	for (let i = 0; i <= steps; i++) {
 		const km = i * C.stepKm
-		if (i > 2 && ground.inlandKm[regionAt(walker.at)] <= 0) return
-		const floor = floorKm + km * C.climbPerKm
+		if (km > leadKm + 2 * C.stepKm && ground.inlandKm[regionAt(walker.at)] <= 0)
+			return
+		const floor = floorKm + Math.max(0, km - leadKm) * C.climbPerKm
 		points.push({
 			...walker,
 			kind,
 			halfKm: halfKm * (1 - 0.5 * (km / lengthKm)),
 			floorKm: floor,
 		})
-		if (depth > 0 && km > forkKm) {
-			forkKm = km + MATH.within({ range: C.fork.spacingKm, at: rng() })
+		if (depth > 0 && km > leadKm + forkKm) {
+			forkKm = km - leadKm + MATH.within({ range: C.fork.spacingKm, at: rng() })
 			side = -side
 			const left =
 				(lengthKm - km) * MATH.within({ range: C.fork.shrink, at: rng() })
@@ -81,6 +84,7 @@ function growFork({
 					lengthKm: left,
 					halfKm: 0.8 * halfKm,
 					floorKm: floor,
+					leadKm: 0,
 					depth: depth - 1,
 				})
 		}
@@ -100,21 +104,38 @@ function shieldGapKm({ bulge, at }: ShieldGapParams): number {
 	)
 }
 
+function behind({ at, along, km }: StrideParams): Walker {
+	const back = WALKS.stride({
+		at,
+		along: [-along[0], -along[1], -along[2]],
+		km,
+	})
+	return {
+		at: back.at,
+		along: [-back.along[0], -back.along[1], -back.along[2]],
+	}
+}
+
+function sum(values: number[]): number {
+	return values.reduce((total, value) => total + value, 0)
+}
+
 function routeRift({ site, bulge }: CutRiftParams): RiftRoute {
-	const { rng, shore } = site
+	const { rng, shore, ground, regionAt } = site
 	const R = C.rift
+	const inlandAt = (at: Vec3) => ground.inlandKm[regionAt(at)]
 	const near = shore.filter((at) => {
 		const km = SWELLS.apartKm({ a: at, b: bulge.at })
 		return km > 1.15 * bulge.reachKm && km < R.farthestShoreKm
 	})
-	const dry = () =>
-		WALKS.move({
-			from: bulge.at,
-			bearing: 2 * Math.PI * rng(),
-			km: R.dryStart * bulge.reachKm,
-		})
 	const draw = (): RiftRoute => {
-		const start = near.length ? near[Math.floor(rng() * near.length)] : dry()
+		const start = near.length
+			? near[Math.floor(rng() * near.length)]
+			: WALKS.move({
+					from: bulge.at,
+					bearing: 2 * Math.PI * rng(),
+					km: R.dryStart * bulge.reachKm,
+				})
 		const pole = VEC3.unit(VEC3.cross({ a: bulge.at, b: start }))
 		const side = rng() < 0.5 ? -1 : 1
 		const gate = WALKS.stride({
@@ -122,7 +143,9 @@ function routeRift({ site, bulge }: CutRiftParams): RiftRoute {
 			along: [side * pole[0], side * pole[1], side * pole[2]],
 			km: bulge.reachKm * MATH.within({ range: R.pass, at: rng() }),
 		}).at
+		const walker = { at: start, along: WALKS.toward({ from: start, to: gate }) }
 		const gapKm = Math.min(
+			R.clearKm,
 			...R.checkAt.map((fraction) =>
 				shieldGapKm({
 					bulge,
@@ -130,10 +153,28 @@ function routeRift({ site, bulge }: CutRiftParams): RiftRoute {
 				}),
 			),
 		)
+		const landKm = sum(
+			R.seaAtKm.map((km) =>
+				Math.max(0, inlandAt(behind({ ...walker, km }).at) + R.seaSlope * km),
+			),
+		)
+		const coastKm = sum(
+			R.inlandAtKm.map((km) =>
+				Math.max(
+					0,
+					R.inlandSlope * km - inlandAt(WALKS.stride({ ...walker, km }).at),
+				),
+			),
+		)
 		return {
-			start,
+			walker,
 			gate,
-			score: 2 * gapKm - SWELLS.apartKm({ a: start, b: gate }),
+			opens: landKm === 0,
+			score:
+				2 * gapKm -
+				SWELLS.apartKm({ a: start, b: gate }) -
+				R.seaWeight * landKm -
+				R.inlandWeight * coastKm,
 		}
 	}
 	return Array.from({ length: R.tries }, draw).reduce((best, route) =>
@@ -141,51 +182,24 @@ function routeRift({ site, bulge }: CutRiftParams): RiftRoute {
 	)
 }
 
-function cutRift({ site, bulge }: CutRiftParams): void {
-	const { rng, ground, regionAt, points, wander } = site
+function traceRift({ site, bulge, route }: TraceRiftParams): Walker[] {
+	const { rng, ground, regionAt, wander } = site
 	const R = C.rift
-	const { start, gate } = routeRift({ site, bulge })
-	const heading = WALKS.toward({ from: start, to: gate })
-	const gateKm = SWELLS.apartKm({ a: start, b: gate })
+	const { gate, opens } = route
+	const gateKm = SWELLS.apartKm({ a: route.walker.at, b: gate })
 	const lengthKm = MATH.clamp({
 		value: gateKm + bulge.reachKm * MATH.within({ range: R.beyond, at: rng() }),
 		lo: R.lengthKm[0],
 		hi: R.lengthKm[1],
 	})
 	const lane = 1000 * rng()
-	let walker: Walker = { at: start, along: heading }
-	let forkKm = 0.4 * MATH.within({ range: R.spacingKm, at: rng() })
-	let turn = rng() < 0.5 ? -1 : 1
+	const inlandAt = (at: Vec3) => ground.inlandKm[regionAt(at)]
+	const path: Walker[] = []
+	let walker = route.walker
 	for (let km = 0; km <= lengthKm; km += C.stepKm) {
-		if (km > R.mouthKm && ground.inlandKm[regionAt(walker.at)] <= 0) return
-		if (shieldGapKm({ bulge, at: walker.at }) < 0) return
-		const t = km / lengthKm
-		const floorKm = MATH.within({ range: R.floorKm, at: t })
-		points.push({
-			...walker,
-			kind: "rift",
-			halfKm:
-				MATH.within({ range: R.halfKm, at: t }) *
-				(1 + R.mouthGain * Math.exp(-((km / R.mouthKm) ** 2))),
-			floorKm,
-		})
-		if (km > forkKm) {
-			forkKm = km + MATH.within({ range: R.spacingKm, at: rng() })
-			turn = -turn
-			growFork({
-				site,
-				start: turned({
-					...walker,
-					angle: turn * RAD * MATH.within({ range: R.turnDeg, at: rng() }),
-				}),
-				kind: "rift",
-				lengthKm:
-					MATH.within({ range: R.branchKm, at: rng() ** 1.6 }) * (1 - 0.4 * t),
-				halfKm: R.halfKm[1],
-				floorKm,
-				depth: 1,
-			})
-		}
+		if ((!opens || km > R.mouthKm) && inlandAt(walker.at) <= 0) break
+		if (shieldGapKm({ bulge, at: walker.at }) < 0) break
+		path.push(walker)
 		const next = wind({ walker, bend: wander(km, lane) })
 		const pull = WALKS.toward({ from: next.at, to: gate })
 		walker =
@@ -200,6 +214,60 @@ function cutRift({ site, bulge }: CutRiftParams): void {
 					}
 				: next
 	}
+	while (path.length > 1 && inlandAt(path[path.length - 1].at) < R.endInlandKm)
+		path.pop()
+	return path
+}
+
+function cutRift({ site, bulge }: CutRiftParams): void {
+	const { rng, points, wander } = site
+	const R = C.rift
+	const route = routeRift({ site, bulge })
+	const path = traceRift({ site, bulge, route })
+	const lengthKm = path.length * C.stepKm
+	if (lengthKm < R.lengthKm[0] / 2) return
+	const lane = 1000 * rng()
+	const halfAt = (km: number) =>
+		MATH.within({ range: R.halfKm, at: km / lengthKm }) +
+		(route.opens
+			? R.mouthHalfKm *
+				Math.exp(-km / R.mouthKm) *
+				(1 + R.fray * wander((km * C.wanderKm) / R.frayKm, lane))
+			: 0)
+	const floors = route.opens ? R.floorKm : R.dryFloorKm
+	if (route.opens)
+		for (let km = C.stepKm; km <= R.leadKm; km += C.stepKm)
+			points.push({
+				...behind({ ...path[0], km }),
+				kind: "rift",
+				halfKm: halfAt(0),
+				floorKm: floors[0],
+			})
+	let forkKm = R.firstForkKm
+	let turn = rng() < 0.5 ? -1 : 1
+	path.forEach((walker, i) => {
+		const km = i * C.stepKm
+		const t = km / lengthKm
+		const floorKm = MATH.within({ range: floors, at: t })
+		points.push({ ...walker, kind: "rift", halfKm: halfAt(km), floorKm })
+		if (km <= forkKm) return
+		forkKm = km + MATH.within({ range: R.spacingKm, at: rng() })
+		turn = -turn
+		growFork({
+			site,
+			start: turned({
+				...walker,
+				angle: turn * RAD * MATH.within({ range: R.turnDeg, at: rng() }),
+			}),
+			kind: "rift",
+			lengthKm:
+				MATH.within({ range: R.branchKm, at: rng() ** 1.6 }) * (1 - 0.4 * t),
+			halfKm: R.halfKm[1],
+			floorKm,
+			leadKm: 0,
+			depth: 1,
+		})
+	})
 }
 
 function uphill({ site, from, field }: UphillParams): Walker {
@@ -217,6 +285,20 @@ function uphill({ site, from, field }: UphillParams): Walker {
 		to = at
 	}
 	return { at: from, along: WALKS.toward({ from, to }) }
+}
+
+function openRoot(site: CrackSite): Walker | null {
+	const { rng, ground, regionAt, shore } = site
+	for (let i = 0; i < C.creek.tries; i++) {
+		const root = uphill({
+			site,
+			from: shore[Math.floor(rng() * shore.length)],
+			field: ground.inlandKm,
+		})
+		const sea = behind({ ...root, km: C.creek.seaAtKm }).at
+		if (ground.inlandKm[regionAt(sea)] < -0.4 * C.creek.seaAtKm) return root
+	}
+	return null
 }
 
 function seedValleys({ site, landCoverage }: SeedValleysParams): void {
@@ -257,6 +339,7 @@ function seedValleys({ site, landCoverage }: SeedValleysParams): void {
 				lengthKm: MATH.within({ range: C.valley.lengthKm, at: rng() }),
 				halfKm: C.valley.halfKm,
 				floorKm: C.valley.rootKm,
+				leadKm: 0,
 				depth: C.fork.depth,
 			})
 			grown++
@@ -267,20 +350,21 @@ function seedValleys({ site, landCoverage }: SeedValleysParams): void {
 		shore.length,
 		Math.round(C.creek.perShare * Math.min(landCoverage, 1 - landCoverage)),
 	)
-	for (let i = 0; i < creeks; i++)
+	for (let i = 0; i < creeks; i++) {
+		const root = openRoot(site)
+		if (!root) continue
 		growFork({
 			site,
-			start: uphill({
-				site,
-				from: shore[Math.floor(rng() * shore.length)],
-				field: inlandKm,
-			}),
+			start: behind({ ...root, km: C.creek.leadKm }),
 			kind: "valley",
-			lengthKm: MATH.within({ range: C.creek.lengthKm, at: rng() }),
+			lengthKm:
+				C.creek.leadKm + MATH.within({ range: C.creek.lengthKm, at: rng() }),
 			halfKm: C.creek.halfKm,
 			floorKm: C.creek.rootKm,
+			leadKm: C.creek.leadKm,
 			depth: 1,
 		})
+	}
 }
 
 function plan({
@@ -318,13 +402,19 @@ function carve({ mesh, heightKm, cracks }: CarveCracksParams): CarvedCracks {
 	const edgeKm = DISCS.meshEdgeKm(n)
 	const cut = new Float32Array(n)
 	const floor = new Float32Array(n)
+	const touched = new Uint8Array(n)
 	const marks: CarvedCracks = {
+		touched,
 		rift: new Uint8Array(n),
 		valley: new Uint8Array(n),
 	}
 	for (const { at, halfKm, floorKm, kind } of cracks) {
 		const half = Math.max(halfKm, C.minHalfEdges * edgeKm)
 		const region = nearest(at)
+		cut[region] = 1
+		floor[region] = touched[region] ? Math.min(floor[region], floorKm) : floorKm
+		touched[region] = 1
+		marks[kind][region] = 1
 		for (const { region: r } of DISCS.gather({
 			mesh,
 			region,
@@ -336,6 +426,7 @@ function carve({ mesh, heightKm, cracks }: CarveCracksParams): CarvedCracks {
 			})
 			const share = 1 - MATH.smoothstep({ edge0: 0.55, edge1: 1, x: km / half })
 			if (share <= 0) continue
+			touched[r] = 1
 			if (share > cut[r]) {
 				cut[r] = share
 				floor[r] = floorKm

@@ -13,9 +13,9 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 1. **Shoreline** (`geography/stagnant-lid/ground`). Land, or the seas when more than half the globe is land, is drawn with the swells of `geography/lid/swells` from its own seed streams. There are 1 to 8 of them, 3 by default. Round bites of 120 to 520 km radius are then taken out along the shore, which gives it a scalloped edge.
 2. **Bulges** (`bulges`). Two or three on a default world, each placed on the land point with the most room, up to 2,600 km in reach. Later ones are smaller than the first. A bulge is a flat-topped rise of 0.7 to 1.35 km that carries one to four broad shields. The two middle shields of a large bulge stand side by side; the others stand near its edge.
 3. **Plains and uplands** (also `ground`). 42% of the land is upland, about 0.9 km above plains that lie near 0.5 km. Which land is upland depends on distance from the sea, noise and the bulges.
-4. **Rifts and valleys** (`cracks`). One rift for each of the three largest bulges runs from the shore past the side of the bulge and beyond it, kept clear of the shields. Its floor climbs from 0.5 km below the sea to 0.5 km above it, so its seaward part is flooded. Cracks fork off both sides. Smaller branching valleys climb from the plains into the uplands and from the shore into the land.
+4. **Rifts and valleys** (`cracks`). One rift for each of the three largest bulges runs from the sea past the side of the bulge and beyond it, kept clear of the shields. It starts 700 km out from a shore with open sea behind it, heads away from the coast rather than along it, and narrows inland from a wide mouth. Its floor climbs from 0.5 km below the sea to 0.5 km above it, so its seaward part is flooded. Where no such shore is in reach the rift is a dry valley with its floor above the sea. Cracks fork off both sides. Smaller branching valleys climb from the plains into the uplands and from the shore into the land.
 5. **Impacts** (`geography/young/impacts`). 420 tries at a crater of 240 to 1,500 km, all worn: a nearly level floor and a rim with gaps. Three quarters of those in the sea are left out, and none lands on a bulge.
-6. **After erosion** (`scar` in the pipeline). Craters are stamped, then rifts and valleys cut. The whole ground is then raised or lowered by one amount so that the land is the share asked for, river valleys one cell wide that this would drown are kept dry, and hollows on land are filled to their lowest outlet. Without the filling, 2 to 4% of the land was small lakes; with it, 1% or less.
+6. **After erosion** (`scar` in the pipeline). Craters are stamped, then rifts and valleys cut. The whole ground is then raised or lowered by one amount so that the land is the share asked for, river valleys one cell wide that this would drown are kept dry, any part of a rift or valley that lies below the sea without reaching it is raised to a dry floor, and hollows on land are filled to their lowest outlet. Without the filling, 2 to 4% of the land was small lakes; with it, 1% or less.
 7. **Crust** (`crust`). Bulges are basalt. Uplands are old craton that reads as shield granite and greenstone. Plains are the same craton under 1.5 km of sediment, with scattered lava plains. Rifts are flagged as failed rifts for the mineral deposits.
 8. **Volcanoes** (`vents`). One on each shield, sometimes two: 3 to 9 on the worlds checked. There are none elsewhere.
 
@@ -43,9 +43,10 @@ All are in `geography/stagnant-lid/stagnant-config`. They were tuned by eye agai
 
 ## Limits
 
+- On 32 worlds at 30% and 85% land no flooded rift is cut off from the sea. With Sea Level at its lowest a rift can still end up behind a dried shelf: 1 of the 13 flooded ones on 8 worlds.
 - The drawing is about 85% land. At the default 30% the same forms stand on two or three continents in a wide sea.
 - The history simulation, climate and air are those of a mature world.
 
 ## Checks
 
-`src/test/tectonics/stagnant-lid-world.smoke.test.ts`: land share at several coverages, the features present and absent, few volcanoes and all of them high, few lakes, rocks, settlement, no plates or earthquakes, and the same world twice for one seed whatever the plate count.
+`src/test/tectonics/stagnant-lid-world.smoke.test.ts`: land share at several coverages, the features present and absent, few volcanoes and all of them high, few lakes, flooded rifts that reach the sea, rocks, settlement, no plates or earthquakes, and the same world twice for one seed whatever the plate count.

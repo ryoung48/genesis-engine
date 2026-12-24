@@ -35,6 +35,7 @@ export interface GrowForkParams {
 	lengthKm: number
 	halfKm: number
 	floorKm: number
+	leadKm: number
 	depth: number
 }
 
@@ -44,9 +45,14 @@ export interface CutRiftParams {
 }
 
 export interface RiftRoute {
-	start: Vec3
+	walker: Walker
 	gate: Vec3
+	opens: boolean
 	score: number
+}
+
+export interface TraceRiftParams extends CutRiftParams {
+	route: RiftRoute
 }
 
 export interface ShieldGapParams {
@@ -72,6 +78,7 @@ export interface CarveCracksParams {
 }
 
 export interface CarvedCracks {
+	touched: Uint8Array
 	rift: Uint8Array
 	valley: Uint8Array
 }
