@@ -48,8 +48,7 @@ function placeIslands({
 		})
 		const share = 0.25 * (radiusKm / SWELLS.earthKm) ** 2
 		if (used + share > budget) continue
-		const region = nearest(at)
-		if (inlandKm[region] > -radiusKm - ISLANDS.clearKm) continue
+		if (inlandKm[nearest(at)] > -radiusKm - ISLANDS.clearKm) continue
 		if (
 			islands.some(
 				(other) =>
@@ -59,7 +58,7 @@ function placeIslands({
 		)
 			continue
 		used += share
-		islands.push({ at, region, radiusKm })
+		islands.push({ at, radiusKm })
 	}
 	return islands
 }
@@ -138,7 +137,6 @@ function placeDomes({
 			(reachKm - DOMES.reachKm[0]) / (DOMES.reachKm[1] - DOMES.reachKm[0])
 		domes.push({
 			at: VEC3.at({ xyz: mesh.r_xyz, cell: region }),
-			region,
 			...shape(),
 			reachKm,
 			peakKm:
@@ -149,9 +147,8 @@ function placeDomes({
 	}
 	return [
 		...domes,
-		...islands.map(({ at, region, radiusKm }) => ({
+		...islands.map(({ at, radiusKm }) => ({
 			at,
-			region,
 			...shape(),
 			reachKm: DOMES.islandReach * radiusKm,
 			peakKm: MATH.within({

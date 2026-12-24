@@ -11,7 +11,6 @@ export interface UplandsParams extends LandShape {
 
 export interface Dome {
 	at: Vec3
-	region: number
 	axis: Vec3
 	stretch: number
 	reachKm: number
@@ -21,7 +20,6 @@ export interface Dome {
 
 export interface Island {
 	at: Vec3
-	region: number
 	radiusKm: number
 }
 
