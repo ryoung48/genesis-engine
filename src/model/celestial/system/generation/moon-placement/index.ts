@@ -22,7 +22,7 @@ function place(params: MoonPlacementInput): MoonPlacementResult {
 		starAgeGyr: params.starAgeGyr,
 	})
 	return moons
-		.map((moon, moonIdx) => {
+		.map((moon, moonIdx): MoonBody | null => {
 			const moonEnvironment = ENVIRONMENT.buildMoonEnvironment({
 				rng: params.rng,
 				diameterKm: moon.diameterKm,
@@ -40,6 +40,7 @@ function place(params: MoonPlacementInput): MoonPlacementResult {
 				starAgeGyr: params.starAgeGyr,
 			})
 			const moonTideLock = PLANET.rollMoonTideLock({
+				withTrace: params.withTrace,
 				rng: params.rng,
 				sizeClass: moonEnvironment.sizeClass,
 				eccentricity: moon.eccentricity,
@@ -58,21 +59,38 @@ function place(params: MoonPlacementInput): MoonPlacementResult {
 						sizeClass: moonEnvironment.sizeClass,
 					}),
 			})
-			return ENVIRONMENT.enforceMoonTidalSafety({
+			const eccentricity = ENVIRONMENT.rollSafeMoonEccentricity({
 				rng: params.rng,
 				parentMassKg: params.massKg,
 				parentDiameterKm: params.diameterKm,
-				moon: {
-					...moon,
-					...moonEnvironment,
-					impactZone: params.impactZone,
-					siderealDayHours: moonTideLock.siderealDayHours,
-					axialTiltDeg: moonTideLock.axialTiltDeg,
-					eccentricity: moonTideLock.eccentricity,
-					tideLockTrace: moonTideLock.trace,
-					name: params.nameBody(`${params.moonSlotName}-moon-${moonIdx}`),
-				},
+				moon,
+				densityEarthRelative: moonEnvironment.density?.earthRelative ?? 0,
+				eccentricity: moonTideLock.eccentricity,
 			})
+			if (eccentricity === null) return null
+			const { siderealDayHours } = moonTideLock
+			const { orbitalPeriodDays } = moon
+			const tideLock = MOON.deriveParentTideLock({
+				siderealDayHours,
+				orbitalPeriodDays,
+				parentIdx: params.parentIdx,
+			})
+			return {
+				...moon,
+				...moonEnvironment,
+				impactZone: params.impactZone,
+				siderealDayHours,
+				axialTiltDeg: moonTideLock.axialTiltDeg,
+				eccentricity,
+				tideLock,
+				tideLockStatus: PLANET.deriveTideLockStatus({
+					siderealDayHours,
+					orbitalPeriodDays,
+					tideLock,
+				}),
+				tideLockTrace: moonTideLock.trace,
+				name: params.nameBody(`${params.moonSlotName}-moon-${moonIdx}`),
+			}
 		})
 		.filter((moon): moon is MoonBody => moon !== null)
 }

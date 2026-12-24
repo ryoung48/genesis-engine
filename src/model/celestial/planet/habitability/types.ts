@@ -6,6 +6,7 @@ import type {
 export type { BiosphereProfile as HabitabilityProfile }
 
 export interface HabitabilityInput {
+	withTrace: boolean
 	sizeClass: number
 	// [JUSTIFICATION] Vacuum bodies carry no profile; absent counts as code 0.
 	atmosphere?: AtmosphereProfile | null

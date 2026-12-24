@@ -17,8 +17,8 @@ import type {
 	SectorPriorityParams,
 	SectorState,
 	SeedAnchorsParams,
-	SystemsWithinReachParams,
 } from "@/model/celestial/galaxy/sectors/types"
+import { DistanceHeap } from "@/model/shared/min-heap"
 import { RNG } from "@/model/shared/random/rng"
 
 const MAX_LANES = 4
@@ -33,23 +33,21 @@ function colonyAtSystem({
 	)
 }
 
-function distances({
+// Lanes from the start to every system in reach, nearest first.
+function reachable({
 	start,
 	empireId,
 	ownership,
 	laneAdjOffset,
 	laneAdjList,
 	allowed,
-}: SectorDistancesParams): Int8Array {
-	const distance = new Int8Array(ownership.length).fill(-1)
+}: SectorDistancesParams): Map<number, number> {
+	const distance = new Map<number, number>()
 	if (start < 0 || ownership[start] !== empireId || !allowed(start))
 		return distance
-	const queue = [start]
-	distance[start] = 0
-	for (let head = 0; head < queue.length; head++) {
-		const systemId = queue[head]!
-		const nextDistance = distance[systemId]! + 1
-		if (nextDistance > MAX_LANES) continue
+	distance.set(start, 0)
+	for (const [systemId, lanes] of distance) {
+		if (lanes === MAX_LANES) break
 		for (
 			let edge = laneAdjOffset[systemId]!;
 			edge < laneAdjOffset[systemId + 1]!;
@@ -57,46 +55,15 @@ function distances({
 		) {
 			const neighbor = laneAdjList[edge]!
 			if (
-				distance[neighbor] >= 0 ||
+				distance.has(neighbor) ||
 				ownership[neighbor] !== empireId ||
 				!allowed(neighbor)
 			)
 				continue
-			distance[neighbor] = nextDistance
-			queue.push(neighbor)
+			distance.set(neighbor, lanes + 1)
 		}
 	}
 	return distance
-}
-
-function systemsWithinReach({
-	start,
-	ownership,
-	laneAdjOffset,
-	laneAdjList,
-}: SystemsWithinReachParams): number[] {
-	if (ownership[start]! < 0) return []
-	const systems = [start]
-	const seen = new Set(systems)
-	let ringStart = 0
-	for (let distance = 1; distance <= MAX_LANES; distance++) {
-		const ringEnd = systems.length
-		for (; ringStart < ringEnd; ringStart++) {
-			const systemId = systems[ringStart]!
-			for (
-				let edge = laneAdjOffset[systemId]!;
-				edge < laneAdjOffset[systemId + 1]!;
-				edge++
-			) {
-				const neighbor = laneAdjList[edge]!
-				if (ownership[neighbor] !== ownership[start] || seen.has(neighbor))
-					continue
-				seen.add(neighbor)
-				systems.push(neighbor)
-			}
-		}
-	}
-	return systems
 }
 
 function seedAnchors({
@@ -114,8 +81,19 @@ function seedAnchors({
 	const order = RNG.createRng({ seed: seed ^ 0x5ec70f }).shuffle(
 		Array.from({ length: ownership.length }, (_, systemId) => systemId),
 	)
-	const reach = Array.from(ownership, (_, start) =>
-		systemsWithinReach({ start, ownership, laneAdjOffset, laneAdjList }),
+	const reach = Array.from(ownership, (empireId, start) =>
+		empireId < 0
+			? []
+			: Array.from(
+					reachable({
+						start,
+						empireId,
+						ownership,
+						laneAdjOffset,
+						laneAdjList,
+						allowed: () => true,
+					}).keys(),
+				),
 	)
 	const uncovered = Int32Array.from(reach, (systems) => systems.length)
 	const nearest = new Int32Array(ownership.length).fill(-1)
@@ -153,36 +131,40 @@ function seedAnchors({
 		order.filter((systemId) => colonyBySystem.has(systemId)),
 		order,
 	]
-	for (const systems of candidates)
-		for (;;) {
-			let bestSystem = -1
-			let bestCoverage = -1
-			let bestDistance = -1
-			for (const systemId of systems) {
-				if (ownership[systemId]! < 0 || coverage[systemId]! > 0) continue
-				const candidateDistance =
-					nearest[systemId]! < 0 ? Infinity : nearest[systemId]!
-				if (
-					uncovered[systemId]! > bestCoverage ||
-					(uncovered[systemId] === bestCoverage &&
-						candidateDistance > bestDistance)
-				) {
-					bestSystem = systemId
-					bestDistance = candidateDistance
-					bestCoverage = uncovered[systemId]!
-				}
+	const farthest = ownership.length
+	// Most uncovered systems first, then farthest from an anchor.
+	const priority = (systemId: number) =>
+		uncovered[systemId]! * (farthest + 1) +
+		(nearest[systemId]! < 0 ? farthest : nearest[systemId]!)
+	for (const systems of candidates) {
+		// Priorities only fall as anchors are added, so an entry whose priority
+		// has not changed since it was queued is still the best.
+		const queue = new DistanceHeap()
+		const rank = (index: number) =>
+			index - priority(systems[index]!) * systems.length
+		systems.forEach((systemId, index) => {
+			if (ownership[systemId]! >= 0) queue.push(rank(index), index)
+		})
+		while (queue.size > 0) {
+			const queuedRank = queue.key
+			const index = queue.pop()
+			const systemId = systems[index]!
+			if (coverage[systemId]! > 0) continue
+			if (rank(index) !== queuedRank) {
+				queue.push(rank(index), index)
+				continue
 			}
-			if (bestSystem < 0) break
 			anchors.push(
-				colonyBySystem.get(bestSystem) ?? {
+				colonyBySystem.get(systemId) ?? {
 					id: provisionalId++,
-					empireId: ownership[bestSystem]!,
-					systemId: bestSystem,
+					empireId: ownership[systemId]!,
+					systemId,
 					provisional: true,
 				},
 			)
-			addAnchor(bestSystem)
+			addAnchor(systemId)
 		}
+	}
 	const retained = new Uint8Array(anchors.length).fill(1)
 	for (
 		let index = anchors.length - 1;
@@ -211,17 +193,15 @@ function expand({
 	laneAdjOffset,
 	laneAdjList,
 }: ExpandSectorsParams): void {
+	const colonyById = new Map(colonies.map((colony) => [colony.id, colony]))
 	const ordered = [...sectors].sort((sector, other) =>
 		sectorPriority({ sector, other }),
 	)
 	for (let distance = 1; distance <= MAX_LANES; distance++) {
 		const claims = new Map<number, Sector>()
 		for (const sector of ordered) {
-			const capital = colonies.find(
-				(colony) => colony.id === sector.capitalColonyId,
-			)!
-			const reachable = distances({
-				start: capital.systemId,
+			const reached = reachable({
+				start: colonyById.get(sector.capitalColonyId)!.systemId,
 				empireId: sector.empireId,
 				ownership,
 				laneAdjOffset,
@@ -229,9 +209,8 @@ function expand({
 				allowed: (systemId) =>
 					assignment[systemId] === sector.id || assignment[systemId] === -1,
 			})
-			for (let systemId = 0; systemId < assignment.length; systemId++) {
-				if (assignment[systemId] !== -1 || reachable[systemId] !== distance)
-					continue
+			for (const [systemId, lanes] of reached) {
+				if (assignment[systemId] !== -1 || lanes !== distance) continue
 				if (!claims.has(systemId)) claims.set(systemId, sector)
 			}
 		}
@@ -264,22 +243,24 @@ function rebuild({
 	const colonies = state.colonies.filter(
 		(colony) => ownership[colony.systemId] === colony.empireId,
 	)
+	const colonyById = new Map(colonies.map((colony) => [colony.id, colony]))
+	const colonyBySystem = new Map(
+		colonies.map((colony) => [colony.systemId, colony]),
+	)
+	const settledEmpires = new Set(colonies.map((colony) => colony.empireId))
+	const previousCores = new Map(
+		state.sectors
+			.filter((sector) => sector.core)
+			.map((sector) => [sector.empireId, sector]),
+	)
 	const sectors: Sector[] = []
 	let nextSectorId = state.nextSectorId
 	for (let empireId = 0; empireId < empireCapitals.length; empireId++) {
-		const empireColonies = colonies.filter(
-			(colony) => colony.empireId === empireId,
-		)
-		if (empireColonies.length === 0) continue
-		const capital = colonyAtSystem({
-			colonies,
-			empireId,
-			systemId: empireCapitals[empireId]!,
-		})
-		if (!capital) throw new Error(`Empire ${empireId} has no capital colony`)
-		const previous = state.sectors.find(
-			(sector) => sector.empireId === empireId && sector.core,
-		)
+		if (!settledEmpires.has(empireId)) continue
+		const capital = colonyBySystem.get(empireCapitals[empireId]!)
+		if (capital?.empireId !== empireId)
+			throw new Error(`Empire ${empireId} has no capital colony`)
+		const previous = previousCores.get(empireId)
 		sectors.push(
 			previous
 				? { ...previous, capitalColonyId: capital.id }
@@ -294,14 +275,8 @@ function rebuild({
 	}
 	const usedCapitals = new Set(sectors.map((sector) => sector.capitalColonyId))
 	for (const sector of state.sectors) {
-		if (
-			sector.core ||
-			!sectors.some((core) => core.empireId === sector.empireId)
-		)
-			continue
-		const capital = colonies.find(
-			(colony) => colony.id === sector.capitalColonyId,
-		)
+		if (sector.core || !settledEmpires.has(sector.empireId)) continue
+		const capital = colonyById.get(sector.capitalColonyId)
 		const replacement =
 			capital?.empireId === sector.empireId && !usedCapitals.has(capital.id)
 				? capital
@@ -321,15 +296,13 @@ function rebuild({
 	const assignment = new Int32Array(ownership.length).fill(-1)
 	const reservedCapitals = new Map(
 		sectors.map((sector) => [
-			colonies.find((colony) => colony.id === sector.capitalColonyId)!.systemId,
+			colonyById.get(sector.capitalColonyId)!.systemId,
 			sector.id,
 		]),
 	)
 	for (const sector of sectors) {
-		const capital = colonies.find(
-			(colony) => colony.id === sector.capitalColonyId,
-		)!
-		const retained = distances({
+		const capital = colonyById.get(sector.capitalColonyId)!
+		const retained = reachable({
 			start: capital.systemId,
 			empireId: sector.empireId,
 			ownership,
@@ -341,9 +314,7 @@ function rebuild({
 				(state.assignment[systemId] === sector.id ||
 					systemId === capital.systemId),
 		})
-		for (let systemId = 0; systemId < assignment.length; systemId++) {
-			if (retained[systemId] >= 0) assignment[systemId] = sector.id
-		}
+		for (const systemId of retained.keys()) assignment[systemId] = sector.id
 	}
 	for (const [systemId, sectorId] of reservedCapitals) {
 		assignment[systemId] = sectorId
@@ -363,7 +334,7 @@ function rebuild({
 		let bestSystems = -1
 		for (const colony of colonies) {
 			if (assignment[colony.systemId] !== -1) continue
-			const reachable = distances({
+			const reached = reachable({
 				start: colony.systemId,
 				empireId: colony.empireId,
 				ownership,
@@ -371,12 +342,11 @@ function rebuild({
 				laneAdjList,
 				allowed: (systemId) => assignment[systemId] === -1,
 			})
+			const systemCount = reached.size
 			let colonyCount = 0
-			let systemCount = 0
-			for (const other of colonies) {
-				if (reachable[other.systemId] >= 0) colonyCount++
+			for (const systemId of reached.keys()) {
+				if (colonyBySystem.has(systemId)) colonyCount++
 			}
-			for (const distance of reachable) if (distance >= 0) systemCount++
 			if (
 				colonyCount > bestColonies ||
 				(colonyCount === bestColonies && systemCount > bestSystems) ||

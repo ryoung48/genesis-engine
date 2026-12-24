@@ -4,6 +4,7 @@ import type {
 	GalaxyTopologyParams,
 	LaneGraphParams,
 } from "@/model/celestial/galaxy/topology/types"
+import { DistanceHeap } from "@/model/shared/min-heap"
 import { RNG } from "@/model/shared/random/rng"
 
 /**
@@ -120,43 +121,6 @@ function segmentCrossesCircle({
 	return (t1 >= 0 && t1 <= 1) || (t2 >= 0 && t2 <= 1) || (t1 < 0 && t2 > 1)
 }
 
-/** Ordered-by-weight candidate-edge queue used by Prim's MST below. Kept as
- * a plain array + linear scan (candidate counts here are in the low
- * thousands at most) rather than a binary heap class, per this repo's
- * "avoid classes" convention. */
-function makeCandidateQueue() {
-	const weights: number[] = []
-	const froms: number[] = []
-	const tos: number[] = []
-
-	return {
-		get length() {
-			return weights.length
-		},
-		push(from: number, to: number, weight: number): void {
-			weights.push(weight)
-			froms.push(from)
-			tos.push(to)
-		},
-		popLowest(): { from: number; to: number } {
-			let best = 0
-			for (let i = 1; i < weights.length; i++) {
-				if (weights[i]! < weights[best]!) best = i
-			}
-			const from = froms[best]!
-			const to = tos[best]!
-			const last = weights.length - 1
-			weights[best] = weights[last]!
-			froms[best] = froms[last]!
-			tos[best] = tos[last]!
-			weights.pop()
-			froms.pop()
-			tos.pop()
-			return { from, to }
-		},
-	}
-}
-
 /**
  * Prim's MST over the packed (non-edge) systems using the Delaunay CSR
  * adjacency, with edge weights drawn from the seeded RNG rather than
@@ -207,18 +171,27 @@ function buildHyperlanes({
 	const visited = new Uint8Array(numSystems)
 	const laneBuffer: number[] = []
 	const rejectBuffer: Array<[number, number]> = []
-	const queue = makeCandidateQueue()
+	// Lane candidates are adjList positions; laneStart is the system each leaves.
+	const queue = new DistanceHeap()
+	const laneStart = new Int32Array(adjList.length)
+	const queueLanes = (from: number) => {
+		for (let j = adjOffset[from]!; j < adjOffset[from + 1]!; j++) {
+			const nb = adjList[j]!
+			if (visited[nb] || r_edge[nb]) continue
+			laneStart[j] = from
+			queue.push(rng.random(), j)
+		}
+	}
 
 	visited[startIdx] = 1
 	let visitedCount = 1
 
-	for (let j = adjOffset[startIdx]!; j < adjOffset[startIdx + 1]!; j++) {
-		const nb = adjList[j]!
-		if (!r_edge[nb]) queue.push(startIdx, nb, rng.random())
-	}
+	queueLanes(startIdx)
 
-	while (visitedCount < nonEdgeCount && queue.length > 0) {
-		const { from: a, to: b } = queue.popLowest()
+	while (visitedCount < nonEdgeCount && queue.size > 0) {
+		const lane = queue.pop()
+		const a = laneStart[lane]!
+		const b = adjList[lane]!
 		if (visited[b] || crosses(a, b)) {
 			rejectBuffer.push([a, b])
 			continue
@@ -226,11 +199,7 @@ function buildHyperlanes({
 		visited[b] = 1
 		visitedCount++
 		laneBuffer.push(a, b)
-
-		for (let j = adjOffset[b]!; j < adjOffset[b + 1]!; j++) {
-			const nb = adjList[j]!
-			if (!visited[nb] && !r_edge[nb]) queue.push(b, nb, rng.random())
-		}
+		queueLanes(b)
 	}
 
 	const safeRejects = rejectBuffer.filter(([a, b]) => !crosses(a, b))

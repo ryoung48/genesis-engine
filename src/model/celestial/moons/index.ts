@@ -7,6 +7,7 @@ import {
 	type GenerateMoonsInput,
 	type MoonBody,
 	type MoonOrbitRange,
+	type ParentTideLockInput,
 	type PendingMoon,
 	type PlaceMoonOrbitsInput,
 	type RollDieInput,
@@ -17,6 +18,7 @@ import {
 	type RollMoonSizeClassInput,
 } from "@/model/celestial/moons/types"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
+import type { TideLock } from "@/model/celestial/orbit-body/types"
 // A moon is exactly as "terrestrial" as any planet for density purposes
 // (book: "These tables are suitable for terrestrial worlds from Size S to
 // Size F") -- reused directly rather than duplicated, so the two can never
@@ -249,8 +251,7 @@ export const MOON = {
 		return ORBIT_BODY.estimateRockySizeClassFromDiameterKm(diameterKm)
 	},
 
-	// Stamps each moon's tideLock now that its parent's SystemBody idx is known
-	// (moons are generated/rolled before that idx is assigned). "Locked" is read
+	// "Locked" is read
 	// off siderealDayHours ≈ orbitalPeriodDays × HOURS_PER_DAY, which is how the lock roll
 	// (rollMoonSiderealDayHours, or a preset's ported real rotation period) is
 	// already expressed -- this just makes that fact explicit as data instead of
@@ -260,18 +261,28 @@ export const MOON = {
 	// doesn't always round-trip exactly (e.g. Callisto's 400.54 comes back as
 	// 400.5400000000001), which previously made an actually-locked moon read as
 	// unlocked.
+	deriveParentTideLock({
+		siderealDayHours,
+		orbitalPeriodDays,
+		parentIdx,
+	}: ParentTideLockInput): TideLock | null {
+		return Math.abs(siderealDayHours - orbitalPeriodDays * TIME.hoursPerDay) <
+			TIDE_LOCK_TOLERANCE_HOURS
+			? { type: "planet", target: parentIdx }
+			: null
+	},
+
 	attachParentTideLocks({
 		moons,
 		parentIdx,
 	}: AttachParentTideLocksInput): MoonBody[] {
 		return moons.map((moon) => ({
 			...moon,
-			tideLock:
-				Math.abs(
-					moon.siderealDayHours - moon.orbitalPeriodDays * TIME.hoursPerDay,
-				) < TIDE_LOCK_TOLERANCE_HOURS
-					? { type: "planet", target: parentIdx }
-					: null,
+			tideLock: MOON.deriveParentTideLock({
+				siderealDayHours: moon.siderealDayHours,
+				orbitalPeriodDays: moon.orbitalPeriodDays,
+				parentIdx,
+			}),
 		}))
 	},
 

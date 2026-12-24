@@ -421,6 +421,8 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		: STAR.defaultSpectralClass
 	const starSubtype =
 		hostStar?.subtype ?? params.starSubtype ?? STAR.defaultStarSubtype
+	// Packed worlds keep only numbers, so nothing would read the explanations.
+	const withTrace = params.onSettled === undefined
 	const solBodies = SOL_SEED_BODIES.generate(params)
 	if (solBodies) return solBodies
 	const rng = RNG.createRng({ seed })
@@ -833,19 +835,10 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 				// mainWorldMode !== "procedural" -- impactZone is a galaxy-generation
 				// concept (giant/white-dwarf host stars) that never applies there.
 				impactZone: false,
-			})
-			const moonsWithTideLocks = MOON.attachParentTideLocks({
-				moons: rolledMoons,
 				parentIdx: -1,
-			}).map((moon) => ({
-				...moon,
-				tideLockStatus: PLANET.deriveTideLockStatus({
-					siderealDayHours: moon.siderealDayHours,
-					orbitalPeriodDays: moon.orbitalPeriodDays,
-					tideLock: moon.tideLock,
-				}),
-			}))
-			return { ...builtMainWorld, moons: moonsWithTideLocks }
+				withTrace,
+			})
+			return { ...builtMainWorld, moons: rolledMoons }
 		}
 		// True only for the reserved deviation-0 slot in "gas-giant-moon" mode --
 		// this slot becomes a normally-rolled jovian instead of a literal Earth
@@ -1254,6 +1247,12 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 			? Math.max(1, rolledMoonCount)
 			: rolledMoonCount
 		const moonSlotName = `orbit-${siblingIdx}`
+		// A proto-wrapped slot's real content isn't the top-level body returned
+		// for this slot position (the wrapping belt is, see the isProtoSlot
+		// branch at the end of this callback) -- it's appended to
+		// youthAppendages afterward, so its idx must anticipate that final
+		// position instead of this slot's own position.
+		const idx = isProtoSlot ? slots.length + youthAppendages.length : siblingIdx
 		let moons = MOON_PLACEMENT.place({
 			rng,
 			moonCount,
@@ -1272,8 +1271,10 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 			moonSlotName,
 			nameBody,
 			impactZone,
+			parentIdx: idx,
+			withTrace,
 		})
-		// enforceMoonTidalSafety can drop a rolled moon entirely -- retry with a
+		// rollSafeMoonEccentricity can drop a rolled moon entirely -- retry with a
 		// larger count so the gas-giant-moon slot always has one to promote.
 		if (isGasGiantMainWorld) {
 			let attempts = 0
@@ -1297,42 +1298,27 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 					moonSlotName,
 					nameBody,
 					impactZone,
+					parentIdx: idx,
+					withTrace,
 				})
 			}
 		}
-		// A proto-wrapped slot's real content isn't the top-level body returned
-		// for this slot position (the wrapping belt is, see the isProtoSlot
-		// branch at the end of this callback) -- it's appended to
-		// youthAppendages afterward, so its idx must anticipate that final
-		// position instead of this slot's own position.
-		const idx = isProtoSlot ? slots.length + youthAppendages.length : siblingIdx
-		const moonsWithTideLocks = MOON.attachParentTideLocks({
-			moons,
-			parentIdx: idx,
-		}).map((moon) => ({
-			...moon,
-			tideLockStatus: PLANET.deriveTideLockStatus({
-				siderealDayHours: moon.siderealDayHours,
-				orbitalPeriodDays: moon.orbitalPeriodDays,
-				tideLock: moon.tideLock,
-			}),
-		}))
 		// Promote the largest rolled moon into the main world -- everything else
 		// about the gas giant's moon system stays exactly as rolled.
 		const finalMoons = isGasGiantMainWorld
 			? (() => {
-					const promoteIdx = moonsWithTideLocks.reduce(
+					const promoteIdx = moons.reduce(
 						(bestIdx, m, j, arr) =>
 							m.diameterKm > arr[bestIdx]!.diameterKm ? j : bestIdx,
 						0,
 					)
-					return moonsWithTideLocks.map((moon, i) =>
+					return moons.map((moon, i) =>
 						i === promoteIdx
 							? promoteMoonToMainWorld({ moon, rng, nameBody })
 							: moon,
 					)
 				})()
-			: moonsWithTideLocks
+			: moons
 		const environment = isHomeworld
 			? ENVIRONMENT.buildForcedClassificationEnvironment({
 					rng,
@@ -1383,6 +1369,7 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		// silently override that.
 		if (group !== "asteroid belt" && !isGasGiantMainWorld) {
 			const tideLockResult = PLANET.rollPlanetTideLock({
+				withTrace,
 				rng,
 				sizeClass,
 				eccentricity,
@@ -1393,7 +1380,7 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 				orbitalDistanceAU,
 				orbitalPeriodDays,
 				baseSiderealDayHours: siderealDayHours,
-				moons: moonsWithTideLocks,
+				moons: moons,
 				planetDiameterKm: diameterKm,
 				// A capital homeworld still rolls for tide lock, but `homeworld`
 				// forces a dm-0 "broke" reroll on any full 1:1 lock -- so a full
@@ -2030,7 +2017,7 @@ function generateSystemBodies(params: BodyGenerationParams): SystemBody[] {
 		...seismologyContext,
 	}
 	if (!params.onSettled) return PLANET.applySystemSeismology(seismologyInput)
-	params.onSettled(PLANET.settleSystem(seismologyInput))
+	params.onSettled(PLANET.settleSystem({ ...seismologyInput, withTrace }))
 	return seismologyInput.bodies
 }
 

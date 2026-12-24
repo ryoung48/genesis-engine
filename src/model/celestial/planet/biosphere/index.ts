@@ -29,18 +29,21 @@ function get(params: BiosphereInput): BiosphereResult {
 		impactZone,
 		isMainWorld,
 		asteroidImpacts,
+		withTrace,
 	} = params
 	const atmosphere = params.atmosphere ?? VACUUM_ATMOSPHERE
 	const hydrosphereCode = params.hydrosphereCode ?? 0
 
 	let modifier = 0
 	const base = DICE.roll2d6(rng) - 2
-	const trace: TemperatureTraceEntry[] = [
-		{ value: base, description: "base roll (2d6)" },
-	]
+	const trace: TemperatureTraceEntry[] = []
+	const note = (value: number, description: string) => {
+		if (withTrace) trace.push({ value, description })
+	}
+	note(base, "base roll (2d6)")
 	const add = (value: number, description: string) => {
 		modifier += value
-		trace.push({ value, description })
+		note(value, description)
 	}
 
 	// Atmosphere modifiers
@@ -91,7 +94,7 @@ function get(params: BiosphereInput): BiosphereResult {
 
 	if (value > 10) {
 		const collapse = rng.randint(0, 8)
-		trace.push({ value: -(value - collapse), description: "rare sapience" })
+		note(-(value - collapse), "rare sapience")
 		value = collapse
 	}
 
@@ -105,10 +108,10 @@ function get(params: BiosphereInput): BiosphereResult {
 		value <= 0 &&
 		atmosphere.hazards?.some((hazard) => hazard.kind === "biologic")
 	) {
-		trace.push({ value: 1 - value, description: "biologic hazard" })
+		note(1 - value, "biologic hazard")
 		value = 1
 	} else if (value <= 0 && oxygenHazard) {
-		trace.push({ value: 1 - value, description: "oxygen hazard" })
+		note(1 - value, "oxygen hazard")
 		value = 1
 	}
 
@@ -128,21 +131,18 @@ function get(params: BiosphereInput): BiosphereResult {
 			type: "exotic",
 			breathable: false,
 		}
-		trace.push({ value: 0, description: "breathable converted to exotic" })
+		note(0, "breathable converted to exotic")
 	}
 
 	if (!(atmosphere.code >= 2 && atmosphere.code <= 9) && value >= 9) {
 		const collapse = rng.randint(2, 8)
-		trace.push({
-			value: -(value - collapse),
-			description: "biosphere collapse",
-		})
+		note(-(value - collapse), "biosphere collapse")
 		value = collapse
 	}
 
 	if (value >= 10 && rng.random() > 0.8) {
 		const collapse = rng.randint(2, 8)
-		trace.push({ value: -(value - collapse), description: "rare sapience" })
+		note(-(value - collapse), "rare sapience")
 		value = collapse
 	}
 
@@ -152,9 +152,8 @@ function get(params: BiosphereInput): BiosphereResult {
 		biosphere.label = "remnants"
 	} else if (biosphere.code < 7 && rng.random() > 0.998) {
 		biosphere.code = rng.randint(2, 8)
-		biosphere.trace = [
-			{ value: biosphere.code, description: "bio-engineered life" },
-		]
+		trace.length = 0
+		note(biosphere.code, "bio-engineered life")
 		biosphere.label = "engineered"
 	} else if (biosphere.code > 0) {
 		const simple = biosphere.code <= 5
