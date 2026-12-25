@@ -11,7 +11,7 @@ import { ICON_LAYOUT } from "@/ui/genesis/renderer/terrain-icon-overlay/layout"
 import type {
 	ArrangeParams,
 	HeadStartParams,
-	IconPlacement,
+	IconTier,
 	PlaceIconsParams,
 	TierParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
@@ -33,6 +33,7 @@ const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
 const TIER_RATIO = 0.64
+const ROUNDING = 1.001
 
 function isRange(kind: number): boolean {
 	const name = TERRAIN_ICONS.kinds[kind]
@@ -75,36 +76,16 @@ function drawOrder(sites: TerrainIconSites): Int32Array {
 	)
 }
 
-function tier({ above, drawn }: TierParams): IconPlacement["tiers"][number] {
-	const kept: number[] = []
-	for (let k = 0; k < drawn.icon.length / 3; k++)
-		if (drawn.icon[3 * k + 1] > above) kept.push(k)
-	const pick = (values: Float32Array, width: number) => {
-		const picked = new Float32Array(kept.length * width)
-		kept.forEach((from, to) => {
-			for (let axis = 0; axis < width; axis++)
-				picked[to * width + axis] = values[from * width + axis]
-		})
-		return picked
-	}
-	return {
-		above,
-		anchor: pick(drawn.anchor, 3),
-		tile: pick(drawn.tile, 2),
-		icon: pick(drawn.icon, 3),
-	}
-}
-
-function arrange({
+function* arrange({
 	sites,
 	positions,
 	upAxis,
 	regionSpacing,
-}: ArrangeParams): IconPlacement {
+}: ArrangeParams): Generator<IconTier> {
 	const widthOf = (i: number) =>
 		(TERRAIN_GLYPHS.tileWidthPx(sites.kind[i]) * sites.scale[i]) / REFERENCE_PX
 	const spacing = sites.spacingPx.map((px) => px / REFERENCE_PX)
-	const fits = ICON_LAYOUT.largestFittingSize({
+	const steps = ICON_LAYOUT.steps({
 		positions,
 		spacing,
 		order: drawOrder(sites),
@@ -124,37 +105,39 @@ function arrange({
 		largest: LARGEST_SIZE,
 		smallest: regionSpacing * SMALLEST_REGION_SPACINGS,
 	})
-	// Nearest first: each icon stencils out the ones behind it.
-	const drawn = Int32Array.from(sites.id.keys())
-		.filter((i) => fits[i] > 0)
-		.sort((a, b) => positions[3 * a + upAxis] - positions[3 * b + upAxis])
-	const anchor = new Float32Array(drawn.length * 3)
-	const tile = new Float32Array(drawn.length * 2)
-	const icon = new Float32Array(drawn.length * 3)
-	drawn.forEach((i, k) => {
-		const salt = sites.id[i]
-		const kind = sites.kind[i]
-		const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
-		anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
-		tile.set(TERRAIN_GLYPHS.tile({ kind, group: sites.group[i], pick }), 2 * k)
-		icon.set(
-			[widthOf(i), fits[i], isRelief(kind) ? inkStrength(sites.scale[i]) : 1],
-			3 * k,
-		)
-	})
-	const smallest = icon.reduce(
-		(least, value, k) => (k % 3 === 1 ? Math.min(least, value) : least),
-		LARGEST_SIZE,
-	)
-	const tiers: IconPlacement["tiers"] = []
-	for (
-		let above = LARGEST_SIZE * TIER_RATIO;
-		above > smallest;
+	const tier = ({ above, fits }: TierParams): IconTier => {
+		// Nearest first: each icon stencils out the ones behind it.
+		const drawn = Int32Array.from(sites.id.keys())
+			.filter((i) => fits[i] > above)
+			.sort((a, b) => positions[3 * a + upAxis] - positions[3 * b + upAxis])
+		const anchor = new Float32Array(drawn.length * 3)
+		const tile = new Float32Array(drawn.length * 2)
+		const icon = new Float32Array(drawn.length * 3)
+		drawn.forEach((i, k) => {
+			const salt = sites.id[i]
+			const kind = sites.kind[i]
+			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
+			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
+			tile.set(
+				TERRAIN_GLYPHS.tile({ kind, group: sites.group[i], pick }),
+				2 * k,
+			)
+			icon.set(
+				[widthOf(i), fits[i], isRelief(kind) ? inkStrength(sites.scale[i]) : 1],
+				3 * k,
+			)
+		})
+		return { above, regionSpacing, anchor, tile, icon }
+	}
+	let above = LARGEST_SIZE * TIER_RATIO
+	let fits: Float32Array = new Float32Array(sites.id.length)
+	for (const step of steps) {
+		fits = step.fits
+		if (step.nextSize > above * ROUNDING) continue
+		yield tier({ above, fits })
 		above *= TIER_RATIO
-	)
-		tiers.push(tier({ above, drawn: { anchor, tile, icon } }))
-	tiers.push({ above: 0, anchor, tile, icon })
-	return { regionSpacing, tiers }
+	}
+	yield tier({ above: 0, fits })
 }
 
 function regionAngle(numRegions: number): number {
@@ -195,8 +178,8 @@ function mapPositions(
 	return positions
 }
 
-/** Works out which icons a view shows at each size. Runs in a worker, because it takes about a second. */
-function place({ sites, view }: PlaceIconsParams): IconPlacement {
+/** Yields the icons a view shows at each size, from the few largest to all. Runs in a worker, because it takes about a second. */
+function place({ sites, view }: PlaceIconsParams): Generator<IconTier> {
 	const spacing = regionAngle(sites.numRegions)
 	return view.kind === "globe"
 		? arrange({

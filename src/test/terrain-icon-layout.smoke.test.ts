@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest"
 import { HASH } from "@/model/shared/random/hash"
 import { ICON_LAYOUT } from "@/ui/genesis/renderer/terrain-icon-overlay/layout"
+import type { IconLayoutParams } from "@/ui/genesis/renderer/terrain-icon-overlay/layout/types"
 
 const COUNT = 3000
 const LARGEST = 0.4
 const SMALLEST = 0.01
+
+function largestFittingSize(params: IconLayoutParams) {
+	const steps = [...ICON_LAYOUT.steps(params)]
+	return steps[steps.length - 1].fits
+}
 
 function field() {
 	const positions = new Float32Array(COUNT * 3)
@@ -20,7 +26,7 @@ function field() {
 
 describe("terrain icon layout", () => {
 	const { positions, spacing } = field()
-	const fits = ICON_LAYOUT.largestFittingSize({
+	const fits = largestFittingSize({
 		positions,
 		spacing,
 		order: Int32Array.from({ length: COUNT }, (_, i) => i),
@@ -59,7 +65,7 @@ describe("terrain icon layout", () => {
 			smallest: SMALLEST,
 		}
 		const fitOfSecond = (rank: number) =>
-			ICON_LAYOUT.largestFittingSize({
+			largestFittingSize({
 				...pair,
 				rank: Uint8Array.from([0, rank]),
 			})[1]

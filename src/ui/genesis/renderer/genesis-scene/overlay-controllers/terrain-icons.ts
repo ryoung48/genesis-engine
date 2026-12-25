@@ -2,7 +2,10 @@ import type * as THREE from "three"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { TERRAIN_ICON_OVERLAY } from "@/ui/genesis/renderer/terrain-icon-overlay"
 import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs"
-import type { TerrainIconView } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
+import type {
+	IconTier,
+	TerrainIconView,
+} from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
 import { TERRAIN_ICON_WORKER } from "@/ui/genesis/renderer/terrain-icon-overlay/worker"
 import type { SetTerrainIconsParams } from "@/ui/genesis/renderer/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
@@ -14,7 +17,17 @@ interface TerrainIconsControllerDeps {
 
 interface BuiltIcons {
 	view: TerrainIconView
-	overlay: THREE.LOD
+	overlay: ReturnType<typeof TERRAIN_ICON_OVERLAY.create>
+}
+
+interface PlaceIconsRequest {
+	source: TerrainIconSource
+	view: TerrainIconView
+}
+
+interface ReceivedTier {
+	tier: IconTier
+	texture: THREE.Texture
 }
 
 function sameView(a: TerrainIconView, b: TerrainIconView): boolean {
@@ -23,7 +36,7 @@ function sameView(a: TerrainIconView, b: TerrainIconView): boolean {
 }
 
 /**
- * Icons are placed in a worker and appear when it answers. Each view keeps its icons while they are switched off or the other
+ * Icons are placed in a worker and appear in batches, the largest first. Each view keeps its icons while they are switched off or the other
  * view is shown, until the world or that view's shape changes.
  */
 export function createTerrainIconsController(
@@ -50,22 +63,24 @@ export function createTerrainIconsController(
 
 	function drop(kind: TerrainIconView["kind"]) {
 		const icons = built[kind]
-		if (icons) TERRAIN_ICON_OVERLAY.dispose(icons.overlay)
+		icons?.overlay.dispose()
 		built[kind] = null
 	}
 
-	/** Puts the finished icons in the scene, or takes them out. */
+	/** Puts the icons placed so far in the scene, or takes them out. */
 	function show() {
 		for (const kind of ["globe", "map"] as const) {
 			const icons = built[kind]
 			if (icons && !sameView(icons.view, currentView(kind))) drop(kind)
 		}
-		ctx.globeTerrainIcons = visible ? (built.globe?.overlay ?? null) : null
-		ctx.mapTerrainIcons = visible ? (built.map?.overlay ?? null) : null
+		ctx.globeTerrainIcons = visible
+			? (built.globe?.overlay.object ?? null)
+			: null
+		ctx.mapTerrainIcons = visible ? (built.map?.overlay.object ?? null) : null
 		if (ctx.globeTerrainIcons) ctx.globeGroup.add(ctx.globeTerrainIcons)
-		else built.globe?.overlay.removeFromParent()
+		else built.globe?.overlay.object.removeFromParent()
 		if (ctx.mapTerrainIcons) ctx.scene.add(ctx.mapTerrainIcons)
-		else built.map?.overlay.removeFromParent()
+		else built.map?.overlay.object.removeFromParent()
 	}
 
 	/** Only the view on screen is worked out; the other waits until it is shown or exported. */
@@ -75,32 +90,46 @@ export function createTerrainIconsController(
 		return built[kind] ? null : currentView(kind)
 	}
 
+	/** Adds each batch to the view it was placed for, unless that view has changed since. */
+	function createReceiver({ source: placedSource, view }: PlaceIconsRequest) {
+		let icons: BuiltIcons | null = null
+		let outdated = false
+		return ({ tier, texture }: ReceivedTier) => {
+			outdated ||=
+				disposed ||
+				source !== placedSource ||
+				!sameView(view, currentView(view.kind)) ||
+				(icons !== null && built[view.kind] !== icons)
+			if (outdated) return
+			icons ??= {
+				view,
+				overlay: TERRAIN_ICON_OVERLAY.create({
+					atlas: texture,
+					renderer: ctx.renderer,
+					globe: view.kind === "globe",
+				}),
+			}
+			icons.overlay.addTier(tier)
+			built[view.kind] = icons
+			show()
+			deps.updateOverlayVisibility()
+		}
+	}
+
 	async function buildMissing() {
 		try {
 			for (let view = missingView(); view && source; view = missingView()) {
 				worker ??= TERRAIN_ICON_WORKER.create()
 				atlas ??= TERRAIN_GLYPHS.atlas()
-				const placedSource = source
-				const [placement, texture] = await Promise.all([
-					worker.place({ source, view }),
-					atlas,
-				])
-				const outdated =
-					disposed ||
-					source !== placedSource ||
-					!sameView(view, currentView(view.kind))
-				if (outdated) continue
-				built[view.kind] = {
+				const painted = atlas
+				const receive = createReceiver({ source, view })
+				await worker.place({
+					source,
 					view,
-					overlay: TERRAIN_ICON_OVERLAY.build({
-						placement,
-						atlas: texture,
-						renderer: ctx.renderer,
-						globe: view.kind === "globe",
-					}),
-				}
-				show()
-				deps.updateOverlayVisibility()
+					onTier: (tier) =>
+						painted.then((texture) => receive({ tier, texture })),
+				})
+				await painted
 			}
 		} finally {
 			working = null
