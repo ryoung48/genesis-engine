@@ -18,10 +18,24 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
 - **Heraldry:** shields are painted as usual, then aged (`HERALDRY_AGING` in
   `heraldry-overlay/aging`): muted, tinted by the paper, worn in specks, black
   softened to brown ink, and hatched on the right.
-- **Settlements:** the dots become pen drawings (`SETTLEMENT_ICONS`), a cluster
-  of houses for a town and a castle for a capital. They are larger than the
-  dots, so settlement names are lifted to clear them. Which settlements show at
-  each zoom doesn't change.
+- **Settlements:** the dots become pen drawings (`SETTLEMENT_ICONS`). They are
+  larger than the dots, so settlement names are lifted to clear them. Which
+  settlements show at each zoom doesn't change.
+
+## Settlement styles
+
+There are 12 building styles, each with a town and a capital, open or walled.
+The drawings are in `settlement-icons/architecture`; `SETTLEMENT_STYLES` in
+`src/ui/genesis/shared/settlement-styles` picks one per settlement.
+
+- **Earth:** the style follows the heritage (culture group) of the province's
+  culture on the shown date. All cultures of a heritage share one style.
+- **Generated worlds:** a heritage takes the climate most of its provinces have,
+  and the seed picks one of the two or three styles that suit that climate. All
+  its cultures share the style, colonies included.
+- **Walls:** towns from 12,000 townspeople and capitals from 5,000. Walls come
+  and go as the population changes. These sizes are chosen so that both walled
+  and open places are common on a map, not taken from a source.
 
 Stains and grain are noise on the unit sphere, so the globe and the flat map
 show the same paper with no seam. Grain frequency follows the pixel size, so it
