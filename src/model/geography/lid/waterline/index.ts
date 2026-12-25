@@ -1,11 +1,14 @@
 import { SWELLS } from "@/model/geography/lid/swells"
 import type {
 	DrainParams,
+	LevelParams,
 	SettleParams,
 	SiltParams,
 } from "@/model/geography/lid/waterline/types"
 import { DRAINAGE } from "@/model/geography/terrain/drainage"
 import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
+
+const SPHERE = 4 * Math.PI
 
 function settle({
 	mesh,
@@ -56,4 +59,39 @@ function silt({ mesh, heightKm }: SiltParams): void {
 		if (heightKm[r] > 0) heightKm[r] = Math.max(heightKm[r], waterLevel[r])
 }
 
-export const WATERLINE = { settle, drain, silt }
+function pockets({ mesh, heightKm }: SiltParams): Uint8Array {
+	const isLand = Uint8Array.from(heightKm, (km) => (km > 0 ? 1 : 0))
+	const { label, size } = INLETS.waterComponents({ mesh, isLand })
+	const least = INLETS.maxPocketRegions(isLand)
+	return isLand.map((land, r) => (!land && size[label[r]] < least ? 1 : 0))
+}
+
+function level({
+	mesh,
+	heightKm,
+	landCoverage,
+	narrowShare,
+	dryKm,
+	passes,
+}: LevelParams): void {
+	let touched: Uint8Array = new Uint8Array(mesh.numRegions)
+	for (let pass = 0; pass < passes; pass++) {
+		const driedShare = mesh.regionArea.reduce(
+			(sum, area, r) => sum + touched[r] * area,
+			0,
+		)
+		settle({
+			mesh,
+			heightKm,
+			landCoverage: landCoverage - driedShare / SPHERE,
+			touched: new Uint8Array(mesh.numRegions),
+			narrowShare,
+			dryKm,
+		})
+		touched = pockets({ mesh, heightKm })
+	}
+	drain({ mesh, heightKm, touched, dryKm })
+	silt({ mesh, heightKm })
+}
+
+export const WATERLINE = { settle, drain, silt, level }
