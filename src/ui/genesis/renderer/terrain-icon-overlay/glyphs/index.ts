@@ -36,6 +36,7 @@ const CLUMP_SPACING = 0.66
 const CLUMP_REACH = 1.45
 const GROUPS = TERRAIN_ICONS.groups
 const COLUMNS = 16
+const PAINT_SLICE_MS = 8
 /** Columns of the atlas that hold one plant, a few, and a whole grove. Relief uses every column. */
 const GROUP_COLUMNS: Record<PlantGroup, readonly [number, number]> = {
 	single: [0, 2],
@@ -524,7 +525,8 @@ function drawTile({ context, kind, row, column }: DrawTileParams): void {
 	context.restore()
 }
 
-function atlas(): THREE.CanvasTexture {
+/** Paints in short slices, so the app stays responsive meanwhile. */
+async function atlas(): Promise<THREE.CanvasTexture> {
 	const canvas = document.createElement("canvas")
 	canvas.width = COLUMNS * style.tilePx
 	canvas.height = TERRAIN_ICONS.kinds.length * style.tilePx
@@ -532,10 +534,14 @@ function atlas(): THREE.CanvasTexture {
 	if (context) {
 		context.lineJoin = "round"
 		context.lineCap = "round"
-		TERRAIN_ICONS.kinds.forEach((kind, row) => {
-			for (let column = 0; column < COLUMNS; column++)
+		let pause = performance.now() + PAINT_SLICE_MS
+		for (const [row, kind] of TERRAIN_ICONS.kinds.entries())
+			for (let column = 0; column < COLUMNS; column++) {
 				drawTile({ context, kind, row, column })
-		})
+				if (performance.now() < pause) continue
+				await new Promise((resolve) => setTimeout(resolve))
+				pause = performance.now() + PAINT_SLICE_MS
+			}
 	}
 	const texture = new THREE.CanvasTexture(canvas)
 	texture.colorSpace = THREE.SRGBColorSpace

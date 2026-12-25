@@ -25,7 +25,7 @@ import { TRADE_ROUTE_DETAIL_LAYER } from "@/ui/genesis/renderer/trade-route-over
 export interface ExportControllerDeps {
 	requestRender: () => void
 	setMapCenterLongitude: (longitudeDeg: number) => void
-	buildMapTerrainIcons: () => void
+	buildMapTerrainIcons: () => Promise<void>
 	mapExportDependencies: MapExportDependencies
 }
 
@@ -157,6 +157,7 @@ export function createExportController(
 		if (!ctx.currentWorld || !ctx.mapMesh) {
 			throw new Error("Cannot export map before a world is loaded")
 		}
+		await deps.buildMapTerrainIcons()
 		const width = Math.max(1, Math.floor(options.width))
 		const height = Math.max(1, Math.floor(width / 2))
 		const previousCenterLongitude = ctx.currentMapCenterLongitudeDeg
@@ -168,7 +169,6 @@ export function createExportController(
 		if (shouldRecenterForExport) {
 			deps.setMapCenterLongitude(requestedCenterLongitude)
 		}
-		deps.buildMapTerrainIcons()
 		syncMapExportObjectPositions()
 		const restoreVisibility = applyMapExportVisibility(
 			buildMapExportVisibilityTargets(),
