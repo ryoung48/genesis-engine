@@ -55,8 +55,37 @@ export interface TerrainIconSites {
 	numRegions: number
 }
 
-export interface ScatterParams {
+/** The parts of a world that decide where icons go. */
+export type TerrainIconWorld = Pick<
+	SerializedGenesisWorld,
+	| "elevation"
+	| "isLand"
+	| "topography"
+	| "pastaClimate"
+	| "realPastaClimate"
+	| "youngKind"
+	| "eu5Topography"
+> & {
+	mesh: Pick<
+		SerializedGenesisWorld["mesh"],
+		"numRegions" | "r_xyz" | "adjOffset" | "adjList"
+	>
+	volcanism: Pick<SerializedGenesisWorld["volcanism"], "volcanoes">
+	oasis: Uint8Array | null
+}
+
+export interface TerrainIconSource {
+	world: TerrainIconWorld
+	observed: boolean
+}
+
+export interface SourceParams {
 	world: SerializedGenesisWorld
+	observed: boolean
+}
+
+export interface ScatterParams {
+	world: TerrainIconWorld
 	region: number
 	copy: number
 }
@@ -66,13 +95,8 @@ export interface ScatteredPoint {
 	elevation: number
 }
 
-export interface BuildTerrainIconSitesParams {
-	world: SerializedGenesisWorld
-	observed: boolean
-}
-
 export interface IconAtParams {
-	world: SerializedGenesisWorld
+	world: TerrainIconWorld
 	volcanoes: ReadonlySet<number>
 	pasta: Uint8Array
 	region: number

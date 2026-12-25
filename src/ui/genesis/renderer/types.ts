@@ -28,7 +28,7 @@ import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparatio
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
-import type { TerrainIconSites } from "@/ui/genesis/shared/terrain-icons/types"
+import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
 	OrbitAddress,
@@ -439,7 +439,7 @@ export interface GenesisScene {
 	setWindArrows(data: WindArrowData | null): void
 	setWaterSymbols(data: DotSymbolData | null): void
 	setSiteSymbols(set: SiteSymbolSet | null): void
-	setTerrainIcons(sites: TerrainIconSites | null): void
+	setTerrainIcons(params: SetTerrainIconsParams): void
 	setMoonOrbitOverlay(
 		moons: MoonBody[] | null,
 		planetRadiusKm: number,
@@ -677,6 +677,10 @@ export interface SettlementExistsParams {
 	leaderLevel: number
 	province: number
 	routeEndpoints: ReadonlySet<number>
+}
+export interface SetTerrainIconsParams {
+	source: TerrainIconSource | null
+	visible: boolean
 }
 export interface SetSettlementsParams {
 	capitalProvinces: ReadonlySet<number>

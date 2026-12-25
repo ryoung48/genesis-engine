@@ -14,19 +14,22 @@ import {
 	type NationLabelPools,
 } from "@/ui/genesis/renderer/nation-label-overlay/constants"
 
-export function createLabelPool(): LabelPool {
-	return { items: [], leaders: [] }
+export function createLabelPool(requestRender: () => void): LabelPool {
+	return { requestRender, items: [], leaders: [] }
 }
 
-export function createNationLabelPools(): NationLabelPools {
+export function createNationLabelPools(
+	requestRender: () => void,
+): NationLabelPools {
 	return {
-		globe: createLabelPool(),
-		map: createLabelPool(),
+		globe: createLabelPool(requestRender),
+		map: createLabelPool(requestRender),
 	}
 }
 
-function createLabelText(): Text {
+function createLabelText(requestRender: () => void): Text {
 	const text = new Text()
+	text.addEventListener("synccomplete", requestRender)
 	text.font = jedarFontUrl
 	text.fontSize = LABEL_FONT_SIZE_GLOBE
 	text.fontWeight = 500
@@ -44,7 +47,7 @@ function createLabelText(): Text {
 
 export function ensurePoolSize(pool: LabelPool, count: number) {
 	while (pool.items.length < count) {
-		const text = createLabelText()
+		const text = createLabelText(pool.requestRender)
 		const leader = createLabelLeaderLine()
 		text.userData.leaderLine = leader
 		pool.items.push(text)
@@ -53,7 +56,8 @@ export function ensurePoolSize(pool: LabelPool, count: number) {
 }
 
 export function acquireLeaderlessLabel(pool: LabelPool, index: number): Text {
-	if (index >= pool.items.length) pool.items.push(createLabelText())
+	if (index >= pool.items.length)
+		pool.items.push(createLabelText(pool.requestRender))
 	return pool.items[index]
 }
 
@@ -99,5 +103,6 @@ export function createLabelLeaderLine(): THREE.Line {
 export function prepareLabelGroup(targetGroup?: THREE.Group): THREE.Group {
 	const group = targetGroup ?? new THREE.Group()
 	group.clear()
+	delete group.userData.globeCameraPosition
 	return group
 }

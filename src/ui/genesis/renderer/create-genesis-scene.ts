@@ -138,7 +138,7 @@ export function createGenesisScene(
 	})
 	const { setTerrainIcons } = terrainIconsController
 
-	const orgLabelPools = createNationLabelPools()
+	const orgLabelPools = createNationLabelPools(() => requestRender())
 
 	const animationLoopController = createAnimationLoopController(context, {
 		stepFocusTween: () => stepFocusTween(),
@@ -170,6 +170,7 @@ export function createGenesisScene(
 	}
 
 	const realmBordersController = createRealmBordersController(context, {
+		requestRender: () => requestRender(),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 	})
 	const setRealmBorders = realmBordersController.setRealmBorders
@@ -181,6 +182,7 @@ export function createGenesisScene(
 	const { setDisease } = diseaseController
 
 	const settlementsController = createSettlementsController(context, {
+		requestRender: () => requestRender(),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 	})
 	const {
@@ -193,14 +195,12 @@ export function createGenesisScene(
 	} = settlementsController
 
 	const labelsController = createLabelsController(context, {
+		requestRender: () => requestRender(),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 	})
 	const {
 		rebuildNationLabels,
 		rebuildSettlementLabels,
-		rebuildCultureLabels,
-		rebuildReligionLabels,
-		rebuildHeritageLabels,
 		setLabelMode,
 		setNationNames,
 		setDynastyNames,
@@ -284,15 +284,13 @@ export function createGenesisScene(
 		requestRender: () => requestRender(),
 		setMapCenterLongitude: (longitudeDeg) =>
 			setMapCenterLongitude(longitudeDeg),
-		buildMapTerrainIcons: () => {
-			terrainIconsController.buildMap()
-			updateOverlayVisibility()
-		},
+		buildMapTerrainIcons: () => terrainIconsController.buildMap(),
 		mapExportDependencies: dependencies,
 	})
 	const { exportMapPng } = exportController
 
 	const infrastructureController = createInfrastructureController(context, {
+		requestRender: () => requestRender(),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 	})
 	const rebuildTradeRouteOverlay = infrastructureController.rebuild
@@ -301,6 +299,7 @@ export function createGenesisScene(
 		infrastructureController.setInfrastructureVisible
 
 	const migrationRoutesController = createMigrationRoutesController(context, {
+		requestRender: () => requestRender(),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 	})
 	const { setMigrationRoutes } = migrationRoutesController
@@ -341,7 +340,7 @@ export function createGenesisScene(
 			rebuildEu4SettlementOverlay: () => rebuildEu4SettlementOverlay(),
 			rebuildTradeRouteOverlay: () => rebuildTradeRouteOverlay(),
 			rebuildMigrationRoutes: () => migrationRoutesController.rebuild(),
-			rebuildNationLabels: () => rebuildNationLabels(),
+			rebuildLabels: () => labelsController.rebuildAll(),
 			updateOverlayVisibility: () => updateOverlayVisibility(),
 		},
 	)
@@ -356,10 +355,6 @@ export function createGenesisScene(
 		rebuildNationLabels: () => rebuildNationLabels(),
 		rebuildTerrain: () => rebuildTerrain(),
 		rebuildSolarTerminator: () => rebuildSolarTerminator(),
-		rebuildSettlementLabels: () => rebuildSettlementLabels(),
-		rebuildCultureLabels: () => rebuildCultureLabels(),
-		rebuildHeritageLabels: () => rebuildHeritageLabels(),
-		rebuildReligionLabels: () => rebuildReligionLabels(),
 		earthHistoryNationOverridesEqual,
 	})
 	const {

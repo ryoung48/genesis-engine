@@ -5,6 +5,7 @@ import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import { MIGRATION_ROUTE_OVERLAY } from "@/ui/genesis/renderer/migration-route-overlay"
 
 export interface MigrationRoutesControllerDeps {
+	requestRender: () => void
 	updateOverlayVisibility: () => void
 }
 
@@ -23,7 +24,10 @@ export function createMigrationRoutesController(
 		clear()
 		const world = ctx.currentWorld
 		const routes = ctx.migrationRoutesData
-		if (!world?.provinces || !routes) return
+		if (!world?.provinces || !routes) {
+			deps.requestRender()
+			return
+		}
 		const overlay = MIGRATION_ROUTE_OVERLAY.build({
 			routes,
 			seeds: world.provinces.seeds,

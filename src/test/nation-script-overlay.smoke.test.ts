@@ -93,6 +93,7 @@ it.each([
 		}
 	}
 	createLabelsController(ctx, {
+		requestRender: vi.fn(),
 		updateOverlayVisibility: vi.fn(),
 	}).rebuildNationLabels()
 	expect(ctx.globeNationScripts?.parent).toBe(ctx.globeGroup)

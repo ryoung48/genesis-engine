@@ -26,7 +26,7 @@ export interface OverlayAggregatorControllerDeps {
 	rebuildEu4SettlementOverlay: () => void
 	rebuildTradeRouteOverlay: () => void
 	rebuildMigrationRoutes: () => void
-	rebuildNationLabels: () => void
+	rebuildLabels: () => void
 	updateOverlayVisibility: () => void
 }
 
@@ -130,7 +130,7 @@ export function createOverlayAggregatorController(
 		deps.rebuildEu4SettlementOverlay()
 		deps.rebuildTradeRouteOverlay()
 		deps.rebuildMigrationRoutes()
-		deps.rebuildNationLabels()
+		deps.rebuildLabels()
 		deps.updateOverlayVisibility()
 	}
 
