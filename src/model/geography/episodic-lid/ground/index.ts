@@ -1,12 +1,15 @@
 import { DEFORMABLE_VENTS } from "@/model/geography/deformable-lid/vents"
+import { CONTINENTS } from "@/model/geography/episodic-lid/continents"
 import { EPISODIC_CONFIG } from "@/model/geography/episodic-lid/episodic-config"
 import type {
 	BasinParams,
 	EpisodicGround,
 	EpisodicGroundParams,
-	OutlineShoreParams,
+	FillLagoonsParams,
 } from "@/model/geography/episodic-lid/ground/types"
+import { ISLES } from "@/model/geography/episodic-lid/isles"
 import { MARGINS } from "@/model/geography/episodic-lid/margins"
+import { OFFSHOOTS } from "@/model/geography/episodic-lid/offshoots"
 import { MARGIN_RANGES } from "@/model/geography/episodic-lid/ranges"
 import { SHORES } from "@/model/geography/episodic-lid/shores"
 import { SPREADING } from "@/model/geography/episodic-lid/spreading"
@@ -17,37 +20,18 @@ import { ISLANDS } from "@/model/geography/lid/islands"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { FOLDS } from "@/model/geography/squishy-lid/folds"
 import { MATH } from "@/model/shared/math/core"
+import { SPREAD } from "@/model/shared/spread"
 
-const OUTLINE = EPISODIC_CONFIG.outline
-const ISLES = EPISODIC_CONFIG.islands
 const PLAIN = EPISODIC_CONFIG.plain
 const B = EPISODIC_CONFIG.basins
 const S = EPISODIC_CONFIG.spreading
 const SEABED = EPISODIC_CONFIG.seabed
-const SWELL_SALT = 0x7e71
-const EDGE_SALT = 0x7e72
 const RELIEF_SALT = 0x7e73
 const ISLAND_SALT = 0x7e74
 const BASIN_SALT = 0x7e75
 const STREAK_SALT = 0x7e76
 const DEFAULT_ROUGHNESS = 0.4
 const RANGE_ROOM_KM = 1100
-
-function outline({ mesh, seed, shape }: OutlineShoreParams): Float32Array {
-	const inlandKm = SWELLS.outlineKm({
-		mesh,
-		seed: (seed ^ SWELL_SALT) >>> 0,
-		...shape,
-		outline: OUTLINE,
-	})
-	const edge = SWELLS.waves({ mesh, seed: (seed ^ EDGE_SALT) >>> 0 })
-	for (let r = 0; r < mesh.numRegions; r++)
-		inlandKm[r] +=
-			OUTLINE.broadAmpKm * edge({ r, km: OUTLINE.broadKm, octaves: 2 }) +
-			OUTLINE.fineAmpKm * edge({ r, km: OUTLINE.fineKm, octaves: 3 }) +
-			OUTLINE.raggedAmpKm * edge({ r, km: OUTLINE.raggedKm, octaves: 2 })
-	return inlandKm
-}
 
 function basins({
 	mesh,
@@ -63,8 +47,10 @@ function basins({
 	for (const { alongKm, acrossKm, track } of margins)
 		for (let r = 0; r < n; r++) {
 			if (acrossKm[r] === Infinity) continue
-			const beyond = Math.max(-alongKm[r], alongKm[r] - track.lengthKm, 0)
-			const fade = 1 - MATH.clamp01(beyond / 900)
+			const beyond =
+				Math.max(-alongKm[r], alongKm[r] - track.lengthKm) +
+				B.endAmpKm * wave({ r, km: B.endWaveKm, octaves: 3 })
+			const fade = 1 - MATH.ramp({ range: B.pastEndKm, x: beyond })
 			const across = acrossKm[r]
 			pull[r] +=
 				fade *
@@ -74,17 +60,26 @@ function basins({
 		}
 	if (swell)
 		for (let r = 0; r < n; r++)
-			if (swell.acrossKm[r] !== Infinity)
-				pull[r] +=
-					B.nearRidge *
-					(1 - MATH.clamp01(Math.abs(swell.acrossKm[r]) / B.ridgeReachKm) ** 2)
+			if (swell.acrossKm[r] !== Infinity) {
+				const along = swell.alongKm[r]
+				const beyond = Math.max(-along, along - swell.track.lengthKm, 0)
+				const km = Math.hypot(swell.acrossKm[r], beyond)
+				pull[r] += B.nearRidge * (1 - MATH.clamp01(km / B.ridgeReachKm) ** 2)
+			}
 	let sea = 0
-	const field = pull.map((value, r) => {
+	const soft = SPREAD.neighbourAverage({
+		mesh,
+		field: pull,
+		include: new Uint8Array(n).fill(1),
+		passes: B.softPasses,
+	})
+	const field = soft.map((value, r) => {
 		if (inlandKm[r] > 0 || swellKm[r] > 0) return -Infinity
 		sea += mesh.regionArea[r]
 		return (
 			value +
-			wave({ r, km: B.waveKm, octaves: 2 }) -
+			wave({ r, km: B.waveKm, octaves: 2 }) +
+			B.ragged * wave({ r, km: B.raggedKm, octaves: 3 }) -
 			B.landWeight *
 				(1 - MATH.ramp({ range: B.landFadeKm, x: -inlandKm[r] })) *
 				(value > 0 ? 1 - Math.min(1, value / B.nearTrench) : 1)
@@ -100,6 +95,17 @@ function basins({
 	)
 }
 
+function fillLagoons({ mesh, inlandKm }: FillLagoonsParams): void {
+	const { cells } = SPREAD.components({
+		mesh,
+		isMember: (r) => inlandKm[r] <= 0,
+		canConnect: () => true,
+	})
+	for (const sea of cells)
+		if (sea.length < EPISODIC_CONFIG.lagoonRegions)
+			for (const r of sea) inlandKm[r] = 1 - inlandKm[r]
+}
+
 function build({
 	mesh,
 	seed,
@@ -109,7 +115,7 @@ function build({
 }: EpisodicGroundParams): EpisodicGround {
 	const n = mesh.numRegions
 	const { landCoverage } = shape
-	const inlandKm = outline({ mesh, seed, shape })
+	const { inlandKm, sliverKm } = CONTINENTS.outline({ mesh, seed, ...shape })
 	const settle = () => {
 		const shore = SWELLS.shoreLevel({ mesh, inlandKm, landCoverage })
 		for (let r = 0; r < n; r++) inlandKm[r] -= shore
@@ -137,21 +143,17 @@ function build({
 			),
 		),
 		landCoverage,
-		shape: ISLES,
+		shape: EPISODIC_CONFIG.islands,
 	})
-	const offshore = ISLANDS.shoreKm({
-		mesh,
-		islands,
-		edge: SWELLS.waves({ mesh, seed: (seed ^ EDGE_SALT) >>> 0 }),
-		shape: ISLES,
-		shelfReachKm: EPISODIC_CONFIG.seabed.shelfReachKm,
-	})
-	for (let r = 0; r < n; r++) inlandKm[r] = Math.max(inlandKm[r], offshore[r])
+	const offshore = ISLES.shoreKm({ mesh, seed, islands })
+	for (let r = 0; r < n; r++)
+		inlandKm[r] = Math.max(inlandKm[r], offshore[r], sliverKm[r])
 	for (let pass = 0; pass < 2; pass++) {
 		SHORES.shape({ mesh, seed, margins, inlandKm })
 		SHORES.addIslands({ mesh, seed, margins, inlandKm })
 		settle()
 	}
+	fillLagoons({ mesh, inlandKm })
 	const swell = SPREADING.plan({ mesh, seed, inlandKm, margins })
 	const swellKm = swell
 		? SPREADING.bandKm({ mesh, seed, swell })
@@ -165,7 +167,7 @@ function build({
 		shape: EPISODIC_CONFIG.trench,
 	})
 	const sutures = SUTURES.plan({ mesh, seed, inlandKm, margins })
-	const folds = FOLDS.planRidges({
+	const planned = FOLDS.planRidges({
 		mesh,
 		seed,
 		inlandKm: inlandKm.map((inland, r) =>
@@ -184,6 +186,15 @@ function build({
 		folds: sutures,
 		shape: EPISODIC_CONFIG.uplands,
 	})
+	const folds = [
+		...sutures,
+		...OFFSHOOTS.grow({
+			mesh,
+			seed,
+			inlandKm,
+			folds: planned.slice(sutures.length),
+		}),
+	]
 	const rough = roughness / DEFAULT_ROUGHNESS
 	const { liftKm, foldOf } = FOLDS.raise({
 		mesh,
@@ -232,7 +243,7 @@ function build({
 				MATH.within({
 					range: SEABED.shelfVary,
 					at: MATH.clamp01(
-						0.5 + relief({ r, km: SEABED.shelfWaveKm, octaves: 1 }),
+						0.5 + 1.2 * relief({ r, km: SEABED.shelfWaveKm, octaves: 2 }),
 					),
 				}),
 			)
