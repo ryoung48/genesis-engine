@@ -374,10 +374,25 @@ export const EARLY_CONFIG = {
 		swellAmpKm: 0.14,
 		streakKm: 0.08,
 		referenceMaxElevKm: 6,
-		layer: { km: 1900, octaves: 6, persistence: 0.72 },
-		gain: 2,
 	},
-	highland: { layer: { km: 520, octaves: 4, persistence: 0.85 }, gain: 0.5 },
+	texture: {
+		plain: {
+			layer: { km: 1900, octaves: 6, persistence: 0.72 },
+			gain: 2,
+			uplandFrom: 0,
+			uplandKm: 0,
+		},
+		highland: {
+			layer: { km: 520, octaves: 4, persistence: 0.85 },
+			gain: 0.5,
+			share: 1,
+		},
+		sea: {
+			layer: { km: 2600, octaves: 6, persistence: 0.7 },
+			ampKm: 1.1,
+			fadeKm: [40, 500],
+		},
+	},
 	seabed: {
 		shelfKm: 0.35,
 		shelfReachKm: 420,
@@ -393,11 +408,6 @@ export const EARLY_CONFIG = {
 		deepWaveKm: 3600,
 		deepFrom: [0.3, 0.5],
 		deepReachKm: [900, 1500],
-	},
-	sea: {
-		layer: { km: 2600, octaves: 6, persistence: 0.7 },
-		ampKm: 1.1,
-		fadeKm: [40, 500],
 	},
 	trench: {
 		openKm: 170,

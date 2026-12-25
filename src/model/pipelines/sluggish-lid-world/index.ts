@@ -1,3 +1,4 @@
+import { LAGOONS } from "@/model/geography/lid/lagoons"
 import { WATERLINE } from "@/model/geography/lid/waterline"
 import { SLUGGISH_CRUST } from "@/model/geography/sluggish-lid/crust"
 import { SLUGGISH_GROUND } from "@/model/geography/sluggish-lid/ground"
@@ -73,9 +74,13 @@ function featureAt({
 
 function scar({ plan, heightKm, mark }: ScarSluggishLidParams): void {
 	const { mesh, params, ground } = plan
-	for (let r = 0; r < mesh.numRegions; r++)
-		heightKm[r] += W.crispShare * (ground.heightKm[r] - heightKm[r])
+	LID_WORLD.restore({
+		heightKm,
+		groundKm: ground.heightKm,
+		share: W.crispShare,
+	})
 	WATERLINE.level({ mesh, heightKm, landCoverage: params.landCoverage, ...W })
+	LAGOONS.dry({ mesh, heightKm, dryKm: W.dryKm })
 	for (let region = 0; region < mesh.numRegions; region++) {
 		const found = featureAt({ ground, region, land: heightKm[region] > 0 })
 		if (found) mark({ region, ...found })

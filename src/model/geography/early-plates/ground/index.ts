@@ -17,13 +17,12 @@ import { EARLY_ISLES } from "@/model/geography/early-plates/isles"
 import type { Chain } from "@/model/geography/early-plates/isles/types"
 import { EARLY_OUTLINE } from "@/model/geography/early-plates/outline"
 import { EARLY_RIDGES } from "@/model/geography/early-plates/spreading"
-import { TEXTURE } from "@/model/geography/episodic-lid/texture"
-import type { TextureLayer } from "@/model/geography/episodic-lid/texture/types"
 import { TRENCHES } from "@/model/geography/episodic-lid/trenches"
 import { DISCS } from "@/model/geography/lid/discs"
 import { PUDDLES } from "@/model/geography/lid/puddles"
 import { SEA_LINES } from "@/model/geography/lid/sea-lines"
 import { SWELLS } from "@/model/geography/lid/swells"
+import { TEXTURE } from "@/model/geography/lid/texture"
 import { FLOW_GUIDE } from "@/model/geography/sluggish-lid/flow-guide"
 import { TRACKS } from "@/model/geography/squishy-lid/tracks"
 import type { Track } from "@/model/geography/squishy-lid/tracks/types"
@@ -306,11 +305,16 @@ function build({
 		margins: pieces,
 		shape: C.trench,
 	})
-	const grainOf = (salt: number, layer: TextureLayer) =>
-		TEXTURE.field({ mesh, seed: salted(salt), layer })
-	const plainGrain = grainOf(PLAIN_SALT, PLAIN.layer)
-	const highGrain = grainOf(HIGH_SALT, C.highland.layer)
-	const seaGrain = grainOf(SEA_SALT, C.sea.layer)
+	const grains = TEXTURE.grains({
+		mesh,
+		seeds: {
+			plain: salted(PLAIN_SALT),
+			highland: salted(HIGH_SALT),
+			sea: salted(SEA_SALT),
+		},
+		texture: C.texture,
+	})
+	const coat = TEXTURE.coat({ grains, rough, texture: C.texture })
 	const bandKm = EARLY_RIDGES.bandKm({ mesh, seed, ridges, wide, thin })
 	const steep = new Float32Array(n).fill(1)
 	const platformKm = new Float32Array(n).fill(-Infinity)
@@ -365,12 +369,14 @@ function build({
 						}),
 				)
 			const rise = 1 - Math.exp(-inland / PLAIN.riseKm)
-			liftKm[r] *= Math.exp(rough * C.highland.gain * highGrain[r])
-			const plain =
-				(PLAIN.topKm +
+			liftKm[r] *= coat.liftGain(r)
+			const plain = coat.plainKm({
+				r,
+				km:
+					PLAIN.topKm +
 					PLAIN.swellAmpKm * relief({ r, km: PLAIN.swellKm, octaves: 3 }) +
-					PLAIN.streakKm * thin[r]) *
-				Math.exp(rough * PLAIN.gain * plainGrain[r])
+					PLAIN.streakKm * thin[r],
+			})
 			heightKm[r] = Math.max(0.02 + 1e-5 * inland, plain * rise + liftKm[r])
 			continue
 		}
@@ -389,15 +395,19 @@ function build({
 			)
 		heightKm[r] =
 			Math.max(
-				SWELLS.seabedKm({ r, outKm, grainKm: 0, relief, seabed: C.seabed }),
+				SWELLS.seabedKm({
+					r,
+					outKm,
+					grainKm: 0,
+					deepGrain: 0,
+					relief,
+					seabed: C.seabed,
+				}),
 				Math.min(-0.05, bandKm[r]),
 				Math.min(-0.05, platformKm[r]),
 			) -
 			trenchKm[r] +
-			rough *
-				C.sea.ampKm *
-				seaGrain[r] *
-				MATH.ramp({ range: C.sea.fadeKm, x: outKm })
+			coat.seaKm({ r, outKm })
 		heightKm[r] = Math.min(-0.01 - 1e-5 * outKm, heightKm[r])
 	}
 	const onIsle = (r: number) =>

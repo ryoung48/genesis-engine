@@ -4,11 +4,10 @@ import { EARLY_CRUST } from "@/model/geography/early-plates/crust"
 import { EARLY_CONFIG } from "@/model/geography/early-plates/early-config"
 import { EARLY_GROUND } from "@/model/geography/early-plates/ground"
 import type { EarlyGround } from "@/model/geography/early-plates/ground/types"
-import { LAGOONS } from "@/model/geography/episodic-lid/lagoons"
+import { LAGOONS } from "@/model/geography/lid/lagoons"
 import { WATERLINE } from "@/model/geography/lid/waterline"
 import { SLUGGISH_PLATES } from "@/model/geography/sluggish-lid/plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
-import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import type {
 	FeatureAtParams,
 	RegionFeature,
@@ -87,17 +86,13 @@ function scar({
 	heightKm,
 	mark,
 }: ScarEarlyPlatesParams): void {
-	for (let r = 0; r < mesh.numRegions; r++)
-		heightKm[r] += W.crispShare * (ground.heightKm[r] - heightKm[r])
+	LID_WORLD.restore({
+		heightKm,
+		groundKm: ground.heightKm,
+		share: W.crispShare,
+	})
 	WATERLINE.level({ mesh, heightKm, landCoverage: params.landCoverage, ...W })
-	for (const region of LAGOONS.smallSeas({
-		mesh,
-		least: INLETS.maxPocketRegions(
-			Uint8Array.from(heightKm, (km) => (km > 0 ? 1 : 0)),
-		),
-		isWet: (region) => heightKm[region] <= 0,
-	}))
-		heightKm[region] = W.dryKm
+	LAGOONS.dry({ mesh, heightKm, dryKm: W.dryKm })
 	if (params.landCoverage <= 0.5)
 		STRAITS.open({
 			mesh,

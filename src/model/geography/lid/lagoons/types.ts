@@ -5,3 +5,9 @@ export interface SmallSeasParams {
 	least: number
 	isWet: (region: number) => boolean
 }
+
+export interface DrySeasParams {
+	mesh: SphereMesh
+	heightKm: Float32Array
+	dryKm: number
+}

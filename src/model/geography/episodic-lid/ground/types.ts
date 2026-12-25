@@ -37,3 +37,8 @@ export interface BasinParams {
 	swellKm: Float32Array
 	seaGrain: Float32Array
 }
+
+export interface NearFrontParams {
+	region: number
+	margins: Margin[]
+}
