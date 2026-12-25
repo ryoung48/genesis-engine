@@ -30,6 +30,7 @@ import { MESH } from "@/model/mesh"
 import { RELIGION_DOCTRINE } from "@/model/people/doctrine"
 import { DEFORMABLE_LID_WORLD } from "@/model/pipelines/deformable-lid-world"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
+import { DISTRIBUTED_WORLD } from "@/model/pipelines/distributed-world"
 import { DRIP_PLUME_WORLD } from "@/model/pipelines/drip-plume-world"
 import { EPISODIC_LID_WORLD } from "@/model/pipelines/episodic-lid-world"
 import type {
@@ -357,6 +358,7 @@ const PATHS: Record<
 	deformableLid: DEFORMABLE_LID_WORLD.run,
 	episodicLid: EPISODIC_LID_WORLD.run,
 	sluggishLid: SLUGGISH_LID_WORLD.run,
+	distributed: DISTRIBUTED_WORLD.run,
 }
 
 function* generateGenesisSteps({
