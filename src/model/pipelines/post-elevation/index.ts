@@ -942,7 +942,7 @@ function runPostElevationPipeline(
 		habitability,
 		oceanCoastal,
 		lakeCoastal,
-		riverVisible: rivers.visible,
+		riverVisible: rivers.drawn,
 		planetRadiusKm: params.planetRadiusKm,
 	}
 	const provinces: GenesisProvinces = eu4ProvinceIds
@@ -1000,7 +1000,7 @@ function runPostElevationPipeline(
 		topography,
 		oceanCoastal,
 		lakeCoastal,
-		riverVisible: rivers.visible,
+		riverVisible: rivers.drawn,
 		seed: params.seed,
 	})
 	const planetRadiusKm = params.planetRadiusKm ?? UNITS.defaultPlanetRadiusKm
@@ -1030,7 +1030,7 @@ function runPostElevationPipeline(
 		gdd: pastaDebug.gdd,
 		topography,
 		vegetation,
-		riverVisible: rivers.visible,
+		riverVisible: rivers.drawn,
 		horizonYear: MIGRATION_HORIZON_YEAR,
 	}
 
@@ -1179,7 +1179,7 @@ function runPostElevationPipeline(
 		topography,
 		oceanCoastal,
 		lakeCoastal,
-		riverVisible: rivers.visible,
+		riverVisible: rivers.drawn,
 		seed: params.seed,
 		mesh,
 		planetRadiusKm: params.planetRadiusKm,

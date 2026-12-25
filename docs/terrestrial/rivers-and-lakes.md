@@ -93,7 +93,16 @@ Three default worlds (seeds 14963991, 20251107, 77031), counting each connected 
 
 Major rivers are the top 5% of land flow (a smaller share on worlds with more than 30% land), at least 100 m³/s, in systems of 500 km or more. Floodplain wetlands start at 50 m³/s, so many of them lie on rivers under those cutoffs. After groundwater, `FLOODPLAIN_RIVERS.draw` (`rivers/floodplain`) takes every region whose wetland kind is floodplain and follows its river down `drainTarget` to a river already drawn, the sea or its basin floor, then adds those lines and their regimes to the map. Floodplain ground that ends up as another kind, such as swamp forest, does not add a river: counting all of it would more than double the drawn rivers.
 
-`GenesisRivers.drawn` marks every river on the map and hover reads it. `visible` still marks major rivers alone, and settlement, farming, provinces and trade read that, so the added rivers change nothing in the simulation. On seed 14963991 the drawn regions go from 2,775 to 3,561.
+`GenesisRivers.drawn` marks every river on the map. Hover, province water and river access, habitability, population, farming and settlement sites read it. `visible` still marks major rivers alone, and trade, travel between cultures and river crossings in battle read that, since many of the added rivers are too small for boats.
+
+On seed 14963991 the drawn regions go from 2,775 to 3,561. Letting the added rivers count for settlement and farming, at the default start:
+
+| Seed | Provinces gaining a river | Their people | Provinces already on a river | Provinces off rivers | World population |
+|---|---|---|---|---|---|
+| 1884235247 (`v5tp7z`) | 366 | +78% | −4% | −7% | +0.7% |
+| 14963991 | 384 | +79% | +5% | −12% | +0.5% |
+
+Province shapes do not change. Spread and tech timing do, so the start year, realms and cultures differ on every procedural world. Of six 60,000-region worlds started in the Bronze Age, five kept their start year within about 300 years; seed 14963991 reached it about 1,000 years sooner, with 1,712 of 6,622 provinces inhabited instead of 6,293.
 
 ## River regimes
 

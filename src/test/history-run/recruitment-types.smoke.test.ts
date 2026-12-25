@@ -49,6 +49,7 @@ beforeAll(() => {
 	}).engine
 	endWars(state)
 	nations = sovereigns(state)
+		.filter((p) => STATE.getChildren({ state, p }).length > 0)
 		.sort(
 			(a, b) =>
 				MILITARY.armySize({ state, nation: b }) -
@@ -884,9 +885,14 @@ describe("military transitions and conservation", () => {
 		)
 		expect(state.militaryTotals.casualties - casualties).toBeCloseTo(500, 8)
 		expect(active.entry[nation]).toBe(1000)
+		// Provinces hold millions of people as 32-bit floats, which round to the nearest half person
 		expect(
-			populationBefore - STATE.getNationPopulation({ state, root: nation }),
-		).toBeCloseTo(500, 0)
+			Math.abs(
+				populationBefore -
+					STATE.getNationPopulation({ state, root: nation }) -
+					500,
+			),
+		).toBeLessThanOrEqual(1)
 		const rng = HISTORY_RNG.createHistoryRng(8)
 		rng.random = () => 0.01
 		const result = MILITARY.fight({

@@ -21,9 +21,9 @@ export interface GenesisRivers extends GenesisRiverRegimes, GenesisLakeSeasons {
 	flow: Float32Array
 	/** Per-cell monthly discharge, length 12*N, indexed [month*N + r], in m3/s */
 	flow_monthly: Float32Array
-	/** Per-cell flag for cells of a major river, which settlement, farming and provinces read */
+	/** Per-cell flag for cells of a major river, which trade, travel and battles read */
 	visible: Uint8Array
-	/** Per-cell flag for cells of any river on the map: the major rivers and those behind floodplain wetlands */
+	/** Per-cell flag for cells of any river on the map: the major rivers and those behind floodplain wetlands. Settlement, farming and provinces read it */
 	drawn: Uint8Array
 	/** Per-cell neighbour the cell drains to (-1 = none) */
 	drainTarget: Int32Array

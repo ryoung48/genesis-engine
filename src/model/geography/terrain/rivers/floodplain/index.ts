@@ -4,8 +4,8 @@ import { RIVER_LINE } from "@/model/geography/terrain/rivers/line"
 import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
 
 // Adds the rivers behind floodplain wetlands that the major-river cutoffs left off the map, each followed down to a
-// river already drawn, the sea or its basin floor. Only the drawing changes: `visible`, which settlement and farming
-// read, still marks major rivers alone
+// river already drawn, the sea or its basin floor. Settlement and farming read `drawn`; trade, travel and battles read
+// `visible`, which still marks major rivers alone
 function draw({
 	mesh,
 	elevation,
