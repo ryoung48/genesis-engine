@@ -5,12 +5,21 @@ import { SPREAD } from "@/model/shared/spread"
 
 const S = DISTRIBUTED_CONFIG.straits
 
-function open({ mesh, level, deep, edge }: OpenStraitsParams): void {
+function open({
+	mesh,
+	level,
+	deep,
+	edge,
+	shoal,
+	least,
+}: OpenStraitsParams): void {
 	const seas = SPREAD.components({
 		mesh,
-		isMember: (r) => level[r] <= 0,
+		isMember: (r) => level[r] <= -shoal,
 		canConnect: () => true,
-	}).cells.sort((a, b) => b.length - a.length)
+	})
+		.cells.filter(({ length }) => length >= least)
+		.sort((a, b) => b.length - a.length)
 	const ocean = new Uint8Array(mesh.numRegions)
 	for (const r of seas[0] ?? []) ocean[r] = 1
 	for (const cells of seas.slice(1)) {

@@ -36,6 +36,14 @@ function cut({ mesh, arcs, inlandKm }: CutParams): CutArcs {
 		const under = arc.track.points.map(
 			({ at }) => inlandKm[nearest(at)] > A.buriedKm,
 		)
+		let start = 0
+		for (let i = 1; i <= under.length; i++) {
+			if (i < under.length && under[i] === under[start]) continue
+			const inside = start > 0 && i < under.length
+			if (under[start] && inside && (i - start) * TRACKS.stepKm < A.bridgedKm)
+				under.fill(false, start, i)
+			start = i
+		}
 		let from = 0
 		for (let i = 1; i <= under.length; i++) {
 			if (i < under.length && under[i] === under[from]) continue

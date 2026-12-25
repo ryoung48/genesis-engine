@@ -1,5 +1,6 @@
 import type { Arc } from "@/model/geography/distributed/net/types"
 import type { LandShape } from "@/model/geography/lid/swells/types"
+import type { Walker } from "@/model/geography/lid/walks/types"
 import type { Track } from "@/model/geography/squishy-lid/tracks/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 
@@ -92,6 +93,20 @@ export interface StripsParams {
 	spine: Track
 	hand: number
 	sizeKm: number
+}
+
+export interface TurnParams {
+	from: Walker
+	to: Walker
+}
+
+export interface CurledParams {
+	spine: Track
+	hand: number
+	fromKm: number
+	lengthKm: number
+	lead: number
+	bend: number
 }
 
 export interface AlongParams {

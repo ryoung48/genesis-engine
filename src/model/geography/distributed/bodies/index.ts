@@ -4,6 +4,7 @@ import type {
 	Body,
 	BrokenParams,
 	CoveredParams,
+	CurledParams,
 	FoldParams,
 	Front,
 	GapParams,
@@ -16,6 +17,7 @@ import type {
 	SpineParams,
 	Strand,
 	StripsParams,
+	TurnParams,
 	ValuesParams,
 } from "@/model/geography/distributed/bodies/types"
 import { DISTRIBUTED_CONFIG } from "@/model/geography/distributed/distributed-config"
@@ -142,6 +144,42 @@ function drawSpine({
 	})
 }
 
+function turnOf({ from, to }: TurnParams): number {
+	const across = VEC3.cross({ a: from.along, b: to.along })
+	return Math.asin(
+		MATH.clamp({ value: VEC3.dot({ a: across, b: to.at }), lo: -1, hi: 1 }),
+	)
+}
+
+function curled({
+	spine,
+	hand,
+	fromKm,
+	lengthKm,
+	lead,
+	bend,
+}: CurledParams): number[] {
+	const steps = Math.max(2, Math.round(lengthKm / S.peel.stepKm))
+	const km = lengthKm / steps
+	const awayKm = [0]
+	let lean = lead
+	let last = TRACKS.at({ track: spine, km: fromKm })
+	for (let i = 1; i <= steps; i++) {
+		const spot = TRACKS.at({ track: spine, km: fromKm + i * km })
+		const turn = turnOf({ from: last, to: spot })
+		lean += (bend * km) / 1000 - hand * turn
+		awayKm.push(
+			awayKm[i - 1] +
+				km *
+					Math.tan(
+						MATH.clamp({ value: lean, lo: 0, hi: RAD * S.peel.steepestDeg }),
+					),
+		)
+		last = spot
+	}
+	return awayKm
+}
+
 function broken({ rng, track, halfKm, sizeKm }: BrokenParams): Strand[] {
 	const draw = (range: readonly [number, number]) =>
 		MATH.within({ range, at: rng() })
@@ -179,13 +217,25 @@ function drawStrips({ rng, spine, hand, sizeKm }: StripsParams): Strand[] {
 	const long = Math.min(draw(S.peel.long), S.mostKm / spine.lengthKm)
 	const half = draw(S.peel.half)
 	const root = edgeAt(from) - S.peel.rooted * half
-	const tip = edgeAt(from + 0.5 * long) + draw(S.peel.gulf) + half
-	const peelAt = (at: number) =>
-		MATH.lerp({
+	const leastTip = edgeAt(from + 0.5 * long) + draw(S.peel.gulf) + half
+	const curl = curled({
+		spine,
+		hand,
+		fromKm: from * spine.lengthKm,
+		lengthKm: long * spine.lengthKm,
+		lead: RAD * draw(S.peel.leadDeg),
+		bend: RAD * draw(S.peel.bendDeg),
+	})
+	const peelAt = (at: number) => {
+		const position = (at - from) / long
+		const least = MATH.lerp({
 			start: root,
-			end: tip,
-			position: valueAt({ values: S.peel.away, at: (at - from) / long }),
+			end: leastTip,
+			position: valueAt({ values: S.peel.away, at: position }),
 		})
+		const wide = root + valueAt({ values: curl, at: position }) / sizeKm
+		return Math.min(Math.max(least, wide), leastTip + S.peel.mostGulf)
+	}
 	const along = ({ span: [start, end], offAt }: AlongParams): Track =>
 		beside({
 			track: spine,
@@ -410,6 +460,19 @@ function bent({ points, lengthKm }: Track): number {
 	)
 }
 
+function curlMiss({ spine, hand }: Land): number {
+	const [start, end] = B.curl.span.map((share) => share * spine.lengthKm)
+	const stepKm = (end - start) / B.curl.steps
+	let turn = 0
+	for (let i = 0; i < B.curl.steps; i++)
+		turn += turnOf({
+			from: TRACKS.at({ track: spine, km: start + i * stepKm }),
+			to: TRACKS.at({ track: spine, km: start + (i + 1) * stepKm }),
+		})
+	const bend = (1000 * hand * turn) / RAD / (end - start)
+	return MATH.clamp01(Math.abs(bend / B.curl.wantedDeg - 1))
+}
+
 function coveredKm({ body, spots }: CoveredParams): number {
 	return (
 		STRIDE *
@@ -481,6 +544,7 @@ function plan({ seed, shape, arcs }: PlanBodiesParams): Body[] {
 							).latDeg,
 						) - B.polarFromDeg,
 					) +
+				B.curl.weight * sizeKm * curlMiss(body) +
 				B.bentWeight * sizeKm * Math.max(0, bent(body.spine) - B.bentFrom) +
 				Math.max(0, B.frontShare * sizeKm - arc.track.lengthKm) +
 				(bodies.some(({ front: { arc: taken } }) => taken === arc)

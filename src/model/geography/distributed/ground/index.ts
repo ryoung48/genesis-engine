@@ -105,6 +105,16 @@ function build({
 	})
 	const { roomKm } = outline
 	const seas = landCoverage > 0.5
+	if (!seas)
+		for (const { track, alongKm, acrossKm } of pieces)
+			for (let r = 0; r < n; r++) {
+				if (acrossKm[r] === Infinity) continue
+				const beyond = Math.max(-alongKm[r], alongKm[r] - track.lengthKm, 0)
+				outline.apartKm[r] = Math.min(
+					outline.apartKm[r],
+					Math.hypot(acrossKm[r], beyond) - C.trench.openKm,
+				)
+			}
 	const suture = C.ranges.suture
 	const ranges = DISTRIBUTED_HIGHLANDS.frame({
 		mesh,

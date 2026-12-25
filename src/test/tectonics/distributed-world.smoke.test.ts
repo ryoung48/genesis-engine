@@ -195,6 +195,12 @@ describe("distributed deformation world", () => {
 		}
 	})
 
+	it("keeps its land off the trenches", () => {
+		const spots = ground.pieces.flatMap(({ track }) => track.points)
+		const dry = spots.filter(({ at }) => world.isLand[nearest(at)])
+		expect(dry.length).toBeLessThan(0.03 * spots.length)
+	})
+
 	it("splits the back of its continents into strips", () => {
 		const strips = ground.bodies.flatMap(({ strands }) =>
 			strands.filter(({ strip }) => strip),

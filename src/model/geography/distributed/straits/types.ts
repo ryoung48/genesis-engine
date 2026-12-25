@@ -5,4 +5,6 @@ export interface OpenStraitsParams {
 	level: Float32Array
 	deep: number
 	edge: number
+	shoal: number
+	least: number
 }
