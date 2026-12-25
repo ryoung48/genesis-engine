@@ -270,6 +270,7 @@ export interface SerializedGenesisWorld {
 		riverLengthKm: Float32Array
 		riverNames?: (string | null)[]
 		visible: Uint8Array
+		drawn: Uint8Array
 		basinId: Int32Array
 		waterLevel: Float32Array
 		lakeKind: Uint8Array

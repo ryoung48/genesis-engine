@@ -21,8 +21,12 @@ export interface GenesisRivers extends GenesisRiverRegimes, GenesisLakeSeasons {
 	flow: Float32Array
 	/** Per-cell monthly discharge, length 12*N, indexed [month*N + r], in m3/s */
 	flow_monthly: Float32Array
-	/** Per-cell flag for cells that belong to a rendered river polyline */
+	/** Per-cell flag for cells of a major river, which settlement, farming and provinces read */
 	visible: Uint8Array
+	/** Per-cell flag for cells of any river on the map: the major rivers and those behind floodplain wetlands */
+	drawn: Uint8Array
+	/** Per-cell neighbour the cell drains to (-1 = none) */
+	drainTarget: Int32Array
 	/** Per-cell river system ID (-1 = not a river cell). Tributaries share the main river's ID. */
 	riverId: Int32Array
 	/** Real-world name per river system ID (Earth import only), indexed by riverId. */

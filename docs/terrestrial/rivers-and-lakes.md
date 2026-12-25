@@ -89,6 +89,12 @@ Three default worlds (seeds 14963991, 20251107, 77031), counting each connected 
 
 **Map and hover.** In Topography a seasonal lake keeps its lake-kind colour (slate blue fresh, white salt, the sea's colour brackish) inside a sand ring along its shore. The ring is 0.3 of the mean region spacing wide, or half the lake's widest half-width if that is less. A drying lake's bed is sand, with water left only in the regions more than halfway in from the shore and a wider ring (0.42 of the spacing, or 0.7 of the half-width) around that pool; one with no interior regions keeps water in all of them behind the wider ring. The rings are drawn in the terrain shaders and add no outline, because the coastline and border overlays already outline lakes. Hover adds a "Lake season" row with the label, its high and low water months and its swing, wherever it shows the lake type.
 
+## Floodplain rivers
+
+Major rivers are the top 5% of land flow (a smaller share on worlds with more than 30% land), at least 100 m³/s, in systems of 500 km or more. Floodplain wetlands start at 50 m³/s, so many of them lie on rivers under those cutoffs. After groundwater, `FLOODPLAIN_RIVERS.draw` (`rivers/floodplain`) takes every region whose wetland kind is floodplain and follows its river down `drainTarget` to a river already drawn, the sea or its basin floor, then adds those lines and their regimes to the map. Floodplain ground that ends up as another kind, such as swamp forest, does not add a river: counting all of it would more than double the drawn rivers.
+
+`GenesisRivers.drawn` marks every river on the map and hover reads it. `visible` still marks major rivers alone, and settlement, farming, provinces and trade read that, so the added rivers change nothing in the simulation. On seed 14963991 the drawn regions go from 2,775 to 3,561.
+
 ## River regimes
 
 Each drawn river point gets a regime from its twelve monthly flows, after World Orogen's (`finish.js` `runoffMonths`, `finish-hydro.js` `riverYears`). A river can change regime along its course: a seasonal tributary can join a permanent river.
@@ -116,7 +122,7 @@ These are a modeled typical year at monthly resolution. A dry month is flow unde
 
 ### Measured regimes
 
-Three default worlds (seeds 14963991, 20251107, 77031), from `src/test/river-regimes/shares.diagnostic.smoke.test.ts`. Drawn rivers are the map's rivers: the top 5% of land flow, at least 100 m³/s, in systems of 500 km or more. Channels are every region at or above that flow, short systems included. Streams are every land region carrying 0.5 m³/s or more. Shares are of regions.
+Three default worlds (seeds 14963991, 20251107, 77031), from `src/test/river-regimes/shares.diagnostic.smoke.test.ts`. Drawn rivers here are the major rivers, without the floodplain rivers added after them: the top 5% of land flow, at least 100 m³/s, in systems of 500 km or more. Channels are every region at or above that flow, short systems included. Streams are every land region carrying 0.5 m³/s or more. Shares are of regions.
 
 | Tier | Regions | Permanent | Flood season | Seasonal | Dry most of the year | Fed from far upstream |
 |---|---|---|---|---|---|---|
@@ -169,7 +175,7 @@ Differences from the expectations. Terminal depressions are a minority of all de
 
 ## Checks
 
-`src/test/river-regimes/`: `classify` (each rule, both dry thresholds, a flood season wrapping past December, fed from far upstream), `snowpack` (no frost unchanged, a winter released at the thaw, a slow thaw, never-thawing land, the year's total kept). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:RIVER_REGIME_SHARES = '1'` to write `stats/river-regimes/<UTC timestamp>-shares/`.
+`src/test/river-regimes/`: `classify` (each rule, both dry thresholds, a flood season wrapping past December, fed from far upstream), `snowpack` (no frost unchanged, a winter released at the thaw, a slow thaw, never-thawing land, the year's total kept). `floodplain` (a floodplain's river followed to the sea, stopping at a drawn river, shared reaches drawn once). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:RIVER_REGIME_SHARES = '1'` to write `stats/river-regimes/<UTC timestamp>-shares/`.
 
 `src/test/lake-seasons/`: `classify` (an even river keeps a lake permanent, a short flood makes it seasonal with its high water in the flood, a terminal lake with a long dry season dries out, pans unlabelled). `shares.diagnostic.smoke.test.ts` asserts nothing; run it with `$env:LAKE_SEASON_SHARES = '1'` to write `stats/lake-seasons/<UTC timestamp>-shares/`.
 

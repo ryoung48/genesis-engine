@@ -2,6 +2,7 @@ import { DRAINAGE } from "@/model/geography/terrain/drainage"
 import { ENDORHEIC } from "@/model/geography/terrain/endorheic"
 import { HEIGHT_SCALE } from "@/model/geography/terrain/height-scale"
 import { LAKE_SEASON } from "@/model/geography/terrain/lakes/season"
+import { RIVER_LINE } from "@/model/geography/terrain/rivers/line"
 import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
 import { SNOWPACK } from "@/model/geography/terrain/rivers/snowpack"
 import type {
@@ -87,8 +88,7 @@ function computeRivers({
 	params,
 }: ComputeRiversParams): GenesisRivers {
 	const N = mesh.numRegions
-	const { adjOffset, adjList, r_xyz } = mesh
-	const DEG = 180 / Math.PI
+	const { adjOffset, adjList } = mesh
 	const radiusKm = params?.planetRadiusKm ?? 6371
 	// Per-cell area: adaptive meshes pack more, smaller cells onto land, so a
 	// uniform 4piR**2/N would overstate discharge from every land cell.
@@ -412,18 +412,17 @@ function computeRivers({
 		let cur = start
 
 		while (cur >= 0) {
-			const x = r_xyz[3 * cur],
-				y = r_xyz[3 * cur + 1],
-				z = r_xyz[3 * cur + 2]
 			const f = flow[cur]
 			if (f > maxFlow) maxFlow = f
-			line.push([
-				Math.atan2(y, x) * DEG,
-				Math.asin(Math.max(-1, Math.min(1, z))) * DEG,
-				f,
-				elevation[cur],
-				regime[cur],
-			])
+			line.push(
+				RIVER_LINE.vertex({
+					mesh,
+					region: cur,
+					flow: f,
+					elevation,
+					regime: regime[cur],
+				}),
+			)
 			lineCells.push(cur)
 
 			if (!land[cur]) break
@@ -434,30 +433,28 @@ function computeRivers({
 			if (next < 0) break
 			if (land[next] && flow[next] < threshold) break
 			if (!land[next]) {
-				const ox = r_xyz[3 * next],
-					oy = r_xyz[3 * next + 1],
-					oz = r_xyz[3 * next + 2]
-				line.push([
-					Math.atan2(oy, ox) * DEG,
-					Math.asin(Math.max(-1, Math.min(1, oz))) * DEG,
-					f,
-					elevation[next],
-					regime[cur],
-				])
+				line.push(
+					RIVER_LINE.vertex({
+						mesh,
+						region: next,
+						flow: f,
+						elevation,
+						regime: regime[cur],
+					}),
+				)
 				break
 			}
 			// If next cell was already traced, add it for visual junction then stop
 			if (traced[next]) {
-				const ox = r_xyz[3 * next],
-					oy = r_xyz[3 * next + 1],
-					oz = r_xyz[3 * next + 2]
-				line.push([
-					Math.atan2(oy, ox) * DEG,
-					Math.asin(Math.max(-1, Math.min(1, oz))) * DEG,
-					flow[next],
-					elevation[next],
-					regime[next],
-				])
+				line.push(
+					RIVER_LINE.vertex({
+						mesh,
+						region: next,
+						flow: flow[next],
+						elevation,
+						regime: regime[next],
+					}),
+				)
 				lineCells.push(next)
 				break
 			}
@@ -541,6 +538,8 @@ function computeRivers({
 		terminalCoastal,
 		terminalInterior,
 		visible,
+		drawn: visible.slice(),
+		drainTarget,
 		basinId,
 		waterLevel,
 		basinTerminal,

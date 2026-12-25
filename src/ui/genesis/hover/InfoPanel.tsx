@@ -1428,7 +1428,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 								label={
 									hoverRiver.riverId >= 0
 										? `${getRiverName(hoverRiver.riverId)} River`
-										: `River #${hoverRiver.riverId}`
+										: "River"
 								}
 								colorForValue={(value) => flowColor(value)}
 								activeIndex={activeBarIndex}
