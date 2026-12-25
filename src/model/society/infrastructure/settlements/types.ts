@@ -14,7 +14,7 @@ interface SettlementRegionWorld {
 	topography?: Uint8Array
 	coastal: Uint8Array
 	rivers?: {
-		visible: Uint8Array
+		drawn: Uint8Array
 	}
 	isLand: Uint8Array
 	landmarks?: {

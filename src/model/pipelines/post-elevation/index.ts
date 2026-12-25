@@ -27,6 +27,7 @@ import { LOCATIONS } from "@/model/geography/terrain/locations"
 import type { GenesisLocations } from "@/model/geography/terrain/locations/types"
 import { PROVINCES } from "@/model/geography/terrain/provinces"
 import { RIVERS } from "@/model/geography/terrain/rivers"
+import { FLOODPLAIN_RIVERS } from "@/model/geography/terrain/rivers/floodplain"
 import type { GenesisRivers } from "@/model/geography/terrain/rivers/types"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import type { GenesisSurface } from "@/model/geography/terrain/rocks/types"
@@ -312,6 +313,8 @@ function runPostElevationPipeline(
 			flow: new Float32Array(N),
 			flow_monthly: new Float32Array(12 * N),
 			visible: realRivers.visible,
+			drawn: realRivers.visible.slice(),
+			drainTarget: new Int32Array(N).fill(-1),
 			riverId: realRivers.riverId,
 			riverLengthKm: realRivers.riverLengthKm,
 			riverNames: realRivers.riverNames,
@@ -814,6 +817,16 @@ function runPostElevationPipeline(
 		})
 		groundwaterLayers = groundwater.layers
 		groundwaterStats = groundwater.stats
+		if (!realRivers)
+			FLOODPLAIN_RIVERS.draw({
+				mesh,
+				elevation,
+				riverLand,
+				wetlandKind: groundwater.layers.wetlandKind,
+				rainfallAnnual: rainfall.annual,
+				petMonthly: climate.pet_monthly,
+				rivers,
+			})
 		CLASSIFICATION.applyMarsh({
 			topography,
 			wetlandShare: groundwater.layers.wetlandShare,
@@ -929,7 +942,7 @@ function runPostElevationPipeline(
 		habitability,
 		oceanCoastal,
 		lakeCoastal,
-		riverVisible: rivers.visible,
+		riverVisible: rivers.drawn,
 		planetRadiusKm: params.planetRadiusKm,
 	}
 	const provinces: GenesisProvinces = eu4ProvinceIds
@@ -987,7 +1000,7 @@ function runPostElevationPipeline(
 		topography,
 		oceanCoastal,
 		lakeCoastal,
-		riverVisible: rivers.visible,
+		riverVisible: rivers.drawn,
 		seed: params.seed,
 	})
 	const planetRadiusKm = params.planetRadiusKm ?? UNITS.defaultPlanetRadiusKm
@@ -1017,7 +1030,7 @@ function runPostElevationPipeline(
 		gdd: pastaDebug.gdd,
 		topography,
 		vegetation,
-		riverVisible: rivers.visible,
+		riverVisible: rivers.drawn,
 		horizonYear: MIGRATION_HORIZON_YEAR,
 	}
 
@@ -1166,7 +1179,7 @@ function runPostElevationPipeline(
 		topography,
 		oceanCoastal,
 		lakeCoastal,
-		riverVisible: rivers.visible,
+		riverVisible: rivers.drawn,
 		seed: params.seed,
 		mesh,
 		planetRadiusKm: params.planetRadiusKm,

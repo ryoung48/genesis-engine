@@ -18,7 +18,7 @@ function generate(leaderLevel: number): GenesisWorld {
 	return WORLD_CACHE.generate({
 		params: {
 			...DEFAULT_WORLD_PARAMS,
-			seed: 14963991,
+			seed: 5,
 			numPoints: 60_000,
 			targetTechLevel: leaderLevel,
 			tideLock: null,

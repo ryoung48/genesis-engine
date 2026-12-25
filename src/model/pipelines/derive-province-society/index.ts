@@ -62,7 +62,7 @@ function deriveProvinceSociety({
 					provinces: post.provinces,
 					topography: post.topography,
 					coastal: post.coastal,
-					rivers: post.rivers ? { visible: post.rivers.visible } : undefined,
+					rivers: post.rivers ? { drawn: post.rivers.drawn } : undefined,
 					isLand,
 					landmarks,
 				},
