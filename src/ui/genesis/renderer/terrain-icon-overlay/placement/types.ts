@@ -4,24 +4,20 @@ export type TerrainIconView =
 	| { kind: "globe"; raised: boolean }
 	| { kind: "map"; projectionLatitudeDeg: number }
 
-/** Drawing data per icon, nearest first, in the form the shader reads. */
-export interface DrawnIcons {
+/** The icons that can show at sizes of `above` and up, nearest first, in the form the shader reads. */
+export interface IconTier {
+	above: number
+	/** World distance between neighbouring mesh regions. */
+	regionSpacing: number
 	anchor: Float32Array
 	tile: Float32Array
 	/** Width, largest size at which it is shown, and ink strength. */
 	icon: Float32Array
 }
 
-export interface IconPlacement {
-	/** World distance between neighbouring mesh regions. */
-	regionSpacing: number
-	/** From few icons to all; each holds every icon shown at sizes of `above` and up. */
-	tiers: (DrawnIcons & { above: number })[]
-}
-
 export interface TierParams {
 	above: number
-	drawn: DrawnIcons
+	fits: Float32Array
 }
 
 export interface PlaceIconsParams {
