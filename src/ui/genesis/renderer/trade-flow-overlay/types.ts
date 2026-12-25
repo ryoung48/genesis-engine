@@ -32,6 +32,7 @@ export interface PaintParams {
 	context: CanvasRenderingContext2D
 	scene: TradeFlowScene
 	shiftX: number
+	parchment: boolean
 }
 
 export interface PlaceLineParams {

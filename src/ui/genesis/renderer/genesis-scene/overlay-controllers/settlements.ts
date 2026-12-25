@@ -1,5 +1,6 @@
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
+import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
 import {
 	buildGlobeRealSettlements,
 	buildGlobeSettlements,
@@ -58,6 +59,10 @@ export function createSettlementsController(
 			centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
+		if (ctx.parchmentVisible) {
+			SETTLEMENT_ICONS.apply(ctx.globeSettlements)
+			SETTLEMENT_ICONS.apply(ctx.mapSettlements)
+		}
 		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
 		if (ctx.mapSettlements) {
 			if (ctx.mapMesh) ctx.mapSettlements.position.copy(ctx.mapMesh.position)
@@ -99,6 +104,10 @@ export function createSettlementsController(
 			centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
+		if (ctx.parchmentVisible) {
+			SETTLEMENT_ICONS.apply(ctx.globeEu4Settlements)
+			SETTLEMENT_ICONS.apply(ctx.mapEu4Settlements)
+		}
 		if (ctx.globeEu4Settlements) ctx.globeGroup.add(ctx.globeEu4Settlements)
 		if (ctx.mapEu4Settlements) {
 			if (ctx.mapMesh) ctx.mapEu4Settlements.position.copy(ctx.mapMesh.position)

@@ -1,6 +1,7 @@
 import * as THREE from "three"
 import { CAPITAL_SCALE_MULTIPLIER } from "@/ui/genesis/renderer/settlement-overlay"
 import type {
+	RaiseLabelParams,
 	SettlementLabelCullingParams,
 	SettlementMarkerCullingParams,
 } from "@/ui/genesis/renderer/types"
@@ -43,6 +44,7 @@ export function applySettlementMarkerCollisionCulling({
 	group,
 	viewport: { camera, width, height, frustum },
 	visibility,
+	rises,
 }: SettlementMarkerCullingParams): void {
 	if (!group?.visible || width <= 0 || height <= 0) return
 	group.updateWorldMatrix(true, false)
@@ -67,8 +69,12 @@ export function applySettlementMarkerCollisionCulling({
 		const actual = isMap
 			? reference * camera.zoom
 			: perspectiveFactor / worldPosition.distanceTo(cameraPosition)
+		const iconScale: number = marker.userData.iconScale ?? 1
 		const worldRadius =
-			radius / (reference * (actual / reference) ** SCREEN_SCALE_RESPONSIVENESS)
+			(radius * iconScale) /
+			(reference * (actual / reference) ** SCREEN_SCALE_RESPONSIVENESS)
+		const id = markerKey(marker)
+		if (id !== undefined) rises.set(id, worldRadius * (1 - 1 / iconScale))
 		const sprite = marker instanceof THREE.Sprite
 		const baseRadius = marker.userData.baseRadius ?? 1
 		marker.scale.setScalar(sprite ? worldRadius * 2 : worldRadius / baseRadius)
@@ -109,10 +115,24 @@ export function applySettlementMarkerCollisionCulling({
 	}
 }
 
+/** Lifts a name clear of a marker taller than the plain dot. Whatever places the label again also undoes the lift. */
+function raiseLabel({ label, rise }: RaiseLabelParams): void {
+	const last: { from: THREE.Vector3; to: THREE.Vector3 } | undefined =
+		label.userData.settlementRaise
+	if (!last && rise === 0) return
+	const from = last?.to.equals(label.position)
+		? last.from
+		: label.position.clone()
+	label.position.copy(from)
+	label.translateY(rise)
+	label.userData.settlementRaise = { from, to: label.position.clone() }
+}
+
 export function applySettlementLabelCulling({
 	group,
 	isGlobe,
 	visibility,
+	rises,
 }: SettlementLabelCullingParams): void {
 	if (!group?.visible) return
 	for (const label of group.children) {
@@ -121,5 +141,6 @@ export function applySettlementLabelCulling({
 		label.visible =
 			(!isGlobe || label.userData.globeLabelFacingCamera !== false) &&
 			visibility.get(key) !== false
+		if (label.visible) raiseLabel({ label, rise: rises.get(key) ?? 0 })
 	}
 }

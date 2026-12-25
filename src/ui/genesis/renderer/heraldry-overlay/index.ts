@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import type { Text } from "troika-three-text"
+import { HERALDRY_AGING } from "@/ui/genesis/renderer/heraldry-overlay/aging"
 import type {
 	HeraldryOverlayUpdate,
 	TextureParams,
@@ -19,6 +20,7 @@ function renderTexture({
 	name,
 	hue,
 	shape,
+	parchment,
 }: TextureParams): THREE.CanvasTexture | null {
 	const canvas = HERALDRY_NATION.render({
 		name,
@@ -27,6 +29,7 @@ function renderTexture({
 		width: STYLE.textureSize,
 	})
 	if (!canvas) return null
+	if (parchment) HERALDRY_AGING.apply(canvas)
 	const texture = new THREE.CanvasTexture(canvas)
 	texture.colorSpace = THREE.SRGBColorSpace
 	return texture
@@ -43,9 +46,11 @@ function create() {
 		showHeraldry,
 		showNames,
 		showScript,
+		parchment,
 	}: HeraldryOverlayUpdate) {
 		const hues = names.map((_, index) => HERALDRY_NATION.hue({ colors, index }))
-		const keyFor = (index: number) => `${names[index]}|${hues[index]}|${shape}`
+		const keyFor = (index: number) =>
+			`${names[index]}|${hues[index]}|${shape}|${parchment}`
 		const activeKeys = new Set(names.map((_, index) => keyFor(index)))
 		symbols.prepare(activeKeys)
 		for (const group of groups) {
@@ -69,7 +74,8 @@ function create() {
 				symbols.attach({
 					label,
 					key,
-					render: () => renderTexture({ name, hue: hues[index], shape }),
+					render: () =>
+						renderTexture({ name, hue: hues[index], shape, parchment }),
 					width: height * HERALDRY_SHIELD.aspect(shape),
 					height,
 					y: showNames

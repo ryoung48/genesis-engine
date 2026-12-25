@@ -1,10 +1,13 @@
 import * as THREE from "three"
 import { DATE } from "@/model/history/earth/date"
+import { uiParchment } from "@/ui/components/tokens"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import type {
 	ArrowBuffers,
 	ArrowMeshInput,
 	BuildMigrationRoutesInput,
+	MigrationLabelInput,
+	MigrationRoutePalette,
 	MigrationRoutesOverlay,
 	TrunkAnchor,
 	TrunkArrowInput,
@@ -12,8 +15,13 @@ import type {
 	TrunkCurveInput,
 } from "@/ui/genesis/renderer/types"
 
-const EARLY_COLOR = new THREE.Color(0x8e1b12)
-const LATE_COLOR = new THREE.Color(0xf3a69c)
+const PALETTE: MigrationRoutePalette = {
+	early: "#8e1b12",
+	late: "#f3a69c",
+	label: "#7b241c",
+	labelHalo: "#ffffff",
+	labelFont: "bold 52px sans-serif",
+}
 const ARROW_OPACITY = 0.8
 const LATEST_SHADE_AGE_YEARS = 300
 const ARROW_RENDER_ORDER = 996
@@ -48,21 +56,24 @@ function formatArrival(year: number): string {
 	return `${(Math.round(bc / step) * step).toLocaleString("en-US")} BCE`
 }
 
-function createLabel(params: { text: string; aspect: number }): THREE.Sprite {
-	const { text, aspect } = params
+function createLabel({
+	text,
+	aspect,
+	palette,
+}: MigrationLabelInput): THREE.Sprite {
 	const canvas = document.createElement("canvas")
 	canvas.width = LABEL_CANVAS_WIDTH
 	canvas.height = LABEL_CANVAS_HEIGHT
 	const context = canvas.getContext("2d")
 	if (context) {
-		context.font = "bold 52px sans-serif"
+		context.font = palette.labelFont
 		context.textAlign = "center"
 		context.textBaseline = "middle"
 		context.lineJoin = "round"
 		context.lineWidth = 12
-		context.strokeStyle = "#ffffff"
+		context.strokeStyle = palette.labelHalo
 		context.strokeText(text, canvas.width / 2, canvas.height / 2)
-		context.fillStyle = "#7b241c"
+		context.fillStyle = palette.label
 		context.fillText(text, canvas.width / 2, canvas.height / 2)
 	}
 	const texture = new THREE.CanvasTexture(canvas)
@@ -158,12 +169,14 @@ function sampleTrunk(input: TrunkCurveInput): TrunkCurve {
 }
 
 function appendArrow(input: TrunkArrowInput): void {
-	const { curve, spherical, scale, buffers } = input
+	const { curve, spherical, scale, buffers, palette } = input
 	const { positions, colors, indices } = buffers
 	const { points, halfWidths, shades } = curve
+	const early = new THREE.Color(palette.early)
+	const late = new THREE.Color(palette.late)
 	const color = new THREE.Color()
 	const pushColor = (shade: number) => {
-		color.lerpColors(EARLY_COLOR, LATE_COLOR, shade)
+		color.lerpColors(early, late, shade)
 		colors.push(color.r, color.g, color.b, color.r, color.g, color.b)
 	}
 	const n = points.length
@@ -253,6 +266,7 @@ function arrowMesh(params: ArrowMeshInput): THREE.Mesh {
 
 function build(input: BuildMigrationRoutesInput): MigrationRoutesOverlay {
 	const { routes, seeds, r_xyz, elevation, canvasSize } = input
+	const palette = input.parchment ? uiParchment.migration : PALETTE
 	const projection = createMapProjection(
 		input.centerLongitudeDeg,
 		input.projectionLatitudeDeg,
@@ -377,12 +391,14 @@ function build(input: BuildMigrationRoutesInput): MigrationRoutesOverlay {
 			spherical: true,
 			scale: 1,
 			buffers: globeBuffers,
+			palette,
 		})
 		appendArrow({
 			curve: mapCurve,
 			spherical: false,
 			scale: mapScale,
 			buffers: mapBuffers,
+			palette,
 		})
 	}
 	if (globeBuffers.indices.length)
@@ -396,10 +412,10 @@ function build(input: BuildMigrationRoutesInput): MigrationRoutesOverlay {
 		if (placed.some((other) => other.dot(place) > MIN_LABEL_COS)) continue
 		placed.push(place)
 		const text = formatArrival(milestone.year)
-		const globeLabel = createLabel({ text, aspect })
+		const globeLabel = createLabel({ text, aspect, palette })
 		globeLabel.position.copy(globePoint(milestone.province))
 		globe.add(globeLabel)
-		const mapLabel = createLabel({ text, aspect })
+		const mapLabel = createLabel({ text, aspect, palette })
 		mapLabel.material.depthTest = false
 		mapLabel.position.copy(
 			mapPoint({

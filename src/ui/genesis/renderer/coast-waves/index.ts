@@ -8,6 +8,7 @@ import type {
 	LevelStrokesParams,
 	SetCoastWavesVisibleParams,
 	ShoreDistances,
+	WavePixelParams,
 } from "@/ui/genesis/renderer/coast-waves/types"
 import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
@@ -206,6 +207,21 @@ function levelStrokes({ frame, object, camera }: LevelStrokesParams): void {
 	frame.set(...toward.toArray(), ...right.toArray(), ...up.toArray())
 }
 
+/**
+ * Close up, strokes grow at half the pace of the coast, so they neither shrink beside it nor swamp it. Exports always show
+ * the whole world, so there strokes keep their size beside the other icons.
+ */
+function wavePixel({
+	renderer,
+	camera,
+	worldPerRadian,
+}: WavePixelParams): number {
+	const natural = worldPerPixel({ renderer, camera }) / worldPerRadian
+	if (renderer.getRenderTarget()) return natural
+	const growth = Math.sqrt(style.growthStart / natural)
+	return natural * THREE.MathUtils.clamp(growth, 1, style.maxGrowth)
+}
+
 function setVisible({
 	mesh,
 	world,
@@ -222,7 +238,7 @@ function setVisible({
 	mesh.traverse((object) => {
 		object.onBeforeRender = (renderer, _scene, camera) => {
 			if (!visible) return
-			pixel.value = worldPerPixel({ renderer, camera }) / worldPerRadian
+			pixel.value = wavePixel({ renderer, camera, worldPerRadian })
 			if (!flat) levelStrokes({ frame: frame.value, object, camera })
 		}
 	})

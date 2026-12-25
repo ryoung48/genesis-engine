@@ -190,6 +190,9 @@ export const uiCoastWaves = {
 	missing: 0.04,
 	/** On the globe, how far strokes may turn from level, as a sine, before they are laid out again. */
 	maxRoll: 0.2,
+	/** Strokes start to grow once a pixel covers fewer radians than this, and stop at maxGrowth times their size. */
+	growthStart: 0.0045,
+	maxGrowth: 4,
 } as const
 
 export const uiParchment = {
@@ -207,6 +210,48 @@ export const uiParchment = {
 	grain: 0.2,
 	coastline: "#35241a",
 	river: "#4d5552",
+	road: "#7c2a1a",
+	track: "#8f5a30",
+	seaRoute: "#35444d",
+	settlement: {
+		ink: "#2c1c12",
+		roof: "#74402a",
+		tilePx: 128,
+		/** Line and paper edge widths in hundredths of the icon. */
+		lineWidth: 4.5,
+		haloWidth: 13,
+		/** Size against the plain dots, which are too small to hold a drawing. */
+		scale: { town: 2.5, capital: 2.5 },
+	},
+	migration: {
+		early: "#4f2114",
+		late: "#b07a4e",
+		label: "#43210f",
+		labelHalo: "#e2d5b9",
+		labelFont: "bold 52px Georgia, serif",
+	},
+	tradeFlow: {
+		ink: "#4a2d1b",
+		/** How far each good's colour fades toward the ink. */
+		fade: 0.3,
+		dot: "#3b2417",
+		endDot: "#8a2f1c",
+		dotRing: "#e2d5b9",
+		lightEdge: "rgba(226, 213, 185, 0.85)",
+		darkEdge: "rgba(59, 36, 23, 0.8)",
+	},
+	heraldry: {
+		/** What black paint turns into. */
+		ink: "#35241a",
+		saturation: 0.62,
+		/** How unevenly the paint has worn. */
+		wear: 0.2,
+		/** Pen hatching on the side away from the light: line spacing and width as shares of the shield's width. */
+		hatchStart: 0.6,
+		hatchSpacing: 0.075,
+		hatchWidth: 0.022,
+		hatchStrength: 0.45,
+	},
 } as const
 
 export const uiTradeFlows = {

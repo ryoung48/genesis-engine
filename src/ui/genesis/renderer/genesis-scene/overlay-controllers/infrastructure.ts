@@ -1,4 +1,6 @@
+import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
+import { uiParchment } from "@/ui/components/tokens"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
@@ -6,6 +8,12 @@ import {
 	buildTradeRouteLines,
 	computeTradeRoutePositions,
 } from "@/ui/genesis/renderer/trade-route-overlay"
+
+const PARCHMENT_COLORS: Record<number, string> = {
+	[TRANSPORT.ROUTE_LAND_MAJOR]: uiParchment.road,
+	[TRANSPORT.ROUTE_LAND_MINOR]: uiParchment.track,
+	[TRANSPORT.ROUTE_SEA]: uiParchment.seaRoute,
+}
 
 export interface InfrastructureControllerDeps {
 	updateOverlayVisibility: () => void
@@ -68,6 +76,9 @@ export function createInfrastructureController(
 			...globeBuild.materials,
 			...mapBuild.materials,
 		]
+		if (ctx.parchmentVisible)
+			for (const material of ctx.infrastructureMaterials)
+				material.color.set(PARCHMENT_COLORS[material.userData.routeKind])
 		ctx.globeGroup.add(ctx.globeInfrastructure)
 		addMapSlideClones(ctx.mapInfrastructure)
 		if (ctx.mapMesh) ctx.mapInfrastructure.position.copy(ctx.mapMesh.position)

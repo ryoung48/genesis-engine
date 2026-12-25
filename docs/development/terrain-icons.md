@@ -7,7 +7,7 @@
 The same switch draws short, slightly wavy pen strokes on the sea along every ocean coast. Lakes have none. The code is `src/ui/genesis/renderer/coast-waves`, and the look is `uiCoastWaves` in `src/ui/components/tokens.ts`.
 
 - The strokes are part of the terrain shader, so they stop exactly at the shore. Each sea vertex holds its distance to the nearest coast, found by passing the nearest coast point from region to region.
-- Stroke size and the width of the band are set in screen pixels. The spacing changes in half-octave steps with zoom, so strokes don't slide while zooming.
+- Stroke size and the width of the band are set in screen pixels for the whole-world view. Closer in they grow, at half the pace of the coast, up to four times that size. The spacing changes in half-octave steps with zoom, so strokes don't slide while zooming.
 - On the flat map strokes follow the page. On the globe they lie level with the screen, like the upright icons, and are laid out again once the globe has turned far enough for them to look tilted.
 
 ## What each region shows
@@ -53,7 +53,7 @@ Grass, tundra shrubs, scrub and sand speckles are drawn as patches: one icon is 
 
 A region holds up to three icons of its kind (`perRegion`), scattered toward its neighbours, so ranges and forests stay full close up. Each icon also gets its own size. A mountain's size follows its place among all mountain regions, half by elevation and half by how far it rises above its surroundings, with a little chance mixed in. So the tallest peaks run along the crest of a range and small ones trail off as foothills, and a lower range still has a visible crest.
 
-One plant icon can show a single plant, a clump of two to four, or a grove of four to ten. Forests are mostly groves with some clumps between them, woodland is clumps, and trees in open country are clumps and single plants. A clump or grove waits until it fits on its side of the coast; single trees fill the two regions next to the sea. Forest groves stand close enough to merge into large masses. Clearings come from a wave pattern over the globe (`CLEARINGS`): broad with ragged edges in forest, small and frequent in woodland. Open country, desert and dunes share one pattern (`DRIFTS`), so sparse icons gather and leave empty ground between them.
+One plant icon can show a single plant, a clump of two to four, or a grove of four to ten. Forests are mostly groves with some clumps between them, woodland is clumps, and trees in open country are clumps and single plants. A clump or grove waits until it fits on its side of the coast; single trees fill the two regions next to the sea. Forest groves stand close enough to merge into large masses. Clearings come from a wave pattern over the globe (`CLEARINGS`): ragged and medium-sized in forest, small and frequent in woodland. The broadest wave stays weak in both patterns, because a strong one leaves country-sized holes. Open country, desert and dunes share one pattern (`DRIFTS`), so sparse icons gather and leave empty ground between them.
 
 ## Volcanoes
 

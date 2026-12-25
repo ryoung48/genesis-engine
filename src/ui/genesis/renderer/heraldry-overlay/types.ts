@@ -9,10 +9,12 @@ export interface HeraldryOverlayUpdate {
 	showHeraldry: boolean
 	showNames: boolean
 	showScript: boolean
+	parchment: boolean
 }
 
 export interface TextureParams {
 	name: string
 	hue: number | null
+	parchment: boolean
 	shape: HeraldryShape
 }
