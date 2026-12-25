@@ -166,7 +166,10 @@ export function computeHistoryRegionColors(params: {
 
 	const N = regionProvince.length
 	const rgb = new Float32Array(N * 3)
-	const oceanRgb = darkenVegetationAtElevation(OCEAN_LIGHT_BLUE, 0)
+	const oceanRgb =
+		isDemographic && populationMode === "disease"
+			? DISEASE_DISPLAY.seaColor
+			: darkenVegetationAtElevation(OCEAN_LIGHT_BLUE, 0)
 	const write = (r: number, color: [number, number, number]) => {
 		rgb[3 * r] = color[0]
 		rgb[3 * r + 1] = color[1]

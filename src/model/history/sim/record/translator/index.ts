@@ -817,6 +817,7 @@ function appendNote({
 			provinceId: data.province as number,
 			diseaseId: data.disease as number,
 			tier: data.tier as number,
+			epidemicId: data.epidemic as number,
 			mortality: data.mortality as number,
 			endMs: recordTime(data.end as number),
 		})

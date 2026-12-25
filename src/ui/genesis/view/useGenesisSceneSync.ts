@@ -5,6 +5,7 @@ import {
 	buildGhslSettlementPopulationSlice,
 	topSettlementIndices,
 } from "@/ui/genesis/generation/earth-assets"
+import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
 import { getMigrationRoutes } from "@/ui/genesis/shared/migration-arrival"
 import {
@@ -26,6 +27,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		exportCenterLongitude,
 		showNationBorders,
 		showDistrictBorders,
+		showDisease,
 		titleBorderTiers,
 		sceneFrame,
 		contours,
@@ -78,6 +80,16 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 			layers.length > 0 ? { world: worldForDisplay, layers } : null,
 		)
 	}, [worldForDisplay, sceneFrame, titleBorderTiers, showDistrictBorders])
+	const diseaseOverlay = useMemo(
+		() =>
+			showDisease && worldForDisplay && sceneFrame
+				? DISEASE_DISPLAY.overlay({ frame: sceneFrame, world: worldForDisplay })
+				: null,
+		[showDisease, worldForDisplay, sceneFrame],
+	)
+	useEffect(() => {
+		sceneRef.current?.setDisease(diseaseOverlay)
+	}, [sceneRef, diseaseOverlay])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
 		sceneRef.current?.setViewMode(viewMode)

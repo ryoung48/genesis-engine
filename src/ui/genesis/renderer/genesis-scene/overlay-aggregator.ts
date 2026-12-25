@@ -21,6 +21,7 @@ export interface OverlayAggregatorControllerDeps {
 	rebuildNationBorders: () => void
 	rebuildSelectedProvinceBorder: () => void
 	rebuildRealmBorders: () => void
+	rebuildDisease: () => void
 	rebuildSettlementOverlay: () => void
 	rebuildEu4SettlementOverlay: () => void
 	rebuildTradeRouteOverlay: () => void
@@ -124,6 +125,7 @@ export function createOverlayAggregatorController(
 		deps.rebuildNationBorders()
 		deps.rebuildSelectedProvinceBorder()
 		deps.rebuildRealmBorders()
+		deps.rebuildDisease()
 		deps.rebuildSettlementOverlay()
 		deps.rebuildEu4SettlementOverlay()
 		deps.rebuildTradeRouteOverlay()

@@ -11,6 +11,7 @@ import type {
 	WavePixelParams,
 } from "@/ui/genesis/renderer/coast-waves/types"
 import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
+import { TRIANGLE_VALUES } from "@/ui/genesis/renderer/triangle-values"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 const ATTRIBUTE = "shoreDistance"
@@ -145,38 +146,16 @@ function shoreDistances(world: SerializedGenesisWorld): ShoreDistances {
 	return result
 }
 
-function attachShoreDistance({
-	mesh: { geometry, userData },
-	world,
-}: AttachShoreDistanceParams): void {
+function attachShoreDistance({ mesh, world }: AttachShoreDistanceParams): void {
 	const { regions, triangles } = shoreDistances(world)
-	const { s_begin_r, s_inner_t, s_outer_t, r_xyz } = world.mesh
-	const faceSides: Int32Array = userData.faceSides
-	const position = geometry.getAttribute("position")
-	const flat = geometry.hasAttribute("lonLat")
-	const values = new Float32Array(faceSides.length * 3).fill(FAR)
-	const corner = new THREE.Vector3()
-	const center = new THREE.Vector3()
-	faceSides.forEach((side, face) => {
-		const region = s_begin_r[side]
-		if (regions[region] === FAR) return
-		// Map faces end on the region's centre. Globe faces hold it second or third, depending on their winding.
-		let centerCorner = 2
-		if (!flat) {
-			center.fromArray(r_xyz, 3 * region)
-			const gaps = [1, 2].map((k) =>
-				corner
-					.fromBufferAttribute(position, 3 * face + k)
-					.normalize()
-					.distanceToSquared(center),
-			)
-			centerCorner = gaps[0] < gaps[1] ? 1 : 2
-		}
-		values[3 * face] = triangles[s_inner_t[side]]
-		values[3 * face + centerCorner] = regions[region]
-		values[3 * face + 3 - centerCorner] = triangles[s_outer_t[side]]
+	const values = TRIANGLE_VALUES.corners({
+		mesh,
+		world,
+		regions,
+		triangles,
+		skip: FAR,
 	})
-	geometry.setAttribute(ATTRIBUTE, new THREE.BufferAttribute(values, 1))
+	mesh.geometry.setAttribute(ATTRIBUTE, new THREE.BufferAttribute(values, 1))
 }
 
 function uniforms(material: THREE.Material): CoastWaveUniforms {

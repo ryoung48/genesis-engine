@@ -286,6 +286,7 @@ export interface RaidRecord {
 }
 
 export interface OutbreakRecord {
+	epidemicId: number
 	provinceId: number
 	diseaseId: number
 	tier: number

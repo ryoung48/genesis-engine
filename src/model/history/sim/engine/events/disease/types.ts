@@ -7,6 +7,8 @@ export interface DiseaseState {
 	endMs: Float64Array
 	immuneUntilMs: Float64Array
 	tier: Uint8Array
+	epidemic: Int32Array
+	epidemicCount: number
 	active: Set<number>
 	tickQueued: boolean
 	routeLinks: Map<number, number[]>
@@ -32,6 +34,7 @@ export interface InfectParams {
 	province: number
 	disease: number
 	tier: number
+	epidemic: number
 }
 
 export interface ProvinceParams {
@@ -52,6 +55,7 @@ export interface Contagion {
 	province: number
 	disease: number
 	tier: number
+	epidemic: number
 }
 
 export interface SpreadFromParams {

@@ -26,6 +26,7 @@ import type { CloudDisplay } from "@/ui/genesis/renderer/clouds/types"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
+import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type { TerrainIconSites } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
@@ -391,6 +392,7 @@ export interface GenesisScene {
 	setRivers(data: RiverData | null): void
 	setRiversVisible(visible: boolean): void
 	setRealmBorders(spec: RealmBordersSpec | null): void
+	setDisease(overlay: DiseaseOverlay | null): void
 	setSunPosition(
 		month: number,
 		obliquityDeg: number,

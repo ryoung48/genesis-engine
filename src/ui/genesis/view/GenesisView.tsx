@@ -1908,6 +1908,8 @@ export const GenesisView: React.FC<{
 		exportCenterLongitude,
 		showNationBorders,
 		showDistrictBorders,
+		showDisease:
+			getBaseMapMode(colorMode) === "population" && societyMode === "disease",
 		titleBorderTiers: activeTitleBorderTiers,
 		sceneFrame,
 		contours,

@@ -8,6 +8,7 @@ import { createInteractionController } from "@/ui/genesis/renderer/genesis-scene
 import { createLightingController } from "@/ui/genesis/renderer/genesis-scene/lighting-controller"
 import { createOverlayAggregatorController } from "@/ui/genesis/renderer/genesis-scene/overlay-aggregator"
 import { createCoastlineController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/coastline"
+import { createDiseaseController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/disease"
 import { createInfrastructureController } from "@/ui/genesis/renderer/genesis-scene/overlay-controllers/infrastructure"
 import {
 	createLabelsController,
@@ -173,6 +174,12 @@ export function createGenesisScene(
 	})
 	const setRealmBorders = realmBordersController.setRealmBorders
 
+	const diseaseController = createDiseaseController(context, {
+		updateOverlayVisibility: () => updateOverlayVisibility(),
+		requestRender: () => requestRender(),
+	})
+	const { setDisease } = diseaseController
+
 	const settlementsController = createSettlementsController(context, {
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 	})
@@ -329,6 +336,7 @@ export function createGenesisScene(
 			rebuildNationBorders: () => rebuildNationBorders(),
 			rebuildSelectedProvinceBorder: () => rebuildSelectedProvinceBorder(),
 			rebuildRealmBorders: () => realmBordersController.rebuild(),
+			rebuildDisease: () => diseaseController.rebuild(),
 			rebuildSettlementOverlay: () => rebuildSettlementOverlay(),
 			rebuildEu4SettlementOverlay: () => rebuildEu4SettlementOverlay(),
 			rebuildTradeRouteOverlay: () => rebuildTradeRouteOverlay(),
@@ -441,6 +449,7 @@ export function createGenesisScene(
 		},
 		disposeLabelPools: () => labelsController.disposePools(),
 		disposeTerrainIcons: () => terrainIconsController.dispose(),
+		disposeDisease: () => diseaseController.dispose(),
 		orgLabelPools,
 	})
 
@@ -519,6 +528,7 @@ export function createGenesisScene(
 		setRivers,
 		setRiversVisible,
 		setRealmBorders,
+		setDisease,
 		setSettlements,
 		setSettlementsVisible,
 		setEu4Settlements,

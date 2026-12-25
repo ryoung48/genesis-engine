@@ -145,6 +145,29 @@ describe("outbreak spread", () => {
 		expect(state.disease.tier[1 * archetypes.length + PLAGUE]).toBe(APOCALYPTIC)
 	})
 
+	it("keeps one epidemic id along the spread and a new one per introduction", () => {
+		const state = fixture()
+		DISEASE_FIXTURE.introduce({
+			state,
+			disease: PLAGUE,
+			tier: MAJOR,
+			origin: 2,
+		})
+		DISEASE_FIXTURE.spreadRoll({ state, random: 0 })
+		DISEASE_FIXTURE.tick({ state })
+		DISEASE_FIXTURE.introduce({ state, disease: FLUX, tier: MAJOR, origin: 0 })
+		const epidemics = state.events.map(({ data }) => [
+			data.disease,
+			data.epidemic,
+		])
+		expect(epidemics).toEqual([
+			[PLAGUE, 0],
+			[PLAGUE, 0],
+			[PLAGUE, 0],
+			[FLUX, 1],
+		])
+	})
+
 	it("does not spread when every roll misses", () => {
 		const state = fixture()
 		DISEASE_FIXTURE.introduce({
@@ -275,6 +298,7 @@ describe("frame fields", () => {
 
 	function outbreak(overrides: Partial<OutbreakRecord>): OutbreakRecord {
 		return {
+			epidemicId: 0,
 			provinceId: 7,
 			diseaseId: PLAGUE,
 			tier: MAJOR,
@@ -300,6 +324,21 @@ describe("frame fields", () => {
 		expect(frame.provinceDiseaseTier[0]).toBe(MAJOR)
 		expect(frame.provinceDiseaseProgress[0]).toBeCloseTo(0.5)
 		expect(frame.provinceDisease[1]).toBe(-1)
+	})
+
+	it("lists an epidemic once, from where it broke out", () => {
+		const day = 86_400_000
+		const frame = fields(
+			[
+				outbreak({ epidemicId: 4, provinceId: 9 }),
+				outbreak({ epidemicId: 4, startMs: 30 * day }),
+			],
+			60 * day,
+		)
+		expect(Array.from(frame.provinceEpidemic)).toEqual([4, 4])
+		expect(frame.epidemics).toEqual([
+			{ id: 4, diseaseId: PLAGUE, tier: MAJOR, originProvince: 1 },
+		])
 	})
 
 	it("reports nothing before the first outbreak", () => {

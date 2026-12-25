@@ -35,6 +35,8 @@ function createState({
 		endMs: new Float64Array(slots).fill(Number.NEGATIVE_INFINITY),
 		immuneUntilMs: new Float64Array(slots).fill(Number.NEGATIVE_INFINITY),
 		tier: new Uint8Array(slots),
+		epidemic: new Int32Array(slots).fill(-1),
+		epidemicCount: 0,
 		active: new Set(),
 		tickQueued: false,
 		routeLinks: new Map(),
@@ -73,13 +75,26 @@ function queueTick({ state }: DiseaseStateParams): void {
 	)
 }
 
-function infect({ state, province, disease, tier }: InfectParams): void {
-	const { startMs, endMs, tier: tierOf, active } = state.disease
+function infect({
+	state,
+	province,
+	disease,
+	tier,
+	epidemic,
+}: InfectParams): void {
+	const {
+		startMs,
+		endMs,
+		tier: tierOf,
+		epidemic: epidemicOf,
+		active,
+	} = state.disease
 	const months = DISEASE_CATALOG.outbreakMonths({ disease, tier })
 	const slot = slotOf({ state, province, disease })
 	startMs[slot] = state.time
 	endMs[slot] = state.time + STATE.deltaMonth(months)
 	tierOf[slot] = tier
+	epidemicOf[slot] = epidemic
 	active.add(slot)
 	state.events.push({
 		tag: "outbreak",
@@ -88,6 +103,7 @@ function infect({ state, province, disease, tier }: InfectParams): void {
 			province,
 			disease,
 			tier,
+			epidemic,
 			mortality: DISEASE_CATALOG.outbreakMortality({ disease, tier }),
 			end: endMs[slot],
 		},
@@ -109,7 +125,13 @@ function introduce({ state, disease }: IntroduceParams): void {
 		length: tiers.length,
 		weightAt: (index) => tiers[index].weight,
 	})
-	infect({ state, province: origin, disease, tier })
+	infect({
+		state,
+		province: origin,
+		disease,
+		tier,
+		epidemic: state.disease.epidemicCount++,
+	})
 }
 
 function runYear({ state }: DiseaseStateParams): void {
@@ -144,9 +166,10 @@ function spreadFrom({
 	disease,
 	contagions,
 }: SpreadFromParams): void {
-	const { rng, routeLinks, tier } = state.disease
+	const { rng, routeLinks, tier, epidemic } = state.disease
 	const archetype = archetypes[disease]
-	const sourceTier = tier[slotOf({ state, province, disease })]
+	const slot = slotOf({ state, province, disease })
+	const sourceTier = tier[slot]
 	const strength = tiers[sourceTier].transmission
 	const chances = new Map<number, number>()
 	for (const neighbor of STATE.getProvinceNeighbors({ state, p: province }))
@@ -159,7 +182,12 @@ function spreadFrom({
 	for (const [target, base] of chances) {
 		if (!receptive({ state, province: target, disease })) continue
 		if (rng.random() < Math.min(1, base * strength))
-			contagions.push({ province: target, disease, tier: sourceTier })
+			contagions.push({
+				province: target,
+				disease,
+				tier: sourceTier,
+				epidemic: epidemic[slot],
+			})
 	}
 }
 
@@ -208,9 +236,9 @@ function runTick({ state, previousTime }: RunDiseaseTickParams): void {
 			diseaseState.endMs[slot] +
 			STATE.deltaYear(archetypes[disease].immunityYears)
 	}
-	for (const { province, disease, tier } of contagions) {
+	for (const { province, disease, tier, epidemic } of contagions) {
 		if (!receptive({ state, province, disease })) continue
-		infect({ state, province, disease, tier })
+		infect({ state, province, disease, tier, epidemic })
 	}
 	if (diseaseState.active.size > 0) queueTick({ state })
 }

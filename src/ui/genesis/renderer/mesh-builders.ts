@@ -3,6 +3,7 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { COAST_WAVES } from "@/ui/genesis/renderer/coast-waves"
 import { CONTOURS } from "@/ui/genesis/renderer/contours"
 import { CONTOUR_WORKER } from "@/ui/genesis/renderer/contours/worker"
+import { DISEASE_OVERLAY } from "@/ui/genesis/renderer/disease-overlay"
 import { LAKE_SHORE_GLSL } from "@/ui/genesis/renderer/lake-shore"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import { PAPER } from "@/ui/genesis/renderer/paper"
@@ -101,9 +102,11 @@ export function buildTerrainMesh(
 			varying vec3 vWorldPos;
 			${PAPER.vertexDeclarations}
 			${COAST_WAVES.vertexDeclarations}
+			${DISEASE_OVERLAY.vertexDeclarations}
 			void main() {
 				vPaper = paper;
 				vShoreDistance = shoreDistance;
+				vDiseaseSeverity = diseaseSeverity;
 				vOccColor = occColor;
 				vOccMask = occMask;
 				vWorldPos = position;`,
@@ -115,6 +118,7 @@ export function buildTerrainMesh(
 			varying vec3 vWorldPos;
 			${PAPER.fragmentDeclarations}
 			${COAST_WAVES.fragmentDeclarations}
+			${DISEASE_OVERLAY.fragmentDeclarations}
 			${LAKE_SHORE_GLSL}
 			void main() {`,
 		)
@@ -123,7 +127,7 @@ export function buildTerrainMesh(
 			`#include <color_fragment>
 			vec3 paperPoint = normalize(vWorldPos);
 			vec3 occupied = paperTint(vOccColor, paperPoint);
-			diffuseColor.rgb = paperSurface(diffuseColor.rgb, paperPoint);
+			diffuseColor.rgb = paperSurface(withDisease(diffuseColor.rgb, paperPoint), paperPoint);
 			diffuseColor.rgb = withGlobeCoastWaves(diffuseColor.rgb, paperPoint);
 			if (vOccMask > 0.5) {
 				float lon = atan(vWorldPos.y, vWorldPos.x);
@@ -228,9 +232,11 @@ export function buildMapMesh(
 			varying vec2 vLonLat;
 			${PAPER.vertexDeclarations}
 			${COAST_WAVES.vertexDeclarations}
+			${DISEASE_OVERLAY.vertexDeclarations}
 			void main() {
 				vPaper = paper;
 				vShoreDistance = shoreDistance;
+				vDiseaseSeverity = diseaseSeverity;
 				vColor = color;
 				vOccColor = occColor;
 				vOccMask = occMask;
@@ -249,6 +255,7 @@ export function buildMapMesh(
 			varying vec2 vLonLat;
 			${PAPER.fragmentDeclarations}
 			${COAST_WAVES.fragmentDeclarations}
+			${DISEASE_OVERLAY.fragmentDeclarations}
 			void main() {
 				float cosLat = cos(vLonLat.y);
 				vec3 surfaceNormal = vec3(
@@ -257,7 +264,7 @@ export function buildMapMesh(
 					sin(vLonLat.y)
 				);
 				vec3 light = surfaceLight(sunlightAt(surfaceNormal));
-				vec3 baseColor = paperSurface(vColor, surfaceNormal);
+				vec3 baseColor = paperSurface(withDisease(vColor, surfaceNormal), surfaceNormal);
 				baseColor = withMapCoastWaves(baseColor, vWorldPos);
 				vec3 occupied = paperTint(vOccColor, surfaceNormal);
 				vec3 finalColor = baseColor * light;

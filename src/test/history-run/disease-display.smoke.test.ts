@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import { DISEASE_LABELS } from "@/ui/genesis/renderer/disease-overlay/labels"
 import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import { getAvailablePopulationModes } from "@/ui/genesis/shared/population-mode-availability"
 
 const PLAGUE = 0
+
+const EPIDEMIC = 7
 
 const MINOR = 0
 
@@ -26,6 +29,14 @@ function frame({
 	aftermath = 0,
 }: FrameParams): WorldFrame {
 	return {
+		provinceCount: 1,
+		provinceCulture: Int32Array.of(0),
+		cultures: [{ name: "Varnic" }],
+		provinceEpidemic: Int32Array.of(disease < 0 ? -1 : EPIDEMIC),
+		epidemics:
+			disease < 0
+				? []
+				: [{ id: EPIDEMIC, diseaseId: disease, tier, originProvince: 0 }],
 		provinceDisease: Int32Array.of(disease),
 		provinceDiseaseTier: Uint8Array.of(tier),
 		provinceDiseaseProgress: Float32Array.of(progress),
@@ -45,8 +56,11 @@ function distance(a: number[], b: number[]): number {
 describe("disease map color", () => {
 	const healthy = color({})
 
-	it("leaves healthy land neutral", () => {
-		expect(healthy).toEqual([0.62, 0.6, 0.54])
+	it("leaves healthy land pale and warm", () => {
+		const [red, green, blue] = healthy
+		expect(blue).toBeGreaterThan(0.5)
+		expect(red).toBeGreaterThan(green)
+		expect(green).toBeGreaterThan(blue)
 	})
 
 	it("shows an outbreak the moment it starts and strongest mid-outbreak", () => {
@@ -82,12 +96,12 @@ describe("disease hover", () => {
 		return DISEASE_DISPLAY.hover({ frame: frame(params), province: 0 })
 	}
 
-	it("names the tier, disease and months left", () => {
+	it("names the epidemic, its tier and the months left", () => {
 		expect(hover({ disease: PLAGUE, tier: MAJOR, progress: 0.5 })?.value).toBe(
-			"Major plague · 3 months left",
+			"Varnic Plague · Major · 3 months left",
 		)
 		expect(hover({ disease: PLAGUE, tier: MAJOR, progress: 0.99 })?.value).toBe(
-			"Major plague · 1 month left",
+			"Varnic Plague · Major · 1 month left",
 		)
 	})
 
@@ -96,6 +110,68 @@ describe("disease hover", () => {
 			"Depopulated by a recent outbreak",
 		)
 		expect(hover({})).toBeNull()
+	})
+})
+
+describe("disease overlay", () => {
+	const RING = 12
+
+	/** A ring of regions around the equator, the first `land` of them in the one province. */
+	function ring(land: number): SerializedGenesisWorld {
+		const r_xyz = new Float32Array(3 * RING)
+		const adjList = new Int32Array(2 * RING)
+		for (let region = 0; region < RING; region++) {
+			const angle = (2 * Math.PI * region) / RING
+			r_xyz.set([Math.cos(angle), Math.sin(angle), 0], 3 * region)
+			adjList.set([(region + RING - 1) % RING, (region + 1) % RING], 2 * region)
+		}
+		return {
+			mesh: {
+				r_xyz,
+				adjList,
+				adjOffset: Int32Array.from({ length: RING + 1 }, (_, i) => 2 * i),
+			},
+			provinces: {
+				regionProvince: Int32Array.from({ length: RING }, (_, region) =>
+					region < land ? 0 : -1,
+				),
+			},
+		} as unknown as SerializedGenesisWorld
+	}
+
+	function overlay(params: FrameParams) {
+		return DISEASE_DISPLAY.overlay({ frame: frame(params), world: ring(3) })
+	}
+
+	it("marks only the sick land, with its epidemic", () => {
+		const sick = overlay({ disease: PLAGUE, progress: 0.5 })
+		expect([...(sick?.regionEpidemic ?? [])].slice(0, 4)).toEqual([
+			EPIDEMIC,
+			EPIDEMIC,
+			EPIDEMIC,
+			-1,
+		])
+		expect(sick?.regionSeverity[0]).toBeGreaterThan(0)
+		expect(sick?.regionSeverity[3]).toBe(0)
+	})
+
+	it("is absent without an active epidemic", () => {
+		expect(overlay({ aftermath: 1 })).toBeNull()
+	})
+
+	it("lays one name over the middle of an outbreak", () => {
+		const sick = overlay({
+			disease: PLAGUE,
+			tier: APOCALYPTIC,
+			progress: 0.5,
+		})
+		if (!sick) throw new Error("expected an overlay")
+		const [label, ...others] = DISEASE_LABELS.layout(sick)
+		expect(others).toHaveLength(0)
+		expect(label.name).toBe("Great Varnic Plague")
+		const middle = Math.PI / 6
+		expect(label.center.x).toBeCloseTo(Math.cos(middle))
+		expect(label.center.y).toBeCloseTo(Math.sin(middle))
 	})
 })
 

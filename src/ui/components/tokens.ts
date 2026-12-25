@@ -651,3 +651,24 @@ export const uiArmyMarkers = {
 	swatchGapPx: 2,
 	maxSwatches: 3,
 } as const
+
+export const uiDisease = {
+	healthy: "#e2d5cd",
+	sea: "#5f6873",
+	aftermath: "#77716f",
+	tint: {
+		plague: "#7ea59c",
+		pox: "#c98380",
+		flux: "#c3a264",
+	},
+	/** Fresh and clotted blood in the mottling, from mild to severe. */
+	blood: "#9c1a16",
+	clot: "#3a0506",
+	/** Lighter and darker patches of the tint between the blood. */
+	patchiness: 0.3,
+	outline: "#cf7d42",
+	/** Thinnest and widest outline; it grows in between as the view zooms in. */
+	outlinePx: [0.5, 1.7],
+	label: "#17132e",
+	labelHalo: "#eadfd2",
+} as const

@@ -31,6 +31,8 @@ function create({ count, seed }: CreateDiseaseFixtureParams): HistoryState {
 		heap: new EventHeap(),
 		events: [],
 		desolate: new Uint8Array(count),
+		parentCurrent: new Int32Array(count).fill(-1),
+		realmCache: new Map(),
 		popRuralCurrent: new Float32Array(count).fill(RURAL),
 		popUrbanCurrent: new Float32Array(count).fill(URBAN),
 		provinceAdjOffset: offsets,
@@ -52,7 +54,7 @@ function introduce({
 	origin,
 }: IntroduceDiseaseParams): void {
 	const { rng } = state.disease
-	const original = rng.weightedIndex
+	const original = rng.weightedIndex.bind(rng)
 	const urban = state.popUrbanCurrent.slice()
 	state.popUrbanCurrent.fill(0)
 	state.popUrbanCurrent[origin] = URBAN
