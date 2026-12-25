@@ -27,12 +27,6 @@ export interface EpisodicGround {
 	vents: EpisodicVent[]
 }
 
-export interface OutlineShoreParams {
-	mesh: SphereMesh
-	seed: number
-	shape: LandShape
-}
-
 export interface BasinParams {
 	mesh: SphereMesh
 	seed: number
@@ -40,4 +34,9 @@ export interface BasinParams {
 	margins: Margin[]
 	swell: Swell | null
 	swellKm: Float32Array
+}
+
+export interface FillLagoonsParams {
+	mesh: SphereMesh
+	inlandKm: Float32Array
 }

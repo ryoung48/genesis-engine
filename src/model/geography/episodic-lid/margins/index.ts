@@ -192,9 +192,12 @@ function islandsAlong({
 	for (
 		let km = draw(A.spacingKm) * 0.6;
 		km < track.lengthKm - A.halfLongKm[0];
-		km += draw(A.spacingKm)
+		km += MATH.within({ range: A.spacingKm, at: rng() ** A.bunched })
 	) {
-		const halfLongKm = draw(A.halfLongKm)
+		const halfLongKm = MATH.within({
+			range: A.halfLongKm,
+			at: rng() ** A.bunched,
+		})
 		if (
 			shore &&
 			km + halfLongKm > shore.fromKm - 150 &&
@@ -309,7 +312,8 @@ function plan(params: PlanMarginsParams): Margin[] {
 
 function curlTrack({ rng, at, radiusKm }: CurlParams): Track {
 	const turn = RAD * MATH.within({ range: K.turnDeg, at: rng() })
-	const spiral = K.spiral * (2 * rng() - 1)
+	const spiral =
+		(rng() < 0.5 ? -1 : 1) * MATH.within({ range: K.spiral, at: rng() })
 	const phase = 2 * Math.PI * rng()
 	const out = VEC3.unit(VEC3.cross({ a: at, b: SWELLS.randomPoint(rng) }))
 	const rim = WALKS.stride({ at, along: out, km: radiusKm })
@@ -319,7 +323,8 @@ function curlTrack({ rng, at, radiusKm }: CurlParams): Track {
 		start: { at: rim.at, along: VEC3.cross({ a: rim.at, b: rim.along }) },
 		lengthKm,
 		bendAt: (km) =>
-			(km / flat) * (1 + spiral * (km / lengthKm - 0.5)) +
+			((km / flat) * (1 + spiral * (km / lengthKm - 0.5))) /
+				(1 + 0.5 * spiral) +
 			K.waveDeg *
 				RAD *
 				(Math.sin((2 * Math.PI * km) / K.waveKm + phase) - Math.sin(phase)),
