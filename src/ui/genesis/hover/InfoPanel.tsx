@@ -133,7 +133,6 @@ function riverRegimeText(river: HoverRiver): string {
 }
 
 interface InfoPanelProps {
-	historyFrame: WorldFrame | null
 	hoverInfo: HoverInfo
 	hoverElevationKm: number | null
 	hoverTopography: string | null
@@ -176,6 +175,8 @@ interface InfoPanelProps {
 	hoverWindMonthly: Array<{ speedMs: number; dir: string }> | null
 	showRivers?: boolean
 	showHolySites: boolean
+	/** Set while the disease overlay is on. */
+	diseaseFrame: WorldFrame | null
 	colorMode: ColorMode
 	nationMode: NationMapMode
 	populationMode: SocietyMapMode
@@ -263,11 +264,11 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	hoverWindMonthly,
 	showRivers = false,
 	showHolySites,
+	diseaseFrame,
 	colorMode,
 	nationMode,
 	populationMode,
 	provinceNation,
-	historyFrame,
 	dataVariant,
 	displayMonth,
 	clockMonthMode,
@@ -467,13 +468,17 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 		? buildHolySiteDisplayData({ world, hoverProvince, getReligionName })
 		: []
 	const diseaseHover =
-		showPopulation &&
-		populationMode === "disease" &&
-		historyFrame !== null &&
-		hoverProvince !== null &&
-		hoverProvince >= 0
-			? DISEASE_DISPLAY.hover({ frame: historyFrame, province: hoverProvince })
+		diseaseFrame && hoverProvince !== null && hoverProvince >= 0
+			? DISEASE_DISPLAY.hover({ frame: diseaseFrame, province: hoverProvince })
 			: null
+	const diseaseRows = diseaseHover
+		? [
+				{
+					...diseaseHover,
+					color: diseaseHover.color ? rgbToCss(diseaseHover.color) : null,
+				},
+			]
+		: []
 	const provinceNameForDisplay = (id: number) =>
 		getProvinceName?.(id) ?? `Province ${id}`
 	const modeEntries = !showPopulation
@@ -492,16 +497,9 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 						timeMs: selectedTimeMs,
 						getProvinceName: provinceNameForDisplay,
 					})
-				: diseaseHover
-					? [
-							{
-								...diseaseHover,
-								color: diseaseHover.color ? rgbToCss(diseaseHover.color) : null,
-							},
-						]
-					: demographicDisplay
-						? [demographicDisplay]
-						: []
+				: demographicDisplay
+					? [demographicDisplay]
+					: []
 	const tradeEntries =
 		tradeMap && hoverProvince !== null
 			? TRADE_FLOWS.hover({
@@ -511,7 +509,12 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 					getProvinceName: provinceNameForDisplay,
 				})
 			: []
-	const societyEntries = [...modeEntries, ...tradeEntries, ...holySiteRows]
+	const societyEntries = [
+		...modeEntries,
+		...tradeEntries,
+		...holySiteRows,
+		...diseaseRows,
+	]
 	return (
 		<FloatingPanel
 			className="absolute top-3 right-3 z-20 w-64 px-3 py-2"

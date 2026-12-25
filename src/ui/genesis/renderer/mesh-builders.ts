@@ -106,7 +106,7 @@ export function buildTerrainMesh(
 			void main() {
 				vPaper = paper;
 				vShoreDistance = shoreDistance;
-				vDiseaseSeverity = diseaseSeverity;
+				passDisease();
 				vOccColor = occColor;
 				vOccMask = occMask;
 				vWorldPos = position;`,
@@ -127,7 +127,7 @@ export function buildTerrainMesh(
 			`#include <color_fragment>
 			vec3 paperPoint = normalize(vWorldPos);
 			vec3 occupied = paperTint(vOccColor, paperPoint);
-			diffuseColor.rgb = paperSurface(withDisease(diffuseColor.rgb, paperPoint), paperPoint);
+			diffuseColor.rgb = paperSurface(diffuseColor.rgb, paperPoint);
 			diffuseColor.rgb = withGlobeCoastWaves(diffuseColor.rgb, paperPoint);
 			if (vOccMask > 0.5) {
 				float lon = atan(vWorldPos.y, vWorldPos.x);
@@ -145,7 +145,8 @@ export function buildTerrainMesh(
 						diffuseColor.rgb = occupied;
 					}
 				}
-			}`,
+			}
+			diffuseColor.rgb = withDisease(diffuseColor.rgb, paperPoint);`,
 		)
 	}
 
@@ -236,7 +237,7 @@ export function buildMapMesh(
 			void main() {
 				vPaper = paper;
 				vShoreDistance = shoreDistance;
-				vDiseaseSeverity = diseaseSeverity;
+				passDisease();
 				vColor = color;
 				vOccColor = occColor;
 				vOccMask = occMask;
@@ -264,23 +265,24 @@ export function buildMapMesh(
 					sin(vLonLat.y)
 				);
 				vec3 light = surfaceLight(sunlightAt(surfaceNormal));
-				vec3 baseColor = paperSurface(withDisease(vColor, surfaceNormal), surfaceNormal);
+				vec3 baseColor = paperSurface(vColor, surfaceNormal);
 				baseColor = withMapCoastWaves(baseColor, vWorldPos);
 				vec3 occupied = paperTint(vOccColor, surfaceNormal);
-				vec3 finalColor = baseColor * light;
+				vec3 finalColor = baseColor;
 				if (vOccMask > 2.5) {
-					finalColor = withLakeShore(baseColor, paperTint(EXPOSED_SHORE, surfaceNormal), vOccColor) * light;
+					finalColor = withLakeShore(baseColor, paperTint(EXPOSED_SHORE, surfaceNormal), vOccColor);
 				} else if (vOccMask > 1.5) {
 					vec2 cell = fract(vWorldPos * 120.0) - 0.5;
 					if (dot(cell, cell) < 0.09) {
-						finalColor = occupied * light;
+						finalColor = occupied;
 					}
 				} else if (vOccMask > 0.5) {
 					float stripe = fract((vWorldPos.x + vWorldPos.y) * 150.0);
 					if (stripe > 0.25 && stripe < 0.75) {
-						finalColor = occupied * light;
+						finalColor = occupied;
 					}
 				}
+				finalColor = withDisease(finalColor, surfaceNormal) * light;
 				gl_FragColor = linearToOutputTexel(vec4(finalColor, 1.0));
 			}
 		`,

@@ -1,11 +1,18 @@
 import * as THREE from "three"
 import { uiDisease as style } from "@/ui/components/tokens"
-import type { SetSeverityParams } from "@/ui/genesis/renderer/disease-overlay/types"
+import type {
+	ApplyDiseaseParams,
+	CornerTintsParams,
+	WriteAttributeParams,
+} from "@/ui/genesis/renderer/disease-overlay/types"
 import { REGION_BLUR } from "@/ui/genesis/renderer/region-blur"
 import { TRIANGLE_VALUES } from "@/ui/genesis/renderer/triangle-values"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 
-const ATTRIBUTE = "diseaseSeverity"
+const SEVERITY = "diseaseSeverity"
+
+/** Holds the weight first, because a missing attribute reads as 0, 0, 0, 1. */
+const TINT = "diseaseTint"
 
 const BLUR_PASSES = 2
 
@@ -19,13 +26,20 @@ const glslColor = (color: string) =>
 		.join(", ")})`
 
 const VERTEX_DECLARATIONS = `
-attribute float ${ATTRIBUTE};
+attribute float ${SEVERITY};
+attribute vec4 ${TINT};
 varying float vDiseaseSeverity;
+varying vec4 vDiseaseTint;
+void passDisease() {
+	vDiseaseSeverity = ${SEVERITY};
+	vDiseaseTint = ${TINT};
+}
 `
 
-/** Blood seeps along the edges between cells, and swallows the cells as an outbreak worsens. Needs the paper noise. */
+/** Blood seeps along the edges between cells, and swallows the cells as an outbreak worsens. Needs the paper shader functions. */
 const FRAGMENT_DECLARATIONS = `
 varying float vDiseaseSeverity;
+varying vec4 vDiseaseTint;
 vec2 diseaseCells(vec3 p) {
 	vec3 cell = floor(p);
 	vec3 f = p - cell;
@@ -56,6 +70,7 @@ vec2 diseasePattern(vec3 p, float frequency) {
 	return vec2(0.7 - 1.7 * edge + 0.8 * clump + 0.6 * fray, 0.5 - cells.x + 0.6 * fray);
 }
 vec3 withDisease(vec3 color, vec3 p) {
+	color = mix(color, paperTint(vDiseaseTint.yzw, p), vDiseaseTint.x);
 	if (vDiseaseSeverity <= 0.001) return color;
 	float pixel = max(length(fwidth(p)), 0.000001);
 	float level = clamp(log2(0.12 / pixel), 4.0, 10.0);
@@ -69,7 +84,7 @@ vec3 withDisease(vec3 color, vec3 p) {
 	float blood = smoothstep(0.0, 0.3, seep) * smoothstep(0.0, 0.25, severity);
 	color *= 1.0 + ${style.patchiness.toFixed(3)} * clamp(pattern.y, -0.6, 0.6);
 	vec3 stain = mix(${glslColor(style.blood)}, ${glslColor(style.clot)}, smoothstep(0.35, 1.25, seep * 0.8 + 0.45 * severity));
-	return mix(color, stain, 0.94 * blood);
+	return mix(color, paperTint(stain, p), 0.94 * blood);
 }
 `
 
@@ -100,27 +115,61 @@ function smoothSeverity(overlay: DiseaseOverlay) {
 	return result
 }
 
-function setSeverity({ mesh, overlay }: SetSeverityParams): void {
-	const { geometry } = mesh
-	if (!overlay) {
-		if (geometry.hasAttribute(ATTRIBUTE)) geometry.deleteAttribute(ATTRIBUTE)
-		return
-	}
-	const values = TRIANGLE_VALUES.corners({
-		mesh,
-		world: overlay.world,
-		...smoothSeverity(overlay),
-		skip: 0,
+/** Provinces keep a hard edge, so every corner of a face takes the tint of its region. */
+function cornerTints({ mesh, overlay }: CornerTintsParams): Float32Array {
+	const { s_begin_r } = overlay.world.mesh
+	const faceSides: Int32Array = mesh.userData.faceSides
+	const values = new Float32Array(faceSides.length * 12)
+	faceSides.forEach((side, face) => {
+		const offset = 4 * s_begin_r[side]
+		const tint = overlay.regionTint.subarray(offset, offset + 4)
+		for (let corner = 0; corner < 3; corner++)
+			values.set(tint, 12 * face + 4 * corner)
 	})
-	const attribute = geometry.getAttribute(ATTRIBUTE)
+	return values
+}
+
+function writeAttribute({
+	geometry,
+	name,
+	values,
+	size,
+}: WriteAttributeParams): void {
+	const attribute = geometry.getAttribute(name)
 	if (attribute instanceof THREE.BufferAttribute) {
 		attribute.copyArray(values)
 		attribute.needsUpdate = true
-	} else geometry.setAttribute(ATTRIBUTE, new THREE.BufferAttribute(values, 1))
+	} else geometry.setAttribute(name, new THREE.BufferAttribute(values, size))
+}
+
+function apply({ mesh, overlay }: ApplyDiseaseParams): void {
+	const { geometry } = mesh
+	if (!overlay) {
+		for (const name of [SEVERITY, TINT])
+			if (geometry.hasAttribute(name)) geometry.deleteAttribute(name)
+		return
+	}
+	writeAttribute({
+		geometry,
+		name: SEVERITY,
+		size: 1,
+		values: TRIANGLE_VALUES.corners({
+			mesh,
+			world: overlay.world,
+			...smoothSeverity(overlay),
+			skip: 0,
+		}),
+	})
+	writeAttribute({
+		geometry,
+		name: TINT,
+		size: 4,
+		values: cornerTints({ mesh, overlay }),
+	})
 }
 
 export const DISEASE_OVERLAY = {
 	vertexDeclarations: VERTEX_DECLARATIONS,
 	fragmentDeclarations: FRAGMENT_DECLARATIONS,
-	setSeverity,
+	apply,
 }

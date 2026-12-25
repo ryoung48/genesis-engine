@@ -653,8 +653,6 @@ export const uiArmyMarkers = {
 } as const
 
 export const uiDisease = {
-	healthy: "#e2d5cd",
-	sea: "#5f6873",
 	aftermath: "#77716f",
 	tint: {
 		plague: "#7ea59c",

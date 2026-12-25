@@ -8,6 +8,12 @@ export interface DiseaseProvinceParams {
 	province: number
 }
 
+export interface DiseaseTint {
+	color: DiseaseRgb
+	/** How far the tint covers the map below it, 0 to 1. */
+	weight: number
+}
+
 export interface EpidemicNameParams {
 	frame: WorldFrame
 	epidemicId: number
@@ -26,6 +32,8 @@ export interface DiseaseOverlayParams {
 
 export interface DiseaseOverlay {
 	world: SerializedGenesisWorld
+	/** Tint weight, then red, green and blue, for each region. */
+	regionTint: Float32Array
 	/** Strength of the active outbreak, 0 to 1. */
 	regionSeverity: Float32Array
 	/** Epidemic id, or -1 where no outbreak is active. */

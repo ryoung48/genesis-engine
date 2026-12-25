@@ -3,7 +3,6 @@ import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { DISEASE_LABELS } from "@/ui/genesis/renderer/disease-overlay/labels"
 import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
-import { getAvailablePopulationModes } from "@/ui/genesis/shared/population-mode-availability"
 
 const PLAGUE = 0
 
@@ -45,49 +44,39 @@ function frame({
 	} as unknown as WorldFrame
 }
 
-function color(params: FrameParams) {
-	return DISEASE_DISPLAY.provinceColor({ frame: frame(params), province: 0 })
+function weight(params: FrameParams): number {
+	return DISEASE_DISPLAY.tint({ frame: frame(params), province: 0 }).weight
 }
 
-function distance(a: number[], b: number[]): number {
-	return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
-}
-
-describe("disease map color", () => {
-	const healthy = color({})
-
-	it("leaves healthy land pale and warm", () => {
-		const [red, green, blue] = healthy
-		expect(blue).toBeGreaterThan(0.5)
-		expect(red).toBeGreaterThan(green)
-		expect(green).toBeGreaterThan(blue)
+describe("disease tint", () => {
+	it("leaves the map below healthy land untouched", () => {
+		expect(weight({})).toBe(0)
 	})
 
 	it("shows an outbreak the moment it starts and strongest mid-outbreak", () => {
-		const start = distance(healthy, color({ disease: PLAGUE, progress: 0 }))
-		const mid = distance(healthy, color({ disease: PLAGUE, progress: 0.5 }))
-		const late = distance(healthy, color({ disease: PLAGUE, progress: 0.95 }))
-		expect(start).toBeGreaterThan(0.05)
+		const start = weight({ disease: PLAGUE, progress: 0 })
+		const mid = weight({ disease: PLAGUE, progress: 0.5 })
+		const late = weight({ disease: PLAGUE, progress: 0.95 })
+		expect(start).toBeGreaterThan(0.5)
 		expect(mid).toBeGreaterThan(start)
 		expect(mid).toBeGreaterThan(late)
 	})
 
 	it("draws larger tiers stronger", () => {
 		const strength = (tier: number) =>
-			distance(healthy, color({ disease: PLAGUE, tier, progress: 0.5 }))
+			weight({ disease: PLAGUE, tier, progress: 0.5 })
 		expect(strength(MINOR)).toBeLessThan(strength(MAJOR))
 		expect(strength(MAJOR)).toBeLessThan(strength(APOCALYPTIC))
+		expect(strength(APOCALYPTIC)).toBeLessThan(1)
 	})
 
 	it("keeps an aftermath weaker than any active outbreak", () => {
-		const aftermath = distance(healthy, color({ aftermath: 1 }))
-		const weakestActive = distance(
-			healthy,
-			color({ disease: PLAGUE, tier: MINOR, progress: 0 }),
-		)
+		const aftermath = weight({ aftermath: 1 })
 		expect(aftermath).toBeGreaterThan(0)
-		expect(aftermath).toBeLessThan(weakestActive)
-		expect(distance(healthy, color({ aftermath: 0.5 }))).toBeLessThan(aftermath)
+		expect(aftermath).toBeLessThan(
+			weight({ disease: PLAGUE, tier: MINOR, progress: 0 }),
+		)
+		expect(weight({ aftermath: 0.5 })).toBeLessThan(aftermath)
 	})
 })
 
@@ -155,8 +144,17 @@ describe("disease overlay", () => {
 		expect(sick?.regionSeverity[3]).toBe(0)
 	})
 
-	it("is absent without an active epidemic", () => {
-		expect(overlay({ aftermath: 1 })).toBeNull()
+	it("tints only the province's land", () => {
+		const { regionTint } = overlay({ disease: PLAGUE }) ?? {}
+		expect(regionTint?.[0]).toBeGreaterThan(0)
+		expect(regionTint?.[4 * 3]).toBe(0)
+	})
+
+	it("keeps an aftermath without outline or name, and is absent on a healthy world", () => {
+		const aftermath = overlay({ aftermath: 1 })
+		expect(aftermath?.regionEpidemic.every((id) => id < 0)).toBe(true)
+		expect(aftermath?.names.size).toBe(0)
+		expect(overlay({})).toBeNull()
 	})
 
 	it("lays one name over the middle of an outbreak", () => {
@@ -172,25 +170,5 @@ describe("disease overlay", () => {
 		const middle = Math.PI / 6
 		expect(label.center.x).toBeCloseTo(Math.cos(middle))
 		expect(label.center.y).toBeCloseTo(Math.sin(middle))
-	})
-})
-
-describe("disease mode availability", () => {
-	const world = {} as SerializedGenesisWorld
-
-	it("is offered when the frame carries diseases", () => {
-		expect(getAvailablePopulationModes({ world, frame: frame({}) })).toContain(
-			"disease",
-		)
-	})
-
-	it("is withheld for frames without diseases and for no frame", () => {
-		const bare = { ...frame({}), diseases: [] } as unknown as WorldFrame
-		expect(getAvailablePopulationModes({ world, frame: bare })).not.toContain(
-			"disease",
-		)
-		expect(getAvailablePopulationModes({ world, frame: null })).not.toContain(
-			"disease",
-		)
 	})
 })

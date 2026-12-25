@@ -1,4 +1,3 @@
-import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import {
 	HEADCOUNT_MODE_OPTIONS,
@@ -13,11 +12,9 @@ export function hasMarketData(world: SerializedGenesisWorld | null): boolean {
 
 function hasPopulationModeData(params: {
 	world: SerializedGenesisWorld
-	frame: WorldFrame | null
 	mode: SocietyMapMode
 }): boolean {
-	const { world, frame, mode } = params
-	if (mode === "disease") return frame !== null && frame.diseases.length > 0
+	const { world, mode } = params
 	if (mode === "migration") return getArrivalYears(world) !== undefined
 	if (mode === "techLevel")
 		return (
@@ -28,14 +25,10 @@ function hasPopulationModeData(params: {
 	return true
 }
 
-export function getAvailablePopulationModes({
-	world,
-	frame,
-}: {
-	world: SerializedGenesisWorld | null | undefined
-	frame: WorldFrame | null
-}): ReadonlyArray<SocietyMapMode> {
+export function getAvailablePopulationModes(
+	world: SerializedGenesisWorld | null | undefined,
+): ReadonlyArray<SocietyMapMode> {
 	return [...HEADCOUNT_MODE_OPTIONS.slice(1), ...POPULATION_MAP_MODE_OPTIONS]
 		.map(([mode]) => mode)
-		.filter((mode) => !!world && hasPopulationModeData({ world, frame, mode }))
+		.filter((mode) => !!world && hasPopulationModeData({ world, mode }))
 }

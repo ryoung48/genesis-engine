@@ -83,8 +83,7 @@ export function createDiseaseController(
 		clear()
 		const overlay = ctx.diseaseOverlay
 		for (const mesh of [ctx.terrainMesh, ctx.mapMesh])
-			if (mesh?.userData.faceSides)
-				DISEASE_OVERLAY.setSeverity({ mesh, overlay })
+			if (mesh?.userData.faceSides) DISEASE_OVERLAY.apply({ mesh, overlay })
 		if (!overlay || !ctx.terrainMesh) return
 		const spec = outlineSpec(overlay)
 		const names = DISEASE_LABELS.layout(overlay)
