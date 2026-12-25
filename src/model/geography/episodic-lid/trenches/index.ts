@@ -1,12 +1,15 @@
-import { EPISODIC_CONFIG } from "@/model/geography/episodic-lid/episodic-config"
 import type { TrenchParams } from "@/model/geography/episodic-lid/trenches/types"
 import { TRACKS } from "@/model/geography/squishy-lid/tracks"
 import { MATH } from "@/model/shared/math/core"
 
-const T = EPISODIC_CONFIG.trench
 const TRENCH_SALT = 0x7e31
 
-function depthKm({ mesh, seed, margins }: TrenchParams): Float32Array {
+function depthKm({
+	mesh,
+	seed,
+	margins,
+	shape: T,
+}: TrenchParams): Float32Array {
 	const grain = TRACKS.grain((seed ^ TRENCH_SALT) >>> 0)
 	const out = new Float32Array(mesh.numRegions)
 	for (const { alongKm, acrossKm, track, lane } of margins)

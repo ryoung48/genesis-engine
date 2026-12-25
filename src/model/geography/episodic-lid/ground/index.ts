@@ -158,7 +158,12 @@ function build({
 		: new Float32Array(n).fill(-Infinity)
 	const patches = SPREADING.vents({ mesh, seed, inlandKm, margins, swell })
 	const deep = basins({ mesh, seed, inlandKm, margins, swell, swellKm })
-	const trenchKm = TRENCHES.depthKm({ mesh, seed, margins })
+	const trenchKm = TRENCHES.depthKm({
+		mesh,
+		seed,
+		margins,
+		shape: EPISODIC_CONFIG.trench,
+	})
 	const sutures = SUTURES.plan({ mesh, seed, inlandKm, margins })
 	const folds = FOLDS.planRidges({
 		mesh,
