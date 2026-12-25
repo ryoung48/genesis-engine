@@ -62,25 +62,25 @@ Eight worlds at 30% land and default settings (seeds 2, 3, 5, 7, 9, 11, 14 and 7
 
 | | Picture | Here |
 |---|---|---|
-| Land above 1 km | 25% | 21 to 23% |
+| Land above 1 km | 25% | 21 to 24% |
 | Land above 2 km | 3% | 2 to 3% |
 | Land above 3 km | none | almost none |
 | Largest highland | 12 million km² | 13 to 16 million km² |
-| Second largest | 4.1 million km² | 2.1 to 4.0 million km² |
-| Bend of the long trench in 1,000 km | 11° | 9 to 11° |
-| Sharpest bend in 1,000 km | 43° | 24 to 52° |
+| Second largest | 4.1 million km² | 2.1 to 4.7 million km² |
+| Bend of the long trench in 1,000 km | 11° | 8 to 11° |
+| Sharpest bend in 1,000 km | 43° | 30 to 52° |
 | Long trench | 27,000 km, cut by the frame | 33,000 to 36,000 km |
 | Second trench | 12,000 km | 9,000 to 12,000 km |
-| Trench without a continent that has islands | 73% | 60 to 78% |
+| Trench without a continent that has islands | 73% | 62 to 78% |
 | Median island width across the arc | 200 km | 200 to 300 km |
-| Share of the convex hull a main land fills | 66 to 74% | 63 to 88% |
+| Share of the convex hull a main land fills | 66 to 74% | 63 to 83% |
 | Coast length over smoothed coast | 2.0 | 2.3 to 2.5 |
 | Shelf, share of the sea | 13% | 10 to 14% |
-| Shallow sea floor, share of the sea | 28% | 25 to 28% |
+| Shallow sea floor, share of the sea | 28% | 25 to 29% |
 | Volcanoes | 48 | 49 to 54 |
 
 - The picture has 19% land and the default is 30%, so the continents are larger than in it. 19% comes closest.
-- The second continent is fuller and less cut up than the picture's.
+- The second continent is still a little fuller than the picture's: it fills 73 to 83% of its convex hull, and the picture's main lands 66 to 74%.
 - The noise makes coasts a little rougher than the picture's, and belts more broken into small highlands: a third or more of the high ground lies in patches under 1 million km², where the picture has a sixth.
 - The sea right behind an arc is shallow for about 600 km and then deepens; in the picture the shallow floor is patchier.
 - Sea Level acts strongly, because the land is low: on seed 2, 30% land becomes 42% at 0.9, with four small seas cut off, and 6% at 1.1.
