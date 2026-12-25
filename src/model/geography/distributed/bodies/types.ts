@@ -1,0 +1,111 @@
+import type { Arc } from "@/model/geography/distributed/net/types"
+import type { LandShape } from "@/model/geography/lid/swells/types"
+import type { Track } from "@/model/geography/squishy-lid/tracks/types"
+import type { Vec3 } from "@/model/shared/math/vec3/types"
+
+export interface Strand {
+	strip: boolean
+	track: Track
+	halfKm: number[]
+}
+
+export interface Range extends Strand {
+	coastal: boolean
+	topKm: number[]
+}
+
+export interface Front {
+	arc: Arc
+	side: number
+}
+
+export interface Land {
+	weight: number
+	sizeKm: number
+	front: Front
+	hand: number
+	spine: Track
+	lobe: Track
+	spur: Track
+	strands: Strand[]
+	spots: BodySpot[]
+}
+
+export interface Body extends Land {
+	gulf: Strand
+	ranges: Range[]
+}
+
+export interface FoldParams {
+	rng: () => number
+	land: Land
+}
+
+export interface BodySpot {
+	at: Vec3
+	halfKm: number
+}
+
+export interface ValuesParams {
+	values: readonly number[]
+	at: number
+}
+
+export interface OffsetParams {
+	track: Track
+	km: number
+	offKm: number
+}
+
+export interface BesideParams {
+	track: Track
+	span: readonly [number, number]
+	offsKm: number[]
+	swayKm: number
+	rng: () => number
+}
+
+export interface RayParams {
+	track: Track
+	km: number
+	angle: number
+	lengthKm: number
+	bend: number
+}
+
+export interface SpineParams {
+	rng: () => number
+	front: Front
+	middleKm: number
+	way: number
+	sizeKm: number
+	weight: number
+}
+
+export interface PartParams {
+	track: Track
+	from: number
+}
+
+export interface StripsParams {
+	rng: () => number
+	spine: Track
+	hand: number
+	sizeKm: number
+}
+
+export interface GapParams {
+	body: Land
+	bodies: Land[]
+}
+
+export interface CoveredParams {
+	body: Land
+	spots: Vec3[]
+}
+
+export interface PlanBodiesParams {
+	seed: number
+	shape: LandShape
+	arcs: Arc[]
+}
