@@ -20,6 +20,7 @@ export interface EpisodicGround {
 	trenchKm: Float32Array
 	swellKm: Float32Array
 	foldOf: Int16Array
+	grain: Float32Array
 	folds: Fold[]
 	sutures: number
 	margins: Margin[]
@@ -34,9 +35,5 @@ export interface BasinParams {
 	margins: Margin[]
 	swell: Swell | null
 	swellKm: Float32Array
-}
-
-export interface FillLagoonsParams {
-	mesh: SphereMesh
-	inlandKm: Float32Array
+	seaGrain: Float32Array
 }

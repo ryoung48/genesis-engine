@@ -5,15 +5,16 @@ import type {
 	BasinParams,
 	EpisodicGround,
 	EpisodicGroundParams,
-	FillLagoonsParams,
 } from "@/model/geography/episodic-lid/ground/types"
 import { ISLES } from "@/model/geography/episodic-lid/isles"
+import { LAGOONS } from "@/model/geography/episodic-lid/lagoons"
 import { MARGINS } from "@/model/geography/episodic-lid/margins"
 import { OFFSHOOTS } from "@/model/geography/episodic-lid/offshoots"
 import { MARGIN_RANGES } from "@/model/geography/episodic-lid/ranges"
 import { SHORES } from "@/model/geography/episodic-lid/shores"
 import { SPREADING } from "@/model/geography/episodic-lid/spreading"
 import { SUTURES } from "@/model/geography/episodic-lid/sutures"
+import { TEXTURE } from "@/model/geography/episodic-lid/texture"
 import { TRENCHES } from "@/model/geography/episodic-lid/trenches"
 import type { EpisodicVent } from "@/model/geography/episodic-lid/vents/types"
 import { ISLANDS } from "@/model/geography/lid/islands"
@@ -23,6 +24,7 @@ import { MATH } from "@/model/shared/math/core"
 import { SPREAD } from "@/model/shared/spread"
 
 const PLAIN = EPISODIC_CONFIG.plain
+const X = EPISODIC_CONFIG.texture
 const B = EPISODIC_CONFIG.basins
 const S = EPISODIC_CONFIG.spreading
 const SEABED = EPISODIC_CONFIG.seabed
@@ -30,6 +32,9 @@ const RELIEF_SALT = 0x7e73
 const ISLAND_SALT = 0x7e74
 const BASIN_SALT = 0x7e75
 const STREAK_SALT = 0x7e76
+const SEA_SALT = 0x7e7e
+const PLAIN_SALT = 0x7e7f
+const HIGH_SALT = 0x7e80
 const DEFAULT_ROUGHNESS = 0.4
 const RANGE_ROOM_KM = 1100
 
@@ -40,6 +45,7 @@ function basins({
 	margins,
 	swell,
 	swellKm,
+	seaGrain,
 }: BasinParams): Float32Array {
 	const n = mesh.numRegions
 	const wave = SWELLS.waves({ mesh, seed: (seed ^ BASIN_SALT) >>> 0 })
@@ -80,6 +86,7 @@ function basins({
 			value +
 			wave({ r, km: B.waveKm, octaves: 2 }) +
 			B.ragged * wave({ r, km: B.raggedKm, octaves: 3 }) -
+			X.sea.basin * seaGrain[r] -
 			B.landWeight *
 				(1 - MATH.ramp({ range: B.landFadeKm, x: -inlandKm[r] })) *
 				(value > 0 ? 1 - Math.min(1, value / B.nearTrench) : 1)
@@ -95,17 +102,6 @@ function basins({
 	)
 }
 
-function fillLagoons({ mesh, inlandKm }: FillLagoonsParams): void {
-	const { cells } = SPREAD.components({
-		mesh,
-		isMember: (r) => inlandKm[r] <= 0,
-		canConnect: () => true,
-	})
-	for (const sea of cells)
-		if (sea.length < EPISODIC_CONFIG.lagoonRegions)
-			for (const r of sea) inlandKm[r] = 1 - inlandKm[r]
-}
-
 function build({
 	mesh,
 	seed,
@@ -115,6 +111,7 @@ function build({
 }: EpisodicGroundParams): EpisodicGround {
 	const n = mesh.numRegions
 	const { landCoverage } = shape
+	const rough = roughness / DEFAULT_ROUGHNESS
 	const { inlandKm, sliverKm } = CONTINENTS.outline({ mesh, seed, ...shape })
 	const settle = () => {
 		const shore = SWELLS.shoreLevel({ mesh, inlandKm, landCoverage })
@@ -153,19 +150,47 @@ function build({
 		SHORES.addIslands({ mesh, seed, margins, inlandKm })
 		settle()
 	}
-	fillLagoons({ mesh, inlandKm })
+	TEXTURE.roughenShore({ mesh, seed, rough, margins, inlandKm })
+	settle()
+	for (const r of LAGOONS.smallSeas({
+		mesh,
+		least: 1,
+		isWet: (region) => inlandKm[region] <= 0,
+	}))
+		inlandKm[r] = 1 - inlandKm[r]
 	const swell = SPREADING.plan({ mesh, seed, inlandKm, margins })
 	const swellKm = swell
 		? SPREADING.bandKm({ mesh, seed, swell })
 		: new Float32Array(n).fill(-Infinity)
 	const patches = SPREADING.vents({ mesh, seed, inlandKm, margins, swell })
-	const deep = basins({ mesh, seed, inlandKm, margins, swell, swellKm })
+	const seaGrain = TEXTURE.field({
+		mesh,
+		seed: (seed ^ SEA_SALT) >>> 0,
+		layer: X.sea.layer,
+	})
+	for (let r = 0; r < n; r++) swellKm[r] += rough * X.sea.swellKm * seaGrain[r]
+	const deep = basins({
+		mesh,
+		seed,
+		inlandKm,
+		margins,
+		swell,
+		swellKm,
+		seaGrain,
+	})
 	const trenchKm = TRENCHES.depthKm({
 		mesh,
 		seed,
 		margins,
 		shape: EPISODIC_CONFIG.trench,
-	})
+	}).map(
+		(depth, r) =>
+			depth *
+			Math.min(
+				X.sea.trenchMost,
+				Math.exp(-rough * X.sea.trenchGain * seaGrain[r]),
+			),
+	)
 	const sutures = SUTURES.plan({ mesh, seed, inlandKm, margins })
 	const planned = FOLDS.planRidges({
 		mesh,
@@ -195,7 +220,6 @@ function build({
 			folds: planned.slice(sutures.length),
 		}),
 	]
-	const rough = roughness / DEFAULT_ROUGHNESS
 	const { liftKm, foldOf } = FOLDS.raise({
 		mesh,
 		folds,
@@ -219,6 +243,16 @@ function build({
 					end: EPISODIC_CONFIG.trench.forearcSteep,
 					position: MATH.ramp({ range: [-700, -200], x: acrossKm[r] }),
 				})
+	const plainGrain = TEXTURE.field({
+		mesh,
+		seed: (seed ^ PLAIN_SALT) >>> 0,
+		layer: X.plain.layer,
+	})
+	const highGrain = TEXTURE.field({
+		mesh,
+		seed: (seed ^ HIGH_SALT) >>> 0,
+		layer: X.highland.layer,
+	})
 	const heightKm = new Float32Array(n)
 	for (let r = 0; r < n; r++) {
 		const inland = inlandKm[r]
@@ -232,8 +266,15 @@ function build({
 			const rise = 1 - Math.exp(-inland / PLAIN.riseKm)
 			const roll =
 				PLAIN.swellAmpKm * relief({ r, km: PLAIN.swellKm, octaves: 3 })
-			heightKm[r] =
-				tall * Math.max(0.01, (PLAIN.topKm + roll + grain) * rise + liftKm[r])
+			liftKm[r] *=
+				X.highland.share * Math.exp(rough * X.highland.gain * highGrain[r])
+			const plain =
+				(PLAIN.topKm + roll + grain) *
+					Math.exp(rough * X.plain.gain * plainGrain[r]) +
+				rough *
+					X.plain.uplandKm *
+					Math.max(0, plainGrain[r] - X.plain.uplandFrom)
+			heightKm[r] = tall * Math.max(0.01, plain * rise + liftKm[r])
 			continue
 		}
 		const outKm =
@@ -261,6 +302,14 @@ function build({
 				(1 - raised) *
 				MATH.ramp({ range: [150, 700], x: outKm }) -
 			trenchKm[r]
+		heightKm[r] = Math.min(
+			-0.01,
+			heightKm[r] +
+				rough *
+					X.sea.ampKm *
+					seaGrain[r] *
+					MATH.ramp({ range: X.sea.fadeKm, x: outKm }),
+		)
 	}
 	const streaks = SWELLS.waves({ mesh, seed: (seed ^ STREAK_SALT) >>> 0 })
 	DEFORMABLE_VENTS.raise({
@@ -280,6 +329,7 @@ function build({
 		trenchKm,
 		swellKm,
 		foldOf,
+		grain: highGrain,
 		folds,
 		sutures: sutures.length,
 		margins,
