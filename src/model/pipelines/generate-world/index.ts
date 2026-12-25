@@ -45,6 +45,7 @@ import type {
 import { POST_ELEVATION } from "@/model/pipelines/post-elevation"
 import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
+import { SLUGGISH_LID_WORLD } from "@/model/pipelines/sluggish-lid-world"
 import { SQUISHY_LID_WORLD } from "@/model/pipelines/squishy-lid-world"
 import { STAGNANT_LID_WORLD } from "@/model/pipelines/stagnant-lid-world"
 import { TERRAIN_PROCESSING } from "@/model/pipelines/terrain-processing"
@@ -355,6 +356,7 @@ const PATHS: Record<
 	squishyLid: SQUISHY_LID_WORLD.run,
 	deformableLid: DEFORMABLE_LID_WORLD.run,
 	episodicLid: EPISODIC_LID_WORLD.run,
+	sluggishLid: SLUGGISH_LID_WORLD.run,
 }
 
 function* generateGenesisSteps({

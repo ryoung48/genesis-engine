@@ -8,10 +8,10 @@ import type {
 	SwellBandParams,
 } from "@/model/geography/episodic-lid/spreading/types"
 import { DISCS } from "@/model/geography/lid/discs"
+import { SEA_LINES } from "@/model/geography/lid/sea-lines"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { WALKS } from "@/model/geography/lid/walks"
 import { TRACKS } from "@/model/geography/squishy-lid/tracks"
-import type { Track } from "@/model/geography/squishy-lid/tracks/types"
 import { MATH } from "@/model/shared/math/core"
 import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
@@ -21,7 +21,6 @@ const S = EPISODIC_CONFIG.spreading
 const PLAN_SALT = 0x7e41
 const VENT_SALT = 0x7e42
 const GRAIN_SALT = 0x7e43
-const RAD = Math.PI / 180
 const STRIDE = 4
 
 function trenchPoints({
@@ -47,43 +46,7 @@ function plan({
 				Math.min(least, SWELLS.apartKm({ a: at, b: other }) - S.trenchGapKm),
 			Math.min(S.openKm, -inlandKm[nearest(at)] - 300),
 		)
-	let best: Track | null = null
-	let most = 0
-	for (let i = 0; i < S.tries; i++) {
-		const at = SWELLS.randomPoint(rng)
-		if (openAt(at) <= 0) continue
-		const waves = S.bends.map(({ km, deg }) => ({
-			km: km * (0.8 + 0.4 * rng()),
-			amp: Math.SQRT2 * deg * RAD,
-			phase: 2 * Math.PI * rng(),
-		}))
-		const track = TRACKS.trace({
-			start: {
-				at,
-				along: WALKS.toward({ from: at, to: SWELLS.randomPoint(rng) }),
-			},
-			lengthKm: MATH.within({ range: S.lengthKm, at: rng() }),
-			bendAt: (km) =>
-				waves.reduce(
-					(sum, wave) =>
-						sum +
-						wave.amp * Math.sin((2 * Math.PI * km) / wave.km + wave.phase),
-					0,
-				),
-		})
-		let score = 0
-		let end = 0
-		while (end < track.points.length) {
-			const open = openAt(track.points[end].at)
-			if (open <= 0) break
-			score += 400 + open
-			end += STRIDE
-		}
-		if (score <= most) continue
-		most = score
-		const points = track.points.slice(0, end)
-		best = { points, lengthKm: (points.length - 1) * TRACKS.stepKm }
-	}
+	const best = SEA_LINES.longest({ rng, shape: S, openAt })
 	if (!best || best.points.length < 2) return null
 	return {
 		track: best,

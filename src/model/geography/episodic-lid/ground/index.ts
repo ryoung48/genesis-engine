@@ -178,7 +178,12 @@ function build({
 		swellKm,
 		seaGrain,
 	})
-	const trenchKm = TRENCHES.depthKm({ mesh, seed, margins }).map(
+	const trenchKm = TRENCHES.depthKm({
+		mesh,
+		seed,
+		margins,
+		shape: EPISODIC_CONFIG.trench,
+	}).map(
 		(depth, r) =>
 			depth *
 			Math.min(

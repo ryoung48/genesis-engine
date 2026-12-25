@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` picks how the ground is made. `mature`, the default, is the plate world described in [tectonics.md](tectonics.md). `young` is a world whose crust has not broken into moving plates: old cratered highlands, basalt lowlands under shallow seas, and heat that leaves through plumes and one long belt of rifts. The setting is the **Mature Plates / Young World** switch of the Generate panel, beside [Drip and Plume](drip-and-plume-worlds.md), [Stagnant Lid](stagnant-lid-worlds.md), [Squishy Lid](squishy-lid-worlds.md), [Deformable Lid](deformable-lid-worlds.md) and [Episodic Mobile Lid](episodic-lid-worlds.md). An imported heightmap is always `mature`.
+`GenesisParams.worldAge` picks how the ground is made. `mature`, the default, is the plate world described in [tectonics.md](tectonics.md). `young` is a world whose crust has not broken into moving plates: old cratered highlands, basalt lowlands under shallow seas, and heat that leaves through plumes and one long belt of rifts. The setting is the **Mature Plates / Young World** switch of the Generate panel, beside [Drip and Plume](drip-and-plume-worlds.md), [Stagnant Lid](stagnant-lid-worlds.md), [Squishy Lid](squishy-lid-worlds.md), [Deformable Lid](deformable-lid-worlds.md), [Episodic Mobile Lid](episodic-lid-worlds.md) and [Sluggish Lid](sluggish-lid-worlds.md). An imported heightmap is always `mature`.
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every age. A mature world is not changed by any of this: the same seed and parameters give the same world as before.
 
