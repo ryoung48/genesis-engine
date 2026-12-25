@@ -3,6 +3,8 @@ import { DRIP_PLUME_CRUST } from "@/model/geography/drip-plume/crust"
 import { DRIP_PLUME_CONFIG } from "@/model/geography/drip-plume/drip-plume-config"
 import { UPLANDS } from "@/model/geography/drip-plume/uplands"
 import { DRIP_PLUME_VENTS } from "@/model/geography/drip-plume/vents"
+import { LAGOONS } from "@/model/geography/lid/lagoons"
+import { WATERLINE } from "@/model/geography/lid/waterline"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
@@ -59,6 +61,17 @@ function prepareTectonics({
 
 function scar({ plan, heightKm, mark }: ScarDripPlumeParams): StampedCrater[] {
 	const { mesh, params, uplands, coronae, craters } = plan
+	LID_WORLD.restore({
+		heightKm,
+		groundKm: uplands.heightKm,
+		share: DRIP_PLUME_CONFIG.texture.crispShare,
+	})
+	LAGOONS.dry({
+		mesh,
+		heightKm,
+		dryKm: DRIP_PLUME_CONFIG.texture.dryKm,
+	})
+	WATERLINE.silt({ mesh, heightKm })
 	const eroded = heightKm.slice()
 	const ringed = CORONAE.raise({ mesh, seed: params.seed, heightKm, coronae })
 	const before = heightKm.slice()
@@ -70,6 +83,11 @@ function scar({ plan, heightKm, mark }: ScarDripPlumeParams): StampedCrater[] {
 		basins: [],
 		craters,
 		shape: YOUNG_CONFIG.craters.shape,
+	})
+	WATERLINE.siltOutside({
+		mesh,
+		heightKm,
+		isKept: (r) => stamped.mark[r] + ringed[r] > 0,
 	})
 	for (let region = 0; region < mesh.numRegions; region++) {
 		if (uplands.liftKm[region] > DRIP_PLUME_CONFIG.domes.highlandFromKm)

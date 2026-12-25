@@ -83,6 +83,7 @@ export interface SeabedKmParams {
 	r: number
 	outKm: number
 	grainKm: number
+	deepGrain: number
 	relief: WaveField
 	seabed: Seabed
 }

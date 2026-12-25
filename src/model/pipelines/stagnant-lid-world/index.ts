@@ -1,3 +1,4 @@
+import { LAGOONS } from "@/model/geography/lid/lagoons"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { WATERLINE } from "@/model/geography/lid/waterline"
 import { CRACKS } from "@/model/geography/stagnant-lid/cracks"
@@ -83,6 +84,13 @@ function scar({
 	mark,
 }: ScarStagnantLidParams): StampedCrater[] {
 	const { mesh, params, ground, cracks, craters } = plan
+	LID_WORLD.restore({
+		heightKm,
+		groundKm: ground.heightKm,
+		share: STAGNANT_CONFIG.texture.crispShare,
+	})
+	const dryKm = STAGNANT_CONFIG.narrowKm
+	LAGOONS.dry({ mesh, heightKm, dryKm })
 	const eroded = heightKm.slice()
 	const stamped = IMPACTS.stamp({
 		mesh,
@@ -97,7 +105,6 @@ function scar({
 	const carved = CRACKS.carve({ mesh, heightKm, cracks })
 	const carvedKm = heightKm.slice()
 	const { touched } = carved
-	const dryKm = STAGNANT_CONFIG.narrowKm
 	WATERLINE.settle({
 		mesh,
 		heightKm,

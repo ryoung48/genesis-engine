@@ -15,6 +15,33 @@ export const DRIP_PLUME_CONFIG = {
 		raggedKm: 240,
 		raggedAmpKm: 400,
 	},
+	texture: {
+		crispShare: 0.5,
+		dryKm: 0.01,
+		shore: {
+			layer: { km: 1100, octaves: 5, persistence: 0.86 },
+			ampKm: [300, 1200],
+			stretchKm: 2600,
+			heldAmpKm: 0,
+		},
+		plain: {
+			layer: { km: 1900, octaves: 6, persistence: 0.72 },
+			gain: 3.2,
+			uplandFrom: 0.06,
+			uplandKm: 1.2,
+		},
+		highland: {
+			layer: { km: 520, octaves: 4, persistence: 0.85 },
+			gain: 1.3,
+			share: 0.9,
+		},
+		sea: {
+			layer: { km: 2600, octaves: 6, persistence: 0.7 },
+			ampKm: 1.8,
+			basin: 1,
+			fadeKm: [40, 500],
+		},
+	},
 	islands: {
 		count: [9, 15],
 		radiusKm: [130, 460],

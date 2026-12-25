@@ -25,7 +25,7 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 
 An enclosed sea of fewer than 600 regions is filled before the mountains are placed.
 
-**Texture** (`texture`). Noise at many sizes, from about 2,000 km down to the size of a region, is laid over all of this so that the ground is as rough as on a [mature](tectonics.md) world. It uses the same kind of bent fractal noise, and its strength follows the Roughness setting. No plate step is involved.
+**Texture**. The [layered noise](world-texture.md) shared with other kinds is laid over all of this, so that the ground is as rough as on a [mature](tectonics.md) world. Here it does the following.
 
 - Coasts move in and out by an amount that changes along the shore, and by less along a front, where the coast has to stay beside its trench. Small islands and inlets come from this.
 - Plains are multiplied by noise, and its high parts rise into scattered uplands.

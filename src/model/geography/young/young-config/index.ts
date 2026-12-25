@@ -17,6 +17,32 @@ export const YOUNG_CONFIG = {
 		fineKm: 900,
 		fineAmpKm: 170,
 	},
+	texture: {
+		crispShare: 0.35,
+		shore: {
+			layer: { km: 1100, octaves: 5, persistence: 0.86 },
+			ampKm: [300, 1000],
+			stretchKm: 2600,
+			heldAmpKm: 0,
+		},
+		plain: {
+			layer: { km: 1900, octaves: 6, persistence: 0.72 },
+			gain: 1.3,
+			uplandFrom: 0.06,
+			uplandKm: 0,
+		},
+		highland: {
+			layer: { km: 520, octaves: 4, persistence: 0.85 },
+			gain: 0,
+			share: 1,
+		},
+		sea: {
+			layer: { km: 2600, octaves: 6, persistence: 0.7 },
+			ampKm: 2,
+			basin: 1.2,
+			fadeKm: [40, 500],
+		},
+	},
 	highland: {
 		topKm: 2.1,
 		riseKm: 900,

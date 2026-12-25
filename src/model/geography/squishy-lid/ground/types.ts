@@ -33,3 +33,8 @@ export interface SwellVentsParams {
 	grain: Grain
 	tall: number
 }
+
+export interface SettleParams {
+	field: Float32Array
+	coverage: number
+}

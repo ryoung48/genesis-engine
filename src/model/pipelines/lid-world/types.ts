@@ -102,3 +102,9 @@ export interface LidPathParams
 }
 
 export type FeatureMarkerParams = GenesisTerrainFeatures
+
+export interface RestoreParams {
+	heightKm: Float32Array
+	groundKm: Float32Array
+	share: number
+}

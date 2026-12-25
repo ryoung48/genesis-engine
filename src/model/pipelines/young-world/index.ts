@@ -1,3 +1,4 @@
+import { WATERLINE } from "@/model/geography/lid/waterline"
 import type { PlateMotion } from "@/model/geography/tectonics/plate-motion/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
@@ -82,7 +83,13 @@ function prepareTectonics(plan: YoungPlan): PresentTectonics {
 }
 
 function scar({ plan, heightKm, mark }: ScarYoungParams): StampedCrater[] {
-	const { mesh, params, belt, inlandKm, basins, craters } = plan
+	const { mesh, params, belt, inlandKm, groundKm, basins, craters } = plan
+	LID_WORLD.restore({
+		heightKm,
+		groundKm,
+		share: YOUNG_CONFIG.texture.crispShare,
+	})
+	WATERLINE.silt({ mesh, heightKm })
 	const eroded = heightKm.slice()
 	const raised = RIFT_BELT.raise({ mesh, belt, seed: params.seed, heightKm })
 	const before = heightKm.slice()
@@ -103,6 +110,11 @@ function scar({ plan, heightKm, mark }: ScarYoungParams): StampedCrater[] {
 		eroded,
 		cratered: stamped.mark,
 		heightKm,
+	})
+	WATERLINE.siltOutside({
+		mesh,
+		heightKm,
+		isKept: (r) => stamped.mark[r] + raised.ridge[r] + raised.valley[r] > 0,
 	})
 	for (let r = 0; r < mesh.numRegions; r++) {
 		if (inlandKm[r] > YOUNG_CONFIG.crust.highlandFromKm)
@@ -175,7 +187,15 @@ function run({
 		},
 	})
 	onProgress?.("impact-plan", 29)
-	const plan: YoungPlan = { mesh, params, inlandKm, belt, basins, craters }
+	const plan: YoungPlan = {
+		mesh,
+		params,
+		inlandKm,
+		groundKm: heightKm,
+		belt,
+		basins,
+		craters,
+	}
 	return LID_WORLD.path({
 		mesh,
 		params,

@@ -15,10 +15,10 @@ import { PLATE_NET } from "@/model/geography/distributed/net"
 import { DISTRIBUTED_OUTLINE } from "@/model/geography/distributed/outline"
 import { STRAITS } from "@/model/geography/distributed/straits"
 import { UPWELLINGS } from "@/model/geography/distributed/upwellings"
-import { TEXTURE } from "@/model/geography/episodic-lid/texture"
 import { TRENCHES } from "@/model/geography/episodic-lid/trenches"
 import type { EpisodicVent } from "@/model/geography/episodic-lid/vents/types"
 import { SWELLS } from "@/model/geography/lid/swells"
+import { TEXTURE } from "@/model/geography/lid/texture"
 import { FLOW_GUIDE } from "@/model/geography/sluggish-lid/flow-guide"
 import { TRACKS } from "@/model/geography/squishy-lid/tracks"
 import { MATH } from "@/model/shared/math/core"
@@ -250,21 +250,16 @@ function build({
 		margins: pieces,
 		shape: C.trench,
 	})
-	const plainGrain = TEXTURE.field({
+	const grains = TEXTURE.grains({
 		mesh,
-		seed: salted(PLAIN_SALT),
-		layer: PLAIN.layer,
+		seeds: {
+			plain: salted(PLAIN_SALT),
+			highland: salted(HIGH_SALT),
+			sea: salted(SEA_SALT),
+		},
+		texture: C.texture,
 	})
-	const highGrain = TEXTURE.field({
-		mesh,
-		seed: salted(HIGH_SALT),
-		layer: C.highland.layer,
-	})
-	const seaGrain = TEXTURE.field({
-		mesh,
-		seed: salted(SEA_SALT),
-		layer: C.sea.layer,
-	})
+	const coat = TEXTURE.coat({ grains, rough, texture: C.texture })
 	const steep = new Float32Array(n).fill(1)
 	const ridgeKm = new Float32Array(n).fill(-Infinity)
 	const ridgeGrain = TRACKS.grain(salted(RIDGE_SALT))
@@ -310,12 +305,14 @@ function build({
 						}),
 				)
 			const rise = 1 - Math.exp(-inland / PLAIN.riseKm)
-			liftKm[r] *= Math.exp(rough * C.highland.gain * highGrain[r])
-			const plain =
-				(PLAIN.topKm +
+			liftKm[r] *= coat.liftGain(r)
+			const plain = coat.plainKm({
+				r,
+				km:
+					PLAIN.topKm +
 					PLAIN.swellAmpKm * relief({ r, km: PLAIN.swellKm, octaves: 3 }) +
-					PLAIN.streakKm * thin[r]) *
-				Math.exp(rough * PLAIN.gain * plainGrain[r])
+					PLAIN.streakKm * thin[r],
+			})
 			heightKm[r] = Math.max(0.02 + 1e-5 * inland, plain * rise + liftKm[r])
 			continue
 		}
@@ -334,14 +331,18 @@ function build({
 			)
 		heightKm[r] =
 			Math.max(
-				SWELLS.seabedKm({ r, outKm, grainKm: 0, relief, seabed: C.seabed }),
+				SWELLS.seabedKm({
+					r,
+					outKm,
+					grainKm: 0,
+					deepGrain: 0,
+					relief,
+					seabed: C.seabed,
+				}),
 				Math.min(-0.05, ridgeKm[r]),
 			) -
 			trenchKm[r] +
-			rough *
-				C.sea.ampKm *
-				seaGrain[r] *
-				MATH.ramp({ range: C.sea.fadeKm, x: outKm })
+			coat.seaKm({ r, outKm })
 		heightKm[r] = Math.min(-0.01 - 1e-5 * outKm, heightKm[r])
 	}
 	const before = heightKm.slice()
