@@ -2,10 +2,10 @@ import * as THREE from "three"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { uiParchment as style } from "@/ui/components/tokens"
 import type {
-	BlurParams,
 	PaperStyle,
 	SetPaperStyleParams,
 } from "@/ui/genesis/renderer/paper/types"
+import { REGION_BLUR } from "@/ui/genesis/renderer/region-blur"
 
 const STYLE_INDEX: Record<PaperStyle, number> = { off: 0, tint: 1, surface: 2 }
 const ATTRIBUTE = "paper"
@@ -78,25 +78,6 @@ vec3 paperSurface(vec3 color, vec3 p) {
 }
 `
 
-function blur({
-	mesh: { numRegions, adjOffset, adjList },
-	values,
-	passes,
-}: BlurParams): Float32Array {
-	let current = values
-	for (let pass = 0; pass < passes; pass++) {
-		const next = new Float32Array(numRegions)
-		for (let region = 0; region < numRegions; region++) {
-			let sum = current[region]
-			for (let k = adjOffset[region]; k < adjOffset[region + 1]; k++)
-				sum += current[adjList[k]]
-			next[region] = sum / (1 + adjOffset[region + 1] - adjOffset[region])
-		}
-		current = next
-	}
-	return current
-}
-
 const fields = new WeakMap<SerializedGenesisWorld, Uint8Array>()
 
 /** Per region, as bytes: sea or land, height or depth, and share of land nearby. */
@@ -105,7 +86,7 @@ function regionFields(world: SerializedGenesisWorld): Uint8Array {
 	if (known) return known
 	const { mesh, isLand, elevation_km } = world
 	const land = Float32Array.from(isLand, (value) => (value ? 1 : 0))
-	const height = blur({
+	const height = REGION_BLUR.blur({
 		mesh,
 		values: Float32Array.from(elevation_km, (km, region) =>
 			land[region]
@@ -114,7 +95,7 @@ function regionFields(world: SerializedGenesisWorld): Uint8Array {
 		),
 		passes: RELIEF_PASSES,
 	})
-	const shore = blur({ mesh, values: land, passes: SHORE_PASSES })
+	const shore = REGION_BLUR.blur({ mesh, values: land, passes: SHORE_PASSES })
 	const result = new Uint8Array(mesh.numRegions * 3)
 	for (let region = 0; region < mesh.numRegions; region++) {
 		result[3 * region] = land[region] ? 0 : 255

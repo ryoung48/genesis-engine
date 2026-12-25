@@ -255,6 +255,7 @@ export const GenesisView: React.FC<{
 		setShowWeatherBadges,
 		setShowInfrastructure,
 		setShowMigrationRoutes,
+		setShowDisease,
 		setShowArmies,
 		setShowNationBorders,
 		setShowDistrictBorders,
@@ -297,6 +298,7 @@ export const GenesisView: React.FC<{
 		showWeatherBadges,
 		showInfrastructure,
 		showMigrationRoutes,
+		showDisease,
 		showArmies,
 		showNationBorders,
 		showDistrictBorders,
@@ -1905,6 +1907,7 @@ export const GenesisView: React.FC<{
 		exportCenterLongitude,
 		showNationBorders,
 		showDistrictBorders,
+		showDisease,
 		titleBorderTiers: activeTitleBorderTiers,
 		sceneFrame,
 		contours,
@@ -2606,6 +2609,7 @@ export const GenesisView: React.FC<{
 									worldForDisplay?.nations?.assignment ??
 									null
 								}
+								diseaseFrame={showDisease ? historyFrame : null}
 								dataVariant={dataVariant}
 								selectedTimeMs={selectedTimeMs}
 								displayMonth={displayMonth}
@@ -2747,6 +2751,9 @@ export const GenesisView: React.FC<{
 								setShowInfrastructure={setShowInfrastructure}
 								showMigrationRoutes={showMigrationRoutes}
 								setShowMigrationRoutes={setShowMigrationRoutes}
+								hasDisease={(historyFrame?.diseases.length ?? 0) > 0}
+								showDisease={showDisease}
+								setShowDisease={setShowDisease}
 								showArmies={showArmies}
 								setShowArmies={setShowArmies}
 								viewMode={viewMode}
@@ -2836,6 +2843,7 @@ export const GenesisView: React.FC<{
 									setShowElevation(false)
 									setShowInfrastructure(false)
 									setShowMigrationRoutes(false)
+									setShowDisease(false)
 									setShowArmies(false)
 									setShowTradeFlows(false)
 									setMeasureMode("off")

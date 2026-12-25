@@ -1,6 +1,7 @@
 import React from "react"
 import type { RiverRegime } from "@/model/geography/terrain/rivers/regime/types"
 import { COLOR } from "@/model/history/earth/color"
+import type { WorldFrame } from "@/model/history/world-frame/types"
 import { TEXT } from "@/model/shared/text"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -82,6 +83,7 @@ import {
 	getDataVariant,
 } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
+import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import {
 	isClimateColorMode,
 	isHazardColorMode,
@@ -173,6 +175,8 @@ interface InfoPanelProps {
 	hoverWindMonthly: Array<{ speedMs: number; dir: string }> | null
 	showRivers?: boolean
 	showHolySites: boolean
+	/** Set while the disease overlay is on. */
+	diseaseFrame: WorldFrame | null
 	colorMode: ColorMode
 	nationMode: NationMapMode
 	populationMode: SocietyMapMode
@@ -260,6 +264,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	hoverWindMonthly,
 	showRivers = false,
 	showHolySites,
+	diseaseFrame,
 	colorMode,
 	nationMode,
 	populationMode,
@@ -462,6 +467,18 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	const holySiteRows = showHolySites
 		? buildHolySiteDisplayData({ world, hoverProvince, getReligionName })
 		: []
+	const diseaseHover =
+		diseaseFrame && hoverProvince !== null && hoverProvince >= 0
+			? DISEASE_DISPLAY.hover({ frame: diseaseFrame, province: hoverProvince })
+			: null
+	const diseaseRows = diseaseHover
+		? [
+				{
+					...diseaseHover,
+					color: diseaseHover.color ? rgbToCss(diseaseHover.color) : null,
+				},
+			]
+		: []
 	const provinceNameForDisplay = (id: number) =>
 		getProvinceName?.(id) ?? `Province ${id}`
 	const modeEntries = !showPopulation
@@ -492,7 +509,12 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 					getProvinceName: provinceNameForDisplay,
 				})
 			: []
-	const societyEntries = [...modeEntries, ...tradeEntries, ...holySiteRows]
+	const societyEntries = [
+		...modeEntries,
+		...tradeEntries,
+		...holySiteRows,
+		...diseaseRows,
+	]
 	return (
 		<FloatingPanel
 			className="absolute top-3 right-3 z-20 w-64 px-3 py-2"
