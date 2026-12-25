@@ -48,7 +48,9 @@ function crossSection({
 	const stand =
 		MATH.within({ range: G.standOf, at: strip }) *
 		MATH.clamp01(
-			0.12 + Math.min(alongKm - shore.fromKm, shore.toKm - alongKm) / G.endKm,
+			0.12 +
+				Math.min(alongKm - shore.fromKm, shore.toKm - alongKm) /
+					MATH.within({ range: G.endKm, at: strip }),
 		)
 	const wideKm = Math.min(
 		MATH.within({ range: G.wideKm, at: bulge }),

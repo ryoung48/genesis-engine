@@ -140,7 +140,11 @@ describe("episodic lid world", () => {
 		const { crust } = world.presentTectonics!
 		expect(crust.type.includes(CRUST.TYPE.CRATON)).toBe(true)
 		expect(crust.type.includes(CRUST.TYPE.ARC)).toBe(true)
-		expect(rockShare({ world, kind: "shield" })).toBeGreaterThan(0.2)
+		const old = (["shield", "greenstone"] as const).reduce(
+			(sum, kind) => sum + rockShare({ world, kind }),
+			0,
+		)
+		expect(old).toBeGreaterThan(0.3)
 		expect(rockShare({ world, kind: "volcanic" })).toBeGreaterThan(0.01)
 	})
 

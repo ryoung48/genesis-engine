@@ -20,7 +20,7 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 8. **Basins**. Sea floor 1.75 km deeper over 44% of the sea outside the swell. They gather on both sides of the swell and on the ocean side of the trenches, and stay away from the sea behind an arc.
 9. **Trenches** (`trenches`). A groove along every line, up to 3.1 km deeper than the floor beside it. Stretches of it are active and deep, and others are quiet.
 10. **Sutures** (`sutures`). One long range for every 220 million km² of land, and at least one, with one or two branches at 50 to 78 degrees and streaked foothills on both sides. They keep 1,500 km from the fronts.
-11. **Mountains of the fronts** (`ranges`). A narrow coastal plain, then a crest of 1.5 to 2.9 km, then a plateau that is 300 km wide at the ends and up to 2,000 km wide in the middle, with a lower inner ridge.
+11. **Mountains of the fronts** (`ranges`). A narrow coastal plain, then a crest of 1.5 to 2.9 km, then a plateau that is 300 km wide at the ends and up to 2,000 km wide in the middle, with a lower inner ridge. The narrow strips carry a crest of their own.
 12. **Uplands**. One for every 9.5 million km² of free land, and one on every island with room. They are the ridges of `geography/squishy-lid/folds`, with sizes of their own.
 
 After erosion (`scar` in the pipeline) the raised ground and the sea floor get three quarters of their first shape back, because erosion had blurred them. The whole ground is then raised or lowered by one amount so that the land is the share asked for, seas too small to count as sea are raised to a dry floor, and hollows on land are filled to their lowest outlet (`WATERLINE.level`, shared with deformable lid worlds).
@@ -55,7 +55,16 @@ All are in `geography/episodic-lid/episodic-config`. They were tuned by eye and 
 
 ## Limits
 
-LIMITS
+- Measured on the source picture at 50 km a pixel and sampled every 300 km, against 12 worlds with the default 30% of land. The picture's trench line is 15,600 km long, runs 1.036 times its straight length and strays 14 degrees from a steady curve; the 19 fronts here have medians of 13,200 km, 1.030 and 13 degrees. The part beside land is about 8,000 km in the picture and 8,100 km here.
+- Its curled trench is 10,800 km long and turns through 228 degrees. The 18 here have medians of 9,400 km and 181 degrees. Fewer than half of them close as far as the one in the picture.
+- Its ridge runs 1.155 times its straight length and is 19,700 km long; the 12 here have medians of 1.143 and 14,200 km, because the open sea ends sooner.
+- Ground above 1 km covers 25% of the picture's land and 17 to 22% here, and ground above 2 km 5.7% and 4 to 6%. Basins and trenches cover 39% of its sea and 37 to 40% here. It has 53 volcanoes, and the default worlds have 43 to 63.
+- Coasts have more small notches than in the picture, and fewer large bays and peninsulas.
+- Land comes out as asked from 10% to 85%. With Land Concentration full, one mass holds 97% of the land, against 27% for the largest at none. Size Variety moves the largest from 36% to 73% on seed 5. On seed 2, 30% of land becomes 6% with Sea Level at 1.1 and 38% at 0.9.
+- When most of the globe is land, a front keeps to one shore of a sea, a curled arc shrinks to fit, and the swell can be short.
+- On nine worlds at 20% and 30% land every sea is joined to the ocean. At 85% the seas are separate by design, as on other kinds.
+- A 30% land world takes 41 to 48 seconds to generate with four running at once, and an 85% one 61 to 80.
+- The history simulation, climate and air are those of a mature world.
 
 ## Checks
 
