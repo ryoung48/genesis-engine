@@ -3,6 +3,7 @@ import type { Strand } from "@/model/geography/distributed/bodies/types"
 import { DISTRIBUTED_CONFIG } from "@/model/geography/distributed/distributed-config"
 import type {
 	ArcIsle,
+	ArcLine,
 	ArcPiece,
 	CutArcs,
 	CutParams,
@@ -28,9 +29,13 @@ const ARC_SALT = 0xd301
 const SLIVER_SALT = 0xd302
 const RAD = Math.PI / 180
 
-function cut({ mesh, arcs, inlandKm }: CutParams): CutArcs {
+function cut<Line extends ArcLine>({
+	mesh,
+	arcs,
+	inlandKm,
+}: CutParams<Line>): CutArcs<Line> {
 	const nearest = DISCS.nearest(mesh)
-	const pieces: ArcPiece[] = []
+	const pieces: ArcPiece<Line>[] = []
 	const buried: Track[] = []
 	for (const arc of arcs) {
 		const under = arc.track.points.map(

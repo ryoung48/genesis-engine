@@ -99,6 +99,7 @@ export type WorldAge =
 	| "episodicLid"
 	| "sluggishLid"
 	| "distributed"
+	| "earlyPlates"
 
 export interface GenesisParams {
 	seed: number

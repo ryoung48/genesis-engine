@@ -73,6 +73,7 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 - [Episodic mobile lid worlds](episodic-lid-worlds.md): the world age setting, with early continents, broken trenches, curled arcs and a scattered sea ridge in place of plates
 - [Sluggish lid worlds](sluggish-lid-worlds.md): the world age setting, with broad streaked highlands, trenches with an arc on each side and high sea ridges between slow plates
 - [Distributed deformation worlds](distributed-deformation-worlds.md): the world age setting, with many small plates, linked island arcs, mountain knots and land pulled apart into strips
+- [Early plate tectonics worlds](early-plates-worlds.md): the world age setting, with long bowed trenches, broad low coastal belts, thin sutures, wide back-arc seas and drowned coasts
 - [Rivers and lakes, terminal salt lakes and pans](rivers-and-lakes.md)
 - [Rocks and soil](rocks-and-soil.md)
 - [Shoreline](shoreline.md)

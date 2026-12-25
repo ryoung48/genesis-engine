@@ -7,7 +7,6 @@ import { DISTRIBUTED_CONFIG } from "@/model/geography/distributed/distributed-co
 import type {
 	DistributedGround,
 	DistributedGroundParams,
-	PuddlesParams,
 } from "@/model/geography/distributed/ground/types"
 import { DISTRIBUTED_HIGHLANDS } from "@/model/geography/distributed/highlands"
 import { DISTRIBUTED_ISLES } from "@/model/geography/distributed/isles"
@@ -18,11 +17,11 @@ import { UPWELLINGS } from "@/model/geography/distributed/upwellings"
 import { TEXTURE } from "@/model/geography/episodic-lid/texture"
 import { TRENCHES } from "@/model/geography/episodic-lid/trenches"
 import type { EpisodicVent } from "@/model/geography/episodic-lid/vents/types"
+import { PUDDLES } from "@/model/geography/lid/puddles"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { FLOW_GUIDE } from "@/model/geography/sluggish-lid/flow-guide"
 import { TRACKS } from "@/model/geography/squishy-lid/tracks"
 import { MATH } from "@/model/shared/math/core"
-import { SPREAD } from "@/model/shared/spread"
 
 const C = DISTRIBUTED_CONFIG
 const G = C.guide
@@ -40,19 +39,6 @@ const SEA_SALT = 0xd508
 const TRENCH_SALT = 0xd509
 const RIDGE_SALT = 0xd50a
 const DEFAULT_ROUGHNESS = 0.4
-
-function puddles({ mesh, heightKm }: PuddlesParams): number[] {
-	return SPREAD.components({
-		mesh,
-		isMember: (r) => heightKm[r] <= 0,
-		canConnect: () => true,
-	}).cells.flatMap((cells) => {
-		const areaKm2 =
-			SWELLS.earthKm ** 2 *
-			cells.reduce((sum, r) => sum + mesh.regionArea[r], 0)
-		return areaKm2 < C.puddles.fromKm2 ? cells : []
-	})
-}
 
 function build({
 	mesh,
@@ -227,7 +213,11 @@ function build({
 		})
 	settle()
 	for (let pass = 0; pass < C.puddles.passes; pass++) {
-		for (const r of puddles({ mesh, heightKm: inlandKm }))
+		for (const r of PUDDLES.find({
+			mesh,
+			heightKm: inlandKm,
+			fromKm2: C.puddles.fromKm2,
+		}))
 			inlandKm[r] = C.puddles.inlandKm
 		if (!seas) STRAITS.open({ mesh, level: inlandKm, ...C.straits.inland })
 		if (pass < C.puddles.passes - 1) settle()
@@ -369,7 +359,12 @@ function build({
 		heightKm[r] -= shoreKm
 		if (heightKm[r] > 0) heightKm[r] *= tall
 	}
-	for (const r of puddles({ mesh, heightKm })) heightKm[r] = 0.01
+	for (const r of PUDDLES.find({
+		mesh,
+		heightKm,
+		fromKm2: C.puddles.fromKm2,
+	}))
+		heightKm[r] = 0.01
 	return {
 		net,
 		bodies,
