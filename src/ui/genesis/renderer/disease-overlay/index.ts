@@ -80,11 +80,11 @@ vec3 withDisease(vec3 color, vec3 p) {
 		diseasePattern(p, exp2(base + 1.0)),
 		smoothstep(0.3, 0.7, level - base));
 	float severity = clamp(vDiseaseSeverity, 0.0, 1.0);
-	float seep = pattern.x + 1.25 * severity - 0.95;
+	float seep = pattern.x + 1.05 * severity - 1.1;
 	float blood = smoothstep(0.0, 0.3, seep) * smoothstep(0.0, 0.25, severity);
 	color *= 1.0 + ${style.patchiness.toFixed(3)} * clamp(pattern.y, -0.6, 0.6);
 	vec3 stain = mix(${glslColor(style.blood)}, ${glslColor(style.clot)}, smoothstep(0.35, 1.25, seep * 0.8 + 0.45 * severity));
-	return mix(color, paperTint(stain, p), 0.94 * blood);
+	return mix(color, paperTint(stain, p), ${style.bloodOpacity.toFixed(3)} * blood);
 }
 `
 

@@ -45,7 +45,7 @@ function frame({
 }
 
 function weight(params: FrameParams): number {
-	return DISEASE_DISPLAY.tint({ frame: frame(params), province: 0 }).weight
+	return DISEASE_DISPLAY.tintWeight({ frame: frame(params), province: 0 })
 }
 
 describe("disease tint", () => {
@@ -57,7 +57,7 @@ describe("disease tint", () => {
 		const start = weight({ disease: PLAGUE, progress: 0 })
 		const mid = weight({ disease: PLAGUE, progress: 0.5 })
 		const late = weight({ disease: PLAGUE, progress: 0.95 })
-		expect(start).toBeGreaterThan(0.5)
+		expect(start).toBeGreaterThan(0.05)
 		expect(mid).toBeGreaterThan(start)
 		expect(mid).toBeGreaterThan(late)
 	})
@@ -67,16 +67,12 @@ describe("disease tint", () => {
 			weight({ disease: PLAGUE, tier, progress: 0.5 })
 		expect(strength(MINOR)).toBeLessThan(strength(MAJOR))
 		expect(strength(MAJOR)).toBeLessThan(strength(APOCALYPTIC))
-		expect(strength(APOCALYPTIC)).toBeLessThan(1)
 	})
 
-	it("keeps an aftermath weaker than any active outbreak", () => {
-		const aftermath = weight({ aftermath: 1 })
-		expect(aftermath).toBeGreaterThan(0)
-		expect(aftermath).toBeLessThan(
-			weight({ disease: PLAGUE, tier: MINOR, progress: 0 }),
-		)
-		expect(weight({ aftermath: 0.5 })).toBeLessThan(aftermath)
+	it("always leaves most of the map below showing", () => {
+		expect(
+			weight({ disease: PLAGUE, tier: APOCALYPTIC, progress: 0.5 }),
+		).toBeLessThan(0.5)
 	})
 })
 
@@ -150,10 +146,8 @@ describe("disease overlay", () => {
 		expect(regionTint?.[4 * 3]).toBe(0)
 	})
 
-	it("keeps an aftermath without outline or name, and is absent on a healthy world", () => {
-		const aftermath = overlay({ aftermath: 1 })
-		expect(aftermath?.regionEpidemic.every((id) => id < 0)).toBe(true)
-		expect(aftermath?.names.size).toBe(0)
+	it("is absent once an outbreak is over", () => {
+		expect(overlay({ aftermath: 1 })).toBeNull()
 		expect(overlay({})).toBeNull()
 	})
 

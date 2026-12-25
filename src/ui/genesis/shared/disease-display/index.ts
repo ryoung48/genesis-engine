@@ -7,19 +7,14 @@ import type {
 	DiseaseOverlayParams,
 	DiseaseProvinceParams,
 	DiseaseRgb,
-	DiseaseTint,
 	EpidemicNameParams,
 } from "@/ui/genesis/shared/disease-display/types"
 
-const AFTERMATH_WEIGHT = 0.3
-
 const MIN_ACTIVE_STRENGTH = 0.2
 
-const MIN_TINT = 0.65
+const MIN_TINT = 0.1
 
-const MAX_TINT = 0.9
-
-const AFTERMATH = new THREE.Color(style.aftermath)
+const MAX_TINT = 0.25
 
 const TINTS = DISEASE_CATALOG.archetypes.map(
 	({ key }) => new THREE.Color(style.tint[key]),
@@ -39,21 +34,10 @@ function severity({ frame, province }: DiseaseProvinceParams): number {
 	)
 }
 
-function tint({ frame, province }: DiseaseProvinceParams): DiseaseTint {
-	const disease = frame.provinceDisease[province]
-	if (disease >= 0)
-		return {
-			color: rgbOf(TINTS[disease]),
-			weight: THREE.MathUtils.lerp(
-				MIN_TINT,
-				MAX_TINT,
-				severity({ frame, province }),
-			),
-		}
-	return {
-		color: rgbOf(AFTERMATH),
-		weight: AFTERMATH_WEIGHT * frame.provinceDiseaseAftermath[province],
-	}
+/** Light enough to leave the colours of the map mode readable. */
+function tintWeight(params: DiseaseProvinceParams): number {
+	if (params.frame.provinceDisease[params.province] < 0) return 0
+	return THREE.MathUtils.lerp(MIN_TINT, MAX_TINT, severity(params))
 }
 
 /** Named after the people it broke out among, such as "Great Varnic Plague". */
@@ -80,11 +64,7 @@ function overlay({
 	frame,
 	world,
 }: DiseaseOverlayParams): DiseaseOverlay | null {
-	if (!world.provinces) return null
-	const tints = Array.from({ length: frame.provinceCount }, (_, province) =>
-		tint({ frame, province }),
-	)
-	if (tints.every(({ weight }) => weight === 0)) return null
+	if (!world.provinces || frame.epidemics.length === 0) return null
 	const { regionProvince } = world.provinces
 	const provinceSeverity = Float32Array.from(
 		{ length: frame.provinceCount },
@@ -95,9 +75,14 @@ function overlay({
 	const regionEpidemic = new Int32Array(regionProvince.length).fill(-1)
 	for (let region = 0; region < regionProvince.length; region++) {
 		const province = regionProvince[region]
-		if (province < 0) continue
-		const { color, weight } = tints[province]
-		regionTint.set([weight, ...color], 4 * region)
+		if (province < 0 || frame.provinceDisease[province] < 0) continue
+		regionTint.set(
+			[
+				tintWeight({ frame, province }),
+				...rgbOf(TINTS[frame.provinceDisease[province]]),
+			],
+			4 * region,
+		)
 		regionSeverity[region] = provinceSeverity[province]
 		regionEpidemic[region] = frame.provinceEpidemic[province]
 	}
@@ -147,7 +132,7 @@ function hover({
 }
 
 export const DISEASE_DISPLAY = {
-	tint,
+	tintWeight,
 	overlay,
 	hover,
 }

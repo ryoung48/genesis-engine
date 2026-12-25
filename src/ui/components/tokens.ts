@@ -653,17 +653,18 @@ export const uiArmyMarkers = {
 } as const
 
 export const uiDisease = {
-	aftermath: "#77716f",
 	tint: {
 		plague: "#7ea59c",
 		pox: "#c98380",
 		flux: "#c3a264",
 	},
 	/** Fresh and clotted blood in the mottling, from mild to severe. */
-	blood: "#9c1a16",
-	clot: "#3a0506",
+	blood: "#b3130f",
+	clot: "#7a0709",
 	/** Lighter and darker patches of the tint between the blood. */
-	patchiness: 0.3,
+	patchiness: 0.08,
+	/** How far the blood covers the map below it. */
+	bloodOpacity: 0.85,
 	outline: "#cf7d42",
 	/** Thinnest and widest outline; it grows in between as the view zooms in. */
 	outlinePx: [0.5, 1.7],

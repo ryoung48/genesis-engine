@@ -8,12 +8,6 @@ export interface DiseaseProvinceParams {
 	province: number
 }
 
-export interface DiseaseTint {
-	color: DiseaseRgb
-	/** How far the tint covers the map below it, 0 to 1. */
-	weight: number
-}
-
 export interface EpidemicNameParams {
 	frame: WorldFrame
 	epidemicId: number

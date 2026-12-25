@@ -63,11 +63,11 @@ The aftermath of an outbreak that ended with effective mortality of at least 0.1
 Disease is a switch in the Demographics layer settings, off by default. Once on, it stays drawn over whichever map mode is open, on the globe, the flat map and map exports. It is offered when the frame has disease rows, which means procedural worlds with the detailed simulation. The look follows the epidemic map of Crusader Kings III.
 
 - An infected province is tinted by disease: teal for plague, rose for pox, ochre for flux. Healthy land and sea keep the colours of the map mode.
-- Severity is `peak × (0.2 + 0.8 × sin(π × progress))`, where `peak` comes from the tier. It builds up to the middle of the outbreak and fades as the province recovers. The tint covers 65% of the map below at severity 0 and 90% at severity 1, so a newly infected province is already visible.
-- Severity also drives the blood: dark red seeps along the edges of an irregular cell pattern, thin where the outbreak is weak and closing over the cells where it is strong. Severity is smoothed between neighbouring regions and stops at the edge of the sick land. The pattern gets finer as the map is zoomed in.
+- Severity is `peak × (0.2 + 0.8 × sin(π × progress))`, where `peak` comes from the tier. It builds up to the middle of the outbreak and fades as the province recovers. The tint covers 10% of the map below at severity 0 and 25% at severity 1, and the blood 85% where it runs, so the colours of the map mode stay readable in sick land.
+- Severity also drives the blood: dark red seeps along the edges of an irregular cell pattern, thin where the outbreak is weak and denser where it is strong, with the map showing in the cells between. Severity is smoothed between neighbouring regions and stops at the edge of the sick land. The pattern gets finer as the map is zoomed in.
 - A thin orange outline surrounds each epidemic's land and thins out when the map is zoomed out.
 - Each epidemic carries one curved name over its largest group of outbreaks; groups up to five regions apart count as one. The name joins the culture of the origin province at the selected date and the disease, such as "Varnic Plague", with "Great" in front for an Apocalyptic one.
-- A province in aftermath blends toward dark grey by `0.3 × aftermath`. Even the faintest active outbreak is drawn more strongly than a fresh aftermath.
+- A province in aftermath has no mark on the map; only its hover row says so.
 - Hover adds a row with the epidemic's name, tier and whole months left (for example "Varnic Plague · Major · 3 months left"), or "Depopulated by a recent outbreak" during aftermath.
 - There is no legend.
 
