@@ -6,7 +6,6 @@ import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons } from "@/ui/components/tokens"
 import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
 import type {
-	BuildTerrainIconSitesParams,
 	ClearingPattern,
 	ClimatePlants,
 	GroupAtParams,
@@ -19,9 +18,11 @@ import type {
 	ScatterParams,
 	SiteIcon,
 	SizeScaleParams,
+	SourceParams,
 	SpacingParams,
 	TerrainIconKind,
 	TerrainIconSites,
+	TerrainIconSource,
 } from "@/ui/genesis/shared/terrain-icons/types"
 
 const KINDS: readonly TerrainIconKind[] = [
@@ -353,7 +354,7 @@ function iconAt({
 			kind: SNOWY_CLIMATES.has(climate) ? "snowPeak" : "mountain",
 			cover: "mountain",
 		}
-	const oasis = world.groundwater?.oasis[region] ?? NO_OASIS
+	const oasis = world.oasis?.[region] ?? NO_OASIS
 	if (oasis !== NO_OASIS && PALM_OASIS_CLIMATES.has(climate))
 		return { kind: "palm", cover: "woodland" }
 	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
@@ -514,10 +515,27 @@ function seaDistances({
 	return distance
 }
 
-function build({
-	world,
-	observed,
-}: BuildTerrainIconSitesParams): TerrainIconSites {
+/** Copies out only what the icons need, so the rest of the world is never sent to the worker. */
+function source({ world, observed }: SourceParams): TerrainIconSource {
+	const { numRegions, r_xyz, adjOffset, adjList } = world.mesh
+	return {
+		observed,
+		world: {
+			mesh: { numRegions, r_xyz, adjOffset, adjList },
+			elevation: world.elevation,
+			isLand: world.isLand,
+			topography: world.topography,
+			pastaClimate: world.pastaClimate,
+			realPastaClimate: world.realPastaClimate,
+			youngKind: world.youngKind,
+			eu5Topography: world.eu5Topography,
+			volcanism: { volcanoes: world.volcanism.volcanoes },
+			oasis: world.groundwater?.oasis ?? null,
+		},
+	}
+}
+
+function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	const pasta =
 		(observed ? world.realPastaClimate : undefined) ?? world.pastaClimate
 	const id: number[] = []
@@ -586,5 +604,6 @@ export const TERRAIN_ICONS = {
 	kinds: KINDS,
 	groups: PLANT_GROUPS,
 	reliefKinds: RELIEF_KINDS,
+	source,
 	build,
 }

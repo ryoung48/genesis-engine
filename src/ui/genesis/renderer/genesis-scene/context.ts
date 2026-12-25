@@ -183,8 +183,8 @@ export interface GenesisContext {
 	globeSiteSymbols: THREE.Group | null
 	mapSiteSymbols: THREE.Group | null
 	siteSymbolSet: SiteSymbolSet | null
-	globeTerrainIcons: THREE.Mesh | null
-	mapTerrainIcons: THREE.Mesh | null
+	globeTerrainIcons: THREE.LOD | null
+	mapTerrainIcons: THREE.LOD | null
 	globeRivers: THREE.Group | null
 	mapRivers: THREE.Group | null
 	riverData: RiverData | null

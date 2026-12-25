@@ -63,7 +63,7 @@ Volcanoes are laid out ahead of the mountains and may stand among peaks that set
 
 ## Drawing
 
-`src/ui/genesis/renderer/terrain-icon-overlay` draws all icons in one instanced draw call per view, from a texture atlas painted once on a canvas. `glyphs/` holds the shapes, one to four per kind, and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
+`src/ui/genesis/renderer/terrain-icon-overlay` draws the icons as instanced quads, from a texture atlas painted once on a canvas, in short slices so the app stays responsive. `glyphs/` holds the shapes, one to four per kind, and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
 
 Shading copies how old engraved maps do it, in three layers. The lit left side stays empty. The shaded side gets a soft tone that is darkest at the summit and fades out toward the foot, so a mountain has no hard base. Fine slanted lines lie over the tone and thin out the same way. Tree crowns get the tone only, from the lower right. Small relief is also drawn fainter than large (`faintestInk`), so the big peaks lead the eye.
 
@@ -71,4 +71,8 @@ Icons overlap without any fill colour. Each drawing's silhouette is stored in th
 
 Icons keep a constant size on screen. `layout/` places them once per world: it steps the icon size down from the whole-planet view to the mesh spacing, and at each step adds the icons that fit without crowding those already placed, mountains first and the biggest peaks before smaller ones. Each icon stores the largest size at which it fits, and the shader hides it above that, so zooming in only ever adds icons and needs no new layout. Once every icon is shown, icons grow with the map, up to `maxGrowth` times.
 
-The flat map has its own layout, measured in map distance, so high latitudes fill evenly. It is rebuilt when the projection latitude changes; the globe layout is rebuilt when 3D relief is switched. Only the view on screen is laid out; the other is laid out when first shown or exported. On Earth, choosing the icons took about 0.3 seconds, one layout of 172,000 icons about 0.6 seconds, and painting the atlas once another 0.7 seconds, in headless Chrome on a 4-core cloud machine.
+Most icons are hidden when zoomed out: on Earth about 1,500 of 107,000 show on the whole flat map. `placement/` therefore also makes smaller sets, each holding only the icons shown at a given size and up, and the overlay draws the smallest set that covers the current zoom.
+
+The flat map has its own layout, measured in map distance, so high latitudes fill evenly. It is rebuilt when the projection latitude changes; the globe layout is rebuilt when 3D relief is switched. Only the view on screen is laid out; the other is laid out when first shown or exported.
+
+Choosing and placing the icons runs in a web worker (`worker/`), which takes about two seconds on Earth on a 4-core cloud machine. The icons appear when it answers; `overlay-controllers/terrain-icons.ts` asks for that redraw. The PNG export waits for them. Finished icons are kept while the layer is off, until the world changes, so turning it back on costs nothing.
