@@ -285,7 +285,6 @@ const CLEARINGS: Record<
 > = {
 	forest: {
 		waves: [
-			[24, 0.4],
 			[75, 0.9],
 			[260, 0.4],
 		],
