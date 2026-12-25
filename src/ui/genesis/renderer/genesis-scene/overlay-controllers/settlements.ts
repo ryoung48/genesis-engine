@@ -11,6 +11,7 @@ import type { SetSettlementsParams } from "@/ui/genesis/renderer/types"
 import type { SettlementLook } from "@/ui/genesis/shared/settlement-styles/types"
 
 export interface SettlementsControllerDeps {
+	requestRender: () => void
 	updateOverlayVisibility: () => void
 }
 
@@ -43,6 +44,7 @@ export function createSettlementsController(
 			!ctx.settlementUrbanPop ||
 			!ctx.settlementsVisible
 		) {
+			deps.requestRender()
 			return
 		}
 		ctx.globeSettlements = buildGlobeSettlements({
@@ -87,6 +89,7 @@ export function createSettlementsController(
 			ctx.eu4SettlementIndices.length === 0 ||
 			!ctx.eu4SettlementsVisible
 		) {
+			deps.requestRender()
 			return
 		}
 		ctx.globeEu4Settlements = buildGlobeRealSettlements({

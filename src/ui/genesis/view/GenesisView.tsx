@@ -1416,17 +1416,18 @@ export const GenesisView: React.FC<{
 	const observedTerrain =
 		dataVariant === "observed" ||
 		!getAvailableVariants(colorMode).includes("observed")
-	const terrainIconSites = useMemo(
+	const terrainIconSource = useMemo(
 		() =>
-			showTerrainIcons && world
-				? TERRAIN_ICONS.build({ world, observed: observedTerrain })
-				: null,
-		[showTerrainIcons, world, observedTerrain],
+			world ? TERRAIN_ICONS.source({ world, observed: observedTerrain }) : null,
+		[world, observedTerrain],
 	)
 
 	useEffect(() => {
-		sceneRef.current?.setTerrainIcons(terrainIconSites)
-	}, [terrainIconSites])
+		sceneRef.current?.setTerrainIcons({
+			source: terrainIconSource,
+			visible: showTerrainIcons,
+		})
+	}, [terrainIconSource, showTerrainIcons])
 
 	useEffect(() => {
 		sceneRef.current?.setParchmentVisible(showParchment)
