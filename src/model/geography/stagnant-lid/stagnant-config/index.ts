@@ -13,6 +13,32 @@ export const STAGNANT_CONFIG = {
 		fineKm: 900,
 		fineAmpKm: 130,
 	},
+	texture: {
+		crispShare: 0.75,
+		shore: {
+			layer: { km: 1100, octaves: 5, persistence: 0.86 },
+			ampKm: [500, 1900],
+			stretchKm: 2600,
+			heldAmpKm: 0,
+		},
+		plain: {
+			layer: { km: 1900, octaves: 6, persistence: 0.72 },
+			gain: 2,
+			uplandFrom: 0.06,
+			uplandKm: 0.3,
+		},
+		highland: {
+			layer: { km: 520, octaves: 4, persistence: 0.85 },
+			gain: 1,
+			share: 0.95,
+		},
+		sea: {
+			layer: { km: 2600, octaves: 6, persistence: 0.7 },
+			ampKm: 2,
+			basin: 1,
+			fadeKm: [40, 500],
+		},
+	},
 	bites: {
 		tries: 5000,
 		shoreKm: [-150, 190],

@@ -18,3 +18,7 @@ export interface SettleParams extends DrainParams {
 export interface LevelParams extends Omit<SettleParams, "touched"> {
 	passes: number
 }
+
+export interface SiltOutsideParams extends SiltParams {
+	isKept: (region: number) => boolean
+}
