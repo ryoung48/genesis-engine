@@ -25,6 +25,14 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 
 An enclosed sea of fewer than 600 regions is filled before the mountains are placed.
 
+**Texture** (`texture`). Noise at many sizes, from about 2,000 km down to the size of a region, is laid over all of this so that the ground is as rough as on a [mature](tectonics.md) world. It uses the same kind of bent fractal noise, and its strength follows the Roughness setting. No plate step is involved.
+
+- Coasts move in and out by an amount that changes along the shore, and by less along a front, where the coast has to stay beside its trench. Small islands and inlets come from this.
+- Plains are multiplied by noise, and its high parts rise into scattered uplands.
+- Ranges and uplands are multiplied by a finer noise, which breaks them into patches.
+- The sea floor, the edges of the swell and the basins, and the depth of the trenches vary with one more field. No trench becomes more than 1.1 times its planned depth.
+- Hollows that are filled after erosion get a varied floor instead of a flat one. Enclosed seas of fewer than 600 regions that are too big to count as lakes are raised to land.
+
 After erosion (`scar` in the pipeline) the raised ground and the sea floor get three quarters of their first shape back, because erosion had blurred them. The whole ground is then raised or lowered by one amount so that the land is the share asked for, seas too small to count as sea are raised to a dry floor, and hollows on land are filled to their lowest outlet (`WATERLINE.level`, shared with deformable lid worlds).
 
 **Crust** (`crust`). The continents are old craton with lava plains. The fronts are an active Andean belt and the arc islands are arc crust, so they read as andesite, granite and slate. Sutures are old collision belts, and uplands are fresh basalt.
@@ -57,15 +65,17 @@ All are in `geography/episodic-lid/episodic-config`. They were tuned by eye and 
 
 ## Limits
 
-- Shapes, measured on equal-area cut-outs of the source picture and of 8 worlds with the default 30% of land (medians of the worlds, and of the first version of this kind in brackets). Roundness of a continent, where a circle is 1: 0.55 in the picture, 0.57 here (0.70). Coast length at 25 km over 200 km: 1.41, 1.36 (1.21). Length over width of the islands: 2.2, 2.9 (1.3), and of ground above 1 km: 1.9, 1.9 (1.8). Size of a piece of ground above 1 km: 3.2 million km², 1.6 million (0.7). The widest tenth of the shelves reaches 680 km out in the picture and 480 here (400).
+- Texture, as the middle difference in height between two points 60, 240 and 960 km apart, on 8 worlds here, 4 before the texture was added and 3 mature ones, all with the default 30% of land. On land: 92, 234 and 500 m here, 38, 110 and 332 before, 108, 266 and 502 on mature worlds. At sea: 136, 332 and 758 m, against 30, 98 and 440, and 115, 338 and 656. On ground above 1 km: 290, 589 and 906 m, against 140, 345 and 754, and 339, 777 and 1,138. Coasts measured at 60 km are 321,000 to 375,000 km long here, 174,000 to 185,000 before and 388,000 to 409,000 on mature worlds, without lakes.
+- Mature worlds have over 300 small waters inland and these have 13 to 25, because hollows are filled.
+- The texture takes the shapes away from the source picture, which is a smooth drawing. Roundness of a continent, where a circle is 1, is 0.55 in the picture and 0.42 here (0.57 before the texture). Coast length at 25 km over 200 km is 1.41 and 1.76 (1.36). The branches of the inland ranges are broken into patches, and the shelves are narrower than in the picture. The islands are 2.2 and 1.9 times as long as wide.
 - The picture's trench line is 15,600 km long, runs 1.036 times its straight length and strays 14 degrees from a steady curve; the 13 fronts here have medians of 11,400 km, 1.027 and 12 degrees. The part beside land is about 8,000 km in the picture and 7,900 km here.
 - Its curled trench is 10,800 km long and turns through 228 degrees. The 11 here have medians of 11,500 km and 215 degrees.
 - Its ridge runs 1.155 times its straight length and is 19,700 km long; the 8 here have medians of 1.140 and 13,000 km, because the open sea ends sooner.
-- Ground above 1 km covers 25% of the picture's land and 20 to 28% here, and ground above 2 km 5.7% and 4 to 7%. Basins and trenches cover 38% of its sea and 37 to 41% here. It has 53 volcanoes, and the default worlds have 39 to 64.
-- Land comes out as asked from 10% to 85%. Land Concentration alone sets the number of continents: with Size Variety left at its default, seeds 2 and 5 have one mass with 98% of the land at full, three by default and eight at none. Size Variety alone sets how unequal they are: at half concentration the largest goes from 20% to 67% of the land. At full concentration Size Variety changes nothing, because there is one mass. On seed 2, 30% of land becomes 8% with Sea Level at 1.1 and 41% at 0.9.
+- Ground above 1 km covers 25% of the picture's land, 26 to 28% on mature worlds and 24 to 40% here; ground above 2 km 5.7%, 9 to 12% and 7 to 14%. Basins and trenches cover 38% of the picture's sea and 37 to 41% here. The picture has 53 volcanoes, and the default worlds have 48 to 60.
+- Land comes out as asked from 10% to 85%. Land Concentration alone sets the number of continents: with Size Variety left at its default, seeds 2 and 5 have one mass with 97% of the land at full, three by default and seven or eight at none. Size Variety alone sets how unequal they are: at half concentration the largest goes from 20% to 66% of the land. At full concentration Size Variety changes nothing, because there is one mass. On seed 2, 30% of land becomes 12% with Sea Level at 1.1 and 40% at 0.9.
 - When most of the globe is land, a front keeps to one shore of a sea, a curled arc shrinks to fit, and the swell can be short.
-- On eight worlds at 30% land every sea is joined to the ocean. At 10% and 15% land one of four worlds had a small lagoon cut off from it. At 60% and more the seas are separate by design, as on other kinds.
-- A 30% land world takes 34 to 46 seconds to generate with four running at once, and an 85% one 57 to 72.
+- On eight worlds at 30% land and two at 10% and 15% every sea is joined to the ocean. Lowering Sea Level to 0.9 leaves two seas cut off on seed 2. At 60% and more land the seas are separate by design, as on other kinds.
+- A 30% land world takes 32 to 48 seconds to generate with four running at once, and an 85% one about 52.
 - The history simulation, climate and air are those of a mature world.
 
 ## Checks

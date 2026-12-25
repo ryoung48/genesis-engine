@@ -104,7 +104,7 @@ describe("episodic lid world", () => {
 			).toBeLessThan(0.05)
 			expect(
 				shareAbove({ values: heights({ margin, km: 700 }), least: 0 }),
-			).toBeGreaterThan(0.95)
+			).toBeGreaterThan(0.9)
 			expect(
 				shareAbove({ values: heights({ margin, km: 960 }), least: 1 }),
 			).toBeGreaterThan(0.75)

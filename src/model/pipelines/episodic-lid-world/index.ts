@@ -1,6 +1,7 @@
 import { EPISODIC_CRUST } from "@/model/geography/episodic-lid/crust"
 import { EPISODIC_CONFIG } from "@/model/geography/episodic-lid/episodic-config"
 import { EPISODIC_GROUND } from "@/model/geography/episodic-lid/ground"
+import { LAGOONS } from "@/model/geography/episodic-lid/lagoons"
 import { EPISODIC_VENTS } from "@/model/geography/episodic-lid/vents"
 import { DISCS } from "@/model/geography/lid/discs"
 import { WATERLINE } from "@/model/geography/lid/waterline"
@@ -10,6 +11,7 @@ import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import type { BoundaryInfo } from "@/model/geography/tectonics/types"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
+import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import type {
 	EpisodicBoundaryParams,
 	EpisodicLidPlan,
@@ -22,6 +24,7 @@ import type { TectonicPathResult } from "@/model/pipelines/generate-world/types"
 import { LID_WORLD } from "@/model/pipelines/lid-world"
 import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
+import { MATH } from "@/model/shared/math/core"
 import { TIMING } from "@/model/shared/timing"
 
 const FEATURE = TERRAIN_FEATURES.genesisTerrainFeature
@@ -132,12 +135,31 @@ function scar({ plan, heightKm, mark }: ScarEpisodicLidParams): void {
 		groundKm: ground.heightKm,
 		liftKm: ground.liftKm,
 	})
+	const before = heightKm.slice()
+	const top = before.reduce((most, km, r) => (km > before[most] ? r : most), 0)
 	WATERLINE.level({
 		mesh,
 		heightKm,
 		landCoverage: params.landCoverage,
 		...EPISODIC_CONFIG.waterline,
 	})
+	for (const region of LAGOONS.smallSeas({
+		mesh,
+		least: INLETS.maxPocketRegions(
+			Uint8Array.from(heightKm, (km) => (km > 0 ? 1 : 0)),
+		),
+		isWet: (region) => heightKm[region] <= 0,
+	}))
+		heightKm[region] = EPISODIC_CONFIG.waterline.dryKm
+	const shiftKm = heightKm[top] - before[top]
+	const { fillFromKm, bumpKm } = EPISODIC_CONFIG.texture.hollows
+	for (let r = 0; r < mesh.numRegions; r++)
+		if (heightKm[r] > 0)
+			heightKm[r] +=
+				bumpKm *
+				MATH.clamp01(0.5 + ground.grain[r]) *
+				MATH.ramp({ range: fillFromKm, x: heightKm[r] - before[r] - shiftKm })
+	WATERLINE.silt({ mesh, heightKm })
 	for (let region = 0; region < mesh.numRegions; region++) {
 		const found = featureAt({ ground, region, land: heightKm[region] > 0 })
 		if (found) mark({ region, ...found })
