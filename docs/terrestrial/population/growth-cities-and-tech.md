@@ -61,7 +61,7 @@ Other TL-keyed values: the migration falloff is 12, 8, 5, 3, 1.5 at leading TL 0
 
 ## Population growth
 
-The annual growth rate is the Growth row above, read at the province's own TL. For a one-year census, each province's rural and urban populations are multiplied by `1 + growthRate(TL)`. Growth is calculated before people move between rural and urban pools. The census has no explicit food, land, or carrying-capacity term that reduces this rate as population rises. Military casualties subtract from rural population separately.
+The annual growth rate is the Growth row above, read at the province's own TL. For a one-year census, each province's rural and urban populations are multiplied by `1 + growthRate(TL)`. Growth is calculated before people move between rural and urban pools. The census has no explicit food, land, or carrying-capacity term that reduces this rate as population rises. Military casualties and [disease outbreaks](disease.md) subtract from population separately.
 
 ## Urbanization and city sizes
 

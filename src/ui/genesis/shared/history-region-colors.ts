@@ -13,6 +13,7 @@ import {
 } from "@/ui/genesis/shared/color-helpers"
 import { type ColorMode, OCEAN_LIGHT_BLUE } from "@/ui/genesis/shared/colors"
 import { getBaseMapMode } from "@/ui/genesis/shared/data-variant"
+import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import { LAND_STATUS } from "@/ui/genesis/shared/land-status"
 import {
 	isTitlesNationMode,
@@ -112,7 +113,9 @@ export function computeHistoryRegionColors(params: {
 			isTitlesNationMode(nationMode))
 	const isDemographic =
 		getBaseMapMode(colorMode as ColorMode) === "population" &&
-		(populationMode === "culture" || populationMode === "religion")
+		(populationMode === "culture" ||
+			populationMode === "religion" ||
+			populationMode === "disease")
 	// density/urban (any variant -- generated/observed/diff) has no
 	// per-region rendering path here: it falls through to the plain
 	// computeRegionColors in region-colors.ts, which reads world.population/
@@ -390,7 +393,15 @@ export function computeHistoryRegionColors(params: {
 			)
 			continue
 		}
-		if (populationMode === "culture") {
+		if (populationMode === "disease") {
+			write(
+				r,
+				darkenPoliticalAtElevation(
+					DISEASE_DISPLAY.provinceColor({ frame, province: p }),
+					elevationKm[r] ?? 0,
+				),
+			)
+		} else if (populationMode === "culture") {
 			const cultureId = frame.provinceCulture[p]
 			if (cultureId < 0) {
 				write(

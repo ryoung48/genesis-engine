@@ -927,8 +927,12 @@ export const GenesisView: React.FC<{
 		}
 	}, [worldForDisplay?.isEarthImport])
 	const availablePopulationModes = useMemo(
-		() => getAvailablePopulationModes(worldForDisplay),
-		[worldForDisplay],
+		() =>
+			getAvailablePopulationModes({
+				world: worldForDisplay,
+				frame: historyFrame,
+			}),
+		[worldForDisplay, historyFrame],
 	)
 	const timezoneAvailable = TIMEZONE.isAvailable(worldForDisplay)
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters arrive as hook parameters here, so Biome cannot see their useState origin.
@@ -2605,6 +2609,7 @@ export const GenesisView: React.FC<{
 									worldForDisplay?.nations?.assignment ??
 									null
 								}
+								historyFrame={historyFrame}
 								dataVariant={dataVariant}
 								selectedTimeMs={selectedTimeMs}
 								displayMonth={displayMonth}

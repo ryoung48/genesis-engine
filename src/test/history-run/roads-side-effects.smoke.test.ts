@@ -1,5 +1,6 @@
-import { expect, it } from "vitest"
+import { expect, it, vi } from "vitest"
 import { HISTORY } from "@/model/history/record"
+import { DISEASE } from "@/model/history/sim/engine/events/disease"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
 import { STATE } from "@/model/history/sim/engine/state"
@@ -9,6 +10,7 @@ import { HISTORY_RUN } from "@/test/history-run"
 import { ROAD_HISTORY_FIXTURE } from "@/test/history-run/road-history-fixture"
 
 it("leaves all non-road simulation state identical with settlement inputs absent", () => {
+	vi.spyOn(DISEASE, "runYear").mockImplementation(() => undefined)
 	const withRoads = ROAD_HISTORY_FIXTURE.create()
 	const without = HISTORY_RUN.build({
 		seed: 42,

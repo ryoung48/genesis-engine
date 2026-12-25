@@ -285,6 +285,15 @@ export interface RaidRecord {
 	victimLosses: number
 }
 
+export interface OutbreakRecord {
+	provinceId: number
+	diseaseId: number
+	tier: number
+	mortality: number
+	startMs: number
+	endMs: number
+}
+
 export interface HistoryEvents {
 	roads: RouteLog
 	provinceEvents: Map<number, ProvinceEventLog>
@@ -295,6 +304,7 @@ export interface HistoryEvents {
 	censuses: CensusKeyframe[]
 	titleEvents: TitleEventRecord[]
 	raids: RaidRecord[]
+	outbreaks: OutbreakRecord[]
 }
 
 export interface NationIdentity {

@@ -18,6 +18,7 @@ export type SocietyMapMode =
 	| "migration"
 	| "farming"
 	| "wayOfLife"
+	| "disease"
 
 export type PopulationSocietyMode =
 	| "density"
@@ -29,6 +30,7 @@ export type PopulationSocietyMode =
 	| "farming"
 	| "wayOfLife"
 	| "techLevel"
+	| "disease"
 
 export type ReligionMapMode = "religions" | "types"
 
@@ -391,6 +393,7 @@ export const POPULATION_MAP_MODE_OPTIONS: ReadonlyArray<
 	["farming", "Farming"],
 	["wayOfLife", "Way of life"],
 	["techLevel", "Tech level"],
+	["disease", "Disease"],
 ]
 
 export const HEADCOUNT_MODE_OPTIONS: ReadonlyArray<

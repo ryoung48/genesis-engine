@@ -1,6 +1,7 @@
 import React from "react"
 import type { RiverRegime } from "@/model/geography/terrain/rivers/regime/types"
 import { COLOR } from "@/model/history/earth/color"
+import type { WorldFrame } from "@/model/history/world-frame/types"
 import { TEXT } from "@/model/shared/text"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -82,6 +83,7 @@ import {
 	getDataVariant,
 } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
+import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import {
 	isClimateColorMode,
 	isHazardColorMode,
@@ -131,6 +133,7 @@ function riverRegimeText(river: HoverRiver): string {
 }
 
 interface InfoPanelProps {
+	historyFrame: WorldFrame | null
 	hoverInfo: HoverInfo
 	hoverElevationKm: number | null
 	hoverTopography: string | null
@@ -264,6 +267,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	nationMode,
 	populationMode,
 	provinceNation,
+	historyFrame,
 	dataVariant,
 	displayMonth,
 	clockMonthMode,
@@ -462,6 +466,14 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 	const holySiteRows = showHolySites
 		? buildHolySiteDisplayData({ world, hoverProvince, getReligionName })
 		: []
+	const diseaseHover =
+		showPopulation &&
+		populationMode === "disease" &&
+		historyFrame !== null &&
+		hoverProvince !== null &&
+		hoverProvince >= 0
+			? DISEASE_DISPLAY.hover({ frame: historyFrame, province: hoverProvince })
+			: null
 	const provinceNameForDisplay = (id: number) =>
 		getProvinceName?.(id) ?? `Province ${id}`
 	const modeEntries = !showPopulation
@@ -480,9 +492,16 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
 						timeMs: selectedTimeMs,
 						getProvinceName: provinceNameForDisplay,
 					})
-				: demographicDisplay
-					? [demographicDisplay]
-					: []
+				: diseaseHover
+					? [
+							{
+								...diseaseHover,
+								color: diseaseHover.color ? rgbToCss(diseaseHover.color) : null,
+							},
+						]
+					: demographicDisplay
+						? [demographicDisplay]
+						: []
 	const tradeEntries =
 		tradeMap && hoverProvince !== null
 			? TRADE_FLOWS.hover({

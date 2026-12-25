@@ -223,6 +223,7 @@ const SOCIETY_MAP_MODES = new Set<SocietyMapMode>([
 	"migration",
 	"farming",
 	"wayOfLife",
+	"disease",
 ])
 
 const VIEW_MODES = new Set<GenesisViewMode>(["globe", "map"])
