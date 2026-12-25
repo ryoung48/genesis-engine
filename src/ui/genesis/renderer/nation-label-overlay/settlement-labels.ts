@@ -8,7 +8,6 @@ import {
 	LABEL_FONT_SIZE_GLOBE,
 	LABEL_FONT_SIZE_MAP,
 	type LabelPool,
-	type NationLabelPools,
 	TERRAIN_ELEVATION_SCALE,
 } from "@/ui/genesis/renderer/nation-label-overlay/constants"
 import {
@@ -21,7 +20,6 @@ import {
 } from "@/ui/genesis/renderer/nation-label-overlay/orientation"
 import {
 	acquireLeaderlessLabel,
-	createLabelPool,
 	hideUnusedPool,
 	prepareLabelGroup,
 } from "@/ui/genesis/renderer/nation-label-overlay/pool"
@@ -196,10 +194,6 @@ export async function syncSettlementLabelsForExport(
 	)
 }
 
-export function createSettlementLabelPools(): NationLabelPools {
-	return { globe: createLabelPool(), map: createLabelPool() }
-}
-
 export function buildGlobeSettlementLabels(
 	world: SerializedGenesisWorld,
 	{ names, provinceCounts }: SettlementLabelData,
@@ -272,7 +266,6 @@ export function buildGlobeSettlementLabels(
 	}
 
 	hideUnusedPool(pool, activeCount)
-	delete group.userData.globeCameraPosition
 	updateGlobeLabelOrientations(group, camera, cullingEnabled)
 	return group
 }

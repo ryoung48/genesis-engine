@@ -8,6 +8,7 @@ import {
 import type { RealmBordersSpec } from "@/ui/genesis/renderer/types"
 
 export interface RealmBordersControllerDeps {
+	requestRender: () => void
 	updateOverlayVisibility: () => void
 }
 
@@ -20,7 +21,10 @@ export function createRealmBordersController(
 		disposeGroup(ctx.scene, ctx.mapRealmBorders)
 		ctx.globeRealmBorders = null
 		ctx.mapRealmBorders = null
-		if (!ctx.realmBordersSpec) return
+		if (!ctx.realmBordersSpec) {
+			deps.requestRender()
+			return
+		}
 		ctx.globeRealmBorders = buildGlobeRealmBorders(
 			ctx.realmBordersSpec,
 			ctx.currentViewMode,

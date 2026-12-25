@@ -44,6 +44,7 @@ export const GLOBE_STUB_TIP = new THREE.Vector3()
 // so the label's resulting *world* orientation is a true camera billboard.
 
 export interface LabelPool {
+	requestRender: () => void
 	items: Text[]
 	leaders: THREE.Line[]
 }

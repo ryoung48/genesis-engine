@@ -1,5 +1,5 @@
 declare module "troika-three-text" {
-	import type { Object3D } from "three"
+	import type { Object3D, Object3DEventMap } from "three"
 
 	export interface TextProps {
 		text?: string | null
@@ -24,7 +24,11 @@ declare module "troika-three-text" {
 		blockBounds: [number, number, number, number]
 	}
 
-	export class Text extends Object3D {
+	export interface TextEventMap extends Object3DEventMap {
+		synccomplete: object
+	}
+
+	export class Text extends Object3D<TextEventMap> {
 		constructor(props?: Partial<TextProps>)
 		text: string | null
 		font: string

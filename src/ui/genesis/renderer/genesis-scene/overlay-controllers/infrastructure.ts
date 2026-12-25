@@ -16,6 +16,7 @@ const PARCHMENT_COLORS: Record<number, string> = {
 }
 
 export interface InfrastructureControllerDeps {
+	requestRender: () => void
 	updateOverlayVisibility: () => void
 }
 
@@ -51,6 +52,7 @@ export function createInfrastructureController(
 			network.fromRegion.length === 0 ||
 			!ctx.infrastructureVisible
 		) {
+			deps.requestRender()
 			return
 		}
 		const positions = await computeTradeRoutePositions({

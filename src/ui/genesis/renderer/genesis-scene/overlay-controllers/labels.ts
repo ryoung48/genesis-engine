@@ -23,7 +23,6 @@ import {
 import {
 	buildGlobeSettlementLabels,
 	buildMapSettlementLabels,
-	createSettlementLabelPools,
 } from "@/ui/genesis/renderer/nation-label-overlay/settlement-labels"
 import {
 	buildGlobeNationScripts,
@@ -98,6 +97,7 @@ function earthHistoryLabelPartitionsEqual(
 }
 
 export interface LabelsControllerDeps {
+	requestRender: () => void
 	updateOverlayVisibility: () => void
 }
 
@@ -113,14 +113,14 @@ export function createLabelsController(
 	// rather than duplicating dead state into this controller too;
 	// create-genesis-scene.ts's updateOverlayVisibility/dispose still read
 	// their own copy, unaffected.
-	const nationLabelPools = createNationLabelPools()
+	const nationLabelPools = createNationLabelPools(deps.requestRender)
 	const heraldryOverlay = HERALDRY_OVERLAY.create()
 	const sigilOverlay = SIGIL_OVERLAY.create()
 	const nationScriptPools = createNationScriptPools()
-	const settlementLabelPools = createSettlementLabelPools()
-	const cultureLabelPools = createNationLabelPools()
-	const heritageLabelPools = createNationLabelPools()
-	const religionLabelPools = createNationLabelPools()
+	const settlementLabelPools = createNationLabelPools(deps.requestRender)
+	const cultureLabelPools = createNationLabelPools(deps.requestRender)
+	const heritageLabelPools = createNationLabelPools(deps.requestRender)
+	const religionLabelPools = createNationLabelPools(deps.requestRender)
 	const labelCullingEnabled = true
 
 	function getHeritageScripts(
@@ -158,6 +158,7 @@ export function createLabelsController(
 			ctx.mapNationScripts = null
 			ctx.globeNationLabels?.clear()
 			ctx.mapNationLabels?.clear()
+			deps.requestRender()
 			return
 		}
 		if (ctx.globeNationScripts) ctx.globeGroup.remove(ctx.globeNationScripts)
@@ -176,12 +177,14 @@ export function createLabelsController(
 		) {
 			ctx.globeNationLabels?.clear()
 			ctx.mapNationLabels?.clear()
+			deps.requestRender()
 			return
 		}
 		const showNationLabels = ctx.labelMode.nations || ctx.labelMode.dynasty
 		if (!showNationLabels && !ctx.labelMode.heraldry) {
 			ctx.globeNationLabels?.clear()
 			ctx.mapNationLabels?.clear()
+			deps.requestRender()
 			return
 		}
 		// Earth-imported worlds always show real nation names when scrubbing
@@ -216,6 +219,7 @@ export function createLabelsController(
 		if (!labelNames) {
 			ctx.globeNationLabels?.clear()
 			ctx.mapNationLabels?.clear()
+			deps.requestRender()
 			return
 		}
 		// Real historical province-count distributions are far more skewed
@@ -320,6 +324,7 @@ export function createLabelsController(
 		if (!currentWorld || !locations || !ctx.labelMode.settlements || !labels) {
 			ctx.globeSettlementLabels?.clear()
 			ctx.mapSettlementLabels?.clear()
+			deps.requestRender()
 			return
 		}
 		const world = { ...currentWorld, settlementRegions: locations }
@@ -373,6 +378,7 @@ export function createLabelsController(
 		if (!ctx.currentWorld || !ctx.labelMode.culture) {
 			ctx.globeCultureLabels?.clear()
 			ctx.mapCultureLabels?.clear()
+			deps.requestRender()
 			return
 		}
 
@@ -380,6 +386,7 @@ export function createLabelsController(
 		if (!earthCulture && (!ctx.currentWorld.cultures || !ctx.cultureNames)) {
 			ctx.globeCultureLabels?.clear()
 			ctx.mapCultureLabels?.clear()
+			deps.requestRender()
 			return
 		}
 
@@ -445,6 +452,7 @@ export function createLabelsController(
 			})
 			ctx.globeReligionLabels?.clear()
 			ctx.mapReligionLabels?.clear()
+			deps.requestRender()
 			return
 		}
 		const names = earthReligion
@@ -518,6 +526,7 @@ export function createLabelsController(
 		) {
 			ctx.globeHeritageLabels?.clear()
 			ctx.mapHeritageLabels?.clear()
+			deps.requestRender()
 			return
 		}
 		ctx.globeHeritageLabels = buildGlobeHeritageLabels(
@@ -650,9 +659,6 @@ export function createLabelsController(
 		getHeritageScripts,
 		rebuildNationLabels,
 		rebuildSettlementLabels,
-		rebuildCultureLabels,
-		rebuildReligionLabels,
-		rebuildHeritageLabels,
 		rebuildAll,
 		setLabelMode,
 		setNationNames,

@@ -1,3 +1,4 @@
+import { Text } from "troika-three-text"
 import type { MoonBody } from "@/model/celestial/moons/types"
 import { DEFERRED_SHADERS } from "@/ui/genesis/renderer/deferred-shaders"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
@@ -49,6 +50,13 @@ export function createSolarSystemController(
 	function disposeRetiredOverlays() {
 		for (const overlay of retiredOverlays) overlay.dispose()
 		retiredOverlays.clear()
+	}
+
+	function renderWhenNamesReady(overlay: SolarSystemOverlayState) {
+		overlay.group.traverse((object) => {
+			if (object instanceof Text)
+				object.addEventListener("synccomplete", deps.requestRender)
+		})
 	}
 
 	function startCompilation() {
@@ -268,6 +276,7 @@ export function createSolarSystemController(
 		compilationNeeded = params !== null
 		if (params) {
 			ctx.solarSystemOverlayState = buildSolarSystemOverlay(params)
+			renderWhenNamesReady(ctx.solarSystemOverlayState)
 			ctx.solarSystemGroup.add(ctx.solarSystemOverlayState.group)
 			if (ctx.solarSystemActive) {
 				ctx.controls.maxDistance =
@@ -300,7 +309,7 @@ export function createSolarSystemController(
 				...params,
 				initialDay: ctx.currentSolarSystemDay,
 			})
-		}
+		} else renderWhenNamesReady(ctx.solarSystemOverlayState)
 		compilationNeeded = true
 		ctx.solarSystemOverlayState?.setSpinHours(ctx.currentSolarSystemSpinHours)
 		reapplyTrackedSolarSystemFocus()

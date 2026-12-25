@@ -1,6 +1,12 @@
 import * as THREE from "three"
 import { Text } from "troika-three-text"
 import { expect, it, vi } from "vitest"
+import { updateGlobeLabelOrientations } from "@/ui/genesis/renderer/nation-label-overlay/orientation"
+import {
+	acquireLeaderlessLabel,
+	createLabelPool,
+	prepareLabelGroup,
+} from "@/ui/genesis/renderer/nation-label-overlay/pool"
 import {
 	activateSettlementLabels,
 	settlementLabelsInView,
@@ -186,4 +192,30 @@ it("keeps a name above a tall marker without drifting, and starts over when the 
 	expect(riseAt(1)).toBeCloseTo(0.5 + far)
 	marker.userData.iconScale = 1
 	expect(riseAt(1)).toBeCloseTo(0.5)
+})
+
+it("requests a render once a pooled label's text is ready", () => {
+	const requestRender = vi.fn()
+	const label = acquireLeaderlessLabel(createLabelPool(requestRender), 0)
+	expect(requestRender).not.toHaveBeenCalled()
+	label.dispatchEvent({ type: "synccomplete" })
+	expect(requestRender).toHaveBeenCalledOnce()
+})
+
+it("turns names added to a reused globe group towards a camera that has not moved", () => {
+	const camera = new THREE.PerspectiveCamera()
+	camera.position.z = 3
+	const globe = new THREE.Group()
+	globe.rotation.x = 0.4
+	const group = new THREE.Group()
+	globe.add(group)
+	globe.updateMatrixWorld()
+	updateGlobeLabelOrientations(group, camera)
+	prepareLabelGroup(group)
+	const label = new THREE.Object3D()
+	group.add(label)
+	updateGlobeLabelOrientations(group, camera)
+	expect(
+		label.getWorldQuaternion(new THREE.Quaternion()).angleTo(camera.quaternion),
+	).toBeLessThan(1e-6)
 })
