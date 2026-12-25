@@ -49,6 +49,10 @@ export function useEarthHistoryTimeline({
 		string,
 		[number, number, number]
 	> | null>(null)
+	const [heritageByCultureId, setHeritageByCultureId] = useState<Map<
+		string,
+		string
+	> | null>(null)
 
 	useEffect(() => {
 		if (!isEarthImport) return
@@ -71,6 +75,7 @@ export function useEarthHistoryTimeline({
 			setReligionNameById(names)
 		})
 		HERITAGES.getHeritageIndex().then((index) => {
+			setHeritageByCultureId(index.cultureToHeritage)
 			const names = new Map<string, string>()
 			const colors = new Map<string, [number, number, number]>()
 			for (const heritage of index.heritages) {
@@ -143,6 +148,7 @@ export function useEarthHistoryTimeline({
 		religionFamilyById,
 		cultureNameById,
 		cultureColorById,
+		heritageByCultureId,
 		// Province name/wasteland flag live on engine.provinceMeta -- merged
 		// into provinces.json's base fields rather than a separate fetch,
 		// since they're keyed by the same raw EU4 province id as everything

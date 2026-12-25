@@ -215,7 +215,21 @@ export const uiParchment = {
 	seaRoute: "#35444d",
 	settlement: {
 		ink: "#2c1c12",
-		roof: "#74402a",
+		door: "#4a2a1c",
+		roofs: {
+			gabled: "#74402a",
+			mediterranean: "#a5603a",
+			onion: "#5d6a4e",
+			domed: "#4f7472",
+			mudbrick: "#9c7a48",
+			thatched: "#a98a50",
+			pagoda: "#4b4f55",
+			indic: "#96512f",
+			stilted: "#8a6236",
+			yurt: "#c9b48a",
+			pyramid: "#8c4a30",
+			lodge: "#8d6b45",
+		},
 		tilePx: 128,
 		/** Line and paper edge widths in hundredths of the icon. */
 		lineWidth: 4.5,

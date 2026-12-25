@@ -1,9 +1,33 @@
+import type * as THREE from "three"
 import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
+import type { SettlementLook } from "@/ui/genesis/shared/settlement-styles/types"
 
 export type SettlementIconKind = "town" | "capital"
 
 export interface SettlementIconPart {
 	path: string
-	fill: "paper" | "roof"
-	shading?: Shading
+	fill: "paper" | "roof" | "door" | "none"
+	shading: Shading | null
+}
+
+/** Parts drawn at `scale` about the middle of the icon, then lifted. */
+export interface SettlementIconLayer {
+	parts: readonly SettlementIconPart[]
+	scale: number
+	lift: number
+}
+
+export interface SettlementIconKey extends SettlementLook {
+	kind: SettlementIconKind
+}
+
+export interface PlaceLayerParams {
+	context: CanvasRenderingContext2D
+	layer: SettlementIconLayer
+}
+
+export interface ApplySettlementIconsParams {
+	group: THREE.Group
+	/** By the province or settlement index that the markers carry. */
+	looks: readonly SettlementLook[]
 }
