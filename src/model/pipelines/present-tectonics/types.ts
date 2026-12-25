@@ -43,6 +43,21 @@ export interface PresentTectonics {
 	volcano: VolcanoStamp | null
 }
 
+export interface PlaceVolcanoesParams {
+	space: SimSpace
+	crust: CrustRaster
+	motion: PlateMotion
+	seed: number
+	seaAgeMyr: Float32Array
+	numRegions: number
+	leadingSites: () => VolcanoSite[]
+}
+
+export type PlacedVolcanoes = Pick<
+	PresentTectonics,
+	"plumes" | "sites" | "edifices"
+>
+
 export interface StampVolcanoesParams {
 	present: PresentTectonics
 	mesh: SphereMesh

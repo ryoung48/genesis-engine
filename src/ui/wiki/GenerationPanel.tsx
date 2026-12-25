@@ -10,6 +10,7 @@ import type {
 	TidalSchedule,
 } from "@/model/climate/ocean/tides/tidal-schedule/types"
 import { SLIDER_RANGES } from "@/model/pipelines/genesis-params/ranges"
+import type { WorldAge } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_PRESETS } from "@/model/society/tech-level/presets"
@@ -105,6 +106,8 @@ interface GenerationPanelProps {
 	planetRadiusKm: number
 	generatedMoons: MoonBody[]
 	planetSliders: SliderDef[]
+	worldAge: WorldAge
+	setWorldAge: (value: WorldAge) => void
 	numPoints: number
 	setNumPoints: (value: number) => void
 	terrainSliders: SliderDef[]
@@ -184,6 +187,8 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	planetRadiusKm,
 	generatedMoons,
 	planetSliders,
+	worldAge,
+	setWorldAge,
 	numPoints,
 	setNumPoints,
 	terrainSliders,
@@ -326,6 +331,27 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									| "gas-giant-moon"
 							}
 							onChange={setMainWorldMode}
+						/>
+						<SegmentedControl
+							tone="panel"
+							size="xs"
+							fullWidth
+							options={[
+								{
+									value: "mature",
+									label: "Mature Plates",
+									title:
+										"Moving plates with mountain chains, island arcs and deep oceans.",
+								},
+								{
+									value: "young",
+									label: "Young World",
+									title:
+										"Cratered highlands, ringed impact basins, a rift belt and shallow seas, with no plates yet.",
+								},
+							]}
+							value={worldAge}
+							onChange={setWorldAge}
 						/>
 					</>
 				) : null}

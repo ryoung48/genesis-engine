@@ -35,6 +35,7 @@ export interface SegmentParams {
 export interface HistoryParams {
 	segments: FaultSegment[]
 	planetRadiusKm: number
+	rateShare: number
 	seed: number
 }
 

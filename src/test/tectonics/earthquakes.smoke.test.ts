@@ -45,6 +45,7 @@ describe("quake history draws", () => {
 		const quakes = EARTHQUAKES.history({
 			segments,
 			planetRadiusKm: 63710,
+			rateShare: 1,
 			seed: 1,
 		})
 		const expected = (15 * 10 + 0.96 * 50 + 0.04 * 200) * 100

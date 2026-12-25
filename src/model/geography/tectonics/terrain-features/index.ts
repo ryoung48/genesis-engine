@@ -16,6 +16,9 @@ const genesisTerrainFeatureLabels = [
 	"hotspot volcano",
 	"continental split arc",
 	"Sunda-style split arc",
+	"expansion ridge",
+	"impact crater",
+	"anorthosite highland",
 ] as const
 
 const genesisTerrainFeature = {
@@ -35,6 +38,9 @@ const genesisTerrainFeature = {
 	HOTSPOT_VOLCANO: 14,
 	CONTINENTAL_SPLIT_ARC: 15,
 	SUNDA_SPLIT_ARC: 16,
+	EXPANSION_RIDGE: 17,
+	IMPACT_CRATER: 18,
+	ANORTHOSITE_HIGHLAND: 19,
 } as const
 
 export const TERRAIN_FEATURES = {

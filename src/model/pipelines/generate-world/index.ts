@@ -4,11 +4,6 @@ import { GEOLOGIC_RECORD } from "@/model/geography/tectonics/geologic-record"
 import { PLATE_MOTION } from "@/model/geography/tectonics/plate-motion"
 import { PLATES } from "@/model/geography/tectonics/plates"
 import { SUPER_PLATES } from "@/model/geography/tectonics/super-plates"
-import type {
-	BoundaryInfo,
-	DistanceFields,
-	GenesisTerrainFeatures,
-} from "@/model/geography/tectonics/types"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import { ARC_CRUST } from "@/model/geography/terrain/arc-crust"
 import { CRATERS } from "@/model/geography/terrain/craters"
@@ -40,7 +35,7 @@ import type {
 	GenerateGenesisWorldParams,
 	GenerationPreparation,
 	GenerationSteps,
-	RunActivePathParams,
+	RunMaturePathParams,
 	SummarizeHotspotExposureParams,
 	TectonicPathResult,
 } from "@/model/pipelines/generate-world/types"
@@ -50,6 +45,7 @@ import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types
 import { TERRAIN_PROCESSING } from "@/model/pipelines/terrain-processing"
 import { TERRAIN_PROCESSING_WORKER } from "@/model/pipelines/terrain-processing/worker"
 import type { GenesisWorld } from "@/model/pipelines/types"
+import { YOUNG_WORLD } from "@/model/pipelines/young-world"
 import { STATS } from "@/model/shared/math/stats"
 import { PARALLEL } from "@/model/shared/parallel"
 import { RNG } from "@/model/shared/random/rng"
@@ -69,6 +65,10 @@ function applyPeakCompression({ elev, N }: ApplyPeakCompressionParams): void {
 	for (let r = 0; r < N; r++) {
 		if (elev[r] > 0) elev[r] = Math.pow(elev[r], 0.92)
 	}
+}
+
+function landMask(elevation: Float32Array): Uint8Array {
+	return Uint8Array.from(elevation, (elev) => (elev > 0 ? 1 : 0))
 }
 
 const HOTSPOT_EXPOSURE_THRESHOLD = 0.01
@@ -95,16 +95,84 @@ function summarizeHotspotExposure({
 	}
 }
 
-function runActivePath({
+function runMaturePath({
 	mesh,
-	r_plate,
-	plateIds,
-	coarse,
 	params,
 	pipelineTiming,
 	elevationTiming,
 	onProgress,
-}: RunActivePathParams): TectonicPathResult {
+}: RunMaturePathParams): TectonicPathResult {
+	// 2. Generate coarse plates on fixed 20K mesh
+	onProgress?.("coarse-plates", 5)
+	const coarse = TIMING.measure({
+		stage: "coarse-plates",
+		timings: pipelineTiming,
+		fn: () =>
+			COARSE_PLATES.generateCoarsePlates({
+				seed: params.seed,
+				numPlates: params.numPlates,
+				landDistribution: params.landDistribution,
+				continentSizeVariety: params.continentSizeVariety,
+				landCoverage: params.landCoverage,
+			}),
+	})
+
+	// 3. Project coarse plates → hi-res mesh with FBM noise perturbation
+	onProgress?.("project", 11)
+	const r_plate = TIMING.measure({
+		stage: "project",
+		timings: pipelineTiming,
+		fn: () =>
+			COARSE_PLATES.projectCoarsePlates({
+				mesh,
+				coarseMesh: coarse.coarseMesh,
+				coarse_r_plate: coarse.coarse_r_plate,
+				seed: params.seed,
+				numPlates: params.numPlates,
+			}),
+	})
+
+	// 4. Smooth projected boundaries + reconnect fragments
+	const plateIds = Array.from(coarse.coarsePlateSeeds)
+	onProgress?.("smooth-plates", 12)
+	TIMING.measure({
+		stage: "smooth-plates",
+		timings: pipelineTiming,
+		fn: () => {
+			PLATES.smoothAndReconnectPlates({
+				mesh,
+				r_plate,
+				plateSeeds: plateIds,
+				numPasses: 3,
+			})
+		},
+	})
+
+	// Build TectonicPlate[] and plateAssignment
+	const maxSeedId = plateIds.reduce((m, p) => Math.max(m, p), 0)
+	const seedToIdx = new Int32Array(maxSeedId + 1).fill(-1)
+	plateIds.forEach((pid, idx) => {
+		seedToIdx[pid] = idx
+	})
+
+	const plates = plateIds.map((pid, idx) => {
+		const pv = coarse.coarsePlateVec.get(pid)!
+		return {
+			id: idx,
+			isOcean: coarse.coarsePlateIsOcean.has(pid),
+			pole: pv.pole,
+			omega: pv.omega,
+			regions: new Set<number>(),
+			growthRate: 1,
+			growthDir: [0, 0, 0] as [number, number, number],
+			dirStrength: 0,
+		}
+	})
+	const plateAssignment = new Int32Array(mesh.numRegions)
+	for (let r = 0; r < mesh.numRegions; r++) {
+		const idx = seedToIdx[r_plate[r]]
+		plateAssignment[r] = idx !== -1 ? idx : 0
+	}
 	// 5. Plate density (ocean: 3.0–3.5, land: 2.4–2.9)
 	const plateDensity = new Map<number, number>()
 	const densityRng = RNG.createRng({ seed: params.seed + 777 })
@@ -251,12 +319,23 @@ function runActivePath({
 	onProgress?.("peak-compression", 29)
 
 	return {
+		plates,
+		plateAssignment,
 		elevation,
 		terrainFeatures,
 		boundary,
 		distFields,
 		arcRun,
-		tectonics,
+		quakeShare: 1,
+		prepareTectonics: () => PRESENT_TECTONICS.build(tectonics),
+		scar: () => [],
+		recordGeology: ({ present, land }) =>
+			GEOLOGIC_RECORD.build({
+				space: present.space,
+				crust: present.crust,
+				seed: params.seed,
+				land,
+			}),
 	}
 }
 
@@ -282,103 +361,23 @@ function* generateGenesisSteps({
 	})
 	onProgress?.("mesh", 3)
 
-	// Mutable state for the active plate tectonics pipeline
-	let elevation: Float32Array
-	let plateAssignment: Int32Array
-	let boundary: BoundaryInfo
-	let distFields: DistanceFields
-	let terrainFeatures: GenesisTerrainFeatures | undefined
-
-	// 2. Generate coarse plates on fixed 20K mesh
-	onProgress?.("coarse-plates", 5)
-	const coarse = TIMING.measure({
-		stage: "coarse-plates",
-		timings: pipelineTiming,
-		fn: () =>
-			COARSE_PLATES.generateCoarsePlates({
-				seed: params.seed,
-				numPlates: params.numPlates,
-				landDistribution: params.landDistribution,
-				continentSizeVariety: params.continentSizeVariety,
-				landCoverage: params.landCoverage,
-			}),
-	})
-
-	// 3. Project coarse plates → hi-res mesh with FBM noise perturbation
-	onProgress?.("project", 11)
-	const r_plate = TIMING.measure({
-		stage: "project",
-		timings: pipelineTiming,
-		fn: () =>
-			COARSE_PLATES.projectCoarsePlates({
-				mesh,
-				coarseMesh: coarse.coarseMesh,
-				coarse_r_plate: coarse.coarse_r_plate,
-				seed: params.seed,
-				numPlates: params.numPlates,
-			}),
-	})
-
-	// 4. Smooth projected boundaries + reconnect fragments
-	const plateIds = Array.from(coarse.coarsePlateSeeds)
-	onProgress?.("smooth-plates", 12)
-	TIMING.measure({
-		stage: "smooth-plates",
-		timings: pipelineTiming,
-		fn: () => {
-			PLATES.smoothAndReconnectPlates({
-				mesh,
-				r_plate,
-				plateSeeds: plateIds,
-				numPasses: 3,
-			})
-		},
-	})
-
-	// Build TectonicPlate[] and plateAssignment
-	const maxSeedId = plateIds.reduce((m, p) => Math.max(m, p), 0)
-	const seedToIdx = new Int32Array(maxSeedId + 1).fill(-1)
-	plateIds.forEach((pid, idx) => {
-		seedToIdx[pid] = idx
-	})
-
-	const plates = plateIds.map((pid, idx) => {
-		const pv = coarse.coarsePlateVec.get(pid)!
-		return {
-			id: idx,
-			isOcean: coarse.coarsePlateIsOcean.has(pid),
-			pole: pv.pole,
-			omega: pv.omega,
-			regions: new Set<number>(),
-			growthRate: 1,
-			growthDir: [0, 0, 0] as [number, number, number],
-			dirStrength: 0,
-		}
-	})
-	plateAssignment = new Int32Array(mesh.numRegions)
-	for (let r = 0; r < mesh.numRegions; r++) {
-		const idx = seedToIdx[r_plate[r]]
-		plateAssignment[r] = idx !== -1 ? idx : 0
-	}
-	// 5–11. Active plate tectonics pipeline
-	const activePath = runActivePath({
-		mesh,
-		r_plate,
-		plateIds,
-		coarse,
-		params,
-		pipelineTiming,
-		elevationTiming,
-		onProgress,
-	})
-	;({ elevation, terrainFeatures, boundary, distFields } = activePath)
-	const { arcRun, tectonics } = activePath
+	const path =
+		params.worldAge === "young"
+			? YOUNG_WORLD.run({ mesh, params, pipelineTiming, onProgress })
+			: runMaturePath({
+					mesh,
+					params,
+					pipelineTiming,
+					elevationTiming,
+					onProgress,
+				})
+	const { elevation, terrainFeatures, boundary, distFields } = path
 
 	const preparationTimings: StageTiming[] = []
 	const preparationStartedAt = performance.now()
 	const { terrain, presentTectonics } = yield {
 		terrain: { mesh, elevation, params },
-		tectonics,
+		prepareTectonics: path.prepareTectonics,
 		timings: preparationTimings,
 	}
 	elevation.set(terrain.elevation)
@@ -392,6 +391,12 @@ function* generateGenesisSteps({
 
 	const maxElevKm = (params.maxElevation ?? 6000) / 1000
 	const maxDepthKm = UNITS.getMaxOceanDepthKm()
+	const unscarredLand = landMask(elevation)
+	const oldScars = TIMING.measure({
+		stage: "impacts",
+		timings: pipelineTiming,
+		fn: () => path.scar(elevation),
+	})
 	const volcanoStamp = TIMING.measure({
 		stage: "volcano-edifices",
 		timings: pipelineTiming,
@@ -422,27 +427,28 @@ function* generateGenesisSteps({
 	}
 
 	// Pre-crater land mask — captures tectonic land/ocean boundary before impacts
-	const preCraterLand = new Uint8Array(mesh.numRegions)
-	for (let r = 0; r < mesh.numRegions; r++) {
-		if (elevation[r] > 0) preCraterLand[r] = 1
-	}
+	const preCraterLand =
+		oldScars.length > 0 ? unscarredLand : landMask(elevation)
 
 	// Impact craters (applied after all erosion so they stay crisp)
-	let stampedCraters: StampedCrater[] = []
+	let stampedCraters: StampedCrater[] = oldScars
 	if (params.craters && params.craters > 0) {
 		const intensity = params.craters
-		stampedCraters = TIMING.measure({
-			stage: "craters",
-			timings: pipelineTiming,
-			fn: () =>
-				CRATERS.applyCraters({
-					mesh,
-					elevation,
-					seed: params.seed,
-					intensity,
-					planetRadiusKm: params.planetRadiusKm,
-				}),
-		})
+		stampedCraters = [
+			...oldScars,
+			...TIMING.measure({
+				stage: "craters",
+				timings: pipelineTiming,
+				fn: () =>
+					CRATERS.applyCraters({
+						mesh,
+						elevation,
+						seed: params.seed,
+						intensity,
+						planetRadiusKm: params.planetRadiusKm,
+					}),
+			}),
+		]
 		onProgress?.("craters", 39)
 	}
 
@@ -498,10 +504,8 @@ function* generateGenesisSteps({
 	// A pocket of sea cut off from the ocean by a single region of land reopens to it through that region, as a lagoon's
 	// inlet does; pockets further inland stay enclosed
 	INLETS.breach({ mesh, isLand, elevation, elevationKm: elevation_km })
-	presentTectonics.record = GEOLOGIC_RECORD.build({
-		space: presentTectonics.space,
-		crust: presentTectonics.crust,
-		seed: params.seed,
+	presentTectonics.record = path.recordGeology({
+		present: presentTectonics,
 		land: WORLD_SAMPLE.gather({
 			sample: presentTectonics.sample,
 			field: isLand,
@@ -1138,19 +1142,20 @@ function* generateGenesisSteps({
 			planetRadiusKm: params.planetRadiusKm,
 		}),
 		planetRadiusKm: params.planetRadiusKm,
+		rateShare: path.quakeShare,
 		seed: params.seed,
 	})
 
 	return {
 		mesh,
 		isEarthImport: false,
-		plates,
-		plateAssignment,
+		plates: path.plates,
+		plateAssignment: path.plateAssignment,
 		boundary,
 		distFields,
 		elevation,
 		terrainFeatures,
-		arcRun,
+		arcRun: path.arcRun,
 		presentTectonics,
 		elevation_km,
 		params,
@@ -1267,7 +1272,7 @@ function prepareTectonics(
 	return TIMING.measure({
 		stage: "present-tectonics",
 		timings: preparation.timings,
-		fn: () => PRESENT_TECTONICS.build(preparation.tectonics),
+		fn: preparation.prepareTectonics,
 	})
 }
 

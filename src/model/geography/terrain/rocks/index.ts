@@ -39,6 +39,7 @@ const KINDS: readonly RockKind[] = [
 	"shield",
 	"greenstone",
 	"ophiolite",
+	"anorthosite",
 ]
 const CODE = Object.fromEntries(
 	KINDS.map((kind, code) => [kind, code]),
@@ -69,6 +70,7 @@ const INFO: Record<RockKind, RockInfo> = {
 	shield: { name: "Shield granite-gneiss", family: "metamorphic" },
 	greenstone: { name: "Greenstone", family: "metamorphic" },
 	ophiolite: { name: "Ophiolite & mélange", family: "plutonic" },
+	anorthosite: { name: "Anorthosite", family: "plutonic" },
 }
 
 const SALT = {
@@ -355,7 +357,8 @@ function classify({
 					x: keel + 0.1 * nA,
 				})
 				score[CODE.greenstone] = shield * g
-				score[CODE.shield] = shield * (1 - g)
+				score[basement.anorthosite[w] ? CODE.anorthosite : CODE.shield] =
+					shield * (1 - g)
 			}
 		}
 		const riverScore = iced[r] ? 0 : river[r]

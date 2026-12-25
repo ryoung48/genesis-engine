@@ -27,6 +27,7 @@ export const GROUNDWATER_CONFIG = {
 		gneiss: -14.1,
 		shield: -14.3,
 		greenstone: -14.5,
+		anorthosite: -14.3,
 		ophiolite: -14.5,
 	},
 	karstLogK: 2.2,
@@ -55,6 +56,7 @@ export const GROUNDWATER_CONFIG = {
 		gneiss: 0.4,
 		shield: 0.35,
 		greenstone: 0.45,
+		anorthosite: 0.4,
 		ophiolite: 0.6,
 	},
 	lFloorM: 100,
@@ -75,6 +77,7 @@ export const GROUNDWATER_CONFIG = {
 		gneiss: [70, 10, 20],
 		shield: [70, 10, 20],
 		greenstone: [25, 0, 75],
+		anorthosite: [45, 15, 40],
 		ophiolite: [25, 0, 75],
 	},
 	soilMass: {
@@ -94,6 +97,7 @@ export const GROUNDWATER_CONFIG = {
 		gneiss: 100,
 		shield: 100,
 		greenstone: 100,
+		anorthosite: 100,
 		ophiolite: 100,
 	},
 	soilRate: {
@@ -113,6 +117,7 @@ export const GROUNDWATER_CONFIG = {
 		gneiss: 0.5,
 		shield: 0.5,
 		greenstone: 0.8,
+		anorthosite: 0.6,
 		ophiolite: 0.8,
 	},
 	glaciatedHalved: [
@@ -121,6 +126,7 @@ export const GROUNDWATER_CONFIG = {
 		"gneiss",
 		"shield",
 		"greenstone",
+		"anorthosite",
 		"ophiolite",
 	],
 	soilRefM: 1.2,

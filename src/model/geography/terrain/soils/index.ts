@@ -47,6 +47,7 @@ const KIND_WORDS: Record<SoilParentKey, string> = {
 	shield: "thin granite soil",
 	slate: "stony slate soil",
 	greenstone: "greenstone soil",
+	anorthosite: "thin anorthosite soil",
 	ophiolite: "serpentine soil",
 	salt: "salt crust",
 }
