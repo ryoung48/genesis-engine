@@ -1,16 +1,16 @@
 import { PerspectiveCamera } from "three"
-import { expect, it } from "vitest"
+import { expect, it, vi } from "vitest"
 import { MARKETS } from "@/model/society/economy/markets"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import {
 	LABEL_FONT_SIZE_GLOBE,
 	LABEL_FONT_SIZE_MAP,
 } from "@/ui/genesis/renderer/nation-label-overlay/constants"
+import { createNationLabelPools } from "@/ui/genesis/renderer/nation-label-overlay/pool"
 import { computeLabelScale } from "@/ui/genesis/renderer/nation-label-overlay/positioning"
 import {
 	buildGlobeSettlementLabels,
 	buildMapSettlementLabels,
-	createSettlementLabelPools,
 	SETTLEMENT_LABEL_FONT_SIZE_MAP,
 } from "@/ui/genesis/renderer/nation-label-overlay/settlement-labels"
 import type { SettlementLabelData } from "@/ui/genesis/renderer/types"
@@ -105,7 +105,7 @@ it("applies nation font sizing to market names on the map and globe", () => {
 	expect(Array.from(provinceCounts)).toEqual([1, 2, 0, 0])
 	const names = ["Small market", "A longer market name", ""]
 	const labels: SettlementLabelData = { names, provinceCounts, locations: null }
-	const pools = createSettlementLabelPools()
+	const pools = createNationLabelPools(vi.fn())
 	buildMapSettlementLabels(world, labels, 0, 0, pools.map)
 	buildGlobeSettlementLabels(
 		world,

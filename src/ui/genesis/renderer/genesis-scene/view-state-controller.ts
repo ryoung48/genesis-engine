@@ -16,10 +16,6 @@ export interface ViewStateControllerDeps {
 	rebuildNationLabels: () => void
 	rebuildTerrain: () => void
 	rebuildSolarTerminator: () => void
-	rebuildSettlementLabels: () => void
-	rebuildCultureLabels: () => void
-	rebuildHeritageLabels: () => void
-	rebuildReligionLabels: () => void
 	earthHistoryNationOverridesEqual: (
 		a: EarthHistoryNationOverride | null,
 		b: EarthHistoryNationOverride | null,
@@ -98,11 +94,6 @@ export function createViewStateController(
 		ctx.elevationVisible = visible
 		if (ctx.currentWorld) deps.rebuildTerrain()
 		deps.rebuildSolarTerminator()
-		deps.rebuildNationLabels()
-		deps.rebuildSettlementLabels()
-		deps.rebuildCultureLabels()
-		deps.rebuildHeritageLabels()
-		deps.rebuildReligionLabels()
 	}
 
 	function projectToScreen(
