@@ -28,9 +28,8 @@ There are 12 building styles, each with a town and a capital, open or walled.
 The drawings are in `settlement-icons/architecture`; `SETTLEMENT_STYLES` in
 `src/ui/genesis/shared/settlement-styles` picks one per settlement.
 
-- **Earth:** the style follows the province's culture on the shown date. Each
-  heritage has a style, and a few cultures differ from their heritage (Hungarian
-  towns are gabled, not yurts).
+- **Earth:** the style follows the heritage (culture group) of the province's
+  culture on the shown date. All cultures of a heritage share one style.
 - **Generated worlds:** a heritage takes the climate most of its provinces have,
   and the seed picks one of the two or three styles that suit that climate. All
   its cultures share the style, colonies included.

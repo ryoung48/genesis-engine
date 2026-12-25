@@ -6,7 +6,7 @@ import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
 
 const NO_CAPITALS: ReadonlySet<number> = new Set()
 
-it("gives Earth settlements the style of their culture, or else of its heritage", () => {
+it("gives Earth settlements the style of their culture's heritage", () => {
 	const keys = ["tuscan", "japanese", "ainu", "unknown"]
 	const looks = SETTLEMENT_STYLES.looks({
 		world: { isEarthImport: true } as SerializedGenesisWorld,
@@ -30,7 +30,7 @@ it("gives Earth settlements the style of their culture, or else of its heritage"
 	expect(looks.map(({ style }) => style)).toEqual([
 		"mediterranean",
 		"pagoda",
-		"thatched",
+		"pagoda",
 		"gabled",
 		"gabled",
 	])

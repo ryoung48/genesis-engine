@@ -45,8 +45,3 @@ export type ProvinceStylesParams = Pick<
 	SettlementLooksParams,
 	"world" | "frame" | "heritageByCulture"
 >
-
-export interface EarthStyleParams {
-	culture: string
-	heritageByCulture: ReadonlyMap<string, string>
-}

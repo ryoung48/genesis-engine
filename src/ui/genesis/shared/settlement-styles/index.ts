@@ -2,7 +2,6 @@ import { PASTA } from "@/model/climate/classification/pasta"
 import { HASH } from "@/model/shared/random/hash"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type {
-	EarthStyleParams,
 	ProvinceStylesParams,
 	SettlementLook,
 	SettlementLooksParams,
@@ -24,6 +23,7 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 		"west_slavic",
 		"baltic",
 		"carpathian",
+		"oghur",
 	],
 	mediterranean: [
 		"latin",
@@ -71,7 +71,7 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 		"burman",
 		"pacific",
 	],
-	yurt: ["oghur", "mongolic", "altaic", "evenks", "tartar"],
+	yurt: ["mongolic", "altaic", "evenks", "tartar"],
 	pyramid: [
 		"central_american",
 		"aridoamerican",
@@ -95,65 +95,11 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 	],
 }
 
-/** Cultures that build unlike the rest of their heritage. */
-const EARTH_CULTURES: Partial<Record<SettlementStyle, readonly string[]>> = {
-	gabled: ["hungarian", "transylvanian"],
-	onion: ["bulgarian", "serbian"],
-	domed: [
-		"bactrian",
-		"uzbehk",
-		"uyghur",
-		"crimean",
-		"kazani",
-		"swahili",
-		"somali",
-		"harari",
-		"beja",
-		"panjabi",
-		"sindhi",
-		"kashmiri",
-	],
-	mudbrick: ["old_egyptian", "nubian", "kushite", "tuareg", "saidi"],
-	thatched: ["ainu", "emishi", "madagasque", "papuan"],
-	pagoda: ["manchu", "vietnamese"],
-	yurt: [
-		"bedouin_arabic",
-		"turkmeni",
-		"pecheneg",
-		"alan",
-		"sarmatian",
-		"scythian",
-		"saka",
-		"samoyed",
-		"selkup",
-		"ostyaki",
-	],
-	lodge: ["sapmi", "shoshone", "kiowa"],
-}
-
-function invert(
-	table: Partial<Record<SettlementStyle, readonly string[]>>,
-): ReadonlyMap<string, SettlementStyle> {
-	return new Map(
-		(Object.keys(table) as SettlementStyle[]).flatMap((style) =>
-			(table[style] ?? []).map((id) => [id, style] as const),
-		),
-	)
-}
-
-const styleOfHeritage = invert(EARTH_HERITAGES)
-const styleOfCulture = invert(EARTH_CULTURES)
-
-function earthStyle({
-	culture,
-	heritageByCulture,
-}: EarthStyleParams): SettlementStyle {
-	return (
-		styleOfCulture.get(culture) ??
-		styleOfHeritage.get(heritageByCulture.get(culture) ?? "") ??
-		DEFAULT_STYLE
-	)
-}
+const styleOfHeritage: ReadonlyMap<string, SettlementStyle> = new Map(
+	(Object.keys(EARTH_HERITAGES) as SettlementStyle[]).flatMap((style) =>
+		EARTH_HERITAGES[style].map((id) => [id, style] as const),
+	),
+)
 
 /** The first pattern that fits a Pasta climate's code names its building climate. */
 const CLIMATE_CODES: readonly (readonly [RegExp, StyleClimate])[] = [
@@ -222,7 +168,7 @@ function provinceStyles({
 	if (world.isEarthImport) {
 		if (!frame || !heritageByCulture) return () => DEFAULT_STYLE
 		const styles = frame.cultures.map(({ key }) =>
-			earthStyle({ culture: key, heritageByCulture }),
+			styleOfHeritage.get(heritageByCulture.get(key) ?? ""),
 		)
 		return (p) => styles[frame.provinceCulture[p]] ?? DEFAULT_STYLE
 	}
