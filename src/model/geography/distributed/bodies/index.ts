@@ -1,6 +1,8 @@
 import type {
+	AlongParams,
 	BesideParams,
 	Body,
+	BrokenParams,
 	CoveredParams,
 	FoldParams,
 	Front,
@@ -140,63 +142,109 @@ function drawSpine({
 	})
 }
 
+function broken({ rng, track, halfKm, sizeKm }: BrokenParams): Strand[] {
+	const draw = (range: readonly [number, number]) =>
+		MATH.within({ range, at: rng() })
+	const strips: Strand[] = []
+	let km = track.lengthKm * 0.12 * rng()
+	while (km < track.lengthKm) {
+		const lengthKm = draw(S.pieceKm)
+		const points = track.points.slice(
+			Math.round(km / STEP_KM),
+			Math.round((km + lengthKm) / STEP_KM) + 1,
+		)
+		const at = (km + 0.5 * lengthKm) / track.lengthKm
+		if (points.length > 3 && at < 1)
+			strips.push({
+				strip: true,
+				track: { points, lengthKm: (points.length - 1) * STEP_KM },
+				halfKm: S.pieceTaper.map((share) =>
+					Math.max(
+						B.leastHalfKm,
+						share * draw(S.uneven) * sizeKm * valueAt({ values: halfKm, at }),
+					),
+				),
+			})
+		km += lengthKm + draw(S.breakKm)
+	}
+	return strips
+}
+
 function drawStrips({ rng, spine, hand, sizeKm }: StripsParams): Strand[] {
 	const draw = (range: readonly [number, number]) =>
 		MATH.within({ range, at: rng() })
-	const count = Math.round(draw(S.count))
-	const broad = Math.min(count - 1, 1 + Math.floor(rng() * 2))
-	const strips: Strand[] = []
-	let edge = valueAt({ values: B.spine.half, at: S.edgeAt })
-	for (let i = 0; i < count; i++) {
-		const wide = i === broad
-		const half = draw(wide ? S.broadHalf : S.thinHalf)
-		const gulf = draw(S.gulf)
-		const off = edge + gulf + half
-		edge = off + half
-		const from = wide ? draw(S.broadFrom) : draw(S.thinFrom)
-		const long = Math.min(
-			draw(wide ? S.broadLong : S.thinLong),
-			(wide ? S.mostKm.broad : S.mostKm.thin) / spine.lengthKm,
-		)
-		const span = [from, Math.min(1, from + long)] as const
-		const track = beside({
+	const count = (range: readonly [number, number]) => Math.round(draw(range))
+	const edgeAt = (at: number) => valueAt({ values: B.spine.half, at })
+	const from = draw(S.peel.from)
+	const long = Math.min(draw(S.peel.long), S.mostKm / spine.lengthKm)
+	const half = draw(S.peel.half)
+	const root = edgeAt(from) - S.peel.rooted * half
+	const tip = edgeAt(from + 0.5 * long) + draw(S.peel.gulf) + half
+	const peelAt = (at: number) =>
+		MATH.lerp({
+			start: root,
+			end: tip,
+			position: valueAt({ values: S.peel.away, at: (at - from) / long }),
+		})
+	const along = ({ span: [start, end], offAt }: AlongParams): Track =>
+		beside({
 			track: spine,
-			span,
-			offsKm: S.splay.map(
-				(share) =>
-					hand * sizeKm * (share * off + S.strayShare * (2 * rng() - 1)),
+			span: [start, end],
+			offsKm: Array.from(
+				{ length: S.knots },
+				(_, i) =>
+					hand *
+					sizeKm *
+					(offAt(start + ((end - start) * i) / (S.knots - 1)) +
+						S.strayShare * (2 * rng() - 1)),
 			),
 			swayKm: S.sway * sizeKm,
 			rng,
 		})
-		const halves = S.taper.map((share) => share * half * draw(S.uneven))
-		if (wide) {
-			strips.push({ strip: true, track, halfKm: scaled(sizeKm)(halves) })
-			continue
-		}
-		let km = track.lengthKm * 0.12 * rng()
-		while (km < track.lengthKm) {
-			const lengthKm = draw(S.pieceKm)
-			const points = track.points.slice(
-				Math.round(km / STEP_KM),
-				Math.round((km + lengthKm) / STEP_KM) + 1,
-			)
-			const at = (km + 0.5 * lengthKm) / track.lengthKm
-			if (points.length > 3 && at < 1)
-				strips.push({
-					strip: true,
-					track: { points, lengthKm: (points.length - 1) * STEP_KM },
-					halfKm: [0.6, 1, 0.9, 0.5].map((share) =>
-						Math.max(
-							B.leastHalfKm,
-							share * draw(S.uneven) * sizeKm * valueAt({ values: halves, at }),
-						),
-					),
-				})
-			km += lengthKm + draw(S.breakKm)
-		}
+	const thin = (params: AlongParams) => {
+		const wide = draw(S.thinHalf)
+		return broken({
+			rng,
+			track: along(params),
+			halfKm: S.taper.map((share) => share * wide),
+			sizeKm,
+		})
 	}
-	return strips
+	const end = Math.min(1, from + long)
+	const inner = count(S.inner.count)
+	const outer = count(S.outer.count)
+	let off = half
+	return [
+		{
+			strip: true,
+			track: along({ span: [from, end], offAt: peelAt }),
+			halfKm: scaled(sizeKm)(
+				S.peel.taper.map((share) => share * half * draw(S.uneven)),
+			),
+		},
+		...Array.from({ length: inner }, (_, i) =>
+			thin({
+				span: [from + long * draw(S.inner.from), end],
+				offAt: (at) =>
+					MATH.lerp({
+						start: edgeAt(at),
+						end: peelAt(at) - half,
+						position: (i + 1) / (inner + 1),
+					}),
+			}),
+		).flat(),
+		...Array.from({ length: outer }, () => {
+			off += draw(S.outer.gulf)
+			const reach = off
+			return thin({
+				span: [
+					from + long * draw(S.outer.from),
+					Math.min(1, end + draw(S.outer.past)),
+				],
+				offAt: (at) => peelAt(at) + reach,
+			})
+		}).flat(),
+	]
 }
 
 function drawLand(params: SpineParams): Land {

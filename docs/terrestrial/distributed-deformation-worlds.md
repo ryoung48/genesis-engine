@@ -11,7 +11,7 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 `DISTRIBUTED_WORLD.run` (`src/model/pipelines/distributed-world`) takes the place of all the plate stages of a mature world. The ground is built in `geography/distributed/ground`, in this order:
 
 1. **Plate net** (`net`). 27 to 32 points are spread over the globe and the borders between their cells are found. Arcs totalling 90,000 to 108,000 km are walked along those borders. The first four start far apart and most later ones start from an arc already drawn, so the arcs join into a net. Each is smoothed into a bowed curve with its trench on the outer side. A border that no arc uses is quiet: the plates part there.
-2. **Continents** (`bodies`, `outline`). Land Concentration alone sets the number of continents: one at full, three by default, eight at none. Size Variety alone sets how unequal they are: all alike at none, and the largest about five times the smallest at full. Each continent lies along the inner side of one arc, its front, and leans away from it at one end. It has a long body, a lobe, a spur and a narrow gulf. Its back carries four to six strips, one or two broad and the rest thin and broken, that spread apart along their length. Each continent gets its own share of land, and a sea is kept between neighbours. When more than half the globe is land, the bodies are the seas instead.
+2. **Continents** (`bodies`, `outline`). Land Concentration alone sets the number of continents: one at full, three by default, eight at none. Size Variety alone sets how unequal they are: all alike at none, and the largest about five times the smallest at full. Each continent lies along the inner side of one arc, its front, and leans away from it at one end. It has a long body, a lobe, a spur and a narrow gulf. On its back one broad strip starts inside the coast near the knot and peels away along the body, so the sea between them opens like a wedge. One or two thin broken strips lie in that wedge and two or three more lie outside the broad one. Each continent gets its own share of land, and a sea is kept between neighbours. When more than half the globe is land, the bodies are the seas instead.
 3. **Islands** (`isles`). Islands of uneven length and spacing along the crest of every arc, and up to 26 slivers of land behind the arcs, some in pairs. Where an arc runs under a continent it is cut off at the coast, and its buried part becomes a mountain belt with low passes in it.
 4. **Swells** (`upwellings`). About 58 small swells away from the arcs, three in five of them near a quiet border. Most carry a volcano and a few break the surface.
 5. **Mountains** (`highlands`). Each continent has one knot of high ground near its wide end, a lower range along its front coast, a short inland range, and ranges down its spur and lobe. Their edges are drawn out into ribs along the grain of the land.
@@ -53,17 +53,18 @@ All are in `geography/distributed/distributed-config`. They were tuned by eye an
 The figures for this kind are from six worlds at 30% land and default settings, unless they say otherwise.
 
 - The picture has 14% land and one main continent. The defaults give 30% and three. 15% land at full concentration comes closest.
-- Ground above 1 km covers 31% of the picture's land and 24 to 30% here, above 2 km 11% and 9 to 11%, and above 3 km 4% and 4 to 5%. Its knot above 3 km covers 2.2 million km² and is 640 km wide on average; our largest cover 2.4 to 3.6 million and are 600 to 780 km wide.
-- Its 14 arcs add up to 86,000 km, and our 9 to 15 to 88,000 to 104,000 km. Half of its arcs are longer than 5,100 km; ours are longer, at 5,400 to 12,000 km. They run 1.10 times their straight length in the picture and 1.08 to 1.20 times here. Ours bend more gently: 4 to 14 degrees in 1,000 km, most often about 5, where the picture has 13.
-- Land stands along 31% of its arcs and 33 to 43% of ours, and shoal or land along 65% and 61 to 68%.
-- A line across the back of its continent crosses 1.1 strips on average, and 1.1 to 1.8 here. Its strips are 200 km wide and ours 225 to 350 km. The seas between them are 250 km wide there and 325 to 525 km here. At 15% land and full concentration, on two worlds, the strips are 125 and 175 km wide and the seas 210 and 300 km.
-- Shoals and shelves cover 28% of its sea and 38 to 51% of ours, and trenches 4% and 3 to 4%.
-- It has 92 volcanoes, and ours 94 to 105.
-- The coast is 1.9 times as long as the same coast smoothed at 170 km in the picture, 2.2 to 2.4 times here, and 3.5 times on a mature world of the same seed. With the layered noise off it is 1.8 times.
-- Land comes out as asked from 10% to 85%. At default concentration the largest continent holds 30% of the land with no Size Variety and 52% at full. At full concentration Size Variety changes only the smaller lands, because there is one continent. At low concentration two continents now and then touch.
-- Sea Level moves the coast a long way: on seed 2, 30% of land becomes 7% at 1.1 and 51% at 0.9, and at 0.9 some seas between the strips are cut off from the ocean.
+- Ground above 1 km covers 31% of the picture's land and 26 to 30% here, above 2 km 11% and 10 to 12%, and above 3 km 4% and 4 to 5%. Its knot above 3 km covers 2.2 million km² and is 640 km wide on average; our largest cover 2.6 to 3.9 million and are 610 to 820 km wide.
+- Its 14 arcs add up to 86,000 km, and our 10 to 15 to 87,000 to 103,000 km. Half of its arcs are longer than 5,100 km; ours are longer, at 5,700 to 9,900 km. They run 1.10 times their straight length in the picture and 1.09 to 1.19 times here. Ours bend more gently: 3 to 15 degrees in 1,000 km, most often about 7, where the picture has 13.
+- Land stands along 31% of its arcs and 37 to 41% of ours, and shoal or land along 65% and 63 to 70%.
+- A line across the back of its continent crosses 1.1 strips on average, and 1.4 to 2.5 here. Its strips are 200 km wide and ours 225 to 275 km. The seas between them are 250 km wide there and 275 to 425 km here.
+- The sea behind its continent is 125 km wide at the knot end, 425 km in the middle and 150 km at the far end. Ours is 150, 475 and 175 km.
+- Shoals and shelves cover 28% of its sea and 37 to 52% of ours, and trenches 4% and 3 to 4%.
+- It has 92 volcanoes, and ours 95 to 104.
+- The coast is 1.9 times as long as the same coast smoothed at 170 km in the picture, 2.1 to 2.4 times here, and 3.5 times on a mature world of the same seed. With the layered noise off it is 2.1 times.
+- Land comes out as asked from 10% to 85%. At default concentration the largest continent holds 30% of the land with no Size Variety and 54% at full. At full concentration Size Variety changes only the smaller lands, because there is one continent. At low concentration two continents now and then touch.
+- Sea Level moves the coast a long way: on seed 2, 30% of land becomes 8% at 1.1 and 48% at 0.9, and at 0.9 some seas between the strips are cut off from the ocean.
 - On six worlds at 30% land, two at 15% and one at 10%, every sea is joined to the ocean. At 60% and more the seas are separate by design, as on other kinds.
-- A 30% land world takes 46 to 56 seconds to generate with four running at once, a 60% one 68 and an 85% one 75 to 77.
+- A 30% land world takes 45 to 55 seconds to generate with four running at once, a 60% one 52 and an 85% one 60.
 - The history simulation, climate and air are those of a mature world.
 
 ## Checks

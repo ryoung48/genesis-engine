@@ -94,6 +94,18 @@ export interface StripsParams {
 	sizeKm: number
 }
 
+export interface AlongParams {
+	span: readonly [number, number]
+	offAt: (at: number) => number
+}
+
+export interface BrokenParams {
+	rng: () => number
+	track: Track
+	halfKm: number[]
+	sizeKm: number
+}
+
 export interface GapParams {
 	body: Land
 	bodies: Land[]
