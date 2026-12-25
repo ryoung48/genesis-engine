@@ -11,3 +11,10 @@ export interface IconLayoutParams {
 	largest: number
 	smallest: number
 }
+
+export interface IconLayoutStep {
+	/** Largest size at which each icon fits; 0 while it has no place. */
+	fits: Float32Array
+	/** Icons placed from now on fit at this size at most. */
+	nextSize: number
+}
