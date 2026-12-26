@@ -1,6 +1,6 @@
 # Present-day tectonics records
 
-Scope: terrain generation (not `:history`, `:climate` or `:galaxy`) of `mature` worlds. `young` and `dripPlume` worlds have no moving plates; see [young worlds](young-worlds.md) and [drip-and-plume worlds](drip-and-plume-worlds.md).
+Scope: terrain generation (not `:history`, `:climate` or `:galaxy`) of `mature` worlds. `young`, `dripPlume` and `stagnantLid` worlds have no moving plates; see [young worlds](young-worlds.md), [drip-and-plume worlds](drip-and-plume-worlds.md) and [stagnant lid worlds](stagnant-lid-worlds.md).
 
 The world's plates, boundaries and elevation are drawn by the existing terrain stages and are not changed by the records. On top of them, a records stage reads the present-day state (moving plates, their motion, the sea-floor age, the elevation features) and writes what a long tectonic history would have left: where each belt stands and how old it is, the continents' craton cores and terranes, old worn ranges, the sediment cover, hotspot tracks, flood basalts and the volcanoes on arcs and Andean margins. Only the volcano edifices and the volcano hazard feed back into the world; the rest are records.
 

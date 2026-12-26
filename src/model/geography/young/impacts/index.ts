@@ -6,6 +6,7 @@ import type {
 	Impact,
 	PlanBasinsParams,
 	PlanCratersParams,
+	StampCraterParams,
 	StampedImpacts,
 	StampImpactsParams,
 	StampOneParams,
@@ -126,7 +127,8 @@ function stampCrater({
 	impact,
 	edgeKm,
 	wobble,
-}: StampOneParams<Impact>): void {
+	shape,
+}: StampCraterParams): void {
 	const { region, diameterKm, freshness, key } = impact
 	const radiusKm = 0.5 * diameterKm
 	const cells = DISCS.gather({ mesh, region, reachKm: C.reach * radiusKm })
@@ -149,8 +151,10 @@ function stampCrater({
 			range: [-0.9 * (1.4 - wear), 0.25],
 			x: wobble({ region: r, km: 1.6 * radiusKm, key: key + 0.5 }),
 		})
-		const rim = C.rimShare * depth * (0.35 + 0.65 * broken)
-		heightKm[r] += (ground - heightKm[r]) * C.level * bowl - depth * bowl
+		const rim =
+			C.rimShare * depth * (shape.rimLow + (1 - shape.rimLow) * broken)
+		heightKm[r] +=
+			(ground - heightKm[r]) * C.level * bowl - shape.floorShare * depth * bowl
 		heightKm[r] += rim * DISCS.bump({ t, at: 1, width: rimWidth })
 		if (t > 1)
 			heightKm[r] += rim * C.ejectaShare * (1 / t ** 3 - 1 / C.reach ** 3)
@@ -207,6 +211,7 @@ function stamp({
 	heightKm,
 	basins,
 	craters,
+	shape,
 }: StampImpactsParams): StampedImpacts {
 	const mark = new Uint8Array(mesh.numRegions)
 	const common = {
@@ -217,7 +222,7 @@ function stamp({
 		wobble: DISCS.wobbles({ mesh, seed: (seed ^ WOBBLE_SALT) >>> 0 }),
 	}
 	for (const impact of basins) stampBasin({ ...common, impact })
-	for (const impact of craters) stampCrater({ ...common, impact })
+	for (const impact of craters) stampCrater({ ...common, impact, shape })
 	return {
 		mark,
 		craters: [...basins, ...craters].map(({ region, diameterKm }) => ({

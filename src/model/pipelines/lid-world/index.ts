@@ -1,4 +1,5 @@
 import type { PlateFronts } from "@/model/geography/tectonics/plate-fronts/types"
+import type { PlateMotion } from "@/model/geography/tectonics/plate-motion/types"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { HEIGHT_SCALE } from "@/model/geography/terrain/height-scale"
 import type { TectonicPathResult } from "@/model/pipelines/generate-world/types"
@@ -36,6 +37,18 @@ function heightRange(params: GenesisParams): HeightRange {
 	return {
 		maxElevKm: (params.maxElevation ?? DEFAULT_MAX_ELEVATION_M) / 1000,
 		maxDepthKm: UNITS.getMaxOceanDepthKm(),
+	}
+}
+
+function stillLid(numRegions: number): PlateMotion {
+	return {
+		plates: {
+			cellPlate: new Int32Array(numRegions).fill(-1),
+			vec: new Map(),
+			isOcean: new Set(),
+			density: new Map(),
+		},
+		cmYrPerUnit: 0,
 	}
 }
 
@@ -123,4 +136,4 @@ function path({
 	}
 }
 
-export const LID_WORLD = { heightRange, present, path }
+export const LID_WORLD = { heightRange, stillLid, present, path }

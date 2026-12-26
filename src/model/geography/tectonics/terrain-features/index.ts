@@ -21,6 +21,7 @@ const genesisTerrainFeatureLabels = [
 	"anorthosite highland",
 	"volcanic highland",
 	"corona",
+	"valley network",
 ] as const
 
 const genesisTerrainFeature = {
@@ -45,6 +46,7 @@ const genesisTerrainFeature = {
 	ANORTHOSITE_HIGHLAND: 19,
 	VOLCANIC_HIGHLAND: 20,
 	CORONA: 21,
+	VALLEY_NETWORK: 22,
 } as const
 
 export const TERRAIN_FEATURES = {

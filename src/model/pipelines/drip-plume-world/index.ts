@@ -3,13 +3,13 @@ import { DRIP_PLUME_CRUST } from "@/model/geography/drip-plume/crust"
 import { DRIP_PLUME_CONFIG } from "@/model/geography/drip-plume/drip-plume-config"
 import { UPLANDS } from "@/model/geography/drip-plume/uplands"
 import { DRIP_PLUME_VENTS } from "@/model/geography/drip-plume/vents"
-import type { PlateMotion } from "@/model/geography/tectonics/plate-motion/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import type { StampedCrater } from "@/model/geography/terrain/craters/types"
 import { IMPACTS } from "@/model/geography/young/impacts"
+import { YOUNG_CONFIG } from "@/model/geography/young/young-config"
 import type {
 	DripPlumePlan,
 	RunDripPlumePathParams,
@@ -23,18 +23,6 @@ import { TIMING } from "@/model/shared/timing"
 
 const FEATURE = TERRAIN_FEATURES.genesisTerrainFeature
 const IMPACT_SALT = 0x3d51
-
-function stillLid(numRegions: number): PlateMotion {
-	return {
-		plates: {
-			cellPlate: new Int32Array(numRegions).fill(-1),
-			vec: new Map(),
-			isOcean: new Set(),
-			density: new Map(),
-		},
-		cmYrPerUnit: 0,
-	}
-}
 
 function prepareTectonics({
 	mesh,
@@ -52,7 +40,7 @@ function prepareTectonics({
 		sample,
 		space,
 		crust,
-		motion: stillLid(mesh.numRegions),
+		motion: LID_WORLD.stillLid(mesh.numRegions),
 		volcanoes: PRESENT_TECTONICS.raiseVolcanoes({
 			space,
 			crust,
@@ -81,6 +69,7 @@ function scar({ plan, heightKm, mark }: ScarDripPlumeParams): StampedCrater[] {
 		heightKm,
 		basins: [],
 		craters,
+		shape: YOUNG_CONFIG.craters.shape,
 	})
 	for (let region = 0; region < mesh.numRegions; region++) {
 		if (uplands.liftKm[region] > DRIP_PLUME_CONFIG.domes.highlandFromKm)

@@ -1,3 +1,4 @@
+import { WALKS } from "@/model/geography/lid/walks"
 import type {
 	BuildRiftBeltParams,
 	RaisedRift,
@@ -60,10 +61,7 @@ function walk({
 			((C.bendDeg * RAD * C.stepKm) / C.bendKm) *
 			bend.noise3D(alongKm / C.bendKm, 0.5, path)
 		const turned = VEC3.rotateAbout({ p: along, axis: at, angle: turn })
-		const axis = VEC3.unit(VEC3.cross({ a: at, b: turned }))
-		const angle = C.stepKm / EARTH_KM
-		at = VEC3.unit(VEC3.rotateAbout({ p: at, axis, angle }))
-		along = VEC3.unit(VEC3.rotateAbout({ p: turned, axis, angle }))
+		;({ at, along } = WALKS.stride({ at, along: turned, km: C.stepKm }))
 	}
 	return points
 }

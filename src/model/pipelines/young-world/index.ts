@@ -102,6 +102,7 @@ function scar({ plan, heightKm, mark }: ScarYoungParams): StampedCrater[] {
 		heightKm,
 		basins,
 		craters,
+		shape: YOUNG_CONFIG.craters.shape,
 	})
 	RIFT_MOUTHS.open({
 		mesh,
