@@ -26,7 +26,7 @@ Each kind has its own strengths in its config, under `texture`. Episodic mobile 
 | [Drip and plume](drip-and-plume-worlds.md) | 300 to 1,200 | 3.2 | 1.3 | 1.8 km | 50% |
 | [Young](young-worlds.md) | 300 to 1,000 | 1.3 | none | 2 km | 35% |
 
-[Distributed deformation](distributed-deformation-worlds.md) and [early plate tectonics](early-plates-worlds.md) worlds use the same fields with coast rules of their own. [Deformable lid](deformable-lid-worlds.md) worlds have none, because it would break up their swirls.
+[Distributed deformation](distributed-deformation-worlds.md), [early plate tectonics](early-plates-worlds.md) and [ridge-only sluggish lid](ridge-only-worlds.md) worlds use the same fields with coast rules of their own. [Deformable lid](deformable-lid-worlds.md) worlds have none, because it would break up their swirls.
 
 ## Measurements
 
@@ -48,4 +48,4 @@ Means of four default worlds (seeds 2, 3, 5 and 77031). The land and sea columns
 
 ## Checks
 
-`src/test/tectonics/world-texture.smoke.test.ts`: on the five kinds without a noise test of their own, the land, the coast and the sea floor are all rougher at the default Roughness than at none, and the land share holds.
+`src/test/tectonics/world-texture.smoke.test.ts`: on the six kinds without a noise test of their own, the land, the coast and the sea floor are all rougher at the default Roughness than at none, and the land share holds.

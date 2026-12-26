@@ -114,6 +114,8 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 - **Brian Cabral and Leith Leedom, [Imaging vector fields using line integral convolution](https://history.siggraph.org/?p=118617)** (SIGGRAPH 1993). Averaging noise along the paths of a flow draws the folds, coasts and island arcs of [deformable lid worlds](docs/terrestrial/deformable-lid-worlds.md).
 
+- **A. Rozel, G. J. Golabek, R. Näf and P. J. Tackley, [Formation of ridges in a stable lithosphere in mantle convection models with a viscoplastic rheology](https://pmc.ncbi.nlm.nih.gov/articles/PMC5012122)** (Geophysical Research Letters 42, 2015). A lid with one or two ridges, no subduction and compressed land around them is the state behind [ridge-only sluggish lid worlds](docs/terrestrial/ridge-only-worlds.md).
+
 - **Screaming Brain Studios, [Planet Texture Pack](https://screamingbrainstudios.com/dl-planet-texture-pack-1/)** ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The generated planet and moon maps adapt the 1024×512 textures with new palettes, storms, craters and ice fractures.
 
 - **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The prepared hosting configuration and manual deployment workflow use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
