@@ -4,6 +4,7 @@ import { ORBIT_BODY } from "@/model/celestial/orbit-body"
 import type {
 	AtmosphereProfile,
 	SeismologyProfile,
+	TectonicType,
 	TideLock,
 } from "@/model/celestial/orbit-body/types"
 import type { BiosphereProfile } from "@/model/celestial/planet/biosphere/types"
@@ -309,6 +310,8 @@ function buildBodyStats({
 	greenhouseFactor,
 	surfaceTidesM,
 	seismology,
+	tectonicType,
+	onSetTectonicType,
 	albedo,
 	biosphere,
 	habitability,
@@ -373,6 +376,10 @@ function buildBodyStats({
 	greenhouseFactor?: number
 	surfaceTidesM?: SurfaceTidesBreakdown
 	seismology?: SeismologyProfile
+	// [JUSTIFICATION] Bodies without solid ground have no type.
+	tectonicType?: TectonicType
+	// [JUSTIFICATION] Only a generated main world's type can be changed.
+	onSetTectonicType?: (value: TectonicType) => void
 	albedo?: number
 	biosphere?: BiosphereProfile
 	/** Structurally identical to BiosphereProfile (code + trace) -- see
@@ -548,7 +555,12 @@ function buildBodyStats({
 					})(),
 				]
 			: []),
-		...buildSeismologyStats(seismology, surfaceTidesM),
+		...buildSeismologyStats({
+			seismology,
+			surfaceTidesM,
+			tectonicType,
+			onSetTectonicType,
+		}),
 		...(habitability !== undefined
 			? [
 					{
@@ -623,6 +635,7 @@ function buildMoonStats({
 	albedo,
 	greenhouseFactor,
 	seismology,
+	tectonicType,
 	semiMajorAxisLabel,
 	orbitRange,
 	orbitalPeriodDays,
@@ -660,6 +673,8 @@ function buildMoonStats({
 	albedo?: number
 	greenhouseFactor?: number
 	seismology?: SeismologyProfile
+	// [JUSTIFICATION] Bodies without solid ground have no type.
+	tectonicType?: TectonicType
 	surfaceTidesM?: SurfaceTidesBreakdown
 	semiMajorAxisLabel: string
 	orbitRange?: MoonOrbitRange
@@ -740,6 +755,7 @@ function buildMoonStats({
 		greenhouseFactor,
 		surfaceTidesM,
 		seismology,
+		tectonicType,
 		albedo,
 		biosphere,
 		habitability,
@@ -783,6 +799,8 @@ export function buildOrbitBodyStats(params: {
 	orbitalDistanceBaselineAU?: number
 	// [JUSTIFICATION] Only a procedural world's main world exposes an editable tech level; Earth keeps its TL in the generation controls.
 	techLevelEditor?: StatEntry["editor"]
+	// [JUSTIFICATION] Only a generated main world's type can be changed.
+	onSetTectonicType?: (value: TectonicType) => void
 }): StatEntry[] {
 	const {
 		body,
@@ -798,6 +816,7 @@ export function buildOrbitBodyStats(params: {
 		unitSystem,
 		orbitalDistanceBaselineAU,
 		techLevelEditor,
+		onSetTectonicType,
 	} = params
 	if (body.group === "asteroid belt") {
 		return [
@@ -1031,6 +1050,8 @@ export function buildOrbitBodyStats(params: {
 
 		surfaceTidesM,
 		seismology: body.seismology,
+		tectonicType: body.tectonicType,
+		onSetTectonicType,
 		albedo: body.albedo ?? estimateAlbedo(body.landCoverage),
 
 		biosphere: body.biosphere,
@@ -1099,6 +1120,7 @@ export function buildOrbitMoonStats(params: {
 		albedo: moon.albedo,
 		greenhouseFactor: moon.greenhouseFactor,
 		seismology: moon.seismology,
+		tectonicType: moon.tectonicType,
 		surfaceTidesM,
 		semiMajorAxisLabel,
 		orbitRange: moon.orbitRange,

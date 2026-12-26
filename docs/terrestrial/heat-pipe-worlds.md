@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `heatPipe` makes a world that loses its heat through volcanoes. They keep covering the ground with new lava and ash, so the surface is young, and no plates move. The lands are low, wide volcanic shields. One long ridge belt, broken into pieces, crosses its own land, small round volcanic islands stand all over a shallow sea, and about one world in three has a lava lake. The setting is the eleventh choice of the switch in the Generate panel, **Heat Pipes**.
+`GenesisParams.worldAge` set to `heatPipe` makes a world that loses its heat through volcanoes. They keep covering the ground with new lava and ash, so the surface is young, and no plates move. The lands are low, wide volcanic shields. One long ridge belt, broken into pieces, crosses its own land, small round volcanic islands stand all over a shallow sea, and about one world in three has a lava lake. It is the type **Heat Pipes** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. The other ten kinds are not changed by any of this.
 

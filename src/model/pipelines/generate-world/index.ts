@@ -1,3 +1,4 @@
+import type { TectonicType } from "@/model/celestial/orbit-body/types"
 import { COARSE_PLATES } from "@/model/geography/tectonics/coarse-plates"
 import { COLLISION } from "@/model/geography/tectonics/collision"
 import { GEOLOGIC_RECORD } from "@/model/geography/tectonics/geologic-record"
@@ -55,7 +56,7 @@ import { SQUISHY_LID_WORLD } from "@/model/pipelines/squishy-lid-world"
 import { STAGNANT_LID_WORLD } from "@/model/pipelines/stagnant-lid-world"
 import { TERRAIN_PROCESSING } from "@/model/pipelines/terrain-processing"
 import { TERRAIN_PROCESSING_WORKER } from "@/model/pipelines/terrain-processing/worker"
-import type { GenesisWorld, WorldAge } from "@/model/pipelines/types"
+import type { GenesisWorld } from "@/model/pipelines/types"
 import { YOUNG_WORLD } from "@/model/pipelines/young-world"
 import { STATS } from "@/model/shared/math/stats"
 import { PARALLEL } from "@/model/shared/parallel"
@@ -353,7 +354,7 @@ function runMaturePath({
 }
 
 const PATHS: Record<
-	WorldAge,
+	TectonicType,
 	(params: RunMaturePathParams) => TectonicPathResult
 > = {
 	mature: runMaturePath,

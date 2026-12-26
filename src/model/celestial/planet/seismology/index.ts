@@ -18,6 +18,7 @@ import { LIGHT } from "@/model/celestial/planet/light"
 import { MAGNETIC_FIELD } from "@/model/celestial/planet/magnetic-field"
 import { HEATING } from "@/model/celestial/planet/seismology/heating"
 import { RECLASSIFY } from "@/model/celestial/planet/seismology/reclassify"
+import { TECTONIC_TYPE } from "@/model/celestial/planet/seismology/tectonic-type"
 import type {
 	SeedForMoonInput,
 	SeismologyProfile,
@@ -495,7 +496,7 @@ function applySystemSeismology(params: {
 		moon: MoonBody
 	}) => number
 }): SystemBody[] {
-	return params.bodies.map((body) => {
+	const bodies = params.bodies.map((body) => {
 		const seismologyBody = applyBodySeismology({
 			body,
 			starAgeGyr: params.starAgeGyr,
@@ -631,9 +632,11 @@ function applySystemSeismology(params: {
 			cloudsTexturePath: authoredSolPath(seismologyBody.cloudsTexturePath),
 		}
 	})
+	return TECTONIC_TYPE.assign({ bodies, starAgeGyr: params.starAgeGyr })
 }
 
 export const SEISMOLOGY = {
+	assignTectonicTypes: TECTONIC_TYPE.assign,
 	applySystemSeismology,
 	computeMoonTidalHeatingRaw: HEATING.computeMoonTidalHeatingRaw,
 	MAX_SAFE_MOON_TIDAL_HEATING: HEATING.MAX_SAFE_MOON_TIDAL_HEATING,

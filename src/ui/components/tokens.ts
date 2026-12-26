@@ -247,6 +247,15 @@ export const uiTokens = {
 		featureHeader: "border-t-2",
 		jumpControl:
 			"relative inline-flex w-fit items-center text-[9px] text-slate-600 underline decoration-dotted underline-offset-2 hover:text-slate-900 focus-within:outline",
+		choicePanel:
+			"bottom-full right-0 mb-2 w-80 max-w-[80vw] p-2 font-sans whitespace-normal",
+		choiceNote: "px-1.5 pb-1.5 text-[9px] text-slate-500",
+		choiceList: "max-h-60 space-y-1 overflow-y-auto",
+		choice:
+			"block w-full cursor-pointer rounded-md border border-transparent px-1.5 py-1 text-left hover:border-slate-300 focus-visible:border-slate-500 focus-visible:outline-none",
+		choiceActive: "border-slate-300 bg-slate-100",
+		choiceLabel: "block text-[10px] font-semibold text-slate-900",
+		choiceText: "block text-[10px] leading-snug text-slate-600",
 		headerArms: "h-10 w-auto shrink-0",
 		inlineEmblem: "size-5 shrink-0",
 		relatedEmblem: "size-3.5 shrink-0",

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react"
 import type { MoonBody } from "@/model/celestial/moons/types"
-import type { TideLock } from "@/model/celestial/orbit-body/types"
+import type { TectonicType, TideLock } from "@/model/celestial/orbit-body/types"
 import type { HostStarAttributes } from "@/model/celestial/star/types"
 import type { MainWorldMode } from "@/model/celestial/system/generation/types"
 import { SOL_DATA } from "@/model/celestial/system/sol-system/data"
@@ -10,7 +10,6 @@ import type {
 	TidalSchedule,
 } from "@/model/climate/ocean/tides/tidal-schedule/types"
 import { SLIDER_RANGES } from "@/model/pipelines/genesis-params/ranges"
-import type { WorldAge } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { TECH_PRESETS } from "@/model/society/tech-level/presets"
@@ -106,8 +105,7 @@ interface GenerationPanelProps {
 	planetRadiusKm: number
 	generatedMoons: MoonBody[]
 	planetSliders: SliderDef[]
-	worldAge: WorldAge
-	setWorldAge: (value: WorldAge) => void
+	setTectonicType: (value: TectonicType) => void
 	numPoints: number
 	setNumPoints: (value: number) => void
 	terrainSliders: SliderDef[]
@@ -187,8 +185,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	planetRadiusKm,
 	generatedMoons,
 	planetSliders,
-	worldAge,
-	setWorldAge,
+	setTectonicType,
 	numPoints,
 	setNumPoints,
 	terrainSliders,
@@ -296,125 +293,37 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 		<div className="space-y-2.5 pt-1.5">
 			<div className="space-y-1">
 				{seed !== SOL_DATA.solSeed ? (
-					<>
-						<SegmentedControl
-							tone="panel"
-							size="xs"
-							fullWidth
-							options={[
-								{
-									value: "earth-clone",
-									label: "Earth Clone",
-									title:
-										"A literal Earth/Luna clone, unchanged from every slot.",
-								},
-								{
-									value: "moon-system",
-									label: "Procedural Moons",
-									title:
-										"The same Earth clone, with a procedurally rolled moon system instead of a single Luna clone.",
-								},
-								{
-									value: "gas-giant-moon",
-									label: "Gas Giant Moon",
-									title:
-										"A jovian world with Earth's eccentricity/rotation, whose moon system has one moon promoted to be the main world.",
-								},
-							]}
-							// mainWorldMode's type also allows a "procedural" value used
-							// elsewhere in the model layer, but this toggle never sets it and
-							// nothing else drives this UI's state to it.
-							value={
-								mainWorldMode as
-									| "earth-clone"
-									| "moon-system"
-									| "gas-giant-moon"
-							}
-							onChange={setMainWorldMode}
-						/>
-						<SegmentedControl
-							tone="panel"
-							size="xs"
-							fullWidth
-							columns={3}
-							options={[
-								{
-									value: "mature",
-									label: "Mature Plates",
-									title:
-										"Moving plates with mountain chains, island arcs and deep oceans.",
-								},
-								{
-									value: "young",
-									label: "Young World",
-									title:
-										"Cratered highlands, ringed impact basins, a rift belt and shallow seas, with no plates yet.",
-								},
-								{
-									value: "dripPlume",
-									label: "Drip and Plume",
-									title:
-										"Volcanic highlands over hot plumes, long worn slopes and a few craters, with no plates.",
-								},
-								{
-									value: "stagnantLid",
-									label: "Stagnant Lid",
-									title:
-										"A cooling, unbroken crust: a few huge old volcanic bulges, long rifts, worn craters and round-bitten seas, with no plates.",
-								},
-								{
-									value: "squishyLid",
-									label: "Squishy Lid",
-									title:
-										"A soft, stretching crust: high folded plateaus, crossing sea rifts, huge ringed coronae and many volcanoes, with no plates.",
-								},
-								{
-									value: "deformableLid",
-									label: "Deformable Lid",
-									title:
-										"A weak, flowing crust: low, rugged fold belts, thin curved island arcs, coronae and volcanoes all over a shallow sea, with no plates.",
-								},
-								{
-									value: "episodicLid",
-									label: "Episodic Mobile Lid",
-									title:
-										"Plates that start and stop: a few early continents, broken trenches beside mountain fronts and island arcs, curled arcs and a wide, scattered sea ridge.",
-								},
-								{
-									value: "sluggishLid",
-									label: "Sluggish Lid",
-									title:
-										"Slow, full plates: long continents with very broad, streaked highlands, trenches with island arcs on both sides, and high sea ridges that rise as island chains.",
-								},
-								{
-									value: "distributed",
-									label: "Distributed Deformation",
-									title:
-										"Many small plates: long, curving island arcs that link up around them, continents with one great mountain knot, and land pulled apart into parallel strips.",
-								},
-								{
-									value: "earlyPlates",
-									label: "Early Plate Tectonics",
-									title:
-										"The first true plates: long, bowed trenches, broad but low mountain belts along the coasts, thin ranges where lands have met, wide seas behind the island arcs and drowned coasts.",
-								},
-								{
-									value: "heatPipe",
-									label: "Heat Pipes",
-									title:
-										"Broad, gently sloping volcanic lands, long uplifted ridges, scattered hotspot islands and now and then a lava lake, with no plates.",
-								},
-								{
-									value: "ridgeOnly",
-									label: "Ridge-Only Sluggish Lid",
-									title:
-										"Slow plates that spread at sea ridges and never sink: lands squeezed into long-armed plateaus with sweeping, streaked coasts, volcanoes only at sea, and no trenches or island arcs.",
-								},
-							]}
-							value={worldAge}
-							onChange={setWorldAge}
-						/>
-					</>
+					<SegmentedControl
+						tone="panel"
+						size="xs"
+						fullWidth
+						options={[
+							{
+								value: "earth-clone",
+								label: "Earth Clone",
+								title: "A literal Earth/Luna clone, unchanged from every slot.",
+							},
+							{
+								value: "moon-system",
+								label: "Procedural Moons",
+								title:
+									"The same Earth clone, with a procedurally rolled moon system instead of a single Luna clone.",
+							},
+							{
+								value: "gas-giant-moon",
+								label: "Gas Giant Moon",
+								title:
+									"A jovian world with Earth's eccentricity/rotation, whose moon system has one moon promoted to be the main world.",
+							},
+						]}
+						// mainWorldMode's type also allows a "procedural" value used
+						// elsewhere in the model layer, but this toggle never sets it and
+						// nothing else drives this UI's state to it.
+						value={
+							mainWorldMode as "earth-clone" | "moon-system" | "gas-giant-moon"
+						}
+						onChange={setMainWorldMode}
+					/>
 				) : null}
 			</div>
 			<div className="space-y-1">
@@ -561,6 +470,9 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									substellarLonSlider={substellarLonSlider}
 									pressureSlider={pressureSlider}
 									techLevelEditor={techLevelEditor}
+									setTectonicType={
+										seed === SOL_DATA.solSeed ? undefined : setTectonicType
+									}
 									eccentricitySlider={eccentricitySlider}
 									perihelionSlider={perihelionSlider}
 									axialTiltSlider={axialTiltSlider}

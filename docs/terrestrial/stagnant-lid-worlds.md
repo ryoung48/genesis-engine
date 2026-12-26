@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `stagnantLid` makes an old, cooling world whose crust is one unbroken lid. Its inside has nearly gone quiet, so little new ground is made: a few huge volcanic bulges stand over wide low plains, long rifts run past them, and old craters are worn but not erased. The setting is the fourth choice of the switch in the Generate panel, **Stagnant Lid**.
+`GenesisParams.worldAge` set to `stagnantLid` makes an old, cooling world whose crust is one unbroken lid. Its inside has nearly gone quiet, so little new ground is made: a few huge volcanic bulges stand over wide low plains, long rifts run past them, and old craters are worn but not erased. It is the type **Stagnant Lid** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md), [young](young-worlds.md) and [drip-and-plume](drip-and-plume-worlds.md) worlds are not changed by any of this.
 

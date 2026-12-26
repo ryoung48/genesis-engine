@@ -1,14 +1,25 @@
+import type { TectonicType } from "@/model/celestial/orbit-body/types"
 import type { SeismologyProfile } from "@/model/celestial/planet/seismology/types"
 import type { SurfaceTidesBreakdown } from "@/model/climate/ocean/tides/tidal-schedule/types"
 import { ContributionTooltipContent } from "@/ui/components/composites/ContributionTooltipContent"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { formatClassificationLabel } from "@/ui/wiki/stats/orbit/formatters"
 import { seismologyColor } from "@/ui/wiki/stats/orbit/stat-colors"
+import { TectonicTypeValue } from "@/ui/wiki/stats/orbit/TectonicTypeValue"
 
-export function buildSeismologyStats(
-	seismology: SeismologyProfile | undefined,
-	surfaceTidesM?: SurfaceTidesBreakdown,
-): StatEntry[] {
+interface SeismologyStatsInput {
+	seismology: SeismologyProfile | undefined
+	surfaceTidesM: SurfaceTidesBreakdown | undefined
+	tectonicType: TectonicType | undefined
+	onSetTectonicType: ((value: TectonicType) => void) | undefined
+}
+
+export function buildSeismologyStats({
+	seismology,
+	surfaceTidesM,
+	tectonicType,
+	onSetTectonicType,
+}: SeismologyStatsInput): StatEntry[] {
 	if (!seismology) return []
 	const surfaceTideItems =
 		surfaceTidesM && surfaceTidesM.contributions.length > 0
@@ -26,7 +37,7 @@ export function buildSeismologyStats(
 			label: "Seismology",
 			swatchColor: seismologyColor(seismology.regime),
 			valuePrefix: seismology.totalHeating.toFixed(3),
-			value: `· ${formatClassificationLabel(seismology.regime)}`,
+			value: `· ${formatClassificationLabel(seismology.regime)}${tectonicType ? " ·" : ""}`,
 			valueHelp: (
 				<div className="space-y-3">
 					<ContributionTooltipContent
@@ -58,6 +69,12 @@ export function buildSeismologyStats(
 				</div>
 			),
 			valueHelpTarget: "prefix",
+			valueAction: tectonicType ? (
+				<TectonicTypeValue
+					tectonicType={tectonicType}
+					onChange={onSetTectonicType}
+				/>
+			) : undefined,
 		},
 	]
 }

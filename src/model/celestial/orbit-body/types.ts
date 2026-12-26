@@ -245,6 +245,20 @@ export interface MagneticFieldProfile {
 	description: string
 }
 
+export type TectonicType =
+	| "mature"
+	| "young"
+	| "dripPlume"
+	| "stagnantLid"
+	| "squishyLid"
+	| "deformableLid"
+	| "episodicLid"
+	| "sluggishLid"
+	| "distributed"
+	| "earlyPlates"
+	| "heatPipe"
+	| "ridgeOnly"
+
 export interface SeismologyProfile {
 	residualHeating: number
 	tidalHeating: number
@@ -366,6 +380,8 @@ export interface OrbitBody {
 	/** Unset until applySystemSeismology runs after bodies and moon orbits
 	 * have been assembled. */
 	seismology?: SeismologyProfile
+	// [JUSTIFICATION] Gas giants, helium worlds and belts have no solid ground to give a type.
+	tectonicType?: TectonicType
 	/** [JUSTIFICATION] Computed alongside seismology, once density/mass/
 	 * siderealDayHours are known -- unset until applySystemSeismology runs. */
 	magneticField?: MagneticFieldProfile

@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `earlyPlates` makes a world whose first true plates have just begun to move. A few very long, bowed trenches run past whole continents and on into arcs of small islands. The mountain belts beside them are broad but low, lands that have met are joined by thin ranges, wide shallow seas lie behind the arcs, and the coasts are drowned. The setting is the tenth choice of the switch in the Generate panel, **Early Plate Tectonics**.
+`GenesisParams.worldAge` set to `earlyPlates` makes a world whose first true plates have just begun to move. A few very long, bowed trenches run past whole continents and on into arcs of small islands. The mountain belts beside them are broad but low, lands that have met are joined by thin ranges, wide shallow seas lie behind the arcs, and the coasts are drowned. It is the type **Early Plate Tectonics** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md), [young](young-worlds.md), [drip-and-plume](drip-and-plume-worlds.md), [stagnant lid](stagnant-lid-worlds.md), [squishy lid](squishy-lid-worlds.md), [deformable lid](deformable-lid-worlds.md), [episodic mobile lid](episodic-lid-worlds.md), [sluggish lid](sluggish-lid-worlds.md) and [distributed deformation](distributed-deformation-worlds.md) worlds are not changed by any of this.
 

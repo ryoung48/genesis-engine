@@ -1,10 +1,10 @@
 ﻿import type { MoonBody } from "@/model/celestial/moons/types"
+import { PLANET } from "@/model/celestial/planet"
 import type { MainWorldMode } from "@/model/celestial/system/generation/types"
 import type {
 	SolarSystemState,
 	SystemBody,
 } from "@/model/celestial/system/types"
-import type { WorldAge } from "@/model/pipelines/types"
 import { GENERATION_SESSION_STORAGE_KEY } from "@/ui/genesis/generation/defaults"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay"
 
@@ -16,21 +16,6 @@ const VALID_MAIN_WORLD_MODES = new Set<MainWorldMode>([
 	"gas-giant-moon",
 	"procedural",
 	"temperate-native",
-])
-
-const VALID_WORLD_AGES = new Set<WorldAge>([
-	"mature",
-	"young",
-	"dripPlume",
-	"stagnantLid",
-	"squishyLid",
-	"deformableLid",
-	"episodicLid",
-	"sluggishLid",
-	"distributed",
-	"earlyPlates",
-	"heatPipe",
-	"ridgeOnly",
 ])
 
 /** Present only when this system was opened from galaxy mode (see
@@ -51,8 +36,6 @@ interface GenerationSessionSnapshot {
 	 * -- treated as "earth-clone" (the pre-existing default) wherever it's
 	 * read, so old sessions keep restoring exactly as they did before. */
 	mainWorldMode?: MainWorldMode
-	// [JUSTIFICATION] Absent from snapshots saved before this field existed.
-	worldAge?: WorldAge
 }
 
 type StoredGenerationSession = {
@@ -237,10 +220,27 @@ function isGenerationSessionSnapshot(
 		isFocusTarget(candidate.currentFocus) &&
 		typeof candidate.generationPanelOpen === "boolean" &&
 		(candidate.mainWorldMode === undefined ||
-			VALID_MAIN_WORLD_MODES.has(candidate.mainWorldMode as MainWorldMode)) &&
-		(candidate.worldAge === undefined ||
-			VALID_WORLD_AGES.has(candidate.worldAge as WorldAge))
+			VALID_MAIN_WORLD_MODES.has(candidate.mainWorldMode as MainWorldMode))
 	)
+}
+
+// Sessions saved before bodies carried a type had a mature main world, so it
+// keeps that and only its neighbours are given one.
+function withTectonicTypes(solarSystem: SolarSystemState): SolarSystemState {
+	return {
+		...solarSystem,
+		orbits: PLANET.assignTectonicTypes({
+			bodies: solarSystem.orbits.map((body) => ({
+				...body,
+				moons: body.moons.map((moon) =>
+					moon.isMainWorld
+						? { ...moon, tectonicType: moon.tectonicType ?? "mature" }
+						: moon,
+				),
+			})),
+			starAgeGyr: solarSystem.star.ageGyr,
+		}),
+	}
 }
 
 function parseStoredGenerationSession(
@@ -250,7 +250,10 @@ function parseStoredGenerationSession(
 	if (parsed.version !== 5 || !isGenerationSessionSnapshot(parsed.snapshot)) {
 		return null
 	}
-	return parsed.snapshot
+	return {
+		...parsed.snapshot,
+		solarSystem: withTectonicTypes(parsed.snapshot.solarSystem),
+	}
 }
 
 /** Distinguishes independent solar-system-view instances (e.g. the

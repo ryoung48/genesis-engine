@@ -52,9 +52,6 @@ interface SegmentedControlProps<T extends string> {
 	 * button sizing to its own label. Use when option labels vary a lot in
 	 * length and a lopsided, left-packed track would look unbalanced. */
 	fullWidth?: boolean
-	/** [JUSTIFICATION] Only a control with too many options for one line wraps
-	 * them onto rows of this many equal buttons. Applies with fullWidth. */
-	columns?: number
 }
 
 export function SegmentedControl<T extends string>({
@@ -67,7 +64,6 @@ export function SegmentedControl<T extends string>({
 	className,
 	buttonClassName,
 	fullWidth,
-	columns,
 }: SegmentedControlProps<T>) {
 	return (
 		<div
@@ -81,7 +77,7 @@ export function SegmentedControl<T extends string>({
 			style={
 				fullWidth
 					? {
-							gridTemplateColumns: `repeat(${columns ?? options.length}, minmax(0, 1fr))`,
+							gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
 						}
 					: undefined
 			}

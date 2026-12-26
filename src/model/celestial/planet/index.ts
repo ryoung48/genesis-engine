@@ -10,6 +10,7 @@ import { SIZE_CLASS } from "@/model/celestial/planet/size-class"
 import { TIDE_LOCK } from "@/model/celestial/planet/tide-lock"
 
 export const PLANET = {
+	assignTectonicTypes: SEISMOLOGY.assignTectonicTypes,
 	auFromTemperature: TEMPERATURE.auFromTemperature,
 	buildClassificationEnvironment: ENVIRONMENT.buildClassificationEnvironment,
 	buildDensityProfile: DENSITY.buildProfile,
