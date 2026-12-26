@@ -404,6 +404,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"Broad, gently sloping volcanic lands, long uplifted ridges, scattered hotspot islands and now and then a lava lake, with no plates.",
 								},
+								{
+									value: "ridgeOnly",
+									label: "Ridge-Only Sluggish Lid",
+									title:
+										"Slow plates that spread at sea ridges and never sink: lands squeezed into long-armed plateaus with sweeping, streaked coasts, volcanoes only at sea, and no trenches or island arcs.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}

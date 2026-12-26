@@ -179,6 +179,7 @@ function build({
 		ridges: lines.ridges,
 		thin,
 		rough,
+		shape: SLUGGISH_CONFIG.ridge,
 	})
 	const trenchKm = TRENCHES.depthKm({
 		mesh,
@@ -266,7 +267,12 @@ function build({
 		heightKm[r] = SLUGGISH_CONFIG.waterline.dryKm
 	const vents: Vent[] = [
 		...arcs.vents,
-		...RISES.vents({ mesh, seed, ridges: lines.ridges }),
+		...RISES.vents({
+			mesh,
+			seed,
+			ridges: lines.ridges,
+			shape: SLUGGISH_CONFIG.ridge,
+		}),
 	]
 	return {
 		inlandKm,

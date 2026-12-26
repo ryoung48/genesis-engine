@@ -49,6 +49,7 @@ import { HEAT_PIPE_WORLD } from "@/model/pipelines/heat-pipe-world"
 import { POST_ELEVATION } from "@/model/pipelines/post-elevation"
 import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
+import { RIDGE_ONLY_WORLD } from "@/model/pipelines/ridge-only-world"
 import { SLUGGISH_LID_WORLD } from "@/model/pipelines/sluggish-lid-world"
 import { SQUISHY_LID_WORLD } from "@/model/pipelines/squishy-lid-world"
 import { STAGNANT_LID_WORLD } from "@/model/pipelines/stagnant-lid-world"
@@ -366,6 +367,7 @@ const PATHS: Record<
 	distributed: DISTRIBUTED_WORLD.run,
 	earlyPlates: EARLY_PLATES_WORLD.run,
 	heatPipe: HEAT_PIPE_WORLD.run,
+	ridgeOnly: RIDGE_ONLY_WORLD.run,
 }
 
 function* generateGenesisSteps({

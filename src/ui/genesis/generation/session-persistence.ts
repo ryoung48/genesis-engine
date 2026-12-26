@@ -30,6 +30,7 @@ const VALID_WORLD_AGES = new Set<WorldAge>([
 	"distributed",
 	"earlyPlates",
 	"heatPipe",
+	"ridgeOnly",
 ])
 
 /** Present only when this system was opened from galaxy mode (see

@@ -59,7 +59,7 @@ The surface rock and soil stage reads the record; see [rocks and soil](rocks-and
 Every world kind but the mature one draws its land instead of moving plates, and still gets its cover from the same record. The step takes its amounts from a settings object: `PRESENT_CONFIG.sediment` on mature worlds, `sediment` in each kind's own config elsewhere. The record needs no plate motion, only heights, water, belts and rifts. `LID_SEDIMENT.lay` prepares those from the drawn world, after the land and volcanoes are final, so it moves neither:
 
 1. **Low and high ground**: the drawn heights are smoothed and ranked, and each rank gets the swell height (`baseKm`) that the same share of a mature world's land has. Lift and crustal thickness follow the height itself.
-2. **Belts**: each folded belt is still active (4 in 10) or went quiet up to `quietMyr` ago. Its outer cells count as its edge, so a foreland can form beside it. Early plate worlds bring their own dates, and leave `quietMyr` at 0.
+2. **Belts**: each folded belt is still active (4 in 10) or went quiet up to `quietMyr` ago. Its outer cells count as its edge, so a foreland can form beside it. Early plate and ridge-only worlds bring their own dates, and leave `quietMyr` at 0.
 3. **Craters**: the floor of each old crater, out to 0.4 of its diameter from the middle, is a sink of `craterFillKm` that wear does not strip. Floors full of flood basalt are left out.
 4. **Cover**: the shared step runs. How deep each kind wears its own crust is kept, and lava younger than 20 Myr stays bare.
 
@@ -78,6 +78,7 @@ A new kind spreads `LID_SEDIMENT_CONFIG.still` into its config and overrides wha
 | Distributed Deformation | 1 | 1.6 | 2.5 | 1.8 | 90 | 0 | 1 | 8 | 80 |
 | Early Plate Tectonics | 2.2 | 2.8 | 3.5 | 3 | 200 | 0 | 1 | 10 | its own dates |
 | Heat Pipes | 0.8 | 0.8 | 0 | 1.5 | 40 | 0 | 0.5 | 0 | never quiet |
+| Ridge-Only Sluggish Lid | 2.2 | 2.6 | 2.5 | 2.4 | 180 | 0 | 1 | 4 | its own dates |
 
 "Limestone" scales the carbonate in every layer. On the drawn kinds it also comes in patches about 800 km across, and land under 1.5 million km² gets cover in proportion to its size, so a small volcanic island is not wrapped in limestone. "Drift" is how far the climate belts of the younger layers may stray from today's. It is 0 where the ground never moved.
 
@@ -96,11 +97,12 @@ Rock and ore shares on seeds 14963991, 20251107 and 77031, as shares of land (18
 | Sluggish Lid | 7% | 44% | 14% | 8 | 15 | 0.5% | 0.04% |
 | Distributed Deformation | 13% | 32% | 12% | 11 | 17 | 1.6% | 0.21% |
 | Early Plate Tectonics | 16% | 45% | 18% | 13 | 16 | 2.0% | 0.01% |
+| Ridge-Only Sluggish Lid | 20% | 36% | 14% | 8 | 14 | 0.0% | 0.00% |
 | Mature | 48% | 48% | 19% | 17 | 17 | 1.8% | 0.18% |
 
 Limits:
 
-- Ores still follow the mature rules, which tie copper and tin mostly to trenches and collisions. Drip-and-plume, stagnant, squishy and deformable lid worlds have neither metal.
+- Ores still follow the mature rules, which tie copper and tin mostly to trenches and collisions. Drip-and-plume, stagnant, squishy, deformable lid and ridge-only worlds have next to none of either metal.
 - Early plate worlds have a little more copper than a mature world, and almost no tin. Their coastal belts are wide and long-lived, so the copper rule is met nearly everywhere along them, and new cover hides the granite that tin follows. Settings here cannot fix that without changing the ore rules.
 - Limestone still follows warm coasts, only in patches.
 - Old craters and rifts fill on dry land only. Nothing is laid on the sea floor.

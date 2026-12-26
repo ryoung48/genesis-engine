@@ -101,6 +101,7 @@ export type WorldAge =
 	| "distributed"
 	| "earlyPlates"
 	| "heatPipe"
+	| "ridgeOnly"
 
 export interface GenesisParams {
 	seed: number
