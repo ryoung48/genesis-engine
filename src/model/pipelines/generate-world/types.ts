@@ -1,4 +1,7 @@
-import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
+import type {
+	GeologicRecord,
+	RecordGeologyParams,
+} from "@/model/geography/tectonics/geologic-record/types"
 import type {
 	BoundaryInfo,
 	DistanceFields,
@@ -33,11 +36,6 @@ export interface TectonicPathResult {
 	prepareTectonics: () => PresentTectonics
 	scar: (elevation: Float32Array) => StampedCrater[]
 	recordGeology: (params: RecordGeologyParams) => GeologicRecord
-}
-
-export interface RecordGeologyParams {
-	present: PresentTectonics
-	land: Uint8Array
 }
 
 export interface GenerationPreparation {

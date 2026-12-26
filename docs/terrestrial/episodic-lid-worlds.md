@@ -35,7 +35,7 @@ An enclosed sea of fewer than 600 regions is filled before the mountains are pla
 
 After erosion (`scar` in the pipeline) the raised ground and the sea floor get three quarters of their first shape back, because erosion had blurred them. The whole ground is then raised or lowered by one amount so that the land is the share asked for, seas too small to count as sea are raised to a dry floor, and hollows on land are filled to their lowest outlet (`WATERLINE.level`, shared with deformable lid worlds).
 
-**Crust** (`crust`). The continents are old craton with lava plains. The fronts are an active Andean belt and the arc islands are arc crust, so they read as andesite, granite and slate. Sutures are old collision belts, and uplands are fresh basalt.
+**Crust** (`crust`). The continents are old craton with lava plains. The fronts are an active Andean belt and the arc islands are arc crust, so they read as andesite, granite and slate. Sutures are old collision belts, and uplands are fresh basalt. The fronts and arcs have been active for 8 million years, one short burst. The [shared sediment step](tectonics-record.md#sediment-on-the-other-world-kinds-lidsediment) covers the shelves and the ground behind the fronts.
 
 **Volcanoes** (`ranges`, `spreading`, `vents`). Along the crest of a front every 950 to 1,700 km, with a few on the inner ridge; on about two fifths of the arc islands; along the swell every 950 to 1,750 km and on most of its patches; and on most uplands.
 

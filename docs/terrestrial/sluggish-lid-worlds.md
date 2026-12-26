@@ -26,7 +26,7 @@ After erosion (`scar` in the pipeline) the ground gets three quarters of its fir
 
 **Plates** (`plates`). Six to nine closed plates are drawn after the ground is finished, so they do not shape the land. Their edges are the trenches, the ridges and the main belts, joined by quiet edges that slide past each other. They fill the world's plate map and the boundary record. The **Plates** setting of the Generate panel has no effect here, and none of the plate stages of a mature world is run.
 
-**Crust** (`crust`). The continents are old craton with lava plains, and the belts are young collision belts. Arc islands are arc crust. Ridge islands and volcanic lands are fresh basalt.
+**Crust** (`crust`). The continents are old craton with lava plains, and the belts are young collision belts. Arc islands are arc crust. Ridge islands and volcanic lands are fresh basalt. The [shared sediment step](tectonics-record.md#sediment-on-the-other-world-kinds-lidsediment) covers the shelves and fills basins beside the belts.
 
 **Volcanoes** come from the arcs, the crest of the ridges every 900 to 2,100 km, and the volcanic lands. None stands on a continent.
 

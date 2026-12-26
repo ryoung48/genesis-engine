@@ -12,7 +12,7 @@ import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import { MESH } from "@/model/mesh"
 import { VEC3 } from "@/model/shared/math/vec3"
 import { RNG } from "@/model/shared/random/rng"
-import { landShare } from "@/test/tectonics/world-shares"
+import { landShare, sedimentaryShare } from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
@@ -292,6 +292,7 @@ describe("early plates world", () => {
 			(_, c) => crust.type[c] === CRUST.TYPE.CRATON,
 		)
 		expect(Math.max(...cratons)).toBeLessThan(-2500)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.25)
 	})
 
 	it("dates its belts, still moving at the plate edges and long quiet inland", () => {

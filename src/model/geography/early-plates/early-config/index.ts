@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const EARLY_CONFIG = {
 	continents: {
 		tries: 220,
@@ -481,6 +483,17 @@ export const EARLY_CONFIG = {
 		collisionFromKm: 0.3,
 		quakeShare: 0.7,
 	},
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 2.2,
+		shelfKm: 2.8,
+		riftKm: 3.5,
+		forelandKm: 3,
+		floodMyr: 200,
+		driftDeg: 10,
+		oldDriftDeg: 30,
+		marginShare: 0.6,
+	},
 	crust: {
 		keelMyr: 3000,
 		keelExhumKm: 11,
@@ -489,8 +502,6 @@ export const EARLY_CONFIG = {
 		lavaKm: 2,
 		lavaPlainKm: 1700,
 		lavaPlainFrom: 0.4,
-		apronKm: 1.4,
-		apronReachKm: 420,
 		arcMyr: 90,
 		rangeMyr: 180,
 		belt: { startMyr: [140, 220] },
@@ -500,7 +511,6 @@ export const EARLY_CONFIG = {
 			[430, 360],
 			[250, 190],
 		],
-		thickPerLift: 7,
 		rangeFromKm: 0.45,
 		highKm: 2.2,
 		exhumKm: [3, 12],

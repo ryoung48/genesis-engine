@@ -8,6 +8,7 @@ import {
 	cutOffRifts,
 	landShare,
 	rockShare,
+	sedimentaryShare,
 } from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
@@ -151,6 +152,7 @@ describe("squishy lid world", () => {
 				rockShare({ world, kind: "slate" }) +
 				rockShare({ world, kind: "granite" }),
 		).toBeGreaterThan(0.05)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.12)
 	})
 
 	it("is settled", () => {

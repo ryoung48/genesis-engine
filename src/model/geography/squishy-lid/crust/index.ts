@@ -1,13 +1,13 @@
 import { LID_RECORD } from "@/model/geography/lid/crust-record"
 import { SWELLS } from "@/model/geography/lid/swells"
-import type {
-	BuildSquishyCrustParams,
-	RecordSquishyCrustParams,
-} from "@/model/geography/squishy-lid/crust/types"
+import type { BuildSquishyCrustParams } from "@/model/geography/squishy-lid/crust/types"
 import { SQUISHY_CONFIG } from "@/model/geography/squishy-lid/squishy-config"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
-import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
+import type {
+	GeologicRecord,
+	RecordGeologyParams,
+} from "@/model/geography/tectonics/geologic-record/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { MATH } from "@/model/shared/math/core"
 
@@ -72,7 +72,6 @@ function build({
 			continue
 		crust.type[c] = CRUST.TYPE.CRATON
 		crust.formedAt[c] = -C.keelMyr
-		crust.coverKm[c] = C.apronKm * (1 - MATH.clamp01(inland / C.apronReachKm))
 	}
 	const keels = SIM_MESH.components({
 		space,
@@ -82,10 +81,10 @@ function build({
 	return crust
 }
 
-function record({ crust, land }: RecordSquishyCrustParams): GeologicRecord {
+function record(world: RecordGeologyParams): GeologicRecord {
 	return LID_RECORD.build({
-		crust,
-		land,
+		...world,
+		settings: SQUISHY_CONFIG.sediment,
 		cratonFlags: 0,
 		cratonExhumKm: C.keelExhumKm,
 		lavaMyr: C.lavaMyr,

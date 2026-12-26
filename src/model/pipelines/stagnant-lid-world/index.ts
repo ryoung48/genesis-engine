@@ -184,8 +184,7 @@ function run({
 		quakeShare: 0,
 		prepareTectonics: () => prepareTectonics(plan),
 		scar: (surface) => scar({ plan, ...surface }),
-		recordGeology: ({ present, land }) =>
-			STAGNANT_CRUST.record({ crust: present.crust, land }),
+		recordGeology: STAGNANT_CRUST.record,
 	})
 }
 

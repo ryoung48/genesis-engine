@@ -1,13 +1,13 @@
 import { LID_RECORD } from "@/model/geography/lid/crust-record"
 import { SWELLS } from "@/model/geography/lid/swells"
-import type {
-	BuildStagnantCrustParams,
-	RecordStagnantCrustParams,
-} from "@/model/geography/stagnant-lid/crust/types"
+import type { BuildStagnantCrustParams } from "@/model/geography/stagnant-lid/crust/types"
 import { STAGNANT_CONFIG } from "@/model/geography/stagnant-lid/stagnant-config"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
-import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
+import type {
+	GeologicRecord,
+	RecordGeologyParams,
+} from "@/model/geography/tectonics/geologic-record/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 
 const C = STAGNANT_CONFIG.crust
@@ -51,7 +51,6 @@ function build({
 		}
 		crust.type[c] = CRUST.TYPE.CRATON
 		crust.formedAt[c] = -C.keelMyr
-		if (!upland) crust.coverKm[c] = C.coverKm
 	}
 	const keels = SIM_MESH.components({
 		space,
@@ -67,10 +66,10 @@ function build({
 	return crust
 }
 
-function record({ crust, land }: RecordStagnantCrustParams): GeologicRecord {
+function record(world: RecordGeologyParams): GeologicRecord {
 	return LID_RECORD.build({
-		crust,
-		land,
+		...world,
+		settings: STAGNANT_CONFIG.sediment,
 		cratonFlags: 0,
 		cratonExhumKm: C.keelExhumKm,
 		lavaMyr: C.plainMyr,

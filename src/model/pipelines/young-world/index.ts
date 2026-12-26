@@ -205,8 +205,7 @@ function run({
 		quakeShare: YOUNG_CONFIG.rift.quakeShare,
 		prepareTectonics: () => prepareTectonics(plan),
 		scar: (surface) => scar({ plan, ...surface }),
-		recordGeology: ({ present, land }) =>
-			YOUNG_CRUST.record({ crust: present.crust, land }),
+		recordGeology: YOUNG_CRUST.record,
 	})
 }
 

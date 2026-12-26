@@ -29,6 +29,14 @@ export function rockShare({
 	return found / land
 }
 
+const SEDIMENTARY = ROCKS.kinds.filter(
+	(kind) => ROCKS.info[kind].family === "sedimentary",
+)
+
+export function sedimentaryShare(world: GenesisWorld): number {
+	return SEDIMENTARY.reduce((sum, kind) => sum + rockShare({ world, kind }), 0)
+}
+
 export function cutOffRifts({
 	mesh,
 	elevation_km,

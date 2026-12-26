@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const STAGNANT_CONFIG = {
 	outline: {
 		maxSwells: 8,
@@ -201,6 +203,16 @@ export const STAGNANT_CONFIG = {
 	},
 	narrowShare: 0.4,
 	narrowKm: 0.01,
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 3.5,
+		shelfKm: 2.2,
+		riftKm: 3.5,
+		floodMyr: 220,
+		wearKmPerMyr: 0.009,
+		limestoneShare: 0.15,
+		craterFillKm: 1.6,
+	},
 	crust: {
 		keelMyr: 3900,
 		keelExhumKm: 9,
@@ -209,7 +221,6 @@ export const STAGNANT_CONFIG = {
 		lavaKm: 2,
 		lavaPlainKm: 2400,
 		lavaPlainFrom: 0.22,
-		coverKm: 1.5,
 		riftMyr: 3000,
 	},
 } as const

@@ -1,3 +1,4 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
 import { SWELLS } from "@/model/geography/lid/swells"
 
 export const YOUNG_CONFIG = {
@@ -152,6 +153,16 @@ export const YOUNG_CONFIG = {
 		ringVents: [2, 4],
 		ringHeightKm: [1.1, 1.8],
 		ringRadiusKm: [36, 52],
+	},
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 0.5,
+		shelfKm: 0.8,
+		riftKm: 1.5,
+		floodMyr: 40,
+		oldLavaCount: [0, 0],
+		limestoneShare: 0.2,
+		craterFillKm: 1.2,
 	},
 	crust: {
 		highlandFromKm: 350,
