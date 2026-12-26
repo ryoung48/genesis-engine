@@ -69,6 +69,7 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 - [Drip-and-plume worlds](drip-and-plume-worlds.md): the world age setting, with volcanic highlands over plumes in place of plates
 - [Stagnant lid worlds](stagnant-lid-worlds.md): the world age setting, with a few huge old bulges, rifts and worn craters in place of plates
 - [Squishy lid worlds](squishy-lid-worlds.md): the world age setting, with folded plateaus, crossing sea rifts and large coronae in place of plates
+- [Deformable lid worlds](deformable-lid-worlds.md): the world age setting, with low, streaked fold belts, thin island arcs and coronae in place of plates
 - [Rivers and lakes, terminal salt lakes and pans](rivers-and-lakes.md)
 - [Rocks and soil](rocks-and-soil.md)
 - [Shoreline](shoreline.md)

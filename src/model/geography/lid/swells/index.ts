@@ -188,6 +188,7 @@ export const SWELLS = {
 	earthKm: EARTH_KM,
 	randomPoint,
 	apartKm,
+	place,
 	outlineKm,
 	shoreLevel,
 	waves,

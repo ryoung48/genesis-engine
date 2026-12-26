@@ -368,6 +368,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"A soft, stretching crust: high folded plateaus, crossing sea rifts, huge ringed coronae and many volcanoes, with no plates.",
 								},
+								{
+									value: "deformableLid",
+									label: "Deformable Lid",
+									title:
+										"A weak, flowing crust: low, rugged fold belts, thin curved island arcs, coronae and volcanoes all over a shallow sea, with no plates.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}
