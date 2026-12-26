@@ -65,17 +65,18 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 
 ## Terrain
 
-- [Young worlds](young-worlds.md): the world age setting, with cratered highlands and shallow seas in place of plates
-- [Drip-and-plume worlds](drip-and-plume-worlds.md): the world age setting, with volcanic highlands over plumes in place of plates
-- [Stagnant lid worlds](stagnant-lid-worlds.md): the world age setting, with a few huge old bulges, rifts and worn craters in place of plates
-- [Squishy lid worlds](squishy-lid-worlds.md): the world age setting, with folded plateaus, crossing sea rifts and large coronae in place of plates
-- [Deformable lid worlds](deformable-lid-worlds.md): the world age setting, with low, streaked fold belts, thin island arcs and coronae in place of plates
-- [Episodic mobile lid worlds](episodic-lid-worlds.md): the world age setting, with early continents, broken trenches, curled arcs and a scattered sea ridge in place of plates
-- [Sluggish lid worlds](sluggish-lid-worlds.md): the world age setting, with broad streaked highlands, trenches with an arc on each side and high sea ridges between slow plates
-- [Distributed deformation worlds](distributed-deformation-worlds.md): the world age setting, with many small plates, linked island arcs, mountain knots and land pulled apart into strips
-- [Early plate tectonics worlds](early-plates-worlds.md): the world age setting, with long bowed trenches, broad low coastal belts, thin sutures, wide back-arc seas and drowned coasts
-- [Heat pipe worlds](heat-pipe-worlds.md): the world age setting, with low volcanic shields, one broken ridge belt, scattered hotspot islands and, now and then, a lava lake
-- [Ridge-only sluggish lid worlds](ridge-only-worlds.md): the world age setting, with long-armed streaked plateaus, volcanic sea ridges and island chains, and no trenches or arcs
+- [Tectonic types](../celestial/tectonic-types.md): the twelve kinds below, which body gets which, and where to change it
+- [Young worlds](young-worlds.md): a tectonic type, with cratered highlands and shallow seas in place of plates
+- [Drip-and-plume worlds](drip-and-plume-worlds.md): a tectonic type, with volcanic highlands over plumes in place of plates
+- [Stagnant lid worlds](stagnant-lid-worlds.md): a tectonic type, with a few huge old bulges, rifts and worn craters in place of plates
+- [Squishy lid worlds](squishy-lid-worlds.md): a tectonic type, with folded plateaus, crossing sea rifts and large coronae in place of plates
+- [Deformable lid worlds](deformable-lid-worlds.md): a tectonic type, with low, streaked fold belts, thin island arcs and coronae in place of plates
+- [Episodic mobile lid worlds](episodic-lid-worlds.md): a tectonic type, with early continents, broken trenches, curled arcs and a scattered sea ridge in place of plates
+- [Sluggish lid worlds](sluggish-lid-worlds.md): a tectonic type, with broad streaked highlands, trenches with an arc on each side and high sea ridges between slow plates
+- [Distributed deformation worlds](distributed-deformation-worlds.md): a tectonic type, with many small plates, linked island arcs, mountain knots and land pulled apart into strips
+- [Early plate tectonics worlds](early-plates-worlds.md): a tectonic type, with long bowed trenches, broad low coastal belts, thin sutures, wide back-arc seas and drowned coasts
+- [Heat pipe worlds](heat-pipe-worlds.md): a tectonic type, with low volcanic shields, one broken ridge belt, scattered hotspot islands and, now and then, a lava lake
+- [Ridge-only sluggish lid worlds](ridge-only-worlds.md): a tectonic type, with long-armed streaked plateaus, volcanic sea ridges and island chains, and no trenches or arcs
 - [World texture](world-texture.md): the layered noise that roughens the kinds of world without mature plates
 - [Rivers and lakes, terminal salt lakes and pans](rivers-and-lakes.md)
 - [Rocks and soil](rocks-and-soil.md)

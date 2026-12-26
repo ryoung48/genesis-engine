@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `deformableLid` makes a world whose crust is too weak to break into plates or to hold anything high. It is dragged along by the slow flow under it, so everything on the map is drawn out into streaks: low land in broad fold belts, thin curved island arcs, and coronae that the streaks curl around. The setting is the sixth choice of the switch in the Generate panel, **Deformable Lid**.
+`GenesisParams.worldAge` set to `deformableLid` makes a world whose crust is too weak to break into plates or to hold anything high. It is dragged along by the slow flow under it, so everything on the map is drawn out into streaks: low land in broad fold belts, thin curved island arcs, and coronae that the streaks curl around. It is the type **Deformable Lid** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md), [young](young-worlds.md), [drip-and-plume](drip-and-plume-worlds.md), [stagnant lid](stagnant-lid-worlds.md) and [squishy lid](squishy-lid-worlds.md) worlds are not changed by any of this.
 

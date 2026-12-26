@@ -13,7 +13,6 @@ import { DATE } from "@/model/history/earth/date"
 import { CAMPAIGN } from "@/model/history/record/campaign"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { FRAME } from "@/model/history/world-frame"
-import type { WorldAge } from "@/model/pipelines/types"
 import type { StageTiming } from "@/model/shared/timing/types"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -583,9 +582,6 @@ export const GenesisView: React.FC<{
 	const [numPoints, setNumPoints] = useState<number>(
 		DEFAULT_WORLD_PARAMS.numPoints,
 	)
-	const [worldAge, setWorldAge] = useState<WorldAge>(
-		initialGenerationSession?.worldAge ?? DEFAULT_WORLD_PARAMS.worldAge,
-	)
 	const jitter = DEFAULT_WORLD_PARAMS.jitter
 	const numPlates = DEFAULT_WORLD_PARAMS.numPlates
 	const roughness = DEFAULT_WORLD_PARAMS.roughness
@@ -630,6 +626,7 @@ export const GenesisView: React.FC<{
 		setSeaLevel,
 		setSolarSystem,
 		setSpectralClass,
+		setTectonicType,
 		setStarSubtype,
 		setStarAgeGyr,
 		starAgeGyr,
@@ -1960,7 +1957,6 @@ export const GenesisView: React.FC<{
 		setDataVariant: handleSetDataVariant,
 		setters,
 		targetTechLevel,
-		worldAge,
 		numPoints,
 		numPlates,
 		jitter,
@@ -2330,8 +2326,6 @@ export const GenesisView: React.FC<{
 		starSubtype,
 		mainWorldMode,
 		setMainWorldMode,
-		worldAge,
-		setWorldAge,
 		starName,
 		namesEnabled,
 		seed,
@@ -2442,7 +2436,6 @@ export const GenesisView: React.FC<{
 						setWorldTab={setWorldTab}
 						resetWorldDefaults={() => {
 							setNumPoints(DEFAULT_WORLD_PARAMS.numPoints)
-							setWorldAge(DEFAULT_WORLD_PARAMS.worldAge)
 							handleResetDefaults()
 						}}
 						setTideLock={setTideLock}
@@ -2471,8 +2464,7 @@ export const GenesisView: React.FC<{
 						planetRadiusKm={planetRadiusKm}
 						generatedMoons={displayMoons}
 						planetSliders={planetSliders}
-						worldAge={worldAge}
-						setWorldAge={setWorldAge}
+						setTectonicType={setTectonicType}
 						numPoints={numPoints}
 						setNumPoints={setNumPoints}
 						terrainSliders={terrainSliders}

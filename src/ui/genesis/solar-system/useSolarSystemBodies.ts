@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { MECHANICS } from "@/model/celestial/moons/mechanics"
 import type { MoonBody } from "@/model/celestial/moons/types"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
-import type { TideLock } from "@/model/celestial/orbit-body/types"
+import type { TectonicType, TideLock } from "@/model/celestial/orbit-body/types"
 import { PLANET } from "@/model/celestial/planet"
 import { STAR } from "@/model/celestial/star"
 import type {
@@ -94,6 +94,31 @@ function applyMainWorldViewToMoon(
 		...moonFields
 	} = updatedView
 	return { ...originalMoon, ...moonFields }
+}
+
+function updateMainWorldIn({
+	orbits,
+	updater,
+}: {
+	orbits: SystemBody[]
+	updater: (body: SystemBody) => SystemBody
+}): SystemBody[] {
+	const location = findMainWorldLocation(orbits)
+	return orbits.map((body, bodyIndex) => {
+		if (!location || bodyIndex !== location.bodyIndex) return body
+		if (location.moonIndex === null) return updater(body)
+		return {
+			...body,
+			moons: body.moons.map((moon, moonIndex) =>
+				moonIndex === location.moonIndex
+					? applyMainWorldViewToMoon(
+							updater(moonToMainWorldView(moon, body)),
+							moon,
+						)
+					: moon,
+			),
+		}
+	})
 }
 
 /**
@@ -447,33 +472,25 @@ export function useSolarSystemBodies(input: SolarSystemBodiesInput) {
 	// for every sibling planet.
 	const updateMainWorldBody = useCallback(
 		(updater: (body: SystemBody) => SystemBody) => {
-			setSolarSystem((current) => {
-				const location = findMainWorldLocation(current.orbits)
-				return {
-					...current,
-					orbits: PLANET.applySystemSeismology({
-						bodies: current.orbits.map((body, bodyIndex) => {
-							if (!location || bodyIndex !== location.bodyIndex) return body
-							if (location.moonIndex === null) return updater(body)
-							return {
-								...body,
-								moons: body.moons.map((moon, moonIndex) =>
-									moonIndex === location.moonIndex
-										? applyMainWorldViewToMoon(
-												updater(moonToMainWorldView(moon, body)),
-												moon,
-											)
-										: moon,
-								),
-							}
-						}),
-						...systemSeismologyContext,
-					}),
-				}
-			})
+			setSolarSystem((current) => ({
+				...current,
+				orbits: PLANET.applySystemSeismology({
+					bodies: updateMainWorldIn({ orbits: current.orbits, updater }),
+					...systemSeismologyContext,
+				}),
+			}))
 		},
 		[systemSeismologyContext],
 	)
+	const setTectonicType = useCallback((tectonicType: TectonicType) => {
+		setSolarSystem((current) => ({
+			...current,
+			orbits: updateMainWorldIn({
+				orbits: current.orbits,
+				updater: (body) => ({ ...body, tectonicType }),
+			}),
+		}))
+	}, [])
 	const planetRadiusKm =
 		(mainWorldSystemBody?.diameterKm ??
 			DEFAULT_WORLD_PARAMS.planetRadiusKm * 2) / 2
@@ -855,6 +872,7 @@ export function useSolarSystemBodies(input: SolarSystemBodiesInput) {
 		setSeaLevel,
 		setSolarSystem,
 		setSpectralClass,
+		setTectonicType,
 		setStarSubtype,
 		setStarAgeGyr,
 		starAgeGyr,

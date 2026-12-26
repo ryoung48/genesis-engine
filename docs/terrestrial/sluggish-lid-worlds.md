@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `sluggishLid` makes a world with full, closed plates that move slowly over a soft interior. The land is squeezed into very broad, streaked highland belts, the sea floor sinks on both sides of a trench at once, and the sea ridges stand so high that they break the surface as islands. The setting is the eighth choice of the switch in the Generate panel, **Sluggish Lid**.
+`GenesisParams.worldAge` set to `sluggishLid` makes a world with full, closed plates that move slowly over a soft interior. The land is squeezed into very broad, streaked highland belts, the sea floor sinks on both sides of a trench at once, and the sea ridges stand so high that they break the surface as islands. It is the type **Sluggish Lid** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md), [young](young-worlds.md), [drip-and-plume](drip-and-plume-worlds.md), [stagnant lid](stagnant-lid-worlds.md), [squishy lid](squishy-lid-worlds.md), [deformable lid](deformable-lid-worlds.md) and [episodic mobile lid](episodic-lid-worlds.md) worlds are not changed by any of this.
 

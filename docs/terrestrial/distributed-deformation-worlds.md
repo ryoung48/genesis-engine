@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `distributed` makes a world broken into many small plates. Long, linked island arcs run around the plates, each with a trench on its outer side. The continents are few and slanting, with one high mountain knot, and their backs are pulled apart into long strips of land with narrow seas between them. Volcanoes and low streaked swells are scattered over the open sea in place of one clear ridge. The setting is the ninth choice of the switch in the Generate panel, **Distributed Deformation**.
+`GenesisParams.worldAge` set to `distributed` makes a world broken into many small plates. Long, linked island arcs run around the plates, each with a trench on its outer side. The continents are few and slanting, with one high mountain knot, and their backs are pulled apart into long strips of land with narrow seas between them. Volcanoes and low streaked swells are scattered over the open sea in place of one clear ridge. It is the type **Distributed Deformation** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md), [young](young-worlds.md), [drip-and-plume](drip-and-plume-worlds.md), [stagnant lid](stagnant-lid-worlds.md), [squishy lid](squishy-lid-worlds.md), [deformable lid](deformable-lid-worlds.md), [episodic mobile lid](episodic-lid-worlds.md) and [sluggish lid](sluggish-lid-worlds.md) worlds are not changed by any of this.
 

@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `ridgeOnly` makes a world whose plates spread apart at sea ridges and never sink. The lid moves slowly, so the crust that the ridges push outward is squeezed into land: plateaus with long, sweeping arms, high where the arms meet, drawn out into fine streaks that follow the arms. There are no trenches, no island arcs and no volcanoes on the continents. The setting is the choice **Ridge-Only Sluggish Lid** of the switch in the Generate panel.
+`GenesisParams.worldAge` set to `ridgeOnly` makes a world whose plates spread apart at sea ridges and never sink. The lid moves slowly, so the crust that the ridges push outward is squeezed into land: plateaus with long, sweeping arms, high where the arms meet, drawn out into fine streaks that follow the arms. There are no trenches, no island arcs and no volcanoes on the continents. It is the type **Ridge-Only Sluggish Lid** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 [Rozel and others (2015)](../../README.md#references) found this state in models of a convecting mantle, between a stagnant and a mobile lid: one or two ridges form in a lid that stays whole, with no subduction, and the lid around them is under compression and moves about ten times more slowly than the mantle below. The model here takes the ridges, the lack of trenches and the compressed land from that. The shapes come from the picture below, and nothing is simulated.
 

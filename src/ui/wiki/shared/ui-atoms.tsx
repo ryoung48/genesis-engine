@@ -52,7 +52,7 @@ export function renderStatGrid(stats: StatEntry[]) {
 						</UITooltip>
 					</span>
 				) : stat.valueHelp && !stat.editor && stat.valuePrefix ? (
-					<span className="inline-flex items-center gap-1 text-[9px] font-mono text-slate-700">
+					<span className="inline-flex flex-wrap items-center gap-1 text-[9px] font-mono text-slate-700">
 						{stat.swatchColor ? <Swatch color={stat.swatchColor} /> : null}
 						{stat.valueHelpTarget === "prefix" ? (
 							<UITooltip content={stat.valueHelp} position="top" align="center">

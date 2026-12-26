@@ -58,7 +58,6 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 		setDataVariant,
 		setters,
 		targetTechLevel,
-		worldAge,
 		numPoints,
 		numPlates,
 		jitter,
@@ -163,7 +162,8 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 	const currentParams = useMemo<GenerationParams>(
 		() => ({
 			seed,
-			worldAge,
+			worldAge:
+				mainWorldSystemBody?.tectonicType ?? DEFAULT_WORLD_PARAMS.worldAge,
 			numPoints,
 			numPlates,
 			landDistribution,
@@ -213,7 +213,7 @@ export function useWorldGeneration(input: WorldGenerationInput) {
 		}),
 		[
 			seed,
-			worldAge,
+			mainWorldSystemBody?.tectonicType,
 			numPoints,
 			numPlates,
 			landDistribution,

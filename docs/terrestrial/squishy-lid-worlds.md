@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `squishyLid` makes a world whose crust is one warm, soft lid. It stretches and folds instead of breaking into plates: wide rifts cross each other on the sea floor, squeezed ground piles up into long plateaus, and hot blobs under the lid leave huge rings. The setting is the fifth choice of the switch in the Generate panel, **Squishy Lid**.
+`GenesisParams.worldAge` set to `squishyLid` makes a world whose crust is one warm, soft lid. It stretches and folds instead of breaking into plates: wide rifts cross each other on the sea floor, squeezed ground piles up into long plateaus, and hot blobs under the lid leave huge rings. It is the type **Squishy Lid** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md), [young](young-worlds.md), [drip-and-plume](drip-and-plume-worlds.md) and [stagnant lid](stagnant-lid-worlds.md) worlds are not changed by any of this.
 

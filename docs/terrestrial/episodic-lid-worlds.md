@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `episodicLid` makes a world whose plates start and stop. Some edges look like those of a plate world: a trench, a mountain front, an arc of islands. They come and go along their length and end in open sea, and the rest of the crust is one still lid with a few early continents. The setting is the seventh choice of the switch in the Generate panel, **Episodic Mobile Lid**.
+`GenesisParams.worldAge` set to `episodicLid` makes a world whose plates start and stop. Some edges look like those of a plate world: a trench, a mountain front, an arc of islands. They come and go along their length and end in open sea, and the rest of the crust is one still lid with a few early continents. It is the type **Episodic Mobile Lid** on the Seismology line of the planet card; see [tectonic types](../celestial/tectonic-types.md).
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md), [young](young-worlds.md), [drip-and-plume](drip-and-plume-worlds.md), [stagnant lid](stagnant-lid-worlds.md), [squishy lid](squishy-lid-worlds.md) and [deformable lid](deformable-lid-worlds.md) worlds are not changed by any of this.
 
