@@ -9,6 +9,7 @@ const ROCK = ROCKS.code
 const KEEP_WEIGHT: Record<number, number> = {
 	[ROCK.shield]: C.craterKeepOldCraton,
 	[ROCK.greenstone]: C.craterKeepOldCraton,
+	[ROCK.anorthosite]: C.craterKeepOldCraton,
 	[ROCK.gneiss]: C.craterKeepOldCraton,
 	[ROCK.granite]: C.craterKeepOldCraton,
 	[ROCK.sandstone]: 1,

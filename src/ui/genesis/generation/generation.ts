@@ -264,6 +264,7 @@ export function generateWorld({
 			: currentParams.tideLock
 	const params = {
 		seed: overrideSeed,
+		worldAge: overrides?.worldAge ?? currentParams.worldAge,
 		numPoints: overrides?.numPoints ?? currentParams.numPoints,
 		numPlates: overrides?.numPlates ?? currentParams.numPlates,
 		landDistribution:

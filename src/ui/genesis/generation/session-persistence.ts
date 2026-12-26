@@ -4,6 +4,7 @@ import type {
 	SolarSystemState,
 	SystemBody,
 } from "@/model/celestial/system/types"
+import type { WorldAge } from "@/model/pipelines/types"
 import { GENERATION_SESSION_STORAGE_KEY } from "@/ui/genesis/generation/defaults"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay"
 
@@ -16,6 +17,8 @@ const VALID_MAIN_WORLD_MODES = new Set<MainWorldMode>([
 	"procedural",
 	"temperate-native",
 ])
+
+const VALID_WORLD_AGES = new Set<WorldAge>(["mature", "young"])
 
 /** Present only when this system was opened from galaxy mode (see
  * GenesisView's handleOpenGalaxySystem) -- its presence is what lets the
@@ -35,6 +38,8 @@ interface GenerationSessionSnapshot {
 	 * -- treated as "earth-clone" (the pre-existing default) wherever it's
 	 * read, so old sessions keep restoring exactly as they did before. */
 	mainWorldMode?: MainWorldMode
+	// [JUSTIFICATION] Absent from snapshots saved before this field existed.
+	worldAge?: WorldAge
 }
 
 type StoredGenerationSession = {
@@ -219,7 +224,9 @@ function isGenerationSessionSnapshot(
 		isFocusTarget(candidate.currentFocus) &&
 		typeof candidate.generationPanelOpen === "boolean" &&
 		(candidate.mainWorldMode === undefined ||
-			VALID_MAIN_WORLD_MODES.has(candidate.mainWorldMode as MainWorldMode))
+			VALID_MAIN_WORLD_MODES.has(candidate.mainWorldMode as MainWorldMode)) &&
+		(candidate.worldAge === undefined ||
+			VALID_WORLD_AGES.has(candidate.worldAge as WorldAge))
 	)
 }
 

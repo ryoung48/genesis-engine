@@ -229,7 +229,8 @@ function lift({
 	const base = new Float32Array(n)
 	for (let r = 0; r < n; r++) {
 		const c = cellOfRegion[r]
-		if (crust.volcType[c] !== CRUST.VOLCANIC.LIP) continue
+		if (crust.volcType[c] !== CRUST.VOLCANIC.LIP || !crust.volcSource[c])
+			continue
 		const pile = Math.min(
 			P.lipMaxPileKm,
 			Math.max(0, crust.volcKm[c] - crust.volcWornKm[c]),

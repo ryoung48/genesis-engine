@@ -47,6 +47,7 @@ function scores({ crust, seed }: BasementScoresParams): BasementScores {
 	const n = crust.numCells
 	const score = new Float32Array(COUNT * n)
 	const greenShare = new Float32Array(n)
+	const anorthosite = new Uint8Array(n)
 	const suture = new Float32Array(n)
 	const lavaCap = new Float32Array(n)
 	const rising = new Float32Array(n)
@@ -79,6 +80,11 @@ function scores({ crust, seed }: BasementScoresParams): BasementScores {
 		const terrane = crust.terrane[c]
 		if (type === CRUST.TYPE.CRATON && !belt) {
 			score[base + KINDS.shield] = 1
+			if (geo & GEO.ANORTHOSITE) {
+				anorthosite[c] = 1
+				greenShare[c] = C.anorthositeGreenstone
+				continue
+			}
 			const share = HASH.unit({ seed, channel: terrane, salt: 1 })
 			greenShare[c] =
 				(C.greenstoneShare[0] +
@@ -143,7 +149,7 @@ function scores({ crust, seed }: BasementScoresParams): BasementScores {
 		}
 		metamorphic(1, C.beltGranite)
 	}
-	return { score, greenShare, suture, lavaCap, rising, land }
+	return { score, greenShare, anorthosite, suture, lavaCap, rising, land }
 }
 
 export const BASEMENT = { kinds: KINDS, count: COUNT, scores }

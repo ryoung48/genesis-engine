@@ -115,6 +115,7 @@ const FORMULAS: Record<HostTerm, (s: RockShares) => number> = {
 			"gneiss",
 			"shield",
 			"greenstone",
+			"anorthosite",
 			"basalt",
 			"volcanic",
 			"ophiolite",

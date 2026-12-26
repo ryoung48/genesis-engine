@@ -43,11 +43,12 @@ describe("rocks and soil on a generated world", () => {
 			if (rock[r] === ROCKS.code.young) seen.add(youngKind[r])
 			else expect(youngKind[r]).toBe(0)
 		}
-		const kinds = ROCKS.kinds.filter((k) => k !== "sea")
+		const kinds = ROCKS.kinds.filter((k) => k !== "sea" && k !== "anorthosite")
 		for (const kind of kinds)
 			expect((counts.get(ROCKS.code[kind]) ?? 0) / land, kind).toBeGreaterThan(
 				MIN_KIND_SHARE,
 			)
+		expect(counts.has(ROCKS.code.anorthosite)).toBe(false)
 		expect(seen.has(ROCKS.youngCode.river)).toBe(true)
 	})
 

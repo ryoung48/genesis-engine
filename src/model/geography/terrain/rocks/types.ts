@@ -20,6 +20,7 @@ export type RockKind =
 	| "shield"
 	| "greenstone"
 	| "ophiolite"
+	| "anorthosite"
 
 export type YoungKind = "none" | "river" | "loess" | "till" | "erg"
 

@@ -8,6 +8,7 @@ export interface BasementScoresParams {
 export interface BasementScores {
 	score: Float32Array
 	greenShare: Float32Array
+	anorthosite: Uint8Array
 	suture: Float32Array
 	lavaCap: Float32Array
 	rising: Float32Array

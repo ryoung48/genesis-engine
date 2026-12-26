@@ -65,6 +65,7 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 
 ## Terrain
 
+- [Young worlds](young-worlds.md): the world age setting, with cratered highlands and shallow seas in place of plates
 - [Rivers and lakes, terminal salt lakes and pans](rivers-and-lakes.md)
 - [Rocks and soil](rocks-and-soil.md)
 - [Shoreline](shoreline.md)

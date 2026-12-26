@@ -6,7 +6,7 @@ Display only. Nothing here changes the history simulation, elevation or hazards 
 
 ## History
 
-`world.volcanism.eruptions` lists every VEI 4 or larger eruption inside its class window (VEI 4 10 years, VEI 5 100, VEI 6 500, VEI 7 2,000, VEI 8 20,000), sorted by `years` (years before the present). One entry is `{ volcano, region, setting, supervolcano, years, vei }`: `volcano` is the site index in `presentTectonics.sites`, `region` the primary vent's mesh region, `setting` one of `arc`, `andean`, `hotspot` (oceanic), `continentalHotspot`. Volcanoes are the active sites (arc and Andean cones, hotspot volcanoes under 2 Myr, and land hotspots); satellite vents are part of their site. Earth imports store an empty list. There are no future eruptions: nothing is stored or shown about the next one.
+`world.volcanism.eruptions` lists every VEI 4 or larger eruption inside its class window (VEI 4 10 years, VEI 5 100, VEI 6 500, VEI 7 2,000, VEI 8 20,000), sorted by `years` (years before the present). One entry is `{ volcano, region, setting, supervolcano, years, vei }`: `volcano` is the site index in `presentTectonics.sites`, `region` the primary vent's mesh region, `setting` one of `arc`, `andean`, `hotspot` (oceanic), `continentalHotspot`, `rift` ([young worlds](young-worlds.md) only). Volcanoes are the active sites (arc and Andean cones, hotspot volcanoes under 2 Myr, and land hotspots); satellite vents are part of their site. Earth imports store an empty list. There are no future eruptions: nothing is stored or shown about the next one.
 
 ## Rates and draws
 

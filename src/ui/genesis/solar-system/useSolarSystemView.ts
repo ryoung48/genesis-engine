@@ -162,6 +162,8 @@ export function useSolarSystemView(input: SolarSystemViewInput) {
 		starSubtype,
 		mainWorldMode,
 		setMainWorldMode,
+		worldAge,
+		setWorldAge,
 		starName,
 		namesEnabled,
 		seed,
@@ -479,6 +481,7 @@ export function useSolarSystemView(input: SolarSystemViewInput) {
 					snapshotSeed !== seed
 				setSolarSystem(snapshot.solarSystem)
 				if (snapshot.mainWorldMode) setMainWorldMode(snapshot.mainWorldMode)
+				if (snapshot.worldAge) setWorldAge(snapshot.worldAge)
 				setSolarSystemViewActive(snapshot.solarSystemViewActive)
 				setGenerationPanelOpen(snapshot.generationPanelOpen)
 				setCurrentFocus(snapshot.currentFocus)
@@ -555,6 +558,7 @@ export function useSolarSystemView(input: SolarSystemViewInput) {
 				currentFocus,
 				generationPanelOpen,
 				mainWorldMode,
+				worldAge,
 			},
 			sessionNamespace,
 		).catch((error) => {
@@ -570,6 +574,7 @@ export function useSolarSystemView(input: SolarSystemViewInput) {
 		solarSystemViewActive,
 		solarSystem,
 		mainWorldMode,
+		worldAge,
 		sessionNamespace,
 	])
 	// Finds the main world wherever it lives -- a top-level SystemBody, or

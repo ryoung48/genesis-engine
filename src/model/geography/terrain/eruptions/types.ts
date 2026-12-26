@@ -1,4 +1,9 @@
-export type VolcanoSetting = "arc" | "andean" | "hotspot" | "continentalHotspot"
+export type VolcanoSetting =
+	| "arc"
+	| "andean"
+	| "hotspot"
+	| "continentalHotspot"
+	| "rift"
 
 export interface Eruption {
 	volcano: number

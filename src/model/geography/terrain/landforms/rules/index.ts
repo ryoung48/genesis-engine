@@ -31,6 +31,7 @@ const HARD_ROCK = new Set([
 	ROCK.slate,
 	ROCK.shield,
 	ROCK.greenstone,
+	ROCK.anorthosite,
 	ROCK.basalt,
 	ROCK.volcanic,
 	ROCK.ophiolite,
