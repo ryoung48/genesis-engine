@@ -28,6 +28,7 @@ const VALID_WORLD_AGES = new Set<WorldAge>([
 	"episodicLid",
 	"sluggishLid",
 	"distributed",
+	"earlyPlates",
 ])
 
 /** Present only when this system was opened from galaxy mode (see

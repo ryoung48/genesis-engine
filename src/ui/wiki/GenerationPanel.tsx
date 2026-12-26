@@ -392,6 +392,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"Many small plates: long, curving island arcs that link up around them, continents with one great mountain knot, and land pulled apart into parallel strips.",
 								},
+								{
+									value: "earlyPlates",
+									label: "Early Plate Tectonics",
+									title:
+										"The first true plates: long, bowed trenches, broad but low mountain belts along the coasts, thin ranges where lands have met, wide seas behind the island arcs and drowned coasts.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}

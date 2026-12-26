@@ -26,7 +26,7 @@ Each kind has its own strengths in its config, under `texture`. Episodic mobile 
 | [Drip and plume](drip-and-plume-worlds.md) | 300 to 1,200 | 3.2 | 1.3 | 1.8 km | 50% |
 | [Young](young-worlds.md) | 300 to 1,000 | 1.3 | none | 2 km | 35% |
 
-[Distributed deformation](distributed-deformation-worlds.md) worlds use the same fields with a coast rule of their own. [Deformable lid](deformable-lid-worlds.md) worlds have none, because it would break up their swirls.
+[Distributed deformation](distributed-deformation-worlds.md) and [early plate tectonics](early-plates-worlds.md) worlds use the same fields with coast rules of their own. [Deformable lid](deformable-lid-worlds.md) worlds have none, because it would break up their swirls.
 
 ## Measurements
 

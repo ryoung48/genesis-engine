@@ -39,8 +39,3 @@ export interface DistributedGround {
 	rangeOf: Int16Array
 	vents: EpisodicVent[]
 }
-
-export interface PuddlesParams {
-	mesh: SphereMesh
-	heightKm: Float32Array
-}

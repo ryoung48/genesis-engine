@@ -3,6 +3,7 @@ import type { Strand } from "@/model/geography/distributed/bodies/types"
 import { DISTRIBUTED_CONFIG } from "@/model/geography/distributed/distributed-config"
 import type {
 	ArcIsle,
+	ArcLine,
 	ArcPiece,
 	CutArcs,
 	CutParams,
@@ -28,9 +29,13 @@ const ARC_SALT = 0xd301
 const SLIVER_SALT = 0xd302
 const RAD = Math.PI / 180
 
-function cut({ mesh, arcs, inlandKm }: CutParams): CutArcs {
+function cut<Line extends ArcLine>({
+	mesh,
+	arcs,
+	inlandKm,
+}: CutParams<Line>): CutArcs<Line> {
 	const nearest = DISCS.nearest(mesh)
-	const pieces: ArcPiece[] = []
+	const pieces: ArcPiece<Line>[] = []
 	const buried: Track[] = []
 	for (const arc of arcs) {
 		const under = arc.track.points.map(
@@ -98,6 +103,7 @@ function plan({ mesh, seed, inlandKm, pieces, shape }: PlanIslesParams): Isles {
 					longKm,
 					halfKm,
 					offKm,
+					slant: 0,
 					bow: A.bow * (2 * arcRng() - 1),
 					topKm: draw(A.topKm),
 				})
@@ -228,7 +234,10 @@ function field({ mesh, pieces, isles }: FieldParams): IsleField {
 			const u = (alongKm[r] - isle.alongKm) / (0.5 * isle.longKm)
 			if (Math.abs(u) > 4 || acrossKm[r] === Infinity) continue
 			const v =
-				(acrossKm[r] - isle.offKm - isle.bow * isle.halfKm * (u * u * 2 - 1)) /
+				(acrossKm[r] -
+					isle.offKm -
+					isle.slant * (alongKm[r] - isle.alongKm) -
+					isle.bow * isle.halfKm * (u * u * 2 - 1)) /
 				isle.halfKm
 			const q = Math.hypot(u, v)
 			const inland =

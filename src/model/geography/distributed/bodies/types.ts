@@ -121,18 +121,30 @@ export interface BrokenParams {
 	sizeKm: number
 }
 
+type Spotted = Pick<Land, "spots">
+
 export interface GapParams {
-	body: Land
-	bodies: Land[]
+	body: Spotted
+	bodies: Spotted[]
 }
 
 export interface CoveredParams {
-	body: Land
+	body: Spotted
 	spots: Vec3[]
+}
+
+export interface WeighParams {
+	seed: number
+	shape: LandShape
 }
 
 export interface PlanBodiesParams {
 	seed: number
 	shape: LandShape
 	arcs: Arc[]
+}
+
+export interface BodyWeights {
+	weights: number[]
+	total: number
 }

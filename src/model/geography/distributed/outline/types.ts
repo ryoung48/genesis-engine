@@ -15,7 +15,7 @@ export interface FrameStrandParams {
 }
 
 export interface FramedBody {
-	body: Body
+	body: Pick<Body, "weight" | "sizeKm">
 	strands: FramedStrand[]
 	limitKm: Float32Array
 }

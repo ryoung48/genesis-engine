@@ -2,6 +2,8 @@ import type {
 	AlongParams,
 	BesideParams,
 	Body,
+	BodySpot,
+	BodyWeights,
 	BrokenParams,
 	CoveredParams,
 	CurledParams,
@@ -19,6 +21,7 @@ import type {
 	StripsParams,
 	TurnParams,
 	ValuesParams,
+	WeighParams,
 } from "@/model/geography/distributed/bodies/types"
 import { DISTRIBUTED_CONFIG } from "@/model/geography/distributed/distributed-config"
 import { PLATE_CURVES } from "@/model/geography/distributed/lines"
@@ -297,6 +300,20 @@ function drawStrips({ rng, spine, hand, sizeKm }: StripsParams): Strand[] {
 	]
 }
 
+function spotsOf(strands: Strand[]): BodySpot[] {
+	return strands.flatMap(({ track, halfKm }) =>
+		track.points
+			.map(({ at }, i) => ({
+				at,
+				halfKm: valueAt({
+					values: halfKm,
+					at: i / (track.points.length - 1),
+				}),
+			}))
+			.filter((_, i) => i % STRIDE === 0),
+	)
+}
+
 function drawLand(params: SpineParams): Land {
 	const { rng, front, way, sizeKm, weight } = params
 	const hand = way * front.side
@@ -333,17 +350,7 @@ function drawLand(params: SpineParams): Land {
 		lobe,
 		spur,
 		strands,
-		spots: strands.flatMap(({ track, halfKm }) =>
-			track.points
-				.map(({ at }, i) => ({
-					at,
-					halfKm: valueAt({
-						values: halfKm,
-						at: i / (track.points.length - 1),
-					}),
-				}))
-				.filter((_, i) => i % STRIDE === 0),
-		),
+		spots: spotsOf(strands),
 	}
 }
 
@@ -485,12 +492,8 @@ function coveredKm({ body, spots }: CoveredParams): number {
 	)
 }
 
-function plan({ seed, shape, arcs }: PlanBodiesParams): Body[] {
-	const { landCoverage, landDistribution, continentSizeVariety } = shape
-	const scarceKm2 =
-		4 * Math.PI * SWELLS.earthKm ** 2 * Math.min(landCoverage, 1 - landCoverage)
-	if (scarceKm2 <= 0) return []
-	const side = landCoverage > 0.5 ? -1 : 1
+function weigh({ seed, shape }: WeighParams): BodyWeights {
+	const { landDistribution, continentSizeVariety } = shape
 	const count = Math.round(1 + landDistribution * (B.most - 1))
 	const jitter = RNG.makeRng((seed ^ SIZE_SALT) >>> 0)
 	const weights = Array.from(
@@ -499,7 +502,16 @@ function plan({ seed, shape, arcs }: PlanBodiesParams): Body[] {
 			B.sizeSpan ** (-continentSizeVariety * (i / Math.max(1, count - 1))) *
 			(1 + B.sizeJitter * (2 * jitter() - 1)),
 	)
-	const total = weights.reduce((sum, weight) => sum + weight, 0)
+	return { weights, total: weights.reduce((sum, weight) => sum + weight, 0) }
+}
+
+function plan({ seed, shape, arcs }: PlanBodiesParams): Body[] {
+	const { landCoverage, landDistribution } = shape
+	const scarceKm2 =
+		4 * Math.PI * SWELLS.earthKm ** 2 * Math.min(landCoverage, 1 - landCoverage)
+	if (scarceKm2 <= 0) return []
+	const side = landCoverage > 0.5 ? -1 : 1
+	const { weights, total } = weigh({ seed, shape })
 	const wantedKm = MATH.within({ range: B.apartKm, at: landDistribution })
 	const arcSpots = arcs.map(({ track }) =>
 		track.points.filter((_, step) => step % STRIDE === 0).map(({ at }) => at),
@@ -559,4 +571,12 @@ function plan({ seed, shape, arcs }: PlanBodiesParams): Body[] {
 	return bodies
 }
 
-export const DISTRIBUTED_BODIES = { plan, valueAt, offset }
+export const DISTRIBUTED_BODIES = {
+	plan,
+	valueAt,
+	offset,
+	spotsOf,
+	weigh,
+	gapKm,
+	coveredKm,
+}
