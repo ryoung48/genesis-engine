@@ -36,6 +36,7 @@ const LABEL: Record<LandformType, string> = {
 	mountainGlacier: "Glacier",
 	trench: "Ocean trench",
 	impactCrater: "Impact crater",
+	lavaLake: "Lava lake",
 }
 
 export function buildLandformBadges({

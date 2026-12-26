@@ -77,6 +77,10 @@ function scores({ crust, seed }: BasementScoresParams): BasementScores {
 			score[base + KINDS.basalt] = 1
 			continue
 		}
+		if (volc === CRUST.VOLCANIC.ASH) {
+			score[base + KINDS.volcanic] = 1
+			continue
+		}
 		const terrane = crust.terrane[c]
 		if (type === CRUST.TYPE.CRATON && !belt) {
 			score[base + KINDS.shield] = 1

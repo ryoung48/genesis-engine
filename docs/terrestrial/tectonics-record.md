@@ -77,6 +77,7 @@ A new kind spreads `LID_SEDIMENT_CONFIG.still` into its config and overrides wha
 | Sluggish Lid | 2.2 | 2.4 | 2.5 | 2.4 | 180 | 0 | 1 | 5 | 200 |
 | Distributed Deformation | 1 | 1.6 | 2.5 | 1.8 | 90 | 0 | 1 | 8 | 80 |
 | Early Plate Tectonics | 2.2 | 2.8 | 3.5 | 3 | 200 | 0 | 1 | 10 | its own dates |
+| Heat Pipes | 0.8 | 0.8 | 0 | 1.5 | 40 | 0 | 0.5 | 0 | never quiet |
 
 "Limestone" scales the carbonate in every layer. On the drawn kinds it also comes in patches about 800 km across, and land under 1.5 million km² gets cover in proportion to its size, so a small volcanic island is not wrapped in limestone. "Drift" is how far the climate belts of the younger layers may stray from today's. It is 0 where the ground never moved.
 

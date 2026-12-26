@@ -1,7 +1,7 @@
+import type { DomeForm, RaisedDomes } from "@/model/geography/lid/domes/types"
 import type { Island } from "@/model/geography/lid/islands/types"
-import type { LandShape, WaveField } from "@/model/geography/lid/swells/types"
+import type { LandShape } from "@/model/geography/lid/swells/types"
 import type { SphereMesh } from "@/model/mesh/types"
-import type { Vec3 } from "@/model/shared/math/vec3/types"
 
 export interface UplandsParams extends LandShape {
 	mesh: SphereMesh
@@ -10,12 +10,7 @@ export interface UplandsParams extends LandShape {
 	maxElevKm: number
 }
 
-export interface Dome {
-	at: Vec3
-	axis: Vec3
-	stretch: number
-	reachKm: number
-	peakKm: number
+export interface Dome extends DomeForm {
 	island: boolean
 }
 
@@ -26,19 +21,6 @@ export interface PlaceDomesParams {
 	landCoverage: number
 	landDistribution: number
 	islands: Island[]
-}
-
-export interface RaiseDomesParams {
-	mesh: SphereMesh
-	domes: Dome[]
-	inlandKm: Float32Array
-	relief: WaveField
-	rough: number
-}
-
-export interface RaisedDomes {
-	liftKm: Float32Array
-	domeOf: Int16Array
 }
 
 export interface Uplands extends RaisedDomes {

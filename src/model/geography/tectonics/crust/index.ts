@@ -40,7 +40,7 @@ const FLAG = {
 	LIP: 16,
 } as const
 
-const VOLCANIC = { NONE: 0, TRACK: 1, LIP: 2 } as const
+const VOLCANIC = { NONE: 0, TRACK: 1, LIP: 2, ASH: 3 } as const
 
 const GEO = {
 	WAS_ARC: 1,

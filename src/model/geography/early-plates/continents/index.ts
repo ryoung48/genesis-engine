@@ -1,5 +1,6 @@
 import { DISTRIBUTED_BODIES } from "@/model/geography/distributed/bodies"
 import type { BodySpot } from "@/model/geography/distributed/bodies/types"
+import { DISTRIBUTED_CONFIG } from "@/model/geography/distributed/distributed-config"
 import { CHAINS } from "@/model/geography/early-plates/chains"
 import type { Leg } from "@/model/geography/early-plates/chains/types"
 import type {
@@ -292,7 +293,11 @@ function plan({ seed, shape }: PlanContinentsParams): Layout {
 	const placed: Layout = { continents: [], chains: [] }
 	if (scarceKm2 <= 0) return placed
 	const seas = landCoverage > 0.5
-	const { weights, total } = DISTRIBUTED_BODIES.weigh({ seed, shape })
+	const { weights, total } = DISTRIBUTED_BODIES.weigh({
+		seed,
+		shape,
+		spread: DISTRIBUTED_CONFIG.bodies,
+	})
 	const rng = RNG.makeRng((seed ^ GROUP_SALT) >>> 0)
 	const groups = grouped({
 		rng,

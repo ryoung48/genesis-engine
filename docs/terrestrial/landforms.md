@@ -48,6 +48,7 @@ All thresholds are design choices unless a source is named. Spacing is great-cir
 | Glacier | Glaciated land at least 1.5 km high, in an ice body of at most 400 cells (so ice sheets are left out) | 2 | 800 | 15 |
 | Ocean trench | Ocean in the trench feature, marked at its deepest cell | 3 | 1500 | 10 |
 | Impact crater | A crater at least 5 km across, ranked by diameter (see below) | 1 | 300 | 12 |
+| Lava lake | Land in the lava lake feature. Only [heat pipe worlds](heat-pipe-worlds.md) have any | 3 | 1500 | 5 |
 
 ## Markers and the topography class
 

@@ -645,6 +645,23 @@ const rules: LandformRule[] = [
 					context.craterKm[r] >= C.craterMinMarkerKm ? context.craterKm[r] : 0,
 			}),
 	},
+	{
+		type: "lavaLake",
+		group: "mountain",
+		minCells: 3,
+		maxCells: Number.POSITIVE_INFINITY,
+		spacingKm: 1500,
+		maxCount: 5,
+		score: (context) =>
+			perRegion({
+				context,
+				fn: (r) =>
+					context.isLand[r] &&
+					(context.featureMask[r] & bit(FEATURE.LAVA_LAKE)) !== 0
+						? 1
+						: 0,
+			}),
+	},
 ]
 
 export const LANDFORM_RULES = { rules }
