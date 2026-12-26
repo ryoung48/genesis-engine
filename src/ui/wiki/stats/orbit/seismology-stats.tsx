@@ -37,7 +37,9 @@ export function buildSeismologyStats({
 			label: "Seismology",
 			swatchColor: seismologyColor(seismology.regime),
 			valuePrefix: seismology.totalHeating.toFixed(3),
-			value: `· ${formatClassificationLabel(seismology.regime)}${tectonicType ? " ·" : ""}`,
+			value: tectonicType
+				? "·"
+				: `· ${formatClassificationLabel(seismology.regime)}`,
 			valueHelp: (
 				<div className="space-y-3">
 					<ContributionTooltipContent

@@ -2,7 +2,7 @@
 
 Scope: `:galaxy` for which body gets which type; the ground each type makes is terrain generation.
 
-Every planet and moon with solid ground has a tectonic type: how its crust moves, or fails to, as the inside cools. It is shown on the **Seismology** line of the body's card, after the heat number and its regime, with a short description as a tooltip (hover, keyboard focus or tap). The texts are in `src/ui/wiki/stats/orbit/tectonic-types.ts`.
+Every planet and moon with solid ground has a tectonic type: how its crust moves, or fails to, as the inside cools. It is shown on the **Seismology** line of the body's card, after the heat number, with a short description as a tooltip (hover, keyboard focus or tap). Bodies without a type show their heat regime there instead (dead, low, active or extreme); on every body the colored dot shows the regime. The texts are in `src/ui/wiki/stats/orbit/tectonic-types.ts`.
 
 The twelve types are those the terrain generator can draw: [Mature Plate Tectonics](../terrestrial/tectonics.md), [Early Plate Tectonics](../terrestrial/early-plates-worlds.md), [Episodic Mobile Lid](../terrestrial/episodic-lid-worlds.md), [Sluggish Lid](../terrestrial/sluggish-lid-worlds.md), [Ridge-Only Sluggish Lid](../terrestrial/ridge-only-worlds.md), [Distributed Deformation](../terrestrial/distributed-deformation-worlds.md), [Squishy Lid](../terrestrial/squishy-lid-worlds.md), [Deformable Lid](../terrestrial/deformable-lid-worlds.md), [Drip and Plume](../terrestrial/drip-and-plume-worlds.md), [Heat Pipes](../terrestrial/heat-pipe-worlds.md), [Stagnant Lid](../terrestrial/stagnant-lid-worlds.md) and [Young World](../terrestrial/young-worlds.md).
 
