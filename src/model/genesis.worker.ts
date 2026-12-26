@@ -59,6 +59,18 @@ function getProgressLabel(label: string): string {
 			return "Distance fields"
 		case "peak-compression":
 			return "Peak compression"
+		case "highlands":
+			return "Highlands"
+		case "uplands":
+			return "Volcanic highlands"
+		case "bulges":
+			return "Volcanic bulges"
+		case "cracks":
+			return "Rifts and valleys"
+		case "rift-belt":
+			return "Rift belt"
+		case "impact-plan":
+			return "Impacts"
 		case "post-pipeline":
 		case "import:post-pipeline":
 			return "World features"

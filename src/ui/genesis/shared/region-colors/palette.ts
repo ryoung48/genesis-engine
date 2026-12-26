@@ -100,6 +100,19 @@ export const TERRAIN_FEATURE_COLORS: Record<number, [number, number, number]> =
 			0.55, 0.2, 0.75,
 		],
 		[TERRAIN_FEATURES.genesisTerrainFeature.HOTSPOT_VOLCANO]: [1, 0.5, 0],
+		[TERRAIN_FEATURES.genesisTerrainFeature.EXPANSION_RIDGE]: [
+			0.86, 0.36, 0.16,
+		],
+		[TERRAIN_FEATURES.genesisTerrainFeature.IMPACT_CRATER]: [0.35, 0.3, 0.42],
+		[TERRAIN_FEATURES.genesisTerrainFeature.ANORTHOSITE_HIGHLAND]: [
+			0.86, 0.82, 0.72,
+		],
+		[TERRAIN_FEATURES.genesisTerrainFeature.VOLCANIC_HIGHLAND]: [
+			0.62, 0.34, 0.2,
+		],
+		[TERRAIN_FEATURES.genesisTerrainFeature.CORONA]: [0.3, 0.62, 0.6],
+		[TERRAIN_FEATURES.genesisTerrainFeature.VALLEY_NETWORK]: [0.36, 0.5, 0.72],
+		[TERRAIN_FEATURES.genesisTerrainFeature.LAVA_LAKE]: [0.95, 0.14, 0.05],
 	}
 
 export const TOPOGRAPHY_COLORS: Record<number, [number, number, number]> = {
@@ -134,6 +147,7 @@ export const ROCK_COLORS: Record<RockKind, [number, number, number]> = {
 	gneiss: rgb255(70, 140, 112),
 	shield: rgb255(212, 150, 164),
 	greenstone: rgb255(52, 112, 84),
+	anorthosite: rgb255(222, 216, 204),
 	ophiolite: rgb255(44, 98, 112),
 }
 

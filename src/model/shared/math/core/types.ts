@@ -44,3 +44,8 @@ export interface MaskedRanksParams {
 	values: Float32Array
 	mask: Uint8Array
 }
+
+export interface WithinParams {
+	range: readonly [number, number]
+	at: number
+}

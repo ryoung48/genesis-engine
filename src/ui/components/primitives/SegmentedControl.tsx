@@ -76,7 +76,9 @@ export function SegmentedControl<T extends string>({
 			)}
 			style={
 				fullWidth
-					? { gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }
+					? {
+							gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
+						}
 					: undefined
 			}
 		>

@@ -1,4 +1,5 @@
 ﻿import type { MoonBody } from "@/model/celestial/moons/types"
+import { PLANET } from "@/model/celestial/planet"
 import type { MainWorldMode } from "@/model/celestial/system/generation/types"
 import type {
 	SolarSystemState,
@@ -223,6 +224,25 @@ function isGenerationSessionSnapshot(
 	)
 }
 
+// Sessions saved before bodies carried a type had a mature main world, so it
+// keeps that and only its neighbours are given one.
+function withTectonicTypes(solarSystem: SolarSystemState): SolarSystemState {
+	return {
+		...solarSystem,
+		orbits: PLANET.assignTectonicTypes({
+			bodies: solarSystem.orbits.map((body) => ({
+				...body,
+				moons: body.moons.map((moon) =>
+					moon.isMainWorld
+						? { ...moon, tectonicType: moon.tectonicType ?? "mature" }
+						: moon,
+				),
+			})),
+			starAgeGyr: solarSystem.star.ageGyr,
+		}),
+	}
+}
+
 function parseStoredGenerationSession(
 	stored: string,
 ): GenerationSessionSnapshot | null {
@@ -230,7 +250,10 @@ function parseStoredGenerationSession(
 	if (parsed.version !== 5 || !isGenerationSessionSnapshot(parsed.snapshot)) {
 		return null
 	}
-	return parsed.snapshot
+	return {
+		...parsed.snapshot,
+		solarSystem: withTectonicTypes(parsed.snapshot.solarSystem),
+	}
 }
 
 /** Distinguishes independent solar-system-view instances (e.g. the

@@ -19,6 +19,7 @@ import { LIGHT } from "@/model/celestial/planet/light"
 import { MAGNETIC_FIELD } from "@/model/celestial/planet/magnetic-field"
 import { HEATING } from "@/model/celestial/planet/seismology/heating"
 import { RECLASSIFY } from "@/model/celestial/planet/seismology/reclassify"
+import { TECTONIC_TYPE } from "@/model/celestial/planet/seismology/tectonic-type"
 import type {
 	DescribeBodyInput,
 	DescribeCloudCoverInput,
@@ -598,7 +599,7 @@ function describeMoon({
 
 function applySystemSeismology(params: SystemSeismologyInput): SystemBody[] {
 	const { starAgeGyr, starLuminositySol } = params
-	return settleSystem({ ...params, withTrace: true }).map(
+	const bodies = settleSystem({ ...params, withTrace: true }).map(
 		({ body, settled, moons }) =>
 			describeBody({
 				body,
@@ -616,9 +617,11 @@ function applySystemSeismology(params: SystemSeismologyInput): SystemBody[] {
 				starLuminositySol,
 			}),
 	)
+	return TECTONIC_TYPE.assign({ bodies, starAgeGyr })
 }
 
 export const SEISMOLOGY = {
+	assignTectonicTypes: TECTONIC_TYPE.assign,
 	applySystemSeismology,
 	settleBody,
 	settleSystem,

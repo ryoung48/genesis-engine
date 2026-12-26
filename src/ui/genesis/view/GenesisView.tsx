@@ -626,6 +626,7 @@ export const GenesisView: React.FC<{
 		setSeaLevel,
 		setSolarSystem,
 		setSpectralClass,
+		setTectonicType,
 		setStarSubtype,
 		setStarAgeGyr,
 		starAgeGyr,
@@ -2463,6 +2464,7 @@ export const GenesisView: React.FC<{
 						planetRadiusKm={planetRadiusKm}
 						generatedMoons={displayMoons}
 						planetSliders={planetSliders}
+						setTectonicType={setTectonicType}
 						numPoints={numPoints}
 						setNumPoints={setNumPoints}
 						terrainSliders={terrainSliders}

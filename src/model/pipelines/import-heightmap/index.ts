@@ -294,6 +294,7 @@ function importGenesisWorld({
 	// Build GenesisParams from ImportParams
 	const genesisParams: GenesisParams = {
 		seed: params.seed,
+		worldAge: "mature",
 		tideLock: params.tideLock ?? null,
 		moons: params.moons,
 		numPoints: params.numPoints,
