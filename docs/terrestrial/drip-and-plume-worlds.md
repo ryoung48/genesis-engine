@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `dripPlume` makes a world whose crust is one unbroken lid. Hot plumes raise volcanic highlands from below, and cold drips pull patches of the sea floor down. The setting is the third choice of the **Mature Plates / Young World / Drip and Plume / [Stagnant Lid](stagnant-lid-worlds.md) / [Squishy Lid](squishy-lid-worlds.md) / [Deformable Lid](deformable-lid-worlds.md) / [Episodic Mobile Lid](episodic-lid-worlds.md) / [Sluggish Lid](sluggish-lid-worlds.md)** switch in the Generate panel.
+`GenesisParams.worldAge` set to `dripPlume` makes a world whose crust is one unbroken lid. Hot plumes raise volcanic highlands from below, and cold drips pull patches of the sea floor down. The setting is the third choice of the **Mature Plates / Young World / Drip and Plume / [Stagnant Lid](stagnant-lid-worlds.md) / [Squishy Lid](squishy-lid-worlds.md) / [Deformable Lid](deformable-lid-worlds.md) / [Episodic Mobile Lid](episodic-lid-worlds.md) / [Sluggish Lid](sluggish-lid-worlds.md) / [Distributed Deformation](distributed-deformation-worlds.md)** switch in the Generate panel.
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md) and [young](young-worlds.md) worlds are not changed by any of this.
 

@@ -1,3 +1,8 @@
+import type { EpisodicVent } from "@/model/geography/episodic-lid/vents/types"
+import type {
+	Track,
+	TrackFrame,
+} from "@/model/geography/squishy-lid/tracks/types"
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
 import type { PlateMotion } from "@/model/geography/tectonics/plate-motion/types"
 import type {
@@ -33,6 +38,42 @@ export interface RiftBoundaryParams {
 	mesh: SphereMesh
 	elevation: Float32Array
 	stress: Float32Array
+}
+
+export interface PlateEdgeLine extends TrackFrame {
+	track: Track
+}
+
+export interface EdgeSetting {
+	line: PlateEdgeLine
+	type: number
+	stress: number
+	ashore: boolean
+}
+
+export interface EdgeBoundaryParams {
+	mesh: SphereMesh
+	elevation: Float32Array
+	settings: EdgeSetting[]
+	edgeKm: Float64Array
+	inlandKm: Float32Array
+	liftKm: Float32Array
+	reachKm: number
+	quiet: number
+	ashoreFromKm: number
+}
+
+export interface BuildCrustParams {
+	space: SimSpace
+	seed: number
+	sample: WorldSample
+}
+
+export interface VentedLidParams {
+	mesh: SphereMesh
+	params: GenesisParams
+	vents: EpisodicVent[]
+	crustOf: (params: BuildCrustParams) => CrustRaster
 }
 
 export interface MarkFeatureParams {

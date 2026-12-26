@@ -1,11 +1,10 @@
-import { SWELLS } from "@/model/geography/lid/swells"
+import { PLATE_MAP } from "@/model/geography/lid/plate-map"
+import type { PlateMap } from "@/model/geography/lid/plate-map/types"
 import type {
 	BuildPlatesParams,
 	JoinParams,
-	SluggishPlates,
 } from "@/model/geography/sluggish-lid/plates/types"
 import { SLUGGISH_CONFIG } from "@/model/geography/sluggish-lid/sluggish-config"
-import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { SPREAD } from "@/model/shared/spread"
 
 const P = SLUGGISH_CONFIG.plates
@@ -68,43 +67,24 @@ function join({ mesh, half, lines }: JoinParams): number[] {
 	return plateOf
 }
 
-function build(params: BuildPlatesParams): SluggishPlates {
+function build(params: BuildPlatesParams): PlateMap {
 	const { mesh, edges, inlandKm } = params
-	const n = mesh.numRegions
-	const edgeKm = new Float64Array(n).fill(Infinity)
 	if (edges.length === 0)
-		return { plates: [], plateOf: new Int32Array(n).fill(-1), edgeKm }
+		return {
+			plates: [],
+			plateOf: new Int32Array(mesh.numRegions).fill(-1),
+			edgeKm: new Float64Array(mesh.numRegions).fill(Infinity),
+		}
 	const half = halves(params)
 	const joined = join({ mesh, half, lines: edges.length })
 	const ids = [...new Set(half.map((id) => joined[id]))].sort((a, b) => a - b)
-	const plateOf = half.map((id) => ids.indexOf(joined[id]))
-	const area = new Float64Array(ids.length)
-	const land = new Float64Array(ids.length)
-	for (let r = 0; r < n; r++) {
-		area[plateOf[r]] += mesh.regionArea[r]
-		if (inlandKm[r] > 0) land[plateOf[r]] += mesh.regionArea[r]
-		for (let k = mesh.adjOffset[r]; k < mesh.adjOffset[r + 1]; k++)
-			if (plateOf[mesh.adjList[k]] !== plateOf[r]) edgeKm[r] = 0
-	}
-	SPREAD.km({
+	return PLATE_MAP.finish({
 		mesh,
-		radiusKm: SWELLS.earthKm,
-		dist: edgeKm,
-		maxKm: P.edgeReachKm,
-		canEnter: () => true,
-		onReach: () => undefined,
+		plateOf: half.map((id) => ids.indexOf(joined[id])),
+		inlandKm,
+		oceanBelow: P.oceanBelow,
+		edgeReachKm: P.edgeReachKm,
 	})
-	const plateIds = ids.map((_, i) => i)
-	return {
-		plates: SYNTHETIC_PLATES.buildSyntheticPlates({
-			plateIds,
-			plateIsOcean: new Set(
-				plateIds.filter((i) => land[i] < P.oceanBelow * area[i]),
-			),
-		}),
-		plateOf,
-		edgeKm,
-	}
 }
 
 export const SLUGGISH_PLATES = { build }

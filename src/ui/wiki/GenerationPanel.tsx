@@ -386,6 +386,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"Slow, full plates: long continents with very broad, streaked highlands, trenches with island arcs on both sides, and high sea ridges that rise as island chains.",
 								},
+								{
+									value: "distributed",
+									label: "Distributed Deformation",
+									title:
+										"Many small plates: long, curving island arcs that link up around them, continents with one great mountain knot, and land pulled apart into parallel strips.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}

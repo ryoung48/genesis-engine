@@ -2,7 +2,6 @@ import type {
 	Track,
 	TrackFrame,
 } from "@/model/geography/squishy-lid/tracks/types"
-import type { TectonicPlate } from "@/model/geography/tectonics/types"
 import type { SphereMesh } from "@/model/mesh/types"
 
 export interface PlateEdge extends TrackFrame {
@@ -13,12 +12,6 @@ export interface BuildPlatesParams {
 	mesh: SphereMesh
 	edges: PlateEdge[]
 	inlandKm: Float32Array
-}
-
-export interface SluggishPlates {
-	plates: TectonicPlate[]
-	plateOf: Int32Array
-	edgeKm: Float64Array
 }
 
 export interface JoinParams {

@@ -2,19 +2,15 @@ import { EPISODIC_CRUST } from "@/model/geography/episodic-lid/crust"
 import { EPISODIC_CONFIG } from "@/model/geography/episodic-lid/episodic-config"
 import { EPISODIC_GROUND } from "@/model/geography/episodic-lid/ground"
 import { LAGOONS } from "@/model/geography/episodic-lid/lagoons"
-import { EPISODIC_VENTS } from "@/model/geography/episodic-lid/vents"
 import { DISCS } from "@/model/geography/lid/discs"
 import { WATERLINE } from "@/model/geography/lid/waterline"
 import { FOLDS } from "@/model/geography/squishy-lid/folds"
-import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import type { BoundaryInfo } from "@/model/geography/tectonics/types"
-import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import type {
 	EpisodicBoundaryParams,
-	EpisodicLidPlan,
 	FeatureAtParams,
 	RegionFeature,
 	RunEpisodicLidPathParams,
@@ -22,8 +18,6 @@ import type {
 } from "@/model/pipelines/episodic-lid-world/types"
 import type { TectonicPathResult } from "@/model/pipelines/generate-world/types"
 import { LID_WORLD } from "@/model/pipelines/lid-world"
-import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
-import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import { MATH } from "@/model/shared/math/core"
 import { TIMING } from "@/model/shared/timing"
 
@@ -32,33 +26,6 @@ const Q = EPISODIC_CONFIG.stress
 const M = EPISODIC_CONFIG.marks
 const CONVERGING = 1
 const SPREADING_APART = 2
-
-function prepareTectonics({
-	mesh,
-	params,
-	ground,
-}: EpisodicLidPlan): PresentTectonics {
-	const { seed } = params
-	const simMesh = SIM_MESH.get()
-	const space = SIM_MESH.space(params.planetRadiusKm)
-	const sample = WORLD_SAMPLE.build({ simMesh, mesh })
-	const crust = EPISODIC_CRUST.build({ space, seed, sample, ground })
-	return LID_WORLD.present({
-		simMesh,
-		sample,
-		space,
-		crust,
-		motion: LID_WORLD.stillLid(mesh.numRegions),
-		volcanoes: PRESENT_TECTONICS.raiseVolcanoes({
-			space,
-			crust,
-			seed,
-			numRegions: mesh.numRegions,
-			plumes: { plumes: [] },
-			sites: EPISODIC_VENTS.sites({ space, seed, vents: ground.vents }),
-		}),
-	})
-}
 
 function boundary({
 	plan: { mesh, ground },
@@ -194,7 +161,13 @@ function run({
 		heightKm: ground.heightKm,
 		boundary: (elevation) => boundary({ plan, elevation }),
 		quakeShare: Q.quakeShare,
-		prepareTectonics: () => prepareTectonics(plan),
+		prepareTectonics: () =>
+			LID_WORLD.presentVented({
+				mesh,
+				params,
+				vents: ground.vents,
+				crustOf: (at) => EPISODIC_CRUST.build({ ...at, ground }),
+			}),
 		scar: (surface) => {
 			scar({ plan, ...surface })
 			return []

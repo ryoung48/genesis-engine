@@ -1,5 +1,5 @@
+import type { PlateMap } from "@/model/geography/lid/plate-map/types"
 import type { SluggishGround } from "@/model/geography/sluggish-lid/ground/types"
-import type { SluggishPlates } from "@/model/geography/sluggish-lid/plates/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { ProgressFn } from "@/model/pipelines/generate-world/types"
 import type { ScarLidParams } from "@/model/pipelines/lid-world/types"
@@ -17,16 +17,11 @@ export interface SluggishLidPlan {
 	mesh: SphereMesh
 	params: GenesisParams
 	ground: SluggishGround
-	edges: SluggishPlates
+	edges: PlateMap
 }
 
 export interface ScarSluggishLidParams extends ScarLidParams {
 	plan: SluggishLidPlan
-}
-
-export interface SluggishBoundaryParams {
-	plan: SluggishLidPlan
-	elevation: Float32Array
 }
 
 export interface FeatureAtParams {
