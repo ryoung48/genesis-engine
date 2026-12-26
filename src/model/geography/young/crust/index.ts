@@ -1,13 +1,15 @@
 import { LID_RECORD } from "@/model/geography/lid/crust-record"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
-import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
+import type {
+	GeologicRecord,
+	RecordGeologyParams,
+} from "@/model/geography/tectonics/geologic-record/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import type {
 	BuildYoungCrustParams,
 	CalmPlumesParams,
-	RecordYoungCrustParams,
 } from "@/model/geography/young/crust/types"
 import { YOUNG_CONFIG } from "@/model/geography/young/young-config"
 import { VEC3 } from "@/model/shared/math/vec3"
@@ -87,10 +89,10 @@ function calmPlumes({ crust }: CalmPlumesParams): void {
 	}
 }
 
-function record({ crust, land }: RecordYoungCrustParams): GeologicRecord {
+function record(world: RecordGeologyParams): GeologicRecord {
 	return LID_RECORD.build({
-		crust,
-		land,
+		...world,
+		settings: YOUNG_CONFIG.sediment,
 		cratonFlags: CRUST.GEO.ANORTHOSITE,
 		cratonExhumKm: C.exhumKm,
 		lavaMyr: C.lowlandMyr,

@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const DRIP_PLUME_CONFIG = {
 	outline: {
 		maxSwells: 12,
@@ -126,6 +128,15 @@ export const DRIP_PLUME_CONFIG = {
 		maxExtra: 2,
 		extraReach: [0.4, 1.05],
 	},
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 1.4,
+		shelfKm: 1.6,
+		riftKm: 2.5,
+		floodMyr: 120,
+		limestoneShare: 0.45,
+		craterFillKm: 0.6,
+	},
 	crust: {
 		keelMyr: 2800,
 		keelExhumKm: 12,
@@ -134,7 +145,5 @@ export const DRIP_PLUME_CONFIG = {
 		lavaKm: 2,
 		lavaPlainKm: 1500,
 		lavaPlainFrom: 0.18,
-		apronKm: 1.4,
-		apronReachKm: 420,
 	},
 } as const

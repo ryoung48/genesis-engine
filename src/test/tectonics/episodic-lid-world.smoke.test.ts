@@ -7,7 +7,11 @@ import { TRACKS } from "@/model/geography/squishy-lid/tracks"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
-import { landShare, rockShare } from "@/test/tectonics/world-shares"
+import {
+	landShare,
+	rockShare,
+	sedimentaryShare,
+} from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
@@ -144,7 +148,8 @@ describe("episodic lid world", () => {
 			(sum, kind) => sum + rockShare({ world, kind }),
 			0,
 		)
-		expect(old).toBeGreaterThan(0.3)
+		expect(old).toBeGreaterThan(0.2)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.2)
 		expect(rockShare({ world, kind: "volcanic" })).toBeGreaterThan(0.01)
 	})
 

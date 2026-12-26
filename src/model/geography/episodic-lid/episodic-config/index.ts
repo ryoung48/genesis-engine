@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const EPISODIC_CONFIG = {
 	outline: {
 		maxSwells: 9,
@@ -354,6 +356,17 @@ export const EPISODIC_CONFIG = {
 		suture: 0.35,
 		quakeShare: 0.5,
 	},
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 2,
+		shelfKm: 2.4,
+		forelandKm: 2.2,
+		floodMyr: 160,
+		driftDeg: 4,
+		oldDriftDeg: 12,
+		marginShare: 0.35,
+		quietMyr: 300,
+	},
 	crust: {
 		keelMyr: 2800,
 		keelExhumKm: 11,
@@ -362,12 +375,10 @@ export const EPISODIC_CONFIG = {
 		lavaKm: 2,
 		lavaPlainKm: 1700,
 		lavaPlainFrom: 0.3,
-		apronKm: 1.4,
-		apronReachKm: 420,
-		marginMyr: 90,
+		marginMyr: 8,
 		marginExhumKm: [3, 11],
 		marginReachKm: 1100,
-		arcMyr: 30,
+		arcMyr: 8,
 		sutureMyr: 160,
 		sutureExhumKm: 14,
 		sutureLineFrom: 0.82,

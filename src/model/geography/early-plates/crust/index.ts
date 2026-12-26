@@ -52,10 +52,6 @@ function build({
 	for (let c = 0; c < crust.numCells; c++) {
 		if (crust.type[c] === CRUST.TYPE.OCEAN) continue
 		const r = sample.regionOfCell[c]
-		const lift = Math.max(0, ground.liftKm[r])
-		crust.upliftKm[c] = lift
-		crust.baseKm[c] = Math.max(0, ground.heightKm[r] - lift)
-		crust.thickKm[c] = C.thickPerLift * lift
 		if (crust.oroType[c] === CRUST.OROGENY.ARC) crust.arcMyr[c] = C.arcMyr
 		const span = dates[ground.rangeOf[r]]
 		if (

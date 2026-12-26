@@ -80,11 +80,11 @@ describe("present tectonics: geologic record", () => {
 			expect(record).not.toBeNull()
 			const land = WORLD_SAMPLE.gather({ sample, field: world.isLand })
 			const coverCap =
-				(P.recPlatformKm[1] * (1 + P.recCoverVary) +
-					P.recRiftCoverKm +
-					P.recForelandKm +
-					P.recShelfCoverKm +
-					P.geology.epeiricRateKmPerMyr * P.recFloodMyr) *
+				(P.sediment.platformKm * (1 + P.recCoverVary) +
+					P.sediment.riftKm +
+					P.sediment.forelandKm +
+					P.sediment.shelfKm +
+					P.geology.epeiricRateKmPerMyr * P.sediment.floodMyr) *
 				(1 + P.recBeltThicken)
 			let recorded = 0
 			for (let c = 0; c < crust.numCells; c++) {

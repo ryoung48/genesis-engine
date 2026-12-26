@@ -25,7 +25,7 @@ function build({
 		mesh: space.mesh,
 		seed: (seed ^ LAVA_SALT) >>> 0,
 	})
-	const { inlandKm, heightKm, liftKm, arcKm, swellKm, stretched } = ground
+	const { heightKm, liftKm, arcKm, swellKm, stretched } = ground
 	for (let c = 0; c < n; c++) {
 		const r = sample.regionOfCell[c]
 		crust.plate[c] = -1
@@ -71,8 +71,6 @@ function build({
 			continue
 		crust.type[c] = CRUST.TYPE.CRATON
 		crust.formedAt[c] = -C.keelMyr
-		crust.coverKm[c] =
-			C.apronKm * (1 - MATH.clamp01(inlandKm[r] / C.apronReachKm))
 	}
 	const keels = SIM_MESH.components({
 		space,
@@ -83,13 +81,11 @@ function build({
 }
 
 function record({
-	crust,
-	land,
 	shape: C,
+	...world
 }: RecordDistributedCrustParams): GeologicRecord {
 	return LID_RECORD.build({
-		crust,
-		land,
+		...world,
 		cratonFlags: 0,
 		cratonExhumKm: C.keelExhumKm,
 		lavaMyr: C.lavaMyr,

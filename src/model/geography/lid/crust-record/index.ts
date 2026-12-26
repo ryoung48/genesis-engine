@@ -1,22 +1,19 @@
 import type { RecordLidCrustParams } from "@/model/geography/lid/crust-record/types"
+import { LID_SEDIMENT } from "@/model/geography/lid/sediment"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
 
 function build({
-	crust,
-	land,
 	cratonFlags,
 	cratonExhumKm,
 	lavaMyr,
 	lavaKm,
+	...sediment
 }: RecordLidCrustParams): GeologicRecord {
-	const n = crust.numCells
-	const shares = { land: 0, craton: 0, lava: 0 }
-	for (let c = 0; c < n; c++) {
+	const { crust, land } = sediment
+	for (let c = 0; c < crust.numCells; c++) {
 		if (!land[c]) continue
-		shares.land++
 		if (crust.type[c] === CRUST.TYPE.CRATON) {
-			shares.craton++
 			crust.geoFlags[c] |= cratonFlags
 			crust.exhumKm[c] = cratonExhumKm
 			crust.unroofKm[c] = cratonExhumKm
@@ -28,20 +25,11 @@ function build({
 			crust.oroType[c] !== CRUST.OROGENY.NONE
 		)
 			continue
-		shares.lava++
 		crust.volcType[c] = CRUST.VOLCANIC.TRACK
 		crust.volcAt[c] = -lavaMyr
 		crust.volcKm[c] = lavaKm
 	}
-	return {
-		oldLip: {
-			age: new Float32Array(n),
-			worn: new Float32Array(n),
-			cells: 0,
-			provinces: 0,
-		},
-		shares,
-	}
+	return LID_SEDIMENT.lay(sediment)
 }
 
 export const LID_RECORD = { build }

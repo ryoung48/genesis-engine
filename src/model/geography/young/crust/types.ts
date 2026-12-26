@@ -16,8 +16,3 @@ export interface BuildYoungCrustParams {
 export interface CalmPlumesParams {
 	crust: CrustRaster
 }
-
-export interface RecordYoungCrustParams {
-	crust: CrustRaster
-	land: Uint8Array
-}

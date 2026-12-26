@@ -22,7 +22,7 @@ With more than half the globe as land, `BELTS.inlandFolds` adds one more strand 
 
 After erosion (`scar` in the pipeline) the ground gets three quarters of its first shape back, because erosion had blurred the streaks. Seas too small to count as sea are raised to a dry floor, the whole ground is raised or lowered by one amount so that the land is the share asked for, and hollows on land are filled to their lowest outlet (`WATERLINE.level` in `geography/lid/waterline`).
 
-**Crust** (`crust`). All of it formed 350 million years ago, land and sea floor alike, and there is no old shield. This is how the model shows a crust that is replaced from time to time. Crests and about half of the lower land are squeezed belts (`INTRAPLATE`, 60 million years) that read as slate and granite. The rest is basalt.
+**Crust** (`crust`). All of it formed 350 million years ago, land and sea floor alike, and there is no old shield. This is how the model shows a crust that is replaced from time to time. Crests and about half of the lower land are squeezed belts (`INTRAPLATE`, 60 million years) that read as slate and granite. The rest is basalt. The [shared sediment step](tectonics-record.md#sediment-on-the-other-world-kinds-lidsediment) then lays thin cover in the dips.
 
 ## What later stages read
 

@@ -22,7 +22,7 @@ After erosion (`scar` in the pipeline) the ground gets three quarters of its fir
 
 **Plates** (`plates`). The plate map is drawn after the ground is finished, from the same points and arcs. So the small-plate net does shape this kind: its arcs set where the trenches, the island chains and the front of every continent lie. None of the plate stages of a mature world is run, and the **Plates** setting of the Generate panel has no effect here.
 
-**Crust** (`crust`). The continents are old craton with lava plains. Arc islands and coastal ranges are arc crust, the other ranges are young folds, and swells are fresh basalt.
+**Crust** (`crust`). The continents are old craton with lava plains. Arc islands and coastal ranges are arc crust, the other ranges are young folds, and swells are fresh basalt. The arcs and coastal ranges have been active for 5 million years. The [shared sediment step](tectonics-record.md#sediment-on-the-other-world-kinds-lidsediment) lays thin, patchy cover.
 
 **Volcanoes** come from the arcs, one every 900 to 2,300 km, and from the swells.
 

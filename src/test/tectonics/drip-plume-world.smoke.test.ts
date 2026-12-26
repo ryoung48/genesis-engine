@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
-import { landShare, rockShare } from "@/test/tectonics/world-shares"
+import {
+	landShare,
+	rockShare,
+	sedimentaryShare,
+} from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
@@ -55,10 +59,11 @@ describe("drip-and-plume world", () => {
 		expect(high / summits.length).toBeGreaterThan(0.75)
 	})
 
-	it("stands on lava with old greenstone ground between", () => {
-		expect(rockShare({ world, kind: "basalt" })).toBeGreaterThan(0.35)
+	it("stands on lava with old greenstone ground and sediment between", () => {
+		expect(rockShare({ world, kind: "basalt" })).toBeGreaterThan(0.25)
 		expect(rockShare({ world, kind: "greenstone" })).toBeGreaterThan(0.08)
 		expect(rockShare({ world, kind: "anorthosite" })).toBe(0)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.12)
 	})
 
 	it("is settled", () => {

@@ -3,6 +3,7 @@ import { COLLISION } from "@/model/geography/tectonics/collision"
 import { GEOLOGIC_RECORD } from "@/model/geography/tectonics/geologic-record"
 import { PLATE_MOTION } from "@/model/geography/tectonics/plate-motion"
 import { PLATES } from "@/model/geography/tectonics/plates"
+import { PRESENT_CONFIG } from "@/model/geography/tectonics/present-config"
 import { SUPER_PLATES } from "@/model/geography/tectonics/super-plates"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
 import { ARC_CRUST } from "@/model/geography/terrain/arc-crust"
@@ -337,12 +338,14 @@ function runMaturePath({
 		quakeShare: 1,
 		prepareTectonics: () => PRESENT_TECTONICS.build(tectonics),
 		scar: () => [],
-		recordGeology: ({ present, land }) =>
+		recordGeology: ({ space, crust, seed, land }) =>
 			GEOLOGIC_RECORD.build({
-				space: present.space,
-				crust: present.crust,
-				seed: params.seed,
+				space,
+				crust,
+				seed,
 				land,
+				settings: PRESENT_CONFIG.sediment,
+				sinkKm: new Float32Array(crust.numCells),
 			}),
 	}
 }
@@ -525,13 +528,18 @@ function* generateGenesisSteps({
 	// A pocket of sea cut off from the ocean by a single region of land reopens to it through that region, as a lagoon's
 	// inlet does; pockets further inland stay enclosed
 	INLETS.breach({ mesh, isLand, elevation, elevationKm: elevation_km })
-	presentTectonics.record = path.recordGeology({
-		present: presentTectonics,
-		land: WORLD_SAMPLE.gather({
-			sample: presentTectonics.sample,
-			field: isLand,
-		}),
-	})
+	{
+		const { space, sample, crust } = presentTectonics
+		presentTectonics.record = path.recordGeology({
+			space,
+			sample,
+			crust,
+			seed: params.seed,
+			land: WORLD_SAMPLE.gather({ sample, field: isLand }),
+			heightKm: WORLD_SAMPLE.gather({ sample, field: elevation_km }),
+			craters: oldScars,
+		})
+	}
 	// 17. Small ocean detection — patches < 0.1% of land become lakes so rivers drain through them
 	const smallOcean = new Uint8Array(mesh.numRegions)
 	{

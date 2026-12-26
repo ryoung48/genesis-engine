@@ -164,8 +164,7 @@ function run({
 			scar({ plan, ...surface })
 			return []
 		},
-		recordGeology: ({ present, land }) =>
-			EPISODIC_CRUST.record({ crust: present.crust, land }),
+		recordGeology: EPISODIC_CRUST.record,
 	})
 }
 
