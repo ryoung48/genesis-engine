@@ -31,6 +31,7 @@ import { RELIGION_DOCTRINE } from "@/model/people/doctrine"
 import { DEFORMABLE_LID_WORLD } from "@/model/pipelines/deformable-lid-world"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import { DRIP_PLUME_WORLD } from "@/model/pipelines/drip-plume-world"
+import { EPISODIC_LID_WORLD } from "@/model/pipelines/episodic-lid-world"
 import type {
 	ApplyPeakCompressionParams,
 	FinishGenerationParams,
@@ -353,6 +354,7 @@ const PATHS: Record<
 	stagnantLid: STAGNANT_LID_WORLD.run,
 	squishyLid: SQUISHY_LID_WORLD.run,
 	deformableLid: DEFORMABLE_LID_WORLD.run,
+	episodicLid: EPISODIC_LID_WORLD.run,
 }
 
 function* generateGenesisSteps({

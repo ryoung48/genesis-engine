@@ -14,3 +14,7 @@ export interface SettleParams extends DrainParams {
 	landCoverage: number
 	narrowShare: number
 }
+
+export interface LevelParams extends Omit<SettleParams, "touched"> {
+	passes: number
+}

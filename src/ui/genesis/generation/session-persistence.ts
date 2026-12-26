@@ -25,6 +25,7 @@ const VALID_WORLD_AGES = new Set<WorldAge>([
 	"stagnantLid",
 	"squishyLid",
 	"deformableLid",
+	"episodicLid",
 ])
 
 /** Present only when this system was opened from galaxy mode (see

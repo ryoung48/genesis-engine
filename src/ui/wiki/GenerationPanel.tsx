@@ -374,6 +374,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"A weak, flowing crust: low, rugged fold belts, thin curved island arcs, coronae and volcanoes all over a shallow sea, with no plates.",
 								},
+								{
+									value: "episodicLid",
+									label: "Episodic Mobile Lid",
+									title:
+										"Plates that start and stop: a few early continents, broken trenches beside mountain fronts and island arcs, curled arcs and a wide, scattered sea ridge.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}

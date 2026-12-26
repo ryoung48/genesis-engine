@@ -3,12 +3,14 @@ import { SWELLS } from "@/model/geography/lid/swells"
 import { WALKS } from "@/model/geography/lid/walks"
 import type {
 	AddRidgeParams,
+	AddRidgesParams,
 	CoastSideParams,
 	FitPlateauParams,
 	FlareParams,
 	Fold,
 	FoldSite,
 	PlanFoldsParams,
+	PlanRidgesParams,
 	RaisedFolds,
 	RaiseFoldsParams,
 	RoomParams,
@@ -26,7 +28,6 @@ import { RNG } from "@/model/shared/random/rng"
 import { SPREAD } from "@/model/shared/spread"
 
 const P = SQUISHY_CONFIG.plateaus
-const H = SQUISHY_CONFIG.ridges
 const F = SQUISHY_CONFIG.fold
 const FOLD_SALT = 0x5b31
 const RAD = Math.PI / 180
@@ -106,6 +107,7 @@ function spur({ site, plateau, side, lane }: SpurParams): Fold {
 		coastSide: 0,
 		peakKm: P.spur.peakShare * peakKm,
 		plateau: true,
+		skirts: false,
 		vents: [],
 		lane,
 	}
@@ -176,6 +178,7 @@ function plateaus(site: FoldSite): Fold[] {
 					coastSide: coastSide({ site, track }),
 					peakKm: 0,
 					plateau: true,
+					skirts: false,
 					vents: [],
 					lane,
 				}
@@ -198,7 +201,7 @@ function plateaus(site: FoldSite): Fold[] {
 	})
 }
 
-function roomBeside({ at, folds }: RoomParams): number {
+function roomBeside({ at, folds, apartKm }: RoomParams): number {
 	return folds.reduce(
 		(least, { track, halfKm }) =>
 			track.points.reduce(
@@ -209,7 +212,7 @@ function roomBeside({ at, folds }: RoomParams): number {
 								near,
 								SWELLS.apartKm({ a: at, b: point.at }) -
 									1.35 * halfKm -
-									H.apartKm,
+									apartKm,
 							),
 				least,
 			),
@@ -217,7 +220,7 @@ function roomBeside({ at, folds }: RoomParams): number {
 	)
 }
 
-function ridge({ site, at, reachKm, lane }: AddRidgeParams): Fold {
+function ridge({ site, shape: H, at, reachKm, lane }: AddRidgeParams): Fold {
 	const { rng, inlandAt } = site
 	const lengthKm = H.lengthShare * reachKm
 	const base = VEC3.unit(VEC3.cross({ a: at, b: SWELLS.randomPoint(rng) }))
@@ -268,18 +271,18 @@ function ridge({ site, at, reachKm, lane }: AddRidgeParams): Fold {
 			}) * MATH.within({ range: H.peakVary, at: rng() }),
 		coastSide: 0,
 		plateau: false,
+		skirts: false,
 		vents,
 		lane,
 	}
 }
 
-function plan(params: PlanFoldsParams): Fold[] {
-	const { mesh, seed, inlandKm, islands, rifts } = params
+function openSite({ seed, ...params }: PlanFoldsParams): FoldSite {
+	const { mesh, inlandKm, rifts } = params
 	const nearest = DISCS.nearest(mesh)
-	const rng = RNG.makeRng((seed ^ FOLD_SALT) >>> 0)
-	const site: FoldSite = {
+	return {
 		...params,
-		rng,
+		rng: RNG.makeRng((seed ^ FOLD_SALT) >>> 0),
 		inlandAt: (at) => inlandKm[nearest(at)],
 		riftGapAt: (at) => {
 			const r = nearest(at)
@@ -289,13 +292,17 @@ function plan(params: PlanFoldsParams): Fold[] {
 			)
 		},
 	}
-	const folds = plateaus(site)
+}
+
+function addRidges({ site, folds, shape: H }: AddRidgesParams): Fold[] {
+	const { mesh, inlandKm, islands, rng } = site
+	const out = [...folds]
 	const sizeOf = (room: number) =>
 		MATH.clamp({ value: H.roomShare * room, lo: 0, hi: H.reachKm[1] })
 	for (const { at } of islands) {
 		const reachKm = sizeOf(site.inlandAt(at))
 		if (reachKm > H.reachKm[0])
-			folds.push(ridge({ site, at, reachKm, lane: folds.length }))
+			out.push(ridge({ site, shape: H, at, reachKm, lane: out.length }))
 	}
 	let landKm2 = 0
 	for (let r = 0; r < mesh.numRegions; r++)
@@ -309,8 +316,8 @@ function plan(params: PlanFoldsParams): Fold[] {
 			const vary = MATH.within({ range: H.roomVary, at: rng() })
 			const inland = site.inlandAt(at)
 			if (inland <= H.reachKm[0]) continue
-			const room =
-				vary * Math.min(inland, roomBeside({ at, folds }), site.riftGapAt(at))
+			const beside = roomBeside({ at, folds: out, apartKm: H.apartKm })
+			const room = vary * Math.min(inland, beside, site.riftGapAt(at))
 			if (room <= best) continue
 			best = room
 			spot = at
@@ -320,9 +327,22 @@ function plan(params: PlanFoldsParams): Fold[] {
 			sizeOf(best) * MATH.within({ range: H.sizeVary, at: rng() }),
 		)
 		if (!spot || sizeOf(best) < H.reachKm[0]) break
-		folds.push(ridge({ site, at: spot, reachKm, lane: folds.length }))
+		out.push(ridge({ site, shape: H, at: spot, reachKm, lane: out.length }))
 	}
-	return folds
+	return out
+}
+
+function plan(params: PlanFoldsParams): Fold[] {
+	const site = openSite(params)
+	return addRidges({
+		site,
+		folds: plateaus(site),
+		shape: SQUISHY_CONFIG.ridges,
+	})
+}
+
+function planRidges({ folds, shape, ...params }: PlanRidgesParams): Fold[] {
+	return addRidges({ site: openSite(params), folds, shape })
 }
 
 function raise({
@@ -336,7 +356,10 @@ function raise({
 	const liftKm = new Float32Array(n)
 	const foldOf = new Int16Array(n).fill(-1)
 	folds.forEach(
-		({ track, halfKm, flare, peakKm, plateau, coastSide: side, lane }, id) => {
+		(
+			{ track, halfKm, flare, peakKm, plateau, skirts, coastSide: side, lane },
+			id,
+		) => {
 			const { alongKm, acrossKm } = TRACKS.frame({
 				mesh,
 				track,
@@ -397,7 +420,7 @@ function raise({
 				const top = plateau
 					? 1 - MATH.smoothstep({ edge0: F.flat, edge1: F.edge, x: t })
 					: Math.exp(-(Math.max(0, t) ** 1.7))
-				const inward = plateau && side * across < 0
+				const inward = skirts || (plateau && side * across < 0)
 				const folded =
 					F.ridgeKm *
 					rough *
@@ -431,4 +454,4 @@ function grainOf(seed: number): Grain {
 	return TRACKS.grain((seed ^ FOLD_SALT) >>> 0)
 }
 
-export const FOLDS = { plan, raise, sharpen, grainOf }
+export const FOLDS = { plan, planRidges, raise, sharpen, grainOf }

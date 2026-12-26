@@ -20,7 +20,7 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 
 With more than half the globe as land, `BELTS.inlandFolds` adds one more strand for every 20 million km² of land. These raise no new land. They only turn the flow and raise crests, so wide land has long fold belts too.
 
-After erosion (`scar` in the pipeline) the ground gets three quarters of its first shape back, because erosion had blurred the streaks. Seas too small to count as sea are raised to a dry floor, the whole ground is raised or lowered by one amount so that the land is the share asked for, and hollows on land are filled to their lowest outlet (`geography/lid/waterline`).
+After erosion (`scar` in the pipeline) the ground gets three quarters of its first shape back, because erosion had blurred the streaks. Seas too small to count as sea are raised to a dry floor, the whole ground is raised or lowered by one amount so that the land is the share asked for, and hollows on land are filled to their lowest outlet (`WATERLINE.level` in `geography/lid/waterline`).
 
 **Crust** (`crust`). All of it formed 350 million years ago, land and sea floor alike, and there is no old shield. This is how the model shows a crust that is replaced from time to time. Crests and about half of the lower land are squeezed belts (`INTRAPLATE`, 60 million years) that read as slate and granite. The rest is basalt.
 

@@ -26,7 +26,7 @@ export interface PlaceIslandsParams {
 	seed: number
 	inlandKm: Float32Array
 	landCoverage: number
-	shape: IslandShape
+	shape: Omit<IslandShape, "shelfReach" | "edgeShare">
 }
 
 export interface IslandShoreParams {

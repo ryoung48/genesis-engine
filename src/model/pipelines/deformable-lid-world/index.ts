@@ -3,13 +3,11 @@ import { DEFORMABLE_CONFIG } from "@/model/geography/deformable-lid/deformable-c
 import { DEFORMABLE_GROUND } from "@/model/geography/deformable-lid/ground"
 import { DEFORMABLE_VENTS } from "@/model/geography/deformable-lid/vents"
 import { WATERLINE } from "@/model/geography/lid/waterline"
-import type { SiltParams } from "@/model/geography/lid/waterline/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import type { BoundaryInfo } from "@/model/geography/tectonics/types"
 import { WORLD_SAMPLE } from "@/model/geography/tectonics/world-sample"
-import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import type {
 	DeformableLidPlan,
 	FoldBoundaryParams,
@@ -27,7 +25,6 @@ const FEATURE = TERRAIN_FEATURES.genesisTerrainFeature
 const W = DEFORMABLE_CONFIG.waterline
 const Q = DEFORMABLE_CONFIG.stress
 const SQUEEZED = 1
-const SPHERE = 4 * Math.PI
 
 function prepareTectonics({
 	mesh,
@@ -69,38 +66,12 @@ function foldBoundary({
 	return boundary
 }
 
-function pockets({ mesh, heightKm }: SiltParams): Uint8Array {
-	const isLand = Uint8Array.from(heightKm, (km) => (km > 0 ? 1 : 0))
-	const { label, size } = INLETS.waterComponents({ mesh, isLand })
-	const least = INLETS.maxPocketRegions(isLand)
-	return isLand.map((land, r) => (!land && size[label[r]] < least ? 1 : 0))
-}
-
 function scar({ plan, heightKm, mark }: ScarDeformableLidParams): void {
 	const { mesh, params, ground } = plan
 	const { inlandKm, crest, rings } = ground
 	for (let r = 0; r < mesh.numRegions; r++)
 		heightKm[r] += W.crispShare * (ground.heightKm[r] - heightKm[r])
-	const { dryKm, narrowShare } = W
-	const settle = (dried: Uint8Array) => {
-		const driedShare = mesh.regionArea.reduce(
-			(sum, area, r) => sum + dried[r] * area,
-			0,
-		)
-		WATERLINE.settle({
-			mesh,
-			heightKm,
-			landCoverage: params.landCoverage - driedShare / SPHERE,
-			touched: new Uint8Array(mesh.numRegions),
-			narrowShare,
-			dryKm,
-		})
-		return pockets({ mesh, heightKm })
-	}
-	let touched: Uint8Array = new Uint8Array(mesh.numRegions)
-	for (let pass = 0; pass < W.passes; pass++) touched = settle(touched)
-	WATERLINE.drain({ mesh, heightKm, touched, dryKm })
-	WATERLINE.silt({ mesh, heightKm })
+	WATERLINE.level({ mesh, heightKm, landCoverage: params.landCoverage, ...W })
 	for (let region = 0; region < mesh.numRegions; region++) {
 		if (inlandKm[region] > 0 && heightKm[region] > 0)
 			mark({
