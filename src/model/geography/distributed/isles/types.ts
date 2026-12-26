@@ -9,21 +9,23 @@ import type {
 import type { SphereMesh } from "@/model/mesh/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 
-export interface ArcPiece extends TrackFrame {
-	arc: Arc
+export type ArcLine = Pick<Arc, "track" | "lane">
+
+export interface ArcPiece<Line extends ArcLine = Arc> extends TrackFrame {
+	arc: Line
 	track: Track
 	fromKm: number
 	lane: number
 }
 
-export interface CutParams {
+export interface CutParams<Line extends ArcLine> {
 	mesh: SphereMesh
-	arcs: Arc[]
+	arcs: Line[]
 	inlandKm: Float32Array
 }
 
-export interface CutArcs {
-	pieces: ArcPiece[]
+export interface CutArcs<Line extends ArcLine> {
+	pieces: ArcPiece<Line>[]
 	buried: Track[]
 }
 
@@ -41,6 +43,7 @@ export interface ArcIsle {
 	longKm: number
 	halfKm: number
 	offKm: number
+	slant: number
 	bow: number
 	topKm: number
 }
@@ -53,8 +56,8 @@ export interface Isles {
 
 export interface FieldParams {
 	mesh: SphereMesh
-	pieces: ArcPiece[]
-	isles: Isles
+	pieces: TrackFrame[]
+	isles: Pick<Isles, "arcIsles" | "slivers">
 }
 
 export interface IsleField extends Extra {

@@ -32,6 +32,7 @@ import { DEFORMABLE_LID_WORLD } from "@/model/pipelines/deformable-lid-world"
 import { DERIVE_PROVINCE_SOCIETY } from "@/model/pipelines/derive-province-society"
 import { DISTRIBUTED_WORLD } from "@/model/pipelines/distributed-world"
 import { DRIP_PLUME_WORLD } from "@/model/pipelines/drip-plume-world"
+import { EARLY_PLATES_WORLD } from "@/model/pipelines/early-plates-world"
 import { EPISODIC_LID_WORLD } from "@/model/pipelines/episodic-lid-world"
 import type {
 	ApplyPeakCompressionParams,
@@ -359,6 +360,7 @@ const PATHS: Record<
 	episodicLid: EPISODIC_LID_WORLD.run,
 	sluggishLid: SLUGGISH_LID_WORLD.run,
 	distributed: DISTRIBUTED_WORLD.run,
+	earlyPlates: EARLY_PLATES_WORLD.run,
 }
 
 function* generateGenesisSteps({

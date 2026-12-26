@@ -157,14 +157,23 @@ function run({
 					mesh,
 					params,
 					vents: ground.vents,
-					crustOf: (at) => DISTRIBUTED_CRUST.build({ ...at, ground }),
+					crustOf: (at) =>
+						DISTRIBUTED_CRUST.build({
+							...at,
+							ground,
+							shape: DISTRIBUTED_CONFIG.crust,
+						}),
 				}),
 			scar: (surface) => {
 				scar({ mesh, params, ground, ...surface })
 				return []
 			},
 			recordGeology: ({ present, land }) =>
-				DISTRIBUTED_CRUST.record({ crust: present.crust, land }),
+				DISTRIBUTED_CRUST.record({
+					crust: present.crust,
+					land,
+					shape: DISTRIBUTED_CONFIG.crust,
+				}),
 		}),
 		plates: edges.plates,
 		plateAssignment: edges.plateOf,

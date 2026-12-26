@@ -2,7 +2,6 @@ import type {
 	BuildDistributedCrustParams,
 	RecordDistributedCrustParams,
 } from "@/model/geography/distributed/crust/types"
-import { DISTRIBUTED_CONFIG } from "@/model/geography/distributed/distributed-config"
 import { LID_RECORD } from "@/model/geography/lid/crust-record"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { CRUST } from "@/model/geography/tectonics/crust"
@@ -11,7 +10,6 @@ import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { MATH } from "@/model/shared/math/core"
 
-const C = DISTRIBUTED_CONFIG.crust
 const LAVA_SALT = 0xd601
 
 function build({
@@ -19,6 +17,7 @@ function build({
 	seed,
 	sample,
 	ground,
+	shape: C,
 }: BuildDistributedCrustParams): CrustRaster {
 	const n = space.mesh.numRegions
 	const crust = CRUST.create(n)
@@ -83,7 +82,11 @@ function build({
 	return crust
 }
 
-function record({ crust, land }: RecordDistributedCrustParams): GeologicRecord {
+function record({
+	crust,
+	land,
+	shape: C,
+}: RecordDistributedCrustParams): GeologicRecord {
 	return LID_RECORD.build({
 		crust,
 		land,
