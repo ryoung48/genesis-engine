@@ -1,6 +1,6 @@
 # Cloudflare hosting
 
-The hosting move is prepared for Cloudflare Workers Static Assets. It serves the existing Vite output; planet generation remains in browser Web Workers. No server-side simulation code or custom Worker request handler is needed.
+The app is live at https://genesis-engine.rayoung1093.workers.dev on Cloudflare Workers Static Assets, which replaced GitHub Pages in December 2026. Cloudflare serves the existing Vite output; planet generation remains in browser Web Workers. No server-side simulation code or custom Worker request handler is needed.
 
 ## Local proof
 
@@ -17,12 +17,11 @@ These response headers enable cross-origin isolation and browser shared memory. 
 
 ## Build and validation
 
-`cloudflare.config.ts` names the static Worker `chaos-machine`, sets the compatibility date to 2026-12-01, and enables SPA fallback for client-side routes. Logs and traces are configured. The pinned `cf` development dependency supplies the Cloudflare CLI.
+`cloudflare.config.ts` names the static Worker `genesis-engine`, sets the compatibility date to 2026-12-01, and enables SPA fallback for client-side routes. Logs and traces are configured. The pinned `cf` development dependency supplies the Cloudflare CLI.
 
-Build at the domain root, rather than the GitHub Pages repository prefix. In PowerShell:
+The site is served from the domain root, which is the Vite default. To check a build locally:
 
-```powershell
-$env:VITE_BASE_PATH = '/'
+```sh
 pnpm build
 pnpm exec cf deploy ./dist --dry-run
 ```
@@ -33,15 +32,19 @@ The standard build and local `cf deploy ./dist --dry-run` passed; the CLI read 4
 
 The source public directory currently has 423 files totaling about 75.6 MiB; its largest file is 17.5 MiB. The browser production bundles also fit. Cloudflare's current static-asset limits are 20,000 files on the free plan and 25 MiB per file; see [platform limits](https://developers.cloudflare.com/workers/platform/limits/). Recheck the built directory when adding large datasets.
 
-## Deployment and cutover
+## Deployment
 
-`.github/workflows/deploy-cloudflare.yml` is manually dispatched. It installs the locked dependencies, runs lint and the standard build with `VITE_BASE_PATH=/`, validates the static deployment, then deploys it. It uses the `cloudflare-production` GitHub environment and requires these environment secrets:
+Cloudflare builds and deploys the site itself through [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), which is connected to this repository. There is no GitHub Actions workflow and no Cloudflare secret in GitHub. The settings live in the Cloudflare dashboard, under the `genesis-engine` Worker's **Settings > Builds**:
 
-- `CLOUDFLARE_ACCOUNT_ID`
-- `CLOUDFLARE_API_TOKEN`, scoped to the chosen account with Worker deployment permissions.
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `pnpm lint && pnpm build` |
+| Deploy command | `pnpm exec cf deploy ./dist` |
+| Preview builds for other branches | Off |
 
-Configure the environment's protection rules and secrets before dispatching it. The local equivalent is `pnpm exec cf auth login`, followed by `pnpm exec cf deploy ./dist`. Authentication and the actual deployment are separate from repository preparation. See [Cloudflare CLI authentication in CI](https://developers.cloudflare.com/cf/ci/).
+Each push to `main` runs those commands, and a failed lint, typecheck or build leaves the previous version live. The build log is under the Worker's **Deployments** tab. The Worker shares its build token with the `starreach` Worker, so deleting that token stops deploys for both.
 
-After deployment, confirm that the site and its worker scripts return the headers, `window.crossOriginIsolated` is true, and default generation completes with helpers. Check a direct client-side route as well as the root. Only then point a custom domain at the new deployment or replace the existing Pages workflow.
+To deploy by hand, run `pnpm exec cf auth login`, then `pnpm build` and `pnpm exec cf deploy ./dist`.
 
-The GitHub Pages workflow remains available during preparation. No production deployment, DNS change, account mutation or public cutover was performed as part of these changes.
+After changing hosting settings or headers, confirm that the site and its worker scripts return the headers and that `window.crossOriginIsolated` is true. Check a direct client-side route as well as the root.

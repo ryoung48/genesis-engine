@@ -1,78 +1,28 @@
-# React + TypeScript + Vite
+# Genesis Engine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live app:** https://genesis-engine.rayoung1093.workers.dev
 
-Currently, two official plugins are available:
+Genesis Engine generates planets and simulates their history, entirely in the browser. From a seed, it builds a world and the star system around it, then lets you explore the result on a globe or a flat map and play its history forward.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Planet:** tectonics, volcanoes, terrain, rivers and lakes, mineral deposits, and a climate model with winds, ocean currents, rain and seasons.
+- **People:** migration and settlement, farming, cities, cultures, languages, religions and disease.
+- **History:** nations, rulers and dynasties, wars, diplomacy and trade.
+- **Space:** moons, solar systems with one or more stars, and a [galaxy](https://genesis-engine.rayoung1093.workers.dev/galaxy) of nations.
 
-## React Compiler
+The models are described in [docs](docs), with a guide to the [history simulation](docs/terrestrial/README.md).
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Running locally
 
-Note: This will impact Vite dev & build performances.
+You need Node 22 and pnpm.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`pnpm build` makes the production build and `pnpm lint` runs the code checks. Pushes to `main` deploy to [Cloudflare](docs/development/cloudflare-hosting.md).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Notes
 
 TODO:
 * adding + removing moons
@@ -114,7 +64,7 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 - **Screaming Brain Studios, [Planet Texture Pack](https://screamingbrainstudios.com/dl-planet-texture-pack-1/)** ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The generated planet and moon maps adapt the 1024×512 textures with new palettes, storms, craters and ice fractures.
 
-- **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The prepared hosting configuration and manual deployment workflow use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
+- **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The hosting configuration and automatic deployment use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
 
 - **Strabo, *Geography* [10.4.5](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/10D*.html)**; ***Landnámabók* (Book of Settlements), [sailing directions](https://canadianmysteries.ca/sites/vinland/vikinglife/navigation/4571en.html)**; **Pliny the Elder, *Natural History* [6.26](https://fordham.edu/halsall/ancient/pliny-india.asp)**. How much open water ships crossed in each era, for the [limit on sea routes](docs/terrestrial/mechanics/road-network.md#open-water-limit).
 
