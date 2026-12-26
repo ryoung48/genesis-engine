@@ -380,6 +380,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"Plates that start and stop: a few early continents, broken trenches beside mountain fronts and island arcs, curled arcs and a wide, scattered sea ridge.",
 								},
+								{
+									value: "sluggishLid",
+									label: "Sluggish Lid",
+									title:
+										"Slow, full plates: long continents with very broad, streaked highlands, trenches with island arcs on both sides, and high sea ridges that rise as island chains.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}

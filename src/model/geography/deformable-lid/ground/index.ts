@@ -5,13 +5,13 @@ import { FLOW } from "@/model/geography/deformable-lid/flow"
 import type {
 	DeformableGround,
 	DeformableGroundParams,
-	DrawnParams,
 	Guides,
 	GuidesParams,
 	RingKmParams,
 	Streaks,
-	StreaksParams,
 } from "@/model/geography/deformable-lid/ground/types"
+import { STREAKS } from "@/model/geography/deformable-lid/streaks"
+import type { StreaksParams } from "@/model/geography/deformable-lid/streaks/types"
 import { DEFORMABLE_VENTS } from "@/model/geography/deformable-lid/vents"
 import { DISCS } from "@/model/geography/lid/discs"
 import { SWELLS } from "@/model/geography/lid/swells"
@@ -25,14 +25,6 @@ const EDGE_SALT = 0x6d31
 const STREAK_SALT = 0x6d32
 const WISP_SALT = 0x6d33
 const DEFAULT_ROUGHNESS = 0.4
-
-function even(values: Float32Array): Float32Array<ArrayBuffer> {
-	const mean = values.reduce((sum, value) => sum + value, 0) / values.length
-	const spread = Math.sqrt(
-		values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length,
-	)
-	return Float32Array.from(values, (value) => (value - mean) / spread)
-}
 
 function guidesOf({ mesh, seed, shape }: GuidesParams): Guides {
 	const { landCoverage } = shape
@@ -53,17 +45,11 @@ function guidesOf({ mesh, seed, shape }: GuidesParams): Guides {
 }
 
 function streaksOf({ mesh, seed, paths }: StreaksParams): Streaks {
-	const grain = SWELLS.waves({ mesh, seed: (seed ^ STREAK_SALT) >>> 0 })
-	const drawn = ({ km, smearKm, octaves }: DrawnParams) =>
-		even(
-			FLOW.smear({
-				paths,
-				values: Float32Array.from({ length: mesh.numRegions }, (_, r) =>
-					grain({ r, km, octaves }),
-				),
-				km: smearKm,
-			}),
-		)
+	const drawn = STREAKS.drawer({
+		mesh,
+		seed: (seed ^ STREAK_SALT) >>> 0,
+		paths,
+	})
 	return {
 		thin: drawn(S.thin),
 		wide: drawn(S.wide),

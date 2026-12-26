@@ -1,6 +1,5 @@
 import type { BeltField } from "@/model/geography/deformable-lid/belts/types"
 import type { RingField } from "@/model/geography/deformable-lid/coronae/types"
-import type { FlowPaths } from "@/model/geography/deformable-lid/flow/types"
 import type { Vent } from "@/model/geography/deformable-lid/vents/types"
 import type { LandShape } from "@/model/geography/lid/swells/types"
 import type { SphereMesh } from "@/model/mesh/types"
@@ -30,18 +29,6 @@ export interface GuidesParams {
 export interface Guides {
 	field: BeltField
 	spine: Float32Array
-}
-
-export interface StreaksParams {
-	mesh: SphereMesh
-	seed: number
-	paths: FlowPaths
-}
-
-export interface DrawnParams {
-	km: number
-	smearKm: number
-	octaves: number
 }
 
 export interface Streaks {
