@@ -1,4 +1,5 @@
 import { DISTRIBUTED_BODIES } from "@/model/geography/distributed/bodies"
+import { DISTRIBUTED_CONFIG } from "@/model/geography/distributed/distributed-config"
 import { SWELLS } from "@/model/geography/lid/swells"
 import type {
 	Arm,
@@ -86,7 +87,11 @@ function plan({ seed, shape }: PlanArmsParams): ArmedBody[] {
 		4 * Math.PI * SWELLS.earthKm ** 2 * Math.min(landCoverage, 1 - landCoverage)
 	if (scarceKm2 <= 0) return []
 	const sea = landCoverage > 0.5
-	const { weights, total } = DISTRIBUTED_BODIES.weigh({ seed, shape })
+	const { weights, total } = DISTRIBUTED_BODIES.weigh({
+		seed,
+		shape,
+		spread: DISTRIBUTED_CONFIG.bodies,
+	})
 	const wantedKm = MATH.within({ range: B.apartKm, at: landDistribution })
 	const countRng = RNG.makeRng((seed ^ COUNT_SALT) >>> 0)
 	const bodies: ArmedBody[] = []

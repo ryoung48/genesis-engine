@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const RIDGE_ONLY_CONFIG = {
 	bodies: {
 		tries: 500,
@@ -258,13 +260,21 @@ export const RIDGE_ONLY_CONFIG = {
 		quiet: 0.7,
 		quakeShare: 0.45,
 	},
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 2.2,
+		shelfKm: 2.6,
+		forelandKm: 2.4,
+		floodMyr: 180,
+		driftDeg: 4,
+		oldDriftDeg: 12,
+		marginShare: 0.5,
+	},
 	crust: {
 		keelMyr: 2700,
 		keelExhumKm: 10,
 		freshMyr: 5,
 		lavaKm: 2,
-		apronKm: 1.4,
-		apronReachKm: 650,
 		foldMyr: 90,
 		foldExhumKm: [2, 8],
 		foldReachKm: 700,
@@ -274,6 +284,5 @@ export const RIDGE_ONLY_CONFIG = {
 		plateauReachKm: 1500,
 		plateauFromKm: 1.1,
 		highKm: 2.6,
-		thickPerLift: 6,
 	},
 } as const

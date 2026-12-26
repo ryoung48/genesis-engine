@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const SQUISHY_CONFIG = {
 	outline: {
 		maxSwells: 9,
@@ -273,6 +275,16 @@ export const SQUISHY_CONFIG = {
 	},
 	waterline: { narrowShare: 0.4, dryKm: 0.01 },
 	stress: { axisEdges: 0.6, quakeShare: 0.15 },
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 1.2,
+		shelfKm: 1.2,
+		riftKm: 3,
+		forelandKm: 1.2,
+		floodMyr: 80,
+		limestoneShare: 0.8,
+		quietMyr: 60,
+	},
 	crust: {
 		keelMyr: 2600,
 		keelExhumKm: 11,
@@ -281,8 +293,6 @@ export const SQUISHY_CONFIG = {
 		lavaKm: 2,
 		lavaPlainKm: 1500,
 		lavaPlainFrom: 0.12,
-		apronKm: 1.4,
-		apronReachKm: 420,
 		plateauMyr: 40,
 		plateauExhumKm: 14,
 		riftMyr: 12,

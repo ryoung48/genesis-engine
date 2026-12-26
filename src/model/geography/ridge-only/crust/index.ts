@@ -1,12 +1,12 @@
 import { LID_RECORD } from "@/model/geography/lid/crust-record"
-import type {
-	BuildRidgeOnlyCrustParams,
-	RecordRidgeOnlyCrustParams,
-} from "@/model/geography/ridge-only/crust/types"
+import type { BuildRidgeOnlyCrustParams } from "@/model/geography/ridge-only/crust/types"
 import { RIDGE_ONLY_CONFIG } from "@/model/geography/ridge-only/ridge-only-config"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
-import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
+import type {
+	GeologicRecord,
+	RecordGeologyParams,
+} from "@/model/geography/tectonics/geologic-record/types"
 import { SIM_MESH } from "@/model/geography/tectonics/sim-mesh"
 import { MATH } from "@/model/shared/math/core"
 
@@ -36,9 +36,6 @@ function build({
 			continue
 		}
 		const lift = Math.max(0, liftKm[r])
-		crust.upliftKm[c] = lift
-		crust.baseKm[c] = Math.max(0, heightKm[r] - lift)
-		crust.thickKm[c] = C.thickPerLift * lift
 		crust.formedAt[c] = -C.keelMyr
 		const folded = foldShare[r] > F.leastShare
 		if (folded || lift > C.plateauFromKm) {
@@ -57,8 +54,6 @@ function build({
 			continue
 		}
 		crust.type[c] = CRUST.TYPE.CRATON
-		crust.coverKm[c] =
-			C.apronKm * (1 - MATH.clamp01(inlandKm[r] / C.apronReachKm))
 	}
 	const keels = SIM_MESH.components({
 		space,
@@ -68,10 +63,10 @@ function build({
 	return crust
 }
 
-function record({ crust, land }: RecordRidgeOnlyCrustParams): GeologicRecord {
+function record(world: RecordGeologyParams): GeologicRecord {
 	return LID_RECORD.build({
-		crust,
-		land,
+		...world,
+		settings: RIDGE_ONLY_CONFIG.sediment,
 		cratonFlags: 0,
 		cratonExhumKm: C.keelExhumKm,
 		lavaMyr: C.freshMyr,

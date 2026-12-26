@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const DEFORMABLE_CONFIG = {
 	outline: {
 		maxSwells: 9,
@@ -144,6 +146,15 @@ export const DEFORMABLE_CONFIG = {
 	},
 	waterline: { crispShare: 0.75, narrowShare: 0.4, dryKm: 0.01, passes: 4 },
 	stress: { fromCrest: 0.45, quakeShare: 0.2 },
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 0.9,
+		shelfKm: 0.8,
+		floodMyr: 60,
+		oldLavaCount: [0, 0],
+		limestoneShare: 0.6,
+		quietMyr: 60,
+	},
 	crust: {
 		renewedMyr: 350,
 		foldMyr: 60,

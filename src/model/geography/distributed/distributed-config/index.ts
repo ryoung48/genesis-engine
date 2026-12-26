@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const DISTRIBUTED_CONFIG = {
 	net: {
 		plates: [27, 32],
@@ -303,6 +305,18 @@ export const DISTRIBUTED_CONFIG = {
 		buriedFromKm: 0.3,
 		quakeShare: 0.7,
 	},
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 1,
+		shelfKm: 1.6,
+		forelandKm: 1.8,
+		floodMyr: 90,
+		driftDeg: 8,
+		oldDriftDeg: 20,
+		marginShare: 0.3,
+		oldLavaCount: [1, 2],
+		quietMyr: 80,
+	},
 	crust: {
 		keelMyr: 2300,
 		keelExhumKm: 9,
@@ -311,10 +325,8 @@ export const DISTRIBUTED_CONFIG = {
 		lavaKm: 2,
 		lavaPlainKm: 1700,
 		lavaPlainFrom: 0.25,
-		apronKm: 1.4,
-		apronReachKm: 420,
-		arcMyr: 30,
-		rangeMyr: 45,
+		arcMyr: 5,
+		rangeMyr: 5,
 		rangeFromKm: 0.45,
 		highKm: 3,
 		exhumKm: [3, 15],

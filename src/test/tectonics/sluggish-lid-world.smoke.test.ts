@@ -11,7 +11,11 @@ import { MESH } from "@/model/mesh"
 import { VEC3 } from "@/model/shared/math/vec3"
 import { RNG } from "@/model/shared/random/rng"
 import { SPREAD } from "@/model/shared/spread"
-import { landShare, rockShare } from "@/test/tectonics/world-shares"
+import {
+	landShare,
+	rockShare,
+	sedimentaryShare,
+} from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
@@ -209,6 +213,7 @@ describe("sluggish lid world", () => {
 		expect(crust.type.includes(CRUST.TYPE.CRATON)).toBe(true)
 		expect(crust.oroType.includes(CRUST.OROGENY.HIMALAYAN)).toBe(true)
 		expect(rockShare({ world, kind: "basalt" })).toBeGreaterThan(0.02)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.25)
 	})
 
 	it("is settled", () => {

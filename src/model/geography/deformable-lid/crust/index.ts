@@ -1,13 +1,13 @@
-import type {
-	BuildDeformableCrustParams,
-	RecordDeformableCrustParams,
-} from "@/model/geography/deformable-lid/crust/types"
+import type { BuildDeformableCrustParams } from "@/model/geography/deformable-lid/crust/types"
 import { DEFORMABLE_CONFIG } from "@/model/geography/deformable-lid/deformable-config"
 import { LID_RECORD } from "@/model/geography/lid/crust-record"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
-import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
+import type {
+	GeologicRecord,
+	RecordGeologyParams,
+} from "@/model/geography/tectonics/geologic-record/types"
 import { MATH } from "@/model/shared/math/core"
 
 const C = DEFORMABLE_CONFIG.crust
@@ -51,10 +51,10 @@ function build({
 	return crust
 }
 
-function record({ crust, land }: RecordDeformableCrustParams): GeologicRecord {
+function record(world: RecordGeologyParams): GeologicRecord {
 	return LID_RECORD.build({
-		crust,
-		land,
+		...world,
+		settings: DEFORMABLE_CONFIG.sediment,
 		cratonFlags: 0,
 		cratonExhumKm: 0,
 		lavaMyr: C.renewedMyr,

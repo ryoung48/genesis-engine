@@ -100,6 +100,7 @@ export type WorldAge =
 	| "sluggishLid"
 	| "distributed"
 	| "earlyPlates"
+	| "heatPipe"
 	| "ridgeOnly"
 
 export interface GenesisParams {

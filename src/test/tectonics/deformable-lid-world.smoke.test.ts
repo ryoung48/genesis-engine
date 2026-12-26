@@ -3,7 +3,11 @@ import { DEFORMABLE_GROUND } from "@/model/geography/deformable-lid/ground"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import type { GenesisWorld } from "@/model/pipelines/types"
-import { landShare, rockShare } from "@/test/tectonics/world-shares"
+import {
+	landShare,
+	rockShare,
+	sedimentaryShare,
+} from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
@@ -133,6 +137,7 @@ describe("deformable lid world", () => {
 		for (const kind of ["shield", "greenstone"] as const)
 			expect(rockShare({ world, kind })).toBe(0)
 		expect(rockShare({ world, kind: "basalt" })).toBeGreaterThan(0.2)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.08)
 	})
 
 	it("is settled", () => {

@@ -121,8 +121,7 @@ function run({
 			scar({ plan, ...surface })
 			return []
 		},
-		recordGeology: ({ present, land }) =>
-			DEFORMABLE_CRUST.record({ crust: present.crust, land }),
+		recordGeology: DEFORMABLE_CRUST.record,
 	})
 }
 

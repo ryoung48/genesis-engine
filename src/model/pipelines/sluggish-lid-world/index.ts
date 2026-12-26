@@ -152,8 +152,7 @@ function run({
 				scar({ plan, ...surface })
 				return []
 			},
-			recordGeology: ({ present, land }) =>
-				SLUGGISH_CRUST.record({ crust: present.crust, land }),
+			recordGeology: SLUGGISH_CRUST.record,
 		}),
 		plates: edges.plates,
 		plateAssignment: edges.plateOf,

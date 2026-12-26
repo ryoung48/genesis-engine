@@ -166,10 +166,10 @@ function run({
 				scar({ mesh, params, ground, ...surface })
 				return []
 			},
-			recordGeology: ({ present, land }) =>
+			recordGeology: (world) =>
 				DISTRIBUTED_CRUST.record({
-					crust: present.crust,
-					land,
+					...world,
+					settings: EARLY_CONFIG.sediment,
 					shape: EARLY_CONFIG.crust,
 				}),
 		}),

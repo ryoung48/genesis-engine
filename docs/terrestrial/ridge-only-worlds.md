@@ -31,7 +31,7 @@ After erosion the ground gets 80% of its first shape back, because erosion blurs
 
 **Plates** (`sluggish-lid/plates`). Closed plates are drawn after the ground is finished, so they do not shape the land. Their edges are the ridges and one line of squeezing through each continent, along its two longest arms, joined by quiet edges that slide past each other. The **Plates** setting has no effect here, and none of the plate stages of a mature world is run.
 
-**Crust** (`crust`). Low ground is old craton. High plateaus are old collision crust, 900 to 120 million years old, worn deep. Fold belts are young. Island chains are fresh basalt. Each cell keeps its lift, the plain under it and the thickening below.
+**Crust** (`crust`). Low ground is old craton. High plateaus are old collision crust, 900 to 120 million years old, worn deep. Fold belts are young. Island chains are fresh basalt. The [shared sediment step](tectonics-record.md#sediment-on-the-other-world-kinds-lidsediment) then lays sandstone, shale and limestone on the low ground and the coasts, with the settings in `sediment`. It reads the heights and leaves them as they are.
 
 **Volcanoes** stand on the crest of the ridges every 380 to 1,850 km, and one at the head of each island chain.
 

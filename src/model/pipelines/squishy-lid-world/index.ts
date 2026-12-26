@@ -136,8 +136,7 @@ function run({
 			scar({ plan, ...surface })
 			return []
 		},
-		recordGeology: ({ present, land }) =>
-			SQUISHY_CRUST.record({ crust: present.crust, land }),
+		recordGeology: SQUISHY_CRUST.record,
 	})
 }
 

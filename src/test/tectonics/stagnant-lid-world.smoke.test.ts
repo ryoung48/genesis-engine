@@ -5,6 +5,7 @@ import {
 	cutOffRifts,
 	landShare,
 	rockShare,
+	sedimentaryShare,
 } from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
@@ -76,13 +77,14 @@ describe("stagnant lid world", () => {
 	})
 
 	it("stands on old shield, sediment plains and basalt bulges", () => {
-		expect(rockShare({ world, kind: "basalt" })).toBeGreaterThan(0.1)
+		expect(rockShare({ world, kind: "basalt" })).toBeGreaterThan(0.05)
 		expect(rockShare({ world, kind: "shale" })).toBeGreaterThan(0.1)
 		expect(
 			rockShare({ world, kind: "shield" }) +
 				rockShare({ world, kind: "greenstone" }),
 		).toBeGreaterThan(0.15)
 		expect(rockShare({ world, kind: "anorthosite" })).toBe(0)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.25)
 	})
 
 	it("is settled", () => {

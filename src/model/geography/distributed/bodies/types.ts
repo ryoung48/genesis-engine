@@ -133,9 +133,16 @@ export interface CoveredParams {
 	spots: Vec3[]
 }
 
+export interface SizeSpread {
+	most: number
+	sizeSpan: number
+	sizeJitter: number
+}
+
 export interface WeighParams {
 	seed: number
 	shape: LandShape
+	spread: SizeSpread
 }
 
 export interface PlanBodiesParams {

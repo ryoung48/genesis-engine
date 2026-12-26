@@ -1,3 +1,5 @@
+import { LID_SEDIMENT_CONFIG } from "@/model/geography/lid/sediment-config"
+
 export const SLUGGISH_CONFIG = {
 	outline: {
 		mostBodies: 8,
@@ -244,6 +246,17 @@ export const SLUGGISH_CONFIG = {
 		quiet: 1,
 		quakeShare: 0.6,
 	},
+	sediment: {
+		...LID_SEDIMENT_CONFIG.still,
+		platformKm: 2.2,
+		shelfKm: 2.4,
+		forelandKm: 2.4,
+		floodMyr: 180,
+		driftDeg: 5,
+		oldDriftDeg: 15,
+		marginShare: 0.4,
+		quietMyr: 200,
+	},
 	crust: {
 		keelMyr: 2600,
 		keelExhumKm: 10,
@@ -252,9 +265,7 @@ export const SLUGGISH_CONFIG = {
 		lavaKm: 2,
 		lavaPlainKm: 1700,
 		lavaPlainFrom: 0.34,
-		apronKm: 1.4,
-		apronReachKm: 420,
-		arcMyr: 30,
+		arcMyr: 20,
 		beltMyr: 55,
 		beltExhumKm: [3, 15],
 		beltFrom: 0.3,

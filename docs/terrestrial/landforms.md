@@ -1,6 +1,6 @@
 # Landform markers
 
-A procedural world gets a list of notable natural places: canyons, atolls, waterfalls, tower karst, impact craters and 21 more types. The map shows them as badges, like the eruption and quake badges, when **Landforms** is ticked in any terrain view. Code: `src/model/geography/terrain/landforms` (the rules are in `rules/`, the derived relief fields in `relief/`, the constants in `landform-config`).
+A procedural world gets a list of notable natural places: canyons, atolls, waterfalls, tower karst, impact craters and 22 more types. The map shows them as badges, like the eruption and quake badges, when **Landforms** is ticked in any terrain view. Code: `src/model/geography/terrain/landforms` (the rules are in `rules/`, the derived relief fields in `relief/`, the constants in `landform-config`).
 
 The stage runs in `generate-world` right after the post-elevation pipeline (stage `landforms`, about 250 to 350 ms at 204,000 regions), because it reads the shore, seabed, karst and cave layers and the volcano vents, which only exist there. It writes `world.landformSites` (`region`, `type`, `rank`, `sizeCells`) and `world.landformStats`; the sites go to the UI through the worker transfer list. Earth imports have none (they have no rock, shore, karst or seabed layers).
 
@@ -47,6 +47,7 @@ All thresholds are design choices unless a source is named. Spacing is great-cir
 | Glacier | Glaciated land at least 1.5 km high, in an ice body of at most 400 cells (so ice sheets are left out) | 2 | 800 | 15 |
 | Ocean trench | Ocean in the trench feature, marked at its deepest cell | 3 | 1500 | 10 |
 | Impact crater | A crater at least 5 km across, ranked by diameter (see below) | 1 | 300 | 12 |
+| Lava lake | Land in the lava lake feature. Only [heat pipe worlds](heat-pipe-worlds.md) have any | 3 | 1500 | 5 |
 
 ## Impact craters
 

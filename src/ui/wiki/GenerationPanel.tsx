@@ -399,6 +399,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 										"The first true plates: long, bowed trenches, broad but low mountain belts along the coasts, thin ranges where lands have met, wide seas behind the island arcs and drowned coasts.",
 								},
 								{
+									value: "heatPipe",
+									label: "Heat Pipes",
+									title:
+										"Broad, gently sloping volcanic lands, long uplifted ridges, scattered hotspot islands and now and then a lava lake, with no plates.",
+								},
+								{
 									value: "ridgeOnly",
 									label: "Ridge-Only Sluggish Lid",
 									title:

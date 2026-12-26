@@ -12,7 +12,7 @@ import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import { MESH } from "@/model/mesh"
 import { VEC3 } from "@/model/shared/math/vec3"
 import { RNG } from "@/model/shared/random/rng"
-import { landShare } from "@/test/tectonics/world-shares"
+import { landShare, sedimentaryShare } from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
@@ -263,6 +263,7 @@ describe("distributed deformation world", () => {
 		expect(crust.type.includes(CRUST.TYPE.ARC)).toBe(true)
 		expect(crust.oroType.includes(CRUST.OROGENY.ANDEAN)).toBe(true)
 		expect(crust.oroType.includes(CRUST.OROGENY.HIMALAYAN)).toBe(true)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.25)
 	})
 
 	it("is settled", () => {

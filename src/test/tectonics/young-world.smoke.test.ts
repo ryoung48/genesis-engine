@@ -3,7 +3,11 @@ import { CRUST } from "@/model/geography/tectonics/crust"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import { SPREAD } from "@/model/shared/spread"
-import { landShare, rockShare } from "@/test/tectonics/world-shares"
+import {
+	landShare,
+	rockShare,
+	sedimentaryShare,
+} from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
@@ -46,6 +50,7 @@ describe("young world", () => {
 	it("stands on anorthosite highlands and basalt lowlands", () => {
 		expect(rockShare({ world, kind: "anorthosite" })).toBeGreaterThan(0.25)
 		expect(rockShare({ world, kind: "basalt" })).toBeGreaterThan(0.15)
+		expect(sedimentaryShare(world)).toBeGreaterThan(0.08)
 	})
 
 	it("is settled", () => {

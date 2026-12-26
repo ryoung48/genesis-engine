@@ -151,8 +151,7 @@ function run({
 				scar({ mesh, params, ground, ...surface })
 				return []
 			},
-			recordGeology: ({ present, land }) =>
-				RIDGE_ONLY_CRUST.record({ crust: present.crust, land }),
+			recordGeology: RIDGE_ONLY_CRUST.record,
 		}),
 		plates: edges.plates,
 		plateAssignment: edges.plateOf,
