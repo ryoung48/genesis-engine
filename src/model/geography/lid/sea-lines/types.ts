@@ -16,3 +16,16 @@ export interface LongestLineParams {
 	shape: SeaLineShape
 	openAt: (at: Vec3) => number
 }
+
+export interface LaidLineShape extends SeaLineShape {
+	openKm: number
+	landGapKm: number
+	lineGapKm: number
+	leastKm: number
+}
+
+export interface LayLinesParams {
+	rng: () => number
+	shapes: readonly LaidLineShape[]
+	roomAt: (at: Vec3) => number
+}

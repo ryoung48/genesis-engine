@@ -1,13 +1,18 @@
-import type { LongestLineParams } from "@/model/geography/lid/sea-lines/types"
+import type {
+	LayLinesParams,
+	LongestLineParams,
+} from "@/model/geography/lid/sea-lines/types"
 import { SWELLS } from "@/model/geography/lid/swells"
 import { WALKS } from "@/model/geography/lid/walks"
 import { TRACKS } from "@/model/geography/squishy-lid/tracks"
 import type { Track } from "@/model/geography/squishy-lid/tracks/types"
 import { MATH } from "@/model/shared/math/core"
+import type { Vec3 } from "@/model/shared/math/vec3/types"
 
 const RAD = Math.PI / 180
 const STRIDE = 4
 const STEP_WORTH_KM = 400
+const SPOT_STRIDE = 6
 
 function longest({ rng, shape, openAt }: LongestLineParams): Track | null {
 	let best: Track | null = null
@@ -50,4 +55,32 @@ function longest({ rng, shape, openAt }: LongestLineParams): Track | null {
 	return best
 }
 
-export const SEA_LINES = { longest }
+function lay({ rng, shapes, roomAt }: LayLinesParams): (Track | null)[] {
+	const placed: Vec3[][] = []
+	return shapes.map((shape) => {
+		const track = longest({
+			rng,
+			shape,
+			openAt: (at) =>
+				placed.reduce(
+					(least, spots) =>
+						spots.reduce(
+							(near, other) =>
+								Math.min(
+									near,
+									SWELLS.apartKm({ a: at, b: other }) - shape.lineGapKm,
+								),
+							least,
+						),
+					Math.min(shape.openKm, roomAt(at) - shape.landGapKm),
+				),
+		})
+		if (!track || track.lengthKm < shape.leastKm) return null
+		placed.push(
+			track.points.filter((_, i) => i % SPOT_STRIDE === 0).map(({ at }) => at),
+		)
+		return track
+	})
+}
+
+export const SEA_LINES = { longest, lay }

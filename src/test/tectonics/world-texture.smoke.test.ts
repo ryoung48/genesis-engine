@@ -12,6 +12,7 @@ const KINDS = [
 	"stagnantLid",
 	"squishyLid",
 	"sluggishLid",
+	"ridgeOnly",
 ] as const
 
 function steps({ mesh, isLand, elevation_km }: GenesisWorld) {

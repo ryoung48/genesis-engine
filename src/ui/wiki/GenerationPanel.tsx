@@ -398,6 +398,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"The first true plates: long, bowed trenches, broad but low mountain belts along the coasts, thin ranges where lands have met, wide seas behind the island arcs and drowned coasts.",
 								},
+								{
+									value: "ridgeOnly",
+									label: "Ridge-Only Sluggish Lid",
+									title:
+										"Slow plates that spread at sea ridges and never sink: lands squeezed into long-armed plateaus with sweeping, streaked coasts, volcanoes only at sea, and no trenches or island arcs.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}

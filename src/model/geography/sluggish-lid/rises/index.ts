@@ -6,17 +6,15 @@ import type {
 	RiseVents,
 	RiseVentsParams,
 } from "@/model/geography/sluggish-lid/rises/types"
-import { SLUGGISH_CONFIG } from "@/model/geography/sluggish-lid/sluggish-config"
 import { TRACKS } from "@/model/geography/squishy-lid/tracks"
 import { MATH } from "@/model/shared/math/core"
 import { VEC3 } from "@/model/shared/math/vec3"
 import { RNG } from "@/model/shared/random/rng"
 
-const R = SLUGGISH_CONFIG.ridge
 const GRAIN_SALT = 0x8f41
 const VENT_SALT = 0x8f42
 
-function crestKm({ ridge, alongKm, grain }: CrestParams): number {
+function crestKm({ ridge, alongKm, grain, shape: R }: CrestParams): number {
 	const { track, lane } = ridge
 	const share = alongKm / track.lengthKm
 	const decline = MATH.smoothstep({ edge0: R.wholeShare, edge1: 1, x: share })
@@ -39,6 +37,7 @@ function raise({
 	ridges,
 	thin,
 	rough,
+	shape: R,
 }: RaiseRisesParams): Float32Array {
 	const grain = TRACKS.grain((seed ^ GRAIN_SALT) >>> 0)
 	const out = new Float32Array(mesh.numRegions).fill(-Infinity)
@@ -46,7 +45,7 @@ function raise({
 		const { track, alongKm, acrossKm, lane } = ridge
 		const steps = track.points.map((_, i) => {
 			const km = i * TRACKS.stepKm
-			return crestKm({ ridge, alongKm: km, grain })
+			return crestKm({ ridge, alongKm: km, grain, shape: R })
 		})
 		for (let r = 0; r < mesh.numRegions; r++) {
 			const across = acrossKm[r]
@@ -109,7 +108,7 @@ function raise({
 	return out
 }
 
-function vents({ mesh, seed, ridges }: RiseVentsParams): RiseVents {
+function vents({ mesh, seed, ridges, shape: R }: RiseVentsParams): RiseVents {
 	const rng = RNG.makeRng((seed ^ VENT_SALT) >>> 0)
 	const nearest = DISCS.nearest(mesh)
 	const spacing = () => MATH.within({ range: R.ventSpacingKm, at: rng() })
