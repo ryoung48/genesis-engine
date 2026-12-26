@@ -114,7 +114,7 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 - **Screaming Brain Studios, [Planet Texture Pack](https://screamingbrainstudios.com/dl-planet-texture-pack-1/)** ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The generated planet and moon maps adapt the 1024×512 textures with new palettes, storms, craters and ice fractures.
 
-- **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The prepared hosting configuration and manual deployment workflow use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
+- **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The hosting configuration and automatic deployment use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
 
 - **Strabo, *Geography* [10.4.5](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/10D*.html)**; ***Landnámabók* (Book of Settlements), [sailing directions](https://canadianmysteries.ca/sites/vinland/vikinglife/navigation/4571en.html)**; **Pliny the Elder, *Natural History* [6.26](https://fordham.edu/halsall/ancient/pliny-india.asp)**. How much open water ships crossed in each era, for the [limit on sea routes](docs/terrestrial/mechanics/road-network.md#open-water-limit).
 

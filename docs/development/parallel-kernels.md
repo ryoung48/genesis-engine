@@ -7,7 +7,7 @@
 - **Node:** up to seven worker threads, one fewer than the available cores. `GENESIS_WORKERS` overrides the count and `0` disables them.
 - **Browser:** up to four helpers owned by the generation worker, capped at one fewer than `navigator.hardwareConcurrency`. Four lets monthly climate work use more lanes than the three harmonic solves, while bounding the number of JavaScript runtimes. The generation worker registers their factory in `genesis.worker.ts`. Helpers need a cross-origin-isolated page, because inputs are passed through `SharedArrayBuffer`. Without isolation every kernel runs serially.
 
-The Vite development and preview servers send the isolation headers. The prepared [Cloudflare hosting configuration](cloudflare-hosting.md) supplies the same headers through `public/_headers`. GitHub Pages does not set them; preparing the Cloudflare configuration does not change the existing deployed site. Terrain processing overlap ([terrain generation](terrain-generation.md)) uses ordinary worker messages and does not need isolation.
+The Vite development and preview servers send the isolation headers. The live site gets the same headers from `public/_headers` through [Cloudflare](cloudflare-hosting.md). A host that cannot set them, such as GitHub Pages, runs every kernel serially. Terrain processing overlap ([terrain generation](terrain-generation.md)) uses ordinary worker messages and does not need isolation.
 
 ## Browser lifecycle
 
