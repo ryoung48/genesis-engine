@@ -1,35 +1,15 @@
 import { describe, expect, it } from "vitest"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
-import { ROCKS } from "@/model/geography/terrain/rocks"
 import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
-import type { GenesisWorld } from "@/model/pipelines/types"
 import { SPREAD } from "@/model/shared/spread"
+import { landShare, rockShare } from "@/test/tectonics/world-shares"
 import { DEFAULT_WORLD_PARAMS } from "@/ui/genesis/generation/defaults"
 import { generateWorld } from "./world-cache"
 
 const SEED = 77031
 const FEATURE = TERRAIN_FEATURES.genesisTerrainFeature
 const world = generateWorld({ seed: SEED, worldAge: "young" })
-
-function landShare({ mesh, isLand }: GenesisWorld): number {
-	let land = 0
-	for (let r = 0; r < mesh.numRegions; r++)
-		if (isLand[r]) land += mesh.regionArea[r]
-	return land / (4 * Math.PI)
-}
-
-function rockShare(kind: (typeof ROCKS.kinds)[number]): number {
-	const code = ROCKS.kinds.indexOf(kind)
-	let land = 0
-	let found = 0
-	for (let r = 0; r < world.mesh.numRegions; r++) {
-		if (!world.isLand[r]) continue
-		land++
-		if (world.rock[r] === code) found++
-	}
-	return found / land
-}
 
 describe("young world", () => {
 	it("keeps the land coverage asked for", () => {
@@ -64,8 +44,8 @@ describe("young world", () => {
 	})
 
 	it("stands on anorthosite highlands and basalt lowlands", () => {
-		expect(rockShare("anorthosite")).toBeGreaterThan(0.25)
-		expect(rockShare("basalt")).toBeGreaterThan(0.15)
+		expect(rockShare({ world, kind: "anorthosite" })).toBeGreaterThan(0.25)
+		expect(rockShare({ world, kind: "basalt" })).toBeGreaterThan(0.15)
 	})
 
 	it("is settled", () => {

@@ -61,6 +61,8 @@ function getProgressLabel(label: string): string {
 			return "Peak compression"
 		case "highlands":
 			return "Highlands"
+		case "uplands":
+			return "Volcanic highlands"
 		case "rift-belt":
 			return "Rift belt"
 		case "impact-plan":

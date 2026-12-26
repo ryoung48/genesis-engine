@@ -1,3 +1,4 @@
+import { LID_RECORD } from "@/model/geography/lid/crust-record"
 import { CRUST } from "@/model/geography/tectonics/crust"
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
 import type { GeologicRecord } from "@/model/geography/tectonics/geologic-record/types"
@@ -87,38 +88,14 @@ function calmPlumes({ crust }: CalmPlumesParams): void {
 }
 
 function record({ crust, land }: RecordYoungCrustParams): GeologicRecord {
-	const n = crust.numCells
-	const shares = { land: 0, highland: 0, lava: 0 }
-	for (let c = 0; c < n; c++) {
-		if (!land[c]) continue
-		shares.land++
-		if (crust.type[c] === CRUST.TYPE.CRATON) {
-			shares.highland++
-			crust.geoFlags[c] |= CRUST.GEO.ANORTHOSITE
-			crust.exhumKm[c] = C.exhumKm
-			crust.unroofKm[c] = C.exhumKm
-			continue
-		}
-		if (crust.type[c] === CRUST.TYPE.OCEAN) crust.type[c] = CRUST.TYPE.CONTINENT
-		if (
-			crust.volcType[c] !== CRUST.VOLCANIC.NONE ||
-			crust.oroType[c] !== CRUST.OROGENY.NONE
-		)
-			continue
-		shares.lava++
-		crust.volcType[c] = CRUST.VOLCANIC.TRACK
-		crust.volcAt[c] = -C.lowlandMyr
-		crust.volcKm[c] = C.lavaKm
-	}
-	return {
-		oldLip: {
-			age: new Float32Array(n),
-			worn: new Float32Array(n),
-			cells: 0,
-			provinces: 0,
-		},
-		shares,
-	}
+	return LID_RECORD.build({
+		crust,
+		land,
+		cratonFlags: CRUST.GEO.ANORTHOSITE,
+		cratonExhumKm: C.exhumKm,
+		lavaMyr: C.lowlandMyr,
+		lavaKm: C.lavaKm,
+	})
 }
 
 export const YOUNG_CRUST = { build, calmPlumes, record }

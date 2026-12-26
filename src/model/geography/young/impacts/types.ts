@@ -1,3 +1,4 @@
+import type { Wobble } from "@/model/geography/lid/discs/types"
 import type { StampedCrater } from "@/model/geography/terrain/craters/types"
 import type { RiftBelt } from "@/model/geography/young/rift-belt/types"
 import type { SphereMesh } from "@/model/mesh/types"
@@ -25,23 +26,23 @@ export interface PlanBasinsParams {
 	belt: RiftBelt
 }
 
+export interface ImpactRain {
+	count: number
+	diameterKm: readonly [number, number]
+	freshest: number
+}
+
 export interface PlanCratersParams {
 	mesh: SphereMesh
 	seed: number
 	inlandKm: Float32Array
 	basins: Basin[]
+	rain: ImpactRain
 }
 
 export interface DrawPlaceParams {
 	rng: () => number
 	nearest: (lon: number, lat: number) => number
-}
-
-export interface VisitDiscParams {
-	mesh: SphereMesh
-	region: number
-	reachKm: number
-	visit: (params: { region: number; km: number }) => void
 }
 
 export interface StampImpactsParams {
@@ -64,5 +65,5 @@ export interface StampOneParams<T> {
 	mark: Uint8Array
 	impact: T
 	edgeKm: number
-	wobble: (params: { region: number; km: number; key: number }) => number
+	wobble: Wobble
 }
