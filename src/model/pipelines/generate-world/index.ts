@@ -45,6 +45,7 @@ import type {
 	SummarizeHotspotExposureParams,
 	TectonicPathResult,
 } from "@/model/pipelines/generate-world/types"
+import { HEAT_PIPE_WORLD } from "@/model/pipelines/heat-pipe-world"
 import { POST_ELEVATION } from "@/model/pipelines/post-elevation"
 import { PRESENT_TECTONICS } from "@/model/pipelines/present-tectonics"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
@@ -364,6 +365,7 @@ const PATHS: Record<
 	sluggishLid: SLUGGISH_LID_WORLD.run,
 	distributed: DISTRIBUTED_WORLD.run,
 	earlyPlates: EARLY_PLATES_WORLD.run,
+	heatPipe: HEAT_PIPE_WORLD.run,
 }
 
 function* generateGenesisSteps({

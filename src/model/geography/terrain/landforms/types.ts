@@ -40,6 +40,7 @@ export type LandformType =
 	| "mountainGlacier"
 	| "trench"
 	| "impactCrater"
+	| "lavaLake"
 
 export type LandformGroup = "coast" | "water" | "karst" | "dry" | "mountain"
 

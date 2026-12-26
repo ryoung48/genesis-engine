@@ -492,15 +492,16 @@ function coveredKm({ body, spots }: CoveredParams): number {
 	)
 }
 
-function weigh({ seed, shape }: WeighParams): BodyWeights {
+function weigh({ seed, shape, spread }: WeighParams): BodyWeights {
 	const { landDistribution, continentSizeVariety } = shape
-	const count = Math.round(1 + landDistribution * (B.most - 1))
+	const count = Math.round(1 + landDistribution * (spread.most - 1))
 	const jitter = RNG.makeRng((seed ^ SIZE_SALT) >>> 0)
 	const weights = Array.from(
 		{ length: count },
 		(_, i) =>
-			B.sizeSpan ** (-continentSizeVariety * (i / Math.max(1, count - 1))) *
-			(1 + B.sizeJitter * (2 * jitter() - 1)),
+			spread.sizeSpan **
+				(-continentSizeVariety * (i / Math.max(1, count - 1))) *
+			(1 + spread.sizeJitter * (2 * jitter() - 1)),
 	)
 	return { weights, total: weights.reduce((sum, weight) => sum + weight, 0) }
 }
@@ -511,7 +512,7 @@ function plan({ seed, shape, arcs }: PlanBodiesParams): Body[] {
 		4 * Math.PI * SWELLS.earthKm ** 2 * Math.min(landCoverage, 1 - landCoverage)
 	if (scarceKm2 <= 0) return []
 	const side = landCoverage > 0.5 ? -1 : 1
-	const { weights, total } = weigh({ seed, shape })
+	const { weights, total } = weigh({ seed, shape, spread: B })
 	const wantedKm = MATH.within({ range: B.apartKm, at: landDistribution })
 	const arcSpots = arcs.map(({ track }) =>
 		track.points.filter((_, step) => step % STRIDE === 0).map(({ at }) => at),

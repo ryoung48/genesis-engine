@@ -398,6 +398,12 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									title:
 										"The first true plates: long, bowed trenches, broad but low mountain belts along the coasts, thin ranges where lands have met, wide seas behind the island arcs and drowned coasts.",
 								},
+								{
+									value: "heatPipe",
+									label: "Heat Pipes",
+									title:
+										"Broad, gently sloping volcanic lands, long uplifted ridges, scattered hotspot islands and now and then a lava lake, with no plates.",
+								},
 							]}
 							value={worldAge}
 							onChange={setWorldAge}

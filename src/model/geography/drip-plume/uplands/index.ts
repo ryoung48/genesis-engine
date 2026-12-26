@@ -2,12 +2,11 @@ import { DRIP_PLUME_CONFIG } from "@/model/geography/drip-plume/drip-plume-confi
 import type {
 	Dome,
 	PlaceDomesParams,
-	RaiseDomesParams,
-	RaisedDomes,
 	Uplands,
 	UplandsParams,
 } from "@/model/geography/drip-plume/uplands/types"
 import { DISCS } from "@/model/geography/lid/discs"
+import { LID_DOMES } from "@/model/geography/lid/domes"
 import { ISLANDS } from "@/model/geography/lid/islands"
 import { LAGOONS } from "@/model/geography/lid/lagoons"
 import { SWELLS } from "@/model/geography/lid/swells"
@@ -108,55 +107,6 @@ function placeDomes({
 	]
 }
 
-function raiseDomes({
-	mesh,
-	domes,
-	inlandKm,
-	relief,
-	rough,
-}: RaiseDomesParams): RaisedDomes {
-	const n = mesh.numRegions
-	const liftKm = new Float32Array(n)
-	const domeOf = new Int16Array(n).fill(-1)
-	const frames = domes.map((dome) => {
-		const along = VEC3.unit(VEC3.cross({ a: dome.at, b: dome.axis }))
-		return { ...dome, along, across: VEC3.cross({ a: dome.at, b: along }) }
-	})
-	for (let r = 0; r < n; r++) {
-		if (inlandKm[r] <= 0) continue
-		const p = VEC3.at({ xyz: mesh.r_xyz, cell: r })
-		const bend = 1 + DOMES.warpAmp * relief({ r, km: DOMES.warpKm, octaves: 4 })
-		const rugged =
-			1 +
-			rough * DOMES.ruggedAmp * relief({ r, km: DOMES.ruggedKm, octaves: 4 })
-		let squares = 0
-		let most = 0
-		frames.forEach((dome, i) => {
-			const km = SWELLS.apartKm({ a: p, b: dome.at })
-			if (km > 4 * dome.reachKm * dome.stretch) return
-			const u = VEC3.dot({ a: p, b: dome.along })
-			const v = VEC3.dot({ a: p, b: dome.across })
-			const flat = Math.hypot(u, v) || 1
-			const t =
-				((km * bend) / dome.reachKm) *
-				Math.hypot(
-					u / flat / Math.sqrt(dome.stretch),
-					(v / flat) * Math.sqrt(dome.stretch),
-				)
-			const lift =
-				dome.peakKm *
-				Math.exp(-(t ** 1.6)) *
-				(1 - Math.exp(-inlandKm[r] / (DOMES.gateShare * dome.reachKm)))
-			squares += lift * lift
-			if (lift <= most) return
-			most = lift
-			domeOf[r] = i
-		})
-		liftKm[r] = Math.sqrt(squares) * rugged
-	}
-	return { liftKm, domeOf }
-}
-
 function build({
 	mesh,
 	seed,
@@ -231,7 +181,14 @@ function build({
 	}))
 		inlandKm[r] = 1 - inlandKm[r]
 	const tall = maxElevKm / PLAIN.referenceMaxElevKm
-	const raised = raiseDomes({ mesh, domes, inlandKm, relief, rough })
+	const raised = LID_DOMES.raise({
+		mesh,
+		domes,
+		inlandKm,
+		relief,
+		rough,
+		shape: DOMES,
+	})
 	const grains = TEXTURE.grains({
 		mesh,
 		seeds: {

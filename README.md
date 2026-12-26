@@ -112,6 +112,7 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 ## References
 
+- **William B. Moore and A. Alexander G. Webb, [Heat-pipe Earth](https://www.mantleplumes.org/WebDocuments/Moore2013.pdf)** (Nature 501, 2013). A planet that loses its heat through volcanoes keeps burying its surface under new lava, and the sinking crust is squeezed until it thrusts up ridges. The basis of [heat pipe worlds](docs/terrestrial/heat-pipe-worlds.md), with the USGS account of [how Io's mountains form](https://www.usgs.gov/news/technical-announcement/understanding-how-jupiters-volcanic-moon-creates-mountains) as single blocks and not long chains, and a [survey of Io's lava lakes](https://arxiv.org/abs/2410.10688), 10 to 100 km across.
 - **Brian Cabral and Leith Leedom, [Imaging vector fields using line integral convolution](https://history.siggraph.org/?p=118617)** (SIGGRAPH 1993). Averaging noise along the paths of a flow draws the folds, coasts and island arcs of [deformable lid worlds](docs/terrestrial/deformable-lid-worlds.md).
 
 - **Screaming Brain Studios, [Planet Texture Pack](https://screamingbrainstudios.com/dl-planet-texture-pack-1/)** ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The generated planet and moon maps adapt the 1024×512 textures with new palettes, storms, craters and ice fractures.
