@@ -2,7 +2,7 @@
 
 Scope: terrain generation (not `:history`, `:climate` or `:galaxy`).
 
-`GenesisParams.worldAge` set to `dripPlume` makes a world whose crust is one unbroken lid. Hot plumes raise volcanic highlands from below, and cold drips pull patches of the sea floor down. The setting is the third choice of the **Mature Plates / Young World / Drip and Plume / [Stagnant Lid](stagnant-lid-worlds.md)** switch in the Generate panel.
+`GenesisParams.worldAge` set to `dripPlume` makes a world whose crust is one unbroken lid. Hot plumes raise volcanic highlands from below, and cold drips pull patches of the sea floor down. The setting is the third choice of the **Mature Plates / Young World / Drip and Plume / [Stagnant Lid](stagnant-lid-worlds.md) / [Squishy Lid](squishy-lid-worlds.md)** switch in the Generate panel.
 
 Everything after the ground is made (climate, rivers, lakes, rocks, landforms, provinces, society) is the same code for every kind of world. [Mature](tectonics.md) and [young](young-worlds.md) worlds are not changed by any of this.
 
@@ -18,7 +18,7 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 6. **Crust** (`crust`). Highlands, islands and scattered lava plains are basalt. The rest is old craton that reads as shield granite and greenstone, with a thin apron of sediment by the coast.
 7. **Volcanoes** (`vents`). One at the top of every dome and island, up to two more on the flanks of a large dome, and one on the rim of about a third of the coronae. The lid does not move, so there are no island chains.
 
-`geography/lid` and `pipelines/lid-world` hold what the three kinds without plates share: swells, sea floor, discs, walks, the crust record, and the empty plate records that later stages expect.
+`geography/lid` and `pipelines/lid-world` hold what the kinds without plates share: swells, islands, sea floor, discs, walks, the waterline, the crust record, and the empty plate records that later stages expect.
 
 ## What later stages read
 

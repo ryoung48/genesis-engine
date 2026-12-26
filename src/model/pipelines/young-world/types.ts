@@ -22,11 +22,6 @@ export interface YoungPlan {
 	craters: Impact[]
 }
 
-export interface RiftBoundaryParams {
-	plan: YoungPlan
-	elevation: Float32Array
-}
-
 export interface ScarYoungParams extends ScarLidParams {
 	plan: YoungPlan
 }

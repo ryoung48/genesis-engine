@@ -26,21 +26,8 @@ export interface ScarStagnantLidParams extends ScarLidParams {
 	plan: StagnantLidPlan
 }
 
-export interface SiltParams {
-	mesh: SphereMesh
-	heightKm: Float32Array
-}
-
-export interface SettleParams extends DrainParams {
-	landCoverage: number
-}
-
 export interface PlanStagnantCratersParams {
 	mesh: SphereMesh
 	seed: number
 	ground: Ground
-}
-
-export interface DrainParams extends SiltParams {
-	touched: Uint8Array
 }

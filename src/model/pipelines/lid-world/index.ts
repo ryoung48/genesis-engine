@@ -1,6 +1,7 @@
 import type { PlateFronts } from "@/model/geography/tectonics/plate-fronts/types"
 import type { PlateMotion } from "@/model/geography/tectonics/plate-motion/types"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
+import type { BoundaryInfo } from "@/model/geography/tectonics/types"
 import { HEIGHT_SCALE } from "@/model/geography/terrain/height-scale"
 import type { TectonicPathResult } from "@/model/pipelines/generate-world/types"
 import type {
@@ -9,6 +10,7 @@ import type {
 	LidPathParams,
 	LidPresentParams,
 	MarkFeature,
+	RiftBoundaryParams,
 } from "@/model/pipelines/lid-world/types"
 import type { PresentTectonics } from "@/model/pipelines/present-tectonics/types"
 import type { GenesisParams } from "@/model/pipelines/types"
@@ -50,6 +52,23 @@ function stillLid(numRegions: number): PlateMotion {
 		},
 		cmYrPerUnit: 0,
 	}
+}
+
+function riftBoundary({
+	mesh,
+	elevation,
+	stress,
+}: RiftBoundaryParams): BoundaryInfo {
+	const boundary = SYNTHETIC_PLATES.buildDummyBoundary({ mesh, elevation })
+	for (let r = 0; r < mesh.numRegions; r++) {
+		if (stress[r] <= 0) continue
+		boundary.r_boundaryType[r] = 2
+		boundary.r_stress[r] = stress[r]
+		if (elevation[r] > 0) continue
+		boundary.r_hasOcean[r] = 1
+		boundary.r_bothOcean[r] = 1
+	}
+	return boundary
 }
 
 function present({
@@ -136,4 +155,10 @@ function path({
 	}
 }
 
-export const LID_WORLD = { heightRange, stillLid, present, path }
+export const LID_WORLD = {
+	heightRange,
+	stillLid,
+	riftBoundary,
+	present,
+	path,
+}
