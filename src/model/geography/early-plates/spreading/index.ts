@@ -132,22 +132,26 @@ function bandKm({ mesh, seed, ridges, wide, thin }: BandParams): Float32Array {
 	return out
 }
 
-function vents({ seed, ridges }: PlaceRidgeVentsParams): RidgeVents {
+function vents({
+	mesh,
+	seed,
+	inlandKm,
+	ridges,
+}: PlaceRidgeVentsParams): RidgeVents {
+	const nearest = DISCS.nearest(mesh)
 	const rng = RNG.makeRng((seed ^ VENT_SALT) >>> 0)
 	const spacing = () => MATH.within({ range: R.ventSpacingKm, at: rng() })
 	return ridges.flatMap(({ track }) => {
 		const out: RidgeVents = []
 		for (let km = 0.3 * spacing(); km < track.lengthKm - 150; km += spacing()) {
 			const { along } = TRACKS.at({ track, km })
-			out.push({
-				at: DISTRIBUTED_BODIES.offset({
-					track,
-					km,
-					offKm: R.ventStrayKm * (2 * rng() - 1),
-				}),
-				strike: along,
-				kind: "rift",
+			const at = DISTRIBUTED_BODIES.offset({
+				track,
+				km,
+				offKm: R.ventStrayKm * (2 * rng() - 1),
 			})
+			if (Math.abs(inlandKm[nearest(at)]) > R.ventCoastKm)
+				out.push({ at, strike: along, kind: "rift" })
 		}
 		return out
 	})

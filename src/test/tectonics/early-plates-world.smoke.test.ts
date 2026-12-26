@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { EARLY_CONTINENTS } from "@/model/geography/early-plates/continents"
 import { EARLY_GROUND } from "@/model/geography/early-plates/ground"
 import type { EarlyGround } from "@/model/geography/early-plates/ground/types"
 import type { ChainPiece } from "@/model/geography/early-plates/isles/types"
@@ -162,6 +163,40 @@ describe("early plates world", () => {
 		}
 	})
 
+	it("arranges its lands and trenches differently from seed to seed", () => {
+		const layouts = Array.from({ length: 12 }, (_, seed) =>
+			EARLY_CONTINENTS.plan({
+				seed,
+				shape: { landCoverage, landDistribution, continentSizeVariety },
+			}),
+		)
+		const linked = layouts.filter(({ continents }) => {
+			const chains = continents.flatMap(({ front }) =>
+				front ? [front.chain] : [],
+			)
+			return new Set(chains).size < chains.length
+		})
+		expect(linked.length).toBeGreaterThan(1)
+		expect(linked.length).toBeLessThan(11)
+		expect(
+			new Set(layouts.map(({ continents }) => continents[0].role)).size,
+		).toBe(3)
+	})
+
+	it("scatters its arc islands across the arc, not in one row", () => {
+		const { mesh } = world
+		const offKm: number[] = []
+		for (let r = 0; r < mesh.numRegions; r++)
+			if (ground.arcKm[r] > 0 && world.isLand[r])
+				offKm.push(
+					Math.min(
+						...ground.pieces.map(({ acrossKm }) => Math.abs(acrossKm[r])),
+					),
+				)
+		expect(share(offKm, (km) => km < 520)).toBeGreaterThan(0.2)
+		expect(share(offKm, (km) => km > 800)).toBeGreaterThan(0.1)
+	})
+
 	it("draws rougher coasts with more roughness", () => {
 		expect(coastShare(small({ roughness: 0.8 }))).toBeGreaterThan(
 			1.1 * coastShare(small({ roughness: 0 })),
@@ -184,8 +219,10 @@ describe("early plates world", () => {
 		expect(mean(heightsBeside({ piece: longest, km: 600 }))).toBeGreaterThan(-1)
 	})
 
-	it("raises a belt behind the first coast that is broad but low", () => {
-		const { front, ranges } = ground.continents[0]
+	it("raises a belt behind the main coast that is broad but low", () => {
+		const { front, ranges } = ground.continents.find(
+			({ role }) => role === "main",
+		)!
 		const { track, halfKm } = ranges.find(({ coastal }) => coastal)!
 		const spine = track.points.map(({ at }) => world.elevation_km[nearest(at)])
 		expect(track.lengthKm).toBeGreaterThan(0.6 * front!.lengthKm)

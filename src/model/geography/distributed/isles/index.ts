@@ -103,6 +103,7 @@ function plan({ mesh, seed, inlandKm, pieces, shape }: PlanIslesParams): Isles {
 					longKm,
 					halfKm,
 					offKm,
+					slant: 0,
 					bow: A.bow * (2 * arcRng() - 1),
 					topKm: draw(A.topKm),
 				})
@@ -233,7 +234,10 @@ function field({ mesh, pieces, isles }: FieldParams): IsleField {
 			const u = (alongKm[r] - isle.alongKm) / (0.5 * isle.longKm)
 			if (Math.abs(u) > 4 || acrossKm[r] === Infinity) continue
 			const v =
-				(acrossKm[r] - isle.offKm - isle.bow * isle.halfKm * (u * u * 2 - 1)) /
+				(acrossKm[r] -
+					isle.offKm -
+					isle.slant * (alongKm[r] - isle.alongKm) -
+					isle.bow * isle.halfKm * (u * u * 2 - 1)) /
 				isle.halfKm
 			const q = Math.hypot(u, v)
 			const inland =

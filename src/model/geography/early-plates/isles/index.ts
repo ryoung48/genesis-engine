@@ -2,7 +2,9 @@ import { DISTRIBUTED_BODIES } from "@/model/geography/distributed/bodies"
 import type { ArcIsle } from "@/model/geography/distributed/isles/types"
 import { EARLY_CONFIG } from "@/model/geography/early-plates/early-config"
 import type {
+	AddIsleParams,
 	EarlyIsles,
+	IsleShape,
 	PlaceVentsParams,
 	PlanIslesParams,
 } from "@/model/geography/early-plates/isles/types"
@@ -25,6 +27,7 @@ const ARC_SALT = 0xe301
 const TRAIL_SALT = 0xe302
 const VENT_SALT = 0xe303
 const STRIDE = 8
+const RAD = Math.PI / 180
 
 function plan({
 	mesh,
@@ -40,44 +43,70 @@ function plan({
 	const arcIsles: ArcIsle[] = []
 	const vents: EpisodicVent[] = []
 	pieces.forEach(({ arc, track, fromKm }, piece) => {
-		for (let km = A.endKm + 300 * rng(); km < track.lengthKm - A.endKm; ) {
+		const endKm = track.lengthKm - A.endKm
+		const add = ({ shape, ...isle }: AddIsleParams) => {
+			const at = DISTRIBUTED_BODIES.offset({
+				track,
+				km: isle.alongKm,
+				offKm: isle.offKm,
+			})
+			const slant = Math.tan(
+				RAD * (rng() < 0.5 ? -1 : 1) * draw(shape.slantDeg),
+			)
+			const bow = A.bow * (2 * rng() - 1)
+			const topKm = draw(shape.topKm)
+			if (
+				isle.alongKm < endKm &&
+				isle.alongKm > A.endKm &&
+				inlandKm[nearest(at)] < -isle.halfKm
+			)
+				arcIsles.push({ piece, ...isle, slant, bow, topKm })
+		}
+		const sized = (shape: IsleShape) => {
+			const longKm = MATH.within({
+				range: shape.longKm,
+				at: rng() ** shape.longPower,
+			})
+			return {
+				shape,
+				longKm,
+				halfKm: MATH.clamp({
+					value: draw(shape.halfShare) * longKm,
+					lo: shape.halfKm[0],
+					hi: shape.halfKm[1],
+				}),
+			}
+		}
+		for (let km = A.endKm + 300 * rng(); km < endKm; ) {
 			const strip = arc.strips.some(
 				([from, to]) => fromKm + km > from && fromKm + km < to,
 			)
-			const shape = strip ? A.strip : A.isle
-			const longKm = Math.min(
-				MATH.within({ range: shape.longKm, at: rng() ** shape.longPower }),
-				track.lengthKm - A.endKm - km,
-			)
-			if (longKm < A.leastKm) break
-			const halfKm = MATH.clamp({
-				value: draw(shape.halfShare) * longKm,
-				lo: shape.halfKm[0],
-				hi: shape.halfKm[1],
-			})
-			const offKm = draw(A.offsetKm) + 0.6 * halfKm
-			const add = (isle: Omit<ArcIsle, "piece" | "bow" | "topKm">) => {
-				const at = DISTRIBUTED_BODIES.offset({
-					track,
-					km: isle.alongKm,
-					offKm: isle.offKm,
-				})
-				const bow = A.bow * (2 * rng() - 1)
-				const topKm = draw(shape.topKm)
-				if (inlandKm[nearest(at)] < -isle.halfKm)
-					arcIsles.push({ piece, ...isle, bow, topKm })
-			}
-			add({ alongKm: km + 0.5 * longKm, longKm, halfKm, offKm })
-			if (rng() < A.secondRow) {
-				const share = draw(A.secondShare)
+			const lead = sized(strip ? A.strip : A.isle)
+			const offKm = draw(lead.shape.offKm)
+			add({ ...lead, alongKm: km + 0.5 * lead.longKm, offKm })
+			let reachKm = km + lead.longKm
+			const mates = strip ? A.stripMates : A.mates
+			const count = Math.floor(draw(mates.count))
+			let side = rng() < 0.5 ? -1 : 1
+			for (let k = 0; k < count; k++) {
+				const mate = sized(A.mate)
+				const behind = rng() < mates.behind
+				const alongKm = behind
+					? km + lead.longKm * draw(mates.along)
+					: km +
+						(side > 0 ? lead.longKm : 0) +
+						side * (0.5 * mate.longKm + draw(mates.gapKm))
 				add({
-					alongKm: km + longKm * rng(),
-					longKm: Math.max(A.isle.longKm[0], share * longKm),
-					halfKm: Math.max(A.isle.halfKm[0], share * halfKm),
-					offKm: draw(A.secondKm),
+					...mate,
+					alongKm,
+					offKm: behind
+						? offKm + lead.halfKm + mate.halfKm + draw(mates.behindKm)
+						: Math.max(A.leastOffKm, offKm + draw(mates.besideKm)),
 				})
+				if (!behind) side = -side
+				reachKm = Math.max(reachKm, alongKm + 0.5 * mate.longKm)
 			}
-			km += longKm + draw(shape.gapKm)
+			km = reachKm + draw(lead.shape.gapKm)
 		}
 	})
 	const trailRng = RNG.makeRng((seed ^ TRAIL_SALT) >>> 0)
@@ -132,6 +161,7 @@ function plan({
 				longKm,
 				halfKm: Math.max(A.isle.halfKm[0], pick(T.halfShare) * longKm),
 				offKm: T.strayKm * (2 * trailRng() - 1),
+				slant: 0,
 				bow: A.bow * (2 * trailRng() - 1),
 				topKm: pick(T.topKm) * T.shrink ** k,
 			})
@@ -152,12 +182,15 @@ function place({
 	seed,
 	inlandKm,
 	pieces,
+	arcIsles,
 }: PlaceVentsParams): EpisodicVent[] {
 	const nearest = DISCS.nearest(mesh)
 	const rng = RNG.makeRng((seed ^ VENT_SALT) >>> 0)
 	const draw = (range: readonly [number, number]) =>
 		MATH.within({ range, at: rng() })
-	return pieces.flatMap(({ track }) => {
+	return pieces.flatMap(({ track }, piece) => {
+		const own = arcIsles.filter((isle) => isle.piece === piece)
+		const taken = new Set<ArcIsle>()
 		const out: EpisodicVent[] = []
 		for (
 			let km = 0.4 * draw(V.spacingKm);
@@ -167,8 +200,25 @@ function place({
 			const spot = (offKm: number) =>
 				DISTRIBUTED_BODIES.offset({ track, km, offKm })
 			const ashore = inlandKm[nearest(spot(V.ashoreKm))] > V.inlandKm
+			const isle = ashore
+				? undefined
+				: own
+						.filter(
+							(one) =>
+								!taken.has(one) && Math.abs(one.alongKm - km) < V.isleReachKm,
+						)
+						.sort(
+							(a, b) => Math.abs(a.alongKm - km) - Math.abs(b.alongKm - km),
+						)[0]
+			if (isle) taken.add(isle)
 			out.push({
-				at: spot(draw(ashore ? V.beltKm : V.arcKm)),
+				at: isle
+					? DISTRIBUTED_BODIES.offset({
+							track,
+							km: isle.alongKm,
+							offKm: isle.offKm,
+						})
+					: spot(draw(ashore ? V.beltKm : V.arcKm)),
 				strike: TRACKS.at({ track, km }).along,
 				kind: ashore ? "andean" : "arc",
 			})

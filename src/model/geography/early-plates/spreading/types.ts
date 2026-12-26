@@ -28,7 +28,9 @@ export interface BandParams {
 }
 
 export interface PlaceRidgeVentsParams {
+	mesh: SphereMesh
 	seed: number
+	inlandKm: Float32Array
 	ridges: Ridge[]
 }
 

@@ -268,6 +268,11 @@ function build({
 			Math.min(1, reachAt(r) / 300) * S.tongueKm * ragged[r] +
 			rough * C.shore.ampShare * reachAt(r) * shore[r],
 	)
+	for (let r = 0; r < n; r++) {
+		const kept =
+			extra.inlandKm[r] - C.arcs.wearKm * Math.max(0, 1 + 2 * ragged[r])
+		if (kept > 0) inlandKm[r] = Math.max(inlandKm[r], kept)
+	}
 	const settle = () =>
 		DISTRIBUTED_OUTLINE.settle({
 			mesh,
@@ -450,8 +455,14 @@ function build({
 		rangeOf,
 		owner: outline.owner,
 		vents: [
-			...EARLY_ISLES.place({ mesh, seed, inlandKm, pieces }),
-			...EARLY_RIDGES.vents({ seed, ridges }),
+			...EARLY_ISLES.place({
+				mesh,
+				seed,
+				inlandKm,
+				pieces,
+				arcIsles: isles.arcIsles,
+			}),
+			...EARLY_RIDGES.vents({ mesh, seed, inlandKm, ridges }),
 			...isles.vents,
 		],
 	}

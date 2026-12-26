@@ -43,6 +43,7 @@ export interface ArcIsle {
 	longKm: number
 	halfKm: number
 	offKm: number
+	slant: number
 	bow: number
 	topKm: number
 }

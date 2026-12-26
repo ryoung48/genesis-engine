@@ -34,6 +34,16 @@ export interface Continent {
 
 export type Sized = Pick<Continent, "weight" | "sizeKm">
 
+export interface Land extends Sized {
+	role: Role
+}
+
+export interface GroupLandsParams {
+	rng: () => number
+	weights: number[]
+	scarceKm2: number
+}
+
 export interface MarginDraft {
 	chain: Track | null
 	continents: Continent[]
@@ -41,9 +51,9 @@ export interface MarginDraft {
 
 export interface DrawMarginParams {
 	rng: () => number
-	sizes: Sized[]
+	lands: Land[]
 	gapKm: number
-	solo: boolean
+	docked: boolean
 	seas: boolean
 	flipped: boolean
 	mirrored: boolean

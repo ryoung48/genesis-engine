@@ -15,6 +15,24 @@ export interface Chain {
 	strips: (readonly [number, number])[]
 }
 
+type Range = readonly [number, number]
+
+export interface IsleShape {
+	longKm: Range
+	longPower: number
+	gapKm: Range
+	offKm: Range
+	slantDeg: Range
+	halfShare: Range
+	halfKm: Range
+	topKm: Range
+}
+
+export interface AddIsleParams
+	extends Pick<ArcIsle, "alongKm" | "longKm" | "halfKm" | "offKm"> {
+	shape: IsleShape
+}
+
 export type ChainPiece = ArcPiece<Chain>
 
 export interface PlanIslesParams {
@@ -36,4 +54,5 @@ export interface PlaceVentsParams {
 	seed: number
 	inlandKm: Float32Array
 	pieces: ChainPiece[]
+	arcIsles: ArcIsle[]
 }

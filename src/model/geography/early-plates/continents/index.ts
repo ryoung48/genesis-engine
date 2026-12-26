@@ -7,12 +7,13 @@ import type {
 	DrawMarginParams,
 	FreeKmParams,
 	Front,
+	GroupLandsParams,
+	Land,
 	Layout,
 	MarginDraft,
 	MissParams,
 	PlanContinentsParams,
 	ShyParams,
-	Sized,
 } from "@/model/geography/early-plates/continents/types"
 import { EARLY_CONFIG } from "@/model/geography/early-plates/early-config"
 import { SHAPES } from "@/model/geography/early-plates/shapes"
@@ -26,6 +27,7 @@ import { RNG } from "@/model/shared/random/rng"
 
 const C = EARLY_CONFIG.continents
 const F = C.front
+const GROUP_SALT = 0xe100
 const MARGIN_SALT = 0xe101
 const RAD = Math.PI / 180
 const STRIDE = 8
@@ -41,69 +43,102 @@ function chainSpots(chain: Track): BodySpot[] {
 
 function drawMargin({
 	rng,
-	sizes,
+	lands,
 	gapKm,
-	solo,
+	docked,
 	seas,
 	flipped,
 	mirrored,
 }: DrawMarginParams): MarginDraft {
 	const draw = (range: readonly [number, number]) =>
 		MATH.within({ range, at: rng() })
-	const frontKm = sizes.map(({ sizeKm }, i) =>
+	const bent = (km: number) =>
+		RAD * Math.min(F.mostTurnDeg, (draw(F.turnDeg) * km) / 1000)
+	const legs: Leg[] = []
+	const starts: number[] = []
+	const frontKm = lands.map(({ role, sizeKm }) =>
 		MATH.clamp({
-			value: (i > 0 ? F.lengthShare.backarc : F.lengthShare.main) * sizeKm,
+			value: F.lengthShare[role] * sizeKm,
 			lo: F.lengthKm[0],
 			hi: F.lengthKm[1],
 		}),
 	)
-	const tailKm = [0, 1].map(() => draw(solo ? F.soloTailKm : F.tailKm))
-	const bent = (km: number) =>
-		RAD * Math.min(F.mostTurnDeg, (draw(F.turnDeg) * km) / 1000)
-	const arc = ([a, b]: [number, number]): Leg[] => {
-		const turn = bent(a + b)
-		return [
-			{ km: a, turn: (turn * a) / (a + b) },
-			{ km: b, turn: (turn * b) / (a + b) },
-		]
-	}
-	const legs = [...arc([tailKm[0], frontKm[0]])]
-	if (solo) legs.push({ km: tailKm[1], turn: bent(tailKm[1]) })
-	else {
-		legs.push({ km: gapKm, turn: -RAD * draw(F.syntaxisDeg) })
-		legs.push(
-			...(frontKm.length > 1
-				? arc([frontKm[1], tailKm[1]])
-				: [{ km: tailKm[1], turn: bent(tailKm[1]) }]),
-		)
+	const tails = [0, 1].map(() => draw(docked ? F.tailKm : F.soloTailKm))
+	const hook = (km: number) =>
+		legs.push({ km, turn: -RAD * draw(F.syntaxisDeg) })
+	let at = 0
+	frontKm.forEach((km, i) => {
+		const lead = i === 0 ? tails[0] : 0
+		const trail = i === frontKm.length - 1 ? tails[1] : 0
+		if (i > 0) {
+			const wideKm = gapKm * draw(F.gapShare)
+			hook(wideKm)
+			at += wideKm
+		}
+		starts.push(at + lead)
+		const whole = lead + km + trail
+		const turn = bent(whole)
+		for (const part of [lead, km, trail])
+			if (part > 0) legs.push({ km: part, turn: (turn * part) / whole })
+		at += whole
+	})
+	if (rng() < F.hookShare) {
+		hook(draw(F.hookKm))
+		const km = draw(F.hookKm)
+		legs.push({ km, turn: bent(km) })
 	}
 	if (mirrored) legs.reverse()
-	const at = SWELLS.randomPoint(rng)
+	const from = SWELLS.randomPoint(rng)
 	const chain = CHAINS.trace({
 		rng,
 		start: {
-			at,
-			along: WALKS.toward({ from: at, to: SWELLS.randomPoint(rng) }),
+			at: from,
+			along: WALKS.toward({ from, to: SWELLS.randomPoint(rng) }),
 		},
 		legs,
 		waves: F.waves,
 	})
-	const starts = [tailKm[0], tailKm[0] + frontKm[0] + gapKm]
 	return {
 		chain,
-		continents: sizes.map((size, i) => {
+		continents: lands.map(({ role, ...size }, i) => {
 			const front: Front = {
 				chain,
 				fromKm: mirrored ? chain.lengthKm - starts[i] - frontKm[i] : starts[i],
 				lengthKm: frontKm[i],
-				flipped: i > 0 ? mirrored : flipped,
+				flipped:
+					lands.length > 1 && role === "backarc" ? i > 0 === mirrored : flipped,
 				seas,
 			}
-			return i > 0
+			return role === "backarc"
 				? SHAPES.backarc({ rng, ...size, seas, front })
-				: SHAPES.main({ rng, ...size, seas, front, docked: !solo })
+				: SHAPES.main({ rng, ...size, seas, front, docked })
 		}),
 	}
+}
+
+function grouped({ rng, weights, scarceKm2 }: GroupLandsParams): Land[][] {
+	const ranks = C.ranks[Math.floor(rng() * C.ranks.length)].filter(
+		(rank) => rank < weights.length,
+	)
+	const lands = weights.map((_, i): Land => {
+		const role = C.roles[i] ?? "rifted"
+		const weight = weights[ranks[i] ?? i]
+		return {
+			role,
+			weight,
+			sizeKm: Math.sqrt((C.share * scarceKm2 * weight) / C.fill[role]),
+		}
+	})
+	const [main, backarc, ...rest] = lands
+	const pair = rng() < 0.5 ? [main, backarc] : [backarc, main]
+	return [
+		...(!backarc
+			? [[main]]
+			: rng() < C.linkedShare
+				? [pair]
+				: [[main], [backarc]]),
+		...rest.map((land) => [land]),
+	]
 }
 
 function polarMiss({ spots }: Continent): number {
@@ -147,6 +182,15 @@ function seaward(collision: Track): BodySpot[] {
 	return [...spots.slice(0, clear - 4), ...spots.slice(-clear + 4)]
 }
 
+function roomy({ spots }: Pick<Continent, "spots">) {
+	return {
+		spots: spots.map(({ at, halfKm }) => ({
+			at,
+			halfKm: halfKm + C.trenchClearKm,
+		})),
+	}
+}
+
 function miss({ draft, placed, wantedKm }: MissParams): number {
 	const { chain, continents } = draft
 	const own = chainsOf({ continents })
@@ -163,13 +207,14 @@ function miss({ draft, placed, wantedKm }: MissParams): number {
 				wantedKm,
 			}) +
 			C.coveredWeight *
-				DISTRIBUTED_BODIES.coveredKm({
+				(DISTRIBUTED_BODIES.coveredKm({
 					body: continent,
-					spots: [
-						...(chain ? spotsOf(chain) : []),
-						...placed.chains.flatMap(spotsOf),
-					],
-				})
+					spots: chain ? spotsOf(chain) : [],
+				}) +
+					DISTRIBUTED_BODIES.coveredKm({
+						body: roomy(continent),
+						spots: placed.chains.flatMap(spotsOf),
+					}))
 	}
 	if (continents.length > 1)
 		sum +=
@@ -202,16 +247,19 @@ function miss({ draft, placed, wantedKm }: MissParams): number {
 				placed.continents.reduce(
 					(total, other) =>
 						total +
-						DISTRIBUTED_BODIES.coveredKm({ body: other, spots: spotsOf(line) }),
+						DISTRIBUTED_BODIES.coveredKm({
+							body: roomy(other),
+							spots: spotsOf(line),
+						}),
 					0,
 				)
 	}
 	for (const line of own)
-		for (const other of continents.slice(1))
+		for (const other of continents.filter(({ collision }) => !collision))
 			sum +=
 				C.coveredWeight *
 				DISTRIBUTED_BODIES.coveredKm({
-					body: other,
+					body: roomy(other),
 					spots: seaward(line).map(({ at }) => at),
 				})
 	return sum
@@ -245,37 +293,33 @@ function plan({ seed, shape }: PlanContinentsParams): Layout {
 	if (scarceKm2 <= 0) return placed
 	const seas = landCoverage > 0.5
 	const { weights, total } = DISTRIBUTED_BODIES.weigh({ seed, shape })
-	const roleOf = (i: number) => C.roles[i] ?? "rifted"
-	const sizes = weights.map(
-		(weight, i): Sized => ({
-			weight: weight / total,
-			sizeKm: Math.sqrt(
-				(C.share * scarceKm2 * weight) / total / C.fill[roleOf(i)],
-			),
-		}),
-	)
+	const rng = RNG.makeRng((seed ^ GROUP_SALT) >>> 0)
+	const groups = grouped({
+		rng,
+		weights: weights.map((weight) => weight / total),
+		scarceKm2,
+	})
 	const wantedKm = MATH.within({ range: C.apartKm, at: landDistribution })
 	const gapKm = MATH.within({ range: C.gapKm, at: landDistribution })
-	for (let i = 0; i < sizes.length; ) {
-		const role = roleOf(i)
-		const taken = sizes.slice(i, i === 0 ? 2 : i + 1)
+	groups.forEach((lands, i) => {
 		const rng = RNG.makeRng((seed ^ (MARGIN_SALT + 97 * i)) >>> 0)
 		const flipped = rng() < 0.5
 		const mirrored = rng() < 0.5
+		const docked = i === 0
 		let best: MarginDraft | null = null
 		let least = Infinity
 		for (let k = 0; k < C.tries; k++) {
 			const draft: MarginDraft =
-				role === "rifted"
+				lands[0].role === "rifted"
 					? {
 							chain: null,
-							continents: [SHAPES.rifted({ rng, ...taken[0], seas })],
+							continents: [SHAPES.rifted({ rng, ...lands[0], seas })],
 						}
 					: drawMargin({
 							rng,
-							sizes: taken,
+							lands,
 							gapKm,
-							solo: i > 0,
+							docked,
 							seas,
 							flipped,
 							mirrored,
@@ -300,8 +344,8 @@ function plan({ seed, shape }: PlanContinentsParams): Layout {
 			if (best.chain) placed.chains.push(best.chain)
 			placed.chains.push(...chainsOf(best))
 		}
-		i += taken.length
-	}
+	})
+	placed.continents.sort((a, b) => b.weight - a.weight)
 	return placed
 }
 
