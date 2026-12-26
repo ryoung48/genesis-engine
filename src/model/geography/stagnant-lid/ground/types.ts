@@ -24,6 +24,7 @@ export interface UplandEdgeParams {
 
 export interface Ground {
 	inlandKm: Float32Array
+	plannedKm: Float32Array
 	heightKm: Float32Array
 	uplandEdge: Float32Array
 	liftKm: Float32Array

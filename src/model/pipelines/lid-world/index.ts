@@ -14,6 +14,7 @@ import type {
 	LidPathParams,
 	LidPresentParams,
 	MarkFeature,
+	RestoreParams,
 	RiftBoundaryParams,
 	VentedLidParams,
 } from "@/model/pipelines/lid-world/types"
@@ -167,6 +168,11 @@ function edgeBoundary({
 	return out
 }
 
+function restore({ heightKm, groundKm, share }: RestoreParams): void {
+	for (let r = 0; r < heightKm.length; r++)
+		heightKm[r] += share * (groundKm[r] - heightKm[r])
+}
+
 function featureMarker({
 	featureMask,
 	dominantFeature,
@@ -235,5 +241,6 @@ export const LID_WORLD = {
 	presentVented,
 	present,
 	edgeBoundary,
+	restore,
 	path,
 }

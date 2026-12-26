@@ -158,6 +158,7 @@ function seabedKm({
 	r,
 	outKm,
 	grainKm,
+	deepGrain,
 	relief,
 	seabed,
 }: SeabedKmParams): number {
@@ -172,7 +173,7 @@ function seabedKm({
 		seabed.deepKm *
 		MATH.ramp({
 			range: seabed.deepFrom,
-			x: relief({ r, km: seabed.deepWaveKm, octaves: 2 }),
+			x: relief({ r, km: seabed.deepWaveKm, octaves: 2 }) + deepGrain,
 		}) *
 		MATH.ramp({ range: seabed.deepReachKm, x: outKm })
 	return Math.min(

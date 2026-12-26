@@ -17,6 +17,7 @@ export interface YoungPlan {
 	mesh: SphereMesh
 	params: GenesisParams
 	inlandKm: Float32Array
+	groundKm: Float32Array
 	belt: RiftBelt
 	basins: Basin[]
 	craters: Impact[]

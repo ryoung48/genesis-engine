@@ -1,14 +1,13 @@
 import { EPISODIC_CRUST } from "@/model/geography/episodic-lid/crust"
 import { EPISODIC_CONFIG } from "@/model/geography/episodic-lid/episodic-config"
 import { EPISODIC_GROUND } from "@/model/geography/episodic-lid/ground"
-import { LAGOONS } from "@/model/geography/episodic-lid/lagoons"
 import { DISCS } from "@/model/geography/lid/discs"
+import { LAGOONS } from "@/model/geography/lid/lagoons"
 import { WATERLINE } from "@/model/geography/lid/waterline"
 import { FOLDS } from "@/model/geography/squishy-lid/folds"
 import { SYNTHETIC_PLATES } from "@/model/geography/tectonics/synthetic-plates"
 import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import type { BoundaryInfo } from "@/model/geography/tectonics/types"
-import { INLETS } from "@/model/geography/terrain/sea-level/inlets"
 import type {
 	EpisodicBoundaryParams,
 	FeatureAtParams,
@@ -110,14 +109,7 @@ function scar({ plan, heightKm, mark }: ScarEpisodicLidParams): void {
 		landCoverage: params.landCoverage,
 		...EPISODIC_CONFIG.waterline,
 	})
-	for (const region of LAGOONS.smallSeas({
-		mesh,
-		least: INLETS.maxPocketRegions(
-			Uint8Array.from(heightKm, (km) => (km > 0 ? 1 : 0)),
-		),
-		isWet: (region) => heightKm[region] <= 0,
-	}))
-		heightKm[region] = EPISODIC_CONFIG.waterline.dryKm
+	LAGOONS.dry({ mesh, heightKm, dryKm: EPISODIC_CONFIG.waterline.dryKm })
 	const shiftKm = heightKm[top] - before[top]
 	const { fillFromKm, bumpKm } = EPISODIC_CONFIG.texture.hollows
 	for (let r = 0; r < mesh.numRegions; r++)

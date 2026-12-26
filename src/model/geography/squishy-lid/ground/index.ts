@@ -1,8 +1,11 @@
 import { ISLANDS } from "@/model/geography/lid/islands"
+import { LAGOONS } from "@/model/geography/lid/lagoons"
 import { SWELLS } from "@/model/geography/lid/swells"
+import { TEXTURE } from "@/model/geography/lid/texture"
 import { LARGE_CORONAE } from "@/model/geography/squishy-lid/coronae"
 import { FOLDS } from "@/model/geography/squishy-lid/folds"
 import type {
+	SettleParams,
 	SquishyGround,
 	SquishyGroundParams,
 	SwellVentsParams,
@@ -15,6 +18,7 @@ import { MATH } from "@/model/shared/math/core"
 const OUTLINE = SQUISHY_CONFIG.outline
 const ISLES = SQUISHY_CONFIG.islands
 const PLAIN = SQUISHY_CONFIG.plain
+const X = SQUISHY_CONFIG.texture
 const R = SQUISHY_CONFIG.rifts
 const V = SQUISHY_CONFIG.riftVents
 const SWELL_SALT = 0x5b01
@@ -22,6 +26,9 @@ const EDGE_SALT = 0x5b02
 const RELIEF_SALT = 0x5b03
 const ISLAND_SALT = 0x5b04
 const VENT_GRAIN_SALT = 0x5b05
+const PLAIN_SALT = 0x5b06
+const HIGH_SALT = 0x5b07
+const SEA_SALT = 0x5b08
 const DEFAULT_ROUGHNESS = 0.4
 const SPHERE = 4 * Math.PI
 
@@ -79,6 +86,7 @@ function build({
 	maxElevKm,
 }: SquishyGroundParams): SquishyGround {
 	const n = mesh.numRegions
+	const rough = roughness / DEFAULT_ROUGHNESS
 	const inlandKm = SWELLS.outlineKm({
 		mesh,
 		seed: (seed ^ SWELL_SALT) >>> 0,
@@ -89,11 +97,15 @@ function build({
 	})
 	const edge = SWELLS.waves({ mesh, seed: (seed ^ EDGE_SALT) >>> 0 })
 	const relief = SWELLS.waves({ mesh, seed: (seed ^ RELIEF_SALT) >>> 0 })
-	const settle = (coverage: number) => {
-		const shore = SWELLS.shoreLevel({ mesh, inlandKm, landCoverage: coverage })
-		for (let r = 0; r < n; r++) inlandKm[r] -= shore
+	const settle = ({ field, coverage }: SettleParams) => {
+		const shore = SWELLS.shoreLevel({
+			mesh,
+			inlandKm: field,
+			landCoverage: coverage,
+		})
+		for (let r = 0; r < n; r++) field[r] -= shore
 	}
-	settle(landCoverage)
+	settle({ field: inlandKm, coverage: landCoverage })
 	const mainRifts = RIFTS.plan({ mesh, seed, inlandKm })
 	const mainBand = RIFTS.bandKm({ mesh, seed, rifts: mainRifts })
 	for (let r = 0; r < n; r++)
@@ -103,7 +115,7 @@ function build({
 			OUTLINE.raggedAmpKm * edge({ r, km: OUTLINE.raggedKm, octaves: 2 }) -
 			R.pullKm *
 				MATH.smoothstep({ edge0: -R.pullReachKm, edge1: 100, x: mainBand[r] })
-	settle(landCoverage)
+	settle({ field: inlandKm, coverage: landCoverage })
 	const large = LARGE_CORONAE.planLarge({
 		mesh,
 		seed,
@@ -111,7 +123,7 @@ function build({
 		bandKm: mainBand,
 	})
 	LARGE_CORONAE.clearLand({ mesh, coronae: large, inlandKm })
-	settle(landCoverage)
+	settle({ field: inlandKm, coverage: landCoverage })
 	const taken = inlandKm.map((inland, r) => Math.max(inland, mainBand[r]))
 	for (const { at, radiusKm } of large)
 		for (let r = 0; r < n; r++)
@@ -144,25 +156,51 @@ function build({
 	let islandArea = 0
 	for (let r = 0; r < n; r++)
 		if (offshore[r] > 0) islandArea += mesh.regionArea[r]
-	settle(landCoverage - islandArea / SPHERE)
+	settle({
+		field: inlandKm,
+		coverage: landCoverage - islandArea / SPHERE,
+	})
 	for (let r = 0; r < n; r++) inlandKm[r] = Math.max(inlandKm[r], offshore[r])
 	const rifts = [
 		...mainRifts,
 		...RIFTS.planFresh({ mesh, seed, inlandKm, rifts: mainRifts }),
 	]
+	const plannedKm = inlandKm.slice()
+	RIFTS.cutCoasts({ mesh, seed, inlandKm: plannedKm, rifts })
+	settle({ field: plannedKm, coverage: landCoverage })
+	TEXTURE.roughenShore({
+		mesh,
+		seed,
+		rough,
+		shore: X.shore,
+		held: (r) => MATH.ramp({ range: X.heldKm, x: mainBand[r] }),
+		inlandKm,
+	})
+	settle({ field: inlandKm, coverage: landCoverage })
+	for (const r of LAGOONS.smallSeas({
+		mesh,
+		least: 1,
+		isWet: (region) => inlandKm[region] <= 0,
+	}))
+		inlandKm[r] = 1 - inlandKm[r]
 	const gulfKm = RIFTS.cutCoasts({ mesh, seed, inlandKm, rifts })
-	settle(landCoverage)
+	settle({ field: inlandKm, coverage: landCoverage })
 	const bandKm = RIFTS.bandKm({ mesh, seed, rifts })
 	const coronae = LARGE_CORONAE.planSmall({
 		mesh,
 		seed,
-		inlandKm,
+		inlandKm: plannedKm,
 		bandKm,
 		coronae: large,
 	})
-	const folds = FOLDS.plan({ mesh, seed, inlandKm, islands, rifts })
+	const folds = FOLDS.plan({
+		mesh,
+		seed,
+		inlandKm: plannedKm,
+		islands,
+		rifts,
+	})
 	const tall = maxElevKm / PLAIN.referenceMaxElevKm
-	const rough = roughness / DEFAULT_ROUGHNESS
 	const raised = FOLDS.raise({
 		mesh,
 		folds,
@@ -170,6 +208,16 @@ function build({
 		rough,
 		grain: FOLDS.grainOf(seed),
 	})
+	const grains = TEXTURE.grains({
+		mesh,
+		seeds: {
+			plain: (seed ^ PLAIN_SALT) >>> 0,
+			highland: (seed ^ HIGH_SALT) >>> 0,
+			sea: (seed ^ SEA_SALT) >>> 0,
+		},
+		texture: X,
+	})
+	const coat = TEXTURE.coat({ grains, rough, texture: X })
 	const heightKm = new Float32Array(n)
 	for (let r = 0; r < n; r++) {
 		const inland = inlandKm[r]
@@ -179,22 +227,31 @@ function build({
 			const rise = 1 - Math.exp(-inland / PLAIN.riseKm)
 			const swell =
 				PLAIN.swellAmpKm * relief({ r, km: PLAIN.swellKm, octaves: 3 })
+			raised.liftKm[r] *= coat.liftGain(r)
 			heightKm[r] =
 				tall *
-				Math.max(0.01, (PLAIN.topKm + swell + grain) * rise + raised.liftKm[r])
+				Math.max(
+					0.01,
+					coat.plainKm({ r, km: PLAIN.topKm + swell + grain }) * rise +
+						raised.liftKm[r],
+				)
 			continue
 		}
-		heightKm[r] =
+		heightKm[r] = Math.min(
+			-0.01,
 			SWELLS.seabedKm({
 				r,
 				outKm: -inland,
 				grainKm: grain,
+				deepGrain: rough * X.sea.basin * grains.sea[r],
 				relief,
 				seabed: SQUISHY_CONFIG.seabed,
 			}) -
-			R.deepKm *
-				MATH.ramp({ range: R.deepEdgeKm, x: bandKm[r] }) *
-				MATH.ramp({ range: R.deepOffshoreKm, x: -inland })
+				R.deepKm *
+					MATH.ramp({ range: R.deepEdgeKm, x: bandKm[r] }) *
+					MATH.ramp({ range: R.deepOffshoreKm, x: -inland }) +
+				coat.seaKm({ r, outKm: -inland }),
+		)
 	}
 	const riftVents = RIFTS.placeVents({
 		mesh,

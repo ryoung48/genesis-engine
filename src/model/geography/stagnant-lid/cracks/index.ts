@@ -60,7 +60,10 @@ function growFork({
 	let side = rng() < 0.5 ? -1 : 1
 	for (let i = 0; i <= steps; i++) {
 		const km = i * C.stepKm
-		if (km > leadKm + 2 * C.stepKm && ground.inlandKm[regionAt(walker.at)] <= 0)
+		if (
+			km > leadKm + 2 * C.stepKm &&
+			ground.plannedKm[regionAt(walker.at)] <= 0
+		)
 			return
 		if (
 			kind === "rift" &&
@@ -131,7 +134,7 @@ function sum(values: number[]): number {
 function routeRift({ site, bulge }: CutRiftParams): RiftRoute {
 	const { rng, shore, ground, regionAt } = site
 	const R = C.rift
-	const inlandAt = (at: Vec3) => ground.inlandKm[regionAt(at)]
+	const inlandAt = (at: Vec3) => ground.plannedKm[regionAt(at)]
 	const near = shore.filter((at) => {
 		const km = SWELLS.apartKm({ a: at, b: bulge.at })
 		return km > 1.15 * bulge.reachKm && km < R.farthestShoreKm
@@ -201,7 +204,7 @@ function traceRift({ site, bulge, route }: TraceRiftParams): Walker[] {
 		hi: R.lengthKm[1],
 	})
 	const lane = 1000 * rng()
-	const inlandAt = (at: Vec3) => ground.inlandKm[regionAt(at)]
+	const inlandAt = (at: Vec3) => ground.plannedKm[regionAt(at)]
 	const path: Walker[] = []
 	let heading = route.walker
 	for (let km = 0; km <= lengthKm; km += C.stepKm) {
@@ -239,7 +242,7 @@ function traceRift({ site, bulge, route }: TraceRiftParams): Walker[] {
 function inlandShare({ site, path }: InlandShareParams): number {
 	const { ground, regionAt } = site
 	return (
-		path.filter(({ at }) => ground.inlandKm[regionAt(at)] > C.rift.endInlandKm)
+		path.filter(({ at }) => ground.plannedKm[regionAt(at)] > C.rift.endInlandKm)
 			.length / Math.max(path.length, C.rift.lengthKm[0] / C.stepKm)
 	)
 }
@@ -328,17 +331,17 @@ function openRoot(site: CrackSite): Walker | null {
 		const root = uphill({
 			site,
 			from: shore[Math.floor(rng() * shore.length)],
-			field: ground.inlandKm,
+			field: ground.plannedKm,
 		})
 		const sea = behind({ ...root, km: C.creek.seaAtKm }).at
-		if (ground.inlandKm[regionAt(sea)] < -0.4 * C.creek.seaAtKm) return root
+		if (ground.plannedKm[regionAt(sea)] < -0.4 * C.creek.seaAtKm) return root
 	}
 	return null
 }
 
 function seedValleys({ site, landCoverage }: SeedValleysParams): void {
 	const { rng, ground, regionAt, shore } = site
-	const { uplandEdge, inlandKm } = ground
+	const { uplandEdge, plannedKm: inlandKm } = ground
 	const wanted = Math.round(
 		C.valley.trees * Math.min(1, 10 * landCoverage) +
 			C.valley.treesPerShare * landCoverage,
@@ -412,7 +415,7 @@ function plan({
 }: PlanCracksParams): CrackPoint[] {
 	const rng = RNG.makeRng((seed ^ CRACK_SALT) >>> 0)
 	const bend = new SimplexNoise((seed ^ WANDER_SALT) >>> 0)
-	const { inlandKm, bulges } = ground
+	const { plannedKm: inlandKm, bulges } = ground
 	const edgeKm = DISCS.meshEdgeKm(mesh.numRegions)
 	const shore: Vec3[] = []
 	for (let r = 0; r < mesh.numRegions; r++)

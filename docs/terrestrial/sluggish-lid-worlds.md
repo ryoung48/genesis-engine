@@ -20,6 +20,8 @@ Everything after the ground is made (climate, rivers, lakes, rocks, landforms, p
 
 An enclosed sea of less than 2.6 million km² is filled.
 
+The coasts, plains, belts and sea floor are roughened with the [layered noise](world-texture.md) that mature worlds use. On land the noise is first averaged along the grain over 260 km, so it lengthens the streaks instead of breaking them into patches. Coasts of the volcanic lands move by 45% of what a continent's do.
+
 After erosion (`scar` in the pipeline) the ground gets three quarters of its first shape back, because erosion had blurred the streaks. The whole ground is then raised or lowered by one amount so that the land is the share asked for, seas too small to count as sea are raised to a dry floor, and hollows on land are filled to their lowest outlet (`WATERLINE.level`, shared with the deformable and episodic mobile lid worlds).
 
 **Plates** (`plates`). Six to nine closed plates are drawn after the ground is finished, so they do not shape the land. Their edges are the trenches, the ridges and the main belts, joined by quiet edges that slide past each other. They fill the world's plate map and the boundary record. The **Plates** setting of the Generate panel has no effect here, and none of the plate stages of a mature world is run.

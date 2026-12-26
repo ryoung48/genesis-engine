@@ -15,6 +15,32 @@ export const SQUISHY_CONFIG = {
 		raggedKm: 260,
 		raggedAmpKm: 120,
 	},
+	texture: {
+		shore: {
+			layer: { km: 1100, octaves: 5, persistence: 0.86 },
+			ampKm: [500, 1900],
+			stretchKm: 2600,
+			heldAmpKm: 250,
+		},
+		heldKm: [-700, 100],
+		plain: {
+			layer: { km: 1900, octaves: 6, persistence: 0.72 },
+			gain: 3.5,
+			uplandFrom: 0.06,
+			uplandKm: 1.8,
+		},
+		highland: {
+			layer: { km: 520, octaves: 4, persistence: 0.85 },
+			gain: 1.1,
+			share: 0.95,
+		},
+		sea: {
+			layer: { km: 2600, octaves: 6, persistence: 0.7 },
+			ampKm: 1.5,
+			basin: 1,
+			fadeKm: [40, 500],
+		},
+	},
 	islands: {
 		count: [6, 9],
 		radiusKm: [380, 1150],

@@ -79,15 +79,13 @@ export const EPISODIC_CONFIG = {
 		shoreKm: 90,
 	},
 	texture: {
-		bend: 0.4,
-		bendOctaves: 2,
 		shore: {
 			layer: { km: 1100, octaves: 5, persistence: 0.86 },
 			ampKm: [650, 2700],
 			stretchKm: 2600,
 			frontReachKm: [200, 700],
 			frontEndKm: [-300, 300],
-			frontAmpKm: 450,
+			heldAmpKm: 450,
 		},
 		plain: {
 			layer: { km: 1900, octaves: 6, persistence: 0.72 },
@@ -346,7 +344,6 @@ export const EPISODIC_CONFIG = {
 		hotspot: { heightKm: [0.6, 1.3], radiusKm: [28, 42] },
 		landHotspot: { heightKm: [0.6, 1.3], radiusKm: [34, 52] },
 	},
-	lagoonRegions: 600,
 	waterline: { narrowShare: 0.4, dryKm: 0.01, passes: 4 },
 	marks: { trenchFromKm: 0.9, ridge: 0.2, least: 0.05, raisedFromKm: 0.6 },
 	stress: {

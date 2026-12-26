@@ -11,6 +11,32 @@ export const SLUGGISH_CONFIG = {
 		roomyKm: 7600,
 		mostScale: 1.6,
 	},
+	texture: {
+		shore: {
+			layer: { km: 1100, octaves: 5, persistence: 0.86 },
+			ampKm: [500, 1900],
+			stretchKm: 2600,
+			heldAmpKm: 0,
+		},
+		isleShore: 0.45,
+		landSmearKm: 260,
+		plain: {
+			layer: { km: 1900, octaves: 6, persistence: 0.72 },
+			gain: 3.6,
+			uplandFrom: 0.06,
+			uplandKm: 1.2,
+		},
+		highland: {
+			layer: { km: 520, octaves: 4, persistence: 0.85 },
+			gain: 1.6,
+			share: 0.95,
+		},
+		sea: {
+			layer: { km: 2600, octaves: 6, persistence: 0.7 },
+			ampKm: 1.2,
+			fadeKm: [40, 500],
+		},
+	},
 	bodies: {
 		tries: 240,
 		apartKm: [2000, 8000],

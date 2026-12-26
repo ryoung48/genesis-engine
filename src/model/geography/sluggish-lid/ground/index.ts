@@ -5,6 +5,7 @@ import type { Vent } from "@/model/geography/deformable-lid/vents/types"
 import { TRENCHES } from "@/model/geography/episodic-lid/trenches"
 import type { EpisodicVent } from "@/model/geography/episodic-lid/vents/types"
 import { SWELLS } from "@/model/geography/lid/swells"
+import { TEXTURE } from "@/model/geography/lid/texture"
 import { DOUBLE_ARCS } from "@/model/geography/sluggish-lid/arcs"
 import { CONTINENTS } from "@/model/geography/sluggish-lid/continents"
 import { FLOW_GUIDE } from "@/model/geography/sluggish-lid/flow-guide"
@@ -26,12 +27,16 @@ const O = SLUGGISH_CONFIG.outline
 const G = SLUGGISH_CONFIG.guide
 const S = SLUGGISH_CONFIG.streaks
 const PLAIN = SLUGGISH_CONFIG.plain
+const X = SLUGGISH_CONFIG.texture
 const SEABED = SLUGGISH_CONFIG.seabed
 const PUDDLE = SLUGGISH_CONFIG.puddles
 const EDGE_SALT = 0x8f61
 const FLOW_SALT = 0x8f62
 const STREAK_SALT = 0x8f63
 const RELIEF_SALT = 0x8f64
+const PLAIN_SALT = 0x8f65
+const HIGH_SALT = 0x8f66
+const SEA_SALT = 0x8f67
 const DEFAULT_ROUGHNESS = 0.4
 const BELT_FRAME_KM = 4200
 
@@ -56,6 +61,7 @@ function build({
 	...shape
 }: SluggishGroundParams): SluggishGround {
 	const n = mesh.numRegions
+	const rough = roughness / DEFAULT_ROUGHNESS
 	const { landCoverage, continentSizeVariety } = shape
 	const bodies =
 		landCoverage > 0.5
@@ -135,6 +141,16 @@ function build({
 	inlandKm = FLOW.smear({ paths, values: inlandKm, km: S.edgeSmearKm }).map(
 		(inland, r) => inland + S.tongueReachKm * tongue[r],
 	)
+	const roughen = (field: Float32Array, share: number) =>
+		TEXTURE.roughenShore({
+			mesh,
+			seed,
+			rough: share * rough,
+			shore: X.shore,
+			held: () => 0,
+			inlandKm: field,
+		})
+	roughen(inlandKm, 1)
 	settle()
 	for (let pass = 0; pass < PUDDLE.passes; pass++) {
 		for (const r of puddles({ mesh, heightKm: inlandKm }))
@@ -147,7 +163,7 @@ function build({
 		km: S.shelfSmearKm,
 	})
 	const isle = ISLES.field({ mesh, seed, isles, tongue: thin })
-	const rough = roughness / DEFAULT_ROUGHNESS
+	roughen(isle.inlandKm, X.isleShore)
 	const { liftKm, beltOf } = HIGHLANDS.raise({
 		mesh,
 		seed,
@@ -171,17 +187,38 @@ function build({
 		shape: SLUGGISH_CONFIG.trench,
 	})
 	const relief = SWELLS.waves({ mesh, seed: (seed ^ RELIEF_SALT) >>> 0 })
+	const grains = TEXTURE.grains({
+		mesh,
+		seeds: {
+			plain: (seed ^ PLAIN_SALT) >>> 0,
+			highland: (seed ^ HIGH_SALT) >>> 0,
+			sea: (seed ^ SEA_SALT) >>> 0,
+		},
+		texture: X,
+	})
+	for (const kind of ["plain", "highland"] as const)
+		grains[kind] = FLOW.smear({
+			paths,
+			values: grains[kind],
+			km: X.landSmearKm,
+		})
+	const coat = TEXTURE.coat({ grains, rough, texture: X })
 	const heightKm = new Float32Array(n)
 	for (let r = 0; r < n; r++) {
 		const inland = Math.max(inlandKm[r], isle.inlandKm[r])
 		const streak = 0.6 * thin[r] + 0.4 * wide[r]
 		if (inland > 0) {
 			const rise = 1 - Math.exp(-inland / PLAIN.riseKm)
+			liftKm[r] *= coat.liftGain(r)
 			heightKm[r] = Math.max(
 				0.02,
-				(PLAIN.topKm +
-					PLAIN.swellAmpKm * relief({ r, km: PLAIN.swellKm, octaves: 3 }) +
-					rough * PLAIN.streakKm * streak) *
+				coat.plainKm({
+					r,
+					km:
+						PLAIN.topKm +
+						PLAIN.swellAmpKm * relief({ r, km: PLAIN.swellKm, octaves: 3 }) +
+						rough * PLAIN.streakKm * streak,
+				}) *
 					rise +
 					Math.max(liftKm[r], isle.liftKm[r]),
 			)
@@ -200,6 +237,7 @@ function build({
 							),
 						}),
 					grainKm: 0,
+					deepGrain: 0,
 					relief,
 					seabed: SEABED,
 				}) +
@@ -207,8 +245,10 @@ function build({
 					SEABED.streakKm *
 					streak *
 					MATH.lerp({ start: 0.5, end: 1, position: open }) *
-					MATH.ramp({ range: [60, 500], x: outKm }) -
+					MATH.ramp({ range: [60, 500], x: outKm }) +
+				coat.seaKm({ r, outKm }) -
 				trenchKm[r]
+			heightKm[r] = Math.min(-0.01, heightKm[r])
 		}
 		heightKm[r] = Math.max(heightKm[r], riseKm[r])
 	}

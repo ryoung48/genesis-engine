@@ -3,6 +3,7 @@ import type {
 	DrainParams,
 	LevelParams,
 	SettleParams,
+	SiltOutsideParams,
 	SiltParams,
 } from "@/model/geography/lid/waterline/types"
 import { DRAINAGE } from "@/model/geography/terrain/drainage"
@@ -59,6 +60,13 @@ function silt({ mesh, heightKm }: SiltParams): void {
 		if (heightKm[r] > 0) heightKm[r] = Math.max(heightKm[r], waterLevel[r])
 }
 
+function siltOutside({ mesh, heightKm, isKept }: SiltOutsideParams): void {
+	const filledKm = heightKm.slice()
+	silt({ mesh, heightKm: filledKm })
+	for (let r = 0; r < mesh.numRegions; r++)
+		if (!isKept(r)) heightKm[r] = filledKm[r]
+}
+
 function pockets({ mesh, heightKm }: SiltParams): Uint8Array {
 	const isLand = Uint8Array.from(heightKm, (km) => (km > 0 ? 1 : 0))
 	const { label, size } = INLETS.waterComponents({ mesh, isLand })
@@ -94,4 +102,4 @@ function level({
 	silt({ mesh, heightKm })
 }
 
-export const WATERLINE = { settle, drain, silt, level }
+export const WATERLINE = { settle, drain, silt, siltOutside, level }

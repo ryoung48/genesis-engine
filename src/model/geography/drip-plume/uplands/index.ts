@@ -9,7 +9,9 @@ import type {
 } from "@/model/geography/drip-plume/uplands/types"
 import { DISCS } from "@/model/geography/lid/discs"
 import { ISLANDS } from "@/model/geography/lid/islands"
+import { LAGOONS } from "@/model/geography/lid/lagoons"
 import { SWELLS } from "@/model/geography/lid/swells"
+import { TEXTURE } from "@/model/geography/lid/texture"
 import { MATH } from "@/model/shared/math/core"
 import { VEC3 } from "@/model/shared/math/vec3"
 import { RNG } from "@/model/shared/random/rng"
@@ -18,11 +20,15 @@ const OUTLINE = DRIP_PLUME_CONFIG.outline
 const ISLES = DRIP_PLUME_CONFIG.islands
 const PLAIN = DRIP_PLUME_CONFIG.plain
 const DOMES = DRIP_PLUME_CONFIG.domes
+const X = DRIP_PLUME_CONFIG.texture
 const SWELL_SALT = 0x3d10
 const EDGE_SALT = 0x3d11
 const RELIEF_SALT = 0x3d12
 const ISLAND_SALT = 0x3d13
 const DOME_SALT = 0x3d14
+const PLAIN_SALT = 0x3d15
+const HIGH_SALT = 0x3d16
+const SEA_SALT = 0x3d17
 const DEFAULT_ROUGHNESS = 0.4
 const SPHERE = 4 * Math.PI
 
@@ -161,6 +167,7 @@ function build({
 	maxElevKm,
 }: UplandsParams): Uplands {
 	const n = mesh.numRegions
+	const rough = roughness / DEFAULT_ROUGHNESS
 	const inlandKm = SWELLS.outlineKm({
 		mesh,
 		seed: (seed ^ SWELL_SALT) >>> 0,
@@ -208,9 +215,33 @@ function build({
 		islands,
 	})
 	for (let r = 0; r < n; r++) inlandKm[r] = Math.max(inlandKm[r], offshore[r])
+	TEXTURE.roughenShore({
+		mesh,
+		seed,
+		rough,
+		shore: X.shore,
+		held: () => 0,
+		inlandKm,
+	})
+	settle(landCoverage)
+	for (const r of LAGOONS.smallSeas({
+		mesh,
+		least: 1,
+		isWet: (region) => inlandKm[region] <= 0,
+	}))
+		inlandKm[r] = 1 - inlandKm[r]
 	const tall = maxElevKm / PLAIN.referenceMaxElevKm
-	const rough = roughness / DEFAULT_ROUGHNESS
 	const raised = raiseDomes({ mesh, domes, inlandKm, relief, rough })
+	const grains = TEXTURE.grains({
+		mesh,
+		seeds: {
+			plain: (seed ^ PLAIN_SALT) >>> 0,
+			highland: (seed ^ HIGH_SALT) >>> 0,
+			sea: (seed ^ SEA_SALT) >>> 0,
+		},
+		texture: X,
+	})
+	const coat = TEXTURE.coat({ grains, rough, texture: X })
 	const heightKm = new Float32Array(n)
 	for (let r = 0; r < n; r++) {
 		const inland = inlandKm[r]
@@ -220,18 +251,27 @@ function build({
 			const rise = 1 - Math.exp(-inland / PLAIN.riseKm)
 			const swell =
 				PLAIN.swellAmpKm * relief({ r, km: PLAIN.swellKm, octaves: 3 })
+			raised.liftKm[r] *= coat.liftGain(r)
 			heightKm[r] =
 				tall *
-				Math.max(0.01, (PLAIN.topKm + swell + grain) * rise + raised.liftKm[r])
+				Math.max(
+					0.01,
+					coat.plainKm({ r, km: PLAIN.topKm + swell + grain }) * rise +
+						raised.liftKm[r],
+				)
 			continue
 		}
-		heightKm[r] = SWELLS.seabedKm({
-			r,
-			outKm: -inland,
-			grainKm: grain,
-			relief,
-			seabed: DRIP_PLUME_CONFIG.seabed,
-		})
+		heightKm[r] = Math.min(
+			-0.01,
+			SWELLS.seabedKm({
+				r,
+				outKm: -inland,
+				grainKm: grain,
+				deepGrain: rough * X.sea.basin * grains.sea[r],
+				relief,
+				seabed: DRIP_PLUME_CONFIG.seabed,
+			}) + coat.seaKm({ r, outKm: -inland }),
+		)
 	}
 	return { inlandKm, heightKm, domes, ...raised }
 }
