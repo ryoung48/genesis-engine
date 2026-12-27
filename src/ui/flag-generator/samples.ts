@@ -20,18 +20,15 @@ export function createFlagBatch({
 			pattern,
 			hue: degrees,
 		})
-		const canvas = FLAG_GENERATOR.render({
-			design,
-			width: PREVIEW_WIDTH,
-			shape,
-		})
+		const ctx = document.createElement("canvas").getContext("2d")
+		if (ctx) FLAG_GENERATOR.render({ ctx, design, width: PREVIEW_WIDTH, shape })
 		return {
 			seed: sampleSeed,
 			pattern: design.pattern,
 			label: FLAG_GENERATOR.patterns.find(
 				(entry) => entry.value === design.pattern,
 			)!.label,
-			imageUrl: canvas?.toDataURL("image/png") ?? null,
+			imageUrl: ctx?.canvas.toDataURL("image/png") ?? null,
 		}
 	})
 }

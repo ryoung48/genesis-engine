@@ -285,6 +285,7 @@ export function createGenesisScene(
 		setMapCenterLongitude: (longitudeDeg) =>
 			setMapCenterLongitude(longitudeDeg),
 		buildMapTerrainIcons: () => terrainIconsController.buildMap(),
+		finishHeraldry: () => labelsController.finishHeraldry(),
 		mapExportDependencies: dependencies,
 	})
 	const { exportMapPng } = exportController

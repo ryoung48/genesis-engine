@@ -1,4 +1,4 @@
-import type { HeraldryShape } from "@/ui/heraldry/shield/types"
+import type { HeraldryContext, HeraldryShape } from "@/ui/heraldry/shield/types"
 
 export type FlagPattern =
 	| "horizontal-bicolor"
@@ -70,7 +70,7 @@ export interface FlagDesignSampleParams extends FlagSampleParams {
 }
 
 export interface FlagPaintParams {
-	ctx: CanvasRenderingContext2D
+	ctx: HeraldryContext
 	design: FlagDesign
 	width: number
 	height: number
@@ -111,6 +111,7 @@ export interface FlagSampleParams {
 }
 
 export interface FlagRenderParams {
+	ctx: HeraldryContext
 	design: FlagDesign
 	width: number
 	shape: HeraldryShape

@@ -204,15 +204,18 @@ export function useNationWikiData(
 		const title = resolveNationName(nationId)
 		const color = resolveNationColor(nationId)
 		const rgb = (frame.nations.get(nationId) ?? nationList[nationId]).color
-		const arms = HERALDRY_NATION.render({
-			name: title,
-			hue: HERALDRY_NATION.hue({
-				colors: Float32Array.from(rgb, (channel) => channel / 255),
-				index: 0,
-			}),
-			shape: HERALDRY_NATION.shapeForTechLevel(world.params.targetTechLevel),
-			width: ARMS_WIDTH,
-		})
+		const arms = document.createElement("canvas").getContext("2d")
+		if (arms)
+			HERALDRY_NATION.render({
+				ctx: arms,
+				name: title,
+				hue: HERALDRY_NATION.hue({
+					colors: Float32Array.from(rgb, (channel) => channel / 255),
+					index: 0,
+				}),
+				shape: HERALDRY_NATION.shapeForTechLevel(world.params.targetTechLevel),
+				width: ARMS_WIDTH,
+			})
 		const governmentSubtype = GOVERNMENT.formatHistoryGovernmentLabel({
 			governmentType: nationState?.government ?? null,
 			governmentReform: nationState?.governmentReform,
@@ -1668,7 +1671,7 @@ export function useNationWikiData(
 			title,
 			territoryBasis,
 			color,
-			armsUrl: arms?.toDataURL() ?? null,
+			armsUrl: arms?.canvas.toDataURL() ?? null,
 			planetTitle: planetName,
 			stats,
 			tierLabel: titleSummary.tier,
