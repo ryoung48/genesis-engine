@@ -60,6 +60,9 @@ export interface PatchParams {
 	roll: () => number
 }
 
+/** Kinds with drawings of their own; fields are laid out plot by plot instead. */
+export type DrawnKind = Exclude<TerrainIconKind, "field">
+
 export interface DrawGlyphParams {
 	context: CanvasRenderingContext2D
 	glyph: Glyph

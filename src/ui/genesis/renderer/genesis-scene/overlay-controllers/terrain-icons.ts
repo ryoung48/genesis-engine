@@ -1,4 +1,5 @@
 import type * as THREE from "three"
+import { uiTerrainIcons } from "@/ui/components/tokens"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { TERRAIN_ICON_OVERLAY } from "@/ui/genesis/renderer/terrain-icon-overlay"
 import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs"
@@ -8,6 +9,8 @@ import type {
 } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
 import { TERRAIN_ICON_WORKER } from "@/ui/genesis/renderer/terrain-icon-overlay/worker"
 import type { SetTerrainIconsParams } from "@/ui/genesis/renderer/types"
+import { FARMLAND } from "@/ui/genesis/shared/farmland"
+import type { FarmTowns } from "@/ui/genesis/shared/farmland/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 
 interface TerrainIconsControllerDeps {
@@ -18,6 +21,14 @@ interface TerrainIconsControllerDeps {
 interface BuiltIcons {
 	view: TerrainIconView
 	overlay: ReturnType<typeof TERRAIN_ICON_OVERLAY.create>
+}
+
+interface BuiltFields extends BuiltIcons {
+	towns: FarmTowns
+}
+
+interface PlaceFieldsRequest extends PlaceIconsRequest {
+	towns: FarmTowns
 }
 
 interface PlaceIconsRequest {
@@ -44,6 +55,7 @@ export function createTerrainIconsController(
 	deps: TerrainIconsControllerDeps,
 ) {
 	let source: TerrainIconSource | null = null
+	let towns: FarmTowns | null = null
 	let visible = false
 	let exporting = false
 	let disposed = false
@@ -51,6 +63,10 @@ export function createTerrainIconsController(
 	let worker: ReturnType<typeof TERRAIN_ICON_WORKER.create> | null = null
 	let working: Promise<void> | null = null
 	const built: Record<TerrainIconView["kind"], BuiltIcons | null> = {
+		globe: null,
+		map: null,
+	}
+	const farmed: Record<TerrainIconView["kind"], BuiltFields | null> = {
 		globe: null,
 		map: null,
 	}
@@ -65,6 +81,13 @@ export function createTerrainIconsController(
 		const icons = built[kind]
 		icons?.overlay.dispose()
 		built[kind] = null
+		dropFields(kind)
+	}
+
+	function dropFields(kind: TerrainIconView["kind"]) {
+		farmed[kind]?.overlay.dispose()
+		farmed[kind] = null
+		built[kind]?.overlay.clear([])
 	}
 
 	/** Puts the icons placed so far in the scene, or takes them out. */
@@ -107,6 +130,7 @@ export function createTerrainIconsController(
 					atlas: texture,
 					renderer: ctx.renderer,
 					globe: view.kind === "globe",
+					renderOrder: uiTerrainIcons.renderOrder,
 				}),
 			}
 			icons.overlay.addTier(tier)
@@ -116,20 +140,67 @@ export function createTerrainIconsController(
 		}
 	}
 
+	function missingFields(): PlaceFieldsRequest | null {
+		if (disposed || !source || !visible || !towns?.reach.length) return null
+		const kind = exporting || ctx.currentViewMode === "map" ? "map" : "globe"
+		const icons = built[kind]
+		if (!icons || farmed[kind]?.towns === towns) return null
+		return { source, towns, view: icons.view }
+	}
+
+	/** The old fields stay until the new ones are ready, so they do not blink while history plays. */
+	async function placeFields({
+		source: placedSource,
+		towns: placedTowns,
+		view,
+	}: PlaceFieldsRequest) {
+		if (!worker || !atlas) return
+		const tiers: IconTier[] = []
+		const cleared = await worker.place({
+			source: placedSource,
+			view,
+			towns: placedTowns,
+			onTier: (tier) => tiers.push(tier),
+		})
+		const texture = await atlas
+		const icons = built[view.kind]
+		if (disposed || icons?.view !== view || !towns) return
+		dropFields(view.kind)
+		const overlay = TERRAIN_ICON_OVERLAY.create({
+			atlas: texture,
+			renderer: ctx.renderer,
+			globe: view.kind === "globe",
+			renderOrder: uiTerrainIcons.fieldRenderOrder,
+		})
+		for (const tier of tiers) overlay.addTier(tier)
+		farmed[view.kind] = { view, towns: placedTowns, overlay }
+		icons.overlay.object.add(overlay.object)
+		icons.overlay.clear(cleared)
+		deps.updateOverlayVisibility()
+	}
+
+	async function placeIcons({ source: placedSource, view }: PlaceIconsRequest) {
+		worker ??= TERRAIN_ICON_WORKER.create()
+		atlas ??= TERRAIN_GLYPHS.atlas()
+		const painted = atlas
+		const receive = createReceiver({ source: placedSource, view })
+		await worker.place({
+			source: placedSource,
+			view,
+			towns: null,
+			onTier: (tier) => painted.then((texture) => receive({ tier, texture })),
+		})
+		await painted
+	}
+
 	async function buildMissing() {
 		try {
-			for (let view = missingView(); view && source; view = missingView()) {
-				worker ??= TERRAIN_ICON_WORKER.create()
-				atlas ??= TERRAIN_GLYPHS.atlas()
-				const painted = atlas
-				const receive = createReceiver({ source, view })
-				await worker.place({
-					source,
-					view,
-					onTier: (tier) =>
-						painted.then((texture) => receive({ tier, texture })),
-				})
-				await painted
+			for (;;) {
+				const view = missingView()
+				const fields = missingFields()
+				if (view && source) await placeIcons({ source, view })
+				else if (fields) await placeFields(fields)
+				else break
 			}
 		} finally {
 			working = null
@@ -138,7 +209,7 @@ export function createTerrainIconsController(
 
 	function rebuild(): Promise<void> {
 		show()
-		if (!working && missingView()) working = buildMissing()
+		if (!working && (missingView() || missingFields())) working = buildMissing()
 		return working ?? Promise.resolve()
 	}
 
@@ -164,6 +235,17 @@ export function createTerrainIconsController(
 		deps.updateOverlayVisibility()
 	}
 
+	function setFarmTowns(next: FarmTowns | null) {
+		if (FARMLAND.same({ a: towns, b: next })) return
+		towns = next
+		if (!towns?.reach.length) {
+			dropFields("globe")
+			dropFields("map")
+			deps.updateOverlayVisibility()
+		}
+		rebuild()
+	}
+
 	function dispose() {
 		disposed = true
 		drop("globe")
@@ -172,5 +254,5 @@ export function createTerrainIconsController(
 		atlas?.then((texture) => texture.dispose())
 	}
 
-	return { rebuild, buildMap, setTerrainIcons, dispose }
+	return { rebuild, buildMap, setTerrainIcons, setFarmTowns, dispose }
 }

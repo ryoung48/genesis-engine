@@ -8,6 +8,7 @@ import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
 import type {
 	ClearingPattern,
 	ClimatePlants,
+	FarmableParams,
 	GroupAtParams,
 	IconAtParams,
 	IconCover,
@@ -47,6 +48,7 @@ const KINDS: readonly TerrainIconKind[] = [
 	"tundra",
 	"scrub",
 	"cactus",
+	"field",
 ]
 
 const JUNGLE: ClimatePlants = {
@@ -253,6 +255,13 @@ const CLIMATE_PLANTS: Record<
 	Ahe: DESERT,
 }
 
+/** Fields here need a river or an oasis. */
+const DRY_PLANTS: ReadonlySet<ClimatePlants> = new Set([
+	PARCH,
+	WARM_SEMIDESERT,
+	COLD_SEMIDESERT,
+	DESERT,
+])
 const SNOWY_CLIMATES: ReadonlySet<string> = new Set(["CFa", "CFb", "CG", "CI"])
 const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
 	"Ada",
@@ -338,6 +347,26 @@ function hasDunes({
 }: Pick<IconAtParams, "world" | "region">): boolean {
 	if (world.youngKind) return world.youngKind[region] === ROCKS.youngCode.erg
 	return world.eu5Topography?.[region] === DUNE_TOPOGRAPHY
+}
+
+function climates({ world, observed }: TerrainIconSource): Uint8Array {
+	return (observed ? world.realPastaClimate : undefined) ?? world.pastaClimate
+}
+
+/** Whether crops could grow in a region: no mountains, tundra or ice, and dry land only beside water. */
+function farmable({ source, region }: FarmableParams): boolean {
+	const { world } = source
+	if (
+		!world.isLand[region] ||
+		world.topography[region] === CLASSIFICATION.topoMountain
+	)
+		return false
+	const plants = CLIMATE_PLANTS[PASTA.pastaLabels[climates(source)[region]]]
+	if (!plants || plants === TUNDRA) return false
+	const oasis = world.oasis?.[region] ?? NO_OASIS
+	return (
+		!DRY_PLANTS.has(plants) || world.river[region] === 1 || oasis !== NO_OASIS
+	)
 }
 
 function iconAt({
@@ -531,18 +560,19 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 			eu5Topography: world.eu5Topography,
 			volcanism: { volcanoes: world.volcanism.volcanoes },
 			oasis: world.groundwater?.oasis ?? null,
+			river: world.rivers.drawn,
 		},
 	}
 }
 
-function build({ world, observed }: TerrainIconSource): TerrainIconSites {
-	const pasta =
-		(observed ? world.realPastaClimate : undefined) ?? world.pastaClimate
+function build(source: TerrainIconSource): TerrainIconSites {
+	const { world } = source
+	const pasta = climates(source)
 	const id: number[] = []
 	const copies: number[] = []
 	const kind: number[] = []
 	const group: number[] = []
-	const seaDistance: number[] = []
+	const room: number[] = []
 	const toSea = seaDistances(world)
 	const peakHeight = peakHeights(world)
 	const volcanoes = new Set(world.volcanism.volcanoes)
@@ -577,9 +607,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 			copies.push(loner ? 0 : copy)
 			scale.push(size)
 			group.push(relief ? 0 : PLANT_GROUPS.indexOf(plants))
-			seaDistance.push(
-				toSea[region] === FAR_FROM_SEA ? Infinity : toSea[region],
-			)
+			room.push(toSea[region] === FAR_FROM_SEA ? Infinity : toSea[region])
 			kind.push(KINDS.indexOf(icon.kind))
 			spacingPx.push(spacingFor({ ...icon, group: plants }) * size)
 			xyz.push(...point.xyz)
@@ -591,7 +619,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 		copy: Uint8Array.from(copies),
 		kind: Uint8Array.from(kind),
 		group: Uint8Array.from(group),
-		seaDistance: Float32Array.from(seaDistance),
+		room: Float32Array.from(room),
 		spacingPx: Float32Array.from(spacingPx),
 		scale: Float32Array.from(scale),
 		xyz: Float32Array.from(xyz),
@@ -604,6 +632,10 @@ export const TERRAIN_ICONS = {
 	kinds: KINDS,
 	groups: PLANT_GROUPS,
 	reliefKinds: RELIEF_KINDS,
+	copiesPerRegion: MOST_PER_REGION,
 	source,
 	build,
+	farmable,
+	scatter,
+	seaDistances,
 }

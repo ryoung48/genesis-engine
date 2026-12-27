@@ -12,14 +12,20 @@ function create() {
 	})
 	let sent: TerrainIconSource | null = null
 
-	function place({ source, view, onTier }: PlaceInWorkerParams): Promise<void> {
+	function place({
+		source,
+		view,
+		towns,
+		onTier,
+	}: PlaceInWorkerParams): Promise<Float32Array[]> {
 		return new Promise((resolve, reject) => {
 			worker.onmessage = ({ data }: MessageEvent<IconWorkerResponse>) =>
-				data ? onTier(data) : resolve()
+				"tier" in data ? onTier(data.tier) : resolve(data.cleared)
 			worker.onerror = ({ message }) => reject(new Error(message))
 			const request: IconWorkerRequest = {
 				source: source === sent ? null : source,
 				view,
+				towns,
 			}
 			sent = source
 			worker.postMessage(request)

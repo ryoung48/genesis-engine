@@ -6,6 +6,7 @@ import type { IconTier } from "@/ui/genesis/renderer/terrain-icon-overlay/placem
 import type {
 	CreateIconOverlayParams,
 	IconSizeParams,
+	ShownTier,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/types"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
@@ -15,6 +16,7 @@ const VERTEX = `
 attribute vec3 anchor;
 attribute vec2 tile;
 attribute vec3 icon;
+attribute vec2 cleared;
 uniform float iconSize;
 uniform bool globe;
 uniform vec2 tiles;
@@ -28,7 +30,8 @@ void main() {
 	float facing = globe
 		? dot(normalize(mat3(modelViewMatrix) * anchor), normalize(-center.xyz))
 		: 1.0;
-	vAlpha = shown * smoothstep(0.05, 0.25, facing);
+	float farmed = step(cleared.x, iconSize) * step(iconSize, cleared.y);
+	vAlpha = shown * (1.0 - farmed) * smoothstep(0.05, 0.25, facing);
 	vUv = (tile + vec2(position.x + 0.5, 0.5 - position.y)) / tiles;
 	float size = iconSize * icon.x * mix(0.6, 1.0, shown);
 	vec4 corner = center + vec4(position.x * size, (position.y + 0.2) * size, 0.0, 0.0);
@@ -79,6 +82,13 @@ function geometryOf({
 	geometry.setAttribute("anchor", new THREE.InstancedBufferAttribute(anchor, 3))
 	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 2))
 	geometry.setAttribute("icon", new THREE.InstancedBufferAttribute(icon, 3))
+	geometry.setAttribute(
+		"cleared",
+		new THREE.InstancedBufferAttribute(
+			new Float32Array((anchor.length / 3) * 2),
+			2,
+		),
+	)
 	geometry.instanceCount = anchor.length / 3
 	return geometry
 }
@@ -87,7 +97,12 @@ function geometryOf({
  * Shows one tier at a time: the smallest that holds every icon visible at the current size. Tiers are added as they are placed;
  * until that one arrives, the fullest one so far stands in.
  */
-function create({ atlas, renderer, globe }: CreateIconOverlayParams) {
+function create({
+	atlas,
+	renderer,
+	globe,
+	renderOrder,
+}: CreateIconOverlayParams) {
 	const material = new THREE.ShaderMaterial({
 		vertexShader: VERTEX,
 		fragmentShader: FRAGMENT,
@@ -108,23 +123,33 @@ function create({ atlas, renderer, globe }: CreateIconOverlayParams) {
 		stencilZPass: THREE.ReplaceStencilOp,
 	})
 	const object = new THREE.LOD()
-	const tiers: { above: number; mesh: THREE.Mesh }[] = []
+	const tiers: ShownTier[] = []
 	let regionSpacing = 0
 	// The renderer calls this for each camera just before it collects what to draw.
 	object.update = (camera) => {
 		const size = iconSize({ renderer, camera, regionSpacing })
 		material.uniforms.iconSize.value = size
-		const shown = tiers.find(({ above }) => size >= above) ?? tiers.at(-1)
+		const shown = tiers.find(({ tier }) => size >= tier.above) ?? tiers.at(-1)
 		for (const { mesh } of tiers) mesh.visible = mesh === shown?.mesh
+	}
+
+	/** Leaves out plants at the sizes at which fields cover them, one array per tier; none puts them all back. */
+	function clear(ranges: readonly Float32Array[]) {
+		tiers.forEach(({ mesh }, k) => {
+			const attribute = mesh.geometry.getAttribute("cleared")
+			if (ranges[k]) attribute.array.set(ranges[k])
+			else attribute.array.fill(0)
+			attribute.needsUpdate = true
+		})
 	}
 
 	function addTier(tier: IconTier) {
 		const mesh = new THREE.Mesh(geometryOf(tier), material)
 		mesh.frustumCulled = false
-		mesh.renderOrder = style.renderOrder
+		mesh.renderOrder = renderOrder
 		if (!globe) addMapSlideClones(mesh)
 		object.add(mesh)
-		tiers.push({ above: tier.above, mesh })
+		tiers.push({ tier, mesh })
 		regionSpacing = tier.regionSpacing
 	}
 
@@ -134,7 +159,7 @@ function create({ atlas, renderer, globe }: CreateIconOverlayParams) {
 		material.dispose()
 	}
 
-	return { object, addTier, dispose }
+	return { object, addTier, clear, dispose }
 }
 
 export const TERRAIN_ICON_OVERLAY = { create }

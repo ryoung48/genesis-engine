@@ -10,7 +10,7 @@ import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyph
 import { ICON_LAYOUT } from "@/ui/genesis/renderer/terrain-icon-overlay/layout"
 import type {
 	ArrangeParams,
-	HeadStartParams,
+	IconParams,
 	IconTier,
 	PlaceIconsParams,
 	TierParams,
@@ -48,17 +48,19 @@ function isRelief(kind: number): boolean {
 	return TERRAIN_ICONS.reliefKinds.has(TERRAIN_ICONS.kinds[kind])
 }
 
-/** Small relief is drawn fainter, so the big peaks lead the eye. */
-function inkStrength(scale: number): number {
+/** Small relief is drawn fainter, so the big peaks lead the eye, and fields fainter still. */
+function inkStrength({ sites, i }: IconParams): number {
+	if (TERRAIN_ICONS.kinds[sites.kind[i]] === "field") return style.fieldInk
+	if (!isRelief(sites.kind[i])) return 1
 	const [least, most] = style.reliefScale
 	return THREE.MathUtils.lerp(
 		style.faintestInk,
 		1,
-		(scale - least) / (most - least),
+		(sites.scale[i] - least) / (most - least),
 	)
 }
 
-function headStart({ sites, i }: HeadStartParams): number {
+function headStart({ sites, i }: IconParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
 	return GROVE_PRIORITY * sites.group[i]
@@ -98,9 +100,9 @@ function* arrange({
 					? LARGEST_SIZE
 					: (regionSpacing * EXTRA_COPY_SPACINGS) / clear
 			if (sites.group[i] === 0) return crowd
-			// A clump waits until it fits on its side of the coast.
+			// A clump waits until it fits on its side of the coast, and a field until it fits around its town.
 			const reach = CLUMP_REACH * widthOf(i)
-			return Math.min(crowd, (sites.seaDistance[i] * regionSpacing) / reach)
+			return Math.min(crowd, (sites.room[i] * regionSpacing) / reach)
 		}),
 		largest: LARGEST_SIZE,
 		smallest: regionSpacing * SMALLEST_REGION_SPACINGS,
@@ -122,10 +124,7 @@ function* arrange({
 				TERRAIN_GLYPHS.tile({ kind, group: sites.group[i], pick }),
 				2 * k,
 			)
-			icon.set(
-				[widthOf(i), fits[i], isRelief(kind) ? inkStrength(sites.scale[i]) : 1],
-				3 * k,
-			)
+			icon.set([widthOf(i), fits[i], inkStrength({ sites, i })], 3 * k)
 		})
 		return { above, regionSpacing, anchor, tile, icon }
 	}

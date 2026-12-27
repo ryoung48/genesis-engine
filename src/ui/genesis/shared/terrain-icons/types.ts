@@ -16,9 +16,15 @@ type TreeIconKind =
 
 type GroundIconKind = "grass" | "tundra" | "scrub" | "cactus" | "stipple"
 
+type CultivatedIconKind = "field"
+
 type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
 
-export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
+export type TerrainIconKind =
+	| TreeIconKind
+	| GroundIconKind
+	| CultivatedIconKind
+	| ReliefIconKind
 
 /** How many plants one icon shows, or how large a patch of ground cover. */
 export type PlantGroup = "single" | "few" | "grove"
@@ -44,8 +50,8 @@ export interface TerrainIconSites {
 	kind: Uint8Array
 	/** Index into the plant groups; 0 for relief. */
 	group: Uint8Array
-	/** Distance to the sea, in region widths. */
-	seaDistance: Float32Array
+	/** How far a clump may reach before it runs into the sea or past its farmland, in region widths. */
+	room: Float32Array
 	spacingPx: Float32Array
 	/** Size of each icon relative to its kind. */
 	scale: Float32Array
@@ -72,6 +78,8 @@ export type TerrainIconWorld = Pick<
 	>
 	volcanism: Pick<SerializedGenesisWorld["volcanism"], "volcanoes">
 	oasis: Uint8Array | null
+	/** Regions a drawn river runs through. */
+	river: Uint8Array
 }
 
 export interface TerrainIconSource {
@@ -93,6 +101,11 @@ export interface ScatterParams {
 export interface ScatteredPoint {
 	xyz: [number, number, number]
 	elevation: number
+}
+
+export interface FarmableParams {
+	source: TerrainIconSource
+	region: number
 }
 
 export interface IconAtParams {

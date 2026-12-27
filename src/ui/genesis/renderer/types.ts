@@ -27,6 +27,7 @@ import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
+import type { FarmTowns } from "@/ui/genesis/shared/farmland/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
@@ -440,6 +441,8 @@ export interface GenesisScene {
 	setWaterSymbols(data: DotSymbolData | null): void
 	setSiteSymbols(set: SiteSymbolSet | null): void
 	setTerrainIcons(params: SetTerrainIconsParams): void
+	/** Towns whose farmland is drawn among the terrain icons. */
+	setFarmTowns(towns: FarmTowns | null): void
 	setMoonOrbitOverlay(
 		moons: MoonBody[] | null,
 		planetRadiusKm: number,
