@@ -521,7 +521,7 @@ function draw({ context, glyph, kind, pen }: DrawGlyphParams): void {
 	context.fillStyle = ink.color
 	const width = (ink.widthPx * UNITS) / style.sizePx[kind]
 	for (const { path, solid, inked, shading } of glyph) {
-		const params = { context, roll: pen, width, path }
+		const params = { context, roll: pen, width, shake: 1, path }
 		if (solid) {
 			context.globalCompositeOperation = "destination-out"
 			PEN.fill(params)

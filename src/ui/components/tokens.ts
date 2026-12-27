@@ -233,22 +233,15 @@ export const uiParchment = {
 		roof: "#b3a283",
 		/** How much of the map the paper hides; the rest shows through. */
 		cover: 0.6,
-		tilePx: 256,
-		/** Small towns seen from above. Their sizes are in the units of `settlement-icons/towns`. */
-		towns: {
-			lineWidth: { full: 7, simple: 5.2 },
-			hatchWidth: 3,
-			/** Darkness of the shadows on the ground. */
-			shadow: 0.25,
-			simplePx: 256,
-			fullPx: 512,
-			/** On-screen width in pixels from which the whole town is drawn. */
-			fullFrom: 40,
-		},
-		/** Icons grow by up to `most` between these zooms, so that a whole town fits. */
+		/** Each icon is drawn again for every size, because shrinking one drawing blurs its lines. */
+		sizesPx: [256, 128, 64, 32, 16],
+		thinnestPx: 1.6,
+		/** Buildings are drawn with a steadier hand than the terrain. */
+		shake: 0.25,
+		/** Icons grow by up to `most` between these zooms. */
 		growth: { from: 10, to: 40, most: 2.1 },
 		/** Line width in hundredths of the icon. */
-		lineWidth: 4.6,
+		lineWidth: 3.2,
 		/** Size against the plain dots, which are too small to hold a drawing. */
 		scale: { town: 2.5, capital: 2.5 },
 	},

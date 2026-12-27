@@ -74,11 +74,7 @@ export function applySettlementMarkerCollisionCulling({
 		const magnification = actual / reference
 		const shownRadius =
 			radius * magnification ** (1 - SCREEN_SCALE_RESPONSIVENESS)
-		const iconScale = SETTLEMENT_ICONS.fit({
-			marker,
-			magnification,
-			radius: shownRadius,
-		})
+		const iconScale = SETTLEMENT_ICONS.fit({ marker, magnification })
 		const worldRadius = (shownRadius * iconScale) / actual
 		const id = markerKey(marker)
 		if (id !== undefined) rises.set(id, worldRadius * (1 - 1 / iconScale))

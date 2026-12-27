@@ -36,7 +36,7 @@ function discs({ groups, camera, width, height }: TownDiscsParams): TownDisc[] {
 	for (const group of groups) {
 		if (!group?.visible) continue
 		for (const marker of group.children) {
-			if (!marker.visible || !marker.userData.iconKey) continue
+			if (!marker.visible || !marker.userData.iconScale) continue
 			world.setFromMatrixPosition(marker.matrixWorld)
 			if (!flat && toCamera.copy(eye).sub(world).dot(world) <= 0) continue
 			const half =

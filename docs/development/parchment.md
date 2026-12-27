@@ -27,18 +27,13 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
 
 There are 12 building styles, each with a town and a capital, open or walled.
 `SETTLEMENT_STYLES` in `src/ui/genesis/shared/settlement-styles` picks one per
-settlement. The drawings, in `settlement-icons`, come in two kinds:
+settlement. The drawings in `settlement-icons/architecture` are flat side views,
+because one large silhouette tells styles apart better than several tiny houses.
 
-- **Towns seen from above** (`gabled`, `mediterranean`, `domed`, `pagoda`):
-  `towns` lays out houses, a road and a ring of walls built from the shared
-  parts in `solids`. Each has a simple drawing with a few buildings and a full
-  one that replaces it close up. Capitals have a grander main building with a
-  flag. To convert another style, add its builders.
-- **Front-on buildings** (the other eight): single drawings in `architecture`.
-
-All of them follow the terrain icons: brown ink, a wash on the side away from
-the light, few details, and paper thin enough (`cover`) that the map shows
-through.
+They follow the terrain icons: brown ink, a wash on the side away from the
+light, few details, and paper thin enough (`cover`) that the map shows through.
+The pen is steadier than on the terrain (`shake`), and every icon is drawn again
+for each size in `sizesPx`, so its lines stay crisp instead of being shrunk.
 
 Trees, mountains and other terrain icons that would touch a visible town are
 left out whole, and coast waves stop short of it. `TOWN_CLEARINGS` rebuilds a

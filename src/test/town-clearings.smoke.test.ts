@@ -14,8 +14,8 @@ it("measures the distance to visible town drawings only", () => {
 		markers.add(marker)
 		return marker
 	}
-	place(0, { iconKey: {} })
-	place(1, { iconKey: {} }).visible = false
+	place(0, { iconScale: 2.5 })
+	place(1, { iconScale: 2.5 }).visible = false
 	place(-1, {})
 	markers.updateMatrixWorld()
 	const clearings = TOWN_CLEARINGS.create()

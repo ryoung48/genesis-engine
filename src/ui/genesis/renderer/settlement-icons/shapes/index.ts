@@ -35,6 +35,11 @@ function spire({ cx, base, r, h }: CenteredShape): string {
 	return `M${cx - r} ${base} C${cx - r} ${base - h * 0.55} ${cx - r * 0.35} ${base - h * 0.75} ${cx} ${base - h} C${cx + r * 0.35} ${base - h * 0.75} ${cx + r} ${base - h * 0.55} ${cx + r} ${base} Z`
 }
 
+/** Eaves that sweep out and turn up at the corners. */
+function eaves({ cx, base, r, h, ridge }: RidgedShape): string {
+	return `M${cx - r} ${base - 3} Q${cx - r * 0.55} ${base - h * 0.35} ${cx - ridge} ${base - h} L${cx + ridge} ${base - h} Q${cx + r * 0.55} ${base - h * 0.35} ${cx + r} ${base - 3} Q${cx} ${base + 3} ${cx - r} ${base - 3} Z`
+}
+
 /** A roof whose ridge sags in the middle and overhangs at both ends. */
 function saddle({ cx, base, r, h, ridge }: RidgedShape): string {
 	return `M${cx - r} ${base} L${cx - ridge} ${base - h} Q${cx} ${base - h * 0.4} ${cx + ridge} ${base - h} L${cx + r} ${base} Z`
@@ -77,6 +82,7 @@ export const SHAPES = {
 	box,
 	cone,
 	dome,
+	eaves,
 	hip,
 	onion,
 	palisade,
