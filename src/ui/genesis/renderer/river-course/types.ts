@@ -8,9 +8,6 @@ export interface RiverStrand {
 	across: Vec3[]
 	/** Half the water's width, in radians */
 	halfWidths: number[]
-	/** How far sand reaches from the middle of the water to each side, in radians */
-	sandLeft: number[]
-	sandRight: number[]
 	/** 0 for the smallest river drawn to 1 for the largest */
 	sizes: number[]
 	elevations: number[]
@@ -90,11 +87,6 @@ export interface WaveParams {
 	/** Distance down the river, in wavelengths */
 	turn: number
 	/** 0 to 1; tells one river's irregularities from another's */
-	phase: number
-}
-
-export interface StrandParams {
-	course: RiverCourse
 	phase: number
 }
 
