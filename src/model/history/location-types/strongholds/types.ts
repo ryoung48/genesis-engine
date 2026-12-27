@@ -14,6 +14,8 @@ export interface StrongholdContext extends LocationTypesContext {
 	rivals: BorderRivals
 	districts: ReadonlySet<number>
 	fortLevel: number
+	// 0 to 2 by nation: how its people compare with the mean nation's.
+	powers: ReadonlyMap<number, number>
 }
 
 export interface Claim {
@@ -39,4 +41,8 @@ export interface OutclaimedParams {
 	context: StrongholdContext
 	claims: (Claim | null)[]
 	province: number
+}
+
+export interface StrongholdLevelParams extends ProvinceClaimParams {
+	claim: Claim
 }

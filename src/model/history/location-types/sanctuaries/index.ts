@@ -7,6 +7,7 @@ import type {
 	SanctuaryForm,
 	SanctuaryFormParams,
 } from "@/model/history/location-types/sanctuaries/types"
+import { LOCATION_TRIBAL } from "@/model/history/location-types/tribal"
 import type { LocationTypesContext } from "@/model/history/location-types/types"
 import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalog"
@@ -58,14 +59,20 @@ function sacredProvinces({
 }
 
 function formOf({
-	context: { world, leadingLevel },
+	context: { world, frame, leadingLevel },
+	province,
 	religion,
 	reason,
 }: SanctuaryFormParams): SanctuaryForm {
 	if (leadingLevel < TEMPLE_LEVEL) return "shrine"
 	if (religion < 0) return "temple"
 	if (world.religionTypes[religion] === ANIMISTIC) return "shrine"
-	if (leadingLevel < MONASTERY_LEVEL || reason === "holy_seat") return "temple"
+	if (
+		leadingLevel < MONASTERY_LEVEL ||
+		reason === "holy_seat" ||
+		LOCATION_TRIBAL.holds({ frame, province })
+	)
+		return "temple"
 	const { religionTypes, religionFamilies, holySites, seed } = world
 	const monastic = RELIGION_DOCTRINE.takesVows({
 		doctrine: RELIGION_DOCTRINE.of({
@@ -124,7 +131,12 @@ function place({ context }: PlaceSanctuariesParams): void {
 			LOCATION_FORMS.place({
 				types,
 				location,
-				form: formOf({ context, religion: holy.religion, reason: holy.reason }),
+				form: formOf({
+					context,
+					province,
+					religion: holy.religion,
+					reason: holy.reason,
+				}),
 				reason: holy.reason,
 				subject: holy.religion,
 				site: seats[province]
@@ -150,6 +162,7 @@ function place({ context }: PlaceSanctuariesParams): void {
 			location,
 			form: formOf({
 				context,
+				province,
 				religion: frame.provinceReligion[province],
 				reason: devout.reason,
 			}),

@@ -11,6 +11,7 @@ export interface SacredProvince {
 
 export interface SanctuaryFormParams {
 	context: LocationTypesContext
+	province: number
 	religion: number
 	reason: LocationReason
 }

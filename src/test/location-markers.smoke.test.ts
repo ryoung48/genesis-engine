@@ -38,7 +38,7 @@ function siteSet(
 const PLACES = siteSet([
 	{ lon: 0, kind: "capital", reach: "world" },
 	{ lon: 0.01, kind: "town", reach: "world" },
-	{ lon: 2, kind: "castle", reach: "province" },
+	{ lon: 2, kind: "castle_2", reach: "province" },
 	{ lon: 3, kind: "village", reach: "location" },
 ])
 

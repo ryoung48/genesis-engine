@@ -3,6 +3,7 @@ import type {
 	LocationForm,
 	LocationTypes,
 	LocationWorld,
+	StrongholdForm,
 } from "@/model/history/location-types/types"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
@@ -10,14 +11,15 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 export type LocationIconKind =
 	| "town"
 	| "capital"
-	| "castle"
-	| "fort"
-	| "hold"
+	| StrongholdForm
+	| "tribal_camp"
+	| "tribal_stronghold"
 	| "temple"
 	| "monastery"
 	| "shrine"
 	| "small_town"
 	| "village"
+	| "hamlet"
 	| "wild"
 
 export interface LocationIcon {

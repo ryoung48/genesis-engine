@@ -47,7 +47,16 @@ const ICONS: Record<LocationIconKind, SettlementIconPart[]> = {
 		{ path: "M72 82 L72 46 L90 46 L90 82 Z", fill: "paper", shading: SIDE },
 		{ path: "M69 47 L81 25 L93 47 Z", fill: "roof" },
 	],
-	castle: [
+	castle_1: [
+		{
+			path: "M34 80 L34 34 L42 34 L42 41 L46 41 L46 34 L54 34 L54 41 L58 41 L58 34 L66 34 L66 80 Z",
+			fill: "paper",
+			shading: SIDE,
+		},
+		{ path: "M50 34 L50 11 L68 17 L50 23 Z", fill: "roof" },
+		{ path: "M43 80 L43 70 Q50 61 57 70 L57 80 Z", fill: "roof" },
+	],
+	castle_2: [
 		{
 			path: "M36 66 L36 28 L42 28 L42 34 L47 34 L47 28 L53 28 L53 34 L58 34 L58 28 L64 28 L64 66 Z",
 			fill: "paper",
@@ -61,13 +70,55 @@ const ICONS: Record<LocationIconKind, SettlementIconPart[]> = {
 		},
 		{ path: "M43 80 L43 72 Q50 63 57 72 L57 80 Z", fill: "roof" },
 	],
-	fort: [
+	castle_3: [
+		{
+			path: "M37 62 L37 26 L43 26 L43 32 L47 32 L47 26 L53 26 L53 32 L57 32 L57 26 L63 26 L63 62 Z",
+			fill: "paper",
+			shading: SIDE,
+		},
+		{ path: "M50 26 L50 6 L67 11 L50 17 Z", fill: "roof" },
+		{
+			path: "M24 82 L24 58 L32 58 L32 64 L41 64 L41 58 L59 58 L59 64 L68 64 L68 58 L76 58 L76 82 Z",
+			fill: "paper",
+			shading: SIDE,
+		},
+		{ path: "M42 82 L42 73 Q50 63 58 73 L58 82 Z", fill: "roof" },
+		{
+			path: "M10 82 L10 42 L16 42 L16 48 L22 48 L22 42 L29 42 L29 82 Z",
+			fill: "paper",
+			shading: SIDE,
+		},
+		{
+			path: "M71 82 L71 42 L78 42 L78 48 L84 48 L84 42 L90 42 L90 82 Z",
+			fill: "paper",
+			shading: SIDE,
+		},
+	],
+	fort_1: [
+		{ path: "M50 52 L50 20 L70 26 L50 34 Z", fill: "roof" },
+		{ path: "M18 76 L31 52 L69 52 L82 76 Z", fill: "paper", shading: SIDE },
+		{ path: "M43 76 L45 63 L55 63 L57 76 Z", fill: "roof" },
+	],
+	fort_2: [
 		{ path: "M36 54 L36 38 L64 38 L64 54 Z", fill: "paper", shading: SIDE },
 		{ path: "M50 38 L50 11 L69 17 L50 24 Z", fill: "roof" },
 		{ path: "M10 76 L25 52 L75 52 L90 76 Z", fill: "paper", shading: SIDE },
 		{ path: "M42 76 L44 62 L56 62 L58 76 Z", fill: "roof" },
 	],
-	hold: [
+	fort_3: [
+		{ path: "M36 44 L36 28 L64 28 L64 44 Z", fill: "paper", shading: SIDE },
+		{ path: "M50 28 L50 6 L68 12 L50 18 Z", fill: "roof" },
+		{ path: "M22 60 L32 42 L68 42 L78 60 Z", fill: "paper", shading: SIDE },
+		{ path: "M8 82 L21 58 L79 58 L92 82 Z", fill: "paper", shading: SIDE },
+		{ path: "M42 82 L44 68 L56 68 L58 82 Z", fill: "roof" },
+	],
+	// Tents around a taller one.
+	tribal_camp: [
+		{ path: "M44 66 L64 22 L84 66 Z", fill: "roof" },
+		{ path: "M12 80 L34 38 L56 80 Z", fill: "paper", shading: SIDE },
+		{ path: "M27 80 L34 62 L41 80 Z", fill: "roof" },
+	],
+	tribal_stronghold: [
 		{ path: "M24 62 L34 26 L66 26 L76 62 Z", fill: "roof" },
 		{
 			path: "M13 81 L13 61 L19 51 L25 61 L31 51 L37 61 L43 51 L50 61 L57 51 L63 61 L69 51 L75 61 L81 51 L87 61 L87 81 Z",
@@ -103,6 +154,10 @@ const ICONS: Record<LocationIconKind, SettlementIconPart[]> = {
 	village: [
 		{ path: "M26 80 L26 50 L74 50 L74 80 Z", fill: "paper", shading: SIDE },
 		{ path: "M12 53 L50 14 L88 53 Z", fill: "roof" },
+	],
+	hamlet: [
+		{ path: "M30 80 L30 62 L70 62 L70 80 Z", fill: "paper", shading: SIDE },
+		{ path: "M18 65 L50 34 L82 65 Z", fill: "roof" },
 	],
 	// Piled stones, which suit any ground.
 	wild: [

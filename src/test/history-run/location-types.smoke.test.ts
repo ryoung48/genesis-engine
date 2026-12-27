@@ -40,12 +40,12 @@ it("gives every barony one type that suits its land, people and realm", () => {
 		expect(share).toBeCloseTo(1, 4)
 		const nation = frame.nations.get(frame.provinceNation[province])
 		const tribal =
-			GOVERNMENT_CATALOG.familyOf(nation?.government ?? null) === "tribal"
+			!nation || GOVERNMENT_CATALOG.familyOf(nation.government) === "tribal"
 		const count = (type: LocationType) =>
 			found.filter((other) => other === type).length
 		expect(count("town")).toBeLessThanOrEqual(1)
-		expect(count("castle")).toBeLessThanOrEqual(nation && !tribal ? 1 : 0)
-		expect(count("hold")).toBeLessThanOrEqual(nation && !tribal ? 0 : 1)
+		expect(count("castle")).toBeLessThanOrEqual(tribal ? 0 : 1)
+		expect(count("tribal")).toBeLessThanOrEqual(tribal ? 1 : 0)
 		if (provinces.desolate[province])
 			expect(new Set(found)).toEqual(new Set(["wasteland"]))
 		else if (
@@ -60,7 +60,7 @@ it("gives every barony one type that suits its land, people and realm", () => {
 			"town",
 			"temple",
 			"castle",
-			"hold",
+			"tribal",
 			"village",
 		]),
 	)
@@ -100,4 +100,48 @@ it("raises shrines first, then temples, and monasteries last", () => {
 	expect([...late.keys()]).toEqual([...early.keys()])
 	for (const [location, form] of late)
 		if (form !== "monastery") expect(middle.get(location)).toBe(form)
+})
+
+it("trades camps and strongholds for castles and monasteries when a tribal nation changes government", () => {
+	const { state, engine, world } = ROAD_HISTORY_FIXTURE.create()
+	const frame = HISTORY.frameAt({
+		state,
+		timeMs: TRANSLATOR.recordTime(engine.time + STATE.yearMs),
+	})
+	const formsUnder = (government: string) => {
+		const { types } = LOCATION_DISPLAY.of({
+			world,
+			frame: {
+				...frame,
+				provinceTechLevel: frame.provinceTechLevel.map((level) =>
+					Math.max(level, 3),
+				),
+				nations: new Map(
+					Array.from(frame.nations, ([id, nation]) => [
+						id,
+						{ ...nation, government },
+					]),
+				),
+			},
+		})!
+		const { locationProvince } = world.locations!
+		return new Set(
+			Array.from(types.form.keys())
+				.filter(
+					(location) => frame.provinceNation[locationProvince[location]] >= 0,
+				)
+				.map((location) => LOCATION_TYPES.entryOf({ types, location }).form),
+		)
+	}
+	const tribal = Array.from(formsUnder("chiefdom"))
+	expect(tribal).toContain("tribal_camp")
+	expect(tribal).toContain("tribal_stronghold")
+	expect(tribal).toContain("temple")
+	expect(tribal).not.toContain("monastery")
+	expect(tribal.some((form) => /^(castle|fort)_/.test(form))).toBe(false)
+	const feudal = Array.from(formsUnder("feudal_monarchy"))
+	expect(feudal.some((form) => /^tribal_/.test(form))).toBe(false)
+	expect(feudal).toContain("monastery")
+	expect(feudal).toContain("castle_1")
+	expect(feudal).toContain("castle_2")
 })
