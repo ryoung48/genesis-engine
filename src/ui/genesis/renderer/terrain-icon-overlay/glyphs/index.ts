@@ -35,6 +35,12 @@ const PEN_SEED = 7
 const CLUMP_SPACING = 0.66
 const CLUMP_REACH = 1.45
 const GROUPS = TERRAIN_ICONS.groups
+const RELIEF_REACH = 0.42
+const CLUMP_REACHES: Record<PlantGroup, number> = {
+	single: 0.14,
+	few: 0.28,
+	grove: 0.42,
+}
 const COLUMNS = 16
 const PAINT_SLICE_MS = 8
 /** Columns of the atlas that hold one plant, a few, and a whole grove. Relief uses every column. */
@@ -591,7 +597,15 @@ function tileWidthPx(kind: number): number {
 	return style.sizePx[name] * (isRelief(name) ? 1 : plantsAcross(name))
 }
 
+/** How far a drawing spreads from the middle of its tile, as a share of the tile's width. */
+function reach({ kind, group }: Omit<TileParams, "pick">): number {
+	const name = TERRAIN_ICONS.kinds[kind]
+	if (isRelief(name)) return RELIEF_REACH
+	return (isPatch(name) ? PATCH_REACH : CLUMP_REACHES)[GROUPS[group]]
+}
+
 export const TERRAIN_GLYPHS = {
+	reach,
 	silhouetteAlpha: SILHOUETTE_ALPHA,
 	columns: COLUMNS,
 	rows: TERRAIN_ICONS.kinds.length,

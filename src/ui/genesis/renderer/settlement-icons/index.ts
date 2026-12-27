@@ -1,6 +1,6 @@
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
-import { uiParchment, uiTerrainIcons } from "@/ui/components/tokens"
+import { uiParchment } from "@/ui/components/tokens"
 import { PAPER } from "@/ui/genesis/renderer/paper"
 import { SETTLEMENT_ARCHITECTURE } from "@/ui/genesis/renderer/settlement-icons/architecture"
 import type {
@@ -31,8 +31,6 @@ const UNITS = 100
 const SHADOW_FALL = [0.42, -0.24]
 /** Small drawings are shaded lightly and without lines, or they turn dark and muddy. */
 const SIMPLE_TONE = 0.55
-/** Opacity from which an icon hides terrain icons: more than its shadows, less than its paper. */
-const MASK_FROM = 0.45
 /** Size of an icon in the units of the paper noise. */
 const PAPER_SPAN = 0.6
 const PEN_SEED = 23
@@ -236,32 +234,7 @@ function apply({ group, looks }: ApplySettlementIconsParams): void {
 			marker.geometry.dispose()
 			marker.geometry = new THREE.PlaneGeometry(size, size)
 		}
-		addMask(marker)
 	}
-}
-
-/** Keeps terrain icons from being drawn where the buildings will stand, since their paper is see-through. */
-function addMask(marker: THREE.Object3D): void {
-	const options = {
-		map: markerMaterial(marker).map,
-		alphaTest: MASK_FROM,
-		colorWrite: false,
-		depthWrite: false,
-		transparent: true,
-		stencilWrite: true,
-		stencilRef: 1,
-		stencilZPass: THREE.ReplaceStencilOp,
-	}
-	const mask =
-		marker instanceof THREE.Mesh
-			? new THREE.Mesh(
-					marker.geometry,
-					new THREE.MeshBasicMaterial({ ...options, side: THREE.DoubleSide }),
-				)
-			: new THREE.Sprite(new THREE.SpriteMaterial(options))
-	mask.renderOrder = uiTerrainIcons.renderOrder - 1
-	mask.raycast = () => undefined
-	marker.add(mask)
 }
 
 /** Lays the grain and stains of the map's paper over the icon. */
@@ -289,12 +262,10 @@ function fit({ marker, magnification, radius }: FitParams): number {
 		(1 + (most - 1) * THREE.MathUtils.smoothstep(magnification, from, to))
 	if (isTownStyle(key.style)) {
 		const width = 2 * radius * scale
-		const map = texture({
+		markerMaterial(marker).map = texture({
 			key,
 			detail: width >= style.towns.fullFrom ? "full" : "simple",
 		})
-		for (const drawn of [marker, ...marker.children])
-			markerMaterial(drawn).map = map
 	}
 	return scale
 }

@@ -107,6 +107,7 @@ export function createTerrainIconsController(
 					atlas: texture,
 					renderer: ctx.renderer,
 					globe: view.kind === "globe",
+					clearings: ctx.townClearings.uniforms,
 				}),
 			}
 			icons.overlay.addTier(tier)

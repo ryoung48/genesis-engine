@@ -14,7 +14,11 @@ import {
 	settlementLabelsInView,
 	syncSettlementLabelsForExport,
 } from "@/ui/genesis/renderer/nation-label-overlay/settlement-labels"
-import { createSettlementFrustum } from "@/ui/genesis/renderer/nation-label-overlay/settlement-marker-collision"
+import {
+	applySettlementLabelCulling,
+	applySettlementMarkerCollisionCulling,
+	createSettlementFrustum,
+} from "@/ui/genesis/renderer/nation-label-overlay/settlement-marker-collision"
 import {
 	createPendingNationScriptTextureQueue,
 	processPendingNationScriptTextures,
@@ -157,6 +161,35 @@ export function createExportController(
 		]
 	}
 
+	/** Shows the towns that a window as wide as the current one would show on the whole map, however far in the view is zoomed. */
+	function chooseTowns(camera: THREE.OrthographicCamera) {
+		const width = ctx.canvas.clientWidth
+		const height = width / 2
+		const viewport = {
+			camera,
+			frustum: createSettlementFrustum(camera),
+			width,
+			height,
+		}
+		const markers = [ctx.mapSettlements, ctx.mapEu4Settlements]
+		const visibility = new Map<string, boolean>()
+		const rises = new Map<string, number>()
+		for (const group of markers)
+			applySettlementMarkerCollisionCulling({
+				group,
+				viewport,
+				visibility,
+				rises,
+			})
+		applySettlementLabelCulling({
+			group: ctx.mapSettlementLabels,
+			isGlobe: false,
+			visibility,
+			rises,
+		})
+		ctx.townClearings.update({ groups: markers, camera, width, height })
+	}
+
 	async function exportMapPng(options: MapExportOptions): Promise<Blob> {
 		if (!ctx.currentWorld || !ctx.mapMesh) {
 			throw new Error("Cannot export map before a world is loaded")
@@ -186,6 +219,7 @@ export function createExportController(
 			deps.mapExportDependencies.yieldToMainThread ??
 			(() => new Promise<void>((resolve) => window.setTimeout(resolve, 0)))
 		try {
+			chooseTowns(exportCamera)
 			const labels = settlementLabelsInView({
 				group: ctx.mapSettlementLabels,
 				frustum: createSettlementFrustum(exportCamera),

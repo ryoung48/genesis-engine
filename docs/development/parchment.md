@@ -38,8 +38,13 @@ settlement. The drawings, in `settlement-icons`, come in two kinds:
 
 All of them follow the terrain icons: brown ink, a wash on the side away from
 the light, few details, and paper thin enough (`cover`) that the map shows
-through. Because they are see-through, each marker has an invisible mask that
-stencils out the trees and mountains behind it (`addMask`).
+through.
+
+Trees, mountains and other terrain icons that would touch a visible town are
+left out whole, and coast waves stop short of it. `TOWN_CLEARINGS` rebuilds a
+small texture of distances to the nearest town each frame, which the icon and
+wave shaders read. Exports choose their towns for the whole map first; their
+waves are not cleared, because they are drawn in tiles.
 
 How a style is picked:
 

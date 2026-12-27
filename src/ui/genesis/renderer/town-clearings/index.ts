@@ -1,0 +1,127 @@
+import * as THREE from "three"
+import type {
+	ClearingField,
+	ClearingUniforms,
+	StampParams,
+	TownDisc,
+	TownDiscsParams,
+} from "@/ui/genesis/renderer/town-clearings/types"
+import { cameraPixel } from "@/ui/genesis/renderer/world-per-pixel"
+
+const CELL_PX = 8
+const MOST_COLUMNS = 512
+/** Distances beyond this count as clear; it is more than the reach of the largest icon. */
+const FARTHEST_PX = 96
+/** Share of an icon's half width that its drawing fills. */
+const DRAWN = 0.88
+/** Towns are drawn from above at an angle, so they are wider than they are tall. */
+const FLATTENING = 1.2
+
+const GLSL = `
+uniform sampler2D clearField;
+float townDistance(vec2 screen) {
+	return texture2D(clearField, screen).r * ${FARTHEST_PX.toFixed(1)};
+}
+`
+
+const world = new THREE.Vector3()
+const toCamera = new THREE.Vector3()
+
+/** The settlement drawings on show. Plain dots are too small to need room. */
+function discs({ groups, camera, width, height }: TownDiscsParams): TownDisc[] {
+	const result: TownDisc[] = []
+	const flat = camera instanceof THREE.OrthographicCamera
+	const pixel = cameraPixel({ camera, height })
+	const eye = camera.position
+	for (const group of groups) {
+		if (!group?.visible) continue
+		for (const marker of group.children) {
+			if (!marker.visible || !marker.userData.iconKey) continue
+			world.setFromMatrixPosition(marker.matrixWorld)
+			if (!flat && toCamera.copy(eye).sub(world).dot(world) <= 0) continue
+			const half =
+				marker instanceof THREE.Sprite ? 0.5 : marker.userData.baseRadius
+			world.project(camera)
+			result.push({
+				x: (world.x * 0.5 + 0.5) * width,
+				y: (world.y * 0.5 + 0.5) * height,
+				radius: (DRAWN * half * marker.scale.x) / pixel,
+			})
+		}
+	}
+	return result
+}
+
+function stamp({ town, field }: StampParams): void {
+	const { values, columns, rows, cell } = field
+	const reach = town.radius + FARTHEST_PX
+	const left = Math.max(0, Math.floor((town.x - reach) / cell))
+	const right = Math.min(columns - 1, Math.ceil((town.x + reach) / cell))
+	const bottom = Math.max(0, Math.floor((town.y - reach) / cell))
+	const top = Math.min(rows - 1, Math.ceil((town.y + reach) / cell))
+	for (let row = bottom; row <= top; row++) {
+		const dy = ((row + 0.5) * cell - town.y) * FLATTENING
+		for (let column = left; column <= right; column++) {
+			const dx = (column + 0.5) * cell - town.x
+			const distance = Math.max(0, Math.hypot(dx, dy) - town.radius)
+			const value = (255 * distance) / FARTHEST_PX
+			const at = row * columns + column
+			if (value < values[at]) values[at] = value
+		}
+	}
+}
+
+function texture({ values, columns, rows }: ClearingField): THREE.DataTexture {
+	const result = new THREE.DataTexture(values, columns, rows, THREE.RedFormat)
+	result.unpackAlignment = 1
+	result.magFilter = THREE.LinearFilter
+	result.minFilter = THREE.LinearFilter
+	return result
+}
+
+/** Tells the map's own drawings how far each point of the screen is from a town, so that they can keep clear of it. */
+function create() {
+	let field: ClearingField = {
+		values: new Uint8Array([255]),
+		columns: 1,
+		rows: 1,
+		cell: CELL_PX,
+	}
+	const uniforms: ClearingUniforms = {
+		clearField: { value: texture(field) },
+		clearProjection: { value: new THREE.Matrix4() },
+		clearPixel: { value: 1 },
+	}
+	uniforms.clearField.value.needsUpdate = true
+
+	/** Call after the towns to show have been chosen and sized for this camera. */
+	function update(params: TownDiscsParams) {
+		const { camera, width, height } = params
+		if (width <= 0 || height <= 0) return
+		const cell = Math.max(CELL_PX, width / MOST_COLUMNS)
+		const columns = Math.ceil(width / cell)
+		const rows = Math.ceil(height / cell)
+		if (columns !== field.columns || rows !== field.rows) {
+			field = {
+				values: new Uint8Array(columns * rows),
+				columns,
+				rows,
+				cell,
+			}
+			uniforms.clearField.value.dispose()
+			uniforms.clearField.value = texture(field)
+		}
+		field.cell = cell
+		field.values.fill(255)
+		for (const town of discs(params)) stamp({ town, field })
+		uniforms.clearField.value.needsUpdate = true
+		uniforms.clearProjection.value.copy(camera.projectionMatrix)
+		uniforms.clearPixel.value = cameraPixel({ camera, height })
+	}
+
+	const dispose = () => uniforms.clearField.value.dispose()
+
+	return { uniforms, update, dispose }
+}
+
+export const TOWN_CLEARINGS = { create, glsl: GLSL }
