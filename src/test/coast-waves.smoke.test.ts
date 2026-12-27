@@ -5,7 +5,7 @@ import { COAST_WAVES } from "@/ui/genesis/renderer/coast-waves"
 
 const point = (angle: number) => [Math.cos(angle), Math.sin(angle), 0]
 
-it("measures sea faces from the coast and leaves land and open sea without waves", () => {
+it("measures sea faces from the coast and leaves land, open sea and frozen sea without waves", () => {
 	// A strip of regions 0.1 radians apart: one of land, then sea. Triangle i lies between regions i and i + 1.
 	const count = 6
 	const last = count - 1
@@ -13,6 +13,11 @@ it("measures sea faces from the coast and leaves land and open sea without waves
 	const between = angles.slice(0, last)
 	const world = {
 		isLand: Uint8Array.from(angles, (_value, i) => (i === 0 ? 1 : 0)),
+		climate: {
+			sea_ice_months: Uint8Array.from(angles, (_value, i) =>
+				i === 2 ? 12 : 0,
+			),
+		},
 		mesh: {
 			numRegions: count,
 			numTriangles: last,
@@ -42,7 +47,7 @@ it("measures sea faces from the coast and leaves land and open sea without waves
 	expect(center(0)).toBe(1000)
 	expect(distance.getX(3)).toBe(0)
 	expect(center(1)).toBeCloseTo(0.05, 3)
-	expect(center(3)).toBeCloseTo(0.15, 2)
+	expect(center(3)).toBe(1000)
 	expect(center(5)).toBeCloseTo(0.25, 2)
 	expect(center(9)).toBe(1000)
 })

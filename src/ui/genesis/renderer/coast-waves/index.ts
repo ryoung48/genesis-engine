@@ -13,6 +13,7 @@ import type {
 import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
 import { TRIANGLE_VALUES } from "@/ui/genesis/renderer/triangle-values"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
+import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
 
 const ATTRIBUTE = "shoreDistance"
 const FAR = 1000
@@ -93,7 +94,7 @@ const known = new WeakMap<SerializedGenesisWorld, ShoreDistances>()
 function shoreDistances(world: SerializedGenesisWorld): ShoreDistances {
 	const cached = known.get(world)
 	if (cached) return cached
-	const { mesh, isLand } = world
+	const { mesh, isLand, climate } = world
 	const { numRegions, numTriangles, numSides, r_xyz, t_xyz } = mesh
 	const regions = new Float32Array(numRegions).fill(FAR)
 	const triangles = new Float32Array(numTriangles).fill(FAR)
@@ -141,6 +142,10 @@ function shoreDistances(world: SerializedGenesisWorld): ShoreDistances {
 			arc({ a: t_xyz, i: triangle, b: t_xyz, j: coast }),
 		)
 	}
+	// Seas frozen most of the year have no waves.
+	for (let region = 0; region < numRegions; region++)
+		if (climate.sea_ice_months[region] >= TERRAIN_ICONS.packIceMonths)
+			regions[region] = FAR
 	const result = { regions, triangles }
 	known.set(world, result)
 	return result

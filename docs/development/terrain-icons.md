@@ -1,10 +1,10 @@
 # Terrain icons
 
-**Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, dunes, marshes and plants over the land, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
+**Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, dunes, marshes and plants over the land, and of ice on frozen seas, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
 
 ## Coast waves
 
-The same switch draws short, slightly wavy pen strokes on the sea along every ocean coast. Lakes have none. The code is `src/ui/genesis/renderer/coast-waves`, and the look is `uiCoastWaves` in `src/ui/components/tokens.ts`.
+The same switch draws short, slightly wavy pen strokes on the sea along every ocean coast. Lakes have none, and neither do seas frozen nine months a year or more. The code is `src/ui/genesis/renderer/coast-waves`, and the look is `uiCoastWaves` in `src/ui/components/tokens.ts`.
 
 - The strokes are part of the terrain shader, so they stop exactly at the shore. Each sea vertex holds its distance to the nearest coast, found by passing the nearest coast point from region to region.
 - Stroke size and the width of the band are set in screen pixels for the whole-world view. Closer in they grow, at half the pace of the coast, up to four times that size. The spacing changes in half-octave steps with zoom, so strokes don't slide while zooming.
@@ -15,7 +15,7 @@ The same switch draws short, slightly wavy pen strokes on the sea along every oc
 `src/ui/genesis/shared/terrain-icons` picks one kind of icon per land region, first match wins:
 
 1. An active volcano: a smoking cone (see [Volcanoes](#volcanoes)).
-2. Mountain topography: a mountain, or a snowy peak in tundra, cold barren and ice climates.
+2. Mountain topography: a mountain, or a snowy peak in tundra. Peaks in cold barren and ice climates, and the highest 30% of all mountain regions where they lie in tundra, carry a glacier with a jagged lower edge.
 3. An oasis in a warm or hot desert or semidesert: a palm.
 4. Marsh: reeds over short water lines (see [Marshes](#marshes)). In forest and woodland climates half of the marsh regions keep their trees.
 5. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
@@ -55,6 +55,20 @@ Grass, tundra shrubs, scrub and sand speckles are drawn as patches: one icon is 
 A region holds up to three icons of its kind (`perRegion`), scattered toward its neighbours, so ranges and forests stay full close up. Each icon also gets its own size. A mountain's size follows its place among all mountain regions, half by elevation and half by how far it rises above its surroundings, with a little chance mixed in. So the tallest peaks run along the crest of a range and small ones trail off as foothills, and a lower range still has a visible crest.
 
 One plant icon can show a single plant, a clump of two to four, or a grove of four to ten. Forests are mostly groves with some clumps between them, woodland is clumps, and trees in open country are clumps and single plants. A clump or grove waits until it fits on its side of the coast; single trees fill the two regions next to the sea. Forest groves stand close enough to merge into large masses. Clearings come from a wave pattern over the globe (`CLEARINGS`): ragged and medium-sized in forest, small and frequent in woodland. The forest pattern has no broad wave and `DRIFTS` keeps its broad wave weak, because a strong one leaves holes the size of a country. Open country, desert and dunes share one pattern (`DRIFTS`), so sparse icons gather and leave empty ground between them.
+
+## Sea ice
+
+Sea regions read `climate.sea_ice_months`, the months a year with sea ice.
+
+| Sea | Icons |
+|---|---|
+| Ice for 9 months or more | Pack ice: patches of angular floes, close together |
+| Ice for 3 to 8 months | Drift ice: smaller patches, farther apart, with open water between |
+| Within 6 regions of that ice | No floes, but icebergs, fewer with distance |
+
+Icebergs are most common in drift ice and along its edge (8% of regions) and rare inside the pack (1%). The month limits and shares are artistic choices.
+
+A patch of floes is one sheet broken into cells of a Voronoi diagram, each shrunk a little so that water shows in the cracks. Patches wait to appear until they fit between the coast and the edge of the flat map.
 
 ## Marshes
 

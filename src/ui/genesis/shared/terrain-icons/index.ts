@@ -14,10 +14,12 @@ import type {
 	IconAtParams,
 	IconCover,
 	InClearingParams,
+	PeakKindParams,
 	PlantGroup,
 	RanksParams,
 	ScatteredPoint,
 	ScatterParams,
+	SeaIconAtParams,
 	SiteIcon,
 	SizeScaleParams,
 	SourceParams,
@@ -49,6 +51,9 @@ const KINDS: readonly TerrainIconKind[] = [
 	"tundra",
 	"scrub",
 	"cactus",
+	"glacier",
+	"iceberg",
+	"floe",
 	"marsh",
 ]
 
@@ -257,6 +262,9 @@ const CLIMATE_PLANTS: Record<
 }
 
 const SNOWY_CLIMATES: ReadonlySet<string> = new Set(["CFa", "CFb", "CG", "CI"])
+const GLACIER_CLIMATES: ReadonlySet<string> = new Set(["CG", "CI"])
+/** In tundra only the highest peaks keep glaciers. */
+const TUNDRA_GLACIER_HEIGHT = 0.7
 const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
 	"Ada",
 	"Adh",
@@ -297,7 +305,7 @@ const DRIFTS: ClearingPattern["waves"] = [
 ]
 /** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
 const CLEARINGS: Record<
-	Exclude<IconCover, "mountain" | "volcano" | "hill" | "marsh">,
+	Exclude<IconCover, "mountain" | "volcano" | "hill" | "iceberg" | "marsh">,
 	ClearingPattern
 > = {
 	forest: {
@@ -317,6 +325,8 @@ const CLEARINGS: Record<
 	open: { waves: DRIFTS, level: -0.1 },
 	bare: { waves: DRIFTS, level: -0.03 },
 	dune: { waves: DRIFTS, level: -0.08 },
+	packIce: { waves: DRIFTS, level: -0.3 },
+	driftIce: { waves: DRIFTS, level: 0 },
 }
 /** Smoothing passes that spread each region's height over its surroundings, about one mountain range wide. */
 const RANGE_SMOOTHING = 30
@@ -324,18 +334,23 @@ const PEAK_HEIGHT_SHARE = 0.85
 const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"mountain",
 	"snowPeak",
+	"glacier",
 	"volcano",
 	"hill",
 	"dune",
+	"iceberg",
 ])
 const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"grass",
 	"tundra",
 	"scrub",
 	"stipple",
+	"floe",
 	"marsh",
 ])
+const PACK_ICE_SHARES = { single: 0.1, few: 0.25 }
 const PATCH_SHARES = { single: 0.1, few: 0.25 }
+const DRIFT_ICE_SHARES = { single: 0.15, few: 0.5 }
 const PLANT_GROUPS: readonly PlantGroup[] = ["single", "few", "grove"]
 const GROUP_CHANNEL = 9
 const LONE_SHARE = 0.4
@@ -348,6 +363,13 @@ const MIXED_SHARE = 0.25
 /** Fewer in open country, so trees stand among the grass instead of covering it. */
 const OPEN_MIXED_SHARE = 0.18
 const FOREST_HILL_SHARE = 0.35
+const PACK_ICE_MONTHS = 9
+const DRIFT_ICE_MONTHS = 3
+const ICEBERG_CHANNEL = 10
+/** Share of sea regions with an iceberg: few are locked in the pack, most drift along its edge. */
+const ICEBERG_SHARE = { pack: 0.01, edge: 0.08 }
+/** How far from the ice bergs still drift, thinning out on the way. */
+const ICEBERG_REACH = 6
 
 function hasDunes({
 	world,
@@ -355,6 +377,13 @@ function hasDunes({
 }: Pick<IconAtParams, "world" | "region">): boolean {
 	if (world.youngKind) return world.youngKind[region] === ROCKS.youngCode.erg
 	return world.eu5Topography?.[region] === DUNE_TOPOGRAPHY
+}
+
+function peakKind({ climate, height }: PeakKindParams): TerrainIconKind {
+	if (!SNOWY_CLIMATES.has(climate)) return "mountain"
+	return GLACIER_CLIMATES.has(climate) || height > TUNDRA_GLACIER_HEIGHT
+		? "glacier"
+		: "snowPeak"
 }
 
 function isMarsh({
@@ -375,6 +404,7 @@ function iconAt({
 	world,
 	volcanoes,
 	pasta,
+	peakHeight,
 	region,
 }: IconAtParams): SiteIcon | null {
 	if (volcanoes.has(region)) return { kind: "volcano", cover: "volcano" }
@@ -382,7 +412,7 @@ function iconAt({
 	const topography = world.topography[region]
 	if (topography === CLASSIFICATION.topoMountain)
 		return {
-			kind: SNOWY_CLIMATES.has(climate) ? "snowPeak" : "mountain",
+			kind: peakKind({ climate, height: peakHeight[region] }),
 			cover: "mountain",
 		}
 	const oasis = world.oasis?.[region] ?? NO_OASIS
@@ -409,6 +439,18 @@ function iconAt({
 		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) <
 		(plants.cover === "open" ? OPEN_MIXED_SHARE : MIXED_SHARE)
 	return { kind: mixed ? plants.mixedIn : plants.main, cover: plants.cover }
+}
+
+function seaIconAt({ world, toIce, region }: SeaIconAtParams): SiteIcon | null {
+	const months = world.seaIceMonths[region]
+	const bergs =
+		months >= PACK_ICE_MONTHS
+			? ICEBERG_SHARE.pack
+			: ICEBERG_SHARE.edge * Math.max(0, 1 - toIce[region] / ICEBERG_REACH)
+	if (HASH.unit({ seed: 0, channel: ICEBERG_CHANNEL, salt: region }) < bergs)
+		return { kind: "iceberg", cover: "iceberg" }
+	if (months >= PACK_ICE_MONTHS) return { kind: "floe", cover: "packIce" }
+	return months >= DRIFT_ICE_MONTHS ? { kind: "floe", cover: "driftIce" } : null
 }
 
 function scatter({ world, region, copy }: ScatterParams): ScatteredPoint {
@@ -500,24 +542,33 @@ function peakHeights({
 function sizeScale({ id, kind, peakHeight }: SizeScaleParams): number {
 	const chance = HASH.unit({ seed: 0, channel: SCALE_CHANNEL, salt: id })
 	const roll =
-		kind === "mountain" || kind === "snowPeak"
+		kind === "mountain" || kind === "snowPeak" || kind === "glacier"
 			? chance + (peakHeight - chance) * PEAK_HEIGHT_SHARE
 			: chance
 	if (kind === "volcano") {
 		const [least, most] = uiTerrainIcons.volcanoScale
 		return least + (most - least) * chance
 	}
-	const [least, most] = RELIEF_KINDS.has(kind)
-		? uiTerrainIcons.reliefScale
-		: uiTerrainIcons.plantScale
+	const [least, most] =
+		kind === "iceberg"
+			? uiTerrainIcons.icebergScale
+			: RELIEF_KINDS.has(kind)
+				? uiTerrainIcons.reliefScale
+				: uiTerrainIcons.plantScale
 	return least + (most - least) * roll ** 2
 }
 
 function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 	const roll = HASH.unit({ seed: 0, channel: GROUP_CHANNEL, salt: id })
 	if (PATCH_KINDS.has(kind)) {
-		if (roll < PATCH_SHARES.single) return "single"
-		return roll < PATCH_SHARES.single + PATCH_SHARES.few ? "few" : "grove"
+		const shares =
+			cover === "packIce"
+				? PACK_ICE_SHARES
+				: cover === "driftIce"
+					? DRIFT_ICE_SHARES
+					: PATCH_SHARES
+		if (roll < shares.single) return "single"
+		return roll < shares.single + shares.few ? "few" : "grove"
 	}
 	if (WOODED_COVERS.has(cover)) {
 		if (copy === uiTerrainIcons.perRegion[cover] - 1) return "single"
@@ -527,6 +578,8 @@ function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 }
 
 function spacingFor({ kind, cover, group }: SpacingParams): number {
+	if (cover === "packIce" || cover === "driftIce")
+		return uiTerrainIcons.floeSpacingPx[cover][group]
 	if (cover === "marsh") return uiTerrainIcons.marshSpacingPx[group]
 	if (PATCH_KINDS.has(kind)) return uiTerrainIcons.patchSpacingPx[group]
 	if (cover === "forest" || cover === "woodland")
@@ -534,6 +587,7 @@ function spacingFor({ kind, cover, group }: SpacingParams): number {
 	return uiTerrainIcons.spacingPx[cover]
 }
 
+/** Regions to the nearest source, counted up to FARTHEST. */
 function distances({
 	mesh: { numRegions, adjOffset, adjList },
 	isSource,
@@ -570,6 +624,7 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 			youngKind: world.youngKind,
 			eu5Topography: world.eu5Topography,
 			volcanism: { volcanoes: world.volcanism.volcanoes },
+			seaIceMonths: world.climate.sea_ice_months,
 			oasis: groundwater?.oasis ?? null,
 			wetland: groundwater
 				? { share: groundwater.wetlandShare, kind: groundwater.wetlandKind }
@@ -585,9 +640,15 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	const copies: number[] = []
 	const kind: number[] = []
 	const group: number[] = []
-	const seaDistance: number[] = []
-	const { mesh, isLand } = world
+	const shoreDistance: number[] = []
+	const { mesh, isLand, seaIceMonths } = world
 	const toSea = distances({ mesh, isSource: (region) => !isLand[region] })
+	const toLand = distances({ mesh, isSource: (region) => isLand[region] > 0 })
+	const toIce = distances({
+		mesh,
+		isSource: (region) =>
+			!isLand[region] && seaIceMonths[region] >= DRIFT_ICE_MONTHS,
+	})
 	const peakHeight = peakHeights(world)
 	const volcanoes = new Set(world.volcanism.volcanoes)
 	const spacingPx: number[] = []
@@ -595,8 +656,9 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	const xyz: number[] = []
 	const elevation: number[] = []
 	for (let region = 0; region < world.mesh.numRegions; region++) {
-		if (!world.isLand[region]) continue
-		const icon = iconAt({ world, volcanoes, pasta, region })
+		const icon = isLand[region]
+			? iconAt({ world, volcanoes, pasta, peakHeight, region })
+			: seaIconAt({ world, toIce, region })
 		if (!icon) continue
 		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
 			const iconId = region * MOST_PER_REGION + copy
@@ -609,6 +671,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 				icon.cover !== "mountain" &&
 				icon.cover !== "volcano" &&
 				icon.cover !== "hill" &&
+				icon.cover !== "iceberg" &&
 				icon.cover !== "marsh" &&
 				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
 			)
@@ -622,7 +685,8 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 			copies.push(loner ? 0 : copy)
 			scale.push(size)
 			group.push(relief ? 0 : PLANT_GROUPS.indexOf(plants))
-			seaDistance.push(toSea[region] === FARTHEST ? Infinity : toSea[region])
+			const toShore = (isLand[region] ? toSea : toLand)[region]
+			shoreDistance.push(toShore === FARTHEST ? Infinity : toShore)
 			kind.push(KINDS.indexOf(icon.kind))
 			spacingPx.push(spacingFor({ ...icon, group: plants }) * size)
 			xyz.push(...point.xyz)
@@ -634,7 +698,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 		copy: Uint8Array.from(copies),
 		kind: Uint8Array.from(kind),
 		group: Uint8Array.from(group),
-		seaDistance: Float32Array.from(seaDistance),
+		shoreDistance: Float32Array.from(shoreDistance),
 		spacingPx: Float32Array.from(spacingPx),
 		scale: Float32Array.from(scale),
 		xyz: Float32Array.from(xyz),
@@ -644,6 +708,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 }
 
 export const TERRAIN_ICONS = {
+	packIceMonths: PACK_ICE_MONTHS,
 	kinds: KINDS,
 	groups: PLANT_GROUPS,
 	reliefKinds: RELIEF_KINDS,

@@ -34,6 +34,7 @@ function ring(): TerrainIconWorld {
 		volcanism: { volcanoes: new Int32Array(0) },
 		oasis: null,
 		wetland: null,
+		seaIceMonths: new Uint8Array(COUNT),
 	}
 }
 

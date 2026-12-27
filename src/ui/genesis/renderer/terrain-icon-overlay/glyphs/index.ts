@@ -1,3 +1,4 @@
+import { Delaunay } from "d3-delaunay"
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
@@ -7,12 +8,15 @@ import type {
 	CrownParams,
 	DrawGlyphParams,
 	DrawTileParams,
+	GlacierParams,
 	Glyph,
 	GlyphPart,
+	IcebergParams,
 	PalmParams,
 	PatchKind,
 	PatchParams,
 	PeakParams,
+	RaggedEdgeParams,
 	SnowPeakParams,
 	TileParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
@@ -63,6 +67,11 @@ const PATCH_GAP = {
 	marsh: 1.15,
 }
 const PATCH_TRIES = 1200
+/** Average height of an ice floe against its width, and how far floes stray from an even grid. */
+const FLOE_FLATTENING = 0.66
+const FLOE_JITTER = 0.75
+/** Share of its cell each floe fills; the rest is open water. */
+const FLOE_FILL = [0.72, 0.92] as const
 const CLIFF: Shading = {
 	tone: 0.6,
 	from: [0.5, 0],
@@ -110,6 +119,30 @@ function peak({ ridge, face }: PeakParams): Glyph {
 
 function snowPeak({ ridge, face, cap }: SnowPeakParams): Glyph {
 	return [silhouette(`${ridge}Z`), shadow(face, CLIFF), line(cap), line(ridge)]
+}
+
+/** A snowy peak with a glacier running down to a jagged snout. */
+function glacier({
+	ridge,
+	face,
+	cap,
+	tongue,
+	snout,
+	cracks,
+}: GlacierParams): Glyph {
+	return [
+		silhouette(`${ridge}Z`),
+		shadow(face, CLIFF),
+		silhouette(`${tongue}${snout}Z`),
+		line(cap),
+		line(ridge),
+		line(`${tongue}${snout}`),
+		line(cracks),
+	]
+}
+
+function iceberg({ outline, face, water }: IcebergParams): Glyph {
+	return [silhouette(outline), shadow(face, CLIFF), line(outline), line(water)]
 }
 
 /** A cone that steepens to an open crater, under a plume of smoke. */
@@ -209,7 +242,7 @@ const LEANING_PEAK: PeakParams = {
 	face: "M46 33Q53 40 57 48L66 55L78 69L68 77L34 75L39 63L43 48Z",
 }
 
-const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
+const GLYPHS: Record<Exclude<TerrainIconKind, "floe">, readonly Glyph[]> = {
 	mountain: [
 		peak(HIGH_PEAK),
 		peak(LOW_PEAK),
@@ -226,6 +259,41 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 			ridge: LEANING_PEAK.ridge,
 			face: "M60 50L66 55L78 69L68 77L34 75L39 63L44 53L49 47L54 52Z",
 			cap: "M31 52L36 55L40 48L44 53L49 47L54 52L60 50",
+		}),
+	],
+	glacier: [
+		glacier({
+			ridge: HIGH_PEAK.ridge,
+			face: "M71 48L76 53L88 67L80 75L62 73L64 62L64 52Z",
+			cap: "M42 53L47 57L50 51M65 51L68 55L71 48",
+			tongue: "M65 51Q66 62 63 71",
+			snout: "L60 80L53 72L47 82L41 72L34 80L32 71Q47 64 50 51",
+			cracks: "M47 62L62 64",
+		}),
+		glacier({
+			ridge: LEANING_PEAK.ridge,
+			face: "M60 50L66 55L78 69L74 75L66 68L58 60L53 50Z",
+			cap: "M31 52L35 57L38 50M53 50L57 55L60 50",
+			tongue: "M38 50Q40 64 46 70",
+			snout: "L47 80L54 72L60 82L66 72L74 80L75 70Q58 64 53 50",
+			cracks: "M44 63L60 61",
+		}),
+	],
+	iceberg: [
+		iceberg({
+			outline: "M10 66L24 42L34 47L48 16L60 36L68 32L90 66Z",
+			face: "M48 16L60 36L68 32L90 66L56 66L49 44Z",
+			water: "M0 80H38M56 80H98",
+		}),
+		iceberg({
+			outline: "M6 66L12 46L30 38L64 36L88 43L95 66Z",
+			face: "M64 36L88 43L95 66L66 66L60 52Z",
+			water: "M14 80H60M76 80H100",
+		}),
+		iceberg({
+			outline: "M14 66L24 30L38 22L52 46L66 40L88 66Z",
+			face: "M38 22L52 46L66 40L88 66L48 66L42 46Z",
+			water: "M4 80H48M64 80H96",
 		}),
 	],
 	volcano: [
@@ -415,7 +483,7 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 	],
 }
 
-const isPatch = (kind: TerrainIconKind): kind is PatchKind =>
+const isPatch = (kind: TerrainIconKind): kind is PatchKind | "floe" =>
 	kind in style.patchWidth
 const isRelief = (kind: TerrainIconKind) => TERRAIN_ICONS.reliefKinds.has(kind)
 
@@ -444,19 +512,25 @@ function clump({ count, roll }: ClumpParams): PenPoint[] {
 		.sort((a, b) => a[1] - b[1])
 }
 
+/** How far a patch reaches at each angle. */
+function raggedEdge({ group, roll }: RaggedEdgeParams) {
+	const turns = [2 * Math.PI * roll(), 2 * Math.PI * roll()]
+	return (angle: number) =>
+		PATCH_REACH[group] *
+		(0.72 +
+			0.16 * Math.sin(2 * angle + turns[0]) +
+			0.12 * Math.sin(5 * angle + turns[1]))
+}
+
 /** Marks strewn over a ragged patch that thins toward its edge, back to front; positions are in tile widths. */
 function patch({ kind, group, roll }: PatchParams): PenPoint[] {
 	const gap = PATCH_GAP[kind] / style.patchWidth[kind]
-	const turns = [2 * Math.PI * roll(), 2 * Math.PI * roll()]
+	const edgeAt = raggedEdge({ group, roll })
 	const marks: PenPoint[] = []
 	for (let tries = 0; tries < PATCH_TRIES; tries++) {
 		const angle = 2 * Math.PI * roll()
 		const share = Math.sqrt(roll())
-		const edge =
-			PATCH_REACH[group] *
-			(0.72 +
-				0.16 * Math.sin(2 * angle + turns[0]) +
-				0.12 * Math.sin(5 * angle + turns[1]))
+		const edge = edgeAt(angle)
 		const x = Math.cos(angle) * share * edge
 		const y = Math.sin(angle) * share * edge * PATCH_FLATTENING
 		const clear = marks.every(
@@ -465,6 +539,49 @@ function patch({ kind, group, roll }: PatchParams): PenPoint[] {
 		if (clear && roll() > share ** 4) marks.push([x, y])
 	}
 	return marks.sort((a, b) => a[1] - b[1])
+}
+
+/** A sheet of ice broken into angular floes that still nearly fit together, in hundredths of a floe. */
+function floes({ group, roll }: RaggedEdgeParams): Glyph {
+	const across = style.patchWidth.floe
+	const edgeAt = raggedEdge({ group, roll })
+	const columns = across + 2
+	const rows = Math.ceil(across / FLOE_FLATTENING) + 2
+	const sites = Array.from({ length: columns * rows }, (_, k): PenPoint => {
+		const row = Math.floor(k / columns)
+		const stray = () => FLOE_JITTER * (roll() - 0.5)
+		return [
+			(k % columns) - (columns - 1) / 2 + (row % 2) / 2 + stray(),
+			(row - (rows - 1) / 2 + stray()) * FLOE_FLATTENING,
+		]
+	})
+	const cells = Delaunay.from(
+		sites,
+		([x]) => x,
+		([, y]) => y,
+	).voronoi([-across, -across, across, across])
+	const sheet = sites.flatMap(([x, y], k) => {
+		const share =
+			Math.hypot(x, y / PATCH_FLATTENING) / across / edgeAt(Math.atan2(y, x))
+		if (share > 1 || roll() < 0.6 * share ** 4) return []
+		const [least, most] = FLOE_FILL
+		const fill = least + (most - least) * roll()
+		const outline = (size: number) =>
+			`M${cells
+				.cellPolygon(k)
+				.slice(1)
+				.map(([px, py]) =>
+					[x + (px - x) * size, y + (py - y) * size]
+						.map((at) => (at * UNITS).toFixed(1))
+						.join(" "),
+				)
+				.join("L")}Z`
+		return [{ cell: outline(1), floe: outline(fill) }]
+	})
+	return [
+		...sheet.map(({ cell }) => silhouette(cell)),
+		...sheet.map(({ floe }) => line(floe)),
+	]
 }
 
 function inkFor(kind: TerrainIconKind) {
@@ -500,7 +617,6 @@ function plantsAcross(kind: TerrainIconKind): number {
 }
 
 function drawTile({ context, kind, row, column }: DrawTileParams): void {
-	const glyphs = GLYPHS[kind]
 	let salt = 0
 	const roll = () =>
 		HASH.unit({ seed: PEN_SEED, channel: row * COLUMNS + column, salt: salt++ })
@@ -523,16 +639,21 @@ function drawTile({ context, kind, row, column }: DrawTileParams): void {
 		style.tilePx,
 	)
 	context.clip()
-	if (isRelief(kind)) {
+	const group =
+		GROUPS.find((name) => column < GROUP_COLUMNS[name][1]) ?? "single"
+	const plantPx = style.tilePx / plantsAcross(kind)
+	if (kind === "floe") {
+		place(style.tilePx * 0.5, style.tilePx * 0.7, plantPx / UNITS)
+		draw({ context, kind, glyph: floes({ group, roll }), pen: roll })
+	} else if (isRelief(kind)) {
+		const glyphs = GLYPHS[kind]
 		const scale = style.tilePx / (UNITS + 2 * style.tileMargin)
 		place(style.tileMargin * scale, style.tileMargin * scale, scale)
 		draw({ context, kind, glyph: glyphs[column % glyphs.length], pen: roll })
 	} else {
-		const group =
-			GROUPS.find((name) => column < GROUP_COLUMNS[name][1]) ?? "single"
+		const glyphs = GLYPHS[kind]
 		const [fewest, most] = GROUP_PLANTS[group]
 		const count = Math.round(fewest + (most - fewest) * roll())
-		const plantPx = style.tilePx / plantsAcross(kind)
 		const plants = isPatch(kind)
 			? patch({ kind, group, roll }).map(([x, y]) => [
 					x * plantsAcross(kind),
