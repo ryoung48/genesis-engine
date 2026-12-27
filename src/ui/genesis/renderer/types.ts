@@ -34,7 +34,6 @@ import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { LocationSiteSet } from "@/ui/genesis/shared/location-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
-import type { SettlementLook } from "@/ui/genesis/shared/settlement-styles/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
@@ -270,16 +269,6 @@ interface RiverPlaceParams {
 	elevation: number
 }
 
-export interface RiverRibbonParams {
-	strand: OpenStrand
-	/** How far the ribbon reaches to each side of the strand, in radians */
-	left: number[]
-	right: number[]
-	opacities: number[]
-	pixelsOf: (index: number) => number
-	styleOf: (index: number) => RiverStyle
-}
-
 export interface StrandsParams {
 	rivers: RiverData
 	world: RiverGround
@@ -289,7 +278,7 @@ interface BuildRiversParams {
 	rivers: RiverData
 	world: GroundHeightsParams["world"] & RiverGround
 	canvas: HTMLCanvasElement
-	/** One colour for every river, without sand, or null for water */
+	/** One colour for every river, or null for water */
 	ink: string | null
 }
 
@@ -443,7 +432,6 @@ export interface GenesisScene {
 		provinceIds: Int32Array | null,
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
-		looks: readonly SettlementLook[],
 	): void
 	setEu4SettlementsVisible(visible: boolean): void
 	setInfrastructure(edges: SerializedNetwork | null): void

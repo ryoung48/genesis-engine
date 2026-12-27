@@ -7,7 +7,6 @@ import type {
 } from "@/model/history/location-types/types"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
-import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 export type LocationIconKind =
 	| "town"
@@ -27,8 +26,6 @@ export interface LocationIcon {
 	kind: LocationIconKind
 	walled: boolean
 	sacred: boolean
-	// How the people of the place build.
-	style: SettlementStyle
 	// Size against the plain town.
 	scale: number
 }
@@ -63,8 +60,6 @@ export interface LocationDisplayParams {
 export interface LocationBase {
 	world: LocationWorld
 	ground: LocationGround
-	// Building style of each province at a frame.
-	stylesAt: (frame: WorldFrame) => (province: number) => SettlementStyle
 	// Height of the drawn terrain, which the markers stand on.
 	elevation: Float32Array
 }

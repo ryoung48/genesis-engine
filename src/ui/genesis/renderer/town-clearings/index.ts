@@ -14,8 +14,6 @@ const MOST_COLUMNS = 512
 const FARTHEST_PX = 96
 /** Share of an icon's half width that its drawing fills. */
 const DRAWN = 0.88
-/** Towns are drawn from above at an angle, so they are wider than they are tall. */
-const FLATTENING = 1.2
 
 const GLSL = `
 uniform sampler2D clearField;
@@ -60,7 +58,7 @@ function stamp({ town, field }: StampParams): void {
 	const bottom = Math.max(0, Math.floor((town.y - reach) / cell))
 	const top = Math.min(rows - 1, Math.ceil((town.y + reach) / cell))
 	for (let row = bottom; row <= top; row++) {
-		const dy = ((row + 0.5) * cell - town.y) * FLATTENING
+		const dy = (row + 0.5) * cell - town.y
 		for (let column = left; column <= right; column++) {
 			const dx = (column + 0.5) * cell - town.x
 			const distance = Math.max(0, Math.hypot(dx, dy) - town.radius)

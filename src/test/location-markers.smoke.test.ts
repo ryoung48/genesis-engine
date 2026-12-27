@@ -28,7 +28,7 @@ function siteSet(
 			location: index,
 			province: index,
 			region: index,
-			icon: { kind, walled: false, sacred: false, style: "gabled", scale: 1 },
+			icon: { kind, walled: false, sacred: false, scale: 1 },
 			reach,
 			named: reach !== "location",
 		})),

@@ -18,8 +18,6 @@ export interface RiverGround {
 export interface OpenStrand extends RiverStrand {
 	/** 1 over land, falling to 0 inside standing water */
 	opacities: number[]
-	/** The same for the sand, which is gone by the shore */
-	sandOpacities: number[]
 	/** Region under each point */
 	regions: number[]
 }
