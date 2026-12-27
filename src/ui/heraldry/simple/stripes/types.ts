@@ -1,5 +1,6 @@
+import type { HeraldryContext } from "@/ui/heraldry/shield/types"
 export interface StripeDrawParams {
-	ctx: CanvasRenderingContext2D
+	ctx: HeraldryContext
 	orientation: "horizontal" | "vertical" | "diagonal"
 	count: number
 	x: number

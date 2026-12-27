@@ -26,6 +26,7 @@ export interface ExportControllerDeps {
 	requestRender: () => void
 	setMapCenterLongitude: (longitudeDeg: number) => void
 	buildMapTerrainIcons: () => Promise<void>
+	finishHeraldry: () => Promise<void>
 	mapExportDependencies: MapExportDependencies
 }
 
@@ -160,7 +161,7 @@ export function createExportController(
 		if (!ctx.currentWorld || !ctx.mapMesh) {
 			throw new Error("Cannot export map before a world is loaded")
 		}
-		await deps.buildMapTerrainIcons()
+		await Promise.all([deps.buildMapTerrainIcons(), deps.finishHeraldry()])
 		const width = Math.max(1, Math.floor(options.width))
 		const height = Math.max(1, Math.floor(width / 2))
 		const previousCenterLongitude = ctx.currentMapCenterLongitudeDeg

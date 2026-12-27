@@ -1,4 +1,4 @@
-import type { HeraldryShape } from "@/ui/heraldry/shield/types"
+import type { HeraldryContext, HeraldryShape } from "@/ui/heraldry/shield/types"
 
 export interface NationHueParams {
 	colors: Float32Array | null
@@ -6,6 +6,7 @@ export interface NationHueParams {
 }
 
 export interface NationArmsParams {
+	ctx: HeraldryContext
 	name: string
 	hue: number | null
 	shape: HeraldryShape

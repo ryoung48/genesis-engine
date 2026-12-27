@@ -1,5 +1,9 @@
+export type HeraldryContext =
+	| CanvasRenderingContext2D
+	| OffscreenCanvasRenderingContext2D
+
 export interface ShieldPaintContext {
-	ctx: CanvasRenderingContext2D
+	ctx: HeraldryContext
 	width: number
 	height: number
 }
@@ -7,6 +11,7 @@ export interface ShieldPaintContext {
 export type HeraldryShape = "shield" | "flag"
 
 export interface ShieldRenderParams {
+	ctx: HeraldryContext
 	width: number
 	shape: HeraldryShape
 	field: string
