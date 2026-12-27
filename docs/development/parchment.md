@@ -19,8 +19,9 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   `heraldry-overlay/aging`): muted, tinted by the paper, worn in specks, black
   softened to brown ink, and hatched on the right.
 - **Settlements and locations:** the plain shapes become pen drawings
-  (`SETTLEMENT_ICONS`): houses for a town, towers for a capital, a keep, a fort,
-  a palisade, a temple, a monastery, a shrine, a hut and piled stones for the
+  (`SETTLEMENT_ICONS`): houses for a town, towers for a capital, castles and
+  forts that grow with their level, tents, a palisade, a temple, a monastery, a
+  shrine, a house, a hut and piled stones for the
   other [location types](../terrestrial/population/location-types.md). A walled
   town stands behind its wall and a sacred one under a disc on a pole. They are
   larger than the shapes, so names are lifted to clear them.

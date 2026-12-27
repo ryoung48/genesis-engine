@@ -15,11 +15,17 @@ const entries: readonly LocationFormEntry[] = [
 	{ form: "temple", type: "temple", label: "Temple" },
 	{ form: "monastery", type: "temple", label: "Monastery" },
 	{ form: "shrine", type: "temple", label: "Shrine" },
-	{ form: "castle", type: "castle", label: "Castle" },
-	{ form: "fort", type: "castle", label: "Fort" },
-	{ form: "hold", type: "hold", label: "Tribal hold" },
+	{ form: "castle_1", type: "castle", label: "Castle, level 1" },
+	{ form: "castle_2", type: "castle", label: "Castle, level 2" },
+	{ form: "castle_3", type: "castle", label: "Castle, level 3" },
+	{ form: "fort_1", type: "castle", label: "Fort, level 1" },
+	{ form: "fort_2", type: "castle", label: "Fort, level 2" },
+	{ form: "fort_3", type: "castle", label: "Fort, level 3" },
+	{ form: "tribal_camp", type: "tribal", label: "Tribal camp" },
+	{ form: "tribal_stronghold", type: "tribal", label: "Tribal stronghold" },
 	{ form: "small_town", type: "village", label: "Small town" },
 	{ form: "village", type: "village", label: "Village" },
+	{ form: "hamlet", type: "village", label: "Hamlet" },
 ]
 
 const reasons: readonly LocationReason[] = [
@@ -27,6 +33,7 @@ const reasons: readonly LocationReason[] = [
 	"unsettled",
 	"foragers",
 	"poor_land",
+	"emptied",
 	"capital",
 	"metropolis",
 	"largest_town",

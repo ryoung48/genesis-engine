@@ -9,8 +9,12 @@ export type LocationType =
 	| "town"
 	| "temple"
 	| "castle"
-	| "hold"
+	| "tribal"
 	| "village"
+
+export type StrongholdLevel = 1 | 2 | 3
+
+export type StrongholdForm = `${"castle" | "fort"}_${StrongholdLevel}`
 
 export type LocationForm =
 	| "wasteland"
@@ -21,11 +25,12 @@ export type LocationForm =
 	| "temple"
 	| "monastery"
 	| "shrine"
-	| "castle"
-	| "fort"
-	| "hold"
+	| StrongholdForm
+	| "tribal_camp"
+	| "tribal_stronghold"
 	| "small_town"
 	| "village"
+	| "hamlet"
 
 export interface LocationFormEntry {
 	form: LocationForm
@@ -38,6 +43,7 @@ export type LocationReason =
 	| "unsettled"
 	| "foragers"
 	| "poor_land"
+	| "emptied"
 	| "capital"
 	| "metropolis"
 	| "largest_town"

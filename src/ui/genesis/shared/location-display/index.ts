@@ -23,12 +23,23 @@ const STYLES: FormStyles = {
 	temple: { kind: "temple", scale: 1.8, reach: "province", rank: 2 },
 	monastery: { kind: "monastery", scale: 1.8, reach: "province", rank: 2 },
 	shrine: { kind: "shrine", scale: 1.8, reach: "province", rank: 2 },
-	castle: { kind: "castle", scale: 1.7, reach: "province", rank: 2 },
-	fort: { kind: "fort", scale: 1.7, reach: "province", rank: 2 },
-	hold: { kind: "hold", scale: 1.7, reach: "province", rank: 2 },
+	castle_1: { kind: "castle_1", scale: 1.5, reach: "province", rank: 2 },
+	castle_2: { kind: "castle_2", scale: 1.8, reach: "province", rank: 2 },
+	castle_3: { kind: "castle_3", scale: 2.1, reach: "province", rank: 2 },
+	fort_1: { kind: "fort_1", scale: 1.5, reach: "province", rank: 2 },
+	fort_2: { kind: "fort_2", scale: 1.8, reach: "province", rank: 2 },
+	fort_3: { kind: "fort_3", scale: 2.1, reach: "province", rank: 2 },
+	tribal_camp: { kind: "tribal_camp", scale: 1.5, reach: "province", rank: 2 },
+	tribal_stronghold: {
+		kind: "tribal_stronghold",
+		scale: 1.8,
+		reach: "province",
+		rank: 2,
+	},
 	small_town: { kind: "small_town", scale: 1.1, reach: "province", rank: 3 },
 	village: { kind: "village", scale: 0.8, reach: "location", rank: 4 },
-	wild: { kind: "wild", scale: 0.7, reach: "location", rank: 5 },
+	hamlet: { kind: "hamlet", scale: 0.6, reach: "location", rank: 5 },
+	wild: { kind: "wild", scale: 0.7, reach: "location", rank: 6 },
 }
 
 const bases = new WeakMap<SerializedGenesisWorld, LocationBase | null>()

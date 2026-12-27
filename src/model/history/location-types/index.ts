@@ -19,6 +19,8 @@ const METROPOLIS_TIER = 3
 // Flat temperate woodland scores 1.25; desert, high mountain and tundra edge
 // away from water fall below this.
 const POOR_LAND = 0.15
+// Below the smallest town, which starts at 1,000 townspeople.
+const HAMLET_PEOPLE = 1000
 
 // Provinces with a town or a road's end, the places that the map marked before location types.
 function provinceSeats({
@@ -125,21 +127,31 @@ function placeCountryside(context: LocationTypesContext): void {
 	}
 }
 
-function clearPoorLand({ types, ground }: LocationTypesContext): void {
-	const { entryOf } = LOCATION_FORMS
-	for (let location = 0; location < types.form.length; location++)
-		if (
-			entryOf({ types, location }).form === "village" &&
-			ground.quality[location] < POOR_LAND
-		)
-			LOCATION_FORMS.place({
-				types,
-				location,
-				form: "wild",
-				reason: "poor_land",
-				subject: -1,
-				site: ground.homestead[location],
-			})
+// Sorts the baronies that no town, sanctuary or stronghold claimed.
+function sortVillages({
+	types,
+	ground,
+	frame,
+	world,
+}: LocationTypesContext): void {
+	for (let location = 0; location < types.form.length; location++) {
+		if (LOCATION_FORMS.entryOf({ types, location }).form !== "village") continue
+		const people =
+			frame.provincePopulation[world.locations.locationProvince[location]] *
+			ground.ruralShare[location]
+		const put = {
+			types,
+			location,
+			subject: -1,
+			site: ground.homestead[location],
+		}
+		if (ground.quality[location] < POOR_LAND)
+			LOCATION_FORMS.place({ ...put, form: "wild", reason: "poor_land" })
+		else if (Math.round(people) === 0)
+			LOCATION_FORMS.place({ ...put, form: "wild", reason: "emptied" })
+		else if (people < HAMLET_PEOPLE)
+			LOCATION_FORMS.place({ ...put, form: "hamlet", reason: "livelihood" })
+	}
 }
 
 function assign(params: AssignLocationTypesParams): LocationTypes {
@@ -187,7 +199,7 @@ function assign(params: AssignLocationTypesParams): LocationTypes {
 	placeTowns(context)
 	LOCATION_SANCTUARIES.place({ context })
 	LOCATION_STRONGHOLDS.place({ context })
-	clearPoorLand(context)
+	sortVillages(context)
 	return types
 }
 
