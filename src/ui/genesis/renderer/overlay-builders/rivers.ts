@@ -71,7 +71,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 	varying vec3 vPlace;
 	varying float vPixels;
 	varying vec3 vDash;
-	const float CELL = 2.6;
+	const float CELL = 3.5;
 	const vec2 ISLAND_PIXELS = vec2(8.0, 13.0);
 	// Interpolation leaves noise in the river's number, which the hash would magnify
 	float roll(float cell, float salt) {
@@ -81,17 +81,17 @@ const FRAGMENT_SHADER = /* glsl */ `
 		float along = vPlace.y / CELL;
 		float cell = floor(along);
 		// Runs of cells share their odds, so islands gather in some stretches and leave others open
-		float odds = mix(0.05, 0.75, roll(floor(cell / 4.0), 1.0));
+		float odds = mix(0.15, 0.85, roll(floor(cell / 3.0), 1.0));
 		if (roll(cell, 2.0) > odds) return 0.0;
-		float halfLength = mix(0.3, 0.75, pow(roll(cell, 3.0), 1.5));
-		float halfBreadth = mix(0.2, 0.4, roll(cell, 4.0));
+		float halfLength = mix(0.6, 1.3, pow(roll(cell, 3.0), 1.5));
+		float halfBreadth = mix(0.34, 0.58, roll(cell, 4.0));
 		float room = CELL * 0.5 - halfLength;
 		vec2 center = vec2(
 			mix(-room, room, roll(cell, 5.0)),
-			mix(-1.0, 1.0, roll(cell, 6.0)) * (0.65 - halfBreadth)
+			mix(-1.0, 1.0, roll(cell, 6.0)) * (0.74 - halfBreadth)
 		);
 		vec2 away = vec2((along - cell - 0.5) * CELL, vPlace.x) - center;
-		away.y -= away.x * mix(-0.12, 0.12, roll(cell, 7.0));
+		away.y -= away.x * mix(-0.06, 0.06, roll(cell, 7.0));
 		float outside = length(away / vec2(halfLength, halfBreadth)) - 1.0;
 		// In pixels, for a smooth edge: the breadth of an island is the shorter way across
 		float edge = outside * halfBreadth * 0.5 * vPixels;
