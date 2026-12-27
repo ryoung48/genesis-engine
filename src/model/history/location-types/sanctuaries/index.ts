@@ -14,6 +14,7 @@ import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalo
 import { RELIGION } from "@/model/history/sim/religion"
 import { HOLY_SITES } from "@/model/history/sim/religion/holy-sites"
 import { RELIGION_DOCTRINE } from "@/model/people/doctrine"
+import { MATH } from "@/model/shared/math/core"
 import { HASH } from "@/model/shared/random/hash"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
 
@@ -23,6 +24,10 @@ const CHANNEL = 4120
 const FAITH_RATE = 0.1
 const SPIRITUAL_RATE = 0.2
 const TRADITION_RATE = 0.35
+// Western Europe's monasteries multiplied from the 900s to the 1200s, held their
+// number until the 1500s, and many closed by about 1800.
+const FOUNDING_LEVELS = [2.5, 3.15, 3.6, 4.1, 5]
+const FOUNDING_RATES = [1, 1.25, 2, 2, 1]
 // Temples replace shrines from about 3000 BC and the first monasteries stand
 // from about 500 BC: the leading TL at those dates.
 const TEMPLE_LEVEL = 1.4
@@ -113,6 +118,11 @@ function place({ context }: PlaceSanctuariesParams): void {
 	const { world, types, members, seats, seatLocation } = context
 	const { settled, towns, ground, frame } = context
 	const sacred = sacredProvinces(context)
+	const founding = MATH.piecewise({
+		domain: FOUNDING_LEVELS,
+		range: FOUNDING_RATES,
+		x: context.leadingLevel,
+	})
 	const summitOf = (locations: number[]) =>
 		locations.reduce((a, b) =>
 			world.elevation_km[ground.summit[b]] >
@@ -150,7 +160,7 @@ function place({ context }: PlaceSanctuariesParams): void {
 		if (
 			!devout ||
 			HASH.unit({ seed: world.seed, channel: CHANNEL, salt: province }) >=
-				devout.rate
+				devout.rate * founding
 		)
 			return
 		const atSeat = seats[province] === 1 && !towns[province]

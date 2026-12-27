@@ -22,7 +22,7 @@ const POOR_LAND = 0.15
 // Below the smallest town, which starts at 1,000 townspeople.
 const HAMLET_PEOPLE = 1000
 
-// Provinces with a town or a road's end, the places that the map marked before location types.
+// Provinces with a town, a road's end or a market center.
 function provinceSeats({
 	frame,
 	settlementRegions,
@@ -33,7 +33,8 @@ function provinceSeats({
 	return Uint8Array.from(settlementRegions, (region, province) =>
 		region >= 0 &&
 		(frame.provincePopulationUrban[province] >= townMin ||
-			endpoints.has(province))
+			endpoints.has(province) ||
+			frame.markets?.[province] === province)
 			? 1
 			: 0,
 	)

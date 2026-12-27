@@ -49,6 +49,7 @@ const reasons: readonly LocationReason[] = [
 	"border",
 	"district",
 	"old_town",
+	"lordship",
 	"castle_culture",
 	"tribe",
 	"stateless",

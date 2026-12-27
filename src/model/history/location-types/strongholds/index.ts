@@ -3,6 +3,7 @@ import type { ReadLocationParams } from "@/model/history/location-types/forms/ty
 import { LOCATION_RIVALRY } from "@/model/history/location-types/rivalry"
 import { LOCATION_ROADS } from "@/model/history/location-types/roads"
 import type {
+	ChangedLevelParams,
 	Claim,
 	LocationClaimParams,
 	OutclaimedParams,
@@ -12,21 +13,23 @@ import type {
 	StrongholdLevelParams,
 } from "@/model/history/location-types/strongholds/types"
 import { LOCATION_TRIBAL } from "@/model/history/location-types/tribal"
-import type {
-	LocationReason,
-	LocationTypesContext,
-} from "@/model/history/location-types/types"
+import type { LocationReason } from "@/model/history/location-types/types"
 import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalog"
 import { FRAME } from "@/model/history/world-frame"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import { MATH } from "@/model/shared/math/core"
 
-// Leading nations give up castles for border forts first, around 1700, and the
-// rest have followed by the 1800s: the province TL that does so at each leading
-// TL.
-const FORT_LEADERS = [4.6, 5.2]
-const FORT_LEVELS = [5, 2]
+// Leading nations give up castles for border forts first, from about 1530, and
+// the rest have followed by about 1730. Town walls come down the same way from
+// just before 1800 to the 1870s. Each pair gives the province TL that has
+// changed at each leading TL.
+const FORTS_BY_LEADER = { domain: [4.2, 4.8], range: [4.2, 2] }
+const OPEN_TOWNS_BY_LEADER = { domain: [4.95, 5.8], range: [4.95, 2] }
+// From about 900 every province with this many country people to a square
+// kilometre has a lord's castle, whatever its neighbours hold.
+const LORDS_LEVEL = 3.15
+const LORDS_DENSITY = 5
 const STRENGTH = {
 	war: 6,
 	pass: 5,
@@ -40,9 +43,9 @@ const GUARD: Partial<Record<LocationReason, number>> = {
 	capital: 3,
 	war: 3,
 	pass: 3,
-	crossing: 1,
+	crossing: 2,
+	district: 2,
 	border: 1,
-	district: 1,
 }
 const LEVEL_SCORES = { second: 3, third: 4 }
 // By level, before and after gunpowder.
@@ -50,22 +53,17 @@ const CASTLES = ["keep", "castle", "citadel"] as const
 const FORTS = ["outpost", "fort", "fortress"] as const
 // Multiples of the mean nation's people.
 const MIDDLING_POWER = 2
-const GREAT_POWER = 8
-const TRIBAL_STRONGHOLDS = new Set<LocationReason>(["war", "pass", "crossing"])
+const GREAT_POWER = 4
 const CASTLE_TRADITIONS = new Set(
 	["castle_keepers", "fortified_strongholds", "fortress_mastery"].map((key) =>
 		TRADITION_CATALOG.entries.findIndex((entry) => entry.key === key),
 	),
 )
 
-function fortLevel({ leadingLevel }: LocationTypesContext): number {
-	return leadingLevel < FORT_LEADERS[0]
+function changedLevel({ leadingLevel, change }: ChangedLevelParams): number {
+	return leadingLevel < change.domain[0]
 		? Number.POSITIVE_INFINITY
-		: MATH.piecewise({
-				domain: FORT_LEADERS,
-				range: FORT_LEVELS,
-				x: leadingLevel,
-			})
+		: MATH.piecewise({ ...change, x: leadingLevel })
 }
 
 function castleCulture({
@@ -170,6 +168,17 @@ function locationClaim({
 	})
 }
 
+function lordly({
+	context: { frame, world, lordly: age },
+	province,
+}: ProvinceClaimParams): boolean {
+	return (
+		age &&
+		frame.provincePopulation[province] >=
+			LORDS_DENSITY * world.provinces.areaKm2[province]
+	)
+}
+
 function free({ types, location }: ReadLocationParams): boolean {
 	return LOCATION_FORMS.entryOf({ types, location }).type === "village"
 }
@@ -212,15 +221,17 @@ function provinceClaim({
 		)
 	if (claims.length === 0) return null
 	const best = claims.reduce((a, b) => (b.strength > a.strength ? b : a))
-	if (best.strength > STRENGTH.none) return best
-	return castleCulture({ context, province })
-		? {
-				...best,
-				reason: "castle_culture",
-				subject: frame.provinceCulture[province],
-				kept: true,
-			}
-		: null
+	const held = lordly({ context, province })
+	// Forts line the whole border.
+	if (best.strength > STRENGTH.none) return { ...best, kept: fort || held }
+	if (castleCulture({ context, province }))
+		return {
+			...best,
+			reason: "castle_culture",
+			subject: frame.provinceCulture[province],
+			kept: true,
+		}
+	return held ? { ...best, reason: "lordship", kept: true } : null
 }
 
 function outclaimed({
@@ -266,7 +277,7 @@ function placeCastles(context: StrongholdContext): void {
 	})
 	towns.forEach((town, province) => {
 		const location = seatLocation[province]
-		if (!town || frame.provinceTechLevel[province] >= context.fortLevel) return
+		if (!town || frame.provinceTechLevel[province] >= context.openLevel) return
 		types.walled[location] =
 			capitals.has(province) ||
 			context.rivals.rival[location] >= 0 ||
@@ -276,68 +287,88 @@ function placeCastles(context: StrongholdContext): void {
 	})
 }
 
+// What a tribal province has to hold, or null where a camp will do.
+function tribalClaim({ context, province }: ProvinceClaimParams): Claim | null {
+	const { types, members, frame, seats, seatLocation, capitals, settled } =
+		context
+	const nation = frame.provinceNation[province]
+	const capital = capitals.has(province)
+	if (nation < 0 || !LOCATION_TRIBAL.holds({ frame, province })) return null
+	if (!settled[province] && !capital) return null
+	const seat = seatLocation[province]
+	const open = members[province].filter((location) => free({ types, location }))
+	if (open.length === 0) return null
+	const atSeat = (seats[province] === 1 || capital) && open.includes(seat)
+	const best = (atSeat ? [seat] : open)
+		.map((location) => locationClaim({ context, province, location }))
+		.reduce((a, b) => (b.strength > a.strength ? b : a))
+	if (capital && atSeat)
+		return {
+			...best,
+			reason: "capital",
+			subject: nation,
+			site: context.world.settlementRegions[province],
+			strength: STRENGTH.war,
+			kept: true,
+		}
+	if (best.strength >= STRENGTH.crossing) return { ...best, kept: true }
+	if (castleCulture({ context, province }))
+		return {
+			...best,
+			reason: "castle_culture",
+			subject: frame.provinceCulture[province],
+			kept: true,
+		}
+	return best.reason === "border" ? best : null
+}
+
 // Camps stand among the people, and strongholds at what they guard.
 function placeTribes(context: StrongholdContext): void {
-	const { types, members, frame, ground, settled, capitals } = context
+	const { types, members, frame, ground, settled, seats } = context
+	const claims = members.map((_, province) =>
+		tribalClaim({ context, province }),
+	)
 	members.forEach((locations, province) => {
-		const nation = frame.provinceNation[province]
-		const capital = capitals.has(province)
-		if (!LOCATION_TRIBAL.holds({ frame, province })) return
-		if (!settled[province] && !capital) return
-		const seat = context.seatLocation[province]
-		const open = locations.filter((location) => free({ types, location }))
-		if (open.length === 0) return
-		const populous = open.reduce((a, b) =>
-			ground.ruralShare[b] > ground.ruralShare[a] ? b : a,
-		)
-		const atSeat =
-			(context.seats[province] === 1 || capital) && open.includes(seat)
-		const camp = {
-			types,
-			location: atSeat ? seat : populous,
-			form: "tribal_camp" as const,
-			site: atSeat
-				? context.world.settlementRegions[province]
-				: ground.homestead[populous],
-		}
-		if (nation < 0) {
-			LOCATION_FORMS.place({
-				...camp,
-				reason: "stateless",
-				subject: frame.provinceCulture[province],
-			})
+		const claim = claims[province]
+		if (claim && !outclaimed({ context, claims, province })) {
+			LOCATION_FORMS.place({ types, ...claim, form: "tribal_stronghold" })
 			return
 		}
-		const claim = (atSeat ? [seat] : open)
-			.map((location) => locationClaim({ context, province, location }))
-			.reduce((a, b) => (b.strength > a.strength ? b : a))
-		if (capital && atSeat)
-			LOCATION_FORMS.place({
-				...camp,
-				form: "tribal_stronghold",
-				reason: "capital",
-				subject: nation,
-			})
-		else if (TRIBAL_STRONGHOLDS.has(claim.reason))
-			LOCATION_FORMS.place({ types, ...claim, form: "tribal_stronghold" })
-		else if (castleCulture({ context, province }))
-			LOCATION_FORMS.place({
-				...camp,
-				form: "tribal_stronghold",
-				reason: "castle_culture",
-				subject: frame.provinceCulture[province],
-			})
-		else LOCATION_FORMS.place({ ...camp, reason: "tribe", subject: nation })
+		if (!settled[province] || !LOCATION_TRIBAL.holds({ frame, province }))
+			return
+		const open = locations.filter((location) => free({ types, location }))
+		if (open.length === 0) return
+		const nation = frame.provinceNation[province]
+		const seat = context.seatLocation[province]
+		const location =
+			seats[province] && open.includes(seat)
+				? seat
+				: open.reduce((a, b) =>
+						ground.ruralShare[b] > ground.ruralShare[a] ? b : a,
+					)
+		LOCATION_FORMS.place({
+			types,
+			location,
+			form: "tribal_camp",
+			reason: nation >= 0 ? "tribe" : "stateless",
+			subject: nation >= 0 ? nation : frame.provinceCulture[province],
+			site:
+				location === seat && seats[province]
+					? context.world.settlementRegions[province]
+					: ground.homestead[location],
+		})
 	})
 }
 
 function place({ context }: PlaceStrongholdsParams): void {
-	const { frame, world } = context
+	const { frame, world, leadingLevel } = context
 	const strongholds: StrongholdContext = {
 		...context,
 		landmarks: LOCATION_ROADS.landmarks({ world, routes: frame.routes }),
 		rivals: LOCATION_RIVALRY.borders({ frame, locations: world.locations }),
-		fortLevel: fortLevel(context),
+		fortLevel: changedLevel({ leadingLevel, change: FORTS_BY_LEADER }),
+		openLevel: changedLevel({ leadingLevel, change: OPEN_TOWNS_BY_LEADER }),
+		lordly: leadingLevel >= LORDS_LEVEL,
 		powers: powers(frame),
 		districts: new Set(FRAME.directReports({ frame }).map(({ seat }) => seat)),
 	}

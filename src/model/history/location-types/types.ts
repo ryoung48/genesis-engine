@@ -63,6 +63,7 @@ export type LocationReason =
 	| "border"
 	| "district"
 	| "old_town"
+	| "lordship"
 	| "castle_culture"
 	| "tribe"
 	| "stateless"
