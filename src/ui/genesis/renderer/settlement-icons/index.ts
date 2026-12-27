@@ -1,17 +1,24 @@
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
+import { PAPER } from "@/ui/genesis/renderer/paper"
 import { SETTLEMENT_ARCHITECTURE } from "@/ui/genesis/renderer/settlement-icons/architecture"
+import type {
+	Paint,
+	Solid,
+} from "@/ui/genesis/renderer/settlement-icons/solids/types"
 import { TOWNS } from "@/ui/genesis/renderer/settlement-icons/towns"
 import type { TownParams } from "@/ui/genesis/renderer/settlement-icons/towns/types"
 import type {
 	ApplySettlementIconsParams,
+	CastShadowsParams,
 	FitParams,
 	PlaceLayerParams,
 	SettlementIconKey,
 	TownStyle,
 } from "@/ui/genesis/renderer/settlement-icons/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
+import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 import type {
 	SettlementLook,
 	SettlementStyle,
@@ -19,6 +26,12 @@ import type {
 
 const style = uiParchment.settlement
 const UNITS = 100
+/** How far shadows reach sideways, and their depth, against the height of the building. */
+const SHADOW_FALL = [0.42, -0.24]
+/** Small drawings are shaded lightly and without lines, or they turn dark and muddy. */
+const SIMPLE_TONE = 0.55
+/** Size of an icon in the units of the paper noise. */
+const PAPER_SPAN = 0.6
 const PEN_SEED = 23
 
 const PLAIN_LOOK: SettlementLook = { style: "gabled", walled: false }
@@ -29,6 +42,24 @@ const TOWN_STYLES: ReadonlySet<SettlementStyle> = new Set<TownStyle>([
 	"domed",
 	"pagoda",
 ])
+
+/** Light falls from the upper left, as on the trees and mountains. */
+const SHADES: { readonly [paint in Paint]?: Shading } = {
+	wall: { tone: 0.24, from: [0.7, 1], to: [0.4, 0.2], lines: null },
+	wallShade: {
+		tone: 0.5,
+		from: [1, 1],
+		to: [0.1, 0],
+		lines: { slope: 0.5, gap: 2.8 },
+	},
+	roof: { tone: 0.42, from: [0.85, 1], to: [0.3, 0.1], lines: null },
+	roofShade: {
+		tone: 0.62,
+		from: [0.9, 1],
+		to: [0.2, 0],
+		lines: { slope: 0.42, gap: 2.4 },
+	},
+}
 
 const isTownStyle = (name: SettlementStyle): name is TownStyle =>
 	TOWN_STYLES.has(name)
@@ -88,11 +119,38 @@ function drawFront(key: SettlementIconKey): HTMLCanvasElement {
 				context.fillStyle = fills[fill]
 				PEN.fill(params)
 			}
-			if (shading) PEN.shade({ ...params, shading, ink: style.ink })
+			const tone = shading ?? (fill === "roof" ? SHADES.roof : null)
+			if (tone) PEN.shade({ ...params, shading: tone, ink: style.ink })
 			PEN.stroke(fill === "none" ? { ...params, width: width * 0.7 } : params)
 		}
 	}
 	return context.canvas
+}
+
+/** Flattens each building's outline onto the ground, away from the light. */
+function castShadows({ context, solids }: CastShadowsParams): void {
+	const { canvas } = context
+	const shade = tile(canvas.width)
+	const { a: scale, e: middle } = context.getTransform()
+	const [lean, flat] = SHADOW_FALL
+	shade.fillStyle = style.towns.paints.ink
+	for (const { depth, faces, casts } of solids) {
+		if (!casts) continue
+		shade.setTransform(
+			scale,
+			0,
+			-lean * scale,
+			flat * scale,
+			middle + scale * lean * depth,
+			middle + scale * (1 - flat) * depth,
+		)
+		for (const { path, fill } of faces) if (fill) shade.fill(new Path2D(path))
+	}
+	context.save()
+	context.resetTransform()
+	context.globalAlpha = style.towns.shadow
+	context.drawImage(shade.canvas, 0, 0)
+	context.restore()
 }
 
 function drawTown({ key, detail }: TownParams): HTMLCanvasElement {
@@ -103,18 +161,33 @@ function drawTown({ key, detail }: TownParams): HTMLCanvasElement {
 	const scale = size / (2 * reach)
 	context.setTransform(scale, 0, 0, scale, size / 2, size / 2)
 	const roll = penRoll()
-	for (const { faces } of solids)
+	const { ink } = look.paints
+	const paint = ({ faces }: Solid) => {
 		for (const { path, fill, line, weight } of faces) {
 			const params = { context, roll, width: look.lineWidth * weight, path }
 			if (fill) {
 				context.fillStyle = look.paints[fill]
 				PEN.fill(params)
+				const full = SHADES[fill]
+				const shading =
+					full && detail === "simple"
+						? { ...full, tone: full.tone * SIMPLE_TONE, lines: null }
+						: full
+				if (shading) {
+					context.strokeStyle = ink
+					PEN.shade({ ...params, width: look.hatchWidth, shading, ink })
+				}
 			}
 			if (line) {
 				context.strokeStyle = look.paints[line]
 				PEN.stroke(params)
 			}
 		}
+	}
+	const first = solids.findIndex(({ casts }) => casts)
+	solids.slice(0, first).forEach(paint)
+	if (detail === "full") castShadows({ context, solids })
+	solids.slice(first).forEach(paint)
 	return context.canvas
 }
 
@@ -142,12 +215,27 @@ function apply({ group, looks }: ApplySettlementIconsParams): void {
 		marker.userData.iconKey = key
 		marker.userData.iconScale = style.scale[kind]
 		markerMaterial(marker).map = texture({ key, detail: "simple" })
+		addPaper(markerMaterial(marker))
 		if (marker instanceof THREE.Mesh) {
 			const size = 2 * marker.userData.baseRadius
 			marker.geometry.dispose()
 			marker.geometry = new THREE.PlaneGeometry(size, size)
 		}
 	}
+}
+
+/** Lays the grain and stains of the map's paper over the icon. */
+function addPaper(material: THREE.Material): void {
+	material.onBeforeCompile = (shader) => {
+		shader.fragmentShader = shader.fragmentShader
+			.replace("void main() {", `${PAPER.textureFunctions}\nvoid main() {`)
+			.replace(
+				"#include <map_fragment>",
+				`#include <map_fragment>
+	diffuseColor.rgb *= paperTexture(vec3(vMapUv * ${PAPER_SPAN.toFixed(2)}, 1.0));`,
+			)
+	}
+	material.customProgramCacheKey = () => "settlement-paper"
 }
 
 /** Sizes an icon for the zoom and, once it is large enough, shows its town in full. Returns its size against the plain dot. */

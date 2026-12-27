@@ -37,7 +37,9 @@ settlement. The drawings, in `settlement-icons`, come in two kinds:
 - **Front-on buildings** (the other eight): single drawings in `architecture`.
 
 All of them are brown ink on paper with no other colour, like the terrain icons,
-so styles differ only in shape.
+so styles differ only in shape. Light falls from the upper left: shaded sides get
+a wash and slanted lines. `addPaper` lays the map's own grain and stains
+(`PAPER.textureFunctions`) over the icons.
 
 How a style is picked:
 

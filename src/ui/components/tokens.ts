@@ -222,16 +222,19 @@ export const uiParchment = {
 		/** Small towns seen from above. Their sizes are in the units of `settlement-icons/towns`. */
 		towns: {
 			lineWidth: 3.6,
+			hatchWidth: 1.9,
+			/** Darkness of the shadows on the ground. */
+			shadow: 0.3,
 			simplePx: 256,
 			fullPx: 512,
 			/** On-screen width in pixels from which the whole town is drawn. */
 			fullFrom: 40,
 			paints: {
 				ink: "#2c1c12",
-				wall: "#e2d5b9",
-				wallShade: "#c1b49b",
-				roof: "#a28d6f",
-				roofShade: "#7c674e",
+				wall: "#dfd2b5",
+				wallShade: "#cfc1a4",
+				roof: "#b39e80",
+				roofShade: "#957f62",
 				trim: "#4a3022",
 				door: "#4a3022",
 				yard: "#cbbfa4",

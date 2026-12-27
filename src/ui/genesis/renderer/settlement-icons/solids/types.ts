@@ -24,6 +24,8 @@ export interface Face {
 /** Drawn in order of `depth`, the farthest (lowest) first. */
 export interface Solid {
 	depth: number
+	/** Whether it throws a shadow on the ground. */
+	casts: boolean
 	faces: readonly Face[]
 }
 

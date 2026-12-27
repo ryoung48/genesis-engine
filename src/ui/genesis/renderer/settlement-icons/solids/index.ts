@@ -226,7 +226,7 @@ function house(shape: HouseShape): Solid {
 			}),
 		)
 	}
-	return { depth: at[1], faces }
+	return { depth: at[1], casts: true, faces }
 }
 
 /** A hall under a hipped roof whose eaves sag and turn up at the corners. */
@@ -289,6 +289,7 @@ function hall(shape: RoofedShape): Solid {
 	)
 	return {
 		depth: at[1],
+		casts: true,
 		faces: [
 			solid({ points: long(-1), fill: dark }),
 			solid({ points: short(-1), fill: lit }),
@@ -362,7 +363,7 @@ function block(shape: BlockShape): Solid {
 			solid({ points: [south, peak, east], fill: "roofShade" }),
 		)
 	}
-	return { depth: at[1], faces }
+	return { depth: at[1], casts: true, faces }
 }
 
 function drum(shape: DrumShape): Solid {
@@ -467,7 +468,7 @@ function drum(shape: DrumShape): Solid {
 				...FILLED,
 			})
 	}
-	return { depth: at[1], faces }
+	return { depth: at[1], casts: true, faces }
 }
 
 /** A gatehouse seen square on, in the middle of the near wall. */
@@ -524,7 +525,7 @@ function gate({ at, z, half, high, top }: GateShape): Solid {
 			}),
 		)
 	}
-	return { depth: y, faces }
+	return { depth: y, casts: false, faces }
 }
 
 const WALL_THICK = 0.07
@@ -566,6 +567,7 @@ function wall({ line, middle, high, near, toothed: teeth }: WallShape): Solid {
 		fill: "wallShade",
 	})
 	return {
+		casts: false,
 		depth: near
 			? Math.max(...line.map(([, y]) => y)) - 1
 			: Math.min(...line.map(([, y]) => y)),
@@ -578,6 +580,7 @@ function pennant({ at, z, high }: PennantShape): Solid {
 	const foot = y - z
 	return {
 		depth: y + 0.1,
+		casts: false,
 		faces: [
 			{
 				path: `M${x} ${foot} L${x} ${foot - high}`,

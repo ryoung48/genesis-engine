@@ -408,6 +408,7 @@ const WALLED_LOTS: Record<TownDetail, Lots> = {
 
 const ROAD: Solid = {
 	depth: -1_000,
+	casts: false,
 	faces: [
 		{
 			path: "M-46 100 C-66 74 -8 66 -22 44 C-32 30 -14 22 2 14",
@@ -456,6 +457,7 @@ function enclose({ builders, enclosure, detail }: EncloseParams): Solid[] {
 	]
 	const yard: Solid = {
 		depth: -Infinity,
+		casts: false,
 		faces: [
 			{
 				path: `M${walls
