@@ -120,6 +120,8 @@ export interface ProvinceSeatsParams {
 
 export interface LocationTypesContext extends AssignLocationTypesParams {
 	types: LocationTypes
+	// Highest province TL of the frame, which dates it.
+	leadingLevel: number
 	members: number[][]
 	// Province holds enough townspeople, or a road's end, for a place of its own.
 	seats: Uint8Array

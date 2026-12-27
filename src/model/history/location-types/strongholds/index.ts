@@ -10,6 +10,7 @@ import type {
 	ProvinceClaimParams,
 	StrongholdContext,
 } from "@/model/history/location-types/strongholds/types"
+import type { LocationTypesContext } from "@/model/history/location-types/types"
 import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalog"
 import { FRAME } from "@/model/history/world-frame"
@@ -35,11 +36,14 @@ const CASTLE_TRADITIONS = new Set(
 	),
 )
 
-function fortLevel(techLevels: Float32Array): number {
-	const leader = techLevels.reduce((a, b) => (b > a ? b : a), 0)
-	return leader < FORT_LEADERS[0]
+function fortLevel({ leadingLevel }: LocationTypesContext): number {
+	return leadingLevel < FORT_LEADERS[0]
 		? Number.POSITIVE_INFINITY
-		: MATH.piecewise({ domain: FORT_LEADERS, range: FORT_LEVELS, x: leader })
+		: MATH.piecewise({
+				domain: FORT_LEADERS,
+				range: FORT_LEVELS,
+				x: leadingLevel,
+			})
 }
 
 function castleCulture({
@@ -262,7 +266,7 @@ function place({ context }: PlaceStrongholdsParams): void {
 		...context,
 		landmarks: LOCATION_ROADS.landmarks({ world, routes: frame.routes }),
 		rivals: LOCATION_RIVALRY.borders({ frame, locations: world.locations }),
-		fortLevel: fortLevel(frame.provinceTechLevel),
+		fortLevel: fortLevel(context),
 		districts: new Set(FRAME.directReports({ frame }).map(({ seat }) => seat)),
 	}
 	placeCastles(strongholds)
