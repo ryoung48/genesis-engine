@@ -1,14 +1,17 @@
+import { Delaunay } from "d3-delaunay"
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
 import type {
 	ClumpParams,
 	ConiferParams,
+	CrescentParams,
 	CrownParams,
 	DrawGlyphParams,
 	DrawTileParams,
 	Glyph,
 	GlyphPart,
+	MesaParams,
 	PalmParams,
 	PatchKind,
 	PatchParams,
@@ -55,7 +58,14 @@ const PATCH_REACH: Record<PlantGroup, number> = {
 	grove: 0.46,
 }
 const PATCH_FLATTENING = 0.62
-const PATCH_GAP = { grass: 0.9, tundra: 1, scrub: 1.05, stipple: 1.5 }
+const PATCH_GAP = {
+	grass: 0.9,
+	tundra: 1,
+	scrub: 1.05,
+	stipple: 1.5,
+}
+/** How far a mud plate strays from its even row, in plate widths. */
+const PLATE_JITTER = 0.8
 const PATCH_TRIES = 1200
 const CLIFF: Shading = {
 	tone: 0.6,
@@ -63,11 +73,11 @@ const CLIFF: Shading = {
 	to: [0.45, 1.05],
 	lines: { slope: 0.42, gap: 1.7 },
 }
-const SLIP_FACE: Shading = {
-	tone: 0.16,
+const HOLLOW: Shading = {
+	tone: 0.5,
 	from: [0.4, 0],
-	to: [0.6, 1],
-	lines: { slope: 0.7, gap: 2.2 },
+	to: [0.9, 1],
+	lines: { slope: 0.55, gap: 2.4 },
 }
 const CROWN: Shading = {
 	tone: 0.55,
@@ -115,6 +125,37 @@ function volcano(smoke: string): Glyph {
 		shadow("M52 46L61 45Q64 54 71 62L88 75L76 80L46 77Q54 62 52 46Z", CLIFF),
 		line(ridge),
 		line(smoke),
+	]
+}
+
+/** Level cap, sheer cliff and a skirt of rubble. */
+function mesa({ rim, face, strata, foot }: MesaParams): Glyph {
+	const [left, right, y] = foot
+	const cliffFoot = Number.parseFloat(rim)
+	const ridge = `M${left} ${y}Q${(left + cliffFoot) / 2} ${y - 4} ${rim}Q${right - 12} ${y - 6} ${right} ${y}`
+	return [
+		silhouette(`${ridge}Z`),
+		shadow(face, CLIFF),
+		line(strata),
+		line(ridge),
+	]
+}
+
+/** A dune with its horns pointing downwind and its steep side in the hollow between them. */
+function crescent({ x, y, size }: CrescentParams): Glyph {
+	const at = (path: string) => {
+		let axis = 0
+		return path.replace(/[\d.]+/g, (value) =>
+			String((axis++ % 2 ? y : x) + Number(value) * size),
+		)
+	}
+	const ridge = "M2 70Q14 36 44 24Q82 26 98 64"
+	const hollow = "Q80 46 56 47Q26 48 2 70"
+	return [
+		silhouette(at(`${ridge}${hollow}Z`)),
+		shadow(at("M44 24Q82 26 98 64Q80 46 56 47Q58 34 44 24Z"), HOLLOW),
+		line(at(`M98 64${hollow}`)),
+		line(at(ridge)),
 	]
 }
 
@@ -231,26 +272,54 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 		],
 		[line("M4 70Q28 48 54 68M34 54Q58 38 84 56M54 72Q74 56 98 72")],
 	],
+	mesa: [
+		mesa({
+			rim: "26 60L28 40L31 37L50 36L70 37L73 40L75 60",
+			face: "M57 36L70 37L73 40L75 60L97 77L62 78L60 60Z",
+			strata: "M29 43L73 43M26 60L75 60M40 46V54",
+			foot: [2, 98, 77],
+		}),
+		mesa({
+			rim: "18 61L20 47L23 44L52 43L81 44L83 47L85 61",
+			face: "M67 44L81 44L83 47L85 61L98 77L72 78L70 61Z",
+			strata: "M21 50L83 50M18 61L85 61M38 52V57M56 52V58",
+			foot: [2, 98, 77],
+		}),
+		mesa({
+			rim: "38 60L40 33L42 30L52 29L61 30L63 33L65 60",
+			face: "M53 29L61 30L63 33L65 60L95 77L57 78L55 60Z",
+			strata: "M40 37L63 37M38 60L65 60",
+			foot: [4, 96, 77],
+		}),
+		[
+			...mesa({
+				rim: "61 56L63 37L65 34L73 33L80 34L82 37L84 56",
+				face: "M74 33L80 34L82 37L84 56L97 75L77 76L75 56Z",
+				strata: "M61 56L84 56",
+				foot: [44, 98, 75],
+			}),
+			...mesa({
+				rim: "14 64L16 51L18 48L36 47L53 48L55 51L57 64",
+				face: "M43 47L53 48L55 51L57 64L78 80L48 80L45 64Z",
+				strata: "M17 54L55 54M14 64L57 64",
+				foot: [2, 78, 80],
+			}),
+		],
+	],
 	dune: [
+		crescent({ x: 6, y: 16, size: 0.86 }),
 		[
-			shadow("M44 34Q54 46 66 52L78 66L46 70Q30 58 44 34Z", SLIP_FACE),
-			line("M1 62Q20 56 32 42Q40 30 47 36Q58 50 70 53Q86 58 99 60"),
-			line("M44 34Q30 52 46 70M62 78Q74 68 82 70Q90 76 98 77"),
+			...crescent({ x: 40, y: 12, size: 0.56 }),
+			...crescent({ x: 0, y: 36, size: 0.66 }),
 		],
 		[
-			shadow("M62 12Q74 24 56 36Q42 44 54 56L78 62L90 40Z", SLIP_FACE),
-			line("M62 12Q76 24 56 36Q40 45 54 55Q70 64 54 86"),
-			line("M62 12Q42 18 24 32M56 36Q32 40 8 58M54 55Q36 62 18 78"),
+			...crescent({ x: 6, y: 8, size: 0.5 }),
+			...crescent({ x: 52, y: 26, size: 0.46 }),
+			...crescent({ x: 12, y: 48, size: 0.56 }),
 		],
 		[
-			shadow("M34 40Q44 52 56 54L62 64L34 66Q24 54 34 40Z", SLIP_FACE),
-			shadow("M72 46Q78 56 90 58L92 66L70 66Q64 56 72 46Z", SLIP_FACE),
-			line("M2 60Q20 56 30 43Q35 36 40 45Q50 56 60 53Q68 40 74 47Q82 58 99 59"),
-			line("M34 40Q24 54 36 66M72 46Q64 56 72 66M8 78Q22 70 40 76"),
-		],
-		[
-			line("M4 52Q24 50 38 38Q50 50 74 50M38 38Q30 48 40 56"),
-			line("M34 76Q52 72 64 60Q76 72 98 73M64 60Q58 68 66 78"),
+			...crescent({ x: 24, y: 6, size: 0.74 }),
+			...crescent({ x: 0, y: 50, size: 0.44 }),
 		],
 	],
 	stipple: [[line("M42 50L58 52")]],
@@ -374,6 +443,7 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 		[line("M30 86Q28 66 50 64Q70 66 70 86")],
 		[line("M38 86L34 68M54 86L60 66")],
 	],
+	cracks: [],
 	cactus: [
 		[
 			outlined(
@@ -440,6 +510,38 @@ function patch({ kind, group, roll }: PatchParams): PenPoint[] {
 	return marks.sort((a, b) => a[1] - b[1])
 }
 
+/** Cracks between plates of dry mud, as paths in glyph units, missing here and there toward the edge of the patch. */
+function cracks({ group, roll }: Omit<PatchParams, "kind">): string[] {
+	const reach = PATCH_REACH[group] * style.patchWidth.cracks
+	const rows = Math.ceil(reach) + 1
+	const steps = Array.from({ length: 2 * rows + 1 }, (_, k) => k - rows)
+	const jitter = () => PLATE_JITTER * (roll() - 0.5)
+	const plates = steps.flatMap((y) =>
+		steps.map((x): [number, number] => [
+			x + (y % 2 ? 0.5 : 0) + jitter(),
+			y + jitter(),
+		]),
+	)
+	const { circumcenters, delaunay } = Delaunay.from(plates).voronoi([
+		-2 * rows,
+		-2 * rows,
+		2 * rows,
+		2 * rows,
+	])
+	const corner = (edge: number): PenPoint => {
+		const triangle = 2 * Math.floor(edge / 3)
+		return [circumcenters[triangle], circumcenters[triangle + 1]]
+	}
+	const point = ([x, y]: PenPoint) =>
+		`${x * UNITS} ${y * PATCH_FLATTENING * UNITS}`
+	return Array.from(delaunay.halfedges).flatMap((other, edge) => {
+		if (other < edge) return []
+		const [from, to] = [corner(edge), corner(other)]
+		const out = Math.hypot(from[0] + to[0], from[1] + to[1]) / (2 * reach)
+		return roll() > out ** 3 ? [`M${point(from)}L${point(to)}`] : []
+	})
+}
+
 function inkFor(kind: TerrainIconKind) {
 	if (isRelief(kind)) return style.relief
 	return isPatch(kind) ? style.ground : style.plant
@@ -500,11 +602,18 @@ function drawTile({ context, kind, row, column }: DrawTileParams): void {
 		place(style.tileMargin * scale, style.tileMargin * scale, scale)
 		draw({ context, kind, glyph: glyphs[column % glyphs.length], pen: roll })
 	} else {
+		const plantPx = style.tilePx / plantsAcross(kind)
 		const group =
 			GROUPS.find((name) => column < GROUP_COLUMNS[name][1]) ?? "single"
+		if (kind === "cracks") {
+			place(style.tilePx * 0.5, style.tilePx * 0.5, plantPx / UNITS)
+			const glyph = cracks({ group, roll }).map(line)
+			draw({ context, kind, glyph, pen: roll })
+			context.restore()
+			return
+		}
 		const [fewest, most] = GROUP_PLANTS[group]
 		const count = Math.round(fewest + (most - fewest) * roll())
-		const plantPx = style.tilePx / plantsAcross(kind)
 		const plants = isPatch(kind)
 			? patch({ kind, group, roll }).map(([x, y]) => [
 					x * plantsAcross(kind),

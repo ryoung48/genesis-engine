@@ -14,9 +14,21 @@ type TreeIconKind =
 	| "cypress"
 	| "snag"
 
-type GroundIconKind = "grass" | "tundra" | "scrub" | "cactus" | "stipple"
+type GroundIconKind =
+	| "grass"
+	| "tundra"
+	| "scrub"
+	| "cactus"
+	| "stipple"
+	| "cracks"
 
-type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
+type ReliefIconKind =
+	| "mountain"
+	| "snowPeak"
+	| "volcano"
+	| "hill"
+	| "mesa"
+	| "dune"
 
 export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
 
@@ -63,6 +75,7 @@ export type TerrainIconWorld = Pick<
 	| "topography"
 	| "pastaClimate"
 	| "realPastaClimate"
+	| "rock"
 	| "youngKind"
 	| "eu5Topography"
 > & {
@@ -72,6 +85,7 @@ export type TerrainIconWorld = Pick<
 	>
 	volcanism: Pick<SerializedGenesisWorld["volcanism"], "volcanoes">
 	oasis: Uint8Array | null
+	lakeKind: Uint8Array
 }
 
 export interface TerrainIconSource {

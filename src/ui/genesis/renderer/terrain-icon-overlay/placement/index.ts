@@ -29,6 +29,8 @@ const GROVE_PRIORITY = 0.9
 /** Volcanoes settle first, then ranges, then everything else. */
 const VOLCANO_PRIORITY = 6
 const RANGE_PRIORITY = 2
+/** Mesas and dried lakes are small places, which the sand around them would fill first. */
+const DESERT_LANDMARK_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
@@ -42,6 +44,11 @@ function isRange(kind: number): boolean {
 
 function isVolcano(kind: number): boolean {
 	return TERRAIN_ICONS.kinds[kind] === "volcano"
+}
+
+function isDesertLandmark(kind: number): boolean {
+	const name = TERRAIN_ICONS.kinds[kind]
+	return name === "mesa" || name === "cracks"
 }
 
 function isRelief(kind: number): boolean {
@@ -61,6 +68,7 @@ function inkStrength(scale: number): number {
 function headStart({ sites, i }: HeadStartParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
+	if (isDesertLandmark(sites.kind[i])) return DESERT_LANDMARK_PRIORITY
 	return GROVE_PRIORITY * sites.group[i]
 }
 

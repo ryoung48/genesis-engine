@@ -34,6 +34,21 @@ export interface SnowPeakParams extends PeakParams {
 	cap: string
 }
 
+export interface MesaParams {
+	/** Points along the cliffs and the cap, from the left foot to the right one. */
+	rim: string
+	face: string
+	strata: string
+	/** Left and right end of the rubble skirt, and its height. */
+	foot: readonly [left: number, right: number, y: number]
+}
+
+export interface CrescentParams {
+	x: number
+	y: number
+	size: number
+}
+
 export interface ConiferParams {
 	top: number
 	bottom: number
@@ -55,7 +70,7 @@ export interface ClumpParams {
 export type PatchKind = keyof typeof uiTerrainIcons.patchWidth
 
 export interface PatchParams {
-	kind: PatchKind
+	kind: Exclude<PatchKind, "cracks">
 	group: PlantGroup
 	roll: () => number
 }

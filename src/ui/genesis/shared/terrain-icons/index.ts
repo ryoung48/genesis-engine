@@ -1,6 +1,7 @@
 import { PASTA } from "@/model/climate/classification/pasta"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
+import { LAKES } from "@/model/geography/terrain/lakes"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons } from "@/ui/components/tokens"
@@ -30,6 +31,7 @@ const KINDS: readonly TerrainIconKind[] = [
 	"snowPeak",
 	"volcano",
 	"hill",
+	"mesa",
 	"dune",
 	"stipple",
 	"rainforest",
@@ -47,6 +49,7 @@ const KINDS: readonly TerrainIconKind[] = [
 	"tundra",
 	"scrub",
 	"cactus",
+	"cracks",
 ]
 
 const JUNGLE: ClimatePlants = {
@@ -260,10 +263,21 @@ const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
 	"Aha",
 	"Ahh",
 ])
+const DESERT_CLIMATES: ReadonlySet<string> = new Set(
+	PASTA.pastaLabels.filter((label) => /^A[dh]/.test(label)),
+)
+/** Rocks laid down in level beds, whose hard layers leave flat tops. */
+const BEDDED_ROCKS: ReadonlySet<number> = new Set([
+	ROCKS.code.sandstone,
+	ROCKS.code.limestone,
+])
+const MESA_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("mesa_wasteland")
+const PAN_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("salt_pans")
 const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
 const NO_OASIS = OASES.kinds.indexOf("none")
 const PLANT_CHANNEL = 1
 const HILL_CHANNEL = 2
+const MESA_CHANNEL = 10
 const TURN_CHANNEL = 6
 const REACH_CHANNEL = 7
 /** Just under half way to the neighbour, so an icon stays inside its own region. */
@@ -281,7 +295,7 @@ const DRIFTS: ClearingPattern["waves"] = [
 ]
 /** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
 const CLEARINGS: Record<
-	Exclude<IconCover, "mountain" | "volcano" | "hill">,
+	Exclude<IconCover, "mountain" | "volcano" | "hill" | "cracks">,
 	ClearingPattern
 > = {
 	forest: {
@@ -301,6 +315,7 @@ const CLEARINGS: Record<
 	open: { waves: DRIFTS, level: -0.1 },
 	bare: { waves: DRIFTS, level: -0.03 },
 	dune: { waves: DRIFTS, level: -0.08 },
+	mesa: { waves: DRIFTS, level: -0.03 },
 }
 /** Smoothing passes that spread each region's height over its surroundings, about one mountain range wide. */
 const RANGE_SMOOTHING = 30
@@ -310,6 +325,7 @@ const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"snowPeak",
 	"volcano",
 	"hill",
+	"mesa",
 	"dune",
 ])
 const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
@@ -317,6 +333,7 @@ const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"tundra",
 	"scrub",
 	"stipple",
+	"cracks",
 ])
 const PATCH_SHARES = { single: 0.1, few: 0.25 }
 const PLANT_GROUPS: readonly PlantGroup[] = ["single", "few", "grove"]
@@ -331,6 +348,7 @@ const MIXED_SHARE = 0.25
 /** Fewer in open country, so trees stand among the grass instead of covering it. */
 const OPEN_MIXED_SHARE = 0.18
 const FOREST_HILL_SHARE = 0.35
+const MESA_SHARE = 0.5
 
 function hasDunes({
 	world,
@@ -338,6 +356,30 @@ function hasDunes({
 }: Pick<IconAtParams, "world" | "region">): boolean {
 	if (world.youngKind) return world.youngKind[region] === ROCKS.youngCode.erg
 	return world.eu5Topography?.[region] === DUNE_TOPOGRAPHY
+}
+
+function isDriedLake({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	return (
+		world.lakeKind[region] === LAKES.kindCode.pan ||
+		world.eu5Topography?.[region] === PAN_TOPOGRAPHY
+	)
+}
+
+/** Raised desert ground, on bedded rock where the rock is known. */
+function hasMesas({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	if (world.eu5Topography?.[region] === MESA_TOPOGRAPHY) return true
+	const topography = world.topography[region]
+	return (
+		(topography === CLASSIFICATION.topoHill ||
+			topography === CLASSIFICATION.topoPlateau) &&
+		(!world.rock || BEDDED_ROCKS.has(world.rock[region]))
+	)
 }
 
 function iconAt({
@@ -357,7 +399,14 @@ function iconAt({
 	const oasis = world.oasis?.[region] ?? NO_OASIS
 	if (oasis !== NO_OASIS && PALM_OASIS_CLIMATES.has(climate))
 		return { kind: "palm", cover: "woodland" }
+	if (isDriedLake({ world, region })) return { kind: "cracks", cover: "cracks" }
 	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
+	if (
+		DESERT_CLIMATES.has(climate) &&
+		hasMesas({ world, region }) &&
+		HASH.unit({ seed: 0, channel: MESA_CHANNEL, salt: region }) < MESA_SHARE
+	)
+		return { kind: "mesa", cover: "mesa" }
 	if (
 		topography === CLASSIFICATION.topoHill &&
 		HASH.unit({ seed: 0, channel: HILL_CHANNEL, salt: region }) <
@@ -488,6 +537,7 @@ function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 }
 
 function spacingFor({ kind, cover, group }: SpacingParams): number {
+	if (cover === "cracks") return uiTerrainIcons.cracksSpacingPx[group]
 	if (PATCH_KINDS.has(kind)) return uiTerrainIcons.patchSpacingPx[group]
 	if (cover === "forest" || cover === "woodland")
 		return uiTerrainIcons.woodSpacingPx[group]
@@ -527,10 +577,12 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 			topography: world.topography,
 			pastaClimate: world.pastaClimate,
 			realPastaClimate: world.realPastaClimate,
+			rock: world.rock,
 			youngKind: world.youngKind,
 			eu5Topography: world.eu5Topography,
 			volcanism: { volcanoes: world.volcanism.volcanoes },
 			oasis: world.groundwater?.oasis ?? null,
+			lakeKind: world.rivers.lakeKind,
 		},
 	}
 }
@@ -565,6 +617,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 				icon.cover !== "mountain" &&
 				icon.cover !== "volcano" &&
 				icon.cover !== "hill" &&
+				icon.cover !== "cracks" &&
 				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
 			)
 				continue
