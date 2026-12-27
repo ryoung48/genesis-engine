@@ -10,6 +10,7 @@ import type {
 	Eu4ProvinceFillGeometry,
 } from "@/model/history/earth/data-source/types"
 import type { CampaignFrame } from "@/model/history/record/campaign/types"
+import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedRouteKind } from "@/model/society/infrastructure/transport/types"
 import type { MigrationRoutes } from "@/model/society/migration/types"
 import type {
@@ -17,7 +18,6 @@ import type {
 	SerializedNetwork,
 } from "@/model/worker-protocol/types"
 import type { LabelMode } from "@/ui/genesis/controls/OverlayControls"
-
 import type {
 	ColorForRawId,
 	ElevationKmForLonLat,
@@ -25,6 +25,7 @@ import type {
 import type { CloudDisplay } from "@/ui/genesis/renderer/clouds/types"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
+import type { RiverStrand } from "@/ui/genesis/renderer/river-course/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
@@ -255,38 +256,52 @@ export interface RiverData {
 }
 
 export interface RiverStyle {
-	color: number
+	color: number | string
 	dash: { dashSize: number; gapSize: number } | null
 }
 
-export interface RiverBatch {
-	width: number
-	regime: number
-	positions: number[]
+interface RiverPlaceParams {
+	point: Vec3
+	elevation: number
 }
 
-export interface RiverSegmentInput {
-	positions: [number, number, number][]
-	flows: number[]
-	regimes: number[]
+export interface RiverRibbonParams {
+	strand: RiverStrand
+	/** How far the ribbon reaches to each side of the strand, in radians */
+	left: number[]
+	right: number[]
+	pixelsOf: (index: number) => number
+	styleOf: (index: number) => RiverStyle
 }
 
-export interface RiverBatchFlushParams extends RiverSegmentInput {
-	start: number
-	end: number
-	width: number
-	regime: number
-}
-
-export interface RiverMapSegment {
-	points: [number, number, number][]
-	flows: number[]
-	regimes: number[]
-}
-
-export interface RiverBatcherBuildParams {
+interface BuildRiversParams {
+	rivers: RiverData
 	canvas: HTMLCanvasElement
-	materials: LineMaterial[]
+	/** One colour for every river, without sand, or null for water */
+	ink: string | null
+}
+
+export interface GroundHeightsParams {
+	strand: RiverStrand
+	world: Pick<SerializedGenesisWorld, "mesh" | "elevation">
+	/** Region under the strand's first point */
+	start: number
+}
+
+export interface RiverMeshParams extends BuildRiversParams {
+	/** Height of the ground under each point of a strand */
+	heightsOf: (strand: RiverStrand) => number[]
+	place: (params: RiverPlaceParams) => Vec3
+}
+
+export interface BuildGlobeRiversParams extends BuildRiversParams {
+	world: GroundHeightsParams["world"]
+	elevationVisible: boolean
+}
+
+export interface BuildMapRiversParams extends BuildRiversParams {
+	centerLongitudeDeg: number
+	projectionLatitudeDeg: number
 }
 
 /** One international organization's current territory while its wiki page
