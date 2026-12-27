@@ -1,27 +1,28 @@
 import * as THREE from "three"
 import { CAPITAL_SCALE_MULTIPLIER } from "@/ui/genesis/renderer/settlement-overlay"
 import type {
+	MarkerScreenParams,
+	MarkerWorldRadiusParams,
+	OverlapsPlacedParams,
+	PlacedMarker,
 	RaiseLabelParams,
 	SettlementLabelCullingParams,
 	SettlementMarkerCullingParams,
 } from "@/ui/genesis/renderer/types"
 
-const FIXED_PX_RADIUS = 0.75
+export const FIXED_PX_RADIUS = 0.75
 const SCREEN_SCALE_RESPONSIVENESS = 0.5
 const REFERENCE_GLOBE_DISTANCE = 3
 const REFERENCE_GLOBE_FOV_DEG = 50
-const LABEL_PADDING_PX = 14
+export const LABEL_PADDING_PX = 14
 const projected = new THREE.Vector3()
 const worldPosition = new THREE.Vector3()
 const cameraPosition = new THREE.Vector3()
 
-interface MarkerCandidate {
+interface MarkerCandidate extends PlacedMarker {
 	object: THREE.Object3D
 	isCapital: boolean
 	priority: number
-	x: number
-	y: number
-	halfSize: number
 }
 
 export function createSettlementFrustum(camera: THREE.Camera): THREE.Frustum {
@@ -31,6 +32,47 @@ export function createSettlementFrustum(camera: THREE.Camera): THREE.Frustum {
 			camera.projectionMatrix,
 			camera.matrixWorldInverse,
 		),
+	)
+}
+
+// Pixels per unit of world length: at the reference view, and at a marker's own distance.
+export function markerScreen({ camera, height }: MarkerScreenParams) {
+	if (camera instanceof THREE.OrthographicCamera) {
+		const reference = height / (camera.top - camera.bottom)
+		return { reference, actualAt: () => reference * camera.zoom }
+	}
+	const reference =
+		height /
+		(2 *
+			REFERENCE_GLOBE_DISTANCE *
+			Math.tan(THREE.MathUtils.degToRad(REFERENCE_GLOBE_FOV_DEG) / 2))
+	const perspective =
+		height /
+		(2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.zoom)
+	return { reference, actualAt: (distance: number) => perspective / distance }
+}
+
+// Markers grow more slowly than the map while zooming in.
+export function markerWorldRadius({
+	radius,
+	reference,
+	actual,
+}: MarkerWorldRadiusParams): number {
+	return (
+		radius / (reference * (actual / reference) ** SCREEN_SCALE_RESPONSIVENESS)
+	)
+}
+
+export function overlapsPlaced({
+	x,
+	y,
+	halfSize,
+	placed,
+}: OverlapsPlacedParams): boolean {
+	return placed.some(
+		(other) =>
+			(x - other.x) ** 2 + (y - other.y) ** 2 <
+			(halfSize + other.halfSize) ** 2,
 	)
 }
 
@@ -49,30 +91,19 @@ export function applySettlementMarkerCollisionCulling({
 	if (!group?.visible || width <= 0 || height <= 0) return
 	group.updateWorldMatrix(true, false)
 	cameraPosition.setFromMatrixPosition(camera.matrixWorld)
-	const isMap = camera instanceof THREE.OrthographicCamera
-	const reference = isMap
-		? height / (camera.top - camera.bottom)
-		: height /
-			(2 *
-				REFERENCE_GLOBE_DISTANCE *
-				Math.tan(THREE.MathUtils.degToRad(REFERENCE_GLOBE_FOV_DEG) / 2))
-	const perspectiveFactor = isMap
-		? 0
-		: height /
-			(2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.zoom)
+	const { reference, actualAt } = markerScreen({ camera, height })
 	const candidates: MarkerCandidate[] = []
 	for (const marker of group.children) {
 		marker.visible = true
 		const isCapital = Boolean(marker.userData.isCapital)
 		const radius = FIXED_PX_RADIUS * (isCapital ? CAPITAL_SCALE_MULTIPLIER : 1)
 		worldPosition.copy(marker.position).applyMatrix4(group.matrixWorld)
-		const actual = isMap
-			? reference * camera.zoom
-			: perspectiveFactor / worldPosition.distanceTo(cameraPosition)
 		const iconScale: number = marker.userData.iconScale ?? 1
-		const worldRadius =
-			(radius * iconScale) /
-			(reference * (actual / reference) ** SCREEN_SCALE_RESPONSIVENESS)
+		const worldRadius = markerWorldRadius({
+			radius: radius * iconScale,
+			reference,
+			actual: actualAt(worldPosition.distanceTo(cameraPosition)),
+		})
 		const id = markerKey(marker)
 		if (id !== undefined) rises.set(id, worldRadius * (1 - 1 / iconScale))
 		const sprite = marker instanceof THREE.Sprite
@@ -103,11 +134,7 @@ export function applySettlementMarkerCollisionCulling({
 	)
 	const placed: MarkerCandidate[] = []
 	for (const candidate of candidates) {
-		const visible = !placed.some((other) => {
-			const dx = candidate.x - other.x
-			const dy = candidate.y - other.y
-			return dx * dx + dy * dy < (candidate.halfSize + other.halfSize) ** 2
-		})
+		const visible = !overlapsPlaced({ ...candidate, placed })
 		candidate.object.visible = visible
 		const key = markerKey(candidate.object)
 		if (key !== undefined) visibility.set(key, visible)

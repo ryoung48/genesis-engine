@@ -188,7 +188,7 @@ export function createGenesisScene(
 	const {
 		rebuildSettlementOverlay,
 		rebuildEu4SettlementOverlay,
-		setSettlements,
+		setLocationSites,
 		setSettlementsVisible,
 		setEu4Settlements,
 		setEu4SettlementsVisible,
@@ -524,7 +524,7 @@ export function createGenesisScene(
 		setRiversVisible,
 		setRealmBorders,
 		setDisease,
-		setSettlements,
+		setLocationSites,
 		setSettlementsVisible,
 		setEu4Settlements,
 		setEu4SettlementsVisible,

@@ -1,13 +1,12 @@
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
+import { LOCATION_MARKERS } from "@/ui/genesis/renderer/location-markers"
 import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
 import {
 	buildGlobeRealSettlements,
-	buildGlobeSettlements,
 	buildMapRealSettlements,
-	buildMapSettlements,
 } from "@/ui/genesis/renderer/settlement-overlay"
-import type { SetSettlementsParams } from "@/ui/genesis/renderer/types"
+import type { LocationSiteSet } from "@/ui/genesis/shared/location-display/types"
 
 export interface SettlementsControllerDeps {
 	requestRender: () => void
@@ -18,8 +17,7 @@ export function createSettlementsController(
 	ctx: GenesisContext,
 	deps: SettlementsControllerDeps,
 ) {
-	let routeEndpoints: ReadonlySet<number> = new Set()
-	let capitalProvinces: ReadonlySet<number> = new Set()
+	let siteSet: LocationSiteSet | null = null
 	let rebuildQueued = false
 	function rebuildSettlementOverlay() {
 		if (rebuildQueued) return
@@ -35,41 +33,24 @@ export function createSettlementsController(
 		disposeGroup(ctx.scene, ctx.mapSettlements)
 		ctx.globeSettlements = null
 		ctx.mapSettlements = null
-		if (
-			!ctx.currentWorld?.provinces ||
-			!ctx.settlementLocations ||
-			!ctx.settlementUrbanPop ||
-			!ctx.settlementsVisible
-		) {
+		if (!siteSet || !ctx.settlementsVisible) {
 			deps.requestRender()
 			return
 		}
-		ctx.globeSettlements = buildGlobeSettlements({
-			world: ctx.currentWorld,
-			locations: ctx.settlementLocations,
-			urbanPop: ctx.settlementUrbanPop,
+		ctx.globeSettlements = LOCATION_MARKERS.globe({
+			set: siteSet,
+			parchment: ctx.parchmentVisible,
 			elevationVisible: ctx.elevationVisible,
-			routeEndpoints,
-			capitalProvinces,
 		})
-		ctx.mapSettlements = buildMapSettlements({
-			world: ctx.currentWorld,
-			locations: ctx.settlementLocations,
-			urbanPop: ctx.settlementUrbanPop,
-			routeEndpoints,
-			capitalProvinces,
+		ctx.mapSettlements = LOCATION_MARKERS.map({
+			set: siteSet,
+			parchment: ctx.parchmentVisible,
 			centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
-		if (ctx.parchmentVisible) {
-			SETTLEMENT_ICONS.apply(ctx.globeSettlements)
-			SETTLEMENT_ICONS.apply(ctx.mapSettlements)
-		}
-		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
-		if (ctx.mapSettlements) {
-			if (ctx.mapMesh) ctx.mapSettlements.position.copy(ctx.mapMesh.position)
-			ctx.scene.add(ctx.mapSettlements)
-		}
+		ctx.globeGroup.add(ctx.globeSettlements)
+		if (ctx.mapMesh) ctx.mapSettlements.position.copy(ctx.mapMesh.position)
+		ctx.scene.add(ctx.mapSettlements)
 		deps.updateOverlayVisibility()
 	}
 
@@ -119,39 +100,14 @@ export function createSettlementsController(
 		deps.updateOverlayVisibility()
 	}
 
-	function setSettlements(params: SetSettlementsParams) {
-		const { urbanPop } = params
-		routeEndpoints = params.routeEndpoints
-		capitalProvinces = params.capitalProvinces
-		if (
-			!urbanPop ||
-			!ctx.currentWorld?.provinces ||
-			!ctx.currentWorld.settlementRegions
-		) {
-			ctx.settlementUrbanPop = null
-			ctx.settlementLocations = null
-			rebuildSettlementOverlay()
-			return
-		}
-		ctx.settlementLocations = ctx.currentWorld.settlementRegions
-		ctx.settlementUrbanPop = urbanPop
-		ctx.settlementsDirty = false
+	function setLocationSites(set: LocationSiteSet | null) {
+		siteSet = set
 		rebuildSettlementOverlay()
 	}
 
 	function setSettlementsVisible(visible: boolean) {
 		if (ctx.settlementsVisible === visible) return
 		ctx.settlementsVisible = visible
-		if (
-			visible &&
-			ctx.settlementsDirty &&
-			ctx.settlementUrbanPop &&
-			ctx.currentWorld?.provinces &&
-			ctx.currentWorld.settlementRegions
-		) {
-			ctx.settlementLocations = ctx.currentWorld.settlementRegions
-			ctx.settlementsDirty = false
-		}
 		rebuildSettlementOverlay()
 	}
 
@@ -181,7 +137,7 @@ export function createSettlementsController(
 	return {
 		rebuildSettlementOverlay,
 		rebuildEu4SettlementOverlay,
-		setSettlements,
+		setLocationSites,
 		setSettlementsVisible,
 		setEu4Settlements,
 		setEu4SettlementsVisible,

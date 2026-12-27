@@ -33,6 +33,7 @@ import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
+import type { LocationSiteSet } from "@/ui/genesis/shared/location-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type {
 	NationMapMode,
@@ -365,6 +366,7 @@ export type GenesisSceneSyncInput = {
 	weatherBadges: MapBadge[] | null
 	pointBadges: MapBadge[] | null
 	showInfrastructure: boolean
+	locationSites: LocationSiteSet | null
 	showMigrationRoutes: boolean
 	showElevation: boolean
 	eu4GhslSettlements: Eu4GhslSettlementAsset | null

@@ -1,0 +1,42 @@
+import type { BorderRivals } from "@/model/history/location-types/rivalry/types"
+import type { RoadLandmarks } from "@/model/history/location-types/roads/types"
+import type {
+	LocationReason,
+	LocationTypesContext,
+} from "@/model/history/location-types/types"
+
+export interface PlaceStrongholdsParams {
+	context: LocationTypesContext
+}
+
+export interface StrongholdContext extends LocationTypesContext {
+	landmarks: RoadLandmarks
+	rivals: BorderRivals
+	districts: ReadonlySet<number>
+	fortLevel: number
+}
+
+export interface Claim {
+	location: number
+	reason: LocationReason
+	subject: number
+	site: number
+	strength: number
+	// Stands whatever its neighbours hold.
+	kept: boolean
+}
+
+export interface ProvinceClaimParams {
+	context: StrongholdContext
+	province: number
+}
+
+export interface LocationClaimParams extends ProvinceClaimParams {
+	location: number
+}
+
+export interface OutclaimedParams {
+	context: StrongholdContext
+	claims: (Claim | null)[]
+	province: number
+}

@@ -6,6 +6,7 @@ import type {
 	MapExportOptions,
 	MapExportVisibilityTarget,
 } from "@/ui/genesis/renderer/genesis-scene/types"
+import { LOCATION_MARKERS } from "@/ui/genesis/renderer/location-markers"
 import {
 	applyMapExportVisibility,
 	renderMapExportPng,
@@ -14,7 +15,10 @@ import {
 	settlementLabelsInView,
 	syncSettlementLabelsForExport,
 } from "@/ui/genesis/renderer/nation-label-overlay/settlement-labels"
-import { createSettlementFrustum } from "@/ui/genesis/renderer/nation-label-overlay/settlement-marker-collision"
+import {
+	applySettlementLabelCulling,
+	createSettlementFrustum,
+} from "@/ui/genesis/renderer/nation-label-overlay/settlement-marker-collision"
 import {
 	createPendingNationScriptTextureQueue,
 	processPendingNationScriptTextures,
@@ -184,10 +188,27 @@ export function createExportController(
 		const yieldToMainThread =
 			deps.mapExportDependencies.yieldToMainThread ??
 			(() => new Promise<void>((resolve) => window.setTimeout(resolve, 0)))
+		ctx.mapExportActive = true
 		try {
+			const frustum = createSettlementFrustum(exportCamera)
+			const visibility = new Map<string, boolean>()
+			const rises = new Map<string, number>()
+			LOCATION_MARKERS.cull({
+				group: ctx.mapSettlements,
+				viewport: { camera: exportCamera, frustum, width, height },
+				visibility,
+				rises,
+				pixelRatio: height / Math.max(1, ctx.canvas.clientHeight),
+			})
+			applySettlementLabelCulling({
+				group: ctx.mapSettlementLabels,
+				isGlobe: false,
+				visibility,
+				rises,
+			})
 			const labels = settlementLabelsInView({
 				group: ctx.mapSettlementLabels,
-				frustum: createSettlementFrustum(exportCamera),
+				frustum,
 			})
 			if (labels.length > 0) {
 				const textureQueue = (ctx.pendingSettlementScriptTextureQueue ??=
@@ -224,6 +245,7 @@ export function createExportController(
 				yieldToMainThread,
 			})
 		} finally {
+			ctx.mapExportActive = false
 			resumeClouds()
 			restoreVisibility()
 			if (shouldRecenterForExport) {

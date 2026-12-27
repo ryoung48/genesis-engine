@@ -18,6 +18,7 @@ import type { ColorForRawId } from "@/ui/genesis/political/eu4-nation-fill-overl
 import type { createCloudOverlay } from "@/ui/genesis/renderer/clouds/overlay"
 import type { CoastlineLineData } from "@/ui/genesis/renderer/coastline-overlay"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
+import type { LocationMarkerGroup } from "@/ui/genesis/renderer/location-markers/types"
 import type { MoonOrbitState } from "@/ui/genesis/renderer/moon-orbit-overlay"
 import type {
 	PendingNationScriptTextureQueue,
@@ -145,12 +146,11 @@ export interface GenesisContext {
 	diseaseOverlay: DiseaseOverlay | null
 
 	// overlay-controllers/settlements.ts's state.
-	globeSettlements: THREE.Group | null
-	mapSettlements: THREE.Group | null
-	settlementLocations: Int32Array | null
-	settlementUrbanPop: Float32Array | null
+	globeSettlements: LocationMarkerGroup | null
+	mapSettlements: LocationMarkerGroup | null
 	settlementsVisible: boolean
-	settlementsDirty: boolean
+	// Markers keep the places chosen for the exported picture while this is set.
+	mapExportActive: boolean
 	globeEu4Settlements: THREE.Group | null
 	mapEu4Settlements: THREE.Group | null
 	eu4SettlementLats: Float32Array | null

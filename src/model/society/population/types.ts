@@ -13,6 +13,13 @@ export interface ProvinceAreasKm2Params {
 	planetRadiusKm: number
 }
 
+export interface RegionHabitabilityParams {
+	climateZone: number
+	vegetation: number
+	topography: number
+	waterAccess: number
+}
+
 export interface ComputeProvinceHabitabilityParams {
 	provinces: GenesisProvinces
 	_landmarks: GenesisLandmarks

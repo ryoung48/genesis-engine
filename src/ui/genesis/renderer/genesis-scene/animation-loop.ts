@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { ARMY_BADGES } from "@/ui/genesis/renderer/army-badges"
 import { CLOUD_FRAME_MS } from "@/ui/genesis/renderer/clouds/overlay"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
+import { LOCATION_MARKERS } from "@/ui/genesis/renderer/location-markers"
 import { MAP_BADGES } from "@/ui/genesis/renderer/map-badges"
 import { updateGlobeLabelOrientations } from "@/ui/genesis/renderer/nation-label-overlay/orientation"
 import {
@@ -62,9 +63,11 @@ export function createAnimationLoopController(
 	const previousCameraPosition = new THREE.Vector3()
 	function updateSettlements({
 		camera,
-		markers,
+		sites,
+		realMarkers,
 		labels,
 	}: SettlementOverlayFrameParams): boolean {
+		if (ctx.mapExportActive) return false
 		const frustum = createSettlementFrustum(camera)
 		const viewport = {
 			camera,
@@ -74,13 +77,19 @@ export function createAnimationLoopController(
 		}
 		const visibility = new Map<string, boolean>()
 		const rises = new Map<string, number>()
-		for (const group of markers)
-			applySettlementMarkerCollisionCulling({
-				group,
-				viewport,
-				visibility,
-				rises,
-			})
+		LOCATION_MARKERS.cull({
+			group: sites,
+			viewport,
+			visibility,
+			rises,
+			pixelRatio: 1,
+		})
+		applySettlementMarkerCollisionCulling({
+			group: realMarkers,
+			viewport,
+			visibility,
+			rises,
+		})
 		applySettlementLabelCulling({
 			group: labels,
 			isGlobe: camera === ctx.camera,
@@ -221,7 +230,8 @@ export function createAnimationLoopController(
 				keepAnimating =
 					updateSettlements({
 						camera: ctx.mapCamera,
-						markers: [ctx.mapSettlements, ctx.mapEu4Settlements],
+						sites: ctx.mapSettlements,
+						realMarkers: ctx.mapEu4Settlements,
 						labels: ctx.mapSettlementLabels,
 					}) || keepAnimating
 				syncTradeRouteDetail(ctx.mapCamera)
@@ -306,7 +316,8 @@ export function createAnimationLoopController(
 			keepAnimating =
 				updateSettlements({
 					camera: ctx.camera,
-					markers: [ctx.globeSettlements, ctx.globeEu4Settlements],
+					sites: ctx.globeSettlements,
+					realMarkers: ctx.globeEu4Settlements,
 					labels: ctx.globeSettlementLabels,
 				}) || keepAnimating
 			updateGlobeLabelOrientations(

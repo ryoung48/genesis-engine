@@ -83,7 +83,6 @@ export function createOverlayAggregatorController(
 		ctx.mapRealmBorders = null
 		ctx.globeSettlements = null
 		ctx.mapSettlements = null
-		ctx.settlementsDirty = true
 		ctx.globeInfrastructure = null
 		ctx.mapInfrastructure = null
 		ctx.globeMigrationRoutes = null

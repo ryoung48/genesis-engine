@@ -87,6 +87,7 @@ import {
 	getBaseMapMode,
 } from "@/ui/genesis/shared/data-variant"
 import { HOLY_SITE_DISPLAY } from "@/ui/genesis/shared/holy-site-display"
+import { LOCATION_DISPLAY } from "@/ui/genesis/shared/location-display"
 import {
 	DEFAULT_MAP_MODE,
 	isEconomyMapMode,
@@ -1852,6 +1853,17 @@ export const GenesisView: React.FC<{
 		intervalMs: SCENE_REBUILD_THROTTLE_MS,
 		resetKey: world,
 	})
+	const locationDisplay = useMemo(
+		() =>
+			showInfrastructure && world && sceneFrame
+				? LOCATION_DISPLAY.of({ world, frame: sceneFrame })
+				: null,
+		[showInfrastructure, world, sceneFrame],
+	)
+	const locationSites = useMemo(
+		() => (locationDisplay ? LOCATION_DISPLAY.sites(locationDisplay) : null),
+		[locationDisplay],
+	)
 	const activeTitleBorderTiers = useMemo(
 		() =>
 			colorMode === "nations" && isTitlesNationMode(nationMode)
@@ -1917,6 +1929,7 @@ export const GenesisView: React.FC<{
 		weatherBadges,
 		pointBadges,
 		showInfrastructure,
+		locationSites,
 		showMigrationRoutes,
 		showElevation,
 		eu4GhslSettlements,

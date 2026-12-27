@@ -195,6 +195,18 @@ export const uiCoastWaves = {
 	maxGrowth: 4,
 } as const
 
+// Settlement and location markers on the ordinary map; widths are in hundredths of the icon.
+export const uiSettlementMarkers = {
+	colors: {
+		light: "#ffffff",
+		dark: "#000000",
+		muted: "#c9c9c9",
+		clear: "transparent",
+	},
+	lineWidth: 8,
+	wallWidth: 6,
+} as const
+
 export const uiParchment = {
 	land: "#bcb098",
 	highland: "#8d7b61",
@@ -222,6 +234,8 @@ export const uiParchment = {
 		haloWidth: 13,
 		/** Size against the plain dots, which are too small to hold a drawing. */
 		scale: { town: 2.5, capital: 2.5 },
+		// Size of a location's drawing against its plain marker.
+		siteScale: 1.8,
 	},
 	migration: {
 		early: "#4f2114",

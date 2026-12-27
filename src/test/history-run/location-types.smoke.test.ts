@@ -1,0 +1,64 @@
+import { expect, it } from "vitest"
+import { LOCATION_TYPES } from "@/model/history/location-types"
+import type { LocationType } from "@/model/history/location-types/types"
+import { HISTORY } from "@/model/history/record"
+import { PROVINCE_STATUS } from "@/model/history/record/status"
+import { STATE } from "@/model/history/sim/engine/state"
+import { TRANSLATOR } from "@/model/history/sim/record/translator"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import { ROAD_HISTORY_FIXTURE } from "@/test/history-run/road-history-fixture"
+import { LOCATION_DISPLAY } from "@/ui/genesis/shared/location-display"
+
+it("gives every barony one type that suits its land, people and realm", () => {
+	const { state, engine, world } = ROAD_HISTORY_FIXTURE.create()
+	const frame = HISTORY.frameAt({
+		state,
+		timeMs: TRANSLATOR.recordTime(engine.time + STATE.yearMs),
+	})
+	const display = LOCATION_DISPLAY.of({ world, frame })!
+	const { types, ground } = display
+	const { locations, provinces } = display.world
+	const byProvince = Array.from({ length: provinces.count }, () => ({
+		types: [] as LocationType[],
+		share: 0,
+	}))
+	for (let location = 0; location < locations.count; location++) {
+		if (locations.size[location] === 0) continue
+		const province = locations.locationProvince[location]
+		const { type } = LOCATION_TYPES.entryOf({ types, location })
+		byProvince[province].types.push(type)
+		byProvince[province].share += ground.ruralShare[location]
+		expect(locations.regionLocation[types.site[location]]).toBe(location)
+	}
+	const seen = new Set<LocationType>()
+	byProvince.forEach(({ types: found, share }, province) => {
+		if (found.length === 0) return
+		for (const type of found) seen.add(type)
+		expect(share).toBeCloseTo(1, 4)
+		const nation = frame.nations.get(frame.provinceNation[province])
+		const tribal =
+			GOVERNMENT_CATALOG.familyOf(nation?.government ?? null) === "tribal"
+		const count = (type: LocationType) =>
+			found.filter((other) => other === type).length
+		expect(count("town")).toBeLessThanOrEqual(1)
+		expect(count("castle")).toBeLessThanOrEqual(nation && !tribal ? 1 : 0)
+		expect(count("hold")).toBeLessThanOrEqual(nation && !tribal ? 0 : 1)
+		if (provinces.desolate[province])
+			expect(new Set(found)).toEqual(new Set(["wasteland"]))
+		else if (
+			frame.provinceStatus?.[province] === PROVINCE_STATUS.code.uninhabited
+		)
+			expect(new Set(found)).toEqual(new Set(["wild"]))
+	})
+	expect(seen).toEqual(
+		new Set([
+			"wasteland",
+			"wild",
+			"town",
+			"temple",
+			"castle",
+			"hold",
+			"village",
+		]),
+	)
+})

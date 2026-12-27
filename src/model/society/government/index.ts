@@ -253,6 +253,12 @@ function familyOfIndex(index: number): GovernmentFamily {
 	return entries[types[index]]?.family ?? "monarchy"
 }
 
+function familyOf(type: string | null): GovernmentFamily | null {
+	return type && Object.hasOwn(entries, type)
+		? entries[type as GovernmentType].family
+		: null
+}
+
 function systemOfIndex(index: number): SuccessionSystem {
 	return entries[types[index]]?.system ?? "single_heir"
 }
@@ -284,6 +290,7 @@ export const GOVERNMENT_CATALOG = {
 	types,
 	entries,
 	indexOf,
+	familyOf,
 	familyOfIndex,
 	systemOfIndex,
 	partitionsOfIndex,

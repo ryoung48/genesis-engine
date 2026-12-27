@@ -25,8 +25,10 @@ import type {
 import type { CloudDisplay } from "@/ui/genesis/renderer/clouds/types"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
+import type { LocationMarkerGroup } from "@/ui/genesis/renderer/location-markers/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
+import type { LocationSiteSet } from "@/ui/genesis/shared/location-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
@@ -409,7 +411,7 @@ export interface GenesisScene {
 	setCoastlineOverlayVisible(visible: boolean): void
 	setFullAmbient(enabled: boolean): void
 	focusOnProvince(provinceId: number, opts?: FocusOnProvinceOptions): void
-	setSettlements(params: SetSettlementsParams): void
+	setLocationSites(set: LocationSiteSet | null): void
 	setSettlementsVisible(visible: boolean): void
 	setEu4Settlements(
 		lats: Float32Array | null,
@@ -664,43 +666,14 @@ export interface BuildSelectedProvinceBorderMapParams {
 	}
 }
 
-export interface BuildGlobeSettlementsParams {
-	capitalProvinces: ReadonlySet<number>
-	world: SerializedGenesisWorld
-	locations: Int32Array
-	urbanPop: Float32Array
-	elevationVisible: boolean
-	routeEndpoints: ReadonlySet<number>
-}
-export interface SettlementExistsParams {
-	pop: number
-	leaderLevel: number
-	province: number
-	routeEndpoints: ReadonlySet<number>
-}
 export interface SetTerrainIconsParams {
 	source: TerrainIconSource | null
 	visible: boolean
 }
-export interface SetSettlementsParams {
-	capitalProvinces: ReadonlySet<number>
-	urbanPop: Float32Array | null
-	routeEndpoints: ReadonlySet<number>
-}
-
 export interface SettlementLabelData {
 	names: string[]
 	locations: Int32Array | null
 	provinceCounts: Uint32Array | null
-}
-export interface BuildMapSettlementsParams {
-	capitalProvinces: ReadonlySet<number>
-	routeEndpoints: ReadonlySet<number>
-	world: SerializedGenesisWorld
-	locations: Int32Array
-	urbanPop: Float32Array
-	centerLongitudeDeg: number
-	projectionLatitudeDeg: number
 }
 
 export interface EarthHistoryNationOverride {
@@ -737,6 +710,24 @@ export interface SettlementMarkerCullingParams {
 	visibility: Map<string, boolean>
 	rises: Map<string, number>
 }
+export interface PlacedMarker {
+	x: number
+	y: number
+	halfSize: number
+}
+export interface OverlapsPlacedParams extends PlacedMarker {
+	placed: readonly PlacedMarker[]
+}
+export interface MarkerScreenParams {
+	camera: SettlementViewport["camera"]
+	height: number
+}
+export interface MarkerWorldRadiusParams {
+	// Pixels at the reference view.
+	radius: number
+	reference: number
+	actual: number
+}
 export interface RaiseLabelParams {
 	label: THREE.Object3D
 	rise: number
@@ -753,7 +744,8 @@ export interface SettlementLabelViewportParams {
 }
 export interface SettlementOverlayFrameParams {
 	camera: SettlementViewport["camera"]
-	markers: (THREE.Group | null)[]
+	sites: LocationMarkerGroup | null
+	realMarkers: THREE.Group | null
 	labels: THREE.Group | null
 }
 export interface TradeRouteCorridorEdge {
