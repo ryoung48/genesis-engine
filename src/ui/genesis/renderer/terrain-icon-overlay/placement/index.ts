@@ -26,10 +26,12 @@ const EXTRA_COPY_SPACINGS = 1.6
 const CLUMP_REACH = 0.35
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
-/** Volcanoes settle first, then ranges, then marshes, then everything else. */
+/** Volcanoes settle first, then ranges, then dried lakes and marshes, then everything else. */
 const VOLCANO_PRIORITY = 8
 const RANGE_PRIORITY = 4
 const MARSH_PRIORITY = 1
+/** Dried lakes are small places, which the sand around them would fill first. */
+const DRIED_LAKE_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
@@ -43,6 +45,10 @@ function isRange(kind: number): boolean {
 
 function isVolcano(kind: number): boolean {
 	return TERRAIN_ICONS.kinds[kind] === "volcano"
+}
+
+function isDriedLake(kind: number): boolean {
+	return TERRAIN_ICONS.kinds[kind] === "cracks"
 }
 
 function isMarsh(kind: number): boolean {
@@ -66,6 +72,7 @@ function inkStrength(scale: number): number {
 function headStart({ sites, i }: HeadStartParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
+	if (isDriedLake(sites.kind[i])) return DRIED_LAKE_PRIORITY
 	const grove = GROVE_PRIORITY * sites.group[i]
 	return isMarsh(sites.kind[i]) ? MARSH_PRIORITY + grove : grove
 }

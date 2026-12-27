@@ -2,6 +2,7 @@ import { PASTA } from "@/model/climate/classification/pasta"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
 import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
+import { LAKES } from "@/model/geography/terrain/lakes"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons } from "@/ui/components/tokens"
@@ -49,6 +50,7 @@ const KINDS: readonly TerrainIconKind[] = [
 	"tundra",
 	"scrub",
 	"cactus",
+	"cracks",
 	"marsh",
 ]
 
@@ -263,6 +265,7 @@ const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
 	"Aha",
 	"Ahh",
 ])
+const PAN_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("salt_pans")
 const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
 const WETLAND_TOPOGRAPHY: ReadonlySet<number> = new Set([
 	EU5_TOPOGRAPHY_CATEGORIES.indexOf("wetlands"),
@@ -297,7 +300,7 @@ const DRIFTS: ClearingPattern["waves"] = [
 ]
 /** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
 const CLEARINGS: Record<
-	Exclude<IconCover, "mountain" | "volcano" | "hill" | "marsh">,
+	Exclude<IconCover, "mountain" | "volcano" | "hill" | "cracks" | "marsh">,
 	ClearingPattern
 > = {
 	forest: {
@@ -333,6 +336,7 @@ const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"tundra",
 	"scrub",
 	"stipple",
+	"cracks",
 	"marsh",
 ])
 const PATCH_SHARES = { single: 0.1, few: 0.25 }
@@ -355,6 +359,16 @@ function hasDunes({
 }: Pick<IconAtParams, "world" | "region">): boolean {
 	if (world.youngKind) return world.youngKind[region] === ROCKS.youngCode.erg
 	return world.eu5Topography?.[region] === DUNE_TOPOGRAPHY
+}
+
+function isDriedLake({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	return (
+		world.lakeKind[region] === LAKES.kindCode.pan ||
+		world.eu5Topography?.[region] === PAN_TOPOGRAPHY
+	)
 }
 
 function isMarsh({
@@ -388,6 +402,7 @@ function iconAt({
 	const oasis = world.oasis?.[region] ?? NO_OASIS
 	if (oasis !== NO_OASIS && PALM_OASIS_CLIMATES.has(climate))
 		return { kind: "palm", cover: "woodland" }
+	if (isDriedLake({ world, region })) return { kind: "cracks", cover: "cracks" }
 	const plants = CLIMATE_PLANTS[climate]
 	const wooded = plants !== null && WOODED_COVERS.has(plants.cover)
 	if (
@@ -527,6 +542,7 @@ function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 }
 
 function spacingFor({ kind, cover, group }: SpacingParams): number {
+	if (cover === "cracks") return uiTerrainIcons.cracksSpacingPx[group]
 	if (cover === "marsh") return uiTerrainIcons.marshSpacingPx[group]
 	if (PATCH_KINDS.has(kind)) return uiTerrainIcons.patchSpacingPx[group]
 	if (cover === "forest" || cover === "woodland")
@@ -574,6 +590,7 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 			wetland: groundwater
 				? { share: groundwater.wetlandShare, kind: groundwater.wetlandKind }
 				: null,
+			lakeKind: world.rivers.lakeKind,
 		},
 	}
 }
@@ -609,6 +626,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 				icon.cover !== "mountain" &&
 				icon.cover !== "volcano" &&
 				icon.cover !== "hill" &&
+				icon.cover !== "cracks" &&
 				icon.cover !== "marsh" &&
 				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
 			)
