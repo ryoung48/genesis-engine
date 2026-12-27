@@ -22,6 +22,10 @@ const CHANNEL = 4120
 const FAITH_RATE = 0.1
 const SPIRITUAL_RATE = 0.2
 const TRADITION_RATE = 0.35
+// Temples replace shrines from about 3000 BC and the first monasteries stand
+// from about 500 BC: the leading TL at those dates.
+const TEMPLE_LEVEL = 1.4
+const MONASTERY_LEVEL = 2.25
 const BUILDERS = new Set(
 	["fervent_temple_builders", "monastic_communities"].map((key) =>
 		TRADITION_CATALOG.entries.findIndex((entry) => entry.key === key),
@@ -54,12 +58,14 @@ function sacredProvinces({
 }
 
 function formOf({
-	context: { world },
+	context: { world, leadingLevel },
 	religion,
 	reason,
 }: SanctuaryFormParams): SanctuaryForm {
+	if (leadingLevel < TEMPLE_LEVEL) return "shrine"
 	if (religion < 0) return "temple"
 	if (world.religionTypes[religion] === ANIMISTIC) return "shrine"
+	if (leadingLevel < MONASTERY_LEVEL || reason === "holy_seat") return "temple"
 	const { religionTypes, religionFamilies, holySites, seed } = world
 	const monastic = RELIGION_DOCTRINE.takesVows({
 		doctrine: RELIGION_DOCTRINE.of({
@@ -70,7 +76,7 @@ function formOf({
 		}),
 		religion,
 	})
-	return monastic && reason !== "holy_seat" ? "monastery" : "temple"
+	return monastic ? "monastery" : "temple"
 }
 
 function devotion({ context, province }: DevotionParams): Devotion | null {

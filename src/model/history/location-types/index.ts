@@ -162,6 +162,7 @@ function assign(params: AssignLocationTypesParams): LocationTypes {
 	const context: LocationTypesContext = {
 		...params,
 		types,
+		leadingLevel: frame.provinceTechLevel.reduce((a, b) => (b > a ? b : a), 0),
 		members,
 		seats: provinceSeats({ frame, settlementRegions, leaderLevel }),
 		seatLocation: Int32Array.from(settlementRegions, (region) =>

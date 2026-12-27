@@ -1,6 +1,9 @@
 import { expect, it } from "vitest"
 import { LOCATION_TYPES } from "@/model/history/location-types"
-import type { LocationType } from "@/model/history/location-types/types"
+import type {
+	LocationForm,
+	LocationType,
+} from "@/model/history/location-types/types"
 import { HISTORY } from "@/model/history/record"
 import { PROVINCE_STATUS } from "@/model/history/record/status"
 import { STATE } from "@/model/history/sim/engine/state"
@@ -61,4 +64,40 @@ it("gives every barony one type that suits its land, people and realm", () => {
 			"village",
 		]),
 	)
+})
+
+it("raises shrines first, then temples, and monasteries last", () => {
+	const { state, engine, world } = ROAD_HISTORY_FIXTURE.create()
+	const frame = HISTORY.frameAt({
+		state,
+		timeMs: TRANSLATOR.recordTime(engine.time + STATE.yearMs),
+	})
+	const sanctuariesAt = (leadingLevel: number) => {
+		const { types } = LOCATION_DISPLAY.of({
+			world,
+			frame: {
+				...frame,
+				provinceTechLevel: frame.provinceTechLevel.map((level) =>
+					Math.min(level, leadingLevel),
+				),
+			},
+		})!
+		const forms = new Map<number, LocationForm>()
+		types.form.forEach((_, location) => {
+			const { type, form } = LOCATION_TYPES.entryOf({ types, location })
+			if (type === "temple") forms.set(location, form)
+		})
+		return forms
+	}
+	const early = sanctuariesAt(1.3)
+	const middle = sanctuariesAt(2.2)
+	const late = sanctuariesAt(2.3)
+	expect(new Set(early.values())).toEqual(new Set(["shrine"]))
+	expect(new Set(middle.values())).toContain("temple")
+	expect(new Set(middle.values())).not.toContain("monastery")
+	expect(new Set(late.values())).toContain("monastery")
+	expect([...middle.keys()]).toEqual([...early.keys()])
+	expect([...late.keys()]).toEqual([...early.keys()])
+	for (const [location, form] of late)
+		if (form !== "monastery") expect(middle.get(location)).toBe(form)
 })

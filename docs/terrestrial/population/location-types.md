@@ -24,7 +24,17 @@ A nation's capital that is too small to be a town becomes a castle, or a hold in
 
 **Why towns are thinned.** Most provinces of a developed nation hold a town: 44% of them in the most advanced quarter of nations at TL 3.15 and 74% at TL 7 (seed 14963991, nations of ten or more provinces). Marking all of them hides everything else. A town that loses to a larger neighbour keeps its people and takes the type that its surroundings call for.
 
-**Sanctuaries.** A share of settled provinces without a holy site get one: 10%, 20% with a spiritual ethos, and 35% in theocracies and in cultures with Fervent Temple Builders or Monastic Communities (hash channel 4120). It takes the seat when the seat is not a town, and otherwise the highest barony away from it. Animistic faiths raise shrines, faiths whose doctrine takes vows raise monasteries, and the rest raise temples; a religion's own seat is always a temple. A holy site among foragers stays wild. The shares are design choices.
+**Sanctuaries.** A share of settled provinces without a holy site get one: 10%, 20% with a spiritual ethos, and 35% in theocracies and in cultures with Fervent Temple Builders or Monastic Communities (hash channel 4120). It takes the seat when the seat is not a town, and otherwise the highest barony away from it. A holy site among foragers stays wild. The shares are design choices.
+
+What stands there follows the displayed date, read from the frame's highest province TL:
+
+| Leading TL | Date | Form |
+| ---: | --- | --- |
+| below 1.4 | before about 3000 BC | Shrines for every faith. |
+| 1.4 | from about 3000 BC | Temples, and shrines for Animistic faiths. |
+| 2.25 | from about 500 BC | Monasteries too, for faiths whose doctrine takes vows. A religion's own seat stays a temple. |
+
+The dates match TLs by the leader table in [tech levels](tech-levels.md). Only the form changes with them: the same places are sacred before and after.
 
 **Castles.** Each province puts forward its best barony: a front with a nation at war, then a road's highest point in the mountains, a road's crossing of a major river, a border with a nation that is not an ally, overlord, subject or guarantor, and a district seat. Among neighbours of one nation only the strongest claim stands. Capitals, seats and cultures with Castle Keepers, Fortified Strongholds or Fortress Mastery always keep theirs.
 
