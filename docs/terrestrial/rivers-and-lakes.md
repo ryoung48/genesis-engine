@@ -141,6 +141,16 @@ Three default worlds (seeds 14963991, 20251107, 77031), from `src/test/river-reg
 
 Against the same classifier on flows without the snowpack and lake regulation, drawn rivers gain 4 to 19 points of permanent, mostly from flood season (lakes evening out the large rivers), and streams lose 7 to 21 points of permanent to flood season (snowmelt peaks in small cold catchments). Terminal depressions change by a few (172 to 167 and 216 to 214 on the first two seeds), probably because reaches near and below freezing lose a different share of a year whose melt has moved. The rivers stage takes about 0.5 to 0.6 s on these worlds, against about 0.76 s before; routing now keeps each region's twelve months together.
 
+## Drawn course
+
+The simulation knows a river only as a chain of region centres, and Earth imports only as Natural Earth's simplified lines. `RIVER_COURSE.trace` (`src/ui/genesis/renderer/river-course`) turns each line into the course the globe and map draw. It changes the picture alone: river regions, lengths and flows stay as routed. The shapes are stylised, since real bends and islands are too small to show at the map's zooms.
+
+- **Joins.** A line's ends and every point it shares with another line stay in place, so tributaries still meet their river. Other points move halfway to the middle of their neighbours, which softens the zigzag between regions.
+- **Bends.** Each stretch between two joins is cut into a whole number of bends averaging 0.007 globe radii (45 km on an Earth-sized world), alternately swinging left and right. Their lengths and swings vary widely, so most reaches are gentle with a wide loop now and then. The swing shrinks as the river steepens, down to 0.3 of its size on level ground.
+- **Side channels.** On gentle ground (at least 0.45 of the level swing), a river above the lowest fifth of the drawn flow range, on a log scale, can split. A side channel leaves where one bend ends and rejoins one or three bends later, on the other side from the bend it leaves beside. It is drawn with 0.12 of the river's flow, so it is thinner, and keeps the river's regime. Channels can overlap, which makes braided reaches.
+
+The choices hash the line's index, so a world always draws the same rivers. The constants were set by eye on seed `v5tp7z` and the Amazon basin of the Earth import. Tracing runs once per world and is shared by the globe and the map.
+
 ## Constants
 
 | Constant | Value | Source or reason |

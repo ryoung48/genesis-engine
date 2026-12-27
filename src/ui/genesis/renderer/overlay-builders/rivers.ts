@@ -6,6 +6,8 @@ import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
 import type { RiverRegime } from "@/model/geography/terrain/rivers/regime/types"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/overlay-builders/shared"
+import { RIVER_COURSE } from "@/ui/genesis/renderer/river-course"
+import type { RiverCourse } from "@/ui/genesis/renderer/river-course/types"
 import type {
 	GenesisViewMode,
 	RiverBatch,
@@ -150,100 +152,16 @@ function createRiverBatcher(rivers: RiverData) {
 	return { append, build }
 }
 
-function buildRiverGroup(
-	rivers: RiverData,
-	canvas: HTMLCanvasElement,
-	riverMaterials: LineMaterial[],
-	toUnitPosition: (lonDeg: number, latDeg: number) => [number, number, number],
-	elevToRadius: (elev: number) => number,
-) {
-	const batcher = createRiverBatcher(rivers)
+// The globe and the map are rebuilt far more often than a world's rivers change
+const tracedCourses = new WeakMap<RiverData["lines"], RiverCourse[]>()
 
-	for (const polyline of rivers.lines) {
-		if (polyline.length < 2) continue
-		const flowValues = polyline.map(([, , flow]) => flow)
-		const elevValues = polyline.map(([, , , elev]) => elev)
-		const regimeValues = polyline.map(([, , , , regime]) => regime)
-		let positions: [number, number, number][]
-		let smoothFlows: number[]
-		let smoothRegimes: number[]
-
-		if (polyline.length >= 3) {
-			// Elevation is interpolated linearly across the original (un-
-			// smoothed) control points -- same technique as smoothFlows below
-			// -- rather than being baked into the 3D points before splining.
-			// A Catmull-Rom curve through fully-elevated points can overshoot
-			// past its control points' heights on tight bends, which floated
-			// rivers above the actual (lower, triangle-averaged) terrain
-			// surface between region centers once elevation was toggled on.
-			// Splining only the on-sphere shape and interpolating height
-			// separately keeps every point's radius within [min, max] of its
-			// two neighboring control points -- it can't overshoot.
-			const controlPoints = polyline.map(([lon, lat]) => {
-				const [x, y, z] = toUnitPosition(lon, lat)
-				return new THREE.Vector3(x, y, z)
-			})
-			const curve = new THREE.CatmullRomCurve3(
-				controlPoints,
-				false,
-				"catmullrom",
-				0.5,
-			)
-			const smoothPointCount = polyline.length * 3
-			const smoothed = curve.getPoints(smoothPointCount)
-			positions = smoothed.map((point, index) => {
-				const t = index / smoothPointCount
-				const step = t * (polyline.length - 1)
-				const lower = Math.floor(step)
-				const upper = Math.min(lower + 1, polyline.length - 1)
-				const elev =
-					elevValues[lower] +
-					(elevValues[upper] - elevValues[lower]) * (step - lower)
-				const radius = elevToRadius(elev)
-				const length =
-					Math.sqrt(
-						point.x * point.x + point.y * point.y + point.z * point.z,
-					) || 1
-				return [
-					(point.x / length) * radius,
-					(point.y / length) * radius,
-					(point.z / length) * radius,
-				]
-			})
-			smoothFlows = smoothed.map((_, index) => {
-				const t = index / smoothPointCount
-				const step = t * (polyline.length - 1)
-				const lower = Math.floor(step)
-				const upper = Math.min(lower + 1, polyline.length - 1)
-				return (
-					flowValues[lower] +
-					(flowValues[upper] - flowValues[lower]) * (step - lower)
-				)
-			})
-			smoothRegimes = smoothed.map(
-				(_, index) =>
-					regimeValues[
-						Math.round((index / smoothPointCount) * (polyline.length - 1))
-					],
-			)
-		} else {
-			positions = polyline.map(([lon, lat, , elev]) => {
-				const [x, y, z] = toUnitPosition(lon, lat)
-				const radius = elevToRadius(elev)
-				return [x * radius, y * radius, z * radius]
-			})
-			smoothFlows = flowValues
-			smoothRegimes = regimeValues
-		}
-
-		batcher.append({
-			positions,
-			flows: smoothFlows,
-			regimes: smoothRegimes,
-		})
+function coursesOf(rivers: RiverData): RiverCourse[] {
+	let courses = tracedCourses.get(rivers.lines)
+	if (!courses) {
+		courses = RIVER_COURSE.trace(rivers)
+		tracedCourses.set(rivers.lines, courses)
 	}
-
-	return batcher.build({ canvas, materials: riverMaterials })
+	return courses
 }
 
 export function buildGlobeRivers(
@@ -256,25 +174,23 @@ export function buildGlobeRivers(
 	elevationVisible: boolean,
 ) {
 	const lift = elevationVisible ? 0.003 : 0.0015
-	const group = buildRiverGroup(
-		rivers,
-		canvas,
-		globeRiverMaterials,
-		(lonDeg, latDeg) => {
-			const lon = THREE.MathUtils.degToRad(lonDeg)
-			const lat = THREE.MathUtils.degToRad(latDeg)
-			const cosLat = Math.cos(lat)
-			return [cosLat * Math.cos(lon), cosLat * Math.sin(lon), Math.sin(lat)]
-		},
-		(elev) => {
-			const elevationFactor = elevationVisible
-				? elev > 0
-					? elev * TERRAIN_ELEVATION_SCALE
-					: elev * TERRAIN_ELEVATION_SCALE * 0.3
-				: 0
-			return 1 + elevationFactor + lift
-		},
-	)
+	const batcher = createRiverBatcher(rivers)
+	for (const { points, flows, elevations, regimes } of coursesOf(rivers))
+		batcher.append({
+			positions: points.map(([x, y, z], index) => {
+				const elev = elevations[index]
+				const elevationFactor = elevationVisible
+					? elev > 0
+						? elev * TERRAIN_ELEVATION_SCALE
+						: elev * TERRAIN_ELEVATION_SCALE * 0.3
+					: 0
+				const radius = 1 + elevationFactor + lift
+				return [x * radius, y * radius, z * radius]
+			}),
+			flows,
+			regimes,
+		})
+	const group = batcher.build({ canvas, materials: globeRiverMaterials })
 	group.visible = riversVisible && viewMode === "globe"
 	for (const mat of globeRiverMaterials) riverMaterials.push(mat)
 	return group
@@ -326,71 +242,21 @@ export function buildMapRivers(
 		return segments.filter((s) => s.points.length >= 2)
 	}
 
-	for (const polyline of rivers.lines) {
-		if (polyline.length < 2) continue
-		const flowValues = polyline.map(([, , flow]) => flow)
-		const regimeValues = polyline.map(([, , , , regime]) => regime)
-
-		const lonLatPoints: [number, number, number][] = polyline.map(
-			([lon, lat]) => {
-				const [x, y] = projection.projectDegrees(lon, lat, 0.003)
-				return [x, y, 0.003]
-			},
-		)
-
+	for (const { points, flows, regimes } of coursesOf(rivers)) {
 		const segments = splitMapPoints({
-			points: lonLatPoints,
-			flows: flowValues,
-			regimes: regimeValues,
+			points: points.map(([x, y, z]) => {
+				const { lon, lat } = projection.projectCartesian(x, y, z)
+				return [...projection.projectRadians(lon, lat, 0.003)]
+			}),
+			flows,
+			regimes,
 		})
-
-		for (const segment of segments) {
-			if (segment.points.length >= 3) {
-				const controlPoints = segment.points.map(
-					([x, y, z]) => new THREE.Vector3(x, y, z),
-				)
-				const curve = new THREE.CatmullRomCurve3(
-					controlPoints,
-					false,
-					"catmullrom",
-					0.5,
-				)
-				const smoothPointCount = segment.points.length * 3
-				const smoothed = curve.getPoints(smoothPointCount)
-				const smoothPositions = smoothed.map(
-					(p) => [p.x, p.y, p.z] as [number, number, number],
-				)
-				const smoothFlows = smoothed.map((_, index) => {
-					const t = index / smoothPointCount
-					const step = t * (segment.points.length - 1)
-					const lower = Math.floor(step)
-					const upper = Math.min(lower + 1, segment.points.length - 1)
-					return (
-						segment.flows[lower] +
-						(segment.flows[upper] - segment.flows[lower]) * (step - lower)
-					)
-				})
-				const smoothRegimes = smoothed.map(
-					(_, index) =>
-						segment.regimes[
-							Math.round(
-								(index / smoothPointCount) * (segment.points.length - 1),
-							)
-						],
-				)
-				batcher.append({
-					positions: smoothPositions,
-					flows: smoothFlows,
-					regimes: smoothRegimes,
-				})
-			} else {
-				batcher.append({
-					positions: segment.points,
-					flows: segment.flows,
-					regimes: segment.regimes,
-				})
-			}
-		}
+		for (const segment of segments)
+			batcher.append({
+				positions: segment.points,
+				flows: segment.flows,
+				regimes: segment.regimes,
+			})
 	}
 
 	const group = batcher.build({ canvas, materials: mapRiverMaterials })
