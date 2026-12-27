@@ -389,7 +389,8 @@ export function createGenesisScene(
 		updateMapCameraFrustum()
 		renderer.setSize(w, h, false)
 		for (const mat of context.coastlineMaterials) mat.resolution.set(w, h)
-		for (const mat of context.riverMaterials) mat.resolution.set(w, h)
+		for (const rivers of [context.globeRivers, context.mapRivers])
+			if (rivers) rivers.material.uniforms.viewportHeight.value = h
 		for (const mat of context.pulseMaterials) mat.resolution.set(w, h)
 		for (const mat of context.infrastructureMaterials) mat.resolution.set(w, h)
 		for (const mat of context.nationBorderMaterials) mat.resolution.set(w, h)

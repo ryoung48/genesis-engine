@@ -141,6 +141,19 @@ Three default worlds (seeds 14963991, 20251107, 77031), from `src/test/river-reg
 
 Against the same classifier on flows without the snowpack and lake regulation, drawn rivers gain 4 to 19 points of permanent, mostly from flood season (lakes evening out the large rivers), and streams lose 7 to 21 points of permanent to flood season (snowmelt peaks in small cold catchments). Terminal depressions change by a few (172 to 167 and 216 to 214 on the first two seeds), probably because reaches near and below freezing lose a different share of a year whose melt has moved. The rivers stage takes about 0.5 to 0.6 s on these worlds, against about 0.76 s before; routing now keeps each region's twelve months together.
 
+## Drawn course
+
+The simulation knows a river only as a chain of region centres, and Earth imports only as Natural Earth's simplified lines. `RIVER_COURSE.trace` (`src/ui/genesis/renderer/river-course`) turns the lines into strips of water, which `overlay-builders/rivers.ts` draws on the globe and the map. It changes the picture alone: river regions, lengths and flows stay as routed. Lengths below are in river widths where they can be, since a bend looks right only against the width of its river.
+
+- **Width.** 0.0004 to 0.0019 globe radii (2.5 to 12 km on an Earth-sized world), by the river's place in the drawn flow range on a log scale, swelling and narrowing by up to 28% on the way. That is a few times too wide, so that width and bends show at the closest zooms. From far away the shader keeps each river at least 0.6 to 1.4 pixels wide, times up to 2 with zoom.
+- **One river from many pieces.** Pieces that meet end to end, as Earth's do, are joined first, the largest on each side continuing. A line that ends on the inside of another is its tributary: it is traced second, aimed at the nearest water of the bent river, and stops where it first reaches that water. Every river is one channel; parting them around islands was tried and dropped.
+- **Bends.** The line is smoothed, which removes the zigzag between regions, then swung left and right in bends of about 7.5 widths, 0.45 to 1.9 times that at random. Their swing shrinks as the river steepens, down to 0.3 of its size on level ground.
+- **Sand.** A pale strip under the water shows as a thin rim along the banks and a bar up to three quarters of a width wide inside each bend, in patches. It is left out in "Rivers by regime" and with Parchment on.
+
+On the globe with 3D relief, each point sits on the ground under it, weighed from the three nearest regions, since a bend can swing over ground higher than the river's own regions. This also corrects Earth's rivers, whose points carry heights in kilometres and not in the terrain's normalised elevation.
+
+The choices hash the river's index, so a world always draws the same rivers. The constants were set by eye on seed `v5tp7z` and the Amazon basin of the Earth import, against a map of the Amazon near the Japurá. Tracing runs once per world and is shared by the globe and the map.
+
 ## Constants
 
 | Constant | Value | Source or reason |

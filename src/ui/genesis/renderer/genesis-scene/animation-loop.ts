@@ -28,6 +28,8 @@ import { TRADE_FLOW_OVERLAY } from "@/ui/genesis/renderer/trade-flow-overlay"
 import { syncTradeRouteDetail } from "@/ui/genesis/renderer/trade-route-overlay"
 import type { SettlementOverlayFrameParams } from "@/ui/genesis/renderer/types"
 
+// Past this the river's own width on the ground takes over
+const MAX_RIVER_PIXEL_SCALE = 2
 const LABEL_CULLING_ENABLED = true
 const MAP_DASH_DENSE_ZOOM = 20
 const GLOBE_DASH_DENSE_DISTANCE = 1.1
@@ -202,12 +204,11 @@ export function createAnimationLoopController(
 							ctx.mapCamera.zoom >= MAP_DASH_DENSE_ZOOM ? DENSE_DASH_SCALE : 1
 					}
 				}
-				if (ctx.mapRiverMaterials.length > 0) {
-					const zoomScale = Math.sqrt(ctx.mapCamera.zoom)
-					for (const mat of ctx.mapRiverMaterials) {
-						mat.linewidth = mat.userData.baseWidth * zoomScale
-					}
-				}
+				if (ctx.mapRivers)
+					ctx.mapRivers.material.uniforms.pixelScale.value = Math.min(
+						MAX_RIVER_PIXEL_SCALE,
+						Math.sqrt(ctx.mapCamera.zoom),
+					)
 				if (ctx.nationBorderMaterials.length > 0) {
 					const zoomScale = Math.pow(ctx.mapCamera.zoom, 0.3)
 					for (const mat of ctx.nationBorderMaterials) {
@@ -242,13 +243,11 @@ export function createAnimationLoopController(
 				return keepAnimating
 			}
 
-			if (ctx.globeRiverMaterials.length > 0) {
-				const dist = ctx.camera.position.length()
-				const zoomScale = 3 / dist
-				for (const mat of ctx.globeRiverMaterials) {
-					mat.linewidth = mat.userData.baseWidth * zoomScale
-				}
-			}
+			if (ctx.globeRivers)
+				ctx.globeRivers.material.uniforms.pixelScale.value = Math.min(
+					MAX_RIVER_PIXEL_SCALE,
+					3 / ctx.camera.position.length(),
+				)
 			if (ctx.nationBorderMaterials.length > 0) {
 				const dist = ctx.camera.position.length()
 				const zoomScale = Math.pow(3 / dist, 0.3)
