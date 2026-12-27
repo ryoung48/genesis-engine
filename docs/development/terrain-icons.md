@@ -1,6 +1,6 @@
 # Terrain icons
 
-**Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, dunes and plants over the land, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
+**Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, dunes, marshes and plants over the land, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
 
 ## Coast waves
 
@@ -17,9 +17,10 @@ The same switch draws short, slightly wavy pen strokes on the sea along every oc
 1. An active volcano: a smoking cone (see [Volcanoes](#volcanoes)).
 2. Mountain topography: a mountain, or a snowy peak in tundra, cold barren and ice climates.
 3. An oasis in a warm or hot desert or semidesert: a palm.
-4. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
-5. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
-6. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
+4. Marsh: reeds over short water lines (see [Marshes](#marshes)). In forest and woodland climates half of the marsh regions keep their trees.
+5. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
+6. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
+7. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
 
 | Pasta climates | Main plant | Mixed in | Cover |
 |---|---|---|---|
@@ -63,11 +64,17 @@ Large towns stand among faint fields: ragged quilts of small plots, ploughed in 
 
 - A town has fields from 10,000 townspeople. Generated worlds read the urban population of each province; Earth reads its historical town sizes.
 - Fields reach about 60 km (on a planet the size of Earth) around the smallest such town, and a little farther for each doubling of its people, up to seven. They thin out toward the edge. Only whole doublings count, so a slowly growing town does not redraw its fields all the time.
-- Fields spread from region to region and stop at water and mountains. Tundra and ice have none. Deserts, semideserts and parch have them only along a drawn river or at an oasis.
+- Fields spread from region to region and stop at water and mountains. Marshes, tundra and ice have none. Deserts, semideserts and parch have them only along a drawn river or at an oasis.
 
 The population limit, the distances and the look are artistic choices, not data. They show where people live, not how much land is farmed.
 
 Fields go through the same layout as the icons, but in a second pass of their own, so a change of towns never moves an icon. A field waits until it fits within its town's reach. The pass also works out at which icon sizes a field covers each plant (`clearance/`), and the shader leaves the plant out at those sizes. Mountains, hills and dunes stay.
+
+## Marshes
+
+Generated worlds draw marsh on every region of marsh topography, where at least a third of the land is wet. Wetlands along rivers and shores (floodplain, mangrove, coastal and inland salt marsh) are narrow, so there 15% is enough. Earth has no groundwater layer and reads the `wetlands` topography categories instead.
+
+Marshes are drawn as patches like grass, but closer together, with no clearings and in the darker plant ink. They are laid out after the mountains and before the forests, which would otherwise fill the small wet spots first.
 
 ## Volcanoes
 

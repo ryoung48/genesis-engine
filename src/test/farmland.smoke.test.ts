@@ -53,6 +53,7 @@ function source(): TerrainIconSource {
 			volcanism: { volcanoes: new Int32Array() },
 			oasis: null,
 			river: new Uint8Array(COUNT),
+			wetland: null,
 		},
 	}
 }

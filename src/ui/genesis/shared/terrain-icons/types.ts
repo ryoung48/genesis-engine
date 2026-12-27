@@ -14,7 +14,13 @@ type TreeIconKind =
 	| "cypress"
 	| "snag"
 
-type GroundIconKind = "grass" | "tundra" | "scrub" | "cactus" | "stipple"
+type GroundIconKind =
+	| "grass"
+	| "tundra"
+	| "scrub"
+	| "cactus"
+	| "stipple"
+	| "marsh"
 
 type CultivatedIconKind = "field"
 
@@ -80,6 +86,7 @@ export type TerrainIconWorld = Pick<
 	oasis: Uint8Array | null
 	/** Regions a drawn river runs through. */
 	river: Uint8Array
+	wetland: { share: Float32Array; kind: Uint8Array } | null
 }
 
 export interface TerrainIconSource {
@@ -139,6 +146,11 @@ export interface ClearingPattern {
 export interface InClearingParams {
 	xyz: ScatteredPoint["xyz"]
 	pattern: ClearingPattern
+}
+
+export interface DistancesParams {
+	mesh: TerrainIconWorld["mesh"]
+	isSource: (region: number) => boolean
 }
 
 export interface RanksParams {
