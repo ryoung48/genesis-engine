@@ -17,6 +17,8 @@ export interface LocationWikiData {
 	onFocus: () => void
 	why: string
 	population: number
+	// Who is there where nobody is counted.
+	keepers: string
 	religions: LocationFollowers[]
 	cultures: LocationFollowers[]
 	land: StatEntry[]

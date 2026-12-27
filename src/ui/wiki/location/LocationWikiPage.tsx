@@ -65,7 +65,7 @@ export function LocationWikiPage({ location }: LocationWikiPageProps) {
 				<p className={uiTokens.wiki.body}>
 					{location.population > 0
 						? location.population.toLocaleString()
-						: "Nobody lives here"}
+						: location.keepers}
 				</p>
 			</WikiSection>
 			{location.population > 0 ? (

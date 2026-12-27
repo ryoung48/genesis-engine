@@ -1,5 +1,6 @@
 import { LOCATION_TYPES } from "@/model/history/location-types"
 import { LOCATION_PEOPLE } from "@/model/history/location-types/people"
+import type { LocationType } from "@/model/history/location-types/types"
 import { GOODS } from "@/model/society/economy/goods"
 import { getProvinceAreaKm2 } from "@/ui/genesis/shared/population-density"
 import { LAND_STATS } from "@/ui/genesis/wiki-bridge/land"
@@ -15,6 +16,12 @@ import type {
 	LocationWikiData,
 } from "@/ui/wiki/location/types"
 import type { ProvinceWikiLink } from "@/ui/wiki/province/types"
+
+const KEEPERS: Partial<Record<LocationType, string>> = {
+	castle: "Only its garrison",
+	tribal: "Only its warriors",
+	temple: "Only its clergy",
+}
 
 function name({
 	display: { world },
@@ -90,7 +97,7 @@ function describe({
 	const { locations, provinces } = display.world
 	const province = locations.locationProvince[location]
 	const region = types.site[location]
-	const { form, label } = LOCATION_TYPES.entryOf({ types, location })
+	const { form, type, label } = LOCATION_TYPES.entryOf({ types, location })
 	const reason = LOCATION_TYPES.reasonOf({ types, location })
 	const nation = frame.nations.get(frame.provinceNation[province])
 	const culture = frame.provinceCulture[province]
@@ -141,6 +148,7 @@ function describe({
 			},
 		}),
 		population,
+		keepers: KEEPERS[type] ?? "Nobody lives here",
 		religions: inhabited
 			? followers({
 					rows: frame.religions,
