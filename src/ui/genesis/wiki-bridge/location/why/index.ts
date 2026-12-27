@@ -12,6 +12,7 @@ const LINES: Record<LocationReason, (params: LocationWhyParams) => string> = {
 	emptied: () => "Everyone here has moved to the town of the province",
 	capital: ({ subject, names }) => `The capital of ${names.nation(subject)}`,
 	metropolis: () => "Grew into a metropolis of more than 100,000 townspeople",
+	market: () => "The market center that the towns around trade through",
 	largest_town: ({ nation, names }) =>
 		nation >= 0
 			? `The largest town in this part of ${names.nation(nation)}`
@@ -35,6 +36,7 @@ const LINES: Record<LocationReason, (params: LocationWhyParams) => string> = {
 		`Guards the border with ${names.nation(subject)}`,
 	district: () => "The seat of its district",
 	old_town: () => "Protects a market town that larger neighbors outgrew",
+	lordship: () => "The seat of the lord of the land around",
 	castle_culture: ({ subject, names }) =>
 		`Built by the ${names.culture(subject)}, who hold their land from strongholds`,
 	tribe: ({ subject, names }) => `Home to a clan of ${names.nation(subject)}`,
