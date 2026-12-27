@@ -1,3 +1,4 @@
+import { Delaunay } from "d3-delaunay"
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
@@ -64,6 +65,8 @@ const PATCH_GAP = {
 	stipple: 1.5,
 	marsh: 1.15,
 }
+/** How far a mud plate strays from its even row, in plate widths. */
+const PLATE_JITTER = 0.8
 const PATCH_TRIES = 1200
 /** Height in a tile of the spot that lies on the map position. */
 const GROUND_LINE = 0.7
@@ -391,6 +394,7 @@ const GLYPHS: Record<DrawnKind, readonly Glyph[]> = {
 		[line("M30 86Q28 66 50 64Q70 66 70 86")],
 		[line("M38 86L34 68M54 86L60 66")],
 	],
+	cracks: [],
 	cactus: [
 		[
 			outlined(
@@ -471,6 +475,38 @@ function patch({ kind, group, roll }: PatchParams): PenPoint[] {
 	return marks.sort((a, b) => a[1] - b[1])
 }
 
+/** Cracks between plates of dry mud, as paths in glyph units, missing here and there toward the edge of the patch. */
+function cracks({ group, roll }: Omit<PatchParams, "kind">): string[] {
+	const reach = PATCH_REACH[group] * style.patchWidth.cracks
+	const rows = Math.ceil(reach) + 1
+	const steps = Array.from({ length: 2 * rows + 1 }, (_, k) => k - rows)
+	const jitter = () => PLATE_JITTER * (roll() - 0.5)
+	const plates = steps.flatMap((y) =>
+		steps.map((x): [number, number] => [
+			x + (y % 2 ? 0.5 : 0) + jitter(),
+			y + jitter(),
+		]),
+	)
+	const { circumcenters, delaunay } = Delaunay.from(plates).voronoi([
+		-2 * rows,
+		-2 * rows,
+		2 * rows,
+		2 * rows,
+	])
+	const corner = (edge: number): PenPoint => {
+		const triangle = 2 * Math.floor(edge / 3)
+		return [circumcenters[triangle], circumcenters[triangle + 1]]
+	}
+	const point = ([x, y]: PenPoint) =>
+		`${x * UNITS} ${y * PATCH_FLATTENING * UNITS}`
+	return Array.from(delaunay.halfedges).flatMap((other, edge) => {
+		if (other < edge) return []
+		const [from, to] = [corner(edge), corner(other)]
+		const out = Math.hypot(from[0] + to[0], from[1] + to[1]) / (2 * reach)
+		return roll() > out ** 3 ? [`M${point(from)}L${point(to)}`] : []
+	})
+}
+
 function inkFor(kind: TerrainIconKind) {
 	if (isRelief(kind)) return style.relief
 	if (kind === "marsh") return style.plant
@@ -548,9 +584,16 @@ function drawTile({ context, kind, row, column }: DrawTileParams): void {
 		draw({ context, kind, glyph: glyphs[column % glyphs.length], pen: roll })
 	} else {
 		const glyphs = GLYPHS[kind]
+		const plantPx = style.tilePx / plantsAcross(kind)
+		if (kind === "cracks") {
+			place(style.tilePx * 0.5, style.tilePx * 0.5, plantPx / UNITS)
+			const glyph = cracks({ group, roll }).map(line)
+			draw({ context, kind, glyph, pen: roll })
+			context.restore()
+			return
+		}
 		const [fewest, most] = GROUP_PLANTS[group]
 		const count = Math.round(fewest + (most - fewest) * roll())
-		const plantPx = style.tilePx / plantsAcross(kind)
 		const plants = isPatch(kind)
 			? patch({ kind, group, roll }).map(([x, y]) => [
 					x * plantsAcross(kind),

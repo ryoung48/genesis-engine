@@ -20,6 +20,7 @@ type GroundIconKind =
 	| "scrub"
 	| "cactus"
 	| "stipple"
+	| "cracks"
 	| "marsh"
 
 type CultivatedIconKind = "field"
@@ -86,6 +87,7 @@ export type TerrainIconWorld = Pick<
 	oasis: Uint8Array | null
 	/** Regions a drawn river runs through. */
 	river: Uint8Array
+	lakeKind: Uint8Array
 	wetland: { share: Float32Array; kind: Uint8Array } | null
 }
 

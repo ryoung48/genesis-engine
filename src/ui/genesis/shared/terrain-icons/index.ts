@@ -2,6 +2,7 @@ import { PASTA } from "@/model/climate/classification/pasta"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
 import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
+import { LAKES } from "@/model/geography/terrain/lakes"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons } from "@/ui/components/tokens"
@@ -51,6 +52,7 @@ const KINDS: readonly TerrainIconKind[] = [
 	"scrub",
 	"cactus",
 	"field",
+	"cracks",
 	"marsh",
 ]
 
@@ -272,6 +274,7 @@ const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
 	"Aha",
 	"Ahh",
 ])
+const PAN_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("salt_pans")
 const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
 const WETLAND_TOPOGRAPHY: ReadonlySet<number> = new Set([
 	EU5_TOPOGRAPHY_CATEGORIES.indexOf("wetlands"),
@@ -306,7 +309,7 @@ const DRIFTS: ClearingPattern["waves"] = [
 ]
 /** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
 const CLEARINGS: Record<
-	Exclude<IconCover, "mountain" | "volcano" | "hill" | "marsh">,
+	Exclude<IconCover, "mountain" | "volcano" | "hill" | "cracks" | "marsh">,
 	ClearingPattern
 > = {
 	forest: {
@@ -342,6 +345,7 @@ const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"tundra",
 	"scrub",
 	"stipple",
+	"cracks",
 	"marsh",
 ])
 const PATCH_SHARES = { single: 0.1, few: 0.25 }
@@ -370,13 +374,14 @@ function climates({ world, observed }: TerrainIconSource): Uint8Array {
 	return (observed ? world.realPastaClimate : undefined) ?? world.pastaClimate
 }
 
-/** Whether crops could grow in a region: no mountains, marsh, tundra or ice, and dry land only beside water. */
+/** Whether crops could grow in a region: no mountains, marsh, dried lake, tundra or ice, and dry land only beside water. */
 function farmable({ source, region }: FarmableParams): boolean {
 	const { world } = source
 	if (
 		!world.isLand[region] ||
 		world.topography[region] === CLASSIFICATION.topoMountain ||
-		world.topography[region] === CLASSIFICATION.topoMarsh
+		world.topography[region] === CLASSIFICATION.topoMarsh ||
+		isDriedLake({ world, region })
 	)
 		return false
 	const plants = CLIMATE_PLANTS[PASTA.pastaLabels[climates(source)[region]]]
@@ -384,6 +389,16 @@ function farmable({ source, region }: FarmableParams): boolean {
 	const oasis = world.oasis?.[region] ?? NO_OASIS
 	return (
 		!DRY_PLANTS.has(plants) || world.river[region] === 1 || oasis !== NO_OASIS
+	)
+}
+
+function isDriedLake({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	return (
+		world.lakeKind[region] === LAKES.kindCode.pan ||
+		world.eu5Topography?.[region] === PAN_TOPOGRAPHY
 	)
 }
 
@@ -418,6 +433,7 @@ function iconAt({
 	const oasis = world.oasis?.[region] ?? NO_OASIS
 	if (oasis !== NO_OASIS && PALM_OASIS_CLIMATES.has(climate))
 		return { kind: "palm", cover: "woodland" }
+	if (isDriedLake({ world, region })) return { kind: "cracks", cover: "cracks" }
 	const plants = CLIMATE_PLANTS[climate]
 	const wooded = plants !== null && WOODED_COVERS.has(plants.cover)
 	if (
@@ -557,6 +573,7 @@ function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 }
 
 function spacingFor({ kind, cover, group }: SpacingParams): number {
+	if (cover === "cracks") return uiTerrainIcons.cracksSpacingPx[group]
 	if (cover === "marsh") return uiTerrainIcons.marshSpacingPx[group]
 	if (PATCH_KINDS.has(kind)) return uiTerrainIcons.patchSpacingPx[group]
 	if (cover === "forest" || cover === "woodland")
@@ -613,6 +630,7 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 			wetland: groundwater
 				? { share: groundwater.wetlandShare, kind: groundwater.wetlandKind }
 				: null,
+			lakeKind: world.rivers.lakeKind,
 		},
 	}
 }
@@ -647,6 +665,7 @@ function build(source: TerrainIconSource): TerrainIconSites {
 				icon.cover !== "mountain" &&
 				icon.cover !== "volcano" &&
 				icon.cover !== "hill" &&
+				icon.cover !== "cracks" &&
 				icon.cover !== "marsh" &&
 				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
 			)

@@ -54,6 +54,7 @@ function source(): TerrainIconSource {
 			oasis: null,
 			river: new Uint8Array(COUNT),
 			wetland: null,
+			lakeKind: new Uint8Array(COUNT),
 		},
 	}
 }
