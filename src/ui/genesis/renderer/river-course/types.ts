@@ -28,7 +28,6 @@ export interface RiverCourse {
 	/** Full width of the water, in radians */
 	widths: number[]
 	sizes: number[]
-	flatness: number[]
 	elevations: number[]
 	regimes: number[]
 }
@@ -61,8 +60,6 @@ export interface RiverBend {
 	swing: number
 	/** How far the bend leans down the river, as a share of its swing */
 	lean: number
-	/** 1 on level ground, falling towards 0 as the river steepens */
-	flatness: number
 }
 
 export interface CourseParams {
@@ -81,40 +78,6 @@ export interface BendsParams extends CourseParams {
 export interface InterpolateParams {
 	values: number[]
 	at: number
-}
-
-export interface ReachParams {
-	course: RiverCourse
-	from: number
-	to: number
-}
-
-export interface ReachEndParams {
-	course: RiverCourse
-	from: number
-	length: number
-}
-
-export interface ArmParams {
-	reach: RiverCourse
-	/** How far the arm eases to the left of the river, in radians */
-	offset: number
-	/** Width of the arm at both ends and in the middle, against the whole river's */
-	end: number
-	width: number
-}
-
-export interface PartParams {
-	reach: RiverCourse
-	seed: number
-	salt: number
-	depth: number
-}
-
-export interface PartedParams {
-	course: RiverCourse
-	seed: number
-	depth: number
 }
 
 export interface BetweenParams {
@@ -136,9 +99,26 @@ export interface StrandParams {
 }
 
 export interface MeetingParams {
-	strands: RiverStrand[]
+	river: RiverStrand
 	/** Where the shared vertex was before the river was bent */
 	vertex: Vec3
 	/** The next vertex of the river that joins or leaves here */
 	from: Vec3
+}
+
+export interface GapParams {
+	river: RiverStrand
+	point: Vec3
+}
+
+export interface EntryParams {
+	river: RiverStrand
+	points: Vec3[]
+}
+
+export interface TrimParams {
+	course: RiverCourse
+	/** The rivers this one leaves and enters, where it has them */
+	upstream: RiverStrand | null
+	downstream: RiverStrand | null
 }

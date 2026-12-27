@@ -21,10 +21,6 @@ const distance = (a: Vec3, b: Vec3) =>
 const length = ({ points }: RiverStrand) =>
 	points.slice(1).reduce((sum, point, i) => sum + distance(points[i], point), 0)
 
-const ends = ({ points }: RiverStrand) => [points[0], points[points.length - 1]]
-
-const same = (a: Vec3, b: Vec3) => distance(a, b) < 1e-9
-
 const widest = ({ halfWidths }: RiverStrand) => 2 * Math.max(...halfWidths)
 
 it("winds more over level ground than down a steep valley", () => {
@@ -43,9 +39,9 @@ it("keeps a large river's bends near its own regions", () => {
 
 it("draws larger rivers wider, with sand beyond the water", () => {
 	const [small] = trace(lineOf(SMALL, 0))
-	const strands = trace(lineOf(LARGE, 0))
-	expect(Math.max(...strands.map(widest))).toBeGreaterThan(3 * widest(small))
-	for (const strand of strands)
+	const [large] = trace(lineOf(LARGE, 0))
+	expect(widest(large)).toBeGreaterThan(3 * widest(small))
+	for (const strand of [small, large])
 		strand.halfWidths.forEach((half, i) => {
 			expect(half).toBeGreaterThan(0)
 			expect(strand.sandLeft[i]).toBeGreaterThanOrEqual(half)
@@ -53,32 +49,14 @@ it("draws larger rivers wider, with sand beyond the water", () => {
 		})
 })
 
-it("parts around islands and closes again without a gap", () => {
-	const strands = trace(lineOf(LARGE, 0))
-	expect(strands.length).toBeGreaterThan(3)
-	const loose = strands.flatMap((strand) =>
-		ends(strand).filter(
-			(end) =>
-				!strands.some(
-					(other) =>
-						other !== strand &&
-						other.points.some(
-							(point, i) => distance(point, end) < other.halfWidths[i],
-						),
-				),
-		),
-	)
-	expect(loose).toHaveLength(2)
+it("draws every river as one channel", () => {
+	const strands = trace(lineOf(LARGE, 0), lineOf(SMALL, 0.025))
+	expect(strands).toHaveLength(2)
 	for (const { points } of strands)
 		expect(points.flat().every(Number.isFinite)).toBe(true)
 })
 
-it("keeps small rivers and steep rivers in one channel", () => {
-	expect(trace(lineOf(SMALL, 0))).toHaveLength(1)
-	expect(trace(lineOf(LARGE, 0.2))).toHaveLength(1)
-})
-
-it("ends a tributary in the water of its river", () => {
+it("ends a tributary where it first reaches the water of its river", () => {
 	const main = lineOf(LARGE, 0)
 	const join = main[20]
 	const tributary: RiverVertex[] = [
@@ -87,13 +65,15 @@ it("ends a tributary in the water of its river", () => {
 		[join[0], 0.45, SMALL, 0.5, 1],
 		join,
 	]
-	const river = trace(main)
+	const [river] = trace(main)
 	const [branch] = trace(main, tributary)
 	expect(widest(branch)).toBeLessThan(0.001)
-	const mouth = branch.points[branch.points.length - 1]
-	expect(
-		river.some(({ points }) => points.some((point) => same(point, mouth))),
-	).toBe(true)
+	const inRiver = branch.points.map((point) =>
+		river.points.some(
+			(other, i) => distance(other, point) < river.halfWidths[i],
+		),
+	)
+	expect(inRiver.indexOf(true)).toBe(branch.points.length - 1)
 })
 
 it("runs pieces that meet end to end as one river", () => {

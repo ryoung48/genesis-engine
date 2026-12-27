@@ -5,29 +5,27 @@ import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3, Vec3Pair } from "@/model/shared/math/vec3/types"
 import { HASH } from "@/model/shared/random/hash"
 import type {
-	ArmParams,
 	BendsParams,
 	BetweenParams,
 	CourseParams,
+	EntryParams,
+	GapParams,
 	InterpolateParams,
 	MeetingParams,
-	PartedParams,
-	PartParams,
 	PathSample,
 	PathSampleParams,
-	ReachEndParams,
-	ReachParams,
 	RiverBend,
 	RiverCourse,
 	RiverCourseParams,
 	RiverPath,
 	RiverStrand,
 	StrandParams,
+	TrimParams,
 	WaveParams,
 } from "@/ui/genesis/renderer/river-course/types"
 
 // Lengths are in globe radii. The largest river is about 12 km wide on an Earth-sized world, a few times too wide, so
-// that its width, bends and islands show at the map's closest zooms
+// that its width and bends show at the map's closest zooms
 const WIDTHS = { min: 0.0004, max: 0.0019 }
 // Bend length against river width. Meander length grows in step with width, at 7 to 11 widths for a full wave (Leopold
 // and Wolman 1960). One bend is half a wave, so these are about twice as long, nearer the Amazon's long bends
@@ -51,22 +49,6 @@ const MIN_FLATNESS = 0.3
 const SWELL = 0.28
 const SWELL_LENGTH = 14
 
-// Islands are measured in river widths
-const ISLAND_LENGTHS = { min: 4, max: 13 }
-const ISLAND_GAPS = { min: 1, max: 26, skew: 1.3 }
-const ISLAND_ROOM = { min: 0.95, max: 2 }
-const ISLAND_ROOM_SHARE = 0.36
-const NARROW_ARMS = { min: 0.2, max: 0.6 }
-const WIDE_ARMS = { min: 0.75, max: 0.95 }
-const ISLAND_MIN_FLATNESS = 0.4
-const ISLAND_MIN_SIZE = 0.2
-const MIN_ISLAND_STEPS = 6
-// Pieces of a river overlap by this many points, which hides the seams between them
-const OVERLAP = 1
-// Straight distance against length along the river; round a tighter loop the arms would run into each other
-const ISLAND_MIN_STRAIGHTNESS = 0.7
-const MAX_PARTING_DEPTH = 2
-
 // Sand reaches this share of the river's width past the water: a thin rim, and a bar inside each bend
 const SAND_RIM = 0.1
 const SAND_BAR = 0.75
@@ -76,13 +58,7 @@ const CHANNEL = {
 	swing: 2,
 	lean: 3,
 	swell: 4,
-	islandGap: 5,
-	islandLength: 6,
-	islandRoom: 7,
-	narrowArm: 8,
-	wideArm: 9,
-	side: 10,
-	sand: 11,
+	sand: 5,
 } as const
 
 const positionKey = ([lon, lat]: RiverVertex) => `${lon},${lat}`
@@ -231,7 +207,6 @@ function bendsOf({ line, path, seed, sizeOf }: BendsParams): RiverBend[] {
 			swing: (salt % 2 ? -1 : 1) * size * flatness * (to - from),
 			lean:
 				BEND_LEAN * (2 * HASH.unit({ seed, channel: CHANNEL.lean, salt }) - 1),
-			flatness,
 		}
 		from = to
 		return bend
@@ -243,7 +218,6 @@ function courseOf(params: CourseParams): RiverCourse {
 	const path = pathOf(params)
 	const controls: Vec3[] = []
 	const places: number[] = []
-	const flatness: number[] = []
 	bendsOf({ ...params, path }).forEach((bend, index) => {
 		for (let step = index ? 1 : 0; step <= BEND_STEPS; step++) {
 			const t = step / BEND_STEPS
@@ -259,7 +233,6 @@ function courseOf(params: CourseParams): RiverCourse {
 				shifted(shifted(point, across, bend.swing * rise), along, drift),
 			)
 			places.push(at)
-			flatness.push(bend.flatness)
 		}
 	})
 	const flows = line.map(([, , flow]) => flow)
@@ -274,7 +247,6 @@ function courseOf(params: CourseParams): RiverCourse {
 		points,
 		widths: [],
 		sizes: [],
-		flatness: [],
 		elevations: [],
 		regimes: [],
 	}
@@ -288,30 +260,10 @@ function courseOf(params: CourseParams): RiverCourse {
 			turn += stepLength({ a: points[i - 1], b: point }) / width / SWELL_LENGTH
 		course.widths.push(width * (1 + SWELL * wave({ turn, phase })))
 		course.sizes.push(size)
-		course.flatness.push(interpolate({ values: flatness, at: control }))
 		course.elevations.push(interpolate({ values: elevations, at }))
 		course.regimes.push(line[Math.round(at)][4])
 	})
 	return course
-}
-
-const slice = ({ course, from, to }: ReachParams): RiverCourse => ({
-	points: course.points.slice(from, to + 1),
-	widths: course.widths.slice(from, to + 1),
-	sizes: course.sizes.slice(from, to + 1),
-	flatness: course.flatness.slice(from, to + 1),
-	elevations: course.elevations.slice(from, to + 1),
-	regimes: course.regimes.slice(from, to + 1),
-})
-
-function reachEnd({ course, from, length }: ReachEndParams): number {
-	let to = from
-	let covered = 0
-	while (to < course.points.length - 1 && covered < length) {
-		covered += stepLength({ a: course.points[to], b: course.points[to + 1] })
-		to++
-	}
-	return to
 }
 
 function acrossAt(points: Vec3[], i: number): Vec3 {
@@ -320,108 +272,6 @@ function acrossAt(points: Vec3[], i: number): Vec3 {
 		b: points[Math.min(points.length - 1, i + 1)],
 	})
 	return VEC3.unit(VEC3.cross({ a: points[i], b: along }))
-}
-
-// One arm of a parted river: the reach's own curve, eased sideways and back so that both ends lie in the whole river
-function arm({ reach, offset, end, width }: ArmParams): RiverCourse {
-	const last = reach.points.length - 1
-	const ease = reach.points.map((_, i) =>
-		i === last ? 0 : Math.sin((Math.PI * i) / last) ** 0.75,
-	)
-	return {
-		...reach,
-		points: reach.points.map((point, i) =>
-			shifted(point, acrossAt(reach.points, i), offset * ease[i]),
-		),
-		widths: reach.widths.map(
-			(whole, i) => whole * (end + (width - end) * ease[i]),
-		),
-	}
-}
-
-function part({ reach, seed, salt, depth }: PartParams): RiverCourse[] {
-	const roll = (channel: number) => HASH.unit({ seed, channel, salt })
-	const middle = reach.widths[reach.widths.length >> 1]
-	const length = reach.points
-		.slice(1)
-		.reduce(
-			(sum, point, i) => sum + stepLength({ a: reach.points[i], b: point }),
-			0,
-		)
-	const wide = between({ range: WIDE_ARMS, roll: roll(CHANNEL.wideArm) })
-	const narrow = between({ range: NARROW_ARMS, roll: roll(CHANNEL.narrowArm) })
-	const room = Math.min(
-		length * ISLAND_ROOM_SHARE,
-		middle *
-			((wide + narrow) / 2 +
-				between({ range: ISLAND_ROOM, roll: roll(CHANNEL.islandRoom) })),
-	)
-	const side = roll(CHANNEL.side) < 0.5 ? -1 : 1
-	const share = narrow / (wide + narrow)
-	return [
-		arm({
-			reach,
-			offset: side * room * (1 - share),
-			end: narrow,
-			width: narrow,
-		}),
-		...parted({
-			course: arm({ reach, offset: -side * room * share, end: 1, width: wide }),
-			seed: HASH.keyed({ seed, key: `${salt}` }),
-			depth: depth + 1,
-		}),
-	]
-}
-
-// Cuts a river into whole reaches and parted ones, whose arms can part again
-function parted({ course, seed, depth }: PartedParams): RiverCourse[] {
-	if (depth >= MAX_PARTING_DEPTH) return [course]
-	const strands: RiverCourse[] = []
-	const last = course.points.length - 1
-	let whole = 0
-	let at = 0
-	for (let salt = 0; at < last; salt++) {
-		const roll = (channel: number) => HASH.unit({ seed, channel, salt })
-		const width = course.widths[at]
-		const from = reachEnd({
-			course,
-			from: at,
-			length:
-				width *
-				between({
-					range: ISLAND_GAPS,
-					roll: roll(CHANNEL.islandGap) ** ISLAND_GAPS.skew,
-				}),
-		})
-		const length =
-			width *
-			between({ range: ISLAND_LENGTHS, roll: roll(CHANNEL.islandLength) })
-		const to = reachEnd({ course, from, length })
-		at = Math.max(from, at + 1)
-		if (to >= last || to - from < MIN_ISLAND_STEPS) continue
-		const chord = stepLength({ a: course.points[from], b: course.points[to] })
-		if (chord < length * ISLAND_MIN_STRAIGHTNESS) continue
-		const reach = slice({ course, from, to })
-		if (
-			Math.min(...reach.flatness) < ISLAND_MIN_FLATNESS ||
-			Math.min(...reach.sizes) < ISLAND_MIN_SIZE ||
-			Math.min(...reach.elevations) <= 0
-		)
-			continue
-		if (from > whole)
-			strands.push(
-				slice({
-					course,
-					from: Math.max(0, whole - OVERLAP),
-					to: from + OVERLAP,
-				}),
-			)
-		strands.push(...part({ reach, seed, salt, depth }))
-		whole = to
-		at = to
-	}
-	strands.push(slice({ course, from: Math.max(0, whole - OVERLAP), to: last }))
-	return strands
 }
 
 function strandOf({ course, phase }: StrandParams): RiverStrand {
@@ -465,21 +315,67 @@ function strandOf({ course, phase }: StrandParams): RiverStrand {
 	}
 }
 
-// Bending a river moves it off the vertex it shares with a tributary, and an island can open there. The tributary ends
-// in the nearest water, preferring the side it comes from
-function meeting({ strands, vertex, from }: MeetingParams): Vec3 {
+// Bending a river moves it off the vertex it shares with a tributary. The tributary ends in the nearest water,
+// preferring the side it comes from
+function meeting({ river, vertex, from }: MeetingParams): Vec3 {
 	let best = vertex
 	let nearest = Number.POSITIVE_INFINITY
-	for (const { points } of strands)
-		for (const point of points) {
-			const detour =
-				stepLength({ a: point, b: vertex }) +
-				0.5 * stepLength({ a: point, b: from })
-			if (detour >= nearest) continue
-			nearest = detour
-			best = point
-		}
+	for (const point of river.points) {
+		const detour =
+			stepLength({ a: point, b: vertex }) +
+			0.5 * stepLength({ a: point, b: from })
+		if (detour >= nearest) continue
+		nearest = detour
+		best = point
+	}
 	return best
+}
+
+// Distance from a point to a river's water; negative inside it
+function gapTo({ river, point }: GapParams): number {
+	let gap = Number.POSITIVE_INFINITY
+	river.points.forEach((other, i) => {
+		gap = Math.min(
+			gap,
+			stepLength({ a: point, b: other }) - river.halfWidths[i],
+		)
+	})
+	return gap
+}
+
+// First point of a course in a river's water. Water a certain gap away cannot be reached sooner than that along the
+// course, so the points before it are skipped
+function entryInto({ river, points }: EntryParams): number | null {
+	let safe = 0
+	for (let i = 0; i < points.length; i++) {
+		if (i) safe -= stepLength({ a: points[i - 1], b: points[i] })
+		if (safe > 0) continue
+		safe = gapTo({ river, point: points[i] })
+		if (safe < 0) return i
+	}
+	return null
+}
+
+// Near a meeting the bends of two rivers can cross more than once, which would enclose a strip of land. The course keeps
+// only the stretch between the water it leaves and the water it enters
+function trimmed({ course, upstream, downstream }: TrimParams): RiverCourse {
+	const { points } = course
+	const half = points.length >> 1
+	const exit =
+		upstream &&
+		entryInto({ river: upstream, points: points.slice(0, half + 1).reverse() })
+	const from = exit === null ? 0 : half - exit
+	const start = upstream ? half : 1
+	const entry =
+		downstream && entryInto({ river: downstream, points: points.slice(start) })
+	const to = entry === null ? points.length - 1 : start + entry
+	return {
+		points: points.slice(from, to + 1),
+		widths: course.widths.slice(from, to + 1),
+		sizes: course.sizes.slice(from, to + 1),
+		elevations: course.elevations.slice(from, to + 1),
+		regimes: course.regimes.slice(from, to + 1),
+	}
 }
 
 // Imported rivers arrive in pieces that meet end to end. The largest piece on each side of a meeting becomes one river
@@ -544,11 +440,12 @@ function trace({ lines, minFlow, maxFlow }: RiverCourseParams): RiverStrand[] {
 			if (!owners.has(positionKey(vertex)))
 				owners.set(positionKey(vertex), index)
 	})
-	const traced = new Map<number, RiverStrand[]>()
-	const placed = (seed: number): RiverStrand[] => {
+	const traced = new Map<number, RiverStrand | null>()
+	const placed = (seed: number): RiverStrand | null => {
 		const done = traced.get(seed)
-		if (done) return done
-		traced.set(seed, [])
+		if (done !== undefined) return done
+		// Rivers that end on each other would trace each other forever; the second one meets a plain vertex
+		traced.set(seed, null)
 		const river = rivers[seed]
 		const end = river[river.length - 1]
 		const [, , inflow] = river[river.length - 2]
@@ -557,37 +454,42 @@ function trace({ lines, minFlow, maxFlow }: RiverCourseParams): RiverStrand[] {
 			(owners.get(positionKey(end)) ?? seed) === seed
 				? river
 				: [...river.slice(0, -1), [end[0], end[1], inflow, end[3], end[4]]]
-		const met = (vertex: RiverVertex, from: RiverVertex) => {
+		const joined = (vertex: RiverVertex) => {
 			const owner = owners.get(positionKey(vertex))
-			return owner === undefined || owner === seed
-				? toUnit(vertex)
-				: meeting({
-						strands: placed(owner),
-						vertex: toUnit(vertex),
-						from: toUnit(from),
-					})
+			return owner === undefined || owner === seed ? null : placed(owner)
 		}
-		const course = courseOf({
-			line,
-			source: met(line[0], line[1]),
-			mouth: met(line[line.length - 1], line[line.length - 2]),
-			seed,
-			sizeOf,
-		})
-		const strands = parted({ course, seed, depth: 0 }).map((strand, salt) =>
-			strandOf({
-				course: strand,
-				phase: HASH.unit({ seed, channel: CHANNEL.sand, salt }),
+		const met = (
+			river: RiverStrand | null,
+			[vertex, from]: [RiverVertex, RiverVertex],
+		) =>
+			river
+				? meeting({ river, vertex: toUnit(vertex), from: toUnit(from) })
+				: toUnit(vertex)
+		const upstream = joined(line[0])
+		const downstream = joined(line[line.length - 1])
+		const course = trimmed({
+			course: courseOf({
+				line,
+				source: met(upstream, [line[0], line[1]]),
+				mouth: met(downstream, [line[line.length - 1], line[line.length - 2]]),
+				seed,
+				sizeOf,
 			}),
-		)
-		traced.set(seed, strands)
-		return strands
+			upstream,
+			downstream,
+		})
+		const strand = strandOf({
+			course,
+			phase: HASH.unit({ seed, channel: CHANNEL.sand, salt: 0 }),
+		})
+		traced.set(seed, strand)
+		return strand
 	}
 	// Smaller rivers first, so a river is drawn over the mouths of its tributaries
 	return rivers
 		.map((_, seed) => placed(seed))
-		.sort((a, b) => (a.at(-1)?.sizes[0] ?? 0) - (b.at(-1)?.sizes[0] ?? 0))
-		.flat()
+		.filter((strand) => strand !== null)
+		.sort((a, b) => a.sizes[0] - b.sizes[0])
 }
 
 export const RIVER_COURSE = { trace }
