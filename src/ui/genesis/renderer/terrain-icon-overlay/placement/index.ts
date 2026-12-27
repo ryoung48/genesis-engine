@@ -26,9 +26,10 @@ const EXTRA_COPY_SPACINGS = 1.6
 const CLUMP_REACH = 0.35
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
-/** Volcanoes settle first, then ranges, then everything else. */
-const VOLCANO_PRIORITY = 6
-const RANGE_PRIORITY = 2
+/** Volcanoes settle first, then ranges, then desert landmarks and marshes, then everything else. */
+const VOLCANO_PRIORITY = 8
+const RANGE_PRIORITY = 4
+const MARSH_PRIORITY = 1
 /** Mesas and dried lakes are small places, which the sand around them would fill first. */
 const DESERT_LANDMARK_PRIORITY = 2
 const ORDER_CHANNEL = 3
@@ -51,6 +52,10 @@ function isDesertLandmark(kind: number): boolean {
 	return name === "mesa" || name === "cracks"
 }
 
+function isMarsh(kind: number): boolean {
+	return TERRAIN_ICONS.kinds[kind] === "marsh"
+}
+
 function isRelief(kind: number): boolean {
 	return TERRAIN_ICONS.reliefKinds.has(TERRAIN_ICONS.kinds[kind])
 }
@@ -69,7 +74,8 @@ function headStart({ sites, i }: HeadStartParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
 	if (isDesertLandmark(sites.kind[i])) return DESERT_LANDMARK_PRIORITY
-	return GROVE_PRIORITY * sites.group[i]
+	const grove = GROVE_PRIORITY * sites.group[i]
+	return isMarsh(sites.kind[i]) ? MARSH_PRIORITY + grove : grove
 }
 
 function drawOrder(sites: TerrainIconSites): Int32Array {

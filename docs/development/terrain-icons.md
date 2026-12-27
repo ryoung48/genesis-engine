@@ -1,6 +1,6 @@
 # Terrain icons
 
-**Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, mesas, dunes, dried lakes and plants over the land, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
+**Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, mesas, dunes, dried lakes, marshes and plants over the land, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
 
 ## Coast waves
 
@@ -18,10 +18,11 @@ The same switch draws short, slightly wavy pen strokes on the sea along every oc
 2. Mountain topography: a mountain, or a snowy peak in tundra, cold barren and ice climates.
 3. An oasis in a warm or hot desert or semidesert: a palm.
 4. A dried lake bed: cracked mud (see [Deserts](#deserts)).
-5. Dune sand: crescent dunes. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
-6. Rocky desert: a mesa on half of its regions.
-7. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
-8. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
+5. Marsh: reeds over short water lines (see [Marshes](#marshes)). In forest and woodland climates half of the marsh regions keep their trees.
+6. Dune sand: crescent dunes. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
+7. Rocky desert: a mesa on half of its regions.
+8. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
+9. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
 
 | Pasta climates | Main plant | Mixed in | Cover |
 |---|---|---|---|
@@ -64,6 +65,12 @@ One plant icon can show a single plant, a clump of two to four, or a grove of fo
 - **Oases** need the groundwater layer, so Earth shows no oasis palms.
 
 Mesas and dried lakes are laid out after the mountains and before the sand and shrubs, which would otherwise fill these small places first.
+
+## Marshes
+
+Generated worlds draw marsh on every region of marsh topography, where at least a third of the land is wet. Wetlands along rivers and shores (floodplain, mangrove, coastal and inland salt marsh) are narrow, so there 15% is enough. Earth has no groundwater layer and reads the `wetlands` topography categories instead.
+
+Marshes are drawn as patches like grass, but closer together, with no clearings and in the darker plant ink. They are laid out after the mountains and before the forests, which would otherwise fill the small wet spots first.
 
 ## Volcanoes
 
