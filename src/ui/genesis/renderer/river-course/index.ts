@@ -19,7 +19,6 @@ import type {
 	RiverCourseParams,
 	RiverPath,
 	RiverStrand,
-	StrandParams,
 	TrimParams,
 	WaveParams,
 } from "@/ui/genesis/renderer/river-course/types"
@@ -49,16 +48,11 @@ const MIN_FLATNESS = 0.3
 const SWELL = 0.28
 const SWELL_LENGTH = 14
 
-// Sand reaches this share of the river's width past the water: a thin rim, and a bar inside each bend
-const SAND_RIM = 0.1
-const SAND_BAR = 0.75
-
 const CHANNEL = {
 	length: 1,
 	swing: 2,
 	lean: 3,
 	swell: 4,
-	sand: 5,
 } as const
 
 const positionKey = ([lon, lat]: RiverVertex) => `${lon},${lat}`
@@ -274,41 +268,12 @@ function acrossAt(points: Vec3[], i: number): Vec3 {
 	return VEC3.unit(VEC3.cross({ a: points[i], b: along }))
 }
 
-function strandOf({ course, phase }: StrandParams): RiverStrand {
+function strandOf(course: RiverCourse): RiverStrand {
 	const { points, widths, sizes, elevations, regimes } = course
-	const across = points.map((_, i) => acrossAt(points, i))
-	const last = points.length - 1
-	const sandLeft: number[] = []
-	const sandRight: number[] = []
-	let turn = 0
-	points.forEach((point, i) => {
-		const width = widths[i]
-		const [a, b] = [Math.max(0, i - 3), Math.min(last, i + 3)]
-		const run = stepLength({ a: points[a], b: points[b] }) || 1
-		if (i) turn += stepLength({ a: points[i - 1], b: point }) / width / 9
-		const turning = [0, 1, 2].reduce(
-			(sum, k) =>
-				sum + (across[b][k] - across[a][k]) * (points[b][k] - points[a][k]),
-			0,
-		)
-		// Radii of curvature under about four widths build a full bar
-		const curl = MATH.clamp({
-			value: (-4 * turning * width) / run ** 2,
-			lo: -1,
-			hi: 1,
-		})
-		const patchy = MATH.clamp01(0.6 + 0.8 * wave({ turn, phase }))
-		const reach = (inside: number) =>
-			width * (0.5 + patchy * (SAND_RIM + SAND_BAR * Math.max(0, inside)))
-		sandLeft.push(reach(curl))
-		sandRight.push(reach(-curl))
-	})
 	return {
 		points,
-		across,
+		across: points.map((_, i) => acrossAt(points, i)),
 		halfWidths: widths.map((width) => width / 2),
-		sandLeft,
-		sandRight,
 		sizes,
 		elevations,
 		regimes,
@@ -478,10 +443,7 @@ function trace({ lines, minFlow, maxFlow }: RiverCourseParams): RiverStrand[] {
 			upstream,
 			downstream,
 		})
-		const strand = strandOf({
-			course,
-			phase: HASH.unit({ seed, channel: CHANNEL.sand, salt: 0 }),
-		})
+		const strand = strandOf(course)
 		traced.set(seed, strand)
 		return strand
 	}

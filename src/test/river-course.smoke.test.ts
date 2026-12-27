@@ -37,15 +37,13 @@ it("keeps a large river's bends near its own regions", () => {
 			expect(Math.abs(z)).toBeLessThan(REGION_SPACING * 2)
 })
 
-it("draws larger rivers wider, with sand beyond the water", () => {
+it("draws larger rivers wider", () => {
 	const [small] = trace(lineOf(SMALL, 0))
 	const [large] = trace(lineOf(LARGE, 0))
 	expect(widest(large)).toBeGreaterThan(3 * widest(small))
 	for (const strand of [small, large])
-		strand.halfWidths.forEach((half, i) => {
+		strand.halfWidths.forEach((half) => {
 			expect(half).toBeGreaterThan(0)
-			expect(strand.sandLeft[i]).toBeGreaterThanOrEqual(half)
-			expect(strand.sandRight[i]).toBeGreaterThanOrEqual(half)
 		})
 })
 

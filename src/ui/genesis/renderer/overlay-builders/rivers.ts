@@ -11,17 +11,13 @@ import type {
 	GroundHeightsParams,
 	RiverData,
 	RiverMeshParams,
-	RiverRibbonParams,
 	RiverStyle,
 	StrandsParams,
 } from "@/ui/genesis/renderer/types"
 
 const WATER_COLOR = 0x3aa5ea
-const SAND_COLOR = 0xf3e7d0
 // Narrowest a river is drawn, in screen pixels, from the smallest to the largest. Closer in, its own width takes over
 const MIN_PIXELS = { min: 0.6, max: 1.4 }
-// Sand beside smaller rivers would be under a pixel wide at the closest zoom
-const SAND_MIN_SIZE = 0.2
 const MAP_HEIGHT = 0.003
 const MAP_SEAM_THRESHOLD = 2
 const MAP_REPEAT_WIDTH = 4
@@ -136,13 +132,7 @@ function buildRiverMesh({
 	place,
 }: RiverMeshParams): THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> {
 	const strands = strandsOf({ rivers, world })
-	const showsSand = ink === null && !rivers.byRegime
-	const sandy = showsSand
-		? strands.filter(({ sizes }) => sizes.some((size) => size >= SAND_MIN_SIZE))
-		: []
-	const total =
-		2 *
-		[...sandy, ...strands].reduce((sum, { points }) => sum + points.length, 0)
+	const total = 2 * strands.reduce((sum, { points }) => sum + points.length, 0)
 	const positions = new Float32Array(3 * total)
 	const edges = new Float32Array(3 * total)
 	const minPixels = new Float32Array(total)
@@ -163,28 +153,22 @@ function buildRiverMesh({
 		return color
 	}
 
-	function appendRibbon({
-		strand,
-		left,
-		right,
-		opacities,
-		pixelsOf,
-		styleOf,
-	}: RiverRibbonParams) {
-		const { points, across } = strand
+	const water: RiverStyle = { color: ink ?? WATER_COLOR, dash: null }
+	strands.forEach((strand) => {
+		const { points, across, halfWidths, opacities, regimes, sizes } = strand
 		const heights = heightsOf(strand)
 		let distance = 0
 		let previousX = 0
 		points.forEach((point, i) => {
 			const elevation = heights[i]
 			const center = place({ point, elevation })
-			const style = styleOf(i)
+			const style = rivers.byRegime ? riverStyle(regimes[i]) : water
 			const color = colorOf(style)
 			if (i) {
 				const [a, b] = [points[i - 1], point]
 				distance += Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])
 			}
-			for (const reach of [left[i], -right[i]]) {
+			for (const reach of [halfWidths[i], -halfWidths[i]]) {
 				const side = place({
 					point: [
 						point[0] + across[i][0] * reach,
@@ -202,8 +186,9 @@ function buildRiverMesh({
 				edges[3 * vertex] = wrapped
 				edges[3 * vertex + 1] = side[1] - center[1]
 				edges[3 * vertex + 2] = side[2] - center[2]
-				minPixels[vertex] = pixelsOf(i)
-				sides[vertex] = vertex % 2 ? -1 : 1
+				minPixels[vertex] =
+					MIN_PIXELS.min + (MIN_PIXELS.max - MIN_PIXELS.min) * sizes[i]
+				sides[vertex] = Math.sign(reach)
 				color.toArray(tints, 4 * vertex)
 				tints[4 * vertex + 3] = opacities[i]
 				dashes[3 * vertex] = distance
@@ -216,29 +201,7 @@ function buildRiverMesh({
 					indices[indexed++] = vertex - back
 			previousX = center[0]
 		})
-	}
-
-	const sand: RiverStyle = { color: SAND_COLOR, dash: null }
-	for (const strand of sandy)
-		appendRibbon({
-			strand,
-			left: strand.sandLeft,
-			right: strand.sandRight,
-			opacities: strand.sandOpacities,
-			pixelsOf: () => 0,
-			styleOf: () => sand,
-		})
-	const water: RiverStyle = { color: ink ?? WATER_COLOR, dash: null }
-	for (const strand of strands)
-		appendRibbon({
-			strand,
-			left: strand.halfWidths,
-			right: strand.halfWidths,
-			opacities: strand.opacities,
-			pixelsOf: (i) =>
-				MIN_PIXELS.min + (MIN_PIXELS.max - MIN_PIXELS.min) * strand.sizes[i],
-			styleOf: (i) => (rivers.byRegime ? riverStyle(strand.regimes[i]) : water),
-		})
+	})
 
 	const geometry = new THREE.BufferGeometry()
 	const attribute = (values: Float32Array, size: number) =>

@@ -268,16 +268,6 @@ interface RiverPlaceParams {
 	elevation: number
 }
 
-export interface RiverRibbonParams {
-	strand: OpenStrand
-	/** How far the ribbon reaches to each side of the strand, in radians */
-	left: number[]
-	right: number[]
-	opacities: number[]
-	pixelsOf: (index: number) => number
-	styleOf: (index: number) => RiverStyle
-}
-
 export interface StrandsParams {
 	rivers: RiverData
 	world: RiverGround
@@ -287,7 +277,7 @@ interface BuildRiversParams {
 	rivers: RiverData
 	world: GroundHeightsParams["world"] & RiverGround
 	canvas: HTMLCanvasElement
-	/** One colour for every river, without sand, or null for water */
+	/** One colour for every river, or null for water */
 	ink: string | null
 }
 
