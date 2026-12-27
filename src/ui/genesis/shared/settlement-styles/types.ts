@@ -14,6 +14,10 @@ export type SettlementStyle =
 	| "yurt"
 	| "pyramid"
 	| "lodge"
+	| "norse"
+	| "japanese"
+	| "tibetan"
+	| "polynesian"
 
 export interface SettlementLook {
 	style: SettlementStyle

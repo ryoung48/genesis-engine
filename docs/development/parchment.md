@@ -25,7 +25,7 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
 
 ## Settlement styles
 
-There are 12 building styles, each with a town and a capital, open or walled.
+There are 16 building styles, each with a town and a capital, open or walled.
 `SETTLEMENT_STYLES` in `src/ui/genesis/shared/settlement-styles` picks one per
 settlement. The drawings in `settlement-icons/architecture` are flat side views,
 because one large silhouette tells styles apart better than several tiny houses.
@@ -46,7 +46,7 @@ How a style is picked:
 - **Earth:** the style follows the heritage (culture group) of the province's
   culture on the shown date. All cultures of a heritage share one style.
 - **Generated worlds:** a heritage takes the climate most of its provinces have,
-  and the seed picks one of the two or three styles that suit that climate. All
+  and the seed picks one of the two to four styles that suit that climate. All
   its cultures share the style, colonies included.
 - **Walls:** towns from 12,000 townspeople and capitals from 5,000. Walls come
   and go as the population changes. These sizes are chosen so that both walled

@@ -14,7 +14,6 @@ const DEFAULT_STYLE: SettlementStyle = "gabled"
 const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 	gabled: [
 		"germanic",
-		"scandinavian",
 		"british",
 		"gaelic",
 		"celtic",
@@ -55,7 +54,7 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 		"carribean",
 		"aboriginal_australian",
 	],
-	pagoda: ["east_asian", "korean_g", "japanese_g", "tibetan_group"],
+	pagoda: ["east_asian", "korean_g"],
 	indic: [
 		"eastern_aryan",
 		"hindusthani",
@@ -69,7 +68,6 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 		"filipino_group",
 		"thai_group",
 		"burman",
-		"pacific",
 	],
 	yurt: ["mongolic", "altaic", "evenks", "tartar"],
 	pyramid: [
@@ -93,6 +91,10 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 		"na_dene",
 		"penutian",
 	],
+	norse: ["scandinavian"],
+	japanese: ["japanese_g"],
+	tibetan: ["tibetan_group"],
+	polynesian: ["pacific"],
 }
 
 const styleOfHeritage: ReadonlyMap<string, SettlementStyle> = new Map(
@@ -120,15 +122,15 @@ const CLIMATE_OF_ZONE: readonly StyleClimate[] = PASTA.pastaLabels.map(
 )
 
 const CLIMATE_STYLES: Record<StyleClimate, readonly SettlementStyle[]> = {
-	rainforest: ["stilted", "pyramid", "thatched"],
+	rainforest: ["stilted", "pyramid", "thatched", "polynesian"],
 	savanna: ["thatched", "mudbrick", "indic"],
-	subtropical: ["pagoda", "indic", "stilted"],
+	subtropical: ["pagoda", "indic", "stilted", "japanese"],
 	mediterranean: ["mediterranean", "domed", "pyramid"],
-	temperate: ["gabled", "pagoda", "mediterranean"],
-	boreal: ["onion", "gabled", "lodge"],
-	steppe: ["yurt", "domed", "lodge"],
+	temperate: ["gabled", "pagoda", "mediterranean", "japanese"],
+	boreal: ["onion", "gabled", "lodge", "norse"],
+	steppe: ["yurt", "domed", "lodge", "tibetan"],
 	desert: ["domed", "mudbrick"],
-	polar: ["lodge", "yurt"],
+	polar: ["lodge", "yurt", "tibetan"],
 }
 
 const STYLE_SALT = 7_411

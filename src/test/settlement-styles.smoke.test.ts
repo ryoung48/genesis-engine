@@ -29,8 +29,8 @@ it("gives Earth settlements the style of their culture's heritage", () => {
 	})
 	expect(looks.map(({ style }) => style)).toEqual([
 		"mediterranean",
-		"pagoda",
-		"pagoda",
+		"japanese",
+		"japanese",
 		"gabled",
 		"gabled",
 	])
@@ -59,7 +59,7 @@ it("builds each generated heritage in one style that suits its main climate", ()
 	}).map(({ style }) => style)
 	expect(["domed", "mudbrick"]).toContain(looks[0])
 	expect(looks.slice(1, 3)).toEqual([looks[0], looks[0]])
-	expect(["lodge", "yurt"]).toContain(looks[3])
+	expect(["lodge", "yurt", "tibetan"]).toContain(looks[3])
 })
 
 it("walls large towns, and capitals at a smaller size", () => {

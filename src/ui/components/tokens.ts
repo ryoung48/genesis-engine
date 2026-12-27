@@ -235,7 +235,9 @@ export const uiParchment = {
 		cover: 0.6,
 		/** Each icon is drawn again for every size, because shrinking one drawing blurs its lines. */
 		sizesPx: [256, 128, 64, 32, 16],
+		/** Lines are never thinner than this many pixels, nor thicker than `thickest` hundredths of the icon. */
 		thinnestPx: 1.6,
+		thickest: 6.5,
 		/** Buildings are drawn with a steadier hand than the terrain. */
 		shake: 0.25,
 		/** Icons grow by up to `most` between these zooms. */

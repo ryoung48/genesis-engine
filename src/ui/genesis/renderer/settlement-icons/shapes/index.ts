@@ -45,6 +45,16 @@ function saddle({ cx, base, r, h, ridge }: RidgedShape): string {
 	return `M${cx - r} ${base} L${cx - ridge} ${base - h} Q${cx} ${base - h * 0.4} ${cx + ridge} ${base - h} L${cx + r} ${base} Z`
 }
 
+/** A long roof that bows up in the middle, with ends that lean out. */
+function hogback({ cx, base, r, h, ridge }: RidgedShape): string {
+	return `M${cx - r} ${base} L${cx - ridge} ${base - h * 0.8} Q${cx} ${base - h * 1.2} ${cx + ridge} ${base - h * 0.8} L${cx + r} ${base} Q${cx} ${base - h * 0.12} ${cx - r} ${base} Z`
+}
+
+/** A steep roof whose sides curve in to a sharp peak. */
+function peak({ cx, base, r, h }: CenteredShape): string {
+	return `M${cx - r} ${base} Q${cx - r * 0.3} ${base - h * 0.4} ${cx} ${base - h} Q${cx + r * 0.3} ${base - h * 0.4} ${cx + r} ${base} Z`
+}
+
 function arch({ cx, base, r, h }: CenteredShape): string {
 	return `M${cx - r} ${base} L${cx - r} ${base - h * 0.55} Q${cx} ${base - h * 1.4} ${cx + r} ${base - h * 0.55} L${cx + r} ${base} Z`
 }
@@ -84,8 +94,10 @@ export const SHAPES = {
 	dome,
 	eaves,
 	hip,
+	hogback,
 	onion,
 	palisade,
+	peak,
 	saddle,
 	spire,
 	taper,

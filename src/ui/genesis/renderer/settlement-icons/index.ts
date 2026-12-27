@@ -79,10 +79,13 @@ function draw({ key, size }: DrawParams): HTMLCanvasElement {
 	const layers = SETTLEMENT_ARCHITECTURE.layers(key)
 	const roll = penRoll()
 	context.strokeStyle = style.ink
+	const pen = Math.min(
+		style.thickest,
+		Math.max(style.lineWidth, (style.thinnestPx * UNITS) / size),
+	)
 	for (const layer of layers) {
 		place({ context, layer })
-		const width =
-			Math.max(style.lineWidth, (style.thinnestPx * UNITS) / size) / layer.scale
+		const width = pen / layer.scale
 		for (const { path, fill, shading } of layer.parts) {
 			const params = { context, roll, width, shake: style.shake, path }
 			if (fill !== "none") {
