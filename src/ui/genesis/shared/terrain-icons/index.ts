@@ -1,6 +1,7 @@
 import { PASTA } from "@/model/climate/classification/pasta"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
+import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons } from "@/ui/components/tokens"
@@ -53,6 +54,7 @@ const KINDS: readonly TerrainIconKind[] = [
 	"glacier",
 	"iceberg",
 	"floe",
+	"marsh",
 ]
 
 const JUNGLE: ClimatePlants = {
@@ -270,9 +272,22 @@ const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
 	"Ahh",
 ])
 const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
+const WETLAND_TOPOGRAPHY: ReadonlySet<number> = new Set([
+	EU5_TOPOGRAPHY_CATEGORIES.indexOf("wetlands"),
+	EU5_TOPOGRAPHY_CATEGORIES.indexOf("wetlands_wasteland"),
+])
+const WATERSIDE_WETLANDS: ReadonlySet<number> = new Set([
+	WETLANDS.code.floodplain,
+	WETLANDS.code.mangrove,
+	WETLANDS.code.coastalSaltMarsh,
+	WETLANDS.code.inlandSaltMarsh,
+])
+const WATERSIDE_SHARE = 0.15
+const WOODED_MARSH_SHARE = 0.5
 const NO_OASIS = OASES.kinds.indexOf("none")
 const PLANT_CHANNEL = 1
 const HILL_CHANNEL = 2
+const MARSH_CHANNEL = 5
 const TURN_CHANNEL = 6
 const REACH_CHANNEL = 7
 /** Just under half way to the neighbour, so an icon stays inside its own region. */
@@ -290,7 +305,7 @@ const DRIFTS: ClearingPattern["waves"] = [
 ]
 /** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
 const CLEARINGS: Record<
-	Exclude<IconCover, "mountain" | "volcano" | "hill" | "iceberg">,
+	Exclude<IconCover, "mountain" | "volcano" | "hill" | "iceberg" | "marsh">,
 	ClearingPattern
 > = {
 	forest: {
@@ -331,6 +346,7 @@ const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"scrub",
 	"stipple",
 	"floe",
+	"marsh",
 ])
 const PACK_ICE_SHARES = { single: 0.1, few: 0.25 }
 const PATCH_SHARES = { single: 0.1, few: 0.25 }
@@ -370,6 +386,20 @@ function peakKind({ climate, height }: PeakKindParams): TerrainIconKind {
 		: "snowPeak"
 }
 
+function isMarsh({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	const { topography, eu5Topography, wetland } = world
+	if (topography[region] === CLASSIFICATION.topoMarsh) return true
+	if (wetland)
+		return (
+			WATERSIDE_WETLANDS.has(wetland.kind[region]) &&
+			wetland.share[region] >= WATERSIDE_SHARE
+		)
+	return eu5Topography ? WETLAND_TOPOGRAPHY.has(eu5Topography[region]) : false
+}
+
 function iconAt({
 	world,
 	volcanoes,
@@ -388,6 +418,15 @@ function iconAt({
 	const oasis = world.oasis?.[region] ?? NO_OASIS
 	if (oasis !== NO_OASIS && PALM_OASIS_CLIMATES.has(climate))
 		return { kind: "palm", cover: "woodland" }
+	const plants = CLIMATE_PLANTS[climate]
+	const wooded = plants !== null && WOODED_COVERS.has(plants.cover)
+	if (
+		isMarsh({ world, region }) &&
+		(!wooded ||
+			HASH.unit({ seed: 0, channel: MARSH_CHANNEL, salt: region }) <
+				WOODED_MARSH_SHARE)
+	)
+		return { kind: "marsh", cover: "marsh" }
 	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
 	if (
 		topography === CLASSIFICATION.topoHill &&
@@ -395,7 +434,6 @@ function iconAt({
 			FOREST_HILL_SHARE
 	)
 		return { kind: "hill", cover: "hill" }
-	const plants = CLIMATE_PLANTS[climate]
 	if (!plants) return null
 	const mixed =
 		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) <
@@ -542,6 +580,7 @@ function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 function spacingFor({ kind, cover, group }: SpacingParams): number {
 	if (cover === "packIce" || cover === "driftIce")
 		return uiTerrainIcons.floeSpacingPx[cover][group]
+	if (cover === "marsh") return uiTerrainIcons.marshSpacingPx[group]
 	if (PATCH_KINDS.has(kind)) return uiTerrainIcons.patchSpacingPx[group]
 	if (cover === "forest" || cover === "woodland")
 		return uiTerrainIcons.woodSpacingPx[group]
@@ -572,6 +611,7 @@ function distances({
 /** Copies out only what the icons need, so the rest of the world is never sent to the worker. */
 function source({ world, observed }: SourceParams): TerrainIconSource {
 	const { numRegions, r_xyz, adjOffset, adjList } = world.mesh
+	const { groundwater } = world
 	return {
 		observed,
 		world: {
@@ -584,8 +624,11 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 			youngKind: world.youngKind,
 			eu5Topography: world.eu5Topography,
 			volcanism: { volcanoes: world.volcanism.volcanoes },
-			oasis: world.groundwater?.oasis ?? null,
 			seaIceMonths: world.climate.sea_ice_months,
+			oasis: groundwater?.oasis ?? null,
+			wetland: groundwater
+				? { share: groundwater.wetlandShare, kind: groundwater.wetlandKind }
+				: null,
 		},
 	}
 }
@@ -629,6 +672,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 				icon.cover !== "volcano" &&
 				icon.cover !== "hill" &&
 				icon.cover !== "iceberg" &&
+				icon.cover !== "marsh" &&
 				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
 			)
 				continue

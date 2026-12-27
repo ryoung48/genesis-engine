@@ -1,6 +1,6 @@
 # Terrain icons
 
-**Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, dunes and plants over the land, and of ice on frozen seas, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
+**Terrain icons** in the map settings (Layers, in any terrain view) draws small brown pen drawings of mountains, hills, dunes, marshes and plants over the land, and of ice on frozen seas, in the manner of a hand-drawn atlas. The drawings are uncoloured, so the map shows through. Once on, the icons stay on in every map mode, on the globe, on the flat map and in PNG exports. This is separate from [Landforms](../terrestrial/landforms.md), which marks a short list of named places with badges.
 
 ## Coast waves
 
@@ -17,9 +17,10 @@ The same switch draws short, slightly wavy pen strokes on the sea along every oc
 1. An active volcano: a smoking cone (see [Volcanoes](#volcanoes)).
 2. Mountain topography: a mountain, or a snowy peak in tundra. Peaks in cold barren and ice climates, and the highest 30% of all mountain regions where they lie in tundra, carry a glacier with a jagged lower edge.
 3. An oasis in a warm or hot desert or semidesert: a palm.
-4. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
-5. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
-6. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
+4. Marsh: reeds over short water lines (see [Marshes](#marshes)). In forest and woodland climates half of the marsh regions keep their trees.
+5. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
+6. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
+7. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
 
 | Pasta climates | Main plant | Mixed in | Cover |
 |---|---|---|---|
@@ -68,6 +69,12 @@ Sea regions read `climate.sea_ice_months`, the months a year with sea ice.
 Icebergs are most common in drift ice and along its edge (8% of regions) and rare inside the pack (1%). The month limits and shares are artistic choices.
 
 A patch of floes is one sheet broken into cells of a Voronoi diagram, each shrunk a little so that water shows in the cracks. Patches wait to appear until they fit between the coast and the edge of the flat map.
+
+## Marshes
+
+Generated worlds draw marsh on every region of marsh topography, where at least a third of the land is wet. Wetlands along rivers and shores (floodplain, mangrove, coastal and inland salt marsh) are narrow, so there 15% is enough. Earth has no groundwater layer and reads the `wetlands` topography categories instead.
+
+Marshes are drawn as patches like grass, but closer together, with no clearings and in the darker plant ink. They are laid out after the mountains and before the forests, which would otherwise fill the small wet spots first.
 
 ## Volcanoes
 

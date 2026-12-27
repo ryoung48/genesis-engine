@@ -28,10 +28,11 @@ const CLUMP_REACH = 0.35
 const FLOE_REACH = 0.16
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
-/** Volcanoes settle first, then ranges, then icebergs, then everything else. */
-const VOLCANO_PRIORITY = 6
-const RANGE_PRIORITY = 2
-const ICEBERG_PRIORITY = 2
+/** Volcanoes settle first, then ranges, then icebergs, then marshes, then everything else. */
+const VOLCANO_PRIORITY = 8
+const RANGE_PRIORITY = 4
+const ICEBERG_PRIORITY = 3
+const MARSH_PRIORITY = 1
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
@@ -55,6 +56,10 @@ function isFloe(kind: number): boolean {
 	return TERRAIN_ICONS.kinds[kind] === "floe"
 }
 
+function isMarsh(kind: number): boolean {
+	return TERRAIN_ICONS.kinds[kind] === "marsh"
+}
+
 function isRelief(kind: number): boolean {
 	return TERRAIN_ICONS.reliefKinds.has(TERRAIN_ICONS.kinds[kind])
 }
@@ -73,7 +78,8 @@ function headStart({ sites, i }: HeadStartParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
 	if (isIceberg(sites.kind[i])) return ICEBERG_PRIORITY
-	return GROVE_PRIORITY * sites.group[i]
+	const grove = GROVE_PRIORITY * sites.group[i]
+	return isMarsh(sites.kind[i]) ? MARSH_PRIORITY + grove : grove
 }
 
 function drawOrder(sites: TerrainIconSites): Int32Array {

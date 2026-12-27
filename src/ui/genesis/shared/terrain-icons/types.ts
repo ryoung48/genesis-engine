@@ -21,6 +21,7 @@ type GroundIconKind =
 	| "cactus"
 	| "stipple"
 	| "floe"
+	| "marsh"
 
 type ReliefIconKind =
 	| "mountain"
@@ -86,6 +87,7 @@ export type TerrainIconWorld = Pick<
 	volcanism: Pick<SerializedGenesisWorld["volcanism"], "volcanoes">
 	oasis: Uint8Array | null
 	seaIceMonths: Uint8Array
+	wetland: { share: Float32Array; kind: Uint8Array } | null
 }
 
 export interface TerrainIconSource {
@@ -158,6 +160,11 @@ export interface ClearingPattern {
 export interface InClearingParams {
 	xyz: ScatteredPoint["xyz"]
 	pattern: ClearingPattern
+}
+
+export interface DistancesParams {
+	mesh: TerrainIconWorld["mesh"]
+	isSource: (region: number) => boolean
 }
 
 export interface RanksParams {

@@ -116,7 +116,7 @@ export const uiTerrainIcons = {
 		mountain: 17,
 		snowPeak: 17,
 		glacier: 18,
-		volcano: 14,
+		volcano: 15,
 		hill: 15,
 		dune: 26,
 		iceberg: 10,
@@ -137,14 +137,22 @@ export const uiTerrainIcons = {
 		scrub: 4.4,
 		cactus: 7,
 		floe: 5.5,
+		marsh: 7,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
 	groveWidth: 4,
 	/** Ground cover is drawn in patches this many marks wide. */
-	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28, floe: 7 },
+	patchWidth: {
+		grass: 12,
+		tundra: 12,
+		scrub: 12,
+		stipple: 28,
+		floe: 7,
+		marsh: 7,
+	},
 	spacingPx: {
 		mountain: 5.2,
-		volcano: 7,
+		volcano: 9,
 		hill: 10,
 		dune: 14,
 		open: 13,
@@ -157,6 +165,7 @@ export const uiTerrainIcons = {
 		packIce: { single: 6, few: 9, grove: 13 },
 		driftIce: { single: 11, few: 15, grove: 21 },
 	},
+	marshSpacingPx: { single: 7, few: 12, grove: 18 },
 	/** Spacing in forest and woodland by group; single trees only fill coasts too narrow for a grove. */
 	woodSpacingPx: { single: 8, few: 9.5, grove: 11 },
 	/** Icons scattered inside one mesh region, so close-up forests and ranges stay packed. */
@@ -172,9 +181,10 @@ export const uiTerrainIcons = {
 		iceberg: 1,
 		packIce: 2,
 		driftIce: 1,
+		marsh: 3,
 	},
 	reliefScale: [0.68, 1.75],
-	volcanoScale: [0.9, 1.2],
+	volcanoScale: [1.05, 1.4],
 	icebergScale: [0.95, 1.4],
 	plantScale: [0.9, 1.15],
 	tilePx: 160,

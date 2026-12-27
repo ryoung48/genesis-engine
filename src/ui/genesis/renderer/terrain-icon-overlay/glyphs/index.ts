@@ -59,7 +59,13 @@ const PATCH_REACH: Record<PlantGroup, number> = {
 	grove: 0.46,
 }
 const PATCH_FLATTENING = 0.62
-const PATCH_GAP = { grass: 0.9, tundra: 1, scrub: 1.05, stipple: 1.5 }
+const PATCH_GAP = {
+	grass: 0.9,
+	tundra: 1,
+	scrub: 1.05,
+	stipple: 1.5,
+	marsh: 1.15,
+}
 const PATCH_TRIES = 1200
 /** Average height of an ice floe against its width, and how far floes stray from an even grid. */
 const FLOE_FLATTENING = 0.66
@@ -139,14 +145,17 @@ function iceberg({ outline, face, water }: IcebergParams): Glyph {
 	return [silhouette(outline), shadow(face, CLIFF), line(outline), line(water)]
 }
 
-/** A low cone that steepens to an open crater, under a thread of smoke. */
+/** A cone that steepens to an open crater, under a plume of smoke. */
 function volcano(smoke: string): Glyph {
-	const slopes = "M2 78Q20 74 31 62Q38 54 41 45L47 48L53 46L61 45"
-	const ridge = `${slopes}Q64 54 71 62Q82 74 98 78`
+	const slopes = "M1 80Q20 75 30 58Q36 47 39 36L45 39L52 37L61 36"
 	return [
-		silhouette(`${ridge}Z`),
-		shadow("M52 46L61 45Q64 54 71 62L88 75L76 80L46 77Q54 62 52 46Z", CLIFF),
-		line(ridge),
+		silhouette(`${slopes}Q65 48 72 59Q82 75 99 80Z`),
+		shadow(
+			"M52 37L61 36Q65 48 72 59Q80 72 92 78L74 82L48 78Q55 58 52 37Z",
+			CLIFF,
+		),
+		line(`${slopes}Q65 48 72 59Q82 75 99 80`),
+		line("M39 36Q50 30 61 36"),
 		line(smoke),
 	]
 }
@@ -288,8 +297,12 @@ const GLYPHS: Record<Exclude<TerrainIconKind, "floe">, readonly Glyph[]> = {
 		}),
 	],
 	volcano: [
-		volcano("M51 42Q43 36 50 29Q58 23 51 14"),
-		volcano("M51 42Q50 33 59 30Q68 27 67 17"),
+		volcano(
+			"M47 33Q37 26 44 19Q51 13 43 4M54 33Q65 27 58 19Q54 12 66 6Q70 3 68 0",
+		),
+		volcano(
+			"M46 33Q42 24 52 20Q48 11 60 8Q68 7 70 1M55 33Q58 26 66 27Q66 18 76 18Q84 17 87 10",
+		),
 	],
 	hill: [
 		[line("M4 64Q24 36 52 58M40 50Q64 34 97 62M26 76Q46 60 74 76")],
@@ -454,6 +467,20 @@ const GLYPHS: Record<Exclude<TerrainIconKind, "floe">, readonly Glyph[]> = {
 			),
 		],
 	],
+	marsh: [
+		[
+			line(
+				"M50 74V22M42 74Q40 50 30 32M58 74Q60 50 70 32M35 74Q30 60 14 50M65 74Q70 60 86 50",
+			),
+			line("M2 78H98"),
+		],
+		[
+			line("M46 74V30M37 74Q34 54 22 40M56 74Q58 52 72 38"),
+			line("M6 78H82M44 92H100"),
+		],
+		[line("M4 60H70M34 78H98")],
+		[line("M10 70H92")],
+	],
 }
 
 const isPatch = (kind: TerrainIconKind): kind is PatchKind | "floe" =>
@@ -559,6 +586,7 @@ function floes({ group, roll }: RaggedEdgeParams): Glyph {
 
 function inkFor(kind: TerrainIconKind) {
 	if (isRelief(kind)) return style.relief
+	if (kind === "marsh") return style.plant
 	return isPatch(kind) ? style.ground : style.plant
 }
 
