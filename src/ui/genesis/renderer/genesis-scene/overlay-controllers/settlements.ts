@@ -1,14 +1,13 @@
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
-import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
 import {
 	buildGlobeRealSettlements,
 	buildGlobeSettlements,
 	buildMapRealSettlements,
 	buildMapSettlements,
 } from "@/ui/genesis/renderer/settlement-overlay"
+import { SETTLEMENT_RINGS } from "@/ui/genesis/renderer/settlement-rings"
 import type { SetSettlementsParams } from "@/ui/genesis/renderer/types"
-import type { SettlementLook } from "@/ui/genesis/shared/settlement-styles/types"
 
 export interface SettlementsControllerDeps {
 	requestRender: () => void
@@ -21,8 +20,6 @@ export function createSettlementsController(
 ) {
 	let routeEndpoints: ReadonlySet<number> = new Set()
 	let capitalProvinces: ReadonlySet<number> = new Set()
-	let looks: readonly SettlementLook[] = []
-	let eu4Looks: readonly SettlementLook[] = []
 	let rebuildQueued = false
 	function rebuildSettlementOverlay() {
 		if (rebuildQueued) return
@@ -65,8 +62,8 @@ export function createSettlementsController(
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
 		if (ctx.parchmentVisible) {
-			SETTLEMENT_ICONS.apply({ group: ctx.globeSettlements, looks })
-			SETTLEMENT_ICONS.apply({ group: ctx.mapSettlements, looks })
+			SETTLEMENT_RINGS.apply({ group: ctx.globeSettlements })
+			SETTLEMENT_RINGS.apply({ group: ctx.mapSettlements })
 		}
 		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
 		if (ctx.mapSettlements) {
@@ -111,14 +108,8 @@ export function createSettlementsController(
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
 		if (ctx.parchmentVisible) {
-			SETTLEMENT_ICONS.apply({
-				group: ctx.globeEu4Settlements,
-				looks: eu4Looks,
-			})
-			SETTLEMENT_ICONS.apply({
-				group: ctx.mapEu4Settlements,
-				looks: eu4Looks,
-			})
+			SETTLEMENT_RINGS.apply({ group: ctx.globeEu4Settlements })
+			SETTLEMENT_RINGS.apply({ group: ctx.mapEu4Settlements })
 		}
 		if (ctx.globeEu4Settlements) ctx.globeGroup.add(ctx.globeEu4Settlements)
 		if (ctx.mapEu4Settlements) {
@@ -132,7 +123,6 @@ export function createSettlementsController(
 		const { urbanPop } = params
 		routeEndpoints = params.routeEndpoints
 		capitalProvinces = params.capitalProvinces
-		looks = params.looks
 		if (
 			!urbanPop ||
 			!ctx.currentWorld?.provinces ||
@@ -172,9 +162,7 @@ export function createSettlementsController(
 		provinceIds: Int32Array | null,
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
-		nextLooks: readonly SettlementLook[],
 	) {
-		eu4Looks = nextLooks
 		ctx.eu4SettlementLats = lats
 		ctx.eu4SettlementLons = lons
 		ctx.eu4SettlementPopulation = population

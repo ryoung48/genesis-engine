@@ -37,7 +37,6 @@ export function useHistoryTimeline(input: HistoryTimelineInput) {
 	return {
 		...procedural,
 		religionFamilyById: null,
-		heritageByCultureId: null,
 		loading: false,
 		provinceMeta: procedural.state?.provinceMeta ?? null,
 		organizationReference: proceduralOrganizations,

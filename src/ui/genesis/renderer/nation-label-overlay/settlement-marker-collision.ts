@@ -1,5 +1,4 @@
 import * as THREE from "three"
-import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
 import { CAPITAL_SCALE_MULTIPLIER } from "@/ui/genesis/renderer/settlement-overlay"
 import type {
 	RaiseLabelParams,
@@ -74,7 +73,7 @@ export function applySettlementMarkerCollisionCulling({
 		const magnification = actual / reference
 		const shownRadius =
 			radius * magnification ** (1 - SCREEN_SCALE_RESPONSIVENESS)
-		const iconScale = SETTLEMENT_ICONS.fit({ marker, magnification })
+		const iconScale: number = marker.userData.iconScale ?? 1
 		const worldRadius = (shownRadius * iconScale) / actual
 		const id = markerKey(marker)
 		if (id !== undefined) rises.set(id, worldRadius * (1 - 1 / iconScale))
