@@ -16,7 +16,7 @@ const STATUS_COLORS: Record<ProvinceStatusName, Rgb> = {
 	uninhabited: UNINHABITED,
 	stateless: [1, 1, 1],
 	state: [0.5, 0.5, 0.5],
-	desolate: [0.35, 0.33, 0.32],
+	desolate: [0.64, 0.63, 0.62],
 }
 
 function color({ status }: LandStatusColorParams): Rgb {

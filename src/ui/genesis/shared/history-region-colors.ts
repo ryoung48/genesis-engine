@@ -25,6 +25,7 @@ import {
 	tintNationColor,
 } from "@/ui/genesis/shared/title-colors"
 
+const DESOLATE_GRAY = LAND_STATUS.color({ status: "desolate" })
 const STATELESS_WHITE: [number, number, number] = [1, 1, 1]
 const OVERLORD_COLOR: [number, number, number] = [0.95, 0.72, 0.1]
 const PU_SENIOR_COLOR: [number, number, number] = [0.8, 0.62, 0.95]
@@ -251,10 +252,7 @@ export function computeHistoryRegionColors(params: {
 		// no special treatment here -- wasteland provinces are colored by
 		// ownership/culture/religion/population like any other province.
 		if (isPolitical && desolate[p]) {
-			write(
-				r,
-				darkenPoliticalAtElevation([0.35, 0.33, 0.32], elevationKm[r] ?? 0),
-			)
+			write(r, darkenPoliticalAtElevation(DESOLATE_GRAY, elevationKm[r] ?? 0))
 			continue
 		}
 
@@ -301,7 +299,7 @@ export function computeHistoryRegionColors(params: {
 				write(
 					r,
 					darkenPoliticalAtElevation(
-						dynasty ? COLOR.dynastyColor(dynasty) : [0.35, 0.33, 0.32],
+						dynasty ? COLOR.dynastyColor(dynasty) : DESOLATE_GRAY,
 						elevationKm[r] ?? 0,
 					),
 				)
@@ -393,10 +391,7 @@ export function computeHistoryRegionColors(params: {
 		if (populationMode === "culture") {
 			const cultureId = frame.provinceCulture[p]
 			if (cultureId < 0) {
-				write(
-					r,
-					darkenPoliticalAtElevation([0.35, 0.33, 0.32], elevationKm[r] ?? 0),
-				)
+				write(r, darkenPoliticalAtElevation(DESOLATE_GRAY, elevationKm[r] ?? 0))
 			} else {
 				const color =
 					cultureColorById?.get(frame.cultures[cultureId]?.key ?? "") ??
@@ -406,10 +401,7 @@ export function computeHistoryRegionColors(params: {
 		} else {
 			const religionId = frame.provinceReligion[p]
 			if (religionId < 0) {
-				write(
-					r,
-					darkenPoliticalAtElevation([0.35, 0.33, 0.32], elevationKm[r] ?? 0),
-				)
+				write(r, darkenPoliticalAtElevation(DESOLATE_GRAY, elevationKm[r] ?? 0))
 			} else {
 				const color =
 					religionColorById?.get(frame.religions[religionId]?.key ?? "") ??
