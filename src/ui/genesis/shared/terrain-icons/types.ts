@@ -50,8 +50,8 @@ export interface TerrainIconSites {
 	kind: Uint8Array
 	/** Index into the plant groups; 0 for relief. */
 	group: Uint8Array
-	/** Distance to the sea, or to dry land for marsh, in region widths. */
-	edgeDistance: Float32Array
+	/** Distance to the sea, in region widths. */
+	seaDistance: Float32Array
 	spacingPx: Float32Array
 	/** Size of each icon relative to its kind. */
 	scale: Float32Array
@@ -123,7 +123,6 @@ export interface SpacingParams extends SiteIcon {
 export interface GroupAtParams extends SiteIcon {
 	copy: number
 	id: number
-	toEdge: number
 }
 
 export interface ClearingPattern {

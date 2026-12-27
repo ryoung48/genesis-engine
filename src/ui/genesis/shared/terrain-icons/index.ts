@@ -275,8 +275,7 @@ const WATERSIDE_WETLANDS: ReadonlySet<number> = new Set([
 	WETLANDS.code.inlandSaltMarsh,
 ])
 const WATERSIDE_SHARE = 0.15
-const MARSH_SHARE = { wooded: 0.4, open: 0.7 }
-const DEEP_MARSH_REGIONS = 4
+const WOODED_MARSH_SHARE = 0.5
 const NO_OASIS = OASES.kinds.indexOf("none")
 const PLANT_CHANNEL = 1
 const HILL_CHANNEL = 2
@@ -393,8 +392,9 @@ function iconAt({
 	const wooded = plants !== null && WOODED_COVERS.has(plants.cover)
 	if (
 		isMarsh({ world, region }) &&
-		HASH.unit({ seed: 0, channel: MARSH_CHANNEL, salt: region }) <
-			MARSH_SHARE[wooded ? "wooded" : "open"]
+		(!wooded ||
+			HASH.unit({ seed: 0, channel: MARSH_CHANNEL, salt: region }) <
+				WOODED_MARSH_SHARE)
 	)
 		return { kind: "marsh", cover: "marsh" }
 	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
@@ -513,11 +513,7 @@ function sizeScale({ id, kind, peakHeight }: SizeScaleParams): number {
 	return least + (most - least) * roll ** 2
 }
 
-function groupAt({ kind, cover, copy, id, toEdge }: GroupAtParams): PlantGroup {
-	if (cover === "marsh") {
-		if (copy === 0 || toEdge === 1) return "single"
-		return toEdge < DEEP_MARSH_REGIONS ? "few" : "grove"
-	}
+function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 	const roll = HASH.unit({ seed: 0, channel: GROUP_CHANNEL, salt: id })
 	if (PATCH_KINDS.has(kind)) {
 		if (roll < PATCH_SHARES.single) return "single"
@@ -589,13 +585,9 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	const copies: number[] = []
 	const kind: number[] = []
 	const group: number[] = []
-	const edgeDistance: number[] = []
+	const seaDistance: number[] = []
 	const { mesh, isLand } = world
 	const toSea = distances({ mesh, isSource: (region) => !isLand[region] })
-	const toDryLand = distances({
-		mesh,
-		isSource: (region) => !isMarsh({ world, region }),
-	})
 	const peakHeight = peakHeights(world)
 	const volcanoes = new Set(world.volcanism.volcanoes)
 	const spacingPx: number[] = []
@@ -609,8 +601,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
 			const iconId = region * MOST_PER_REGION + copy
 			const relief = RELIEF_KINDS.has(icon.kind)
-			const toEdge = (icon.cover === "marsh" ? toDryLand : toSea)[region]
-			const plants = groupAt({ ...icon, copy, id: iconId, toEdge })
+			const plants = groupAt({ ...icon, copy, id: iconId })
 			const loner = WOODED_COVERS.has(icon.cover) && plants === "single"
 			if (loner && toSea[region] > SHORE_REGIONS) continue
 			const point = scatter({ world, region, copy })
@@ -631,7 +622,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 			copies.push(loner ? 0 : copy)
 			scale.push(size)
 			group.push(relief ? 0 : PLANT_GROUPS.indexOf(plants))
-			edgeDistance.push(toEdge === FARTHEST ? Infinity : toEdge)
+			seaDistance.push(toSea[region] === FARTHEST ? Infinity : toSea[region])
 			kind.push(KINDS.indexOf(icon.kind))
 			spacingPx.push(spacingFor({ ...icon, group: plants }) * size)
 			xyz.push(...point.xyz)
@@ -643,7 +634,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 		copy: Uint8Array.from(copies),
 		kind: Uint8Array.from(kind),
 		group: Uint8Array.from(group),
-		edgeDistance: Float32Array.from(edgeDistance),
+		seaDistance: Float32Array.from(seaDistance),
 		spacingPx: Float32Array.from(spacingPx),
 		scale: Float32Array.from(scale),
 		xyz: Float32Array.from(xyz),

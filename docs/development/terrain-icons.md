@@ -17,7 +17,7 @@ The same switch draws short, slightly wavy pen strokes on the sea along every oc
 1. An active volcano: a smoking cone (see [Volcanoes](#volcanoes)).
 2. Mountain topography: a mountain, or a snowy peak in tundra, cold barren and ice climates.
 3. An oasis in a warm or hot desert or semidesert: a palm.
-4. Marsh: reeds over short water lines (see [Marshes](#marshes)). 70% of marsh regions show reeds, 40% in forest and woodland climates; the rest keep the plant for the climate.
+4. Marsh: reeds over short water lines (see [Marshes](#marshes)). In forest and woodland climates half of the marsh regions keep their trees.
 5. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
 6. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
 7. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
@@ -60,9 +60,7 @@ One plant icon can show a single plant, a clump of two to four, or a grove of fo
 
 Generated worlds draw marsh on every region of marsh topography, where at least a third of the land is wet. Wetlands along rivers and shores (floodplain, mangrove, coastal and inland salt marsh) are narrow, so there 15% is enough. Earth has no groundwater layer and reads the `wetlands` topography categories instead.
 
-Marshes are an accent on the land they stand in. They are drawn as sparse patches in the same faint ink as grass, with no clearings, and are laid out together with the trees and grass, so they fill gaps instead of pushing forests out.
-
-Patches keep to the wetland they stand for. A region at the edge holds only small patches, larger ones start further in, and each waits until it is zoomed in far enough to fit between its place and dry land (`edgeDistance`). Small patches may reach slightly past the edge. So the whole-world view shows only large wetlands, and river marshes appear on zooming in.
+Marshes are drawn as patches like grass, but closer together, with no clearings and in the darker plant ink. They are laid out after the mountains and before the forests, which would otherwise fill the small wet spots first.
 
 ## Volcanoes
 

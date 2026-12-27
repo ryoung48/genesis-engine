@@ -24,12 +24,12 @@ const SMALLEST_REGION_SPACINGS = 0.6
 const EXTRA_COPY_SPACINGS = 1.6
 /** Half a clump, as a share of its tile. */
 const CLUMP_REACH = 0.35
-const LONE_MARSH_REACH = 0.1
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
-/** Volcanoes settle first, then ranges, then everything else. */
-const VOLCANO_PRIORITY = 6
-const RANGE_PRIORITY = 2
+/** Volcanoes settle first, then ranges, then marshes, then everything else. */
+const VOLCANO_PRIORITY = 8
+const RANGE_PRIORITY = 4
+const MARSH_PRIORITY = 1
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
@@ -66,7 +66,8 @@ function inkStrength(scale: number): number {
 function headStart({ sites, i }: HeadStartParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
-	return GROVE_PRIORITY * sites.group[i]
+	const grove = GROVE_PRIORITY * sites.group[i]
+	return isMarsh(sites.kind[i]) ? MARSH_PRIORITY + grove : grove
 }
 
 function drawOrder(sites: TerrainIconSites): Int32Array {
@@ -102,11 +103,10 @@ function* arrange({
 				sites.copy[i] === 0
 					? LARGEST_SIZE
 					: (regionSpacing * EXTRA_COPY_SPACINGS) / clear
-			const lone = sites.group[i] === 0
-			if (lone && !isMarsh(sites.kind[i])) return crowd
-			// A clump waits until it fits on its side of the coast, and a marsh patch until it fits inside its wetland.
-			const reach = (lone ? LONE_MARSH_REACH : CLUMP_REACH) * widthOf(i)
-			return Math.min(crowd, (sites.edgeDistance[i] * regionSpacing) / reach)
+			if (sites.group[i] === 0) return crowd
+			// A clump waits until it fits on its side of the coast.
+			const reach = CLUMP_REACH * widthOf(i)
+			return Math.min(crowd, (sites.seaDistance[i] * regionSpacing) / reach)
 		}),
 		largest: LARGEST_SIZE,
 		smallest: regionSpacing * SMALLEST_REGION_SPACINGS,
