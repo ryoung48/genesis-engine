@@ -55,7 +55,13 @@ const PATCH_REACH: Record<PlantGroup, number> = {
 	grove: 0.46,
 }
 const PATCH_FLATTENING = 0.62
-const PATCH_GAP = { grass: 0.9, tundra: 1, scrub: 1.05, stipple: 1.5 }
+const PATCH_GAP = {
+	grass: 0.9,
+	tundra: 1,
+	scrub: 1.05,
+	stipple: 1.5,
+	marsh: 1.15,
+}
 const PATCH_TRIES = 1200
 const CLIFF: Shading = {
 	tone: 0.6,
@@ -393,6 +399,20 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 			),
 		],
 	],
+	marsh: [
+		[
+			line(
+				"M50 74V22M42 74Q40 50 30 32M58 74Q60 50 70 32M35 74Q30 60 14 50M65 74Q70 60 86 50",
+			),
+			line("M2 78H98"),
+		],
+		[
+			line("M46 74V30M37 74Q34 54 22 40M56 74Q58 52 72 38"),
+			line("M6 78H82M44 92H100"),
+		],
+		[line("M4 60H70M34 78H98")],
+		[line("M10 70H92")],
+	],
 }
 
 const isPatch = (kind: TerrainIconKind): kind is PatchKind =>
@@ -449,6 +469,7 @@ function patch({ kind, group, roll }: PatchParams): PenPoint[] {
 
 function inkFor(kind: TerrainIconKind) {
 	if (isRelief(kind)) return style.relief
+	if (kind === "marsh") return style.plant
 	return isPatch(kind) ? style.ground : style.plant
 }
 
