@@ -244,7 +244,7 @@ export const uiParchment = {
 		/** Drawings of each mark, so that neighbours are not copies of each other. */
 		variants: 6,
 		/** Size against the plain dots. */
-		scale: 1.8,
+		scale: 1.2,
 	},
 	migration: {
 		early: "#4f2114",
