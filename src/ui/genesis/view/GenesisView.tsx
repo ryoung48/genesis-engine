@@ -131,6 +131,7 @@ import { useMapColoring } from "@/ui/genesis/view/useMapColoring"
 import { useMapExport } from "@/ui/genesis/view/useMapExport"
 import { useOverlayState } from "@/ui/genesis/view/useOverlayState"
 import { useWorldDisplayData } from "@/ui/genesis/view/useWorldDisplayData"
+import { LOCATION_WIKI } from "@/ui/genesis/wiki-bridge/location"
 import { PROVINCE_WIKI } from "@/ui/genesis/wiki-bridge/province"
 import { useCultureWikiData } from "@/ui/genesis/wiki-bridge/useCultureWikiData"
 import { useNationWikiData } from "@/ui/genesis/wiki-bridge/useNationWikiData"
@@ -372,6 +373,8 @@ export const GenesisView: React.FC<{
 		selectedWikiReligionId,
 		selectedWikiCultureId,
 		selectedWikiProvince,
+		selectedWikiLocation,
+		locationOriginProvince,
 		setSelectedWikiNationId,
 		setSelectedWikiOrganizationId,
 		setSelectedWikiWarId,
@@ -379,6 +382,8 @@ export const GenesisView: React.FC<{
 		setSelectedWikiReligionId,
 		setSelectedWikiCultureId,
 		setSelectedWikiProvince,
+		setSelectedWikiLocation,
+		locationBack,
 		provinceBack,
 		clearWiki,
 	} = useWikiSelection()
@@ -388,6 +393,13 @@ export const GenesisView: React.FC<{
 			if (province !== null) setGenerationPanelOpen(true)
 		},
 		[setSelectedWikiProvince],
+	)
+	const openLocation = useCallback(
+		(location: number) => {
+			setSelectedWikiLocation(location)
+			setGenerationPanelOpen(true)
+		},
+		[setSelectedWikiLocation],
 	)
 	const wikiWorld = useRef(world)
 	useEffect(() => {
@@ -1002,6 +1014,7 @@ export const GenesisView: React.FC<{
 		getOrganizationName,
 		getProvinceColor,
 		getProvinceName,
+		getLocationName,
 		getRiverName,
 		hoverBiome,
 		hoverClimateDisplay,
@@ -1632,6 +1645,10 @@ export const GenesisView: React.FC<{
 			}
 
 			if (measureMode === "off") {
+				if (info.location >= 0) {
+					openLocation(info.location)
+					return
+				}
 				const province = PROVINCE_SELECTION.resolve({
 					world: worldForDisplay,
 					geometry: eu4HoverFillGeometry,
@@ -1729,6 +1746,7 @@ export const GenesisView: React.FC<{
 		colorMode,
 		populationMode,
 		openProvince,
+		openLocation,
 		history,
 	])
 
@@ -1853,16 +1871,23 @@ export const GenesisView: React.FC<{
 		intervalMs: SCENE_REBUILD_THROTTLE_MS,
 		resetKey: world,
 	})
+	const locationsShown =
+		showInfrastructure ||
+		selectedWikiLocation !== null ||
+		selectedWikiProvince !== null
 	const locationDisplay = useMemo(
 		() =>
-			showInfrastructure && world && sceneFrame
+			locationsShown && world && sceneFrame
 				? LOCATION_DISPLAY.of({ world, frame: sceneFrame })
 				: null,
-		[showInfrastructure, world, sceneFrame],
+		[locationsShown, world, sceneFrame],
 	)
 	const locationSites = useMemo(
-		() => (locationDisplay ? LOCATION_DISPLAY.sites(locationDisplay) : null),
-		[locationDisplay],
+		() =>
+			showInfrastructure && locationDisplay
+				? LOCATION_DISPLAY.sites(locationDisplay)
+				: null,
+		[showInfrastructure, locationDisplay],
 	)
 	const activeTitleBorderTiers = useMemo(
 		() =>
@@ -2138,6 +2163,23 @@ export const GenesisView: React.FC<{
 	// for the same body.
 	const planetName = mainWorldSystemBody?.name || "Main World"
 
+	const provincePlaces = useMemo(
+		() =>
+			LOCATION_WIKI.places({
+				display: locationDisplay,
+				province: selectedWikiProvince,
+				getProvinceName,
+				getLocationName,
+				onSelectLocation: openLocation,
+			}),
+		[
+			locationDisplay,
+			selectedWikiProvince,
+			getProvinceName,
+			getLocationName,
+			openLocation,
+		],
+	)
 	const provinceWikiData = PROVINCE_WIKI.describe({
 		world: worldForDisplay,
 		history,
@@ -2156,7 +2198,50 @@ export const GenesisView: React.FC<{
 		onSelectCulture: setSelectedWikiCultureId,
 		onSelectReligion: setSelectedWikiReligionId,
 		onSelectProvince: openProvince,
+		places: provincePlaces,
 	})
+	const locationWikiData = useMemo(
+		() =>
+			LOCATION_WIKI.describe({
+				display: locationDisplay,
+				world,
+				location: selectedWikiLocation,
+				backLabel:
+					locationOriginProvince === null
+						? planetName
+						: getProvinceName(locationOriginProvince),
+				unitSystem,
+				getProvinceName,
+				getLocationName,
+				getRiverName,
+				onBack: locationBack,
+				onFocus: ({ province, region }) =>
+					sceneRef.current?.focusOnProvince(province, {
+						region,
+						distanceScale: SINGLE_PROVINCE_FOCUS_DISTANCE_SCALE,
+					}),
+				onSelectProvince: openProvince,
+				onSelectNation: setSelectedWikiNationId,
+				onSelectCulture: setSelectedWikiCultureId,
+				onSelectReligion: setSelectedWikiReligionId,
+			}),
+		[
+			locationDisplay,
+			world,
+			selectedWikiLocation,
+			locationOriginProvince,
+			planetName,
+			unitSystem,
+			getProvinceName,
+			getLocationName,
+			getRiverName,
+			locationBack,
+			openProvince,
+			setSelectedWikiNationId,
+			setSelectedWikiCultureId,
+			setSelectedWikiReligionId,
+		],
+	)
 
 	const nationWikiData = useNationWikiData({
 		selectedWikiNationId,
@@ -2535,6 +2620,7 @@ export const GenesisView: React.FC<{
 							tradeGoodsDistribution,
 						}}
 						provinceWiki={provinceWikiData}
+						locationWiki={locationWikiData}
 						provinceWeather={weatherProps}
 						nationWiki={nationWikiData}
 						organizationWiki={organizationWikiData}

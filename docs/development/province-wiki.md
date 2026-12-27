@@ -12,11 +12,24 @@ Province references in nation, organization and war pages open the same page. Lo
 
 ## Contents and date
 
-Overview shows source ID, area, representative coordinates/elevation, terrain, vegetation and climate. Society reads population, urban population, development, tech level, culture, religion, owner and controller from the selected frame. Ownership and control are separate. A valid province needs no history initialization; missing historical information is labeled unavailable.
+Overview shows source ID, area, representative coordinates/elevation, terrain, vegetation and climate. Society reads population (country people and townspeople together), urban population, development, tech level, culture, religion, owner and controller from the selected frame. Ownership and control are separate. A valid province needs no history initialization; missing historical information is labeled unavailable.
+
+Places lists the province's baronies with their [types](../terrestrial/population/location-types.md), the town's first; each opens its location page.
 
 Weather uses the shared display clock and follows changes while the page stays open. Weather is presented only in the province wiki for this pass; no Conditions map, legend or hover weather is added. Clouds use one representative descriptive category per province, with total cover displayed numerically. Wind is a from-direction, with shared metric/imperial speed/rate formatting. Rain/snow amounts are liquid equivalent. Dew, frost, rime, wet/icy ground and snow-cover descriptions share the existing Conditions row with atmospheric events. They use a stateless 48-hour surface proxy; no separate Surface panel is added. Thunderstorms, hail, persistent blizzards, freezing rain/drizzle, ice pellets, and ice crystals use the same Conditions row. Thunderstorms/hail share cumulonimbus classification. Estimated visibility and water-phase fractions remain internal numeric metadata. [Condition rules](../climate/local-weather-conditions.md) describe all approximations.
 
 Current follows the historical date's year fraction. The reference rotation dial differs from local solar time; local day/night comes from the same illumination as the renderer. Manual overflow shows the normalized date. Annual climate displays a select-date action in the province page. Existing climate maps continue showing climate, independently of this synthetic view and of the separately toggled wind overlay.
+
+## Location pages
+
+A click within 4 px of a marker on the infrastructure overlay opens that barony's page in any map mode; clicks elsewhere keep the rules above. Back returns to the province page it was opened from, otherwise planet details. The page has a header and four sections, all for the displayed date:
+
+- **Why** is one line built by `LOCATION_WHY` from the reason that `LOCATION_TYPES` recorded when it chose the type, so it cannot disagree with the map. A town with a holy site names it in the same line.
+- **Population** gives the townspeople of a province to the barony of its settlement and divides the country people by the habitability of each barony's land (`LOCATION_PEOPLE.split`). The parts are whole people and add up to the province's rounded total.
+- **Demographics** lists religions and cultures. A province holds one of each, so each list has one entry today.
+- **Land** shows the same facts as the province page (`LAND_STATS`), read where the marker stands.
+
+The barony of the settlement has the province's name. The others are named in the same language from their own index (`LanguageNames.location`), so a name does not change with the date or the type.
 
 ## Presentation and lifecycle
 

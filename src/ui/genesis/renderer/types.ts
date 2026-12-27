@@ -175,6 +175,8 @@ export interface FocusOnProvinceOptions {
 	pulseTarget?: "nation" | "province"
 	// [JUSTIFICATION] Active rebels need a controller-based outline while the map keeps owner-based borders.
 	pulseAssignment?: Int32Array
+	// [JUSTIFICATION] A province is centred on its seed unless one of its places is meant.
+	region?: number
 }
 
 export interface BorderPulseParams {
@@ -242,6 +244,11 @@ export type CloudBandMaterialInput = {
 	seed: number
 	palette: CloudBandPalette
 	style: CloudBandStyle
+}
+
+export interface GenesisClickInfo extends GenesisHoverInfo {
+	// Location of the marker under the pointer, or -1.
+	location: number
 }
 
 export interface GenesisHoverInfo {
@@ -389,7 +396,7 @@ export interface GenesisScene {
 	setHoverHandler(
 		handler: ((info: GenesisHoverInfo | null) => void) | null,
 	): void
-	setClickHandler(handler: ((info: GenesisHoverInfo) => void) | null): void
+	setClickHandler(handler: ((info: GenesisClickInfo) => void) | null): void
 	setMeasureLine(
 		startXYZ: [number, number, number] | null,
 		endXYZ: [number, number, number] | null,

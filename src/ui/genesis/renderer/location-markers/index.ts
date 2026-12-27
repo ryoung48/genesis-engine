@@ -8,6 +8,8 @@ import type {
 	MapMarkersParams,
 	MarkerMaterial,
 	MarkerObjectParams,
+	PickableMarker,
+	PickMarkerParams,
 } from "@/ui/genesis/renderer/location-markers/types"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/nation-label-overlay/constants"
@@ -25,7 +27,6 @@ import {
 	settlementId,
 } from "@/ui/genesis/renderer/settlement-overlay"
 import { SETTLEMENT_RINGS } from "@/ui/genesis/renderer/settlement-rings"
-import type { PlacedMarker } from "@/ui/genesis/renderer/types"
 
 const RENDER_ORDER = 998
 const FLAT_LIFT = 0.002
@@ -35,6 +36,7 @@ const MAP_UNITS_PER_RADIAN = 2 / Math.PI
 // Neighbouring sites have to stand this far apart on screen before their kind is drawn.
 const REACH_PX = 30
 const SITE_PADDING_PX = 3
+const PICK_PADDING_PX = 4
 const DISC = new THREE.CircleGeometry(1, 24)
 const TILE = new THREE.PlaneGeometry(2, 2)
 
@@ -49,9 +51,11 @@ function relief(elevation: number): number {
 	)
 }
 
-function create(markers: Omit<LocationMarkers, "shown">): LocationMarkerGroup {
+function create(
+	markers: Omit<LocationMarkers, "shown" | "placed">,
+): LocationMarkerGroup {
 	return Object.assign(new THREE.Group(), {
-		markers: { ...markers, shown: new Map() },
+		markers: { ...markers, shown: new Map(), placed: [] },
 	})
 }
 
@@ -165,7 +169,7 @@ function cull({
 		province: set.spacing.province * pxPerRadian >= REACH_PX,
 		location: set.spacing.location * pxPerRadian >= REACH_PX,
 	}
-	const placed: PlacedMarker[] = []
+	const placed: PickableMarker[] = []
 	const keep = new Set<number>()
 	for (let i = 0; i < set.sites.length; i++) {
 		const site = set.sites[i]
@@ -208,7 +212,7 @@ function cull({
 				rises.set(key, worldRadius * (1 - 1 / scale))
 			}
 			if (!visible) continue
-			placed.push({ x, y, halfSize })
+			placed.push({ x, y, halfSize, radius, location: site.location })
 			keep.add(slot)
 			let marker = shown.get(slot)
 			if (!marker) {
@@ -221,6 +225,7 @@ function cull({
 			marker.updateWorldMatrix(false, false)
 		}
 	}
+	markers.placed = placed
 	for (const [slot, marker] of shown) {
 		if (keep.has(slot)) continue
 		group.remove(marker)
@@ -228,4 +233,18 @@ function cull({
 	}
 }
 
-export const LOCATION_MARKERS = { globe, map, cull }
+function pick({ group, x, y }: PickMarkerParams): number {
+	if (!group?.visible) return -1
+	let picked = -1
+	let nearest = Number.POSITIVE_INFINITY
+	for (const marker of group.markers.placed) {
+		const distance = Math.hypot(marker.x - x, marker.y - y)
+		if (distance > marker.radius + PICK_PADDING_PX || distance >= nearest)
+			continue
+		nearest = distance
+		picked = marker.location
+	}
+	return picked
+}
+
+export const LOCATION_MARKERS = { globe, map, cull, pick }

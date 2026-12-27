@@ -10,7 +10,7 @@ export interface ProvinceWikiNation {
 export interface ProvinceWikiLink {
 	label: string
 	name: string
-	color: string
+	color: string | null
 	title: string
 	onClick: () => void
 }
@@ -43,6 +43,7 @@ export interface ProvinceWikiData {
 	onFocus: () => void
 	onSelectNation: (id: number) => void
 	economy: ProvinceEconomyData | null
+	places: ProvinceWikiLink[]
 }
 
 export interface ProvinceWikiPageProps {

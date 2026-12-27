@@ -158,6 +158,7 @@ it("shows the same religion for sampled provinces in the assignment, payload, fr
 			onSelectCulture: () => undefined,
 			onSelectReligion: () => undefined,
 			onSelectProvince: () => undefined,
+			places: [],
 		})
 		const row = wiki?.societyLinks.find((entry) => entry.label === "Religion")
 		expect(row?.name).toBe(name(religion))

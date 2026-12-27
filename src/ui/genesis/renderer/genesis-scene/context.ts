@@ -29,6 +29,7 @@ import type {
 	ArmyOverlayData,
 	DotSymbolData,
 	EarthHistoryNationOverride,
+	GenesisClickInfo,
 	GenesisHoverInfo,
 	GenesisViewMode,
 	HistoryLabelPartitions,
@@ -314,7 +315,7 @@ export interface GenesisContext {
 
 	// interaction-controller.ts's state.
 	hoverHandler: ((info: GenesisHoverInfo | null) => void) | null
-	clickHandler: ((info: GenesisHoverInfo) => void) | null
+	clickHandler: ((info: GenesisClickInfo) => void) | null
 	hoveredRegion: number
 	pointerDownPos: { x: number; y: number } | null
 

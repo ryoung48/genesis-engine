@@ -1,7 +1,10 @@
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 import type { HistoryTimeline } from "@/ui/genesis/view/types"
-import type { ProvinceWikiData } from "@/ui/wiki/province/types"
+import type {
+	ProvinceWikiData,
+	ProvinceWikiLink,
+} from "@/ui/wiki/province/types"
 
 export interface DescribeProvinceParams {
 	world: SerializedGenesisWorld | null
@@ -16,6 +19,7 @@ export interface DescribeProvinceParams {
 	onSelectCulture: (id: number) => void
 	onSelectReligion: (id: number) => void
 	onSelectProvince: (province: number) => void
+	places: ProvinceWikiLink[]
 }
 
 export interface ProvinceFrameIndexParams {
