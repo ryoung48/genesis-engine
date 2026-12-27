@@ -69,7 +69,7 @@ Large towns stand among faint fields: ragged quilts of small plots, ploughed in 
 
 The population limit, the distances and the look are artistic choices, not data. They show where people live, not how much land is farmed.
 
-Fields go through the same layout as the icons, but in a second pass of their own, so a change of towns never moves an icon. A field waits until it fits within its town's reach. The pass also works out at which icon sizes a field covers each plant (`clearance/`), and the shader leaves the plant out at those sizes. Mountains, hills and dunes stay.
+Fields go through the same layout as the icons, but in a second pass of their own, so a change of towns never moves an icon. A field waits until it fits within its town's reach. The pass also works out at which icon sizes a field covers each plant (`clearance/`), and the shader leaves the plant out at those sizes. Mountains, hills and dunes stay. Like any icon, a field that would touch a town's drawing is left out.
 
 ## Dried lakes
 

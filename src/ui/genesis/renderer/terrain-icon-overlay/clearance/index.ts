@@ -44,7 +44,7 @@ function gridOf(fields: IconTier): FieldGrid {
  */
 function cleared({ tier, grid }: ClearedParams): Float32Array {
 	const { anchor, tile, icon } = tier
-	const count = icon.length / 3
+	const count = icon.length / 4
 	const ranges = new Float32Array(count * 2)
 	const { fields, cell, near } = grid
 	for (let i = 0; i < count; i++) {
@@ -71,8 +71,8 @@ function cleared({ tier, grid }: ClearedParams): Float32Array {
 			)
 			const covers =
 				distance /
-				(FIELD_REACH * fields.icon[3 * field] + PLANT_REACH * icon[3 * i])
-			const shown = fields.icon[3 * field + 1]
+				(FIELD_REACH * fields.icon[4 * field] + PLANT_REACH * icon[4 * i])
+			const shown = fields.icon[4 * field + 1]
 			if (covers >= shown) continue
 			from = Math.min(from, covers)
 			to = Math.max(to, shown)

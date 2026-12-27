@@ -131,6 +131,6 @@ describe("farmland", () => {
 		})
 		const count = cleared.filter((value, k) => k % 2 === 1 && value > 0).length
 		expect(count).toBeGreaterThan(0)
-		expect(count).toBeLessThan(trees.icon.length / 3 / 10)
+		expect(count).toBeLessThan(trees.icon.length / 4 / 10)
 	})
 })

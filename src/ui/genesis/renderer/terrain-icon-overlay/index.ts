@@ -8,6 +8,7 @@ import type {
 	IconSizeParams,
 	ShownTier,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/types"
+import { TOWN_CLEARINGS } from "@/ui/genesis/renderer/town-clearings"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 const REFERENCE_PX = 24
@@ -15,11 +16,14 @@ const FULL_REGION_SPACINGS = 1.5
 const VERTEX = `
 attribute vec3 anchor;
 attribute vec2 tile;
-attribute vec3 icon;
+attribute vec4 icon;
 attribute vec2 cleared;
 uniform float iconSize;
 uniform bool globe;
 uniform vec2 tiles;
+uniform mat4 clearProjection;
+uniform float clearPixel;
+${TOWN_CLEARINGS.glsl}
 varying vec2 vUv;
 varying float vAlpha;
 varying float vInk;
@@ -34,6 +38,9 @@ void main() {
 	vAlpha = shown * (1.0 - farmed) * smoothstep(0.05, 0.25, facing);
 	vUv = (tile + vec2(position.x + 0.5, 0.5 - position.y)) / tiles;
 	float size = iconSize * icon.x * mix(0.6, 1.0, shown);
+	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
+	// An icon that would touch a town is left out whole.
+	if (townDistance(0.5 + 0.5 * middle.xy / middle.w) * clearPixel < size * icon.w) vAlpha = 0.0;
 	vec4 corner = center + vec4(position.x * size, (position.y + 0.2) * size, 0.0, 0.0);
 	gl_Position = projectionMatrix * corner;
 	if (globe) {
@@ -81,7 +88,7 @@ function geometryOf({
 	geometry.setIndex([0, 1, 2, 0, 2, 3])
 	geometry.setAttribute("anchor", new THREE.InstancedBufferAttribute(anchor, 3))
 	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 2))
-	geometry.setAttribute("icon", new THREE.InstancedBufferAttribute(icon, 3))
+	geometry.setAttribute("icon", new THREE.InstancedBufferAttribute(icon, 4))
 	geometry.setAttribute(
 		"cleared",
 		new THREE.InstancedBufferAttribute(
@@ -102,11 +109,13 @@ function create({
 	renderer,
 	globe,
 	renderOrder,
+	clearings,
 }: CreateIconOverlayParams) {
 	const material = new THREE.ShaderMaterial({
 		vertexShader: VERTEX,
 		fragmentShader: FRAGMENT,
 		uniforms: {
+			...clearings,
 			atlas: { value: atlas },
 			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
 			iconSize: { value: 0 },

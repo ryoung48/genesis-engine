@@ -57,9 +57,20 @@ function draw({
 			context.fill(new Path2D(PLOT))
 			context.globalAlpha = 1
 			if (roll() < FALLOW_SHARE) continue
-			PEN.stroke({ context, roll, width, path: along ? ALONG : ACROSS })
+			PEN.stroke({
+				context,
+				roll,
+				width,
+				shake: 1,
+				path: along ? ALONG : ACROSS,
+			})
 		}
 	}
 }
 
-export const FARMS = { draw }
+/** How far the plots spread from the middle of the tile, as a share of its width. */
+function reach(group: PlantGroup): number {
+	return (REACH[group] + PLOT_WIDTH / 2) / style.farmWidth
+}
+
+export const FARMS = { draw, reach }

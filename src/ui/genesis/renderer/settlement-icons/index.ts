@@ -1,98 +1,161 @@
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
+import { PAPER } from "@/ui/genesis/renderer/paper"
+import { SETTLEMENT_ARCHITECTURE } from "@/ui/genesis/renderer/settlement-icons/architecture"
 import type {
-	SettlementIconKind,
-	SettlementIconPart,
+	ApplySettlementIconsParams,
+	CoverParams,
+	DrawParams,
+	FitParams,
+	PlaceLayerParams,
+	SettlementIconKey,
 } from "@/ui/genesis/renderer/settlement-icons/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
+import type { SettlementLook } from "@/ui/genesis/shared/settlement-styles/types"
 
 const style = uiParchment.settlement
 const UNITS = 100
+/** Size of an icon in the units of the paper noise. */
+const PAPER_SPAN = 0.6
 const PEN_SEED = 23
 
-/** Light comes from the left, as on the terrain icons. */
-const SIDE: Shading = {
-	tone: 0.55,
-	from: [1, 0.5],
-	to: [0.2, 0.5],
+const PLAIN_LOOK: SettlementLook = { style: "gabled", walled: false }
+
+/** Light falls from the upper left, as on the trees and mountains. */
+const ROOF_SHADE: Shading = {
+	tone: 0.42,
+	from: [0.85, 1],
+	to: [0.3, 0.1],
 	lines: null,
 }
 
-/** Drawn back to front. Everything stays inside the circle that the map marker cuts from the tile. */
-const ICONS: Record<SettlementIconKind, SettlementIconPart[]> = {
-	town: [
-		{ path: "M42 78 L42 40 L60 40 L60 78 Z", fill: "paper", shading: SIDE },
-		{ path: "M39 41 L51 9 L63 41 Z", fill: "roof" },
-		{ path: "M14 78 L14 60 L42 60 L42 78 Z", fill: "paper", shading: SIDE },
-		{ path: "M9 61 L18 45 L38 45 L47 61 Z", fill: "roof" },
-		{ path: "M56 80 L56 63 L86 63 L86 80 Z", fill: "paper", shading: SIDE },
-		{ path: "M51 64 L61 49 L81 49 L91 64 Z", fill: "roof" },
-	],
-	capital: [
-		{ path: "M38 62 L38 30 L62 30 L62 62 Z", fill: "paper", shading: SIDE },
-		{ path: "M34 31 L50 5 L66 31 Z", fill: "roof" },
-		{
-			path: "M24 82 L24 56 L32 56 L32 61 L40 61 L40 56 L60 56 L60 61 L68 61 L68 56 L76 56 L76 82 Z",
-			fill: "paper",
-			shading: SIDE,
-		},
-		{ path: "M43 82 L43 72 Q50 63 57 72 L57 82 Z", fill: "roof" },
-		{ path: "M10 82 L10 46 L28 46 L28 82 Z", fill: "paper", shading: SIDE },
-		{ path: "M7 47 L19 25 L31 47 Z", fill: "roof" },
-		{ path: "M72 82 L72 46 L90 46 L90 82 Z", fill: "paper", shading: SIDE },
-		{ path: "M69 47 L81 25 L93 47 Z", fill: "roof" },
-	],
+const textures = new Map<string, THREE.CanvasTexture>()
+
+function place({ context, layer }: PlaceLayerParams): void {
+	const { width: size } = context.canvas
+	const scale = (size / UNITS) * layer.scale
+	const middle = size / 2
+	context.setTransform(
+		scale,
+		0,
+		0,
+		scale,
+		middle - scale * (UNITS / 2),
+		middle - scale * (UNITS / 2 + layer.lift),
+	)
 }
 
-const textures = new Map<SettlementIconKind, THREE.CanvasTexture>()
+function penRoll(): () => number {
+	let salt = 0
+	return () => HASH.unit({ seed: PEN_SEED, channel: 0, salt: salt++ })
+}
 
-function draw(kind: SettlementIconKind): THREE.CanvasTexture {
+function tile(size: number): CanvasRenderingContext2D {
 	const canvas = document.createElement("canvas")
-	canvas.width = style.tilePx
-	canvas.height = style.tilePx
+	canvas.width = size
+	canvas.height = size
 	const context = canvas.getContext("2d")!
-	context.scale(style.tilePx / UNITS, style.tilePx / UNITS)
 	context.lineCap = "round"
 	context.lineJoin = "round"
-	context.strokeStyle = uiParchment.tint
-	context.lineWidth = style.haloWidth
-	for (const { path } of ICONS[kind]) context.stroke(new Path2D(path))
-	let salt = 0
-	const roll = () => HASH.unit({ seed: PEN_SEED, channel: 0, salt: salt++ })
-	context.strokeStyle = style.ink
-	for (const { path, fill, shading } of ICONS[kind]) {
-		const params = { context, roll, width: style.lineWidth, path }
-		context.fillStyle = fill === "roof" ? style.roof : uiParchment.tint
-		PEN.fill(params)
-		if (shading) PEN.shade({ ...params, shading, ink: style.ink })
-		PEN.stroke(params)
-	}
-	const texture = new THREE.CanvasTexture(canvas)
-	texture.colorSpace = THREE.SRGBColorSpace
-	return texture
+	return context
 }
 
-function texture(kind: SettlementIconKind): THREE.CanvasTexture {
-	const known = textures.get(kind)
+/** Clears what is behind a shape, then fills it: ink solidly, paper so thinly that the map shows. */
+function cover({ color, ...params }: CoverParams): void {
+	const { context } = params
+	context.globalCompositeOperation = "destination-out"
+	PEN.fill(params)
+	context.globalCompositeOperation = "source-over"
+	context.fillStyle = color
+	context.globalAlpha = color === style.ink ? 1 : style.cover
+	PEN.fill(params)
+	context.globalAlpha = 1
+}
+
+function draw({ key, size }: DrawParams): HTMLCanvasElement {
+	const context = tile(size)
+	const layers = SETTLEMENT_ARCHITECTURE.layers(key)
+	const roll = penRoll()
+	context.strokeStyle = style.ink
+	const pen = Math.min(
+		style.thickest,
+		Math.max(style.lineWidth, (style.thinnestPx * UNITS) / size),
+	)
+	for (const layer of layers) {
+		place({ context, layer })
+		const width = pen / layer.scale
+		for (const { path, fill, shading } of layer.parts) {
+			const params = { context, roll, width, shake: style.shake, path }
+			if (fill !== "none") {
+				cover({ ...params, color: fill === "door" ? style.ink : style[fill] })
+			}
+			const tone = shading ?? (fill === "roof" ? ROOF_SHADE : null)
+			if (tone) PEN.shade({ ...params, shading: tone, ink: style.ink })
+			PEN.stroke(fill === "none" ? { ...params, width: width * 0.7 } : params)
+		}
+	}
+	return context.canvas
+}
+
+function texture(key: SettlementIconKey): THREE.CanvasTexture {
+	const id = `${key.style}:${key.kind}:${key.walled}`
+	const known = textures.get(id)
 	if (known) return known
-	const drawn = draw(kind)
-	textures.set(kind, drawn)
+	const levels = style.sizesPx.map((size) => draw({ key, size }))
+	const drawn = new THREE.CanvasTexture(levels[0])
+	drawn.mipmaps = levels
+	drawn.generateMipmaps = false
+	drawn.minFilter = THREE.LinearMipmapNearestFilter
+	drawn.colorSpace = THREE.SRGBColorSpace
+	textures.set(id, drawn)
 	return drawn
 }
 
-/** Swaps the plain dots of a settlement overlay for pen drawings of towns and castles. */
-function apply(group: THREE.Group): void {
+const markerMaterial = (marker: THREE.Object3D) =>
+	(marker as THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial>).material
+
+/** Swaps the plain dots of a settlement overlay for pen drawings in each place's own building style. */
+function apply({ group, looks }: ApplySettlementIconsParams): void {
 	for (const marker of group.children) {
 		const kind = marker.userData.isCapital ? "capital" : "town"
-		const { material } = marker as THREE.Mesh<
-			THREE.CircleGeometry,
-			THREE.MeshBasicMaterial
-		>
-		material.map = texture(kind)
+		const index = marker.userData.province ?? marker.userData.settlement
+		const key = { ...(looks[index] ?? PLAIN_LOOK), kind } as const
 		marker.userData.iconScale = style.scale[kind]
+		markerMaterial(marker).map = texture(key)
+		addPaper(markerMaterial(marker))
+		if (marker instanceof THREE.Mesh) {
+			const size = 2 * marker.userData.baseRadius
+			marker.geometry.dispose()
+			marker.geometry = new THREE.PlaneGeometry(size, size)
+		}
 	}
 }
 
-export const SETTLEMENT_ICONS = { apply }
+/** Lays the grain and stains of the map's paper over the icon. */
+function addPaper(material: THREE.Material): void {
+	material.onBeforeCompile = (shader) => {
+		shader.fragmentShader = shader.fragmentShader
+			.replace("void main() {", `${PAPER.textureFunctions}\nvoid main() {`)
+			.replace(
+				"#include <map_fragment>",
+				`diffuseColor *= texture2D(map, vMapUv, -0.5);
+	diffuseColor.rgb *= paperTexture(vec3(vMapUv * ${PAPER_SPAN.toFixed(2)}, 1.0));`,
+			)
+	}
+	material.customProgramCacheKey = () => "settlement-paper"
+}
+
+/** Size of an icon at this zoom, against the plain dot. */
+function fit({ marker, magnification }: FitParams): number {
+	const base: number | undefined = marker.userData.iconScale
+	if (!base) return 1
+	const { from, to, most } = style.growth
+	return (
+		base *
+		(1 + (most - 1) * THREE.MathUtils.smoothstep(magnification, from, to))
+	)
+}
+
+export const SETTLEMENT_ICONS = { apply, fit }

@@ -131,6 +131,7 @@ export function createTerrainIconsController(
 					renderer: ctx.renderer,
 					globe: view.kind === "globe",
 					renderOrder: uiTerrainIcons.renderOrder,
+					clearings: ctx.townClearings.uniforms,
 				}),
 			}
 			icons.overlay.addTier(tier)
@@ -171,6 +172,7 @@ export function createTerrainIconsController(
 			renderer: ctx.renderer,
 			globe: view.kind === "globe",
 			renderOrder: uiTerrainIcons.fieldRenderOrder,
+			clearings: ctx.townClearings.uniforms,
 		})
 		for (const tier of tiers) overlay.addTier(tier)
 		farmed[view.kind] = { view, towns: placedTowns, overlay }

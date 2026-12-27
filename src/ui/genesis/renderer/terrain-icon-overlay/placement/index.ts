@@ -127,17 +127,23 @@ function* arrange({
 			.sort((a, b) => positions[3 * a + upAxis] - positions[3 * b + upAxis])
 		const anchor = new Float32Array(drawn.length * 3)
 		const tile = new Float32Array(drawn.length * 2)
-		const icon = new Float32Array(drawn.length * 3)
+		const icon = new Float32Array(drawn.length * 4)
 		drawn.forEach((i, k) => {
 			const salt = sites.id[i]
 			const kind = sites.kind[i]
 			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
 			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
-			tile.set(
-				TERRAIN_GLYPHS.tile({ kind, group: sites.group[i], pick }),
-				2 * k,
+			const group = sites.group[i]
+			tile.set(TERRAIN_GLYPHS.tile({ kind, group, pick }), 2 * k)
+			icon.set(
+				[
+					widthOf(i),
+					fits[i],
+					inkStrength({ sites, i }),
+					TERRAIN_GLYPHS.reach({ kind, group }),
+				],
+				4 * k,
 			)
-			icon.set([widthOf(i), fits[i], inkStrength({ sites, i })], 3 * k)
 		})
 		return { above, regionSpacing, anchor, tile, icon }
 	}

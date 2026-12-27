@@ -41,14 +41,14 @@ describe("terrain icon placement", () => {
 		const tiers = [...TERRAIN_ICON_PLACEMENT.place({ sites: sites(), view })]
 		const all = tiers[tiers.length - 1]
 		const shownAt = (icon: Float32Array, size: number) =>
-			icon.filter((value, k) => k % 3 === 1 && value > size).length
+			icon.filter((value, k) => k % 4 === 1 && value > size).length
 		expect(all.above).toBe(0)
 		expect(tiers.length).toBeGreaterThan(2)
 		expect(tiers[0].icon.length).toBeLessThan(all.icon.length / 4)
 		for (const [k, { above, anchor, tile, icon }] of tiers.entries()) {
-			expect(icon.length / 3).toBe(shownAt(all.icon, above * 1.001))
-			expect(anchor.length).toBe(icon.length)
-			expect(tile.length / 2).toBe(icon.length / 3)
+			expect(icon.length / 4).toBe(shownAt(all.icon, above * 1.001))
+			expect(anchor.length / 3).toBe(icon.length / 4)
+			expect(tile.length / 2).toBe(icon.length / 4)
 			if (k > 0) expect(above).toBeLessThan(tiers[k - 1].above)
 		}
 	})

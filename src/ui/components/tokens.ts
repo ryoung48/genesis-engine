@@ -236,12 +236,23 @@ export const uiParchment = {
 	track: "#8f5a30",
 	seaRoute: "#35444d",
 	settlement: {
-		ink: "#2c1c12",
-		roof: "#74402a",
-		tilePx: 128,
-		/** Line and paper edge widths in hundredths of the icon. */
-		lineWidth: 4.5,
-		haloWidth: 13,
+		/** Drawn like the terrain icons: brown ink with the map's paper showing through. */
+		ink: "#2f1e14",
+		paper: "#c4b79c",
+		roof: "#b3a283",
+		/** How much of the map the paper hides; the rest shows through. */
+		cover: 0.6,
+		/** Each icon is drawn again for every size, because shrinking one drawing blurs its lines. */
+		sizesPx: [256, 128, 64, 32, 16],
+		/** Lines are never thinner than this many pixels, nor thicker than `thickest` hundredths of the icon. */
+		thinnestPx: 1.6,
+		thickest: 6.5,
+		/** Buildings are drawn with a steadier hand than the terrain. */
+		shake: 0.25,
+		/** Icons grow by up to `most` between these zooms. */
+		growth: { from: 10, to: 40, most: 2.1 },
+		/** Line width in hundredths of the icon. */
+		lineWidth: 3.2,
 		/** Size against the plain dots, which are too small to hold a drawing. */
 		scale: { town: 2.5, capital: 2.5 },
 	},
