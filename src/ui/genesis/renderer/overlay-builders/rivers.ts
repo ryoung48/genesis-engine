@@ -11,17 +11,13 @@ import type {
 	GroundHeightsParams,
 	RiverData,
 	RiverMeshParams,
-	RiverRibbonParams,
 	RiverStyle,
 	StrandsParams,
 } from "@/ui/genesis/renderer/types"
 
 const WATER_COLOR = 0x3aa5ea
-const SAND_COLOR = 0xf3e7d0
 // Narrowest a river is drawn, in screen pixels, from the smallest to the largest. Closer in, its own width takes over
 const MIN_PIXELS = { min: 0.6, max: 1.4 }
-// Sand beside smaller rivers would be under a pixel wide at the closest zoom
-const SAND_MIN_SIZE = 0.2
 const MAP_HEIGHT = 0.003
 const MAP_SEAM_THRESHOLD = 2
 const MAP_REPEAT_WIDTH = 4
@@ -44,37 +40,70 @@ const VERTEX_SHADER = /* glsl */ `
 	attribute vec3 edge;
 	attribute float minPixels;
 	attribute vec4 tint;
-	attribute float side;
+	attribute vec3 place;
 	attribute vec3 dash;
 	uniform float viewportHeight;
 	uniform float pixelScale;
 	varying vec4 vTint;
-	varying float vSide;
+	varying vec3 vPlace;
+	varying float vPixels;
 	varying vec3 vDash;
 	void main() {
 		vTint = tint;
-		vSide = side;
+		vPlace = place;
 		vDash = dash;
 		vec4 center = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 		float worldPerPixel = 2.0 * center.w / (projectionMatrix[1][1] * viewportHeight);
 		float reach = length(edge);
+		vPixels = 2.0 * reach / worldPerPixel;
 		float widened = max(reach, 0.5 * minPixels * pixelScale * worldPerPixel);
 		vec3 offset = reach > 0.0 ? edge / reach * widened : vec3(0.0);
 		gl_Position = projectionMatrix * modelViewMatrix * vec4(position + offset, 1.0);
 		#include <logdepthbuf_vertex>
 	}
 `
+// Islands are holes in the water, so they take the colour of the land around the river. A river is cut into cells a few
+// widths long, and some hold one oval, at its own place, size and tilt. They appear once the river is wide on screen
 const FRAGMENT_SHADER = /* glsl */ `
 	#include <common>
 	#include <logdepthbuf_pars_fragment>
 	varying vec4 vTint;
-	varying float vSide;
+	varying vec3 vPlace;
+	varying float vPixels;
 	varying vec3 vDash;
+	const float CELL = 2.6;
+	const vec2 ISLAND_PIXELS = vec2(8.0, 13.0);
+	// Interpolation leaves noise in the river's number, which the hash would magnify
+	float roll(float cell, float salt) {
+		return fract(sin(dot(vec3(cell, floor(vPlace.z + 0.5), salt), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+	}
+	float islands() {
+		float along = vPlace.y / CELL;
+		float cell = floor(along);
+		// Runs of cells share their odds, so islands gather in some stretches and leave others open
+		float odds = mix(0.05, 0.75, roll(floor(cell / 4.0), 1.0));
+		if (roll(cell, 2.0) > odds) return 0.0;
+		float halfLength = mix(0.3, 0.75, pow(roll(cell, 3.0), 1.5));
+		float halfBreadth = mix(0.2, 0.4, roll(cell, 4.0));
+		float room = CELL * 0.5 - halfLength;
+		vec2 center = vec2(
+			mix(-room, room, roll(cell, 5.0)),
+			mix(-1.0, 1.0, roll(cell, 6.0)) * (0.65 - halfBreadth)
+		);
+		vec2 away = vec2((along - cell - 0.5) * CELL, vPlace.x) - center;
+		away.y -= away.x * mix(-0.12, 0.12, roll(cell, 7.0));
+		float outside = length(away / vec2(halfLength, halfBreadth)) - 1.0;
+		// In pixels, for a smooth edge: the breadth of an island is the shorter way across
+		float edge = outside * halfBreadth * 0.5 * vPixels;
+		return 1.0 - smoothstep(-0.6, 0.6, edge);
+	}
 	void main() {
 		#include <logdepthbuf_fragment>
 		if (vDash.z > 0.0 && mod(vDash.x, vDash.y + vDash.z) > vDash.y) discard;
 		// The sides of a river fade into a lake or the sea before its middle, which rounds the mouth
-		float opacity = vTint.a - (1.0 - vTint.a) * 1.5 * vSide * vSide;
+		float opacity = vTint.a - (1.0 - vTint.a) * 1.5 * vPlace.x * vPlace.x;
+		float shown = smoothstep(ISLAND_PIXELS.x, ISLAND_PIXELS.y, vPixels) * step(0.999, vTint.a);
+		if (shown > 0.0 && vDash.z == 0.0) opacity *= 1.0 - shown * islands();
 		gl_FragColor = vec4(vTint.rgb, clamp(opacity, 0.0, 1.0));
 		#include <colorspace_fragment>
 	}
@@ -136,18 +165,12 @@ function buildRiverMesh({
 	place,
 }: RiverMeshParams): THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> {
 	const strands = strandsOf({ rivers, world })
-	const showsSand = ink === null && !rivers.byRegime
-	const sandy = showsSand
-		? strands.filter(({ sizes }) => sizes.some((size) => size >= SAND_MIN_SIZE))
-		: []
-	const total =
-		2 *
-		[...sandy, ...strands].reduce((sum, { points }) => sum + points.length, 0)
+	const total = 2 * strands.reduce((sum, { points }) => sum + points.length, 0)
 	const positions = new Float32Array(3 * total)
 	const edges = new Float32Array(3 * total)
 	const minPixels = new Float32Array(total)
 	const tints = new Float32Array(4 * total)
-	const sides = new Float32Array(total)
+	const places = new Float32Array(3 * total)
 	const dashes = new Float32Array(3 * total)
 	const indices = new Uint32Array(3 * total)
 	let vertex = 0
@@ -163,28 +186,25 @@ function buildRiverMesh({
 		return color
 	}
 
-	function appendRibbon({
-		strand,
-		left,
-		right,
-		opacities,
-		pixelsOf,
-		styleOf,
-	}: RiverRibbonParams) {
-		const { points, across } = strand
+	const water: RiverStyle = { color: ink ?? WATER_COLOR, dash: null }
+	strands.forEach((strand, seed) => {
+		const { points, across, halfWidths, opacities, regimes, sizes } = strand
 		const heights = heightsOf(strand)
 		let distance = 0
+		let widthsDown = 0
 		let previousX = 0
 		points.forEach((point, i) => {
 			const elevation = heights[i]
 			const center = place({ point, elevation })
-			const style = styleOf(i)
+			const style = rivers.byRegime ? riverStyle(regimes[i]) : water
 			const color = colorOf(style)
 			if (i) {
 				const [a, b] = [points[i - 1], point]
-				distance += Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])
+				const step = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])
+				distance += step
+				widthsDown += step / (halfWidths[i - 1] + halfWidths[i])
 			}
-			for (const reach of [left[i], -right[i]]) {
+			for (const reach of [halfWidths[i], -halfWidths[i]]) {
 				const side = place({
 					point: [
 						point[0] + across[i][0] * reach,
@@ -202,8 +222,11 @@ function buildRiverMesh({
 				edges[3 * vertex] = wrapped
 				edges[3 * vertex + 1] = side[1] - center[1]
 				edges[3 * vertex + 2] = side[2] - center[2]
-				minPixels[vertex] = pixelsOf(i)
-				sides[vertex] = vertex % 2 ? -1 : 1
+				minPixels[vertex] =
+					MIN_PIXELS.min + (MIN_PIXELS.max - MIN_PIXELS.min) * sizes[i]
+				places[3 * vertex] = Math.sign(reach)
+				places[3 * vertex + 1] = widthsDown
+				places[3 * vertex + 2] = seed % 997
 				color.toArray(tints, 4 * vertex)
 				tints[4 * vertex + 3] = opacities[i]
 				dashes[3 * vertex] = distance
@@ -216,29 +239,7 @@ function buildRiverMesh({
 					indices[indexed++] = vertex - back
 			previousX = center[0]
 		})
-	}
-
-	const sand: RiverStyle = { color: SAND_COLOR, dash: null }
-	for (const strand of sandy)
-		appendRibbon({
-			strand,
-			left: strand.sandLeft,
-			right: strand.sandRight,
-			opacities: strand.sandOpacities,
-			pixelsOf: () => 0,
-			styleOf: () => sand,
-		})
-	const water: RiverStyle = { color: ink ?? WATER_COLOR, dash: null }
-	for (const strand of strands)
-		appendRibbon({
-			strand,
-			left: strand.halfWidths,
-			right: strand.halfWidths,
-			opacities: strand.opacities,
-			pixelsOf: (i) =>
-				MIN_PIXELS.min + (MIN_PIXELS.max - MIN_PIXELS.min) * strand.sizes[i],
-			styleOf: (i) => (rivers.byRegime ? riverStyle(strand.regimes[i]) : water),
-		})
+	})
 
 	const geometry = new THREE.BufferGeometry()
 	const attribute = (values: Float32Array, size: number) =>
@@ -247,7 +248,7 @@ function buildRiverMesh({
 	geometry.setAttribute("edge", attribute(edges, 3))
 	geometry.setAttribute("minPixels", attribute(minPixels, 1))
 	geometry.setAttribute("tint", attribute(tints, 4))
-	geometry.setAttribute("side", attribute(sides, 1))
+	geometry.setAttribute("place", attribute(places, 3))
 	geometry.setAttribute("dash", attribute(dashes, 3))
 	geometry.setIndex(new THREE.BufferAttribute(indices.subarray(0, indexed), 1))
 	const material = new THREE.ShaderMaterial({

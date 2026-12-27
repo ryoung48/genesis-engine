@@ -67,7 +67,6 @@ function trace(lines: RiverVertex[][], isWater: (column: number) => boolean) {
 it("leaves a river over land as it is", () => {
 	const [river] = trace([line(30)], () => false)
 	expect(river.opacities.every((opacity) => opacity === 1)).toBe(true)
-	expect(river.sandOpacities.every((opacity) => opacity === 1)).toBe(true)
 })
 
 it("widens a river into the sea and fades it out there", () => {
@@ -81,7 +80,6 @@ it("widens a river into the sea and fades it out there", () => {
 	)
 	expect(river.opacities[shore - 1]).toBe(1)
 	expect(river.opacities.at(-1)).toBeCloseTo(0)
-	expect(river.sandOpacities[shore]).toBe(0)
 })
 
 it("draws nothing across the middle of a lake", () => {
