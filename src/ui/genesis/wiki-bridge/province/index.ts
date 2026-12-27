@@ -78,7 +78,8 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 			{
 				label: "Population",
 				value: Math.round(
-					frame.provincePopulation[index] ?? 0,
+					frame.provincePopulation[index] +
+						frame.provincePopulationUrban[index],
 				).toLocaleString(),
 			},
 			{

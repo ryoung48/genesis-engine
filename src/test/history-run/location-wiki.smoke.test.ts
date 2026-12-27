@@ -48,7 +48,12 @@ it("describes every barony, with the people of a province divided among its baro
 			})!
 		})
 		const total = pages.reduce((sum, page) => sum + page.population, 0)
-		expect(total).toBe(Math.round(frame.provincePopulation[province]))
+		expect(total).toBe(
+			Math.round(
+				frame.provincePopulation[province] +
+					frame.provincePopulationUrban[province],
+			),
+		)
 		if (total > 0) peopled++
 		for (const page of pages) {
 			expect(page.title).not.toBe("")

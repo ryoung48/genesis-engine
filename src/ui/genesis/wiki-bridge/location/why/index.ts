@@ -9,6 +9,7 @@ const LINES: Record<LocationReason, (params: LocationWhyParams) => string> = {
 			? `The ${names.culture(culture)} live here by foraging, without lasting settlements`
 			: "Its people live by foraging, without lasting settlements",
 	poor_land: () => "The land is too poor to farm",
+	emptied: () => "Everyone here has moved to the town of the province",
 	capital: ({ subject, names }) => `The capital of ${names.nation(subject)}`,
 	metropolis: () => "Grew into a metropolis of more than 100,000 townspeople",
 	largest_town: ({ nation, names }) =>
@@ -35,13 +36,12 @@ const LINES: Record<LocationReason, (params: LocationWhyParams) => string> = {
 	district: () => "The seat of its district",
 	old_town: () => "Protects a market town that larger neighbors outgrew",
 	castle_culture: ({ subject, names }) =>
-		`Built by the ${names.culture(subject)}, who hold their land from castles`,
-	tribe: ({ subject, names }) =>
-		`The seat of a clan of ${names.nation(subject)}`,
+		`Built by the ${names.culture(subject)}, who hold their land from strongholds`,
+	tribe: ({ subject, names }) => `Home to a clan of ${names.nation(subject)}`,
 	stateless: ({ subject, names }) =>
 		subject >= 0
-			? `The seat of a ${names.culture(subject)} clan that answers to no nation`
-			: "The seat of a clan that answers to no nation",
+			? `Home to a ${names.culture(subject)} clan that answers to no nation`
+			: "Home to a clan that answers to no nation",
 	livelihood: ({ smallTown, good }) =>
 		smallTown
 			? "A market town that larger neighbors outgrew"

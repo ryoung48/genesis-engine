@@ -12,7 +12,7 @@ Province references in nation, organization and war pages open the same page. Lo
 
 ## Contents and date
 
-Overview shows source ID, area, representative coordinates/elevation, terrain, vegetation and climate. Society reads population, urban population, development, tech level, culture, religion, owner and controller from the selected frame. Ownership and control are separate. A valid province needs no history initialization; missing historical information is labeled unavailable.
+Overview shows source ID, area, representative coordinates/elevation, terrain, vegetation and climate. Society reads population (country people and townspeople together), urban population, development, tech level, culture, religion, owner and controller from the selected frame. Ownership and control are separate. A valid province needs no history initialization; missing historical information is labeled unavailable.
 
 Places lists the province's baronies with their [types](../terrestrial/population/location-types.md), the town's first; each opens its location page.
 
@@ -25,7 +25,7 @@ Current follows the historical date's year fraction. The reference rotation dial
 A click within 4 px of a marker on the infrastructure overlay opens that barony's page in any map mode; clicks elsewhere keep the rules above. Back returns to the province page it was opened from, otherwise planet details. The page has a header and four sections, all for the displayed date:
 
 - **Why** is one line built by `LOCATION_WHY` from the reason that `LOCATION_TYPES` recorded when it chose the type, so it cannot disagree with the map. A town with a holy site names it in the same line.
-- **Population** gives the townspeople of a province to the barony of its settlement and divides the rest by the habitability of each barony's land (`LOCATION_PEOPLE.split`). The parts are whole people and add up to the province's rounded total.
+- **Population** gives the townspeople of a province to the barony of its settlement and divides the country people by the habitability of each barony's land (`LOCATION_PEOPLE.split`). The parts are whole people and add up to the province's rounded total.
 - **Demographics** lists religions and cultures. A province holds one of each, so each list has one entry today.
 - **Land** shows the same facts as the province page (`LAND_STATS`), read where the marker stands.
 

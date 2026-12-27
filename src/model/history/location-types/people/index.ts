@@ -26,7 +26,10 @@ function split({
 	province,
 }: SplitPeopleParams): Map<number, number> {
 	const locations = locationsOf({ world, province })
-	const total = Math.round(frame.provincePopulation[province])
+	const total = Math.round(
+		frame.provincePopulation[province] +
+			frame.provincePopulationUrban[province],
+	)
 	const seat = seatOf({ world, province })
 	const town =
 		seat >= 0
