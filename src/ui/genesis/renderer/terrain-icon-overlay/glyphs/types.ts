@@ -55,7 +55,7 @@ export interface ClumpParams {
 export type PatchKind = keyof typeof uiTerrainIcons.patchWidth
 
 export interface PatchParams {
-	kind: PatchKind
+	kind: Exclude<PatchKind, "cracks">
 	group: PlantGroup
 	roll: () => number
 }

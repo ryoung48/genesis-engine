@@ -20,6 +20,7 @@ type GroundIconKind =
 	| "scrub"
 	| "cactus"
 	| "stipple"
+	| "cracks"
 	| "marsh"
 
 type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
@@ -78,6 +79,7 @@ export type TerrainIconWorld = Pick<
 	>
 	volcanism: Pick<SerializedGenesisWorld["volcanism"], "volcanoes">
 	oasis: Uint8Array | null
+	lakeKind: Uint8Array
 	wetland: { share: Float32Array; kind: Uint8Array } | null
 }
 
