@@ -20,7 +20,6 @@ import type {
 const ACROSS = 0.87
 const DOWN = 0.5
 const THIN = 0.5
-const BEAM = 0.8
 
 const FILLED: Omit<FaceStyle, "fill"> = { line: "ink", weight: 1 }
 
@@ -37,21 +36,6 @@ function solid({
 	fill: Paint
 }): Face {
 	return { path: closed(points), fill, ...FILLED }
-}
-
-function stroke({
-	points,
-	line,
-}: {
-	points: readonly Point[]
-	line: Paint
-}): Face {
-	return {
-		path: open(points),
-		fill: null,
-		line,
-		weight: line === "trim" ? BEAM : THIN,
-	}
 }
 
 const between = (a: Point, b: Point, share: number): Point => [
@@ -105,34 +89,19 @@ function frame({
 	}
 }
 
-function openings(shape: RoofedShape): Face[] {
-	const { len, wide, high, detailed } = shape
+function door(shape: RoofedShape): Face {
 	const on = frame(shape)
-	const end = (along: number, z: number) => on({ s: len, t: along, z })
-	const side = (along: number, z: number) => on({ s: along, t: wide, z })
-	const door = arch({
-		on: end,
+	return arch({
+		on: (along, z) => on({ s: shape.len, t: along, z }),
 		along: 0,
-		half: wide * 0.24,
+		half: shape.wide * 0.24,
 		from: 0,
-		tall: high * 0.72,
+		tall: shape.high * 0.72,
 	})
-	if (!detailed) return [door]
-	const window = {
-		on: side,
-		half: len * 0.09,
-		from: high * 0.4,
-		tall: high * 0.3,
-	}
-	return [
-		door,
-		arch({ ...window, along: -len * 0.45 }),
-		arch({ ...window, along: len * 0.4 }),
-	]
 }
 
 function house(shape: HouseShape): Solid {
-	const { at, len, wide, high, rise, turned, detailed, tiled } = shape
+	const { at, len, wide, high, rise, turned } = shape
 	const on = frame(shape)
 	const over = wide * 0.16
 	const drop = (rise * over) / wide
@@ -146,7 +115,6 @@ function house(shape: HouseShape): Solid {
 		on({ s: -len - over, t, z: high - drop }),
 	]
 	const front = slope(wide + over)
-	const [ridgeFar, ridgeNear, eaveNear, eaveFar] = front
 	const faces: Face[] = [
 		solid({ points: slope(-wide - over), fill: turned ? "roof" : "roofShade" }),
 		solid({
@@ -169,48 +137,10 @@ function house(shape: HouseShape): Solid {
 			fill: gable,
 		}),
 	]
-	if (shape.timbered && detailed) {
-		const beam = (a: LocalPoint, b: LocalPoint) =>
-			stroke({ points: [on(a), on(b)], line: "trim" })
-		faces.push(
-			beam({ s: len, t: wide, z: high }, { s: len, t: -wide, z: high }),
-			beam({ s: len, t: wide, z: 0 }, { s: len, t: wide * 0.45, z: high }),
-			beam({ s: len, t: -wide, z: 0 }, { s: len, t: -wide * 0.45, z: high }),
-			beam({ s: len, t: 0, z: high }, { s: len, t: 0, z: ridge }),
-			beam({ s: -len, t: wide, z: 0 }, { s: -len * 0.6, t: wide, z: high }),
-			beam({ s: len, t: wide, z: 0 }, { s: len * 0.6, t: wide, z: high }),
-			beam({ s: 0, t: wide, z: 0 }, { s: 0, t: wide, z: high }),
-		)
-	}
 	faces.push(
-		...openings(shape),
+		door(shape),
 		solid({ points: front, fill: turned ? "roofShade" : "roof" }),
 	)
-	if (detailed) {
-		const courses = tiled ? [0.36, 0.7] : [0.5]
-		for (const share of courses)
-			faces.push(
-				stroke({
-					points: [
-						between(ridgeFar, eaveFar, share),
-						between(ridgeNear, eaveNear, share),
-					],
-					line: "ink",
-				}),
-			)
-		for (const share of tiled ? [0.2, 0.4, 0.6, 0.8] : [0.3, 0.7]) {
-			const top = between(ridgeFar, ridgeNear, share)
-			const bottom = between(eaveFar, eaveNear, share)
-			faces.push(
-				stroke({
-					points: tiled
-						? [top, bottom]
-						: [between(top, bottom, share), between(top, bottom, share + 0.25)],
-					line: "ink",
-				}),
-			)
-		}
-	}
 	if (shape.chimney) {
 		const foot = on({ s: -len * 0.35, t: 0, z: ridge - rise * 0.25 })
 		const half = wide * 0.2
@@ -231,7 +161,7 @@ function house(shape: HouseShape): Solid {
 
 /** A hall under a hipped roof whose eaves sag and turn up at the corners. */
 function hall(shape: RoofedShape): Solid {
-	const { at, len, wide, high, rise, turned, detailed } = shape
+	const { at, len, wide, high, rise, turned } = shape
 	const on = frame(shape)
 	const over = wide * 0.42
 	const tip = rise * 0.3
@@ -271,22 +201,6 @@ function hall(shape: RoofedShape): Solid {
 			points: [...line, lifted(line[1], high), lifted(line[0], high)],
 			fill,
 		})
-	const posts = [sideWall, endWall].flatMap(([from, to]) =>
-		[0.33, 0.67].map((share) => {
-			const foot = between(from, to, share)
-			return stroke({ points: [foot, lifted(foot, high)], line: "trim" })
-		}),
-	)
-	const near = eave(corner(1, 1), corner(-1, 1))
-	const ribs = [1, 2, 3, 4, 5].map((k) =>
-		stroke({
-			points: [
-				between(top(1), top(-1), k / 6),
-				between(between(top(1), top(-1), k / 6), near[k], 0.85),
-			],
-			line: "ink",
-		}),
-	)
 	return {
 		depth: at[1],
 		casts: true,
@@ -295,11 +209,9 @@ function hall(shape: RoofedShape): Solid {
 			solid({ points: short(-1), fill: lit }),
 			wall(sideWall, turned ? "wallShade" : "wall"),
 			wall(endWall, turned ? "wall" : "wallShade"),
-			...(detailed ? posts : []),
-			...openings({ ...shape, detailed: false }),
+			door(shape),
 			solid({ points: long(1), fill: lit }),
 			solid({ points: short(1), fill: dark }),
-			...(detailed ? ribs : []),
 		],
 	}
 }
@@ -547,7 +459,7 @@ function wall({ line, middle, high, near, toothed: teeth }: WallShape): Solid {
 						teeth: Math.max(
 							2,
 							Math.round(
-								Math.hypot(to[0] - edge[k][0], to[1] - edge[k][1]) / 11,
+								Math.hypot(to[0] - edge[k][0], to[1] - edge[k][1]) / 17,
 							),
 						),
 						tall: high * 0.2,

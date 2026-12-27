@@ -214,39 +214,28 @@ export const uiParchment = {
 	track: "#8f5a30",
 	seaRoute: "#35444d",
 	settlement: {
-		/** Ink on paper only, like the terrain icons: roofs and shaded sides are washes of the same brown. */
-		ink: "#2c1c12",
-		door: "#4a3022",
-		roof: "#a28d6f",
+		/** Drawn like the terrain icons: brown ink with the map's paper showing through. */
+		ink: "#2f1e14",
+		paper: "#c4b79c",
+		roof: "#b3a283",
+		/** How much of the map the paper hides; the rest shows through. */
+		cover: 0.6,
 		tilePx: 256,
 		/** Small towns seen from above. Their sizes are in the units of `settlement-icons/towns`. */
 		towns: {
-			lineWidth: 3.6,
-			hatchWidth: 1.9,
+			lineWidth: { full: 7, simple: 5.2 },
+			hatchWidth: 3,
 			/** Darkness of the shadows on the ground. */
-			shadow: 0.3,
+			shadow: 0.25,
 			simplePx: 256,
 			fullPx: 512,
 			/** On-screen width in pixels from which the whole town is drawn. */
 			fullFrom: 40,
-			paints: {
-				ink: "#2c1c12",
-				wall: "#dfd2b5",
-				wallShade: "#cfc1a4",
-				roof: "#b39e80",
-				roofShade: "#957f62",
-				trim: "#4a3022",
-				door: "#4a3022",
-				yard: "#cbbfa4",
-				road: "#8a7557",
-				flag: "#2c1c12",
-			},
 		},
 		/** Icons grow by up to `most` between these zooms, so that a whole town fits. */
 		growth: { from: 10, to: 40, most: 2.1 },
-		/** Line and paper edge widths in hundredths of the icon. */
-		lineWidth: 4.5,
-		haloWidth: 13,
+		/** Line width in hundredths of the icon. */
+		lineWidth: 4.6,
 		/** Size against the plain dots, which are too small to hold a drawing. */
 		scale: { town: 2.5, capital: 2.5 },
 	},

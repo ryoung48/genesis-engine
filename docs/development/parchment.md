@@ -36,10 +36,10 @@ settlement. The drawings, in `settlement-icons`, come in two kinds:
   flag. To convert another style, add its builders.
 - **Front-on buildings** (the other eight): single drawings in `architecture`.
 
-All of them are brown ink on paper with no other colour, like the terrain icons,
-so styles differ only in shape. Light falls from the upper left: shaded sides get
-a wash and slanted lines. `addPaper` lays the map's own grain and stains
-(`PAPER.textureFunctions`) over the icons.
+All of them follow the terrain icons: brown ink, a wash on the side away from
+the light, few details, and paper thin enough (`cover`) that the map shows
+through. Because they are see-through, each marker has an invisible mask that
+stencils out the trees and mountains behind it (`addMask`).
 
 How a style is picked:
 

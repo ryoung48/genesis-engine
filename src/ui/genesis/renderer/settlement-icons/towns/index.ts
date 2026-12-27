@@ -29,7 +29,7 @@ const HEXAGON: readonly Point[] = [
 
 const BUILDERS: Record<TownStyle, TownBuilders> = {
 	gabled: {
-		home: ({ at, scale: k, detail, index }) => [
+		home: ({ at, scale: k, index }) => [
 			house({
 				at,
 				z: 0,
@@ -38,13 +38,10 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 				high: 24 * k,
 				rise: 25 * k,
 				turned: index % 2 === 1,
-				detailed: detail === "full",
 				chimney: index % 2 === 0,
-				timbered: index % 3 === 1,
-				tiled: false,
 			}),
 		],
-		landmark: ({ at, scale: k, detail }) => [
+		landmark: ({ at, scale: k }) => [
 			house({
 				at,
 				z: 0,
@@ -53,10 +50,7 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 				high: 38 * k,
 				rise: 30 * k,
 				turned: false,
-				detailed: detail === "full",
 				chimney: false,
-				timbered: false,
-				tiled: false,
 			}),
 			block({
 				at: [at[0] + 25 * k, at[1] + 16 * k],
@@ -127,7 +121,7 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 		toothed: true,
 	},
 	mediterranean: {
-		home: ({ at, scale: k, detail, index }) => [
+		home: ({ at, scale: k, index }) => [
 			house({
 				at,
 				z: 0,
@@ -136,10 +130,7 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 				high: 27 * k,
 				rise: 14 * k,
 				turned: index % 3 !== 1,
-				detailed: detail === "full",
 				chimney: false,
-				timbered: false,
-				tiled: true,
 			}),
 		],
 		landmark: ({ at, scale: k }) => [
@@ -154,7 +145,7 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 				door: true,
 			}),
 		],
-		seat: ({ at: [x, y], scale: k, detail }) => [
+		seat: ({ at: [x, y], scale: k }) => [
 			block({
 				at: [x + 40 * k, y - 10 * k],
 				z: 0,
@@ -182,10 +173,7 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 				high: 26 * k,
 				rise: 13 * k,
 				turned: true,
-				detailed: detail === "full",
 				chimney: false,
-				timbered: false,
-				tiled: true,
 			}),
 			pennant({ at: [x - 4 * k, y - 7 * k], z: 82 * k, high: 40 * k }),
 		],
@@ -293,7 +281,7 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 		toothed: false,
 	},
 	pagoda: {
-		home: ({ at, scale: k, detail, index }) => [
+		home: ({ at, scale: k, index }) => [
 			hall({
 				at,
 				z: 0,
@@ -302,10 +290,9 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 				high: 22 * k,
 				rise: 24 * k,
 				turned: index % 2 === 0,
-				detailed: detail === "full",
 			}),
 		],
-		landmark: ({ at, scale: k, detail }) => [
+		landmark: ({ at, scale: k }) => [
 			hall({
 				at,
 				z: 0,
@@ -314,10 +301,9 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 				high: 30 * k,
 				rise: 32 * k,
 				turned: true,
-				detailed: detail === "full",
 			}),
 		],
-		seat: ({ at, scale: k, detail }) => [
+		seat: ({ at, scale: k }) => [
 			...[0, 1, 2].map((tier) =>
 				hall({
 					at: [at[0], at[1] + tier * 0.1],
@@ -327,7 +313,6 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 					high: 21 * k,
 					rise: (tier === 2 ? 28 : 15) * k,
 					turned: false,
-					detailed: detail === "full" && tier === 0,
 				}),
 			),
 			pennant({ at: [at[0], at[1] + 1], z: 100 * k, high: 32 * k }),
@@ -341,7 +326,6 @@ const BUILDERS: Record<TownStyle, TownBuilders> = {
 				high: 40 * k,
 				rise: 20 * k,
 				turned: false,
-				detailed: false,
 			}),
 		],
 		gate: ({ at, scale: k }) => [
@@ -387,16 +371,14 @@ const OPEN_LOTS: Record<TownDetail, Lots> = {
 
 const WALLED_LOTS: Record<TownDetail, Lots> = {
 	full: {
-		seat: [30, -2],
-		seatScale: 0.85,
+		seat: [26, 0],
+		seatScale: 0.88,
 		homes: [
-			[-50, -16],
-			[-82, 30],
-			[-18, 40],
-			[84, 30],
-			[40, 66],
+			[-56, 0],
+			[-28, 52],
+			[62, 52],
 		],
-		homeScale: 0.64,
+		homeScale: 0.8,
 	},
 	simple: {
 		seat: [18, 4],
@@ -414,7 +396,7 @@ const ROAD: Solid = {
 			path: "M-46 100 C-66 74 -8 66 -22 44 C-32 30 -14 22 2 14",
 			fill: null,
 			line: "road",
-			weight: 1.8,
+			weight: 0.8,
 		},
 	],
 }

@@ -1,6 +1,9 @@
 import type * as THREE from "three"
 import type { Solid } from "@/ui/genesis/renderer/settlement-icons/solids/types"
-import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
+import type {
+	PenPathParams,
+	Shading,
+} from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 import type {
 	SettlementLook,
 	SettlementStyle,
@@ -36,6 +39,10 @@ export interface FitParams {
 	magnification: number
 	/** On-screen radius of the plain dot, before the icon's own size. */
 	radius: number
+}
+
+export interface CoverParams extends PenPathParams {
+	color: string
 }
 
 export interface CastShadowsParams {

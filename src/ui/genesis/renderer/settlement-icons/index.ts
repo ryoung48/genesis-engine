@@ -1,6 +1,6 @@
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
-import { uiParchment } from "@/ui/components/tokens"
+import { uiParchment, uiTerrainIcons } from "@/ui/components/tokens"
 import { PAPER } from "@/ui/genesis/renderer/paper"
 import { SETTLEMENT_ARCHITECTURE } from "@/ui/genesis/renderer/settlement-icons/architecture"
 import type {
@@ -12,6 +12,7 @@ import type { TownParams } from "@/ui/genesis/renderer/settlement-icons/towns/ty
 import type {
 	ApplySettlementIconsParams,
 	CastShadowsParams,
+	CoverParams,
 	FitParams,
 	PlaceLayerParams,
 	SettlementIconKey,
@@ -30,6 +31,8 @@ const UNITS = 100
 const SHADOW_FALL = [0.42, -0.24]
 /** Small drawings are shaded lightly and without lines, or they turn dark and muddy. */
 const SIMPLE_TONE = 0.55
+/** Opacity from which an icon hides terrain icons: more than its shadows, less than its paper. */
+const MASK_FROM = 0.45
 /** Size of an icon in the units of the paper noise. */
 const PAPER_SPAN = 0.6
 const PEN_SEED = 23
@@ -43,6 +46,18 @@ const TOWN_STYLES: ReadonlySet<SettlementStyle> = new Set<TownStyle>([
 	"pagoda",
 ])
 
+const PAINTS: Record<Paint, string> = {
+	ink: style.ink,
+	door: style.ink,
+	flag: style.ink,
+	road: style.ink,
+	wall: style.paper,
+	wallShade: style.paper,
+	yard: style.paper,
+	roof: style.roof,
+	roofShade: style.roof,
+}
+
 /** Light falls from the upper left, as on the trees and mountains. */
 const SHADES: { readonly [paint in Paint]?: Shading } = {
 	wall: { tone: 0.24, from: [0.7, 1], to: [0.4, 0.2], lines: null },
@@ -50,7 +65,7 @@ const SHADES: { readonly [paint in Paint]?: Shading } = {
 		tone: 0.5,
 		from: [1, 1],
 		to: [0.1, 0],
-		lines: { slope: 0.5, gap: 2.8 },
+		lines: null,
 	},
 	roof: { tone: 0.42, from: [0.85, 1], to: [0.3, 0.1], lines: null },
 	roofShade: {
@@ -94,21 +109,22 @@ function tile(size: number): CanvasRenderingContext2D {
 	return context
 }
 
+/** Clears what is behind a shape, then fills it: ink solidly, paper so thinly that the map shows. */
+function cover({ color, ...params }: CoverParams): void {
+	const { context } = params
+	context.globalCompositeOperation = "destination-out"
+	PEN.fill(params)
+	context.globalCompositeOperation = "source-over"
+	context.fillStyle = color
+	context.globalAlpha = color === style.ink ? 1 : style.cover
+	PEN.fill(params)
+	context.globalAlpha = 1
+}
+
 function drawFront(key: SettlementIconKey): HTMLCanvasElement {
 	const context = tile(style.tilePx)
 	const layers = SETTLEMENT_ARCHITECTURE.layers(key)
-	context.strokeStyle = uiParchment.tint
-	for (const layer of layers) {
-		place({ context, layer })
-		context.lineWidth = style.haloWidth / layer.scale
-		for (const { path } of layer.parts) context.stroke(new Path2D(path))
-	}
 	const roll = penRoll()
-	const fills = {
-		paper: uiParchment.tint,
-		roof: style.roof,
-		door: style.door,
-	}
 	context.strokeStyle = style.ink
 	for (const layer of layers) {
 		place({ context, layer })
@@ -116,8 +132,7 @@ function drawFront(key: SettlementIconKey): HTMLCanvasElement {
 		for (const { path, fill, shading } of layer.parts) {
 			const params = { context, roll, width, path }
 			if (fill !== "none") {
-				context.fillStyle = fills[fill]
-				PEN.fill(params)
+				cover({ ...params, color: fill === "door" ? style.ink : style[fill] })
 			}
 			const tone = shading ?? (fill === "roof" ? SHADES.roof : null)
 			if (tone) PEN.shade({ ...params, shading: tone, ink: style.ink })
@@ -133,7 +148,7 @@ function castShadows({ context, solids }: CastShadowsParams): void {
 	const shade = tile(canvas.width)
 	const { a: scale, e: middle } = context.getTransform()
 	const [lean, flat] = SHADOW_FALL
-	shade.fillStyle = style.towns.paints.ink
+	shade.fillStyle = style.ink
 	for (const { depth, faces, casts } of solids) {
 		if (!casts) continue
 		shade.setTransform(
@@ -160,14 +175,14 @@ function drawTown({ key, detail }: TownParams): HTMLCanvasElement {
 	const { reach, solids } = TOWNS.plan({ key, detail })
 	const scale = size / (2 * reach)
 	context.setTransform(scale, 0, 0, scale, size / 2, size / 2)
+	const lineWidth = look.lineWidth[detail]
 	const roll = penRoll()
-	const { ink } = look.paints
+	const { ink } = style
 	const paint = ({ faces }: Solid) => {
 		for (const { path, fill, line, weight } of faces) {
-			const params = { context, roll, width: look.lineWidth * weight, path }
+			const params = { context, roll, width: lineWidth * weight, path }
 			if (fill) {
-				context.fillStyle = look.paints[fill]
-				PEN.fill(params)
+				cover({ ...params, color: PAINTS[fill] })
 				const full = SHADES[fill]
 				const shading =
 					full && detail === "simple"
@@ -179,7 +194,7 @@ function drawTown({ key, detail }: TownParams): HTMLCanvasElement {
 				}
 			}
 			if (line) {
-				context.strokeStyle = look.paints[line]
+				context.strokeStyle = PAINTS[line]
 				PEN.stroke(params)
 			}
 		}
@@ -221,7 +236,32 @@ function apply({ group, looks }: ApplySettlementIconsParams): void {
 			marker.geometry.dispose()
 			marker.geometry = new THREE.PlaneGeometry(size, size)
 		}
+		addMask(marker)
 	}
+}
+
+/** Keeps terrain icons from being drawn where the buildings will stand, since their paper is see-through. */
+function addMask(marker: THREE.Object3D): void {
+	const options = {
+		map: markerMaterial(marker).map,
+		alphaTest: MASK_FROM,
+		colorWrite: false,
+		depthWrite: false,
+		transparent: true,
+		stencilWrite: true,
+		stencilRef: 1,
+		stencilZPass: THREE.ReplaceStencilOp,
+	}
+	const mask =
+		marker instanceof THREE.Mesh
+			? new THREE.Mesh(
+					marker.geometry,
+					new THREE.MeshBasicMaterial({ ...options, side: THREE.DoubleSide }),
+				)
+			: new THREE.Sprite(new THREE.SpriteMaterial(options))
+	mask.renderOrder = uiTerrainIcons.renderOrder - 1
+	mask.raycast = () => undefined
+	marker.add(mask)
 }
 
 /** Lays the grain and stains of the map's paper over the icon. */
@@ -249,10 +289,12 @@ function fit({ marker, magnification, radius }: FitParams): number {
 		(1 + (most - 1) * THREE.MathUtils.smoothstep(magnification, from, to))
 	if (isTownStyle(key.style)) {
 		const width = 2 * radius * scale
-		markerMaterial(marker).map = texture({
+		const map = texture({
 			key,
 			detail: width >= style.towns.fullFrom ? "full" : "simple",
 		})
+		for (const drawn of [marker, ...marker.children])
+			markerMaterial(drawn).map = map
 	}
 	return scale
 }

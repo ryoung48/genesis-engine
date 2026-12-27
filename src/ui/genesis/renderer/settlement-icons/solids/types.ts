@@ -3,7 +3,6 @@ export type Paint =
 	| "wallShade"
 	| "roof"
 	| "roofShade"
-	| "trim"
 	| "door"
 	| "yard"
 	| "road"
@@ -43,13 +42,10 @@ export interface RoofedShape extends Placed {
 	rise: number
 	/** The ridge falls to the right, or to the left when turned. */
 	turned: boolean
-	detailed: boolean
 }
 
 export interface HouseShape extends RoofedShape {
 	chimney: boolean
-	timbered: boolean
-	tiled: boolean
 }
 
 export interface BlockShape extends Placed {
