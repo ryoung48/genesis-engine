@@ -7,7 +7,6 @@ import type { TownParams } from "@/ui/genesis/renderer/settlement-icons/towns/ty
 import type {
 	ApplySettlementIconsParams,
 	FitParams,
-	FrontStyle,
 	PlaceLayerParams,
 	SettlementIconKey,
 	TownStyle,
@@ -24,10 +23,15 @@ const PEN_SEED = 23
 
 const PLAIN_LOOK: SettlementLook = { style: "gabled", walled: false }
 
-const townStyles = style.towns.palettes
+const TOWN_STYLES: ReadonlySet<SettlementStyle> = new Set<TownStyle>([
+	"gabled",
+	"mediterranean",
+	"domed",
+	"pagoda",
+])
 
 const isTownStyle = (name: SettlementStyle): name is TownStyle =>
-	name in townStyles
+	TOWN_STYLES.has(name)
 
 const textures = new Map<string, THREE.CanvasTexture>()
 
@@ -71,7 +75,7 @@ function drawFront(key: SettlementIconKey): HTMLCanvasElement {
 	const roll = penRoll()
 	const fills = {
 		paper: uiParchment.tint,
-		roof: style.roofs[key.style as FrontStyle],
+		roof: style.roof,
 		door: style.door,
 	}
 	context.strokeStyle = style.ink
@@ -95,36 +99,19 @@ function drawTown({ key, detail }: TownParams): HTMLCanvasElement {
 	const look = style.towns
 	const size = detail === "full" ? look.fullPx : look.simplePx
 	const context = tile(size)
-	const { reach, ground, groundSize, solids } = TOWNS.plan({ key, detail })
+	const { reach, solids } = TOWNS.plan({ key, detail })
 	const scale = size / (2 * reach)
-	const [x, y] = ground
-	const [across, down] = groundSize
-	context.setTransform(
-		scale * across * 1.1,
-		0,
-		0,
-		scale * down * 1.15,
-		size / 2 + scale * x,
-		size / 2 + scale * y,
-	)
-	const earth = context.createRadialGradient(0, 0, 0, 0, 0, 1)
-	earth.addColorStop(0, `${look.earth}cc`)
-	earth.addColorStop(0.65, `${look.earth}99`)
-	earth.addColorStop(1, `${look.earth}00`)
-	context.fillStyle = earth
-	context.fillRect(-1, -1, 2, 2)
 	context.setTransform(scale, 0, 0, scale, size / 2, size / 2)
-	const paints = { ...look, ...townStyles[key.style as TownStyle] }
 	const roll = penRoll()
 	for (const { faces } of solids)
 		for (const { path, fill, line, weight } of faces) {
 			const params = { context, roll, width: look.lineWidth * weight, path }
 			if (fill) {
-				context.fillStyle = paints[fill]
+				context.fillStyle = look.paints[fill]
 				PEN.fill(params)
 			}
 			if (line) {
-				context.strokeStyle = paints[line]
+				context.strokeStyle = look.paints[line]
 				PEN.stroke(params)
 			}
 		}

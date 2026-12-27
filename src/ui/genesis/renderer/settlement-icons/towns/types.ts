@@ -42,8 +42,6 @@ export interface TownParams {
 export interface TownPlan {
 	/** Half the width of the drawing. */
 	reach: number
-	ground: Point
-	groundSize: Point
 	solids: readonly Solid[]
 }
 

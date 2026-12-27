@@ -412,8 +412,8 @@ const ROAD: Solid = {
 		{
 			path: "M-46 100 C-66 74 -8 66 -22 44 C-32 30 -14 22 2 14",
 			fill: null,
-			line: "earth",
-			weight: 2.6,
+			line: "road",
+			weight: 1.8,
 		},
 	],
 }
@@ -493,8 +493,6 @@ function plan({ key: { style, kind, walled }, detail }: TownParams): TownPlan {
 	]
 	return {
 		reach: detail === "full" ? 160 : 90,
-		ground: enclosure.middle,
-		groundSize: enclosure.size,
 		solids: solids.sort((a, b) => a.depth - b.depth),
 	}
 }

@@ -6,7 +6,7 @@ export type Paint =
 	| "trim"
 	| "door"
 	| "yard"
-	| "earth"
+	| "road"
 	| "flag"
 	| "ink"
 

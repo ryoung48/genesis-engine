@@ -33,8 +33,11 @@ settlement. The drawings, in `settlement-icons`, come in two kinds:
   `towns` lays out houses, a road and a ring of walls built from the shared
   parts in `solids`. Each has a simple drawing with a few buildings and a full
   one that replaces it close up. Capitals have a grander main building with a
-  red flag. To convert another style, add its builders and palette.
+  flag. To convert another style, add its builders.
 - **Front-on buildings** (the other eight): single drawings in `architecture`.
+
+All of them are brown ink on paper with no other colour, like the terrain icons,
+so styles differ only in shape.
 
 How a style is picked:
 
