@@ -24,11 +24,14 @@ const SMALLEST_REGION_SPACINGS = 0.6
 const EXTRA_COPY_SPACINGS = 1.6
 /** Half a clump, as a share of its tile. */
 const CLUMP_REACH = 0.35
+/** Room a patch of floes needs, as a share of its tile. Less than half its height, because the first region from the shore is not counted. */
+const FLOE_REACH = 0.16
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
-/** Volcanoes settle first, then ranges, then everything else. */
+/** Volcanoes settle first, then ranges, then icebergs, then everything else. */
 const VOLCANO_PRIORITY = 6
 const RANGE_PRIORITY = 2
+const ICEBERG_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
@@ -37,11 +40,19 @@ const ROUNDING = 1.001
 
 function isRange(kind: number): boolean {
 	const name = TERRAIN_ICONS.kinds[kind]
-	return name === "mountain" || name === "snowPeak"
+	return name === "mountain" || name === "snowPeak" || name === "glacier"
 }
 
 function isVolcano(kind: number): boolean {
 	return TERRAIN_ICONS.kinds[kind] === "volcano"
+}
+
+function isIceberg(kind: number): boolean {
+	return TERRAIN_ICONS.kinds[kind] === "iceberg"
+}
+
+function isFloe(kind: number): boolean {
+	return TERRAIN_ICONS.kinds[kind] === "floe"
 }
 
 function isRelief(kind: number): boolean {
@@ -61,6 +72,7 @@ function inkStrength(scale: number): number {
 function headStart({ sites, i }: HeadStartParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
+	if (isIceberg(sites.kind[i])) return ICEBERG_PRIORITY
 	return GROVE_PRIORITY * sites.group[i]
 }
 
@@ -81,9 +93,17 @@ function* arrange({
 	positions,
 	upAxis,
 	regionSpacing,
+	pageEdge,
 }: ArrangeParams): Generator<IconTier> {
 	const widthOf = (i: number) =>
 		(TERRAIN_GLYPHS.tileWidthPx(sites.kind[i]) * sites.scale[i]) / REFERENCE_PX
+	/** Largest size at which a patch of floes stays on the page and off the land, with clear water along the shore. */
+	const floeRoom = (i: number) =>
+		Math.min(
+			(sites.shoreDistance[i] - 1) * regionSpacing,
+			pageEdge - Math.abs(positions[3 * i + upAxis]),
+		) /
+		(FLOE_REACH * widthOf(i))
 	const spacing = sites.spacingPx.map((px) => px / REFERENCE_PX)
 	const steps = ICON_LAYOUT.steps({
 		positions,
@@ -97,10 +117,11 @@ function* arrange({
 				sites.copy[i] === 0
 					? LARGEST_SIZE
 					: (regionSpacing * EXTRA_COPY_SPACINGS) / clear
+			if (isFloe(sites.kind[i])) return Math.min(crowd, floeRoom(i))
 			if (sites.group[i] === 0) return crowd
 			// A clump waits until it fits on its side of the coast.
 			const reach = CLUMP_REACH * widthOf(i)
-			return Math.min(crowd, (sites.seaDistance[i] * regionSpacing) / reach)
+			return Math.min(crowd, (sites.shoreDistance[i] * regionSpacing) / reach)
 		}),
 		largest: LARGEST_SIZE,
 		smallest: regionSpacing * SMALLEST_REGION_SPACINGS,
@@ -178,6 +199,11 @@ function mapPositions(
 	return positions
 }
 
+function mapEdge(projectionLatitudeDeg: number): number {
+	const projection = createMapProjection(0, projectionLatitudeDeg)
+	return projection.projectRadians(0, Math.PI / 2, style.mapDepth)[1]
+}
+
 /** Yields the icons a view shows at each size, from the few largest to all. Runs in a worker, because it takes about a second. */
 function place({ sites, view }: PlaceIconsParams): Generator<IconTier> {
 	const spacing = regionAngle(sites.numRegions)
@@ -187,12 +213,14 @@ function place({ sites, view }: PlaceIconsParams): Generator<IconTier> {
 				positions: globePositions(sites, view.raised),
 				upAxis: 2,
 				regionSpacing: spacing,
+				pageEdge: Infinity,
 			})
 		: arrange({
 				sites,
 				positions: mapPositions(sites, view.projectionLatitudeDeg),
 				upAxis: 1,
 				regionSpacing: spacing * MAP_UNITS_PER_RADIAN,
+				pageEdge: mapEdge(view.projectionLatitudeDeg),
 			})
 }
 

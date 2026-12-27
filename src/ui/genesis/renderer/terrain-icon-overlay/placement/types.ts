@@ -32,6 +32,8 @@ export interface ArrangeParams {
 	upAxis: 1 | 2
 	/** World distance between neighbouring mesh regions. */
 	regionSpacing: number
+	/** How far the page reaches up and down from its middle; endless on the globe. */
+	pageEdge: number
 }
 
 export interface HeadStartParams {

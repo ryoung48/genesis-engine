@@ -14,9 +14,22 @@ type TreeIconKind =
 	| "cypress"
 	| "snag"
 
-type GroundIconKind = "grass" | "tundra" | "scrub" | "cactus" | "stipple"
+type GroundIconKind =
+	| "grass"
+	| "tundra"
+	| "scrub"
+	| "cactus"
+	| "stipple"
+	| "floe"
 
-type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
+type ReliefIconKind =
+	| "mountain"
+	| "snowPeak"
+	| "glacier"
+	| "volcano"
+	| "hill"
+	| "dune"
+	| "iceberg"
 
 export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
 
@@ -44,8 +57,8 @@ export interface TerrainIconSites {
 	kind: Uint8Array
 	/** Index into the plant groups; 0 for relief. */
 	group: Uint8Array
-	/** Distance to the sea, in region widths. */
-	seaDistance: Float32Array
+	/** Distance to the other side of the coast, in region widths. */
+	shoreDistance: Float32Array
 	spacingPx: Float32Array
 	/** Size of each icon relative to its kind. */
 	scale: Float32Array
@@ -72,6 +85,7 @@ export type TerrainIconWorld = Pick<
 	>
 	volcanism: Pick<SerializedGenesisWorld["volcanism"], "volcanoes">
 	oasis: Uint8Array | null
+	seaIceMonths: Uint8Array
 }
 
 export interface TerrainIconSource {
@@ -99,7 +113,25 @@ export interface IconAtParams {
 	world: TerrainIconWorld
 	volcanoes: ReadonlySet<number>
 	pasta: Uint8Array
+	peakHeight: Float32Array
 	region: number
+}
+
+export interface PeakKindParams {
+	climate: string
+	/** 0 to 1. */
+	height: number
+}
+
+export interface SeaIconAtParams {
+	world: TerrainIconWorld
+	toIce: Uint8Array
+	region: number
+}
+
+export interface DistancesParams {
+	mesh: TerrainIconWorld["mesh"]
+	isSource: (region: number) => boolean
 }
 
 export interface SizeScaleParams {

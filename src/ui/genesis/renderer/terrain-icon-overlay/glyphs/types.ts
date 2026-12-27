@@ -34,6 +34,22 @@ export interface SnowPeakParams extends PeakParams {
 	cap: string
 }
 
+export interface GlacierParams extends SnowPeakParams {
+	/** Right edge of the ice, from the summit down; the snout carries on from it. */
+	tongue: string
+	/** Jagged lower end, then the left edge back up. */
+	snout: string
+	cracks: string
+}
+
+export interface IcebergParams {
+	outline: string
+	/** Shaded side. */
+	face: string
+	/** Water lines, and edges between faces. */
+	water: string
+}
+
 export interface ConiferParams {
 	top: number
 	bottom: number
@@ -52,12 +68,15 @@ export interface ClumpParams {
 	roll: () => number
 }
 
-export type PatchKind = keyof typeof uiTerrainIcons.patchWidth
+export type PatchKind = Exclude<keyof typeof uiTerrainIcons.patchWidth, "floe">
 
-export interface PatchParams {
-	kind: PatchKind
+export interface RaggedEdgeParams {
 	group: PlantGroup
 	roll: () => number
+}
+
+export interface PatchParams extends RaggedEdgeParams {
+	kind: PatchKind
 }
 
 export interface DrawGlyphParams {
