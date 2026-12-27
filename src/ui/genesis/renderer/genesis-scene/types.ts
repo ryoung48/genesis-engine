@@ -50,3 +50,8 @@ export interface SameFloatsParams {
 	a: Float32Array | null
 	b: Float32Array | null
 }
+
+export interface DiseaseControllerDeps {
+	updateOverlayVisibility: () => void
+	requestRender: () => void
+}

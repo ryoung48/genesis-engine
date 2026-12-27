@@ -5,7 +5,7 @@ import type { PlumeRecord } from "@/model/geography/terrain/plumes/types"
 import type { SphereMesh } from "@/model/mesh/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 
-export type VolcanoKind = "hotspot" | "landHotspot" | "arc" | "andean"
+export type VolcanoKind = "hotspot" | "landHotspot" | "arc" | "andean" | "rift"
 
 export interface VolcanoSite {
 	cell: number

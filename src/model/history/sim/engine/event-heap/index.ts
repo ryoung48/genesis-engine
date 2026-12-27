@@ -9,6 +9,7 @@ const evt = {
 	REGENCY: 6,
 	RAID: 7,
 	YEAR: 8,
+	DISEASE: 9,
 } as const
 
 type EventType = (typeof evt)[keyof typeof evt]

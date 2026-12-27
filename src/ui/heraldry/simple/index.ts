@@ -640,12 +640,9 @@ function paint({ ctx, design, width, height, centerY }: FlagPaintParams) {
 	ctx.restore()
 }
 
-function render({
-	design,
-	width,
-	shape,
-}: FlagRenderParams): HTMLCanvasElement | null {
-	return HERALDRY_SHIELD.render({
+function render({ ctx, design, width, shape }: FlagRenderParams): void {
+	HERALDRY_SHIELD.render({
+		ctx,
 		width,
 		shape,
 		field: design.colors[0],

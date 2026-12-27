@@ -36,6 +36,9 @@ export const PopulationModeSection: React.FC<PopulationModeSectionProps> = ({
 	availableModes,
 	showMigrationRoutes,
 	setShowMigrationRoutes,
+	hasDisease,
+	showDisease,
+	setShowDisease,
 	religionMode,
 	setReligionMode,
 	labelMode,
@@ -111,6 +114,13 @@ export const PopulationModeSection: React.FC<PopulationModeSectionProps> = ({
 					label="Migration route"
 					checked={showMigrationRoutes}
 					onChange={setShowMigrationRoutes}
+				/>
+			)}
+			{hasDisease && (
+				<ToggleRow
+					label="Disease"
+					checked={showDisease}
+					onChange={setShowDisease}
 				/>
 			)}
 		</div>

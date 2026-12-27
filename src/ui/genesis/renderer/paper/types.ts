@@ -10,9 +10,3 @@ export interface SetPaperStyleParams {
 	faceToRegion: Int32Array
 	style: PaperStyle
 }
-
-export interface BlurParams {
-	mesh: SerializedGenesisWorld["mesh"]
-	values: Float32Array
-	passes: number
-}

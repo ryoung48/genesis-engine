@@ -3,6 +3,7 @@ import { EVENT_HEAP } from "@/model/history/sim/engine/event-heap"
 import { BATTLE } from "@/model/history/sim/engine/events/battle"
 import { DIPLOMACY } from "@/model/history/sim/engine/events/diplomacy"
 import { ROYAL_MARRIAGE } from "@/model/history/sim/engine/events/diplomacy/marriage"
+import { DISEASE } from "@/model/history/sim/engine/events/disease"
 import { POPULATION } from "@/model/history/sim/engine/events/population"
 import { RAID } from "@/model/history/sim/engine/events/raid"
 import { SIEGE } from "@/model/history/sim/engine/events/siege"
@@ -267,6 +268,10 @@ function processEventsUntil({
 				)
 				ROYAL_MARRIAGE.runYear({ state, rng })
 				SUCCESSION.runYear({ state, rng })
+				DISEASE.runYear({ state })
+				break
+			case EVENT_HEAP.evt.DISEASE:
+				DISEASE.runTick({ state, previousTime: time2 })
 				break
 			case EVENT_HEAP.evt.DIPLOMACY:
 				DIPLOMACY.runDiplomacy({ state, nation: dataBuf[0], rng })

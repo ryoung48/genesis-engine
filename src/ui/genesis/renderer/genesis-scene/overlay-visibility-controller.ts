@@ -125,6 +125,12 @@ export function createOverlayVisibilityController(
 			ctx.mapRealmBorders.visible = showMap
 			if (ctx.mapMesh) ctx.mapRealmBorders.position.copy(ctx.mapMesh.position)
 		}
+		if (ctx.globeDisease)
+			ctx.globeDisease.visible = ctx.currentViewMode === "globe"
+		if (ctx.mapDisease) {
+			ctx.mapDisease.visible = showMap
+			if (ctx.mapMesh) ctx.mapDisease.position.copy(ctx.mapMesh.position)
+		}
 		if (ctx.globeSettlements)
 			ctx.globeSettlements.visible =
 				ctx.settlementsVisible && ctx.currentViewMode === "globe"

@@ -17,16 +17,9 @@ self.onmessage = ({
 }: MessageEvent<IconWorkerRequest>) => {
 	if (source) sites = TERRAIN_ICONS.build(source)
 	if (!sites) throw new Error("No world to place terrain icons on")
-	const placement: IconWorkerResponse = TERRAIN_ICON_PLACEMENT.place({
-		sites,
-		view,
-	})
-	self.postMessage(
-		placement,
-		placement.tiers.flatMap(({ anchor, tile, icon }) => [
-			anchor.buffer,
-			tile.buffer,
-			icon.buffer,
-		]),
-	)
+	const send = (response: IconWorkerResponse, transfer: Transferable[]) =>
+		self.postMessage(response, transfer)
+	for (const tier of TERRAIN_ICON_PLACEMENT.place({ sites, view }))
+		send(tier, [tier.anchor.buffer, tier.tile.buffer, tier.icon.buffer])
+	send(null, [])
 }

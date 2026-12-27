@@ -1,5 +1,5 @@
 import type { MoonBody } from "@/model/celestial/moons/types"
-import type { TideLock } from "@/model/celestial/orbit-body/types"
+import type { TectonicType, TideLock } from "@/model/celestial/orbit-body/types"
 import type { PastaDebug } from "@/model/climate/classification/pasta/types"
 import type {
 	GenesisObservedCurrent,
@@ -91,6 +91,7 @@ export type TerrainSnapshot = {
 
 export interface GenesisParams {
 	seed: number
+	worldAge: TectonicType
 	numPoints: number
 	numPlates: number
 	landDistribution: number

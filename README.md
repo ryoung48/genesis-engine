@@ -1,78 +1,28 @@
-# React + TypeScript + Vite
+# Genesis Engine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live app:** https://genesis-engine.rayoung1093.workers.dev
 
-Currently, two official plugins are available:
+Genesis Engine generates planets and simulates their history, entirely in the browser. From a seed, it builds a world and the star system around it, then lets you explore the result on a globe or a flat map and play its history forward.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Planet:** tectonics, volcanoes, terrain, rivers and lakes, mineral deposits, and a climate model with winds, ocean currents, rain and seasons.
+- **People:** migration and settlement, farming, cities, cultures, languages, religions and disease.
+- **History:** nations, rulers and dynasties, wars, diplomacy and trade.
+- **Space:** moons, solar systems with one or more stars, and a [galaxy](https://genesis-engine.rayoung1093.workers.dev/galaxy) of nations.
 
-## React Compiler
+The models are described in [docs](docs), with a guide to the [history simulation](docs/terrestrial/README.md).
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Running locally
 
-Note: This will impact Vite dev & build performances.
+You need Node 22 and pnpm.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`pnpm build` makes the production build and `pnpm lint` runs the code checks. Pushes to `main` deploy to [Cloudflare](docs/development/cloudflare-hosting.md).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Notes
 
 TODO:
 * adding + removing moons
@@ -112,9 +62,15 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 ## References
 
+- **William B. Moore and A. Alexander G. Webb, [Heat-pipe Earth](https://www.mantleplumes.org/WebDocuments/Moore2013.pdf)** (Nature 501, 2013). A planet that loses its heat through volcanoes keeps burying its surface under new lava, and the sinking crust is squeezed until it thrusts up ridges. The basis of [heat pipe worlds](docs/terrestrial/heat-pipe-worlds.md), with the USGS account of [how Io's mountains form](https://www.usgs.gov/news/technical-announcement/understanding-how-jupiters-volcanic-moon-creates-mountains) as single blocks and not long chains, and a [survey of Io's lava lakes](https://arxiv.org/abs/2410.10688), 10 to 100 km across.
+- **Worldbuilding Pasta, [An Apple Pie From Scratch, Part Vb: Tectonics: Alternatives to Plate Tectonics](https://worldbuildingpasta.blogspot.com/2020/01/an-apple-pie-from-scratch-part-vb.html)**. A review of the ways a planet can lose heat through its crust and the ground each might make. The basis of the twelve [tectonic types](docs/celestial/tectonic-types.md), of the rules that give each planet and moon a type, and of their descriptions.
+- **Brian Cabral and Leith Leedom, [Imaging vector fields using line integral convolution](https://history.siggraph.org/?p=118617)** (SIGGRAPH 1993). Averaging noise along the paths of a flow draws the folds, coasts and island arcs of [deformable lid worlds](docs/terrestrial/deformable-lid-worlds.md).
+
+- **A. Rozel, G. J. Golabek, R. Näf and P. J. Tackley, [Formation of ridges in a stable lithosphere in mantle convection models with a viscoplastic rheology](https://pmc.ncbi.nlm.nih.gov/articles/PMC5012122)** (Geophysical Research Letters 42, 2015). A lid with one or two ridges, no subduction and compressed land around them is the state behind [ridge-only sluggish lid worlds](docs/terrestrial/ridge-only-worlds.md).
+
 - **Screaming Brain Studios, [Planet Texture Pack](https://screamingbrainstudios.com/dl-planet-texture-pack-1/)** ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The generated planet and moon maps adapt the 1024×512 textures with new palettes, storms, craters and ice fractures.
 
-- **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The prepared hosting configuration and manual deployment workflow use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
+- **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The hosting configuration and automatic deployment use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
 
 - **Strabo, *Geography* [10.4.5](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/10D*.html)**; ***Landnámabók* (Book of Settlements), [sailing directions](https://canadianmysteries.ca/sites/vinland/vikinglife/navigation/4571en.html)**; **Pliny the Elder, *Natural History* [6.26](https://fordham.edu/halsall/ancient/pliny-india.asp)**. How much open water ships crossed in each era, for the [limit on sea routes](docs/terrestrial/mechanics/road-network.md#open-water-limit).
 
@@ -147,6 +103,8 @@ Work this project draws on directly. Add an entry here whenever a committed chan
 
 - **Papale, "Global time-size distribution of volcanic eruptions on Earth"** ([Scientific Reports, 2018](https://www.nature.com/articles/s41598-018-25286-y)), **Rougier et al., "The global magnitude-frequency relationship for large explosive volcanic eruptions"** ([EPSL, 2018](https://ui.adsabs.harvard.edu/abs/2018E&PSL.482..621R/abstract)), and the **[Volcanic explosivity index](https://en.wikipedia.org/wiki/Volcanic_explosivity_index)**. The global annual rates of VEI 4 to 8 eruptions, their exponential return times and the VEI labels behind the eruption history; see [eruptions](docs/terrestrial/eruptions.md).
 
+- **McLennan 2012, "[Geochemistry of sedimentary processes on Mars](https://www.eps.mcgill.ca/~courses/c590/2017/McLennanSEPM_SpecPub(102)2012.pdf)"**, **Edgett et al. 2020** ([kilometres of buried and re-exposed sedimentary rock on Mars](https://pmc.ncbi.nlm.nih.gov/articles/PMC7116455)), **Chowdhury et al. 2021** ([sandstone on land about 3 billion years old that rose without plate tectonics](https://pmc.ncbi.nlm.nih.gov/articles/PMC8609640)) and **van Hunen and Moyen 2012, "Archean Subduction: Fact or Fiction?"** ([Annual Review of Earth and Planetary Sciences](https://www.eps.mcgill.ca/~courses/c350/ProbSets/vanHunen_2012_AnnRev.pdf)). Basis for sediment on worlds without plates, its scarce limestone where basalt is worn down, and the short lives of trench fronts on episodic lid worlds; see [sediment on the other world kinds](docs/terrestrial/tectonics-record.md#sediment-on-the-other-world-kinds-lidsediment).
+
 - **USGS, [Earthquake Facts and Statistics](https://webarchive.library.unt.edu/web/20130221090001/http://earthquake.usgs.gov/eqcenter/eqarchives/year/eqstats.php)** and **[20 largest earthquakes in the world](https://www.usgs.gov/programs/earthquake-hazards/science/20-largest-earthquakes-world-1900)**, **Bird and Kagan, "Plate-Tectonic Analysis of Shallow Seismicity"** ([BSSA, 2004; SCEC](https://central.scec.org/node/3563)), **Wells and Coppersmith, "New Empirical Relationships Among Magnitude, Rupture Length, Rupture Width, Rupture Area, and Surface Displacement"** ([BSSA, 1994; SCEC](https://central.scec.org/node/3035)) and **Gutenberg and Richter (1944)**. Yearly M7 to M9 rates, per-setting maximum magnitudes, fault-segment length and the magnitude distribution behind the quake history; see [earthquakes](docs/terrestrial/earthquakes.md).
 - **Kaneda and Haub, "How Many People Have Ever Lived on Earth?"** ([PRB, 2022](https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/)), **Maher, Richter and Stock (2012), "The Pre-Natufian Epipaleolithic"** ([Evolutionary Anthropology](https://doi.org/10.1002/evan.21307)) and **Mellars (2006), "Why did modern human populations disperse from Africa ca. 60,000 years ago?"** ([PNAS](https://doi.org/10.1073/pnas.0510792103)). Population and dates for worlds before farming; see [tech levels](docs/terrestrial/population/tech-levels.md#the-planets-own-start-year).
 - **Maddison Project / Maddison (2007)** ([world GDP per capita](https://en.wikipedia.org/wiki/List_of_regions_by_past_GDP_(PPP)_per_capita)), **HYDE 3.1** ([world population estimates](https://en.wikipedia.org/wiki/World_population_estimates), [OWID](https://ourworldindata.org/population-growth-over-time)), **Karaman and Pamuk (2013)** ([Different Paths to the Modern State in Europe](https://www.lse.ac.uk/european-institute/Assets/Documents/LEQS-Discussion-Papers/LEQSPaper37.pdf)), **Scheidel and Friesen (2009)**, **Tanzi and Schuknecht** ([Econlib, Government Growth](https://www.econlib.org/library/Enc/GovernmentGrowth.html)), **[OECD Revenue Statistics 2024](https://www.oecd.org/en/publications/2024/11/revenue-statistics-2024_6e88b46e.html)** and **[SIPRI military expenditure](https://www.sipri.org/publications/2025/sipri-fact-sheets/trends-world-military-expenditure-2024)**. Leader-keyed growth, productivity, extraction and funding tables, plus the army-knee and navy-crew anchors from the cited battles and ships; see [growth, cities and tech level](docs/terrestrial/population/growth-cities-and-tech.md#table-sources-and-checks).
@@ -175,6 +133,8 @@ Work this project draws on directly. Add an entry here whenever a committed chan
 - **Pictogrammers, Material Design Icons** ([ruler](https://pictogrammers.com/library/mdi/icon/ruler/), [map-marker-path](https://pictogrammers.com/library/mdi/icon/map-marker-path/)). Icons for the measurement controls, and the [church](https://pictogrammers.com/library/mdi/icon/church/), [crown](https://pictogrammers.com/library/mdi/icon/crown/) and [star-four-points](https://pictogrammers.com/library/mdi/icon/star-four-points/) icons of the holy-site badges. The fleet badges use [sail-boat](https://pictogrammers.com/library/mdi/icon/sail-boat/) and [lock](https://pictogrammers.com/library/mdi/icon/lock/), and the raid badges [torch](https://pictogrammers.com/library/mdi/icon/torch/) and [fire](https://pictogrammers.com/library/mdi/icon/fire/). The religion wiki uses [handcuffs](https://pictogrammers.com/library/mdi/icon/handcuffs/) for Crime.
 - **[Game-icons.net](https://game-icons.net/)** by [the Game Icons contributors](https://game-icons.net/about.html#authors), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via [React Icons](https://react-icons.github.io/react-icons/icons/gi/). Culture and religion wiki symbols are resized and tinted.
 - **[Google Material Icons](https://github.com/google/material-design-icons)** via React Icons. The religion wiki uses the checked box for Accepted and the crossed-out eye for Shunned.
+- **Benedictow (2004), *The Black Death 1346–1353: The Complete History***, **Alfani & Murphy (2017), "Plague and Lethal Epidemics in the Pre-Industrial World"** ([Journal of Economic History](https://doi.org/10.1017/S0022050717000092)), **Fenner et al. (1988), *Smallpox and its Eradication*** (WHO) and **Crosby (1972), *The Columbian Exchange***. Outbreak duration, mortality, reinfection intervals, the heavy-tailed outbreak sizes, faster plague spread by sea and trade route, and spread through sparse land behind the disease model; see [disease](docs/terrestrial/population/disease.md).
+- **Paradox Interactive, [Crusader Kings III Dev Diary 146, "It Started With a Cough..."](https://forum.paradoxplaza.com/forum/threads/dev-diary-146-it-started-with-a-cough.1625227/)**. The Minor, Major and Apocalyptic outbreak intensities and the grey depopulated aftermath shown after an epidemic, and the look of the epidemic map: disease tints, blood-red mottling, outlines and curved epidemic names; see [disease](docs/terrestrial/population/disease.md).
 
 - **World Orogen** ([planet generator](https://orogen.studio/generate), [source](https://github.com/raguilar011095/planet_heightmap_generation)). Visual reference for map-edge coordinate labels, and (`v2/js/present/belts.js`, `v2/js/terrain/records.js`, commit `ed466f9db71292e912d8d0160e689a67a994f2d9`) the island-arc, split-arc back-arc sea, Sunda-block and arc-height rules the arc crust stage ports; see [island arcs](docs/terrestrial/island-arcs.md). Also the present-day records stages (`v2/js/present/*.js`: crust raster, belts, past replay, geologic record, bent pieces, range shapes) and `v2/js/terrain/volcanoes.js` (volcano edifices) that the tectonics records and volcano stamps port; see [tectonics records](docs/terrestrial/tectonics.md) and [volcanoes](docs/terrestrial/volcanism.md). Also the rock and soil rules (`v2/js/geology/rocks.js`, `geology-config.js`, `v2/js/finish/finish-sediment.js`, `finish-wind.js`, `finish-ice.js`, `finish-config.js`, `v2/js/farming/farming.js`, `farming-config.js`, same commit) that the surface rock kinds, young sediment and soil fertility port; see [rocks and soil](docs/terrestrial/rocks-and-soil.md). Also the mineral deposit systems (`v2/js/geology/deposits.js`, `geology-config.js`, `district-shapes.js`, `district-thresholds.js`, same commit) that the deposit stage ports; see [mineral deposits](docs/terrestrial/deposits/overview.md). The bauxite test follows Price et al. (1997), the evaporite, peat and coal rules follow Bao et al. (2023), and district spacing follows Carlson (1991). Licensed GPL-3.0, as is this project.
 - **Hartmann and Moosdorf (2012), GLiM, the Global Lithological Map** ([PANGAEA](https://doi.pangaea.de/10.1594/PANGAEA.788537)). Earth's share of sediments, metamorphics, plutonics and volcanics, read against our rock family shares in [rocks and soil](docs/terrestrial/rocks-and-soil.md); never used in the model.

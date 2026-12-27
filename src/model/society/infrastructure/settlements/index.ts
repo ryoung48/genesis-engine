@@ -72,7 +72,7 @@ function inlandPriority({ world, region }: InlandPriorityParams): 1 | 2 | 3 {
 			if (topography[world.mesh.adjList[i]] === LAKE_TOPOGRAPHY) return 1
 		}
 	}
-	if (world.rivers?.visible[region]) return 2
+	if (world.rivers?.drawn[region]) return 2
 	return 3
 }
 

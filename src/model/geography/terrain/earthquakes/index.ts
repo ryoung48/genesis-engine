@@ -105,11 +105,12 @@ function segments({
 function classRates({
 	segments: list,
 	planetRadiusKm,
-}: Pick<HistoryParams, "segments" | "planetRadiusKm">): Record<
+	rateShare,
+}: Pick<HistoryParams, "segments" | "planetRadiusKm" | "rateShare">): Record<
 	number,
 	number
 >[] {
-	const scale = (planetRadiusKm / EARTH_RADIUS_KM) ** 2
+	const scale = rateShare * (planetRadiusKm / EARTH_RADIUS_KM) ** 2
 	const share: Record<number, number> = {}
 	for (const quakeClass of QUAKE_CLASSES) {
 		const eligibleKm = list
@@ -174,9 +175,10 @@ function drawQuakes({ segment, rates, seed }: DrawQuakesParams): Quake[] {
 function history({
 	segments: list,
 	planetRadiusKm,
+	rateShare,
 	seed,
 }: HistoryParams): Quake[] {
-	const rates = classRates({ segments: list, planetRadiusKm })
+	const rates = classRates({ segments: list, planetRadiusKm, rateShare })
 	return list
 		.flatMap((segment, i) => drawQuakes({ segment, rates: rates[i], seed }))
 		.sort((a, b) => a.years - b.years)

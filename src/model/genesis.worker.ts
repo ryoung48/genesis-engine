@@ -59,6 +59,18 @@ function getProgressLabel(label: string): string {
 			return "Distance fields"
 		case "peak-compression":
 			return "Peak compression"
+		case "highlands":
+			return "Highlands"
+		case "uplands":
+			return "Volcanic highlands"
+		case "bulges":
+			return "Volcanic bulges"
+		case "cracks":
+			return "Rifts and valleys"
+		case "rift-belt":
+			return "Rift belt"
+		case "impact-plan":
+			return "Impacts"
 		case "post-pipeline":
 		case "import:post-pipeline":
 			return "World features"
@@ -248,6 +260,7 @@ function serializeWorld(
 					riverLengthKm: world.rivers.riverLengthKm,
 					riverNames: world.rivers.riverNames,
 					visible: world.rivers.visible,
+					drawn: world.rivers.drawn,
 					basinId: world.rivers.basinId,
 					waterLevel: world.rivers.waterLevel,
 					lakeKind: world.rivers.lakeKind,
@@ -621,6 +634,7 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 			world.rivers.riverId.buffer,
 			world.rivers.riverLengthKm.buffer,
 			world.rivers.visible.buffer,
+			world.rivers.drawn.buffer,
 			world.rivers.basinId.buffer,
 			world.rivers.waterLevel.buffer,
 			world.rivers.lakeKind.buffer,

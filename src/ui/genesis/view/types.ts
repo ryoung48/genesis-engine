@@ -356,6 +356,7 @@ export type GenesisSceneSyncInput = {
 	exportCenterLongitude: number
 	showNationBorders: boolean
 	showDistrictBorders: boolean
+	showDisease: boolean
 	titleBorderTiers: readonly TitleBorderTier[]
 	sceneFrame: WorldFrame | null
 	contours: ContourDisplay

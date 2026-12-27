@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react"
 import type { MoonBody } from "@/model/celestial/moons/types"
-import type { TideLock } from "@/model/celestial/orbit-body/types"
+import type { TectonicType, TideLock } from "@/model/celestial/orbit-body/types"
 import type { HostStarAttributes } from "@/model/celestial/star/types"
 import type { MainWorldMode } from "@/model/celestial/system/generation/types"
 import { SOL_DATA } from "@/model/celestial/system/sol-system/data"
@@ -105,6 +105,7 @@ interface GenerationPanelProps {
 	planetRadiusKm: number
 	generatedMoons: MoonBody[]
 	planetSliders: SliderDef[]
+	setTectonicType: (value: TectonicType) => void
 	numPoints: number
 	setNumPoints: (value: number) => void
 	terrainSliders: SliderDef[]
@@ -184,6 +185,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	planetRadiusKm,
 	generatedMoons,
 	planetSliders,
+	setTectonicType,
 	numPoints,
 	setNumPoints,
 	terrainSliders,
@@ -291,43 +293,37 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 		<div className="space-y-2.5 pt-1.5">
 			<div className="space-y-1">
 				{seed !== SOL_DATA.solSeed ? (
-					<>
-						<SegmentedControl
-							tone="panel"
-							size="xs"
-							fullWidth
-							options={[
-								{
-									value: "earth-clone",
-									label: "Earth Clone",
-									title:
-										"A literal Earth/Luna clone, unchanged from every slot.",
-								},
-								{
-									value: "moon-system",
-									label: "Procedural Moons",
-									title:
-										"The same Earth clone, with a procedurally rolled moon system instead of a single Luna clone.",
-								},
-								{
-									value: "gas-giant-moon",
-									label: "Gas Giant Moon",
-									title:
-										"A jovian world with Earth's eccentricity/rotation, whose moon system has one moon promoted to be the main world.",
-								},
-							]}
-							// mainWorldMode's type also allows a "procedural" value used
-							// elsewhere in the model layer, but this toggle never sets it and
-							// nothing else drives this UI's state to it.
-							value={
-								mainWorldMode as
-									| "earth-clone"
-									| "moon-system"
-									| "gas-giant-moon"
-							}
-							onChange={setMainWorldMode}
-						/>
-					</>
+					<SegmentedControl
+						tone="panel"
+						size="xs"
+						fullWidth
+						options={[
+							{
+								value: "earth-clone",
+								label: "Earth Clone",
+								title: "A literal Earth/Luna clone, unchanged from every slot.",
+							},
+							{
+								value: "moon-system",
+								label: "Procedural Moons",
+								title:
+									"The same Earth clone, with a procedurally rolled moon system instead of a single Luna clone.",
+							},
+							{
+								value: "gas-giant-moon",
+								label: "Gas Giant Moon",
+								title:
+									"A jovian world with Earth's eccentricity/rotation, whose moon system has one moon promoted to be the main world.",
+							},
+						]}
+						// mainWorldMode's type also allows a "procedural" value used
+						// elsewhere in the model layer, but this toggle never sets it and
+						// nothing else drives this UI's state to it.
+						value={
+							mainWorldMode as "earth-clone" | "moon-system" | "gas-giant-moon"
+						}
+						onChange={setMainWorldMode}
+					/>
 				) : null}
 			</div>
 			<div className="space-y-1">
@@ -474,6 +470,9 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 									substellarLonSlider={substellarLonSlider}
 									pressureSlider={pressureSlider}
 									techLevelEditor={techLevelEditor}
+									setTectonicType={
+										seed === SOL_DATA.solSeed ? undefined : setTectonicType
+									}
 									eccentricitySlider={eccentricitySlider}
 									perihelionSlider={perihelionSlider}
 									axialTiltSlider={axialTiltSlider}

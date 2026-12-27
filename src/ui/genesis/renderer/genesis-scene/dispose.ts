@@ -14,6 +14,7 @@ export interface DisposeControllerDeps {
 	disposeAnimationLoop: () => void
 	disposeLabelPools: () => void
 	disposeTerrainIcons: () => void
+	disposeDisease: () => void
 	/** The org-name label overlay's pools -- still owned directly by
 	 * create-genesis-scene.ts (see labels.ts's doc comment on why: the
 	 * group refs it pairs with, ctx.globeOrgLabel/ctx.mapOrgLabel, are
@@ -58,6 +59,7 @@ export function createDisposeController(
 		disposeObject3D(ctx.scene, ctx.mapCoastlineOverlay)
 		disposeGroup(ctx.globeGroup, ctx.globeRivers)
 		disposeGroup(ctx.scene, ctx.mapRivers)
+		deps.disposeDisease()
 		disposeGroup(ctx.globeGroup, ctx.globeRealmBorders)
 		disposeGroup(ctx.scene, ctx.mapRealmBorders)
 		disposeGroup(ctx.globeGroup, ctx.globeSettlements)

@@ -251,6 +251,8 @@ export function createSolarSystemController(
 			setCameraFarForMaxDistance(ctx, ctx.controls.maxDistance)
 			ctx.camera.position.set(0, 0, dist)
 		} else {
+			// Left running, it would carry the globe camera off into the solar system.
+			ctx.solarSystemFocusTween = null
 			if (ctx.savedCameraPosition)
 				ctx.camera.position.copy(ctx.savedCameraPosition)
 			if (ctx.savedControlsTarget)

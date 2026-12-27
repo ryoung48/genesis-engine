@@ -65,12 +65,25 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 
 ## Terrain
 
+- [Tectonic types](../celestial/tectonic-types.md): the twelve kinds below, which body gets which, and where to change it
+- [Young worlds](young-worlds.md): a tectonic type, with cratered highlands and shallow seas in place of plates
+- [Drip-and-plume worlds](drip-and-plume-worlds.md): a tectonic type, with volcanic highlands over plumes in place of plates
+- [Stagnant lid worlds](stagnant-lid-worlds.md): a tectonic type, with a few huge old bulges, rifts and worn craters in place of plates
+- [Squishy lid worlds](squishy-lid-worlds.md): a tectonic type, with folded plateaus, crossing sea rifts and large coronae in place of plates
+- [Deformable lid worlds](deformable-lid-worlds.md): a tectonic type, with low, streaked fold belts, thin island arcs and coronae in place of plates
+- [Episodic mobile lid worlds](episodic-lid-worlds.md): a tectonic type, with early continents, broken trenches, curled arcs and a scattered sea ridge in place of plates
+- [Sluggish lid worlds](sluggish-lid-worlds.md): a tectonic type, with broad streaked highlands, trenches with an arc on each side and high sea ridges between slow plates
+- [Distributed deformation worlds](distributed-deformation-worlds.md): a tectonic type, with many small plates, linked island arcs, mountain knots and land pulled apart into strips
+- [Early plate tectonics worlds](early-plates-worlds.md): a tectonic type, with long bowed trenches, broad low coastal belts, thin sutures, wide back-arc seas and drowned coasts
+- [Heat pipe worlds](heat-pipe-worlds.md): a tectonic type, with low volcanic shields, one broken ridge belt, scattered hotspot islands and, now and then, a lava lake
+- [Ridge-only sluggish lid worlds](ridge-only-worlds.md): a tectonic type, with long-armed streaked plateaus, volcanic sea ridges and island chains, and no trenches or arcs
+- [World texture](world-texture.md): the layered noise that roughens the kinds of world without mature plates
 - [Rivers and lakes, terminal salt lakes and pans](rivers-and-lakes.md)
 - [Rocks and soil](rocks-and-soil.md)
 - [Shoreline](shoreline.md)
 - [Seabed habitats](seabed-habitats.md)
 - [Karst and caves](karst-and-caves.md)
-- [Landform markers](landforms.md): notable canyons, atolls, waterfalls, tower karst, impact craters and 21 more, as map badges with icons
+- [Landform markers](landforms.md): notable canyons, atolls, waterfalls, tower karst, impact craters and 22 more, as map badges with icons
 - [Mineral deposits overview](deposits/overview.md): [systems and commodities](deposits/systems.md), [districts](deposits/districts.md)
 - [Trade goods](trade-goods.md): one good per location from EU5's table, with farmland and livelihood gates
 - [Groundwater overview](groundwater/overview.md): [hydraulic soil](groundwater/hydraulic-soil.md), [water table, springs, oases and wells](groundwater/water-table.md), [wetlands and the marsh label](groundwater/wetlands.md)

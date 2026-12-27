@@ -3,7 +3,7 @@ import { createPortal } from "react-dom"
 import { MECHANICS } from "@/model/celestial/moons/mechanics"
 import type { MoonBody } from "@/model/celestial/moons/types"
 import { ORBIT_BODY } from "@/model/celestial/orbit-body"
-import type { TideLock } from "@/model/celestial/orbit-body/types"
+import type { TectonicType, TideLock } from "@/model/celestial/orbit-body/types"
 import { STAR } from "@/model/celestial/star"
 import type {
 	HostStarAttributes,
@@ -226,6 +226,7 @@ export function GenerationPlanetNavigator({
 	substellarLonSlider,
 	pressureSlider,
 	techLevelEditor,
+	setTectonicType,
 	eccentricitySlider,
 	perihelionSlider,
 	axialTiltSlider,
@@ -279,6 +280,8 @@ export function GenerationPlanetNavigator({
 	pressureSlider?: SliderDef
 	// [JUSTIFICATION] Only a procedural world's main world has an editable tech-level stat row.
 	techLevelEditor?: StatEntry["editor"]
+	// [JUSTIFICATION] The real Earth keeps its own type.
+	setTectonicType?: (value: TectonicType) => void
 	eccentricitySlider?: SliderDef
 	perihelionSlider?: SliderDef
 	axialTiltSlider?: SliderDef
@@ -1050,6 +1053,7 @@ export function GenerationPlanetNavigator({
 					isMainWorld: editableMainWorld,
 					pressureSlider: editableMainWorld ? pressureSlider : undefined,
 					techLevelEditor: editableMainWorld ? techLevelEditor : undefined,
+					onSetTectonicType: isMainWorld ? setTectonicType : undefined,
 					landCoverageEditor:
 						editableMainWorld && seed !== SOL_DATA.solSeed
 							? surfaceStats[0]?.editor
@@ -1374,6 +1378,7 @@ export function GenerationPlanetNavigator({
 		perihelionSlider,
 		pressureSlider,
 		techLevelEditor,
+		setTectonicType,
 		radiusSlider,
 		seed,
 		selection,

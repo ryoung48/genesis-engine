@@ -15,7 +15,7 @@ Growth uses the province graph. An edge from a to b costs the great-circle km be
 | Factor | 1.0 | 1.5 | 1.7 | 1.9 | 4.5 | 6.0 |
 
 - The two factors combine as `max(t, v) + 0.5 × (min(t, v) − 1)`.
-- The terrain factor is ×0.9 with a visible river and ×0.8 on the coast.
+- The terrain factor is ×0.9 with a major river and ×0.8 on the coast.
 - It is ×2 when b's dominant way of life (forage, farm or herd) differs from a's, so a livelihood change counts like one more edge.
 
 The values are ck3procedural's culture crossing costs. Faith spread uses a damped version of the same factor (see [religions](religions.md#placement-and-types)).

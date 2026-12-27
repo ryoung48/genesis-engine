@@ -15,9 +15,9 @@ Per province, area-weighted over its land regions (`FARMING_MEASURES`), from the
 - `seas`, Walsh & Lawler (1981) rain seasonality, `sum(|rain[m] − P/12|) / P`, 0 when P is 0.
 - `relief`, the range of mean elevation over the province and its same-landmass land neighbours (km).
 - `npp`, the Miami model (Lieth 1975), `min(3000 / (1 + e^(1.315 − 0.119T)), 3000 (1 − e^(−0.000664P)))` g/m²/yr.
-- `forager`, density in people/km², `0.01 + 0.49 · S([250, 1500], npp)`, doubled (`AQUATIC = 2`) on an ocean coast or with a visible river. Marlowe (2005) tabulates 312 forager societies with median 0.12, mean 0.30 and range under 0.01 to 11 people/km²; the doubling takes the conservative low end of upstream's 1–3 on the richest coasts (2 × 0.5 = 1).
+- `forager`, density in people/km², `0.01 + 0.49 · S([250, 1500], npp)`, doubled (`AQUATIC = 2`) on an ocean coast or with a drawn river. Marlowe (2005) tabulates 312 forager societies with median 0.12, mean 0.30 and range under 0.01 to 11 people/km²; the doubling takes the conservative low end of upstream's 1–3 on the richest coasts (2 × 0.5 = 1).
 - `gdd`, Pasta's growing degree days, reused as is. A frost-free year gives `Infinity` (all-year growing), which saturates every growing-season term; a province mixing such regions with finite ones is also `Infinity`.
-- `pasture`, grassland area, plus half of sparse-vegetation area and a quarter of woods area (wood pasture, dehesa, savanna woodland; closed forest and jungle count zero), over land area. `floodShare`, the area share of land regions with both a visible river and the flatland class, a binary proxy for upstream's mapped floodplain.
+- `pasture`, grassland area, plus half of sparse-vegetation area and a quarter of woods area (wood pasture, dehesa, savanna woodland; closed forest and jungle count zero), over land area. `floodShare`, the area share of land regions with both a drawn river (major or [floodplain](../rivers-and-lakes.md#floodplain-rivers)) and the flatland class, a binary proxy for upstream's mapped floodplain.
 
 `S([a, b], x)` is `MATH.smoothstep`, including reversed edges. The growing-season factor is `S([350, 1300], gdd)`, Pasta's own tundra and boreal-to-temperate boundaries; because Pasta caps GDD by insolation, a dim star or long nights shorten the season even where it is warm.
 
@@ -68,7 +68,7 @@ One earliest-arrival search with one label per province (`FARMING_SPREAD`): cont
 | `fit` | `0.03 + 0.97 · S([0.08, 0.45], suitability)` | upstream `fitSpeed`, 3% floor |
 | `like` | `0.05 + 0.95 · e^(−(ΔT/6)² − (ln(P/P₀)/1.6)²)` between the destination and the province the front is leaving (the edge's source), not the source hearth | `LIKE_T = 6`, `LIKE_W = 1.6`, `LIKE_FLOOR = 0.05` |
 | `rich` | `√(1 − 0.8 · S([0.25, 1.4], forager))` | upstream `richSlow` |
-| `channel` | 4 with a visible river, 3 on an ocean coast, else 1 | upstream `river`, `riverCoast` |
+| `channel` | 4 with a drawn river, 3 on an ocean coast, else 1 | upstream `river`, `riverCoast` |
 
 Into a herd destination the speed is `HERD_SPEED · herdFit · rich` with `HERD_SPEED = 3` km/yr and `herdFit = 0.03 + 0.97 · S([0.3, 0.8], pasture)`; no `like` or `channel`, since herds follow pasture rather than source-adapted crops and steppe herders needed no river corridors. The southern African foraging-to-herding transition spread at about 2.4 km/yr (PLoS ONE 2014), twice the European Neolithic, and 3 km/yr gives 2.4 at `herdFit = 0.8`.
 

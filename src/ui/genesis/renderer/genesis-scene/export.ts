@@ -26,6 +26,7 @@ export interface ExportControllerDeps {
 	requestRender: () => void
 	setMapCenterLongitude: (longitudeDeg: number) => void
 	buildMapTerrainIcons: () => Promise<void>
+	finishHeraldry: () => Promise<void>
 	mapExportDependencies: MapExportDependencies
 }
 
@@ -50,6 +51,7 @@ export function createExportController(
 			ctx.mapMeasureLine,
 			ctx.mapMeasureDots,
 			ctx.mapRealmBorders,
+			ctx.mapDisease,
 			ctx.mapSettlements,
 			ctx.mapEu4Settlements,
 			ctx.mapInfrastructure,
@@ -84,6 +86,7 @@ export function createExportController(
 			{ object: ctx.globePathfindingLine, visible: false },
 			{ object: ctx.globePathfindingDots, visible: false },
 			{ object: ctx.globeRealmBorders, visible: false },
+			{ object: ctx.globeDisease, visible: false },
 			{ object: ctx.globeSettlements, visible: false },
 			{ object: ctx.globeEu4Settlements, visible: false },
 			{ object: ctx.globeInfrastructure, visible: false },
@@ -111,6 +114,7 @@ export function createExportController(
 				object: ctx.mapRealmBorders,
 				visible: ctx.realmBordersSpec !== null,
 			},
+			{ object: ctx.mapDisease, visible: true },
 			{ object: ctx.mapSettlements, visible: ctx.settlementsVisible },
 			{
 				object: ctx.mapEu4Settlements,
@@ -157,7 +161,7 @@ export function createExportController(
 		if (!ctx.currentWorld || !ctx.mapMesh) {
 			throw new Error("Cannot export map before a world is loaded")
 		}
-		await deps.buildMapTerrainIcons()
+		await Promise.all([deps.buildMapTerrainIcons(), deps.finishHeraldry()])
 		const width = Math.max(1, Math.floor(options.width))
 		const height = Math.max(1, Math.floor(width / 2))
 		const previousCenterLongitude = ctx.currentMapCenterLongitudeDeg

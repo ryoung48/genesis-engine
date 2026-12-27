@@ -39,18 +39,21 @@ const SALT: Record<VolcanoKind, number> = {
 	landHotspot: 104,
 	arc: 102,
 	andean: 103,
+	rift: 105,
 }
 const KIND_CODE: Record<VolcanoKind, number> = {
 	arc: 1,
 	andean: 2,
 	hotspot: 3,
 	landHotspot: 3,
+	rift: 4,
 }
 const ACTIVITY_WEIGHT: Record<VolcanoKind, number> = {
 	arc: 0.9,
 	andean: 0.9,
 	hotspot: 0.6,
 	landHotspot: 0.6,
+	rift: 0.9,
 }
 
 function smooth({ a, b, x }: { a: number; b: number; x: number }): number {

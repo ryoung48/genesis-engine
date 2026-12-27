@@ -789,9 +789,9 @@ export function getHoverRiver(
 	hoverInfo: HoverInfo | null,
 	world: SerializedGenesisWorld | null,
 ): HoverRiver | null {
-	if (!(hoverInfo && world?.rivers?.visible && world.rivers.flow)) return null
+	if (!(hoverInfo && world?.rivers?.drawn && world.rivers.flow)) return null
 	const r = hoverInfo.region
-	if (!world.rivers.visible[r]) return null
+	if (!world.rivers.drawn[r]) return null
 	const N = world.mesh.numRegions
 	const monthly: number[] = []
 	if (world.rivers.flow_monthly) {

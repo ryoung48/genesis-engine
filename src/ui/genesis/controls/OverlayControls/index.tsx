@@ -103,6 +103,9 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setShowInfrastructure,
 	showMigrationRoutes,
 	setShowMigrationRoutes,
+	hasDisease,
+	showDisease,
+	setShowDisease,
 	showArmies,
 	setShowArmies,
 	viewMode,
@@ -389,6 +392,9 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 											availableModes={availablePopulationModes}
 											showMigrationRoutes={showMigrationRoutes}
 											setShowMigrationRoutes={setShowMigrationRoutes}
+											hasDisease={hasDisease}
+											showDisease={showDisease}
+											setShowDisease={setShowDisease}
 											religionMode={religionMode}
 											setReligionMode={setReligionMode}
 											labelMode={labelMode}

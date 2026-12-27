@@ -1,8 +1,6 @@
 import type * as THREE from "three"
-import type { IconPlacement } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
 
-export interface BuildIconOverlayParams {
-	placement: IconPlacement
+export interface CreateIconOverlayParams {
 	atlas: THREE.Texture
 	renderer: THREE.WebGLRenderer
 	globe: boolean

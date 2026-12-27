@@ -1,5 +1,5 @@
 import type { CrustRaster } from "@/model/geography/tectonics/crust/types"
-import type { OldFloodBasalts } from "@/model/geography/tectonics/geologic-record/types"
+import type { OldFloodBasalts } from "@/model/geography/tectonics/geologic-record/old-lavas/types"
 import type { SimMesh } from "@/model/geography/tectonics/sim-mesh/types"
 import type { WorldSample } from "@/model/geography/tectonics/world-sample/types"
 import type { ErosionRecord } from "@/model/geography/terrain/erosion/types"
@@ -20,6 +20,7 @@ export type RockKind =
 	| "shield"
 	| "greenstone"
 	| "ophiolite"
+	| "anorthosite"
 
 export type YoungKind = "none" | "river" | "loess" | "till" | "erg"
 

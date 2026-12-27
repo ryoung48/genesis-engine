@@ -38,6 +38,7 @@ import type {
 	WindArrowData,
 } from "@/ui/genesis/renderer/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
+import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
@@ -137,6 +138,11 @@ export interface GenesisContext {
 	globeRealmBorders: THREE.Group | null
 	mapRealmBorders: THREE.Group | null
 	realmBordersSpec: RealmBordersSpec | null
+
+	// overlay-controllers/disease.ts's state.
+	globeDisease: THREE.Group | null
+	mapDisease: THREE.Group | null
+	diseaseOverlay: DiseaseOverlay | null
 
 	// overlay-controllers/settlements.ts's state.
 	globeSettlements: THREE.Group | null

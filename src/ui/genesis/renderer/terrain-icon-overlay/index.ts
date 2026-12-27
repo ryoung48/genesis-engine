@@ -2,9 +2,9 @@ import * as THREE from "three"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs"
-import type { DrawnIcons } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
+import type { IconTier } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
 import type {
-	BuildIconOverlayParams,
+	CreateIconOverlayParams,
 	IconSizeParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/types"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
@@ -66,7 +66,7 @@ function geometryOf({
 	anchor,
 	tile,
 	icon,
-}: DrawnIcons): THREE.InstancedBufferGeometry {
+}: IconTier): THREE.InstancedBufferGeometry {
 	const geometry = new THREE.InstancedBufferGeometry()
 	geometry.setAttribute(
 		"position",
@@ -83,13 +83,11 @@ function geometryOf({
 	return geometry
 }
 
-/** Shows one tier at a time: the smallest that holds every icon visible at the current size. */
-function build({
-	placement: { tiers, regionSpacing },
-	atlas,
-	renderer,
-	globe,
-}: BuildIconOverlayParams): THREE.LOD {
+/**
+ * Shows one tier at a time: the smallest that holds every icon visible at the current size. Tiers are added as they are placed;
+ * until that one arrives, the fullest one so far stands in.
+ */
+function create({ atlas, renderer, globe }: CreateIconOverlayParams) {
 	const material = new THREE.ShaderMaterial({
 		vertexShader: VERTEX,
 		fragmentShader: FRAGMENT,
@@ -109,34 +107,34 @@ function build({
 		stencilFunc: THREE.NotEqualStencilFunc,
 		stencilZPass: THREE.ReplaceStencilOp,
 	})
-	const overlay = new THREE.LOD()
-	const meshes = tiers.map((tier) => {
+	const object = new THREE.LOD()
+	const tiers: { above: number; mesh: THREE.Mesh }[] = []
+	let regionSpacing = 0
+	// The renderer calls this for each camera just before it collects what to draw.
+	object.update = (camera) => {
+		const size = iconSize({ renderer, camera, regionSpacing })
+		material.uniforms.iconSize.value = size
+		const shown = tiers.find(({ above }) => size >= above) ?? tiers.at(-1)
+		for (const { mesh } of tiers) mesh.visible = mesh === shown?.mesh
+	}
+
+	function addTier(tier: IconTier) {
 		const mesh = new THREE.Mesh(geometryOf(tier), material)
 		mesh.frustumCulled = false
 		mesh.renderOrder = style.renderOrder
 		if (!globe) addMapSlideClones(mesh)
-		overlay.add(mesh)
-		return mesh
-	})
-	// The renderer calls this for each camera just before it collects what to draw.
-	overlay.update = (camera) => {
-		const size = iconSize({ renderer, camera, regionSpacing })
-		material.uniforms.iconSize.value = size
-		const shown = tiers.findIndex(({ above }) => size >= above)
-		meshes.forEach((mesh, k) => {
-			mesh.visible = k === shown
-		})
+		object.add(mesh)
+		tiers.push({ above: tier.above, mesh })
+		regionSpacing = tier.regionSpacing
 	}
-	return overlay
+
+	function dispose() {
+		object.removeFromParent()
+		for (const { mesh } of tiers) mesh.geometry.dispose()
+		material.dispose()
+	}
+
+	return { object, addTier, dispose }
 }
 
-function dispose(overlay: THREE.LOD): void {
-	overlay.removeFromParent()
-	for (const child of overlay.children) {
-		const mesh = child as THREE.Mesh<THREE.BufferGeometry, THREE.Material>
-		mesh.geometry.dispose()
-		mesh.material.dispose()
-	}
-}
-
-export const TERRAIN_ICON_OVERLAY = { build, dispose }
+export const TERRAIN_ICON_OVERLAY = { create }

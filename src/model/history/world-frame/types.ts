@@ -81,6 +81,13 @@ export interface NationEconomy {
 	treasuryChange: number
 }
 
+export interface EpidemicFrame {
+	id: number
+	diseaseId: number
+	tier: number
+	originProvince: number
+}
+
 export interface WorldFrame {
 	routes: Route[]
 	markets: Int32Array | null
@@ -99,6 +106,11 @@ export interface WorldFrame {
 	provincePopulationUrban: Float32Array
 	provinceDevelopment: Float32Array
 	provinceTechLevel: Float32Array
+	provinceDisease: Int32Array
+	provinceDiseaseTier: Uint8Array
+	provinceEpidemic: Int32Array
+	provinceDiseaseProgress: Float32Array
+	provinceDiseaseAftermath: Float32Array
 	// [JUSTIFICATION] Earth records carry no census, so they have no economy.
 	economy: CensusEconomy | null
 	// [JUSTIFICATION] Earth frames have no de jure title layer.
@@ -108,6 +120,8 @@ export interface WorldFrame {
 	organizations: OrganizationFrame[]
 	cultures: PartitionRow[]
 	religions: PartitionRow[]
+	diseases: PartitionRow[]
+	epidemics: EpidemicFrame[]
 	nationCount: number
 	totalPopulation: number
 }

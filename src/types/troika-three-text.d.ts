@@ -1,5 +1,5 @@
 declare module "troika-three-text" {
-	import type { Object3D, Object3DEventMap } from "three"
+	import type { Material, Object3D, Object3DEventMap } from "three"
 
 	export interface TextProps {
 		text?: string | null
@@ -38,6 +38,14 @@ declare module "troika-three-text" {
 		strokeWidth: number
 		strokeColor: string | number
 		fillOpacity: number
+		/** Reads back as two materials when the text has an outline. */
+		get material(): Material | Material[]
+		set material(value: Material)
+		letterSpacing: number
+		outlineColor: string | number
+		outlineOpacity: number
+		outlineWidth: number | string
+		outlineBlur: number | string
 		anchorX: string | number
 		anchorY: string | number
 		textRenderingMode: "distanceField" | "standard"

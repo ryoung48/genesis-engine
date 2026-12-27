@@ -14,7 +14,7 @@ it("starts at the generated tech levels with the leader at the target", () => {
 	let lowest = Number.POSITIVE_INFINITY
 	let highest = Number.NEGATIVE_INFINITY
 	for (let p = 0; p < engine.P; p++) {
-		if (engine.desolate[p]) continue
+		if (engine.desolate[p] || engine.uninhabited[p]) continue
 		lowest = Math.min(lowest, engine.techLevelCurrent[p])
 		highest = Math.max(highest, engine.techLevelCurrent[p])
 	}

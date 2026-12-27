@@ -11,6 +11,7 @@ const MARGIN = 6
 export function FloatingTooltip({ content, children }: FloatingTooltipProps) {
 	const tooltipId = useId()
 	const [visible, setVisible] = useState(false)
+	const shown = visible && Boolean(content)
 	const triggerRef = useRef<HTMLSpanElement>(null)
 	const panelRef = useRef<HTMLDivElement>(null)
 	const [style, setStyle] = useState<{
@@ -19,7 +20,7 @@ export function FloatingTooltip({ content, children }: FloatingTooltipProps) {
 	} | null>(null)
 
 	useLayoutEffect(() => {
-		if (!visible) return
+		if (!shown) return
 		const trigger = triggerRef.current
 		const panel = panelRef.current
 		if (!trigger || !panel) return
@@ -38,13 +39,13 @@ export function FloatingTooltip({ content, children }: FloatingTooltipProps) {
 		)
 
 		setStyle({ top, left })
-	}, [visible])
+	}, [shown])
 
 	return (
 		<span
 			ref={triggerRef}
 			className="relative inline-flex items-center"
-			aria-describedby={visible ? tooltipId : undefined}
+			aria-describedby={shown ? tooltipId : undefined}
 			onFocus={(event) => {
 				event.target.setAttribute("aria-describedby", tooltipId)
 				setVisible(true)
@@ -67,7 +68,7 @@ export function FloatingTooltip({ content, children }: FloatingTooltipProps) {
 			}}
 		>
 			{children}
-			{visible
+			{shown
 				? createPortal(
 						<div
 							ref={panelRef}

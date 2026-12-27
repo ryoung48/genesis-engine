@@ -14,6 +14,7 @@ export const SHORE_CONFIG = {
 		granite: 1,
 		gneiss: 1,
 		greenstone: 0.9,
+		anorthosite: 0.95,
 		ophiolite: 0.9,
 		basalt: 0.85,
 		volcanic: 0.7,

@@ -103,6 +103,9 @@ export interface OverlayControlsProps {
 	setShowInfrastructure: (v: boolean) => void
 	showMigrationRoutes: boolean
 	setShowMigrationRoutes: (v: boolean) => void
+	hasDisease: boolean
+	showDisease: boolean
+	setShowDisease: (v: boolean) => void
 	showArmies: boolean
 	setShowArmies: (v: boolean) => void
 	viewMode: GenesisViewMode
@@ -206,6 +209,9 @@ export interface PopulationModeSectionProps {
 	availableModes: ReadonlyArray<SocietyMapMode>
 	showMigrationRoutes: boolean
 	setShowMigrationRoutes: (value: boolean) => void
+	hasDisease: boolean
+	showDisease: boolean
+	setShowDisease: (value: boolean) => void
 	religionMode: ReligionMapMode
 	setReligionMode: (value: ReligionMapMode) => void
 	labelMode: LabelMode

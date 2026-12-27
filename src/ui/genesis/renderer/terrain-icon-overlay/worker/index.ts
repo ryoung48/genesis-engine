@@ -1,4 +1,3 @@
-import type { IconPlacement } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
 import type {
 	IconWorkerRequest,
 	IconWorkerResponse,
@@ -13,13 +12,10 @@ function create() {
 	})
 	let sent: TerrainIconSource | null = null
 
-	function place({
-		source,
-		view,
-	}: PlaceInWorkerParams): Promise<IconPlacement> {
+	function place({ source, view, onTier }: PlaceInWorkerParams): Promise<void> {
 		return new Promise((resolve, reject) => {
 			worker.onmessage = ({ data }: MessageEvent<IconWorkerResponse>) =>
-				resolve(data)
+				data ? onTier(data) : resolve()
 			worker.onerror = ({ message }) => reject(new Error(message))
 			const request: IconWorkerRequest = {
 				source: source === sent ? null : source,

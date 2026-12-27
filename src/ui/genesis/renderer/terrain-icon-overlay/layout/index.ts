@@ -1,4 +1,7 @@
-import type { IconLayoutParams } from "@/ui/genesis/renderer/terrain-icon-overlay/layout/types"
+import type {
+	IconLayoutParams,
+	IconLayoutStep,
+} from "@/ui/genesis/renderer/terrain-icon-overlay/layout/types"
 
 const LEVEL_RATIO = 0.8
 const CLASS_STEP = 1.5
@@ -13,8 +16,8 @@ function bucket(level: number, x: number, y: number, z: number): number {
 	return (mixed ^ (mixed >>> 15)) & (BUCKETS - 1)
 }
 
-/** Largest icon size at which each icon still fits; 0 when it never does. */
-function largestFittingSize({
+/** Places the icons that fit at the largest size, then adds more at each smaller size. Placed icons never move. */
+function* steps({
 	positions,
 	spacing,
 	order,
@@ -22,7 +25,7 @@ function largestFittingSize({
 	largestConsidered,
 	largest,
 	smallest,
-}: IconLayoutParams): Float32Array {
+}: IconLayoutParams): Generator<IconLayoutStep> {
 	const count = spacing.length
 	const fits = new Float32Array(count)
 	// One grid per spacing class, so tight forests never search dune-sized cells.
@@ -93,8 +96,8 @@ function largestFittingSize({
 			insert(i)
 			return false
 		})
+		yield { fits, nextSize: size * LEVEL_RATIO }
 	}
-	return fits
 }
 
-export const ICON_LAYOUT = { largestFittingSize }
+export const ICON_LAYOUT = { steps }

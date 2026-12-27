@@ -1,5 +1,5 @@
 import type {
-	IconPlacement,
+	IconTier,
 	TerrainIconView,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
@@ -10,9 +10,11 @@ export interface IconWorkerRequest {
 	view: TerrainIconView
 }
 
-export type IconWorkerResponse = IconPlacement
+/** One tier at a time; null once all have been sent. */
+export type IconWorkerResponse = IconTier | null
 
 export interface PlaceInWorkerParams {
 	source: TerrainIconSource
 	view: TerrainIconView
+	onTier: (tier: IconTier) => void
 }
