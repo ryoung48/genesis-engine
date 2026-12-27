@@ -13,6 +13,7 @@ import type {
 	GetLanguageParams,
 	GetLeaderEntryParams,
 	GetReligionLanguageParams,
+	LocationNameParams,
 	RulerName,
 	RulerNameParams,
 	SpawnSeededLanguageParams,
@@ -111,6 +112,7 @@ export interface LanguageNameContext {
 
 export interface LanguageNames {
 	province(provinceIdx: number): string
+	location(params: LocationNameParams): string
 	nation(capitalIdx: number): string
 	culture(cultureIdx: number): string
 	heritage(heritageIdx: number): string
@@ -272,6 +274,7 @@ function getCultureGenderSystem(
 
 function createNames(context: LanguageNameContext): LanguageNames {
 	const provinceNames = new Map<number, string>()
+	const locationNames = new Map<number, string>()
 	const nationNames = new Map<number, string>()
 	const cultureNames = new Map<number, string>()
 	const heritageNames = new Map<number, string>()
@@ -512,6 +515,16 @@ function createNames(context: LanguageNameContext): LanguageNames {
 				"province",
 				`#${provinceIdx}`,
 			),
+		location: ({ location, province }: LocationNameParams) =>
+			cachedScopedName({
+				cache: locationNames,
+				index: location,
+				key: "settlement",
+				namespace: "location",
+				slot: `location:${location}`,
+				lang: getLanguage({ context, provinceIdx: province }),
+				fallback: `#${location}`,
+			}),
 		nation: cachedNationName,
 		culture: cachedCultureName,
 		heritage: cachedHeritageName,
@@ -619,6 +632,7 @@ function createNames(context: LanguageNameContext): LanguageNames {
 		organization: cachedOrganizationName,
 		clear: () => {
 			provinceNames.clear()
+			locationNames.clear()
 			nationNames.clear()
 			cultureNames.clear()
 			heritageNames.clear()

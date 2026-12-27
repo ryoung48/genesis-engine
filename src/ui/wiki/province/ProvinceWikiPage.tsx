@@ -66,6 +66,15 @@ export function ProvinceWikiPage({ province, weather }: ProvinceWikiPageProps) {
 					<ProvinceEconomySection economy={province.economy} />
 				</WikiSection>
 			) : null}
+			{province.places.length > 0 ? (
+				<WikiSection title="Places">
+					<div className={uiTokens.wiki.stats}>
+						{province.places.map((place) => (
+							<ProvinceLinkRow key={place.title} {...place} />
+						))}
+					</div>
+				</WikiSection>
+			) : null}
 			<WikiSection
 				title="Weather"
 				meta={weatherDisplay?.time ?? weather.dateLabel}

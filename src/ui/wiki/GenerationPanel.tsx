@@ -36,6 +36,8 @@ import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay"
 import { CultureWikiPage } from "@/ui/wiki/culture/CultureWikiPage"
 import type { CultureWikiData } from "@/ui/wiki/culture/types"
 import { DrillDownBreadcrumbHeader } from "@/ui/wiki/DrillDownBreadcrumbHeader"
+import { LocationWikiPage } from "@/ui/wiki/location/LocationWikiPage"
+import type { LocationWikiData } from "@/ui/wiki/location/types"
 import {
 	type NationWikiData,
 	NationWikiPage,
@@ -63,6 +65,7 @@ import { type WarWikiData, WarWikiPage } from "@/ui/wiki/war/WarWikiPage"
 
 interface GenerationPanelProps {
 	provinceWiki: ProvinceWikiData | null
+	locationWiki: LocationWikiData | null
 	provinceWeather: WeatherSummaryProps
 	worldTab: "planet" | "society"
 	setWorldTab: (tab: "planet" | "society") => void
@@ -211,6 +214,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 	onClose,
 	worldDetails,
 	provinceWiki,
+	locationWiki,
 	provinceWeather,
 	nationWiki,
 	organizationWiki,
@@ -421,6 +425,7 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 					<WikiCloseContext
 						value={
 							provinceWiki ||
+							locationWiki ||
 							nationWiki ||
 							organizationWiki ||
 							warWiki ||
@@ -436,6 +441,8 @@ export const GenerationPanel: React.FC<GenerationPanelProps> = ({
 								province={provinceWiki}
 								weather={provinceWeather}
 							/>
+						) : locationWiki ? (
+							<LocationWikiPage location={locationWiki} />
 						) : nationWiki ? (
 							<NationWikiPage nation={nationWiki} />
 						) : organizationWiki ? (

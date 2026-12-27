@@ -52,6 +52,27 @@ export function useWikiSelection() {
 			),
 		[],
 	)
+	const setSelectedWikiLocation = useCallback(
+		(id: number) =>
+			setSelection((current) => ({
+				kind: "location",
+				id,
+				originProvince:
+					current?.kind === "province"
+						? current
+						: current?.kind === "location"
+							? current.originProvince
+							: null,
+			})),
+		[],
+	)
+	const locationBack = useCallback(
+		() =>
+			setSelection((current) =>
+				current?.kind === "location" ? current.originProvince : null,
+			),
+		[],
+	)
 	const provinceBack = useCallback(
 		() =>
 			setSelection((current) =>
@@ -72,6 +93,11 @@ export function useWikiSelection() {
 			selection?.kind === "religion" ? selection.id : null,
 		selectedWikiCultureId: selection?.kind === "culture" ? selection.id : null,
 		selectedWikiProvince: selection?.kind === "province" ? selection.id : null,
+		selectedWikiLocation: selection?.kind === "location" ? selection.id : null,
+		locationOriginProvince:
+			selection?.kind === "location"
+				? (selection.originProvince?.id ?? null)
+				: null,
 		setSelectedWikiNationId,
 		setSelectedWikiOrganizationId,
 		setSelectedWikiWarId,
@@ -79,6 +105,8 @@ export function useWikiSelection() {
 		setSelectedWikiReligionId,
 		setSelectedWikiCultureId,
 		setSelectedWikiProvince,
+		setSelectedWikiLocation,
+		locationBack,
 		provinceBack,
 		clearWiki,
 	}

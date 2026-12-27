@@ -1,6 +1,10 @@
 import * as THREE from "three"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
-import type { GenesisHoverInfo } from "@/ui/genesis/renderer/types"
+import { LOCATION_MARKERS } from "@/ui/genesis/renderer/location-markers"
+import type {
+	GenesisClickInfo,
+	GenesisHoverInfo,
+} from "@/ui/genesis/renderer/types"
 import { PROVINCE_SELECTION } from "@/ui/genesis/shared/province-selection"
 import type { OrbitAddress } from "@/ui/genesis/solar-system/overlay"
 
@@ -130,11 +134,21 @@ export function createInteractionController(
 		const region = faceToRegion[hit.faceIndex] ?? -1
 		if (region < 0) return
 		deps.setSelectedProvince(null)
+		const clientX = event.clientX - rect.left
+		const clientY = event.clientY - rect.top
 		ctx.clickHandler({
 			region,
 			...coordinates(hit),
-			clientX: event.clientX - rect.left,
-			clientY: event.clientY - rect.top,
+			clientX,
+			clientY,
+			location: LOCATION_MARKERS.pick({
+				group:
+					ctx.currentViewMode === "map"
+						? ctx.mapSettlements
+						: ctx.globeSettlements,
+				x: clientX,
+				y: clientY,
+			}),
 		})
 	}
 
@@ -213,7 +227,7 @@ export function createInteractionController(
 		if (!handler) clearHover()
 	}
 
-	function setClickHandler(handler: ((info: GenesisHoverInfo) => void) | null) {
+	function setClickHandler(handler: ((info: GenesisClickInfo) => void) | null) {
 		ctx.clickHandler = handler
 	}
 

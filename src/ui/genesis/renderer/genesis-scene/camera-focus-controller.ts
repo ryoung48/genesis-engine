@@ -96,7 +96,7 @@ export function createCameraFocusController(
 		// the user selected, and leaving it set would draw a stray
 		// single-province outline alongside the nation-wide pulse.
 		deps.setSelectedProvince(pulseTarget === "province" ? provinceId : null)
-		const region = ctx.currentWorld.provinces.seeds[provinceId]
+		const region = opts?.region ?? ctx.currentWorld.provinces.seeds[provinceId]
 		if (region < 0) {
 			return
 		}

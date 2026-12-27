@@ -56,6 +56,11 @@ export interface BuildLeaderSlotParams {
 	entry: LanguageNameLeaderEntry
 }
 
+export interface LocationNameParams {
+	location: number
+	province: number
+}
+
 export interface DynastyNameParams {
 	dynastyIdx: number
 	province: number

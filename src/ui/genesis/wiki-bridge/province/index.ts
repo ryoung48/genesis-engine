@@ -1,17 +1,6 @@
-import { VEGETATION } from "@/model/climate/classification/vegetation"
-import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
-import { getColor } from "@/ui/genesis/shared/colors"
-import { climateZoneColor } from "@/ui/genesis/shared/colors/misc"
-import { vegetationColor } from "@/ui/genesis/shared/colors/vegetation"
 import { getProvinceAreaKm2 } from "@/ui/genesis/shared/population-density"
-import { getTopographyColor } from "@/ui/genesis/shared/region-colors/palette"
-import {
-	formatArea,
-	formatElevation,
-	formatLatLon,
-	rgbToCss,
-} from "@/ui/genesis/shared/ui-format"
+import { LAND_STATS } from "@/ui/genesis/wiki-bridge/land"
 import { PROVINCE_ECONOMY } from "@/ui/genesis/wiki-bridge/province/economy"
 import type {
 	DescribeProvinceParams,
@@ -65,58 +54,11 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 			? { id, name: entry.name, color: `rgb(${entry.color.join(",")})` }
 			: null
 	}
-	const xyz = world.mesh.r_xyz
-	const latitude =
-		(Math.asin(Math.max(-1, Math.min(1, xyz[3 * region + 2]))) * 180) / Math.PI
-	const longitude =
-		(Math.atan2(xyz[3 * region + 1], xyz[3 * region]) * 180) / Math.PI
-	const stats: StatEntry[] = [
-		{
-			label: "Area",
-			value: formatArea(getProvinceAreaKm2(world, province), unitSystem),
-		},
-		{
-			label: "Location",
-			value: Number.isFinite(latitude + longitude)
-				? formatLatLon({ latitude, longitude })
-				: "Unavailable",
-		},
-		{
-			label: "Elevation",
-			value: Number.isFinite(world.elevation_km[region])
-				? formatElevation(world.elevation_km[region], unitSystem)
-				: "Unavailable",
-			swatchColor: Number.isFinite(world.elevation_km[region])
-				? rgbToCss(getColor(world.elevation_km[region], "terrain"))
-				: null,
-		},
-		{
-			label: "Terrain",
-			value:
-				CLASSIFICATION.genesisTopographyLabels[
-					world.topography?.[region] ?? -1
-				] ?? "Unavailable",
-			swatchColor:
-				world.topography?.[region] === undefined
-					? null
-					: (() => {
-							const color = getTopographyColor(world.topography[region])
-							return color ? rgbToCss(color) : null
-						})(),
-		},
-		{
-			label: "Vegetation",
-			value: VEGETATION.biomeLabels[world.vegetation[region]] ?? "Unavailable",
-			swatchColor: world.isLand[region]
-				? rgbToCss(vegetationColor(world.vegetation[region]))
-				: null,
-		},
-	]
-	stats.push({
-		label: "Climate",
-		value:
-			VEGETATION.climateLabels[world.climateZones[region]] ?? "Unavailable",
-		swatchColor: rgbToCss(climateZoneColor(world.climateZones[region])),
+	const stats = LAND_STATS.describe({
+		world,
+		region,
+		areaKm2: getProvinceAreaKm2(world, province),
+		unitSystem,
 	})
 	const societyStats: StatEntry[] = []
 	const societyLinks: ProvinceWikiLink[] = []
@@ -189,6 +131,7 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 		onBack: input.onBack,
 		onFocus: input.onFocus,
 		onSelectNation: input.onSelectNation,
+		places: input.places,
 		economy: PROVINCE_ECONOMY.describe({
 			world,
 			province,

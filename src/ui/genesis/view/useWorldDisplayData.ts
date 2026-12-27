@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { WIND } from "@/model/climate/weather/wind"
 import { RECORD_ROUTES } from "@/model/history/record/routes"
+import type { LocationNameParams } from "@/model/society/language/names/types"
 import {
 	getHoverBiome,
 	getHoverClimateDisplay,
@@ -284,6 +285,11 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 			worldNames?.landmark(landmarkId) ?? `#${landmarkId}`,
 		[worldNames],
 	)
+	const getLocationName = useCallback(
+		(params: LocationNameParams) =>
+			worldNames?.location(params) ?? `#${params.location}`,
+		[worldNames],
+	)
 	const getRiverName = useCallback(
 		(riverId: number) => worldNames?.river(riverId) ?? `#${riverId}`,
 		[worldNames],
@@ -466,6 +472,7 @@ export function useWorldDisplayData(input: WorldDisplayDataInput) {
 		getOrganizationName,
 		getProvinceColor,
 		getProvinceName,
+		getLocationName,
 		getRiverName,
 		hoverBiome,
 		hoverClimateDisplay,
