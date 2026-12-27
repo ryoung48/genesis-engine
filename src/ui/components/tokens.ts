@@ -115,7 +115,7 @@ export const uiTerrainIcons = {
 	sizePx: {
 		mountain: 17,
 		snowPeak: 17,
-		volcano: 14,
+		volcano: 15,
 		hill: 15,
 		dune: 26,
 		stipple: 2.2,
@@ -134,14 +134,15 @@ export const uiTerrainIcons = {
 		tundra: 4.6,
 		scrub: 4.4,
 		cactus: 7,
+		marsh: 7,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
 	groveWidth: 4,
 	/** Ground cover is drawn in patches this many marks wide. */
-	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28 },
+	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28, marsh: 7 },
 	spacingPx: {
 		mountain: 5.2,
-		volcano: 7,
+		volcano: 9,
 		hill: 10,
 		dune: 14,
 		open: 13,
@@ -149,6 +150,7 @@ export const uiTerrainIcons = {
 	},
 	/** Spacing of grass, shrub and sand patches; close enough that large ones run together. */
 	patchSpacingPx: { single: 9, few: 16, grove: 25 },
+	marshSpacingPx: { single: 7, few: 12, grove: 18 },
 	/** Spacing in forest and woodland by group; single trees only fill coasts too narrow for a grove. */
 	woodSpacingPx: { single: 8, few: 9.5, grove: 11 },
 	/** Icons scattered inside one mesh region, so close-up forests and ranges stay packed. */
@@ -161,9 +163,10 @@ export const uiTerrainIcons = {
 		woodland: 3,
 		open: 2,
 		bare: 2,
+		marsh: 3,
 	},
 	reliefScale: [0.68, 1.75],
-	volcanoScale: [0.9, 1.2],
+	volcanoScale: [1.05, 1.4],
 	plantScale: [0.9, 1.15],
 	tilePx: 160,
 	tileMargin: 6,
