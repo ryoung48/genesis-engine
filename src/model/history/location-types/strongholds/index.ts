@@ -15,7 +15,6 @@ import { LOCATION_TRIBAL } from "@/model/history/location-types/tribal"
 import type {
 	LocationReason,
 	LocationTypesContext,
-	StrongholdLevel,
 } from "@/model/history/location-types/types"
 import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalog"
@@ -46,6 +45,9 @@ const GUARD: Partial<Record<LocationReason, number>> = {
 	district: 1,
 }
 const LEVEL_SCORES = { second: 3, third: 4 }
+// By level, before and after gunpowder.
+const CASTLES = ["keep", "castle", "citadel"] as const
+const FORTS = ["outpost", "fort", "fortress"] as const
 // Multiples of the mean nation's people.
 const MIDDLING_POWER = 2
 const GREAT_POWER = 8
@@ -106,11 +108,11 @@ function levelOf({
 	context: { frame, powers },
 	claim,
 	province,
-}: StrongholdLevelParams): StrongholdLevel {
+}: StrongholdLevelParams): number {
 	const score =
 		(GUARD[claim.reason] ?? 0) +
 		(powers.get(frame.provinceNation[province]) ?? 0)
-	return score >= LEVEL_SCORES.third ? 3 : score >= LEVEL_SCORES.second ? 2 : 1
+	return score >= LEVEL_SCORES.third ? 2 : score >= LEVEL_SCORES.second ? 1 : 0
 }
 
 function locationClaim({
@@ -256,11 +258,9 @@ function placeCastles(context: StrongholdContext): void {
 		LOCATION_FORMS.place({
 			types,
 			...claim,
-			form: `${
-				frame.provinceTechLevel[province] >= context.fortLevel
-					? "fort"
-					: "castle"
-			}_${levelOf({ context, claim, province })}`,
+			form: (frame.provinceTechLevel[province] >= context.fortLevel
+				? FORTS
+				: CASTLES)[levelOf({ context, claim, province })],
 		})
 		types.walled[claim.location] = 1
 	})

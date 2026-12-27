@@ -75,14 +75,16 @@ function placeTowns(context: LocationTypesContext): void {
 				? "capital"
 				: tier >= METROPOLIS_TIER
 					? "metropolis"
-					: largestAround({
-								frame,
-								provinces: world.provinces,
-								seats,
-								province,
-							})
-						? "largest_town"
-						: null
+					: frame.markets?.[province] === province
+						? "market"
+						: largestAround({
+									frame,
+									provinces: world.provinces,
+									seats,
+									province,
+								})
+							? "largest_town"
+							: null
 		if (!reason) continue
 		towns[province] = 1
 		LOCATION_FORMS.place({

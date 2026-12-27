@@ -47,7 +47,7 @@ const ICONS: Record<LocationIconKind, SettlementIconPart[]> = {
 		{ path: "M72 82 L72 46 L90 46 L90 82 Z", fill: "paper", shading: SIDE },
 		{ path: "M69 47 L81 25 L93 47 Z", fill: "roof" },
 	],
-	castle_1: [
+	keep: [
 		{
 			path: "M34 80 L34 34 L42 34 L42 41 L46 41 L46 34 L54 34 L54 41 L58 41 L58 34 L66 34 L66 80 Z",
 			fill: "paper",
@@ -56,7 +56,7 @@ const ICONS: Record<LocationIconKind, SettlementIconPart[]> = {
 		{ path: "M50 34 L50 11 L68 17 L50 23 Z", fill: "roof" },
 		{ path: "M43 80 L43 70 Q50 61 57 70 L57 80 Z", fill: "roof" },
 	],
-	castle_2: [
+	castle: [
 		{
 			path: "M36 66 L36 28 L42 28 L42 34 L47 34 L47 28 L53 28 L53 34 L58 34 L58 28 L64 28 L64 66 Z",
 			fill: "paper",
@@ -70,7 +70,7 @@ const ICONS: Record<LocationIconKind, SettlementIconPart[]> = {
 		},
 		{ path: "M43 80 L43 72 Q50 63 57 72 L57 80 Z", fill: "roof" },
 	],
-	castle_3: [
+	citadel: [
 		{
 			path: "M37 62 L37 26 L43 26 L43 32 L47 32 L47 26 L53 26 L53 32 L57 32 L57 26 L63 26 L63 62 Z",
 			fill: "paper",
@@ -94,18 +94,18 @@ const ICONS: Record<LocationIconKind, SettlementIconPart[]> = {
 			shading: SIDE,
 		},
 	],
-	fort_1: [
+	outpost: [
 		{ path: "M50 52 L50 20 L70 26 L50 34 Z", fill: "roof" },
 		{ path: "M18 76 L31 52 L69 52 L82 76 Z", fill: "paper", shading: SIDE },
 		{ path: "M43 76 L45 63 L55 63 L57 76 Z", fill: "roof" },
 	],
-	fort_2: [
+	fort: [
 		{ path: "M36 54 L36 38 L64 38 L64 54 Z", fill: "paper", shading: SIDE },
 		{ path: "M50 38 L50 11 L69 17 L50 24 Z", fill: "roof" },
 		{ path: "M10 76 L25 52 L75 52 L90 76 Z", fill: "paper", shading: SIDE },
 		{ path: "M42 76 L44 62 L56 62 L58 76 Z", fill: "roof" },
 	],
-	fort_3: [
+	fortress: [
 		{ path: "M36 44 L36 28 L64 28 L64 44 Z", fill: "paper", shading: SIDE },
 		{ path: "M50 28 L50 6 L68 12 L50 18 Z", fill: "roof" },
 		{ path: "M22 60 L32 42 L68 42 L78 60 Z", fill: "paper", shading: SIDE },
