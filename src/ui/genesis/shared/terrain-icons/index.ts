@@ -33,7 +33,6 @@ const KINDS: readonly TerrainIconKind[] = [
 	"snowPeak",
 	"volcano",
 	"hill",
-	"mesa",
 	"dune",
 	"stipple",
 	"rainforest",
@@ -266,15 +265,6 @@ const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
 	"Aha",
 	"Ahh",
 ])
-const DESERT_CLIMATES: ReadonlySet<string> = new Set(
-	PASTA.pastaLabels.filter((label) => /^A[dh]/.test(label)),
-)
-/** Rocks laid down in level beds, whose hard layers leave flat tops. */
-const BEDDED_ROCKS: ReadonlySet<number> = new Set([
-	ROCKS.code.sandstone,
-	ROCKS.code.limestone,
-])
-const MESA_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("mesa_wasteland")
 const PAN_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("salt_pans")
 const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
 const WETLAND_TOPOGRAPHY: ReadonlySet<number> = new Set([
@@ -292,7 +282,6 @@ const WOODED_MARSH_SHARE = 0.5
 const NO_OASIS = OASES.kinds.indexOf("none")
 const PLANT_CHANNEL = 1
 const HILL_CHANNEL = 2
-const MESA_CHANNEL = 10
 const MARSH_CHANNEL = 5
 const TURN_CHANNEL = 6
 const REACH_CHANNEL = 7
@@ -331,7 +320,6 @@ const CLEARINGS: Record<
 	open: { waves: DRIFTS, level: -0.1 },
 	bare: { waves: DRIFTS, level: -0.03 },
 	dune: { waves: DRIFTS, level: -0.08 },
-	mesa: { waves: DRIFTS, level: -0.03 },
 }
 /** Smoothing passes that spread each region's height over its surroundings, about one mountain range wide. */
 const RANGE_SMOOTHING = 30
@@ -341,7 +329,6 @@ const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"snowPeak",
 	"volcano",
 	"hill",
-	"mesa",
 	"dune",
 ])
 const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
@@ -365,7 +352,6 @@ const MIXED_SHARE = 0.25
 /** Fewer in open country, so trees stand among the grass instead of covering it. */
 const OPEN_MIXED_SHARE = 0.18
 const FOREST_HILL_SHARE = 0.35
-const MESA_SHARE = 0.5
 
 function hasDunes({
 	world,
@@ -382,20 +368,6 @@ function isDriedLake({
 	return (
 		world.lakeKind[region] === LAKES.kindCode.pan ||
 		world.eu5Topography?.[region] === PAN_TOPOGRAPHY
-	)
-}
-
-/** Raised desert ground, on bedded rock where the rock is known. */
-function hasMesas({
-	world,
-	region,
-}: Pick<IconAtParams, "world" | "region">): boolean {
-	if (world.eu5Topography?.[region] === MESA_TOPOGRAPHY) return true
-	const topography = world.topography[region]
-	return (
-		(topography === CLASSIFICATION.topoHill ||
-			topography === CLASSIFICATION.topoPlateau) &&
-		(!world.rock || BEDDED_ROCKS.has(world.rock[region]))
 	)
 }
 
@@ -441,12 +413,6 @@ function iconAt({
 	)
 		return { kind: "marsh", cover: "marsh" }
 	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
-	if (
-		DESERT_CLIMATES.has(climate) &&
-		hasMesas({ world, region }) &&
-		HASH.unit({ seed: 0, channel: MESA_CHANNEL, salt: region }) < MESA_SHARE
-	)
-		return { kind: "mesa", cover: "mesa" }
 	if (
 		topography === CLASSIFICATION.topoHill &&
 		HASH.unit({ seed: 0, channel: HILL_CHANNEL, salt: region }) <
@@ -617,7 +583,6 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 			topography: world.topography,
 			pastaClimate: world.pastaClimate,
 			realPastaClimate: world.realPastaClimate,
-			rock: world.rock,
 			youngKind: world.youngKind,
 			eu5Topography: world.eu5Topography,
 			volcanism: { volcanoes: world.volcanism.volcanoes },

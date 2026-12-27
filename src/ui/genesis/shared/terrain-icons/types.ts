@@ -23,13 +23,7 @@ type GroundIconKind =
 	| "cracks"
 	| "marsh"
 
-type ReliefIconKind =
-	| "mountain"
-	| "snowPeak"
-	| "volcano"
-	| "hill"
-	| "mesa"
-	| "dune"
+type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
 
 export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
 
@@ -76,7 +70,6 @@ export type TerrainIconWorld = Pick<
 	| "topography"
 	| "pastaClimate"
 	| "realPastaClimate"
-	| "rock"
 	| "youngKind"
 	| "eu5Topography"
 > & {

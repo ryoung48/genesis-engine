@@ -13,7 +13,7 @@ const ICONS_PER_REGION = Math.max(...Object.values(uiTerrainIcons.perRegion))
 
 const filled = (value: number) => new Uint8Array(COUNT).fill(value)
 
-function plateauDesert(): TerrainIconWorld {
+function flatDesert(): TerrainIconWorld {
 	return {
 		mesh: {
 			numRegions: COUNT,
@@ -29,9 +29,8 @@ function plateauDesert(): TerrainIconWorld {
 		},
 		elevation: new Float32Array(COUNT).fill(0.3),
 		isLand: filled(1),
-		topography: filled(CLASSIFICATION.topoPlateau),
+		topography: filled(CLASSIFICATION.topoFlat),
 		pastaClimate: filled(PASTA.pastaLabels.indexOf("Aha")),
-		rock: filled(ROCKS.code.sandstone),
 		youngKind: filled(ROCKS.youngCode.none),
 		volcanism: { volcanoes: new Int32Array(0) },
 		oasis: null,
@@ -54,50 +53,25 @@ function regionsWith({
 	return [...new Set(regions)]
 }
 
-describe("desert terrain icons", () => {
-	it("draws mesas only on raised, bedded rock in the desert", () => {
-		const desert = plateauDesert()
-		const mesas = (change: Partial<TerrainIconWorld>) =>
-			regionsWith({ kind: "mesa", world: { ...desert, ...change } }).length
-		expect(mesas({})).toBeGreaterThan(0.1 * COUNT)
-		expect(mesas({})).toBeLessThan(0.6 * COUNT)
-		expect(mesas({ rock: filled(ROCKS.code.granite) })).toBe(0)
-		expect(mesas({ topography: filled(CLASSIFICATION.topoFlat) })).toBe(0)
-		expect(
-			mesas({ pastaClimate: filled(PASTA.pastaLabels.indexOf("CDa")) }),
-		).toBe(0)
-	})
-
-	it("draws dunes on sand seas instead of mesas", () => {
-		const world = {
-			...plateauDesert(),
-			youngKind: filled(ROCKS.youngCode.erg),
-		}
-		expect(regionsWith({ kind: "dune", world }).length).toBeGreaterThan(0)
-		expect(regionsWith({ kind: "mesa", world })).toEqual([])
-	})
-
+describe("dried lake icons", () => {
 	it("cracks the ground of dried lakes, but not of lakes with water", () => {
 		const lakeKind = filled(LAKES.kindCode.none)
 		lakeKind[7] = LAKES.kindCode.pan
 		lakeKind[20] = LAKES.kindCode.salt
-		const world = { ...plateauDesert(), lakeKind }
+		const world = { ...flatDesert(), lakeKind }
 		expect(regionsWith({ kind: "cracks", world })).toEqual([7])
 	})
 
-	it("reads Earth's salt pans and mesas from the observed topography", () => {
+	it("reads Earth's salt pans from the observed topography", () => {
 		const eu5Topography = new Int16Array(COUNT).fill(
-			EU5_TOPOGRAPHY_CATEGORIES.indexOf("mesa_wasteland"),
+			EU5_TOPOGRAPHY_CATEGORIES.indexOf("flatland"),
 		)
 		eu5Topography[9] = EU5_TOPOGRAPHY_CATEGORIES.indexOf("salt_pans")
 		const world: TerrainIconWorld = {
-			...plateauDesert(),
-			rock: undefined,
+			...flatDesert(),
 			youngKind: undefined,
-			topography: filled(CLASSIFICATION.topoFlat),
 			eu5Topography,
 		}
 		expect(regionsWith({ kind: "cracks", world })).toEqual([9])
-		expect(regionsWith({ kind: "mesa", world }).length).toBeGreaterThan(0)
 	})
 })
