@@ -138,10 +138,16 @@ it("trades camps and strongholds for castles and monasteries when a tribal natio
 	expect(tribal).toContain("tribal_stronghold")
 	expect(tribal).toContain("temple")
 	expect(tribal).not.toContain("monastery")
-	expect(tribal.some((form) => /^(castle|fort)_/.test(form))).toBe(false)
+	expect(
+		tribal.some(
+			(form) =>
+				LOCATION_TYPES.entries.find((entry) => entry.form === form)?.type ===
+				"castle",
+		),
+	).toBe(false)
 	const feudal = Array.from(formsUnder("feudal_monarchy"))
 	expect(feudal.some((form) => /^tribal_/.test(form))).toBe(false)
 	expect(feudal).toContain("monastery")
-	expect(feudal).toContain("castle_1")
-	expect(feudal).toContain("castle_2")
+	expect(feudal).toContain("keep")
+	expect(feudal).toContain("castle")
 })

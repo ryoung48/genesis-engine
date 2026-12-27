@@ -12,9 +12,13 @@ export type LocationType =
 	| "tribal"
 	| "village"
 
-export type StrongholdLevel = 1 | 2 | 3
-
-export type StrongholdForm = `${"castle" | "fort"}_${StrongholdLevel}`
+export type StrongholdForm =
+	| "keep"
+	| "castle"
+	| "citadel"
+	| "outpost"
+	| "fort"
+	| "fortress"
 
 export type LocationForm =
 	| "wasteland"
@@ -46,6 +50,7 @@ export type LocationReason =
 	| "emptied"
 	| "capital"
 	| "metropolis"
+	| "market"
 	| "largest_town"
 	| "holy_seat"
 	| "holy_site"
@@ -58,6 +63,7 @@ export type LocationReason =
 	| "border"
 	| "district"
 	| "old_town"
+	| "lordship"
 	| "castle_culture"
 	| "tribe"
 	| "stateless"

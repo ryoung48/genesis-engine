@@ -14,6 +14,10 @@ export interface StrongholdContext extends LocationTypesContext {
 	rivals: BorderRivals
 	districts: ReadonlySet<number>
 	fortLevel: number
+	// Province TL that pulls down town walls.
+	openLevel: number
+	// Lords hold the countryside from castles.
+	lordly: boolean
 	// 0 to 2 by nation: how its people compare with the mean nation's.
 	powers: ReadonlyMap<number, number>
 }
@@ -45,4 +49,10 @@ export interface OutclaimedParams {
 
 export interface StrongholdLevelParams extends ProvinceClaimParams {
 	claim: Claim
+}
+
+export interface ChangedLevelParams {
+	leadingLevel: number
+	// Province TL that has changed at each leading TL.
+	change: { domain: number[]; range: number[] }
 }
