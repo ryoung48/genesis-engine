@@ -26,7 +26,10 @@ import type { CloudDisplay } from "@/ui/genesis/renderer/clouds/types"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import type { PreparedGeometry } from "@/ui/genesis/renderer/geometry-preparation/types"
 import type { LocationMarkerGroup } from "@/ui/genesis/renderer/location-markers/types"
-import type { RiverStrand } from "@/ui/genesis/renderer/river-course/types"
+import type {
+	OpenStrand,
+	RiverGround,
+} from "@/ui/genesis/renderer/river-mouths/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { LocationSiteSet } from "@/ui/genesis/shared/location-display/types"
@@ -275,36 +278,40 @@ interface RiverPlaceParams {
 }
 
 export interface RiverRibbonParams {
-	strand: RiverStrand
+	strand: OpenStrand
 	/** How far the ribbon reaches to each side of the strand, in radians */
 	left: number[]
 	right: number[]
+	opacities: number[]
 	pixelsOf: (index: number) => number
 	styleOf: (index: number) => RiverStyle
 }
 
+export interface StrandsParams {
+	rivers: RiverData
+	world: RiverGround
+}
+
 interface BuildRiversParams {
 	rivers: RiverData
+	world: GroundHeightsParams["world"] & RiverGround
 	canvas: HTMLCanvasElement
 	/** One colour for every river, without sand, or null for water */
 	ink: string | null
 }
 
 export interface GroundHeightsParams {
-	strand: RiverStrand
+	strand: OpenStrand
 	world: Pick<SerializedGenesisWorld, "mesh" | "elevation">
-	/** Region under the strand's first point */
-	start: number
 }
 
 export interface RiverMeshParams extends BuildRiversParams {
 	/** Height of the ground under each point of a strand */
-	heightsOf: (strand: RiverStrand) => number[]
+	heightsOf: (strand: OpenStrand) => number[]
 	place: (params: RiverPlaceParams) => Vec3
 }
 
 export interface BuildGlobeRiversParams extends BuildRiversParams {
-	world: GroundHeightsParams["world"]
 	elevationVisible: boolean
 }
 

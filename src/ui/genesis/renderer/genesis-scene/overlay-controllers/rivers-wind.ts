@@ -59,6 +59,7 @@ export function createRiversWindController(
 		if (!ctx.riversVisible || !ctx.riverData || !ctx.currentWorld) return
 		const shared = {
 			rivers: ctx.riverData,
+			world: ctx.currentWorld,
 			canvas: ctx.canvas,
 			ink:
 				ctx.parchmentVisible && !ctx.riverData.byRegime
@@ -67,7 +68,6 @@ export function createRiversWindController(
 		}
 		ctx.globeRivers = buildGlobeRivers({
 			...shared,
-			world: ctx.currentWorld,
 			elevationVisible: ctx.elevationVisible,
 		})
 		ctx.globeRivers.visible = ctx.currentViewMode === "globe"
