@@ -27,10 +27,9 @@ const CLUMP_REACH = 0.35
 const LONE_MARSH_REACH = 0.1
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
-/** Volcanoes settle first, then ranges, then marshes, then everything else. */
-const VOLCANO_PRIORITY = 8
-const RANGE_PRIORITY = 4
-const MARSH_PRIORITY = 1
+/** Volcanoes settle first, then ranges, then everything else. */
+const VOLCANO_PRIORITY = 6
+const RANGE_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
@@ -67,8 +66,7 @@ function inkStrength(scale: number): number {
 function headStart({ sites, i }: HeadStartParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
-	const grove = GROVE_PRIORITY * sites.group[i]
-	return isMarsh(sites.kind[i]) ? MARSH_PRIORITY + grove : grove
+	return GROVE_PRIORITY * sites.group[i]
 }
 
 function drawOrder(sites: TerrainIconSites): Int32Array {

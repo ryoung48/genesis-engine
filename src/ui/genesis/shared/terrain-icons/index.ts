@@ -275,7 +275,7 @@ const WATERSIDE_WETLANDS: ReadonlySet<number> = new Set([
 	WETLANDS.code.inlandSaltMarsh,
 ])
 const WATERSIDE_SHARE = 0.15
-const WOODED_MARSH_SHARE = 0.8
+const MARSH_SHARE = { wooded: 0.4, open: 0.7 }
 const DEEP_MARSH_REGIONS = 4
 const NO_OASIS = OASES.kinds.indexOf("none")
 const PLANT_CHANNEL = 1
@@ -393,9 +393,8 @@ function iconAt({
 	const wooded = plants !== null && WOODED_COVERS.has(plants.cover)
 	if (
 		isMarsh({ world, region }) &&
-		(!wooded ||
-			HASH.unit({ seed: 0, channel: MARSH_CHANNEL, salt: region }) <
-				WOODED_MARSH_SHARE)
+		HASH.unit({ seed: 0, channel: MARSH_CHANNEL, salt: region }) <
+			MARSH_SHARE[wooded ? "wooded" : "open"]
 	)
 		return { kind: "marsh", cover: "marsh" }
 	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }

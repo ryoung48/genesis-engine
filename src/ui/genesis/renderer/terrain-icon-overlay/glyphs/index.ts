@@ -60,7 +60,7 @@ const PATCH_GAP = {
 	tundra: 1,
 	scrub: 1.05,
 	stipple: 1.5,
-	marsh: 1,
+	marsh: 1.3,
 }
 const PATCH_TRIES = 1200
 const CLIFF: Shading = {
@@ -469,7 +469,6 @@ function patch({ kind, group, roll }: PatchParams): PenPoint[] {
 
 function inkFor(kind: TerrainIconKind) {
 	if (isRelief(kind)) return style.relief
-	if (kind === "marsh") return style.plant
 	return isPatch(kind) ? style.ground : style.plant
 }
 

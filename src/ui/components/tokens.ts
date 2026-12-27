@@ -134,12 +134,12 @@ export const uiTerrainIcons = {
 		tundra: 4.6,
 		scrub: 4.4,
 		cactus: 7,
-		marsh: 7,
+		marsh: 5.5,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
 	groveWidth: 4,
 	/** Ground cover is drawn in patches this many marks wide. */
-	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28, marsh: 7 },
+	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28, marsh: 9 },
 	spacingPx: {
 		mountain: 5.2,
 		volcano: 9,
@@ -150,7 +150,7 @@ export const uiTerrainIcons = {
 	},
 	/** Spacing of grass, shrub and sand patches; close enough that large ones run together. */
 	patchSpacingPx: { single: 9, few: 16, grove: 25 },
-	marshSpacingPx: { single: 7, few: 12, grove: 18 },
+	marshSpacingPx: { single: 9, few: 14, grove: 21 },
 	/** Spacing in forest and woodland by group; single trees only fill coasts too narrow for a grove. */
 	woodSpacingPx: { single: 8, few: 9.5, grove: 11 },
 	/** Icons scattered inside one mesh region, so close-up forests and ranges stay packed. */

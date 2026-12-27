@@ -55,7 +55,7 @@ const marshRegions = (world: TerrainIconWorld) =>
 	)
 
 describe("terrain icon kinds", () => {
-	it("draws marsh on marsh topography and leaves trees on some of it in forest", () => {
+	it("draws marsh on part of the marsh topography, and on less of it in forest", () => {
 		const topography = new Uint8Array(COUNT).fill(CLASSIFICATION.topoMarsh)
 		const open = marshRegions({ ...ring(), topography })
 		const wooded = marshRegions({
@@ -63,9 +63,10 @@ describe("terrain icon kinds", () => {
 			topography,
 			pastaClimate: new Uint8Array(COUNT).fill(FOREST),
 		})
-		expect(open.size).toBe(COUNT)
-		expect(wooded.size).toBeGreaterThan(0.7 * COUNT)
-		expect(wooded.size).toBeLessThan(0.9 * COUNT)
+		expect(open.size).toBeGreaterThan(0.6 * COUNT)
+		expect(open.size).toBeLessThan(0.8 * COUNT)
+		expect(wooded.size).toBeGreaterThan(0.3 * COUNT)
+		expect(wooded.size).toBeLessThan(0.5 * COUNT)
 	})
 
 	it("needs less wet land along rivers than elsewhere", () => {
@@ -78,7 +79,7 @@ describe("terrain icon kinds", () => {
 					kind: new Uint8Array(COUNT).fill(WETLANDS.code[kind]),
 				},
 			}).size
-		expect(marshOf("floodplain")).toBe(COUNT)
+		expect(marshOf("floodplain")).toBeGreaterThan(0.6 * COUNT)
 		expect(marshOf("peatBog")).toBe(0)
 	})
 
@@ -86,8 +87,10 @@ describe("terrain icon kinds", () => {
 		const eu5Topography = new Int16Array(COUNT).fill(
 			EU5_TOPOGRAPHY_CATEGORIES.indexOf("flatland"),
 		)
-		eu5Topography[7] = EU5_TOPOGRAPHY_CATEGORIES.indexOf("wetlands")
-		expect([...marshRegions({ ...ring(), eu5Topography })]).toEqual([7])
+		eu5Topography.fill(EU5_TOPOGRAPHY_CATEGORIES.indexOf("wetlands"), 100, 200)
+		const marsh = [...marshRegions({ ...ring(), eu5Topography })]
+		expect(marsh.length).toBeGreaterThan(50)
+		expect(marsh.every((region) => region >= 100 && region < 200)).toBe(true)
 	})
 
 	it("keeps large marsh patches away from the edge of the wetland", () => {
