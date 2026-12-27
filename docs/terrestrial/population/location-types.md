@@ -67,26 +67,32 @@ These are judgments, because no usable count turned up: the share of early shrin
 
 ## Counts
 
-Per 100 provinces of the most advanced quarter of nations with ten or more provinces. Ranges cover the seeds 14963991, 1884235247, 20251107 and 77031; "before" counts the provinces that had a marker.
+Per 100 provinces of the most advanced quarter of nations with ten or more provinces. Ranges cover the seeds 14963991, 1884235247, 20251107 and 77031 (two, three and two of them at 2.26, 5 and 7); "before" counts the provinces with a town.
 
-| Leading TL | Before | Towns | Castles and forts | Temples | Small towns |
+| Leading TL | Before | Towns | Castles and forts | Sanctuaries | Small towns |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2.26 | 40–65 | 14–17 | 29–53 | 10–14 | – |
-| 3.15 | 51–71 | 15–19 | 37–49 | 11–14 | – |
-| 5 | 81–89 | 14–19 | 8–16 | 12–14 | 53–59 |
-| 7 | 89–93 | 22–24 | 8–10 | 14–15 | 57–58 |
+| 2.26 | 47–65 | 17 | 33–53 | 12–13 | – |
+| 3.15 | 51–71 | 15–19 | 55–65 | 14–17 | – |
+| 3.6 | 54–68 | 15–17 | 57–64 | 20–32 | – |
+| 4.4 | 66–80 | 14–15 | 54–65 | 19–22 | 2–4 |
+| 5 | 81–89 | 15–20 | 23–43 | 12–14 | 53–59 |
+| 7 | 89–93 | 22–24 | 23–29 | 14–15 | 57–58 |
 
-Share of settled places (everything but wild land and wasteland) over the same seeds; 2.26, 5 and 7 cover two, three and two of them.
+Share of settled places (everything but wild land and wasteland) over the same worlds, and of towns with walls.
 
-| Leading TL | Villages | Hamlets | Small towns | Towns | Sanctuaries | Castles and forts | Tribal camps | Tribal strongholds |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.84 | 10% | 48% | – | – | 9% | – | 33% | – |
-| 1.47 | 30% | 28% | – | <1% | 9% | <1% | 33% | <1% |
-| 2 | 40% | 19% | – | 1% | 8% | 1% | 29% | 2% |
-| 2.26 | 52% | 13% | – | 3% | 7% | 7% | 13% | 4% |
-| 3.15 | 57% | 11% | – | 5% | 6% | 10% | 8% | 3% |
-| 5 | 59% | 4% | 13% | 7% | 5% | 5% | 5% | 1% |
-| 7 | 54% | 2% | 23% | 11% | 6% | 4% | – | <1% |
+| Leading TL | Villages | Hamlets | Small towns | Towns | Sanctuaries | Castles and forts | Tribal camps | Tribal strongholds | Walled towns |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.84 | 10% | 48% | – | – | 9% | – | 33% | – | – |
+| 1.47 | 30% | 28% | – | <1% | 9% | <1% | 33% | <1% | – |
+| 2 | 40% | 19% | – | 1% | 8% | 1% | 29% | 2% | 81% |
+| 2.26 | 52% | 13% | – | 3% | 7% | 7% | 12% | 5% | 73% |
+| 3.15 | 53% | 11% | – | 5% | 7% | 13% | 7% | 4% | 66% |
+| 3.6 | 52% | 9% | – | 6% | 10% | 15% | 5% | 4% | 69% |
+| 4.4 | 55% | 6% | <1% | 6% | 8% | 18% | 4% | 3% | 58% |
+| 5 | 54% | 4% | 14% | 7% | 5% | 9% | 4% | 2% | 45% |
+| 7 | 49% | 2% | 23% | 11% | 6% | 9% | – | <1% | 0% |
+
+Every market center and every end of a major road is a town at each of these dates. Ends of minor roads are towns, castles, sanctuaries or, from TL 5, small towns: 40%, 47% and 12% for the first three at TL 3.15.
 
 ## Markers
 
