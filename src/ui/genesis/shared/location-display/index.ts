@@ -12,7 +12,6 @@ import type {
 	MeanSpacingParams,
 	RankedSite,
 } from "@/ui/genesis/shared/location-display/types"
-import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
 
 const CAPITAL_RANK = 0
 const CAPITAL_SCALE = 1.9
@@ -86,8 +85,6 @@ function createBase(world: SerializedGenesisWorld): LocationBase | null {
 		world: located,
 		ground: LOCATION_TYPES.ground({ world: located }),
 		elevation: world.elevation,
-		stylesAt: (frame) =>
-			SETTLEMENT_STYLES.byProvince({ world, frame, heritageByCulture: null }),
 	}
 }
 
@@ -137,7 +134,6 @@ function sites({
 	frame,
 	types,
 	elevation,
-	stylesAt,
 }: LocationDisplay): LocationSiteSet {
 	const { provinces, locations, settlementRegions, mesh } = world
 	const capitals = new Set(
@@ -146,7 +142,6 @@ function sites({
 			({ capitalProvince }) => capitalProvince,
 		),
 	)
-	const styleOf = stylesAt(frame)
 	const ranked: RankedSite[] = []
 	for (let location = 0; location < locations.count; location++) {
 		const { form, type } = LOCATION_TYPES.entryOf({ types, location })
@@ -163,7 +158,6 @@ function sites({
 				kind: capital ? "capital" : style.kind,
 				walled: types.walled[location] === 1,
 				sacred: type === "town" && types.sacredTo[location] >= 0,
-				style: styleOf(province),
 				scale: capital ? Math.max(style.scale, CAPITAL_SCALE) : style.scale,
 			},
 			reach: style.reach,

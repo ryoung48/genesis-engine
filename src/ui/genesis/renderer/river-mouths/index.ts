@@ -24,7 +24,6 @@ const FADE = 3.5
 const FUNNEL = 4
 const INFLOW = { shore: 1.6, end: 2.6 }
 const OUTFLOW = { shore: 1.25, end: 1.6 }
-const SAND_FADE = 1.5
 // A bend can clip the corner of a lake, or of the land beside one, without the river entering or leaving it
 const MIN_REACH = 2.5
 // Imported rivers can stop on the last region before their lake or sea. A mouth is carried over the nearest edge of that
@@ -166,11 +165,11 @@ function shoresOf({ reaches, index, distances }: ShoreParams) {
 }
 
 function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
-	const { points, halfWidths, sandLeft, sandRight } = strand
+	const { points, halfWidths } = strand
 	const wet = regions.map((region) => !ground.isLand[region])
 	if (!wet.includes(true)) {
 		const solid = points.map(() => 1)
-		return { ...strand, opacities: solid, sandOpacities: solid, regions }
+		return { ...strand, opacities: solid, regions }
 	}
 	const distances = [0]
 	for (let i = 1; i < points.length; i++) {
@@ -182,7 +181,6 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 	const total = distances[distances.length - 1]
 	const reaches = reachesOf({ wet, distances, halfWidths })
 	const opacities: number[] = []
-	const sandOpacities: number[] = []
 	const widening: number[] = []
 	reaches.forEach((reach, index) => {
 		const { above, below } = shoresOf({ reaches, index, distances })
@@ -211,7 +209,6 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 				const outflow = into({ away: toBelow, mouth: OUTFLOW })
 				const nearer = inflow.opacity >= outflow.opacity ? inflow : outflow
 				opacities.push(nearer.opacity)
-				sandOpacities.push(0)
 				widening.push(nearer.size)
 				continue
 			}
@@ -221,11 +218,6 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 					: 1 +
 						(mouth.shore - 1) * MATH.clamp01(1 - away / (FUNNEL * width)) ** 2
 			opacities.push(1)
-			sandOpacities.push(
-				MATH.clamp01(
-					Math.min(fromAbove ?? total, toBelow ?? total) / (SAND_FADE * width),
-				),
-			)
 			widening.push(
 				Math.max(
 					funnel({ away: fromAbove, mouth: OUTFLOW }),
@@ -234,15 +226,10 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 			)
 		}
 	})
-	const widened = (values: number[]) =>
-		values.map((value, i) => value * widening[i])
 	return {
 		...strand,
-		halfWidths: widened(halfWidths),
-		sandLeft: widened(sandLeft),
-		sandRight: widened(sandRight),
+		halfWidths: halfWidths.map((value, i) => value * widening[i]),
 		opacities,
-		sandOpacities,
 		regions,
 	}
 }

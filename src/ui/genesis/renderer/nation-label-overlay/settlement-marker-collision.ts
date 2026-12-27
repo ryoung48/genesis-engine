@@ -1,5 +1,4 @@
 import * as THREE from "three"
-import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
 import { CAPITAL_SCALE_MULTIPLIER } from "@/ui/genesis/renderer/settlement-overlay"
 import type {
 	MarkerScreenParams,
@@ -17,7 +16,7 @@ const REFERENCE_GLOBE_DISTANCE = 3
 const REFERENCE_GLOBE_FOV_DEG = 50
 export const LABEL_PADDING_PX = 14
 // Share of an icon that has to stay clear of its neighbours.
-export const ICON_CLEARANCE = 0.8
+const ICON_CLEARANCE = 0.8
 const projected = new THREE.Vector3()
 const worldPosition = new THREE.Vector3()
 const cameraPosition = new THREE.Vector3()
@@ -102,10 +101,7 @@ export function applySettlementMarkerCollisionCulling({
 		const radius = FIXED_PX_RADIUS * (isCapital ? CAPITAL_SCALE_MULTIPLIER : 1)
 		worldPosition.copy(marker.position).applyMatrix4(group.matrixWorld)
 		const actual = actualAt(worldPosition.distanceTo(cameraPosition))
-		const iconScale = SETTLEMENT_ICONS.fit({
-			marker,
-			magnification: actual / reference,
-		})
+		const iconScale: number = marker.userData.iconScale ?? 1
 		const worldRadius = markerWorldRadius({
 			radius: radius * iconScale,
 			reference,

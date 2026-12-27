@@ -15,7 +15,6 @@ import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/nation-label-overlay/constants"
 import {
 	FIXED_PX_RADIUS,
-	ICON_CLEARANCE,
 	LABEL_PADDING_PX,
 	markerScreen,
 	markerWorldRadius,
@@ -27,6 +26,7 @@ import {
 	SETTLEMENT_LIFT,
 	settlementId,
 } from "@/ui/genesis/renderer/settlement-overlay"
+import { SETTLEMENT_RINGS } from "@/ui/genesis/renderer/settlement-rings"
 
 const RENDER_ORDER = 998
 const FLAT_LIFT = 0.002
@@ -110,7 +110,9 @@ const materials = new Map<string, MarkerMaterial>()
 
 function material({ markers, site }: MarkerObjectParams): MarkerMaterial {
 	const { globe, parchment } = markers
-	const map = SETTLEMENT_ICONS.texture({ icon: site.icon, parchment })
+	const map = parchment
+		? SETTLEMENT_RINGS.texture({ icon: site.icon, index: site.location })
+		: SETTLEMENT_ICONS.texture(site.icon)
 	const key = `${globe}:${map.uuid}`
 	const known = materials.get(key)
 	if (known) return known
@@ -122,7 +124,7 @@ function material({ markers, site }: MarkerObjectParams): MarkerMaterial {
 	const made = globe
 		? new THREE.SpriteMaterial(style)
 		: new THREE.MeshBasicMaterial({ ...style, side: THREE.DoubleSide })
-	if (parchment) SETTLEMENT_ICONS.addPaper(made)
+	if (parchment) SETTLEMENT_RINGS.addPaper(made)
 	materials.set(key, made)
 	return made
 }
@@ -187,12 +189,8 @@ function cull({
 			const x = (point.x * 0.5 + 0.5) * width
 			const y = (0.5 - point.y * 0.5) * height
 			const actual = actualAt(distance)
-			const growth = markers.parchment
-				? SETTLEMENT_ICONS.growth(actual / reference)
-				: 1
 			const scale =
-				site.icon.scale *
-				(markers.parchment ? uiParchment.settlement.siteScale * growth : 1)
+				site.icon.scale * (markers.parchment ? uiParchment.settlement.scale : 1)
 			const worldRadius = markerWorldRadius({
 				radius: FIXED_PX_RADIUS * scale,
 				reference,
@@ -206,10 +204,8 @@ function cull({
 				y > height + radius
 			)
 				continue
-			const halfSize = Math.max(
-				radius / growth + (site.named ? LABEL_PADDING_PX : SITE_PADDING_PX),
-				radius * ICON_CLEARANCE,
-			)
+			const halfSize =
+				radius + (site.named ? LABEL_PADDING_PX : SITE_PADDING_PX)
 			const visible = !overlapsPlaced({ x, y, halfSize, placed })
 			if (key) {
 				visibility.set(key, visible)

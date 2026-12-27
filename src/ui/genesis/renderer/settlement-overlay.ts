@@ -26,13 +26,9 @@ export const CAPITAL_SCALE_MULTIPLIER = 1.35
 
 function textureFor(isCapital: boolean): THREE.CanvasTexture {
 	return SETTLEMENT_ICONS.texture({
-		icon: {
-			kind: isCapital ? "capital" : "town",
-			walled: false,
-			sacred: false,
-			style: "gabled",
-		},
-		parchment: false,
+		kind: isCapital ? "capital" : "town",
+		walled: false,
+		sacred: false,
 	})
 }
 
