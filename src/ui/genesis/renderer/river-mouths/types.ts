@@ -18,6 +18,8 @@ export interface RiverGround {
 export interface OpenStrand extends RiverStrand {
 	/** 1 over land, falling to 0 inside standing water */
 	opacities: number[]
+	/** 0 far inland, rising to 1 at the shore and over water */
+	nearness: number[]
 	/** Region under each point */
 	regions: number[]
 }
@@ -33,6 +35,22 @@ export interface ReachWaterParams {
 	lines: RiverVertex[][]
 	ground: RiverGround
 	regionAt: (lonDeg: number, latDeg: number) => number
+}
+
+export interface WithoutLoopsParams extends Omit<ReachWaterParams, "ground"> {
+	bodies: Int32Array
+}
+
+export interface DryRun {
+	/** First dry vertex after the lake */
+	from: number
+	/** First vertex past the run, or the line's length */
+	to: number
+}
+
+export interface LineEndParams {
+	line: number
+	from: number
 }
 
 export interface WaterBesideParams {
@@ -59,6 +77,8 @@ export interface ReachesParams {
 	wet: boolean[]
 	distances: number[]
 	halfWidths: number[]
+	/** Body of water under each point */
+	bodies: number[]
 }
 
 export interface ShoreParams {
@@ -70,7 +90,7 @@ export interface ShoreParams {
 export interface OpenedParams {
 	strand: RiverStrand
 	regions: number[]
-	ground: RiverGround
+	bodies: Int32Array
 }
 
 export interface IntoParams {

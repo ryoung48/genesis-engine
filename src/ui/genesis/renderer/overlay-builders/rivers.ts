@@ -18,6 +18,8 @@ import type {
 const WATER_COLOR = 0x3aa5ea
 // Narrowest a river is drawn, in screen pixels, from the smallest to the largest. Closer in, its own width takes over
 const MIN_PIXELS = { min: 0.6, max: 1.4 }
+// Ink is far darker than any lake on paper, so it thins to this share of its strength on the way to the shore
+const INK_AT_SHORE = 0.4
 const MAP_HEIGHT = 0.003
 const MAP_SEAM_THRESHOLD = 2
 const MAP_REPEAT_WIDTH = 4
@@ -41,14 +43,17 @@ const VERTEX_SHADER = /* glsl */ `
 	attribute float minPixels;
 	attribute vec4 tint;
 	attribute float side;
+	attribute float strength;
 	attribute vec3 dash;
 	uniform float viewportHeight;
 	uniform float pixelScale;
 	varying vec4 vTint;
 	varying float vSide;
+	varying float vStrength;
 	varying vec3 vDash;
 	void main() {
 		vTint = tint;
+		vStrength = strength;
 		vSide = side;
 		vDash = dash;
 		vec4 center = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
@@ -65,13 +70,14 @@ const FRAGMENT_SHADER = /* glsl */ `
 	#include <logdepthbuf_pars_fragment>
 	varying vec4 vTint;
 	varying float vSide;
+	varying float vStrength;
 	varying vec3 vDash;
 	void main() {
 		#include <logdepthbuf_fragment>
 		if (vDash.z > 0.0 && mod(vDash.x, vDash.y + vDash.z) > vDash.y) discard;
 		// The sides of a river fade into a lake or the sea before its middle, which rounds the mouth
 		float opacity = vTint.a - (1.0 - vTint.a) * 1.5 * vSide * vSide;
-		gl_FragColor = vec4(vTint.rgb, clamp(opacity, 0.0, 1.0));
+		gl_FragColor = vec4(vTint.rgb, clamp(opacity, 0.0, 1.0) * vStrength);
 		#include <colorspace_fragment>
 	}
 `
@@ -138,6 +144,7 @@ function buildRiverMesh({
 	const minPixels = new Float32Array(total)
 	const tints = new Float32Array(4 * total)
 	const sides = new Float32Array(total)
+	const strengths = new Float32Array(total)
 	const dashes = new Float32Array(3 * total)
 	const indices = new Uint32Array(3 * total)
 	let vertex = 0
@@ -155,7 +162,8 @@ function buildRiverMesh({
 
 	const water: RiverStyle = { color: ink ?? WATER_COLOR, dash: null }
 	strands.forEach((strand) => {
-		const { points, across, halfWidths, opacities, regimes, sizes } = strand
+		const { points, across, halfWidths, opacities, nearness, regimes, sizes } =
+			strand
 		const heights = heightsOf(strand)
 		let distance = 0
 		let previousX = 0
@@ -189,6 +197,7 @@ function buildRiverMesh({
 				minPixels[vertex] =
 					MIN_PIXELS.min + (MIN_PIXELS.max - MIN_PIXELS.min) * sizes[i]
 				sides[vertex] = Math.sign(reach)
+				strengths[vertex] = ink ? 1 - (1 - INK_AT_SHORE) * nearness[i] : 1
 				color.toArray(tints, 4 * vertex)
 				tints[4 * vertex + 3] = opacities[i]
 				dashes[3 * vertex] = distance
@@ -211,6 +220,7 @@ function buildRiverMesh({
 	geometry.setAttribute("minPixels", attribute(minPixels, 1))
 	geometry.setAttribute("tint", attribute(tints, 4))
 	geometry.setAttribute("side", attribute(sides, 1))
+	geometry.setAttribute("strength", attribute(strengths, 1))
 	geometry.setAttribute("dash", attribute(dashes, 3))
 	geometry.setIndex(new THREE.BufferAttribute(indices.subarray(0, indexed), 1))
 	const material = new THREE.ShaderMaterial({

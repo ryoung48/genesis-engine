@@ -5,16 +5,20 @@ import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { RIVER_COURSE } from "@/ui/genesis/renderer/river-course"
 import type {
+	DryRun,
 	IntoParams,
+	LineEndParams,
 	NearestParams,
 	OpenedParams,
 	OpenStrand,
 	Reach,
 	ReachesParams,
 	ReachWaterParams,
+	RiverGround,
 	ShoreParams,
 	TraceParams,
 	WaterBesideParams,
+	WithoutLoopsParams,
 } from "@/ui/genesis/renderer/river-mouths/types"
 
 // Lengths are in river widths. Over FADE the river's colour gives way to the lake's or the sea's
@@ -26,6 +30,13 @@ const INFLOW = { shore: 1.6, end: 2.6 }
 const OUTFLOW = { shore: 1.25, end: 1.6 }
 // A bend can clip the corner of a lake, or of the land beside one, without the river entering or leaving it
 const MIN_REACH = 2.5
+// A strip of land this short, with the same water on both sides, is a spit or cape that a bend swings over
+const SPIT_REACH = 16
+const APPROACH = 5
+// Water over more than this share of the regions is sea
+const SEA_SHARE = 0.005
+const DRY = -1
+const SEA = 0
 // Imported rivers can stop on the last region before their lake or sea. A mouth is carried over the nearest edge of that
 // region; a source only when it all but touches the water, since most sources near a lake do not drain it
 const MOUTH_LIMIT = 0.45
@@ -131,7 +142,104 @@ function reachWater({
 	})
 }
 
-function reachesOf({ wet, distances, halfWidths }: ReachesParams): Reach[] {
+/** Per region: DRY, SEA, or a number for each lake. */
+function bodiesOf({ mesh, isLand }: RiverGround): Int32Array {
+	const { numRegions, adjOffset, adjList } = mesh
+	const bodies = new Int32Array(numRegions).fill(DRY)
+	const seen = new Uint8Array(numRegions)
+	let lakes = SEA
+	for (let first = 0; first < numRegions; first++) {
+		if (isLand[first] || seen[first]) continue
+		const body = [first]
+		seen[first] = 1
+		for (const region of body)
+			for (let j = adjOffset[region]; j < adjOffset[region + 1]; j++) {
+				const next = adjList[j]
+				if (isLand[next] || seen[next]) continue
+				seen[next] = 1
+				body.push(next)
+			}
+		const id = body.length > SEA_SHARE * numRegions ? SEA : ++lakes
+		for (const region of body) bodies[region] = id
+	}
+	return bodies
+}
+
+// Rivers are routed before lakes are cut from their hollows, so a line can leave a lake only to run back into it. That
+// stretch carries nothing but lake water, and is left out as far as the first river that joins it
+function withoutLoops({
+	lines,
+	regionAt,
+	bodies,
+}: WithoutLoopsParams): RiverVertex[][] {
+	let kept = lines.filter((line) => line.length > 1)
+	const known = new Map<string, number>()
+	const bodyAt = (vertex: RiverVertex) => {
+		const key = positionKey(vertex)
+		let body = known.get(key)
+		if (body === undefined) {
+			body = bodies[regionAt(vertex[0], vertex[1])]
+			known.set(key, body)
+		}
+		return body
+	}
+	for (let changed = true; changed; ) {
+		changed = false
+		const onward = new Map<string, LineEndParams>()
+		const joined = new Set<string>()
+		kept.forEach((line, index) => {
+			joined.add(positionKey(line[line.length - 1]))
+			line.slice(0, -1).forEach((vertex, from) => {
+				const key = positionKey(vertex)
+				if (from || !onward.has(key)) onward.set(key, { line: index, from })
+			})
+		})
+		const waterBelow = ({ line, from }: LineEndParams): number => {
+			const visited = new Set<number>()
+			let place: LineEndParams | undefined = { line, from }
+			while (place && !visited.has(place.line)) {
+				visited.add(place.line)
+				const vertices: RiverVertex[] = kept[place.line]
+				for (let i = place.from; i < vertices.length; i++)
+					if (bodyAt(vertices[i]) !== DRY) return bodyAt(vertices[i])
+				place = onward.get(positionKey(vertices[vertices.length - 1]))
+			}
+			return DRY
+		}
+		const loopIn = (line: RiverVertex[], index: number): DryRun | null => {
+			for (let i = 1; i < line.length; i++) {
+				const lake = bodyAt(line[i - 1])
+				if (lake <= SEA || bodyAt(line[i]) !== DRY) continue
+				if (waterBelow({ line: index, from: i }) !== lake) continue
+				let to = i
+				while (
+					to < line.length &&
+					bodyAt(line[to]) === DRY &&
+					(to === line.length - 1 || !joined.has(positionKey(line[to])))
+				)
+					to++
+				return { from: i, to }
+			}
+			return null
+		}
+		kept = kept.flatMap((line, index) => {
+			const loop = loopIn(line, index)
+			if (!loop) return [line]
+			changed = true
+			return [line.slice(0, loop.from), line.slice(loop.to)].filter(
+				(piece) => piece.length > 1,
+			)
+		})
+	}
+	return kept
+}
+
+function reachesOf({
+	wet,
+	distances,
+	halfWidths,
+	bodies,
+}: ReachesParams): Reach[] {
 	const reaches: Reach[] = []
 	wet.forEach((isWet, i) => {
 		const last = reaches[reaches.length - 1]
@@ -139,7 +247,20 @@ function reachesOf({ wet, distances, halfWidths }: ReachesParams): Reach[] {
 		else reaches.push({ from: i, to: i, wet: isWet })
 	})
 	const lastPoint = wet.length - 1
-	return reaches.reduce<Reach[]>((kept, reach) => {
+	const acrossSpit = ({ from, to, wet: isWet }: Reach) =>
+		!isWet &&
+		from > 0 &&
+		to < lastPoint &&
+		bodies[from - 1] === bodies[to + 1] &&
+		distances[to + 1] - distances[from] < SPIT_REACH * 2 * halfWidths[from]
+	const joined = reaches.reduce<Reach[]>((kept, reach) => {
+		const previous = kept[kept.length - 1]
+		const isWet = reach.wet || acrossSpit(reach)
+		if (previous?.wet === isWet) previous.to = reach.to
+		else kept.push({ ...reach, wet: isWet })
+		return kept
+	}, [])
+	return joined.reduce<Reach[]>((kept, reach) => {
 		const previous = kept[kept.length - 1]
 		const length =
 			distances[Math.min(lastPoint, reach.to + 1)] - distances[reach.from]
@@ -164,13 +285,17 @@ function shoresOf({ reaches, index, distances }: ShoreParams) {
 	}
 }
 
-function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
+function opened({ strand, regions, bodies }: OpenedParams): OpenStrand {
 	const { points, halfWidths } = strand
-	const wet = regions.map((region) => !ground.isLand[region])
-	if (!wet.includes(true)) {
-		const solid = points.map(() => 1)
-		return { ...strand, opacities: solid, regions }
-	}
+	const under = regions.map((region) => bodies[region])
+	const wet = under.map((body) => body !== DRY)
+	if (!wet.includes(true))
+		return {
+			...strand,
+			opacities: points.map(() => 1),
+			nearness: points.map(() => 0),
+			regions,
+		}
 	const distances = [0]
 	for (let i = 1; i < points.length; i++) {
 		const [a, b] = [points[i - 1], points[i]]
@@ -179,8 +304,9 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 		)
 	}
 	const total = distances[distances.length - 1]
-	const reaches = reachesOf({ wet, distances, halfWidths })
+	const reaches = reachesOf({ wet, distances, halfWidths, bodies: under })
 	const opacities: number[] = []
+	const nearness: number[] = []
 	const widening: number[] = []
 	reaches.forEach((reach, index) => {
 		const { above, below } = shoresOf({ reaches, index, distances })
@@ -209,6 +335,7 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 				const outflow = into({ away: toBelow, mouth: OUTFLOW })
 				const nearer = inflow.opacity >= outflow.opacity ? inflow : outflow
 				opacities.push(nearer.opacity)
+				nearness.push(1)
 				widening.push(nearer.size)
 				continue
 			}
@@ -218,6 +345,15 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 					: 1 +
 						(mouth.shore - 1) * MATH.clamp01(1 - away / (FUNNEL * width)) ** 2
 			opacities.push(1)
+			const toShore = Math.min(fromAbove ?? Infinity, toBelow ?? Infinity)
+			nearness.push(
+				1 -
+					MATH.smoothstep({
+						edge0: 0,
+						edge1: 1,
+						x: MATH.clamp01(toShore / (APPROACH * width)),
+					}),
+			)
 			widening.push(
 				Math.max(
 					funnel({ away: fromAbove, mouth: OUTFLOW }),
@@ -230,6 +366,7 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 		...strand,
 		halfWidths: halfWidths.map((value, i) => value * widening[i]),
 		opacities,
+		nearness,
 		regions,
 	}
 }
@@ -237,7 +374,12 @@ function opened({ strand, regions, ground }: OpenedParams): OpenStrand {
 function trace({ rivers, ground }: TraceParams): OpenStrand[] {
 	const { mesh } = ground
 	const regionAt = MESH.buildRegionSpatialIndex(mesh).nearest
-	const lines = reachWater({ lines: rivers.lines, ground, regionAt })
+	const bodies = bodiesOf(ground)
+	const lines = reachWater({
+		lines: withoutLoops({ lines: rivers.lines, regionAt, bodies }),
+		ground,
+		regionAt,
+	})
 	return RIVER_COURSE.trace({ ...rivers, lines }).map((strand) => {
 		const { lonDeg, latDeg } = VEC3.lonLatDeg(strand.points[0])
 		let start = regionAt(lonDeg, latDeg)
@@ -245,7 +387,7 @@ function trace({ rivers, ground }: TraceParams): OpenStrand[] {
 			start = nearest({ mesh, point, start })
 			return start
 		})
-		return opened({ strand, regions, ground })
+		return opened({ strand, regions, bodies })
 	})
 }
 

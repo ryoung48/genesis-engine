@@ -6,13 +6,16 @@ const FLOW = { minFlow: 100, maxFlow: 10_000 }
 const STEP = 0.45
 const COLUMNS = 50
 const ROWS = 11
+// Land at the south pole, which leaves the water in the band small enough to count as a lake
+const FAR_REGIONS = 60_000
+const REGIONS = COLUMNS * ROWS + FAR_REGIONS
 const regionAt = (column: number, row: number) => row * COLUMNS + column
 
 // A band of square regions along the equator, with water in the given columns
 function groundWith(isWater: (column: number) => boolean) {
-	const r_xyz = new Float32Array(3 * COLUMNS * ROWS)
-	const isLand = new Uint8Array(COLUMNS * ROWS)
-	const adjOffset = new Int32Array(COLUMNS * ROWS + 1)
+	const r_xyz = new Float32Array(3 * REGIONS)
+	const isLand = new Uint8Array(REGIONS)
+	const adjOffset = new Int32Array(REGIONS + 1)
 	const adjacent: number[] = []
 	for (let row = 0; row < ROWS; row++)
 		for (let column = 0; column < COLUMNS; column++) {
@@ -34,9 +37,14 @@ function groundWith(isWater: (column: number) => boolean) {
 			if (row < ROWS - 1) adjacent.push(region + COLUMNS)
 			adjOffset[region + 1] = adjacent.length
 		}
+	for (let region = COLUMNS * ROWS; region < REGIONS; region++) {
+		r_xyz[3 * region + 2] = -1
+		isLand[region] = 1
+		adjOffset[region + 1] = adjacent.length
+	}
 	return {
 		mesh: {
-			numRegions: COLUMNS * ROWS,
+			numRegions: REGIONS,
 			r_xyz,
 			adjOffset,
 			adjList: Int32Array.from(adjacent),
@@ -99,4 +107,32 @@ it("carries a mouth that stops just short of the sea into it", () => {
 	expect(near.wet.at(-1)).toBe(true)
 	expect(far.wet.at(-1)).toBe(false)
 	expect(far.opacities.at(-1)).toBe(1)
+})
+
+it("draws no river across a spit between two parts of one lake", () => {
+	const lake = (column: number) => column >= 15 && column < 22
+	const spit = regionAt(18, (ROWS - 1) / 2)
+	const ground = groundWith(lake)
+	ground.isLand[spit] = 1
+	const rivers = { lines: [line(40)], ...FLOW }
+	const strands = RIVER_MOUTHS.trace({ rivers, ground })
+	const onSpit = strands.flatMap(({ regions, opacities }) =>
+		opacities.filter((_, i) => regions[i] === spit),
+	)
+	expect(Math.max(0, ...onSpit)).toBeCloseTo(0)
+	expect(strands.some(({ opacities }) => opacities[0] === 1)).toBe(true)
+	expect(strands.some(({ opacities }) => opacities.at(-1) === 1)).toBe(true)
+})
+
+it("leaves out a branch that runs from a lake into a river feeding the same lake", () => {
+	const isLake = (column: number) => column < 10
+	const river = line(30).reverse()
+	const [lon, lat] = river[10]
+	const branch: RiverVertex[] = [
+		[9 * STEP, 2 * STEP, FLOW.minFlow, 1, 1],
+		[14 * STEP, 2 * STEP, FLOW.minFlow, 1, 1],
+		[lon, lat, FLOW.minFlow, 1, 1],
+	]
+	expect(trace([river, branch], isLake)).toHaveLength(1)
+	expect(trace([river, branch], () => false)).toHaveLength(2)
 })
