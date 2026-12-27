@@ -36,30 +36,69 @@ it("gives Earth settlements the style of their culture's heritage", () => {
 	])
 })
 
-it("builds each generated heritage in one style that suits its main climate", () => {
-	const zone = (label: (typeof PASTA.pastaLabels)[number]) =>
-		PASTA.pastaLabels.indexOf(label)
-	const looks = SETTLEMENT_STYLES.looks({
-		world: {
-			params: { seed: 5 },
-			pastaClimate: Uint8Array.of(
-				zone("Aha"),
-				zone("Aha"),
-				zone("CEa"),
-				zone("CFa"),
+/** A straight strip of heritages with one culture of one province each. */
+function strip(labels: (typeof PASTA.pastaLabels)[number][]) {
+	const count = labels.length
+	const each = Int32Array.from(labels, (_, k) => k)
+	const near = labels.map((_, k) =>
+		[k - 1, k + 1].filter((other) => other >= 0 && other < count),
+	)
+	const adjOffset = new Int32Array(count + 1)
+	for (let k = 0; k < count; k++)
+		adjOffset[k + 1] = adjOffset[k] + near[k].length
+	const layer = {
+		count,
+		assignment: each,
+		seeds: each,
+		adjOffset,
+		adjList: Int32Array.from(near.flat()),
+	}
+	const flat = new Uint8Array(count)
+	return {
+		params: { seed: 5, planetRadiusKm: 6371 },
+		pastaClimate: Uint8Array.from(labels, (label) =>
+			PASTA.pastaLabels.indexOf(label),
+		),
+		mesh: {
+			r_xyz: Float32Array.from(
+				labels.flatMap((_, k) => [Math.cos(k / 20), Math.sin(k / 20), 0]),
 			),
-			provinces: { count: 4, seeds: Int32Array.of(0, 1, 2, 3) },
-			cultures: { assignment: Int32Array.of(0, 0, 1, 2) },
-			heritages: { count: 2, assignment: Int32Array.of(0, 0, 1) },
-		} as unknown as SerializedGenesisWorld,
+		},
+		provinces: { ...layer, regionProvince: each },
+		cultures: layer,
+		heritages: layer,
+		topography: flat,
+		vegetation: flat,
+		coastal: flat,
+		rivers: { visible: flat },
+	} as unknown as SerializedGenesisWorld
+}
+
+function generatedStyles(world: SerializedGenesisWorld) {
+	const count = world.provinces?.count ?? 0
+	return SETTLEMENT_STYLES.looks({
+		world,
 		frame: null,
 		heritageByCulture: null,
-		population: new Float32Array(4),
+		population: new Float32Array(count),
 		capitals: NO_CAPITALS,
 	}).map(({ style }) => style)
-	expect(["domed", "mudbrick"]).toContain(looks[0])
-	expect(looks.slice(1, 3)).toEqual([looks[0], looks[0]])
-	expect(["lodge", "yurt", "tibetan"]).toContain(looks[3])
+}
+
+it("shares one style across a region of neighbouring generated heritages", () => {
+	const styles = generatedStyles(strip(new Array(8).fill("Aha")))
+	expect(["domed", "mudbrick", "thatched", "indic"]).toContain(styles[0])
+	expect(new Set(styles).size).toBe(1)
+	expect(generatedStyles(strip(new Array(8).fill("Aha")))).toEqual(styles)
+})
+
+it("lets a generated heritage break from its region when its climate rules the style out", () => {
+	const styles = generatedStyles(
+		strip(["Aha", "Aha", "Aha", "CFa", "Aha", "Aha", "Aha"]),
+	)
+	const [region] = styles
+	expect(styles.filter((style) => style === region)).toHaveLength(6)
+	expect(["domed", "mudbrick", "thatched", "indic"]).not.toContain(styles[3])
 })
 
 it("walls large towns, and capitals at a smaller size", () => {

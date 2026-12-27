@@ -45,9 +45,16 @@ How a style is picked:
 
 - **Earth:** the style follows the heritage (culture group) of the province's
   culture on the shown date. All cultures of a heritage share one style.
-- **Generated worlds:** a heritage takes the climate most of its provinces have,
-  and the seed picks one of the two to four styles that suit that climate. All
-  its cultures share the style, colonies included.
+- **Generated worlds:** neighbouring heritages form building regions that share a
+  style (`BUILDING_REGIONS`, display only). `HERITAGE_GRAPH` links homelands
+  across borders and gaps of up to 1,200 km; a link costs more over rough
+  terrain, sea and a change of climate, so regions tend to end there. Regions
+  hold about 8 heritages. Each picks a style by how well it suits the members'
+  climates, favouring styles related to its neighbours' and not yet used. A
+  heritage whose climate rules the style out breaks away, first looking for a
+  neighbour's style that fits. Colonies keep the style of their heritage. The
+  climate lists and related styles are in `style-affinity`; they, the region
+  size and the weights are judgement calls, not taken from a source.
 - **Walls:** towns from 12,000 townspeople and capitals from 5,000. Walls come
   and go as the population changes. These sizes are chosen so that both walled
   and open places are common on a map, not taken from a source.

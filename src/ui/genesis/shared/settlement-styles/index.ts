@@ -1,12 +1,9 @@
-import { PASTA } from "@/model/climate/classification/pasta"
-import { HASH } from "@/model/shared/random/hash"
-import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import { BUILDING_REGIONS } from "@/ui/genesis/shared/settlement-styles/building-regions"
 import type {
 	ProvinceStylesParams,
 	SettlementLook,
 	SettlementLooksParams,
 	SettlementStyle,
-	StyleClimate,
 } from "@/ui/genesis/shared/settlement-styles/types"
 
 const DEFAULT_STYLE: SettlementStyle = "gabled"
@@ -103,65 +100,6 @@ const styleOfHeritage: ReadonlyMap<string, SettlementStyle> = new Map(
 	),
 )
 
-/** The first pattern that fits a Pasta climate's code names its building climate. */
-const CLIMATE_CODES: readonly (readonly [RegExp, StyleClimate])[] = [
-	[/^(TF|TG|.F|.G|CI)/, "polar"],
-	[/^A/, "desert"],
-	[/^(TU[rf]|TQf|HTf)/, "rainforest"],
-	[/^(T|HTs|HD)/, "savanna"],
-	[/^[CE]T/, "subtropical"],
-	[/^.A?M/, "mediterranean"],
-	[/^.A/, "steppe"],
-	[/^(CDa|EDa)/, "temperate"],
-	[/./, "boreal"],
-]
-
-const CLIMATE_OF_ZONE: readonly StyleClimate[] = PASTA.pastaLabels.map(
-	(label) =>
-		CLIMATE_CODES.find(([code]) => code.test(label))?.[1] ?? "temperate",
-)
-
-const CLIMATE_STYLES: Record<StyleClimate, readonly SettlementStyle[]> = {
-	rainforest: ["stilted", "pyramid", "thatched", "polynesian"],
-	savanna: ["thatched", "mudbrick", "indic"],
-	subtropical: ["pagoda", "indic", "stilted", "japanese"],
-	mediterranean: ["mediterranean", "domed", "pyramid"],
-	temperate: ["gabled", "pagoda", "mediterranean", "japanese"],
-	boreal: ["onion", "gabled", "lodge", "norse"],
-	steppe: ["yurt", "domed", "lodge", "tibetan"],
-	desert: ["domed", "mudbrick"],
-	polar: ["lodge", "yurt", "tibetan"],
-}
-
-const STYLE_SALT = 7_411
-
-/** Each heritage builds for the climate most of its provinces have, in one of the styles that suit it. */
-function heritageStyles(world: SerializedGenesisWorld): SettlementStyle[] {
-	const { cultures, heritages, provinces, pastaClimate } = world
-	if (!cultures || !heritages || !provinces) return []
-	const tallies = Array.from(
-		{ length: heritages.count },
-		() => new Map<StyleClimate, number>(),
-	)
-	for (let p = 0; p < provinces.count; p++) {
-		const tally = tallies[heritages.assignment[cultures.assignment[p]]]
-		if (!tally) continue
-		const climate = CLIMATE_OF_ZONE[pastaClimate[provinces.seeds[p]]]
-		tally.set(climate, (tally.get(climate) ?? 0) + 1)
-	}
-	return tallies.map((tally, heritage) => {
-		const [main] = [...tally].sort((a, b) => b[1] - a[1])
-		if (!main) return DEFAULT_STYLE
-		const choices = CLIMATE_STYLES[main[0]]
-		const roll = HASH.unit({
-			seed: world.params?.seed ?? 0,
-			channel: heritage,
-			salt: STYLE_SALT,
-		})
-		return choices[Math.floor(roll * choices.length)]
-	})
-}
-
 function provinceStyles({
 	world,
 	frame,
@@ -174,7 +112,7 @@ function provinceStyles({
 		)
 		return (p) => styles[frame.provinceCulture[p]] ?? DEFAULT_STYLE
 	}
-	const styles = heritageStyles(world)
+	const styles = BUILDING_REGIONS.heritageStyles(world)
 	const cultureOf = frame?.provinceCulture ?? world.cultures?.assignment
 	return (p) =>
 		styles[world.heritages?.assignment[cultureOf?.[p] ?? -1] ?? -1] ??
