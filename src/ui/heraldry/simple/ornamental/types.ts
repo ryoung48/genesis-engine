@@ -1,7 +1,8 @@
+import type { HeraldryContext } from "@/ui/heraldry/shield/types"
 import type { FlagDesign } from "@/ui/heraldry/simple/types"
 
 export interface OrnamentalPaintParams {
-	ctx: CanvasRenderingContext2D
+	ctx: HeraldryContext
 	design: FlagDesign
 	width: number
 	height: number
@@ -9,7 +10,7 @@ export interface OrnamentalPaintParams {
 }
 
 export interface StrandParams {
-	ctx: CanvasRenderingContext2D
+	ctx: HeraldryContext
 	color: string
 	phase: 1 | -1
 	gap: string

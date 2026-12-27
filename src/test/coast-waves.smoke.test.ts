@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { expect, it } from "vitest"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { COAST_WAVES } from "@/ui/genesis/renderer/coast-waves"
+import { TOWN_CLEARINGS } from "@/ui/genesis/renderer/town-clearings"
 
 const point = (angle: number) => [Math.cos(angle), Math.sin(angle), 0]
 
@@ -35,7 +36,13 @@ it("measures sea faces from the coast and leaves land and open sea without waves
 	const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial())
 	mesh.userData.faceSides = Int32Array.from({ length: 2 * last }, (_v, i) => i)
 
-	COAST_WAVES.setVisible({ mesh, world, worldPerRadian: 1, visible: true })
+	COAST_WAVES.setVisible({
+		mesh,
+		world,
+		worldPerRadian: 1,
+		visible: true,
+		clearings: TOWN_CLEARINGS.create().uniforms,
+	})
 
 	const distance = geometry.getAttribute("shoreDistance")
 	const center = (side: number) => distance.getX(3 * side + 2)

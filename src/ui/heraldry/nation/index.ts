@@ -31,13 +31,9 @@ function shapeForTechLevel(techLevel: number | undefined): HeraldryShape {
 		: "shield"
 }
 
-function render({
-	name,
-	hue,
-	shape,
-	width,
-}: NationArmsParams): HTMLCanvasElement | null {
-	return FLAG_GENERATOR.render({
+function render({ ctx, name, hue, shape, width }: NationArmsParams): void {
+	FLAG_GENERATOR.render({
+		ctx,
 		design: FLAG_GENERATOR.sample({ seed: name, pattern: "map", hue }),
 		width,
 		shape,

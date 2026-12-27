@@ -1,5 +1,6 @@
 import type * as THREE from "three"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import type { ClearingUniforms } from "@/ui/genesis/renderer/town-clearings/types"
 import type { WorldPerPixelParams } from "@/ui/genesis/renderer/types"
 
 export interface SetCoastWavesVisibleParams {
@@ -7,6 +8,7 @@ export interface SetCoastWavesVisibleParams {
 	world: SerializedGenesisWorld
 	worldPerRadian: number
 	visible: boolean
+	clearings: ClearingUniforms
 }
 
 export interface AttachShoreDistanceParams {
@@ -32,6 +34,10 @@ export interface CoastWaveUniforms {
 	pixel: { value: number }
 	/** Turns a point on the globe so that the rows of strokes lie level on screen. */
 	frame: { value: THREE.Matrix3 }
+	/** Distances to the nearest town, which strokes keep clear of. */
+	towns: { value: THREE.Texture | null }
+	/** Turns drawn pixels into shares of the screen; 0 in exports, which are drawn in tiles. */
+	screen: { value: THREE.Vector2 }
 }
 
 export interface LevelStrokesParams {

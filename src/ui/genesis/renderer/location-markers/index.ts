@@ -15,6 +15,7 @@ import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/nation-label-overlay/constants"
 import {
 	FIXED_PX_RADIUS,
+	ICON_CLEARANCE,
 	LABEL_PADDING_PX,
 	markerScreen,
 	markerWorldRadius,
@@ -37,6 +38,7 @@ const REACH_PX = 30
 const SITE_PADDING_PX = 3
 const PICK_PADDING_PX = 4
 const DISC = new THREE.CircleGeometry(1, 24)
+const TILE = new THREE.PlaneGeometry(2, 2)
 
 const matrix = new THREE.Matrix4()
 const inverse = new THREE.Matrix4()
@@ -108,18 +110,19 @@ const materials = new Map<string, MarkerMaterial>()
 
 function material({ markers, site }: MarkerObjectParams): MarkerMaterial {
 	const { globe, parchment } = markers
-	const { kind, walled, sacred } = site.icon
-	const key = [globe, parchment, kind, walled, sacred].join(":")
+	const map = SETTLEMENT_ICONS.texture({ icon: site.icon, parchment })
+	const key = `${globe}:${map.uuid}`
 	const known = materials.get(key)
 	if (known) return known
 	const style = {
-		map: SETTLEMENT_ICONS.texture({ icon: site.icon, parchment }),
+		map,
 		depthWrite: false,
 		transparent: true,
 	}
 	const made = globe
 		? new THREE.SpriteMaterial(style)
 		: new THREE.MeshBasicMaterial({ ...style, side: THREE.DoubleSide })
+	if (parchment) SETTLEMENT_ICONS.addPaper(made)
 	materials.set(key, made)
 	return made
 }
@@ -129,8 +132,11 @@ function markerObject(params: MarkerObjectParams): THREE.Object3D {
 	const marker =
 		look instanceof THREE.SpriteMaterial
 			? new THREE.Sprite(look)
-			: new THREE.Mesh(DISC, look)
+			: new THREE.Mesh(params.markers.parchment ? TILE : DISC, look)
 	marker.renderOrder = RENDER_ORDER
+	// Drawings keep trees and waves off themselves; dots are too small to need it.
+	if (params.markers.parchment)
+		marker.userData = { iconScale: params.site.icon.scale, baseRadius: 1 }
 	return marker
 }
 
@@ -140,7 +146,6 @@ function cull({
 	viewport: { camera, width, height },
 	visibility,
 	rises,
-	pixelRatio,
 }: CullMarkersParams): void {
 	if (!group?.visible || width <= 0 || height <= 0) return
 	const { markers } = group
@@ -162,12 +167,10 @@ function cull({
 		province: set.spacing.province * pxPerRadian >= REACH_PX,
 		location: set.spacing.location * pxPerRadian >= REACH_PX,
 	}
-	const iconScale = markers.parchment ? uiParchment.settlement.siteScale : 1
 	const placed: PickableMarker[] = []
 	const keep = new Set<number>()
 	for (let i = 0; i < set.sites.length; i++) {
 		const site = set.sites[i]
-		const scale = site.icon.scale * iconScale
 		for (let wrap = 0; wrap < wrapOffsets.length; wrap++) {
 			const slot = i * wrapOffsets.length + wrap
 			const key = site.named
@@ -184,10 +187,16 @@ function cull({
 			const x = (point.x * 0.5 + 0.5) * width
 			const y = (0.5 - point.y * 0.5) * height
 			const actual = actualAt(distance)
+			const growth = markers.parchment
+				? SETTLEMENT_ICONS.growth(actual / reference)
+				: 1
+			const scale =
+				site.icon.scale *
+				(markers.parchment ? uiParchment.settlement.siteScale * growth : 1)
 			const worldRadius = markerWorldRadius({
 				radius: FIXED_PX_RADIUS * scale,
-				reference: reference / pixelRatio,
-				actual: actual / pixelRatio,
+				reference,
+				actual,
 			})
 			const radius = worldRadius * actual
 			if (
@@ -197,8 +206,10 @@ function cull({
 				y > height + radius
 			)
 				continue
-			const halfSize =
-				radius + (site.named ? LABEL_PADDING_PX : SITE_PADDING_PX)
+			const halfSize = Math.max(
+				radius / growth + (site.named ? LABEL_PADDING_PX : SITE_PADDING_PX),
+				radius * ICON_CLEARANCE,
+			)
 			const visible = !overlapsPlaced({ x, y, halfSize, placed })
 			if (key) {
 				visibility.set(key, visible)
@@ -215,6 +226,7 @@ function cull({
 				group.add(marker)
 			}
 			marker.scale.setScalar(markers.globe ? worldRadius * 2 : worldRadius)
+			marker.updateWorldMatrix(false, false)
 		}
 	}
 	markers.placed = placed

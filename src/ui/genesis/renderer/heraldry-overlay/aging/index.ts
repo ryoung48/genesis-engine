@@ -12,12 +12,7 @@ const channels = (color: string) =>
 	new THREE.Color(color).convertLinearToSRGB().toArray()
 
 /** Turns bright arms into faded paint on paper: muted, worn in specks, black softened to ink, hatched on the right. */
-function apply(canvas: HTMLCanvasElement): void {
-	const context = canvas.getContext("2d")
-	if (!context) return
-	const { width, height } = canvas
-	const image = context.getImageData(0, 0, width, height)
-	const { data } = image
+function apply({ data, width, height }: ImageData): void {
 	const paper = channels(uiParchment.tint)
 	const ink = channels(style.ink)
 	const spacing = style.hatchSpacing * width
@@ -49,7 +44,6 @@ function apply(canvas: HTMLCanvasElement): void {
 				data[at + k] = 255 * drawn
 			}
 		}
-	context.putImageData(image, 0, 0)
 }
 
 export const HERALDRY_AGING = { apply }

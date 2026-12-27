@@ -24,10 +24,8 @@ attribute vec3 ${ATTRIBUTE};
 varying vec3 vPaper;
 `
 
-/** Noise lives on the sphere, so stains match between the globe and the flat map and have no seam. */
-const FRAGMENT_DECLARATIONS = `
-varying vec3 vPaper;
-uniform float uPaperStyle;
+/** `paperTexture` gives the paper's brightness at a point; it needs nothing from the vertex shader. */
+const TEXTURE_FUNCTIONS = `
 float paperHash(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
 	p += dot(p, p.yxz + 33.33);
@@ -60,6 +58,13 @@ float paperTexture(vec3 p) {
 	float grain = paperGrain(p + 5.0, pixel) + 0.8 * paperGrain(p * 0.31, pixel);
 	return 1.0 + ${style.stain.toFixed(3)} * stain + ${style.grain.toFixed(3)} * grain;
 }
+`
+
+/** Noise lives on the sphere, so stains match between the globe and the flat map and have no seam. */
+const FRAGMENT_DECLARATIONS = `
+varying vec3 vPaper;
+uniform float uPaperStyle;
+${TEXTURE_FUNCTIONS}
 vec3 paperTint(vec3 color, vec3 p) {
 	if (uPaperStyle < 0.5) return color;
 	float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
@@ -137,6 +142,7 @@ function uniform(material: THREE.Material): { value: number } {
 export const PAPER = {
 	vertexDeclarations: VERTEX_DECLARATIONS,
 	fragmentDeclarations: FRAGMENT_DECLARATIONS,
+	textureFunctions: TEXTURE_FUNCTIONS,
 	uniform,
 	setStyle,
 }

@@ -8,6 +8,7 @@ import {
 	buildNebulaBackground,
 	sizeNebulaBackground,
 } from "@/ui/genesis/renderer/nebula-background"
+import { TOWN_CLEARINGS } from "@/ui/genesis/renderer/town-clearings"
 import { configureBodyTextureAnisotropy } from "@/ui/genesis/solar-system/overlay/textures"
 
 export const DEFAULT_AMBIENT_INTENSITY = 0.55
@@ -277,6 +278,7 @@ export function buildGenesisSceneSetup(
 		siteSymbolSet: null,
 		globeTerrainIcons: null,
 		mapTerrainIcons: null,
+		townClearings: TOWN_CLEARINGS.create(),
 		globeWindArrows: null,
 		mapWindArrows: null,
 		windArrowData: null,

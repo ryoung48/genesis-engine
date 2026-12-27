@@ -24,6 +24,7 @@ import type {
 	PendingNationScriptTextureQueue,
 	ScriptTextureCacheEntry,
 } from "@/ui/genesis/renderer/nation-script-overlay"
+import type { TOWN_CLEARINGS } from "@/ui/genesis/renderer/town-clearings"
 import type {
 	ArmyOverlayData,
 	DotSymbolData,
@@ -192,6 +193,7 @@ export interface GenesisContext {
 	siteSymbolSet: SiteSymbolSet | null
 	globeTerrainIcons: THREE.LOD | null
 	mapTerrainIcons: THREE.LOD | null
+	townClearings: ReturnType<typeof TOWN_CLEARINGS.create>
 	globeRivers: THREE.Group | null
 	mapRivers: THREE.Group | null
 	riverData: RiverData | null

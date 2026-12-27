@@ -280,6 +280,7 @@ export function createTerrainController(
 				world,
 				worldPerRadian: 1,
 				visible,
+				clearings: ctx.townClearings.uniforms,
 			})
 		if (ctx.mapMesh)
 			COAST_WAVES.setVisible({
@@ -287,6 +288,7 @@ export function createTerrainController(
 				world,
 				worldPerRadian: MAP_UNITS_PER_RADIAN,
 				visible,
+				clearings: ctx.townClearings.uniforms,
 			})
 	}
 

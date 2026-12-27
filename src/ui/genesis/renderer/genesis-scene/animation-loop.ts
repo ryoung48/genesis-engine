@@ -77,18 +77,18 @@ export function createAnimationLoopController(
 		}
 		const visibility = new Map<string, boolean>()
 		const rises = new Map<string, number>()
-		LOCATION_MARKERS.cull({
-			group: sites,
-			viewport,
-			visibility,
-			rises,
-			pixelRatio: 1,
-		})
+		LOCATION_MARKERS.cull({ group: sites, viewport, visibility, rises })
 		applySettlementMarkerCollisionCulling({
 			group: realMarkers,
 			viewport,
 			visibility,
 			rises,
+		})
+		ctx.townClearings.update({
+			groups: [sites, realMarkers],
+			camera,
+			width: viewport.width,
+			height: viewport.height,
 		})
 		applySettlementLabelCulling({
 			group: labels,

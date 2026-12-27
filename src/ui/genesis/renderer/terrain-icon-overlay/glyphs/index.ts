@@ -1,3 +1,4 @@
+import { Delaunay } from "d3-delaunay"
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
@@ -35,6 +36,12 @@ const PEN_SEED = 7
 const CLUMP_SPACING = 0.66
 const CLUMP_REACH = 1.45
 const GROUPS = TERRAIN_ICONS.groups
+const RELIEF_REACH = 0.42
+const CLUMP_REACHES: Record<PlantGroup, number> = {
+	single: 0.14,
+	few: 0.28,
+	grove: 0.42,
+}
 const COLUMNS = 16
 const PAINT_SLICE_MS = 8
 /** Columns of the atlas that hold one plant, a few, and a whole grove. Relief uses every column. */
@@ -55,7 +62,15 @@ const PATCH_REACH: Record<PlantGroup, number> = {
 	grove: 0.46,
 }
 const PATCH_FLATTENING = 0.62
-const PATCH_GAP = { grass: 0.9, tundra: 1, scrub: 1.05, stipple: 1.5 }
+const PATCH_GAP = {
+	grass: 0.9,
+	tundra: 1,
+	scrub: 1.05,
+	stipple: 1.5,
+	marsh: 1.15,
+}
+/** How far a mud plate strays from its even row, in plate widths. */
+const PLATE_JITTER = 0.8
 const PATCH_TRIES = 1200
 const CLIFF: Shading = {
 	tone: 0.6,
@@ -106,14 +121,17 @@ function snowPeak({ ridge, face, cap }: SnowPeakParams): Glyph {
 	return [silhouette(`${ridge}Z`), shadow(face, CLIFF), line(cap), line(ridge)]
 }
 
-/** A low cone that steepens to an open crater, under a thread of smoke. */
+/** A cone that steepens to an open crater, under a plume of smoke. */
 function volcano(smoke: string): Glyph {
-	const slopes = "M2 78Q20 74 31 62Q38 54 41 45L47 48L53 46L61 45"
-	const ridge = `${slopes}Q64 54 71 62Q82 74 98 78`
+	const slopes = "M1 80Q20 75 30 58Q36 47 39 36L45 39L52 37L61 36"
 	return [
-		silhouette(`${ridge}Z`),
-		shadow("M52 46L61 45Q64 54 71 62L88 75L76 80L46 77Q54 62 52 46Z", CLIFF),
-		line(ridge),
+		silhouette(`${slopes}Q65 48 72 59Q82 75 99 80Z`),
+		shadow(
+			"M52 37L61 36Q65 48 72 59Q80 72 92 78L74 82L48 78Q55 58 52 37Z",
+			CLIFF,
+		),
+		line(`${slopes}Q65 48 72 59Q82 75 99 80`),
+		line("M39 36Q50 30 61 36"),
 		line(smoke),
 	]
 }
@@ -220,8 +238,12 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 		}),
 	],
 	volcano: [
-		volcano("M51 42Q43 36 50 29Q58 23 51 14"),
-		volcano("M51 42Q50 33 59 30Q68 27 67 17"),
+		volcano(
+			"M47 33Q37 26 44 19Q51 13 43 4M54 33Q65 27 58 19Q54 12 66 6Q70 3 68 0",
+		),
+		volcano(
+			"M46 33Q42 24 52 20Q48 11 60 8Q68 7 70 1M55 33Q58 26 66 27Q66 18 76 18Q84 17 87 10",
+		),
 	],
 	hill: [
 		[line("M4 64Q24 36 52 58M40 50Q64 34 97 62M26 76Q46 60 74 76")],
@@ -374,6 +396,7 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 		[line("M30 86Q28 66 50 64Q70 66 70 86")],
 		[line("M38 86L34 68M54 86L60 66")],
 	],
+	cracks: [],
 	cactus: [
 		[
 			outlined(
@@ -385,6 +408,20 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 				"M42 94V72H34Q22 72 22 60V52Q27 46 32 52V60Q32 63 35 63H42V28Q50 16 58 28V94Z",
 			),
 		],
+	],
+	marsh: [
+		[
+			line(
+				"M50 74V22M42 74Q40 50 30 32M58 74Q60 50 70 32M35 74Q30 60 14 50M65 74Q70 60 86 50",
+			),
+			line("M2 78H98"),
+		],
+		[
+			line("M46 74V30M37 74Q34 54 22 40M56 74Q58 52 72 38"),
+			line("M6 78H82M44 92H100"),
+		],
+		[line("M4 60H70M34 78H98")],
+		[line("M10 70H92")],
 	],
 }
 
@@ -440,8 +477,41 @@ function patch({ kind, group, roll }: PatchParams): PenPoint[] {
 	return marks.sort((a, b) => a[1] - b[1])
 }
 
+/** Cracks between plates of dry mud, as paths in glyph units, missing here and there toward the edge of the patch. */
+function cracks({ group, roll }: Omit<PatchParams, "kind">): string[] {
+	const reach = PATCH_REACH[group] * style.patchWidth.cracks
+	const rows = Math.ceil(reach) + 1
+	const steps = Array.from({ length: 2 * rows + 1 }, (_, k) => k - rows)
+	const jitter = () => PLATE_JITTER * (roll() - 0.5)
+	const plates = steps.flatMap((y) =>
+		steps.map((x): [number, number] => [
+			x + (y % 2 ? 0.5 : 0) + jitter(),
+			y + jitter(),
+		]),
+	)
+	const { circumcenters, delaunay } = Delaunay.from(plates).voronoi([
+		-2 * rows,
+		-2 * rows,
+		2 * rows,
+		2 * rows,
+	])
+	const corner = (edge: number): PenPoint => {
+		const triangle = 2 * Math.floor(edge / 3)
+		return [circumcenters[triangle], circumcenters[triangle + 1]]
+	}
+	const point = ([x, y]: PenPoint) =>
+		`${x * UNITS} ${y * PATCH_FLATTENING * UNITS}`
+	return Array.from(delaunay.halfedges).flatMap((other, edge) => {
+		if (other < edge) return []
+		const [from, to] = [corner(edge), corner(other)]
+		const out = Math.hypot(from[0] + to[0], from[1] + to[1]) / (2 * reach)
+		return roll() > out ** 3 ? [`M${point(from)}L${point(to)}`] : []
+	})
+}
+
 function inkFor(kind: TerrainIconKind) {
 	if (isRelief(kind)) return style.relief
+	if (kind === "marsh") return style.plant
 	return isPatch(kind) ? style.ground : style.plant
 }
 
@@ -451,7 +521,7 @@ function draw({ context, glyph, kind, pen }: DrawGlyphParams): void {
 	context.fillStyle = ink.color
 	const width = (ink.widthPx * UNITS) / style.sizePx[kind]
 	for (const { path, solid, inked, shading } of glyph) {
-		const params = { context, roll: pen, width, path }
+		const params = { context, roll: pen, width, shake: 1, path }
 		if (solid) {
 			context.globalCompositeOperation = "destination-out"
 			PEN.fill(params)
@@ -500,11 +570,18 @@ function drawTile({ context, kind, row, column }: DrawTileParams): void {
 		place(style.tileMargin * scale, style.tileMargin * scale, scale)
 		draw({ context, kind, glyph: glyphs[column % glyphs.length], pen: roll })
 	} else {
+		const plantPx = style.tilePx / plantsAcross(kind)
 		const group =
 			GROUPS.find((name) => column < GROUP_COLUMNS[name][1]) ?? "single"
+		if (kind === "cracks") {
+			place(style.tilePx * 0.5, style.tilePx * 0.5, plantPx / UNITS)
+			const glyph = cracks({ group, roll }).map(line)
+			draw({ context, kind, glyph, pen: roll })
+			context.restore()
+			return
+		}
 		const [fewest, most] = GROUP_PLANTS[group]
 		const count = Math.round(fewest + (most - fewest) * roll())
-		const plantPx = style.tilePx / plantsAcross(kind)
 		const plants = isPatch(kind)
 			? patch({ kind, group, roll }).map(([x, y]) => [
 					x * plantsAcross(kind),
@@ -563,7 +640,15 @@ function tileWidthPx(kind: number): number {
 	return style.sizePx[name] * (isRelief(name) ? 1 : plantsAcross(name))
 }
 
+/** How far a drawing spreads from the middle of its tile, as a share of the tile's width. */
+function reach({ kind, group }: Omit<TileParams, "pick">): number {
+	const name = TERRAIN_ICONS.kinds[kind]
+	if (isRelief(name)) return RELIEF_REACH
+	return (isPatch(name) ? PATCH_REACH : CLUMP_REACHES)[GROUPS[group]]
+}
+
 export const TERRAIN_GLYPHS = {
+	reach,
 	silhouetteAlpha: SILHOUETTE_ALPHA,
 	columns: COLUMNS,
 	rows: TERRAIN_ICONS.kinds.length,
