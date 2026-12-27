@@ -19,14 +19,24 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   `heraldry-overlay/aging`): muted, tinted by the paper, worn in specks, black
   softened to brown ink, and hatched on the right.
 - **Settlements:** the dots become pen drawings (`SETTLEMENT_ICONS`). They are
-  larger than the dots, so settlement names are lifted to clear them. Which
-  settlements show at each zoom doesn't change.
+  larger than the dots, so settlement names are lifted to clear them.
+  They grow when zoomed in, so a large icon can hide a close, less important
+  neighbour until you zoom further.
 
 ## Settlement styles
 
 There are 12 building styles, each with a town and a capital, open or walled.
-The drawings are in `settlement-icons/architecture`; `SETTLEMENT_STYLES` in
-`src/ui/genesis/shared/settlement-styles` picks one per settlement.
+`SETTLEMENT_STYLES` in `src/ui/genesis/shared/settlement-styles` picks one per
+settlement. The drawings, in `settlement-icons`, come in two kinds:
+
+- **Towns seen from above** (`gabled`, `mediterranean`, `domed`, `pagoda`):
+  `towns` lays out houses, a road and a ring of walls built from the shared
+  parts in `solids`. Each has a simple drawing with a few buildings and a full
+  one that replaces it close up. Capitals have a grander main building with a
+  red flag. To convert another style, add its builders and palette.
+- **Front-on buildings** (the other eight): single drawings in `architecture`.
+
+How a style is picked:
 
 - **Earth:** the style follows the heritage (culture group) of the province's
   culture on the shown date. All cultures of a heritage share one style.

@@ -1,6 +1,14 @@
 import type * as THREE from "three"
 import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
-import type { SettlementLook } from "@/ui/genesis/shared/settlement-styles/types"
+import type {
+	SettlementLook,
+	SettlementStyle,
+} from "@/ui/genesis/shared/settlement-styles/types"
+
+/** Styles drawn as small towns seen from above. */
+export type TownStyle = "gabled" | "mediterranean" | "domed" | "pagoda"
+/** Styles still drawn from the front. */
+export type FrontStyle = Exclude<SettlementStyle, TownStyle>
 
 export type SettlementIconKind = "town" | "capital"
 
@@ -19,6 +27,14 @@ export interface SettlementIconLayer {
 
 export interface SettlementIconKey extends SettlementLook {
 	kind: SettlementIconKind
+}
+
+export interface FitParams {
+	marker: THREE.Object3D
+	/** Zoom against the whole-world view. */
+	magnification: number
+	/** On-screen radius of the plain dot, before the icon's own size. */
+	radius: number
 }
 
 export interface PlaceLayerParams {

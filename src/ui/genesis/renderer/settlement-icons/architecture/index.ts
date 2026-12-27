@@ -4,12 +4,12 @@ import type {
 } from "@/ui/genesis/renderer/settlement-icons/architecture/types"
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
 import type {
+	FrontStyle,
 	SettlementIconKey,
 	SettlementIconLayer,
 	SettlementIconPart,
 } from "@/ui/genesis/renderer/settlement-icons/types"
 import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
-import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 const {
 	arch,
@@ -17,7 +17,6 @@ const {
 	box,
 	cone,
 	dome,
-	eaves,
 	hip,
 	onion,
 	palisade,
@@ -58,13 +57,6 @@ const line = (path: string): SettlementIconPart => ({
 
 const GATE = door(arch({ cx: 50, base: 84, r: 7, h: 14 }))
 
-const STONE_WALL: Parts = [
-	body(battlement({ x: 20, top: 62, w: 60, base: 84, teeth: 6, tooth: 5 })),
-	GATE,
-	body(battlement({ x: 10, top: 52, w: 16, base: 84, teeth: 3, tooth: 5 })),
-	body(battlement({ x: 74, top: 52, w: 16, base: 84, teeth: 3, tooth: 5 })),
-]
-
 const KREMLIN_WALL: Parts = [
 	body(battlement({ x: 20, top: 63, w: 60, base: 84, teeth: 7, tooth: 5 })),
 	GATE,
@@ -90,13 +82,6 @@ const BASTION_WALL: Parts = [
 	roof(dome({ cx: 81, base: 58, r: 9, h: 10 })),
 ]
 
-const GATEHOUSE_WALL: Parts = [
-	body(battlement({ x: 10, top: 66, w: 80, base: 84, teeth: 9, tooth: 4 })),
-	body(box({ x: 35, top: 60, w: 30, base: 84 })),
-	GATE,
-	roof(eaves({ cx: 50, base: 62, r: 24, h: 13, ridge: 11 })),
-]
-
 const STAKES = { x: 12, top: 62, w: 76, base: 84, teeth: 10, tooth: 6 }
 const PALISADE: Parts = [
 	body(palisade(STAKES)),
@@ -111,65 +96,7 @@ const BLOCK_WALL: Parts = [
 	door(taper({ x: 43, top: 68, w: 14, base: 84, inset: 2 })),
 ]
 
-const CASTLE: Parts = [
-	body(box({ x: 38, top: 30, w: 24, base: 62 })),
-	roof(cone({ cx: 50, base: 31, r: 16, h: 26 })),
-	body(battlement({ x: 24, top: 56, w: 52, base: 82, teeth: 4, tooth: 5 })),
-	door(arch({ cx: 50, base: 82, r: 7, h: 14 })),
-	body(box({ x: 10, top: 46, w: 18, base: 82 })),
-	roof(cone({ cx: 19, base: 47, r: 12, h: 22 })),
-	body(box({ x: 72, top: 46, w: 18, base: 82 })),
-	roof(cone({ cx: 81, base: 47, r: 12, h: 22 })),
-]
-
-const ARCHITECTURE: Record<SettlementStyle, Architecture> = {
-	gabled: {
-		town: [
-			body(box({ x: 42, top: 40, w: 18, base: 78 })),
-			roof(cone({ cx: 51, base: 41, r: 12, h: 32 })),
-			body(box({ x: 14, top: 60, w: 28, base: 78 })),
-			roof(hip({ cx: 28, base: 61, r: 19, h: 16, ridge: 10 })),
-			body(box({ x: 56, top: 63, w: 30, base: 80 })),
-			roof(hip({ cx: 71, base: 64, r: 20, h: 15, ridge: 10 })),
-		],
-		capital: [
-			body(box({ x: 40, top: 50, w: 46, base: 80 })),
-			roof(hip({ cx: 63, base: 51, r: 27, h: 20, ridge: 21 })),
-			body(box({ x: 16, top: 38, w: 14, base: 80 })),
-			roof(cone({ cx: 23, base: 39, r: 10, h: 30 })),
-			body(box({ x: 38, top: 38, w: 14, base: 80 })),
-			roof(cone({ cx: 45, base: 39, r: 10, h: 30 })),
-			body("M28 80 L28 54 L34 44 L40 54 L40 80 Z"),
-			door(arch({ cx: 34, base: 80, r: 4, h: 13 })),
-			door(arch({ cx: 63, base: 72, r: 3, h: 12 })),
-			door(arch({ cx: 75, base: 72, r: 3, h: 12 })),
-		],
-		wall: STONE_WALL,
-	},
-	mediterranean: {
-		town: [
-			body(box({ x: 58, top: 26, w: 15, base: 78 })),
-			roof(cone({ cx: 65.5, base: 27, r: 11, h: 11 })),
-			door(arch({ cx: 65.5, base: 43, r: 3, h: 9 })),
-			body(box({ x: 14, top: 54, w: 34, base: 78 })),
-			roof(hip({ cx: 31, base: 55, r: 21, h: 9, ridge: 13 })),
-			body(box({ x: 42, top: 64, w: 42, base: 80 })),
-			roof(hip({ cx: 63, base: 65, r: 25, h: 9, ridge: 16 })),
-		],
-		capital: [
-			body(box({ x: 74, top: 28, w: 12, base: 80 })),
-			roof(cone({ cx: 80, base: 29, r: 9, h: 11 })),
-			body(box({ x: 30, top: 38, w: 30, base: 60 })),
-			roof(dome({ cx: 45, base: 39, r: 18, h: 23 })),
-			body(box({ x: 42, top: 9, w: 6, base: 17 })),
-			body(box({ x: 14, top: 58, w: 62, base: 80 })),
-			roof(hip({ cx: 45, base: 59, r: 35, h: 8, ridge: 28 })),
-			door(arch({ cx: 26, base: 80, r: 4.5, h: 13 })),
-			door(arch({ cx: 45, base: 80, r: 4.5, h: 13 })),
-			door(arch({ cx: 64, base: 80, r: 4.5, h: 13 })),
-		],
-		wall: STONE_WALL,
-	},
+const ARCHITECTURE: Record<FrontStyle, Architecture> = {
 	onion: {
 		town: [
 			body(box({ x: 43, top: 38, w: 14, base: 78 })),
@@ -192,32 +119,6 @@ const ARCHITECTURE: Record<SettlementStyle, Architecture> = {
 			door(arch({ cx: 72, base: 74, r: 3, h: 9 })),
 		],
 		wall: KREMLIN_WALL,
-	},
-	domed: {
-		town: [
-			body(box({ x: 71, top: 24, w: 9, base: 78 })),
-			roof(onion({ cx: 75.5, base: 25, r: 7, h: 14 })),
-			body(box({ x: 32, top: 50, w: 32, base: 78 })),
-			roof(dome({ cx: 48, base: 51, r: 15, h: 18 })),
-			body(box({ x: 12, top: 60, w: 28, base: 80 })),
-			body(box({ x: 54, top: 64, w: 32, base: 80 })),
-			door(arch({ cx: 26, base: 80, r: 4, h: 12 })),
-			door(arch({ cx: 70, base: 80, r: 4, h: 11 })),
-		],
-		capital: [
-			body(box({ x: 18, top: 30, w: 9, base: 80 })),
-			roof(onion({ cx: 22.5, base: 31, r: 7, h: 15 })),
-			body(box({ x: 73, top: 30, w: 9, base: 80 })),
-			roof(onion({ cx: 77.5, base: 31, r: 7, h: 15 })),
-			body(box({ x: 34, top: 40, w: 32, base: 56 })),
-			roof(onion({ cx: 50, base: 42, r: 24, h: 35 })),
-			body(box({ x: 23, top: 56, w: 54, base: 80 })),
-			body(box({ x: 39, top: 49, w: 22, base: 80 })),
-			door(arch({ cx: 50, base: 80, r: 7, h: 22 })),
-			door(arch({ cx: 31, base: 80, r: 3.5, h: 13 })),
-			door(arch({ cx: 69, base: 80, r: 3.5, h: 13 })),
-		],
-		wall: STONE_WALL,
 	},
 	mudbrick: {
 		town: [
@@ -262,30 +163,6 @@ const ARCHITECTURE: Record<SettlementStyle, Architecture> = {
 			door(arch({ cx: 50, base: 80, r: 6, h: 17 })),
 		],
 		wall: PALISADE,
-	},
-	pagoda: {
-		town: [
-			body(box({ x: 40, top: 36, w: 20, base: 76 })),
-			roof(eaves({ cx: 50, base: 54, r: 21, h: 13, ridge: 9 })),
-			roof(eaves({ cx: 50, base: 36, r: 18, h: 20, ridge: 5 })),
-			body(box({ x: 15, top: 64, w: 26, base: 80 })),
-			roof(eaves({ cx: 28, base: 66, r: 20, h: 15, ridge: 9 })),
-			body(box({ x: 59, top: 64, w: 26, base: 80 })),
-			roof(eaves({ cx: 72, base: 66, r: 20, h: 15, ridge: 9 })),
-		],
-		capital: [
-			line("M50 4 L50 14"),
-			body(box({ x: 40, top: 20, w: 20, base: 34 })),
-			roof(eaves({ cx: 50, base: 23, r: 19, h: 13, ridge: 3 })),
-			body(box({ x: 35, top: 36, w: 30, base: 52 })),
-			roof(eaves({ cx: 50, base: 39, r: 26, h: 12, ridge: 11 })),
-			body(box({ x: 28, top: 54, w: 44, base: 78 })),
-			roof(eaves({ cx: 50, base: 57, r: 34, h: 13, ridge: 17 })),
-			body(box({ x: 16, top: 76, w: 68, base: 83 })),
-			door(box({ x: 44, top: 64, w: 12, base: 77 })),
-			line("M36 60 L36 76 M64 60 L64 76"),
-		],
-		wall: GATEHOUSE_WALL,
 	},
 	indic: {
 		town: [
@@ -411,10 +288,8 @@ function layers({
 	kind,
 	walled,
 }: SettlementIconKey): SettlementIconLayer[] {
-	const { [kind]: buildings, wall } = ARCHITECTURE[style]
+	const { [kind]: buildings, wall } = ARCHITECTURE[style as FrontStyle]
 	if (!walled) return [{ parts: buildings, scale: 1, lift: 0 }]
-	if (style === "gabled" && kind === "capital")
-		return [{ parts: CASTLE, scale: 1, lift: 0 }]
 	return [
 		{ parts: buildings, scale: 0.84, lift: 8 },
 		{ parts: wall, scale: 0.95, lift: 2 },
