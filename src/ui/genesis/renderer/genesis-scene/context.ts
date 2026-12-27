@@ -105,11 +105,6 @@ export interface GenesisContext {
 	parchmentVisible: boolean
 	coastWavesVisible: boolean
 	elevationVisible: boolean
-	/** River line materials, recolored by terrain-controller's
-	 * applyWaterMaterialForMode whenever the color mode changes; rebuilt by
-	 * the not-yet-extracted rivers overlay (search "setRivers" in
-	 * create-genesis-scene.ts). */
-	riverMaterials: LineMaterial[]
 
 	// overlay-controllers/coastline.ts's state -- also read by
 	// updateOverlayVisibility/resize/dispose, which still live in
@@ -191,12 +186,10 @@ export interface GenesisContext {
 	siteSymbolSet: SiteSymbolSet | null
 	globeTerrainIcons: THREE.LOD | null
 	mapTerrainIcons: THREE.LOD | null
-	globeRivers: THREE.Group | null
-	mapRivers: THREE.Group | null
+	globeRivers: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null
+	mapRivers: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null
 	riverData: RiverData | null
 	riversVisible: boolean
-	globeRiverMaterials: LineMaterial[]
-	mapRiverMaterials: LineMaterial[]
 
 	// overlay-controllers/labels.ts's state, plus earthHistoryNationOverride/
 	// currentOrgHighlight which labels reads but doesn't own -- set by

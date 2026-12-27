@@ -1,5 +1,5 @@
 import { uiParchment } from "@/ui/components/tokens"
-import { disposeGroup, disposeObject3D } from "@/ui/genesis/renderer/disposal"
+import { disposeObject3D } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import {
@@ -48,40 +48,35 @@ export function createRiversWindController(
 	}
 
 	function disposeRivers() {
-		disposeGroup(ctx.globeGroup, ctx.globeRivers)
-		disposeGroup(ctx.scene, ctx.mapRivers)
+		disposeObject3D(ctx.globeGroup, ctx.globeRivers)
+		disposeObject3D(ctx.scene, ctx.mapRivers)
 		ctx.globeRivers = null
 		ctx.mapRivers = null
-		ctx.globeRiverMaterials = []
-		ctx.mapRiverMaterials = []
-		ctx.riverMaterials = []
 	}
 
 	function rebuildRivers() {
 		disposeRivers()
-		if (!ctx.riversVisible || !ctx.riverData) return
-		ctx.globeRivers = buildGlobeRivers(
-			ctx.riverData,
-			ctx.canvas,
-			ctx.riverMaterials,
-			ctx.globeRiverMaterials,
-			ctx.riversVisible,
-			ctx.currentViewMode,
-			ctx.elevationVisible,
-		)
-		ctx.mapRivers = buildMapRivers(
-			ctx.riverData,
-			ctx.canvas,
-			ctx.riverMaterials,
-			ctx.mapRiverMaterials,
-			ctx.currentMapCenterLongitudeDeg,
-			ctx.currentMapProjectionLatitudeDeg,
-			ctx.riversVisible,
-			ctx.currentViewMode,
-		)
-		if (ctx.parchmentVisible && !ctx.riverData.byRegime)
-			for (const material of ctx.riverMaterials)
-				material.color.set(uiParchment.river)
+		if (!ctx.riversVisible || !ctx.riverData || !ctx.currentWorld) return
+		const shared = {
+			rivers: ctx.riverData,
+			canvas: ctx.canvas,
+			ink:
+				ctx.parchmentVisible && !ctx.riverData.byRegime
+					? uiParchment.river
+					: null,
+		}
+		ctx.globeRivers = buildGlobeRivers({
+			...shared,
+			world: ctx.currentWorld,
+			elevationVisible: ctx.elevationVisible,
+		})
+		ctx.globeRivers.visible = ctx.currentViewMode === "globe"
+		ctx.mapRivers = buildMapRivers({
+			...shared,
+			centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
+			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
+		})
+		ctx.mapRivers.visible = ctx.currentViewMode === "map"
 		ctx.globeGroup.add(ctx.globeRivers)
 		addMapSlideClones(ctx.mapRivers)
 		ctx.scene.add(ctx.mapRivers)

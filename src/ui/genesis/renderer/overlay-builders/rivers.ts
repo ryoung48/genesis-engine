@@ -1,268 +1,316 @@
 import * as THREE from "three"
-import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js"
-import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
-import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { RIVER_REGIME } from "@/model/geography/terrain/rivers/regime"
 import type { RiverRegime } from "@/model/geography/terrain/rivers/regime/types"
+import { MESH } from "@/model/mesh"
+import { VEC3 } from "@/model/shared/math/vec3"
 import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/overlay-builders/shared"
 import { RIVER_COURSE } from "@/ui/genesis/renderer/river-course"
-import type { RiverCourse } from "@/ui/genesis/renderer/river-course/types"
+import type { RiverStrand } from "@/ui/genesis/renderer/river-course/types"
 import type {
-	GenesisViewMode,
-	RiverBatch,
-	RiverBatcherBuildParams,
-	RiverBatchFlushParams,
+	BuildGlobeRiversParams,
+	BuildMapRiversParams,
+	GroundHeightsParams,
 	RiverData,
-	RiverMapSegment,
-	RiverSegmentInput,
+	RiverMeshParams,
+	RiverRibbonParams,
 	RiverStyle,
 } from "@/ui/genesis/renderer/types"
 
-const RIVER_STYLE = {
-	color: 0x168bea,
-	minWidth: 0.5,
-	maxWidth: 1.25,
-	binStep: 0.05,
-	minOpacity: 0.85,
-	maxOpacity: 1,
-}
+const WATER_COLOR = 0x3aa5ea
+const SAND_COLOR = 0xf3e7d0
+// Narrowest a river is drawn, in screen pixels, from the smallest to the largest. Closer in, its own width takes over
+const MIN_PIXELS = { min: 0.6, max: 1.4 }
+// Sand beside smaller rivers would be under a pixel wide at the closest zoom
+const SAND_MIN_SIZE = 0.2
+const MAP_HEIGHT = 0.003
+const MAP_SEAM_THRESHOLD = 2
+const MAP_REPEAT_WIDTH = 4
 
 // "By regime": blue solid permanent, purple solid with a flood season, cyan dashed seasonal, brown dotted dry most of
 // the year. Dash lengths are in globe radii (one radius is the planet's), so a seasonal dash is about 40 km on an
 // Earth-sized world
 const REGIME_STYLES: Record<RiverRegime, RiverStyle> = {
-	permanent: { color: RIVER_STYLE.color, dash: null },
+	permanent: { color: WATER_COLOR, dash: null },
 	flood: { color: 0x8b5cf6, dash: null },
 	seasonal: { color: 0x22c5d8, dash: { dashSize: 0.006, gapSize: 0.004 } },
 	dry: { color: 0xa0703c, dash: { dashSize: 0.0015, gapSize: 0.004 } },
 }
+
+// A river is a strip of water with its own width on the ground. The shader widens it where that would be thinner than
+// its least width on screen, so it still reads from far away
+const VERTEX_SHADER = /* glsl */ `
+	#include <common>
+	#include <logdepthbuf_pars_vertex>
+	attribute vec3 edge;
+	attribute float minPixels;
+	attribute vec3 tint;
+	attribute vec3 dash;
+	uniform float viewportHeight;
+	uniform float pixelScale;
+	varying vec3 vTint;
+	varying vec3 vDash;
+	void main() {
+		vTint = tint;
+		vDash = dash;
+		vec4 center = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+		float worldPerPixel = 2.0 * center.w / (projectionMatrix[1][1] * viewportHeight);
+		float reach = length(edge);
+		float widened = max(reach, 0.5 * minPixels * pixelScale * worldPerPixel);
+		vec3 offset = reach > 0.0 ? edge / reach * widened : vec3(0.0);
+		gl_Position = projectionMatrix * modelViewMatrix * vec4(position + offset, 1.0);
+		#include <logdepthbuf_vertex>
+	}
+`
+const FRAGMENT_SHADER = /* glsl */ `
+	#include <common>
+	#include <logdepthbuf_pars_fragment>
+	varying vec3 vTint;
+	varying vec3 vDash;
+	void main() {
+		#include <logdepthbuf_fragment>
+		if (vDash.z > 0.0 && mod(vDash.x, vDash.y + vDash.z) > vDash.y) discard;
+		gl_FragColor = vec4(vTint, 1.0);
+		#include <colorspace_fragment>
+	}
+`
 
 function riverStyle(regime: number): RiverStyle {
 	const kind = RIVER_REGIME.of(regime)
 	return kind ? REGIME_STYLES[kind] : REGIME_STYLES.permanent
 }
 
-function createRiverBatcher(rivers: RiverData) {
-	const { minWidth, maxWidth, binStep } = RIVER_STYLE
-	const logMin = Math.log(1 + rivers.minFlow)
-	const logMax = Math.log(1 + rivers.maxFlow)
-	const logRange = logMax - logMin || 1
-	const batches = new Map<string, RiverBatch>()
+// The globe and the map are rebuilt far more often than a world's rivers change
+const tracedStrands = new WeakMap<RiverData["lines"], RiverStrand[]>()
 
-	function flowToWidth(flow: number) {
-		const t = Math.max(0, (Math.log(1 + flow) - logMin) / logRange)
-		return minWidth + (maxWidth - minWidth) * t
+function strandsOf(rivers: RiverData): RiverStrand[] {
+	let strands = tracedStrands.get(rivers.lines)
+	if (!strands) {
+		strands = RIVER_COURSE.trace(rivers)
+		tracedStrands.set(rivers.lines, strands)
 	}
+	return strands
+}
 
-	const toBin = (lineWidth: number) =>
-		Math.max(
-			minWidth,
-			Math.min(maxWidth, Math.round(lineWidth / binStep) * binStep),
-		)
-
-	const styleOf = (regime: number) => (rivers.byRegime ? regime : 0)
-
-	function flush({
-		positions,
-		start,
-		end,
-		width,
-		regime,
-	}: RiverBatchFlushParams) {
-		if (end <= start) return
-		const key = `${width}|${regime}`
-		let batch = batches.get(key)
-		if (!batch) {
-			batch = { width, regime, positions: [] }
-			batches.set(key, batch)
-		}
-		for (let index = start; index < end; index++) {
-			const a = positions[index]
-			const b = positions[index + 1]
-			batch.positions.push(a[0], a[1], a[2], b[0], b[1], b[2])
-		}
-	}
-
-	function append(input: RiverSegmentInput) {
-		const { positions, flows, regimes } = input
-		if (positions.length < 2) return
-		let segmentStart = 0
-		let currentBin = toBin(flowToWidth(flows[0]))
-		let currentRegime = styleOf(regimes[0])
-		for (let index = 1; index < positions.length; index++) {
-			const nextBin = toBin(flowToWidth(flows[index]))
-			const nextRegime = styleOf(regimes[index])
-			if (nextBin !== currentBin || nextRegime !== currentRegime) {
-				flush({
-					...input,
-					start: segmentStart,
-					end: index,
-					width: currentBin,
-					regime: currentRegime,
-				})
-				segmentStart = index
-				currentBin = nextBin
-				currentRegime = nextRegime
+// The ground is a triangle between three region centres, and a bend can swing over ground higher than the river's own
+// regions. Weighing the three nearest regions by closeness keeps the water on top of it
+function groundHeights({
+	strand,
+	world,
+	start,
+}: GroundHeightsParams): number[] {
+	const { r_xyz, adjOffset, adjList } = world.mesh
+	let region = start
+	return strand.points.map((point) => {
+		const away = (r: number) =>
+			Math.hypot(
+				r_xyz[3 * r] - point[0],
+				r_xyz[3 * r + 1] - point[1],
+				r_xyz[3 * r + 2] - point[2],
+			)
+		let distance = away(region)
+		let near: { region: number; distance: number }[] = []
+		for (let moved = true; moved; ) {
+			moved = false
+			near = [{ region, distance }]
+			for (let j = adjOffset[region]; j < adjOffset[region + 1]; j++)
+				near.push({ region: adjList[j], distance: away(adjList[j]) })
+			near.sort((a, b) => a.distance - b.distance)
+			if (near[0].distance < distance) {
+				region = near[0].region
+				distance = near[0].distance
+				moved = true
 			}
 		}
-		flush({
-			...input,
-			start: segmentStart,
-			end: positions.length - 1,
-			width: currentBin,
-			regime: currentRegime,
-		})
-	}
-
-	function build({ canvas, materials }: RiverBatcherBuildParams) {
-		const group = new THREE.Group()
-		const width = canvas.clientWidth || 1
-		const height = canvas.clientHeight || 1
-		for (const batch of batches.values()) {
-			if (batch.positions.length < 6) continue
-			const t = (batch.width - minWidth) / (maxWidth - minWidth)
-			const style = riverStyle(batch.regime)
-			const material = new LineMaterial({
-				color: style.color,
-				opacity:
-					RIVER_STYLE.minOpacity +
-					t * (RIVER_STYLE.maxOpacity - RIVER_STYLE.minOpacity),
-				linewidth: batch.width,
-				transparent: true,
-				depthWrite: false,
-				worldUnits: false,
-				dashed: style.dash !== null,
-				dashSize: style.dash?.dashSize ?? 1,
-				gapSize: style.dash?.gapSize ?? 1,
-			})
-			material.userData.baseWidth = batch.width
-			material.resolution.set(width, height)
-			materials.push(material)
-
-			const geometry = new LineSegmentsGeometry()
-			geometry.setPositions(batch.positions)
-			const line = new LineSegments2(geometry, material)
-			line.computeLineDistances()
-			group.add(line)
+		let total = 0
+		let height = 0
+		for (const corner of near.slice(0, 3)) {
+			const weight = 1 / (corner.distance + 1e-9)
+			total += weight
+			height += weight * world.elevation[corner.region]
 		}
-		return group
-	}
-
-	return { append, build }
+		return height / total
+	})
 }
 
-// The globe and the map are rebuilt far more often than a world's rivers change
-const tracedCourses = new WeakMap<RiverData["lines"], RiverCourse[]>()
+function buildRiverMesh({
+	rivers,
+	ink,
+	canvas,
+	heightsOf,
+	place,
+}: RiverMeshParams): THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> {
+	const strands = strandsOf(rivers)
+	const showsSand = ink === null && !rivers.byRegime
+	const sandy = showsSand
+		? strands.filter(({ sizes }) => sizes.some((size) => size >= SAND_MIN_SIZE))
+		: []
+	const total =
+		2 *
+		[...sandy, ...strands].reduce((sum, { points }) => sum + points.length, 0)
+	const positions = new Float32Array(3 * total)
+	const edges = new Float32Array(3 * total)
+	const minPixels = new Float32Array(total)
+	const tints = new Float32Array(3 * total)
+	const dashes = new Float32Array(3 * total)
+	const indices = new Uint32Array(3 * total)
+	let vertex = 0
+	let indexed = 0
 
-function coursesOf(rivers: RiverData): RiverCourse[] {
-	let courses = tracedCourses.get(rivers.lines)
-	if (!courses) {
-		courses = RIVER_COURSE.trace(rivers)
-		tracedCourses.set(rivers.lines, courses)
+	const colors = new Map<RiverStyle, THREE.Color>()
+	function colorOf(style: RiverStyle) {
+		let color = colors.get(style)
+		if (!color) {
+			color = new THREE.Color(style.color)
+			colors.set(style, color)
+		}
+		return color
 	}
-	return courses
-}
 
-export function buildGlobeRivers(
-	rivers: RiverData,
-	canvas: HTMLCanvasElement,
-	riverMaterials: LineMaterial[],
-	globeRiverMaterials: LineMaterial[],
-	riversVisible: boolean,
-	viewMode: GenesisViewMode,
-	elevationVisible: boolean,
-) {
-	const lift = elevationVisible ? 0.003 : 0.0015
-	const batcher = createRiverBatcher(rivers)
-	for (const { points, flows, elevations, regimes } of coursesOf(rivers))
-		batcher.append({
-			positions: points.map(([x, y, z], index) => {
-				const elev = elevations[index]
-				const elevationFactor = elevationVisible
-					? elev > 0
-						? elev * TERRAIN_ELEVATION_SCALE
-						: elev * TERRAIN_ELEVATION_SCALE * 0.3
-					: 0
-				const radius = 1 + elevationFactor + lift
-				return [x * radius, y * radius, z * radius]
-			}),
-			flows,
-			regimes,
+	function appendRibbon({
+		strand,
+		left,
+		right,
+		pixelsOf,
+		styleOf,
+	}: RiverRibbonParams) {
+		const { points, across } = strand
+		const heights = heightsOf(strand)
+		let distance = 0
+		let previousX = 0
+		points.forEach((point, i) => {
+			const elevation = heights[i]
+			const center = place({ point, elevation })
+			const style = styleOf(i)
+			const color = colorOf(style)
+			if (i) {
+				const [a, b] = [points[i - 1], point]
+				distance += Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])
+			}
+			for (const reach of [left[i], -right[i]]) {
+				const side = place({
+					point: [
+						point[0] + across[i][0] * reach,
+						point[1] + across[i][1] * reach,
+						point[2] + across[i][2] * reach,
+					],
+					elevation,
+				})
+				const dx = side[0] - center[0]
+				const wrapped =
+					Math.abs(dx) > MAP_SEAM_THRESHOLD
+						? dx - Math.sign(dx) * MAP_REPEAT_WIDTH
+						: dx
+				positions.set(center, 3 * vertex)
+				edges[3 * vertex] = wrapped
+				edges[3 * vertex + 1] = side[1] - center[1]
+				edges[3 * vertex + 2] = side[2] - center[2]
+				minPixels[vertex] = pixelsOf(i)
+				color.toArray(tints, 3 * vertex)
+				dashes[3 * vertex] = distance
+				dashes[3 * vertex + 1] = style.dash?.dashSize ?? 0
+				dashes[3 * vertex + 2] = style.dash?.gapSize ?? 0
+				vertex++
+			}
+			if (i && Math.abs(center[0] - previousX) <= MAP_SEAM_THRESHOLD)
+				for (const back of [4, 3, 2, 2, 3, 1])
+					indices[indexed++] = vertex - back
+			previousX = center[0]
 		})
-	const group = batcher.build({ canvas, materials: globeRiverMaterials })
-	group.visible = riversVisible && viewMode === "globe"
-	for (const mat of globeRiverMaterials) riverMaterials.push(mat)
-	return group
+	}
+
+	const sand: RiverStyle = { color: SAND_COLOR, dash: null }
+	for (const strand of sandy)
+		appendRibbon({
+			strand,
+			left: strand.sandLeft,
+			right: strand.sandRight,
+			pixelsOf: () => 0,
+			styleOf: () => sand,
+		})
+	const water: RiverStyle = { color: ink ?? WATER_COLOR, dash: null }
+	for (const strand of strands)
+		appendRibbon({
+			strand,
+			left: strand.halfWidths,
+			right: strand.halfWidths,
+			pixelsOf: (i) =>
+				MIN_PIXELS.min + (MIN_PIXELS.max - MIN_PIXELS.min) * strand.sizes[i],
+			styleOf: (i) => (rivers.byRegime ? riverStyle(strand.regimes[i]) : water),
+		})
+
+	const geometry = new THREE.BufferGeometry()
+	const attribute = (values: Float32Array, size: number) =>
+		new THREE.BufferAttribute(values, size)
+	geometry.setAttribute("position", attribute(positions, 3))
+	geometry.setAttribute("edge", attribute(edges, 3))
+	geometry.setAttribute("minPixels", attribute(minPixels, 1))
+	geometry.setAttribute("tint", attribute(tints, 3))
+	geometry.setAttribute("dash", attribute(dashes, 3))
+	geometry.setIndex(new THREE.BufferAttribute(indices.subarray(0, indexed), 1))
+	const material = new THREE.ShaderMaterial({
+		vertexShader: VERTEX_SHADER,
+		fragmentShader: FRAGMENT_SHADER,
+		uniforms: {
+			viewportHeight: { value: canvas.clientHeight || 1 },
+			pixelScale: { value: 1 },
+		},
+		transparent: true,
+		depthWrite: false,
+		side: THREE.DoubleSide,
+	})
+	return new THREE.Mesh(geometry, material)
 }
 
-export function buildMapRivers(
-	rivers: RiverData,
-	canvas: HTMLCanvasElement,
-	riverMaterials: LineMaterial[],
-	mapRiverMaterials: LineMaterial[],
-	centerLongitudeDeg: number,
-	projectionLatitudeDeg: number,
-	riversVisible: boolean,
-	viewMode: GenesisViewMode,
-) {
+export function buildGlobeRivers({
+	elevationVisible,
+	world,
+	...params
+}: BuildGlobeRiversParams) {
+	const index = MESH.buildRegionSpatialIndex(world.mesh)
+	const heights = new Map<RiverStrand, number[]>()
+	const lift = elevationVisible ? 0.003 : 0.0015
+	return buildRiverMesh({
+		...params,
+		heightsOf: (strand) => {
+			if (!elevationVisible) return strand.elevations
+			let ground = heights.get(strand)
+			if (!ground) {
+				const { lonDeg, latDeg } = VEC3.lonLatDeg(strand.points[0])
+				ground = groundHeights({
+					strand,
+					world,
+					start: index.nearest(lonDeg, latDeg),
+				})
+				heights.set(strand, ground)
+			}
+			return ground
+		},
+		place: ({ point: [x, y, z], elevation }) => {
+			const relief = elevationVisible
+				? elevation * TERRAIN_ELEVATION_SCALE * (elevation > 0 ? 1 : 0.3)
+				: 0
+			const radius = 1 + relief + lift
+			return [x * radius, y * radius, z * radius]
+		},
+	})
+}
+
+export function buildMapRivers({
+	centerLongitudeDeg,
+	projectionLatitudeDeg,
+	...params
+}: BuildMapRiversParams) {
 	const projection = createMapProjection(
 		centerLongitudeDeg,
 		projectionLatitudeDeg,
 	)
-	const batcher = createRiverBatcher(rivers)
-	const MAP_LON_SEAM_THRESHOLD = 2
-
-	function splitMapPoints({
-		points,
-		flows,
-		regimes,
-	}: RiverMapSegment): RiverMapSegment[] {
-		if (points.length < 2)
-			return points.length === 0 ? [] : [{ points, flows, regimes }]
-		const segments: RiverMapSegment[] = [
-			{ points: [points[0]], flows: [flows[0]], regimes: [regimes[0]] },
-		]
-		for (let i = 1; i < points.length; i++) {
-			const current = points[i]
-			const previous = points[i - 1]
-			if (Math.abs(current[0] - previous[0]) > MAP_LON_SEAM_THRESHOLD) {
-				segments.push({
-					points: [current],
-					flows: [flows[i]],
-					regimes: [regimes[i]],
-				})
-				continue
-			}
-			const last = segments[segments.length - 1]
-			last.points.push(current)
-			last.flows.push(flows[i])
-			last.regimes.push(regimes[i])
-		}
-		return segments.filter((s) => s.points.length >= 2)
-	}
-
-	for (const { points, flows, regimes } of coursesOf(rivers)) {
-		const segments = splitMapPoints({
-			points: points.map(([x, y, z]) => {
-				const { lon, lat } = projection.projectCartesian(x, y, z)
-				return [...projection.projectRadians(lon, lat, 0.003)]
-			}),
-			flows,
-			regimes,
-		})
-		for (const segment of segments)
-			batcher.append({
-				positions: segment.points,
-				flows: segment.flows,
-				regimes: segment.regimes,
-			})
-	}
-
-	const group = batcher.build({ canvas, materials: mapRiverMaterials })
-	group.visible = riversVisible && viewMode === "map"
-	for (const mat of mapRiverMaterials) riverMaterials.push(mat)
-	return group
+	return buildRiverMesh({
+		...params,
+		heightsOf: ({ elevations }) => elevations,
+		place: ({ point: [x, y, z] }) => {
+			const { lon, lat } = projection.projectCartesian(x, y, z)
+			return [...projection.projectRadians(lon, lat, MAP_HEIGHT)]
+		},
+	})
 }
-
-// sine of the arrowhead half-angle (~30°)
