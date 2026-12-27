@@ -6,6 +6,8 @@ export interface PenStyle {
 	roll: () => number
 	/** Nominal line width in glyph units. */
 	width: number
+	/** How unsteady the hand is: 1 for terrain, 0 for ruled lines. */
+	shake: number
 }
 
 export interface PenPathParams extends PenStyle {

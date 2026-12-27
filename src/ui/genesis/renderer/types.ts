@@ -29,6 +29,7 @@ import type { RiverStrand } from "@/ui/genesis/renderer/river-course/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { SettlementLook } from "@/ui/genesis/shared/settlement-styles/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
@@ -433,6 +434,7 @@ export interface GenesisScene {
 		provinceIds: Int32Array | null,
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
+		looks: readonly SettlementLook[],
 	): void
 	setEu4SettlementsVisible(visible: boolean): void
 	setInfrastructure(edges: SerializedNetwork | null): void
@@ -698,6 +700,7 @@ export interface SetTerrainIconsParams {
 	visible: boolean
 }
 export interface SetSettlementsParams {
+	looks: readonly SettlementLook[]
 	capitalProvinces: ReadonlySet<number>
 	urbanPop: Float32Array | null
 	routeEndpoints: ReadonlySet<number>
@@ -806,6 +809,10 @@ export interface ApplyLakeShoresParams {
 	occupationOverlay: Float32Array | null
 }
 
+export interface CameraPixelParams {
+	camera: THREE.Camera
+	height: number
+}
 export interface WorldPerPixelParams {
 	renderer: THREE.WebGLRenderer
 	camera: THREE.Camera

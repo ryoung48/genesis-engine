@@ -8,6 +8,7 @@ import {
 import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
 import { getMigrationRoutes } from "@/ui/genesis/shared/migration-arrival"
+import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
 import {
 	buildDistrictBorderLayer,
 	buildRealmBorderLayers,
@@ -184,13 +185,21 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 			!isEarthImportDisplay &&
 			worldForDisplay?.urbanPopulation
 		) {
+			const capitalProvinces = new Set(
+				history.query?.renderInputs.seeds ??
+					worldForDisplay.nations?.seeds ??
+					[],
+			)
 			scene.setSettlements({
 				urbanPop: worldForDisplay.urbanPopulation,
-				capitalProvinces: new Set(
-					history.query?.renderInputs.seeds ??
-						worldForDisplay.nations?.seeds ??
-						[],
-				),
+				capitalProvinces,
+				looks: SETTLEMENT_STYLES.looks({
+					world: worldForDisplay,
+					frame: history.query?.frame ?? null,
+					heritageByCulture: history.heritageByCultureId,
+					population: worldForDisplay.urbanPopulation,
+					capitals: capitalProvinces,
+				}),
 				routeEndpoints: RECORD_ROUTES.packedEndpoints(worldForDisplay.routes),
 			})
 		} else {
@@ -198,9 +207,16 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 				urbanPop: null,
 				routeEndpoints: new Set(),
 				capitalProvinces: new Set(),
+				looks: [],
 			})
 		}
-	}, [showInfrastructure, isEarthImportDisplay, worldForDisplay, history.query])
+	}, [
+		showInfrastructure,
+		isEarthImportDisplay,
+		worldForDisplay,
+		history.query,
+		history.heritageByCultureId,
+	])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
 		sceneRef.current?.setInfrastructureVisible(
@@ -278,9 +294,18 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 					: eu4GhslSettlements.provinceIds,
 				capitalProvinceIds,
 				indices,
+				worldForDisplay && realSettlement
+					? SETTLEMENT_STYLES.looks({
+							world: worldForDisplay,
+							frame: history.query?.frame ?? null,
+							heritageByCulture: history.heritageByCultureId,
+							population: realSettlement.population,
+							capitals: new Set(frameSeeds),
+						})
+					: [],
 			)
 		} else {
-			scene.setEu4Settlements(null, null, null, null, new Set(), [])
+			scene.setEu4Settlements(null, null, null, null, new Set(), [], [])
 		}
 	}, [
 		showInfrastructure,
@@ -288,6 +313,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		eu4GhslSettlements,
 		history.selectedTimeMs,
 		history.query,
+		history.heritageByCultureId,
 		worldForDisplay,
 	])
 

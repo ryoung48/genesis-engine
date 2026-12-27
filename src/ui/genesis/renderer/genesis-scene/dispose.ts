@@ -44,6 +44,7 @@ export function createDisposeController(
 		ctx.globeGroup.remove(ctx.clouds.globe)
 		ctx.mapCloudMesh?.removeFromParent()
 		ctx.clouds.dispose()
+		ctx.townClearings.dispose()
 		disposeObject3D(ctx.scene, ctx.mapGrid)
 		disposeGroup(ctx.globeGroup, ctx.globeSolarTerminator)
 		disposeGroup(ctx.scene, ctx.mapSolarTerminator)

@@ -83,6 +83,12 @@ export function createAnimationLoopController(
 				visibility,
 				rises,
 			})
+		ctx.townClearings.update({
+			groups: markers,
+			camera,
+			width: viewport.width,
+			height: viewport.height,
+		})
 		applySettlementLabelCulling({
 			group: labels,
 			isGlobe: camera === ctx.camera,

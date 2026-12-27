@@ -39,23 +39,25 @@ function wave(roll: PenStyle["roll"]): (distance: number) => number {
 		0.35 * Math.sin(distance / 3.7 + fast)
 }
 
-function wobble({ points, roll, width }: PenLineParams): PenPoint[] {
+function wobble({ points, roll, width, shake }: PenLineParams): PenPoint[] {
 	const across = wave(roll)
 	const down = wave(roll)
-	const reach = 0.7 + width * 0.22
+	const reach = shake * (0.7 + width * 0.22)
 	return points.map(([x, y], k) => [
 		x + across(k * STEP) * reach,
 		y + down(k * STEP) * reach,
 	])
 }
 
-function line({ context, points, roll, width }: PenLineParams): void {
-	const drawn = wobble({ context, points, roll, width })
+function line(params: PenLineParams): void {
+	const { context, roll, width, shake } = params
+	const drawn = wobble(params)
 	const pressure = wave(roll)
 	const last = drawn.length - 1
 	for (let k = 0; k < last; k++) {
 		const taper = Math.min(1, 0.45 + (4 * Math.min(k, last - k)) / last)
-		context.lineWidth = width * taper * (0.85 + 0.4 * pressure(k * STEP * 0.6))
+		const press = taper * (0.85 + 0.4 * pressure(k * STEP * 0.6))
+		context.lineWidth = width * (1 + shake * (press - 1))
 		context.beginPath()
 		context.moveTo(...drawn[k])
 		context.lineTo(...drawn[k + 1])
@@ -122,6 +124,7 @@ function shade({ path, shading, ...style }: ShadeParams): void {
 			line({
 				context,
 				roll,
+				shake: style.shake,
 				width: width * (0.75 - 0.4 * depth),
 				points: Array.from(
 					{ length: steps + 1 },
