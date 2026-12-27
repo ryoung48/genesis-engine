@@ -436,8 +436,10 @@ function scatter({ world, region, copy }: ScatterParams): ScatteredPoint {
 			adjOffset[region] +
 				(Math.floor((turn + copy / MOST_PER_REGION) * neighbors) % neighbors)
 		]
-	const reach =
-		SCATTER_REACH * HASH.unit({ seed: 0, channel: REACH_CHANNEL, salt: id })
+	// A clump is as wide as a region, so beside water it stays in the middle of its own
+	const reach = world.isLand[neighbor]
+		? SCATTER_REACH * HASH.unit({ seed: 0, channel: REACH_CHANNEL, salt: id })
+		: 0
 	const mix = (values: Float32Array, a: number, b: number) =>
 		values[a] + (values[b] - values[a]) * reach
 	const at = (axis: number) =>
