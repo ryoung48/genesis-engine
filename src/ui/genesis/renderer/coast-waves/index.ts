@@ -11,11 +11,14 @@ import type {
 	WavePixelParams,
 } from "@/ui/genesis/renderer/coast-waves/types"
 import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
+import { TOWN_CLEARINGS } from "@/ui/genesis/renderer/town-clearings"
 import { TRIANGLE_VALUES } from "@/ui/genesis/renderer/triangle-values"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 const ATTRIBUTE = "shoreDistance"
 const FAR = 1000
+/** Room between a stroke and a town. */
+const TOWN_GAP_PX = 2
 // Radians; wider than the band of waves on a small window showing the whole world
 const MAX_REACH = 0.3
 
@@ -38,6 +41,8 @@ const FRAGMENT_DECLARATIONS = `
 varying float vShoreDistance;
 uniform float uWavePixel;
 uniform mat3 uWaveFrame;
+uniform vec2 uWaveScreen;
+${TOWN_CLEARINGS.glsl}
 float waveHash(float row, float cell, float salt) {
 	vec3 p = fract(vec3(row, cell, salt) * vec3(0.1031, 0.1030, 0.0973));
 	p += dot(p, p.yxz + 33.33);
@@ -68,6 +73,7 @@ float coastWaves(vec2 page, float convergence) {
 	body *= 1.0 - smoothstep(0.7 * reach, reach, vShoreDistance);
 	float width = ${glsl(style.widthPx)} * px * body * (0.75 + 0.5 * waveHash(row, cell, 9.0));
 	float coverage = clamp((0.5 * width - abs(page.y - line)) / aa + 0.5, 0.0, 1.0);
+	if (uWaveScreen.x > 0.0 && townDistance(gl_FragCoord.xy * uWaveScreen) < ${glsl(TOWN_GAP_PX)}) return 0.0;
 	return ${glsl(style.ink)} * coverage * min(1.0, width / aa);
 }
 vec3 withMapCoastWaves(vec3 color, vec2 position) {
@@ -162,6 +168,8 @@ function uniforms(material: THREE.Material): CoastWaveUniforms {
 	material.userData.coastWaves ??= {
 		pixel: { value: 0 },
 		frame: { value: new THREE.Matrix3() },
+		towns: { value: null },
+		screen: { value: new THREE.Vector2() },
 	}
 	return material.userData.coastWaves
 }
@@ -206,9 +214,10 @@ function setVisible({
 	world,
 	worldPerRadian,
 	visible,
+	clearings,
 }: SetCoastWavesVisibleParams): void {
 	if (Array.isArray(mesh.material)) return
-	const { pixel, frame } = uniforms(mesh.material)
+	const { pixel, frame, towns, screen } = uniforms(mesh.material)
 	const flat = mesh.geometry.hasAttribute("lonLat")
 	pixel.value = 0
 	if (visible && !mesh.geometry.hasAttribute(ATTRIBUTE))
@@ -218,6 +227,13 @@ function setVisible({
 		object.onBeforeRender = (renderer, _scene, camera) => {
 			if (!visible) return
 			pixel.value = wavePixel({ renderer, camera, worldPerRadian })
+			towns.value = clearings.clearField.value
+			if (renderer.getRenderTarget()) screen.value.set(0, 0)
+			else
+				screen.value.set(
+					1 / renderer.domElement.width,
+					1 / renderer.domElement.height,
+				)
 			if (!flat) levelStrokes({ frame: frame.value, object, camera })
 		}
 	})

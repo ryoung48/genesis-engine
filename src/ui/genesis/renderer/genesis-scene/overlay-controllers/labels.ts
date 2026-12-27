@@ -114,7 +114,9 @@ export function createLabelsController(
 	// create-genesis-scene.ts's updateOverlayVisibility/dispose still read
 	// their own copy, unaffected.
 	const nationLabelPools = createNationLabelPools(deps.requestRender)
-	const heraldryOverlay = HERALDRY_OVERLAY.create()
+	const heraldryOverlay = HERALDRY_OVERLAY.create({
+		requestRender: deps.requestRender,
+	})
 	const sigilOverlay = SIGIL_OVERLAY.create()
 	const nationScriptPools = createNationScriptPools()
 	const settlementLabelPools = createNationLabelPools(deps.requestRender)
@@ -668,6 +670,7 @@ export function createLabelsController(
 		setReligionNames,
 		setSettlementLabels,
 		setEarthHistoryLabelPartitions,
+		finishHeraldry: heraldryOverlay.finish,
 		disposePools,
 	}
 }

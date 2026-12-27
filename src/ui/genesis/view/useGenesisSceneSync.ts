@@ -7,6 +7,7 @@ import {
 import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
 import { getMigrationRoutes } from "@/ui/genesis/shared/migration-arrival"
+import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
 import {
 	buildDistrictBorderLayer,
 	buildRealmBorderLayers,
@@ -256,9 +257,18 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 					: eu4GhslSettlements.provinceIds,
 				capitalProvinceIds,
 				indices,
+				worldForDisplay && realSettlement
+					? SETTLEMENT_STYLES.looks({
+							world: worldForDisplay,
+							frame: history.query?.frame ?? null,
+							heritageByCulture: history.heritageByCultureId,
+							population: realSettlement.population,
+							capitals: new Set(frameSeeds),
+						})
+					: [],
 			)
 		} else {
-			scene.setEu4Settlements(null, null, null, null, new Set(), [])
+			scene.setEu4Settlements(null, null, null, null, new Set(), [], [])
 		}
 	}, [
 		showInfrastructure,
@@ -266,6 +276,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		eu4GhslSettlements,
 		history.selectedTimeMs,
 		history.query,
+		history.heritageByCultureId,
 		worldForDisplay,
 	])
 

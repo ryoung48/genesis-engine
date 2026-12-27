@@ -26,9 +26,12 @@ const EXTRA_COPY_SPACINGS = 1.6
 const CLUMP_REACH = 0.35
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
-/** Volcanoes settle first, then ranges, then everything else. */
-const VOLCANO_PRIORITY = 6
-const RANGE_PRIORITY = 2
+/** Volcanoes settle first, then ranges, then dried lakes and marshes, then everything else. */
+const VOLCANO_PRIORITY = 8
+const RANGE_PRIORITY = 4
+const MARSH_PRIORITY = 1
+/** Dried lakes are small places, which the sand around them would fill first. */
+const DRIED_LAKE_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
@@ -42,6 +45,14 @@ function isRange(kind: number): boolean {
 
 function isVolcano(kind: number): boolean {
 	return TERRAIN_ICONS.kinds[kind] === "volcano"
+}
+
+function isDriedLake(kind: number): boolean {
+	return TERRAIN_ICONS.kinds[kind] === "cracks"
+}
+
+function isMarsh(kind: number): boolean {
+	return TERRAIN_ICONS.kinds[kind] === "marsh"
 }
 
 function isRelief(kind: number): boolean {
@@ -61,7 +72,9 @@ function inkStrength(scale: number): number {
 function headStart({ sites, i }: HeadStartParams): number {
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
-	return GROVE_PRIORITY * sites.group[i]
+	if (isDriedLake(sites.kind[i])) return DRIED_LAKE_PRIORITY
+	const grove = GROVE_PRIORITY * sites.group[i]
+	return isMarsh(sites.kind[i]) ? MARSH_PRIORITY + grove : grove
 }
 
 function drawOrder(sites: TerrainIconSites): Int32Array {
@@ -112,19 +125,22 @@ function* arrange({
 			.sort((a, b) => positions[3 * a + upAxis] - positions[3 * b + upAxis])
 		const anchor = new Float32Array(drawn.length * 3)
 		const tile = new Float32Array(drawn.length * 2)
-		const icon = new Float32Array(drawn.length * 3)
+		const icon = new Float32Array(drawn.length * 4)
 		drawn.forEach((i, k) => {
 			const salt = sites.id[i]
 			const kind = sites.kind[i]
 			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
 			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
-			tile.set(
-				TERRAIN_GLYPHS.tile({ kind, group: sites.group[i], pick }),
-				2 * k,
-			)
+			const group = sites.group[i]
+			tile.set(TERRAIN_GLYPHS.tile({ kind, group, pick }), 2 * k)
 			icon.set(
-				[widthOf(i), fits[i], isRelief(kind) ? inkStrength(sites.scale[i]) : 1],
-				3 * k,
+				[
+					widthOf(i),
+					fits[i],
+					isRelief(kind) ? inkStrength(sites.scale[i]) : 1,
+					TERRAIN_GLYPHS.reach({ kind, group }),
+				],
+				4 * k,
 			)
 		})
 		return { above, regionSpacing, anchor, tile, icon }

@@ -91,6 +91,8 @@ export function buildTerrainMesh(
 		shader.uniforms.uPaperStyle = paperStyle
 		shader.uniforms.uWavePixel = waves.pixel
 		shader.uniforms.uWaveFrame = waves.frame
+		shader.uniforms.uWaveScreen = waves.screen
+		shader.uniforms.clearField = waves.towns
 		// Normals now come from the geometry's own (properly smoothed)
 		// "normal" attribute — no need to fake one from raw position here.
 		shader.vertexShader = shader.vertexShader.replace(
@@ -291,6 +293,8 @@ export function buildMapMesh(
 	const waves = COAST_WAVES.uniforms(material)
 	material.uniforms.uWavePixel = waves.pixel
 	material.uniforms.uWaveFrame = waves.frame
+	material.uniforms.uWaveScreen = waves.screen
+	material.uniforms.clearField = waves.towns
 
 	CONTOURS.attach({
 		material,

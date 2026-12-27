@@ -44,19 +44,12 @@ function aspect(shape: HeraldryShape): number {
 	return TEXTURE_WIDTH / textureHeight(shape)
 }
 
-function render({
-	width,
-	shape,
-	field,
-	paint,
-}: ShieldRenderParams): HTMLCanvasElement | null {
+function render({ ctx, width, shape, field, paint }: ShieldRenderParams): void {
 	const { extent, outline } = SHAPES[shape]
 	const height = textureHeight(shape)
-	const canvas = document.createElement("canvas")
+	const { canvas } = ctx
 	canvas.width = width
 	canvas.height = Math.round(width / aspect(shape))
-	const ctx = canvas.getContext("2d")
-	if (!ctx) return null
 	ctx.scale(canvas.width / TEXTURE_WIDTH, canvas.height / height)
 	ctx.translate(BORDER_WIDTH / 2, BORDER_WIDTH / 2)
 	const path = outline()
@@ -69,7 +62,6 @@ function render({
 	ctx.strokeStyle = "#000000"
 	ctx.lineWidth = BORDER_WIDTH
 	ctx.stroke(path)
-	return canvas
 }
 
 export const HERALDRY_SHIELD = {

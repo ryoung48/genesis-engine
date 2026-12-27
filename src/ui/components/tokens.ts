@@ -115,7 +115,7 @@ export const uiTerrainIcons = {
 	sizePx: {
 		mountain: 17,
 		snowPeak: 17,
-		volcano: 14,
+		volcano: 15,
 		hill: 15,
 		dune: 26,
 		stipple: 2.2,
@@ -134,14 +134,23 @@ export const uiTerrainIcons = {
 		tundra: 4.6,
 		scrub: 4.4,
 		cactus: 7,
+		cracks: 5,
+		marsh: 7,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
 	groveWidth: 4,
 	/** Ground cover is drawn in patches this many marks wide. */
-	patchWidth: { grass: 12, tundra: 12, scrub: 12, stipple: 28 },
+	patchWidth: {
+		grass: 12,
+		tundra: 12,
+		scrub: 12,
+		stipple: 28,
+		cracks: 6,
+		marsh: 7,
+	},
 	spacingPx: {
 		mountain: 5.2,
-		volcano: 7,
+		volcano: 9,
 		hill: 10,
 		dune: 14,
 		open: 13,
@@ -149,6 +158,8 @@ export const uiTerrainIcons = {
 	},
 	/** Spacing of grass, shrub and sand patches; close enough that large ones run together. */
 	patchSpacingPx: { single: 9, few: 16, grove: 25 },
+	cracksSpacingPx: { single: 7, few: 11, grove: 16 },
+	marshSpacingPx: { single: 7, few: 12, grove: 18 },
 	/** Spacing in forest and woodland by group; single trees only fill coasts too narrow for a grove. */
 	woodSpacingPx: { single: 8, few: 9.5, grove: 11 },
 	/** Icons scattered inside one mesh region, so close-up forests and ranges stay packed. */
@@ -161,9 +172,11 @@ export const uiTerrainIcons = {
 		woodland: 3,
 		open: 2,
 		bare: 2,
+		cracks: 2,
+		marsh: 3,
 	},
 	reliefScale: [0.68, 1.75],
-	volcanoScale: [0.9, 1.2],
+	volcanoScale: [1.05, 1.4],
 	plantScale: [0.9, 1.15],
 	tilePx: 160,
 	tileMargin: 6,
@@ -205,6 +218,7 @@ export const uiSettlementMarkers = {
 	},
 	lineWidth: 8,
 	wallWidth: 6,
+	tilePx: 128,
 } as const
 
 export const uiParchment = {
@@ -226,12 +240,23 @@ export const uiParchment = {
 	track: "#8f5a30",
 	seaRoute: "#35444d",
 	settlement: {
-		ink: "#2c1c12",
-		roof: "#74402a",
-		tilePx: 128,
-		/** Line and paper edge widths in hundredths of the icon. */
-		lineWidth: 4.5,
-		haloWidth: 13,
+		/** Drawn like the terrain icons: brown ink with the map's paper showing through. */
+		ink: "#2f1e14",
+		paper: "#c4b79c",
+		roof: "#b3a283",
+		/** How much of the map the paper hides; the rest shows through. */
+		cover: 0.6,
+		/** Each icon is drawn again for every size, because shrinking one drawing blurs its lines. */
+		sizesPx: [256, 128, 64, 32, 16],
+		/** Lines are never thinner than this many pixels, nor thicker than `thickest` hundredths of the icon. */
+		thinnestPx: 1.6,
+		thickest: 6.5,
+		/** Buildings are drawn with a steadier hand than the terrain. */
+		shake: 0.25,
+		/** Icons grow by up to `most` between these zooms. */
+		growth: { from: 10, to: 40, most: 2.1 },
+		/** Line width in hundredths of the icon. */
+		lineWidth: 3.2,
 		/** Size against the plain dots, which are too small to hold a drawing. */
 		scale: { town: 2.5, capital: 2.5 },
 		// Size of a location's drawing against its plain marker.

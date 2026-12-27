@@ -43,6 +43,4 @@ export interface MarkerObjectParams {
 export interface CullMarkersParams
 	extends Omit<SettlementMarkerCullingParams, "group"> {
 	group: LocationMarkerGroup | null
-	// Pixels of the drawn picture for each one on screen; more than 1 for an exported map.
-	pixelRatio: number
 }

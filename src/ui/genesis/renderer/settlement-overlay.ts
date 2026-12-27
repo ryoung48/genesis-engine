@@ -30,6 +30,7 @@ function textureFor(isCapital: boolean): THREE.CanvasTexture {
 			kind: isCapital ? "capital" : "town",
 			walled: false,
 			sacred: false,
+			style: "gabled",
 		},
 		parchment: false,
 	})

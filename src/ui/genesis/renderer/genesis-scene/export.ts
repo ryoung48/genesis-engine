@@ -17,6 +17,7 @@ import {
 } from "@/ui/genesis/renderer/nation-label-overlay/settlement-labels"
 import {
 	applySettlementLabelCulling,
+	applySettlementMarkerCollisionCulling,
 	createSettlementFrustum,
 } from "@/ui/genesis/renderer/nation-label-overlay/settlement-marker-collision"
 import {
@@ -30,6 +31,7 @@ export interface ExportControllerDeps {
 	requestRender: () => void
 	setMapCenterLongitude: (longitudeDeg: number) => void
 	buildMapTerrainIcons: () => Promise<void>
+	finishHeraldry: () => Promise<void>
 	mapExportDependencies: MapExportDependencies
 }
 
@@ -160,11 +162,49 @@ export function createExportController(
 		]
 	}
 
+	/** Shows the towns that a window as wide as the current one would show on the whole map, however far in the view is zoomed. */
+	function chooseTowns(camera: THREE.OrthographicCamera) {
+		const width = ctx.canvas.clientWidth
+		const height = width / 2
+		const viewport = {
+			camera,
+			frustum: createSettlementFrustum(camera),
+			width,
+			height,
+		}
+		const visibility = new Map<string, boolean>()
+		const rises = new Map<string, number>()
+		LOCATION_MARKERS.cull({
+			group: ctx.mapSettlements,
+			viewport,
+			visibility,
+			rises,
+		})
+		applySettlementMarkerCollisionCulling({
+			group: ctx.mapEu4Settlements,
+			viewport,
+			visibility,
+			rises,
+		})
+		applySettlementLabelCulling({
+			group: ctx.mapSettlementLabels,
+			isGlobe: false,
+			visibility,
+			rises,
+		})
+		ctx.townClearings.update({
+			groups: [ctx.mapSettlements, ctx.mapEu4Settlements],
+			camera,
+			width,
+			height,
+		})
+	}
+
 	async function exportMapPng(options: MapExportOptions): Promise<Blob> {
 		if (!ctx.currentWorld || !ctx.mapMesh) {
 			throw new Error("Cannot export map before a world is loaded")
 		}
-		await deps.buildMapTerrainIcons()
+		await Promise.all([deps.buildMapTerrainIcons(), deps.finishHeraldry()])
 		const width = Math.max(1, Math.floor(options.width))
 		const height = Math.max(1, Math.floor(width / 2))
 		const previousCenterLongitude = ctx.currentMapCenterLongitudeDeg
@@ -190,25 +230,10 @@ export function createExportController(
 			(() => new Promise<void>((resolve) => window.setTimeout(resolve, 0)))
 		ctx.mapExportActive = true
 		try {
-			const frustum = createSettlementFrustum(exportCamera)
-			const visibility = new Map<string, boolean>()
-			const rises = new Map<string, number>()
-			LOCATION_MARKERS.cull({
-				group: ctx.mapSettlements,
-				viewport: { camera: exportCamera, frustum, width, height },
-				visibility,
-				rises,
-				pixelRatio: height / Math.max(1, ctx.canvas.clientHeight),
-			})
-			applySettlementLabelCulling({
-				group: ctx.mapSettlementLabels,
-				isGlobe: false,
-				visibility,
-				rises,
-			})
+			chooseTowns(exportCamera)
 			const labels = settlementLabelsInView({
 				group: ctx.mapSettlementLabels,
-				frustum,
+				frustum: createSettlementFrustum(exportCamera),
 			})
 			if (labels.length > 0) {
 				const textureQueue = (ctx.pendingSettlementScriptTextureQueue ??=

@@ -1,6 +1,8 @@
 import { PASTA } from "@/model/climate/classification/pasta"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
+import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
+import { LAKES } from "@/model/geography/terrain/lakes"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons } from "@/ui/components/tokens"
@@ -8,6 +10,7 @@ import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
 import type {
 	ClearingPattern,
 	ClimatePlants,
+	DistancesParams,
 	GroupAtParams,
 	IconAtParams,
 	IconCover,
@@ -47,6 +50,8 @@ const KINDS: readonly TerrainIconKind[] = [
 	"tundra",
 	"scrub",
 	"cactus",
+	"cracks",
+	"marsh",
 ]
 
 const JUNGLE: ClimatePlants = {
@@ -260,10 +265,24 @@ const PALM_OASIS_CLIMATES: ReadonlySet<string> = new Set([
 	"Aha",
 	"Ahh",
 ])
+const PAN_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("salt_pans")
 const DUNE_TOPOGRAPHY = EU5_TOPOGRAPHY_CATEGORIES.indexOf("dune_wasteland")
+const WETLAND_TOPOGRAPHY: ReadonlySet<number> = new Set([
+	EU5_TOPOGRAPHY_CATEGORIES.indexOf("wetlands"),
+	EU5_TOPOGRAPHY_CATEGORIES.indexOf("wetlands_wasteland"),
+])
+const WATERSIDE_WETLANDS: ReadonlySet<number> = new Set([
+	WETLANDS.code.floodplain,
+	WETLANDS.code.mangrove,
+	WETLANDS.code.coastalSaltMarsh,
+	WETLANDS.code.inlandSaltMarsh,
+])
+const WATERSIDE_SHARE = 0.15
+const WOODED_MARSH_SHARE = 0.5
 const NO_OASIS = OASES.kinds.indexOf("none")
 const PLANT_CHANNEL = 1
 const HILL_CHANNEL = 2
+const MARSH_CHANNEL = 5
 const TURN_CHANNEL = 6
 const REACH_CHANNEL = 7
 /** Just under half way to the neighbour, so an icon stays inside its own region. */
@@ -281,7 +300,7 @@ const DRIFTS: ClearingPattern["waves"] = [
 ]
 /** Waves that part the icons, as frequency and strength; places below `level` stay clear. */
 const CLEARINGS: Record<
-	Exclude<IconCover, "mountain" | "volcano" | "hill">,
+	Exclude<IconCover, "mountain" | "volcano" | "hill" | "cracks" | "marsh">,
 	ClearingPattern
 > = {
 	forest: {
@@ -317,13 +336,15 @@ const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"tundra",
 	"scrub",
 	"stipple",
+	"cracks",
+	"marsh",
 ])
 const PATCH_SHARES = { single: 0.1, few: 0.25 }
 const PLANT_GROUPS: readonly PlantGroup[] = ["single", "few", "grove"]
 const GROUP_CHANNEL = 9
 const LONE_SHARE = 0.4
 const SMALL_GROVE_SHARE = 0.25
-const FAR_FROM_SEA = 16
+const FARTHEST = 16
 /** Single trees fill only this strip, or they would crowd out the groves. */
 const SHORE_REGIONS = 2
 const WOODED_COVERS: ReadonlySet<IconCover> = new Set(["forest", "woodland"])
@@ -338,6 +359,30 @@ function hasDunes({
 }: Pick<IconAtParams, "world" | "region">): boolean {
 	if (world.youngKind) return world.youngKind[region] === ROCKS.youngCode.erg
 	return world.eu5Topography?.[region] === DUNE_TOPOGRAPHY
+}
+
+function isDriedLake({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	return (
+		world.lakeKind[region] === LAKES.kindCode.pan ||
+		world.eu5Topography?.[region] === PAN_TOPOGRAPHY
+	)
+}
+
+function isMarsh({
+	world,
+	region,
+}: Pick<IconAtParams, "world" | "region">): boolean {
+	const { topography, eu5Topography, wetland } = world
+	if (topography[region] === CLASSIFICATION.topoMarsh) return true
+	if (wetland)
+		return (
+			WATERSIDE_WETLANDS.has(wetland.kind[region]) &&
+			wetland.share[region] >= WATERSIDE_SHARE
+		)
+	return eu5Topography ? WETLAND_TOPOGRAPHY.has(eu5Topography[region]) : false
 }
 
 function iconAt({
@@ -357,6 +402,16 @@ function iconAt({
 	const oasis = world.oasis?.[region] ?? NO_OASIS
 	if (oasis !== NO_OASIS && PALM_OASIS_CLIMATES.has(climate))
 		return { kind: "palm", cover: "woodland" }
+	if (isDriedLake({ world, region })) return { kind: "cracks", cover: "cracks" }
+	const plants = CLIMATE_PLANTS[climate]
+	const wooded = plants !== null && WOODED_COVERS.has(plants.cover)
+	if (
+		isMarsh({ world, region }) &&
+		(!wooded ||
+			HASH.unit({ seed: 0, channel: MARSH_CHANNEL, salt: region }) <
+				WOODED_MARSH_SHARE)
+	)
+		return { kind: "marsh", cover: "marsh" }
 	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
 	if (
 		topography === CLASSIFICATION.topoHill &&
@@ -364,7 +419,6 @@ function iconAt({
 			FOREST_HILL_SHARE
 	)
 		return { kind: "hill", cover: "hill" }
-	const plants = CLIMATE_PLANTS[climate]
 	if (!plants) return null
 	const mixed =
 		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) <
@@ -488,25 +542,26 @@ function groupAt({ kind, cover, copy, id }: GroupAtParams): PlantGroup {
 }
 
 function spacingFor({ kind, cover, group }: SpacingParams): number {
+	if (cover === "cracks") return uiTerrainIcons.cracksSpacingPx[group]
+	if (cover === "marsh") return uiTerrainIcons.marshSpacingPx[group]
 	if (PATCH_KINDS.has(kind)) return uiTerrainIcons.patchSpacingPx[group]
 	if (cover === "forest" || cover === "woodland")
 		return uiTerrainIcons.woodSpacingPx[group]
 	return uiTerrainIcons.spacingPx[cover]
 }
 
-/** Regions to the sea, counted up to FAR_FROM_SEA. */
-function seaDistances({
+function distances({
 	mesh: { numRegions, adjOffset, adjList },
-	isLand,
-}: Pick<IconAtParams["world"], "mesh" | "isLand">): Uint8Array {
-	const distance = new Uint8Array(numRegions).fill(FAR_FROM_SEA)
-	let edge = Array.from(distance.keys()).filter((region) => !isLand[region])
+	isSource,
+}: DistancesParams): Uint8Array {
+	const distance = new Uint8Array(numRegions).fill(FARTHEST)
+	let edge = Array.from(distance.keys()).filter(isSource)
 	for (const region of edge) distance[region] = 0
-	for (let step = 1; step < FAR_FROM_SEA; step++) {
+	for (let step = 1; step < FARTHEST; step++) {
 		const next: number[] = []
 		for (const region of edge)
 			for (let k = adjOffset[region]; k < adjOffset[region + 1]; k++)
-				if (distance[adjList[k]] === FAR_FROM_SEA) {
+				if (distance[adjList[k]] === FARTHEST) {
 					distance[adjList[k]] = step
 					next.push(adjList[k])
 				}
@@ -518,6 +573,7 @@ function seaDistances({
 /** Copies out only what the icons need, so the rest of the world is never sent to the worker. */
 function source({ world, observed }: SourceParams): TerrainIconSource {
 	const { numRegions, r_xyz, adjOffset, adjList } = world.mesh
+	const { groundwater } = world
 	return {
 		observed,
 		world: {
@@ -530,7 +586,11 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 			youngKind: world.youngKind,
 			eu5Topography: world.eu5Topography,
 			volcanism: { volcanoes: world.volcanism.volcanoes },
-			oasis: world.groundwater?.oasis ?? null,
+			oasis: groundwater?.oasis ?? null,
+			wetland: groundwater
+				? { share: groundwater.wetlandShare, kind: groundwater.wetlandKind }
+				: null,
+			lakeKind: world.rivers.lakeKind,
 		},
 	}
 }
@@ -543,7 +603,8 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	const kind: number[] = []
 	const group: number[] = []
 	const seaDistance: number[] = []
-	const toSea = seaDistances(world)
+	const { mesh, isLand } = world
+	const toSea = distances({ mesh, isSource: (region) => !isLand[region] })
 	const peakHeight = peakHeights(world)
 	const volcanoes = new Set(world.volcanism.volcanoes)
 	const spacingPx: number[] = []
@@ -565,6 +626,8 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 				icon.cover !== "mountain" &&
 				icon.cover !== "volcano" &&
 				icon.cover !== "hill" &&
+				icon.cover !== "cracks" &&
+				icon.cover !== "marsh" &&
 				inClearing({ xyz: point.xyz, pattern: CLEARINGS[icon.cover] })
 			)
 				continue
@@ -577,9 +640,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 			copies.push(loner ? 0 : copy)
 			scale.push(size)
 			group.push(relief ? 0 : PLANT_GROUPS.indexOf(plants))
-			seaDistance.push(
-				toSea[region] === FAR_FROM_SEA ? Infinity : toSea[region],
-			)
+			seaDistance.push(toSea[region] === FARTHEST ? Infinity : toSea[region])
 			kind.push(KINDS.indexOf(icon.kind))
 			spacingPx.push(spacingFor({ ...icon, group: plants }) * size)
 			xyz.push(...point.xyz)
