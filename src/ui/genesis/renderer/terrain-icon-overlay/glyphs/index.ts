@@ -60,7 +60,7 @@ const PATCH_GAP = {
 	tundra: 1,
 	scrub: 1.05,
 	stipple: 1.5,
-	marsh: 1.15,
+	marsh: 1,
 }
 const PATCH_TRIES = 1200
 const CLIFF: Shading = {
@@ -74,12 +74,6 @@ const SLIP_FACE: Shading = {
 	from: [0.4, 0],
 	to: [0.6, 1],
 	lines: { slope: 0.7, gap: 2.2 },
-}
-const ROUNDED: Shading = {
-	tone: 0.55,
-	from: [0.7, 0],
-	to: [0.35, 1.1],
-	lines: { slope: 0.8, gap: 2 },
 }
 const CROWN: Shading = {
 	tone: 0.55,
@@ -116,10 +110,6 @@ function peak({ ridge, face }: PeakParams): Glyph {
 
 function snowPeak({ ridge, face, cap }: SnowPeakParams): Glyph {
 	return [silhouette(`${ridge}Z`), shadow(face, CLIFF), line(cap), line(ridge)]
-}
-
-function hump({ ridge, face }: PeakParams): GlyphPart[] {
-	return [silhouette(`${ridge}Z`), shadow(face, ROUNDED), line(ridge)]
 }
 
 /** A low cone that steepens to an open crater, under a thread of smoke. */
@@ -240,30 +230,12 @@ const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
 		volcano("M51 42Q50 33 59 30Q68 27 67 17"),
 	],
 	hill: [
-		hump({
-			ridge: "M5 78Q12 58 26 46Q44 32 62 42Q80 54 95 78",
-			face: "M50 37Q58 38 62 42Q80 54 95 78L60 78Q66 56 50 37Z",
-		}),
+		[line("M4 64Q24 36 52 58M40 50Q64 34 97 62M26 76Q46 60 74 76")],
 		[
-			...hump({
-				ridge: "M38 68Q46 38 64 34Q84 38 97 72",
-				face: "M66 34Q84 38 97 72L74 72Q78 50 66 34Z",
-			}),
-			...hump({
-				ridge: "M3 80Q10 54 32 48Q56 50 70 80",
-				face: "M36 48Q56 50 70 80L45 80Q50 62 36 48Z",
-			}),
+			line("M10 72Q34 44 66 66M50 56Q70 42 94 66"),
+			line("M48 53L56 62M78 51L85 60"),
 		],
-		[
-			...hump({
-				ridge: "M4 70Q12 44 30 40Q50 44 60 70",
-				face: "M33 40Q50 44 60 70L42 70Q44 52 33 40Z",
-			}),
-			...hump({
-				ridge: "M28 81Q38 52 60 47Q84 50 98 81",
-				face: "M64 47Q84 50 98 81L71 81Q77 62 64 47Z",
-			}),
-		],
+		[line("M4 70Q28 48 54 68M34 54Q58 38 84 56M54 72Q74 56 98 72")],
 	],
 	dune: [
 		[

@@ -42,7 +42,8 @@ function build(world: TerrainIconWorld) {
 	return [...sites.id].map((id, i) => ({
 		region: Math.floor(id / ICONS_PER_REGION),
 		kind: TERRAIN_ICONS.kinds[sites.kind[i]],
-		scale: sites.scale[i],
+		group: TERRAIN_ICONS.groups[sites.group[i]],
+		edgeDistance: sites.edgeDistance[i],
 	}))
 }
 
@@ -63,8 +64,8 @@ describe("terrain icon kinds", () => {
 			pastaClimate: new Uint8Array(COUNT).fill(FOREST),
 		})
 		expect(open.size).toBe(COUNT)
-		expect(wooded.size).toBeGreaterThan(0.4 * COUNT)
-		expect(wooded.size).toBeLessThan(0.6 * COUNT)
+		expect(wooded.size).toBeGreaterThan(0.7 * COUNT)
+		expect(wooded.size).toBeLessThan(0.9 * COUNT)
 	})
 
 	it("needs less wet land along rivers than elsewhere", () => {
@@ -89,18 +90,23 @@ describe("terrain icon kinds", () => {
 		expect([...marshRegions({ ...ring(), eu5Topography })]).toEqual([7])
 	})
 
-	it("draws more and larger hills beside the mountains", () => {
-		const topography = new Uint8Array(COUNT).fill(CLASSIFICATION.topoHill)
-		for (let r = 0; r < COUNT / 2; r += 5)
-			topography[r] = CLASSIFICATION.topoMountain
-		const hills = build({ ...ring(), topography }).filter(
-			({ kind }) => kind === "hill",
+	it("keeps large marsh patches away from the edge of the wetland", () => {
+		const topography = new Uint8Array(COUNT)
+		topography.fill(CLASSIFICATION.topoMarsh, 100, 200)
+		const marsh = build({ ...ring(), topography }).filter(
+			({ kind }) => kind === "marsh",
 		)
-		const near = hills.filter(({ region }) => region < COUNT / 2)
-		const far = hills.filter(({ region }) => region > COUNT / 2 + 20)
-		const mean = (list: typeof hills) =>
-			list.reduce((sum, { scale }) => sum + scale, 0) / list.length
-		expect(near.length).toBeGreaterThan(1.5 * far.length)
-		expect(mean(near)).toBeGreaterThan(mean(far) + 0.1)
+		const large = marsh.filter(({ group }) => group === "grove")
+		expect(large.length).toBeGreaterThan(0)
+		expect(large.every(({ region }) => region >= 103 && region <= 196)).toBe(
+			true,
+		)
+		expect(
+			marsh.every(
+				({ region, edgeDistance }) =>
+					edgeDistance === Math.min(region - 99, 200 - region, 16) ||
+					edgeDistance === Infinity,
+			),
+		).toBe(true)
 	})
 })

@@ -17,9 +17,9 @@ The same switch draws short, slightly wavy pen strokes on the sea along every oc
 1. An active volcano: a smoking cone (see [Volcanoes](#volcanoes)).
 2. Mountain topography: a mountain, or a snowy peak in tundra, cold barren and ice climates.
 3. An oasis in a warm or hot desert or semidesert: a palm.
-4. Marsh: reeds over short water lines (see [Marshes](#marshes)). In forest and woodland climates half of the marsh regions keep their trees.
+4. Marsh: reeds over short water lines (see [Marshes](#marshes)). In forest and woodland climates a fifth of the marsh regions keep their trees.
 5. Dune sand: a dune. Procedural worlds read the young-sediment layer (kind erg); Earth reads the `dune_wasteland` topography category.
-6. Hill topography: a hill on 75% of regions within two regions of a mountain and on 25% elsewhere, otherwise the plant for the climate.
+6. Hill topography: a hill on 35% of regions, otherwise the plant for the climate.
 7. The plant for the Pasta climate, with a second plant on 25% of regions (18% in open country).
 
 | Pasta climates | Main plant | Mixed in | Cover |
@@ -52,7 +52,7 @@ Earth imports use the observed Pasta climate, except in a map mode that offers m
 
 Grass, tundra shrubs, scrub and sand speckles are drawn as patches: one icon is a ragged patch of small tufts, humps or dots that thins toward its edge, in three sizes. They use a fainter ink than trees. Large patches stand close enough to run together into meadows and dotted drifts, and the trees of open country stand in clumps among them.
 
-A region holds up to three icons of its kind (`perRegion`), scattered toward its neighbours, so ranges and forests stay full close up. Each icon also gets its own size. A mountain's size follows its place among all mountain regions, half by elevation and half by how far it rises above its surroundings, with a little chance mixed in. So the tallest peaks run along the crest of a range and small ones trail off as foothills, and a lower range still has a visible crest. Hills are small rounded humps, largest against the mountains and shrinking over the next five regions, so ranges fade out into the plains.
+A region holds up to three icons of its kind (`perRegion`), scattered toward its neighbours, so ranges and forests stay full close up. Each icon also gets its own size. A mountain's size follows its place among all mountain regions, half by elevation and half by how far it rises above its surroundings, with a little chance mixed in. So the tallest peaks run along the crest of a range and small ones trail off as foothills, and a lower range still has a visible crest.
 
 One plant icon can show a single plant, a clump of two to four, or a grove of four to ten. Forests are mostly groves with some clumps between them, woodland is clumps, and trees in open country are clumps and single plants. A clump or grove waits until it fits on its side of the coast; single trees fill the two regions next to the sea. Forest groves stand close enough to merge into large masses. Clearings come from a wave pattern over the globe (`CLEARINGS`): ragged and medium-sized in forest, small and frequent in woodland. The forest pattern has no broad wave and `DRIFTS` keeps its broad wave weak, because a strong one leaves holes the size of a country. Open country, desert and dunes share one pattern (`DRIFTS`), so sparse icons gather and leave empty ground between them.
 
@@ -61,6 +61,8 @@ One plant icon can show a single plant, a clump of two to four, or a grove of fo
 Generated worlds draw marsh on every region of marsh topography, where at least a third of the land is wet. Wetlands along rivers and shores (floodplain, mangrove, coastal and inland salt marsh) are narrow, so there 15% is enough. Earth has no groundwater layer and reads the `wetlands` topography categories instead.
 
 Marshes are drawn as patches like grass, but closer together, with no clearings and in the darker plant ink. They are laid out after the mountains and before the forests, which would otherwise fill the small wet spots first.
+
+Patches keep to the wetland they stand for. A region at the edge holds only small patches, larger ones start further in, and each waits until it is zoomed in far enough to fit between its place and dry land (`edgeDistance`). Small patches may reach slightly past the edge. So the whole-world view shows only large wetlands, and river marshes appear on zooming in.
 
 ## Volcanoes
 

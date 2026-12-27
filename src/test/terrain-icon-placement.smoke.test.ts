@@ -20,7 +20,7 @@ function sites() {
 		copy: new Uint8Array(COUNT),
 		kind: new Uint8Array(COUNT).fill(TERRAIN_ICONS.kinds.indexOf("oak")),
 		group: new Uint8Array(COUNT),
-		seaDistance: new Float32Array(COUNT).fill(Infinity),
+		edgeDistance: new Float32Array(COUNT).fill(Infinity),
 		spacingPx: new Float32Array(COUNT).fill(9),
 		scale: new Float32Array(COUNT).fill(1),
 		xyz,
