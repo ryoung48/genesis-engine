@@ -54,6 +54,8 @@ export interface RiverBend {
 	flatness: number
 	flow: number
 	elevation: number
+	/** Whether the bend starts at a join or the river's source */
+	joined: boolean
 }
 
 export interface BendParams {
@@ -76,22 +78,52 @@ export interface MainCourseParams {
 	seed: number
 }
 
-export interface SideCoursesParams extends MainCourseParams {
-	strongFlow: number
-}
-
-export interface SideCourseParams extends MainCourseParams {
-	first: number
-	count: number
-}
-
 export interface WanderParams {
 	distance: number
-	/** 0 to 1; tells one channel's irregularities from another's */
+	/** 0 to 1; tells one river's irregularities from another's */
 	phase: number
 }
 
 export interface MixParams {
 	values: number[]
 	index: number
+}
+
+export interface BetweenParams {
+	range: { min: number; max: number }
+	/** 0 to 1 */
+	roll: number
+}
+
+export interface ReachParams {
+	course: RiverCourse
+	from: number
+	to: number
+}
+
+export interface ReachEndParams {
+	course: RiverCourse
+	from: number
+	length: number
+}
+
+export interface ArmParams {
+	reach: RiverCourse
+	/** How far the arm eases to the left of the river, in radians */
+	offset: number
+	/** Share of the river's flow in this arm */
+	share: number
+}
+
+export interface PartParams {
+	reach: RiverCourse
+	seed: number
+	salt: number
+}
+
+export interface PartedParams {
+	course: RiverCourse
+	bends: RiverBend[]
+	seed: number
+	strongFlow: number
 }

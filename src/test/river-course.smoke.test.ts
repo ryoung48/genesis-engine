@@ -6,33 +6,29 @@ import { RIVER_COURSE } from "@/ui/genesis/renderer/river-course"
 import type { RiverCourse } from "@/ui/genesis/renderer/river-course/types"
 
 const FLOW = { minFlow: 100, maxFlow: 10_000 }
+const LARGE = 10_000
+const SMALL = 100
 const REGION_SPACING = 0.008
 
-const along = (drop: number): RiverVertex[] =>
-	Array.from({ length: 40 }, (_, i) => [i * 0.45, 0, 10_000, 1 - i * drop, 1])
+const lineOf = (flow: number, drop: number): RiverVertex[] =>
+	Array.from({ length: 40 }, (_, i) => [i * 0.45, 0, flow, 1 - i * drop, 1])
+
+const trace = (...lines: RiverVertex[][]) =>
+	RIVER_COURSE.trace({ lines, ...FLOW })
+
+const distance = (a: Vec3, b: Vec3) =>
+	Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
 const length = ({ points }: RiverCourse) =>
-	points
-		.slice(1)
-		.reduce(
-			(sum, point, i) =>
-				sum + VEC3.greatCircleKm({ a: point, b: points[i], radiusKm: 1 }),
-			0,
-		)
+	points.slice(1).reduce((sum, point, i) => sum + distance(points[i], point), 0)
 
-const gap = (point: Vec3, course: RiverCourse) =>
-	Math.min(
-		...course.points.map((other) =>
-			VEC3.greatCircleKm({ a: point, b: other, radiusKm: 1 }),
-		),
-	)
+const ends = ({ points }: RiverCourse) => [points[0], points[points.length - 1]]
 
-const river = (courses: RiverCourse[]) =>
-	courses.reduce((a, b) => (b.flows[0] > a.flows[0] ? b : a))
+const same = (a: Vec3, b: Vec3) => distance(a, b) < 1e-9
 
 it("winds more over level ground than down a steep valley", () => {
-	const level = river(RIVER_COURSE.trace({ lines: [along(0)], ...FLOW }))
-	const steep = river(RIVER_COURSE.trace({ lines: [along(0.025)], ...FLOW }))
+	const [level] = trace(lineOf(SMALL, 0))
+	const [steep] = trace(lineOf(SMALL, 0.025))
 	const straight = (39 * 0.45 * Math.PI) / 180
 	expect(length(level)).toBeGreaterThan(straight * 1.15)
 	expect(length(steep)).toBeLessThan(length(level))
@@ -40,51 +36,60 @@ it("winds more over level ground than down a steep valley", () => {
 		expect(Math.abs(z)).toBeLessThan(REGION_SPACING * 1.5)
 })
 
-it("splits side channels off that rejoin the river", () => {
-	const courses = RIVER_COURSE.trace({ lines: [along(0)], ...FLOW })
-	const main = river(courses)
-	const sides = courses.filter((course) => course !== main)
-	expect(sides.length).toBeGreaterThan(0)
-	for (const side of sides) {
-		expect(gap(side.points[0], main)).toBeLessThan(1e-6)
-		expect(gap(side.points[side.points.length - 1], main)).toBeLessThan(1e-6)
-		expect(
-			Math.max(...side.points.map((point) => gap(point, main))),
-		).toBeGreaterThan(0.0005)
+it("parts around islands and closes again without a loose end", () => {
+	const strands = trace(lineOf(LARGE, 0))
+	expect(strands.length).toBeGreaterThan(3)
+	const all = strands.flatMap(ends)
+	const loose = all.filter(
+		(end) => all.filter((other) => same(end, other)).length === 1,
+	)
+	expect(loose).toHaveLength(2)
+	for (const { points } of strands)
+		expect(points.flat().every(Number.isFinite)).toBe(true)
+})
+
+it("divides the river's flow between the arms", () => {
+	const strands = trace(lineOf(LARGE, 0))
+	for (const point of strands.flatMap(ends)) {
+		const leaving = strands.filter(({ points }) => same(points[0], point))
+		const arriving = strands.filter(({ points }) =>
+			same(points[points.length - 1], point),
+		)
+		if (!leaving.length || !arriving.length) continue
+		const total = (side: RiverCourse[]) =>
+			side.reduce((sum, { flows }) => sum + flows[0], 0)
+		expect(total(leaving)).toBeCloseTo(total(arriving), 3)
 	}
 })
 
 it("keeps small rivers and steep rivers in one channel", () => {
-	const small = along(0).map(
-		([lon, lat, , elevation, regime]): RiverVertex => [
-			lon,
-			lat,
-			100,
-			elevation,
-			regime,
-		],
-	)
-	expect(RIVER_COURSE.trace({ lines: [small], ...FLOW })).toHaveLength(1)
-	expect(RIVER_COURSE.trace({ lines: [along(0.2)], ...FLOW })).toHaveLength(1)
+	expect(trace(lineOf(SMALL, 0))).toHaveLength(1)
+	expect(trace(lineOf(LARGE, 0.2))).toHaveLength(1)
 })
 
-it("keeps a tributary joined to its river", () => {
-	const main = along(0)
+it("keeps a tributary on its river and not on an island", () => {
+	const main = lineOf(LARGE, 0)
 	const join = main[20]
 	const tributary: RiverVertex[] = [
-		[join[0], 1.35, 100, 0.5, 1],
-		[join[0], 0.9, 100, 0.5, 1],
-		[join[0], 0.45, 100, 0.5, 1],
+		[join[0], 1.35, SMALL, 0.5, 1],
+		[join[0], 0.9, SMALL, 0.5, 1],
+		[join[0], 0.45, SMALL, 0.5, 1],
 		join,
 	]
-	const courses = RIVER_COURSE.trace({ lines: [main, tributary], ...FLOW })
-	const branch = courses[courses.length - 1]
+	const strands = trace(main, tributary)
+	const branch = strands[strands.length - 1]
+	const mouth = branch.points[branch.points.length - 1]
+	const lam = (join[0] * Math.PI) / 180
 	expect(
-		gap(branch.points[branch.points.length - 1], river(courses)),
-	).toBeLessThan(1e-6)
+		distance(mouth, VEC3.unit([Math.cos(lam), Math.sin(lam), 0])),
+	).toBeLessThan(1e-9)
+	expect(
+		strands
+			.slice(0, -1)
+			.some(({ points }) => points.some((point) => same(point, mouth))),
+	).toBe(true)
 })
 
 it("draws the same course every time", () => {
-	const trace = () => RIVER_COURSE.trace({ lines: [along(0)], ...FLOW })
-	expect(trace()).toEqual(trace())
+	expect(trace(lineOf(LARGE, 0))).toEqual(trace(lineOf(LARGE, 0)))
 })
