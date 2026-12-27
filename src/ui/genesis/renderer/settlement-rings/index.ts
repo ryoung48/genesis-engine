@@ -2,19 +2,23 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { PAPER } from "@/ui/genesis/renderer/paper"
+import { PLAIN_ICONS } from "@/ui/genesis/renderer/settlement-icons/plain"
 import type {
 	ApplySettlementRingsParams,
 	DrawRingParams,
 	LoopParams,
 	RingLook,
+	TraceParams,
 } from "@/ui/genesis/renderer/settlement-rings/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 
 const style = uiParchment.settlement
 const UNITS = 100
 const MIDDLE = UNITS / 2
-const RING_RADIUS = 37
-const DOT_RADIUS = 15
+/** Leaves room in the tile for the pen to stray. */
+const FIT = 0.88
+/** Strength of the ink wash on the marks that are gray on the plain map. */
+const WASH = 0.3
 /** The pen runs past its starting point, so that the ends of a loop cross. */
 const TURNS = 1.2
 /** How far the middle of a loop may slip, against its radius. */
@@ -45,44 +49,60 @@ function loop({ radius, roll }: LoopParams): string {
 	return `M${points.join(" L")}`
 }
 
-function draw({ isCapital, variant, size }: DrawRingParams): HTMLCanvasElement {
+/** A circle is a new loop each time; other shapes are followed. */
+const trace = ({ part, roll }: TraceParams): string =>
+	part.round === null ? part.path : loop({ radius: part.round, roll })
+
+function draw({ icon, variant, size }: DrawRingParams): HTMLCanvasElement {
 	const canvas = document.createElement("canvas")
 	canvas.width = size
 	canvas.height = size
 	const context = canvas.getContext("2d")!
 	context.scale(size / UNITS, size / UNITS)
+	context.translate(MIDDLE, MIDDLE)
+	context.scale(FIT, FIT)
+	context.translate(-MIDDLE, -MIDDLE)
 	context.lineCap = "round"
 	context.lineJoin = "round"
 	context.strokeStyle = style.ink
 	let salt = 0
 	const roll = () =>
 		HASH.unit({ seed: PEN_SEED, channel: variant, salt: salt++ })
-	const width = Math.max(style.lineWidth, (style.thinnestPx * UNITS) / size)
+	const width =
+		Math.max(style.lineWidth, (style.thinnestPx * UNITS) / size) / FIT
 	const pen = { context, roll, width, shake: style.shake }
-	const ring = { radius: RING_RADIUS, roll }
 
-	const disc = new Path2D()
-	disc.arc(MIDDLE, MIDDLE, RING_RADIUS, 0, 2 * Math.PI)
-	context.fillStyle = style.paper
-	context.globalAlpha = style.cover
-	context.fill(disc)
-	context.globalAlpha = 1
-
-	PEN.stroke({ ...pen, path: loop(ring) })
-	if (size >= style.secondLoopFromPx)
-		PEN.stroke({ ...pen, width: width * 0.75, path: loop(ring) })
-	if (isCapital) {
-		context.fillStyle = style.ink
-		PEN.fill({ ...pen, path: loop({ radius: DOT_RADIUS, roll }) })
+	for (const part of PLAIN_ICONS.parts(icon)) {
+		if (part.fill === "dark") {
+			context.fillStyle = style.ink
+			PEN.fill({ ...pen, path: trace({ part, roll }) })
+			continue
+		}
+		const shape = new Path2D(part.path)
+		if (part.fill !== "clear") {
+			context.fillStyle = style.paper
+			context.globalAlpha = style.cover
+			context.fill(shape)
+		}
+		if (part.fill === "muted") {
+			context.fillStyle = style.ink
+			context.globalAlpha = WASH
+			context.fill(shape)
+		}
+		context.globalAlpha = 1
+		PEN.stroke({ ...pen, path: trace({ part, roll }) })
+		if (size >= style.secondLoopFromPx)
+			PEN.stroke({ ...pen, width: width * 0.75, path: trace({ part, roll }) })
 	}
 	return canvas
 }
 
-function texture(look: RingLook): THREE.CanvasTexture {
-	const id = `${look.isCapital}:${look.variant}`
+function texture({ icon, index }: RingLook): THREE.CanvasTexture {
+	const variant = index % style.variants
+	const id = `${icon.kind}:${icon.walled}:${icon.sacred}:${variant}`
 	const known = textures.get(id)
 	if (known) return known
-	const levels = style.sizesPx.map((size) => draw({ ...look, size }))
+	const levels = style.sizesPx.map((size) => draw({ icon, variant, size }))
 	const drawn = new THREE.CanvasTexture(levels[0])
 	drawn.mipmaps = levels
 	drawn.generateMipmaps = false
@@ -116,8 +136,12 @@ function apply({ group }: ApplySettlementRingsParams): void {
 		const index: number = marker.userData.province ?? marker.userData.settlement
 		marker.userData.iconScale = style.scale
 		material.map = texture({
-			isCapital: Boolean(marker.userData.isCapital),
-			variant: index % style.variants,
+			icon: {
+				kind: marker.userData.isCapital ? "capital" : "town",
+				walled: false,
+				sacred: false,
+			},
+			index,
 		})
 		addPaper(material)
 		if (marker instanceof THREE.Mesh) {
@@ -128,4 +152,4 @@ function apply({ group }: ApplySettlementRingsParams): void {
 	}
 }
 
-export const SETTLEMENT_RINGS = { apply }
+export const SETTLEMENT_RINGS = { addPaper, apply, texture }

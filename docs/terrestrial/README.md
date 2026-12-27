@@ -52,6 +52,7 @@ History comes from [stored Earth data or detailed simulation](mechanics/history-
 - [Cultures and languages](population/cultures-and-languages.md)
 - [Colonial cultures](population/colonial-cultures.md)
 - [Religions](population/religions.md)
+- [Location types](population/location-types.md)
 
 ## Mechanics
 

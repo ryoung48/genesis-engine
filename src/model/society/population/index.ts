@@ -5,6 +5,7 @@ import type {
 	ComputeProvinceHabitabilityParams,
 	ProvinceAreasKm2Params,
 	ProvincePopulation,
+	RegionHabitabilityParams,
 } from "@/model/society/population/types"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 
@@ -17,6 +18,20 @@ const HAB_VEGETATION = new Float32Array([0, 0.1, 0.3, 0.8, 1.0, 0.8, 0.6])
 const HAB_TOPOGRAPHY = new Float32Array([1.0, 0.6, 0.8, 0.2, 0.6, 0, 0])
 
 const HAB_WATER_BONUS = new Float32Array([0, 0.1, 0.1, 0.1])
+
+function regionHabitability({
+	climateZone,
+	vegetation,
+	topography,
+	waterAccess,
+}: RegionHabitabilityParams): number {
+	return (
+		(HAB_CLIMATE[climateZone] ?? 0) *
+			(HAB_VEGETATION[vegetation] ?? 0) *
+			(HAB_TOPOGRAPHY[topography] ?? 0) +
+		HAB_WATER_BONUS[waterAccess]
+	)
+}
 
 function computeProvinceHabitability({
 	provinces,
@@ -49,14 +64,13 @@ function computeProvinceHabitability({
 		const province = regionProvince[r]
 		if (province < 0 || desolate[province]) continue
 
-		const cz = climateZones[r]
-		const veg = vegetation[r]
-		const topo = topography[r]
 		const score =
-			((HAB_CLIMATE[cz] ?? 0) *
-				(HAB_VEGETATION[veg] ?? 0) *
-				(HAB_TOPOGRAPHY[topo] ?? 0) +
-				HAB_WATER_BONUS[waterAccess[province]]) *
+			regionHabitability({
+				climateZone: climateZones[r],
+				vegetation: vegetation[r],
+				topography: topography[r],
+				waterAccess: waterAccess[province],
+			}) *
 			(0.8 + rng.random() * 0.4) // uniform(0.8, 1.2)
 
 		habitability[province] += score
@@ -177,6 +191,7 @@ function computePopulation({
 }
 
 export const POPULATION = {
+	regionHabitability,
 	computeProvinceHabitability,
 	computePopulation,
 }

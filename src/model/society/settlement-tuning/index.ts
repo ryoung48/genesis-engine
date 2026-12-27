@@ -29,21 +29,4 @@ function at({ leaderLevel }: SettlementLevelParams): SettlementTuning {
 	}
 }
 
-function getSettlementRenderThresholds({
-	leaderLevel,
-}: SettlementLevelParams): readonly [
-	number,
-	number,
-	number,
-	number,
-	number,
-	number,
-] {
-	const { townMin } = at({ leaderLevel })
-	return [townMin, 10_000, 20_000, 50_000, 200_000, 1_000_000] as const
-}
-
-export const SETTLEMENT_TUNING = {
-	at,
-	getSettlementRenderThresholds,
-}
+export const SETTLEMENT_TUNING = { at }

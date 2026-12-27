@@ -18,8 +18,10 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
 - **Heraldry:** shields are painted as usual, then aged (`HERALDRY_AGING` in
   `heraldry-overlay/aging`): muted, tinted by the paper, worn in specks, black
   softened to brown ink, and hatched on the right.
-- **Settlements:** the dots become circles sketched in ink (`SETTLEMENT_RINGS`),
-  with a filled centre for capitals. Loose, overlapping turns of the pen and a
+- **Settlements and other places:** every mark of the plain map, such as the
+  circle of a town, is sketched in ink instead (`SETTLEMENT_RINGS`). The shapes
+  are those of the [location types](../terrestrial/population/location-types.md).
+  Loose, overlapping turns of the pen and a
   few variants keep them from looking printed. They are larger than the dots, so
   settlement names are lifted to clear them. Each is drawn again for every size
   in `sizesPx`, so its lines stay crisp instead of being shrunk.

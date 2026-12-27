@@ -1,6 +1,5 @@
 import { useEffect, useMemo } from "react"
 import { DATE } from "@/model/history/earth/date"
-import { RECORD_ROUTES } from "@/model/history/record/routes"
 import {
 	buildGhslSettlementPopulationSlice,
 	topSettlementIndices,
@@ -36,6 +35,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 		weatherBadges,
 		pointBadges,
 		showInfrastructure,
+		locationSites,
 		showMarkets,
 		showMigrationRoutes,
 		tradeFlows,
@@ -177,30 +177,8 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 	}, [showInfrastructure, isEarthImportDisplay])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
-		const scene = sceneRef.current
-		if (!scene) return
-		if (
-			showInfrastructure &&
-			!isEarthImportDisplay &&
-			worldForDisplay?.urbanPopulation
-		) {
-			scene.setSettlements({
-				urbanPop: worldForDisplay.urbanPopulation,
-				capitalProvinces: new Set(
-					history.query?.renderInputs.seeds ??
-						worldForDisplay.nations?.seeds ??
-						[],
-				),
-				routeEndpoints: RECORD_ROUTES.packedEndpoints(worldForDisplay.routes),
-			})
-		} else {
-			scene.setSettlements({
-				urbanPop: null,
-				routeEndpoints: new Set(),
-				capitalProvinces: new Set(),
-			})
-		}
-	}, [showInfrastructure, isEarthImportDisplay, worldForDisplay, history.query])
+		sceneRef.current?.setLocationSites(locationSites)
+	}, [locationSites])
 	// biome-ignore lint/correctness/useExhaustiveDependencies: state setters and the scene/worker refs arrive as hook parameters here, so Biome cannot see their useState/useRef origin; adding them would change effect timing.
 	useEffect(() => {
 		sceneRef.current?.setInfrastructureVisible(

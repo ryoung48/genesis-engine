@@ -6,6 +6,7 @@ import type {
 	MapExportOptions,
 	MapExportVisibilityTarget,
 } from "@/ui/genesis/renderer/genesis-scene/types"
+import { LOCATION_MARKERS } from "@/ui/genesis/renderer/location-markers"
 import {
 	applyMapExportVisibility,
 	renderMapExportPng,
@@ -171,23 +172,32 @@ export function createExportController(
 			width,
 			height,
 		}
-		const markers = [ctx.mapSettlements, ctx.mapEu4Settlements]
 		const visibility = new Map<string, boolean>()
 		const rises = new Map<string, number>()
-		for (const group of markers)
-			applySettlementMarkerCollisionCulling({
-				group,
-				viewport,
-				visibility,
-				rises,
-			})
+		LOCATION_MARKERS.cull({
+			group: ctx.mapSettlements,
+			viewport,
+			visibility,
+			rises,
+		})
+		applySettlementMarkerCollisionCulling({
+			group: ctx.mapEu4Settlements,
+			viewport,
+			visibility,
+			rises,
+		})
 		applySettlementLabelCulling({
 			group: ctx.mapSettlementLabels,
 			isGlobe: false,
 			visibility,
 			rises,
 		})
-		ctx.townClearings.update({ groups: markers, camera, width, height })
+		ctx.townClearings.update({
+			groups: [ctx.mapSettlements, ctx.mapEu4Settlements],
+			camera,
+			width,
+			height,
+		})
 	}
 
 	async function exportMapPng(options: MapExportOptions): Promise<Blob> {
@@ -218,6 +228,7 @@ export function createExportController(
 		const yieldToMainThread =
 			deps.mapExportDependencies.yieldToMainThread ??
 			(() => new Promise<void>((resolve) => window.setTimeout(resolve, 0)))
+		ctx.mapExportActive = true
 		try {
 			chooseTowns(exportCamera)
 			const labels = settlementLabelsInView({
@@ -259,6 +270,7 @@ export function createExportController(
 				yieldToMainThread,
 			})
 		} finally {
+			ctx.mapExportActive = false
 			resumeClouds()
 			restoreVisibility()
 			if (shouldRecenterForExport) {
