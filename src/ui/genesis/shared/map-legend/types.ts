@@ -17,6 +17,8 @@ export interface LegendEntry {
 	color: Rgb
 	// [JUSTIFICATION] Only half-hour timezones and claimed land are drawn in two colours.
 	stripe?: Rgb
+	// [JUSTIFICATION] Only climate zones are listed under headings.
+	heading?: string
 }
 
 export interface LegendScale {

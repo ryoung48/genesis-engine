@@ -5,7 +5,8 @@ The Legend checkbox in Settings shows a key for the current map mode. It is off 
 ## What it lists
 
 - **Color scale:** modes that show a measured value get a vertical ramp with ticks.
-- **Ranked list:** modes that show categories list only the ones on the map, largest land area first. The first 12 are shown, and "Show 50 more" adds the rest in steps. Lists of up to 16 are shown whole. The list scrolls once the box reaches 45% of the map height.
+- **Climate zones:** grouped under headings from hot to cold, with the sea last. Within a group they follow the classification's own order. All are listed without folding, and the box may grow to 70% of the map height before it scrolls.
+- **Ranked list:** other modes that show categories list only the ones on the map, largest land area first. The first 12 are shown, and "Show 50 more" adds the rest in steps. Lists of up to 16 are shown whole. The list scrolls once the box reaches 45% of the map height.
 - **Other land:** stateless, uninhabited and desolate land stay below the list and are never folded away.
 - **Basins:** a note with the number of basins, because their colors only separate neighbors.
 

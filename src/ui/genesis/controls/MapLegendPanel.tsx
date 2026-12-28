@@ -41,19 +41,32 @@ const ScaleBar: React.FC<{ scale: LegendScale }> = ({ scale }) => (
 
 const EntryList: React.FC<{ entries: LegendEntry[] }> = ({ entries }) => (
 	<ul className="space-y-0.5">
-		{entries.map(({ label, color, stripe }, index) => (
-			<li key={`${label}-${index}`} className="flex items-center gap-2">
-				<Swatch
-					color={rgbToCss(color)}
-					striped={stripe !== undefined}
-					stripeBackground={stripe ? rgbToCss(stripe) : undefined}
-					size="lg"
-					className="shrink-0"
-				/>
-				<span className="min-w-0 truncate text-[11px]" title={label}>
-					{label}
-				</span>
-			</li>
+		{entries.map(({ label, color, stripe, heading }, index) => (
+			<React.Fragment key={`${label}-${index}`}>
+				{heading && heading !== entries[index - 1]?.heading && (
+					<li
+						className={cx(
+							"pt-1 first:pt-0",
+							uiTokens.type.caption,
+							uiTokens.text.inverseMuted,
+						)}
+					>
+						{heading}
+					</li>
+				)}
+				<li className="flex items-center gap-2">
+					<Swatch
+						color={rgbToCss(color)}
+						striped={stripe !== undefined}
+						stripeBackground={stripe ? rgbToCss(stripe) : undefined}
+						size="lg"
+						className="shrink-0"
+					/>
+					<span className="min-w-0 truncate text-[11px]" title={label}>
+						{label}
+					</span>
+				</li>
+			</React.Fragment>
 		))}
 	</ul>
 )
@@ -61,7 +74,8 @@ const EntryList: React.FC<{ entries: LegendEntry[] }> = ({ entries }) => (
 export const MapLegendPanel: React.FC<{ legend: MapLegend }> = ({ legend }) => {
 	const { title, scale, entries, others, note } = legend
 	const [expanded, setExpanded] = useState(FIRST_ENTRIES)
-	const foldable = entries.length > FIRST_ENTRIES + FOLD_SLACK
+	const grouped = entries.some(({ heading }) => heading !== undefined)
+	const foldable = !grouped && entries.length > FIRST_ENTRIES + FOLD_SLACK
 	const shown = foldable ? expanded : entries.length
 	const hidden = Math.max(0, entries.length - shown)
 	const moreClassName = cx(
@@ -75,14 +89,17 @@ export const MapLegendPanel: React.FC<{ legend: MapLegend }> = ({ legend }) => {
 				padding="sm"
 				role="region"
 				aria-label="Map legend"
-				className="absolute top-1/2 right-3 flex max-h-[45cqh] w-52 max-w-[calc(100cqw-1.5rem)] -translate-y-1/2 flex-col"
+				className={cx(
+					"absolute top-1/2 right-3 flex max-w-[calc(100cqw-1.5rem)] -translate-y-1/2 flex-col",
+					grouped ? "max-h-[70cqh] w-64" : "max-h-[45cqh] w-52",
+				)}
 			>
 				<PanelHeader
 					title={title}
 					tone="overlay"
 					className="mb-1.5 shrink-0"
 					action={
-						foldable ? (
+						foldable || grouped ? (
 							<span
 								className={cx(
 									uiTokens.type.valueSm,
