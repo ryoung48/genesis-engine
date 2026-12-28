@@ -22,6 +22,10 @@ Spacing for a province is `ROUTE_TUNING.membership.spacing.minorKm` (60 km) time
 
 At 204,000 points and the same population rule, an information-era start falls from 3,145 to 566 major and from 7,362 to 2,127 minor members, and routes from 4,595 to 812 major, 7,148 to 2,645 minor and 1,693 to 776 sea. A late-medieval start moves from 307 to 277 major and from 1,079 to 1,066 minor members, and across 500 years the median nearest major spacing grows from 153 to 312 km. The 60 km base sits below the 73 km tenth-percentile minor spacing of the unthinned late-medieval start. The √2 growth gives about 170 km at information tech, which leaves minor endpoints near twice the late-medieval count instead of seven times it. The base and growth are tuned to that outcome, not derived.
 
+## Where ports are drawn
+
+A port is anchored to a land region beside its water, and searches run between region centers. On the map the town stands in the middle of the shore that its region shares with its port water region (`SETTLEMENT_SITES`), along with its name, its realm's name and its trade flows. `PORT_ROUTES` adds that spot to the drawn network: sea routes end there, and roads reach it through the region's center, so they never cross water. Roads that only pass through the region stay at its center. Lakeside towns follow the same rule. Earth's own towns keep their real coordinates.
+
 ## Batch order and local work
 
 Groups retain first qualifying province order and candidates retain ascending province order. Sea pairs retain their sorted search order; major land pairs are searched shortest first and minor land pairs in tree attachment order. Searches are sequential and see every previously built road.

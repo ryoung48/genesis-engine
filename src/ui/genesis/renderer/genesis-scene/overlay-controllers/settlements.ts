@@ -8,6 +8,7 @@ import {
 } from "@/ui/genesis/renderer/settlement-overlay"
 import { SETTLEMENT_RINGS } from "@/ui/genesis/renderer/settlement-rings"
 import type { SetSettlementsParams } from "@/ui/genesis/renderer/types"
+import { SETTLEMENT_SITES } from "@/ui/genesis/shared/settlement-sites"
 
 export interface SettlementsControllerDeps {
 	requestRender: () => void
@@ -44,8 +45,9 @@ export function createSettlementsController(
 			deps.requestRender()
 			return
 		}
+		const world = SETTLEMENT_SITES.place(ctx.currentWorld)
 		ctx.globeSettlements = buildGlobeSettlements({
-			world: ctx.currentWorld,
+			world,
 			locations: ctx.settlementLocations,
 			urbanPop: ctx.settlementUrbanPop,
 			elevationVisible: ctx.elevationVisible,
@@ -53,7 +55,7 @@ export function createSettlementsController(
 			capitalProvinces,
 		})
 		ctx.mapSettlements = buildMapSettlements({
-			world: ctx.currentWorld,
+			world,
 			locations: ctx.settlementLocations,
 			urbanPop: ctx.settlementUrbanPop,
 			routeEndpoints,
