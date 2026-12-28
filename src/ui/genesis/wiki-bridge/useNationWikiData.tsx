@@ -24,6 +24,7 @@ import { getProvinceAreaKm2 } from "@/ui/genesis/shared/population-density"
 import { getTopographyColor } from "@/ui/genesis/shared/region-colors/palette"
 import { rgbToCss } from "@/ui/genesis/shared/ui-format"
 import type { NationWikiDataInput } from "@/ui/genesis/view/types"
+import { NATION_ARMY } from "@/ui/genesis/wiki-bridge/nation-army"
 import {
 	focusWikiNation,
 	rebelControlledNationIds,
@@ -418,6 +419,12 @@ export function useNationWikiData(
 				? COLOR.rgb01ToCss(governmentColor)
 				: null,
 			economy,
+			army: NATION_ARMY.describe({
+				world: worldForDisplay,
+				frame,
+				nationId,
+				provinces: provinceIndexes,
+			}),
 			yearLabel: DATE.formatEu4Year(
 				economy?.budget?.year ??
 					DATE.historyTimeMsToYear(history.selectedTimeMs),

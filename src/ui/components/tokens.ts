@@ -11,6 +11,12 @@ export const uiPalette = {
 		caution: "#f59e0b",
 		healthy: "#22c55e",
 	},
+	army: {
+		regulars: "#1d4ed8",
+		levies: "#ca8a04",
+		mercenaries: "#7c3aed",
+		tribesmen: "#15803d",
+	},
 	giantStar: "#ef4444",
 	moonHighland: "#c2c2c2",
 	martianHighland: "#d7724d",
@@ -460,6 +466,10 @@ export const uiTokens = {
 		stats: "mt-3 grid grid-cols-2 gap-x-3 gap-y-1",
 		rows: "space-y-1",
 		row: "flex items-baseline justify-between gap-2",
+		armyTooltip: "w-56 space-y-2",
+		armyService: "space-y-0.5",
+		armyUnits: "space-y-0.5 pl-2.5",
+		armyReason: "text-[9px] leading-tight text-slate-400",
 	},
 	weather: {
 		card: "mt-2 space-y-2",

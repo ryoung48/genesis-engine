@@ -28,9 +28,10 @@ export function FloatingTooltip({ content, children }: FloatingTooltipProps) {
 		const panelRect = panel.getBoundingClientRect()
 
 		const openUp = triggerRect.top >= panelRect.height + MARGIN
+		const lowest = window.innerHeight - panelRect.height - MARGIN
 		const top = openUp
 			? triggerRect.top - panelRect.height - MARGIN
-			: triggerRect.bottom + MARGIN
+			: Math.max(MARGIN, Math.min(triggerRect.bottom + MARGIN, lowest))
 
 		let left = triggerRect.right - panelRect.width
 		left = Math.max(

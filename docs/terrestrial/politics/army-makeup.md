@@ -1,0 +1,181 @@
+# Army makeup
+
+Scope: `:history`, display only.
+
+The [army simulation](armies-and-wars.md) gives each sovereign realm one soldier count. The nation page breaks that count down in a tooltip on its Military line: how many soldiers are regulars, levies, mercenaries and tribesmen, and which kinds of troops each group holds. The breakdown is worked out when a nation's page is open, for the date on screen, and stored nowhere. Nothing in the simulation reads it, so wars, costs and recorded history do not depend on it.
+
+It uses no random numbers: the same realm at the same date always gives the same answer. Counts are split with `MATH.apportion`, so they always add up to the army size on the page.
+
+Imported Earth has no simulated army, so its nation pages have no Military line and no breakdown.
+
+Code: `ARMY.makeup` in `src/model/history/army`; what is read from a realm in `army/conditions`; groups, arms and units in `army/catalog`; the page's side in `src/ui/genesis/wiki-bridge/nation-army` and `src/ui/wiki/stats/nation/NationArmyTooltip.tsx`.
+
+## Causes
+
+Every weight below is `base + Σ (gain × signal)`, where a signal is a number from 0 to 1 that the realm shows:
+
+| Signals | Read from |
+| --- | --- |
+| Land | Share of the realm's people on open grassland, woodland, jungle, desert, hills and plateaus, mountains, marsh, snowy climates and ocean coast; share in towns (full at 30%); share living by farming, herding and foraging |
+| Horses | Provinces where herds have [arrived](../population/farming.md), raised by open land, herding, horses as a local good and the horse breeder tradition, lowered by jungle, mountains and woods |
+| Camels, elephants, iron, oil | Herds in desert; ivory made in a subtropical or tropical province; iron and petroleum as local goods |
+| Government | Its family and type |
+| Culture and religion | Share of the people whose culture has each [ethos or tradition](../people/ethos-and-traditions.md), or whose religion has each [tenet](../people/religion-and-doctrines.md#tenets) |
+| Realm | Population (large from 2 to 40 million, small from 1 million down to 100,000), full or empty treasury, war, fleet, share of people outside the main culture |
+| Neighbors | Herders, horses and mountain people just beyond the border, for hired troops |
+
+The tech level is the capital's. A unit or group names its strongest cause in the tooltip when that cause makes up at least a fifth of its weight. Otherwise it has no line of its own, because most realms of its time have it.
+
+## The four groups
+
+Each group has a curve over tech level, multiplied by its causes:
+
+| TL | 1 | 1.5 | 2 | 2.5 | 2.85 | 3.15 | 3.5 | 4.1 | 4.4 | 4.7 | 5 | 5.6 | 6.1 | 6.5 | 7 | 7.8 |
+| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| Regulars | 10 | 18 | 25 | 42 | 38 | 28 | 30 | 40 | 50 | 66 | 66 | 60 | 52 | 52 | 62 | 74 |
+| Levies | 87 | 77 | 69 | 46 | 50 | 63 | 56 | 36 | 22 | 18 | 27 | 37.5 | 47 | 47.5 | 37 | 23.5 |
+| Mercenaries | 0 | 4 | 6 | 12 | 12 | 9 | 14 | 24 | 28 | 16 | 7 | 2.5 | 1 | 0.5 | 1 | 2.5 |
+
+- **Levies** are called up from field and town. Conscripts and reservists take their place from about TL 5. Feudal and elective monarchies, communal and egalitarian cultures, small realms and realms at war call up more; elected governments and pacifist faiths fewer.
+- **Mercenaries** peak around TL 4.1 to 4.4. Merchant republics, ruling houses and chartered companies hire the most; a full treasury, big towns and pacifist faiths raise the share and an empty treasury cuts it.
+- **Tribesmen** have no curve. A tribal government fields mostly tribesmen (weight 130 against the regulars' 7 to 50) and no levies. Any other realm fields them in proportion to the people who still live as tribes, counted as provinces where herding and foraging feed at least half or that lie below the tech level of settled government. They fade between TL 4.5 and 6.5 in settled realms.
+- **Regulars** are what is left. Large and rich realms, absolute monarchies, juntas and bureaucratic cultures keep more.
+
+A group under 2% of the army is left out.
+
+The anchors behind the curves:
+
+- Alexander's foot in 334 BC was 12,000 Macedonians, 7,000 allies, 5,000 mercenaries and 8,000 tribal foot, with 5,100 horse (Diodorus 17.17).
+- At Bouvines in 1214 town militia made up about half of the French army, knights and sergeants about a quarter.
+- Florence hired 84% of its cavalry in 1325 (Leeson and Piano). Foreigners were 18 to 31% of the French infantry from 1643 to 1789 (Wilson).
+- More than 60% of country-years from 1816 to 2000 had conscription, and about 80% before the First World War. Democracies use it 12 points less often (Asal, Conrad and Toronto).
+
+The curves between those anchors are design values.
+
+## Regulars by arm
+
+Regulars are split by arm first. Foot takes the rest.
+
+| TL | 1 | 1.5 | 2 | 2.5 | 2.85 | 3.15 | 3.5 | 4.1 | 4.4 | 4.7 | 5 | 5.6 | 6.1 | 6.5 | 7 | 7.8 |
+| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| Horse and camels | 0 | 14 | 16 | 20 | 34 | 42 | 42 | 38 | 33 | 28 | 20 | 14 | 7 | 1 | 0 | 0 |
+| Elephants | 0 | 1 | 3 | 3 | 3 | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Artillery | 0 | 0 | 2 | 4 | 4 | 4 | 5 | 6 | 7 | 8 | 10 | 14 | 20 | 18 | 11 | 8 |
+| Guard | 25 | 20 | 14 | 8 | 8 | 10 | 9 | 6 | 5 | 4 | 4 | 3 | 2 | 1.5 | 1.2 | 1 |
+| Engineers and supply | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 4 | 8 | 14 | 28 | 36 | 42 |
+| Tanks | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.5 | 6 | 8 | 7 |
+| Aircraft | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 4 | 5 | 6 |
+
+The horse row is for a realm with typical horse land and scales with the realm's own: a realm on open steppe can reach 90%, and one without horses fields none. Anchors: cavalry was about 21% of the Roman imperial army, a quarter to a third of Byzantine armies, a third of western European field armies in 1660 and a quarter by 1760. The French army was about 40% artillery in 1918. Combat troops were 53% of a United States army in 1918, 39% in 1945 and 36% in 2021 (McGrath; Congressional Budget Office).
+
+## Units
+
+Each unit has a window of tech levels in which it appears, is in full use, fades and is gone, a base weight, and causes. Some also need something they cannot do without: riders need horses, camel riders need desert herds, marines need a coast and a fleet. A unit with no base weight exists only where a cause calls for it.
+
+An army shows the heaviest unit of every arm first, and the two heaviest kinds of artillery, then others by weight, with units that have a named cause counted twice. The number of kinds grows with the regulars, `2 × log10(soldiers) − 1` between 2 and 12. Levies and mercenaries show up to two kinds and tribesmen up to four. Units under 1% of their group or 10 soldiers are dropped, and the soldiers of dropped units go to the ones shown in the same arm.
+
+| Kind | Units | What calls for them |
+| --- | --- | --- |
+| Foot before guns | Spearmen, axemen, archers, slingers, javelin throwers, swordsmen, armored infantry, shield infantry, close-order spearmen, crossbowmen, longbowmen, pikemen, halberdiers, greatswordsmen | Woods for axes and bows, hills and herding for slings, iron and smiths for swords and armor, towns and republics for crossbows and close order, archery and hunting customs for longbows, mountains and republics for pikes |
+| Foot with guns | Fire lancers, hand gunners, arquebusiers, musketeers, line infantry, grenadiers, light infantry, rifle infantry, machine gunners, motorized and mechanized infantry, paratroopers, special forces | Mostly the era; towns for early guns, oil and wealth for vehicles |
+| Horse | Chariots, light cavalry, horse archers, armored lancers, knights, order knights, mounted crossbowmen, camel riders, camel gunners, pistol cavalry, cuirassiers, dragoons, mounted rifles | Herding and grassland for horse archers, feudal or elective crowns and a knightly code for knights, a ruling religious order for order knights, large realms and iron for armored lancers |
+| From land or custom | Hill, jungle, marsh and forest fighters, poison archers, desert scouts, ski troops, mountain troops, sea raiders, marines, champions, temple warriors, warrior monks, veterans, border guards, fortress garrisons | The land they are named for, or a tradition, tenet or government |
+| Guards | Chief's companions; royal, civic, state, party, temple, governor's, foreign and mounted guards; locally raised regiments | Government; mixed peoples and foreign customs for a foreign guard |
+| Modern support | Engineers, supply troops, tank crews, airplane, helicopter and drone crews | The era; open land and wealth for tanks |
+| Levies | Levy spearmen, archers and slingers, town militia, militia pikemen and musketeers, armed pilgrims, conscripts, reservists | Woods for bows, towns for militia, a pilgrimage tenet for pilgrims, war for conscripts |
+| Mercenaries | Hired spearmen, archers, crossbowmen, pikemen, arquebusiers, cavalry, horse archers and hill fighters, foreign regiments, foreign volunteers, security contractors | Horses, herders and mountain people beyond the border |
+| Tribesmen | Tribal spearmen, archers, horsemen, horse archers, camel riders and gunmen, hunter scouts, hill clansmen, forest and jungle warriors | The land and how its people live |
+
+### Artillery
+
+Artillery goes by its weapon. The shares count the soldiers who serve it.
+
+| Weapon | TL in use | What calls for it |
+| --- | --- | --- |
+| Battering rams | 1.4–3.3 | Every siege |
+| Siege towers | 1.7–3.8 | Large realms, woodland |
+| Bolt throwers | 2.2–3.7 | Bureaucratic and drilled armies, fortress builders |
+| Catapults | 2.2–3.3 | Towns, artisans |
+| Rope-pulled trebuchets | 2.65–3.6 | Many hands |
+| Counterweight trebuchets | 3.3–4.05 | Towns, castle keepers |
+| Bombards | 3.65–4.35 | Iron, a full treasury |
+| Organ guns | 3.7–4.6 | Metalworkers, towns, republics |
+| Rocket carts | 3.6–4.7 | Archery and scholarly customs |
+| Culverins | 3.95–4.75 | Open land, iron |
+| Falconets | 4–4.85 | Mountains, hills, marsh, small realms |
+| Siege cannons | 4.05–5.4 | Large realms, fortress builders |
+| Siege mortars | 4.1–5.8 | Towns, castles and strongholds |
+| Field cannons | 4.5–5.7 | The era |
+| Field howitzers | 4.6–5.8 | Hills, woodland |
+| Galloper guns | 4.6–5.95 | Horses and open land |
+| Mountain guns | 5.1–6.9 | Mountains |
+| Rifled field guns | 5.35–6.2 | The era, iron |
+| Heavy howitzers | 5.75–6.9 | Iron, large realms |
+| Quick-firing field guns | 5.85–6.75 | The era |
+| Railway guns | 5.95–6.7 | Large realms, iron |
+| Trench mortars | 6–6.8 | Jungle, marsh, small realms, war |
+| Anti-aircraft guns | 6.15–7.1 | Towns |
+| Anti-tank guns | 6.25–7 | Open land |
+| Towed howitzers | 6.3 on | Mountains, jungle, small realms |
+| Truck-mounted rocket launchers | 6.35 on | One-party states, war, large realms |
+| Self-propelled howitzers | 6.45 on | Open land, wealth, oil |
+| Anti-aircraft missiles | 6.7 on | Towns |
+| Ballistic missiles | 6.7 on | Large realms, one-party states, juntas |
+
+Rams and towers date from the ninth century BC, catapults from 399 BC, rope-pulled stone throwers from the fourth century BC in China and the early Middle Ages farther west, counterweight trebuchets from the twelfth century. True heavy bombards appear in 1362, multi-barrel guns in 1339, mortars in the late fourteenth century, culverins by 1450 and rocket carts in 1409. Horse-drawn light guns became regular units in the late eighteenth century, rifled guns came into service in the 1850s, quick-firing guns in 1897, and anti-aircraft missiles in the 1950s.
+
+## Names
+
+No unit is named after a people or place on Earth. `army-makeup.smoke.test.ts` checks the list against the best-known such names. Words that name a weapon or a way of fighting are kept even where they were borrowed from one language, such as culverin, howitzer and cuirassier.
+
+## Limits
+
+- Slave soldiers are left out, as slaves are left out of [trade goods](../trade-goods.md).
+- Order knights and party guards depend on governments that few worlds have.
+- The kinds of ships are not broken down.
+- The gains are design values, set so that the shares match the anchors above and so that special troops stay special.
+
+## How common each kind is
+
+Measured on 10,461 realms at two dates 50 years apart in 20 worlds (four seeds, starting tech levels from 1.47 to 7.8), as the mean share of the army in percent.
+
+Settled realms:
+
+| TL | Realms | Regulars | Levies | Mercenaries | Tribesmen |
+| --- | --: | --: | --: | --: | --: |
+| 0–1.7 | 1,198 | 9 | 59 | 4 | 28 |
+| 1.7–2.7 | 1,881 | 21 | 54 | 10 | 15 |
+| 2.7–3.5 | 607 | 24 | 45 | 15 | 16 |
+| 3.5–4.3 | 353 | 28 | 33 | 25 | 14 |
+| 4.3–5.2 | 371 | 44 | 17 | 18 | 21 |
+| 5.2–6.3 | 493 | 52 | 35 | 3 | 11 |
+| 6.3–7.3 | 780 | 66 | 33 | 1 | 0 |
+| 7.3 up | 306 | 78 | 19 | 3 | 0 |
+
+Tribal realms:
+
+| TL | Realms | Regulars | Mercenaries | Tribesmen |
+| --- | --: | --: | --: | --: |
+| 0–1.7 | 3,196 | 6 | 0 | 94 |
+| 1.7–2.7 | 856 | 12 | 2 | 86 |
+| 2.7–3.5 | 281 | 14 | 3 | 82 |
+| 3.5–4.3 | 113 | 15 | 5 | 80 |
+| 4.3–5.2 | 26 | 22 | 8 | 69 |
+
+Percent of all realms with a unit among their regulars:
+
+| Unit | 1.7–2.7 | 2.7–3.5 | 3.5–4.3 | 4.3–5.2 |
+| --- | --: | --: | --: | --: |
+| Horse archers | 22 | 41 | 36 | 3 |
+| Knights | 0 | 21 | 36 | 1 |
+| War elephants | 8 | 12 | 17 | 0.3 |
+| Longbowmen | 0 | 2 | 7 | 0.5 |
+| Camel riders | 1.1 | 0.9 | 1.5 | 1.8 |
+| Temple warriors | 0.4 | 0.3 | 1.3 | 0.8 |
+| Warrior monks | 0 | 0.5 | 0 | 0 |
+
+The 10,461 realms had about 8,200 different lists of units. Working out one realm takes about 1.3 milliseconds on average.
+
+## Sources
+
+Listed with the other references in the [README](../../../README.md#references).

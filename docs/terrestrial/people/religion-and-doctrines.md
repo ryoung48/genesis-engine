@@ -73,7 +73,7 @@ Doctrines exist for every procedural world that has religion types and families,
 
 ## Effect on people
 
-`marriage_type` is read for a man's home province religion in the 25-year frame at the time. Monogamy gives one spouse at a time. Polygamy lets a man aged 18–69 take additional wives, and concubines lets him keep concubines, up to a count set by his standing (nothing, county, duchy, kingdom, empire, hegemony: 0, 0, 1, 2, 3, 3; only rulers have standing, read from the titles their realm holds). Each eligible man seeks with chance 0.35 a year. See [families](families.md#plural-wives-and-concubines). `consanguinity` sets which marriages between relatives are possible ([families](families.md#marriages-between-relatives)). The other eleven doctrine groups, virtues, sins and tenets have no effect on generated people; same-sex marriage stays disabled.
+`marriage_type` is read for a man's home province religion in the 25-year frame at the time. Monogamy gives one spouse at a time. Polygamy lets a man aged 18–69 take additional wives, and concubines lets him keep concubines, up to a count set by his standing (nothing, county, duchy, kingdom, empire, hegemony: 0, 0, 1, 2, 3, 3; only rulers have standing, read from the titles their realm holds). Each eligible man seeks with chance 0.35 a year. See [families](families.md#plural-wives-and-concubines). `consanguinity` sets which marriages between relatives are possible ([families](families.md#marriages-between-relatives)). The other eleven doctrine groups, virtues, sins and tenets have no effect on generated people (tenets do shape the [army makeup](../politics/army-makeup.md) shown on the nation page); same-sex marriage stays disabled.
 
 ## Verification
 
