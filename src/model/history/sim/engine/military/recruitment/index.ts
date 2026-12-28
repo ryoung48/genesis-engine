@@ -8,15 +8,12 @@ import type {
 	ForceParams,
 	NationParams,
 	RealmTargetCacheEntry,
-	ReconcileParams,
 	RecruitmentTargets,
-	RefillParams,
 	StateParams,
 	TargetParams,
 	TerritoryTargetParams,
 	Upkeep,
 } from "@/model/history/sim/engine/military/recruitment/types"
-import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { RealmCacheEntry } from "@/model/history/sim/engine/state/types"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
@@ -24,11 +21,16 @@ import { GOVERNMENT_CATALOG } from "@/model/society/government"
 
 const SAILOR_SHARE = 0.01
 
-const HULL_UPKEEP = 1
+// Share of its manpower a realm keeps under arms.
+const ENLISTMENT = { settled: 0.025, tribal: 0.05 }
 
-const LEVY = { home: 20, campaign: 62.5, refill: 0.1 }
+// Yearly cost as a share of what the realm's average resident produces.
+const SOLDIER = { home: 1 / 6, campaign: 1 / 2 }
 
-const REGULAR = { home: 200, campaign: 625, refill: 0.75 }
+// Grams of silver a year before the price scale: pay for one sailor and as much again for the hull.
+const CREW_MEMBER = { home: 400, campaign: 1250 }
+
+const REFILL_RATE = 0.25
 
 const NO_UPKEEP: Upkeep = { army: 0, naval: 0 }
 
@@ -41,76 +43,49 @@ function targets({
 	outputPerHead,
 	navalShare,
 }: TargetParams): RecruitmentTargets {
-	const price =
-		Number.isFinite(outputPerHead) && outputPerHead > 0
-			? Math.sqrt(outputPerHead / 450) * ECONOMY.ducatsPerGram
-			: 0
+	const output = Number.isFinite(outputPerHead) ? Math.max(0, outputPerHead) : 0
+	const price = Math.sqrt(output / 450) * ECONOMY.ducatsPerGram
 	const readiness = Number.isFinite(surplus) ? 0.75 * Math.max(0, surplus) : 0
 	const living = Number.isFinite(manpower) ? Math.max(0, manpower) : 0
-	const levyEligibility = tribal ? 0.05 : 0.02
-	const safety = living * (tribal ? 0.06 : 0.035)
+	const enlistment = ENLISTMENT[tribal ? "tribal" : "settled"]
 	const level = Number.isFinite(techLevel) ? techLevel : 0
 	const knee = TECH_EFFECTS.fieldArmyKnee({ techLevel: level })
-	const funding = TECH_EFFECTS.funding({ techLevel: level })
-	const levy = price > 0 ? living * levyEligibility : 0
 	const crew = NAVY.crew({ techLevel: level })
-	const shipHome = crew * REGULAR.home * price * (1 + HULL_UPKEEP)
+	const shipHome = crew * CREW_MEMBER.home * price
 	const sailors = Number.isFinite(coastalManpower)
 		? Math.max(0, coastalManpower) * SAILOR_SHARE
 		: 0
 	const shipLimits = {
-		budget:
-			shipHome > 0
-				? Math.floor((navalShare * funding * readiness) / shipHome)
-				: 0,
+		budget: shipHome > 0 ? Math.floor((navalShare * readiness) / shipHome) : 0,
 		sailors: shipHome > 0 ? Math.floor(sailors / crew) : 0,
 	}
 	const ships = Math.min(shipLimits.budget, shipLimits.sailors)
 	const fleetCost = ships * shipHome
-	const budget = funding > 0 ? readiness - fleetCost / funding : readiness
-	const regular = price > 0 ? (funding * budget) / (REGULAR.home * price) : 0
-	const total = levy + regular
-	const professionalShare = total > 0 ? regular / total : 0
-	const expense = (levy * LEVY.home + regular * REGULAR.home) * price
-	const budgetScale = expense > 0 ? Math.min(1, budget / expense) : 1
-	const populationScale = total > 0 ? Math.min(1, safety / total) : 1
-	const capScale = Math.min(budgetScale, populationScale)
-	const logisticsScale = TECH_EFFECTS.logisticsScale({
-		knee,
-		troops: total * capScale,
-	})
-	const scale = capScale * logisticsScale
-	const remainingBudget = Math.max(0, budget - expense * scale)
+	const budget = readiness - fleetCost
+	const home = SOLDIER.home * output * ECONOMY.ducatsPerGram
+	const eligible = living * enlistment
+	const affordable = home > 0 ? budget / home : 0
+	const raised = Math.min(eligible, affordable)
+	const logisticsScale = TECH_EFFECTS.logisticsScale({ knee, troops: raised })
 
 	return {
-		army: total * scale,
-		professionalShare,
-		safety,
+		army: raised * logisticsScale,
+		eligible,
 		knee,
-		uncapped: total,
 		limits: {
-			budget: budgetScale < 1 && budgetScale === capScale,
-			population: populationScale < 1 && populationScale === capScale,
+			budget: affordable < eligible,
 			logistics: logisticsScale < 1,
 		},
-		levyEligibility,
-		funding,
+		enlistment,
 		budget,
-		remainingBudget,
-		home:
-			(LEVY.home * (1 - professionalShare) + REGULAR.home * professionalShare) *
-			price,
-		campaign:
-			(LEVY.campaign * (1 - professionalShare) +
-				REGULAR.campaign * professionalShare) *
-			price,
+		home,
+		campaign: SOLDIER.campaign * output * ECONOMY.ducatsPerGram,
 		ships,
 		shipLimits,
 		crew,
 		shipHome,
-		shipCampaign: crew * REGULAR.campaign * price * (1 + HULL_UPKEEP),
+		shipCampaign: crew * CREW_MEMBER.campaign * price,
 		fleetCost,
-		militaryBudget: funding * readiness,
 	}
 }
 
@@ -167,21 +142,10 @@ function territoryTargets({
 	})
 }
 
-function reconcile({ holdings, targets }: ReconcileParams): number {
-	return Math.min(
-		targets.army,
-		targets.safety,
-		Number.isFinite(holdings) ? Math.max(0, holdings) : 0,
-	)
-}
-
 function force({ state, nation, soldiers }: ForceParams): number {
 	if (!(soldiers > 0)) return 0
 	return (
-		ARMY_STRENGTH.of({
-			soldiers,
-			share: realmTargets({ state, nation }).professionalShare,
-		}) *
+		soldiers *
 		TECH_EFFECTS.battleQuality({
 			techLevel: ECONOMY.realmTechLevel({ state, p: nation }),
 		})
@@ -190,16 +154,6 @@ function force({ state, nation, soldiers }: ForceParams): number {
 
 function strength({ state, nation }: NationParams): number {
 	return force({ state, nation, soldiers: state.armyCurrent[nation] })
-}
-
-function refillRate({ share, peace, war }: RefillParams): number {
-	const years = peace + war
-	if (years <= 0) return 0
-	return (
-		(peace * (LEVY.refill * (1 - share) + REGULAR.refill * share) +
-			war * REGULAR.refill * share) /
-		years
-	)
 }
 
 function resetClock({ state, nation }: NationParams): void {
@@ -248,11 +202,7 @@ function bill({ state, nation }: NationParams): Bill | null {
 	const army = RECOVERY.recover({
 		holdings: state.armyCurrent[nation],
 		target: targets.army,
-		rate: refillRate({
-			share: targets.professionalShare,
-			peace: years - war,
-			war,
-		}),
+		rate: REFILL_RATE,
 		years,
 	})
 	const ships = RECOVERY.recover({
@@ -286,10 +236,7 @@ function settle({ state, nation }: NationParams): Upkeep {
 	const due = bill({ state, nation })
 	if (!due) return { ...NO_UPKEEP }
 	const totals = state.militaryTotals
-	const holdings = reconcile({
-		holdings: due.army.holdings,
-		targets: due.targets,
-	})
+	const holdings = Math.min(due.army.holdings, due.targets.army)
 	const removed = due.army.holdings - holdings
 	totals.recruited += due.army.replacements
 	totals.settled += due.expense.army
@@ -374,7 +321,6 @@ export const RECRUITMENT = {
 	targets,
 	realmTargets,
 	territoryTargets,
-	reconcile,
 	force,
 	strength,
 	initialize,

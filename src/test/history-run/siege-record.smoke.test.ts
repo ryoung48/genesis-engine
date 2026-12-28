@@ -7,7 +7,6 @@ import { JOURNAL } from "@/model/history/sim/engine/journal"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
-import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import { STATE } from "@/model/history/sim/engine/state"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { SIM_RECORD } from "@/model/history/sim/record"
@@ -63,12 +62,12 @@ it("translates every siege snapshot and synchronizes coalition changes at siege 
 	engine.armyCurrent[war.defender] = 2 * garrison
 	engine.popUrbanCurrent[war.defender] =
 		(2 * garrison) /
-		RECRUITMENT.realmTargets({ state: engine, nation: war.defender })
-			.levyEligibility
+		RECRUITMENT.realmTargets({ state: engine, nation: war.defender }).enlistment
 	ECONOMY.invalidate({ state: engine, p: war.defender })
 	const militia = 0.1 * engine.popUrbanCurrent[war.defender]
 	const militiaForce =
-		ARMY_STRENGTH.of({ soldiers: militia, share: 0 }) *
+		militia *
+		0.75 *
 		TECH_EFFECTS.battleQuality({
 			techLevel: ECONOMY.realmTechLevel({ state: engine, p: war.defender }),
 		})

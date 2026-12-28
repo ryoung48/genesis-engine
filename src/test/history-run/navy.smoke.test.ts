@@ -24,8 +24,6 @@ import { NAVY } from "@/model/history/sim/engine/military/navy"
 import { PASSAGE } from "@/model/history/sim/engine/military/passage"
 import { RECOVERY } from "@/model/history/sim/engine/military/recovery"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
-import type { RecruitmentTargets } from "@/model/history/sim/engine/military/recruitment/types"
-import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import type { NavalBattleResult } from "@/model/history/sim/engine/military/types"
 import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
 import { STATE } from "@/model/history/sim/engine/state"
@@ -119,12 +117,6 @@ function rewind(nation: number): void {
 	state.campaignYears[nation] = 0
 }
 
-function regularOutlay(targets: RecruitmentTargets): number {
-	return (
-		targets.uncapped * targets.professionalShare * 200 * ECONOMY.ducatsPerGram
-	)
-}
-
 function port({ nation, body }: { nation: number; body: number }): void {
 	state.provinceWaterBody[nation] = body
 	town(nation)
@@ -155,24 +147,24 @@ describe("FR1 naval budget", () => {
 		expect(NAVY.share({ exposure: { ports: 0, hostile: 0.5 } })).toBe(0)
 		expectClose(
 			NAVY.share({ exposure: { ports: 0.7, hostile: 0.05 } }),
-			(0.35 * 0.7) / 0.75,
+			(0.2 * 0.7) / 0.75,
 		)
 		expectClose(
 			NAVY.share({ exposure: { ports: 0.3, hostile: 0.25 } }),
-			(0.35 * 0.3) / 0.55,
+			(0.2 * 0.3) / 0.55,
 		)
 	})
 
-	it("buys whole ships out of the army's regular outlay", () => {
+	it("buys whole ships out of the army's budget", () => {
 		const none = RECRUITMENT.targets({ ...BASE, navalShare: 0 })
 		const navy = RECRUITMENT.targets({ ...BASE, navalShare: 0.2 })
-		const money = 0.2 * none.funding * none.budget
+		const money = 0.2 * none.budget
 		expect(none.ships).toBe(0)
 		expect(navy.ships).toBe(Math.floor(money / navy.shipHome))
 		expect(navy.ships).toBeGreaterThan(0)
 		expect(navy.fleetCost).toBeLessThanOrEqual(money)
 		expect(navy.fleetCost).toBeGreaterThan(money - navy.shipHome)
-		expectClose(regularOutlay(navy) + navy.fleetCost, regularOutlay(none))
+		expectClose(navy.budget + navy.fleetCost, none.budget)
 	})
 
 	it("crews ships only from 1% of coastal manpower and gives the rest to the army", () => {
@@ -183,10 +175,10 @@ describe("FR1 naval budget", () => {
 			navalShare: 0.2,
 		})
 		expect(navy.ships).toBe(Math.floor(10_000 / navy.crew))
-		expectClose(regularOutlay(navy) + navy.fleetCost, regularOutlay(none))
+		expectClose(navy.budget + navy.fleetCost, none.budget)
 	})
 
-	it("prices a ship at its crew's regular pay plus an equal hull upkeep", () => {
+	it("prices a ship at its crew's pay plus an equal hull upkeep", () => {
 		const target = RECRUITMENT.targets({ ...BASE, navalShare: 0.2 })
 		const price = ECONOMY.ducatsPerGram
 		expectClose(target.shipHome, 2 * target.crew * 200 * price)
@@ -194,11 +186,10 @@ describe("FR1 naval budget", () => {
 	})
 
 	it("sends a budget too small for one ship to the army", () => {
-		const small = RECRUITMENT.targets({ ...BASE, surplus: 10, navalShare: 0.2 })
-		const none = RECRUITMENT.targets({ ...BASE, surplus: 10, navalShare: 0 })
+		const small = RECRUITMENT.targets({ ...BASE, surplus: 1, navalShare: 0.2 })
+		const none = RECRUITMENT.targets({ ...BASE, surplus: 1, navalShare: 0 })
 		expect(small.ships).toBe(0)
-		expect(small.uncapped).toBe(none.uncapped)
-		expect(small.professionalShare).toBe(none.professionalShare)
+		expect(small.army).toBe(none.army)
 	})
 
 	it("gives a realm no ports without an urban center on an ocean coast", () => {
@@ -570,7 +561,7 @@ describe("FR5 sea supply and blockade", () => {
 		)
 	}
 	function begin(): Siege {
-		const siege = SIEGE_FIXTURE.regulars({
+		const siege = SIEGE_FIXTURE.withoutMilitia({
 			state: siegeState,
 			war: siegeWar,
 			attacker: 0,
@@ -890,10 +881,7 @@ describe("FR8 threat", () => {
 		const [attacking, defending] = [a, b].map((nation) => {
 			state.armyCurrent[nation] = 200
 			fleet({ nation, ships: 0 })
-			return ARMY_STRENGTH.of({
-				soldiers: 200,
-				share: RECRUITMENT.realmTargets({ state, nation }).professionalShare,
-			})
+			return 200
 		})
 		const quality = (nation: number) =>
 			TECH_EFFECTS.battleQuality({

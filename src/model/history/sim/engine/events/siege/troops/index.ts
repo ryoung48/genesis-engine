@@ -9,7 +9,6 @@ import { MILITARY } from "@/model/history/sim/engine/military"
 import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
-import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import type { CoalitionMember } from "@/model/history/sim/engine/military/types"
 import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 
@@ -34,7 +33,7 @@ function empty(members: CoalitionMember[]): boolean {
 	return MILITARY.totalTroops(members) < SIEGE_GARRISON_DESTROYED
 }
 
-function regularsOf({ state, siege }: SiegeParams): CoalitionMember[] {
+function soldiersOf({ state, siege }: SiegeParams): CoalitionMember[] {
 	return Object.entries(siege.garrison).map(([nation, soldiers]) => ({
 		nation: Number(nation),
 		soldiers,
@@ -43,17 +42,18 @@ function regularsOf({ state, siege }: SiegeParams): CoalitionMember[] {
 }
 
 function garrisonOf(params: SiegeParams): CoalitionMember[] {
-	const regulars = regularsOf(params)
+	const soldiers = soldiersOf(params)
 	const { state, siege } = params
-	if (!(siege.militia > 0)) return regulars
+	if (!(siege.militia > 0)) return soldiers
 	const nation = defenderOf(params)
 	return [
-		...regulars,
+		...soldiers,
 		{
 			nation,
 			soldiers: siege.militia,
 			force:
-				ARMY_STRENGTH.of({ soldiers: siege.militia, share: 0 }) *
+				siege.militia *
+				MILITIA_STRENGTH *
 				TECH_EFFECTS.battleQuality({
 					techLevel: ECONOMY.realmTechLevel({ state, p: nation }),
 				}),
@@ -100,7 +100,7 @@ function prepare({
 	})
 	const total = MILITARY.totalTroops(members)
 	const size = Math.min(
-		RECRUITMENT.realmTargets({ state, nation: defender }).levyEligibility *
+		RECRUITMENT.realmTargets({ state, nation: defender }).enlistment *
 			FIELDS.prov.population.urban.get({ state, p: province }),
 		SIEGE_GARRISON_FIELD_CAP * total,
 	)
@@ -171,7 +171,7 @@ function lose({
 		state,
 		war,
 		losses: MILITARY.casualties({
-			members: regularsOf(params),
+			members: soldiersOf(params),
 			losses: losses - militia,
 		}),
 	})
@@ -198,3 +198,4 @@ function party({ members, share }: PartyParams): CoalitionMember[] {
 
 const SIEGE_GARRISON_FIELD_CAP = 0.5
 const MILITIA_SHARE = 0.1
+const MILITIA_STRENGTH = 0.75

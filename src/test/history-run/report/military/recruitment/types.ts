@@ -6,13 +6,9 @@ export interface RecruitmentCohort {
 	population: number
 	enrolled: number
 	deployed: number
-	professionalShare: number
-	medianProfessionalShare: number
-	actualLevyPopulationShare: number
-	levyEligibility: number
-	fundingCommitment: number
-	remainingReadinessBudget: number
-	ceilingBindings: number
+	enlistment: number
+	enlistedShare: number
+	budgetLimitedRealms: number
 	logisticsLimitedRealms: number
 	treasuryDebt: number
 }
@@ -26,15 +22,12 @@ export interface RecruitmentRealm {
 	enrolled: number
 	deployed: number
 	targets: number
-	professionalShare: number
-	uncappedTargets: number
+	eligible: number
 	knee: number
-	levyEligibility: number
-	funding: number
-	remainingBudget: number
+	enlistment: number
 	treasury: number
 	pending: number
-	safetyBinding: boolean
+	budgetLimited: boolean
 	logisticsLimited: boolean
 }
 

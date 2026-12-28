@@ -78,7 +78,7 @@ function sample({ engine, tracker: current }: NavySampleParams): void {
 		result.upkeep += RECRUITMENT.upkeep({ state: engine, nation }).naval
 		result.revenue += ECONOMY.revenue({ state: engine, p: nation })
 		const targets = RECRUITMENT.realmTargets({ state: engine, nation })
-		const spend = targets.fleetCost + targets.funding * targets.budget
+		const spend = targets.fleetCost + targets.army * targets.home
 		const share = spend > 0 ? targets.fleetCost / spend : 0
 		const realm = ECONOMY.realm({ state: engine, p: nation })
 		const binding =

@@ -24,8 +24,7 @@ function record({
 		threshold,
 		roll,
 		decision,
-		leagueArmy: preview.league.army,
-		leagueForce: preview.league.force,
+		leagueArmy: preview.leagueArmy,
 		existingWars: preview.existingWars,
 		crownStrength: preview.crownStrength,
 		rebelStrength: preview.rebelStrength,
@@ -35,16 +34,11 @@ function record({
 	for (const side of ["crown", "rebel"] as const) {
 		const target = preview[side]
 		data[side + "Budget"] = target.budget
-		data[side + "Safety"] = target.safety
 		data[side + "Knee"] = target.knee
-		data[side + "Funding"] = target.funding
-		data[side + "RemainingBudget"] = target.remainingBudget
 		data[side + "BudgetLimited"] = target.limits.budget
-		data[side + "PopulationLimited"] = target.limits.population
 		data[side + "LogisticsLimited"] = target.limits.logistics
 		data[side + "Target"] = target.army
-		data[side + "ProfessionalShare"] = target.professionalShare
-		data[side + "Uncapped"] = target.uncapped
+		data[side + "Eligible"] = target.eligible
 		data[side + "HomePrice"] = target.home
 		data[side + "CampaignPrice"] = target.campaign
 	}

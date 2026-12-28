@@ -28,11 +28,6 @@ const EXTRACTION_CURVE = {
 	],
 }
 
-const FUNDING_CURVE = {
-	domain: LEADER_LEVELS,
-	range: [0.1, 0.1, 0.2, 0.55, 0.55, 0.55, 0.55, 0.9, 0.6, 0.4, 0.35, 0.16],
-}
-
 const CREW_CURVE = {
 	domain: LEADER_LEVELS,
 	range: [12, 25, 50, 100, 130, 130, 200, 800, 800, 2730, 2730, 2730],
@@ -108,10 +103,6 @@ function fieldArmyKnee({ techLevel }: TechEffectParams): number {
 	})
 }
 
-function funding({ techLevel }: TechEffectParams): number {
-	return MATH.piecewise({ ...FUNDING_CURVE, x: techLevel })
-}
-
 function crew({ techLevel }: TechEffectParams): number {
 	return MATH.piecewise({ ...CREW_CURVE, x: techLevel })
 }
@@ -154,7 +145,6 @@ export const TECH_EFFECTS = {
 	extractionRate,
 	fieldArmyKnee,
 	logisticsScale,
-	funding,
 	crew,
 	mobility,
 	siegeEdge,

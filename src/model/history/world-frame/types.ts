@@ -74,7 +74,6 @@ export interface NationEconomy {
 	treasury: number
 	revenue: number
 	army: number
-	professionalShare: number
 	ships: number
 	budget: TreasuryBudget | null
 	treasurySafe: number

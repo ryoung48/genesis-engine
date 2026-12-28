@@ -131,9 +131,7 @@ function end(active: War) {
 	})
 }
 
-function peaceRefill(share: number): number {
-	return 0.1 * (1 - share) + 0.75 * share
-}
+const REFILL = 0.25
 
 function befriend(pair: { leader: number; ally: number }) {
 	STATE.setRelation({
@@ -151,7 +149,7 @@ function befriend(pair: { leader: number; ally: number }) {
 }
 
 describe("recruitment and integrated military expense", () => {
-	it("gives diminishing returns beyond the knee without exceeding the uncapped request", () => {
+	it("gives diminishing returns beyond the knee without exceeding the raised force", () => {
 		for (const tribal of [false, true])
 			for (const techLevel of [2.35, 3.37, 4.31]) {
 				const target = RECRUITMENT.targets({
@@ -163,75 +161,45 @@ describe("recruitment and integrated military expense", () => {
 					outputPerHead: 450,
 					navalShare: 0,
 				})
-				const raw = target.uncapped
-				expect(raw).toBeGreaterThan(target.knee)
+				const raised = Math.min(target.eligible, target.budget / target.home)
+				expect(raised).toBeGreaterThan(target.knee)
 				expect(target.army).toBeGreaterThan(target.knee)
-				expect(target.army).toBeLessThan(raw)
-				const raised =
-					raw *
-					Math.min(1, target.budget / (raw * target.home), target.safety / raw)
+				expect(target.army).toBeLessThan(raised)
 				expect(target.army).toBeCloseTo(
 					raised *
 						TECH_EFFECTS.logisticsScale({ knee: target.knee, troops: raised }),
 					7,
 				)
-				expect(
-					RECRUITMENT.reconcile({ holdings: raw, targets: target }),
-				).toBeCloseTo(target.army, 7)
 			}
 	})
 
-	it("derives the army and its professional share from the levy and paid requests", () => {
-		const early = RECRUITMENT.targets({
-			manpower: 1e6,
-			coastalManpower: 1e6,
-			tribal: false,
-			techLevel: 3.15,
-			surplus: (1e6 / 0.75) * ECONOMY.ducatsPerGram,
-			outputPerHead: 450,
-			navalShare: 0,
-		})
-		const late = RECRUITMENT.targets({
-			manpower: 1e6,
-			coastalManpower: 1e6,
-			tribal: false,
-			techLevel: 5,
-			surplus: (5e6 / 0.75) * ECONOMY.ducatsPerGram,
-			outputPerHead: 450,
-			navalShare: 0,
-		})
-		expect(early.uncapped).toBeCloseTo(22750)
-		expect(early.army).toBeCloseTo(22750)
-		expect(early.professionalShare).toBeCloseTo(2750 / 22750, 9)
-		expect(late.uncapped).toBeCloseTo(42500)
-		expect(late.army).toBeCloseTo(35000)
-		expect(late.professionalShare).toBeCloseTo(22500 / 42500, 9)
-		expect(
-			RECRUITMENT.targets({
-				manpower: 1e6,
-				coastalManpower: 1e6,
-				tribal: false,
-				techLevel: 5.93,
-				surplus: 0,
-				outputPerHead: 450,
-				navalShare: 0,
-			}).professionalShare,
-		).toBe(0)
-		const unpriced = RECRUITMENT.targets({
-			manpower: 1e6,
-			coastalManpower: 1e6,
-			tribal: false,
-			techLevel: 5.93,
-			surplus: 1e6,
-			outputPerHead: 0,
-			navalShare: 0,
-		})
-		expect(unpriced.professionalShare).toBe(0)
-		expect(unpriced.army).toBe(0)
+	it("raises a fixed share of manpower, the same at every tech level", () => {
+		for (const { tribal, army } of [
+			{ tribal: false, army: 25_000 },
+			{ tribal: true, army: 50_000 },
+		])
+			for (const techLevel of [3.15, 5, 7.8]) {
+				const target = RECRUITMENT.targets({
+					manpower: 1e6,
+					coastalManpower: 1e6,
+					tribal,
+					techLevel,
+					surplus: 1e8 * ECONOMY.ducatsPerGram,
+					outputPerHead: 450,
+					navalShare: 0,
+				})
+				expect(target.eligible).toBeCloseTo(army, 6)
+				expect(target.limits.budget).toBe(false)
+				expect(target.army).toBeCloseTo(
+					army *
+						TECH_EFFECTS.logisticsScale({ knee: target.knee, troops: army }),
+					6,
+				)
+			}
 	})
 
-	it("scales the whole army when the budget is insufficient", () => {
-		const target = RECRUITMENT.targets({
+	it("raises only the soldiers the budget can pay", () => {
+		const params = {
 			manpower: 1e6,
 			coastalManpower: 1e6,
 			tribal: false,
@@ -239,64 +207,31 @@ describe("recruitment and integrated military expense", () => {
 			surplus: 1 / 0.75,
 			outputPerHead: 450,
 			navalShare: 0,
-		})
-		expect(target.uncapped).toBeCloseTo(20137.5, 9)
-		expect(target.professionalShare).toBeCloseTo(137.5 / 20137.5, 12)
+		}
+		const target = RECRUITMENT.targets(params)
 		expect(target.army).toBeGreaterThan(0)
-		expect(target.army).toBeLessThan(target.uncapped)
+		expect(target.army).toBeLessThan(target.eligible)
 		expect(target.army * target.home).toBeCloseTo(target.budget, 12)
-		expect(target.remainingBudget).toBeCloseTo(0, 12)
-		expect(target.limits).toEqual({
-			budget: true,
-			population: false,
-			logistics: false,
-		})
-		const empty = RECRUITMENT.targets({
-			manpower: 1e6,
-			coastalManpower: 1e6,
-			tribal: false,
-			techLevel: 2.93,
-			surplus: 0,
-			outputPerHead: 450,
-			navalShare: 0,
-		})
-		expect(empty.army).toBe(0)
+		expect(target.limits).toEqual({ budget: true, logistics: false })
+		expect(RECRUITMENT.targets({ ...params, surplus: 0 }).army).toBe(0)
+		expect(
+			RECRUITMENT.targets({ ...params, surplus: 1e6, outputPerHead: 0 }).army,
+		).toBe(0)
 	})
 
-	it("caps the army at population safety when that is the strictest ceiling", () => {
-		const target = RECRUITMENT.targets({
-			manpower: 1000,
-			coastalManpower: 1000,
-			tribal: false,
-			techLevel: 2.93,
-			surplus: 1e6,
-			outputPerHead: 450,
-			navalShare: 0,
-		})
-		expect(target.army).toBeCloseTo(35, 9)
-		expect(target.uncapped).toBeGreaterThan(35)
-		expect(target.limits).toEqual({
-			budget: false,
-			population: true,
-			logistics: false,
-		})
-	})
-
-	it("refills the peaceful shortfall at the blended rate independent of subdivision", () => {
+	it("refills a quarter of the shortfall a year however the year is split", () => {
 		reset()
 		const nation = nations[0]
 		const target = RECRUITMENT.realmTargets({ state, nation })
 		const before = state.armyCurrent[nation]
-		const rate = peaceRefill(target.professionalShare)
 		const annual = settleAt([1])
-		expect(annual.army / (before + (target.army - before) * rate)).toBeCloseTo(
-			1,
-			9,
-		)
+		expect(
+			annual.army / (before + (target.army - before) * REFILL),
+		).toBeCloseTo(1, 9)
 		const recovered = RECOVERY.recover({
 			holdings: before,
 			target: target.army,
-			rate,
+			rate: REFILL,
 			years: 1,
 		})
 		expect(recovered.soldierYears).toBeGreaterThan(before)
@@ -317,26 +252,24 @@ describe("recruitment and integrated military expense", () => {
 		}
 	})
 
-	it("refills only the professional share in war and bills campaign soldier-years", () => {
+	it("refills at the same rate in war and bills campaign soldier-years", () => {
 		reset()
 		const nation = nations[0]
 		const active = war(nations[1])
 		const target = RECRUITMENT.realmTargets({ state, nation })
 		const before = state.armyCurrent[nation]
-		const rate = 0.75 * target.professionalShare
 		expect(target.campaign).toBeGreaterThan(target.home)
 		expect(
 			RECRUITMENT.upkeep({ state, nation }).army / (before * target.campaign),
 		).toBeCloseTo(1, 12)
 		const annual = settleAt([1])
-		expect(annual.army / (before + (target.army - before) * rate)).toBeCloseTo(
-			1,
-			9,
-		)
+		expect(
+			annual.army / (before + (target.army - before) * REFILL),
+		).toBeCloseTo(1, 9)
 		const recovered = RECOVERY.recover({
 			holdings: before,
 			target: target.army,
-			rate,
+			rate: REFILL,
 			years: 1,
 		})
 		expect(
@@ -380,21 +313,18 @@ describe("recruitment and integrated military expense", () => {
 		state.time = at(1)
 		const target = RECRUITMENT.realmTargets({ state, nation })
 		const before = clock(nation)
-		const rate =
-			0.5 * peaceRefill(target.professionalShare) +
-			0.5 * 0.75 * target.professionalShare
 		const due = RECRUITMENT.accrued({ state, nation })
 		expect(clock(nation)).toEqual(before)
 		const settled = RECRUITMENT.settle({ state, nation })
 		expect(settled).toEqual(due)
 		expect(
 			state.armyCurrent[nation] /
-				(before[0] + (target.army - before[0]) * rate),
+				(before[0] + (target.army - before[0]) * REFILL),
 		).toBeCloseTo(1, 9)
 		const recovered = RECOVERY.recover({
 			holdings: before[0],
 			target: target.army,
-			rate,
+			rate: REFILL,
 			years: 1,
 		})
 		expect(
@@ -424,13 +354,10 @@ describe("recruitment and integrated military expense", () => {
 		state.time = at(1)
 		const target = RECRUITMENT.realmTargets({ state, nation })
 		const before = state.armyCurrent[nation]
-		const rate =
-			0.5 * peaceRefill(target.professionalShare) +
-			0.5 * 0.75 * target.professionalShare
 		const recovered = RECOVERY.recover({
 			holdings: before,
 			target: target.army,
-			rate,
+			rate: REFILL,
 			years: 0.5,
 		})
 		const settled = RECRUITMENT.settle({ state, nation })
@@ -494,32 +421,21 @@ describe("recruitment and integrated military expense", () => {
 		})
 	})
 
-	it("gives tribal and steppe governments wider levy eligibility and the same price scale", () => {
+	it("enlists twice the share under tribal and steppe governments at the same prices", () => {
 		const common = {
 			manpower: 1e6,
 			coastalManpower: 1e6,
 			techLevel: 3.37,
-			surplus: 100 / 0.75,
+			surplus: 1e7 * ECONOMY.ducatsPerGram,
 			outputPerHead: 450,
 			navalShare: 0,
 		}
 		const settled = RECRUITMENT.targets({ ...common, tribal: false })
 		const tribal = RECRUITMENT.targets({ ...common, tribal: true })
-		expect(tribal.levyEligibility).toBe(0.05)
-		expect(settled.levyEligibility).toBe(0.02)
-		expect(tribal.uncapped - settled.uncapped).toBeCloseTo(30000, 6)
-		expect(tribal.professionalShare).toBeLessThan(settled.professionalShare)
+		expect(tribal.eligible).toBeCloseTo(2 * settled.eligible, 6)
 		for (const target of [settled, tribal]) {
-			const share = target.professionalShare
-			expect(share).toBeGreaterThan(0)
-			expect(target.home).toBeCloseTo(
-				(20 * (1 - share) + 200 * share) * ECONOMY.ducatsPerGram,
-				12,
-			)
-			expect(target.campaign).toBeCloseTo(
-				(62.5 * (1 - share) + 625 * share) * ECONOMY.ducatsPerGram,
-				12,
-			)
+			expect(target.home).toBeCloseTo(75 * ECONOMY.ducatsPerGram, 12)
+			expect(target.campaign).toBeCloseTo(225 * ECONOMY.ducatsPerGram, 12)
 		}
 		expect(tribal.shipHome).toBe(settled.shipHome)
 		expect(tribal.shipCampaign).toBe(settled.shipCampaign)
@@ -539,7 +455,7 @@ describe("military transitions and conservation", () => {
 		settleAt([3])
 		const before = state.armyCurrent[nation]
 		const open = RECRUITMENT.realmTargets({ state, nation })
-		const capped = Math.min(open.uncapped, open.safety)
+		const capped = Math.min(open.eligible, open.budget / open.home)
 		const cap = (0.25 * before ** 2) / capped
 		const limit = vi.spyOn(TECH_EFFECTS, "fieldArmyKnee").mockReturnValue(cap)
 		try {
@@ -661,10 +577,9 @@ describe("military transitions and conservation", () => {
 		expect(state.armyCurrent[nation]).toBe(before)
 		const target = RECRUITMENT.realmTargets({ state, nation })
 		expect(target.army).toBeGreaterThan(before)
-		const rate = peaceRefill(target.professionalShare)
 		settleAt([1.5])
 		expect(
-			state.armyCurrent[nation] / (before + (target.army - before) * rate),
+			state.armyCurrent[nation] / (before + (target.army - before) * REFILL),
 		).toBeCloseTo(1, 9)
 		expect(state.armyCurrent[nation]).toBeLessThan(target.army)
 	})
@@ -769,12 +684,9 @@ describe("military transitions and conservation", () => {
 		state.time = at(1)
 		const target = RECRUITMENT.realmTargets({ state, nation: ally })
 		const before = state.armyCurrent[ally]
-		const rate =
-			0.25 * peaceRefill(target.professionalShare) +
-			0.75 * 0.75 * target.professionalShare
 		RECRUITMENT.settle({ state, nation: ally })
 		expect(
-			state.armyCurrent[ally] / (before + (target.army - before) * rate),
+			state.armyCurrent[ally] / (before + (target.army - before) * REFILL),
 		).toBeCloseTo(1, 9)
 		expect(state.campaignSince[ally]).toBe(at(0.75))
 		expect(state.campaignYears[ally]).toBe(0)
@@ -934,14 +846,13 @@ describe("military transitions and conservation", () => {
 		}
 		expect(state.armyCurrent[nation]).toBe(held)
 		const target = RECRUITMENT.realmTargets({ state, nation })
-		const ceiling = Math.min(target.army, target.safety)
-		expect(held).toBeGreaterThan(ceiling)
+		expect(held).toBeGreaterThan(target.army)
 		const demobilized = state.militaryTotals.demobilized
 		const settled = RECRUITMENT.settle({ state, nation })
 		expect(settled.army / (held * 0.5 * target.campaign)).toBeCloseTo(1, 9)
-		expect(state.armyCurrent[nation]).toBeCloseTo(ceiling, 8)
+		expect(state.armyCurrent[nation]).toBeCloseTo(target.army, 8)
 		expect(state.militaryTotals.demobilized - demobilized).toBeCloseTo(
-			held - ceiling,
+			held - target.army,
 			6,
 		)
 		expect(state.events.at(-1)).toMatchObject({
@@ -957,12 +868,6 @@ describe("military transitions and conservation", () => {
 			state.armyCurrent[nation],
 		)
 		MILITARY.validate({ state })
-		const tight = { ...target, army: 140, safety: 100 }
-		expect(RECRUITMENT.reconcile({ holdings: 140, targets: tight })).toBe(100)
-		expect(RECRUITMENT.reconcile({ holdings: 60, targets: tight })).toBe(60)
-		expect(
-			RECRUITMENT.reconcile({ holdings: Number.NaN, targets: tight }),
-		).toBe(0)
 	})
 
 	it("uses identical fiscal, exhaustion, loot, and peace demands for every government family", () => {

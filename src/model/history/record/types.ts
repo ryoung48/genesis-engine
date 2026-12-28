@@ -225,8 +225,6 @@ export interface CensusEconomy {
 	treasury: Float32Array
 	revenue: Float32Array
 	army: Float32Array
-	// Share of each army that is paid professionals; the rest are levies.
-	professionalShare: Float32Array
 	ships: Float32Array
 	// Each realm's deployed troops per active war.
 	deployments: CensusDeployment[][]

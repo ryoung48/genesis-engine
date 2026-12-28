@@ -7,7 +7,6 @@ import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { COALITION } from "@/model/history/sim/engine/military/coalition"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
-import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
@@ -187,39 +186,23 @@ describe("battle tech level", () => {
 
 	it("gives the side one TL behind a one-in-nine share of the threat", () => {
 		reset({ attack: 100, defend: 100 })
-		const blend = (nation: number) =>
-			ARMY_STRENGTH.of({
-				soldiers: 100,
-				share: RECRUITMENT.realmTargets({ state: engine, nation })
-					.professionalShare,
-			})
 		const level = vi
 			.spyOn(ECONOMY, "realmTechLevel")
 			.mockImplementation(({ p }) => (p === war.attacker ? 4 : 3))
-		const ahead = 2 * blend(war.attacker)
-		const behind = blend(war.defender)
 		expect(
 			RECRUITMENT.strength({ state: engine, nation: war.attacker }) /
 				RECRUITMENT.strength({ state: engine, nation: war.defender }),
-		).toBeCloseTo(ahead / behind, 9)
+		).toBeCloseTo(2, 9)
 		level.mockRestore()
 	})
 })
 
 describe("battle odds", () => {
-	it("weights soldiers by their realm's professional share while reporting soldier counts", () => {
+	it("weights soldiers by their realm's battle quality while reporting soldier counts", () => {
 		reset({ attack: 100, defend: 100 })
 		const [attack, defend] = [war.attacker, war.defender].map((nation) => {
-			const share = RECRUITMENT.realmTargets({
-				state: engine,
-				nation,
-			}).professionalShare
-			expect(share).toBeGreaterThan(0)
-			expect(share).toBeLessThan(1)
-			const blend = ARMY_STRENGTH.of({ soldiers: 100, share })
-			expect(blend).toBeCloseTo(75 + 25 * share, 12)
 			const force =
-				blend *
+				100 *
 				TECH_EFFECTS.battleQuality({
 					techLevel: ECONOMY.realmTechLevel({ state: engine, p: nation }),
 				})

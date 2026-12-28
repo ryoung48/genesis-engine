@@ -13,9 +13,8 @@ export interface RebelLogisticsObservation {
 	population: number
 	techLevel: number
 	surplus: number
-	uncappedTargets: number
+	eligible: number
 	targets: number
-	professionalShare: number
 	enrolled: number
 	deployed: number
 	knee: number

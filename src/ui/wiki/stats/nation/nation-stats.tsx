@@ -4,7 +4,6 @@ import { TraceTooltipContent } from "@/ui/components/composites/TraceTooltipCont
 import { formatCount } from "@/ui/components/format-count"
 import { uiPalette } from "@/ui/components/tokens"
 import type {
-	ArmyStatParams,
 	BuildNationWikiStatsParams,
 	UrbanizationParams,
 } from "@/ui/wiki/stats/nation/types"
@@ -16,37 +15,6 @@ function treasuryHealthColor(economy: NationEconomy): string {
 	if (surplusYearsPercent >= 150) return uiPalette.treasury.healthy
 	if (surplusYearsPercent >= 50) return uiPalette.treasury.caution
 	return uiPalette.treasury.critical
-}
-
-function militaryStat({ economy, yearLabel }: ArmyStatParams): StatEntry {
-	const professionals = economy.army * economy.professionalShare
-	const levies = economy.army - professionals
-	const share = (troops: number) =>
-		economy.army > 0 ? (100 * troops) / economy.army : 0
-	return {
-		label: "Military",
-		valuePrefix: `${formatCount(economy.army)} soldiers`,
-		value: ` · ${formatCount(economy.ships)} ships`,
-		valueHelpTarget: "prefix",
-		valueHelp: (
-			<TraceTooltipContent
-				title={`${yearLabel} field army composition`}
-				trace={[
-					{
-						value: levies,
-						description: `Levies (${share(levies).toFixed(1)}%)`,
-					},
-					{
-						value: professionals,
-						description: `Professionals (${share(professionals).toFixed(1)}%)`,
-					},
-				]}
-				formatValue={formatCount}
-				finalLabel="Enrolled troops"
-				finalValue={economy.army}
-			/>
-		),
-	}
 }
 
 export function formatDucats(value: number): string {
@@ -211,7 +179,10 @@ export function buildNationWikiStats(
 						),
 						swatchColor: treasuryHealthColor(economy),
 					},
-					militaryStat({ economy, yearLabel }),
+					{
+						label: "Military",
+						value: `${formatCount(economy.army)} soldiers · ${formatCount(economy.ships)} ships`,
+					},
 				]
 			: []),
 	]

@@ -17,43 +17,23 @@ function cohort({ realms }: CohortParams): RecruitmentCohort {
 		population: 0,
 		enrolled: 0,
 		deployed: 0,
-		professionalShare: 0,
-		medianProfessionalShare: 0,
-		actualLevyPopulationShare: 0,
-		levyEligibility: 0,
-		fundingCommitment: 0,
-		remainingReadinessBudget: 0,
-		ceilingBindings: 0,
+		enlistment: 0,
+		enlistedShare: 0,
+		budgetLimitedRealms: 0,
 		logisticsLimitedRealms: 0,
 		treasuryDebt: 0,
 	}
-	const shares: number[] = []
-	let professionals = 0
 	for (const realm of realms) {
 		result.population += realm.population
 		result.enrolled += realm.enrolled
 		result.deployed += realm.deployed
-		professionals += realm.enrolled * realm.professionalShare
-		result.levyEligibility += realm.levyEligibility * realm.population
-		result.fundingCommitment += realm.funding * realm.population
-		result.remainingReadinessBudget += realm.remainingBudget
-		result.ceilingBindings += Number(realm.safetyBinding)
+		result.enlistment += realm.enlistment * realm.population
+		result.budgetLimitedRealms += Number(realm.budgetLimited)
 		result.logisticsLimitedRealms += Number(realm.logisticsLimited)
 		result.treasuryDebt += Math.max(0, -realm.treasury)
-		shares.push(realm.professionalShare)
 	}
-	result.levyEligibility /= Math.max(1, result.population)
-	result.fundingCommitment /= Math.max(1, result.population)
-	result.actualLevyPopulationShare =
-		(result.enrolled - professionals) / Math.max(1, result.population)
-	result.professionalShare = professionals / Math.max(1, result.enrolled)
-	shares.sort((a, b) => a - b)
-	result.medianProfessionalShare =
-		shares.length > 0
-			? (shares[Math.floor((shares.length - 1) / 2)] +
-					shares[Math.floor(shares.length / 2)]) /
-				2
-			: 0
+	result.enlistment /= Math.max(1, result.population)
+	result.enlistedShare = result.enrolled / Math.max(1, result.population)
 	return result
 }
 
@@ -88,16 +68,12 @@ function snapshot({
 			enrolled,
 			deployed,
 			targets: targets.army,
-			professionalShare: targets.professionalShare,
-			uncappedTargets: targets.uncapped,
+			eligible: targets.eligible,
 			knee: targets.knee,
-			levyEligibility: targets.levyEligibility,
-			funding: targets.funding,
-			remainingBudget: targets.remainingBudget,
+			enlistment: targets.enlistment,
 			treasury: engine.treasuryCurrent[nation],
 			pending: accrued,
-			safetyBinding:
-				enrolled >= targets.safety * (1 - 1e-9) && targets.safety > 0,
+			budgetLimited: targets.limits.budget,
 			logisticsLimited: targets.limits.logistics,
 		})
 	}

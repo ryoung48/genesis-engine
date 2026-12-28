@@ -9,11 +9,7 @@ import { NAVY } from "@/model/history/sim/engine/military/navy"
 import { PASSAGE } from "@/model/history/sim/engine/military/passage"
 import type { FleetParams } from "@/model/history/sim/engine/military/passage/types"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
-import type {
-	ForceParams,
-	RecruitmentTargets,
-} from "@/model/history/sim/engine/military/recruitment/types"
-import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
+import type { ForceParams } from "@/model/history/sim/engine/military/recruitment/types"
 import type {
 	ApplyLossesParams,
 	ApplyTroopLossesParams,
@@ -104,7 +100,7 @@ const NOBODY = { attacker: 0, defender: 0 }
 
 const MIN_FORCE = 1
 
-const SUBJECT_LEVY_SHARE = 0.9
+const REBEL_TURNOUT = 0.9
 
 const LEAGUE_SHARE = 0.25
 
@@ -260,13 +256,6 @@ function threatForce({ state, members }: ThreatForceParams): number {
 	)
 }
 
-function targetStrength(targets: RecruitmentTargets): number {
-	return ARMY_STRENGTH.of({
-		soldiers: targets.army,
-		share: targets.professionalShare,
-	})
-}
-
 function rebellionPreview({
 	state,
 	overlord,
@@ -288,16 +277,13 @@ function rebellionPreview({
 		nation: overlord,
 		provinces: crownProvinces,
 	})
-	const league = { army: 0, force: 0 }
+	let leagueArmy = 0
 	for (const vassal of STATE.getChildren({ state, p: overlord }))
 		if (
 			vassal !== subject &&
 			STATE_TITLES.isDistrictSeat({ state, seat: vassal })
-		) {
-			const potential = RECRUITMENT.realmTargets({ state, nation: vassal })
-			league.army += potential.army
-			league.force += targetStrength(potential)
-		}
+		)
+			leagueArmy += RECRUITMENT.realmTargets({ state, nation: vassal }).army
 	const existingWars = DERIVE.provinceWars({ state, p: overlord }).length
 	const [crownShips, rebelShips] = NAVY.split({
 		ships: NAVY.ships({ state, nation: overlord }),
@@ -310,26 +296,24 @@ function rebellionPreview({
 	const crownStrength = Math.max(
 		MIN_FORCE,
 		(quality({ state, nation: overlord }) *
-			(targetStrength(crown) + crownShips * crown.crew)) /
+			(crown.army + crownShips * crown.crew)) /
 			(1 + existingWars),
 	)
-	const rebelCount =
-		(rebel.army + LEAGUE_SHARE * league.army) * SUBJECT_LEVY_SHARE
+	const rebelTroops = (rebel.army + LEAGUE_SHARE * leagueArmy) * REBEL_TURNOUT
 	const rebelStrength = Math.max(
 		MIN_FORCE,
 		rebelQuality *
-			((targetStrength(rebel) + LEAGUE_SHARE * league.force) *
-				SUBJECT_LEVY_SHARE *
+			(rebelTroops *
 				TECH_EFFECTS.logisticsScale({
 					knee: Math.max(rebel.knee, rebel.army),
-					troops: rebelCount,
+					troops: rebelTroops,
 				}) +
 				rebelShips * rebel.crew),
 	)
 	return {
 		crown,
 		rebel,
-		league,
+		leagueArmy,
 		existingWars,
 		crownShips,
 		rebelShips,

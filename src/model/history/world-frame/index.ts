@@ -49,22 +49,13 @@ function nationEconomy({
 	nationId,
 }: NationFrameParams): NationEconomy | null {
 	if (!frame.economy) return null
-	const {
-		nations,
-		treasury,
-		revenue,
-		army,
-		professionalShare,
-		ships,
-		budgets,
-	} = frame.economy
+	const { nations, treasury, revenue, army, ships, budgets } = frame.economy
 	for (let index = 0; index < nations.length; index++) {
 		if (nations[index] === nationId) {
 			return {
 				treasury: treasury[index],
 				revenue: revenue[index],
 				army: army[index],
-				professionalShare: professionalShare[index],
 				ships: ships[index],
 				budget: budgets[index],
 				treasurySafe: budgets[index]?.treasurySafe ?? 0,

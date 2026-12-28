@@ -50,15 +50,10 @@ export interface RebellionThreatParams {
 	subject: number
 }
 
-export interface LeagueStrength {
-	army: number
-	force: number
-}
-
 export interface RebellionPreview {
 	crown: RecruitmentTargets
 	rebel: RecruitmentTargets
-	league: LeagueStrength
+	leagueArmy: number
 	existingWars: number
 	crownShips: number
 	rebelShips: number
