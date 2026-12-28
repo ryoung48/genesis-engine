@@ -107,6 +107,7 @@ import {
 	hasMarketData,
 } from "@/ui/genesis/shared/population-mode-availability"
 import { PROVINCE_SELECTION } from "@/ui/genesis/shared/province-selection"
+import { SETTLEMENT_SITES } from "@/ui/genesis/shared/settlement-sites"
 import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
 import { TRADE_FLOWS } from "@/ui/genesis/shared/trade-flows"
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
@@ -1912,7 +1913,7 @@ export const GenesisView: React.FC<{
 				? TRADE_FLOWS.layer({
 						trade: tradeMap,
 						good: tradeFlowsGood,
-						r_xyz: sceneWorld.mesh.r_xyz,
+						r_xyz: SETTLEMENT_SITES.place(sceneWorld).mesh.r_xyz,
 					})
 				: null,
 		[tradeMap, tradeFlowsGood, sceneWorld],

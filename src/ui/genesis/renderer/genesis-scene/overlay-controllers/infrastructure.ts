@@ -4,6 +4,7 @@ import { uiParchment } from "@/ui/components/tokens"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
+import { PORT_ROUTES } from "@/ui/genesis/renderer/port-routes"
 import {
 	buildTradeRouteLines,
 	computeTradeRoutePositions,
@@ -56,9 +57,7 @@ export function createInfrastructureController(
 			return
 		}
 		const positions = await computeTradeRoutePositions({
-			network,
-			r_xyz: world.mesh.r_xyz,
-			elevation: world.elevation,
+			...PORT_ROUTES.connect({ world, network }),
 			elevationVisible: ctx.elevationVisible,
 			centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,

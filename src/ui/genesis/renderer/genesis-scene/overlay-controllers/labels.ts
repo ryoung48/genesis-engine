@@ -39,6 +39,7 @@ import type {
 	SettlementLabelData,
 } from "@/ui/genesis/renderer/types"
 import { RELIGION_SIGILS } from "@/ui/genesis/shared/religion-sigils"
+import { SETTLEMENT_SITES } from "@/ui/genesis/shared/settlement-sites"
 import { HERALDRY_NATION } from "@/ui/heraldry/nation"
 
 export function stringArraysEqual(
@@ -193,11 +194,12 @@ export function createLabelsController(
 		// earth-history, regardless of the dynasty label toggle -- dynasty
 		// data isn't part of this engine's scope (see foldedStateToNationInfo,
 		// which does track rulers, just not dynastic succession trees).
+		const placedWorld = SETTLEMENT_SITES.place(ctx.currentWorld)
 		const worldForLabels = ctx.earthHistoryNationOverride
 			? {
-					...ctx.currentWorld,
+					...placedWorld,
 					nations: {
-						...ctx.currentWorld?.nations,
+						...placedWorld.nations,
 						assignment: ctx.earthHistoryNationOverride.assignment,
 						seeds: ctx.earthHistoryNationOverride.seeds,
 						// nationProvinceCount (nation-label-overlay.ts) uses
@@ -212,7 +214,7 @@ export function createLabelsController(
 						size: new Int32Array(0),
 					},
 				}
-			: ctx.currentWorld
+			: placedWorld
 		const labelNames = ctx.earthHistoryNationOverride
 			? ctx.earthHistoryNationOverride.names
 			: ctx.labelMode.dynasty
@@ -329,7 +331,10 @@ export function createLabelsController(
 			deps.requestRender()
 			return
 		}
-		const world = { ...currentWorld, settlementRegions: locations }
+		const world = {
+			...SETTLEMENT_SITES.place(currentWorld),
+			settlementRegions: locations,
+		}
 		ctx.globeSettlementLabels = buildGlobeSettlementLabels(
 			world,
 			labels,
