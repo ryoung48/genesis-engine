@@ -17,7 +17,10 @@ import { GOODS } from "@/model/society/economy/goods"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { darkenVegetationAtElevation } from "@/ui/genesis/shared/color-helpers"
-import { climateZoneColor } from "@/ui/genesis/shared/colors/misc"
+import {
+	climateZoneColor,
+	OCEAN_LIGHT_BLUE,
+} from "@/ui/genesis/shared/colors/misc"
 import {
 	satelliteRegionColors,
 	vegetationColor,
@@ -28,6 +31,7 @@ import {
 	getDataVariant,
 } from "@/ui/genesis/shared/data-variant"
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
+import { CLIMATE_GROUPS } from "@/ui/genesis/shared/map-legend/climate-groups"
 import { LEGEND_TALLY } from "@/ui/genesis/shared/map-legend/tally"
 import type {
 	LegendDraft,
@@ -38,7 +42,6 @@ import type {
 	MapLegendInput,
 } from "@/ui/genesis/shared/map-legend/types"
 import {
-	EXPOSED_SHORE_COLOR,
 	FRESH_LAKE_COLOR,
 	FROZEN_COLOR,
 	getTopographyColor,
@@ -128,11 +131,16 @@ function topography(world: SerializedGenesisWorld): LegendEntry[] {
 		...(has(fresh)
 			? [{ label: "Freshwater lake", color: FRESH_LAKE_COLOR }]
 			: []),
+		...(has(lake("brackish"))
+			? [
+					{
+						label: "Brackish lake",
+						color: darkenVegetationAtElevation(OCEAN_LIGHT_BLUE, 0),
+					},
+				]
+			: []),
 		...(has(lake("salt")) ? [{ label: "Salt lake", color: FROZEN_COLOR }] : []),
 		...(has(pan) ? [{ label: "Salt pan", color: SALT_PAN_COLOR }] : []),
-		...(rivers?.lakeSeason?.some((season) => season > 0)
-			? [{ label: "Shore bared in the dry season", color: EXPOSED_SHORE_COLOR }]
-			: []),
 		...seabedEntries({ world, kinds: ["coral", "rockyReef"] }),
 	]
 }
@@ -151,21 +159,32 @@ function climateZones({
 			? world.realPastaClimate
 			: world.pastaClimate
 	if (!codes) return null
-	const entryOf = (code: number) =>
-		koppen
-			? {
-					label: KOPPEN.koppenClimateName(code),
-					color: KOPPEN.koppenClimateColor(code),
-				}
-			: {
-					label: PASTA.pastaClimateName(code),
-					color: PASTA.pastaClimateColor(code),
-				}
-	return [1, 0].flatMap((land) =>
-		LEGEND_TALLY.largestFirst({
+	const labels = koppen ? KOPPEN.koppenLabels : PASTA.pastaLabels
+	const headings = codes.reduce((found, code) => {
+		if (!found.has(code))
+			found.set(
+				code,
+				CLIMATE_GROUPS.headingOf({ label: labels[code] ?? "", koppen }),
+			)
+		return found
+	}, new Map<number, string | null>())
+	return CLIMATE_GROUPS.groups(koppen).flatMap(({ heading }) =>
+		LEGEND_TALLY.inOrder({
 			regions: codes.length,
-			keyAt: (region) => (world.isLand[region] === land ? codes[region] : null),
-			entryOf,
+			keyAt: (region) =>
+				headings.get(codes[region]) === heading ? codes[region] : null,
+			entryOf: (code) => ({
+				heading,
+				...(koppen
+					? {
+							label: KOPPEN.koppenClimateName(code),
+							color: KOPPEN.koppenClimateColor(code),
+						}
+					: {
+							label: PASTA.pastaClimateName(code),
+							color: PASTA.pastaClimateColor(code),
+						}),
+			}),
 		}),
 	)
 }
@@ -366,7 +385,7 @@ function build(input: MapLegendInput): TerrainLegend | null {
 	switch (getBaseMapMode(colorMode)) {
 		case "topography":
 			return legend({
-				title: "Landforms",
+				title: "Topography",
 				entries: world.topography ? topography(world) : null,
 				note: null,
 			})
