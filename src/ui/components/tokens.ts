@@ -227,11 +227,9 @@ export const uiParchment = {
 	track: "#8f5a30",
 	seaRoute: "#35444d",
 	settlement: {
-		/** Drawn like the terrain icons: brown ink with the map's paper showing through. */
+		/** Drawn like the terrain icons in brown ink, but filled so that map lines stop at the edge. */
 		ink: "#2f1e14",
 		paper: "#c4b79c",
-		/** How much of the map the paper hides; the rest shows through. */
-		cover: 0.6,
 		/** Each circle is drawn again for every size, because shrinking one drawing blurs its lines. */
 		sizesPx: [128, 64, 32, 16, 8],
 		thinnestPx: 1.2,
