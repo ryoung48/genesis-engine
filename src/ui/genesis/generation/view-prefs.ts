@@ -49,6 +49,7 @@ export interface StoredViewPrefs {
 	showSolarSystemBodyNames: boolean
 	showSolarSystemBodyMarkers: boolean
 	solarSystemTrailDegrees: number
+	showLegend: boolean
 	showGrid: boolean
 	showWeatherBadges: boolean
 	showNationBorders: boolean
@@ -246,6 +247,7 @@ export const DEFAULT_VIEW_PREFS: StoredViewPrefs = {
 	showSolarSystemBodyNames: true,
 	showSolarSystemBodyMarkers: true,
 	solarSystemTrailDegrees: 180,
+	showLegend: false,
 	showGrid: true,
 	showWeatherBadges: false,
 	showNationBorders: false,
@@ -443,6 +445,7 @@ export function parseStoredViewPrefs(
 				0,
 				360,
 			),
+			showLegend: readBoolean(parsed.showLegend, DEFAULT_VIEW_PREFS.showLegend),
 			showGrid: readBoolean(parsed.showGrid, DEFAULT_VIEW_PREFS.showGrid),
 			showWeatherBadges: readBoolean(
 				parsed.showWeatherBadges,

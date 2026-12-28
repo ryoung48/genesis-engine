@@ -78,6 +78,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 	setShowTradeFlows,
 	showOceanCurrents,
 	setShowOceanCurrents,
+	showLegend,
+	setShowLegend,
 	showGrid,
 	setShowGrid,
 	showWeatherBadges,
@@ -270,6 +272,8 @@ export const OverlayControls: React.FC<OverlayControlsProps> = ({
 							<div className="min-h-0 space-y-2 overflow-y-auto overscroll-contain">
 								<MapProjectionControls
 									viewMode={viewMode}
+									showLegend={showLegend}
+									setShowLegend={setShowLegend}
 									showGrid={showGrid}
 									setShowGrid={setShowGrid}
 									draftMapProjectionLatitude={draftMapProjectionLatitude}

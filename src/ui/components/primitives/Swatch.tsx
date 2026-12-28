@@ -3,7 +3,7 @@ import { cx } from "@/ui/components/lib"
 import { uiPalette } from "@/ui/components/tokens"
 
 type SwatchShape = "square" | "round"
-type SwatchSize = "sm" | "md"
+type SwatchSize = "sm" | "md" | "lg"
 
 const shapeClassName: Record<SwatchShape, string> = {
 	square: "rounded-sm",
@@ -13,6 +13,7 @@ const shapeClassName: Record<SwatchShape, string> = {
 const sizeClassName: Record<SwatchSize, string> = {
 	sm: "h-1.5 w-1.5",
 	md: "h-2 w-2",
+	lg: "h-3 w-3",
 }
 
 interface SwatchProps extends React.HTMLAttributes<HTMLSpanElement> {

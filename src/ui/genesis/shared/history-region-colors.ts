@@ -3,6 +3,7 @@ import { COLOR } from "@/model/history/earth/color"
 import { GOVERNMENT } from "@/model/history/earth/government"
 import type { OrgCategorizer } from "@/model/history/earth/organization-categories/types"
 import type { WorldFrame } from "@/model/history/world-frame/types"
+import { TEXT } from "@/model/shared/text"
 import { DEJURE } from "@/model/society/dejure"
 import { TITLES } from "@/model/society/titles"
 import type { TitleTier } from "@/model/society/titles/types"
@@ -30,6 +31,12 @@ const OVERLORD_COLOR: [number, number, number] = [0.95, 0.72, 0.1]
 const PU_SENIOR_COLOR: [number, number, number] = [0.8, 0.62, 0.95]
 
 type Rgb = [number, number, number]
+
+export interface SubjectStanding {
+	label: string
+	color: Rgb
+}
+
 type OrganizationKind = GenesisOrganization["kind"]
 
 const ORGANIZATION_COLORS = {
@@ -38,7 +45,7 @@ const ORGANIZATION_COLORS = {
 	none: [0.82, 0.8, 0.78],
 } as const satisfies Record<string, Rgb>
 
-function tierForTitlesMode(nationMode: NationMapMode): TitleTier | null {
+export function tierForTitlesMode(nationMode: NationMapMode): TitleTier | null {
 	switch (nationMode) {
 		case "titlesDuchy":
 			return "duchy"
@@ -68,6 +75,72 @@ function organizationColor(params: {
 		return [...ORGANIZATION_COLORS.imperialPatchwork]
 	if (kinds.has("tradeLeague")) return [...ORGANIZATION_COLORS.tradeLeague]
 	return [...ORGANIZATION_COLORS.none]
+}
+
+export function nationMapColor({
+	frame,
+	id,
+}: {
+	frame: WorldFrame
+	id: number
+}): Rgb {
+	const nation = frame.nations.get(id)
+	return nation
+		? [nation.color[0] / 255, nation.color[1] / 255, nation.color[2] / 255]
+		: COLOR.hashColorForKey(`nation:${id}`)
+}
+
+function subjectStanding(subjectType: string): SubjectStanding {
+	switch (subjectType.toLowerCase()) {
+		case "vassal":
+			return { label: "Vassal", color: [0.2, 0.45, 0.9] }
+		case "tributary":
+			return { label: "Tributary", color: [0.16, 0.68, 0.38] }
+		case "colony":
+			return { label: "Colony", color: [0.86, 0.2, 0.2] }
+		case "personal_union":
+		case "personal union":
+		case "pu":
+			return {
+				label: "Junior partner in a union",
+				color: [...ORGANIZATION_COLORS.imperialPatchwork],
+			}
+		default:
+			return {
+				label: TEXT.capitalize(subjectType.replaceAll("_", " ")),
+				color: COLOR.hashColorForKey(`subject-type:${subjectType}`),
+			}
+	}
+}
+
+export function subjectStandings(
+	frame: WorldFrame,
+): ReadonlyMap<number, SubjectStanding> {
+	const standings = new Map<number, SubjectStanding>()
+	for (const { id, relations } of frame.nations.values()) {
+		if (relations.unionSeniorOf.length > 0) {
+			standings.set(id, {
+				label: "Senior partner in a union",
+				color: [...PU_SENIOR_COLOR],
+			})
+			continue
+		}
+		if (relations.unionJuniorPartner >= 0) {
+			standings.set(id, subjectStanding("personal_union"))
+			continue
+		}
+		const overlord = frame.nations.get(relations.overlord)
+		if (overlord) {
+			const subjectType = overlord.relations.vassalSubjectTypes.find(
+				(entry) => entry.nationId === id,
+			)?.subjectType
+			standings.set(id, subjectStanding(subjectType?.trim() || "subject"))
+			continue
+		}
+		if (relations.vassals.length > 0)
+			standings.set(id, { label: "Overlord", color: [...OVERLORD_COLOR] })
+	}
+	return standings
 }
 
 export function computeHistoryRegionColors(params: {
@@ -154,12 +227,7 @@ export function computeHistoryRegionColors(params: {
 					heldOnly: true,
 				})
 			: new Uint8Array(frame.provinceCount)
-	const nationBase = (id: number): [number, number, number] => {
-		const nation = frame.nations.get(id)
-		return nation
-			? [nation.color[0] / 255, nation.color[1] / 255, nation.color[2] / 255]
-			: colorFor(`nation:${id}`)
-	}
+	const nationBase = (id: number) => nationMapColor({ frame, id })
 
 	const N = regionProvince.length
 	const rgb = new Float32Array(N * 3)
@@ -184,46 +252,8 @@ export function computeHistoryRegionColors(params: {
 		}
 		return c
 	}
-	const subjectTypeColor = (subjectType: string): [number, number, number] => {
-		switch (subjectType.toLowerCase()) {
-			case "vassal":
-				return [0.2, 0.45, 0.9]
-			case "tributary":
-				return [0.16, 0.68, 0.38]
-			case "colony":
-				return [0.86, 0.2, 0.2]
-			case "personal_union":
-			case "personal union":
-			case "pu":
-				return [...ORGANIZATION_COLORS.imperialPatchwork]
-			default:
-				return colorFor(`subject-type:${subjectType}`)
-		}
-	}
-	const subjectColorByNation = new Map<number, [number, number, number]>()
-	for (const nation of frame.nations.values()) {
-		if (nation.relations.unionSeniorOf.length > 0) {
-			subjectColorByNation.set(nation.id, [...PU_SENIOR_COLOR])
-			continue
-		}
-		if (nation.relations.unionJuniorPartner >= 0) {
-			subjectColorByNation.set(nation.id, subjectTypeColor("personal_union"))
-			continue
-		}
-		const overlord = frame.nations.get(nation.relations.overlord)
-		if (overlord) {
-			const subjectType = overlord.relations.vassalSubjectTypes.find(
-				(entry) => entry.nationId === nation.id,
-			)?.subjectType
-			subjectColorByNation.set(
-				nation.id,
-				subjectTypeColor(subjectType?.trim() || "subject"),
-			)
-			continue
-		}
-		if (nation.relations.vassals.length > 0)
-			subjectColorByNation.set(nation.id, [...OVERLORD_COLOR])
-	}
+	const standings =
+		isPolitical && nationMode === "subjects" ? subjectStandings(frame) : null
 
 	for (let r = 0; r < N; r++) {
 		const p = regionProvince[r]
@@ -233,7 +263,7 @@ export function computeHistoryRegionColors(params: {
 		}
 		const owner = frame.provinceNation[p]
 		if (isPolitical && nationMode === "subjects") {
-			const subjectColor = owner >= 0 ? subjectColorByNation.get(owner) : null
+			const subjectColor = standings?.get(owner)?.color ?? null
 			write(
 				r,
 				subjectColor
@@ -357,15 +387,10 @@ export function computeHistoryRegionColors(params: {
 					),
 				)
 			} else {
-				const nation = frame.nations.get(owner)
-				const color: [number, number, number] = nation
-					? [
-							nation.color[0] / 255,
-							nation.color[1] / 255,
-							nation.color[2] / 255,
-						]
-					: colorFor(`nation:${owner}`)
-				write(r, darkenPoliticalAtElevation(color, elevationKm[r] ?? 0))
+				write(
+					r,
+					darkenPoliticalAtElevation(nationBase(owner), elevationKm[r] ?? 0),
+				)
 			}
 			continue
 		}
@@ -428,13 +453,6 @@ export function computeHistoryOccupationOverlay(params: {
 	regionProvince: Int32Array
 }): Float32Array | null {
 	const { frame, regionProvince } = params
-	const colorForId = (id: number): [number, number, number] => {
-		const nation = frame.nations.get(id)
-		return nation
-			? [nation.color[0] / 255, nation.color[1] / 255, nation.color[2] / 255]
-			: COLOR.hashColorForKey(`nation:${id}`)
-	}
-
 	const rebelHeld = new Set<number>()
 	for (const war of frame.wars) for (const id of war.rebels) rebelHeld.add(id)
 
@@ -449,7 +467,7 @@ export function computeHistoryOccupationOverlay(params: {
 		if (owner < 0 || controller < 0 || owner === controller) continue
 		const color: [number, number, number] = rebelHeld.has(controller)
 			? [0, 0, 0]
-			: colorForId(controller)
+			: nationMapColor({ frame, id: controller })
 		const base = r * 4
 		overlay[base] = color[0]
 		overlay[base + 1] = color[1]

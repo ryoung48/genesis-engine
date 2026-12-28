@@ -10,6 +10,7 @@ import {
 	DEFAULT_WATER_SPECULAR,
 } from "@/ui/genesis/renderer/genesis-scene/scene-setup"
 import { isColoredTerrainMode } from "@/ui/genesis/shared/colors"
+import { FLAT_LIGHT_INTENSITY } from "@/ui/genesis/shared/constants"
 
 export interface LightingControllerDeps {
 	requestRender: () => void
@@ -126,7 +127,7 @@ export function createLightingController(
 	function setFullAmbient(enabled: boolean) {
 		if (enabled) {
 			ctx.ambient.color.set(0xffffff)
-			ctx.ambient.intensity = 2.5
+			ctx.ambient.intensity = FLAT_LIGHT_INTENSITY
 			ctx.sun.intensity = 0
 			ctx.atmosMesh.visible = false
 			ctx.waterMat.specular.set(0x000000)

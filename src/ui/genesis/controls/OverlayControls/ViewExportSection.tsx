@@ -23,6 +23,8 @@ interface MapViewControlsProps {
 
 interface MapProjectionControlsProps {
 	viewMode: GenesisViewMode
+	showLegend: boolean
+	setShowLegend: (v: boolean) => void
 	showGrid: boolean
 	setShowGrid: (v: boolean) => void
 	draftMapProjectionLatitude: number
@@ -104,6 +106,8 @@ export const MapViewControls: React.FC<MapViewControlsProps> = ({
 
 export const MapProjectionControls: React.FC<MapProjectionControlsProps> = ({
 	viewMode,
+	showLegend,
+	setShowLegend,
 	showGrid,
 	setShowGrid,
 	draftMapProjectionLatitude,
@@ -111,6 +115,7 @@ export const MapProjectionControls: React.FC<MapProjectionControlsProps> = ({
 	commitMapProjectionLatitude,
 }) => (
 	<div className="space-y-1.5">
+		<ToggleRow label="Legend" checked={showLegend} onChange={setShowLegend} />
 		<ToggleRow
 			label={`Latitude/longitude lines (${GRID_SPACING_DEG}°)`}
 			checked={showGrid}

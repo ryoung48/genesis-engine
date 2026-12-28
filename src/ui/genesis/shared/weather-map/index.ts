@@ -37,4 +37,4 @@ function colors({ isLand, field }: WeatherMapColorsParams): Float32Array {
 	return rgb
 }
 
-export const WEATHER_MAP_DISPLAY = { mode, colors }
+export const WEATHER_MAP_DISPLAY = { mode, waveColor, colors }

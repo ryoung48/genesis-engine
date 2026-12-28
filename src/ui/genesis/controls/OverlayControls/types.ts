@@ -78,6 +78,8 @@ export interface OverlayControlsProps {
 	setShowTradeFlows: (v: boolean) => void
 	showOceanCurrents: boolean
 	setShowOceanCurrents: (v: boolean) => void
+	showLegend: boolean
+	setShowLegend: (v: boolean) => void
 	showGrid: boolean
 	showWeatherBadges: boolean
 	setShowWeatherBadges: (v: boolean) => void

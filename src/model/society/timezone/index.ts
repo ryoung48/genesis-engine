@@ -27,11 +27,12 @@ function regionMinutes({ world, region, lonDeg }: RegionMinutesParams): number {
 	return minutes ?? TIMEZONE_ASSIGNMENT.oceanMinutes(lonDeg)
 }
 
+function regionOffsetMinutes(params: RegionTimezoneParams): number {
+	return regionMinutes({ ...params, lonDeg: regionLonLat(params).lonDeg })
+}
+
 function regionTimezoneLabel(params: RegionTimezoneParams): string {
-	const minutes = regionMinutes({
-		...params,
-		lonDeg: regionLonLat(params).lonDeg,
-	})
+	const minutes = regionOffsetMinutes(params)
 	const abs = Math.abs(minutes)
 	const rest = abs % 60
 	return `UTC${minutes >= 0 ? "+" : "-"}${Math.floor(abs / 60)}${
@@ -50,4 +51,9 @@ function regionColor(params: RegionTimezoneParams): [number, number, number] {
 	})
 }
 
-export const TIMEZONE = { isAvailable, regionTimezoneLabel, regionColor }
+export const TIMEZONE = {
+	isAvailable,
+	regionOffsetMinutes,
+	regionTimezoneLabel,
+	regionColor,
+}
