@@ -17,7 +17,7 @@ import { TECH_EFFECTS } from "@/model/history/sim/engine/tech-effects"
 import { MATH } from "@/model/shared/math/core"
 import { SETTLEMENT_TIER } from "@/model/society/economy/settlement-tier"
 
-const NAVAL_SHARE_CAP = 0.35
+const NAVAL_SHARE_CAP = 0.2
 const LAND_BORDER_WEIGHT = 1
 const BUILD_RATE = 0.25
 

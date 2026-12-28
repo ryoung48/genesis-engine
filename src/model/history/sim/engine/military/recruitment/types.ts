@@ -3,7 +3,6 @@ import type { HistoryState } from "@/model/history/sim/engine/state/types"
 
 export interface RecruitmentLimits {
 	budget: boolean
-	population: boolean
 	logistics: boolean
 }
 
@@ -14,16 +13,11 @@ export interface ShipLimits {
 
 export interface RecruitmentTargets {
 	army: number
-	// Share of the army that is paid professionals; the rest are levies.
-	professionalShare: number
-	safety: number
+	eligible: number
 	knee: number
 	limits: RecruitmentLimits
-	uncapped: number
-	levyEligibility: number
-	funding: number
+	enlistment: number
 	budget: number
-	remainingBudget: number
 	// Yearly price of one soldier at home and on campaign.
 	home: number
 	campaign: number
@@ -33,7 +27,6 @@ export interface RecruitmentTargets {
 	shipHome: number
 	shipCampaign: number
 	fleetCost: number
-	militaryBudget: number
 }
 
 export interface RealmTargetCacheEntry {
@@ -74,17 +67,6 @@ export interface TargetParams {
 	surplus: number
 	outputPerHead: number
 	navalShare: number
-}
-
-export interface ReconcileParams {
-	holdings: number
-	targets: RecruitmentTargets
-}
-
-export interface RefillParams {
-	share: number
-	peace: number
-	war: number
 }
 
 export interface TerritoryTargetParams extends NationParams {

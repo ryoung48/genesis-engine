@@ -137,7 +137,7 @@ function result({ state }: SiegeResultParams) {
 
 const OVERWHELMING_ARMY = 1e9
 
-function regulars(params: PrepareParams): Siege {
+function withoutMilitia(params: PrepareParams): Siege {
 	const { state, war, attacker } = params
 	const army = state.armyCurrent[attacker]
 	state.armyCurrent[attacker] = OVERWHELMING_ARMY
@@ -157,7 +157,7 @@ function regulars(params: PrepareParams): Siege {
 export const SIEGE_FIXTURE = {
 	create,
 	mock,
-	regulars,
+	withoutMilitia,
 	result,
 	ratios: CALIBRATION_RATIOS,
 }

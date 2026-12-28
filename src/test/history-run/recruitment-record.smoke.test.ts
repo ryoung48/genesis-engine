@@ -8,7 +8,7 @@ import { FRAME } from "@/model/history/world-frame"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { HISTORY_RUN } from "@/test/history-run"
 
-it("preserves army size, professional share and maintenance at historical census dates", () => {
+it("preserves army size and maintenance at historical census dates", () => {
 	const { generated, engine } = HISTORY_RUN.createEngine({
 		seed: 14963991,
 		leaderLevel: 3.15,
@@ -38,10 +38,7 @@ it("preserves army size, professional share and maintenance at historical census
 			})
 			if (!economy) throw new Error("Missing historical army economy")
 			expect(economy.army).toBe(source.army[index])
-			expect(economy.professionalShare).toBe(source.professionalShare[index])
 			expect(economy.army).toBeGreaterThanOrEqual(0)
-			expect(economy.professionalShare).toBeGreaterThanOrEqual(0)
-			expect(economy.professionalShare).toBeLessThanOrEqual(1)
 			expect(economy.budget).toBe(source.budgets[index])
 			if (economy.budget) {
 				expect(economy.budget.armyExpenses).toBeLessThanOrEqual(0)

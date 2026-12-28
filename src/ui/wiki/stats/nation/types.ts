@@ -1,10 +1,5 @@
 import type { NationEconomy } from "@/model/history/world-frame/types"
 
-export interface ArmyStatParams {
-	economy: NationEconomy
-	yearLabel: string
-}
-
 export interface BuildNationWikiStatsParams {
 	showPopulation: boolean
 	showGovernment: boolean

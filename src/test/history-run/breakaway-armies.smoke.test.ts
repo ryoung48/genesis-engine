@@ -115,7 +115,7 @@ describe("independent breakaway armies", () => {
 		MILITARY.validate({ state })
 	})
 
-	it("retains individual rebel-war cap observations and refills only the professional share at war", () => {
+	it("retains individual rebel-war cap observations and refills at the ordinary rate at war", () => {
 		const observations: RebelLogisticsObservation[] = []
 		const diagnostics = REBEL_LOGISTICS_REPORT.attach({
 			engine: state,
@@ -135,9 +135,7 @@ describe("independent breakaway armies", () => {
 			expect(rows.some((row) => row.role === "crown")).toBe(true)
 			expect(rows.some((row) => row.role === "rebel")).toBe(true)
 			for (const row of rows) {
-				expect(row.targets).toBeLessThanOrEqual(
-					row.uncappedTargets * (1 + 1e-9),
-				)
+				expect(row.targets).toBeLessThanOrEqual(row.eligible * (1 + 1e-9))
 				expect(row.targetLimited).toBe(row.limits.logistics)
 				expect(row.beyondKnee).toBe(
 					row.coalitionDeployed >
@@ -150,26 +148,17 @@ describe("independent breakaway armies", () => {
 			const recruited = state.militaryTotals.recruited
 			state.time += STATE.deltaYear(0.5)
 			const targets = RECRUITMENT.realmTargets({ state, nation: rebel })
-			const refill = (rate: number) =>
-				RECOVERY.recover({
-					holdings: army,
-					target: targets.army,
-					rate,
-					years: 0.5,
-				})
-			const share = targets.professionalShare
-			const atWar = refill(0.75 * share)
+			const refilled = RECOVERY.recover({
+				holdings: army,
+				target: targets.army,
+				rate: 0.25,
+				years: 0.5,
+			})
 			RECRUITMENT.settle({ state, nation: rebel })
-			expect(state.armyCurrent[rebel]).toBeCloseTo(
-				RECRUITMENT.reconcile({ holdings: atWar.holdings, targets }),
-				7,
-			)
+			expect(state.armyCurrent[rebel]).toBeCloseTo(refilled.holdings, 7)
 			expect(state.militaryTotals.recruited - recruited).toBeCloseTo(
-				atWar.replacements,
+				refilled.replacements,
 				7,
-			)
-			expect(atWar.replacements).toBeLessThan(
-				refill(0.1 * (1 - share) + 0.75 * share).replacements,
 			)
 			MILITARY.validate({ state })
 		} finally {

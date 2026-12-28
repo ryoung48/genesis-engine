@@ -8,7 +8,6 @@ import type { Siege } from "@/model/history/sim/engine/events/siege/types"
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
-import { ARMY_STRENGTH } from "@/model/history/sim/engine/military/strength"
 import type { ClashResult } from "@/model/history/sim/engine/military/types"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { HistoryState, War } from "@/model/history/sim/engine/state/types"
@@ -22,7 +21,7 @@ function fixture(): void {
 	;({ state, war, caps } = SIEGE_FIXTURE.create())
 }
 function start(): Siege {
-	const siege = SIEGE_FIXTURE.regulars({
+	const siege = SIEGE_FIXTURE.withoutMilitia({
 		state,
 		war,
 		attacker: 0,
@@ -262,7 +261,7 @@ describe("siege phases", () => {
 		state.armyCurrent[1] = 10000
 		caps[1] = 1000
 		const siege = start()
-		expect(siege.startGarrison).toBe(100)
+		expect(siege.startGarrison).toBe(125)
 		expect(
 			MILITARY.coalition({
 				state,
@@ -271,7 +270,7 @@ describe("siege phases", () => {
 				excluded: siege.garrison,
 				site: -1,
 			}).members[0].soldiers,
-		).toBe(9900)
+		).toBe(9875)
 		const physical = MILITARY.deploymentData({
 			state,
 			war,
@@ -283,7 +282,7 @@ describe("siege phases", () => {
 		MILITARY.mobilize({ state, war })
 		expect(state.events.at(-1)?.data.deployedTroops).toEqual([200, 10000])
 	})
-	it("arms a tenth of an invaded town beside its regular garrison", () => {
+	it("arms a tenth of an invaded town beside its garrison", () => {
 		state.armyCurrent[0] = 5000
 		const siege = SIEGE.prepare({
 			state,
@@ -299,8 +298,7 @@ describe("siege phases", () => {
 		expect(
 			MILITARY.totalForce(SIEGE_TROOPS.garrisonOf({ state, war, siege })),
 		).toBeCloseTo(
-			RECRUITMENT.force({ state, nation: 1, soldiers: 100 }) +
-				ARMY_STRENGTH.of({ soldiers: 500, share: 0 }),
+			RECRUITMENT.force({ state, nation: 1, soldiers: 100 }) + 500 * 0.75,
 		)
 		SIEGE.begin({ state, war, siege })
 		expect(state.events.at(-1)?.data).toMatchObject({

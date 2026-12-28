@@ -27,7 +27,6 @@ import type {
 	RulerDeparture,
 } from "@/model/history/sim/engine/journal/types"
 import { COMMITMENT } from "@/model/history/sim/engine/military/commitment"
-import { RECRUITMENT } from "@/model/history/sim/engine/military/recruitment"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import type {
 	EngineNote,
@@ -172,10 +171,6 @@ function censusEconomy(state: HistoryState): CensusEconomy {
 		treasury: Float32Array.from(roots, (p) => state.treasuryCurrent[p]),
 		revenue: Float32Array.from(roots, (p) => state.revenueCurrent[p]),
 		army: Float32Array.from(roots, (p) => state.armyCurrent[p]),
-		professionalShare: Float32Array.from(
-			roots,
-			(p) => RECRUITMENT.realmTargets({ state, nation: p }).professionalShare,
-		),
 		ships: Float32Array.from(roots, (p) => Math.round(state.shipsCurrent[p])),
 		deployments: roots.map((p) => {
 			const rows: CensusDeployment[] = []
