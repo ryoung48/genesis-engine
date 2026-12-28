@@ -34,6 +34,7 @@ import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DataVariant } from "@/ui/genesis/shared/data-variant"
 import type { DepositsView } from "@/ui/genesis/shared/deposits-view/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { MapLegendInput } from "@/ui/genesis/shared/map-legend/types"
 import type {
 	NationMapMode,
 	ReligionMapMode,
@@ -270,6 +271,14 @@ export type MapColoringInput = {
 	rainfallMonth: number
 	dtrMonth: number
 	currentMonth: number
+}
+
+export interface MapLegendHookInput
+	extends Omit<MapLegendInput, "world" | "organization" | "maxWindMs"> {
+	visible: boolean
+	world: SerializedGenesisWorld | null
+	selectedOrganization: RawOrganizationReference | null
+	windVectors: MapColoringInput["windVectors"]
 }
 
 export type WorldGenerationInput = {

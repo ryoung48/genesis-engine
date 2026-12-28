@@ -3,7 +3,6 @@ import { PASTA } from "@/model/climate/classification/pasta"
 import { VEGETATION } from "@/model/climate/classification/vegetation"
 import { CLOUD_COVER } from "@/model/climate/precipitation/cloud-cover"
 import { HUMIDITY_MARINE } from "@/model/climate/precipitation/humidity/marine"
-import { TERRAIN_FEATURES } from "@/model/geography/tectonics/terrain-features"
 import { KARST_CAVES } from "@/model/geography/terrain/karst-caves"
 import { LANDMARKS } from "@/model/geography/terrain/landmarks"
 import { ROCKS } from "@/model/geography/terrain/rocks"
@@ -105,6 +104,7 @@ import {
 	TERRAIN_FEATURE_COLORS,
 	TOPOGRAPHY_COLORS,
 	UNOWNED_GRAY,
+	visibleTerrainFeature,
 	waterTableClass,
 	waterTableColor,
 	wetlandColor,
@@ -1188,29 +1188,17 @@ export function computeRegionColors({
 	}
 
 	if (colorMode === "terrainFeatures" && world.terrainFeatures) {
-		const { featureMask, dominantFeature } = world.terrainFeatures
 		for (let r = 0; r < N; r++) {
 			const base = getColor(world.elevation_km[r], "terrain")
-			const mask = featureMask[r]
-			if (!mask) {
+			const feature = visibleTerrainFeature({
+				features: world.terrainFeatures,
+				region: r,
+			})
+			if (!feature) {
 				rgb[3 * r] = base[0] * 0.32
 				rgb[3 * r + 1] = base[1] * 0.32
 				rgb[3 * r + 2] = base[2] * 0.32
 				continue
-			}
-			let feature = dominantFeature[r]
-			if (!(mask & (1 << (feature - 1)))) {
-				feature = 0
-				for (
-					let bit = 1;
-					bit < TERRAIN_FEATURES.genesisTerrainFeatureLabels.length;
-					bit++
-				) {
-					if (mask & (1 << (bit - 1))) {
-						feature = bit
-						break
-					}
-				}
 			}
 			const accent = TERRAIN_FEATURE_COLORS[feature] ?? [1, 1, 1]
 			rgb[3 * r] = base[0] * 0.2 + accent[0] * 0.8

@@ -20,6 +20,7 @@ import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
 import { uiArmyMarkers } from "@/ui/components/tokens"
 import { ChildModeBar } from "@/ui/genesis/controls/ChildModeBar"
 import { HISTORY_SCALE } from "@/ui/genesis/controls/history-scale"
+import { MapLegendPanel } from "@/ui/genesis/controls/MapLegendPanel"
 import { ModeBar } from "@/ui/genesis/controls/ModeBar"
 import {
 	type MeasureMode,
@@ -128,6 +129,7 @@ import { useGenesisSceneSync } from "@/ui/genesis/view/useGenesisSceneSync"
 import { useLocalWeather } from "@/ui/genesis/view/useLocalWeather"
 import { useMapColoring } from "@/ui/genesis/view/useMapColoring"
 import { useMapExport } from "@/ui/genesis/view/useMapExport"
+import { useMapLegend } from "@/ui/genesis/view/useMapLegend"
 import { useOverlayState } from "@/ui/genesis/view/useOverlayState"
 import { useWorldDisplayData } from "@/ui/genesis/view/useWorldDisplayData"
 import { PROVINCE_WIKI } from "@/ui/genesis/wiki-bridge/province"
@@ -251,6 +253,7 @@ export const GenesisView: React.FC<{
 		setShowCoastlines,
 		setShowDaylight,
 		setShowElevation,
+		setShowLegend,
 		setShowGrid,
 		setShowWeatherBadges,
 		setShowInfrastructure,
@@ -294,6 +297,7 @@ export const GenesisView: React.FC<{
 		showCoastlines,
 		showDaylight,
 		showElevation,
+		showLegend,
 		showGrid,
 		showWeatherBadges,
 		showInfrastructure,
@@ -1285,6 +1289,28 @@ export const GenesisView: React.FC<{
 		rainfallMonth,
 		dtrMonth,
 		currentMonth,
+	})
+	const mapLegend = useMapLegend({
+		visible: showLegend && !solarSystemViewActive,
+		world: worldForDisplay,
+		frame: historyFrame,
+		colorMode,
+		nationMode,
+		societyMode,
+		religionMode,
+		depositsView,
+		tradeGoodsView,
+		tradeFlowsShown,
+		cultureColors: historyCultureColorById,
+		religionColors: historyReligionColorById,
+		selectedOrganization: selectedWikiOrganizationId
+			? (history.organizationReference?.get(selectedWikiOrganizationId) ?? null)
+			: null,
+		windVectors,
+		parchment: showParchment,
+		month: currentMonth,
+		unitSystem,
+		provinceName: getProvinceName,
 	})
 
 	useEffect(() => {
@@ -2728,6 +2754,8 @@ export const GenesisView: React.FC<{
 								setShowTradeFlows={setShowTradeFlows}
 								showOceanCurrents={showOceanCurrents}
 								setShowOceanCurrents={setShowOceanCurrents}
+								showLegend={showLegend}
+								setShowLegend={setShowLegend}
 								showGrid={showGrid}
 								showWeatherBadges={showWeatherBadges}
 								setShowWeatherBadges={setShowWeatherBadges}
@@ -2826,6 +2854,7 @@ export const GenesisView: React.FC<{
 								onReset={() => {
 									setViewMode("globe")
 									setUnitSystem("metric")
+									setShowLegend(false)
 									setShowGrid(true)
 									setShowRivers(false)
 									setShowNationBorders(false)
@@ -2862,6 +2891,10 @@ export const GenesisView: React.FC<{
 								showDaylight={showDaylight}
 								setShowDaylight={setShowDaylight}
 							/>
+						)}
+
+						{mapLegend && (
+							<MapLegendPanel key={mapLegend.title} legend={mapLegend} />
 						)}
 
 						{measureDistanceKm !== null && measureLabelPos && (

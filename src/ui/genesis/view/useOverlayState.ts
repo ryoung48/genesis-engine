@@ -126,6 +126,7 @@ export function useOverlayState(input: OverlayStateInput) {
 	)
 
 	// Overlay state
+	const [showLegend, setShowLegend] = useState(initialViewPrefs.showLegend)
 	const [showGrid, setShowGrid] = useState(initialViewPrefs.showGrid)
 	const [showWeatherBadges, setShowWeatherBadges] = useState(
 		initialViewPrefs.showWeatherBadges,
@@ -279,6 +280,7 @@ export function useOverlayState(input: OverlayStateInput) {
 			showSolarSystemBodyNames,
 			showSolarSystemBodyMarkers,
 			solarSystemTrailDegrees,
+			showLegend,
 			showGrid,
 			showWeatherBadges,
 			showNationBorders,
@@ -381,6 +383,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		overlaysExpanded,
 		societyMode,
 		religionMode,
+		showLegend,
 		showGrid,
 		showWeatherBadges,
 		showInfrastructure,
@@ -478,6 +481,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		setShowCoastlines,
 		setShowDaylight,
 		setShowElevation,
+		setShowLegend,
 		setShowGrid,
 		setShowWeatherBadges,
 		setShowInfrastructure,
@@ -522,6 +526,7 @@ export function useOverlayState(input: OverlayStateInput) {
 		showCoastlines,
 		showDaylight,
 		showElevation,
+		showLegend,
 		showGrid,
 		showWeatherBadges,
 		showInfrastructure,

@@ -13,6 +13,7 @@ import { LAKES } from "@/model/geography/terrain/lakes"
 import type { RockKind, YoungKind } from "@/model/geography/terrain/rocks/types"
 import type { ShoreLabel } from "@/model/geography/terrain/shore/types"
 import { OCEAN_LIGHT_BLUE } from "@/ui/genesis/shared/colors"
+import type { VisibleTerrainFeatureParams } from "@/ui/genesis/shared/region-colors/types"
 
 export const WETLAND_LEGEND: ReadonlyArray<{
 	kind: WetlandKind
@@ -62,6 +63,18 @@ export function getTerrainFeatureColor(
 	feature: number,
 ): [number, number, number] | null {
 	return TERRAIN_FEATURE_COLORS[feature] ?? null
+}
+
+export function visibleTerrainFeature({
+	features,
+	region,
+}: VisibleTerrainFeatureParams): number {
+	const mask = features.featureMask[region]
+	const dominant = features.dominantFeature[region]
+	if (mask & (1 << (dominant - 1))) return dominant
+	const { length } = TERRAIN_FEATURES.genesisTerrainFeatureLabels
+	for (let bit = 1; bit < length; bit++) if (mask & (1 << (bit - 1))) return bit
+	return 0
 }
 
 export function getTopographyColor(

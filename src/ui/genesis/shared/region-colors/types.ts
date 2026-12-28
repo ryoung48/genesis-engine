@@ -32,3 +32,8 @@ export interface Headcounts {
 	values: Float64Array
 	scale: number
 }
+
+export interface VisibleTerrainFeatureParams {
+	features: NonNullable<SerializedGenesisWorld["terrainFeatures"]>
+	region: number
+}

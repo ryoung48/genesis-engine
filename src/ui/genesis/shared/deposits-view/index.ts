@@ -100,7 +100,7 @@ function strongestOverview({
 			index = item.index
 		}
 	}
-	return { index, richness }
+	return { index: richness < POOR ? -1 : index, richness }
 }
 
 function paint(params: DepositsPaintParams): Rgb01 {
@@ -118,7 +118,7 @@ function paint(params: DepositsPaintParams): Rgb01 {
 			: tint({ base, rgb: COMMODITIES.list[commodity].rgb, richness })
 	}
 	const { index, richness } = strongestOverview(params)
-	return richness < POOR
+	return index < 0
 		? base
 		: tint({ base, rgb: COMMODITIES.list[index].rgb, richness })
 }
@@ -183,6 +183,10 @@ export const DEPOSITS_VIEW = {
 	kind,
 	isView,
 	paint,
+	tint,
+	strongestOverview,
+	swatch,
+	commodityInfo,
 	options,
 	hover,
 }

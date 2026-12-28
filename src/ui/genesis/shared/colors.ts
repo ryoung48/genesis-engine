@@ -405,7 +405,7 @@ const CLIMATE_LAYER_RAMPS: Record<ClimateLayerMode, RgbColor[]> = {
 	),
 }
 
-const CLIMATE_LAYER_MAX: Record<ClimateLayerMode, number> = {
+export const CLIMATE_LAYER_MAX: Record<ClimateLayerMode, number> = {
 	gdd: 4000,
 	gint: 5475,
 	pet: 1600,
