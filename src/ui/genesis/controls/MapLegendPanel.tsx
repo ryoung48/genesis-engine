@@ -75,7 +75,7 @@ export const MapLegendPanel: React.FC<{ legend: MapLegend }> = ({ legend }) => {
 				padding="sm"
 				role="region"
 				aria-label="Map legend"
-				className="absolute top-20 right-3 flex max-h-[45cqh] w-52 max-w-[calc(100cqw-1.5rem)] flex-col @5xl:top-auto @5xl:bottom-24 @[84rem]:bottom-3"
+				className="absolute top-1/2 right-3 flex max-h-[45cqh] w-52 max-w-[calc(100cqw-1.5rem)] -translate-y-1/2 flex-col"
 			>
 				<PanelHeader
 					title={title}
