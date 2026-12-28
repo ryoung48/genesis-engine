@@ -61,14 +61,11 @@ function draw({ isCapital, variant, size }: DrawRingParams): HTMLCanvasElement {
 	const pen = { context, roll, width, shake: style.shake }
 	const ring = { radius: RING_RADIUS, roll }
 
-	const disc = new Path2D()
-	disc.arc(MIDDLE, MIDDLE, RING_RADIUS, 0, 2 * Math.PI)
+	const outline = loop(ring)
 	context.fillStyle = style.paper
-	context.globalAlpha = style.cover
-	context.fill(disc)
-	context.globalAlpha = 1
+	context.fill(new Path2D(outline))
 
-	PEN.stroke({ ...pen, path: loop(ring) })
+	PEN.stroke({ ...pen, path: outline })
 	if (size >= style.secondLoopFromPx)
 		PEN.stroke({ ...pen, width: width * 0.75, path: loop(ring) })
 	if (isCapital) {
