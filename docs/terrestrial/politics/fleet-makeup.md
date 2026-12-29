@@ -88,7 +88,7 @@ No ship is named after a people or place on Earth; `fleet-makeup.smoke.test.ts` 
 
 ## How alike fleets are
 
-Measured on 825 fleets in 16 worlds (four seeds, starting tech levels from 1.47 to 7.8). Two fleets of one world and date share 16 to 41% of their ships by kind, 26 to 52% where they are neighbors. In almost every world at most 1 pair in 30 lists the same fleet, and those are mostly fleets of one or two ships.
+Measured on 825 fleets in 16 worlds (four seeds, starting tech levels from 1.47 to 7.8). Two fleets of one world and date share 16 to 41% of their ships by kind, 26 to 53% where they are neighbors. In almost every world at most 1 pair in 30 lists the same fleet, and those are mostly fleets of one or two ships.
 
 ## Limits
 
