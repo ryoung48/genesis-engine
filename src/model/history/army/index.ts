@@ -26,7 +26,7 @@ const FEWEST_SOLDIERS = 10
 const KINDS = { least: 2, most: 12 }
 const CAUSED_FIRST = 2
 const ARTILLERY_KINDS = 2
-const OTHER_KINDS = { levies: 2, mercenaries: 2, tribesmen: 4 }
+const OTHER_KINDS = { levies: 3, mercenaries: 2, tribesmen: 4 }
 
 function weigh({ base, drivers, signals }: WeighParams): Weighed {
 	let weight = base

@@ -73,6 +73,11 @@ export interface TraitSharesParams {
 	slots: number
 }
 
+export interface WealthParams {
+	realm: ArmyRealmParams
+	people: ReadonlyMap<number, number>
+}
+
 export interface GoodsParams {
 	realm: ArmyRealmParams
 }

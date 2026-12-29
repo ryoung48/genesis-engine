@@ -14,6 +14,7 @@ const LAND = [
 	"jungle",
 	"desert",
 	"hills",
+	"high",
 	"mountains",
 	"marsh",
 	"snow",
@@ -28,7 +29,16 @@ const LAND = [
 	"petroleum",
 	"elephants",
 ]
-const REALM = ["large", "small", "rich", "debt", "war", "ships", "mixed"]
+const REALM = [
+	"large",
+	"small",
+	"rich",
+	"poor",
+	"debt",
+	"war",
+	"ships",
+	"mixed",
+]
 const LEVELS = Array.from({ length: 79 }, (_, step) => step / 10)
 const GUNPOWDER = 3.23
 const POWDER_UNITS =
@@ -104,6 +114,28 @@ describe("army makeup", () => {
 			if (params.techLevel < GUNPOWDER)
 				expect(fielded.filter((name) => POWDER_UNITS.test(name))).toEqual([])
 		}
+	})
+
+	it("calls up only the levies its land can field", () => {
+		const bound = ARMY_CATALOG.units.filter(
+			({ service, needs }) =>
+				service === "levies" && Object.keys(needs).length > 0,
+		)
+		for (const techLevel of LEVELS)
+			for (const { name, needs } of bound) {
+				const called = (signals: Record<string, number>) =>
+					ARMY.compose({
+						conditions: realm({ techLevel, family: "monarchy", signals }),
+						soldiers: 200_000,
+					})
+						.services.filter(({ key }) => key === "levies")
+						.flatMap(({ units }) => units.map((unit) => unit.name))
+				const everywhere = Object.fromEntries(
+					LAND.map((key) => [`land:${key}`, 1]),
+				)
+				for (const need of Object.keys(needs))
+					expect(called({ ...everywhere, [need]: 0 })).not.toContain(name)
+			}
 	})
 
 	it("reads only signals a realm can show", () => {

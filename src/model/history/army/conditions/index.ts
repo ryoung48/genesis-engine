@@ -7,6 +7,7 @@ import type {
 	LandShares,
 	ProvinceParams,
 	TraitSharesParams,
+	WealthParams,
 } from "@/model/history/army/conditions/types"
 import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalog"
@@ -26,8 +27,12 @@ const OPEN_VEGETATION = new Set(["grasslands", "sparse"])
 const WOODED_VEGETATION = new Set(["woods", "forest"])
 const WARM_CLIMATES = new Set(["subtropical", "tropical"])
 const SNOW_CLIMATES = new Set(["arctic", "subarctic", "boreal"])
+// In a world of this many people; the bounds grow with the world's population.
+const REFERENCE_WORLD = 3e8
 const LARGE_POPULATION = { from: 2e6, to: 40e6 }
 const SMALL_POPULATION = { from: 1e6, to: 1e5 }
+// Revenue per person against the ordinary realm's, in doublings, for a fully rich or poor realm.
+const WEALTH_DOUBLINGS = 1.5
 const FULLY_URBAN = 0.3
 const FULL_FLEET = 100
 const MOUNTED = {
@@ -183,6 +188,39 @@ function mainCultureShare({ frame, provinces }: ArmyRealmParams): number {
 	return total > 0 ? Math.max(...people.values()) / total : 1
 }
 
+function nationPeople({
+	frame,
+}: Pick<ArmyRealmParams, "frame">): Map<number, number> {
+	const people = new Map<number, number>()
+	for (let province = 0; province < frame.provinceCount; province++) {
+		const nation = frame.provinceNation[province]
+		if (nation < 0) continue
+		people.set(
+			nation,
+			(people.get(nation) ?? 0) + frame.provincePopulation[province],
+		)
+	}
+	return people
+}
+
+function wealthDoublings({
+	realm: { frame, nation, economy },
+	people,
+}: WealthParams): number {
+	if (!frame.economy) return 0
+	const { nations, revenue } = frame.economy
+	const perHead = Array.from(
+		nations,
+		(id, index) => revenue[index] / (people.get(id) ?? 0),
+	)
+		.filter((value) => value > 0 && Number.isFinite(value))
+		.sort((a, b) => a - b)
+	const ordinary = perHead[Math.floor(perHead.length / 2)]
+	const own = economy.revenue / (people.get(nation.id) ?? 0)
+	const ratio = own / ordinary
+	return ratio > 0 && Number.isFinite(ratio) ? Math.log2(ratio) : 0
+}
+
 function warm({ world, province }: ProvinceParams): boolean {
 	const region = world.provinces?.seeds[province] ?? 0
 	return WARM_CLIMATES.has(VEGETATION.climateLabels[world.climateZones[region]])
@@ -209,6 +247,7 @@ function of(realm: ArmyRealmParams): ArmyConditions {
 	const goods = goodsMade({ realm })
 	const signals = new Map<string, number>()
 	for (const key of SHOWN_LAND) signals.set(`land:${key}`, land[key])
+	signals.set("land:high", land.hills + land.mountains)
 	signals.set("land:urban", MATH.clamp01(land.urban / FULLY_URBAN))
 	for (const good of ["iron", "petroleum", ELEPHANTS])
 		signals.set(`land:${good}`, Number(goods.has(good)))
@@ -246,20 +285,23 @@ function of(realm: ArmyRealmParams): ArmyConditions {
 		}))
 			signals.set(`tenet:${TENET_CATALOG.entries[trait].key}`, share)
 
-	const { treasury, treasurySafe, ships } = economy
+	const { treasury, ships } = economy
 	const atWar = frame.wars.some(
 		(war) =>
 			war.attackers.includes(nation.id) || war.defenders.includes(nation.id),
 	)
 	const size = (value: number) => Math.log(Math.max(1, value))
+	const people = nationPeople({ frame })
+	let everyone = 0
+	for (const count of people.values()) everyone += count
+	const relative = land.population / Math.max(1, everyone / REFERENCE_WORLD)
 	const between = ({ from, to }: { from: number; to: number }) =>
-		MATH.clamp01((size(land.population) - size(from)) / (size(to) - size(from)))
+		MATH.clamp01((size(relative) - size(from)) / (size(to) - size(from)))
+	const wealth = wealthDoublings({ realm, people })
 	signals.set("realm:large", between(LARGE_POPULATION))
 	signals.set("realm:small", between(SMALL_POPULATION))
-	signals.set(
-		"realm:rich",
-		treasurySafe > 0 ? MATH.clamp01(treasury / treasurySafe) : 0,
-	)
+	signals.set("realm:rich", MATH.clamp01(wealth / WEALTH_DOUBLINGS))
+	signals.set("realm:poor", MATH.clamp01(-wealth / WEALTH_DOUBLINGS))
 	signals.set("realm:debt", Number(treasury < 0))
 	signals.set("realm:war", Number(atWar))
 	signals.set("realm:ships", MATH.clamp01(ships / FULL_FLEET))
