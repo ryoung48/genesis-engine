@@ -1,0 +1,38 @@
+# Local terrain
+
+The globe holds one height every 54 km on a default world. `LOCAL_TERRAIN` (`src/model/geography/terrain/local-terrain`) makes the ground of one small area, about 0.2 km between points, by running erosion over what the globe says about it. It reads the world and never writes to it, so the globe, its rivers and everything built on them stay as they are. Only generated worlds are supported.
+
+## How an area is made
+
+1. **Survey** (`LOCAL_TERRAIN.survey`, once a world, about 1 s). Turns the globe into what the later steps read: land and sea heights whose blend passes through each region's own height, the relief a region should hold, lake levels, runoff, and the middle line and bed of every river. The result is plain arrays, so it can be handed to any worker.
+2. **Ground** (`ground/`). Blends the regions around a point into a target height, a coastline, lakes and a stream slope. The point is moved by noise first, so no region's outline shows.
+3. **Valleys** (`valleys/`). Water cuts the target. A stream's slope falls with the 0.45 power of the ground it drains, no slope is steeper than about 37 degrees, and the mean height over about 11 km is held to the target. The sea, lakes and the globe's rivers are the levels everything drains to.
+4. **Finish**. Valley floors, river beds and the world's greatest height. Streams of at least 0.3 m³/s are then traced down the finished ground, with the beds of drier valleys of 9 km² or more.
+
+`LOCAL_TERRAIN.open(survey)` returns the maker: `place` picks the grid around a point, `plan` lists the windows it needs, `window` makes one, `keep` takes one made elsewhere, and `area` puts them together.
+
+## The same ground every time
+
+Points lie on six cube faces with equal angles between them (`lattice/`). A face has as many tiles of 512 points as bring the spacing closest to 0.2 km, 96 on an Earth-sized world.
+
+Valleys are cut in windows fixed to that grid, first wide ones (1.6 km, then 0.8 km between points) and then close ones (down to 0.2 km) that start from the wide ones. Neighbouring windows overlap and fade into each other with shares that add up to 1 (`blend/`), and so do the two faces at an edge of the cube. A window reads only the survey and the windows under it. So the order areas are opened in makes no difference, two areas side by side have the same heights along the edge they share, and an area across two faces is as good as any other.
+
+## Rivers
+
+A river the globe draws keeps the globe's course (`DRAWN_RIVERS`, `src/ui/genesis/local-terrain/drawn-rivers`). Rivers from 40 m³/s that the globe leaves out follow its drainage from region to region. On top of its course each river gets:
+
+- **Width.** 7.2 Q^0.5 m for a discharge of Q m³/s, the bankfull relation usually quoted from Moody and Troutman (2002): 228 m at 1,000 m³/s. The globe draws rivers several times wider so that they can be seen.
+- **Bends.** The angle between river and valley is a sine of the distance along the river (Langbein and Leopold 1966), about 11 widths to a bend, with length and swing drawn at random along the way. Winding reaches and nearly straight ones take turns. On level ground the swing reaches 93 degrees; at a fall of 1.2 m per km it is about half that. A river ends where it first meets the one it flows into.
+- **Bed.** The valley floor, which lies below the mean height by 42% of the local relief, and never rises downstream.
+
+A river can lie up to about 4 km from the globe's line, which is within the width the globe draws it with.
+
+## Limits
+
+- Volcano cones, craters, dunes, mesas, glacier valleys and delta channels are not shaped yet. All land is cut by running water.
+- Mean heights sit a few percent above the globe's in most places. Small, steep islands of a few regions are the worst, about 20% too low.
+- Landform markers, towns and roads are not placed.
+
+## Tests
+
+`src/test/local-terrain` makes a 20,000-region world and checks repeatability in any order, the edge two areas share, the edge of two cube faces, land and sea, mean height and river width. About 70 s.

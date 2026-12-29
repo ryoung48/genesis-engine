@@ -72,6 +72,12 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 - **Cloudflare Workers Static Assets and CLI** ([static response headers](https://developers.cloudflare.com/workers/static-assets/headers/), [CLI deployment](https://developers.cloudflare.com/cf/projects/)). The hosting configuration and automatic deployment use these interfaces to serve the Vite build with cross-origin isolation for browser worker shared memory; see [Cloudflare hosting](docs/development/cloudflare-hosting.md).
 
+- **Guillaume Cordonnier et al., [Large scale terrain generation from tectonic uplift and fluvial erosion](https://www.cs.purdue.edu/homes/bbenes/papers/Cordonier16CGF.pdf)** (Computer Graphics Forum 35, 2016), and **Hugo Schott et al., [Terrain amplification using multi-scale erosion](https://h-schott.github.io/publications/mserosion/publi_mserosion.html)** (2024). Uplift against stream erosion, solved from the outlets up, and valleys cut from coarse to fine: the basis of [local terrain](docs/terrestrial/local-terrain.md).
+
+- **Richard Barnes, Clarence Lehman and David Mulla, [Priority-Flood](https://arxiv.org/pdf/1511.04463)** (2014). Fills hollows and finds the way water leaves them in [local terrain](docs/terrestrial/local-terrain.md).
+
+- **W. B. Langbein and L. B. Leopold, [River meanders: theory of minimum variance](https://pubs.usgs.gov/publication/pp422H)** (USGS Professional Paper 422-H, 1966), and **John Moody and Brent Troutman, [Characterization of the spatial variability of channel morphology](https://pubs.usgs.gov/publication/70024149)** (2002). The sine-generated bends and the width of rivers in [local terrain](docs/terrestrial/local-terrain.md).
+
 - **Luna B. Leopold and M. Gordon Wolman, [River meanders](https://pubs.usgs.gov/publication/70185557)** (GSA Bulletin 71, 1960). Meander length grows in step with channel width, about 7 to 11 widths for a full wave; the basis for scaling the [drawn bends](docs/terrestrial/rivers-and-lakes.md#drawn-course) to each river's width.
 
 - **Strabo, *Geography* [10.4.5](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/10D*.html)**; ***Landnámabók* (Book of Settlements), [sailing directions](https://canadianmysteries.ca/sites/vinland/vikinglife/navigation/4571en.html)**; **Pliny the Elder, *Natural History* [6.26](https://fordham.edu/halsall/ancient/pliny-india.asp)**. How much open water ships crossed in each era, for the [limit on sea routes](docs/terrestrial/mechanics/road-network.md#open-water-limit).
