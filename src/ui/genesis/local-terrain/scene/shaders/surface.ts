@@ -75,7 +75,9 @@ void main() {
 	vec3 rock = rockOf(s) * (.9 + .35 * broad + .5 * middle + .6 * fine);
 	// Layers of old seabeds and deserts show in dry country's cliffs
 	rock *= 1. + .2 * smoothstep(700., 300., s.climate.z) * smoothstep(.12, .3, steep) * sin(h * 210. + broad * 2.) * smoothstep(20., 8., km);
-	vec3 sand = vec3(.50, .40, .26) * (1. + .15 * broad + .2 * fine);
+	// Bare cliffs are darker than the worn ground above and below them
+	rock *= mix(1., .7, smoothstep(700., 300., s.climate.z) * smoothstep(.1, .35, steep));
+	vec3 sand = vec3(.37, .245, .13) * (1. + .15 * broad + .2 * fine);
 	vec3 wood = woodOf(s) * (1. + .3 * broad + .45 * middle + .5 * fine);
 	float trees = woodsOf(s, smoothstep(.3, 3., grain));
 	// Rock and earth break through here and there, more on a slope
@@ -83,7 +85,7 @@ void main() {
 	// Among trees that stand on their own, one sees the litter and the shade under them
 	float under = smoothstep(uPlanted.z, uPlanted.z * .7, length((vAt - uPlanted.xy) * KM)) * smoothstep(6., 3., length(cameraPosition.y - vPlace.y));
 	wood = mix(wood, mix(grass, vec3(.06, .046, .03), .55) * (.5 + .35 * middle + .4 * fine), under);
-	vec3 color = mix(mix(grass, rock, bare), sand, smoothstep(.25, .6, s.stone.a) * .8 * smoothstep(.35, .2, steep));
+	vec3 color = mix(mix(grass, rock, bare), sand, smoothstep(.25, .6, s.stone.a) * .95 * smoothstep(.45, .3, steep));
 	float sea = 0.;
 	for (int k = 0; k < 4; k++) {
 		vec4 beside = texture2D(tGround, part + vec2(k < 2 ? 1.6 : -1.6, k % 2 == 0 ? 1.6 : -1.6) / uAcross);

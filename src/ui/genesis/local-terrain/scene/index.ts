@@ -1,6 +1,7 @@
 import * as THREE from "three"
 import { MapControls } from "three/examples/jsm/controls/MapControls.js"
 import { LATTICE } from "@/model/geography/terrain/local-terrain/lattice"
+import type { LocalStream } from "@/model/geography/terrain/local-terrain/types"
 import { GROUND_COVER } from "@/ui/genesis/local-terrain/cover"
 import { SCENE_FRAME } from "@/ui/genesis/local-terrain/scene/frame"
 import type {
@@ -31,7 +32,7 @@ import { WALK } from "@/ui/genesis/local-terrain/scene/walk"
 import { createRenderScheduler } from "@/ui/genesis/renderer/render-scheduler"
 
 // Lattice points are about 0.2 km apart, so the finest level seen from above is drawn to about 3 m. The last two, only
-// for someone standing on the ground, go down to 0.2 m
+// for someone standing on the ground, go down to 0.4 m
 const LEVELS: Record<"full" | "light", readonly LevelSpec[]> = {
 	full: [
 		{ across: null, texels: 1536, squares: 320, within: 1e4 },
@@ -39,7 +40,7 @@ const LEVELS: Record<"full" | "light", readonly LevelSpec[]> = {
 		{ across: 128, texels: 2048, squares: 512, within: 45 },
 		{ across: 32, texels: 2048, squares: 512, within: 11 },
 		{ across: 8, texels: 1024, squares: 384, within: 0.5 },
-		{ across: 2, texels: 2048, squares: 512, within: 0.5 },
+		{ across: 2, texels: 1024, squares: 512, within: 0.5 },
 	],
 	light: [
 		{ across: null, texels: 768, squares: 160, within: 1e4 },
@@ -68,7 +69,8 @@ const RINGS: Record<"full" | "light", readonly PlantRing[]> = {
 		},
 		{ ...TREES, side: 296, range: [0.17, 1.15], shape: [5, 3], within: 4 },
 		{ ...CLUMPS, side: 250, range: [1, 4], shape: [5, 2], within: 12 },
-		{ ...BUSHES, side: 184, range: [0.003, 0.24], shape: [3, 1], leaves: 84 },
+		{ ...BUSHES, side: 66, range: [0.003, 0.07], shape: [3, 1], leaves: 84 },
+		{ ...BUSHES, side: 184, range: [0.07, 0.24], shape: [3, 1], leaves: 26 },
 		{ ...STONES, side: 98, range: [0, 0.12], shape: [7, 3] },
 		{ ...GRASS, perPoint: 380, side: 194, range: [0, 0.038], blade: 0.34 },
 		{ ...TALLER, side: 202, range: [0.026, 0.12] },
@@ -94,8 +96,8 @@ const FIELD_OF_VIEW = { above: 40, ground: 58 }
 const NEAREST_KM = { above: 0.05, ground: 0.0003 }
 const FARTHEST_KM = { above: 600, ground: 450 }
 const EYE_KM = 0.0017
-// How far to look for land when the view from above rests on water
-const ASHORE_KM = { step: 0.4, most: 20 }
+// Where to stand is looked for this near, and farther only over water. A km of way counts for as much as this slope
+const LANDING_KM = { step: 0.25, ways: 16, near: 1.6, most: 20, far: 0.06 }
 const EXPOSURE = 1.08
 // Low enough in the south-west for the ground to show its shape
 const SUN = new THREE.Vector3(-0.72, 0.62, 0.42).normalize()
@@ -105,6 +107,8 @@ const FLATTEST_ANGLE = (80 * Math.PI) / 180
 const CLEARANCE_KM = 0.25
 // The distance fades into the sky from this share of the way to the edge
 const FADE_FROM = 0.72
+// Share of sand sea that leaves no small stream on the surface
+const SAND_SEA = 0.35
 // Levels are drawn again once the camera has rested this long
 const REST_MS = 120
 
@@ -135,14 +139,25 @@ function dataTexture({
 function riverPieces({
 	scenery: { area, surroundings },
 	frame,
+	cover,
 }: RiverPiecesParams): THREE.InstancedBufferGeometry {
+	// Sand seas drink up their small streams
+	const sandy = (line: LocalStream) => {
+		const middle = 2 * (line.widths.length >> 1)
+		const [column, row] = [0, 1].map((axis) =>
+			Math.round((frame.margin + line.points[middle + axis]) / cover.stride),
+		)
+		return cover.rock[4 * (row * cover.side + column) + 3] > SAND_SEA
+	}
 	const lines = [
 		...surroundings.rivers.map((line) => ({
 			line,
 			scale: surroundings.grid.stride,
 			from: 0,
 		})),
-		...area.streams.map((line) => ({ line, scale: 1, from: frame.margin })),
+		...area.streams
+			.filter((line) => !sandy(line))
+			.map((line) => ({ line, scale: 1, from: frame.margin })),
 	]
 	const count = lines.reduce((sum, { line }) => sum + line.widths.length - 1, 0)
 	const ends = {
@@ -292,19 +307,42 @@ function create({ canvas, light }: LocalSceneParams): LocalScene {
 		return walking
 	}
 
-	// The nearest land to where the view rests, looked for in growing rings
-	function ashore(shown: SceneFrame): Flat {
+	// A level, dry place to stand near where the view rests, looked for in growing rings
+	function landing(shown: SceneFrame): Flat {
 		const { x, z } = controls.target
-		for (let far = 0; far < ASHORE_KM.most; far += ASHORE_KM.step)
-			for (let k = 0; k < 16; k++) {
-				const angle = (k * Math.PI) / 8
-				const at = {
+		const { step, ways, near, most, far: perKm } = LANDING_KM
+		let best = { x, y: -z }
+		let least = Number.POSITIVE_INFINITY
+		for (let far = 0; far < most; far += step) {
+			if (far > near && least < Number.POSITIVE_INFINITY) break
+			for (let k = 0; k < ways; k++) {
+				const angle = (2 * Math.PI * k) / ways
+				const spot = {
 					x: x + far * Math.cos(angle),
 					y: -z + far * Math.sin(angle),
 				}
-				if (shown.heightAt(at) > 0) return at
+				if (shown.wetAt(spot)) continue
+				const own = shown.heightAt(spot)
+				let climb = 0
+				for (const [east, north] of [
+					[step, 0],
+					[-step, 0],
+					[0, step],
+					[0, -step],
+				])
+					climb = Math.max(
+						climb,
+						Math.abs(
+							shown.heightAt({ x: spot.x + east, y: spot.y + north }) - own,
+						),
+					)
+				const score = climb / step + perKm * far
+				if (score >= least) continue
+				least = score
+				best = spot
 			}
-		return { x, y: -z }
+		}
+		return best
 	}
 
 	function look(from: Lookout) {
@@ -317,7 +355,7 @@ function create({ canvas, light }: LocalSceneParams): LocalScene {
 			footing = null
 			levels.forget()
 			above.copy(camera.position).sub(controls.target)
-			const { x, y } = ashore(frame)
+			const { x, y } = landing(frame)
 			walk.start({ x, z: -y, turn: controls.getAzimuthalAngle(), tilt: 0 })
 		} else {
 			walk.stop()
@@ -437,7 +475,7 @@ function create({ canvas, light }: LocalSceneParams): LocalScene {
 		shared.uToKm.value.fromArray(frame.toKm)
 		shared.uToPoints.value.fromArray(frame.toPoints)
 		plants.reset()
-		levels.reset(riverPieces({ scenery, frame }))
+		levels.reset(riverPieces({ scenery, frame, cover }))
 		const offset = camera.position.clone().sub(controls.target)
 		if (first) offset.setFromSphericalCoords(START.distanceKm, START.angle, 0)
 		controls.target.set(0, 0, 0)

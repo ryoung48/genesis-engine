@@ -3,6 +3,8 @@ export interface MeanderParams {
 	xyz: Float64Array
 	flows: Float32Array
 	bedKm: Float32Array
+	// From 0 to 1, how freely the river may swing at each point
+	room: Float32Array
 	radiusKm: number
 	seed: number
 	river: number
@@ -27,4 +29,9 @@ export interface DirectionShare {
 	from: number
 	to: number
 	share: number
+}
+
+export interface NecksParams {
+	line: MeanderLine
+	radiusKm: number
 }

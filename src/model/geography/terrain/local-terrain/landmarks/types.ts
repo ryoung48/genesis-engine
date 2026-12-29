@@ -24,6 +24,29 @@ export interface LandmarksParams {
 	world: LocalTerrainWorld
 }
 
+export interface MouthParams extends LandmarksParams {
+	region: number
+}
+
+export interface TablesParams {
+	mark: Landmark
+	noise: GroundNoise
+	// The grid's points
+	points: ArrayLike<number>
+	radiusKm: number
+}
+
+export interface MesaTable {
+	at: Vec3
+	// In km
+	radius: number
+	// Its long and its short axis, scaled so that they measure in km how far out a point is
+	along: Vec3
+	across: Vec3
+	// How far along the first axis a smaller table stands on it, in km, or 0 for none
+	tier: number
+}
+
 export interface NearMarksParams {
 	marks: Landmark[]
 	center: readonly number[]
@@ -64,4 +87,10 @@ export interface MarkSpot {
 	target: number
 	// Km to the nearest river's bank
 	gap: number
+}
+
+export interface DeltaShareParams {
+	reachKm: number
+	km: number
+	targetKm: number
 }

@@ -122,6 +122,7 @@ uniform float uOuter;
 varying vec3 vColor;
 varying vec3 vPlace;
 varying vec2 vSpray;
+varying vec3 vMass;
 ${NOISE_GLSL}
 ${SKY_GLSL}
 ${CELL_GLSL}
@@ -129,7 +130,7 @@ void main() {
 	gl_Position = vec4(2., 2., 2., 1.);
 	// Where in its spray of leaves a point lies, or outside of one
 	vSpray = aCrown < 1.5 ? vec2(-9.) : aCrown < 2.5 ? vec2(0.) : aCrown < 3.5 ? vec2(1., 0.) : vec2(.5, 1.);
-	vColor = vPlace = vec3(0.);
+	vColor = vPlace = vMass = vec3(0.);
 	ivec2 slot = ivec2(gl_InstanceID % uSide, gl_InstanceID / uSide);
 	vec4 size = texelFetch(tSize, slot, 0);
 	if (size.z <= 0.) return;
@@ -142,19 +143,20 @@ void main() {
 	vec4 paint = texelFetch(tColor, slot, 0), sun = texelFetch(tSun, slot, 0);
 	vec2 kmAt = uToKm * (whole - .5 * uOuter) + uToKm * off, more = random2(own + 104729);
 	vec3 base = vec3(kmAt.x, size.x + size.y - dot(kmAt, kmAt) / (2. * uRadius), -kmAt.y);
-	float tall = size.z * .001, wide = size.w * .001, cold = sun.z, flat_ = sun.w, turn = more.x * 6.2832, v = position.y, shade;
+	float tall = size.z * .001, wide = size.w * .001, cold = sun.z, flat_ = sun.w, turn = more.x * 6.2832, v = position.y, shade, through = 0.;
 	vec3 body, normal, color = paint.rgb, white = vec3(.4, .42, .45);
 	float lump = random2(own + ivec2(position.x * 37., position.z * 41. + v * 97.)).x;
 #ifdef TREE
 	float foot = mix(mix(.22, .1, cold), .62, flat_);
 	if (aCrown > .5) {
-		float round_ = pow(max(1.01 - pow(abs(2. * v - .96) / 1.04, 2.6), 0.), .5), cone = (1.02 - v) * (.82 + .18 * cos(v * 38.));
+		float round_ = pow(max(1. - pow(abs(2. * v - .92) / 1.08, 2.4), 0.), .5) * smoothstep(-.02, .2, v), cone = (1.02 - v) * (.82 + .18 * cos(v * 38.)) * smoothstep(-.03, .13, v);
 		float r = mix(round_, cone, cold) * wide * (.72 + .56 * lump) * (aCrown < 1.5 ? BODY : .86);
 		body = vec3(position.x * r, mix(foot, 1., v) * tall, position.z * r);
 		body += aLeaf * wide * mix(.46, .5, cold) * (.65 + .7 * lump) * vec3(1., mix(1., -.75, cold) * mix(1., .3, flat_), 1.);
 		normal = normalize(vec3(position.x, mix(2.2 * v - .7, .45, cold), position.z) + aLeaf * .3);
 		// The crown's own body is what one sees between its leaves
-		shade = mix(.55, 1.05, smoothstep(0., .8, v)) * (1. + .6 * (lump - .5)) * (aCrown < 1.5 ? BODY : 1.05) * (BODY > .9 ? 1.4 : 1.);
+		through = 1.;
+		shade = mix(.8, 1.05, smoothstep(0., .8, v)) * (1. + .6 * (lump - .5)) * (aCrown < 1.5 ? BODY : 1.05) * (BODY > .9 ? 1.4 : 1.);
 		color = mix(color, white, paint.a * smoothstep(.1, .8, normal.y) * .8);
 	} else {
 		body = vec3(position.x * tall * .017, v * tall * (foot + .15), position.z * tall * .017);
@@ -175,7 +177,8 @@ void main() {
 	float r = sqrt(max(1. - v * v, 0.)) * .75 * (.35 + .75 * lump);
 	body = vec3(position.x * r * wide, v * tall * .8, position.z * r * wide) + aLeaf * wide * .25 * (.7 + .6 * lump);
 	normal = normalize(vec3(position.x, .35 + v, position.z) + aLeaf * .35);
-	shade = mix(.35, 1.1, clamp(v + .3 * aLeaf.y, 0., 1.)) * (.75 + .5 * lump);
+	through = .7;
+	shade = mix(.6, 1.1, clamp(v + .3 * aLeaf.y, 0., 1.)) * (.75 + .5 * lump);
 	body.y -= wide * .08;
 	color = mix(color, white, paint.a * smoothstep(.2, .8, normal.y));
 #endif
@@ -191,7 +194,11 @@ void main() {
 	vPlace = base + body * risen;
 	float facing = max(dot(normal, uSun) * .8 + .2, 0.);
 	vec3 ambient = mix(vec3(.26, .24, .19), skyAt(vec3(0., 1., 0.)) * vec3(1.5, 1.1, .8) + .14, .5 + .5 * normal.y) * sun.g;
-	vColor = color * (SUNLIGHT * facing * sun.r + ambient * 1.1) * shade;
+	// Leaves let some of the sun and of the sky through to whoever stands under them
+	vColor = color * (SUNLIGHT * mix(facing, max(facing, .42), through) * mix(sun.r, max(sun.r, .25), through) + ambient * (1.1 + .5 * through)) * shade;
+#ifdef TREE
+	if (aCrown > .5 && aCrown < 1.5) vMass = body * 1000. + 60.;
+#endif
 	gl_Position = projectionMatrix * viewMatrix * vec4(vPlace, 1.);
 }
 `
@@ -201,6 +208,7 @@ precision highp float;
 varying vec3 vColor;
 varying vec3 vPlace;
 varying vec2 vSpray;
+varying vec3 vMass;
 ${SKY_GLSL}
 void main() {
 	if (vSpray.x > -.5) {
@@ -215,6 +223,14 @@ void main() {
 	vec3 way = vPlace - cameraPosition;
 	float km = length(way);
 	way /= km;
+#ifdef AIRY
+	// The body of a crown is a mass of leaves with gaps between them
+	if (vMass.x > 0.) {
+		vec3 p = vMass * 2.6;
+		vec3 nook = floor(p), luck = fract(sin(vec3(dot(nook, vec3(127.1, 311.7, 74.7)), dot(nook, vec3(269.5, 183.3, 246.1)), dot(nook, vec3(113.5, 271.9, 124.6)))) * 43758.5);
+		if (length(fract(p) - .5 + .5 * (luck - .5)) > .34 + .34 * luck.z) discard;
+	}
+#endif
 	gl_FragColor = vec4(throughAir(vColor, cameraPosition, way, km), 1.);
 	#include <tonemapping_fragment>
 	#include <colorspace_fragment>

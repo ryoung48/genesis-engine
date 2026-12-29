@@ -1,5 +1,6 @@
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { LocalScenery } from "@/ui/genesis/local-terrain/client/types"
+import type { GroundCover } from "@/ui/genesis/local-terrain/cover/types"
 import type { SceneFrame } from "@/ui/genesis/local-terrain/scene/frame/types"
 import type { HoldParams } from "@/ui/genesis/local-terrain/scene/walk/types"
 
@@ -28,6 +29,7 @@ export interface LocalScene {
 export interface RiverPiecesParams {
 	scenery: LocalScenery
 	frame: SceneFrame
+	cover: GroundCover
 }
 
 export interface DataTextureParams {

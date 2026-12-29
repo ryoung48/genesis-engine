@@ -77,8 +77,12 @@ export interface ReadParams {
 	out: GroundPoint
 }
 
-export interface FloorAtParams {
+export interface SpotAtParams {
 	cells: GroundCells
 	noise: GroundNoise
 	point: Vec3
+}
+
+export interface GroundSpot extends GroundPoint {
+	floorKm: number
 }

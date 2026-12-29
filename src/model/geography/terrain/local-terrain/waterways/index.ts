@@ -1,18 +1,23 @@
 import { GROUND } from "@/model/geography/terrain/local-terrain/ground"
+import type { GroundSpot } from "@/model/geography/terrain/local-terrain/ground/types"
 import { LATTICE } from "@/model/geography/terrain/local-terrain/lattice"
 import { SPATIAL_BINS } from "@/model/geography/terrain/local-terrain/spatial-bins"
+import { DELTAS } from "@/model/geography/terrain/local-terrain/waterways/deltas"
 import { MEANDERS } from "@/model/geography/terrain/local-terrain/waterways/meanders"
+import type { MeanderLine } from "@/model/geography/terrain/local-terrain/waterways/meanders/types"
 import type {
-	ArmsParams,
+	Ashore,
+	AshoreParams,
 	BedParams,
 	Channels,
 	ChannelsParams,
 	CourseParams,
 	CoursePoint,
-	DeltaArm,
 	DistanceParams,
 	JoinParams,
+	LooksParams,
 	MeetingParams,
+	PartParams,
 	ReachesParams,
 	RiverCourse,
 	RiverLine,
@@ -24,6 +29,7 @@ import type {
 	Waterways,
 	WaterwaysParams,
 } from "@/model/geography/terrain/local-terrain/waterways/types"
+import { MATH } from "@/model/shared/math/core"
 import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3, Vec3Pair } from "@/model/shared/math/vec3/types"
 
@@ -35,6 +41,8 @@ const SMOOTHING_PASSES = 4
 // Joins farther than this are not joins
 const JOIN_KM = 16
 const DENSE_KM = 0.8
+// Rounds of easing on those points, which rounds off corners shorter than some 5 km
+const SOFTENING_PASSES = 40
 // Two bent courses this close have met
 const TOUCH_KM = 0.2
 // How near the top of a volcano a river may come, as a share of its reach, and where it starts to turn aside
@@ -47,17 +55,11 @@ const VALLEY_BENDS = [
 const RUN = 32
 // A river swells from a brook, or from what other rivers bring it, to its full flow over this distance
 const SOURCE = { km: 28, share: 0.004 }
-// Arms of a delta: how far above the marker the river forks, how far each turns aside in radians, its share of the flow and
-// its length against the river's own way to the sea
-const ARMS = {
-	reachKm: 7,
-	nearKm: 70,
-	turns: [-0.85, -0.42, 0.38, 0.8],
-	share: [0.1, 0.24, 0.17, 0.08],
-	longer: 1.25,
-}
-// An arm finds its own way after this many steps of its middle line
-const FORK_STEPS = 14
+// How near a river's end the sea may cut it short, and what counts as the shore there
+const TAIL_KM = 90
+const SHORE = { inland: 0.2, hopKm: 0.4 }
+// Share of its full swing a river has at the shore and in the arms of a delta, and how far inland it is free
+const ROOM = { shore: 0.25, from: 0.1, to: 0.7, arm: 0.45 }
 // Points of a middle line between two looks at the ground, about 4 km, and the looks eased together
 const SETTLE_STEP = 5
 const SETTLE_WINDOW = 2
@@ -185,78 +187,6 @@ function smallRivers({ world, cells, beds }: SmallRiversParams): RiverLine[] {
 	return lines
 }
 
-// The mouth of a great river splits into arms that fan out to the sea
-function deltaArms({ lines, world, cells }: ArmsParams): DeltaArm[] {
-	const { mesh, params } = world
-	const { reachKm, turns, share, longer } = ARMS
-	const seaAt = ({ point, from }: { point: Vec3; from: number }) => {
-		let cell = from
-		for (let hop = 0; hop < 12; hop++) {
-			let best = cell
-			let gap = distance2({ xyz: mesh.r_xyz, at: cell, point })
-			for (let k = mesh.adjOffset[cell]; k < mesh.adjOffset[cell + 1]; k++) {
-				const next = distance2({ xyz: mesh.r_xyz, at: mesh.adjList[k], point })
-				if (next >= gap) continue
-				gap = next
-				best = mesh.adjList[k]
-			}
-			if (best === cell) break
-			cell = best
-		}
-		return cells.water[cell] === GROUND.water.sea
-	}
-	return cells.marks.flatMap(({ kind, region, center }) => {
-		if (kind !== "riverDelta") return []
-		let main: RiverLine | null = null
-		for (const line of lines) {
-			const end = line.points[line.points.length - 1]
-			if (apart({ a: end, b: center }) * params.planetRadiusKm > ARMS.nearKm)
-				continue
-			if (!main || line.flows.at(-1)! > main.flows.at(-1)!) main = line
-		}
-		if (!main) return []
-		const { points, flows, beds } = main
-		const mouth = points[points.length - 1]
-		const kmTo = (k: number) =>
-			apart({ a: points[k], b: center }) * params.planetRadiusKm
-		let at = points.length - 1
-		for (let k = at - 1; k >= 0 && kmTo(k) <= kmTo(at); k--) at = k
-		while (at > 0 && kmTo(at) < reachKm) at--
-		const fork = points[at]
-		const way = mouth.map((value, axis) => value - fork[axis]) as Vec3
-		const aside = VEC3.cross({ a: fork, b: way })
-		return turns.flatMap((turn, arm): DeltaArm[] => {
-			const along = (far: number, angle: number) =>
-				VEC3.unit(
-					fork.map(
-						(value, axis) =>
-							value +
-							far *
-								(way[axis] * Math.cos(angle) + aside[axis] * Math.sin(angle)),
-					) as Vec3,
-				)
-			const end = along(longer, turn)
-			if (!seaAt({ point: end, from: region })) return []
-			const course = [
-				fork,
-				along(0.3, turn * 0.6),
-				along(0.7, turn),
-				along(1.1, turn * 1.05),
-				end,
-			]
-			return [
-				{
-					main,
-					points: course,
-					flows: course.map(() => flows[at] * share[arm]),
-					regions: course.map(() => region),
-					beds: course.map((_, step) => beds[at] * (1 - step / 4)),
-				},
-			]
-		})
-	})
-}
-
 function joinOf({ lines, index, byRegion, world }: JoinParams): number {
 	const { points, flows, regions } = lines[index]
 	const end = points[points.length - 1]
@@ -291,7 +221,7 @@ function build({ world, cells, rivers }: WaterwaysParams): Waterways {
 		})),
 		...smallRivers({ world, cells, beds }),
 	]
-	const arms = deltaArms({ lines: inland, world, cells })
+	const arms = DELTAS.of({ lines: inland, world, cells })
 	const lines = [...inland, ...arms]
 	const byRegion = new Map<number, RiverPoint[]>()
 	inland.forEach((line, index) => {
@@ -367,30 +297,91 @@ function valleyBend({ context, point }: ValleyBendParams): Vec3 {
 	])
 }
 
-// A river runs on its valley's floor, never above the ground beside it, and never uphill
-function settleBeds({ context, points, beds }: SettleBedsParams): void {
+// The ground along a middle line, looked at every few points
+function looksAlong({ context, points }: LooksParams): GroundSpot[] {
 	const { cells, noise } = context
-	const count = beds.length
-	const ground: number[] = []
+	const count = points.length / 3
+	const looks: GroundSpot[] = []
 	for (let at = 0; at < count + SETTLE_STEP - 1; at += SETTLE_STEP) {
 		const k = 3 * Math.min(at, count - 1)
 		const point: Vec3 = [points[k], points[k + 1], points[k + 2]]
-		ground.push(GROUND.floorAt({ cells, noise, point }))
+		looks.push(GROUND.spotAt({ cells, noise, point }))
 	}
-	const eased = ground.map((_, at) => {
+	return looks
+}
+
+// Values at the looks, spread over the points between them
+const between = (values: number[], at: number) => {
+	const k = Math.floor(at / SETTLE_STEP)
+	const next = values[Math.min(values.length - 1, k + 1)]
+	return values[k] + (next - values[k]) * (at / SETTLE_STEP - k)
+}
+
+// A river runs on its valley's floor, never above the ground beside it, and never uphill
+function settleBeds({ looks, beds }: SettleBedsParams): void {
+	const eased = looks.map((_, at) => {
 		const from = Math.max(0, at - SETTLE_WINDOW)
-		const beside = ground.slice(from, at + SETTLE_WINDOW + 1)
-		return beside.reduce((sum, height) => sum + height, 0) / beside.length
+		const beside = looks.slice(from, at + SETTLE_WINDOW + 1)
+		return beside.reduce((sum, { floorKm }) => sum + floorKm, 0) / beside.length
 	})
 	let lowest = Number.POSITIVE_INFINITY
-	for (let at = 0; at < count; at++) {
-		const k = Math.floor(at / SETTLE_STEP)
-		const t = at / SETTLE_STEP - k
-		const next = eased[Math.min(eased.length - 1, k + 1)]
-		const floor = eased[k] + (next - eased[k]) * t
-		lowest = Math.min(lowest, beds[at], floor)
+	for (let at = 0; at < beds.length; at++) {
+		lowest = Math.min(lowest, beds[at], between(eased, at))
 		beds[at] = lowest
 	}
+}
+
+// A river ends where it first meets the sea near its mouth, and one that rises in what is sea here starts at the shore
+function ashore({ context, line, looks }: AshoreParams): Ashore {
+	const { cells, noise, lattice } = context
+	const { xyz } = line
+	const count = line.flows.length
+	const inTail = Math.ceil(TAIL_KM / DENSE_KM / SETTLE_STEP)
+	const wet = ({ inland }: GroundSpot) => inland < SHORE.inland
+	const whole = { from: 0, to: count, atSea: false }
+	const [head, tail] = [looks.slice(0, inTail), looks.slice(-inTail)]
+	if (!head.some(wet) && !tail.some(wet)) return whole
+	const afloat = (at: number) =>
+		GROUND.spotAt({
+			cells,
+			noise,
+			point: [xyz[3 * at], xyz[3 * at + 1], xyz[3 * at + 2]],
+		}).targetKm < DELTAS.AFLOAT_KM
+	const farther = ({
+		from,
+		way,
+		km,
+	}: {
+		from: number
+		way: 1 | -1
+		km: number
+	}) => {
+		let at = from
+		let gone = 0
+		while (gone < km && at + way >= 0 && at + way < count) {
+			const [a, b] = [3 * at, 3 * (at + way)]
+			gone +=
+				lattice.radiusKm *
+				Math.hypot(
+					xyz[a] - xyz[b],
+					xyz[a + 1] - xyz[b + 1],
+					xyz[a + 2] - xyz[b + 2],
+				)
+			at += way
+		}
+		return at
+	}
+	const hop = (at: number) => farther({ from: at, way: 1, km: SHORE.hopKm })
+	let from = 0
+	while (from < count - 1 && afloat(from)) from = hop(from)
+	if (from >= count - 1) return { from: 0, to: 0, atSea: true }
+	if (!tail.some(wet)) return { ...whole, from }
+	let at = Math.max(
+		from,
+		farther({ from: count - 1, way: -1, km: 1.6 * TAIL_KM }),
+	)
+	while (at < count - 1 && !afloat(at)) at = hop(at)
+	return { from, to: at + 1, atSea: afloat(at) }
 }
 
 // The first point of a river's lower half that touches the river it ends in, or -1
@@ -481,6 +472,22 @@ function skirt({ context, dense }: SkirtParams): number {
 	return Math.min(first, count - 2)
 }
 
+// Takes the sharp corners off a middle line, and leaves its ends where they are
+function soften(points: number[]): void {
+	for (let pass = 0; pass < SOFTENING_PASSES; pass++) {
+		let [x, y, z] = points
+		for (let k = 3; k < points.length - 3; k += 3) {
+			const [u, v, w] = [points[k], points[k + 1], points[k + 2]]
+			points[k] = u / 2 + (x + points[k + 3]) / 4
+			points[k + 1] = v / 2 + (y + points[k + 4]) / 4
+			points[k + 2] = w / 2 + (z + points[k + 5]) / 4
+			x = u
+			y = v
+			z = w
+		}
+	}
+}
+
 // Bends one whole river at a time, so its course is the same whichever window asks for it
 function courseOf({ context, river }: CourseParams): RiverCourse | null {
 	const done = context.courses.get(river)
@@ -489,6 +496,7 @@ function courseOf({ context, river }: CourseParams): RiverCourse | null {
 	context.courses.set(river, null)
 	const { waterways, lattice, seed } = context
 	const { starts, xyz, flows, bedKm, joins, leaves } = waterways
+	if (leaves[river] >= 0) return armOf({ context, river })
 	const from = starts[river]
 	const count = starts[river + 1] - from
 	const at = (index: number) => {
@@ -544,24 +552,7 @@ function courseOf({ context, river }: CourseParams): RiverCourse | null {
 		flow: end[3],
 		bed: end[4],
 	})
-	const main =
-		leaves[river] >= 0 ? courseOf({ context, river: leaves[river] }) : null
-	if (main) {
-		// An arm sets out from where the bent river really runs
-		const start = dense.slice(0, 3)
-		let best = 0
-		for (let k = 1; k < main.flows.length; k++)
-			if (
-				distance2({ xyz: main.xyz, at: k, point: start }) <
-				distance2({ xyz: main.xyz, at: best, point: start })
-			)
-				best = k
-		const steps = Math.min(denseFlows.length - 1, FORK_STEPS)
-		for (let step = 0; step < steps; step++)
-			for (let k = 0; k < 3; k++)
-				dense[3 * step + k] +=
-					(main.xyz[3 * best + k] - start[k]) * (1 - step / steps) ** 2
-	}
+	soften(dense)
 	const dry = skirt({ context, dense })
 	dense.splice(0, 3 * dry)
 	denseFlows.splice(0, dry)
@@ -618,11 +609,19 @@ function courseOf({ context, river }: CourseParams): RiverCourse | null {
 			})
 		}
 	}
-	settleBeds({ context, points: dense, beds: denseBeds })
+	const looks = looksAlong({ context, points: dense })
+	settleBeds({ looks, beds: denseBeds })
+	// Bends keep small beside the sea, where there is no wide valley for them
+	const room = looks.map(
+		({ inland }) =>
+			ROOM.shore +
+			(1 - ROOM.shore) * MATH.ramp({ range: [ROOM.from, ROOM.to], x: inland }),
+	)
 	const bent = MEANDERS.bend({
 		xyz: Float64Array.from(dense),
 		flows: Float32Array.from(denseFlows),
 		bedKm: Float32Array.from(denseBeds),
+		room: Float32Array.from(denseBeds, (_, at) => between(room, at)),
 		radiusKm: lattice.radiusKm,
 		seed,
 		river,
@@ -635,14 +634,61 @@ function courseOf({ context, river }: CourseParams): RiverCourse | null {
 				reach: TOUCH_KM / lattice.radiusKm,
 			})
 		: -1
-	const length = crossing < 0 ? bent.flows.length : crossing + 1
-	const line = {
-		xyz: bent.xyz.subarray(0, 3 * length),
-		flows: bent.flows.subarray(0, length),
-		bedKm: bent.bedKm.subarray(0, length),
-		widthKm: bent.widthKm.subarray(0, length),
+	const met =
+		crossing < 0 ? bent : part({ line: bent, from: 0, to: crossing + 1 })
+	const { from: first, to, atSea } = ashore({ context, line: met, looks })
+	if (to - first < 2) return null
+	const line = part({ line: met, from: first, to })
+	const course = { ...line, atSea, runs: runsOf(line.xyz) }
+	context.courses.set(river, course)
+	return course
+}
+
+const part = ({ line, from, to }: PartParams): MeanderLine => ({
+	xyz: line.xyz.subarray(3 * from, 3 * to),
+	flows: line.flows.subarray(from, to),
+	bedKm: line.bedKm.subarray(from, to),
+	widthKm: line.widthKm.subarray(from, to),
+})
+
+// An arm of a delta runs from its river's true course to the sea, and stays clear of every other river there
+function armOf({ context, river }: CourseParams): RiverCourse | null {
+	const { waterways, lattice, seed } = context
+	const { starts, xyz, leaves } = waterways
+	const own = leaves[river]
+	const main = courseOf({ context, river: own })
+	if (!main?.atSea) return null
+	let first = river
+	while (leaves[first - 1] === own) first--
+	const mouth = 3 * (starts[own + 1] - 1)
+	const others: RiverCourse[] = []
+	for (let other = 0; other < river; other++) {
+		const end = 3 * (starts[other + 1] - 1)
+		const gap = Math.hypot(
+			xyz[end] - xyz[mouth],
+			xyz[end + 1] - xyz[mouth + 1],
+			xyz[end + 2] - xyz[mouth + 2],
+		)
+		const beside =
+			leaves[other] < 0
+				? other !== own && gap * lattice.radiusKm < DELTAS.NEAR_KM
+				: other >= first
+		const course = beside ? courseOf({ context, river: other }) : null
+		if (course) others.push(course)
 	}
-	const course = { ...line, runs: runsOf(line.xyz) }
+	const path = DELTAS.arm({ context, main, arm: river - first, others })
+	if (!path) return null
+	const count = path.bedKm.length
+	const line = MEANDERS.bend({
+		xyz: path.xyz,
+		flows: new Float32Array(count).fill(path.flow),
+		bedKm: path.bedKm,
+		room: new Float32Array(count).fill(ROOM.arm),
+		radiusKm: lattice.radiusKm,
+		seed,
+		river,
+	})
+	const course = { ...line, atSea: true, runs: runsOf(line.xyz) }
 	context.courses.set(river, course)
 	return course
 }

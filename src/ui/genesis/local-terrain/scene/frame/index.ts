@@ -65,6 +65,16 @@ function of({ spec, scenery }: FrameParams): SceneFrame {
 		if (column < 0 || row < 0 || column >= columns || row >= rows) return 0
 		return Math.max(0, source.heights[row * columns + column])
 	}
+	// Lakes and the sea, whose grid is twice as coarse as the surroundings'
+	function wetAt(km: Flat): boolean {
+		if (heightAt(km) <= 0) return true
+		const { x, y } = pointsOf(km)
+		const side = Math.sqrt(surroundings.lake.length)
+		const step = across / (side - 1)
+		const column = Math.min(side - 1, Math.max(0, Math.round(x / step)))
+		const row = Math.min(side - 1, Math.max(0, Math.round(y / step)))
+		return surroundings.lake[row * side + column] > 0
+	}
 	return {
 		across,
 		inner,
@@ -74,6 +84,7 @@ function of({ spec, scenery }: FrameParams): SceneFrame {
 		kmOf,
 		pointsOf,
 		heightAt,
+		wetAt,
 	}
 }
 

@@ -30,8 +30,16 @@ const BEHIND = 0.16
 const SNAP = 1
 const SNAPS_ACROSS = 16
 // Looks for a place to stand every 4 m or so, and weighs against each other the climb over one such step, in km, ground
-// that rises around it, water, and how far it lies from where one asked to go, in points
-const REST = { stepPoints: 0.02, above: 0.5, water: 1, far: 0.004 }
+// that rises around it, water, and how far it lies from where one asked to go, in points.
+// Farther than close, the finest level has to be drawn once more
+const REST = {
+	stepPoints: 0.02,
+	above: 0.5,
+	water: 1,
+	far: 0.004,
+	close: 0.3,
+	redraw: 0.004,
+}
 const DRY = new THREE.Color(9, 1, 0)
 
 function target({ size, type }: TargetParams): THREE.WebGLRenderTarget {
@@ -279,11 +287,13 @@ function create({
 					.addScalar(0.5)
 					.divideScalar(perPoint)
 					.add(from)
+				const far = spot.distanceTo(at)
 				const score =
 					rough +
 					REST.above * above +
 					REST.water * water +
-					REST.far * spot.distanceTo(at)
+					REST.far * far +
+					(far > REST.close ? REST.redraw : 0)
 				if (score >= least) continue
 				least = score
 				best = spot

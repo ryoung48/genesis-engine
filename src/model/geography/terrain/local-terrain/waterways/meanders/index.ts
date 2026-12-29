@@ -3,6 +3,7 @@ import type {
 	DriftParams,
 	MeanderLine,
 	MeanderParams,
+	NecksParams,
 } from "@/model/geography/terrain/local-terrain/waterways/meanders/types"
 import { MATH } from "@/model/shared/math/core"
 import { HASH } from "@/model/shared/random/hash"
@@ -28,6 +29,8 @@ const RETURN_WAVES = 2.2
 const END_WAVES = 1.5
 const EASE_PASSES = 10
 const LOOK_WAVES = 0.4
+// How near a loop comes to its own river before it is cut off, and how long loops can be, in river widths
+const NECK = { touch: 1.3, least: 6, most: 80 }
 
 const CHANNEL = { wave: 11, swing: 12, swell: 13, phase: 14, lean: 15 } as const
 
@@ -61,10 +64,52 @@ function eased(points: number[]): Float64Array {
 	return line
 }
 
+// Where a loop comes back to touch the river, the water breaks through the neck and the loop is left out
+function cutNecks({ line, radiusKm }: NecksParams): MeanderLine {
+	const { xyz, widthKm: widths } = line
+	const kept: number[] = []
+	for (let at = 0; at < widths.length; at++) {
+		const width = widths[at]
+		const step = Math.min(
+			STEP_KM.max,
+			Math.max(STEP_KM.min, STEP_WIDTHS * width),
+		)
+		const touch = ((NECK.touch * width + step) / radiusKm) ** 2
+		const near = Math.ceil((NECK.least * width) / step) + 2
+		const far = Math.ceil((NECK.most * width) / step)
+		const hop = Math.max(1, Math.floor((0.5 * width) / step))
+		for (let back = far; back >= near; back -= hop) {
+			const slot = kept.length - back
+			if (slot < 0) continue
+			const k = 3 * kept[slot]
+			const gap =
+				(xyz[k] - xyz[3 * at]) ** 2 +
+				(xyz[k + 1] - xyz[3 * at + 1]) ** 2 +
+				(xyz[k + 2] - xyz[3 * at + 2]) ** 2
+			if (gap >= touch) continue
+			kept.length = slot + 1
+			break
+		}
+		kept.push(at)
+	}
+	if (kept.length === widths.length) return line
+	const pick = (values: Float32Array) =>
+		Float32Array.from(kept, (at) => values[at])
+	return {
+		xyz: Float64Array.from(
+			kept.flatMap((at) => [xyz[3 * at], xyz[3 * at + 1], xyz[3 * at + 2]]),
+		),
+		flows: pick(line.flows),
+		bedKm: pick(line.bedKm),
+		widthKm: pick(widths),
+	}
+}
+
 function bend({
 	xyz,
 	flows,
 	bedKm,
+	room,
 	radiusKm,
 	seed,
 	river,
@@ -132,7 +177,8 @@ function bend({
 							turn: turn * 0.38,
 						}),
 					})) *
-			free
+			free *
+			(room[at] + (room[at + 1] - room[at]) * t)
 		// The middle line's direction over a good part of a meander, or a wide river would fold at its small corners
 		const px = xyz[3 * at] + (xyz[3 * at + 3] - xyz[3 * at]) * t
 		const py = xyz[3 * at + 1] + (xyz[3 * at + 4] - xyz[3 * at + 1]) * t
@@ -190,12 +236,15 @@ function bend({
 			Math.sin(angle) * step - (offset * step) / (RETURN_WAVES * channelWave)
 		distance = Math.min(length, Math.max(0, distance + Math.cos(angle) * step))
 	}
-	return {
-		xyz: eased(points),
-		flows: Float32Array.from(outFlows),
-		bedKm: Float32Array.from(outBeds),
-		widthKm: Float32Array.from(outWidths),
-	}
+	return cutNecks({
+		line: {
+			xyz: eased(points),
+			flows: Float32Array.from(outFlows),
+			bedKm: Float32Array.from(outBeds),
+			widthKm: Float32Array.from(outWidths),
+		},
+		radiusKm,
+	})
 }
 
 export const MEANDERS = { bend, widthKm }

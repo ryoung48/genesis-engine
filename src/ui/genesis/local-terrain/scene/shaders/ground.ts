@@ -65,13 +65,15 @@ float duneRow(vec2 at, ivec2 toward, int points, float bend, float steepSide) {
 	float phase = (dot(at, vec2(toward)) + float(whole)) / float(points) + bend;
 	float f = fract(phase);
 	float rise = f < steepSide ? f / steepSide : (1. - f) / (1. - steepSide);
-	return rise * rise * (3. - 2. * rise);
+	// A hollow foot under a sharp crest
+	return pow(rise, 1.35);
 }
 float dunesAt(vec2 at) {
-	float bend = 1.5 * regional(at) + .55 * layered(at, 1, 3, 0.), broken = layered(at + 91., 1, 2, 0.);
-	float big = duneRow(at, ivec2(3, 1), 26, bend, .74) * smoothstep(-.42, .2, broken + .1);
-	float small = duneRow(at, ivec2(2, 1), 4, bend * 4. + .5 * layered(at, 5, 2, 0.), .72);
-	return .11 * big + .007 * small * (.4 + big);
+	float bend = 1.45 * regional(at) + .17 * layered(at, 1, 2, 0.), broken = 1.3 * regional(at.yx + 640.) + .25 * layered(at + 91., 1, 1, 0.);
+	float big = duneRow(at, ivec2(3, 1), 42, bend, .64) * (.4 + .8 * smoothstep(-.4, .35, broken));
+	float middle = duneRow(at, ivec2(3, 2), 13, bend * 2.6 + .5 * broken, .66);
+	float small = duneRow(at, ivec2(2, 1), 3, bend * 5. + .5 * layered(at, 5, 2, 0.), .68);
+	return .23 * big + .028 * middle * (.35 + big) + .005 * small;
 }
 void main() {
 	vec2 at = uCenter + (vPart - .5) * uAcross;
@@ -89,7 +91,9 @@ void main() {
 	float strength = 1.;
 	// Some slopes are cut deep and others hardly at all
 	float worn = .35 + .8 * smoothstep(-.25, .45, regional(at) + .8 * layered(at, 1, 2, 0.));
-	for (int k = 0; k < 7; k++) {
+	// Gentle ground has no gullies, and is spared the work
+	int gullies = length(slope) > .055 && calm > .004 ? 7 : 0;
+	for (int k = 0; k < gullies; k++) {
 		float wave = exp2(1. - float(k));
 		float km = wave * KM;
 		if (km < texel * 3.) break;

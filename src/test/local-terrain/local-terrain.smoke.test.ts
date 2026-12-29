@@ -3,6 +3,8 @@ import { LOCAL_TERRAIN } from "@/model/geography/terrain/local-terrain"
 import { LATTICE } from "@/model/geography/terrain/local-terrain/lattice"
 import type { GridSpec } from "@/model/geography/terrain/local-terrain/lattice/types"
 import type { LocalSurvey } from "@/model/geography/terrain/local-terrain/types"
+import { WATERWAYS } from "@/model/geography/terrain/local-terrain/waterways"
+import { DELTAS } from "@/model/geography/terrain/local-terrain/waterways/deltas"
 import { MEANDERS } from "@/model/geography/terrain/local-terrain/waterways/meanders"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import type { GenesisWorld } from "@/model/pipelines/types"
@@ -120,6 +122,36 @@ describe("local terrain", () => {
 		}
 		expect(meanAt([1, 2]) - meanAt([10, 12])).toBeGreaterThan(1)
 		expect(meanAt([0.6, 0.9])).toBeGreaterThan(meanAt([0, 0.3]))
+	}, 300_000)
+
+	it("splits a delta into arms that each reach the sea without crossing", () => {
+		const { waterways, lattice, cells } = survey
+		const context = LOCAL_TERRAIN.coursesOf(survey)
+		const maker = LOCAL_TERRAIN.open(survey)
+		for (const { kind, center } of cells.marks)
+			if (kind === "riverDelta")
+				WATERWAYS.nearRuns({
+					context,
+					grid: maker.place({ center, size: SIZE }),
+				})
+		const arms = [...context.courses]
+			.filter(([river, course]) => course && waterways.leaves[river] >= 0)
+			.map(([river, course]) => ({ river, course: course! }))
+		expect(arms.length).toBeGreaterThan(1)
+		for (const { river, course } of arms) {
+			expect(course.atSea).toBe(true)
+			const same = waterways.leaves[river]
+			for (const other of arms)
+				if (other.river < river && waterways.leaves[other.river] === same)
+					expect(
+						DELTAS.meets({
+							xyz: course.xyz,
+							other: other.course,
+							from: course.flows.length >> 1,
+							reach: 0.3 / lattice.radiusKm,
+						}),
+					).toBe(false)
+		}
 	}, 300_000)
 
 	it("agrees with itself where two cube faces meet", () => {

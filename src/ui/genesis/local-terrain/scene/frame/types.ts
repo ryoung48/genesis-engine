@@ -25,4 +25,5 @@ export interface SceneFrame {
 	pointsOf: (km: Flat) => Flat
 	// Height in km of what one would stand on or float on
 	heightAt: (km: Flat) => number
+	wetAt: (km: Flat) => boolean
 }

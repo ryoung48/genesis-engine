@@ -22,12 +22,12 @@ Valleys are cut in windows fixed to that grid, first wide ones (1.6 km, then 0.8
 A river the globe draws keeps the globe's course (`DRAWN_RIVERS`, `src/ui/genesis/local-terrain/drawn-rivers`). Rivers from 40 m³/s that the globe leaves out follow its drainage from region to region. On top of its course each river gets:
 
 - **Width.** 7.2 Q^0.5 m for a discharge of Q m³/s, the bankfull relation usually quoted from Moody and Troutman (2002): 228 m at 1,000 m³/s. The globe draws rivers several times wider so that they can be seen.
-- **Bends.** The angle between river and valley is a sine of the distance along the river (Langbein and Leopold 1966), about 11 widths to a bend, with length and swing drawn at random along the way. Winding reaches and nearly straight ones take turns. On level ground the swing reaches 93 degrees; at a fall of 1.2 m per km it is about half that. A river ends where it first meets the one it flows into.
+- **Bends.** The angle between river and valley is a sine of the distance along the river (Langbein and Leopold 1966), about 11 widths to a bend, with length and swing drawn at random along the way. Winding reaches and nearly straight ones take turns. On level ground the swing reaches 93 degrees; at a fall of 1.2 m per km it is about half that. Bends keep to a quarter of their swing at the shore and grow free further inland. Where a loop comes back to touch its own river, it is cut off. A river ends where it first meets the one it flows into.
 - **Bed.** The valley floor, which lies below the mean height by 42% of the local relief, and never rises downstream.
 
-- **Start and end.** A river starts with the water its feeders bring, or as a brook, and swells to the globe's flow over 28 km. It ends at the shore, and the land around its mouth never lies below 1.2 m, so the sea only comes in where the globe's coast lets it.
+- **Start and end.** A river starts with the water its feeders bring, or as a brook, and swells to the globe's flow over 28 km. It ends where its course first meets the sea near its mouth, and the land around its mouth never lies below 1.2 m, so the sea only comes in where the globe's coast lets it.
 
-A river can lie up to about 4 km from the globe's line, which is within the width the globe draws it with.
+A river can lie some 5 km from the globe's line, which is within the width the globe draws it with.
 
 ## Landforms
 
@@ -37,12 +37,12 @@ Four of the globe's [landform markers](landforms.md) change the shape of the gro
 |---|---|
 | Volcano | A concave cone 25 km across with ravines and a crater 1.5 km across. It rises 1.7 to 3 km from the mean height of the regions around it to 0.9 km above its own region, and never past 93% of the world's greatest height. The hills around it are worn low out to about 30 km, and rivers go around it |
 | Caldera | A rim 15 to 21 km across, some 0.6 km high, around a sunken floor |
-| Mesas | Flat tables 0.23 km high over a plain, some with a second step of 0.13 km, over the ground the marker covers and at most 130 km from it |
-| River delta | Low, level ground out to 34 km, and up to four arms that fork from the river above its mouth and carry 8 to 24% of its flow each |
+| Mesas | Flat tables 0.6 km high over a plain, 2 to 12 km across and longer one way than the other, each with a cliff above a rubble slope, and some with a second step of 0.2 km. They stand in groups over the ground the marker covers and at most 130 km from it |
+| River delta | Low, level ground out to 40 km from where the marked region's water meets the sea, and up to five arms (`waterways/deltas/`) that leave the greatest river there 7 to 30 km above its mouth, by turns to either side, with 6 to 20% of its flow each. An arm that finds no way to the sea clear of every other river is left out |
 
 Cones, rims and tables are put in after the valleys are cut, because running water would wear them down to the hills around them.
 
-Dunes stand wherever the rock layer has a sand sea, marker or not. They are drawn with the finer ground: ridges up to 110 m high about 1.6 km apart, with a gentle side and a steep one, and small ones on their backs.
+Dunes stand wherever the rock layer has a sand sea, marker or not. They are drawn with the finer ground: ridges up to some 250 m high about 2.7 km apart, with a gentle side and a steep one, and smaller ones on their backs. Streams too small for the globe's drainage leave no trace on them.
 
 ## The view from above
 
@@ -57,9 +57,9 @@ Dunes stand wherever the rock layer has a sand sea, marker or not. They are draw
 
 ## The view from the ground
 
-**Stand here** goes down to the eyes of someone 1.7 m tall at the middle of the view, or on the nearest land if that is water, and picks a dry, level and open spot within about 100 m. Dragging looks around, the arrow keys, W A S D or the arrows on the screen walk, and scrolling or pinching zooms. A walk starts at 6 m/s and doubles its speed every 1.6 s up to 160 m/s, since the area is 100 km wide. **Back up** returns to the view from above over the same place.
+**Stand here** goes down to the eyes of someone 1.7 m tall at the middle of the view, or on level, dry ground within 1.6 km of it, farther only over water, and then picks an open spot within about 100 m. Dragging looks around, the arrow keys, W A S D or the arrows on the screen walk, and scrolling or pinching zooms. A walk starts at 6 m/s and doubles its speed every 1.6 s up to 160 m/s, since the area is 100 km wide. **Back up** returns to the view from above over the same place.
 
-Two more levels, 1.6 km and 0.4 km wide, bring the ground to 0.2 m to a texel. The finest one's heights are read back from the graphics card, so one stands on the ground as it is drawn. Bushes, stones and grass are drawn here only.
+Two more levels, 1.6 km and 0.4 km wide, bring the ground to 0.4 m to a texel. The finest one's heights are read back from the graphics card, so one stands on the ground as it is drawn. Bushes, stones and grass are drawn here only.
 
 ## Limits
 
@@ -70,4 +70,4 @@ Two more levels, 1.6 km and 0.4 km wide, bring the ground to 0.2 m to a texel. T
 
 ## Tests
 
-`src/test/local-terrain` makes a 20,000-region world and checks repeatability in any order, the edge two areas share, the edge of two cube faces, land and sea, mean height and river width, a volcano's cone, then the surroundings, the scene's frame, the ground cover and the compass steps. About 100 s.
+`src/test/local-terrain` makes a 20,000-region world and checks repeatability in any order, the edge two areas share, the edge of two cube faces, land and sea, mean height and river width, a volcano's cone, a delta's arms, then the surroundings, the scene's frame, the ground cover and the compass steps. About 100 s.

@@ -59,20 +59,20 @@ function survey({ world, rivers }: SurveyParams): LocalSurvey {
 
 const keyOf = ({ face, column, row }: WindowId) => `${face},${column},${row}`
 
-function open(survey: LocalSurvey): LocalTerrainMaker {
-	const { seed, lattice, cells, topKm, waterways } = survey
+// The rivers of a world, bent as they are asked for
+function coursesOf(survey: LocalSurvey): CourseContext {
+	const { seed, lattice, cells, waterways } = survey
 	const noise: GroundNoise = {
 		shape: new SimplexNoise(seed + NOISE_SALT.shape),
 		coast: new SimplexNoise(seed + NOISE_SALT.coast),
 	}
-	const courses: CourseContext = {
-		waterways,
-		lattice,
-		seed,
-		cells,
-		noise,
-		courses: new Map(),
-	}
+	return { waterways, lattice, seed, cells, noise, courses: new Map() }
+}
+
+function open(survey: LocalSurvey): LocalTerrainMaker {
+	const { seed, lattice, cells, topKm } = survey
+	const courses = coursesOf(survey)
+	const { noise } = courses
 	const kept: Record<WindowStage, Map<string, TerrainWindow>> = {
 		wide: new Map(),
 		close: new Map(),
@@ -276,4 +276,4 @@ function open(survey: LocalSurvey): LocalTerrainMaker {
 	return { place, plan, window: windowFor, keep, area, surroundings }
 }
 
-export const LOCAL_TERRAIN = { survey, open }
+export const LOCAL_TERRAIN = { survey, open, coursesOf }

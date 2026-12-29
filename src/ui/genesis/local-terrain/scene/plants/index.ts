@@ -166,6 +166,7 @@ function create({
 			// Leaves along and across a spray
 			ROWS: ring.kind === "tree" ? "vec2(15., 13.)" : "vec2(8., 7.)",
 			BODY: ring.leaves ? "0.55" : "1.",
+			...(ring.kind === "tree" && ring.leaves ? { AIRY: "" } : {}),
 		}
 		const spots = new THREE.WebGLRenderTarget(ring.side, ring.side, {
 			count: 3,
