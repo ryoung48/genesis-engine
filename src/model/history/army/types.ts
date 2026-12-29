@@ -1,12 +1,17 @@
 import type { Service, UnitEntry } from "@/model/history/army/catalog/types"
 import type { ArmyConditions } from "@/model/history/army/conditions/types"
 
+export interface ArmyUnit {
+	name: string
+	soldiers: number
+}
+
 export interface ArmyService {
 	key: Service
 	name: string
 	soldiers: number
-	// Unit names, largest first.
-	units: string[]
+	// Largest first.
+	units: ArmyUnit[]
 }
 
 export interface ArmyMakeup {

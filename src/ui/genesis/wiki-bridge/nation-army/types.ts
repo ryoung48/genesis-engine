@@ -7,3 +7,9 @@ export interface DescribeNationArmyParams {
 	nationId: number
 	provinces: readonly number[]
 }
+
+export interface PercentsParams {
+	rows: ReadonlyArray<{ soldiers: number }>
+	// What the shares add up to.
+	total: number
+}

@@ -34,7 +34,7 @@ const GUNPOWDER = 3.23
 const POWDER_UNITS =
 	/gun|musket|arquebus|bombard|cannon|fire lancer|pistol|rifle|grenadier|artillery|howitzer|culverin|falconet|mortar|organ|rocket|missile/i
 const RIDERS =
-	/cavalry|horse|lancers|knights|chariot|cuirassier|dragoon|mounted|camel/i
+	/cavalry|horse|lancers|knights|chariot|cuirassier|dragoon|(?<!truck-)mounted|camel/i
 const EARTH_NAMES =
 	/samurai|janissar|hussar|cossack|uhlan|zouave|sepoy|gurkha|legionar|hoplite|cataphract|mamluk|varangian|viking|berserk|huscarl|landsknecht|swiss|mongol|roman|ninja|ronin|sipahi|streltsy|condottier|highlander|jaguar|eagle/i
 
@@ -55,7 +55,7 @@ function realm({ techLevel, family, signals }: RealmParams): ArmyConditions {
 }
 
 function names(makeup: ArmyMakeup): string[] {
-	return makeup.services.flatMap(({ units }) => units)
+	return makeup.services.flatMap(({ units }) => units.map(({ name }) => name))
 }
 
 const realms = FAMILIES.flatMap((family) =>
@@ -74,11 +74,11 @@ describe("army makeup", () => {
 					conditions: realm(params),
 					soldiers,
 				})
-				expect(
-					services.reduce((total, service) => total + service.soldiers, 0),
-				).toBe(soldiers)
-				for (const { units } of services)
-					expect(units.length).toBeGreaterThan(0)
+				const sum = (rows: Array<{ soldiers: number }>) =>
+					rows.reduce((total, row) => total + row.soldiers, 0)
+				expect(sum(services)).toBe(soldiers)
+				for (const service of services)
+					expect(sum(service.units)).toBe(service.soldiers)
 			}
 	})
 

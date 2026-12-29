@@ -1,9 +1,20 @@
 import { ARMY } from "@/model/history/army"
 import { FRAME } from "@/model/history/world-frame"
+import { MATH } from "@/model/shared/math/core"
 import { uiPalette } from "@/ui/components/tokens"
 import { displayYear, getWayOfLife } from "@/ui/genesis/shared/farming-display"
-import type { DescribeNationArmyParams } from "@/ui/genesis/wiki-bridge/nation-army/types"
+import type {
+	DescribeNationArmyParams,
+	PercentsParams,
+} from "@/ui/genesis/wiki-bridge/nation-army/types"
 import type { NationArmyService } from "@/ui/wiki/stats/nation/types"
+
+function percents({ rows, total }: PercentsParams): number[] {
+	return MATH.apportion({
+		shares: rows.map(({ soldiers }) => soldiers),
+		total,
+	})
+}
 
 function describe({
 	world,
@@ -25,13 +36,20 @@ function describe({
 		year,
 	})
 	if (!makeup) return null
-	return makeup.services.map(({ key, name, soldiers, units }) => ({
-		key,
-		name,
-		share: `${Math.round((100 * soldiers) / makeup.soldiers)}%`,
-		color: uiPalette.army[key],
-		units: units.join(", ").toLowerCase(),
-	}))
+	const shares = percents({ rows: makeup.services, total: 100 })
+	return makeup.services.map(({ key, name, units }, index) => {
+		const unitShares = percents({ rows: units, total: shares[index] })
+		return {
+			key,
+			name,
+			share: `${shares[index]}%`,
+			color: uiPalette.army[key],
+			units: units.map((unit, line) => ({
+				name: unit.name,
+				share: unitShares[line] > 0 ? `${unitShares[line]}%` : "<1%",
+			})),
+		}
+	})
 }
 
 export const NATION_ARMY = { describe }

@@ -5,7 +5,7 @@ export interface NationArmyService {
 	name: string
 	share: string
 	color: string
-	units: string
+	units: Array<{ name: string; share: string }>
 }
 
 export interface NationArmyTooltipProps {

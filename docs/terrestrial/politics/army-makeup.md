@@ -2,9 +2,9 @@
 
 Scope: `:history`, display only.
 
-The [army simulation](armies-and-wars.md) gives each sovereign realm one soldier count. The nation page breaks that count down in a tooltip on its Military line: one line each for regulars, levies, mercenaries and tribesmen, with the group's share of the army and its kinds of troops, largest first. The breakdown is worked out when a nation's page is open, for the date on screen, and stored nowhere. Nothing in the simulation reads it, so wars, costs and recorded history do not depend on it.
+The [army simulation](armies-and-wars.md) gives each sovereign realm one soldier count. The nation page breaks that count down in a tooltip on its Military line: regulars, levies, mercenaries and tribesmen, each with its share of the army, and under each one line per kind of troops with its own share of the whole army, largest first. The breakdown is worked out when a nation's page is open, for the date on screen, and stored nowhere. Nothing in the simulation reads it, so wars, costs and recorded history do not depend on it.
 
-It uses no random numbers: the same realm at the same date always gives the same answer. The four groups are split with `MATH.apportion`, so their soldiers always add up to the army size on the page.
+It uses no random numbers: the same realm at the same date always gives the same answer. Soldiers are split with `MATH.apportion`, so the groups always add up to the army size on the page. The percentages are rounded the same way: the groups add up to 100% and the lines under a group add up to its share.
 
 Imported Earth has no simulated army, so its nation pages have no Military line and no breakdown.
 
@@ -72,7 +72,7 @@ The horse row is for a realm with typical horse land and scales with the realm's
 
 Each unit has a window of tech levels in which it appears, is in full use, fades and is gone, a base weight, and causes. Some also need something they cannot do without: riders need horses, camel riders need desert herds, marines need a coast and a fleet. A unit with no base weight exists only where a cause calls for it.
 
-An army shows the heaviest unit of every arm first, and the two heaviest kinds of artillery, then others by weight, with units counted twice when one cause makes up at least a fifth of their weight. The number of kinds grows with the regulars, `2 × log10(soldiers) − 1` between 2 and 12. Levies and mercenaries show up to two kinds and tribesmen up to four. Units under 1% of their group or 10 soldiers are dropped, and the weight of dropped units goes to the ones shown in the same arm.
+An army shows the heaviest unit of every arm first, and the two heaviest kinds of artillery, then others by weight, with units counted twice when one cause makes up at least a fifth of their weight. The number of kinds grows with the regulars, `2 × log10(soldiers) − 1` between 2 and 12. Levies and mercenaries show up to two kinds and tribesmen up to four. Units under 1% of their group or 10 soldiers are dropped, and the soldiers of dropped units go to the ones shown in the same arm.
 
 | Kind | Units | What calls for them |
 | --- | --- | --- |
@@ -161,6 +161,19 @@ Tribal realms:
 | 2.7–3.5 | 281 | 14 | 3 | 82 |
 | 3.5–4.3 | 113 | 15 | 5 | 80 |
 | 4.3–5.2 | 26 | 22 | 8 | 69 |
+
+Cavalry of every group together, as a percent of the army, in the middle realm of each kind:
+
+| TL | Settled realms | Realms where at least half the people herd |
+| --- | --: | --: |
+| 1.7–2.2 | 2 | 39 |
+| 2.2–2.7 | 14 | 60 |
+| 2.7–3.5 | 20 | 62 |
+| 3.5–4.3 | 24 | 60 |
+| 4.3–4.7 | 29 | 60 |
+| 4.7–5.2 | 9 | 47 |
+| 5.2–6.3 | 4 | 17 |
+| 6.3 up | 0 | 0 |
 
 Percent of all realms with a unit among their regulars:
 

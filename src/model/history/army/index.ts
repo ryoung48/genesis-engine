@@ -145,11 +145,16 @@ function fill(params: PoolParams): ArmyService["units"] {
 	const chosen = [...leaders, ...others].slice(0, kinds(params))
 	const pooled = armTotals(pool)
 	const chosenTotals = armTotals(chosen)
-	const numbers = ({ unit: { arm }, weight }: WeighedUnit) =>
-		(weight * (pooled.get(arm) ?? 0)) / (chosenTotals.get(arm) ?? 1)
+	const counts = MATH.apportion({
+		shares: chosen.map(
+			({ unit: { arm }, weight }) =>
+				(weight * (pooled.get(arm) ?? 0)) / (chosenTotals.get(arm) ?? 1),
+		),
+		total: soldiers,
+	})
 	return chosen
-		.sort((a, b) => numbers(b) - numbers(a))
-		.map(({ unit }) => unit.name)
+		.map(({ unit: { name } }, index) => ({ name, soldiers: counts[index] }))
+		.sort((a, b) => b.soldiers - a.soldiers)
 }
 
 function compose({ conditions, soldiers }: ComposeParams): ArmyMakeup {
