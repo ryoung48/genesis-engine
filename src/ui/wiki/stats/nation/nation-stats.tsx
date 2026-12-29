@@ -3,6 +3,7 @@ import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { TraceTooltipContent } from "@/ui/components/composites/TraceTooltipContent"
 import { formatCount } from "@/ui/components/format-count"
 import { uiPalette } from "@/ui/components/tokens"
+import { NationArmyTooltip } from "@/ui/wiki/stats/nation/NationArmyTooltip"
 import type {
 	BuildNationWikiStatsParams,
 	UrbanizationParams,
@@ -73,6 +74,7 @@ export function buildNationWikiStats(
 		governmentLine,
 		governmentColor,
 		economy,
+		army,
 		yearLabel,
 	} = params
 	const density = totalAreaKm2 > 0 ? totalPopulation / totalAreaKm2 : 0
@@ -181,7 +183,10 @@ export function buildNationWikiStats(
 					},
 					{
 						label: "Military",
-						value: `${formatCount(economy.army)} soldiers · ${formatCount(economy.ships)} ships`,
+						valuePrefix: `${formatCount(economy.army)} soldiers`,
+						value: ` · ${formatCount(economy.ships)} ships`,
+						valueHelpTarget: "prefix" as const,
+						valueHelp: army ? <NationArmyTooltip army={army} /> : undefined,
 					},
 				]
 			: []),

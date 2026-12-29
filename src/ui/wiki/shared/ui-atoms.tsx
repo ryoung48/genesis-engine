@@ -4,6 +4,7 @@ import {
 	type StatEntry,
 	TrailingHelpIcon,
 } from "@/ui/components/composites/EditableStatValue"
+import { FloatingTooltip } from "@/ui/components/composites/FloatingTooltip"
 import { IconButton } from "@/ui/components/primitives/IconButton"
 import { ChevronIcon } from "@/ui/components/primitives/icons/ChevronIcon"
 import { CrosshairsGpsIcon } from "@/ui/components/primitives/icons/CrosshairsGpsIcon"
@@ -55,11 +56,11 @@ export function renderStatGrid(stats: StatEntry[]) {
 					<span className="inline-flex flex-wrap items-center gap-1 text-[9px] font-mono text-slate-700">
 						{stat.swatchColor ? <Swatch color={stat.swatchColor} /> : null}
 						{stat.valueHelpTarget === "prefix" ? (
-							<UITooltip content={stat.valueHelp} position="top" align="center">
-								<span className="inline-flex cursor-help items-center border-b border-dotted border-slate-300">
+							<FloatingTooltip content={stat.valueHelp}>
+								<button type="button" className={uiTokens.wiki.helpTerm}>
 									{stat.valuePrefix}
-								</span>
-							</UITooltip>
+								</button>
+							</FloatingTooltip>
 						) : (
 							<span>{stat.valuePrefix}</span>
 						)}
