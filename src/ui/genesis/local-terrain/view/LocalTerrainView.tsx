@@ -129,7 +129,7 @@ const LocalTerrainView: React.FC<LocalTerrainViewProps> = ({
 				<Surface
 					tone="overlaySubtle"
 					padding="sm"
-					className={`pointer-events-none absolute bottom-3 left-3 max-w-[60%] ${uiTokens.type.valueSm}`}
+					className={`pointer-events-none absolute bottom-3 left-3 max-w-[55%] ${uiTokens.type.valueSm}`}
 				>
 					{HINT[lookout]}
 				</Surface>
