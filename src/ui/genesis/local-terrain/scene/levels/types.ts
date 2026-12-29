@@ -17,6 +17,18 @@ export interface LevelsParams {
 	scene: THREE.Scene
 	specs: readonly LevelSpec[]
 	shared: SharedUniforms
+	// Called when the heights of the finest level have come back from the graphics card
+	onHeights: () => void
+}
+
+// Heights as they are drawn around one point, in km, row by row from the south-west
+export interface HeightPatch {
+	from: THREE.Vector2
+	perPoint: number
+	side: number
+	heights: Float32Array
+	// 1 under water
+	wet: Uint8Array
 }
 
 export type SharedUniforms = Record<string, THREE.IUniform>
@@ -43,11 +55,30 @@ export interface LevelsView {
 	distanceKm: number
 }
 
+// The three finest levels on show, finest first: their ground, their light, and their middle and width in points
+export type NearGround = Record<
+	| "tNear0"
+	| "tNear1"
+	| "tNear2"
+	| "tNearLight0"
+	| "tNearLight1"
+	| "tNearLight2"
+	| "uNear",
+	THREE.IUniform
+>
+
 export interface SceneLevels {
+	near: NearGround
 	// Hands over the river pieces of a new scenery and forgets every level
 	reset: (rivers: THREE.InstancedBufferGeometry) => void
 	// Draws the next level that is missing or has fallen behind the camera, and says whether one was
 	refresh: (view: LevelsView) => boolean
+	// Height of the ground or water as drawn, or null where the finest level hasn't been read
+	heightAt: (at: THREE.Vector2) => number | null
+	// A dry, open and fairly level place near by to stand, or null where the finest level hasn't been read
+	restNear: (at: THREE.Vector2) => THREE.Vector2 | null
+	// Drops the heights read so far
+	forget: () => void
 	dispose: () => void
 }
 

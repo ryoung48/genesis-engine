@@ -1,6 +1,7 @@
 import type { RefObject } from "react"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import type { LocalScene } from "@/ui/genesis/local-terrain/scene/types"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 
 export interface TerrainPlace {
@@ -19,6 +20,15 @@ export interface UseLocalTerrainParams {
 	world: SerializedGenesisWorld
 	center: Vec3
 	canvasRef: RefObject<HTMLCanvasElement | null>
+}
+
+export interface LocalTerrain extends LocalTerrainStatus {
+	look: LocalScene["look"]
+	hold: LocalScene["hold"]
+}
+
+export interface WalkPadProps {
+	hold: LocalScene["hold"]
 }
 
 export interface LocalTerrainStatus {

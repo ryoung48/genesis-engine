@@ -1,9 +1,11 @@
 import * as THREE from "three"
 import type {
+	HeightPatch,
 	Level,
 	LevelSpec,
 	LevelsParams,
 	LevelsView,
+	NearGround,
 	SceneLevels,
 	TargetParams,
 } from "@/ui/genesis/local-terrain/scene/levels/types"
@@ -24,8 +26,12 @@ import {
 const LIGHT_TEXELS = 1024
 // A level follows the camera once it is off by this share of its width
 const BEHIND = 0.16
-// Levels move in whole steps of this many lattice points
+// Levels move in whole steps of this many lattice points, and the smallest in steps of a sixteenth of their width
 const SNAP = 1
+const SNAPS_ACROSS = 16
+// Looks for a place to stand every 4 m or so, and weighs against each other the climb over one such step, in km, ground
+// that rises around it, water, and how far it lies from where one asked to go, in points
+const REST = { stepPoints: 0.02, above: 0.5, water: 1, far: 0.004 }
 const DRY = new THREE.Color(9, 1, 0)
 
 function target({ size, type }: TargetParams): THREE.WebGLRenderTarget {
@@ -59,7 +65,13 @@ function square(squares: number): THREE.BufferGeometry {
 	return geometry
 }
 
-function create({ renderer, scene, specs, shared }: LevelsParams): SceneLevels {
+function create({
+	renderer,
+	scene,
+	specs,
+	shared,
+	onHeights,
+}: LevelsParams): SceneLevels {
 	const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
 	const sheet = new THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>(
 		new THREE.PlaneGeometry(2, 2),
@@ -136,6 +148,7 @@ function create({ renderer, scene, specs, shared }: LevelsParams): SceneLevels {
 						uTexels: { value: lightSize },
 						tOwn: { value: ground.texture },
 						tWider: { value: null },
+						tWiderLight: { value: null },
 						uHasWider: { value: false },
 						uWiderCenter: { value: new THREE.Vector2() },
 						uWiderAcross: { value: 1 },
@@ -149,6 +162,7 @@ function create({ renderer, scene, specs, shared }: LevelsParams): SceneLevels {
 		if (!wider) return
 		const { uniforms } = level.passes.light
 		uniforms.tWider.value = wider.ground.texture
+		uniforms.tWiderLight.value = wider.light.texture
 		uniforms.uHasWider.value = true
 		uniforms.uWiderCenter.value = wider.center
 		uniforms.uWiderAcross = wider.across
@@ -174,6 +188,125 @@ function create({ renderer, scene, specs, shared }: LevelsParams): SceneLevels {
 		level.drawn = true
 	}
 	const plane = sheet.geometry
+	const finest = levels[levels.length - 1]
+	const near: NearGround = {
+		tNear0: { value: null },
+		tNear1: { value: null },
+		tNear2: { value: null },
+		tNearLight0: { value: null },
+		tNearLight1: { value: null },
+		tNearLight2: { value: null },
+		uNear: { value: [0, 1, 2].map(() => new THREE.Vector3(-1e6, 0, 1)) },
+	}
+	const nearNames = [
+		["tNear0", "tNearLight0"],
+		["tNear1", "tNearLight1"],
+		["tNear2", "tNearLight2"],
+	] as const
+
+	function noteNear() {
+		const shown = levels.filter(({ mesh, drawn }) => mesh.visible && drawn)
+		nearNames.forEach(([ground, light], at) => {
+			const level = shown[shown.length - 1 - at]
+			const place: THREE.Vector3 = near.uNear.value[at]
+			if (!level) place.set(-1e6, 0, 1)
+			else place.set(level.center.x, level.center.y, level.across.value)
+			near[ground].value = (level ?? finest).ground.texture
+			near[light].value = (level ?? finest).light.texture
+		})
+	}
+	let patch: HeightPatch | null = null
+	let reading = 0
+
+	// The middle half of the finest level, copied back so that one can stand on the ground as it is drawn
+	async function read() {
+		reading++
+		const mine = reading
+		const { texels } = finest.spec
+		const side = texels / 2
+		const corner = texels / 4
+		const across = finest.across.value
+		const from = finest.center.clone().subScalar(across / 4)
+		const numbers = new Uint16Array(4 * side * side)
+		await renderer.readRenderTargetPixelsAsync(
+			finest.ground,
+			corner,
+			corner,
+			side,
+			side,
+			numbers,
+		)
+		if (mine !== reading) return
+		const half = THREE.DataUtils.fromHalfFloat
+		const heights = new Float32Array(side * side)
+		const wet = new Uint8Array(side * side)
+		for (let at = 0; at < heights.length; at++) {
+			const depth = half(numbers[4 * at + 3])
+			heights[at] =
+				half(numbers[4 * at]) + half(numbers[4 * at + 1]) + Math.max(0, depth)
+			wet[at] = depth > 0 ? 1 : 0
+		}
+		patch = { from, perPoint: texels / across, side, heights, wet }
+		onHeights()
+	}
+
+	function forget() {
+		patch = null
+		reading++
+		finest.drawn = false
+	}
+
+	function restNear(at: THREE.Vector2): THREE.Vector2 | null {
+		if (!patch) return null
+		const { from, perPoint, side, heights, wet } = patch
+		const step = Math.max(1, Math.round(REST.stepPoints * perPoint))
+		const wide = 6 * step
+		let best = at.clone()
+		let least = Number.POSITIVE_INFINITY
+		for (let row = wide; row < side - wide; row += step)
+			for (let column = wide; column < side - wide; column += step) {
+				const here = row * side + column
+				const own = heights[here]
+				let water = wet[here]
+				let rough = 0
+				let above = 0
+				for (const way of [1, -1, side, -side]) {
+					water += wet[here + way * step]
+					rough = Math.max(rough, Math.abs(heights[here + way * step] - own))
+					above = Math.max(above, heights[here + way * wide] - own)
+				}
+				const spot = new THREE.Vector2(column, row)
+					.addScalar(0.5)
+					.divideScalar(perPoint)
+					.add(from)
+				const score =
+					rough +
+					REST.above * above +
+					REST.water * water +
+					REST.far * spot.distanceTo(at)
+				if (score >= least) continue
+				least = score
+				best = spot
+			}
+		return best
+	}
+
+	function heightAt(at: THREE.Vector2): number | null {
+		if (!patch) return null
+		const { from, perPoint, side, heights } = patch
+		const x = (at.x - from.x) * perPoint - 0.5
+		const y = (at.y - from.y) * perPoint - 0.5
+		const column = Math.floor(x)
+		const row = Math.floor(y)
+		if (column < 0 || row < 0 || column + 1 >= side || row + 1 >= side)
+			return null
+		const k = row * side + column
+		const [u, v] = [x - column, y - row]
+		return (
+			(heights[k] * (1 - u) + heights[k + 1] * u) * (1 - v) +
+			(heights[k + side] * (1 - u) + heights[k + side + 1] * u) * v
+		)
+	}
 
 	function refresh({ frame, at, distanceKm }: LevelsView): boolean {
 		let widest: Level | null = null
@@ -190,25 +323,30 @@ function create({ renderer, scene, specs, shared }: LevelsParams): SceneLevels {
 					level.center.distanceTo(at) < across * BEHIND)
 			if (!still && !drew) {
 				if (across >= frame.inner) level.center.setScalar(frame.across / 2)
-				else
+				else {
+					const snap = Math.min(SNAP, across / SNAPS_ACROSS)
 					level.center.set(
-						Math.round(at.x / SNAP) * SNAP,
-						Math.round(at.y / SNAP) * SNAP,
+						Math.round(at.x / snap) * snap,
+						Math.round(at.y / snap) * snap,
 					)
+				}
 				level.across.value = across
 				draw(level)
+				if (level === finest) void read()
 				drew = true
 			}
 			level.finer.value.set(-1e6, 0, 0)
 			widest?.finer.value.set(level.center.x, level.center.y, across)
 			widest = level
 		}
+		noteNear()
 		return drew
 	}
 
 	function reset(next: THREE.InstancedBufferGeometry) {
 		rivers.dispose()
 		rivers = next
+		forget()
 		for (const level of levels) {
 			level.drawn = false
 			level.mesh.visible = false
@@ -216,6 +354,7 @@ function create({ renderer, scene, specs, shared }: LevelsParams): SceneLevels {
 	}
 
 	function dispose() {
+		reading++
 		rivers.dispose()
 		plane.dispose()
 		for (const { mesh, water, ground, light, passes } of levels) {
@@ -226,7 +365,7 @@ function create({ renderer, scene, specs, shared }: LevelsParams): SceneLevels {
 			for (const pass of Object.values(passes)) pass.dispose()
 		}
 	}
-	return { reset, refresh, dispose }
+	return { near, reset, refresh, heightAt, restNear, forget, dispose }
 }
 
 export const SCENE_LEVELS = { create }

@@ -4,14 +4,23 @@ import { Button } from "@/ui/components/primitives/Button"
 import { ProgressBar } from "@/ui/components/primitives/ProgressBar"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { uiTokens } from "@/ui/components/tokens"
+import type { Lookout } from "@/ui/genesis/local-terrain/scene/types"
 import { TRAVEL } from "@/ui/genesis/local-terrain/travel"
 import type { CompassPoint } from "@/ui/genesis/local-terrain/travel/types"
 import type { LocalTerrainViewProps } from "@/ui/genesis/local-terrain/view/types"
 import { useLocalTerrain } from "@/ui/genesis/local-terrain/view/useLocalTerrain"
+import { WalkPad } from "@/ui/genesis/local-terrain/view/WalkPad"
 import { formatDistance } from "@/ui/genesis/shared/ui-format"
 
 // Neighbouring areas share a quarter of their ground, so one keeps one's bearings
 const STEP_SHARE = 0.75
+
+const HINT: Record<Lookout, string> = {
+	above:
+		"Drag to move, right-drag or two fingers to turn, scroll or pinch to zoom",
+	ground:
+		"Drag to look around, hold the arrows or W A S D to walk, scroll or pinch to zoom",
+}
 
 const COMPASS_CELL: Record<CompassPoint, string> = {
 	north: "col-start-2 row-start-1",
@@ -28,12 +37,21 @@ const LocalTerrainView: React.FC<LocalTerrainViewProps> = ({
 }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null)
 	const [center, setCenter] = useState<Vec3>(place.center)
-	useEffect(() => setCenter(place.center), [place])
-	const { progress, error, acrossKm } = useLocalTerrain({
+	const [lookout, setLookout] = useState<Lookout>("above")
+	useEffect(() => {
+		setCenter(place.center)
+		setLookout("above")
+	}, [place])
+	const { progress, error, acrossKm, look, hold } = useLocalTerrain({
 		world,
 		center,
 		canvasRef,
 	})
+	const standing = lookout === "ground"
+	const turnTo = (next: Lookout) => {
+		look(next)
+		setLookout(next)
+	}
 	const moved = center !== place.center
 	const go = (toward: CompassPoint) =>
 		setCenter(
@@ -75,8 +93,17 @@ const LocalTerrainView: React.FC<LocalTerrainViewProps> = ({
 						</div>
 					)}
 				</div>
+				{acrossKm === null || progress !== null ? null : (
+					<Button
+						tone="overlay"
+						onClick={() => turnTo(standing ? "above" : "ground")}
+					>
+						{standing ? "Back up" : "Stand here"}
+					</Button>
+				)}
 			</Surface>
-			{acrossKm === null ? null : (
+			{standing ? <WalkPad hold={hold} /> : null}
+			{acrossKm === null || standing ? null : (
 				<Surface
 					tone="overlay"
 					radius="xl"
@@ -104,8 +131,7 @@ const LocalTerrainView: React.FC<LocalTerrainViewProps> = ({
 					padding="sm"
 					className={`pointer-events-none absolute bottom-3 left-3 max-w-[60%] ${uiTokens.type.valueSm}`}
 				>
-					Drag to move, right-drag or two fingers to turn, scroll or pinch to
-					zoom
+					{HINT[lookout]}
 				</Surface>
 			)}
 			{progress === null && !error ? null : (

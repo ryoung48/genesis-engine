@@ -1,4 +1,5 @@
 import { HEIGHT_GLSL } from "@/ui/genesis/local-terrain/scene/shaders/ground"
+import { GROWTH_GLSL } from "@/ui/genesis/local-terrain/scene/shaders/growth"
 import { NOISE_GLSL } from "@/ui/genesis/local-terrain/scene/shaders/noise"
 import { SKY_GLSL } from "@/ui/genesis/local-terrain/scene/shaders/sky"
 
@@ -10,9 +11,11 @@ uniform float uAcross;
 uniform float uOuter;
 uniform float uRadius;
 varying vec2 vAt;
+varying vec2 vPart;
 varying vec3 vPlace;
 ${HEIGHT_GLSL}
 void main() {
+	vPart = position.xy + .5;
 	vAt = uCenter + position.xy * uAcross;
 	vec2 km = uToKm * (vAt - .5 * uOuter);
 	// The ground falls away with the planet's curve, and hangs down a little at a level's edge to close the gaps
@@ -26,29 +29,27 @@ export const SURFACE_FRAGMENT = `
 precision highp float;
 precision highp int;
 varying vec2 vAt;
+varying vec2 vPart;
 varying vec3 vPlace;
 uniform sampler2D tGround;
 uniform sampler2D tLight;
 uniform sampler2D tWater;
 uniform sampler2D tLake;
-uniform sampler2D tPlants;
-uniform sampler2D tRock;
-uniform sampler2D tClimate;
 uniform mat2 uToPoints;
 uniform vec2 uCenter;
 uniform float uAcross;
 uniform float uTexels;
-uniform float uOuter;
-uniform float uCoverStride;
+uniform vec3 uPlanted;
 uniform vec3 uFiner;
 uniform float uFade;
 ${NOISE_GLSL}
+${GROWTH_GLSL}
 ${SKY_GLSL}
 ${HEIGHT_GLSL}
-const float WARMTH = .7;
+const float KM = .2;
 void main() {
 	if (all(lessThan(abs(vAt - uFiner.xy), vec2(uFiner.z * .485)))) discard;
-	vec2 part = (vAt - uCenter) / uAcross + .5;
+	vec2 part = vPart;
 	float one = 1. / uTexels;
 	vec4 ground = texture2D(tGround, part);
 	float h = heightIn(ground), ridge = ground.b, depth = ground.a;
@@ -58,40 +59,30 @@ void main() {
 	vec2 slope = vec2(dot(rise, uToPoints[0]), dot(rise, uToPoints[1]));
 	vec3 normal = normalize(vec3(-slope.x, 1., slope.y));
 	vec4 light = texture2D(tLight, part);
-	vec2 water = texture2D(tWater, part).rg;
+	vec2 water = texture2D(tWater, part + swayed(vAt) / uAcross).rg;
 	vec3 way = vPlace - cameraPosition;
 	float km = length(way);
 	way /= km;
 
-	vec2 coverPart = (vAt / uCoverStride + .5) / (uOuter / uCoverStride + 1.);
-	vec4 plants = texture2D(tPlants, coverPart), stone = texture2D(tRock, coverPart), climate = texture2D(tClimate, coverPart);
-	float warmest = climate.x - 6. * h, usual = mix(climate.y, climate.x, WARMTH) - 6. * h;
 	float grain = max(length(dFdx(vAt)), length(dFdy(vAt)));
-	float region = regional(vAt), broad = layered(vAt, 3, 5, grain), middle = layered(vAt, 14, 4, grain);
-	float fine = km < 14. ? layered(vAt, 112, 3, grain) * smoothstep(14., 5., km) : 0.;
 	float steep = 1. - normal.y;
+	Site s = siteAt(vAt, h, ridge, steep, water.r, grain);
+	float usual = s.usual, broad = s.broad, middle = s.middle;
+	float fine = km < 14. ? layered(vAt, 112, 3, grain) * smoothstep(14., 5., km) : 0.;
+	if (km < .4) fine += close((part - .5) * uAcross, uCenter, 5, grain) * smoothstep(.4, .1, km);
 
-	// Greener beside a river and in hollows
-	float damp = smoothstep(.2, .02, water.r) * smoothstep(60., 350., climate.z) + .35 * smoothstep(.1, -.5, ridge);
-	vec3 fromSpace = pow(plants.rgb, vec3(1.6)) * .95;
-	vec3 grass = mix(fromSpace * 1.1, vec3(.098, .102, .042), .45);
-	grass = mix(grass, vec3(.215, .165, .092), clamp((500. - climate.z - 260. * region - 420. * damp) / 600., 0., .75));
-	grass *= 1. + .55 * region + .22 * broad + .16 * middle + .3 * fine;
-	vec3 rock = mix(pow(stone.rgb, vec3(2.1)), vec3(.16, .15, .135), .35) * .62 * (.9 + .35 * broad + .5 * middle + .6 * fine);
+	vec3 grass = grassOf(s) * (1. + .3 * fine);
+	vec3 rock = rockOf(s) * (.9 + .35 * broad + .5 * middle + .6 * fine);
+	// Layers of old seabeds and deserts show in dry country's cliffs
+	rock *= 1. + .2 * smoothstep(700., 300., s.climate.z) * smoothstep(.12, .3, steep) * sin(h * 210. + broad * 2.) * smoothstep(20., 8., km);
 	vec3 sand = vec3(.50, .40, .26) * (1. + .15 * broad + .2 * fine);
-	vec3 wood = mix(fromSpace * .42, vec3(.030, .043, .020), .5) * (1. + .3 * broad + .45 * middle + .5 * fine);
-
-	float cover = plants.a;
-	float sheltered = .2 * smoothstep(.3, -.6, ridge) + .34 * damp;
-	// Where single woods are too small to see, their share of the ground is drawn instead
-	float lost = smoothstep(.3, 3., grain);
-	float trees = smoothstep(-.02 - .3 * lost, .16 + .3 * lost, cover + sheltered * step(.05, cover) - .5 - (region * .8 + broad * .6 + middle * .4 * smoothstep(.05, .5, cover)) + (cover - .5) * .55);
-	trees *= smoothstep(7.5, 10.5, warmest + broad * 1.5) * smoothstep(.46, .3, steep);
-	float held = .1 * smoothstep(.1, .6, cover);
-	float bare = smoothstep(.17 + held, .33 + held, steep + broad * .05 + middle * .1 + fine * .06 - ridge * .015);
-	bare = max(bare, smoothstep(5.5, 2., warmest + broad * 2.) * .85);
-	bare = max(bare, smoothstep(230., 90., climate.z) * .8);
-	vec3 color = mix(mix(grass, rock, bare), sand, smoothstep(.25, .6, stone.a) * .8 * smoothstep(.35, .2, steep));
+	vec3 wood = woodOf(s) * (1. + .3 * broad + .45 * middle + .5 * fine);
+	float trees = woodsOf(s, smoothstep(.3, 3., grain));
+	float bare = bareOf(s, fine);
+	// Among trees that stand on their own, one sees the litter and the shade under them
+	float under = smoothstep(uPlanted.z, uPlanted.z * .7, length((vAt - uPlanted.xy) * KM)) * smoothstep(6., 3., length(cameraPosition.y - vPlace.y));
+	wood = mix(wood, mix(grass, vec3(.06, .046, .03), .55) * (.5 + .35 * middle + .4 * fine), under);
+	vec3 color = mix(mix(grass, rock, bare), sand, smoothstep(.25, .6, s.stone.a) * .8 * smoothstep(.35, .2, steep));
 	float sea = 0.;
 	for (int k = 0; k < 4; k++) {
 		vec4 beside = texture2D(tGround, part + vec2(k < 2 ? 1.6 : -1.6, k % 2 == 0 ? 1.6 : -1.6) / uAcross);
@@ -101,7 +92,7 @@ void main() {
 	color = mix(color, sand, beach * .6);
 	color = mix(color, wood, trees * (1. - beach));
 	color = mix(vec3(dot(color, vec3(.3, .59, .11))), color, .8);
-	float snow = smoothstep(1.5, -2.5, usual + broad * 2.5 + middle * 1.2) * smoothstep(.42, .2, steep - .06 * ridge) * (1. - trees * .55);
+	float snow = snowOf(s) * (1. - trees * .55);
 	color = mix(color, vec3(.40, .42, .455) * (1. + .12 * broad + .1 * middle), snow);
 
 	vec3 bumpy = normalize(normal + vec3(fine, 0., layered(vAt + 31., 112, 2, grain)) * .22 * (1. - snow * .6));

@@ -86,6 +86,7 @@ function create(world: SerializedGenesisWorld): TerrainClient {
 				isLand,
 				topography,
 				rock,
+				landformSites: world.landformSites,
 				rivers: {
 					flow: world.rivers.flow,
 					drawn: world.rivers.drawn,

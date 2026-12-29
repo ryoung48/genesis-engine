@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { TERRAIN_CLIENT } from "@/ui/genesis/local-terrain/client"
 import type { TerrainClient } from "@/ui/genesis/local-terrain/client/types"
 import { DEVICE } from "@/ui/genesis/local-terrain/device"
 import { LOCAL_SCENE } from "@/ui/genesis/local-terrain/scene"
 import type { LocalScene } from "@/ui/genesis/local-terrain/scene/types"
 import type {
+	LocalTerrain,
 	LocalTerrainStatus,
 	UseLocalTerrainParams,
 } from "@/ui/genesis/local-terrain/view/types"
@@ -19,7 +20,7 @@ export function useLocalTerrain({
 	world,
 	center,
 	canvasRef,
-}: UseLocalTerrainParams): LocalTerrainStatus {
+}: UseLocalTerrainParams): LocalTerrain {
 	const [status, setStatus] = useState<LocalTerrainStatus>({
 		progress: 0,
 		error: null,
@@ -90,5 +91,13 @@ export function useLocalTerrain({
 		}
 	}, [world, center])
 
-	return status
+	const look = useCallback<LocalScene["look"]>(
+		(from) => scene.current?.look(from),
+		[],
+	)
+	const hold = useCallback<LocalScene["hold"]>(
+		(params) => scene.current?.hold(params),
+		[],
+	)
+	return { ...status, look, hold }
 }

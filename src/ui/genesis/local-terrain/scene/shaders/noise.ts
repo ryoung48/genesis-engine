@@ -46,6 +46,25 @@ float layered(vec2 at, int eighths, int layers, float grain) {
 	}
 	return sum;
 }
+// A few metres either way, so a brook doesn't run dead straight between the points of its course
+vec2 swayed(vec2 at) { return .07 * vec2(layered(at, 24, 3, 0.), layered(at + 53., 24, 3, 0.)); }
+// Waves of about 0.4 m and shorter, counted from the middle of a level so that they keep their fineness
+float close(vec2 off, vec2 center, int layers, float grain) {
+	vec2 whole = floor(center);
+	vec2 p = (off + center - whole) * 512.;
+	ivec2 corner = (uCorner + ivec2(whole)) * 512;
+	float sum = 0., strength = .5, waves = grain * 512.;
+	for (int k = 0; k < layers; k++) {
+		float share = 1. - smoothstep(.3, .8, waves);
+		if (share <= 0.) break;
+		sum += share * strength * slopeNoise(p, corner + ivec2(k * 7919));
+		waves *= 2.236;
+		p = TURN * p;
+		corner = turned(corner);
+		strength *= .6;
+	}
+	return sum;
+}
 // Waves of about 13 km and shorter
 float regional(vec2 at) {
 	vec2 p = (at + vec2(uCorner & 63)) / 64.;

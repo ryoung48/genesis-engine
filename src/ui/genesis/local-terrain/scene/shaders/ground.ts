@@ -25,6 +25,8 @@ uniform sampler2D tInner;
 uniform sampler2D tOuter;
 uniform sampler2D tLake;
 uniform sampler2D tWater;
+uniform sampler2D tRock;
+uniform float uCoverStride;
 uniform vec2 uCenter;
 uniform float uAcross;
 uniform float uTexels;
@@ -57,13 +59,27 @@ vec3 carved(vec2 at) {
 	vec3 far = share < 1. ? smoothed(tOuter, at / 4., int(uOuter) / 4) * vec3(1., .25, .25) : vec3(0.);
 	return share > 0. ? mix(far, smoothed(tInner, own, int(uInner)), share) : far;
 }
+// Long ridges across the wind with a gentle side and a steep one, bent and broken by noise, and small ones on their backs
+float duneRow(vec2 at, ivec2 toward, int points, float bend, float steepSide) {
+	int whole = ((uCorner.x * toward.x + uCorner.y * toward.y) % points + points) % points;
+	float phase = (dot(at, vec2(toward)) + float(whole)) / float(points) + bend;
+	float f = fract(phase);
+	float rise = f < steepSide ? f / steepSide : (1. - f) / (1. - steepSide);
+	return rise * rise * (3. - 2. * rise);
+}
+float dunesAt(vec2 at) {
+	float bend = 1.5 * regional(at) + .55 * layered(at, 1, 3, 0.), broken = layered(at + 91., 1, 2, 0.);
+	float big = duneRow(at, ivec2(3, 1), 26, bend, .74) * smoothstep(-.42, .2, broken + .1);
+	float small = duneRow(at, ivec2(2, 1), 4, bend * 4. + .5 * layered(at, 5, 2, 0.), .72);
+	return .11 * big + .007 * small * (.4 + big);
+}
 void main() {
 	vec2 at = uCenter + (vPart - .5) * uAcross;
 	vec3 base = carved(at);
 	float h = base.x;
 	vec2 slope = base.yz / KM;
 	float texel = uAcross * KM / uTexels;
-	vec4 water = texture2D(tWater, vPart);
+	vec4 water = texture2D(tWater, vPart + swayed(at) / uAcross);
 	float bank = water.r;
 	// Above 0 on a lake, the lake's level, and above 0 on land
 	vec3 lake = texture2D(tLake, (at / 8. + .5) / (uOuter / 8. + 1.)).rgb;
@@ -106,7 +122,7 @@ void main() {
 	vec2 p = at * .5;
 	ivec2 corner = uCorner / 2;
 	float km = 2. * KM;
-	for (int k = 0; k < 9; k++) {
+	for (int k = 0; k < 11; k++) {
 		if (km < texel * 2.5) break;
 		h += rough * slopeNoise(p, corner + ivec2(k * 104729));
 		p = TURN * p;
@@ -114,6 +130,9 @@ void main() {
 		km /= 2.236;
 		rough *= .5;
 	}
+	// Dunes where the globe has a sand sea
+	float sand = smoothstep(.35, .8, texture2D(tRock, (at / uCoverStride + .5) / (uOuter / uCoverStride + 1.)).a);
+	if (sand > 0.) h += sand * calm * smoothstep(.5, .15, length(slope)) * dunesAt(at);
 	// Only the shore itself lets the sea in, so low ground further inland stays dry
 	if (lake.z > .12) {
 		h = max(h, .0006);
@@ -123,11 +142,11 @@ void main() {
 	float depth = -h;
 	if (lake.x > 0. && lake.y > base.x) depth = lake.y - h;
 	else if (bank < .03 && base.x > .0002) {
-		h = mix(max(h, base.x + .0004 + bank * .03), base.x, bank < 0. ? 1. : 0.);
+		h = bank < 0. ? base.x : mix(max(h, base.x + .0004 + bank * .03), h, smoothstep(.004, .03, bank));
 		depth = bank < 0. ? .0015 + min(.006, -bank * .05) : -bank * .05;
 		h -= max(depth, 0.);
 	}
-	float coarse = floor(h * 8.) / 8.;
+	float coarse = floor(h * 64.) / 64.;
 	gl_FragColor = vec4(coarse, h - coarse, ridge, depth);
 }
 `
@@ -138,6 +157,7 @@ precision highp float;
 varying vec2 vPart;
 uniform sampler2D tOwn;
 uniform sampler2D tWider;
+uniform sampler2D tWiderLight;
 uniform bool uHasWider;
 uniform mat2 uToKm;
 uniform mat2 uToPoints;
@@ -179,6 +199,9 @@ void main() {
 		}
 		open += 1. - highest / sqrt(1. + highest * highest);
 	}
-	gl_FragColor = vec4(smoothstep(0., 1., lit), open / 10., 0., 1.);
+	vec2 seen = vec2(smoothstep(0., 1., lit), open / 10.);
+	// The smallest levels can't see as far as the hills that shade them
+	if (uHasWider && uAcross < 10.) seen = min(seen, texture2D(tWiderLight, (at - uWiderCenter) / uWiderAcross + .5).rg);
+	gl_FragColor = vec4(seen, 0., 1.);
 }
 `

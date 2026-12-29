@@ -11,6 +11,7 @@ import type {
 	GroundPoint,
 	ReadParams,
 } from "@/model/geography/terrain/local-terrain/ground/types"
+import { LANDMARKS } from "@/model/geography/terrain/local-terrain/landmarks"
 import { LATTICE } from "@/model/geography/terrain/local-terrain/lattice"
 import type { GridSpec } from "@/model/geography/terrain/local-terrain/lattice/types"
 import { SPATIAL_BINS } from "@/model/geography/terrain/local-terrain/spatial-bins"
@@ -129,6 +130,7 @@ function cellsOf({ world }: CellsOfParams): GroundCells {
 		lakeKm,
 		reliefKm,
 		runoff,
+		marks: LANDMARKS.of({ world }),
 		bins: SPATIAL_BINS.build({ points: xyz, itemOf: (cell) => cell }),
 	}
 }
@@ -272,6 +274,12 @@ function shape({ cells, noise, lattice, window }: GroundParams): Ground {
 		center,
 		reach: reach + REACH * cells.spacing * 1.7,
 	})
+	const marks = LANDMARKS.near({
+		marks: cells.marks,
+		center,
+		reach,
+		radiusKm: lattice.radiusKm,
+	})
 	const points = LATTICE.pointsOf({ spec: lattice, grid, jitter: null })
 	const out = blank()
 	for (let at = 0; at < count; at++) {
@@ -279,6 +287,8 @@ function shape({ cells, noise, lattice, window }: GroundParams): Ground {
 		const y = points[3 * at + 1]
 		const z = points[3 * at + 2]
 		read({ cells, noise, near, x, y, z, out })
+		for (const mark of marks)
+			LANDMARKS.raise({ mark, noise, radiusKm: lattice.radiusKm, x, y, z, out })
 		ground.targetKm[at] = out.targetKm
 		ground.steepness[at] = out.steepness
 		ground.inland[at] = out.inland

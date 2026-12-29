@@ -1,3 +1,4 @@
+import type { GenesisLandformSites } from "@/model/geography/terrain/landforms/types"
 import type { GroundCells } from "@/model/geography/terrain/local-terrain/ground/types"
 import type {
 	GridSpec,
@@ -20,6 +21,8 @@ export interface LocalTerrainWorld {
 	topography: Uint8Array
 	// [JUSTIFICATION] Imported Earth has no rock layer.
 	rock?: Uint8Array
+	// [JUSTIFICATION] Imported Earth has no landform markers.
+	landformSites?: GenesisLandformSites
 	rivers: Pick<
 		GenesisRivers,
 		"flow" | "drawn" | "drainTarget" | "lakeKind" | "waterLevel"

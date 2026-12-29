@@ -3,11 +3,13 @@ import { LATTICE } from "@/model/geography/terrain/local-terrain/lattice"
 import { SPATIAL_BINS } from "@/model/geography/terrain/local-terrain/spatial-bins"
 import { MEANDERS } from "@/model/geography/terrain/local-terrain/waterways/meanders"
 import type {
+	ArmsParams,
 	BedParams,
 	Channels,
 	ChannelsParams,
 	CourseParams,
 	CoursePoint,
+	DeltaArm,
 	DistanceParams,
 	JoinParams,
 	MeetingParams,
@@ -16,6 +18,7 @@ import type {
 	RiverLine,
 	RiverPoint,
 	SettleBedsParams,
+	SkirtParams,
 	SmallRiversParams,
 	ValleyBendParams,
 	Waterways,
@@ -34,6 +37,8 @@ const JOIN_KM = 16
 const DENSE_KM = 0.8
 // Two bent courses this close have met
 const TOUCH_KM = 0.2
+// How near the top of a volcano a river may come, as a share of its reach, and where it starts to turn aside
+const SKIRT = { share: 1.5, ease: 1.5 }
 // Bends of a valley longer than its river's own meanders, by position, so rivers near each other bend alike
 const VALLEY_BENDS = [
 	{ lengthKm: 26, reachKm: 2.6 },
@@ -42,6 +47,17 @@ const VALLEY_BENDS = [
 const RUN = 32
 // A river swells from a brook, or from what other rivers bring it, to its full flow over this distance
 const SOURCE = { km: 28, share: 0.004 }
+// Arms of a delta: how far above the marker the river forks, how far each turns aside in radians, its share of the flow and
+// its length against the river's own way to the sea
+const ARMS = {
+	reachKm: 7,
+	nearKm: 70,
+	turns: [-0.85, -0.42, 0.38, 0.8],
+	share: [0.1, 0.24, 0.17, 0.08],
+	longer: 1.25,
+}
+// An arm finds its own way after this many steps of its middle line
+const FORK_STEPS = 14
 // Points of a middle line between two looks at the ground, about 4 km, and the looks eased together
 const SETTLE_STEP = 5
 const SETTLE_WINDOW = 2
@@ -169,6 +185,78 @@ function smallRivers({ world, cells, beds }: SmallRiversParams): RiverLine[] {
 	return lines
 }
 
+// The mouth of a great river splits into arms that fan out to the sea
+function deltaArms({ lines, world, cells }: ArmsParams): DeltaArm[] {
+	const { mesh, params } = world
+	const { reachKm, turns, share, longer } = ARMS
+	const seaAt = ({ point, from }: { point: Vec3; from: number }) => {
+		let cell = from
+		for (let hop = 0; hop < 12; hop++) {
+			let best = cell
+			let gap = distance2({ xyz: mesh.r_xyz, at: cell, point })
+			for (let k = mesh.adjOffset[cell]; k < mesh.adjOffset[cell + 1]; k++) {
+				const next = distance2({ xyz: mesh.r_xyz, at: mesh.adjList[k], point })
+				if (next >= gap) continue
+				gap = next
+				best = mesh.adjList[k]
+			}
+			if (best === cell) break
+			cell = best
+		}
+		return cells.water[cell] === GROUND.water.sea
+	}
+	return cells.marks.flatMap(({ kind, region, center }) => {
+		if (kind !== "riverDelta") return []
+		let main: RiverLine | null = null
+		for (const line of lines) {
+			const end = line.points[line.points.length - 1]
+			if (apart({ a: end, b: center }) * params.planetRadiusKm > ARMS.nearKm)
+				continue
+			if (!main || line.flows.at(-1)! > main.flows.at(-1)!) main = line
+		}
+		if (!main) return []
+		const { points, flows, beds } = main
+		const mouth = points[points.length - 1]
+		const kmTo = (k: number) =>
+			apart({ a: points[k], b: center }) * params.planetRadiusKm
+		let at = points.length - 1
+		for (let k = at - 1; k >= 0 && kmTo(k) <= kmTo(at); k--) at = k
+		while (at > 0 && kmTo(at) < reachKm) at--
+		const fork = points[at]
+		const way = mouth.map((value, axis) => value - fork[axis]) as Vec3
+		const aside = VEC3.cross({ a: fork, b: way })
+		return turns.flatMap((turn, arm): DeltaArm[] => {
+			const along = (far: number, angle: number) =>
+				VEC3.unit(
+					fork.map(
+						(value, axis) =>
+							value +
+							far *
+								(way[axis] * Math.cos(angle) + aside[axis] * Math.sin(angle)),
+					) as Vec3,
+				)
+			const end = along(longer, turn)
+			if (!seaAt({ point: end, from: region })) return []
+			const course = [
+				fork,
+				along(0.3, turn * 0.6),
+				along(0.7, turn),
+				along(1.1, turn * 1.05),
+				end,
+			]
+			return [
+				{
+					main,
+					points: course,
+					flows: course.map(() => flows[at] * share[arm]),
+					regions: course.map(() => region),
+					beds: course.map((_, step) => beds[at] * (1 - step / 4)),
+				},
+			]
+		})
+	})
+}
+
 function joinOf({ lines, index, byRegion, world }: JoinParams): number {
 	const { points, flows, regions } = lines[index]
 	const end = points[points.length - 1]
@@ -194,7 +282,7 @@ function joinOf({ lines, index, byRegion, world }: JoinParams): number {
 
 function build({ world, cells, rivers }: WaterwaysParams): Waterways {
 	const beds = bedsOf({ world, cells })
-	const lines: RiverLine[] = [
+	const inland: RiverLine[] = [
 		...rivers.map(({ points, flows, regions }) => ({
 			points,
 			flows,
@@ -203,8 +291,10 @@ function build({ world, cells, rivers }: WaterwaysParams): Waterways {
 		})),
 		...smallRivers({ world, cells, beds }),
 	]
+	const arms = deltaArms({ lines: inland, world, cells })
+	const lines = [...inland, ...arms]
 	const byRegion = new Map<number, RiverPoint[]>()
-	lines.forEach((line, index) => {
+	inland.forEach((line, index) => {
 		line.regions.forEach((region, at) => {
 			const list = byRegion.get(region)
 			if (list) list.push({ line: index, at })
@@ -236,13 +326,20 @@ function build({ world, cells, rivers }: WaterwaysParams): Waterways {
 		flows: Float32Array.from(lines.flatMap((line) => line.flows)),
 		bedKm: Float32Array.from(lines.flatMap((line) => line.beds)),
 		joins: Int32Array.from(lines, (_, index) =>
-			joinOf({ lines, index, byRegion, world }),
+			index < inland.length ? joinOf({ lines, index, byRegion, world }) : -1,
 		),
-		firstShare: Float32Array.from(lines, ({ regions, flows }) =>
-			Math.min(
-				1,
-				Math.max(SOURCE.share, (arriving.get(regions[0]) ?? 0) / flows[0]),
-			),
+		leaves: Int32Array.from(lines, (_, index) =>
+			index < inland.length
+				? -1
+				: inland.indexOf(arms[index - inland.length].main),
+		),
+		firstShare: Float32Array.from(lines, ({ regions, flows }, index) =>
+			index >= inland.length
+				? 1
+				: Math.min(
+						1,
+						Math.max(SOURCE.share, (arriving.get(regions[0]) ?? 0) / flows[0]),
+					),
 		),
 		bins: SPATIAL_BINS.build({ points: xyz, itemOf: (at) => lineAt[at] }),
 	}
@@ -333,6 +430,57 @@ function runsOf(xyz: Float64Array): Float32Array {
 	return runs
 }
 
+// Leads a course around the volcanoes on its way, and says how many of its first points lie on one's slopes
+function skirt({ context, dense }: SkirtParams): number {
+	const { cells, lattice } = context
+	const count = dense.length / 3
+	let first = 0
+	for (const { kind, center, reachKm } of cells.marks) {
+		if (kind !== "volcano") continue
+		const reach = (SKIRT.share * reachKm) / lattice.radiusKm
+		const gap = (at: number) =>
+			Math.sqrt(distance2({ xyz: dense, at, point: center }))
+		let nearest = 0
+		for (let at = 1; at < count; at++) if (gap(at) < gap(nearest)) nearest = at
+		if (gap(nearest) > reach) continue
+		let leave = nearest
+		while (leave < count - 1 && gap(leave) < SKIRT.ease * reach) leave++
+		let enter = nearest
+		while (enter > 0 && gap(enter) < SKIRT.ease * reach) enter--
+		if (gap(enter) < reach) {
+			// It rises on the volcano, so it starts at the foot instead
+			while (enter < leave && gap(enter) < reach) enter++
+			first = Math.max(first, enter)
+			continue
+		}
+		const point = (at: number): Vec3 => [
+			dense[3 * at],
+			dense[3 * at + 1],
+			dense[3 * at + 2],
+		]
+		const [a, b] = [point(enter), point(leave)]
+		const along = VEC3.unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]])
+		const aside = VEC3.unit(VEC3.cross({ a: center, b: along }))
+		const off = (at: number, axis: Vec3) =>
+			VEC3.dot({
+				a: point(at).map((value, k) => value - center[k]) as Vec3,
+				b: axis,
+			})
+		const side = off(nearest, aside) < 0 ? -1 : 1
+		for (let at = enter; at <= leave; at++) {
+			const s = off(at, along) / (SKIRT.ease * reach)
+			if (Math.abs(s) >= 1) continue
+			const wanted = reach * Math.cos((Math.PI / 2) * s) ** 2
+			const more = Math.max(0, wanted - side * off(at, aside))
+			const moved = VEC3.unit(
+				point(at).map((value, k) => value + side * more * aside[k]) as Vec3,
+			)
+			for (let k = 0; k < 3; k++) dense[3 * at + k] = moved[k]
+		}
+	}
+	return Math.min(first, count - 2)
+}
+
 // Bends one whole river at a time, so its course is the same whichever window asks for it
 function courseOf({ context, river }: CourseParams): RiverCourse | null {
 	const done = context.courses.get(river)
@@ -340,7 +488,7 @@ function courseOf({ context, river }: CourseParams): RiverCourse | null {
 	// Two rivers that end in each other would otherwise wait for each other
 	context.courses.set(river, null)
 	const { waterways, lattice, seed } = context
-	const { starts, xyz, flows, bedKm, joins } = waterways
+	const { starts, xyz, flows, bedKm, joins, leaves } = waterways
 	const from = starts[river]
 	const count = starts[river + 1] - from
 	const at = (index: number) => {
@@ -396,6 +544,28 @@ function courseOf({ context, river }: CourseParams): RiverCourse | null {
 		flow: end[3],
 		bed: end[4],
 	})
+	const main =
+		leaves[river] >= 0 ? courseOf({ context, river: leaves[river] }) : null
+	if (main) {
+		// An arm sets out from where the bent river really runs
+		const start = dense.slice(0, 3)
+		let best = 0
+		for (let k = 1; k < main.flows.length; k++)
+			if (
+				distance2({ xyz: main.xyz, at: k, point: start }) <
+				distance2({ xyz: main.xyz, at: best, point: start })
+			)
+				best = k
+		const steps = Math.min(denseFlows.length - 1, FORK_STEPS)
+		for (let step = 0; step < steps; step++)
+			for (let k = 0; k < 3; k++)
+				dense[3 * step + k] +=
+					(main.xyz[3 * best + k] - start[k]) * (1 - step / steps) ** 2
+	}
+	const dry = skirt({ context, dense })
+	dense.splice(0, 3 * dry)
+	denseFlows.splice(0, dry)
+	denseBeds.splice(0, dry)
 	const share = waterways.firstShare[river]
 	if (share < 1) {
 		const steps = Math.min(

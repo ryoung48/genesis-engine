@@ -22,6 +22,8 @@ export interface Waterways {
 	bedKm: Float32Array
 	// The river each one ends in, or -1
 	joins: Int32Array
+	// The river an arm of a delta leaves, or -1
+	leaves: Int32Array
 	bins: SpatialBins
 	// Share of its flow that a river starts with, brought by the rivers that end in its first cell
 	firstShare: Float32Array
@@ -135,4 +137,19 @@ export interface DistanceParams {
 export interface ValleyBendParams {
 	context: CourseContext
 	point: Vec3
+}
+
+export interface DeltaArm extends RiverLine {
+	main: RiverLine
+}
+
+export interface ArmsParams {
+	lines: RiverLine[]
+	world: LocalTerrainWorld
+	cells: GroundCells
+}
+
+export interface SkirtParams {
+	context: CourseContext
+	dense: number[]
 }

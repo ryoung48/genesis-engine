@@ -1,3 +1,4 @@
+import type { Landmark } from "@/model/geography/terrain/local-terrain/landmarks/types"
 import type {
 	GridSpec,
 	LatticeSpec,
@@ -20,6 +21,7 @@ export interface GroundCells {
 	reliefKm: Float32Array
 	// Rain that runs off, in m3/s per km2
 	runoff: Float32Array
+	marks: Landmark[]
 	bins: SpatialBins
 }
 

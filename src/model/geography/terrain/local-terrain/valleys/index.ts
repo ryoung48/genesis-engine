@@ -1,4 +1,5 @@
 import { GROUND } from "@/model/geography/terrain/local-terrain/ground"
+import { LANDMARKS } from "@/model/geography/terrain/local-terrain/landmarks"
 import { LATTICE } from "@/model/geography/terrain/local-terrain/lattice"
 import { FLOOD } from "@/model/geography/terrain/local-terrain/valleys/flood"
 import type {
@@ -348,13 +349,27 @@ function finish({
 	const on = groundOn({ ground, grid, jitter: null })
 	const targetKm = on(ground.targetKm)
 	const steepness = on(ground.steepness)
+	const points = LATTICE.pointsOf({ spec: lattice, grid, jitter: null })
 	const channels = WATERWAYS.channels({
 		context: courses,
 		grid,
-		points: LATTICE.pointsOf({ spec: lattice, grid, jitter: null }),
+		points,
 		reachOf: (widthKm) => 6 * widthKm + 0.5,
 	})
 	lowerBeds({ bedKm: channels.bedKm, targetKm, inland: on(ground.inland) })
+	LANDMARKS.finish({
+		marks: LANDMARKS.near({
+			marks: cells.marks,
+			...LATTICE.boundsOf({ spec: lattice, grid }),
+			radiusKm: lattice.radiusKm,
+		}),
+		noise,
+		radiusKm: lattice.radiusKm,
+		points,
+		heights,
+		targetKm,
+		gapKm: channels.gapKm,
+	})
 	const top = topKm * PEAK.over
 	const knee = PEAK.knee * top
 	for (let at = 0; at < heights.length; at++) {
