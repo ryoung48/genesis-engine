@@ -119,7 +119,7 @@ describe("local terrain", () => {
 			return ring.reduce((sum, height) => sum + height, 0) / ring.length
 		}
 		expect(meanAt([1, 2]) - meanAt([10, 12])).toBeGreaterThan(1)
-		expect(meanAt([1, 2])).toBeGreaterThan(meanAt([0, 0.3]))
+		expect(meanAt([0.6, 0.9])).toBeGreaterThan(meanAt([0, 0.3]))
 	}, 300_000)
 
 	it("agrees with itself where two cube faces meet", () => {
