@@ -44,7 +44,7 @@ const GUNPOWDER = 3.23
 const POWDER_UNITS =
 	/gun|musket|arquebus|bombard|cannon|fire lancer|pistol|rifle|grenadier|artillery|howitzer|culverin|falconet|mortar|organ|rocket|missile/i
 const RIDERS =
-	/cavalry|horse|lancers|knights|chariot|cuirassier|dragoon|(?<!truck-)mounted|camel/i
+	/cavalry|horse|lancers|knights|chariot|cuirassier|dragoon|mounted|camel/i
 const EARTH_NAMES =
 	/samurai|janissar|hussar|cossack|uhlan|zouave|sepoy|gurkha|legionar|hoplite|cataphract|mamluk|varangian|viking|berserk|huscarl|landsknecht|swiss|mongol|roman|ninja|ronin|sipahi|streltsy|condottier|highlander|jaguar|eagle/i
 

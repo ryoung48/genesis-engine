@@ -1161,7 +1161,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...ENGINES,
 		key: "rocket_launchers",
-		name: "Truck-mounted rocket launchers",
+		name: "Rocket launchers",
 		window: [6.35, 6.6, FOREVER, FOREVER],
 		base: 0.15,
 		drivers: {

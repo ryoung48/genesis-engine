@@ -121,7 +121,7 @@ Artillery goes by its weapon.
 | Anti-aircraft guns | 6.15–7.1 | Towns |
 | Anti-tank guns | 6.25–7 | Open land |
 | Towed howitzers | 6.3 on | Mountains, jungle, small and poor realms |
-| Truck-mounted rocket launchers | 6.35 on | One-party states, war, large realms |
+| Rocket launchers | 6.35 on | One-party states, war, large realms |
 | Self-propelled howitzers | 6.45 on | Open land, wealth, oil |
 | Anti-aircraft missiles | 6.7 on | Towns, wealth, small realms |
 | Ballistic missiles | 6.7 on | Large realms, one-party states, juntas |
