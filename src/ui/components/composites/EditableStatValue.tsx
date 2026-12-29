@@ -23,6 +23,8 @@ export interface StatEntry {
 	help?: string
 	valueHelp?: ReactNode
 	valueHelpTarget?: "all" | "prefix" | "suffix"
+	// [JUSTIFICATION] Only a stat that joins two figures has a second one, with its own help.
+	second?: { value: string; help: ReactNode }
 	editor?: StatEditor
 	valueAction?: ReactNode
 	trailingHelp?: ReactNode

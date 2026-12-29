@@ -1,19 +1,18 @@
 import type {
-	ArmEntry,
-	InUseParams,
-	ServiceEntry,
-	ShareAtParams,
-	UnitEntry,
+	Arm,
+	ArmyUnitEntry,
+	Service,
 } from "@/model/history/army/catalog/types"
-import { MATH } from "@/model/shared/math/core"
+import { FORCE } from "@/model/history/force"
+import type {
+	ArmEntry,
+	ForceCatalog,
+	ServiceEntry,
+} from "@/model/history/force/types"
 
 const FOREVER = Number.POSITIVE_INFINITY
 
-const TECH_LEVELS = [
-	1, 1.5, 2, 2.5, 2.85, 3.15, 3.5, 4.1, 4.4, 4.7, 5, 5.6, 6.1, 6.5, 7, 7.8,
-]
-
-const services: readonly ServiceEntry[] = [
+const services: readonly ServiceEntry<Service>[] = [
 	{
 		key: "regulars",
 		name: "Regulars",
@@ -103,14 +102,14 @@ const services: readonly ServiceEntry[] = [
 	{
 		key: "tribesmen",
 		name: "Tribesmen",
-		// Set by the realm's tribal people instead (ARMY).
-		curve: TECH_LEVELS.map(() => 0),
+		// Set by the realm's tribal people instead (FORCE).
+		curve: FORCE.techLevels.map(() => 0),
 		drivers: {},
 	},
 ]
 
-const arms: readonly ArmEntry[] = [
-	{ key: "foot", curve: TECH_LEVELS.map(() => 0), drivers: {} },
+const arms: readonly ArmEntry<Arm>[] = [
+	{ key: "foot", curve: FORCE.techLevels.map(() => 0), drivers: {} },
 	{
 		key: "horse",
 		curve: [0, 14, 16, 20, 34, 42, 42, 38, 33, 28, 20, 14, 7, 1, 0, 0],
@@ -195,7 +194,7 @@ const arms: readonly ArmEntry[] = [
 	},
 ]
 
-const DEFAULTS: Pick<UnitEntry, "base" | "drivers" | "needs"> = {
+const DEFAULTS: Pick<ArmyUnitEntry, "base" | "drivers" | "needs"> = {
 	base: 0,
 	drivers: {},
 	needs: {},
@@ -217,7 +216,7 @@ const LEVY = { ...DEFAULTS, service: "levies", arm: "foot" } as const
 const HIRED = { ...DEFAULTS, service: "mercenaries", arm: "foot" } as const
 const TRIBAL = { ...DEFAULTS, service: "tribesmen", arm: "foot" } as const
 
-const units: readonly UnitEntry[] = [
+const units: readonly ArmyUnitEntry[] = [
 	{
 		...FOOT,
 		key: "spearmen",
@@ -1786,22 +1785,26 @@ const units: readonly UnitEntry[] = [
 	},
 ]
 
-function shareAt({ curve, techLevel }: ShareAtParams): number {
-	return MATH.piecewise({
-		domain: TECH_LEVELS,
-		range: [...curve],
-		x: techLevel,
-	})
+export const ARMY_CATALOG: ForceCatalog<Service, Arm> = {
+	services,
+	arms,
+	units,
+	splitService: "regulars",
+	tribalService: "tribesmen",
+	tribes: { turnout: 100, until: 4.5, gone: 6.5 },
+	restArm: "foot",
+	mountedArm: "horse",
+	leaders: {
+		foot: 1,
+		horse: 1,
+		elephants: 1,
+		engines: 2,
+		guard: 1,
+		support: 1,
+		armor: 1,
+		air: 1,
+	},
+	kinds: { slope: 2, offset: -1, least: 2, most: 12 },
+	otherKinds: { levies: 3, mercenaries: 2, tribesmen: 4 },
+	fewest: 10,
 }
-
-function inUse({
-	window: [from, full, fading, gone],
-	techLevel,
-}: InUseParams): number {
-	if (techLevel < from || techLevel >= gone) return 0
-	if (techLevel < full) return (techLevel - from) / (full - from)
-	if (techLevel > fading) return (gone - techLevel) / (gone - fading)
-	return 1
-}
-
-export const ARMY_CATALOG = { services, arms, units, shareAt, inUse }

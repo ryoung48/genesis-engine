@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { ARMY } from "@/model/history/army"
 import { ARMY_CATALOG } from "@/model/history/army/catalog"
-import type { ArmyConditions } from "@/model/history/army/conditions/types"
-import type { ArmyMakeup } from "@/model/history/army/types"
+import type { ForceConditions, ForceMakeup } from "@/model/history/force/types"
 import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalog"
 import { TENET_CATALOG } from "@/model/history/sim/religion/tenets/catalog"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
@@ -54,7 +53,7 @@ interface RealmParams {
 	signals: Record<string, number>
 }
 
-function realm({ techLevel, family, signals }: RealmParams): ArmyConditions {
+function realm({ techLevel, family, signals }: RealmParams): ForceConditions {
 	const shown = { [`family:${family}`]: 1, ...signals }
 	return {
 		techLevel,
@@ -64,7 +63,7 @@ function realm({ techLevel, family, signals }: RealmParams): ArmyConditions {
 	}
 }
 
-function names(makeup: ArmyMakeup): string[] {
+function names(makeup: ForceMakeup): string[] {
 	return makeup.services.flatMap(({ units }) => units.map(({ name }) => name))
 }
 
@@ -84,11 +83,11 @@ describe("army makeup", () => {
 					conditions: realm(params),
 					soldiers,
 				})
-				const sum = (rows: Array<{ soldiers: number }>) =>
-					rows.reduce((total, row) => total + row.soldiers, 0)
+				const sum = (rows: Array<{ count: number }>) =>
+					rows.reduce((total, row) => total + row.count, 0)
 				expect(sum(services)).toBe(soldiers)
 				for (const service of services)
-					expect(sum(service.units)).toBe(service.soldiers)
+					expect(sum(service.units)).toBe(service.count)
 			}
 	})
 

@@ -12,6 +12,11 @@ import { Swatch } from "@/ui/components/primitives/Swatch"
 import { Tooltip as UITooltip } from "@/ui/components/primitives/Tooltip"
 import { uiTokens } from "@/ui/components/tokens"
 
+interface HelpTermProps {
+	value: string
+	help: React.ReactNode
+}
+
 export function GpsFocusButton({ onClick }: { onClick: () => void }) {
 	return (
 		<IconButton
@@ -25,6 +30,17 @@ export function GpsFocusButton({ onClick }: { onClick: () => void }) {
 		>
 			<CrosshairsGpsIcon className="h-3 w-3" />
 		</IconButton>
+	)
+}
+
+function HelpTerm({ value, help }: HelpTermProps) {
+	if (!help) return <span>{value}</span>
+	return (
+		<FloatingTooltip content={help}>
+			<button type="button" className={uiTokens.wiki.helpTerm}>
+				{value}
+			</button>
+		</FloatingTooltip>
 	)
 }
 
@@ -52,15 +68,13 @@ export function renderStatGrid(stats: StatEntry[]) {
 							</span>
 						</UITooltip>
 					</span>
-				) : stat.valueHelp && !stat.editor && stat.valuePrefix ? (
+				) : (stat.valueHelp || stat.second) &&
+					!stat.editor &&
+					stat.valuePrefix ? (
 					<span className="inline-flex flex-wrap items-center gap-1 text-[9px] font-mono text-slate-700">
 						{stat.swatchColor ? <Swatch color={stat.swatchColor} /> : null}
 						{stat.valueHelpTarget === "prefix" ? (
-							<FloatingTooltip content={stat.valueHelp}>
-								<button type="button" className={uiTokens.wiki.helpTerm}>
-									{stat.valuePrefix}
-								</button>
-							</FloatingTooltip>
+							<HelpTerm value={stat.valuePrefix} help={stat.valueHelp} />
 						) : (
 							<span>{stat.valuePrefix}</span>
 						)}
@@ -73,6 +87,7 @@ export function renderStatGrid(stats: StatEntry[]) {
 						) : (
 							<span>{stat.value}</span>
 						)}
+						{stat.second ? <HelpTerm {...stat.second} /> : null}
 						{stat.valueAction}
 						{stat.trailingHelp ? (
 							<TrailingHelpIcon content={stat.trailingHelp} />

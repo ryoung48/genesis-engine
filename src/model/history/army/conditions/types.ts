@@ -31,16 +31,6 @@ export interface ArmyRealmParams {
 	year: number
 }
 
-export interface ArmyConditions {
-	techLevel: number
-	// Part of the people who live as tribes, 0 to 1.
-	tribal: number
-	// How well the realm is mounted; 1 is typical of settled farmland.
-	mounted: number
-	// 0 to 1: how strongly the realm shows each cause.
-	signals: ReadonlyMap<string, number>
-}
-
 export interface LandShares {
 	population: number
 	open: number
