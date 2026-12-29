@@ -41,6 +41,8 @@ export interface ProvinceWikiData {
 	societyAvailable: boolean
 	onBack: () => void
 	onFocus: () => void
+	// Null where there is no local terrain, as on imported Earth
+	onOpenTerrain: (() => void) | null
 	onSelectNation: (id: number) => void
 	economy: ProvinceEconomyData | null
 }

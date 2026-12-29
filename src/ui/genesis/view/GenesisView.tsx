@@ -70,6 +70,7 @@ import {
 } from "@/ui/genesis/generation/view-prefs"
 import { type HoverInfo } from "@/ui/genesis/hover/hover"
 import { InfoPanel } from "@/ui/genesis/hover/InfoPanel"
+import type { TerrainPlace } from "@/ui/genesis/local-terrain/view/types"
 import { OceanCurrentParticleCanvas } from "@/ui/genesis/particles/OceanCurrentParticleCanvas"
 import { WindParticleCanvas } from "@/ui/genesis/particles/WindParticleCanvas"
 import { createGenesisScene, type GenesisScene } from "@/ui/genesis/renderer"
@@ -149,6 +150,9 @@ const PortedGalaxyView = React.lazy(() =>
 	import("@/ui/genesis/galaxy/view/PortedGalaxyView").then((module) => ({
 		default: module.PortedGalaxyView,
 	})),
+)
+const LocalTerrainView = React.lazy(
+	() => import("@/ui/genesis/local-terrain/view/LocalTerrainView"),
 )
 
 export const GenesisView: React.FC<{
@@ -393,10 +397,12 @@ export const GenesisView: React.FC<{
 		},
 		[setSelectedWikiProvince],
 	)
+	const [terrainPlace, setTerrainPlace] = useState<TerrainPlace | null>(null)
 	const wikiWorld = useRef(world)
 	useEffect(() => {
 		if (wikiWorld.current !== world) {
 			clearWiki()
+			setTerrainPlace(null)
 			setHoverInfo(null)
 			wikiWorld.current = world
 		}
@@ -2166,6 +2172,7 @@ export const GenesisView: React.FC<{
 					distanceScale: SINGLE_PROVINCE_FOCUS_DISTANCE_SCALE,
 				})
 		},
+		onOpenTerrain: setTerrainPlace,
 		onSelectNation: setSelectedWikiNationId,
 		onSelectCulture: setSelectedWikiCultureId,
 		onSelectReligion: setSelectedWikiReligionId,
@@ -3014,6 +3021,16 @@ export const GenesisView: React.FC<{
 							</div>
 						)}
 					</>
+					{terrainPlace && world && !solarSystemViewActive ? (
+						<React.Suspense fallback={null}>
+							<LocalTerrainView
+								world={world}
+								place={terrainPlace}
+								unitSystem={unitSystem}
+								onClose={() => setTerrainPlace(null)}
+							/>
+						</React.Suspense>
+					) : null}
 				</div>
 			</div>
 			{galaxyModeEverActive && (

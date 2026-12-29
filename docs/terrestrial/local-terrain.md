@@ -27,7 +27,19 @@ A river the globe draws keeps the globe's course (`DRAWN_RIVERS`, `src/ui/genesi
 
 A river can lie up to about 4 km from the globe's line, which is within the width the globe draws it with.
 
+## The view from above
+
+**View local terrain** on a province's page opens the area around the province over the globe (`src/ui/genesis/local-terrain`). Heights are true to scale. Imported Earth has no such button.
+
+- **Making it.** `client/` keeps up to six workers, two on phones and tablets, and always leaves a processor free. One surveys the world, all share out the windows of the area, and one puts the area together with its surroundings: 75 km more on each side at 0.8 km between points, from the wide windows the area rests on anyway. Closing the view ends the workers. They use no shared memory, so the page's isolation headers make no difference.
+- **Levels.** `scene/levels` draws the ground as squares inside each other: the surroundings, the area, and up to two smaller squares that follow the camera, the finest about 6 km wide and 3 m to a texel. Each is drawn on the graphics card in three passes: distance to the nearest river bank, height with finer gullies and roughness, and how much sun and sky each point sees. Levels are redrawn only when the camera rests.
+- **Finer ground.** Gullies run down the slope the erosion left, so they follow the valleys. Their noise sits on the same lattice as the windows, so a place looks the same from every area.
+- **Cover.** Ground colour from the satellite map, share of trees by vegetation, rock colour, sand seas, temperature and rain are blended between regions (`cover/`). Woods stop at 7.5 to 10 °C in the warmest month and on steep rock. Snow lies where a rather warm month stays below about freezing. Temperatures fall 6 °C for each km of height.
+- **Moving on.** N, E, S and W open the area three quarters of a width further on, which shares most of its windows with the last.
+
 ## Limits
+
+- Woods, grass and beaches are colours on the ground; single plants are not drawn.
 
 - Volcano cones, craters, dunes, mesas, glacier valleys and delta channels are not shaped yet. All land is cut by running water.
 - Mean heights sit a few percent above the globe's in most places. Small, steep islands of a few regions are the worst, about 20% too low.
@@ -35,4 +47,4 @@ A river can lie up to about 4 km from the globe's line, which is within the widt
 
 ## Tests
 
-`src/test/local-terrain` makes a 20,000-region world and checks repeatability in any order, the edge two areas share, the edge of two cube faces, land and sea, mean height and river width. About 70 s.
+`src/test/local-terrain` makes a 20,000-region world and checks repeatability in any order, the edge two areas share, the edge of two cube faces, land and sea, mean height and river width, then the surroundings, the scene's frame, the ground cover and the compass steps. About 100 s.

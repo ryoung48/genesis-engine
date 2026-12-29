@@ -97,10 +97,21 @@ export interface LocalArea {
 	streams: LocalStream[]
 }
 
+// The ground around an area, four times coarser and without its small streams
+export interface LocalSurroundings {
+	grid: GridSpec
+	heights: Float32Array
+	// Every other point: above 0 on a lake, and the level of the lake there
+	lake: Float32Array
+	lakeLevel: Float32Array
+	rivers: LocalStream[]
+}
+
 export interface LocalTerrainMaker {
 	place: (request: AreaRequest) => GridSpec
 	plan: (grid: GridSpec) => AreaPlan
 	window: (id: WindowId) => TerrainWindow
 	keep: (window: TerrainWindow) => void
 	area: (grid: GridSpec) => LocalArea
+	surroundings: (grid: GridSpec) => LocalSurroundings
 }

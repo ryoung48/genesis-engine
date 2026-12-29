@@ -1,6 +1,7 @@
 import { EntityChip } from "@/ui/components/composites/EntityChip"
 import { WeatherSummary } from "@/ui/components/composites/WeatherSummary"
 import { WikiPageHeader } from "@/ui/components/composites/WikiPageHeader"
+import { Button } from "@/ui/components/primitives/Button"
 import { Surface } from "@/ui/components/primitives/Surface"
 import { uiTokens } from "@/ui/components/tokens"
 import { WEATHER_DISPLAY } from "@/ui/genesis/shared/weather-display"
@@ -47,6 +48,11 @@ export function ProvinceWikiPage({ province, weather }: ProvinceWikiPageProps) {
 					{renderStatGrid(province.stats)}
 				</div>
 			</Surface>
+			{province.onOpenTerrain ? (
+				<Button size="md" className="w-full" onClick={province.onOpenTerrain}>
+					View local terrain
+				</Button>
+			) : null}
 			<WikiSection title="Society">
 				{province.societyAvailable ? (
 					<div className={uiTokens.wiki.stats}>
