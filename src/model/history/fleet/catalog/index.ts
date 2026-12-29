@@ -1461,7 +1461,7 @@ const units: readonly ShipEntry[] = [
 		key: "icebreakers",
 		name: "Icebreakers",
 		window: [5.7, 5.95, FOREVER, FOREVER],
-		drivers: { "sea:cold": 0.9 },
+		drivers: { "sea:cold": 0.35 },
 		needs: { "sea:cold": 0.2 },
 	},
 	{
