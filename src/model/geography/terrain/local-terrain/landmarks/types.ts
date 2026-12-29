@@ -40,6 +40,8 @@ export interface MesaTable {
 	at: Vec3
 	// In km
 	radius: number
+	// Square of how far off it is still felt, in globe radii
+	reach2: number
 	// Its long and its short axis, scaled so that they measure in km how far out a point is
 	along: Vec3
 	across: Vec3

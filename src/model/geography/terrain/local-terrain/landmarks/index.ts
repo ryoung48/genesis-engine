@@ -269,6 +269,7 @@ function tablesOf({
 				tables.push({
 					at,
 					radius,
+					reach2: stretch * ((2 * radius + MESAS.rubble.km) / radiusKm) ** 2,
 					along: axis(turn, 1 / Math.sqrt(stretch)),
 					across: axis(turn + Math.PI / 2, Math.sqrt(stretch)),
 					tier:
@@ -347,12 +348,15 @@ function finish({
 			// Km inside the edge of the nearest table, and of the smaller one on top of it
 			let inside = -MESAS.rubble.km
 			let upper = -1
-			for (const { at, radius, along, across, tier } of tables.get(mark)!) {
-				const [dx, dy, dz] = [x - at[0], y - at[1], z - at[2]]
+			for (const table of tables.get(mark)!) {
+				const dx = x - table.at[0]
+				const dy = y - table.at[1]
+				const dz = z - table.at[2]
+				if (dx * dx + dy * dy + dz * dz > table.reach2) continue
+				const { radius, along, across, tier } = table
 				const u = dx * along[0] + dy * along[1] + dz * along[2]
 				const v = dx * across[0] + dy * across[1] + dz * across[2]
-				const off = Math.hypot(u, v)
-				if (off > 2 * radius + MESAS.rubble.km) continue
+				const off = Math.sqrt(u * u + v * v)
 				inside = Math.max(inside, radius * wander - off)
 				if (tier)
 					upper = Math.max(
