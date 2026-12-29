@@ -1,3 +1,4 @@
+import type { GenesisLandformSites } from "@/model/geography/terrain/landforms/types"
 import type { GroundCells } from "@/model/geography/terrain/local-terrain/ground/types"
 import type {
 	GridSpec,
@@ -20,6 +21,8 @@ export interface LocalTerrainWorld {
 	topography: Uint8Array
 	// [JUSTIFICATION] Imported Earth has no rock layer.
 	rock?: Uint8Array
+	// [JUSTIFICATION] Imported Earth has no landform markers.
+	landformSites?: GenesisLandformSites
 	rivers: Pick<
 		GenesisRivers,
 		"flow" | "drawn" | "drainTarget" | "lakeKind" | "waterLevel"
@@ -97,10 +100,23 @@ export interface LocalArea {
 	streams: LocalStream[]
 }
 
+// The ground around an area, four times coarser and without its small streams
+export interface LocalSurroundings {
+	grid: GridSpec
+	heights: Float32Array
+	// Every other point: above 0 on a lake, and the level of the lake there
+	lake: Float32Array
+	lakeLevel: Float32Array
+	// Above 0 on land, below 0 out at sea, at the same points as the lakes
+	inland: Float32Array
+	rivers: LocalStream[]
+}
+
 export interface LocalTerrainMaker {
 	place: (request: AreaRequest) => GridSpec
 	plan: (grid: GridSpec) => AreaPlan
 	window: (id: WindowId) => TerrainWindow
 	keep: (window: TerrainWindow) => void
 	area: (grid: GridSpec) => LocalArea
+	surroundings: (grid: GridSpec) => LocalSurroundings
 }

@@ -1,6 +1,7 @@
 import type {
 	GroundCells,
 	GroundNoise,
+	GroundSpot,
 } from "@/model/geography/terrain/local-terrain/ground/types"
 import type {
 	GridSpec,
@@ -11,6 +12,7 @@ import type {
 	DrawnRiver,
 	LocalTerrainWorld,
 } from "@/model/geography/terrain/local-terrain/types"
+import type { MeanderLine } from "@/model/geography/terrain/local-terrain/waterways/meanders/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 
 // Middle lines of every river, from the globe's own drainage
@@ -22,7 +24,11 @@ export interface Waterways {
 	bedKm: Float32Array
 	// The river each one ends in, or -1
 	joins: Int32Array
+	// The river an arm of a delta leaves, or -1
+	leaves: Int32Array
 	bins: SpatialBins
+	// Share of its flow that a river starts with, brought by the rivers that end in its first cell
+	firstShare: Float32Array
 }
 
 export interface WaterwaysParams {
@@ -79,6 +85,8 @@ export interface RiverCourse {
 	flows: Float32Array
 	bedKm: Float32Array
 	widthKm: Float32Array
+	// Whether it ends in the sea
+	atSea: boolean
 	// Middle and reach of each run of segments, four numbers a run
 	runs: Float32Array
 }
@@ -112,10 +120,33 @@ export interface MeetingParams {
 	reach: number
 }
 
-export interface SettleBedsParams {
+export interface LooksParams {
 	context: CourseContext
 	points: number[]
+}
+
+export interface SettleBedsParams {
+	looks: GroundSpot[]
 	beds: number[]
+}
+
+export interface AshoreParams {
+	context: CourseContext
+	line: MeanderLine
+	looks: GroundSpot[]
+}
+
+// The part of a course on land, and whether it ends in the sea
+export interface Ashore {
+	from: number
+	to: number
+	atSea: boolean
+}
+
+export interface PartParams {
+	line: MeanderLine
+	from: number
+	to: number
 }
 
 export interface CoursePoint {
@@ -133,4 +164,9 @@ export interface DistanceParams {
 export interface ValleyBendParams {
 	context: CourseContext
 	point: Vec3
+}
+
+export interface SkirtParams {
+	context: CourseContext
+	dense: number[]
 }

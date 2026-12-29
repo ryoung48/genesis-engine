@@ -271,6 +271,8 @@ export interface SerializedGenesisWorld {
 		riverNames?: (string | null)[]
 		visible: Uint8Array
 		drawn: Uint8Array
+		// The region each region's water runs to, or -1
+		drainTarget: Int32Array
 		basinId: Int32Array
 		waterLevel: Float32Array
 		lakeKind: Uint8Array

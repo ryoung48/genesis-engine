@@ -1,4 +1,5 @@
 import { GROUND } from "@/model/geography/terrain/local-terrain/ground"
+import { LANDMARKS } from "@/model/geography/terrain/local-terrain/landmarks"
 import { LATTICE } from "@/model/geography/terrain/local-terrain/lattice"
 import { FLOOD } from "@/model/geography/terrain/local-terrain/valleys/flood"
 import type {
@@ -32,6 +33,8 @@ const DROWNED = { least: 0.004, more: 0.05, steepness: 0.12 }
 const BED_DEPTH_KM = 0.003
 const LAKE_DEPTH_KM = { shore: 0.004, deep: 0.12 }
 
+// Land is never lower than this, so a river's bed near its mouth doesn't let the sea in
+const SHORE_KM = 0.0012
 const FLOOD_PLAIN = { widths: 5, gorge: 0.4, steepness: 0.05 }
 const BANK_KM = { foot: 0.002, rise: 0.004 }
 const PEAK = { over: 1.08, knee: 0.75 }
@@ -346,13 +349,27 @@ function finish({
 	const on = groundOn({ ground, grid, jitter: null })
 	const targetKm = on(ground.targetKm)
 	const steepness = on(ground.steepness)
+	const points = LATTICE.pointsOf({ spec: lattice, grid, jitter: null })
 	const channels = WATERWAYS.channels({
 		context: courses,
 		grid,
-		points: LATTICE.pointsOf({ spec: lattice, grid, jitter: null }),
+		points,
 		reachOf: (widthKm) => 6 * widthKm + 0.5,
 	})
 	lowerBeds({ bedKm: channels.bedKm, targetKm, inland: on(ground.inland) })
+	LANDMARKS.finish({
+		marks: LANDMARKS.near({
+			marks: cells.marks,
+			...LATTICE.boundsOf({ spec: lattice, grid }),
+			radiusKm: lattice.radiusKm,
+		}),
+		noise,
+		radiusKm: lattice.radiusKm,
+		points,
+		heights,
+		targetKm,
+		gapKm: channels.gapKm,
+	})
 	const top = topKm * PEAK.over
 	const knee = PEAK.knee * top
 	for (let at = 0; at < heights.length; at++) {
@@ -376,6 +393,7 @@ function finish({
 			const steep = Math.min(1, steepness[at] / 0.05)
 			heights[at] = Math.max(
 				heights[at],
+				SHORE_KM,
 				(0.0027 + 0.3 * Math.min(targetKm[at], 0.01)) * (1 - steep) +
 					heights[at] * steep,
 			)

@@ -8,6 +8,7 @@ import type {
 	AreaPlan,
 	AreaRequest,
 	LocalArea,
+	LocalSurroundings,
 	LocalSurvey,
 	LocalTerrainMaker,
 	SurveyParams,
@@ -41,6 +42,8 @@ const STAGES: Record<WindowStage, readonly CarveStage[]> = {
 	],
 }
 const START_STRIDE = 4
+// Ground shown beyond an area on each side, in lattice points; the wide windows always reach this far
+const SURROUND = 384
 const KEPT = { wide: 64, close: 24 }
 
 function survey({ world, rivers }: SurveyParams): LocalSurvey {
@@ -56,20 +59,20 @@ function survey({ world, rivers }: SurveyParams): LocalSurvey {
 
 const keyOf = ({ face, column, row }: WindowId) => `${face},${column},${row}`
 
-function open(survey: LocalSurvey): LocalTerrainMaker {
-	const { seed, lattice, cells, topKm, waterways } = survey
+// The rivers of a world, bent as they are asked for
+function coursesOf(survey: LocalSurvey): CourseContext {
+	const { seed, lattice, cells, waterways } = survey
 	const noise: GroundNoise = {
 		shape: new SimplexNoise(seed + NOISE_SALT.shape),
 		coast: new SimplexNoise(seed + NOISE_SALT.coast),
 	}
-	const courses: CourseContext = {
-		waterways,
-		lattice,
-		seed,
-		cells,
-		noise,
-		courses: new Map(),
-	}
+	return { waterways, lattice, seed, cells, noise, courses: new Map() }
+}
+
+function open(survey: LocalSurvey): LocalTerrainMaker {
+	const { seed, lattice, cells, topKm } = survey
+	const courses = coursesOf(survey)
+	const { noise } = courses
 	const kept: Record<WindowStage, Map<string, TerrainWindow>> = {
 		wide: new Map(),
 		close: new Map(),
@@ -233,7 +236,44 @@ function open(survey: LocalSurvey): LocalTerrainMaker {
 		}
 	}
 
-	return { place, plan, window: windowFor, keep, area }
+	// Made of the wide windows that an area's close ones rest on, so it costs next to nothing more
+	function surroundings(inner: GridSpec): LocalSurroundings {
+		const across = (inner.columns - 1) * inner.stride + 2 * SURROUND
+		const grid: GridSpec = {
+			face: inner.face,
+			i: inner.i - SURROUND,
+			j: inner.j - SURROUND,
+			columns: across / START_STRIDE + 1,
+			rows: across / START_STRIDE + 1,
+			stride: START_STRIDE,
+		}
+		const { heights } = BLEND.mix({
+			lattice,
+			stage: "wide",
+			fade: FADE.wide,
+			grid,
+			window: windowFor,
+		})
+		const { ground } = VALLEYS.finish({
+			cells,
+			noise,
+			lattice,
+			courses,
+			grid,
+			heights,
+			topKm,
+		})
+		return {
+			grid,
+			heights,
+			lake: ground.lake,
+			lakeLevel: ground.lakeKm,
+			inland: ground.inland,
+			rivers: riversOn(grid),
+		}
+	}
+
+	return { place, plan, window: windowFor, keep, area, surroundings }
 }
 
-export const LOCAL_TERRAIN = { survey, open }
+export const LOCAL_TERRAIN = { survey, open, coursesOf }

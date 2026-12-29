@@ -154,6 +154,7 @@ it("shows the same religion for sampled provinces in the assignment, payload, fr
 			getProvinceName: () => "",
 			onBack: () => undefined,
 			onFocus: () => undefined,
+			onOpenTerrain: () => undefined,
 			onSelectNation: () => undefined,
 			onSelectCulture: () => undefined,
 			onSelectReligion: () => undefined,

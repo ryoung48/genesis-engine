@@ -4,13 +4,15 @@ import { LAKES } from "@/model/geography/terrain/lakes"
 import { CELL_FIELD } from "@/model/geography/terrain/local-terrain/cell-field"
 import type {
 	CellsOfParams,
-	FloorAtParams,
 	Ground,
 	GroundCells,
 	GroundParams,
 	GroundPoint,
+	GroundSpot,
 	ReadParams,
+	SpotAtParams,
 } from "@/model/geography/terrain/local-terrain/ground/types"
+import { LANDMARKS } from "@/model/geography/terrain/local-terrain/landmarks"
 import { LATTICE } from "@/model/geography/terrain/local-terrain/lattice"
 import type { GridSpec } from "@/model/geography/terrain/local-terrain/lattice/types"
 import { SPATIAL_BINS } from "@/model/geography/terrain/local-terrain/spatial-bins"
@@ -129,6 +131,7 @@ function cellsOf({ world }: CellsOfParams): GroundCells {
 		lakeKm,
 		reliefKm,
 		runoff,
+		marks: LANDMARKS.of({ world }),
 		bins: SPATIAL_BINS.build({ points: xyz, itemOf: (cell) => cell }),
 	}
 }
@@ -272,6 +275,12 @@ function shape({ cells, noise, lattice, window }: GroundParams): Ground {
 		center,
 		reach: reach + REACH * cells.spacing * 1.7,
 	})
+	const marks = LANDMARKS.near({
+		marks: cells.marks,
+		center,
+		reach,
+		radiusKm: lattice.radiusKm,
+	})
 	const points = LATTICE.pointsOf({ spec: lattice, grid, jitter: null })
 	const out = blank()
 	for (let at = 0; at < count; at++) {
@@ -279,6 +288,8 @@ function shape({ cells, noise, lattice, window }: GroundParams): Ground {
 		const y = points[3 * at + 1]
 		const z = points[3 * at + 2]
 		read({ cells, noise, near, x, y, z, out })
+		for (const mark of marks)
+			LANDMARKS.raise({ mark, noise, radiusKm: lattice.radiusKm, x, y, z, out })
 		ground.targetKm[at] = out.targetKm
 		ground.steepness[at] = out.steepness
 		ground.inland[at] = out.inland
@@ -289,8 +300,8 @@ function shape({ cells, noise, lattice, window }: GroundParams): Ground {
 	return ground
 }
 
-// Height of a valley floor: some way below the mean height, by the relief of the place
-function floorAt({ cells, noise, point }: FloorAtParams): number {
+// The ground at one point, and its valley floor: some way below the mean height, by the relief of the place
+function spotAt({ cells, noise, point }: SpotAtParams): GroundSpot {
 	const out = blank()
 	const [x, y, z] = point
 	const near = SPATIAL_BINS.near({
@@ -299,10 +310,13 @@ function floorAt({ cells, noise, point }: FloorAtParams): number {
 		reach: REACH * cells.spacing * 1.7,
 	})
 	read({ cells, noise, near, x, y, z, out })
-	return Math.max(
-		0,
-		out.targetKm - FLOOR_SHARE * RELIEF_PER_STEEPNESS * out.steepness,
-	)
+	return {
+		...out,
+		floorKm: Math.max(
+			0,
+			out.targetKm - FLOOR_SHARE * RELIEF_PER_STEEPNESS * out.steepness,
+		),
+	}
 }
 
 export const GROUND = {
@@ -310,5 +324,5 @@ export const GROUND = {
 	floorShare: FLOOR_SHARE,
 	cellsOf,
 	shape,
-	floorAt,
+	spotAt,
 }
