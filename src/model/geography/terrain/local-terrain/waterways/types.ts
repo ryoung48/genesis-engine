@@ -23,8 +23,8 @@ export interface Waterways {
 	// The river each one ends in, or -1
 	joins: Int32Array
 	bins: SpatialBins
-	// 1 where another river of a like size ends in the first cell, so this one carries it on
-	fed: Uint8Array
+	// Share of its flow that a river starts with, brought by the rivers that end in its first cell
+	firstShare: Float32Array
 }
 
 export interface WaterwaysParams {

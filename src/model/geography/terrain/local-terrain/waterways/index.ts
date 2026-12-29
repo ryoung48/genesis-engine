@@ -40,8 +40,8 @@ const VALLEY_BENDS = [
 	{ lengthKm: 8.5, reachKm: 0.95 },
 ]
 const RUN = 32
-// A river that no other feeds swells from a brook to its full flow over this distance
-const SOURCE = { km: 28, share: 0.004, feeder: 0.5 }
+// A river swells from a brook, or from what other rivers bring it, to its full flow over this distance
+const SOURCE = { km: 28, share: 0.004 }
 // Points of a middle line between two looks at the ground, about 4 km, and the looks eased together
 const SETTLE_STEP = 5
 const SETTLE_WINDOW = 2
@@ -215,7 +215,7 @@ function build({ world, cells, rivers }: WaterwaysParams): Waterways {
 	for (const { regions, flows } of lines) {
 		const last = regions[regions.length - 1]
 		const flow = flows[flows.length - 1]
-		if (flow > (arriving.get(last) ?? 0)) arriving.set(last, flow)
+		arriving.set(last, (arriving.get(last) ?? 0) + flow)
 	}
 	const starts = new Int32Array(lines.length + 1)
 	lines.forEach((line, index) => {
@@ -238,8 +238,11 @@ function build({ world, cells, rivers }: WaterwaysParams): Waterways {
 		joins: Int32Array.from(lines, (_, index) =>
 			joinOf({ lines, index, byRegion, world }),
 		),
-		fed: Uint8Array.from(lines, ({ regions, flows }) =>
-			(arriving.get(regions[0]) ?? 0) >= SOURCE.feeder * flows[0] ? 1 : 0,
+		firstShare: Float32Array.from(lines, ({ regions, flows }) =>
+			Math.min(
+				1,
+				Math.max(SOURCE.share, (arriving.get(regions[0]) ?? 0) / flows[0]),
+			),
 		),
 		bins: SPATIAL_BINS.build({ points: xyz, itemOf: (at) => lineAt[at] }),
 	}
@@ -393,14 +396,14 @@ function courseOf({ context, river }: CourseParams): RiverCourse | null {
 		flow: end[3],
 		bed: end[4],
 	})
-	if (!waterways.fed[river]) {
+	const share = waterways.firstShare[river]
+	if (share < 1) {
 		const steps = Math.min(
 			denseFlows.length >> 1,
 			Math.round(SOURCE.km / DENSE_KM),
 		)
 		for (let step = 0; step < steps; step++)
-			denseFlows[step] *=
-				SOURCE.share + (1 - SOURCE.share) * (step / steps) ** 1.6
+			denseFlows[step] *= share + (1 - share) * (step / steps) ** 1.6
 	}
 	const downstream =
 		joins[river] >= 0 ? courseOf({ context, river: joins[river] }) : null
