@@ -25,7 +25,24 @@ A river the globe draws keeps the globe's course (`DRAWN_RIVERS`, `src/ui/genesi
 - **Bends.** The angle between river and valley is a sine of the distance along the river (Langbein and Leopold 1966), about 11 widths to a bend, with length and swing drawn at random along the way. Winding reaches and nearly straight ones take turns. On level ground the swing reaches 93 degrees; at a fall of 1.2 m per km it is about half that. A river ends where it first meets the one it flows into.
 - **Bed.** The valley floor, which lies below the mean height by 42% of the local relief, and never rises downstream.
 
+- **Start and end.** A river starts with the water its feeders bring, or as a brook, and swells to the globe's flow over 28 km. It ends at the shore, and the land around its mouth never lies below 1.2 m, so the sea only comes in where the globe's coast lets it.
+
 A river can lie up to about 4 km from the globe's line, which is within the width the globe draws it with.
+
+## Landforms
+
+Four of the globe's [landform markers](landforms.md) change the shape of the ground around them (`landmarks/`). Nothing is added where the globe has no marker, and the markers and the globe's heights stay as they are. Sizes are design choices.
+
+| Marker | Shape |
+|---|---|
+| Volcano | A concave cone 25 km across with ravines and a crater 1.5 km across. It rises 1.7 to 3 km from the mean height of the regions around it to 0.9 km above its own region, and never past 93% of the world's greatest height. The hills around it are worn low out to about 30 km, and rivers go around it |
+| Caldera | A rim 15 to 21 km across, some 0.6 km high, around a sunken floor |
+| Mesas | Flat tables 0.23 km high over a plain, some with a second step of 0.13 km, over the ground the marker covers and at most 130 km from it |
+| River delta | Low, level ground out to 34 km, and up to four arms that fork from the river above its mouth and carry 8 to 24% of its flow each |
+
+Cones, rims and tables are put in after the valleys are cut, because running water would wear them down to the hills around them.
+
+Dunes stand wherever the rock layer has a sand sea, marker or not. They are drawn with the finer ground: ridges up to 110 m high about 1.6 km apart, with a gentle side and a steep one, and small ones on their backs.
 
 ## The view from above
 
@@ -35,16 +52,22 @@ A river can lie up to about 4 km from the globe's line, which is within the widt
 - **Levels.** `scene/levels` draws the ground as squares inside each other: the surroundings, the area, and up to two smaller squares that follow the camera, the finest about 6 km wide and 3 m to a texel. Each is drawn on the graphics card in three passes: distance to the nearest river bank, height with finer gullies and roughness, and how much sun and sky each point sees. Levels are redrawn only when the camera rests.
 - **Finer ground.** Gullies run down the slope the erosion left, so they follow the valleys. Their noise sits on the same lattice as the windows, so a place looks the same from every area.
 - **Cover.** Ground colour from the satellite map, share of trees by vegetation, rock colour, sand seas, temperature and rain are blended between regions (`cover/`). Woods stop at 7.5 to 10 °C in the warmest month and on steep rock. Snow lies where a rather warm month stays below about freezing. Temperatures fall 6 °C for each km of height.
+- **Plants.** Trees stand one by one up to 1.2 km from the middle of the view and as clumps up to 4 km, once the camera is within 12 km (`scene/plants`). Each plant has its own small cell of the lattice, and its luck comes from that cell, so the same trees stand there on every visit. What stands in each cell is worked out on the graphics card when the view moves on. Conifers grow where the warmest month stays below about 17 °C, flat-topped trees where it is hot with less than about 800 mm of rain, and tall ones in rain forest.
 - **Moving on.** N, E, S and W open the area three quarters of a width further on, which shares most of its windows with the last.
+
+## The view from the ground
+
+**Stand here** goes down to the eyes of someone 1.7 m tall at the middle of the view, or on the nearest land if that is water, and picks a dry, level and open spot within about 100 m. Dragging looks around, the arrow keys, W A S D or the arrows on the screen walk, and scrolling or pinching zooms. A walk starts at 6 m/s and doubles its speed every 1.6 s up to 160 m/s, since the area is 100 km wide. **Back up** returns to the view from above over the same place.
+
+Two more levels, 1.6 km and 0.4 km wide, bring the ground to 0.2 m to a texel. The finest one's heights are read back from the graphics card, so one stands on the ground as it is drawn. Bushes, stones and grass are drawn here only.
 
 ## Limits
 
-- Woods, grass and beaches are colours on the ground; single plants are not drawn.
-
-- Volcano cones, craters, dunes, mesas, glacier valleys and delta channels are not shaped yet. All land is cut by running water.
+- Glacier valleys, canyons, karst, craters and the other landform markers have no shape of their own. That land is cut by running water.
+- Trees cast no shadows on the ground.
 - Mean heights sit a few percent above the globe's in most places. Small, steep islands of a few regions are the worst, about 20% too low.
-- Landform markers, towns and roads are not placed.
+- Towns and roads are not placed.
 
 ## Tests
 
-`src/test/local-terrain` makes a 20,000-region world and checks repeatability in any order, the edge two areas share, the edge of two cube faces, land and sea, mean height and river width, then the surroundings, the scene's frame, the ground cover and the compass steps. About 100 s.
+`src/test/local-terrain` makes a 20,000-region world and checks repeatability in any order, the edge two areas share, the edge of two cube faces, land and sea, mean height and river width, a volcano's cone, then the surroundings, the scene's frame, the ground cover and the compass steps. About 100 s.

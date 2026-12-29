@@ -94,6 +94,34 @@ describe("local terrain", () => {
 			)
 	}, 300_000)
 
+	it("stands a cone where the globe marks a volcano, and nowhere else", () => {
+		const { marks } = survey.cells
+		const cone = marks.find(({ kind }) => kind === "volcano")!
+		expect(marks.length).toBeLessThanOrEqual(world.landformSites!.region.length)
+		const maker = LOCAL_TERRAIN.open(survey)
+		const grid = maker.place({ center: cone.center, size: SIZE })
+		const { heights } = maker.area(grid)
+		const points = LATTICE.pointsOf({
+			spec: survey.lattice,
+			grid,
+			jitter: null,
+		})
+		const meanAt = ([from, to]: [number, number]) => {
+			const ring: number[] = []
+			for (let at = 0; at < heights.length; at++) {
+				const km =
+					survey.lattice.radiusKm *
+					Math.hypot(
+						...cone.center.map((value, axis) => value - points[3 * at + axis]),
+					)
+				if (km >= from && km < to) ring.push(heights[at])
+			}
+			return ring.reduce((sum, height) => sum + height, 0) / ring.length
+		}
+		expect(meanAt([1, 2]) - meanAt([10, 12])).toBeGreaterThan(1)
+		expect(meanAt([1, 2])).toBeGreaterThan(meanAt([0, 0.3]))
+	}, 300_000)
+
 	it("agrees with itself where two cube faces meet", () => {
 		const { lattice } = survey
 		const span = lattice.tiles * LATTICE.tile

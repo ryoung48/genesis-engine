@@ -163,7 +163,9 @@ function create({
 		const defines = {
 			...DEFINES[ring.kind],
 			BLADE: ring.blade,
-			BODY: ring.leaves ? "0.45" : "1.",
+			// Leaves along and across a spray
+			ROWS: ring.kind === "tree" ? "vec2(15., 13.)" : "vec2(8., 7.)",
+			BODY: ring.leaves ? "0.55" : "1.",
 		}
 		const spots = new THREE.WebGLRenderTarget(ring.side, ring.side, {
 			count: 3,

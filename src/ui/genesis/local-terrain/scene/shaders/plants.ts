@@ -77,7 +77,7 @@ void main() {
 #endif
 #if defined(BUSH) || defined(STONE)
 	float bare = bareOf(s, 0.);
-	float stony = .16 * smoothstep(.25, .8, bare) * (1. - s.stone.a) + .012;
+	float stony = .16 * smoothstep(.25, .8, bare) * (1. - s.stone.a) + .03;
 	float bushy = (.05 + .42 * smoothstep(.1, .5, s.middle + s.broad + .3 * s.damp + .2)) * smoothstep(60., 260., s.climate.z) * (1. - .75 * smoothstep(.5, 1., bare)) * (1. - .6 * woods) * smoothstep(6., 9., s.warmest);
 #ifdef BUSH
 	if (chance.x < bushy) {
@@ -148,13 +148,13 @@ void main() {
 #ifdef TREE
 	float foot = mix(mix(.22, .1, cold), .62, flat_);
 	if (aCrown > .5) {
-		float round_ = pow(max(1. - pow(abs(2. * v - .85) / 1.15, 2.4), 0.), .5), cone = (1.02 - v) * (.82 + .18 * cos(v * 38.));
+		float round_ = pow(max(1.01 - pow(abs(2. * v - .96) / 1.04, 2.6), 0.), .5), cone = (1.02 - v) * (.82 + .18 * cos(v * 38.));
 		float r = mix(round_, cone, cold) * wide * (.72 + .56 * lump) * (aCrown < 1.5 ? BODY : .86);
 		body = vec3(position.x * r, mix(foot, 1., v) * tall, position.z * r);
 		body += aLeaf * wide * mix(.46, .5, cold) * (.65 + .7 * lump) * vec3(1., mix(1., -.75, cold) * mix(1., .3, flat_), 1.);
 		normal = normalize(vec3(position.x, mix(2.2 * v - .7, .45, cold), position.z) + aLeaf * .3);
 		// The crown's own body is what one sees between its leaves
-		shade = mix(.42, 1., smoothstep(0., .8, v)) * (1. + .6 * (lump - .5)) * (aCrown < 1.5 ? BODY : 1.05);
+		shade = mix(.55, 1.05, smoothstep(0., .8, v)) * (1. + .6 * (lump - .5)) * (aCrown < 1.5 ? BODY : 1.05) * (BODY > .9 ? 1.4 : 1.);
 		color = mix(color, white, paint.a * smoothstep(.1, .8, normal.y) * .8);
 	} else {
 		body = vec3(position.x * tall * .017, v * tall * (foot + .15), position.z * tall * .017);
@@ -173,7 +173,7 @@ void main() {
 #endif
 #ifdef BUSH
 	float r = sqrt(max(1. - v * v, 0.)) * .75 * (.35 + .75 * lump);
-	body = vec3(position.x * r * wide, v * tall * .8, position.z * r * wide) + aLeaf * wide * .36 * (.7 + .6 * lump);
+	body = vec3(position.x * r * wide, v * tall * .8, position.z * r * wide) + aLeaf * wide * .25 * (.7 + .6 * lump);
 	normal = normalize(vec3(position.x, .35 + v, position.z) + aLeaf * .35);
 	shade = mix(.35, 1.1, clamp(v + .3 * aLeaf.y, 0., 1.)) * (.75 + .5 * lump);
 	body.y -= wide * .08;
@@ -205,10 +205,12 @@ ${SKY_GLSL}
 void main() {
 	if (vSpray.x > -.5) {
 		// Leaves cut out of the spray, in rows set off from each other
-		vec2 leaf = vSpray * vec2(9., 8.);
+		vec2 leaf = vSpray * ROWS;
 		leaf.x += .5 * mod(floor(leaf.y), 2.);
-		vec2 off = fract(leaf) - .5;
-		if (dot(off, off * vec2(2.4, 1.)) > .27) discard;
+		vec2 luck = fract(sin(floor(leaf) * mat2(127.1, 311.7, 269.5, 183.3)) * 43758.5);
+		vec2 off = fract(leaf) - .5 + .35 * (luck - .5);
+		off = vec2(off.x + off.y * (luck.x - .5) * 1.6, off.y);
+		if (dot(off, off * vec2(2.6, 1.)) > .1 + .2 * luck.y) discard;
 	}
 	vec3 way = vPlace - cameraPosition;
 	float km = length(way);
