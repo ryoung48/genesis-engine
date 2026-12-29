@@ -31,19 +31,14 @@ export interface ArmyRealmParams {
 	year: number
 }
 
-export interface Signal {
-	// 0 to 1: how strongly the realm shows it.
-	value: number
-	reason: string
-}
-
 export interface ArmyConditions {
 	techLevel: number
 	// Part of the people who live as tribes, 0 to 1.
 	tribal: number
 	// How well the realm is mounted; 1 is typical of settled farmland.
 	mounted: number
-	signals: ReadonlyMap<string, Signal>
+	// 0 to 1: how strongly the realm shows each cause.
+	signals: ReadonlyMap<string, number>
 }
 
 export interface LandShares {
@@ -76,12 +71,6 @@ export interface TraitSharesParams {
 	assignment: Int32Array
 	traits: Uint8Array
 	slots: number
-}
-
-export interface TraitShare {
-	share: number
-	// The people or faith most of those who hold it belong to.
-	leader: number
 }
 
 export interface GoodsParams {

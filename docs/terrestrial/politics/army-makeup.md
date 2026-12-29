@@ -2,9 +2,9 @@
 
 Scope: `:history`, display only.
 
-The [army simulation](armies-and-wars.md) gives each sovereign realm one soldier count. The nation page breaks that count down in a tooltip on its Military line: how many soldiers are regulars, levies, mercenaries and tribesmen, and which kinds of troops each group holds. The breakdown is worked out when a nation's page is open, for the date on screen, and stored nowhere. Nothing in the simulation reads it, so wars, costs and recorded history do not depend on it.
+The [army simulation](armies-and-wars.md) gives each sovereign realm one soldier count. The nation page breaks that count down in a tooltip on its Military line: one line each for regulars, levies, mercenaries and tribesmen, with the group's share of the army and its kinds of troops, largest first. The breakdown is worked out when a nation's page is open, for the date on screen, and stored nowhere. Nothing in the simulation reads it, so wars, costs and recorded history do not depend on it.
 
-It uses no random numbers: the same realm at the same date always gives the same answer. Counts are split with `MATH.apportion`, so they always add up to the army size on the page.
+It uses no random numbers: the same realm at the same date always gives the same answer. The four groups are split with `MATH.apportion`, so their soldiers always add up to the army size on the page.
 
 Imported Earth has no simulated army, so its nation pages have no Military line and no breakdown.
 
@@ -24,7 +24,7 @@ Every weight below is `base + Σ (gain × signal)`, where a signal is a number f
 | Realm | Population (large from 2 to 40 million, small from 1 million down to 100,000), full or empty treasury, war, fleet, share of people outside the main culture |
 | Neighbors | Herders, horses and mountain people just beyond the border, for hired troops |
 
-The tech level is the capital's. A unit or group names its strongest cause in the tooltip when that cause makes up at least a fifth of its weight. Otherwise it has no line of its own, because most realms of its time have it.
+The tech level is the capital's.
 
 ## The four groups
 
@@ -72,7 +72,7 @@ The horse row is for a realm with typical horse land and scales with the realm's
 
 Each unit has a window of tech levels in which it appears, is in full use, fades and is gone, a base weight, and causes. Some also need something they cannot do without: riders need horses, camel riders need desert herds, marines need a coast and a fleet. A unit with no base weight exists only where a cause calls for it.
 
-An army shows the heaviest unit of every arm first, and the two heaviest kinds of artillery, then others by weight, with units that have a named cause counted twice. The number of kinds grows with the regulars, `2 × log10(soldiers) − 1` between 2 and 12. Levies and mercenaries show up to two kinds and tribesmen up to four. Units under 1% of their group or 10 soldiers are dropped, and the soldiers of dropped units go to the ones shown in the same arm.
+An army shows the heaviest unit of every arm first, and the two heaviest kinds of artillery, then others by weight, with units counted twice when one cause makes up at least a fifth of their weight. The number of kinds grows with the regulars, `2 × log10(soldiers) − 1` between 2 and 12. Levies and mercenaries show up to two kinds and tribesmen up to four. Units under 1% of their group or 10 soldiers are dropped, and the weight of dropped units goes to the ones shown in the same arm.
 
 | Kind | Units | What calls for them |
 | --- | --- | --- |
@@ -82,13 +82,13 @@ An army shows the heaviest unit of every arm first, and the two heaviest kinds o
 | From land or custom | Hill, jungle and marsh fighters, forest skirmishers, poison archers, desert scouts, ski troops, mountain troops, sea raiders, marines, champions, temple warriors, warrior monks, veterans, border guards, fortress garrisons | The land they are named for, or a tradition, tenet or government |
 | Guards | Chief's companions; royal, civic, state, party, temple, governor's, foreign and mounted guards; locally raised regiments | Government; mixed peoples and foreign customs for a foreign guard |
 | Modern support | Engineers, supply troops, tank crews, airplane, helicopter and drone crews | The era; open land and wealth for tanks |
-| Levies | Levy spearmen, archers and slingers, town militia, militia pikemen and musketeers, armed pilgrims, conscripts, reservists | Woods for bows, towns for militia, a pilgrimage tenet for pilgrims, war for conscripts |
-| Mercenaries | Hired spearmen, archers, crossbowmen, pikemen, arquebusiers, cavalry, horse archers and hill fighters, foreign regiments, foreign volunteers, security contractors | Horses, herders and mountain people beyond the border |
-| Tribesmen | Tribal spearmen, archers, horsemen, horse archers, camel riders and gunmen, hunter scouts, hill clansmen, forest and jungle warriors | The land and how its people live |
+| Levies | Spearmen, archers, slingers, town militia, militia pikemen and musketeers, armed pilgrims, conscripts, reservists | Woods for bows, towns for militia, a pilgrimage tenet for pilgrims, war for conscripts |
+| Mercenaries | Spearmen, archers, crossbowmen, pikemen, arquebusiers, cavalry, horse archers and hill fighters, foreign regiments, foreign volunteers, security contractors | Horses, herders and mountain people beyond the border |
+| Tribesmen | Spearmen, archers, horsemen, horse archers, camel riders, gunmen, hunter scouts, hill clansmen, forest and jungle warriors | The land and how its people live |
 
 ### Artillery
 
-Artillery goes by its weapon. The shares count the soldiers who serve it.
+Artillery goes by its weapon.
 
 | Weapon | TL in use | What calls for it |
 | --- | --- | --- |

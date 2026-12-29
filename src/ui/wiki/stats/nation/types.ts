@@ -1,15 +1,11 @@
 import type { NationEconomy } from "@/model/history/world-frame/types"
 
-export interface NationArmyRow {
+export interface NationArmyService {
 	key: string
 	name: string
 	share: string
-	reason: string | null
-}
-
-export interface NationArmyService extends NationArmyRow {
 	color: string
-	units: NationArmyRow[]
+	units: string
 }
 
 export interface NationArmyTooltipProps {

@@ -466,10 +466,9 @@ export const uiTokens = {
 		stats: "mt-3 grid grid-cols-2 gap-x-3 gap-y-1",
 		rows: "space-y-1",
 		row: "flex items-baseline justify-between gap-2",
-		armyTooltip: "w-56 space-y-2",
-		armyService: "space-y-0.5",
-		armyUnits: "space-y-0.5 pl-2.5",
-		armyReason: "text-[9px] leading-tight text-slate-400",
+		armyTooltip: "w-56 space-y-1",
+		armyService:
+			"inline-flex items-center gap-1 align-baseline font-semibold text-slate-700",
 	},
 	weather: {
 		card: "mt-2 space-y-2",

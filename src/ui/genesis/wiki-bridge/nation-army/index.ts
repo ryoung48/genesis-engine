@@ -1,13 +1,9 @@
 import { ARMY } from "@/model/history/army"
-import type { ArmyUnit } from "@/model/history/army/types"
 import { FRAME } from "@/model/history/world-frame"
 import { uiPalette } from "@/ui/components/tokens"
 import { displayYear, getWayOfLife } from "@/ui/genesis/shared/farming-display"
 import type { DescribeNationArmyParams } from "@/ui/genesis/wiki-bridge/nation-army/types"
-import type {
-	NationArmyRow,
-	NationArmyService,
-} from "@/ui/wiki/stats/nation/types"
+import type { NationArmyService } from "@/ui/wiki/stats/nation/types"
 
 function describe({
 	world,
@@ -29,14 +25,12 @@ function describe({
 		year,
 	})
 	if (!makeup) return null
-	const row = ({ key, name, soldiers, reason }: ArmyUnit): NationArmyRow => {
-		const percent = Math.round((100 * soldiers) / makeup.soldiers)
-		return { key, name, reason, share: percent > 0 ? `${percent}%` : "<1%" }
-	}
-	return makeup.services.map((service) => ({
-		...row(service),
-		color: uiPalette.army[service.key],
-		units: service.units.map(row),
+	return makeup.services.map(({ key, name, soldiers, units }) => ({
+		key,
+		name,
+		share: `${Math.round((100 * soldiers) / makeup.soldiers)}%`,
+		color: uiPalette.army[key],
+		units: units.join(", ").toLowerCase(),
 	}))
 }
 

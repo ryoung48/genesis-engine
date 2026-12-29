@@ -31,44 +31,31 @@ const OTHER_KINDS = { levies: 2, mercenaries: 2, tribesmen: 4 }
 function weigh({ base, drivers, signals }: WeighParams): Weighed {
 	let weight = base
 	let strongest = 0
-	let reason: string | null = null
 	for (const [key, gain] of Object.entries(drivers)) {
-		const signal = signals.get(key)
-		if (!signal) continue
-		const added = gain * signal.value
+		const added = gain * (signals.get(key) ?? 0)
 		weight += added
-		if (added > strongest) {
-			strongest = added
-			reason = signal.reason
-		}
+		strongest = Math.max(strongest, added)
 	}
 	return {
 		weight: Math.max(0, weight),
-		reason: strongest >= TELLING_CAUSE * weight ? reason : null,
+		caused: strongest > 0 && strongest >= TELLING_CAUSE * weight,
 	}
 }
 
-function serviceWeights({ conditions }: ServiceWeightsParams): Weighed[] {
+function serviceWeights({ conditions }: ServiceWeightsParams): number[] {
 	const { techLevel, tribal, signals } = conditions
 	return ARMY_CATALOG.services.map(({ key, curve, drivers }) => {
 		if (key === "tribesmen") {
-			const family = signals.get("family:tribal")
-			if (family) return { weight: TRIBAL_FAMILY_WEIGHT, reason: family.reason }
+			if (signals.has("family:tribal")) return TRIBAL_FAMILY_WEIGHT
 			const share = Math.min(TRIBAL_PEOPLE.most, tribal)
 			const enduring = MATH.clamp01(
 				(TRIBES_ENDURE.gone - techLevel) /
 					(TRIBES_ENDURE.gone - TRIBES_ENDURE.until),
 			)
-			return {
-				weight: ((TRIBAL_PEOPLE.turnout * share) / (1 - share)) * enduring,
-				reason: `${Math.round(tribal * 100)}% of its people still live as tribes`,
-			}
+			return ((TRIBAL_PEOPLE.turnout * share) / (1 - share)) * enduring
 		}
-		const { weight, reason } = weigh({ base: 1, drivers, signals })
-		return {
-			weight: ARMY_CATALOG.shareAt({ curve, techLevel }) * weight,
-			reason,
-		}
+		const { weight } = weigh({ base: 1, drivers, signals })
+		return ARMY_CATALOG.shareAt({ curve, techLevel }) * weight
 	})
 }
 
@@ -106,15 +93,15 @@ function candidates({ conditions, service }: PoolParams): WeighedUnit[] {
 		if (unit.service !== service) continue
 		const use = ARMY_CATALOG.inUse({ window: unit.window, techLevel })
 		const able = Object.entries(unit.needs).every(
-			([key, least]) => (signals.get(key)?.value ?? 0) >= least,
+			([key, least]) => (signals.get(key) ?? 0) >= least,
 		)
 		if (use === 0 || !able) continue
-		const { weight, reason } = weigh({
+		const { weight, caused } = weigh({
 			base: unit.base,
 			drivers: unit.drivers,
 			signals,
 		})
-		if (weight > 0) pool.push({ unit, weight: weight * use, reason })
+		if (weight > 0) pool.push({ unit, weight: weight * use, caused })
 	}
 	if (service !== "regulars") return pool
 	const shares = armShares({ conditions })
@@ -152,35 +139,23 @@ function fill(params: PoolParams): ArmyService["units"] {
 		;(leading ? leaders : others).push(entry)
 		seen.set(arm, taken + 1)
 	}
-	const rank = ({ weight, reason }: WeighedUnit) =>
-		weight * (reason ? CAUSED_FIRST : 1)
+	const rank = ({ weight, caused }: WeighedUnit) =>
+		weight * (caused ? CAUSED_FIRST : 1)
 	others.sort((a, b) => rank(b) - rank(a))
 	const chosen = [...leaders, ...others].slice(0, kinds(params))
 	const pooled = armTotals(pool)
 	const chosenTotals = armTotals(chosen)
-	const kept = chosen
-		.map((entry) => {
-			const { arm } = entry.unit
-			const regained = (pooled.get(arm) ?? 0) / (chosenTotals.get(arm) ?? 1)
-			return { ...entry, weight: entry.weight * regained }
-		})
-		.sort((a, b) => b.weight - a.weight)
-	const counts = MATH.apportion({
-		shares: kept.map(({ weight }) => weight),
-		total: soldiers,
-	})
-	return kept.map(({ unit, reason }, index) => ({
-		key: unit.key,
-		name: unit.name,
-		soldiers: counts[index],
-		reason,
-	}))
+	const numbers = ({ unit: { arm }, weight }: WeighedUnit) =>
+		(weight * (pooled.get(arm) ?? 0)) / (chosenTotals.get(arm) ?? 1)
+	return chosen
+		.sort((a, b) => numbers(b) - numbers(a))
+		.map(({ unit }) => unit.name)
 }
 
 function compose({ conditions, soldiers }: ComposeParams): ArmyMakeup {
-	const weighed = serviceWeights({ conditions })
-	const total = weighed.reduce((sum, { weight }) => sum + weight, 0)
-	const shares = weighed.map(({ weight }) =>
+	const weights = serviceWeights({ conditions })
+	const total = weights.reduce((sum, weight) => sum + weight, 0)
+	const shares = weights.map((weight) =>
 		weight >= SMALLEST_SERVICE * total ? weight : 0,
 	)
 	const counts = MATH.apportion({ shares, total: soldiers })
@@ -191,7 +166,6 @@ function compose({ conditions, soldiers }: ComposeParams): ArmyMakeup {
 				key,
 				name,
 				soldiers: counts[index],
-				reason: weighed[index].reason,
 				units: fill({ conditions, service: key, soldiers: counts[index] }),
 			}))
 			.filter((service) => service.soldiers > 0)

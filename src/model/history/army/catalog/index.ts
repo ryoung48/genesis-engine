@@ -1155,14 +1155,14 @@ const units: readonly UnitEntry[] = [
 	{
 		...LEVY,
 		key: "levy_spearmen",
-		name: "Levy spearmen",
+		name: "Spearmen",
 		window: [0, 0, 3.6, 4.2],
 		base: 1,
 	},
 	{
 		...LEVY,
 		key: "levy_archers",
-		name: "Levy archers",
+		name: "Archers",
 		window: [0, 0.6, 3.6, 4.2],
 		base: 0.1,
 		drivers: {
@@ -1174,7 +1174,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...LEVY,
 		key: "levy_slingers",
-		name: "Levy slingers",
+		name: "Slingers",
 		window: [0, 0.6, 2.8, 3.3],
 		drivers: { "land:hills": 0.4, "land:mountains": 0.6, "land:herders": 0.4 },
 	},
@@ -1235,21 +1235,21 @@ const units: readonly UnitEntry[] = [
 	{
 		...HIRED,
 		key: "hired_spearmen",
-		name: "Hired spearmen",
+		name: "Spearmen",
 		window: [0, 0, 3.4, 4],
 		base: 0.5,
 	},
 	{
 		...HIRED,
 		key: "hired_archers",
-		name: "Hired archers",
+		name: "Archers",
 		window: [0, 1, 3, 3.6],
 		base: 0.3,
 	},
 	{
 		...HIRED,
 		key: "hired_horse_archers",
-		name: "Hired horse archers",
+		name: "Horse archers",
 		window: [1.9, 2.2, 3.9, 4.4],
 		drivers: { "abroad:herders": 2.5 },
 		needs: { "abroad:horses": 0.15 },
@@ -1257,7 +1257,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...HIRED,
 		key: "hired_cavalry",
-		name: "Hired cavalry",
+		name: "Cavalry",
 		window: [2, 2.4, 4.5, 4.9],
 		base: 0.6,
 		needs: { "abroad:horses": 0.15 },
@@ -1265,7 +1265,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...HIRED,
 		key: "hired_hill_fighters",
-		name: "Hired hill fighters",
+		name: "Hill fighters",
 		window: [1, 1.5, 3.4, 3.9],
 		drivers: { "abroad:mountains": 1.5 },
 		needs: { "abroad:mountains": 0.1 },
@@ -1273,14 +1273,14 @@ const units: readonly UnitEntry[] = [
 	{
 		...HIRED,
 		key: "hired_crossbowmen",
-		name: "Hired crossbowmen",
+		name: "Crossbowmen",
 		window: [2.95, 3.25, 4, 4.35],
 		base: 0.6,
 	},
 	{
 		...HIRED,
 		key: "hired_pikemen",
-		name: "Hired pikemen",
+		name: "Pikemen",
 		window: [3.4, 3.8, 4.4, 4.75],
 		base: 0.6,
 		drivers: { "abroad:mountains": 1.5 },
@@ -1288,7 +1288,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...HIRED,
 		key: "hired_arquebusiers",
-		name: "Hired arquebusiers",
+		name: "Arquebusiers",
 		window: [3.7, 3.95, 4.4, 4.8],
 		base: 0.7,
 	},
@@ -1316,14 +1316,14 @@ const units: readonly UnitEntry[] = [
 	{
 		...TRIBAL,
 		key: "tribal_spearmen",
-		name: "Tribal spearmen",
+		name: "Spearmen",
 		window: [0, 0, 4.4, 5],
 		base: 0.7,
 	},
 	{
 		...TRIBAL,
 		key: "tribal_archers",
-		name: "Tribal archers",
+		name: "Archers",
 		window: [0, 0.3, 4.4, 5],
 		base: 0.25,
 		drivers: { "land:woods": 0.4, "tradition:archery_contests": 0.6 },
@@ -1338,7 +1338,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...TRIBAL,
 		key: "tribal_horsemen",
-		name: "Tribal horsemen",
+		name: "Horsemen",
 		window: [1.8, 2.1, 6, 6.6],
 		drivers: { "land:open": 0.5, "tradition:horse_breeder": 0.4 },
 		needs: { "land:horses": 0.15 },
@@ -1346,7 +1346,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...TRIBAL,
 		key: "tribal_horse_archers",
-		name: "Tribal horse archers",
+		name: "Horse archers",
 		window: [1.8, 2.1, 4.6, 5.2],
 		drivers: {
 			"land:herders": 2.5,
@@ -1358,7 +1358,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...TRIBAL,
 		key: "tribal_camel_riders",
-		name: "Tribal camel riders",
+		name: "Camel riders",
 		window: [1.8, 2.1, 6.2, 6.8],
 		drivers: { "land:camels": 2.5, "tradition:desert_nomads": 0.5 },
 		needs: { "land:camels": 0.15 },
@@ -1387,7 +1387,7 @@ const units: readonly UnitEntry[] = [
 	{
 		...TRIBAL,
 		key: "tribal_gunmen",
-		name: "Tribal gunmen",
+		name: "Gunmen",
 		window: [4.35, 4.8, 9, 10],
 		base: 1.2,
 	},

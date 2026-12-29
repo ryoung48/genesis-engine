@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { ARMY } from "@/model/history/army"
 import { ARMY_CATALOG } from "@/model/history/army/catalog"
-import type {
-	ArmyConditions,
-	Signal,
-} from "@/model/history/army/conditions/types"
+import type { ArmyConditions } from "@/model/history/army/conditions/types"
 import type { ArmyMakeup } from "@/model/history/army/types"
 import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalog"
 import { TENET_CATALOG } from "@/model/history/sim/religion/tenets/catalog"
@@ -53,17 +50,12 @@ function realm({ techLevel, family, signals }: RealmParams): ArmyConditions {
 		techLevel,
 		tribal: 0.2,
 		mounted: (signals["land:horses"] ?? 0) / 0.35,
-		signals: new Map<string, Signal>(
-			Object.entries(shown).map(([key, value]) => [
-				key,
-				{ value, reason: key },
-			]),
-		),
+		signals: new Map(Object.entries(shown)),
 	}
 }
 
 function names(makeup: ArmyMakeup): string[] {
-	return makeup.services.flatMap(({ units }) => units.map(({ name }) => name))
+	return makeup.services.flatMap(({ units }) => units)
 }
 
 const realms = FAMILIES.flatMap((family) =>
@@ -82,11 +74,11 @@ describe("army makeup", () => {
 					conditions: realm(params),
 					soldiers,
 				})
-				const sum = (rows: Array<{ soldiers: number }>) =>
-					rows.reduce((total, row) => total + row.soldiers, 0)
-				expect(sum(services)).toBe(soldiers)
-				for (const service of services)
-					expect(sum(service.units)).toBe(service.soldiers)
+				expect(
+					services.reduce((total, service) => total + service.soldiers, 0),
+				).toBe(soldiers)
+				for (const { units } of services)
+					expect(units.length).toBeGreaterThan(0)
 			}
 	})
 

@@ -1,24 +1,12 @@
 import type { Service, UnitEntry } from "@/model/history/army/catalog/types"
-import type {
-	ArmyConditions,
-	Signal,
-} from "@/model/history/army/conditions/types"
-
-export interface ArmyUnit {
-	key: string
-	name: string
-	soldiers: number
-	// What in the realm calls for it, or null when every realm of its time has it.
-	reason: string | null
-}
+import type { ArmyConditions } from "@/model/history/army/conditions/types"
 
 export interface ArmyService {
 	key: Service
 	name: string
 	soldiers: number
-	// What in the realm calls for it, or null when every realm of its time has it.
-	reason: string | null
-	units: ArmyUnit[]
+	// Unit names, largest first.
+	units: string[]
 }
 
 export interface ArmyMakeup {
@@ -29,12 +17,13 @@ export interface ArmyMakeup {
 export interface WeighParams {
 	base: number
 	drivers: UnitEntry["drivers"]
-	signals: ReadonlyMap<string, Signal>
+	signals: ReadonlyMap<string, number>
 }
 
 export interface Weighed {
 	weight: number
-	reason: string | null
+	// Something about the realm calls for it, not only its time.
+	caused: boolean
 }
 
 export interface ServiceWeightsParams {
