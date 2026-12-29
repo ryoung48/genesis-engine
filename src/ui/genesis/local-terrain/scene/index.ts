@@ -56,12 +56,7 @@ function dataTexture({
 	side,
 	numbers,
 }: DataTextureParams): THREE.DataTexture {
-	const format =
-		numbers === 1
-			? THREE.RedFormat
-			: numbers === 2
-				? THREE.RGFormat
-				: THREE.RGBAFormat
+	const format = numbers === 1 ? THREE.RedFormat : THREE.RGBAFormat
 	// Heights are read point by point, which needs their full width; the rest is blended on the way
 	const texture =
 		numbers === 1
@@ -251,10 +246,11 @@ function create({ canvas, light }: LocalSceneParams): LocalScene {
 		frame = SCENE_FRAME.of({ spec, scenery })
 		radiusKm = spec.radiusKm
 		const lakeSide = Math.sqrt(surroundings.lake.length)
-		const lake = new Float32Array(2 * surroundings.lake.length)
+		const lake = new Float32Array(4 * surroundings.lake.length)
 		surroundings.lake.forEach((value, at) => {
-			lake[2 * at] = value
-			lake[2 * at + 1] = surroundings.lakeLevel[at]
+			lake[4 * at] = value
+			lake[4 * at + 1] = surroundings.lakeLevel[at]
+			lake[4 * at + 2] = surroundings.inland[at]
 		})
 		const coverOf = (data: Float32Array) =>
 			dataTexture({ data, side: cover.side, numbers: 4 })
@@ -269,7 +265,7 @@ function create({ canvas, light }: LocalSceneParams): LocalScene {
 				side: surroundings.grid.columns,
 				numbers: 1,
 			}),
-			tLake: dataTexture({ data: lake, side: lakeSide, numbers: 2 }),
+			tLake: dataTexture({ data: lake, side: lakeSide, numbers: 4 }),
 			tPlants: coverOf(cover.plants),
 			tRock: coverOf(cover.rock),
 			tClimate: coverOf(cover.climate),

@@ -268,6 +268,7 @@ function open(survey: LocalSurvey): LocalTerrainMaker {
 			heights,
 			lake: ground.lake,
 			lakeLevel: ground.lakeKm,
+			inland: ground.inland,
 			rivers: riversOn(grid),
 		}
 	}

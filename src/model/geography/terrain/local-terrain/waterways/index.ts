@@ -40,6 +40,8 @@ const VALLEY_BENDS = [
 	{ lengthKm: 8.5, reachKm: 0.95 },
 ]
 const RUN = 32
+// A river that no other feeds swells from a brook to its full flow over this distance
+const SOURCE = { km: 28, share: 0.004, feeder: 0.5 }
 // Points of a middle line between two looks at the ground, about 4 km, and the looks eased together
 const SETTLE_STEP = 5
 const SETTLE_WINDOW = 2
@@ -157,7 +159,6 @@ function smallRivers({ world, cells, beds }: SmallRiversParams): RiverLine[] {
 		const flows = regions.map((region) => flow[region])
 		// The last cell carries the flow of the river it belongs to
 		flows[flows.length - 1] = flows[flows.length - 2]
-		flows[0] *= 0.3
 		lines.push({
 			points,
 			flows,
@@ -210,6 +211,12 @@ function build({ world, cells, rivers }: WaterwaysParams): Waterways {
 			else byRegion.set(region, [{ line: index, at }])
 		})
 	})
+	const arriving = new Map<number, number>()
+	for (const { regions, flows } of lines) {
+		const last = regions[regions.length - 1]
+		const flow = flows[flows.length - 1]
+		if (flow > (arriving.get(last) ?? 0)) arriving.set(last, flow)
+	}
 	const starts = new Int32Array(lines.length + 1)
 	lines.forEach((line, index) => {
 		starts[index + 1] = starts[index] + line.points.length
@@ -230,6 +237,9 @@ function build({ world, cells, rivers }: WaterwaysParams): Waterways {
 		bedKm: Float32Array.from(lines.flatMap((line) => line.beds)),
 		joins: Int32Array.from(lines, (_, index) =>
 			joinOf({ lines, index, byRegion, world }),
+		),
+		fed: Uint8Array.from(lines, ({ regions, flows }) =>
+			(arriving.get(regions[0]) ?? 0) >= SOURCE.feeder * flows[0] ? 1 : 0,
 		),
 		bins: SPATIAL_BINS.build({ points: xyz, itemOf: (at) => lineAt[at] }),
 	}
@@ -383,6 +393,15 @@ function courseOf({ context, river }: CourseParams): RiverCourse | null {
 		flow: end[3],
 		bed: end[4],
 	})
+	if (!waterways.fed[river]) {
+		const steps = Math.min(
+			denseFlows.length >> 1,
+			Math.round(SOURCE.km / DENSE_KM),
+		)
+		for (let step = 0; step < steps; step++)
+			denseFlows[step] *=
+				SOURCE.share + (1 - SOURCE.share) * (step / steps) ** 1.6
+	}
 	const downstream =
 		joins[river] >= 0 ? courseOf({ context, river: joins[river] }) : null
 	if (downstream) {

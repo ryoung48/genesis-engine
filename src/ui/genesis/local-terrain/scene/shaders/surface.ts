@@ -30,6 +30,7 @@ varying vec3 vPlace;
 uniform sampler2D tGround;
 uniform sampler2D tLight;
 uniform sampler2D tWater;
+uniform sampler2D tLake;
 uniform sampler2D tPlants;
 uniform sampler2D tRock;
 uniform sampler2D tClimate;
@@ -110,9 +111,11 @@ void main() {
 
 	float wet = smoothstep(0., .0004, depth);
 	if (wet > 0.) {
-		// A river keeps its colour until the sea around it is deeper than a river
-		float fresh = smoothstep(.02, 0., water.r) * smoothstep(.009, .0076, depth);
-		float salt = h + depth < .0002 ? 1. - fresh : 0.;
+		// A river takes the sea's colour over its last few km
+		float inland = texture2D(tLake, (vAt / 8. + .5) / (uOuter / 8. + 1.)).b;
+		float river = smoothstep(.02, 0., water.r), fresh = river * smoothstep(-.05, .5, inland);
+		float level = surfaceIn(ground);
+		float salt = (1. - fresh) * (level < .0002 ? 1. : river * smoothstep(.01, .002, level));
 		wet *= 1. - water.g * fresh;
 		vec3 shallow = mix(vec3(.05, .075, .06), vec3(.06, .21, .23), salt), deep = mix(vec3(.022, .055, .062), vec3(.012, .05, .10), salt);
 		vec3 body = mix(shallow, deep, 1. - exp(-depth * mix(260., 22., salt)));

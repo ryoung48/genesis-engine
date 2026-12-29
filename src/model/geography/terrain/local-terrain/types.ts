@@ -104,6 +104,8 @@ export interface LocalSurroundings {
 	// Every other point: above 0 on a lake, and the level of the lake there
 	lake: Float32Array
 	lakeLevel: Float32Array
+	// Above 0 on land, below 0 out at sea, at the same points as the lakes
+	inland: Float32Array
 	rivers: LocalStream[]
 }
 

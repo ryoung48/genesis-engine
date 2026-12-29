@@ -65,11 +65,14 @@ void main() {
 	float texel = uAcross * KM / uTexels;
 	vec4 water = texture2D(tWater, vPart);
 	float bank = water.r;
-	vec2 lake = texture2D(tLake, (at / 8. + .5) / (uOuter / 8. + 1.)).rg;
+	// Above 0 on a lake, the lake's level, and above 0 on land
+	vec3 lake = texture2D(tLake, (at / 8. + .5) / (uOuter / 8. + 1.)).rgb;
 	float calm = smoothstep(.01, .22, bank) * smoothstep(-.01, .03, h) * smoothstep(0., -.12, lake.x);
 	float ridge = 0.;
 	vec2 bent = slope;
 	float strength = 1.;
+	// Some slopes are cut deep and others hardly at all
+	float worn = .35 + .8 * smoothstep(-.25, .45, regional(at) + .8 * layered(at, 1, 2, 0.));
 	for (int k = 0; k < 7; k++) {
 		float wave = exp2(1. - float(k));
 		float km = wave * KM;
@@ -93,7 +96,7 @@ void main() {
 			}
 		sum /= total;
 		sum /= max(length(sum), .35);
-		float height = km * .115 * smoothstep(.06, .55, steep) * min(steep, 1.) * calm * strength;
+		float height = km * .05 * worn * smoothstep(.06, .55, steep) * min(steep, 1.) * calm * strength;
 		h += height * (sum.x - .35);
 		bent -= aside * sum.y * height * 6.6 / km;
 		ridge += sum.x * exp2(-float(k) * .6) * smoothstep(.05, .4, steep) * calm;
@@ -111,12 +114,15 @@ void main() {
 		km /= 2.236;
 		rough *= .5;
 	}
-	// Rough ground beside a river near sea level is still land
-	if (base.x > 0. && (bank < .23 || base.x > .003)) h = max(h, .0004);
+	// Only the shore itself lets the sea in, so low ground further inland stays dry
+	if (lake.z > .12) {
+		h = max(h, .0006);
+		base.x = max(base.x, .0006);
+	}
 	// A river lies in the floor the carving left it, with a low bank
 	float depth = -h;
 	if (lake.x > 0. && lake.y > base.x) depth = lake.y - h;
-	else if (bank < .03 && base.x > -.004) {
+	else if (bank < .03 && base.x > .0002) {
 		h = mix(max(h, base.x + .0004 + bank * .03), base.x, bank < 0. ? 1. : 0.);
 		depth = bank < 0. ? .0015 + min(.006, -bank * .05) : -bank * .05;
 		h -= max(depth, 0.);
@@ -158,7 +164,7 @@ void main() {
 	float lit = 1., km = texel * 1.5;
 	for (int k = 0; k < 80; k++) {
 		float over = h + km * climb - surfaceAt(at + step_ * km);
-		lit = min(lit, .5 + .5 * clamp(over / (km * .012 + 1e-5), -1., 1.));
+		lit = min(lit, .5 + .5 * clamp(over / (km * .035 + 1e-5), -1., 1.));
 		if (lit < .01 || h + km * climb > 9.) break;
 		km = km * 1.06 + texel * .6;
 	}

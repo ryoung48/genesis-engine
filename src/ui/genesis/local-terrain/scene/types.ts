@@ -28,5 +28,5 @@ export interface DataTextureParams {
 	data: Float32Array
 	side: number
 	// Numbers held at each point
-	numbers: 1 | 2 | 4
+	numbers: 1 | 4
 }
