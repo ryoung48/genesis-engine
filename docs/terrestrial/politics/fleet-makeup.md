@@ -22,6 +22,19 @@ All the army's [signals](army-makeup.md#causes), and:
 | Fleet size | Small from 30 ships down to 3, large from 30 up to 300 |
 | Stronger rival | The largest fleet of a neighbor by land or across a strait, full at 16 times the realm's own |
 
+## Shipbuilding styles
+
+Before gun ships that sail every ocean replace them, most hulls belong to one of four styles. A realm builds in the style its coast and people score highest for, so its fleet looks like one people's ships. Kinds that every shipyard builds, such as guard boats, round ships, fire ships and everything from the frigate on, have no style.
+
+| Style | Base | What calls for it |
+| --- | --: | --- |
+| Galleys | 0.35 | Narrow seas 0.4, towns 0.25, republics 0.15 |
+| Overlapping planks | 0.1 | Cold coasts 1.3, woods 0.45, open sea 0.25 |
+| Flat bottoms | 0.35 | Rivers 0.9, marsh 0.6, farmers 0.2, bureaucracy 0.6, paddy farming and water works 0.8 each, irrigation and intensive farming 0.5 each, scholar officials 0.6, scattered peoples 0.4 |
+| Outriggers | 0.05 | Warm coasts 0.4, jungle 0.5, open sea 0.4, islands 0.4, seafaring traditions 0.3 to 0.5 each |
+
+Fleets of more than 30 ships also take in ships of the second-best style, at up to 15% of their usual weight in a fleet of 300. The scores are design values, set so that no style leads everywhere. A realm that conquers a different coast can change its style.
+
 ## The five groups
 
 | TL | 1 | 1.5 | 2 | 2.5 | 2.85 | 3.15 | 3.5 | 4.1 | 4.4 | 4.7 | 5 | 5.6 | 6.1 | 6.5 | 7 | 7.8 |
@@ -71,24 +84,38 @@ Each kind has a window of tech levels in which it appears, is in full use, fades
 
 | Kind | Ships | What calls for them |
 | --- | --- | --- |
-| Battle line under oars | Oared war boats, fifty-oared galleys, biremes, triremes, quinqueremes, dromons, longships, outrigger warships, war galleys, galleasses | Narrow seas; republics and egalitarian peoples for triremes, wealth and size for quinqueremes, cold coasts and seafarers for longships, warm coasts and jungle for outriggers |
-| Battle line under sail | Cogs, war junks, carracks, galleons, ships of the line | Open sea; warm coasts, trade and paddy farming for junks |
-| River and fortress ships | Tower ships, covered assault ships, paddle-wheel ships | Rivers, marsh, bureaucracy, engineers and castle builders |
+| Battle line, every shipyard | Oared war boats, large ocean ships, galleons, ships of the line | Few of the oared war boats where galleys are built |
+| Battle line, galleys | Fifty-oared, two-banked, three-banked, heavy war, large war and war galleys, gun galleys | Republics and egalitarian peoples for three banks, wealth and size for heavy galleys |
+| Battle line, overlapping planks | Planked sailing warships, shallow warships, high-sided warships | Seafarers and coastal warriors for shallow warships, open sea for high-sided ones |
+| Battle line, flat bottoms | Decked war boats, tower ships, covered assault ships, paddle-wheel ships, flat-bottomed warships | Rivers, bureaucracy, engineers and castle builders |
+| Battle line, outriggers | Outrigger warships | Coastal warriors |
 | Battle line under steam | Steam ships of the line, ironclads, coastal defense ships, battleships, battlecruisers | Small or outmatched realms for coastal defense ships |
-| Cruisers and scouts | Scout boats, thirty-oared and light galleys, raiding ships, galliots, balingers, caravels, pinnaces, xebecs, frigates, sloops of war, corvettes, steam frigates and sloops, protected, armored, light, heavy and missile cruisers | Narrow seas for galliots and xebecs, open sea for balingers and caravels, pirates and raiders for raiding ships |
+| Cruisers and scouts | Scout boats, thirty-oared, light and small war galleys, raiding ships, oared sailing barges, light ocean ships, pinnaces, fast sailing raiders, frigates, sloops of war, corvettes, steam frigates and sloops, protected, armored, light, heavy and missile cruisers | Narrow seas for small galleys, open sea for light ocean ships, pirates and raiders for raiding ships |
 | Escorts | Torpedo gunboats, destroyers, destroyer escorts, escort corvettes, missile destroyers, frigates, corvettes | Size and wealth for missile destroyers, small fleets and narrow seas for corvettes |
 | Coastal craft | Guard, river and patrol boats, oared barges, fire ships, gunboats, cutters, brigs, schooners, bomb vessels, floating batteries, monitors, torpedo boats, river gunboats, minelayers, minesweepers, minehunters, motor torpedo boats, submarine chasers, missile boats, ocean patrol ships, uncrewed boats | Rivers and marsh; stronger rivals; fortress builders for floating batteries |
 | Submarines and carriers | Coastal, ocean, diesel, nuclear attack and ballistic missile submarines; seaplane, aircraft, escort and helicopter carriers | Large realms for nuclear submarines and aircraft carriers |
-| Ship levies | Oared war boats, fishing boats, outrigger boats, longships, galleys, trading ships, cogs, barges, gunboats, coasters | The coast and its people |
-| Hired ships | Round ships, galleys, junks, cogs, hulks, carracks, armed merchant ships, company ships, privateers, pirate ships, chartered steamers, armed merchant cruisers, armed trawlers, chartered cargo ships and tankers | War and piracy for privateers, chartered companies for company ships |
+| Ship levies | Oared war boats, fishing boats, outrigger boats, shallow warships, galleys, trading ships, high-sided traders, barges, gunboats, coasters | The coast and its people |
+| Hired ships | Round ships, galleys, flat-bottomed and high-sided traders, heavy cargo ships, large ocean ships, armed merchant ships, company ships, privateers, pirate ships, chartered steamers, armed merchant cruisers, armed trawlers, chartered cargo ships and tankers | War and piracy for privateers, chartered companies for company ships |
 | Tribal boats | War canoes, raiding, sewn-plank, fishing, skin and reed boats, outrigger, double-hulled and river canoes, swivel-gun boats | Woods, snow, marsh, warm coasts, rivers |
 | Support ships | Troop and horse transports, supply ships, dispatch boats, state barges and yachts, sacred ships, hospital, survey, training and repair ships, colliers, tugs, icebreakers, submarine tenders, oilers, landing ships, amphibious assault ships | Horses, courts, sea worship, charity, learning, icy coasts |
 
-No ship is named after a people or place on Earth; `fleet-makeup.smoke.test.ts` checks the list against the best-known such names. Words that name a build are kept even where they come from one language, such as trireme, dromon, junk and xebec.
+Names are plain descriptions. No ship is named after a people or place on Earth, and types that belong to one region go by what they are; `fleet-makeup.smoke.test.ts` checks both. The catalog's keys keep the real type:
+
+| Shown | Real type |
+| --- | --- |
+| Two-banked, three-banked and heavy war galleys | Bireme, trireme, quinquereme |
+| Large war galleys | Dromon |
+| Small war galleys, gun galleys | Galliot, galleass |
+| Fast sailing raiders | Xebec |
+| Shallow warships | Longship |
+| High-sided warships and traders | Cog |
+| Heavy cargo ships, oared sailing barges | Hulk, balinger |
+| Flat-bottomed warships and traders | Junk |
+| Large and light ocean ships | Carrack, caravel |
 
 ## How alike fleets are
 
-Measured on 825 fleets in 16 worlds (four seeds, starting tech levels from 1.47 to 7.8). Two fleets of one world and date share 16 to 41% of their ships by kind, 26 to 53% where they are neighbors. In almost every world at most 1 pair in 30 lists the same fleet, and those are mostly fleets of one or two ships.
+Measured on 825 fleets in 16 worlds (four seeds, starting tech levels from 1.47 to 7.8). Two fleets of one world and date share 16 to 41% of their ships by kind, 21 to 53% where they are neighbors. In almost every world at most 1 pair in 30 lists the same fleet, and those are mostly fleets of one or two ships.
 
 ## Limits
 

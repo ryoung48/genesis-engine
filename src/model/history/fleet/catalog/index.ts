@@ -1,14 +1,11 @@
 import type {
 	FleetArm,
+	FleetCatalog,
 	FleetService,
 	ShipEntry,
 } from "@/model/history/fleet/catalog/types"
 import { FORCE } from "@/model/history/force"
-import type {
-	ArmEntry,
-	ForceCatalog,
-	ServiceEntry,
-} from "@/model/history/force/types"
+import type { ArmEntry, ServiceEntry } from "@/model/history/force/types"
 
 const FOREVER = Number.POSITIVE_INFINITY
 
@@ -210,8 +207,9 @@ const arms: readonly ArmEntry<FleetArm>[] = [
 	},
 ]
 
-const DEFAULTS: Pick<ShipEntry, "base" | "drivers" | "needs"> = {
+const DEFAULTS: Pick<ShipEntry, "base" | "drivers" | "needs" | "style"> = {
 	base: 0,
+	style: null,
 	drivers: {},
 	needs: {},
 }
@@ -236,13 +234,15 @@ const units: readonly ShipEntry[] = [
 		...LINE,
 		key: "war_boats",
 		name: "Oared war boats",
-		window: [0, 0, 1.6, 2.1],
+		window: [0, 0, 2.6, 3.1],
 		base: 1,
+		drivers: { "style:galley": -0.8 },
 	},
 	{
 		...LINE,
 		key: "fifty_oared_galleys",
 		name: "Fifty-oared galleys",
+		style: "galley",
 		window: [1.5, 1.8, 2.15, 2.4],
 		base: 0.8,
 		drivers: { "sea:narrow": 0.3 },
@@ -250,7 +250,8 @@ const units: readonly ShipEntry[] = [
 	{
 		...LINE,
 		key: "biremes",
-		name: "Biremes",
+		name: "Two-banked galleys",
+		style: "galley",
 		window: [1.9, 2.05, 2.5, 3],
 		base: 0.6,
 		drivers: { "sea:river": 0.3, "realm:poor": 0.4 },
@@ -258,7 +259,8 @@ const units: readonly ShipEntry[] = [
 	{
 		...LINE,
 		key: "triremes",
-		name: "Triremes",
+		name: "Three-banked galleys",
+		style: "galley",
 		window: [2.05, 2.25, 2.6, 2.95],
 		base: 0.9,
 		drivers: {
@@ -271,7 +273,8 @@ const units: readonly ShipEntry[] = [
 	{
 		...LINE,
 		key: "quinqueremes",
-		name: "Quinqueremes",
+		name: "Heavy war galleys",
+		style: "galley",
 		window: [2.2, 2.4, 2.6, 2.85],
 		base: 0.1,
 		drivers: {
@@ -285,7 +288,9 @@ const units: readonly ShipEntry[] = [
 		...LINE,
 		key: "tower_ships",
 		name: "Tower ships",
+		style: "junk",
 		window: [2.2, 2.4, 4.1, 4.5],
+		base: 0.4,
 		drivers: {
 			"sea:river": 0.6,
 			"land:marsh": 0.6,
@@ -298,9 +303,29 @@ const units: readonly ShipEntry[] = [
 	},
 	{
 		...LINE,
+		key: "planked_sailing_warships",
+		name: "Planked sailing warships",
+		style: "clinker",
+		window: [1.7, 2.05, 2.7, 3.1],
+		base: 0.9,
+		drivers: { "land:woods": 0.3 },
+	},
+	{
+		...LINE,
+		key: "decked_war_boats",
+		name: "Decked war boats",
+		style: "junk",
+		window: [1.7, 2, 2.4, 2.9],
+		base: 0.8,
+		drivers: { "sea:river": 0.3 },
+	},
+	{
+		...LINE,
 		key: "covered_assault_ships",
 		name: "Covered assault ships",
+		style: "junk",
 		window: [2.4, 2.7, 4, 4.5],
+		base: 0.35,
 		drivers: {
 			"tradition:stalwart_defenders": 1,
 			"tradition:formation_fighting": 0.8,
@@ -313,7 +338,8 @@ const units: readonly ShipEntry[] = [
 	{
 		...LINE,
 		key: "dromons",
-		name: "Dromons",
+		name: "Large war galleys",
+		style: "galley",
 		window: [2.55, 2.8, 3.2, 3.5],
 		base: 0.5,
 		drivers: {
@@ -325,9 +351,10 @@ const units: readonly ShipEntry[] = [
 	{
 		...LINE,
 		key: "longships",
-		name: "Longships",
+		name: "Shallow warships",
+		style: "clinker",
 		window: [2.5, 2.8, 3.3, 3.7],
-		base: 0.2,
+		base: 1,
 		drivers: {
 			"sea:cold": 0.9,
 			"land:woods": 0.3,
@@ -341,21 +368,18 @@ const units: readonly ShipEntry[] = [
 		...LINE,
 		key: "outrigger_warships",
 		name: "Outrigger warships",
+		style: "outrigger",
 		window: [1.8, 2.1, 4.4, 5],
-		drivers: {
-			"sea:warm": 0.5,
-			"land:jungle": 0.5,
-			"tradition:coastal_warriors": 0.8,
-			"tradition:maritime_way_of_life": 0.5,
-		},
-		needs: { "sea:warm": 0.1 },
+		base: 1,
+		drivers: { "tradition:coastal_warriors": 0.5 },
 	},
 	{
 		...LINE,
 		key: "war_galleys",
 		name: "War galleys",
+		style: "galley",
 		window: [3, 3.3, 4.5, 5.1],
-		base: 0.3,
+		base: 1,
 		drivers: {
 			"sea:narrow": 1.1,
 			"sea:warm": 0.2,
@@ -366,9 +390,10 @@ const units: readonly ShipEntry[] = [
 	{
 		...LINE,
 		key: "war_cogs",
-		name: "Cogs",
+		name: "High-sided warships",
+		style: "clinker",
 		window: [3.05, 3.3, 3.9, 4.2],
-		base: 0.3,
+		base: 1,
 		drivers: {
 			"sea:open": 0.7,
 			"sea:cold": 0.3,
@@ -380,7 +405,9 @@ const units: readonly ShipEntry[] = [
 		...LINE,
 		key: "paddle_wheel_ships",
 		name: "Paddle-wheel ships",
+		style: "junk",
 		window: [2.95, 3.15, 3.9, 4.5],
+		base: 0.15,
 		drivers: {
 			"sea:river": 0.4,
 			"ethos:bureaucratic": 0.6,
@@ -393,9 +420,10 @@ const units: readonly ShipEntry[] = [
 	{
 		...LINE,
 		key: "war_junks",
-		name: "War junks",
+		name: "Flat-bottomed warships",
+		style: "junk",
 		window: [2.9, 3.3, 4.6, 5.2],
-		base: 0.15,
+		base: 1,
 		drivers: {
 			"sea:warm": 0.4,
 			"realm:large": 0.3,
@@ -407,15 +435,22 @@ const units: readonly ShipEntry[] = [
 	{
 		...LINE,
 		key: "war_carracks",
-		name: "Carracks",
+		name: "Large ocean ships",
 		window: [3.7, 4, 4.35, 4.6],
 		base: 0.5,
-		drivers: { "sea:open": 0.5, "realm:rich": 0.5, "ethos:courtly": 0.3 },
+		drivers: {
+			"sea:open": 0.5,
+			"realm:rich": 0.5,
+			"ethos:courtly": 0.3,
+			"style:junk": -0.4,
+			"style:outrigger": -0.3,
+		},
 	},
 	{
 		...LINE,
 		key: "galleasses",
-		name: "Galleasses",
+		name: "Gun galleys",
+		style: "galley",
 		window: [4.2, 4.35, 4.6, 4.85],
 		drivers: { "sea:narrow": 0.6, "realm:rich": 0.3, "family:republic": 0.3 },
 	},
@@ -490,13 +525,15 @@ const units: readonly ShipEntry[] = [
 		...CRUISER,
 		key: "scout_boats",
 		name: "Scout boats",
-		window: [1.2, 1.5, 2.3, 2.7],
+		window: [1.2, 1.5, 4, 4.5],
 		base: 1,
+		drivers: { "style:galley": -0.75, "style:clinker": -0.5 },
 	},
 	{
 		...CRUISER,
 		key: "thirty_oared_galleys",
 		name: "Thirty-oared galleys",
+		style: "galley",
 		window: [1.7, 2, 2.7, 3],
 		base: 0.5,
 		drivers: { "sea:narrow": 0.3 },
@@ -505,6 +542,7 @@ const units: readonly ShipEntry[] = [
 		...CRUISER,
 		key: "light_galleys",
 		name: "Light galleys",
+		style: "galley",
 		window: [2.4, 2.6, 3.5, 4.2],
 		base: 0.6,
 		drivers: { "sea:narrow": 0.5 },
@@ -527,15 +565,17 @@ const units: readonly ShipEntry[] = [
 	{
 		...CRUISER,
 		key: "galliots",
-		name: "Galliots",
+		name: "Small war galleys",
+		style: "galley",
 		window: [3.4, 3.8, 4.7, 5.1],
-		base: 0.15,
+		base: 0.6,
 		drivers: { "sea:narrow": 0.8, "sea:warm": 0.2 },
 	},
 	{
 		...CRUISER,
 		key: "balingers",
-		name: "Balingers",
+		name: "Oared sailing barges",
+		style: "clinker",
 		window: [3.3, 3.5, 4, 4.3],
 		base: 0.3,
 		drivers: { "sea:open": 0.6, "sea:cold": 0.3 },
@@ -543,7 +583,7 @@ const units: readonly ShipEntry[] = [
 	{
 		...CRUISER,
 		key: "caravels",
-		name: "Caravels",
+		name: "Light ocean ships",
 		window: [3.75, 3.95, 4.35, 4.6],
 		base: 0.3,
 		drivers: {
@@ -551,6 +591,8 @@ const units: readonly ShipEntry[] = [
 			"tradition:seafaring": 0.6,
 			"tradition:maritime_mercantilism": 0.5,
 			"family:colonial": 0.5,
+			"style:junk": -0.4,
+			"style:outrigger": -0.3,
 		},
 	},
 	{
@@ -563,7 +605,8 @@ const units: readonly ShipEntry[] = [
 	{
 		...CRUISER,
 		key: "xebecs",
-		name: "Xebecs",
+		name: "Fast sailing raiders",
+		style: "galley",
 		window: [4.4, 4.7, 5.1, 5.3],
 		drivers: {
 			"sea:narrow": 0.6,
@@ -1031,16 +1074,17 @@ const units: readonly ShipEntry[] = [
 		...LEVY,
 		key: "levy_outriggers",
 		name: "Outrigger boats",
+		style: "outrigger",
 		window: [1.2, 1.6, 4.8, 5.4],
-		drivers: { "sea:warm": 0.6, "land:jungle": 0.4 },
-		needs: { "sea:warm": 0.1 },
+		base: 1,
 	},
 	{
 		...LEVY,
 		key: "levy_longships",
-		name: "Longships",
+		name: "Shallow warships",
+		style: "clinker",
 		window: [2.45, 2.75, 3.4, 3.8],
-		base: 0.3,
+		base: 1,
 		drivers: {
 			"sea:cold": 0.9,
 			"tradition:coastal_warriors": 1.2,
@@ -1053,8 +1097,9 @@ const units: readonly ShipEntry[] = [
 		...LEVY,
 		key: "levy_galleys",
 		name: "Galleys",
+		style: "galley",
 		window: [2.3, 2.6, 4.3, 4.7],
-		base: 0.1,
+		base: 0.7,
 		drivers: { "sea:narrow": 0.7, "land:urban": 0.4 },
 	},
 	{
@@ -1068,9 +1113,10 @@ const units: readonly ShipEntry[] = [
 	{
 		...LEVY,
 		key: "levy_cogs",
-		name: "Cogs",
+		name: "High-sided traders",
+		style: "clinker",
 		window: [3.05, 3.25, 3.9, 4.2],
-		base: 0.4,
+		base: 1,
 		drivers: { "sea:open": 0.5, "land:urban": 0.3 },
 	},
 	{
@@ -1100,23 +1146,26 @@ const units: readonly ShipEntry[] = [
 		...HIRED,
 		key: "hired_round_ships",
 		name: "Round ships",
-		window: [1, 1.6, 3.1, 3.5],
+		window: [1, 1.6, 3.9, 4.3],
 		base: 1,
+		drivers: { "style:clinker": -0.5 },
 	},
 	{
 		...HIRED,
 		key: "hired_galleys",
 		name: "Galleys",
+		style: "galley",
 		window: [2.2, 2.6, 4.4, 4.8],
-		base: 0.2,
+		base: 0.6,
 		drivers: { "sea:narrow": 0.7, "tradition:contract_warfare": 0.6 },
 	},
 	{
 		...HIRED,
 		key: "hired_junks",
-		name: "Junks",
+		name: "Flat-bottomed traders",
+		style: "junk",
 		window: [2.8, 3.2, 4.9, 5.4],
-		base: 0.1,
+		base: 1,
 		drivers: {
 			"sea:warm": 0.5,
 			"tradition:paddy_farmers": 0.6,
@@ -1126,7 +1175,8 @@ const units: readonly ShipEntry[] = [
 	{
 		...HIRED,
 		key: "hired_cogs",
-		name: "Cogs",
+		name: "High-sided traders",
+		style: "clinker",
 		window: [3.05, 3.3, 3.9, 4.2],
 		base: 0.5,
 		drivers: { "sea:open": 0.5, "sea:cold": 0.3 },
@@ -1134,7 +1184,8 @@ const units: readonly ShipEntry[] = [
 	{
 		...HIRED,
 		key: "hired_hulks",
-		name: "Hulks",
+		name: "Heavy cargo ships",
+		style: "clinker",
 		window: [3.2, 3.5, 4.3, 4.6],
 		base: 0.4,
 		drivers: { "sea:cold": 0.3, "tradition:brewing_culture": 0.4 },
@@ -1142,7 +1193,7 @@ const units: readonly ShipEntry[] = [
 	{
 		...HIRED,
 		key: "hired_carracks",
-		name: "Carracks",
+		name: "Large ocean ships",
 		window: [3.7, 4, 4.4, 4.6],
 		base: 0.5,
 		drivers: { "realm:rich": 0.4 },
@@ -1501,7 +1552,7 @@ const units: readonly ShipEntry[] = [
 	},
 ]
 
-export const FLEET_CATALOG: ForceCatalog<FleetService, FleetArm> = {
+export const FLEET_CATALOG: FleetCatalog = {
 	services,
 	arms,
 	units,

@@ -34,12 +34,15 @@ const REALM = [
 	"fleet:small",
 	"fleet:large",
 ]
+const STYLES = ["galley", "clinker", "junk", "outrigger"].map(
+	(style) => `style:${style}`,
+)
 const LEVELS = Array.from({ length: 79 }, (_, step) => step / 10)
 const STEAM = 5.1
 const LATE_SHIPS =
 	/steam|ironclad|battleship|destroyer|submarine|torpedo|missile|carrier|cruiser|tanker|oiler|mine|tug/i
 const EARTH_NAMES =
-	/liburn|viking|venetian|genoese|dutch|baltic|indiaman|chinese|turtle|trabaccolo|roman|greek|dreadnought|liberty|flower|barbary|nile/i
+	/liburn|viking|venetian|genoese|dutch|baltic|indiaman|chinese|turtle|trabaccolo|roman|greek|dreadnought|liberty|flower|barbary|nile|dromon|longship|junk|trireme|bireme|quinquereme|xebec|\bcogs?\b|carrack|caravel|galliot|galleass|balinger/i
 
 const everywhere = Object.fromEntries(PLACE.map((key) => [key, 0.6]))
 
@@ -62,11 +65,13 @@ function realm({ techLevel, family, signals }: FleetParams): ForceConditions {
 
 const realms = FAMILIES.flatMap((family) =>
 	LEVELS.flatMap((techLevel) =>
-		[{}, { "fleet:small": 1, "realm:poor": 1 }, everywhere].map((signals) => ({
-			techLevel,
-			family,
-			signals,
-		})),
+		[{}, { "fleet:small": 1, "realm:poor": 1 }, everywhere].flatMap((signals) =>
+			STYLES.map((style) => ({
+				techLevel,
+				family,
+				signals: { ...signals, [style]: 1 },
+			})),
+		),
 	),
 )
 
@@ -102,10 +107,28 @@ describe("fleet makeup", () => {
 		}
 	})
 
+	it("builds only the styles the realm knows", () => {
+		const styleOf = new Map(
+			FLEET_CATALOG.units.map(({ name, style }) => [name, style]),
+		)
+		for (const params of realms) {
+			const { services } = FLEET.compose({
+				conditions: realm(params),
+				ships: 300,
+			})
+			for (const { units } of services)
+				for (const { name } of units) {
+					const style = styleOf.get(name)
+					if (style) expect(params.signals).toHaveProperty([`style:${style}`])
+				}
+		}
+	})
+
 	it("reads only signals a realm can show", () => {
 		const known = new Set([
 			...PLACE,
 			...REALM,
+			...STYLES,
 			...FAMILIES.map((key) => `family:${key}`),
 			...Object.keys(GOVERNMENT_CATALOG.entries).map(
 				(key) => `government:${key}`,
@@ -126,7 +149,7 @@ describe("fleet makeup", () => {
 		expect([...new Set(read.filter((key) => !known.has(key)))]).toEqual([])
 	})
 
-	it("names no ship after a people or place on Earth", () => {
+	it("names no ship after a people, a place or one region's own type", () => {
 		expect(
 			FLEET_CATALOG.units.filter(({ name }) => EARTH_NAMES.test(name)),
 		).toEqual([])
