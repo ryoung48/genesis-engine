@@ -8,7 +8,7 @@ The generated world's compact province index is canonical. Imported Earth polygo
 
 After active measurement/pathfinding handlers, `colorMode === "nations"` opens an owned province's owner nation from the selected historical frame. Unowned provinces fall back to their province page. Every other map mode opens the province page. Ocean/unassigned hits preserve the current page. Existing drag suppression and solar-system body picking remain separate.
 
-Province references in nation, organization and war pages open the same page. Locate focuses/highlights without navigating away. Back returns to the originating nation, otherwise planet details. All wiki selection is mutually exclusive, and changing generated worlds clears selection. Existing hover content is unchanged in this pass.
+Province references in nation, organization and war pages open the same page. Locate focuses/highlights without navigating away. On generated worlds, View local terrain opens the [view from above](../terrestrial/local-terrain.md#the-view-from-above) over the globe, and the page stays open beside it. Back returns to the originating nation, otherwise planet details. All wiki selection is mutually exclusive, and changing generated worlds clears selection. Existing hover content is unchanged in this pass.
 
 ## Contents and date
 

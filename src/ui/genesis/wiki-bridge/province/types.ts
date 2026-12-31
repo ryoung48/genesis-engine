@@ -1,4 +1,5 @@
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import type { TerrainPlace } from "@/ui/genesis/local-terrain/view/types"
 import type { UnitSystem } from "@/ui/genesis/shared/ui-format"
 import type { HistoryTimeline } from "@/ui/genesis/view/types"
 import type { ProvinceWikiData } from "@/ui/wiki/province/types"
@@ -12,6 +13,7 @@ export interface DescribeProvinceParams {
 	getProvinceName: (province: number) => string
 	onBack: () => void
 	onFocus: () => void
+	onOpenTerrain: (place: TerrainPlace) => void
 	onSelectNation: (id: number) => void
 	onSelectCulture: (id: number) => void
 	onSelectReligion: (id: number) => void

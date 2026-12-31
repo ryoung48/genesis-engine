@@ -81,6 +81,7 @@ The topic references describe the implemented rules. Mechanics covers pipeline p
 - [Ridge-only sluggish lid worlds](ridge-only-worlds.md): a tectonic type, with long-armed streaked plateaus, volcanic sea ridges and island chains, and no trenches or arcs
 - [World texture](world-texture.md): the layered noise that roughens the kinds of world without mature plates
 - [Rivers and lakes, terminal salt lakes and pans](rivers-and-lakes.md)
+- [Local terrain](local-terrain.md): the ground of one area at about 0.2 km, eroded from the globe on demand
 - [Rocks and soil](rocks-and-soil.md)
 - [Shoreline](shoreline.md)
 - [Seabed habitats](seabed-habitats.md)

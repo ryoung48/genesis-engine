@@ -1,5 +1,6 @@
 import { VEGETATION } from "@/model/climate/classification/vegetation"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
+import { VEC3 } from "@/model/shared/math/vec3"
 import type { StatEntry } from "@/ui/components/composites/EditableStatValue"
 import { getColor } from "@/ui/genesis/shared/colors"
 import { climateZoneColor } from "@/ui/genesis/shared/colors/misc"
@@ -171,12 +172,13 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 				})
 		}
 	}
+	const title =
+		world.provinces.names?.[province] ??
+		(index === null ? null : history.state?.provinceMeta[index]?.name) ??
+		input.getProvinceName(province)
 	return {
 		province,
-		title:
-			world.provinces.names?.[province] ??
-			(index === null ? null : history.state?.provinceMeta[index]?.name) ??
-			input.getProvinceName(province),
+		title,
 		planetTitle: input.planetName,
 		sourceId: world.provinces.realIds?.[province] ?? null,
 		stats,
@@ -188,6 +190,13 @@ function describe(input: DescribeProvinceParams): ProvinceDescription {
 		societyAvailable: !!frame && index !== null,
 		onBack: input.onBack,
 		onFocus: input.onFocus,
+		onOpenTerrain: world.isEarthImport
+			? null
+			: () =>
+					input.onOpenTerrain({
+						name: title,
+						center: VEC3.unit(VEC3.at({ xyz, cell: region })),
+					}),
 		onSelectNation: input.onSelectNation,
 		economy: PROVINCE_ECONOMY.describe({
 			world,
