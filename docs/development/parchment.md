@@ -23,13 +23,18 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   centre for a capital, each standing over a small circle that marks the spot.
   Each is drawn again for every size in `sizesPx`, so its lines stay crisp, and
   below `towersFromPx` only the circle is left.
-- **Architecture** (`SETTLEMENT_STYLES`): towns are built in one of 16 styles,
+- **Architecture** (`SETTLEMENT_STYLES`): towns are built in one of 20 styles,
   chosen by the heritage of the province's culture. Earth's heritages are listed
   by style. On generated worlds, neighbouring heritages share a style
-  (`building-regions`), unless the climate rules it out. A style has its own
+  (`building-regions`), unless the climate rules it out. Andean building
+  is likelier the more of a homeland is mountain or plateau
+  (`STYLE_AFFINITY.footing`). Snow houses stand only in polar country, where only
+  styles at home on the ice are used. A style has its own
   houses, shrine, temple, palace, tower, wall towers and gates
   (`settlement-sprawl/glyphs`) and its own mark when zoomed out
   (`settlement-icons/architecture`). Five styles wall their towns with logs.
+  Four styles (pueblo, desert tower house, Andean and arctic) keep all
+  their town drawings together in `glyphs/harsh-lands`.
   Drawings are added to the shared picture when a town first needs them.
 - **Walls** (`uiParchment.walls`): towns of 12,000 people and capitals of 5,000
   have them, until the world's leaders reach tech level 5.4. The mark gains a
@@ -42,11 +47,34 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   keep the wall of an older, smaller town inside the new one. Plans are laid in
   the view's own frame, so towns are not pulled wide near the poles of the flat
   map.
+- **Town shapes** (`layout/form`): the land is asked first, and then the style
+  of the town. Each town keeps its shape while its site and size allow it.
+  - *River loop:* water closes in at least 62% of the ground around the town,
+    so only the neck is walled.
+  - *Twin:* a river narrow enough to bridge has room on its far bank. Each bank
+    has its own outline (`Plan.quarters`), walls, market and roads, and one
+    bridge joins them. Six in ten such towns are twins.
+  - *Grid:* planned towns have a square wall, a gate in each side and even
+    blocks (`layout/lanes`). Styles differ in how often they plan, from 85% of
+    pagoda towns to none of six styles.
+  - *Hilltop:* on rough ground, a citadel with the castle or temple stands on a
+    height shaded with pen strokes, on a lower step in large towns
+    (`layout/hill`). Streets go round it to a market at its foot.
+  - All others grow round, as do the towns whose special shape finds no room.
 - **Landmarks** (`layout/landmarks`): a capital has a keep and the largest
   cities a cathedral. Market halls, belfries and parish churches differ from
   town to town. Each keeps its own grounds, with a court in front and no houses
   half hidden behind it. A keep or cathedral in a walled town has a street to
   its door. Large buildings use a finer pen, so their lines match the houses.
+  The market is an open square with stalls around a well. Some larger towns have
+  an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
+  style.
+- **Aqueducts** (`layout/monuments`): some larger towns of five styles bring
+  water from the highest ground that a straight run of arches can reach.
+- **Wonders** (`settlement-sprawl/wonders`): a world has at most one each of a
+  great pyramid, colossus, great lighthouse, hanging gardens, giant statue,
+  stone circle and great tower. They go by lot to towns of a fitting style,
+  with better odds for larger ones. Earth's stand near their real places.
 - **Country** (`layout/country`): farms with patches of ploughed strips, stubble
   and orchard lie around each town, with windmills, water mills on the river
   bank, and now and then an abbey. A smaller town leaves out whatever would
@@ -70,6 +98,18 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   the harbour, small boat at the jetties and harbour light: a longship, junk,
   dhow, reed boat and so on. Jetties are of planks, of stone, or narrow ones on
   posts, and like walls of logs they are a `WayCraft` of the town's style.
+- **Merchant ships** (`MERCHANT_SHIPS`): large sailing ships travel the sea
+  routes, one drawing for each of the 20 styles (`merchant-ships/glyphs`). A ship
+  has the style of a port at either end of a route that passes there. Ships are
+  placed on the routes as drawn, and each keeps the distance at which it has
+  room, so more appear as the view comes closer. They keep clear of the coast
+  and are left out where they would touch a town. The imported Earth has no sea
+  routes, so it has no ships. They look the same at every tech level.
+- **River barges** (`SPRAWL_BARGES`): each city (`cityFrom`) may have one barge on
+  a river just outside it, drawn in the city's own style (`glyphs/barges`). It
+  goes where the water holds its whole hull, clear of towns, roads, bridges and
+  other barges, and its bow points downstream. A city without such water has
+  none. Sizes and distances are in `uiParchment.sprawl.barges`.
 - **Drawing** (`SPRAWL_MARKS`): houses, towers, walls, roads and bridges are
   flat pieces in one instanced mesh for each tile of ground, sorted from the top
   of the view down. A near wall shows its outer face, a far one its inner face.

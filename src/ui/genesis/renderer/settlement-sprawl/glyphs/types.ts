@@ -57,7 +57,22 @@ export interface TileParams {
 	kind: HouseKind
 }
 
+export interface PenParams {
+	glyph: Glyph
+	/** Against the width that the drawing was made with. */
+	pen: number
+}
+
 export interface Sheet {
 	context: CanvasRenderingContext2D
 	texture: THREE.CanvasTexture
+}
+
+/** All that a style builds and sails, for styles kept in a file of their own. */
+export interface StyleGlyphs {
+	homes: HomeGlyphs
+	landmarks: LandmarkGlyphs
+	ramparts: RampartGlyphs
+	harbour: HarbourGlyphs
+	barge: Glyph
 }

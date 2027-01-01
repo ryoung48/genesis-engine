@@ -3,19 +3,32 @@ import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
+	TownGround,
 	TownLayout,
+	TownSite,
 	WayKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { SPRAWL_ROADS } from "@/ui/genesis/renderer/settlement-sprawl/roads"
 import type { PaveParams } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
+import { WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/wonders"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
-const town = {
+interface ShapedParams {
+	form: TownLayout["form"]
+	ground: TownGround
+	style: SettlementStyle
+}
+
+const HOUSE = 0.0012
+const town: TownSite = {
 	at: [1, 0, 0] as Vec3,
 	pole: [0, 0, 1] as Vec3,
 	stretch: 1,
 	population: 20_000,
 	isCapital: true,
 	walled: false,
+	style: "gabled",
+	wonder: null,
 	seed: 4,
 }
 const land = { dry: true, heightAt: () => 0 }
@@ -178,4 +191,122 @@ it("paves a road up to the towns on it, and shares bridges", () => {
 	const second = SPRAWL_ROADS.pave(params)
 	expect(second.filter(({ kind }) => kind === "bridge")).toHaveLength(0)
 	expect(second).toHaveLength(first.length + 1)
+})
+
+/** A river that bends round the town on all sides but the south. */
+const bend = {
+	dry: false,
+	heightAt: (at: Vec3) => {
+		const away = Math.hypot(at[1], at[2]) / HOUSE
+		return away > 4 && away < 6 && at[2] > -1.5 * HOUSE ? null : 0
+	},
+}
+const rough = {
+	dry: true,
+	heightAt: (at: Vec3) => (at[2] > 0 ? 0.3 : 0),
+}
+const large = { ...town, population: 90_000, walled: true }
+/** The first town of a run of seeds that takes a shape. */
+function shaped({ form, ground, style }: ShapedParams): TownLayout {
+	for (let seed = 0; seed < 40; seed++) {
+		const laid = SPRAWL_LAYOUT.layout({
+			town: { ...large, seed, style },
+			ground,
+			roads: [east],
+		})
+		if (laid.form === form) return laid
+	}
+	throw new Error(`no ${form} town`)
+}
+
+it("lays out planned towns on even streets inside a square wall", () => {
+	const laid = shaped({ form: "grid", ground: land, style: "pagoda" })
+	expect(ways(laid, "lane").length).toBeGreaterThan(3)
+	// Every side runs across or up the view, give or take the turn of the plan.
+	for (const { from, to } of ways(laid, "wall", "farWall")) {
+		const run = [to.at[1] - from.at[1], to.at[2] - from.at[2]].map(Math.abs)
+		expect(Math.min(...run) / Math.max(...run)).toBeLessThan(0.3)
+	}
+	expect(laid.houses.length).toBeGreaterThan(40)
+})
+
+it("builds both banks of a river, with a bridge between them", () => {
+	const laid = shaped({ form: "twin", ground: river, style: "gabled" })
+	expect(ways(laid, "bridge").length).toBeGreaterThan(0)
+	const homes = laid.houses.filter(
+		({ kind, outlying }) => !outlying && kind === "gable",
+	)
+	expect(homes.some(({ at }) => at[1] < SHORE)).toBe(true)
+	expect(homes.some(({ at }) => at[1] > SHORE + 0.0008)).toBe(true)
+	// The road on the far side starts again at the far half's own gate.
+	expect(laid.roadEnds.map(({ out }) => out).sort()).toEqual([-1, 1])
+})
+
+it("settles in the bend of a river and walls only the neck", () => {
+	const laid = shaped({ form: "loop", ground: bend, style: "gabled" })
+	expect(ways(laid, "quay").length).toBeGreaterThan(
+		ways(laid, "wall", "farWall").length,
+	)
+})
+
+it("crowns rough ground with a citadel that no house stands in front of", () => {
+	const laid = shaped({ form: "hill", ground: rough, style: "gabled" })
+	expect(ways(laid, "slope").length).toBeGreaterThan(10)
+	expect(ways(laid, "steps")).toHaveLength(1)
+	expect(laid.houses.filter(({ kind }) => kind === "keep")).toHaveLength(1)
+	const [steps] = ways(laid, "steps")
+	const blocking = laid.houses.filter(
+		({ at, kind }) =>
+			kind === "gable" &&
+			Math.abs(at[1] - steps.from.at[1]) < 0.5 * HOUSE &&
+			at[2] > steps.from.at[2] &&
+			at[2] < steps.to.at[2],
+	)
+	expect(blocking).toHaveLength(0)
+})
+
+it("brings water to some cities on arches that end outside them", () => {
+	const laid = Array.from({ length: 12 }, (_, seed) =>
+		SPRAWL_LAYOUT.layout({
+			town: { ...large, seed, style: "mediterranean" },
+			ground: land,
+			roads: [],
+		}),
+	).find((laid) => ways(laid, "aqueduct").length)
+	if (!laid) throw new Error("no aqueduct")
+	expect(laid.houses.filter(({ kind }) => kind === "cistern")).toHaveLength(1)
+	const end = ways(laid, "aqueduct").at(-1)!.to.at
+	expect(laid.covers({ at: end, margin: 0 })).toBe(false)
+	expect(
+		laid.outliers.some(
+			({ at, reach }) => Math.hypot(at[1] - end[1], at[2] - end[2]) < reach,
+		),
+	).toBe(true)
+})
+
+it("gives each wonder to one town at most, and draws it there", () => {
+	const towns = Array.from({ length: 60 }, (_, id) => ({
+		id,
+		at: east.points[id],
+		population: 1000 * id,
+		style: id % 2 ? ("domed" as const) : ("gabled" as const),
+	}))
+	const given = WONDERS.assign({
+		towns,
+		earth: false,
+		wet: ({ id }) => id % 4 < 2,
+	})
+	expect(given).toEqual(
+		WONDERS.assign({ towns, earth: false, wet: ({ id }) => id % 4 < 2 }),
+	)
+	expect(new Set(given.values()).size).toBe(given.size)
+	expect([...given.values()]).toContain("greatLight")
+	for (const wonder of ["greatPyramid", "gardens"] as const)
+		expect(
+			SPRAWL_LAYOUT.layout({
+				town: { ...large, wonder },
+				ground: land,
+				roads: [],
+			}).houses.filter(({ kind }) => kind === wonder),
+		).toHaveLength(1)
 })

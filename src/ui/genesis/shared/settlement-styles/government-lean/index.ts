@@ -18,7 +18,11 @@ const RULES: readonly LeanRule[] = [
 	{ custom: "herding", styles: ["yurt"], chance: 1 },
 	{ custom: "theocracy", styles: ["domed", "tibetan"], chance: 0.75 },
 	{ custom: "republic", styles: ["mediterranean"], chance: 0.75 },
-	{ custom: "tribal", styles: ["yurt", "lodge", "thatched"], chance: 0.6 },
+	{
+		custom: "tribal",
+		styles: ["yurt", "lodge", "thatched", "arctic", "pueblo"],
+		chance: 0.6,
+	},
 ]
 const ROLL_SALT = 5_309
 const PICK_SALT = 2_087
@@ -87,7 +91,7 @@ function apply({
 		for (const { custom, styles: favoured, chance } of RULES) {
 			if (roll >= chance * share({ custom, tally: tallies[heritage] })) continue
 			const fitting = favoured.filter(
-				(other) => STYLE_AFFINITY.fit({ style: other, climate }) === 1,
+				(other) => STYLE_AFFINITY.fit({ style: other, climate }) >= 1,
 			)
 			if (!fitting.length) continue
 			if (fitting.includes(style)) return style

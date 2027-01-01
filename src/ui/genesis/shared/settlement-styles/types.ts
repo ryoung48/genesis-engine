@@ -18,6 +18,10 @@ export type SettlementStyle =
 	| "japanese"
 	| "tibetan"
 	| "polynesian"
+	| "pueblo"
+	| "towerhouse"
+	| "andean"
+	| "arctic"
 
 export type StyleClimate =
 	| "rainforest"

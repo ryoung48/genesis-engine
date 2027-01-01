@@ -1,21 +1,24 @@
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
+import { BARGE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/barges"
 import { GABLED_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/gabled"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { HOME_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/homes"
 import { LANDMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/landmarks"
+import { MONUMENT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/monuments"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
 import type {
 	Glyph,
+	PenParams,
 	Sheet,
 	TileParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 import type {
 	HarbourKind,
 	HouseKind,
-	LandKind,
+	MonumentKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
@@ -30,12 +33,16 @@ const COLUMNS = 16
 const MARGIN = 1
 const FITTED = 0.95
 
-const LAND_KINDS = Object.keys(GABLED_GLYPHS.glyphs) as LandKind[]
+const GABLED_KINDS = Object.keys(
+	GABLED_GLYPHS.glyphs,
+) as (keyof typeof GABLED_GLYPHS.glyphs)[]
 const KINDS: readonly HouseKind[] = [
-	...LAND_KINDS,
+	...GABLED_KINDS,
+	"arena",
 	"lighthouse",
 	"ship",
 	"skiff",
+	"barge",
 ]
 /** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
 const FINE_PEN = 0.68
@@ -46,22 +53,56 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 	"belfry",
 	"abbey",
 ])
-const finer = (glyph: Glyph): Glyph =>
-	glyph.map((part) => ({ ...part, width: part.width * FINE_PEN }))
+const withPen = ({ glyph, pen }: PenParams): Glyph =>
+	glyph.map((part) => ({ ...part, width: part.width * pen }))
+const finer = (glyph: Glyph): Glyph => withPen({ glyph, pen: FINE_PEN })
+/** What stands in a market or at a spring is drawn smaller than a house, and wonders twice as large. */
+const SMALL = { kinds: new Set<HouseKind>(["stall", "well"]), pen: 1.25 }
+const FINEST_PEN = 0.5
+
+const MONUMENTS = Object.fromEntries(
+	Object.entries(MONUMENT_GLYPHS.shared).map(([kind, glyph]) => [
+		kind,
+		withPen({
+			glyph,
+			pen: SMALL.kinds.has(kind as MonumentKind)
+				? SMALL.pen
+				: kind === "cistern"
+					? 1
+					: FINEST_PEN,
+		}),
+	]),
+) as typeof MONUMENT_GLYPHS.shared
+const ARENAS = new Map<Glyph, Glyph>()
+
+/** Styles that hold the same games share one drawing. */
+function arenaOf(look: SettlementStyle): Glyph {
+	const glyph = MONUMENT_GLYPHS.arenaOf(look)
+	const known = ARENAS.get(glyph) ?? finer(glyph)
+	ARENAS.set(glyph, known)
+	return known
+}
 
 function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
 	const { ship, skiff, beacon } = HARBOUR_GLYPHS.harbours[look]
-	return { ship, skiff, lighthouse: beacon }
+	return {
+		ship,
+		skiff,
+		lighthouse: beacon,
+		barge: BARGE_GLYPHS.barges[look],
+	}
 }
 
 const SHARED = {
 	...harbourOf("gabled"),
+	...MONUMENTS,
+	arena: arenaOf("gabled"),
 	...(Object.fromEntries(
-		LAND_KINDS.map((kind) => {
+		GABLED_KINDS.map((kind) => {
 			const glyph = PARTS.stacked(GABLED_GLYPHS.glyphs[kind])
 			return [kind, LARGE.has(kind) ? finer(glyph) : glyph]
 		}),
-	) as Record<LandKind, Glyph>),
+	) as Record<keyof typeof GABLED_GLYPHS.glyphs, Glyph>),
 }
 
 const WINDMILLS: ReadonlySet<SettlementStyle> = new Set([
@@ -93,6 +134,7 @@ function glyphsOf(
 		terrace: row,
 		market: long,
 		church: shrine,
+		arena: arenaOf(look),
 		abbey: shrine,
 		cathedral: finer(landmarks.temple),
 		keep: finer(landmarks.palace),

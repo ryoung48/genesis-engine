@@ -20,6 +20,8 @@ export interface ShoreDistances {
 	/** Radians to the nearest coast, or FAR beyond the waves' reach and on land. */
 	regions: Float32Array
 	triangles: Float32Array
+	/** The triangle on that coast for each region, or -1. */
+	nearest: Int32Array
 }
 
 export interface ArcParams {

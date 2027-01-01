@@ -285,6 +285,33 @@ export const uiParchment = {
 		tilePx: 128,
 		mapDepth: 0.005,
 		renderOrder: 4,
+		/** The few boats on rivers near cities. */
+		barges: {
+			/** How far beyond the edge of the city they sail, in house widths. */
+			reach: 14,
+			/** Least distance between two of them, in house widths. */
+			apart: 20,
+			/** Lengths in house widths, largest first. */
+			sizes: [1.25, 1, 0.8],
+			/** Half the width of the narrowest water for them, in house widths. */
+			narrowest: 0.28,
+		},
+	},
+	/** The large ships that sail the sea routes. */
+	merchantShips: {
+		/** Width on the screen far out, and against a house of a town close in, where a ship in harbour is about 1.2. */
+		farPx: 32,
+		house: 2.8,
+		/** Least distance on the screen between two ships. */
+		apartPx: 420,
+		/** Each ship is drawn again for every size, because shrinking one drawing blurs its lines. */
+		tilesPx: [256, 128, 64, 32],
+		thinnestPx: 1.1,
+		/** Finest line, against the thinnest that a size can show, that is still drawn. */
+		leastShare: 0.8,
+		/** Line width against the harbour drawings, whose units are twice as large. */
+		line: 0.85,
+		shake: 0.4,
 	},
 	migration: {
 		early: "#4f2114",

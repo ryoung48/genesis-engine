@@ -5,6 +5,7 @@ import { uiParchment } from "@/ui/components/tokens"
 import { strandsOf } from "@/ui/genesis/renderer/overlay-builders/rivers"
 import type {
 	DrawnParams,
+	RiverFinder,
 	SprawlGround,
 	StretchDistanceParams,
 	SurroundingsParams,
@@ -85,6 +86,25 @@ function distanceToStretch({ at, stretch }: StretchDistanceParams): number {
 	return Math.sqrt(x * x + y * y + z * z)
 }
 
+/** Finds the stretches of river around a place. */
+function rivers(ground: SprawlGround): RiverFinder {
+	const water = waterOf(ground)
+	return ({ at, reach }) => {
+		if (!water.size) return []
+		const [x, y, z] = cellOf(at)
+		const cells = Math.ceil(reach / RIVER_CELL)
+		const found = new Set<WaterStretch>()
+		for (let dx = -cells; dx <= cells; dx++)
+			for (let dy = -cells; dy <= cells; dy++)
+				for (let dz = -cells; dz <= cells; dz++)
+					for (const stretch of water.get([x + dx, y + dy, z + dz].join()) ??
+						[])
+						if (distanceToStretch({ at, stretch }) < stretch.half + reach)
+							found.add(stretch)
+		return [...found]
+	}
+}
+
 /** Regions that a river runs through. */
 function riverRegions({ world, rivers }: SprawlGround): ReadonlySet<number> {
 	if (!rivers) return new Set()
@@ -113,7 +133,7 @@ function surveyor(ground: SprawlGround): Surveyor {
 	const { mesh, isLand, elevation } = ground.world
 	const { r_xyz, adjOffset, adjList } = mesh
 	const regionAt = regions(ground)
-	const water = waterOf(ground)
+	const riversNear = rivers(ground)
 	const distance = (region: number, at: Vec3) =>
 		Math.hypot(
 			r_xyz[3 * region] - at[0],
@@ -196,30 +216,15 @@ function surveyor(ground: SprawlGround): Surveyor {
 		return true
 	}
 
-	function riversNear({ at, reach }: SurroundingsParams): WaterStretch[] {
-		if (!water.size) return []
-		const [x, y, z] = cellOf(at)
-		const cells = Math.ceil(reach / RIVER_CELL)
-		const found = new Set<WaterStretch>()
-		for (let dx = -cells; dx <= cells; dx++)
-			for (let dy = -cells; dy <= cells; dy++)
-				for (let dz = -cells; dz <= cells; dz++)
-					for (const stretch of water.get([x + dx, y + dy, z + dz].join()) ??
-						[])
-						if (distanceToStretch({ at, stretch }) < stretch.half + reach)
-							found.add(stretch)
-		return [...found]
-	}
-
 	return (around) => {
 		let region = regionAt(around.at)
-		const rivers = riversNear(around)
+		const streams = riversNear(around)
 		return {
-			dry: !rivers.length && allLand({ ...around, start: region }),
+			dry: !streams.length && allLand({ ...around, start: region }),
 			heightAt: (at) => {
 				region = regionDrawn({ at, start: region })
 				if (!isLand[region]) return null
-				for (const stretch of rivers)
+				for (const stretch of streams)
 					if (distanceToStretch({ at, stretch }) < stretch.half) return null
 				return elevation[region]
 			},
@@ -227,4 +232,4 @@ function surveyor(ground: SprawlGround): Surveyor {
 	}
 }
 
-export const SPRAWL_GROUND = { surveyor, regions, riverRegions }
+export const SPRAWL_GROUND = { surveyor, rivers, regions, riverRegions }

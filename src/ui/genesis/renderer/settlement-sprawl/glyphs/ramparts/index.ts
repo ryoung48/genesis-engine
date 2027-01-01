@@ -1,4 +1,8 @@
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
+import { ANDEAN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/andean"
+import { ARCTIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/arctic"
+import { PUEBLO_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/pueblo"
+import { TOWERHOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/towerhouse"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type {
 	Glyph,
@@ -189,6 +193,10 @@ const RAMPARTS: Record<Exclude<SettlementStyle, "gabled">, RampartGlyphs> = {
 	japanese: GATEHOUSE,
 	tibetan: BANDED,
 	polynesian: TIMBER,
+	pueblo: PUEBLO_GLYPHS.ramparts,
+	towerhouse: TOWERHOUSE_GLYPHS.ramparts,
+	andean: ANDEAN_GLYPHS.ramparts,
+	arctic: ARCTIC_GLYPHS.ramparts,
 }
 
 /** Styles that wall their towns with logs. */

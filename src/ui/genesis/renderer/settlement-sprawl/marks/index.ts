@@ -30,6 +30,9 @@ const GROUND_LAYERS: Partial<Record<WayKind, number>> = {
 	street: 0,
 	road: 0,
 	highway: 0,
+	lane: 0,
+	slope: 1,
+	steps: 2,
 	quay: 1,
 	mole: 2,
 	pier: 2,
@@ -46,6 +49,13 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 	street: [{ ...FLAT, look: "street", width: 0.46 }],
 	road: [{ ...FLAT, look: "road", width: 0.3, side: -1 }],
 	highway: [{ ...FLAT, look: "road", width: 0.3 }],
+	lane: [{ ...FLAT, look: "street", width: 0.27 }],
+	steps: [{ ...FLAT, look: "planks", width: 0.34 }],
+	slope: [{ ...FLAT, look: "band", width: 0.045 }],
+	aqueduct: [
+		{ ...FLAT, look: "band", width: 0.13, base: 0.66 },
+		{ ...FLAT, look: "arches", width: 0.13, height: 0.66 },
+	],
 	pier: [{ ...FLAT, look: "planks", width: 0.24 }],
 	quay: EMBANKMENT,
 	mole: EMBANKMENT,
@@ -119,7 +129,9 @@ void main() {
 	vec4 corner = a;
 	vec2 run = b.xy - a.xy;
 	if (look >= 0.0) {
-		vUv = vec2(mod(look, tiles.x) + at.x, tiles.y - 1.0 - floor(look / tiles.x) + at.y) / tiles;
+		// A barge that sails to the left is the same drawing mirrored.
+		float across = trim.y < 0.0 ? 1.0 - at.x : at.x;
+		vUv = vec2(mod(look, tiles.x) + across, tiles.y - 1.0 - floor(look / tiles.x) + at.y) / tiles;
 		corner.xy += vec2(position.x, at.y - ${(1 - HOUSE_GLYPHS.foot).toFixed(2)}) * width * houseSize * 1.15;
 	} else {
 		float span = length(run) / houseSize;
@@ -253,7 +265,10 @@ void main() {
 }`
 
 function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
-	const marks: Mark[] = sprawl.houses.map((house) => ({
+	const marks: Mark[] = [
+		...sprawl.houses.map((house) => ({ house, side: 1 })),
+		...sprawl.barges.map((house) => ({ house, side: house.heading })),
+	].map(({ house, side }) => ({
 		from: house.position,
 		to: house.position,
 		look: HOUSE_GLYPHS.tileOf(house),
@@ -261,7 +276,7 @@ function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
 		base: 0,
 		height: 0,
 		teeth: 0,
-		side: 1,
+		side,
 		outlying: house.outlying,
 		layer: STANDING_LAYER,
 		nearer: TOWERS.has(house.kind) ? 0.3 : 0,

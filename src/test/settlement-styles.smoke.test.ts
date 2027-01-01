@@ -10,16 +10,18 @@ import type {
 	HeritageGraph,
 	PeopledWorld,
 } from "@/ui/genesis/shared/settlement-styles/heritage-graph/types"
+import { STYLE_AFFINITY } from "@/ui/genesis/shared/settlement-styles/style-affinity"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 it("gives Earth settlements the style of their culture's heritage", () => {
-	const keys = ["tuscan", "japanese", "ainu", "unknown"]
+	const keys = ["tuscan", "japanese", "ainu", "unknown", "inca", "inuit"]
 	const styles = SETTLEMENT_STYLES.byProvince({
 		world: {
 			isEarthImport: true,
-			provinces: { count: 5 },
+			provinces: { count: 7 },
 		} as SerializedGenesisWorld,
 		frame: {
-			provinceCulture: Int32Array.of(0, 1, 2, 3, -1),
+			provinceCulture: Int32Array.of(0, 1, 2, 3, -1, 4, 5),
 			cultures: keys.map((key, id) => ({
 				id,
 				key,
@@ -31,6 +33,8 @@ it("gives Earth settlements the style of their culture's heritage", () => {
 			["tuscan", "latin"],
 			["japanese", "japanese_g"],
 			["ainu", "japanese_g"],
+			["inca", "andean_group"],
+			["inuit", "eskaleut"],
 		]),
 	})
 	expect(styles).toEqual([
@@ -39,8 +43,19 @@ it("gives Earth settlements the style of their culture's heritage", () => {
 		"japanese",
 		"gabled",
 		"gabled",
+		"andean",
+		"arctic",
 	])
 })
+
+const DESERT_STYLES = [
+	"domed",
+	"mudbrick",
+	"thatched",
+	"indic",
+	"pueblo",
+	"towerhouse",
+]
 
 /** A straight strip of heritages with one culture of one province each. */
 function strip(labels: (typeof PASTA.pastaLabels)[number][]) {
@@ -90,7 +105,7 @@ function generatedStyles(world: SerializedGenesisWorld) {
 
 it("shares one style across a region of neighbouring generated heritages", () => {
 	const styles = generatedStyles(strip(new Array(8).fill("Aha")))
-	expect(["domed", "mudbrick", "thatched", "indic"]).toContain(styles[0])
+	expect(DESERT_STYLES).toContain(styles[0])
 	expect(new Set(styles).size).toBe(1)
 	expect(generatedStyles(strip(new Array(8).fill("Aha")))).toEqual(styles)
 })
@@ -101,16 +116,34 @@ it("lets a generated heritage break from its region when its climate rules the s
 	)
 	const [region] = styles
 	expect(styles.filter((style) => style === region)).toHaveLength(6)
-	expect(["domed", "mudbrick", "thatched", "indic"]).not.toContain(styles[3])
+	expect(DESERT_STYLES).not.toContain(styles[3])
+})
+
+it("finds terrace building fitter in highlands than on level land", () => {
+	const footing = (highland: number) =>
+		STYLE_AFFINITY.footing({ style: "andean", highland })
+	expect(footing(1)).toBeGreaterThan(1)
+	expect(footing(0)).toBeLessThan(1)
+	expect(STYLE_AFFINITY.footing({ style: "domed", highland: 1 })).toBe(1)
+})
+
+it("lets only styles at home on the ice stand there, snow houses first", () => {
+	const fit = (style: SettlementStyle) =>
+		STYLE_AFFINITY.fit({ style, climate: "polar" })
+	expect(fit("gabled")).toBe(0)
+	expect(fit("arctic")).toBeGreaterThan(fit("lodge"))
 })
 
 /** Styles of twenty one-heritage regions whose people all live under one kind of rule, or none. */
 function ruled({
 	climate,
 	government,
+	base = "gabled",
 }: {
-	climate: "boreal" | "temperate"
+	climate: "boreal" | "temperate" | "polar" | "desert"
 	government: GovernmentType | null
+	// [JUSTIFICATION] Most cases start from gabled building.
+	base?: SettlementStyle
 }) {
 	const count = 20
 	const each = Int32Array.from({ length: count }, (_, k) => k)
@@ -131,7 +164,7 @@ function ruled({
 		world,
 		graph: { climates: new Array(count).fill(climate) } as HeritageGraph,
 		regions: [...each],
-		styles: new Array(count).fill("gabled"),
+		styles: new Array(count).fill(base),
 	})
 }
 
@@ -140,6 +173,20 @@ it("turns many stateless and tribal peoples of cold country to lodges", () => {
 		const styles = ruled({ climate: "boreal", government })
 		expect(new Set(styles)).toEqual(new Set(["gabled", "lodge"]))
 	}
+})
+
+it("leaves snow houses and pueblos standing among tribal peoples", () => {
+	for (const [climate, style] of [
+		["polar", "arctic"],
+		["desert", "pueblo"],
+	] as const) {
+		const styles = ruled({ climate, government: "chiefdom", base: style })
+		expect(styles.filter((other) => other === style).length).toBeGreaterThan(0)
+		expect(styles).not.toContain("gabled")
+	}
+	expect(
+		ruled({ climate: "polar", government: null, base: "arctic" }),
+	).toContain("arctic")
 })
 
 it("keeps a style where the climate or the government gives no reason to change", () => {
