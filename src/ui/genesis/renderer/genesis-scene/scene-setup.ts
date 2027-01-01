@@ -270,6 +270,7 @@ export function buildGenesisSceneSetup(
 		globeMigrationRoutes: null,
 		mapMigrationRoutes: null,
 		armiesData: null,
+		warDamage: new Map(),
 		migrationRoutesData: null,
 		tradeFlowLayer: null,
 		globeWaterSymbols: null,

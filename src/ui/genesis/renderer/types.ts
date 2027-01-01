@@ -10,6 +10,7 @@ import type {
 	Eu4ProvinceFillGeometry,
 } from "@/model/history/earth/data-source/types"
 import type { CampaignFrame } from "@/model/history/record/campaign/types"
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedRouteKind } from "@/model/society/infrastructure/transport/types"
 import type { MigrationRoutes } from "@/model/society/migration/types"
@@ -442,6 +443,7 @@ export interface GenesisScene {
 	setInfrastructureVisible(visible: boolean): void
 	setMigrationRoutes(routes: MigrationRoutes | null): void
 	setArmies(data: ArmyOverlayData | null): void
+	setWarDamage(damage: ReadonlyMap<number, WarDamage>): void
 	setTradeFlows(layer: TradeFlowLayer | null): void
 	setLabelMode(mode: LabelMode): void
 	setNationNames(names: string[] | null): void

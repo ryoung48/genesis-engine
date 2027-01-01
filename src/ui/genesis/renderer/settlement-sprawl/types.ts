@@ -1,4 +1,5 @@
 import type * as THREE from "three"
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
 import type { createMapProjection } from "@/ui/genesis/renderer/map-projection"
@@ -37,6 +38,8 @@ export interface AddSprawlParams {
 	ground: () => SprawlGround
 	/** The world's tech level, which decides what its towns build. */
 	techLevel: number
+	/** By province; read afresh whenever a tile is built. */
+	damage: () => ReadonlyMap<number, WarDamage>
 	requestRender: () => void
 }
 
@@ -49,7 +52,7 @@ export interface PlacedHouse extends House {
 }
 
 /** What a way is made of, where that differs from a gabled town: a wall of logs, a jetty of stone, or one on posts. */
-export type WayCraft = "usual" | "logs" | "stone" | "posts"
+export type WayCraft = "usual" | "logs" | "stumps" | "stone" | "posts"
 
 export interface PlacedWay {
 	kind: Way["kind"]
@@ -97,6 +100,7 @@ export interface SprawlBuilderParams {
 	techLevel: number
 	ground: SprawlGround
 	country: Country | null
+	damage: AddSprawlParams["damage"]
 }
 
 export interface SprawlBuilder {
@@ -104,6 +108,8 @@ export interface SprawlBuilder {
 	tiles: string[]
 	build: (tile: string) => PlacedSprawl
 	place: (spot: Spot) => Place
+	/** The state of war damage on a tile, which changes when it must be rebuilt. */
+	scars: (tile: string) => string
 }
 
 export interface AddTownParams {
