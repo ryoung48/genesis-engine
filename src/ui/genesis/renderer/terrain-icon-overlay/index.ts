@@ -17,6 +17,7 @@ attribute vec3 anchor;
 attribute vec2 tile;
 attribute vec4 icon;
 uniform float iconSize;
+uniform float infill;
 uniform bool globe;
 uniform vec2 tiles;
 uniform mat4 clearProjection;
@@ -26,13 +27,15 @@ varying vec2 vUv;
 varying float vAlpha;
 varying float vInk;
 void main() {
-	vInk = icon.z;
+	// A negative ink marks an extra grove, which shows only up close.
+	vInk = abs(icon.z);
 	float shown = 1.0 - smoothstep(icon.y * 0.98, icon.y, iconSize);
 	vec4 center = modelViewMatrix * vec4(anchor, 1.0);
 	float facing = globe
 		? dot(normalize(mat3(modelViewMatrix) * anchor), normalize(-center.xyz))
 		: 1.0;
 	vAlpha = shown * smoothstep(0.05, 0.25, facing);
+	if (icon.z < 0.0) vAlpha *= infill;
 	vUv = (tile + vec2(position.x + 0.5, 0.5 - position.y)) / tiles;
 	float size = iconSize * icon.x * mix(0.6, 1.0, shown);
 	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
@@ -108,6 +111,7 @@ function create({
 			atlas: { value: atlas },
 			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
 			iconSize: { value: 0 },
+			infill: { value: 0 },
 			globe: { value: globe },
 			tiles: {
 				value: new THREE.Vector2(TERRAIN_GLYPHS.columns, TERRAIN_GLYPHS.rows),
@@ -127,6 +131,12 @@ function create({
 	object.update = (camera) => {
 		const size = iconSize({ renderer, camera, regionSpacing })
 		material.uniforms.iconSize.value = size
+		const [from, to] = style.infillFadePx
+		material.uniforms.infill.value = THREE.MathUtils.smoothstep(
+			regionSpacing / worldPerPixel({ renderer, camera }),
+			from,
+			to,
+		)
 		const shown = tiers.find(({ above }) => size >= above) ?? tiers.at(-1)
 		for (const { mesh } of tiers) mesh.visible = mesh === shown?.mesh
 	}

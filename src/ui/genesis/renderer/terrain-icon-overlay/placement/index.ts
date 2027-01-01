@@ -26,6 +26,8 @@ const EXTRA_COPY_SPACINGS = 1.6
 const CLUMP_REACH = 0.35
 /** Groves settle before smaller clumps, which then fill the gaps. */
 const GROVE_PRIORITY = 0.9
+/** Extra groves settle last, in the room the others leave. */
+const INFILL_DELAY = 10
 /** Volcanoes settle first, then ranges, then dried lakes and marshes, then everything else. */
 const VOLCANO_PRIORITY = 8
 const RANGE_PRIORITY = 4
@@ -74,6 +76,7 @@ function headStart({ sites, i }: HeadStartParams): number {
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
 	if (isDriedLake(sites.kind[i])) return DRIED_LAKE_PRIORITY
 	const grove = GROVE_PRIORITY * sites.group[i]
+	if (sites.infill[i]) return grove - INFILL_DELAY
 	return isMarsh(sites.kind[i]) ? MARSH_PRIORITY + grove : grove
 }
 
@@ -111,9 +114,12 @@ function* arrange({
 					? LARGEST_SIZE
 					: (regionSpacing * EXTRA_COPY_SPACINGS) / clear
 			if (sites.group[i] === 0) return crowd
+			const room = sites.infill[i]
+				? Math.min(crowd, regionSpacing * style.infillSizeRegions)
+				: crowd
 			// A clump waits until it fits on its side of the coast.
 			const reach = CLUMP_REACH * widthOf(i)
-			return Math.min(crowd, (sites.seaDistance[i] * regionSpacing) / reach)
+			return Math.min(room, (sites.seaDistance[i] * regionSpacing) / reach)
 		}),
 		largest: LARGEST_SIZE,
 		smallest: regionSpacing * SMALLEST_REGION_SPACINGS,
@@ -137,7 +143,12 @@ function* arrange({
 				[
 					widthOf(i),
 					fits[i],
-					isRelief(kind) ? inkStrength(sites.scale[i]) : 1,
+					// The overlay reads a negative ink as an extra grove.
+					sites.infill[i]
+						? -1
+						: isRelief(kind)
+							? inkStrength(sites.scale[i])
+							: 1,
 					TERRAIN_GLYPHS.reach({ kind, group }),
 				],
 				4 * k,

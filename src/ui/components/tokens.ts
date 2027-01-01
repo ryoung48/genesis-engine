@@ -181,6 +181,12 @@ export const uiTerrainIcons = {
 		cracks: 2,
 		marsh: 3,
 	},
+	/** Extra groves in each region of these covers, which show only up close so forests close over. */
+	infillPerRegion: { forest: 14, woodland: 4 },
+	/** The extra groves are laid out for icons this many region widths wide and smaller. */
+	infillSizeRegions: 2,
+	/** They fade in as a mesh region grows from the first width on screen to the second, in pixels. */
+	infillFadePx: [18, 36],
 	reliefScale: [0.68, 1.75],
 	volcanoScale: [1.05, 1.4],
 	plantScale: [0.9, 1.15],

@@ -8,6 +8,7 @@ import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons } from "@/ui/components/tokens"
 import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
 import type {
+	BetweenParams,
 	ClearingPattern,
 	ClimatePlants,
 	DistancesParams,
@@ -15,6 +16,7 @@ import type {
 	IconAtParams,
 	IconCover,
 	InClearingParams,
+	InfillCountParams,
 	PlantGroup,
 	RanksParams,
 	ScatteredPoint,
@@ -289,6 +291,10 @@ const REACH_CHANNEL = 7
 const SCATTER_REACH = 0.48
 const MOST_PER_REGION = Math.max(...Object.values(uiTerrainIcons.perRegion))
 const SCALE_CHANNEL = 8
+const INFILL_NEIGHBOR_CHANNEL = 10
+const INFILL_REACH_CHANNEL = 11
+/** Extra groves spread a little past half way, so neighbouring regions run together. */
+const INFILL_REACH = 0.62
 /**
  * Gathers sparse icons into drifts, with drifts inside drifts as the map is enlarged. The broadest wave is weak: on its own
  * it leaves country-sized holes.
@@ -320,6 +326,14 @@ const CLEARINGS: Record<
 	open: { waves: DRIFTS, level: -0.1 },
 	bare: { waves: DRIFTS, level: -0.03 },
 	dune: { waves: DRIFTS, level: -0.08 },
+}
+/** The extra groves ignore the broad clearings, which look country-sized up close, and leave only small glades. */
+const GLADES: ClearingPattern = {
+	waves: [
+		[420, 0.8],
+		[1100, 0.6],
+	],
+	level: -0.42,
 }
 /** Smoothing passes that spread each region's height over its surroundings, about one mountain range wide. */
 const RANGE_SMOOTHING = 30
@@ -427,7 +441,7 @@ function iconAt({
 }
 
 function scatter({ world, region, copy }: ScatterParams): ScatteredPoint {
-	const { r_xyz, adjOffset, adjList } = world.mesh
+	const { adjOffset, adjList } = world.mesh
 	const id = region * MOST_PER_REGION + copy
 	const neighbors = adjOffset[region + 1] - adjOffset[region]
 	const turn = HASH.unit({ seed: 0, channel: TURN_CHANNEL, salt: region })
@@ -440,6 +454,17 @@ function scatter({ world, region, copy }: ScatterParams): ScatteredPoint {
 	const reach = world.isLand[neighbor]
 		? SCATTER_REACH * HASH.unit({ seed: 0, channel: REACH_CHANNEL, salt: id })
 		: 0
+	return between({ world, region, neighbor, reach })
+}
+
+/** The spot part of the way from a region to its neighbour. */
+function between({
+	world,
+	region,
+	neighbor,
+	reach,
+}: BetweenParams): ScatteredPoint {
+	const { r_xyz } = world.mesh
 	const mix = (values: Float32Array, a: number, b: number) =>
 		values[a] + (values[b] - values[a]) * reach
 	const at = (axis: number) =>
@@ -450,6 +475,35 @@ function scatter({ world, region, copy }: ScatterParams): ScatteredPoint {
 		xyz: [x / length, y / length, z / length],
 		elevation: mix(world.elevation, region, neighbor),
 	}
+}
+
+/** How many extra groves a region grows up close. Hills in forest country get them too, so they are not bare gaps. */
+function infillCount({ kind, cover, climate }: InfillCountParams): number {
+	const { forest, woodland } = uiTerrainIcons.infillPerRegion
+	const wooded = cover === "hill" ? climate?.cover : cover
+	if (kind === "palm" && climate?.cover !== "forest") return 0
+	if (wooded === "forest") return forest
+	return wooded === "woodland" ? woodland : 0
+}
+
+/** A spot for an extra grove, anywhere over its region. */
+function infillPoint({ world, region, copy }: ScatterParams): ScatteredPoint {
+	const { adjOffset, adjList } = world.mesh
+	const salt = region * uiTerrainIcons.infillPerRegion.forest + copy
+	const neighbors = adjOffset[region + 1] - adjOffset[region]
+	const neighbor =
+		adjList[
+			adjOffset[region] +
+				Math.floor(
+					HASH.unit({ seed: 0, channel: INFILL_NEIGHBOR_CHANNEL, salt }) *
+						neighbors,
+				)
+		]
+	const reach = world.isLand[neighbor]
+		? INFILL_REACH *
+			Math.sqrt(HASH.unit({ seed: 0, channel: INFILL_REACH_CHANNEL, salt }))
+		: 0
+	return between({ world, region, neighbor, reach })
 }
 
 function inClearing({
@@ -613,6 +667,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	const scale: number[] = []
 	const xyz: number[] = []
 	const elevation: number[] = []
+	const infill: number[] = []
 	for (let region = 0; region < world.mesh.numRegions; region++) {
 		if (!world.isLand[region]) continue
 		const icon = iconAt({ world, volcanoes, pasta, region })
@@ -647,11 +702,42 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 			spacingPx.push(spacingFor({ ...icon, group: plants }) * size)
 			xyz.push(...point.xyz)
 			elevation.push(point.elevation)
+			infill.push(0)
+		}
+		const climate = CLIMATE_PLANTS[PASTA.pastaLabels[pasta[region]]]
+		const extras = infillCount({ ...icon, climate })
+		for (let copy = 0; climate && copy < extras; copy++) {
+			const point = infillPoint({ world, region, copy })
+			if (inClearing({ xyz: point.xyz, pattern: GLADES })) continue
+			// Numbered after every region's own icons, so those keep their looks.
+			const iconId =
+				mesh.numRegions * MOST_PER_REGION +
+				region * uiTerrainIcons.infillPerRegion.forest +
+				copy
+			const plant =
+				HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: iconId }) <
+				MIXED_SHARE
+					? climate.mixedIn
+					: climate.main
+			const cover = climate.cover
+			const plants = groupAt({ kind: plant, cover, copy: 0, id: iconId })
+			const size = sizeScale({ id: iconId, kind: plant, peakHeight: 0 })
+			id.push(iconId)
+			copies.push(1)
+			scale.push(size)
+			group.push(PLANT_GROUPS.indexOf(plants))
+			seaDistance.push(toSea[region] === FARTHEST ? Infinity : toSea[region])
+			kind.push(KINDS.indexOf(plant))
+			spacingPx.push(spacingFor({ kind: plant, cover, group: plants }) * size)
+			xyz.push(...point.xyz)
+			elevation.push(point.elevation)
+			infill.push(1)
 		}
 	}
 	return {
 		id: Int32Array.from(id),
 		copy: Uint8Array.from(copies),
+		infill: Uint8Array.from(infill),
 		kind: Uint8Array.from(kind),
 		group: Uint8Array.from(group),
 		seaDistance: Float32Array.from(seaDistance),

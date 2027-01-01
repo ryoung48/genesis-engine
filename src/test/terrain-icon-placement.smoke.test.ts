@@ -18,6 +18,7 @@ function sites() {
 	return {
 		id: Int32Array.from({ length: COUNT }, (_, i) => i),
 		copy: new Uint8Array(COUNT),
+		infill: new Uint8Array(COUNT),
 		kind: new Uint8Array(COUNT).fill(TERRAIN_ICONS.kinds.indexOf("oak")),
 		group: new Uint8Array(COUNT),
 		seaDistance: new Float32Array(COUNT).fill(Infinity),
