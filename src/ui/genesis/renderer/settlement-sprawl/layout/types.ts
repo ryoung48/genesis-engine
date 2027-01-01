@@ -18,7 +18,12 @@ export interface PopulationParams {
 	population: number
 }
 
-export type HouseKind = LandKind | HarbourKind | WaymarkKind | DowntownKind
+export type HouseKind =
+	| LandKind
+	| WonderKind
+	| HarbourKind
+	| WaymarkKind
+	| DowntownKind
 
 /** The skyscrapers of a modern city centre, in their several shapes. */
 export type DowntownKind = "setback" | "slanted" | "needle"
@@ -100,9 +105,23 @@ export type WonderKind =
 	| "giantStatue"
 	| "stoneCircle"
 	| "greatTower"
+	| "sphinx"
+	| "sunPyramid"
+	| "columnTemple"
+	| "giantHeads"
+	| "templeMountain"
+	| "greatStupa"
+	| "marbleTomb"
+	| "greatPagoda"
+	| "seaGate"
+	| "spiralMinaret"
+	| "horseman"
+	| "leaningTower"
+	| "greatDome"
+	| "manyDomes"
+	| "staveChurch"
 
 export type MonumentKind =
-	| WonderKind
 	| "arena"
 	/** A stall and a well stand in the market. */
 	| "stall"

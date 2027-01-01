@@ -172,6 +172,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 	const wonders = WONDERS.assign({
 		towns: plain,
 		earth: Boolean(ground.world.isEarthImport),
+		seed: ground.world.params.seed,
 		wet: (town) =>
 			!coast({ at: town.at, reach: SPRAWL_LAYOUT.radius(town) }).dry,
 	})
@@ -313,6 +314,14 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		return [at[0] * radius, at[1] * radius, at[2] * radius] as const
 	}
 
+	/** The wonders that other towns near this one have, which its farms make way for. */
+	const sightsNear = (rank: number): House[] =>
+		ranksNear({ at: towns[rank].at, reach: 2 * WIDEST_TOWN })
+			.filter((other) => other !== rank && towns[other].wonder)
+			.flatMap((other) =>
+				lay(other).houses.filter(({ kind }) => kind === towns[other].wonder),
+			)
+
 	/** Leaves out what would stand on a larger neighbour's ground. */
 	function addTown({ rank, sprawl }: AddTownParams) {
 		const town = towns[rank]
@@ -321,10 +330,12 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		const outlying = bigger.flatMap(({ houses }) =>
 			houses.filter(({ outlying }) => outlying),
 		)
+		const sights = sightsNear(rank)
 		const clear = ({ at }: Spot) =>
 			!bigger.some((other) => other.covers({ at, margin: BERTH }))
-		const roomy = ({ at, size }: House) =>
-			outlying.every(
+		const roomy = ({ at, size, kind, outlying: isOutlying }: House) =>
+			kind === town.wonder ||
+			[...outlying, ...(isOutlying ? sights : [])].every(
 				(other) =>
 					apart({ from: other.at, to: at }) >
 					ELBOW_ROOM * style.house * (size + other.size),

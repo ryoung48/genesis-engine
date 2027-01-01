@@ -28,6 +28,8 @@ export interface StandParams extends SeatParams {
 export interface GroundsParams {
 	foot: TownPoint
 	size: number
+	/** Depth of the open ground in front. */
+	court: number
 }
 
 export interface ApproachParams {

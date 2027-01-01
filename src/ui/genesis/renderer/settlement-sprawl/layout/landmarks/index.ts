@@ -14,7 +14,6 @@ import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import { SITE } from "@/ui/genesis/renderer/settlement-sprawl/layout/site"
 import type { Plan } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
-import { WATERFRONT } from "@/ui/genesis/renderer/settlement-sprawl/layout/waterfront"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 /** Radii from which towns have each building, in house widths. */
@@ -44,7 +43,9 @@ const STALLS: readonly TownPoint[] = [
 const WALL_ROOM = 0.35
 const MARKET_EDGE = 0.55
 /** A wonder is never drawn smaller than this. */
-const WONDER_SIZE = { least: 1.7, most: 2.1 }
+const WONDER_SIZE = { least: 1.7, most: 2.3 }
+/** Open ground before a building, in house widths; a wonder's is deep enough that no house hides its foot. */
+const COURT = { usual: 0.5, wonder: 0.95 }
 const WAYS = 20
 const LEAST_ROOM = 0.45
 const RISE = 0.35
@@ -85,8 +86,8 @@ function seat({ plan, yards, out }: SeatParams): Seat {
 }
 
 /** Ground a large building keeps for itself: a court in front, and all that it would hide behind. */
-function yardOf({ foot, size }: GroundsParams): Yard {
-	const [front, back] = [0.5, 0.75 * size]
+function yardOf({ foot, size, court }: GroundsParams): Yard {
+	const [front, back] = [court, 0.75 * size]
 	return {
 		centre: [foot[0], foot[1] + BLOCKS.waist + (back - front) / 2],
 		across: 0.5 * size + 0.32,
@@ -122,7 +123,13 @@ function stand({ kind, size: wanted, least, ...params }: StandParams): Yard[] {
 	params.plan.marks.push({ foot, kind, size, outlying: false })
 	if (kind === "keep" || kind === "cathedral")
 		approach({ plan: params.plan, foot })
-	return [yardOf({ foot, size })]
+	return [
+		yardOf({
+			foot,
+			size,
+			court: kind === params.plan.town.wonder ? COURT.wonder : COURT.usual,
+		}),
+	]
 }
 
 /** Lays out the market: an open square with a hall at its back, and stalls around a well. */
@@ -222,16 +229,6 @@ function crown({ plan, hill }: CrownParams): Yard {
 	}
 }
 
-/** Whether the town's wonder stands outside it, or has been put at the end of the breakwater. */
-function isOutdoors({ town, marks }: Plan): boolean {
-	const { wonder } = town
-	return (
-		wonder !== null &&
-		(MONUMENTS.outlying.has(wonder) ||
-			marks.some(({ kind }) => kind === wonder))
-	)
-}
-
 /** Puts up the large buildings, a different set in each town, and returns the ground to keep clear around them and the market. */
 function build(plan: Plan): Yard[] {
 	const { town, radius, roll, hill } = plan
@@ -250,8 +247,9 @@ function build(plan: Plan): Yard[] {
 				out: 0.68,
 			}),
 		)
+	MONUMENTS.launch(plan)
 	const { wonder } = town
-	if (wonder && !isOutdoors(plan))
+	if (wonder && !MONUMENTS.outlying.has(wonder) && !MONUMENTS.isBuilt(plan))
 		yards.push(
 			...stand({
 				plan,
@@ -259,7 +257,7 @@ function build(plan: Plan): Yard[] {
 				kind: wonder,
 				size: WONDER_SIZE.most,
 				least: WONDER_SIZE.least,
-				out: WATERFRONT.wonders.some((kind) => kind === wonder) ? 0.75 : 0.5,
+				out: 0.5,
 			}),
 		)
 	yards.push(
