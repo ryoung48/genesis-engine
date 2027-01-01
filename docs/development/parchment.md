@@ -35,8 +35,11 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   (below 1), ancient (1 to 3), the culture's own drawings (3 to 5.4), industrial
   (5.4 to 6.5) and modern (from 6.5). An era replaces only the kinds it draws, so
   old churches and castles stand on in later cities. Ancient towns have houses in
-  place of windmills, and stone ones no aqueducts. The marks of towns seen from
-  far away are the same in every era.
+  place of windmills, and stone ones no aqueducts. Seen from far away,
+  ancient towns are temples, and industrial and modern ones keep their style's
+  mark with chimneys or tower blocks behind it (`settlement-icons/eras`). The sea
+  routes carry galleys, steamers or container ships in those eras
+  (`merchant-ships/glyphs/eras`); river barges are the same in every era.
 - **Walls** (`uiParchment.walls`): towns of 12,000 people and capitals of 5,000
   have them, until the world's leaders reach tech level 5.4. The mark gains a
   low wall, and the houses a ring of wall with towers and gates. A ring that

@@ -1,5 +1,6 @@
 import type * as THREE from "three"
 import type { Parts } from "@/ui/genesis/renderer/settlement-icons/architecture/types"
+import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 export type TownRank = "town" | "city" | "capital"
@@ -11,6 +12,7 @@ export interface Layer {
 }
 
 export interface IconLook {
+	era: Era
 	style: SettlementStyle
 	rank: TownRank
 	walled: boolean
