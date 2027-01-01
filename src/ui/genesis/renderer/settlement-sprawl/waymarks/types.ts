@@ -28,6 +28,8 @@ export type WaymarkTheme =
 	| "fishery"
 	| "loggers"
 	| "village"
+	| "ruins"
+	| "deserted"
 
 /** A place in the country that something stands at, give or take a few houses. */
 export interface Waymark {
