@@ -40,10 +40,20 @@ const CANALS: Partial<Record<SettlementStyle, number>> = {
 	yurt: 0.06,
 	norse: 0.06,
 	tibetan: 0,
+	pueblo: 0,
+	towerhouse: 0,
+	andean: 0,
+	arctic: 0,
 }
 /** Radius from which a town climbs a mountainside, how steadily the ground must rise there, and the share of such towns that do. */
 const MOUNTAIN_FROM = 3.1
 const STEEP = 0.034
+/** Styles that take to gentler slopes too, and how steady those must be. */
+const CLIMBERS: Partial<Record<SettlementStyle, number>> = {
+	andean: 0.015,
+	tibetan: 0.024,
+	pueblo: 0.024,
+}
 const CLIMBS = 0.9
 /** Least that the way uphill must point up the view, so that the mountain stands behind the town. */
 const BEHIND = 0.25
@@ -207,7 +217,9 @@ function choose(params: FormParams): Form {
 		const steep = Math.hypot(across, up)
 		if (
 			famed === "mountain" ||
-			(steep > STEEP && up / steep > BEHIND && chance(4) < CLIMBS)
+			(steep > (CLIMBERS[town.style] ?? STEEP) &&
+				up / steep > BEHIND &&
+				chance(4) < CLIMBS)
 		)
 			return { kind: "mountain", lean: across / (steep || 1) }
 	}

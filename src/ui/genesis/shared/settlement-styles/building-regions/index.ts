@@ -34,6 +34,10 @@ const STYLES: readonly SettlementStyle[] = [
 	"japanese",
 	"tibetan",
 	"polynesian",
+	"pueblo",
+	"towerhouse",
+	"andean",
+	"arctic",
 ]
 
 /** Neighbouring regions should look related but not alike. */
@@ -113,7 +117,10 @@ function pickStyle({
 		for (const h of members) {
 			const climate = graph.climates[h]
 			if (climate)
-				fit += STYLE_AFFINITY.fit({ style, climate }) / members.length
+				fit +=
+					(STYLE_AFFINITY.fit({ style, climate }) *
+						STYLE_AFFINITY.footing({ style, highland: graph.highland[h] })) /
+					members.length
 		}
 		let company = 0
 		for (const other of around) {
