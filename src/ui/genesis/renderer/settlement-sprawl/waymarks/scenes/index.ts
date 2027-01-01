@@ -885,7 +885,7 @@ function layoutsOf({ theme, style, land }: ChoiceParams): readonly Scene[] {
 		case "stones":
 			return CARVED[style] ?? ROUGH_STONES
 		case "camp":
-			return CAMP_SCENES.of(land ?? "steppe")
+			return CAMP_SCENES.of({ land: land ?? "steppe", style })
 	}
 }
 
@@ -900,7 +900,7 @@ const GROWN: ReadonlySet<HouseKind> = new Set([
 /** All the ways in which a style may lay out a waymark. Nothing grows around arctic ones. */
 function choices(params: ChoiceParams): readonly Scene[] {
 	const layouts = layoutsOf(params)
-	return params.style === "arctic"
+	return params.style === "arctic" && params.theme !== "camp"
 		? layouts.filter(({ props }) => !props.some(({ kind }) => GROWN.has(kind)))
 		: layouts
 }

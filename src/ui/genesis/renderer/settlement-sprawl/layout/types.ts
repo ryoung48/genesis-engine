@@ -124,6 +124,22 @@ export type CampKind =
 	| "cattle"
 	| "goat"
 	| "reindeer"
+	| "llama"
+	| "aFrame"
+	| "beehiveHut"
+	| "dugout"
+	| "matTent"
+	| "ridgeHut"
+	| "barrelTent"
+	| "palapa"
+	| "booth"
+	| "pitHouse"
+	| "yakTent"
+	| "fale"
+	| "ramada"
+	| "ridgeTent"
+	/** Stands in a camp layout for the home that its people build. */
+	| "campHome"
 
 /** One-of-a-kind sights, of which a world has one each at most. */
 export type WonderKind =

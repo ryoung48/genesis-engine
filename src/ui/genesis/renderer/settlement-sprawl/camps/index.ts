@@ -5,6 +5,7 @@ import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import type {
 	CampLandParams,
+	Country,
 	FenceParams,
 	FindCampsParams,
 	StatelessParams,
@@ -17,6 +18,8 @@ import type {
 	CampLand,
 	Waymark,
 } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
+import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
+import type { SettlementStylesParams } from "@/ui/genesis/shared/settlement-styles/types"
 import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
 
 const { house } = uiParchment.sprawl
@@ -30,7 +33,7 @@ const apart = (a: Vec3, b: Vec3) =>
 	Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
 /** What holds each province at the moment on show. */
-function status({ world, frame }: StatusParams): Uint8Array | null {
+function statusOf({ world, frame }: StatusParams): Uint8Array | null {
 	if (frame?.provinceStatus) return frame.provinceStatus
 	const { provinces, nations } = world
 	const sovereign = frame?.provinceNation ?? nations?.sovereign
@@ -41,6 +44,21 @@ function status({ world, frame }: StatusParams): Uint8Array | null {
 		migrationWave: undefined,
 		settlementWave: undefined,
 	})
+}
+
+function country({
+	world,
+	frame,
+	heritageByCulture,
+}: SettlementStylesParams): Country | null {
+	const status = statusOf({ world, frame })
+	if (!status) return null
+	const styles = SETTLEMENT_STYLES.byProvince({
+		world,
+		frame,
+		heritageByCulture,
+	})
+	return { status, styles }
 }
 
 /** The kind of country a camp is pitched in, which decides how it is built. */
@@ -145,4 +163,4 @@ function find({
 	return found
 }
 
-export const CAMPS = { status, find, fence }
+export const CAMPS = { country, find, fence }

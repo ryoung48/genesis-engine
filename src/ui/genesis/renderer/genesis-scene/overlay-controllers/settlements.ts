@@ -10,6 +10,7 @@ import {
 	buildMapSettlements,
 } from "@/ui/genesis/renderer/settlement-overlay"
 import { SETTLEMENT_SPRAWL } from "@/ui/genesis/renderer/settlement-sprawl"
+import type { Country } from "@/ui/genesis/renderer/settlement-sprawl/camps/types"
 import type { SprawlView } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import type { SetSettlementsParams } from "@/ui/genesis/renderer/types"
 import { SETTLEMENT_SITES } from "@/ui/genesis/shared/settlement-sites"
@@ -25,7 +26,7 @@ interface DrawTownsParams {
 	group: THREE.Group
 	view: SprawlView
 	styles: readonly SettlementStyle[]
-	status: Uint8Array | null
+	country: Country | null
 }
 
 export function createSettlementsController(
@@ -35,8 +36,8 @@ export function createSettlementsController(
 	let routeEndpoints: ReadonlySet<number> = new Set()
 	let capitalProvinces: ReadonlySet<number> = new Set()
 	let eu4Styles: readonly SettlementStyle[] = []
-	let status: Uint8Array | null = null
-	let eu4Status: Uint8Array | null = null
+	let country: Country | null = null
+	let eu4Country: Country | null = null
 	let rebuildQueued = false
 	function rebuildSettlementOverlay() {
 		if (rebuildQueued) return
@@ -59,7 +60,7 @@ export function createSettlementsController(
 	})
 
 	/** Draws the markers as towns, with houses to spread into. */
-	function drawTowns({ group, view, styles, status }: DrawTownsParams) {
+	function drawTowns({ group, view, styles, country }: DrawTownsParams) {
 		const world = ctx.currentWorld
 		const techLevel = TECH_LEVEL.leaderOrDefault({
 			target: world?.params?.targetTechLevel,
@@ -69,7 +70,7 @@ export function createSettlementsController(
 		SETTLEMENT_SPRAWL.add({
 			group,
 			view,
-			status,
+			country,
 			renderer: ctx.renderer,
 			ground: () => ({
 				world,
@@ -119,9 +120,14 @@ export function createSettlementsController(
 				group: ctx.globeSettlements,
 				view: globeView(),
 				styles,
-				status,
+				country,
 			})
-			drawTowns({ group: ctx.mapSettlements, view: mapView(), styles, status })
+			drawTowns({
+				group: ctx.mapSettlements,
+				view: mapView(),
+				styles,
+				country,
+			})
 		}
 		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
 		if (ctx.mapSettlements) {
@@ -170,13 +176,13 @@ export function createSettlementsController(
 				group: ctx.globeEu4Settlements,
 				view: globeView(),
 				styles: eu4Styles,
-				status: eu4Status,
+				country: eu4Country,
 			})
 			drawTowns({
 				group: ctx.mapEu4Settlements,
 				view: mapView(),
 				styles: eu4Styles,
-				status: eu4Status,
+				country: eu4Country,
 			})
 		}
 		if (ctx.globeEu4Settlements) ctx.globeGroup.add(ctx.globeEu4Settlements)
@@ -192,7 +198,7 @@ export function createSettlementsController(
 		routeEndpoints = params.routeEndpoints
 		capitalProvinces = params.capitalProvinces
 		const { styles } = params
-		status = params.status
+		country = params.country
 		const restyled =
 			styles.length !== ctx.settlementStyles.length ||
 			styles.some((style, province) => style !== ctx.settlementStyles[province])
@@ -238,7 +244,7 @@ export function createSettlementsController(
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
 		provinceStyles: readonly SettlementStyle[],
-		provinceStatus: Uint8Array | null,
+		provinceCountry: Country | null,
 	) {
 		ctx.eu4SettlementLats = lats
 		ctx.eu4SettlementLons = lons
@@ -247,7 +253,7 @@ export function createSettlementsController(
 		ctx.eu4CapitalProvinceIds = capitalProvinceIds
 		ctx.eu4SettlementIndices = indices
 		eu4Styles = provinceStyles
-		eu4Status = provinceStatus
+		eu4Country = provinceCountry
 		rebuildEu4SettlementOverlay()
 	}
 

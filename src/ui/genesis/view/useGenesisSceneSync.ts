@@ -199,9 +199,10 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 						[],
 				),
 				routeEndpoints: RECORD_ROUTES.packedEndpoints(worldForDisplay.routes),
-				status: CAMPS.status({
+				country: CAMPS.country({
 					world: worldForDisplay,
 					frame: history.query?.frame ?? null,
+					heritageByCulture: history.heritageByCultureId,
 				}),
 			})
 		} else {
@@ -210,7 +211,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 				styles: [],
 				routeEndpoints: new Set(),
 				capitalProvinces: new Set(),
-				status: null,
+				country: null,
 			})
 		}
 	}, [
@@ -305,9 +306,10 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 						})
 					: [],
 				worldForDisplay
-					? CAMPS.status({
+					? CAMPS.country({
 							world: worldForDisplay,
 							frame: history.query?.frame ?? null,
+							heritageByCulture: history.heritageByCultureId,
 						})
 					: null,
 			)

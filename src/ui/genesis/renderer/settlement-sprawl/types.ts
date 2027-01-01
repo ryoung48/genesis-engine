@@ -3,6 +3,7 @@ import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
 import type { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
+import type { Country } from "@/ui/genesis/renderer/settlement-sprawl/camps/types"
 import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type {
@@ -29,8 +30,8 @@ export interface AddSprawlParams {
 	/** The settlement markers, already drawn as towns. */
 	group: THREE.Group
 	view: SprawlView
-	/** What holds each province, as `PROVINCE_STATUS` codes, or null where nothing is known. */
-	status: Uint8Array | null
+	/** Null where nothing is known of who holds the land. */
+	country: Country | null
 	renderer: THREE.WebGLRenderer
 	/** Read when the houses are first built, which is later than this call. */
 	ground: () => SprawlGround
@@ -95,7 +96,7 @@ export interface SprawlBuilderParams {
 	view: SprawlView
 	techLevel: number
 	ground: SprawlGround
-	status: Uint8Array | null
+	country: Country | null
 }
 
 export interface SprawlBuilder {

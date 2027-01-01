@@ -31,6 +31,11 @@ export interface SceneSketch extends Pick<Scene, "width" | "height"> {
 	wall?: Scene["wall"]
 }
 
+export interface CampParams {
+	land: CampLand
+	style: SettlementStyle
+}
+
 export interface ChoiceParams {
 	theme: WaymarkTheme
 	style: SettlementStyle

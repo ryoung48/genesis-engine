@@ -129,11 +129,12 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   towns have built, and is left out if there is none.
 - **Tribal camps** (`camps`): stateless land has small camps where it meets the
   land of a state, at least 14 house widths apart and 7 from any waymark. A camp
-  is built after its land, not a culture: black tents (desert), felt tents
-  (steppe), round grass huts (savanna), leaf huts on posts (jungle), bark domes
-  (woods), pole tents (taiga and tundra), snow houses (ice), stone shelters
-  (hills and mountains) and reed houses (marsh). They follow the moment of
-  history on show, and stay on their own side of the border.
+  has the homes that the province's architecture style puts up away from its
+  towns (black tents, felt tents, tipis, turf booths and so on), and the land
+  decides what is around them: animals, plants, boats and gear. On the ice all
+  build snow houses, and peoples of the Americas and the Pacific have no old
+  world beasts. Camps follow the moment of history on show, and stay on their
+  own side of the border.
 - **Roads** (`SPRAWL_ROADS`): generated worlds use their trade network, whose
   drawn land routes give way to these roads once houses show. The Earth map has
   no network, so each town is linked to its neighbours over the easiest ground,

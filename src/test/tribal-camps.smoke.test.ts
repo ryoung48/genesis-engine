@@ -52,6 +52,17 @@ it("pitches camps in stateless land along the border of a state", () => {
 	}
 })
 
+it("builds camps as the local people do, on land that the style decides", () => {
+	const kinds = (style: "yurt" | "norse" | "lodge") =>
+		WAYMARK_SCENES.choices({ theme: "camp", style, land: "steppe" }).flatMap(
+			({ props }) => props.map(({ kind }) => kind),
+		)
+	expect(kinds("yurt")).toContain("felt")
+	expect(kinds("norse")).toContain("booth")
+	expect(kinds("lodge")).toContain("tipi")
+	expect(kinds("lodge")).not.toContain("horse")
+})
+
 it("has a camp to draw for every kind of land", () => {
 	for (const land of [
 		"desert",

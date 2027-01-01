@@ -29,6 +29,7 @@ import type {
 	OpenStrand,
 	RiverGround,
 } from "@/ui/genesis/renderer/river-mouths/types"
+import type { Country } from "@/ui/genesis/renderer/settlement-sprawl/camps/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
@@ -432,7 +433,7 @@ export interface GenesisScene {
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
 		styles: readonly SettlementStyle[],
-		status: Uint8Array | null,
+		country: Country | null,
 	): void
 	setEu4SettlementsVisible(visible: boolean): void
 	setInfrastructure(edges: SerializedNetwork | null): void
@@ -698,8 +699,7 @@ export interface SetTerrainIconsParams {
 	visible: boolean
 }
 export interface SetSettlementsParams {
-	/** What holds each province, as `PROVINCE_STATUS` codes. */
-	status: Uint8Array | null
+	country: Country | null
 	/** Architecture by province. */
 	styles: readonly SettlementStyle[]
 	capitalProvinces: ReadonlySet<number>

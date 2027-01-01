@@ -2,6 +2,14 @@ import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type { TownGround } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { Waymark } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
+
+/** What each province holds and how its people build, which camps go by. */
+export interface Country {
+	/** As `PROVINCE_STATUS` codes. */
+	status: Uint8Array
+	styles: readonly SettlementStyle[]
+}
 
 export interface StatusParams {
 	world: SerializedGenesisWorld
