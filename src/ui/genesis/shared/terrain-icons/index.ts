@@ -12,6 +12,7 @@ import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
 import type {
 	ClearingPattern,
 	ClimatePlants,
+	CoverAtParams,
 	DistancesParams,
 	GroupAtParams,
 	IconAtParams,
@@ -736,7 +737,14 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	}
 }
 
+/** How thickly plants grow in a region, or null where none do. */
+function coverAt({ world, region }: CoverAtParams): IconCover | null {
+	const pasta = world.realPastaClimate ?? world.pastaClimate
+	return CLIMATE_PLANTS[PASTA.pastaLabels[pasta[region]]]?.cover ?? null
+}
+
 export const TERRAIN_ICONS = {
+	coverAt,
 	kinds: KINDS,
 	groups: PLANT_GROUPS,
 	reliefKinds: RELIEF_KINDS,

@@ -28,7 +28,9 @@ const ARENAS: Partial<Record<SettlementStyle, number>> = {
 	pyramid: 0.8,
 	domed: 0.4,
 	yurt: 0.4,
+	pueblo: 0.4,
 	tibetan: 0.1,
+	arctic: 0,
 }
 /** Stalls around the square, from its middle and against its size. */
 const STALLS: readonly TownPoint[] = [
@@ -245,8 +247,7 @@ function build(plan: Plan): Yard[] {
 				kind: "keep",
 				size: Math.min(1.75, 1.25 + radius * 0.07),
 				least: LEAST_SIZE,
-				// A palace stands inside the inner wall of a planned town.
-				out: plan.lattice && plan.innerWall.length ? 0.25 : 0.68,
+				out: 0.68,
 			}),
 		)
 	const { wonder } = town

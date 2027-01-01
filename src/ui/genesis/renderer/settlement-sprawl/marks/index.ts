@@ -24,6 +24,7 @@ const LOOKS: readonly Look[] = [
 	"face",
 	"arches",
 	"stakes",
+	"water",
 ]
 const FLAT = { base: 0, height: 0, teeth: 0, side: 1 } as const
 const GROUND_LAYERS: Partial<Record<WayKind, number>> = {
@@ -32,10 +33,15 @@ const GROUND_LAYERS: Partial<Record<WayKind, number>> = {
 	highway: 0,
 	lane: 0,
 	slope: 1,
+	ridge: 1,
 	steps: 2,
 	quay: 1,
+	canalBank: 1.3,
+	canal: 1.6,
+	footbridge: 2,
 	mole: 2,
 	pier: 2,
+	jetty: 2,
 	bridge: 2,
 }
 const STANDING_LAYER = 3
@@ -52,16 +58,24 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 	lane: [{ ...FLAT, look: "street", width: 0.27 }],
 	steps: [{ ...FLAT, look: "planks", width: 0.34 }],
 	slope: [{ ...FLAT, look: "band", width: 0.045 }],
-	aqueduct: [
-		{ ...FLAT, look: "band", width: 0.13, base: 0.66 },
-		{ ...FLAT, look: "arches", width: 0.13, height: 0.66 },
+	ridge: [{ ...FLAT, look: "band", width: 0.072 }],
+	canalBank: [{ ...FLAT, look: "band", width: 0.42 }],
+	canal: [{ ...FLAT, look: "water", width: 0.32 }],
+	footbridge: [
+		{ ...FLAT, look: "band", width: 0.34, base: 0.12 },
+		{ ...FLAT, look: "arches", width: 0.34, base: -0.06, height: 0.18 },
 	],
 	pier: [{ ...FLAT, look: "planks", width: 0.24 }],
+	jetty: [{ ...FLAT, look: "planks", width: 0.12 }],
 	quay: EMBANKMENT,
 	mole: EMBANKMENT,
 	bridge: [
 		{ ...FLAT, look: "band", width: 0.4, base: 0.16 },
 		{ ...FLAT, look: "arches", width: 0.4, base: -0.08, height: 0.24 },
+	],
+	yardWall: [
+		{ ...FLAT, look: "band", width: 0.08, base: 0.15 },
+		{ ...FLAT, look: "face", width: 0.08, height: 0.15 },
 	],
 	wall: [
 		{ ...FLAT, look: "band", width: WIDTH, base: HEIGHT },
@@ -129,14 +143,16 @@ void main() {
 	vec4 corner = a;
 	vec2 run = b.xy - a.xy;
 	if (look >= 0.0) {
-		vUv = vec2(mod(look, tiles.x) + at.x, tiles.y - 1.0 - floor(look / tiles.x) + at.y) / tiles;
+		// A barge that sails to the left is the same drawing mirrored.
+		float across = trim.y < 0.0 ? 1.0 - at.x : at.x;
+		vUv = vec2(mod(look, tiles.x) + across, tiles.y - 1.0 - floor(look / tiles.x) + at.y) / tiles;
 		corner.xy += vec2(position.x, at.y - ${(1 - HOUSE_GLYPHS.foot).toFixed(2)}) * width * houseSize * 1.15;
 	} else {
 		float span = length(run) / houseSize;
 		vec2 along = span > 0.0 ? normalize(run) : vec2(1.0, 0.0);
 		vec2 left = vec2(-along.y, along.x);
 		corner = mix(a, b, at.x);
-		if (look > -4.5) {
+		if (look > -4.5 || look < -7.5) {
 			float cap = look < -3.5 ? 0.5 * width : 0.0;
 			corner.xy += houseSize * (along * position.x * 2.0 * cap + left * position.y * width + vec2(0.0, form.z));
 			vAt = vec2(at.x * span, position.y * width);
@@ -164,6 +180,7 @@ uniform vec3 paper;
 uniform vec3 shade;
 uniform vec3 road;
 uniform vec3 highway;
+uniform vec3 water;
 uniform float housePx;
 varying vec2 vUv;
 varying vec2 vAt;
@@ -251,7 +268,9 @@ vec4 level(float pen) {
 
 void main() {
 	vec4 color;
-	if (vLook >= 0.0) {
+	if (vLook < -7.5) {
+		color = vec4(water, 1.0);
+	} else if (vLook >= 0.0) {
 		color = texture2D(atlas, vUv);
 	} else {
 		float pen = max(0.05, 0.9 / housePx);
@@ -263,7 +282,10 @@ void main() {
 }`
 
 function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
-	const marks: Mark[] = sprawl.houses.map((house) => ({
+	const marks: Mark[] = [
+		...sprawl.houses.map((house) => ({ house, side: 1 })),
+		...sprawl.barges.map((house) => ({ house, side: house.heading })),
+	].map(({ house, side }) => ({
 		from: house.position,
 		to: house.position,
 		look: HOUSE_GLYPHS.tileOf(house),
@@ -271,7 +293,7 @@ function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
 		base: 0,
 		height: 0,
 		teeth: 0,
-		side: 1,
+		side,
 		outlying: house.outlying,
 		layer: STANDING_LAYER,
 		nearer: TOWERS.has(house.kind) ? 0.3 : 0,
@@ -346,6 +368,7 @@ function material({
 			shade: { value: new THREE.Color(style.roof) },
 			road: { value: new THREE.Color(uiParchment.track) },
 			highway: { value: new THREE.Color(uiParchment.road) },
+			water: { value: new THREE.Color(uiParchment.river) },
 			houseSize: { value: houseSize },
 			housePx: { value: 0 },
 			appearPx: { value: style.appearPx },

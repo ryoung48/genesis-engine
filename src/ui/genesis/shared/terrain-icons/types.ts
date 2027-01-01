@@ -115,6 +115,11 @@ export interface SourceParams {
 	observed: boolean
 }
 
+export interface CoverAtParams {
+	world: Pick<SerializedGenesisWorld, "pastaClimate" | "realPastaClimate">
+	region: number
+}
+
 export interface ScatterParams {
 	world: TerrainIconWorld
 	region: number

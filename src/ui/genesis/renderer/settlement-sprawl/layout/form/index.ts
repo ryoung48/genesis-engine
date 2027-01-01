@@ -27,26 +27,36 @@ const LOOP_REACH = 1.25
 const LOOP_MOVES = [0, 0.35, 0.7]
 /** Difference in height across a town's ground that makes it rough, on the map's own scale. */
 const ROUGH = 0.11
-/** Chance that a town of each style was laid out to a plan. */
-const PLANNED: Record<SettlementStyle, number> = {
-	pagoda: 0.85,
-	japanese: 0.65,
-	pyramid: 0.6,
-	mediterranean: 0.45,
-	indic: 0.4,
-	yurt: 0.3,
-	mudbrick: 0.3,
-	stilted: 0.25,
-	domed: 0.15,
-	gabled: 0.15,
-	onion: 0.1,
+/** Share of the land close by that water takes up around towns with canals, and the most their ground may rise. */
+const CANAL_WET = { least: 0.1, most: 0.62 }
+const LEVEL = 0.085
+/** Chance that a low-lying town on the water dug canals, where it is not the usual one in five. */
+const CANALS: Partial<Record<SettlementStyle, number>> = {
+	stilted: 0.7,
+	pagoda: 0.6,
+	japanese: 0.6,
+	gabled: 0.45,
+	mediterranean: 0.3,
+	yurt: 0.06,
+	norse: 0.06,
 	tibetan: 0,
-	thatched: 0,
-	lodge: 0,
-	norse: 0,
-	polynesian: 0,
+	pueblo: 0,
+	towerhouse: 0,
+	andean: 0,
+	arctic: 0,
 }
-
+/** Radius from which a town climbs a mountainside, how steadily the ground must rise there, and the share of such towns that do. */
+const MOUNTAIN_FROM = 3.1
+const STEEP = 0.034
+/** Styles that take to gentler slopes too, and how steady those must be. */
+const CLIMBERS: Partial<Record<SettlementStyle, number>> = {
+	andean: 0.015,
+	tibetan: 0.024,
+	pueblo: 0.024,
+}
+const CLIMBS = 0.9
+/** Least that the way uphill must point up the view, so that the mountain stands behind the town. */
+const BEHIND = 0.25
 /** The place near the town that water closes in the most while leaving room to build. */
 function loopOf({ probe, radius }: FormParams): TownPoint | null {
 	const farthest = LOOP_REACH * radius
@@ -142,22 +152,98 @@ function isRough({ probe, radius }: FormParams): boolean {
 	return Math.max(...heights) - Math.min(...heights) > ROUGH
 }
 
+/** Whether a town lies low beside water that canals can start from. */
+function isLowPort({ probe, radius }: FormParams): boolean {
+	const heights = [0.8, 1.05].flatMap((share) =>
+		Array.from({ length: 16 }, (_, way) =>
+			probe(
+				PLANE.step({
+					from: [0, 0],
+					heading: PLANE.ray((way * Math.PI) / 8),
+					length: share * radius,
+				}),
+			),
+		),
+	)
+	const land = heights.filter((height) => height !== null)
+	const wet = 1 - land.length / heights.length
+	return (
+		wet > CANAL_WET.least &&
+		wet < CANAL_WET.most &&
+		Math.max(...land) - Math.min(...land) < LEVEL
+	)
+}
+
+/** Which way the ground rises around a town, and how steadily. */
+function uphill({ probe, radius }: FormParams): TownPoint {
+	const spots = [0.8, 1.5, 2.2]
+		.flatMap((share) =>
+			Array.from({ length: 16 }, (_, way) => {
+				const angle = (way * Math.PI) / 8
+				const height = probe(
+					PLANE.step({
+						from: [0, 0],
+						heading: PLANE.ray(angle),
+						length: share * radius,
+					}),
+				)
+				return height === null ? [] : [{ angle, height }]
+			}),
+		)
+		.flat()
+	const mean =
+		spots.reduce((sum, { height }) => sum + height, 0) / (spots.length || 1)
+	const along = (way: (angle: number) => number) =>
+		(2 / (spots.length || 1)) *
+		spots.reduce(
+			(sum, { angle, height }) => sum + (height - mean) * way(angle),
+			0,
+		)
+	return [along(Math.cos), along(Math.sin)]
+}
+
 /** Picks the shape of a town: what its land calls for first, and then what its builders favour. */
 function choose(params: FormParams): Form {
-	const { town, dry, radius } = params
+	const { town, dry, radius, refused } = params
+	const { famed } = town
+	const open = (kind: Form["kind"]) => !refused.has(kind)
 	const chance = (salt: number) =>
 		HASH.unit({ seed: town.seed, channel: CHANNEL, salt })
 	if (radius < SHAPED_FROM) return { kind: "round" }
+	const canal: Form = { kind: "canal" }
+	if (famed === "canal" && open("canal")) return canal
+	if (radius > MOUNTAIN_FROM && open("mountain")) {
+		const [across, up] = uphill(params)
+		const steep = Math.hypot(across, up)
+		if (
+			famed === "mountain" ||
+			(steep > (CLIMBERS[town.style] ?? STEEP) &&
+				up / steep > BEHIND &&
+				chance(4) < CLIMBS)
+		)
+			return { kind: "mountain", lean: across / (steep || 1) }
+	}
 	if (!dry) {
-		const centre = loopOf(params)
+		const centre = open("loop") ? loopOf(params) : null
 		if (centre) return { kind: "loop", centre }
+		if (
+			open("canal") &&
+			chance(5) < (CANALS[town.style] ?? 0.2) &&
+			isLowPort(params)
+		)
+			return canal
 		const far =
-			radius > TWIN_FROM && chance(0) < TWINS ? farBankOf(params) : null
+			open("twin") && radius > TWIN_FROM && chance(0) < TWINS
+				? farBankOf(params)
+				: null
 		if (far) return { kind: "twin", far }
 	}
-	if (chance(1) < PLANNED[town.style])
-		return { kind: "grid", turn: Math.round(4 * (chance(2) - 0.5)) }
-	if (radius > HILL_FROM && chance(3) < HILLS && isRough(params))
+	if (
+		open("hill") &&
+		radius > HILL_FROM &&
+		chance(3) < HILLS &&
+		isRough(params)
+	)
 		return { kind: "hill" }
 	return { kind: "round" }
 }

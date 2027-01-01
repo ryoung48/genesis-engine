@@ -304,6 +304,17 @@ export const uiParchment = {
 		tilePx: 128,
 		mapDepth: 0.005,
 		renderOrder: 4,
+		/** The few boats on rivers near cities. */
+		barges: {
+			/** How far beyond the edge of the city they sail, in house widths. */
+			reach: 14,
+			/** Least distance between two of them, in house widths. */
+			apart: 20,
+			/** Lengths in house widths, largest first. */
+			sizes: [1.25, 1, 0.8],
+			/** Half the width of the narrowest water for them, in house widths. */
+			narrowest: 0.28,
+		},
 	},
 	/** The large ships that sail the sea routes. */
 	merchantShips: {

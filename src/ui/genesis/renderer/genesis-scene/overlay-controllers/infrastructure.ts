@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
+import { TECH_LEVEL } from "@/model/society/tech-level"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
 import { uiParchment } from "@/ui/components/tokens"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
@@ -77,6 +78,9 @@ export function createInfrastructureController(
 			styles,
 			renderer: ctx.renderer,
 			clearings: ctx.townClearings.uniforms,
+			techLevel: TECH_LEVEL.leaderOrDefault({
+				target: world.params?.targetTechLevel,
+			}),
 		}
 		const globe = MERCHANT_SHIPS.create({
 			...shared,

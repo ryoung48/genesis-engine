@@ -135,18 +135,6 @@ function mills(plan: Plan): void {
 function settle(plan: Plan): void {
 	const { roll, site, radius } = plan
 	mills(plan)
-	if (radius > 3.4 && roll() < 0.6)
-		place({
-			plan,
-			foot: PLANE.step({
-				from: site.centre,
-				heading: PLANE.ray(roll() * 2 * Math.PI),
-				length: radius * 1.35 + 1.4,
-			}),
-			kind: "abbey",
-			size: 1.5,
-			verge: 0.5,
-		})
 	const estates = Math.round(2 + radius * 1.35)
 	const spun = roll()
 	for (let farm = 0; farm < estates; farm++)

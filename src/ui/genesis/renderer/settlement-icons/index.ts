@@ -4,6 +4,7 @@ import { uiParchment } from "@/ui/components/tokens"
 import { PAPER } from "@/ui/genesis/renderer/paper"
 import { SETTLEMENT_ARCHITECTURE } from "@/ui/genesis/renderer/settlement-icons/architecture"
 import type { Parts } from "@/ui/genesis/renderer/settlement-icons/architecture/types"
+import { ERA_MARKS } from "@/ui/genesis/renderer/settlement-icons/eras"
 import type {
 	ApplySettlementIconsParams,
 	DrawIconParams,
@@ -12,6 +13,7 @@ import type {
 	RankParams,
 	TownRank,
 } from "@/ui/genesis/renderer/settlement-icons/types"
+import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 
@@ -57,10 +59,36 @@ const WALL =
 	"M6 80L6 56L18 56L18 66L26 66L26 62L32 62L32 66L40 66L40 62L46 62L46 66L54 66L54 62L60 62L60 66L68 66L68 62L74 62L74 66L82 66L82 56L94 56L94 80Z"
 const CIRCLE = "M50 76a8 8 0 1 1 -0.1 0Z"
 
+/** Size of a style's mark where an era's buildings rise behind it. */
+const BEFORE = 0.74
+
 const STONE_WALL: Parts = [{ path: WALL, fill: "paper" }]
 
 /** The pieces of a mark from back to front; a wall pushes its buildings back and makes them smaller. */
-function layersOf({ style: look, rank, walled }: IconLook): Layer[] {
+function layersOf({ era, ...look }: IconLook): Layer[] {
+	const replaced = ERA_MARKS.replaced[era]
+	if (replaced) {
+		const parts = replaced[look.rank]
+		if (!look.walled) return [{ parts, scale: 1, lift: 0 }]
+		return [
+			{ parts, scale: 0.84, lift: 8 },
+			{ parts: STONE_WALL, scale: 1, lift: 0 },
+		]
+	}
+	const own = styleLayers(look)
+	const behind = ERA_MARKS.behind[era]
+	if (!behind) return own
+	return [
+		{ parts: behind[look.rank], scale: 1, lift: 0 },
+		...own.map((layer) => ({ ...layer, scale: layer.scale * BEFORE })),
+	]
+}
+
+function styleLayers({
+	style: look,
+	rank,
+	walled,
+}: Omit<IconLook, "era">): Layer[] {
 	if (look === "gabled") {
 		const parts: Parts = [
 			...BUILDINGS[rank].map((path) => ({ path, fill: "paper" }) as const),
@@ -131,7 +159,7 @@ function draw({ size, ...look }: DrawIconParams): HTMLCanvasElement {
 }
 
 function texture(look: IconLook): THREE.CanvasTexture {
-	const id = `${look.style}:${look.rank}:${look.walled}:${look.variant}`
+	const id = `${look.style}:${look.rank}:${look.walled}:${look.variant}:${look.era}`
 	const known = textures.get(id)
 	if (known) return known
 	const levels = style.sizesPx.map((size) => draw({ ...look, size }))
@@ -165,6 +193,7 @@ function rankOf({ isCapital, population }: RankParams): TownRank {
 
 /** Swaps the printed dots of a settlement overlay for towns and cities drawn in ink. */
 function apply({ group, techLevel, styles }: ApplySettlementIconsParams): void {
+	const era = ERA_GLYPHS.of({ techLevel })
 	for (const marker of group.children) {
 		const { material } = marker as THREE.Mesh<
 			THREE.CircleGeometry,
@@ -192,6 +221,7 @@ function apply({ group, techLevel, styles }: ApplySettlementIconsParams): void {
 			rank,
 			walled,
 			variant: index % style.variants,
+			era,
 		})
 		addPaper(material)
 		if (marker instanceof THREE.Mesh) {

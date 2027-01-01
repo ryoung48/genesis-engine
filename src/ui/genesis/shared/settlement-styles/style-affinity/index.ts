@@ -2,6 +2,7 @@ import { PASTA } from "@/model/climate/classification/pasta"
 import type {
 	ClimatePair,
 	FitParams,
+	FootingParams,
 	StylePair,
 } from "@/ui/genesis/shared/settlement-styles/style-affinity/types"
 import type {
@@ -30,13 +31,13 @@ const CLIMATE_OF_ZONE: readonly StyleClimate[] = PASTA.pastaLabels.map(
 const CLIMATE_STYLES: Record<StyleClimate, readonly SettlementStyle[]> = {
 	rainforest: ["stilted", "pyramid", "thatched", "polynesian"],
 	savanna: ["thatched", "mudbrick", "indic"],
-	subtropical: ["pagoda", "indic", "stilted", "japanese"],
+	subtropical: ["pagoda", "indic", "stilted", "japanese", "andean"],
 	mediterranean: ["mediterranean", "domed", "pyramid"],
 	temperate: ["gabled", "pagoda", "mediterranean", "japanese"],
 	boreal: ["onion", "gabled", "lodge", "norse"],
-	steppe: ["yurt", "domed", "lodge", "tibetan"],
-	desert: ["domed", "mudbrick"],
-	polar: ["lodge", "yurt", "tibetan"],
+	steppe: ["yurt", "domed", "lodge", "tibetan", "pueblo", "andean"],
+	desert: ["domed", "mudbrick", "pueblo", "towerhouse"],
+	polar: ["lodge", "yurt", "tibetan", "arctic"],
 }
 
 /** Climates close enough that people keep building the same way across them. */
@@ -80,6 +81,17 @@ const RELATED_STYLES: readonly (readonly [SettlementStyle, SettlementStyle])[] =
 		["pagoda", "yurt"],
 		["yurt", "lodge"],
 		["lodge", "pyramid"],
+		["pueblo", "mudbrick"],
+		["pueblo", "pyramid"],
+		["pueblo", "lodge"],
+		["towerhouse", "domed"],
+		["towerhouse", "mudbrick"],
+		["andean", "pyramid"],
+		["andean", "tibetan"],
+		["andean", "pueblo"],
+		["arctic", "lodge"],
+		["arctic", "norse"],
+		["arctic", "yurt"],
 	]
 
 const pairKeys = (pairs: readonly (readonly [string, string])[]) =>
@@ -88,6 +100,10 @@ const nearClimates = pairKeys(NEAR_CLIMATES)
 const relatedStyles = pairKeys(RELATED_STYLES)
 
 const NEAR_FIT = 0.4
+/** Snow houses were made for the ice alone, and suit it better than what is brought there. */
+const ICE_FIT = 1.6
+/** How building on terraces fares from level land to highland. */
+const FOOTING = { level: 0.4, high: 2 }
 
 const climateOfZone = (zone: number): StyleClimate => CLIMATE_OF_ZONE[zone]
 
@@ -96,9 +112,11 @@ const isNear = ({ a, b }: ClimatePair): boolean => nearClimates.has(`${a} ${b}`)
 const isRelated = ({ a, b }: StylePair): boolean =>
 	relatedStyles.has(`${a} ${b}`)
 
-/** How well a style suits a climate: 1 at home, less in a near climate, 0 out of place. */
+/** How well a style suits a climate: 1 at home, less in a near climate, 0 out of place. Snow houses stand only on the ice, where nothing from milder country lasts. */
 function fit({ style, climate }: FitParams): number {
+	if (style === "arctic") return climate === "polar" ? ICE_FIT : 0
 	if (CLIMATE_STYLES[climate].includes(style)) return 1
+	if (climate === "polar") return 0
 	const climates = Object.keys(CLIMATE_STYLES) as StyleClimate[]
 	return climates.some(
 		(other) =>
@@ -108,4 +126,16 @@ function fit({ style, climate }: FitParams): number {
 		: 0
 }
 
-export const STYLE_AFFINITY = { climateOfZone, fit, isNear, isRelated }
+/** How much better or worse the lie of the land makes a style's fit. */
+const footing = ({ style, highland }: FootingParams): number =>
+	style === "andean"
+		? FOOTING.level + (FOOTING.high - FOOTING.level) * highland
+		: 1
+
+export const STYLE_AFFINITY = {
+	climateOfZone,
+	fit,
+	footing,
+	isNear,
+	isRelated,
+}

@@ -58,13 +58,10 @@ export function createSettlementsController(
 	/** Draws the markers as towns, with houses to spread into. */
 	function drawTowns({ group, view, styles }: DrawTownsParams) {
 		const world = ctx.currentWorld
-		SETTLEMENT_ICONS.apply({
-			group,
-			styles,
-			techLevel: TECH_LEVEL.leaderOrDefault({
-				target: world?.params?.targetTechLevel,
-			}),
+		const techLevel = TECH_LEVEL.leaderOrDefault({
+			target: world?.params?.targetTechLevel,
 		})
+		SETTLEMENT_ICONS.apply({ group, styles, techLevel })
 		if (!world) return
 		SETTLEMENT_SPRAWL.add({
 			group,
@@ -75,6 +72,7 @@ export function createSettlementsController(
 				rivers: ctx.riversVisible ? ctx.riverData : null,
 				network: ctx.infrastructureVisible ? ctx.infrastructureData : null,
 			}),
+			techLevel,
 			requestRender: deps.requestRender,
 		})
 	}

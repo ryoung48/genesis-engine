@@ -1,4 +1,5 @@
 import type { Vec3 } from "@/model/shared/math/vec3/types"
+import type { Frame } from "@/ui/genesis/renderer/settlement-sprawl/frame/types"
 import type {
 	Outline,
 	Run,
@@ -6,7 +7,6 @@ import type {
 import type { Entry } from "@/ui/genesis/renderer/settlement-sprawl/layout/entries/types"
 import type { Form } from "@/ui/genesis/renderer/settlement-sprawl/layout/form/types"
 import type { Hill } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill/types"
-import type { Lattice } from "@/ui/genesis/renderer/settlement-sprawl/layout/lanes/types"
 import type {
 	TownPath,
 	TownPoint,
@@ -18,13 +18,78 @@ export interface PopulationParams {
 	population: number
 }
 
-export type HouseKind = LandKind | HarbourKind
+export type HouseKind = LandKind | HarbourKind | WaymarkKind | DowntownKind
+
+/** The skyscrapers of a modern city centre, in their several shapes. */
+export type DowntownKind = "setback" | "slanted" | "needle"
 
 export type HarbourKind =
 	| "lighthouse"
 	/** A ship lies out in the harbour, a skiff beside a jetty. */
 	| "ship"
 	| "skiff"
+	/** Afloat on a river outside the town. */
+	| "barge"
+
+/** What stands alone in the country between the towns. */
+export type WaymarkKind =
+	| "watchtower"
+	| "knoll"
+	| "mine"
+	| "winch"
+	| "quarry"
+	| "blocks"
+	| "crane"
+	| "signpost"
+	| "wagon"
+	| "caravanserai"
+	| "barrow"
+	| "mound"
+	| "menhirs"
+	| "ringStones"
+	| "dolmen"
+	| "runestone"
+	| "statues"
+	| "lookout"
+	| "beacon"
+	| "ruin"
+	| "donjon"
+	| "fishRack"
+	| "nets"
+	| "beachedBoat"
+	| "logs"
+	| "stumps"
+	| "sawmill"
+	| "timberCart"
+	| "headframe"
+	| "adit"
+	| "pit"
+	| "cart"
+	| "furnace"
+	| "spoil"
+	| "cliff"
+	| "cutting"
+	| "drums"
+	| "crag"
+	| "cell"
+	| "tree"
+	| "garden"
+	| "tavern"
+	| "stable"
+	| "tent"
+	| "khan"
+	| "longBarrow"
+	| "cairn"
+	| "ringMound"
+	| "trilithon"
+	| "alignment"
+	| "monolith"
+	| "fallen"
+	| "stela"
+	| "deerStone"
+	| "chorten"
+	| "shipStones"
+	| "greatStatue"
 
 /** One-of-a-kind sights, of which a world has one each at most. */
 export type WonderKind =
@@ -39,10 +104,9 @@ export type WonderKind =
 export type MonumentKind =
 	| WonderKind
 	| "arena"
-	/** A stall and a well stand in the market, and a cistern where an aqueduct starts. */
+	/** A stall and a well stand in the market. */
 	| "stall"
 	| "well"
-	| "cistern"
 
 export type LandKind =
 	| MonumentKind
@@ -68,13 +132,19 @@ export type LandKind =
 
 export type WayKind =
 	| "street"
-	/** A lesser street of a planned town. */
+	/** A lesser street, along a terrace. */
 	| "lane"
 	/** Steps up to a citadel. */
 	| "steps"
 	/** A pen stroke that shades a slope or draws its edge. */
 	| "slope"
-	| "aqueduct"
+	/** The skyline of a mountain. */
+	| "ridge"
+	/** The water of a canal, and its banks. */
+	| "canal"
+	| "canalBank"
+	/** A short bridge that takes a street over a canal. */
+	| "footbridge"
 	/** A road between towns; the better kind joins two large ones. */
 	| "road"
 	| "highway"
@@ -82,7 +152,11 @@ export type WayKind =
 	/** A breakwater out into a harbour. */
 	| "mole"
 	| "pier"
+	/** The narrow plank landing of a fishing village. */
+	| "jetty"
 	| "bridge"
+	/** A low wall around the court of a monastery. */
+	| "yardWall"
 	| "wall"
 	/** A wall seen from inside the town, with its battlements on the far edge. */
 	| "farWall"
@@ -106,6 +180,8 @@ export interface TownSite {
 	walled: boolean
 	style: SettlementStyle
 	wonder: WonderKind | null
+	/** The shape it is known for, as some of Earth's cities are. */
+	famed: "canal" | "mountain" | null
 	/** Tells one town's streets from another's. */
 	seed: number
 }
@@ -207,7 +283,6 @@ export interface Plan {
 	quarters: Outline[]
 	form: Form
 	hill: Hill | null
-	lattice: Lattice | null
 	/** Where the streets meet. */
 	market: TownPoint
 	/** Radius of the town before water reshapes it, in house widths. */
@@ -285,10 +360,8 @@ export interface DraftParams extends LayoutParams {
 	form: Form
 }
 
-export interface Draft {
+export interface Draft extends Frame {
 	plan: Plan
-	pointAt: (point: TownPoint) => Vec3
-	planeOf: (at: Vec3) => TownPoint
 }
 
 export interface QuarterParams {

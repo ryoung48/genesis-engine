@@ -1,4 +1,5 @@
 import type * as THREE from "three"
+import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import type { HouseKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
@@ -16,7 +17,7 @@ export interface HouseGlyph {
 /** One piece of a drawing; later pieces stand in front of earlier ones. */
 export interface GlyphPart {
 	path: string
-	fill: "paper" | "roof" | "none"
+	fill: "paper" | "roof" | "ink" | "none"
 	width: number
 }
 
@@ -53,6 +54,7 @@ export interface HarbourGlyphs {
 }
 
 export interface TileParams {
+	era: Era
 	style: SettlementStyle
 	kind: HouseKind
 }
@@ -66,4 +68,13 @@ export interface PenParams {
 export interface Sheet {
 	context: CanvasRenderingContext2D
 	texture: THREE.CanvasTexture
+}
+
+/** All that a style builds and sails, for styles kept in a file of their own. */
+export interface StyleGlyphs {
+	homes: HomeGlyphs
+	landmarks: LandmarkGlyphs
+	ramparts: RampartGlyphs
+	harbour: HarbourGlyphs
+	barge: Glyph
 }

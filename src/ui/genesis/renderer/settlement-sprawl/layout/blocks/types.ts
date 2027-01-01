@@ -1,4 +1,3 @@
-import type { Lattice } from "@/ui/genesis/renderer/settlement-sprawl/layout/lanes/types"
 import type {
 	TownPath,
 	TownPoint,
@@ -15,10 +14,6 @@ export interface Yard {
 export interface FillParams {
 	plan: Plan
 	yards: readonly Yard[]
-}
-
-export interface FillBlocksParams extends FillParams {
-	lattice: Lattice
 }
 
 export interface TakenParams {
