@@ -42,6 +42,8 @@ const HEIGHTS: readonly TownPoint[] = [
 	[0, 1.8],
 ]
 const MOORING = 0.9
+/** Headings that lead farther up the view than this end where the town's name goes. */
+const NAMED_SIDE = 0.5
 
 const isBuilt = ({ marks, town }: Plan): boolean =>
 	marks.some(({ kind }) => kind === town.wonder)
@@ -65,12 +67,13 @@ function launch(plan: Plan): void {
 			y > nameplate.foot[1] + nameplate.height)
 	for (const reach of REACHES)
 		for (let ray = 0; ray < SITE.rays; ray++) {
+			const heading = PLANE.ray((2 * Math.PI * ray) / SITE.rays)
 			const foot = PLANE.step({
 				from: CIRCUIT.edge({ outline, ray }),
-				heading: PLANE.ray((2 * Math.PI * ray) / SITE.rays),
+				heading,
 				length: reach,
 			})
-			if (!isFree(foot)) continue
+			if (heading[1] > NAMED_SIDE || !isFree(foot)) continue
 			plan.marks.push({
 				foot,
 				kind: wonder,
