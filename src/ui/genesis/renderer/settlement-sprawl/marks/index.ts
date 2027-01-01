@@ -12,6 +12,7 @@ import type {
 	SprawlMeshParams,
 	WayPart,
 } from "@/ui/genesis/renderer/settlement-sprawl/marks/types"
+import type { WayCraft } from "@/ui/genesis/renderer/settlement-sprawl/types"
 
 const style = uiParchment.sprawl
 const { width: WIDTH, height: HEIGHT, teeth: TEETH } = uiParchment.walls
@@ -69,10 +70,19 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 		{ ...FLAT, look: "face", width: WIDTH, height: HEIGHT },
 	],
 }
-/** A wall of logs, which stands the same whichever side is seen. */
-const LOG_WALL: readonly WayPart[] = [
-	{ ...FLAT, look: "stakes", width: 0, height: HEIGHT, teeth: TEETH },
-]
+/** Ways made in another manner than those of gabled towns. */
+const CRAFTS: Record<Exclude<WayCraft, "usual">, readonly WayPart[]> = {
+	// Logs stand the same whichever side is seen.
+	logs: [{ ...FLAT, look: "stakes", width: 0, height: HEIGHT, teeth: TEETH }],
+	stone: [
+		{ ...FLAT, look: "band", width: 0.3, base: 0.12 },
+		{ ...FLAT, look: "face", width: 0.3, height: 0.12 },
+	],
+	posts: [
+		{ ...FLAT, look: "planks", width: 0.2, base: 0.14 },
+		{ ...FLAT, look: "arches", width: 0.2, base: -0.06, height: 0.2 },
+	],
+}
 
 const VERTEX = `
 attribute vec3 from;
@@ -256,8 +266,10 @@ function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
 		layer: STANDING_LAYER,
 		nearer: TOWERS.has(house.kind) ? 0.3 : 0,
 	}))
-	for (const { kind, from, to, outlying, start, timber } of sprawl.ways)
-		for (const { look, ...part } of timber ? LOG_WALL : PARTS[kind])
+	for (const { kind, from, to, outlying, start, craft } of sprawl.ways)
+		for (const { look, ...part } of craft === "usual"
+			? PARTS[kind]
+			: CRAFTS[craft])
 			marks.push({
 				...part,
 				teeth: look === "road" ? start : part.teeth,

@@ -63,6 +63,10 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   breakwater with a lighthouse where the harbour is long. The quay follows the
   coloured water as it is drawn (`SPRAWL_GROUND`). On Earth the real coastline
   does not match that colour, so the line passes under the houses.
+- **Ships and docks** (`glyphs/harbours`): each style has its own ship out in
+  the harbour, small boat at the jetties and harbour light: a longship, junk,
+  dhow, reed boat and so on. Jetties are of planks, of stone, or narrow ones on
+  posts, and like walls of logs they are a `WayCraft` of the town's style.
 - **Drawing** (`SPRAWL_MARKS`): houses, towers, walls, roads and bridges are
   flat pieces in one instanced mesh for each tile of ground, sorted from the top
   of the view down. A near wall shows its outer face, a far one its inner face.

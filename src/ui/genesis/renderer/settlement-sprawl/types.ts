@@ -37,6 +37,9 @@ export interface PlacedHouse extends House {
 	style: SettlementStyle
 }
 
+/** What a way is made of, where that differs from a gabled town: a wall of logs, a jetty of stone, or one on posts. */
+export type WayCraft = "usual" | "logs" | "stone" | "posts"
+
 export interface PlacedWay {
 	kind: Way["kind"]
 	outlying: boolean
@@ -44,8 +47,7 @@ export interface PlacedWay {
 	to: Place
 	/** Distance of `from` along a road, in house widths, which keeps its dashes even. */
 	start: number
-	/** Whether it is a wall of logs. */
-	timber: boolean
+	craft: WayCraft
 }
 
 export interface PlacedSprawl {
@@ -88,6 +90,11 @@ export interface SprawlBuilder {
 export interface AddTownParams {
 	rank: number
 	sprawl: PlacedSprawl
+}
+
+export interface CraftParams {
+	kind: Way["kind"]
+	style: SettlementStyle
 }
 
 export interface ApartParams {

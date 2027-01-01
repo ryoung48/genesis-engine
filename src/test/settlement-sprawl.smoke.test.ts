@@ -60,7 +60,7 @@ it("builds no house where none can stand", () => {
 	const { houses } = SPRAWL_LAYOUT.layout({ town, ground: sea, roads: [] })
 	expect(houses.length).toBeGreaterThan(0)
 	for (const { at, kind } of houses)
-		if (kind !== "boat" && kind !== "lighthouse")
+		if (!["ship", "skiff", "lighthouse"].includes(kind))
 			expect(at[1]).toBeLessThanOrEqual(SHORE)
 })
 

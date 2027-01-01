@@ -9,6 +9,7 @@ import {
 	createMapProjection,
 	MAP_UNITS_PER_RADIAN,
 } from "@/ui/genesis/renderer/map-projection"
+import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
 import { SPRAWL_GROUND } from "@/ui/genesis/renderer/settlement-sprawl/ground"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
@@ -29,6 +30,7 @@ import type {
 	AddSprawlParams,
 	AddTownParams,
 	ApartParams,
+	CraftParams,
 	InViewParams,
 	KnownGround,
 	KnownGroundParams,
@@ -36,6 +38,7 @@ import type {
 	SprawlBuilder,
 	SprawlBuilderParams,
 	SprawlTown,
+	WayCraft,
 	WithinParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/terrain-geometry"
@@ -55,6 +58,14 @@ const ELBOW_ROOM = 0.44
 
 /** Roads and towns already laid out on the current land, so that a new moment of history costs little. */
 const grounds = new WeakMap<Uint8Array, KnownGround>()
+
+function craftOf({ kind, style: look }: CraftParams): WayCraft {
+	if (kind === "wall" || kind === "farWall")
+		return RAMPART_GLYPHS.timbered.has(look) ? "logs" : "usual"
+	if (kind !== "pier") return "usual"
+	if (HARBOUR_GLYPHS.stoneJetties.has(look)) return "stone"
+	return HARBOUR_GLYPHS.postJetties.has(look) ? "posts" : "usual"
+}
 
 function apart({ from, to }: ApartParams): number {
 	return Math.hypot(from[0] - to[0], from[1] - to[1], from[2] - to[2])
@@ -229,7 +240,6 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					position: place(house),
 					style: town.style,
 				})
-		const logs = RAMPART_GLYPHS.timbered.has(town.style)
 		for (const way of layout.ways)
 			if (clear(way.from) && clear(way.to))
 				sprawl.ways.push({
@@ -237,7 +247,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					from: place(way.from),
 					to: place(way.to),
 					start: 0,
-					timber: logs && (way.kind === "wall" || way.kind === "farWall"),
+					craft: craftOf({ kind: way.kind, style: town.style }),
 				})
 		const { userData } = town.marker
 		const open = ({ spots }: NamePlace) =>
@@ -289,7 +299,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					to: place(to),
 					outlying: false,
 					start: start / style.house,
-					timber: false,
+					craft: "usual",
 				})
 		}
 		return sprawl

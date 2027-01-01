@@ -45,6 +45,13 @@ export interface RampartGlyphs {
 	gate: Glyph
 }
 
+/** What lies and stands in the harbours of a style. */
+export interface HarbourGlyphs {
+	ship: Glyph
+	skiff: Glyph
+	beacon: Glyph
+}
+
 export interface TileParams {
 	style: SettlementStyle
 	kind: HouseKind

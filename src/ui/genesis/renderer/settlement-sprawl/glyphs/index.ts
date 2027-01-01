@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { GABLED_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/gabled"
+import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { HOME_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/homes"
 import { LANDMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/landmarks"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
@@ -11,7 +12,11 @@ import type {
 	Sheet,
 	TileParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
-import type { HouseKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type {
+	HarbourKind,
+	HouseKind,
+	LandKind,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
@@ -23,8 +28,15 @@ const FOOT = 0.91
 const COLUMNS = 16
 /** Blank rim that keeps each drawing off its neighbours. */
 const MARGIN = 1
+const FITTED = 0.95
 
-const KINDS = Object.keys(GABLED_GLYPHS.glyphs) as HouseKind[]
+const LAND_KINDS = Object.keys(GABLED_GLYPHS.glyphs) as LandKind[]
+const KINDS: readonly HouseKind[] = [
+	...LAND_KINDS,
+	"lighthouse",
+	"ship",
+	"skiff",
+]
 /** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
 const FINE_PEN = 0.68
 const LARGE: ReadonlySet<HouseKind> = new Set([
@@ -37,12 +49,20 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 const finer = (glyph: Glyph): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * FINE_PEN }))
 
-const SHARED = Object.fromEntries(
-	KINDS.map((kind) => {
-		const glyph = PARTS.stacked(GABLED_GLYPHS.glyphs[kind])
-		return [kind, LARGE.has(kind) ? finer(glyph) : glyph]
-	}),
-) as Record<HouseKind, Glyph>
+function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
+	const { ship, skiff, beacon } = HARBOUR_GLYPHS.harbours[look]
+	return { ship, skiff, lighthouse: beacon }
+}
+
+const SHARED = {
+	...harbourOf("gabled"),
+	...(Object.fromEntries(
+		LAND_KINDS.map((kind) => {
+			const glyph = PARTS.stacked(GABLED_GLYPHS.glyphs[kind])
+			return [kind, LARGE.has(kind) ? finer(glyph) : glyph]
+		}),
+	) as Record<LandKind, Glyph>),
+}
 
 const WINDMILLS: ReadonlySet<SettlementStyle> = new Set([
 	"mediterranean",
@@ -77,6 +97,7 @@ function glyphsOf(
 		cathedral: finer(landmarks.temple),
 		keep: finer(landmarks.palace),
 		belfry: finer(landmarks.tower),
+		...harbourOf(look),
 		...RAMPART_GLYPHS.ramparts[look],
 		...(WINDMILLS.has(look) ? {} : { windmill: small }),
 		...(WATERMILLS.has(look) ? {} : { watermill: small }),
@@ -136,6 +157,10 @@ function drawTile(tile: number): void {
 	context.beginPath()
 	context.rect(MARGIN, MARGIN, UNITS - 2 * MARGIN, UNITS - 2 * MARGIN)
 	context.clip()
+	// Drawn a little small, so that sails and spires keep their tips.
+	context.translate(UNITS / 2, FOOT * UNITS)
+	context.scale(FITTED, FITTED)
+	context.translate(-UNITS / 2, -FOOT * UNITS)
 	for (const { path, fill, width } of DRAWINGS[tile]) {
 		if (fill !== "none") {
 			context.fillStyle = style[fill]

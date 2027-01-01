@@ -45,6 +45,7 @@ export interface Berth {
 
 export interface MooringParams {
 	plan: Plan
+	kind: "ship" | "skiff"
 	foot: TownPoint
 	size: number
 }

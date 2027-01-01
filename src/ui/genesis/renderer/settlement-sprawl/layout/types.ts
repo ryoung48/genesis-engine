@@ -14,7 +14,15 @@ export interface PopulationParams {
 	population: number
 }
 
-export type HouseKind =
+export type HouseKind = LandKind | HarbourKind
+
+export type HarbourKind =
+	| "lighthouse"
+	/** A ship lies out in the harbour, a skiff beside a jetty. */
+	| "ship"
+	| "skiff"
+
+export type LandKind =
 	| "gable"
 	| "gableLeft"
 	| "long"
@@ -28,8 +36,6 @@ export type HouseKind =
 	| "turret"
 	| "spire"
 	| "gate"
-	| "lighthouse"
-	| "boat"
 	| "field"
 	| "fallow"
 	| "orchard"

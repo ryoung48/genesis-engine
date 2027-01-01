@@ -73,7 +73,7 @@ function crossing({ plan, bank, toward }: CrossingParams): Crossing | null {
 	return best
 }
 
-function moor({ plan, foot, size }: MooringParams): void {
+function moor({ plan, kind, foot, size }: MooringParams): void {
 	const [x, y] = foot
 	const afloat = ([0, 0.6] as const).every(
 		(rise) => plan.site.probe([x, y + rise]) === null,
@@ -87,8 +87,7 @@ function moor({ plan, foot, size }: MooringParams): void {
 		plan.marks.every(
 			({ foot: other }) => PLANE.length([foot, other]) > BOAT_ROOM,
 		)
-	if (afloat && clear)
-		plan.marks.push({ foot, kind: "boat", size, outlying: false })
+	if (afloat && clear) plan.marks.push({ foot, kind, size, outlying: false })
 }
 
 function jetties({ plan, bank }: BankParams): void {
@@ -124,6 +123,7 @@ function jetties({ plan, bank }: BankParams): void {
 	for (const { end, heading, side } of berths)
 		moor({
 			plan,
+			kind: "skiff",
 			foot: [
 				end[0] + heading[0] * 0.15 - heading[1] * 0.6 * side,
 				end[1] + heading[1] * 0.15 + heading[0] * 0.6 * side - 0.2,
@@ -137,7 +137,7 @@ function jetties({ plan, bank }: BankParams): void {
 			heading: bank.out[k],
 			length: 2.6 + 1.6 * roll(),
 		})
-		moor({ plan, foot, size: 0.9 + 0.3 * roll() })
+		moor({ plan, kind: "ship", foot, size: 1.05 + 0.25 * roll() })
 	}
 }
 

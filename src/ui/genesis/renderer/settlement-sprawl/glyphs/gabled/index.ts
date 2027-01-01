@@ -1,5 +1,5 @@
 import type { HouseGlyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
-import type { HouseKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type { LandKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 
 /** Ploughed strips between two slanting sides, each a little shorter or longer than the last. */
 const FURROWS = Array.from({ length: 9 }, (_, k) => {
@@ -21,7 +21,7 @@ const CROWNS = TREES.map(([x, y]) => `M${x} ${y - 9}a8 8 0 1 1 -0.1 0Z`).join(
 const TRUNKS = TREES.map(([x, y]) => `M${x} ${y + 8}L${x} ${y + 13}`).join("")
 
 /** The drawings of gabled towns, and of all that looks the same everywhere. */
-const GLYPHS: Record<HouseKind, HouseGlyph> = {
+const GLYPHS: Record<LandKind, HouseGlyph> = {
 	gable: {
 		walls: "M18 90L18 58L36 38L54 58L54 90Z M54 90L54 58L86 58L86 90Z",
 		roof: "M18 58L36 38L72 38L86 58L54 58L36 38Z",
@@ -112,19 +112,6 @@ const GLYPHS: Record<HouseKind, HouseGlyph> = {
 		details:
 			"M40 92L40 74Q50 58 60 74L60 92M45 68L45 92M50 65L50 92M55 68L55 92M20 48L20 58M80 48L80 58M32 54L68 54",
 		hatch: "M25 21L23 32M30 28L29 33M85 21L83 32M90 28L89 33",
-	},
-	lighthouse: {
-		walls: "M34 92L40 34L60 34L66 92Z M24 92L24 82L76 82L76 92Z",
-		roof: "M38 20L50 8L62 20Z M40 34L40 20L60 20L60 34Z",
-		details:
-			"M50 8L50 2M34 34L66 34M49 46L49 54M49 62L49 70M68 18L84 12M70 26L88 26M32 18L16 12M30 26L12 26",
-		hatch: "M57 40L60 78M61 52L63 78",
-	},
-	boat: {
-		walls: "M16 74L84 74L74 92L26 92Z",
-		roof: "M47 18Q78 38 74 66L47 66Z",
-		details: "M47 10L47 74M42 26Q24 44 26 66L42 66Z",
-		hatch: "",
 	},
 	windmill: {
 		walls: "M36 90L41 48L59 48L64 90Z",
