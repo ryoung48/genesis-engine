@@ -55,10 +55,7 @@ function build(world: TerrainIconWorld) {
 const marshRegions = (world: TerrainIconWorld) =>
 	new Set(
 		build(world)
-			.filter(
-				({ kind, closeOnly }) =>
-					!closeOnly && TERRAIN_ICONS.wetlandKinds.has(kind),
-			)
+			.filter(({ kind, closeOnly }) => !closeOnly && kind === "marsh")
 			.map(({ region }) => region),
 	)
 
@@ -88,18 +85,6 @@ describe("terrain icon kinds", () => {
 			}).size
 		expect(marshOf("floodplain")).toBe(COUNT)
 		expect(marshOf("peatBog")).toBe(0)
-	})
-
-	it("shows sparser wet ground up close only, by its type", () => {
-		const wet = build({
-			...ring(),
-			wetland: {
-				share: new Float32Array(COUNT).fill(0.2),
-				kind: new Uint8Array(COUNT).fill(WETLANDS.code.peatBog),
-			},
-		}).filter(({ kind }) => kind === "bog")
-		expect(wet.length).toBe(COUNT)
-		expect(wet.every(({ closeOnly }) => closeOnly)).toBe(true)
 	})
 
 	it("reads Earth's wetlands from the observed topography", () => {

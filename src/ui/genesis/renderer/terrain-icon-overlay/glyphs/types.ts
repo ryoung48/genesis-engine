@@ -80,7 +80,6 @@ export interface DrawTileParams {
 	left: number
 	top: number
 	tilePx: number
-	detail: boolean
 }
 
 export interface LandformSlotParams {
@@ -104,7 +103,6 @@ export interface SheetLayout {
 export interface TileJobsParams {
 	kinds: readonly TerrainIconKind[]
 	tilePx: number
-	detail: boolean
 }
 
 export type GlyphSheet = "far" | "near" | "peaks" | "lush"
@@ -113,5 +111,14 @@ export interface TileParams {
 	kind: number
 	group: number
 	pick: number
-	closeOnly: boolean
+}
+
+/** The foot of a tree, in glyph units. */
+export type Stand = readonly [number, number]
+
+/** Part of a hill, and the trees that stand on it. */
+export interface HillLayer {
+	ground: Glyph
+	tree: "oak" | "spruce" | null
+	stands: readonly Stand[]
 }

@@ -3,7 +3,6 @@ import { CAVES } from "@/model/geography/terrain/caves"
 import type { CaveType } from "@/model/geography/terrain/caves/types"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
-import type { WetlandKind } from "@/model/geography/terrain/groundwater/types"
 import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import { LAKES } from "@/model/geography/terrain/lakes"
 import { LANDFORMS } from "@/model/geography/terrain/landforms"
@@ -43,8 +42,6 @@ import type {
 	TerrainIconSites,
 	TerrainIconSource,
 	TerrainIconWorld,
-	WetlandAtParams,
-	WetlandIconKind,
 } from "@/ui/genesis/shared/terrain-icons/types"
 
 const KINDS: readonly TerrainIconKind[] = [
@@ -83,13 +80,6 @@ const KINDS: readonly TerrainIconKind[] = [
 	"crater",
 	"caldera",
 	"lavaLake",
-	"bog",
-	"fen",
-	"saltMarsh",
-	"floodplain",
-	"mangrove",
-	"swamp",
-	"peatForest",
 	"caveSolution",
 	"caveSinkhole",
 	"caveGrotto",
@@ -129,24 +119,6 @@ const CAVE_ICONS: Record<CaveType, CaveIconKind> = {
 const CAVE_KINDS: ReadonlySet<TerrainIconKind> = new Set(
 	Object.values(CAVE_ICONS),
 )
-const WETLAND_ICONS: Partial<Record<WetlandKind, WetlandIconKind>> = {
-	mangrove: "mangrove",
-	coastalSaltMarsh: "saltMarsh",
-	inlandSaltMarsh: "saltMarsh",
-	floodplain: "floodplain",
-	peatBog: "bog",
-	wetMeadow: "fen",
-	marsh: "marsh",
-	swampForest: "swamp",
-	forestedPeatland: "peatForest",
-}
-const WETLAND_KINDS: ReadonlySet<TerrainIconKind> = new Set([
-	"marsh",
-	...Object.values(WETLAND_ICONS),
-])
-/** Wet ground that gets no marsh from afar still shows up close where this much of it is wet; coasts are seldom wetter. */
-const CLOSE_WETLAND_SHARE = 0.15
-
 const LANDFORM_ICONS: Partial<Record<LandformType, LandformIconKind>> = {
 	canyon: "canyon",
 	gorge: "gorge",
@@ -452,7 +424,7 @@ const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"scrub",
 	"stipple",
 	"cracks",
-	...WETLAND_KINDS,
+	"marsh",
 ])
 const PATCH_SHARES = { single: 0.1, few: 0.25 }
 const PLANT_GROUPS: readonly PlantGroup[] = ["single", "few", "grove"]
@@ -500,14 +472,6 @@ function isMarsh({
 	return eu5Topography ? WETLAND_TOPOGRAPHY.has(eu5Topography[region]) : false
 }
 
-function wetlandAt({
-	world: { wetland },
-	region,
-}: WetlandAtParams): WetlandIconKind | null {
-	if (!wetland) return null
-	return WETLAND_ICONS[WETLANDS.kinds[wetland.kind[region]]] ?? null
-}
-
 function hillAt({ world, region, plants }: HillParams): HillIconKind {
 	if (world.terraced?.[region]) return "hillTerraced"
 	if (!plants || plants.cover === "bare" || plants.main === "tundra")
@@ -546,7 +510,7 @@ function iconAt({
 			HASH.unit({ seed: 0, channel: MARSH_CHANNEL, salt: region }) <
 				WOODED_MARSH_SHARE)
 	)
-		return { kind: wetlandAt({ world, region }) ?? "marsh", cover: "marsh" }
+		return { kind: "marsh", cover: "marsh" }
 	if (hasDunes({ world, region })) return { kind: "dune", cover: "dune" }
 	if (
 		topography === CLASSIFICATION.topoHill &&
@@ -649,6 +613,15 @@ function peakHeights({
 	})
 }
 
+function scaleRange(kind: TerrainIconKind): readonly [number, number] {
+	if (kind === "mountain" || kind === "snowPeak")
+		return uiTerrainIcons.mountainScale
+	if (HILL_KINDS.has(kind)) return uiTerrainIcons.hillScale
+	return RELIEF_KINDS.has(kind)
+		? uiTerrainIcons.reliefScale
+		: uiTerrainIcons.plantScale
+}
+
 function sizeScale({ id, kind, peakHeight }: SizeScaleParams): number {
 	const chance = HASH.unit({ seed: 0, channel: SCALE_CHANNEL, salt: id })
 	const roll =
@@ -659,9 +632,7 @@ function sizeScale({ id, kind, peakHeight }: SizeScaleParams): number {
 		const [least, most] = uiTerrainIcons.volcanoScale
 		return least + (most - least) * chance
 	}
-	const [least, most] = RELIEF_KINDS.has(kind)
-		? uiTerrainIcons.reliefScale
-		: uiTerrainIcons.plantScale
+	const [least, most] = scaleRange(kind)
 	return least + (most - least) * roll ** 2
 }
 
@@ -859,25 +830,6 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	for (let region = 0; region < world.mesh.numRegions; region++) {
 		if (!world.isLand[region] || landforms.has(region)) continue
 		const icon = iconAt({ world, volcanoes, pasta, region })
-		const wet = wetlandAt({ world, region })
-		if (
-			wet &&
-			icon?.cover !== "marsh" &&
-			(world.wetland?.share[region] ?? 0) >= CLOSE_WETLAND_SHARE
-		) {
-			const wetId = region * MOST_PER_REGION + MOST_PER_REGION - 1
-			const point = scatter({ world, region, copy: 0 })
-			id.push(wetId)
-			copies.push(0)
-			scale.push(1)
-			group.push(PLANT_GROUPS.indexOf("few"))
-			seaDistance.push(toSea[region] === FARTHEST ? Infinity : toSea[region])
-			kind.push(KINDS.indexOf(wet))
-			spacingPx.push(spacingFor({ kind: wet, cover: "marsh", group: "few" }))
-			xyz.push(...point.xyz)
-			elevation.push(point.elevation)
-			closeOnly.push(1)
-		}
 		if (!icon) continue
 		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
 			const iconId = region * MOST_PER_REGION + copy
@@ -953,7 +905,6 @@ export const TERRAIN_ICONS = {
 	landformKinds: LANDFORM_KINDS,
 	isLandform,
 	caveKinds: CAVE_KINDS,
-	wetlandKinds: WETLAND_KINDS,
 	hillKinds: HILL_KINDS,
 	source,
 	build,

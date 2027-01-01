@@ -24,7 +24,6 @@ import type {
 	TileJobsParams,
 	TileParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
-import { WETLAND_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/wetlands"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 import type {
 	PenPoint,
@@ -37,7 +36,6 @@ import type {
 	LandformIconKind,
 	PlantGroup,
 	TerrainIconKind,
-	WetlandIconKind,
 } from "@/ui/genesis/shared/terrain-icons/types"
 
 const UNITS = 100
@@ -48,15 +46,11 @@ const LANDFORM_VARIANTS = 2
 const CLUMP_SPACING = 0.66
 const CLUMP_REACH = 1.45
 const GROUPS = TERRAIN_ICONS.groups
-const isWetland = (kind: TerrainIconKind): kind is WetlandIconKind =>
-	TERRAIN_ICONS.wetlandKinds.has(kind)
 const isHill = (kind: TerrainIconKind): kind is HillIconKind =>
 	TERRAIN_ICONS.hillKinds.has(kind)
-/** The kind whose drawing, layout and pen a kind takes from afar: wet ground looks like marsh, and hills alike. */
-const afar = (kind: TerrainIconKind): TerrainIconKind => {
-	if (isWetland(kind)) return "marsh"
-	return isHill(kind) ? "hill" : kind
-}
+/** The kind whose drawing, layout and pen a kind takes from afar: hills look alike. */
+const afar = (kind: TerrainIconKind): TerrainIconKind =>
+	isHill(kind) ? "hill" : kind
 const FAR_KINDS = TERRAIN_ICONS.kinds.filter(
 	(kind) => !TERRAIN_ICONS.isLandform(kind) && afar(kind) === kind,
 )
@@ -66,20 +60,10 @@ const PEAK_KINDS: readonly TerrainIconKind[] = [
 	"volcano",
 	"caldera",
 ]
-const NEAR_KINDS = TERRAIN_ICONS.kinds.filter(
-	(kind) =>
-		!PEAK_KINDS.includes(kind) &&
-		!TERRAIN_ICONS.isLandform(kind) &&
-		!isWetland(kind) &&
-		!isHill(kind) &&
-		(DETAIL_GLYPHS.of(kind) || DETAIL_GLYPHS.rocksOn(kind)),
-)
-/** Wet ground and hills are drawn up close in larger drawings of their own. */
-const WET_KINDS = TERRAIN_ICONS.kinds.filter(isWetland)
-const HILL_KINDS = TERRAIN_ICONS.kinds.filter(isHill)
-const LUSH_KINDS: readonly TerrainIconKind[] = [...WET_KINDS, ...HILL_KINDS]
+/** Hills are drawn up close in larger drawings of their own. */
+const LUSH_KINDS: readonly HillIconKind[] = TERRAIN_ICONS.kinds.filter(isHill)
 const LUSH_COLUMNS = 8
-/** A peak row below zero reads the peak drawings; one this far below reads the lush ones. */
+/** A peak row below zero reads the peak drawings; one this far below reads the hills. */
 const LUSH_ROW = -16
 const RELIEF_REACH = 0.42
 const CLUMP_REACHES: Record<PlantGroup, number> = {
@@ -100,9 +84,9 @@ const GROUP_PLANTS: Record<PlantGroup, readonly [number, number]> = {
 	few: [2, 4],
 	grove: [4, 10],
 }
-const NEAR_ROWS =
-	NEAR_KINDS.length +
-	Math.ceil((TERRAIN_ICONS.landformKinds.length * LANDFORM_VARIANTS) / COLUMNS)
+const NEAR_ROWS = Math.ceil(
+	(TERRAIN_ICONS.landformKinds.length * LANDFORM_VARIANTS) / COLUMNS,
+)
 /** Largest reach of a patch in its tile, by group, and the gap between its marks in mark widths. */
 const PATCH_REACH: Record<PlantGroup, number> = {
 	single: 0.2,
@@ -126,8 +110,6 @@ const SLIP_FACE: Shading = {
 	to: [0.6, 1],
 	lines: { slope: 0.7, gap: 2.2 },
 }
-/** Share of the ground patches that show rocks up close. */
-const ROCKY_SHARE = 0.4
 function peak({ ridge, face }: PeakParams): Glyph {
 	return [
 		GLYPH_PART.silhouette(`${ridge}Z`),
@@ -185,9 +167,7 @@ function palm({ lean, height }: PalmParams): Glyph {
 
 type FarKind = Exclude<
 	TerrainIconKind,
-	| LandformIconKind
-	| Exclude<WetlandIconKind, "marsh">
-	| Exclude<HillIconKind, "hill">
+	LandformIconKind | Exclude<HillIconKind, "hill">
 >
 
 const GLYPHS: Record<FarKind, readonly Glyph[]> = {
@@ -556,7 +536,6 @@ function cracks({ group, roll }: Omit<PatchParams, "kind">): string[] {
 
 function inkFor(kind: TerrainIconKind) {
 	if (isRelief(kind)) return style.relief
-	if (isWetland(kind)) return style.plant
 	return isPatch(kind) ? style.ground : style.plant
 }
 
@@ -594,17 +573,14 @@ function drawTile({
 	left,
 	top,
 	tilePx,
-	detail,
 }: DrawTileParams): void {
-	const near = detail ? DETAIL_GLYPHS.of(kind) : null
 	if (TERRAIN_ICONS.isLandform(kind)) return
-	const glyphs = near ?? GLYPHS[afar(kind) as FarKind]
+	const glyphs = GLYPHS[afar(kind) as FarKind]
 	const channel = TERRAIN_ICONS.kinds.indexOf(afar(kind)) * COLUMNS + column
 	const rolls = (seed: number) => {
 		let salt = 0
 		return () => HASH.unit({ seed, channel, salt: salt++ })
 	}
-	// The layout rolls alone, so a plant stands in the same place with and without detail.
 	const roll = rolls(LAYOUT_SEED)
 	const pen = rolls(PEN_SEED)
 	const place = (x: number, y: number, scale: number) =>
@@ -649,17 +625,6 @@ function drawTile({
 			const glyph = glyphs[Math.floor(roll() * glyphs.length)]
 			draw({ context, kind, glyph, sizePx: style.sizePx[kind], pen })
 		}
-		const rocks = detail ? DETAIL_GLYPHS.rocksOn(kind) : null
-		if (rocks && group !== "single" && roll() < ROCKY_SHARE) {
-			const size = (plantPx * style.rockPx) / style.sizePx[kind]
-			place(
-				tilePx * 0.5 + (roll() - 0.5) * plantPx * 2 - size / 2,
-				tilePx * 0.66 - size * 0.7,
-				size / UNITS,
-			)
-			const glyph = rocks[Math.floor(roll() * rocks.length)]
-			draw({ context, kind, glyph, sizePx: style.rockPx, pen })
-		}
 	}
 	context.restore()
 }
@@ -696,10 +661,10 @@ function drawLandform({
 function landformSlot({ kind, variant }: LandformSlotParams): [number, number] {
 	const slot =
 		TERRAIN_ICONS.landformKinds.indexOf(kind) * LANDFORM_VARIANTS + variant
-	return [slot % COLUMNS, NEAR_KINDS.length + Math.floor(slot / COLUMNS)]
+	return [slot % COLUMNS, Math.floor(slot / COLUMNS)]
 }
 
-function tileJobs({ kinds, tilePx, detail }: TileJobsParams) {
+function tileJobs({ kinds, tilePx }: TileJobsParams) {
 	return kinds.flatMap((kind, row) =>
 		Array.from(
 			{ length: COLUMNS },
@@ -711,7 +676,6 @@ function tileJobs({ kinds, tilePx, detail }: TileJobsParams) {
 					left: column * tilePx,
 					top: row * tilePx,
 					tilePx,
-					detail,
 				}),
 		),
 	)
@@ -774,27 +738,19 @@ function landformJobs() {
 	)
 }
 
-/** The drawings seen from afar, and the fuller ones and landforms that show up close. */
+/** The drawings seen from afar, and the landforms, peaks and hills that show up close. */
 const SHEETS: Record<GlyphSheet, SheetLayout> = {
 	far: {
 		rows: FAR_KINDS.length,
 		columns: COLUMNS,
 		tilePx: style.tilePx,
-		jobs: () =>
-			tileJobs({ kinds: FAR_KINDS, tilePx: style.tilePx, detail: false }),
+		jobs: () => tileJobs({ kinds: FAR_KINDS, tilePx: style.tilePx }),
 	},
 	near: {
 		rows: NEAR_ROWS,
 		columns: COLUMNS,
 		tilePx: style.nearTilePx,
-		jobs: () => [
-			...tileJobs({
-				kinds: NEAR_KINDS,
-				tilePx: style.nearTilePx,
-				detail: true,
-			}),
-			...landformJobs(),
-		],
+		jobs: landformJobs,
 	},
 	peaks: {
 		rows: PEAK_KINDS.length,
@@ -806,7 +762,7 @@ const SHEETS: Record<GlyphSheet, SheetLayout> = {
 		rows: LUSH_KINDS.length,
 		columns: LUSH_COLUMNS,
 		tilePx: style.lushTilePx,
-		jobs: () => [...wetJobs(), ...hillJobs()],
+		jobs: hillJobs,
 	},
 }
 
@@ -821,79 +777,50 @@ function paint(sheet: GlyphSheet): OffscreenCanvas {
 	return canvas
 }
 
-/** Plants standing in water, the kind's own first. */
-function wetJobs() {
-	const { lushTilePx, wetPlantsAcross } = style
-	return WET_KINDS.flatMap((kind, row) =>
-		Array.from(
-			{ length: LUSH_COLUMNS },
-			(_, column) => (context: CanvasRenderingContext2D) => {
-				const glyphs = WETLAND_GLYPHS[kind]
-				const channel = TERRAIN_ICONS.kinds.indexOf(kind) * COLUMNS + column
-				const rolls = (seed: number) => {
-					let salt = 0
-					return () => HASH.unit({ seed, channel, salt: salt++ })
-				}
-				const roll = rolls(LAYOUT_SEED)
-				const pen = rolls(PEN_SEED)
-				const plantPx = lushTilePx / wetPlantsAcross
-				context.save()
-				context.setTransform(1, 0, 0, 1, 0, 0)
-				context.beginPath()
-				context.rect(
-					column * lushTilePx,
-					row * lushTilePx,
-					lushTilePx,
-					lushTilePx,
-				)
-				context.clip()
-				const plants = clump({ count: 7 + (column % 4), roll })
-				plants.forEach(([x, y], i) => {
-					const size = plantPx * (0.85 + 0.3 * roll())
-					const scale = size / UNITS
-					context.setTransform(
-						scale,
-						0,
-						0,
-						scale,
-						(column + 0.5) * lushTilePx + x * plantPx - size / 2,
-						(row + 0.66) * lushTilePx + y * plantPx - size * 0.7,
-					)
-					const pick = (column + i) % glyphs.length
-					const sizePx =
-						(style.sizePx[kind] * style.patchWidth.marsh) / wetPlantsAcross
-					draw({ context, kind, glyph: glyphs[pick], sizePx, pen })
-				})
-				context.restore()
-			},
-		),
-	)
-}
-
-/** Each hill with what covers it, drawn large enough to show it. */
+/** Each hill with what covers it, drawn large enough to show it; its trees are the ones of the forests. */
 function hillJobs() {
-	const { lushTilePx, hillDetail } = style
+	const { lushTilePx, hillDetail, hillTreeSize } = style
 	const scale = lushTilePx / (UNITS + 2 * style.tileMargin)
-	return HILL_KINDS.flatMap((kind, row) =>
+	return LUSH_KINDS.flatMap((kind, row) =>
 		Array.from(
 			{ length: LUSH_COLUMNS },
 			(_, column) => (context: CanvasRenderingContext2D) => {
-				const glyphs = HILL_GLYPHS[kind]
+				const drawings = HILL_GLYPHS[kind]
 				const channel = TERRAIN_ICONS.kinds.indexOf(kind) * COLUMNS + column
 				let salt = 0
 				const pen = () => HASH.unit({ seed: PEN_SEED, channel, salt: salt++ })
-				context.save()
-				context.setTransform(
-					scale,
-					0,
-					0,
-					scale,
-					column * lushTilePx + style.tileMargin * scale,
-					(WET_KINDS.length + row) * lushTilePx + style.tileMargin * scale,
-				)
-				const glyph = glyphs[column % glyphs.length]
+				const left = column * lushTilePx + style.tileMargin * scale
+				const top = row * lushTilePx + style.tileMargin * scale
 				const sizePx = style.sizePx[kind] * hillDetail
-				draw({ context, kind, glyph, sizePx, pen })
+				context.save()
+				for (const { ground, tree, stands } of drawings[
+					column % drawings.length
+				]) {
+					context.setTransform(scale, 0, 0, scale, left, top)
+					draw({ context, kind, glyph: ground, sizePx, pen })
+					if (!tree) continue
+					stands.forEach(([x, y], i) => {
+						const size = hillTreeSize / UNITS
+						// A plant's foot is at the middle bottom of its drawing.
+						context.setTransform(
+							scale * size,
+							0,
+							0,
+							scale * size,
+							left + scale * (x - hillTreeSize / 2),
+							top + scale * (y - hillTreeSize * 0.95),
+						)
+						const glyphs = GLYPHS[tree]
+						draw({
+							context,
+							kind: tree,
+							glyph: glyphs[(column + i) % glyphs.length],
+							// The same pen as the tree has in a forest.
+							sizePx: style.sizePx[tree],
+							pen,
+						})
+					})
+				}
 				context.restore()
 			},
 		),
@@ -905,7 +832,6 @@ function tile({
 	kind,
 	group,
 	pick,
-	closeOnly,
 }: TileParams): [number, number, number, number] {
 	const name = TERRAIN_ICONS.kinds[kind]
 	if (TERRAIN_ICONS.isLandform(name)) {
@@ -922,15 +848,15 @@ function tile({
 	// A row below zero reads from the peak drawings.
 	const peak = PEAK_KINDS.indexOf(name)
 	if (peak >= 0) return [column, row, column % style.peakColumns, -1 - peak]
-	if (LUSH_KINDS.includes(name))
+	if (isHill(name))
 		return [
-			closeOnly ? -1 : column,
+			column,
 			row,
 			column % LUSH_COLUMNS,
 			LUSH_ROW - LUSH_KINDS.indexOf(name),
 		]
-	const near = NEAR_KINDS.indexOf(name)
-	return [closeOnly ? -1 : column, row, near < 0 ? -1 : column, near]
+	// Plants and ground cover look the same at every distance.
+	return [column, row, -1, -1]
 }
 
 /** Width of a drawing's tile on screen. */

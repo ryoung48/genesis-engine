@@ -158,13 +158,6 @@ export const uiTerrainIcons = {
 		crater: 20,
 		caldera: 24,
 		lavaLake: 22,
-		bog: 7,
-		fen: 7,
-		saltMarsh: 7,
-		floodplain: 7,
-		mangrove: 7,
-		swamp: 7,
-		peatForest: 7,
 		caveSolution: 8,
 		caveSinkhole: 7.5,
 		caveGrotto: 8,
@@ -212,12 +205,13 @@ export const uiTerrainIcons = {
 		marsh: 3,
 	},
 	reliefScale: [0.68, 1.75],
+	/** Every mountain stands larger than every hill: compare these with the two kinds' `sizePx`. */
+	mountainScale: [0.9, 1.75],
+	hillScale: [0.7, 0.95],
 	volcanoScale: [1.05, 1.4],
 	plantScale: [0.9, 1.15],
 	tilePx: 160,
 	tileMargin: 6,
-	/** Width on screen of a rock among the ground cover. */
-	rockPx: 8,
 	/** Tile size of the close-up drawings. */
 	nearTilePx: 156,
 	/** Detail fades in as icons grow from the first to the second of these times their size. */
@@ -227,8 +221,10 @@ export const uiTerrainIcons = {
 		peak: 3.6,
 		landform: 1.8,
 		hill: 2.2,
-		terraces: 3,
+		terraces: 2.6,
 	},
+	/** What a mountain hides up close, as shares of its width: to the side, above its foot and below it. */
+	peakCover: { side: 0.52, above: 0.55, below: 0.22 },
 	/** Share of the peaks still drawn once fully swollen, so a range stays readable. */
 	closePeakShare: 0.28,
 	/** Relief swells as icons grow from the first to the second of these times their size. */
@@ -238,9 +234,9 @@ export const uiTerrainIcons = {
 	peakColumns: 8,
 	lushTilePx: 304,
 	/** Close-up hills take the line of a drawing this many times their size afar, so it stays fine. */
-	hillDetail: 2.4,
-	/** Plants across a close-up wet drawing, which makes each about the size of a forest tree; afar the same width holds `patchWidth.marsh`. */
-	wetPlantsAcross: 6.5,
+	hillDetail: 1.6,
+	/** Width of a tree on a close-up hill, as a share of the hill in hundredths; about a forest tree. */
+	hillTreeSize: 30,
 	peakLinePx: 1.5,
 	/** Icons keep their pixel size until the mesh runs out of regions, then grow with the map up to this factor. */
 	maxGrowth: 3,
