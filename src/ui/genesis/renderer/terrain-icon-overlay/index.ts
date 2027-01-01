@@ -14,15 +14,25 @@ const REFERENCE_PX = 24
 const FULL_REGION_SPACINGS = 1.5
 const VERTEX = `
 attribute vec3 anchor;
-attribute vec2 tile;
+attribute vec4 tile;
 attribute vec4 icon;
+attribute vec3 trait;
+uniform float swell;
+uniform vec2 peakGrid;
+uniform vec2 lushGrid;
+uniform bool rivers;
 uniform float iconSize;
 uniform bool globe;
-uniform vec2 tiles;
+uniform vec2 farGrid;
+uniform vec2 nearGrid;
+uniform float detail;
 uniform mat4 clearProjection;
 uniform float clearPixel;
 ${TOWN_CLEARINGS.glsl}
 varying vec2 vUv;
+varying vec2 vNearUv;
+varying float vSheet;
+varying float vDetail;
 varying float vAlpha;
 varying float vInk;
 void main() {
@@ -33,11 +43,24 @@ void main() {
 		? dot(normalize(mat3(modelViewMatrix) * anchor), normalize(-center.xyz))
 		: 1.0;
 	vAlpha = shown * smoothstep(0.05, 0.25, facing);
-	vUv = (tile + vec2(position.x + 0.5, 0.5 - position.y)) / tiles;
-	float size = iconSize * icon.x * mix(0.6, 1.0, shown);
+	vec2 inTile = vec2(position.x + 0.5, 0.5 - position.y);
+	vUv = (tile.xy + inTile) / farGrid;
+	// Which close-up drawings: 0 the common ones, 1 the peaks, 2 wet ground and hills.
+	vSheet = tile.w > -0.5 ? 0.0 : tile.w > ${TERRAIN_GLYPHS.lushRow}.0 + 0.5 ? 1.0 : 2.0;
+	vNearUv = vSheet > 1.5
+		? (vec2(tile.z, ${TERRAIN_GLYPHS.lushRow}.0 - tile.w) + inTile) / lushGrid
+		: vSheet > 0.5
+			? (vec2(tile.z, -1.0 - tile.w) + inTile) / peakGrid
+			: (tile.zw + inTile) / nearGrid;
+	vDetail = tile.x < 0.0 ? 1.0 : tile.z < 0.0 ? 0.0 : detail;
+	float size = iconSize * icon.x * mix(0.6, 1.0, shown) * mix(1.0, trait.x, swell);
+	vAlpha *= 1.0 - smoothstep(trait.z - 0.1, trait.z, swell * 0.9);
+	if (trait.y > 0.5 && !rivers) vAlpha = 0.0;
 	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
 	// An icon that would touch a town is left out whole.
-	if (townDistance(0.5 + 0.5 * middle.xy / middle.w) * clearPixel < size * icon.w) vAlpha = 0.0;
+	// Volcanoes and calderas, peak rows 2 and 3, are landmarks: a hamlet at their foot must not take them off the map.
+	float footprint = vSheet > 0.5 && vSheet < 1.5 && tile.w < -2.5 ? size / mix(1.0, trait.x, swell) : size;
+	if (townDistance(0.5 + 0.5 * middle.xy / middle.w) * clearPixel < footprint * icon.w) vAlpha = 0.0;
 	vec4 corner = center + vec4(position.x * size, (position.y + 0.2) * size, 0.0, 0.0);
 	gl_Position = projectionMatrix * corner;
 	if (globe) {
@@ -48,13 +71,22 @@ void main() {
 }`
 
 const FRAGMENT = `
-uniform sampler2D atlas;
+uniform sampler2D farAtlas;
+uniform sampler2D nearAtlas;
+uniform sampler2D peakAtlas;
+uniform sampler2D lushAtlas;
 uniform float silhouette;
 varying vec2 vUv;
+varying vec2 vNearUv;
+varying float vSheet;
+varying float vDetail;
 varying float vAlpha;
 varying float vInk;
 void main() {
-	vec4 texel = texture2D(atlas, vUv);
+	vec4 close = vSheet > 1.5
+		? texture2D(lushAtlas, vNearUv)
+		: vSheet > 0.5 ? texture2D(peakAtlas, vNearUv) : texture2D(nearAtlas, vNearUv);
+	vec4 texel = mix(texture2D(farAtlas, vUv), close, vDetail);
 	if (texel.a < 0.5 * silhouette) discard;
 	float ink = clamp((texel.a - silhouette) / (1.0 - silhouette), 0.0, 1.0);
 	gl_FragColor = vec4(texel.rgb, ink * vInk * vAlpha);
@@ -73,6 +105,7 @@ function geometryOf({
 	anchor,
 	tile,
 	icon,
+	trait,
 }: IconTier): THREE.InstancedBufferGeometry {
 	const geometry = new THREE.InstancedBufferGeometry()
 	geometry.setAttribute(
@@ -84,8 +117,9 @@ function geometryOf({
 	)
 	geometry.setIndex([0, 1, 2, 0, 2, 3])
 	geometry.setAttribute("anchor", new THREE.InstancedBufferAttribute(anchor, 3))
-	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 2))
+	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 4))
 	geometry.setAttribute("icon", new THREE.InstancedBufferAttribute(icon, 4))
+	geometry.setAttribute("trait", new THREE.InstancedBufferAttribute(trait, 3))
 	geometry.instanceCount = anchor.length / 3
 	return geometry
 }
@@ -99,19 +133,27 @@ function create({
 	renderer,
 	globe,
 	clearings,
+	riversShown,
 }: CreateIconOverlayParams) {
 	const material = new THREE.ShaderMaterial({
 		vertexShader: VERTEX,
 		fragmentShader: FRAGMENT,
 		uniforms: {
 			...clearings,
-			atlas: { value: atlas },
+			farAtlas: { value: atlas.far },
+			nearAtlas: { value: atlas.near },
+			peakAtlas: { value: atlas.peaks },
+			lushAtlas: { value: atlas.lush },
+			lushGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.lushGrid) },
+			peakGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.peakGrid) },
+			swell: { value: 0 },
+			detail: { value: 0 },
+			rivers: { value: false },
 			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
 			iconSize: { value: 0 },
 			globe: { value: globe },
-			tiles: {
-				value: new THREE.Vector2(TERRAIN_GLYPHS.columns, TERRAIN_GLYPHS.rows),
-			},
+			farGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.farGrid) },
+			nearGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.nearGrid) },
 		},
 		transparent: true,
 		depthWrite: false,
@@ -127,6 +169,16 @@ function create({
 	object.update = (camera) => {
 		const size = iconSize({ renderer, camera, regionSpacing })
 		material.uniforms.iconSize.value = size
+		material.uniforms.rivers.value = riversShown()
+		const growth = size / (REFERENCE_PX * worldPerPixel({ renderer, camera }))
+		material.uniforms.detail.value = THREE.MathUtils.smoothstep(
+			growth,
+			...style.detailGrowth,
+		)
+		material.uniforms.swell.value = THREE.MathUtils.smoothstep(
+			growth,
+			...style.swellGrowth,
+		)
 		const shown = tiers.find(({ above }) => size >= above) ?? tiers.at(-1)
 		for (const { mesh } of tiers) mesh.visible = mesh === shown?.mesh
 	}

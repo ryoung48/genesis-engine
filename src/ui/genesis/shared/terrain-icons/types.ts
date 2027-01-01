@@ -1,5 +1,8 @@
+import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
+import type { GenesisLandformSites } from "@/model/geography/terrain/landforms/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { uiTerrainIcons } from "@/ui/components/tokens"
+import type { OpenStrand } from "@/ui/genesis/renderer/river-mouths/types"
 
 type TreeIconKind =
 	| "rainforest"
@@ -21,11 +24,64 @@ type GroundIconKind =
 	| "cactus"
 	| "stipple"
 	| "cracks"
+	| WetlandIconKind
+
+type ReliefIconKind =
+	| "mountain"
+	| "snowPeak"
+	| "volcano"
+	| "dune"
+	| HillIconKind
+
+/** Hills look alike from afar; up close each shows what covers it. */
+export type HillIconKind =
+	| "hill"
+	| "hillWooded"
+	| "hillPine"
+	| "hillRocky"
+	| "hillTerraced"
+
+export type CaveIconKind =
+	| "caveSolution"
+	| "caveSinkhole"
+	| "caveGrotto"
+	| "caveLava"
+	| "caveSea"
+	| "caveTalus"
+	| "caveGlacier"
+
+/** Kinds of wet ground; all but plain marsh look like it from afar. */
+export type WetlandIconKind =
 	| "marsh"
+	| "bog"
+	| "fen"
+	| "saltMarsh"
+	| "floodplain"
+	| "mangrove"
+	| "swamp"
+	| "peatForest"
 
-type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
+/** Named landforms of the world that are drawn up close. */
+export type LandformIconKind =
+	| "canyon"
+	| "gorge"
+	| "waterfall"
+	| "seaCliffs"
+	| "towerKarst"
+	| "stoneForest"
+	| "sinkholes"
+	| CaveIconKind
+	| "badlands"
+	| "geyser"
+	| "crater"
+	| "caldera"
+	| "lavaLake"
 
-export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
+export type TerrainIconKind =
+	| TreeIconKind
+	| GroundIconKind
+	| ReliefIconKind
+	| LandformIconKind
 
 /** How many plants one icon shows, or how large a patch of ground cover. */
 export type PlantGroup = "single" | "few" | "grove"
@@ -59,6 +115,8 @@ export interface TerrainIconSites {
 	/** Unit vector of each icon. */
 	xyz: Float32Array
 	elevation: Float32Array
+	/** 1 for an icon that has no drawing from afar. */
+	closeOnly: Uint8Array
 	numRegions: number
 }
 
@@ -80,7 +138,13 @@ export type TerrainIconWorld = Pick<
 	volcanism: Pick<SerializedGenesisWorld["volcanism"], "volcanoes">
 	oasis: Uint8Array | null
 	lakeKind: Uint8Array
+	landforms: Pick<GenesisLandformSites, "region" | "type"> | null
 	wetland: { share: Float32Array; kind: Uint8Array } | null
+	/** Where a drawn river crosses each waterfall region; a waterfall without one is not drawn. */
+	/** 1 for regions whose people farm their slopes in terraces. */
+	terraced: Uint8Array | null
+	falls: ReadonlyMap<number, ScatteredPoint["xyz"]>
+	caves: Pick<GenesisCaveSites, "region" | "type" | "xyz"> | null
 }
 
 export interface TerrainIconSource {
@@ -91,6 +155,7 @@ export interface TerrainIconSource {
 export interface SourceParams {
 	world: SerializedGenesisWorld
 	observed: boolean
+	riverStrands: readonly Pick<OpenStrand, "points" | "regions" | "opacities">[]
 }
 
 export interface CoverAtParams {
@@ -107,6 +172,26 @@ export interface ScatterParams {
 export interface ScatteredPoint {
 	xyz: [number, number, number]
 	elevation: number
+}
+
+export interface WetlandAtParams {
+	world: TerrainIconWorld
+	region: number
+}
+
+export interface HillParams {
+	world: TerrainIconWorld
+	region: number
+	plants: ClimatePlants | null
+}
+
+export interface FallsParams {
+	landforms: TerrainIconWorld["landforms"]
+	riverStrands: SourceParams["riverStrands"]
+}
+
+export interface LandformRegionsParams {
+	world: TerrainIconWorld
 }
 
 export interface IconAtParams {

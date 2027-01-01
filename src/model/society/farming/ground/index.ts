@@ -94,4 +94,9 @@ function terraceShare({ leaderLevel }: TerraceShareParams): number {
 	return MATH.smoothstep({ ...TERRACE_TECH, x: leaderLevel })
 }
 
-export const FARMING_GROUND = { provinceGround, fits, terraceShare }
+export const FARMING_GROUND = {
+	terraceTech: TERRACE_TECH,
+	provinceGround,
+	fits,
+	terraceShare,
+}

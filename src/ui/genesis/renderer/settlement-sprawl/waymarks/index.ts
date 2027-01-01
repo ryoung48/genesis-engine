@@ -1,3 +1,4 @@
+import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
@@ -160,6 +161,10 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 			at,
 			town: towns[near.town[region]]?.id ?? -1,
 			seed: region,
+			...(theme === "village" &&
+				ground.world.topography[region] === CLASSIFICATION.topoHill && {
+					land: "highland" as const,
+				}),
 		})
 		found.set(tile, list)
 		const same = taken.get(theme)!

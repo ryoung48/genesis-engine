@@ -1,6 +1,8 @@
+import type * as THREE from "three"
 import type { uiTerrainIcons } from "@/ui/components/tokens"
 import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 import type {
+	LandformIconKind,
 	PlantGroup,
 	TerrainIconKind,
 } from "@/ui/genesis/shared/terrain-icons/types"
@@ -11,6 +13,8 @@ export interface GlyphPart {
 	solid: boolean
 	inked: boolean
 	shading: Shading | null
+	/** Thickness of its lines, against the usual pen. */
+	weight: number
 }
 
 export type Glyph = readonly GlyphPart[]
@@ -64,6 +68,8 @@ export interface DrawGlyphParams {
 	context: CanvasRenderingContext2D
 	glyph: Glyph
 	kind: TerrainIconKind
+	/** Width on screen of one drawing, which sets how thick its lines are. */
+	sizePx: number
 	/** Rolls the unevenness of the lines. */
 	pen: () => number
 }
@@ -71,12 +77,47 @@ export interface DrawGlyphParams {
 export interface DrawTileParams {
 	context: CanvasRenderingContext2D
 	kind: TerrainIconKind
-	row: number
 	column: number
+	left: number
+	top: number
+	tilePx: number
+	detail: boolean
+}
+
+export interface LandformSlotParams {
+	kind: LandformIconKind
+	variant: number
+}
+
+export interface LandformTileParams extends LandformSlotParams {
+	context: CanvasRenderingContext2D
+	left: number
+	top: number
+}
+
+export interface PaintParams {
+	rows: number
+	columns: number
+	tilePx: number
+	jobs: readonly ((context: CanvasRenderingContext2D) => void)[]
+}
+
+export interface TileJobsParams {
+	kinds: readonly TerrainIconKind[]
+	tilePx: number
+	detail: boolean
+}
+
+export interface GlyphAtlas {
+	far: THREE.CanvasTexture
+	near: THREE.CanvasTexture
+	peaks: THREE.CanvasTexture
+	lush: THREE.CanvasTexture
 }
 
 export interface TileParams {
 	kind: number
 	group: number
 	pick: number
+	closeOnly: boolean
 }

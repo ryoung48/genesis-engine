@@ -28,12 +28,21 @@ const CLUMP_REACH = 0.35
 const GROVE_PRIORITY = 0.9
 /** Volcanoes settle first, then ranges, then dried lakes and marshes, then everything else. */
 const VOLCANO_PRIORITY = 8
+/** Named landforms are few, and the map around them makes room. */
+const LANDFORM_PRIORITY = 16
+/** Caves settle after the named landforms. */
+const CAVE_PRIORITY = 12
+/** Widest the gaps between regions may look before landforms show. */
+const LANDFORM_SPACINGS = 3
+/** Caves and the quieter wet ground wait for a closer view. */
+const CLOSE_SPACINGS = 2
 const RANGE_PRIORITY = 4
 const MARSH_PRIORITY = 1
 /** Dried lakes are small places, which the sand around them would fill first. */
 const DRIED_LAKE_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
+const THIN_CHANNEL = 10
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
 const TIER_RATIO = 0.64
 const ROUNDING = 1.001
@@ -52,7 +61,11 @@ function isDriedLake(kind: number): boolean {
 }
 
 function isMarsh(kind: number): boolean {
-	return TERRAIN_ICONS.kinds[kind] === "marsh"
+	return TERRAIN_ICONS.wetlandKinds.has(TERRAIN_ICONS.kinds[kind])
+}
+
+function isCave(kind: number): boolean {
+	return TERRAIN_ICONS.caveKinds.has(TERRAIN_ICONS.kinds[kind])
 }
 
 function isRelief(kind: number): boolean {
@@ -69,7 +82,39 @@ function inkStrength(scale: number): number {
 	)
 }
 
+function isLandform(kind: number): boolean {
+	return TERRAIN_ICONS.isLandform(TERRAIN_ICONS.kinds[kind])
+}
+
+/**
+ * How much a drawing swells up close, whether it shows only where rivers do, and the share of its swelling at which a peak
+ * makes way for its neighbours.
+ */
+function traitOf({ sites, i }: HeadStartParams): [number, number, number] {
+	const kind = sites.kind[i]
+	const name = TERRAIN_ICONS.kinds[kind]
+	if (isVolcano(kind) || name === "caldera")
+		return [style.closeSwell.peak, 0, 1]
+	if (isRange(kind)) {
+		const keep = HASH.unit({
+			seed: 0,
+			channel: THIN_CHANNEL,
+			salt: sites.id[i],
+		})
+		const stays = sites.copy[i] === 0 && keep < style.closePeakShare * 3
+		return [style.closeSwell.peak, 0, stays ? 1 : keep * 0.8]
+	}
+	if (isCave(kind)) return [style.closeSwell.cave, 0, 1]
+	if (isMarsh(kind)) return [style.closeSwell.wetland, 0, 1]
+	if (name === "hillTerraced") return [style.closeSwell.terraces, 0, 1]
+	if (TERRAIN_ICONS.hillKinds.has(name)) return [style.closeSwell.hill, 0, 1]
+	if (!isLandform(kind)) return [1, 0, 1]
+	return [style.closeSwell.landform, name === "waterfall" ? 1 : 0, 1]
+}
+
 function headStart({ sites, i }: HeadStartParams): number {
+	if (isCave(sites.kind[i])) return CAVE_PRIORITY
+	if (isLandform(sites.kind[i])) return LANDFORM_PRIORITY
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
 	if (isDriedLake(sites.kind[i])) return DRIED_LAKE_PRIORITY
@@ -103,8 +148,16 @@ function* arrange({
 		spacing,
 		order: drawOrder(sites),
 		// Volcanoes stand among the peaks of a range, whichever settled first.
-		rank: sites.kind.map((kind) => (isVolcano(kind) ? 1 : 0)),
+		rank: sites.kind
+			.map((kind) => {
+				if (isLandform(kind)) return 2
+				return isVolcano(kind) ? 1 : 0
+			})
+			.map((rank, i) => (sites.closeOnly[i] && rank === 0 ? 1 : rank)),
 		largestConsidered: spacing.map((clear, i) => {
+			if (isCave(sites.kind[i])) return regionSpacing * CLOSE_SPACINGS
+			if (isLandform(sites.kind[i])) return regionSpacing * LANDFORM_SPACINGS
+			if (sites.closeOnly[i]) return regionSpacing * CLOSE_SPACINGS
 			// While icons are wider than regions, one candidate per region is enough.
 			const crowd =
 				sites.copy[i] === 0
@@ -119,31 +172,46 @@ function* arrange({
 		smallest: regionSpacing * SMALLEST_REGION_SPACINGS,
 	})
 	const tier = ({ above, fits }: TierParams): IconTier => {
-		// Nearest first: each icon stencils out the ones behind it.
+		// Landforms, then nearest first: each icon stencils out the ones behind it.
 		const drawn = Int32Array.from(sites.id.keys())
 			.filter((i) => fits[i] > above)
-			.sort((a, b) => positions[3 * a + upAxis] - positions[3 * b + upAxis])
+			.sort(
+				(a, b) =>
+					Number(isLandform(sites.kind[b])) -
+						Number(isLandform(sites.kind[a])) ||
+					positions[3 * a + upAxis] - positions[3 * b + upAxis],
+			)
 		const anchor = new Float32Array(drawn.length * 3)
-		const tile = new Float32Array(drawn.length * 2)
+		const tile = new Float32Array(drawn.length * 4)
 		const icon = new Float32Array(drawn.length * 4)
+		const trait = new Float32Array(drawn.length * 3)
 		drawn.forEach((i, k) => {
 			const salt = sites.id[i]
 			const kind = sites.kind[i]
+			trait.set(traitOf({ sites, i }), 3 * k)
 			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
 			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
 			const group = sites.group[i]
-			tile.set(TERRAIN_GLYPHS.tile({ kind, group, pick }), 2 * k)
+			tile.set(
+				TERRAIN_GLYPHS.tile({
+					kind,
+					group,
+					pick,
+					closeOnly: sites.closeOnly[i] === 1,
+				}),
+				4 * k,
+			)
 			icon.set(
 				[
 					widthOf(i),
 					fits[i],
-					isRelief(kind) ? inkStrength(sites.scale[i]) : 1,
+					isRelief(kind) && !isLandform(kind) ? inkStrength(sites.scale[i]) : 1,
 					TERRAIN_GLYPHS.reach({ kind, group }),
 				],
 				4 * k,
 			)
 		})
-		return { above, regionSpacing, anchor, tile, icon }
+		return { above, regionSpacing, anchor, tile, icon, trait }
 	}
 	let above = LARGEST_SIZE * TIER_RATIO
 	let fits: Float32Array = new Float32Array(sites.id.length)

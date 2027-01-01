@@ -13,6 +13,8 @@ export interface IconTier {
 	tile: Float32Array
 	/** Width, largest size at which it is shown, and ink strength. */
 	icon: Float32Array
+	/** Swell up close, 1 for a drawing that needs the rivers shown, and how far into the swelling it lasts. */
+	trait: Float32Array
 }
 
 export interface TierParams {

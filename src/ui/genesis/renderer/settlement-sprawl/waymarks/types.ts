@@ -57,7 +57,7 @@ export interface Waymark {
 	/** The town whose people built it. */
 	town: number
 	seed: number
-	/** [JUSTIFICATION] Only camps are built after the land they stand on. */
+	/** [JUSTIFICATION] Only camps and hill villages are built after the land they stand on. */
 	land?: CampLand
 }
 

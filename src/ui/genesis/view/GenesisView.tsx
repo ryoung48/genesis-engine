@@ -81,6 +81,7 @@ import { projectMapMeasurementLabel } from "@/ui/genesis/renderer/measurement-ov
 import { buildCaveSymbolData } from "@/ui/genesis/renderer/overlay-builders/cave-symbols"
 import { buildLandformBadges } from "@/ui/genesis/renderer/overlay-builders/landform-symbols"
 import { buildQuakeBadges } from "@/ui/genesis/renderer/overlay-builders/quake-symbols"
+import { strandsOf } from "@/ui/genesis/renderer/overlay-builders/rivers"
 import { buildVolcanoBadges } from "@/ui/genesis/renderer/overlay-builders/volcano-symbols"
 import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/water-symbols"
 import { buildWindArrowData } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
@@ -1455,7 +1456,18 @@ export const GenesisView: React.FC<{
 		!getAvailableVariants(colorMode).includes("observed")
 	const terrainIconSource = useMemo(
 		() =>
-			world ? TERRAIN_ICONS.source({ world, observed: observedTerrain }) : null,
+			world
+				? TERRAIN_ICONS.source({
+						world,
+						observed: observedTerrain,
+						riverStrands: world.landformSites
+							? strandsOf({
+									rivers: { ...world.rivers, byRegime: false },
+									world,
+								})
+							: [],
+					})
+				: null,
 		[world, observedTerrain],
 	)
 
