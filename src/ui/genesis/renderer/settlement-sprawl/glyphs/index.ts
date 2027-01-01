@@ -21,10 +21,12 @@ import type {
 	Sheet,
 	TileParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
+import { WAYMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks"
 import type {
 	HarbourKind,
 	HouseKind,
 	MonumentKind,
+	WaymarkKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
@@ -39,6 +41,7 @@ const COLUMNS = 16
 const MARGIN = 1
 const FITTED = 0.95
 
+const WAYMARK_KINDS = Object.keys(WAYMARK_GLYPHS.shared) as WaymarkKind[]
 const GABLED_KINDS = Object.keys(
 	GABLED_GLYPHS.glyphs,
 ) as (keyof typeof GABLED_GLYPHS.glyphs)[]
@@ -48,6 +51,7 @@ const KINDS: readonly HouseKind[] = [
 	"lighthouse",
 	"ship",
 	"skiff",
+	...WAYMARK_KINDS,
 	"barge",
 ]
 /** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
@@ -58,6 +62,21 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 	"keep",
 	"belfry",
 	"abbey",
+	"mine",
+	"quarry",
+	"caravanserai",
+	"knoll",
+	"ringStones",
+	"pit",
+	"cliff",
+	"cutting",
+	"crag",
+	"donjon",
+	"khan",
+	"sawmill",
+	"ringMound",
+	"alignment",
+	"shipStones",
 ])
 const withPen = ({ glyph, pen }: PenParams): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * pen }))
@@ -95,7 +114,15 @@ function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
 	}
 }
 
+const waymarks = Object.fromEntries(
+	WAYMARK_KINDS.map((kind) => {
+		const glyph = WAYMARK_GLYPHS.shared[kind]
+		return [kind, LARGE.has(kind) ? finer(glyph) : glyph]
+	}),
+) as Record<WaymarkKind, Glyph>
+
 const SHARED = {
+	...waymarks,
 	...harbourOf("gabled"),
 	...MONUMENTS,
 	...(Object.fromEntries(
@@ -127,6 +154,9 @@ const WATERMILLS: ReadonlySet<SettlementStyle> = new Set([
 	"tibetan",
 ])
 
+/** Styles whose inns are tall timbered houses like the gabled ones. */
+const TIMBERED: ReadonlySet<SettlementStyle> = new Set(["onion", "norse"])
+
 /** What a style builds in place of each kind of building in a gabled town. */
 function glyphsOf(
 	look: Exclude<SettlementStyle, "gabled">,
@@ -148,6 +178,11 @@ function glyphsOf(
 		keep: finer(landmarks.palace),
 		belfry: finer(landmarks.tower),
 		...harbourOf(look),
+		watchtower: WAYMARK_GLYPHS.watchtowers[look],
+		lookout: WAYMARK_GLYPHS.lookouts[look],
+		...(look === "mediterranean" ? {} : { donjon: finer(landmarks.palace) }),
+		...(look === "mediterranean" ? {} : { cell: small }),
+		...(TIMBERED.has(look) ? {} : { tavern: tall }),
 		...RAMPART_GLYPHS.ramparts[look],
 		...(WINDMILLS.has(look) ? {} : { windmill: small }),
 		...(WATERMILLS.has(look) ? {} : { watermill: small }),

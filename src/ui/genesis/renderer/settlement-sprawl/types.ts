@@ -1,6 +1,7 @@
 import type * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
+import type { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
 import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
@@ -12,6 +13,8 @@ import type {
 	Way,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { RoadNetwork } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
+import type { Waymark } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
+import type { SprawlClearing } from "@/ui/genesis/renderer/town-clearings/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 export type SprawlView =
@@ -61,6 +64,8 @@ export interface PlacedSprawl {
 	houses: PlacedHouse[]
 	barges: PlacedBarge[]
 	ways: PlacedWay[]
+	/** Ground around what stands apart from any town. */
+	clearings: SprawlClearing[]
 }
 
 export interface SprawlTown extends TownSite {
@@ -74,6 +79,7 @@ export interface KnownGround {
 	key: string
 	network: SerializedNetwork | null
 	roads: RoadNetwork
+	waymarks: ReadonlyMap<string, Waymark[]>
 	layouts: Map<string, TownLayout>
 }
 
@@ -101,9 +107,21 @@ export interface AddTownParams {
 	sprawl: PlacedSprawl
 }
 
+export interface AddWaymarkParams {
+	waymark: Waymark
+	sprawl: PlacedSprawl
+}
+
 export interface CraftParams {
 	kind: Way["kind"]
 	style: SettlementStyle
+}
+
+export type Projection = ReturnType<typeof createMapProjection>
+
+export interface StretchParams {
+	projection: Projection | null
+	at: Vec3
 }
 
 export interface ApartParams {

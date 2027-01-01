@@ -32,6 +32,15 @@ const STAND_INS: Partial<Record<Era, Partial<Record<HouseKind, HouseKind>>>> = {
 	ancient: { windmill: "gable" },
 }
 
+/** All that industry changes far from any town. Its factories and blocks of flats stay in the towns. */
+const RENEWED: ReadonlySet<HouseKind> = new Set(["gable", "gableLeft", "skiff"])
+
+/** The era that a building between the towns shows. */
+const inCountry = ({ era, kind }: BuildingParams): Era =>
+	(era === "industrial" || era === "modern") && !RENEWED.has(kind)
+		? "traditional"
+		: era
+
 const builtAs = ({ era, kind }: BuildingParams): HouseKind =>
 	STAND_INS[era]?.[kind] ?? kind
 
@@ -41,4 +50,4 @@ function of({ techLevel }: TechLevelParams): Era {
 	return era
 }
 
-export const ERA_GLYPHS = { of, builtAs, drawings: DRAWINGS }
+export const ERA_GLYPHS = { of, builtAs, inCountry, drawings: DRAWINGS }

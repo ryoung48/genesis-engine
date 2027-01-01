@@ -1,4 +1,5 @@
 import type { Vec3 } from "@/model/shared/math/vec3/types"
+import type { Frame } from "@/ui/genesis/renderer/settlement-sprawl/frame/types"
 import type {
 	Outline,
 	Run,
@@ -17,7 +18,7 @@ export interface PopulationParams {
 	population: number
 }
 
-export type HouseKind = LandKind | HarbourKind | DowntownKind
+export type HouseKind = LandKind | HarbourKind | WaymarkKind | DowntownKind
 
 /** The skyscrapers of a modern city centre, in their several shapes. */
 export type DowntownKind = "setback" | "slanted" | "needle"
@@ -29,6 +30,66 @@ export type HarbourKind =
 	| "skiff"
 	/** Afloat on a river outside the town. */
 	| "barge"
+
+/** What stands alone in the country between the towns. */
+export type WaymarkKind =
+	| "watchtower"
+	| "knoll"
+	| "mine"
+	| "winch"
+	| "quarry"
+	| "blocks"
+	| "crane"
+	| "signpost"
+	| "wagon"
+	| "caravanserai"
+	| "barrow"
+	| "mound"
+	| "menhirs"
+	| "ringStones"
+	| "dolmen"
+	| "runestone"
+	| "statues"
+	| "lookout"
+	| "beacon"
+	| "ruin"
+	| "donjon"
+	| "fishRack"
+	| "nets"
+	| "beachedBoat"
+	| "logs"
+	| "stumps"
+	| "sawmill"
+	| "timberCart"
+	| "headframe"
+	| "adit"
+	| "pit"
+	| "cart"
+	| "furnace"
+	| "spoil"
+	| "cliff"
+	| "cutting"
+	| "drums"
+	| "crag"
+	| "cell"
+	| "tree"
+	| "garden"
+	| "tavern"
+	| "stable"
+	| "tent"
+	| "khan"
+	| "longBarrow"
+	| "cairn"
+	| "ringMound"
+	| "trilithon"
+	| "alignment"
+	| "monolith"
+	| "fallen"
+	| "stela"
+	| "deerStone"
+	| "chorten"
+	| "shipStones"
+	| "greatStatue"
 
 /** One-of-a-kind sights, of which a world has one each at most. */
 export type WonderKind =
@@ -91,7 +152,11 @@ export type WayKind =
 	/** A breakwater out into a harbour. */
 	| "mole"
 	| "pier"
+	/** The narrow plank landing of a fishing village. */
+	| "jetty"
 	| "bridge"
+	/** A low wall around the court of a monastery. */
+	| "yardWall"
 	| "wall"
 	/** A wall seen from inside the town, with its battlements on the far edge. */
 	| "farWall"
@@ -295,10 +360,8 @@ export interface DraftParams extends LayoutParams {
 	form: Form
 }
 
-export interface Draft {
+export interface Draft extends Frame {
 	plan: Plan
-	pointAt: (point: TownPoint) => Vec3
-	planeOf: (at: Vec3) => TownPoint
 }
 
 export interface QuarterParams {

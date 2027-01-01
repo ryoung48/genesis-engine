@@ -1,6 +1,6 @@
-import { VEC3 } from "@/model/shared/math/vec3"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
+import { FRAME } from "@/ui/genesis/renderer/settlement-sprawl/frame"
 import { BLOCKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks"
 import { CANALS } from "@/ui/genesis/renderer/settlement-sprawl/layout/canals"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
@@ -433,7 +433,7 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 	let salt = 0
 	const roll = () =>
 		HASH.unit({ seed: town.seed, channel: CHANNEL, salt: salt++ })
-	const { pointAt, planeOf } = frameOf(town)
+	const { pointAt, planeOf } = FRAME.at(town)
 	const probe = (point: TownPoint) => ground.heightAt(pointAt(point))
 	const whole = size(town)
 	const passing = roads.map(({ points, ...road }) => ({
@@ -545,33 +545,13 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 	return { plan, pointAt, planeOf }
 }
 
-/** The flat frame that a town is planned in, as the view shows its ground. */
-function frameOf(town: TownSite): Omit<Draft, "plan"> {
-	const east = VEC3.unit(VEC3.cross({ a: town.pole, b: town.at }))
-	const north = VEC3.cross({ a: town.at, b: east })
-	return {
-		pointAt: ([across, up]) => {
-			const [x, y] = [(across * house) / town.stretch, up * house]
-			return VEC3.unit([
-				town.at[0] + x * east[0] + y * north[0],
-				town.at[1] + x * east[1] + y * north[1],
-				town.at[2] + x * east[2] + y * north[2],
-			])
-		},
-		planeOf: (at) => [
-			(VEC3.dot({ a: at, b: east }) * town.stretch) / house,
-			VEC3.dot({ a: at, b: north }) / house,
-		],
-	}
-}
-
 /** Radius of a town with the strip along its wall, in house widths. */
 const size = (town: TownSite): number =>
 	houses(town) + (town.walled ? WALL_MARGIN : 0)
 
 /** Lays out one town in the shape that its land or its builders gave it: streets from its gates to a market and church, rows of houses between them, and a wall or a waterfront around. The same town always gets the same plan. */
 function layout({ town, ground, roads }: LayoutParams): TownLayout {
-	const { pointAt } = frameOf(town)
+	const { pointAt } = FRAME.at(town)
 	const refused = new Set<Form["kind"]>()
 	for (;;) {
 		const form = FORM.choose({
@@ -658,4 +638,4 @@ function finish({
 	}
 }
 
-export const SPRAWL_LAYOUT = { radius, farthest, isWalled, frameOf, layout }
+export const SPRAWL_LAYOUT = { radius, farthest, isWalled, layout }

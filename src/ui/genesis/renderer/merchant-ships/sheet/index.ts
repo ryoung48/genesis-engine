@@ -15,7 +15,7 @@ import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 
 const style = uiParchment.merchantShips
 const { ink, paper, roof } = uiParchment.sprawl
-const TONES = { paper, roof }
+const TONES = { ink, paper, roof }
 const UNITS = 200
 const COLUMNS = 4
 const PEN_SEED = 47

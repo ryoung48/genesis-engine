@@ -6,7 +6,7 @@ import type {
 	FitParams,
 	FloatParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
-import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
+import { FRAME } from "@/ui/genesis/renderer/settlement-sprawl/frame"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 
 const { house, barges: style } = uiParchment.sprawl
@@ -38,7 +38,7 @@ function fit({
 	coast,
 	clear,
 }: FitParams): Barge | null {
-	const { pointAt, planeOf } = SPRAWL_LAYOUT.frameOf({
+	const { pointAt, planeOf } = FRAME.at({
 		...town,
 		at: stretch.from,
 	})
