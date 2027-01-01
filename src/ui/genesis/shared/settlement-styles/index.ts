@@ -30,8 +30,8 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 		"canaanite",
 	],
 	onion: ["east_slavic"],
-	domed: ["turko_semitic", "israeli_group", "maghrebi", "iranian", "oghuz"],
-	mudbrick: ["mande", "sahelian", "mesopotamian", "sonoran"],
+	domed: ["turko_semitic", "israeli_group", "iranian", "oghuz"],
+	mudbrick: ["mande", "sahelian", "mesopotamian"],
 	thatched: [
 		"west_african",
 		"southern_african",
@@ -69,12 +69,10 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 		"central_american",
 		"aridoamerican",
 		"maya",
-		"andean_group",
 		"otomanguean",
 		"chibchan",
 	],
 	lodge: [
-		"eskaleut",
 		"central_algonquian",
 		"plains_algonquian",
 		"eastern_algonquian",
@@ -90,6 +88,10 @@ const EARTH_HERITAGES: Record<SettlementStyle, readonly string[]> = {
 	japanese: ["japanese_g"],
 	tibetan: ["tibetan_group"],
 	polynesian: ["pacific"],
+	pueblo: ["sonoran"],
+	towerhouse: ["maghrebi"],
+	andean: ["andean_group"],
+	arctic: ["eskaleut"],
 }
 
 const styleOfHeritage: ReadonlyMap<string, SettlementStyle> = new Map(

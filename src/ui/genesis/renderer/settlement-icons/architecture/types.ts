@@ -1,3 +1,5 @@
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
+
 export interface IconPart {
 	path: string
 	fill: "paper" | "roof" | "door" | "none"
@@ -11,3 +13,8 @@ export interface Architecture {
 	/** [JUSTIFICATION]: styles without a wall of their own share the plain stone one. */
 	wall?: Parts
 }
+
+export type HarshStyle = Extract<
+	SettlementStyle,
+	"pueblo" | "towerhouse" | "andean" | "arctic"
+>
