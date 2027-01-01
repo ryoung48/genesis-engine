@@ -249,6 +249,8 @@ export type WayKind =
 	| "greatWall"
 	| "brokenWall"
 	| "risingWall"
+	/** What is left standing at the edge of a breach. */
+	| "slightedWall"
 
 export interface TownGround {
 	/** Whether there is no water at all within reach of the town. */

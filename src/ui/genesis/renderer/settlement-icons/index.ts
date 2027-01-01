@@ -58,10 +58,10 @@ const DETAILS: Record<TownRank, string> = {
 /** A low wall with a tower at each end, in front of the buildings, its gate behind the circle. */
 const WALL =
 	"M6 80L6 56L18 56L18 66L26 66L26 62L32 62L32 66L40 66L40 62L46 62L46 66L54 66L54 62L60 62L60 66L68 66L68 62L74 62L74 66L82 66L82 56L94 56L94 80Z"
-/** Smoke standing over a place that was lately attacked. */
+/** Thin smoke trailing up from a place that was lately attacked. */
 const SMOKE =
-	"M58 62Q48 54 58 46Q50 34 65 32Q64 16 78 18Q82 4 93 10Q101 18 93 25Q99 36 86 37Q87 49 75 47Q76 59 65 55Q66 62 58 62Z"
-const SMOKE_CURLS = "M60 52Q68 50 66 43M68 36Q76 36 78 28"
+	"M66 62C60 50 74 45 68 34C63 23 74 10 95 7C81 13 73 20 76 29C83 41 69 47 73 55C76 59 72 61 70 63Z"
+const SMOKE_CURLS = "M76 55C85 48 79 40 88 34M63 44C56 37 64 30 59 22"
 const CIRCLE = "M50 76a8 8 0 1 1 -0.1 0Z"
 
 /** Size of a style's mark where an era's buildings rise behind it. */
@@ -164,8 +164,8 @@ function draw({ size, ...look }: DrawIconParams): HTMLCanvasElement {
 		context.setTransform(size / UNITS, 0, 0, size / UNITS, 0, 0)
 		context.fillStyle = style.paper
 		context.fill(new Path2D(SMOKE))
-		PEN.stroke({ ...pen, path: SMOKE })
-		PEN.stroke({ ...pen, width: width * 0.7, path: SMOKE_CURLS })
+		PEN.stroke({ ...pen, width: width * 0.6, path: SMOKE })
+		PEN.stroke({ ...pen, width: width * 0.45, path: SMOKE_CURLS })
 	}
 	return canvas
 }

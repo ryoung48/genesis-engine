@@ -86,6 +86,8 @@ const PLUNDERED: ReadonlySet<Waymark["theme"]> = new Set([
 const grounds = new WeakMap<Uint8Array, KnownGround>()
 
 function craftOf({ kind, style: look }: CraftParams): WayCraft {
+	if (kind === "slightedWall")
+		return RAMPART_GLYPHS.timbered.has(look) ? "stumps" : "usual"
 	if (kind === "wall" || kind === "farWall")
 		return RAMPART_GLYPHS.timbered.has(look) ? "logs" : "usual"
 	if (kind !== "pier") return "usual"

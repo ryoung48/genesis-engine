@@ -52,7 +52,7 @@ export interface PlacedHouse extends House {
 }
 
 /** What a way is made of, where that differs from a gabled town: a wall of logs, a jetty of stone, or one on posts. */
-export type WayCraft = "usual" | "logs" | "stone" | "posts"
+export type WayCraft = "usual" | "logs" | "stumps" | "stone" | "posts"
 
 export interface PlacedWay {
 	kind: Way["kind"]

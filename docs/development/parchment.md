@@ -158,8 +158,9 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   raided show it, in the province's town and in its villages, fishing hamlets,
   logging camps, inns, monasteries and tribal camps. The harm is light (fields
   and outskirts burnt), heavy (about a third of the town) for a breach or a
-  successful raid, and a sack (two thirds and gaps in the walls) for a town
-  taken by storm. Smoke rises at first, over the houses and over the town's mark
+  successful raid, and a sack (two thirds) for a town
+  taken by storm. A heavy blow or a sack brings down lengths of wall, which
+  lie in heaps of stone between ragged ends. Thin smoke rises at first, over the houses and over the town's mark
   when zoomed out. Later the smoke clears and rebuilding restores most of it,
   with a few scaffolds. A stormed town smokes for 2 years and is whole after 8;
   the others mend within 1 to 3. Earth's real towns are never damaged.

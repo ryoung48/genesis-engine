@@ -99,6 +99,10 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 	],
 	// Negative battlements leave the top of the face ragged.
 	brokenWall: [{ ...FLAT, look: "face", width: 0.34, height: 0.5, teeth: -1 }],
+	// Negative battlements leave the top of the face ragged.
+	slightedWall: [
+		{ ...FLAT, look: "face", width: WIDTH, height: HEIGHT, teeth: -1 },
+	],
 	risingWall: [
 		{ ...FLAT, look: "band", width: 0.34, base: 0.26 },
 		{ ...FLAT, look: "face", width: 0.34, height: 0.26 },
@@ -108,6 +112,10 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 const CRAFTS: Record<Exclude<WayCraft, "usual">, readonly WayPart[]> = {
 	// Logs stand the same whichever side is seen.
 	logs: [{ ...FLAT, look: "stakes", width: 0, height: HEIGHT, teeth: TEETH }],
+	// What is left of a wall of logs: short and uneven stumps.
+	stumps: [
+		{ ...FLAT, look: "stakes", width: 0, height: 0.4 * HEIGHT, teeth: TEETH },
+	],
 	stone: [
 		{ ...FLAT, look: "band", width: 0.3, base: 0.12 },
 		{ ...FLAT, look: "face", width: 0.3, height: 0.12 },
