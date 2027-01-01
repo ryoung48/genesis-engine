@@ -41,8 +41,6 @@ import type {
 } from "@/ui/genesis/shared/terrain-icons/types"
 
 const UNITS = 100
-/** Marks the inside of a drawing, which hides icons behind it without showing. */
-const SILHOUETTE_ALPHA = 0.15
 const PEN_SEED = 7
 const LAYOUT_SEED = 11
 const LANDFORM_VARIANTS = 2
@@ -90,6 +88,7 @@ const CLUMP_REACHES: Record<PlantGroup, number> = {
 	grove: 0.42,
 }
 const COLUMNS = 16
+const CAVE_DETAIL = 2
 /** Columns of the atlas that hold one plant, a few, and a whole grove. Relief uses every column. */
 const GROUP_COLUMNS: Record<PlantGroup, readonly [number, number]> = {
 	single: [0, 2],
@@ -574,14 +573,7 @@ function draw({ context, glyph, kind, sizePx, pen }: DrawGlyphParams): void {
 			shake: weight,
 			path,
 		}
-		if (solid) {
-			context.globalCompositeOperation = "destination-out"
-			PEN.fill(params)
-			context.globalCompositeOperation = "source-over"
-			context.globalAlpha = SILHOUETTE_ALPHA
-			PEN.fill(params)
-			context.globalAlpha = 1
-		}
+		if (solid) PEN.clear(params)
 		if (shading) PEN.shade({ ...params, shading, ink: ink.color })
 		context.fillStyle = ink.color
 		if (inked) PEN.stroke(params)
@@ -694,7 +686,9 @@ function drawLandform({
 	)
 	const glyphs = isCave(kind) ? CAVE_GLYPHS[kind] : LANDFORM_GLYPHS[kind]
 	const glyph = glyphs[variant % glyphs.length]
-	draw({ context, kind, glyph, sizePx: style.sizePx[kind], pen })
+	// Caves are shown small, so they take the finer line of a larger drawing.
+	const sizePx = style.sizePx[kind] * (isCave(kind) ? CAVE_DETAIL : 1)
+	draw({ context, kind, glyph, sizePx, pen })
 	context.restore()
 }
 
@@ -827,7 +821,7 @@ function paint(sheet: GlyphSheet): OffscreenCanvas {
 	return canvas
 }
 
-/** A few large plants standing in water, the kind's own first. */
+/** Plants standing in water, the kind's own first. */
 function wetJobs() {
 	const { lushTilePx, wetPlantsAcross } = style
 	return WET_KINDS.flatMap((kind, row) =>
@@ -853,7 +847,7 @@ function wetJobs() {
 					lushTilePx,
 				)
 				context.clip()
-				const plants = clump({ count: 5 + (column % 4), roll })
+				const plants = clump({ count: 7 + (column % 4), roll })
 				plants.forEach(([x, y], i) => {
 					const size = plantPx * (0.85 + 0.3 * roll())
 					const scale = size / UNITS
@@ -954,7 +948,7 @@ function reach({ kind, group }: Pick<TileParams, "kind" | "group">): number {
 
 export const TERRAIN_GLYPHS = {
 	reach,
-	silhouetteAlpha: SILHOUETTE_ALPHA,
+	silhouetteAlpha: PEN.silhouetteAlpha,
 	farGrid: [COLUMNS, FAR_KINDS.length],
 	nearGrid: [COLUMNS, NEAR_ROWS],
 	peakGrid: [style.peakColumns, PEAK_KINDS.length],

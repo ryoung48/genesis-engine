@@ -13,8 +13,10 @@ import type {
 	WayPart,
 } from "@/ui/genesis/renderer/settlement-sprawl/marks/types"
 import type { WayCraft } from "@/ui/genesis/renderer/settlement-sprawl/types"
+import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 
 const style = uiParchment.sprawl
+const STENCIL_BIT = 2
 const { width: WIDTH, height: HEIGHT, teeth: TEETH } = uiParchment.walls
 const LOOKS: readonly Look[] = [
 	"street",
@@ -25,6 +27,7 @@ const LOOKS: readonly Look[] = [
 	"arches",
 	"stakes",
 	"water",
+	"deck",
 ]
 const FLAT = { base: 0, height: 0, teeth: 0, side: 1 } as const
 const GROUND_LAYERS: Partial<Record<WayKind, number>> = {
@@ -62,7 +65,7 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 	canalBank: [{ ...FLAT, look: "band", width: 0.42 }],
 	canal: [{ ...FLAT, look: "water", width: 0.32 }],
 	footbridge: [
-		{ ...FLAT, look: "band", width: 0.34, base: 0.12 },
+		{ ...FLAT, look: "deck", width: 0.34, base: 0.12 },
 		{ ...FLAT, look: "arches", width: 0.34, base: -0.06, height: 0.18 },
 	],
 	pier: [{ ...FLAT, look: "planks", width: 0.24 }],
@@ -70,7 +73,7 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 	quay: EMBANKMENT,
 	mole: EMBANKMENT,
 	bridge: [
-		{ ...FLAT, look: "band", width: 0.4, base: 0.16 },
+		{ ...FLAT, look: "deck", width: 0.4, base: 0.16 },
 		{ ...FLAT, look: "arches", width: 0.4, base: -0.08, height: 0.24 },
 	],
 	yardWall: [
@@ -193,9 +196,9 @@ void main() {
 
 const FRAGMENT = `
 uniform sampler2D atlas;
+uniform float silhouette;
 uniform vec3 ink;
-uniform vec3 paper;
-uniform vec3 shade;
+uniform vec3 deck;
 uniform vec3 road;
 uniform vec3 highway;
 uniform vec3 water;
@@ -211,10 +214,19 @@ varying float vAlpha;
 const float TOOTH = 0.27;
 const float DASH = 0.95;
 const float STAKE = 0.19;
+const float FACE_TONE = 0.16;
+const float STREET_TONE = 0.1;
+// Enough to keep what stands behind from being drawn, without showing.
+const float TAKEN = 0.001;
 
 float line(float away, float width) {
 	float soft = 0.6 / housePx;
 	return 1.0 - smoothstep(width - soft, width + soft, away);
+}
+
+// What hides the things behind it and lets the ground show through.
+vec4 open_(float marks) {
+	return vec4(ink, max(marks, TAKEN));
 }
 
 float chance(vec2 cell) {
@@ -249,7 +261,7 @@ vec4 upright(float pen) {
 	float laid = step(0.62, chance(vec2(floor(stone), course))) * step(abs(fract(stone) - 0.5), 0.36)
 		* line(abs(fract(y / 0.12) - 0.5) * 0.12, 0.016) * step(y, tall - 0.04);
 	marks = max(marks, 0.7 * laid * smoothstep(18.0, 26.0, housePx) * step(0.2, tall));
-	return vec4(mix(mix(paper, shade, 0.3), ink, marks), 1.0);
+	return open_(max(marks, FACE_TONE));
 }
 
 vec4 stakes(float pen) {
@@ -258,7 +270,7 @@ vec4 stakes(float pen) {
 	if (vAt.y > tip + pen * 0.5) discard;
 	float marks = max(line(tip - vAt.y, pen), 0.8 * line((1.0 - at) * 0.5 * STAKE, pen * 0.4));
 	if (vAt.y < pen) marks = 1.0;
-	return vec4(mix(mix(paper, shade, 0.3), ink, marks), 1.0);
+	return open_(max(marks, FACE_TONE));
 }
 
 vec4 arches(float pen) {
@@ -268,12 +280,12 @@ vec4 arches(float pen) {
 	float opening = length(vec2(at.x / (0.34 * bay), at.y / (0.62 * vSpan.y)));
 	if (opening < 0.8) discard;
 	float marks = max(1.0 - step(1.1, opening), line(vSpan.y - vAt.y, pen * 0.8));
-	return vec4(mix(mix(paper, shade, 0.3), ink, marks), 1.0);
+	return open_(max(marks, FACE_TONE));
 }
 
 vec4 level(float pen) {
 	float rim = line(0.5 * vSpan.y - abs(vAt.y), pen * 0.8);
-	if (vLook > -1.5) return vec4(paper, 0.5 * line(abs(vAt.y), 0.4 * vSpan.y));
+	if (vLook > -1.5) return vec4(ink, STREET_TONE * line(abs(vAt.y), 0.4 * vSpan.y));
 	if (vLook > -2.5) {
 		// The distance already come along the road travels in the slot for battlements.
 		float at = fract((vAt.x + vTeeth) / DASH) * DASH;
@@ -284,22 +296,28 @@ vec4 level(float pen) {
 	}
 	if (vLook > -3.5) {
 		float board = line(abs(fract(vAt.x / 0.17) - 0.5) * 0.17, 0.016);
-		return vec4(mix(paper, ink, max(rim, 0.8 * board)), 1.0);
+		return open_(max(rim, 0.8 * board));
 	}
-	return vec4(mix(paper, ink, rim), 1.0);
+	return open_(rim);
 }
 
 void main() {
 	vec4 color;
-	if (vLook < -7.5) {
+	if (vLook < -8.5) {
+		// The floor of a bridge hides the river under it.
+		float rim = line(0.5 * vSpan.y - abs(vAt.y), 0.8 * max(0.05, 0.9 / housePx));
+		color = vec4(mix(deck, ink, rim), 1.0);
+	} else if (vLook < -7.5) {
 		color = vec4(water, 1.0);
 	} else if (vLook >= 0.0) {
-		color = texture2D(atlas, vUv);
+		vec4 texel = texture2D(atlas, vUv);
+		float inked = (texel.a - silhouette) / (1.0 - silhouette);
+		color = vec4(texel.rgb, texel.a < 0.5 * silhouette ? 0.0 : clamp(inked, TAKEN, 1.0));
 	} else {
 		float pen = max(0.05, 0.9 / housePx);
 		color = vLook > -4.5 ? level(pen) : vLook > -5.5 ? upright(pen) : vLook > -6.5 ? arches(pen) : stakes(pen);
 	}
-	if (color.a < 0.05) discard;
+	if (color.a <= 0.0) discard;
 	gl_FragColor = vec4(color.rgb, color.a * vAlpha);
 	#include <colorspace_fragment>
 }`
@@ -342,10 +360,10 @@ function geometryOf(params: SprawlMeshParams): THREE.InstancedBufferGeometry {
 	const up = params.view.kind === "globe" ? 2 : 1
 	const height = ({ from, to, nearer }: Mark) =>
 		(from[up] + to[up]) / 2 - nearer * params.houseSize
-	// Northern marks first, so that each stands behind those below it.
-	const marks = marksOf(params).sort(
-		(a, b) => a.layer - b.layer || height(b) - height(a),
-	)
+	// Nearest first: each mark stencils out what stands behind it.
+	const marks = marksOf(params)
+		.sort((a, b) => a.layer - b.layer || height(b) - height(a))
+		.reverse()
 	const from = new Float32Array(3 * marks.length)
 	const to = new Float32Array(3 * marks.length)
 	const form = new Float32Array(4 * marks.length)
@@ -387,8 +405,8 @@ function material({
 				value: new THREE.Vector2(HOUSE_GLYPHS.columns, HOUSE_GLYPHS.rows),
 			},
 			ink: { value: new THREE.Color(style.ink) },
-			paper: { value: new THREE.Color(style.paper) },
-			shade: { value: new THREE.Color(style.roof) },
+			silhouette: { value: PEN.silhouetteAlpha },
+			deck: { value: new THREE.Color(style.deck) },
 			road: { value: new THREE.Color(uiParchment.track) },
 			highway: { value: new THREE.Color(uiParchment.road) },
 			water: { value: new THREE.Color(uiParchment.river) },
@@ -401,6 +419,13 @@ function material({
 		transparent: true,
 		depthWrite: false,
 		side: THREE.DoubleSide,
+		// A bit of the stencil apart from the one the terrain icons mark.
+		stencilWrite: true,
+		stencilRef: STENCIL_BIT,
+		stencilFuncMask: STENCIL_BIT,
+		stencilWriteMask: STENCIL_BIT,
+		stencilFunc: THREE.NotEqualStencilFunc,
+		stencilZPass: THREE.ReplaceStencilOp,
 	})
 }
 

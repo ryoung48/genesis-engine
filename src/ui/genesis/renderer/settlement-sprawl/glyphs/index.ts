@@ -337,12 +337,12 @@ function drawTile(tile: number): void {
 	context.translate(UNITS / 2, FOOT * UNITS)
 	context.scale(FITTED, FITTED)
 	context.translate(-UNITS / 2, -FOOT * UNITS)
+	// Drawn as the trees and mountains are: open to the ground, with the shaded side toned.
+	context.fillStyle = style.ink
 	for (const { path, fill, width } of DRAWINGS[tile]) {
-		if (fill !== "none") {
-			context.fillStyle = style[fill]
-			context.fill(new Path2D(path))
-		}
-		PEN.stroke({ context, roll, width, shake: 0.4, path })
+		const pen = { context, roll, width, shake: style.shake, path }
+		PEN.body({ ...pen, ink: style.ink, part: fill === "ink" ? "door" : fill })
+		PEN.stroke(pen)
 	}
 	context.restore()
 	texture.needsUpdate = true

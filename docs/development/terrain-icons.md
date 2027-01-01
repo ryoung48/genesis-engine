@@ -94,7 +94,7 @@ A waterfall is drawn on the river itself, so only where a river line crosses its
 
 Up close, every cave on land is drawn by its type (`glyphs/caves`): solution cave, sinkhole, grotto, lava tube, sea cave, talus cave and glacier cave. They lie over whatever is there.
 
-Wet ground also takes on its type (`glyphs/wetlands`): reeds, bog, fen, salt marsh, floodplain, mangrove, swamp forest and forested peatland. From afar all of it looks like marsh; up close it is drawn with fewer, larger plants in drawings of its own. Regions that show no marsh from afar, but are at least `CLOSE_WETLAND_SHARE` wet, get one patch that appears only up close. Earth has no wetland types or caves, so its wetlands show reeds.
+Wet ground also takes on its type (`glyphs/wetlands`): reeds, bog, fen, salt marsh, floodplain, mangrove, swamp forest and forested peatland. From afar all of it looks like marsh; up close it is drawn with its own plants, about the size of forest trees. Regions that show no marsh from afar, but are at least `CLOSE_WETLAND_SHARE` wet, get one patch that appears only up close. Earth has no wetland types or caves, so its wetlands show reeds.
 
 ## Hills
 
@@ -102,7 +102,7 @@ All hills look alike from afar. Up close each shows what covers it (`glyphs/hill
 
 ## Drawing
 
-`src/ui/genesis/renderer/terrain-icon-overlay` draws the icons as instanced quads, from a texture atlas painted once on a canvas, in short slices so the app stays responsive. `glyphs/` holds the shapes and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
+`src/ui/genesis/renderer/terrain-icon-overlay` draws the icons as instanced quads, from texture atlases that `sheets/` has a web worker paint once, so the app stays responsive. The atlas seen from afar comes first, and icons show as soon as it is ready. The sharper ones follow, and the plain drawings stand in until then. `glyphs/` holds the shapes and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` measures their paths with `svg-path-properties`, which needs no page, and draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
 
 Shading copies how old engraved maps do it, in three layers. The lit left side stays empty. The shaded side gets a soft tone that is darkest at the summit and fades out toward the foot, so a mountain has no hard base. Fine slanted lines lie over the tone and thin out the same way. Tree crowns get the tone only, from the lower right. Small relief is also drawn fainter than large (`faintestInk`), so the big peaks lead the eye.
 
@@ -114,4 +114,4 @@ Most icons are hidden when zoomed out: on Earth about 1,500 of 107,000 show on t
 
 The flat map has its own layout, measured in map distance, so high latitudes fill evenly. It is rebuilt when the projection latitude changes; the globe layout is rebuilt when 3D relief is switched. Only the view on screen is laid out; the other is laid out when first shown or exported.
 
-Choosing and placing the icons runs in a web worker (`worker/`), which takes about two seconds on Earth on a 4-core cloud machine. The layout never moves an icon it has placed, so each set is final once the layout has passed its size. The worker sends it then, and the icons appear in batches, the largest first. `overlay-controllers/terrain-icons.ts` asks for a redraw after each batch. The PNG export waits for all of them. Finished icons are kept while the layer is off, until the world changes, so turning it back on costs nothing.
+Choosing and placing the icons runs in a web worker (`worker/`), which takes about two seconds on Earth on a 4-core cloud machine. The layout never moves an icon it has placed, so each set is final once the layout has passed its size. The worker sends it then, and the icons come in batches, the largest first. `overlay-controllers/terrain-icons.ts` asks for a redraw after each batch. The PNG export waits for all of them. Finished icons are kept while the layer is off, until the world changes, so turning it back on costs nothing.
