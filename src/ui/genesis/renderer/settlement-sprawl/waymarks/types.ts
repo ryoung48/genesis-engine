@@ -31,6 +31,7 @@ export type WaymarkTheme =
 	| "village"
 	| "ruins"
 	| "deserted"
+	| "shipwreck"
 	| "camp"
 
 /** The kind of country a tribal camp is pitched in. */
@@ -106,6 +107,14 @@ export interface LandingParams {
 	/** Middle of the village. */
 	middle: TownPoint
 	isWater: (point: TownPoint) => boolean
+}
+
+export interface AdriftParams {
+	scene: Scene
+	/** Whether open water lies under a point. */
+	isWater: (point: TownPoint) => boolean
+	/** Which way to look first, in radians. */
+	spun: number
 }
 
 /** Where the boats of a village lie. */
