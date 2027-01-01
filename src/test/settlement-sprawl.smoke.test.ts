@@ -395,13 +395,7 @@ it("finds a place for every wonder, in or outside the town", () => {
 })
 
 it("stands a colossus and a sea gate in the water of a small harbour", () => {
-	for (const wonder of [
-		"colossus",
-		"seaGate",
-		"seaSerpent",
-		"lotusPalace",
-		"krakenArms",
-	] as const) {
+	for (const wonder of ["colossus", "seaGate", "lotusPalace"] as const) {
 		const { houses } = SPRAWL_LAYOUT.layout({
 			town: { ...town, population: 12_000, wonder },
 			ground: sea,

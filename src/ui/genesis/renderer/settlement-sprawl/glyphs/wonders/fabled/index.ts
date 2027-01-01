@@ -2,35 +2,13 @@ import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 
-const { arch, box, dome, eaves, hip, taper } = SHAPES
+const { arch, box, dome, hip, taper } = SHAPES
 const { wall, roof, dark, line, fine, oval } = PARTS
 
 const WAVES =
 	"M3 90Q9 85 15 90Q22 94 29 90M36 91Q43 86 50 91Q57 95 64 91M71 90Q78 85 84 90Q91 94 97 90"
 
 const GLYPHS = {
-	/** A turtle of stone, as big as a hill, with a temple on its back. */
-	turtleTemple: [
-		wall("M78 74Q92 72 98 80Q92 84 80 82Z"),
-		wall("M25 74L17 91L36 91L41 78ZM63 78L68 91L87 91L79 74Z"),
-		wall("M24 72Q14 74 8 66Q0 60 4 50Q10 42 20 46Q28 50 28 60L34 66Z"),
-		roof("M18 73Q20 46 52 44Q84 46 88 73Q54 83 18 73Z"),
-		wall("M14 71Q52 83 92 71L90 77Q52 89 16 77Z"),
-		line(
-			"M44 50L62 50L70 62L60 74L44 74L34 62ZM34 62L21 66M44 74L42 81M60 74L63 81M70 62L86 66M44 50L41 46M62 50L66 47",
-		),
-		dark(oval(12, 53, 2, 2.4)),
-		line("M4 60Q9 62 14 59"),
-		wall(box({ x: 41, top: 32, w: 24, base: 47 })),
-		roof(eaves({ cx: 53, base: 34, r: 19, h: 10, ridge: 8 })),
-		wall(box({ x: 46, top: 17, w: 14, base: 25 })),
-		roof(eaves({ cx: 53, base: 19, r: 13, h: 11, ridge: 3 })),
-		line("M53 8L53 2"),
-		dark(arch({ cx: 53, base: 47, r: 3, h: 9 })),
-		fine(
-			"M45 37L45 44M61 37L61 44M24 85L23 89M30 86L30 89M73 86L74 89M79 85L80 89M22 52L26 56M19 56L24 61",
-		),
-	],
 	/** A sword too long for any man, driven into the ground to its middle. */
 	giantSword: [
 		wall("M39 30L61 30L58 90L42 90Z"),
@@ -113,43 +91,36 @@ const GLYPHS = {
 			"M34 20Q35 24 36 26M34 72Q34 66 38 60M18 24L18 74M82 24L82 74M16 12L84 12M14 85L86 85M44 74L46 74M54 72L56 72M50 76L52 76",
 		),
 	],
-	/** A winged dragon of bronze on top of a great column. */
+	/** A winged dragon of bronze, perched on a great column with its tail wound about it. */
 	dragonPillar: [
-		wall(taper({ x: 22, top: 82, w: 56, base: 90, inset: 3 })),
-		wall(taper({ x: 32, top: 75, w: 36, base: 83, inset: 2 })),
-		wall(taper({ x: 40, top: 52, w: 20, base: 76, inset: 1 })),
-		wall(taper({ x: 34, top: 45, w: 32, base: 53, inset: -3 })),
-		roof("M52 32Q58 8 92 4Q84 12 88 20Q78 18 78 28Q68 26 62 38Z"),
-		roof("M44 30Q36 8 6 6Q14 14 10 22Q20 20 21 29Q30 27 38 38Z"),
+		roof("M50 42Q42 20 54 3Q68 -1 82 3Q73 9 74 19Q66 20 64 40Z"),
+		wall(taper({ x: 26, top: 84, w: 52, base: 91, inset: 3 })),
+		wall(taper({ x: 39, top: 67, w: 26, base: 85, inset: 1 })),
+		wall(taper({ x: 30, top: 61, w: 44, base: 68, inset: -3 })),
+		dark("M30 20L9 23L12 33L30 29Z"),
+		wall("M33 25Q22 27 13 30L10 33Q15 36 23 35Q33 34 37 30Z"),
+		wall("M37 14L44 10L44 18L50 17L48 25L54 26L51 33L57 35L53 41L42 32Z"),
 		wall(
-			"M38 45Q34 32 44 24Q46 16 38 14L26 18L24 13L38 5Q50 3 53 14Q55 24 62 32Q68 40 62 45Z",
+			"M4 21Q5 16 9 17L11 13L14 16Q18 15 20 11L25 9Q38 9 43 21Q46 33 54 38Q71 42 73 61L35 61Q25 54 29 44Q34 35 32 29Q29 23 23 23L19 27L17 24L13 28L11 25L7 26Q3 25 4 21Z",
 		),
-		line("M62 44Q78 48 74 58Q70 66 64 60M40 6L44 -1M46 5L52 0"),
-		dark(oval(40, 10, 1.6, 1.6)),
+		wall("M25 10Q36 9 46 1Q44 11 34 16Z"),
+		roof(
+			"M52 45Q51 22 63 9Q81 4 99 13Q90 21 94 33Q84 33 84 46Q73 43 66 52Q58 54 52 45Z",
+		),
+		wall("M50 47Q49 22 61 9L61 3L66 9Q56 26 58 47Z"),
+		wall(
+			"M50 64L52 59L58 57Q50 48 60 44Q74 45 73 58L66 62L62 60L60 65L57 61L54 65Z",
+		),
+		wall(
+			"M35 43Q45 43 42 52L41 59L42 64L38 61L36 65L33 61L29 64L30 59L35 54Q32 49 35 43Z",
+		),
+		wall(
+			"M71 53Q85 60 79 70Q71 79 45 80Q35 80 30 77L30 71L19 76L28 86L30 81Q36 85 48 85Q79 83 85 70Q88 55 73 47Z",
+		),
+		line("M17 17L24 16M65 10Q84 18 94 33M65 11Q79 26 84 46M64 12Q69 32 67 51"),
+		dark("M18 18L24 17L22 20Z"),
 		fine(
-			"M55 30Q66 16 84 10M60 32Q68 24 78 20M42 28Q32 16 14 11M38 31Q30 24 20 21M45 30Q50 32 54 30M43 36Q50 39 58 37M45 56L45 72M50 56L50 72M55 56L55 72M28 86L72 86",
-		),
-	],
-	/** Mushrooms that grew taller than houses, and were hollowed out for living in. */
-	giantMushrooms: [
-		wall("M76 90Q80 74 76 58L88 58Q86 76 92 90Z"),
-		roof("M62 62Q62 42 81 40Q99 42 99 62Q80 68 62 62Z"),
-		wall("M8 90Q14 78 11 66L21 66Q20 78 26 90Z"),
-		roof("M1 69Q2 52 16 51Q31 52 32 69Q16 74 1 69Z"),
-		wall("M34 90Q42 66 38 38L58 38Q56 66 66 90Z"),
-		roof("M10 42Q10 6 48 3Q88 6 88 42Q48 54 10 42Z"),
-		wall("M10 42Q48 54 88 42Q78 52 62 53L34 53Q18 52 10 42Z"),
-		dark(arch({ cx: 50, base: 90, r: 5, h: 15 })),
-		dark(oval(48, 64, 2.6, 3)),
-		dark(arch({ cx: 17, base: 90, r: 2.6, h: 8 })),
-		wall(
-			`${oval(34, 20, 6, 4.5)}${oval(58, 14, 5, 3.5)}${oval(70, 29, 6, 4.5)}${oval(48, 32, 4, 3)}`,
-		),
-		wall(
-			`${oval(76, 52, 3.5, 2.5)}${oval(89, 55, 3, 2.3)}${oval(12, 61, 2.8, 2)}`,
-		),
-		fine(
-			"M26 46L32 52M36 48L39 52M48 49L48 53M60 48L57 52M70 46L64 52M44 74L43 82M57 74L59 82M83 70L84 82M2 90L8 90M28 90L32 90M68 90L74 90",
+			"M6 20L8 20M35 29L40 27M34 35L40 33M31 41L36 39M29 47L33 47M29 53L32 53M44 27L46 29M46 36L48 38M44 46L47 47M60 12Q70 8 78 5M62 49L65 50M66 52L69 53M46 70L46 77M52 70L52 77M58 70L58 76M81 62L85 62M77 73L80 76M65 78L67 82M53 80L53 84M41 80L40 84M32 87L72 87",
 		),
 	],
 	/** A great ship of timber that came to rest on a hilltop. */
@@ -208,41 +179,6 @@ const GLYPHS = {
 		fine(
 			"M50 18L50 27M34 30Q40 44 42 54M66 30Q60 44 58 54M20 44Q32 56 38 68M80 44Q68 56 62 68M12 64Q24 70 36 78M88 64Q76 70 64 78M22 83L78 83M50 8L50 2M42 10L38 5M58 10L62 5",
 		),
-	],
-	/** Arms of stone that reach up around the harbour from something below. */
-	krakenArms: [
-		wall(
-			"M70 88Q66 66 78 54Q88 42 80 32Q72 26 68 34Q66 40 72 42L68 47Q58 42 61 32Q66 20 80 23Q96 28 91 46Q88 56 82 64Q78 74 82 88Z",
-		),
-		wall(
-			"M34 88Q46 60 40 40Q34 20 48 8Q62 0 68 12Q70 22 60 24Q53 24 54 17L60 17Q62 11 55 12Q46 18 51 36Q58 62 52 88Z",
-		),
-		wall(
-			"M8 88Q6 72 14 62Q22 52 16 44Q10 40 8 46L2 44Q6 34 16 36Q28 42 25 56Q20 66 20 72Q19 80 22 88Z",
-		),
-		dark(
-			[
-				[46, 78, 2.4],
-				[48, 68, 2.3],
-				[47, 58, 2.2],
-				[45, 48, 2],
-				[43, 38, 1.8],
-				[44, 28, 1.6],
-				[76, 78, 2],
-				[77, 68, 1.9],
-				[82, 58, 1.8],
-				[87, 48, 1.7],
-				[87, 38, 1.5],
-				[14, 80, 1.8],
-				[15, 71, 1.7],
-				[20, 60, 1.5],
-				[21, 50, 1.4],
-			]
-				.map(([x, y, r]) => oval(x, y, r, r))
-				.join(""),
-		),
-		line(WAVES),
-		fine("M8 95L20 95M44 96L58 96M78 95L90 95M38 82L42 80M70 80L72 78"),
 	],
 } satisfies Record<string, Glyph>
 

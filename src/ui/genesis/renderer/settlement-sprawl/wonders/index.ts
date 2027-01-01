@@ -231,19 +231,6 @@ const INVENTED: readonly WonderRule[] = [
 		ground: "any",
 	},
 	{
-		kind: "seaSerpent",
-		styles: new Set([
-			"norse",
-			"polynesian",
-			"gabled",
-			"thatched",
-			"arctic",
-			"pagoda",
-			"stilted",
-		]),
-		ground: "harbour",
-	},
-	{
 		kind: "greatSundial",
 		styles: new Set([
 			"pyramid",
@@ -252,18 +239,6 @@ const INVENTED: readonly WonderRule[] = [
 			"indic",
 			"pueblo",
 			"pagoda",
-		]),
-		ground: "any",
-	},
-	{
-		kind: "turtleTemple",
-		styles: new Set([
-			"pagoda",
-			"japanese",
-			"stilted",
-			"indic",
-			"polynesian",
-			"lodge",
 		]),
 		ground: "any",
 	},
@@ -340,18 +315,6 @@ const INVENTED: readonly WonderRule[] = [
 		ground: "any",
 	},
 	{
-		kind: "giantMushrooms",
-		styles: new Set([
-			"lodge",
-			"onion",
-			"thatched",
-			"norse",
-			"gabled",
-			"stilted",
-		]),
-		ground: "any",
-	},
-	{
 		kind: "hillArk",
 		styles: new Set([
 			"norse",
@@ -378,19 +341,6 @@ const INVENTED: readonly WonderRule[] = [
 	{
 		kind: "lotusPalace",
 		styles: new Set(["indic", "stilted", "pagoda", "domed", "japanese"]),
-		ground: "harbour",
-	},
-	{
-		kind: "krakenArms",
-		styles: new Set([
-			"mediterranean",
-			"norse",
-			"polynesian",
-			"onion",
-			"arctic",
-			"gabled",
-			"mudbrick",
-		]),
 		ground: "harbour",
 	},
 ]

@@ -106,7 +106,7 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   to it. Ancient towns have columned theatres, baths and schools in every style,
   and industry and the modern age renew only the shipyards.
 - **Wonders** (`settlement-sprawl/wonders`): there are 22 kinds that Earth has
-  too, from a great pyramid to a stave church, and 24 that only generated
+  too, from a great pyramid to a stave church, and 20 that only generated
   worlds have, such as a world tree, giant bones and a sea serpent. A generated
   world has at most eight, one of each, in turn from the two sets. The world's
   seed sets which kinds come first; each goes by lot to a town of 12,000 or
