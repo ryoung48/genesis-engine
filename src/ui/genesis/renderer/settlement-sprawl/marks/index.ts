@@ -22,6 +22,7 @@ const LOOKS: readonly Look[] = [
 	"band",
 	"face",
 	"arches",
+	"stakes",
 ]
 const FLAT = { base: 0, height: 0, teeth: 0, side: 1 } as const
 const GROUND_LAYERS: Partial<Record<WayKind, number>> = {
@@ -68,6 +69,10 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 		{ ...FLAT, look: "face", width: WIDTH, height: HEIGHT },
 	],
 }
+/** A wall of logs, which stands the same whichever side is seen. */
+const LOG_WALL: readonly WayPart[] = [
+	{ ...FLAT, look: "stakes", width: 0, height: HEIGHT, teeth: TEETH },
+]
 
 const VERTEX = `
 attribute vec3 from;
@@ -78,7 +83,7 @@ uniform float houseSize;
 uniform float housePx;
 uniform float appearPx;
 uniform float outskirtsPx;
-uniform float tiles;
+uniform vec2 tiles;
 uniform bool globe;
 varying vec2 vUv;
 varying vec2 vAt;
@@ -104,7 +109,7 @@ void main() {
 	vec4 corner = a;
 	vec2 run = b.xy - a.xy;
 	if (look >= 0.0) {
-		vUv = vec2((look + at.x) / tiles, at.y);
+		vUv = vec2(mod(look, tiles.x) + at.x, tiles.y - 1.0 - floor(look / tiles.x) + at.y) / tiles;
 		corner.xy += vec2(position.x, at.y - ${(1 - HOUSE_GLYPHS.foot).toFixed(2)}) * width * houseSize * 1.15;
 	} else {
 		float span = length(run) / houseSize;
@@ -150,6 +155,7 @@ varying float vAlpha;
 
 const float TOOTH = 0.27;
 const float DASH = 0.95;
+const float STAKE = 0.19;
 
 float line(float away, float width) {
 	float soft = 0.6 / housePx;
@@ -183,6 +189,15 @@ vec4 upright(float pen) {
 	float laid = step(0.62, chance(vec2(floor(stone), course))) * step(abs(fract(stone) - 0.5), 0.36)
 		* line(abs(fract(y / 0.12) - 0.5) * 0.12, 0.016) * step(y, tall - 0.04);
 	marks = max(marks, 0.7 * laid * smoothstep(18.0, 26.0, housePx) * step(0.2, tall));
+	return vec4(mix(mix(paper, shade, 0.3), ink, marks), 1.0);
+}
+
+vec4 stakes(float pen) {
+	float at = abs(fract(vAt.x / STAKE) - 0.5) * 2.0;
+	float tip = vSpan.y + max(vTeeth, 0.0) * (1.0 - at);
+	if (vAt.y > tip + pen * 0.5) discard;
+	float marks = max(line(tip - vAt.y, pen), 0.8 * line((1.0 - at) * 0.5 * STAKE, pen * 0.4));
+	if (vAt.y < pen) marks = 1.0;
 	return vec4(mix(mix(paper, shade, 0.3), ink, marks), 1.0);
 }
 
@@ -220,20 +235,18 @@ void main() {
 		color = texture2D(atlas, vUv);
 	} else {
 		float pen = max(0.05, 0.9 / housePx);
-		color = vLook > -4.5 ? level(pen) : vLook > -5.5 ? upright(pen) : arches(pen);
+		color = vLook > -4.5 ? level(pen) : vLook > -5.5 ? upright(pen) : vLook > -6.5 ? arches(pen) : stakes(pen);
 	}
 	if (color.a < 0.05) discard;
 	gl_FragColor = vec4(color.rgb, color.a * vAlpha);
 	#include <colorspace_fragment>
 }`
 
-let atlas: THREE.CanvasTexture | undefined
-
 function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
 	const marks: Mark[] = sprawl.houses.map((house) => ({
 		from: house.position,
 		to: house.position,
-		look: HOUSE_GLYPHS.kinds.indexOf(house.kind),
+		look: HOUSE_GLYPHS.tileOf(house),
 		width: house.size,
 		base: 0,
 		height: 0,
@@ -243,8 +256,8 @@ function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
 		layer: STANDING_LAYER,
 		nearer: TOWERS.has(house.kind) ? 0.3 : 0,
 	}))
-	for (const { kind, from, to, outlying, start } of sprawl.ways)
-		for (const { look, ...part } of PARTS[kind])
+	for (const { kind, from, to, outlying, start, timber } of sprawl.ways)
+		for (const { look, ...part } of timber ? LOG_WALL : PARTS[kind])
 			marks.push({
 				...part,
 				teeth: look === "road" ? start : part.teeth,
@@ -298,13 +311,14 @@ function material({
 	view,
 	houseSize,
 }: SprawlMaterialParams): THREE.ShaderMaterial {
-	atlas ??= HOUSE_GLYPHS.atlas()
 	return new THREE.ShaderMaterial({
 		vertexShader: VERTEX,
 		fragmentShader: FRAGMENT,
 		uniforms: {
-			atlas: { value: atlas },
-			tiles: { value: HOUSE_GLYPHS.kinds.length },
+			atlas: { value: HOUSE_GLYPHS.atlas().texture },
+			tiles: {
+				value: new THREE.Vector2(HOUSE_GLYPHS.columns, HOUSE_GLYPHS.rows),
+			},
 			ink: { value: new THREE.Color(style.ink) },
 			paper: { value: new THREE.Color(style.paper) },
 			shade: { value: new THREE.Color(style.roof) },

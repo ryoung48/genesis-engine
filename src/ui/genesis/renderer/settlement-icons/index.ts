@@ -2,10 +2,13 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { PAPER } from "@/ui/genesis/renderer/paper"
+import { SETTLEMENT_ARCHITECTURE } from "@/ui/genesis/renderer/settlement-icons/architecture"
+import type { Parts } from "@/ui/genesis/renderer/settlement-icons/architecture/types"
 import type {
 	ApplySettlementIconsParams,
 	DrawIconParams,
 	IconLook,
+	Layer,
 	RankParams,
 	TownRank,
 } from "@/ui/genesis/renderer/settlement-icons/types"
@@ -21,6 +24,11 @@ const RISE = (FOOT - UNITS / 2) / UNITS
 /** Size of a mark in the units of the paper noise. */
 const PAPER_SPAN = 0.6
 const PEN_SEED = 23
+const FILLS = {
+	paper: style.paper,
+	roof: uiParchment.sprawl.roof,
+	door: style.ink,
+}
 
 /** Walls and roofs of each rank, standing on the ground line at 78, from back to front. */
 const BUILDINGS: Record<TownRank, readonly string[]> = {
@@ -49,14 +57,32 @@ const WALL =
 	"M6 80L6 56L18 56L18 66L26 66L26 62L32 62L32 66L40 66L40 62L46 62L46 66L54 66L54 62L60 62L60 66L68 66L68 62L74 62L74 66L82 66L82 56L94 56L94 80Z"
 const CIRCLE = "M50 76a8 8 0 1 1 -0.1 0Z"
 
+const STONE_WALL: Parts = [{ path: WALL, fill: "paper" }]
+
+/** The pieces of a mark from back to front; a wall pushes its buildings back and makes them smaller. */
+function layersOf({ style: look, rank, walled }: IconLook): Layer[] {
+	if (look === "gabled") {
+		const parts: Parts = [
+			...BUILDINGS[rank].map((path) => ({ path, fill: "paper" }) as const),
+			{ path: DETAILS[rank], fill: "none" },
+		]
+		return [
+			{ parts, scale: 1, lift: 0 },
+			...(walled ? [{ parts: STONE_WALL, scale: 1, lift: 0 }] : []),
+		]
+	}
+	const { town, capital, wall } = SETTLEMENT_ARCHITECTURE.architecture[look]
+	const parts = rank === "capital" ? capital : town
+	if (!walled) return [{ parts, scale: 1, lift: 0 }]
+	return [
+		{ parts, scale: 0.84, lift: 8 },
+		{ parts: wall ?? STONE_WALL, scale: 1, lift: 0 },
+	]
+}
+
 const textures = new Map<string, THREE.CanvasTexture>()
 
-function draw({
-	rank,
-	walled,
-	variant,
-	size,
-}: DrawIconParams): HTMLCanvasElement {
+function draw({ size, ...look }: DrawIconParams): HTMLCanvasElement {
 	const canvas = document.createElement("canvas")
 	canvas.width = size
 	canvas.height = size
@@ -67,21 +93,25 @@ function draw({
 	context.strokeStyle = style.ink
 	let salt = 0
 	const roll = () =>
-		HASH.unit({ seed: PEN_SEED, channel: variant, salt: salt++ })
+		HASH.unit({ seed: PEN_SEED, channel: look.variant, salt: salt++ })
 	const width = Math.max(style.lineWidth, (style.thinnestPx * UNITS) / size)
 	const pen = { context, roll, width, shake: style.shake }
 	const towers = size >= style.towersFromPx
 	if (towers) {
-		for (const path of BUILDINGS[rank]) {
-			context.fillStyle = style.paper
-			context.fill(new Path2D(path))
-			PEN.stroke({ ...pen, path })
-		}
-		PEN.stroke({ ...pen, width: width * 0.8, path: DETAILS[rank] })
-		if (walled) {
-			context.fillStyle = style.paper
-			context.fill(new Path2D(WALL))
-			PEN.stroke({ ...pen, path: WALL })
+		for (const { parts, scale, lift } of layersOf(look)) {
+			context.save()
+			context.translate(UNITS / 2, FOOT - lift)
+			context.scale(scale, scale)
+			context.translate(-UNITS / 2, -FOOT)
+			for (const { path, fill } of parts) {
+				if (fill !== "none") {
+					context.fillStyle = FILLS[fill]
+					context.fill(new Path2D(path))
+				}
+				const detail = fill === "none" ? 0.8 : 1
+				PEN.stroke({ ...pen, width: (width * detail) / scale, path })
+			}
+			context.restore()
 		}
 	}
 	// Without towers the circle is the whole mark, and fills the drawing around the spot.
@@ -93,7 +123,7 @@ function draw({
 	context.fillStyle = style.paper
 	context.fill(new Path2D(CIRCLE))
 	PEN.stroke({ ...pen, path: CIRCLE })
-	if (rank === "capital") {
+	if (look.rank === "capital") {
 		context.fillStyle = style.ink
 		PEN.fill({ ...pen, path: "M50 80.5a3.5 3.5 0 1 1 -0.1 0Z" })
 	}
@@ -101,7 +131,7 @@ function draw({
 }
 
 function texture(look: IconLook): THREE.CanvasTexture {
-	const id = `${look.rank}:${look.walled}:${look.variant}`
+	const id = `${look.style}:${look.rank}:${look.walled}:${look.variant}`
 	const known = textures.get(id)
 	if (known) return known
 	const levels = style.sizesPx.map((size) => draw({ ...look, size }))
@@ -134,7 +164,7 @@ function rankOf({ isCapital, population }: RankParams): TownRank {
 }
 
 /** Swaps the printed dots of a settlement overlay for towns and cities drawn in ink. */
-function apply({ group, techLevel }: ApplySettlementIconsParams): void {
+function apply({ group, techLevel, styles }: ApplySettlementIconsParams): void {
 	for (const marker of group.children) {
 		const { material } = marker as THREE.Mesh<
 			THREE.CircleGeometry,
@@ -151,11 +181,18 @@ function apply({ group, techLevel }: ApplySettlementIconsParams): void {
 			population,
 			techLevel,
 		})
+		const look = styles[index] ?? "gabled"
+		marker.userData.style = look
 		marker.userData.walled = walled
 		marker.userData.iconScale = style.scale[rank]
 		marker.userData.iconRise = RISE
 		marker.userData.sprawlRadius = SPRAWL_LAYOUT.radius({ population })
-		material.map = texture({ rank, walled, variant: index % style.variants })
+		material.map = texture({
+			style: look,
+			rank,
+			walled,
+			variant: index % style.variants,
+		})
 		addPaper(material)
 		if (marker instanceof THREE.Mesh) {
 			const size = 2 * marker.userData.baseRadius

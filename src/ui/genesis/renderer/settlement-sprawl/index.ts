@@ -9,6 +9,7 @@ import {
 	createMapProjection,
 	MAP_UNITS_PER_RADIAN,
 } from "@/ui/genesis/renderer/map-projection"
+import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
 import { SPRAWL_GROUND } from "@/ui/genesis/renderer/settlement-sprawl/ground"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
@@ -103,6 +104,7 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 			return {
 				marker,
 				id: userData.province ?? userData.settlement,
+				style: userData.style,
 				at,
 				pole: pole.toArray(),
 				stretch: 1 / Math.max(1 / MOST_STRETCH, Math.cos(lat)),
@@ -222,7 +224,12 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 			)
 		for (const house of layout.houses)
 			if (clear(house) && roomy(house))
-				sprawl.houses.push({ ...house, position: place(house) })
+				sprawl.houses.push({
+					...house,
+					position: place(house),
+					style: town.style,
+				})
+		const logs = RAMPART_GLYPHS.timbered.has(town.style)
 		for (const way of layout.ways)
 			if (clear(way.from) && clear(way.to))
 				sprawl.ways.push({
@@ -230,6 +237,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					from: place(way.from),
 					to: place(way.to),
 					start: 0,
+					timber: logs && (way.kind === "wall" || way.kind === "farWall"),
 				})
 		const { userData } = town.marker
 		const open = ({ spots }: NamePlace) =>
@@ -281,6 +289,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					to: place(to),
 					outlying: false,
 					start: start / style.house,
+					timber: false,
 				})
 		}
 		return sprawl

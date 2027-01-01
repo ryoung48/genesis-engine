@@ -32,6 +32,7 @@ import type {
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
@@ -430,6 +431,7 @@ export interface GenesisScene {
 		provinceIds: Int32Array | null,
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
+		styles: readonly SettlementStyle[],
 	): void
 	setEu4SettlementsVisible(visible: boolean): void
 	setInfrastructure(edges: SerializedNetwork | null): void
@@ -695,6 +697,8 @@ export interface SetTerrainIconsParams {
 	visible: boolean
 }
 export interface SetSettlementsParams {
+	/** Architecture by province. */
+	styles: readonly SettlementStyle[]
 	capitalProvinces: ReadonlySet<number>
 	urbanPop: Float32Array | null
 	routeEndpoints: ReadonlySet<number>

@@ -16,7 +16,14 @@ export interface SprawlMeshParams extends SprawlMaterialParams {
 }
 
 /** What the shader draws on a mark: a house drawing by its number, or one of `LOOKS` by minus its place from 1. */
-export type Look = "street" | "road" | "planks" | "band" | "face" | "arches"
+export type Look =
+	| "street"
+	| "road"
+	| "planks"
+	| "band"
+	| "face"
+	| "arches"
+	| "stakes"
 
 /** One flat piece of a way, in house widths. */
 export interface WayPart {

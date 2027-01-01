@@ -10,6 +10,7 @@ import type {
 	Way,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { RoadNetwork } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 export type SprawlView =
 	| { kind: "globe"; raised: boolean }
@@ -33,6 +34,7 @@ export type Place = readonly [number, number, number]
 
 export interface PlacedHouse extends House {
 	position: Place
+	style: SettlementStyle
 }
 
 export interface PlacedWay {
@@ -42,6 +44,8 @@ export interface PlacedWay {
 	to: Place
 	/** Distance of `from` along a road, in house widths, which keeps its dashes even. */
 	start: number
+	/** Whether it is a wall of logs. */
+	timber: boolean
 }
 
 export interface PlacedSprawl {
@@ -52,6 +56,7 @@ export interface PlacedSprawl {
 export interface SprawlTown extends TownSite {
 	marker: THREE.Object3D
 	id: number
+	style: SettlementStyle
 }
 
 /** What has been laid out on one land, for one set of towns and trade routes. */

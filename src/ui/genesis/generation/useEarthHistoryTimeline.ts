@@ -37,6 +37,10 @@ export function useEarthHistoryTimeline({
 		string,
 		string
 	> | null>(null)
+	const [heritageByCultureId, setHeritageByCultureId] = useState<Map<
+		string,
+		string
+	> | null>(null)
 	const [religionFamilyById, setReligionFamilyById] = useState<Map<
 		string,
 		string
@@ -71,6 +75,7 @@ export function useEarthHistoryTimeline({
 			setReligionNameById(names)
 		})
 		HERITAGES.getHeritageIndex().then((index) => {
+			setHeritageByCultureId(index.cultureToHeritage)
 			const names = new Map<string, string>()
 			const colors = new Map<string, [number, number, number]>()
 			for (const heritage of index.heritages) {
@@ -141,6 +146,7 @@ export function useEarthHistoryTimeline({
 		religionColorById,
 		religionNameById,
 		religionFamilyById,
+		heritageByCultureId,
 		cultureNameById,
 		cultureColorById,
 		// Province name/wasteland flag live on engine.provinceMeta -- merged
