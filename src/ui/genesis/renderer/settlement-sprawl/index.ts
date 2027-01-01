@@ -451,7 +451,8 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				.map(lay),
 		})
 		if (!settled) return
-		const harm = damage().get(shires(waymark))
+		const harm =
+			waymark.theme === "shipwreck" ? undefined : damage().get(shires(waymark))
 		const { houses, ways } = harm
 			? SPRAWL_DAMAGE.wreck({
 					damage: harm,

@@ -165,6 +165,17 @@ it("keeps waymarks off water, roads and towns, or leaves them out", () => {
 		expect(house.at[1]).toBeGreaterThan(0.001)
 })
 
+it("strands wrecks in the water beside a coast, and nowhere inland", () => {
+	expect(themed("shipwreck").length).toBe(0)
+	expect(settle({ theme: "shipwreck", at })).toBeNull()
+	const coast = VEC3.unit([1, 0, 40 * HOUSE])
+	const wreck = settle({ theme: "shipwreck", at: coast }, false)
+	expect(wreck?.houses.length).toBeGreaterThan(1)
+	expect(wreck?.ways.length).toBe(0)
+	for (const house of wreck?.houses ?? [])
+		expect(house.at[1]).toBeLessThan(0.001)
+})
+
 it("lays out each kind of waymark in several ways, all within their room", () => {
 	const themes: WaymarkTheme[] = [
 		"inn",
@@ -180,6 +191,7 @@ it("lays out each kind of waymark in several ways, all within their room", () =>
 		"village",
 		"ruins",
 		"deserted",
+		"shipwreck",
 	]
 	for (const theme of themes)
 		for (const style of [
