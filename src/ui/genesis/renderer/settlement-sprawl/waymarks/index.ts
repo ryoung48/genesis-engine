@@ -323,15 +323,16 @@ function settle({
 	pole,
 	stretch,
 	style,
+	way,
 	ground,
 	roads,
 	towns,
 }: SettleParams): SettledWaymark | null {
-	const { theme, seed } = waymark
+	const { theme, seed, land } = waymark
 	let salt = 0
 	const roll = () => HASH.unit({ seed, channel: CHANNEL + 2, salt: salt++ })
 	const { pointAt, planeOf } = FRAME.at({ at: waymark.at, pole, stretch })
-	const scene = WAYMARK_SCENES.of({ theme, style, roll })
+	const scene = WAYMARK_SCENES.of({ theme, style, land, way, roll })
 	const verge = theme === "inn" ? VERGE.inn : VERGE.other
 	const paths: TownPath[] = [
 		...roads.map(({ points }) => points.map(planeOf)),
