@@ -25,11 +25,25 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   below `towersFromPx` only the circle is left.
 - **Walls** (`uiParchment.walls`): towns of 12,000 people and capitals of 5,000
   have them, until the world's leaders reach tech level 5.4. The mark gains a
-  low wall, and the houses gain a ring of wall with towers and gates, left open
-  where it would stand in water. Hamlets stay outside it.
+  low wall, and the houses a ring of wall with towers and gates. A ring that
+  would cross a larger town's is left out.
+- **Town plans** (`SPRAWL_LAYOUT`): streets run from the gates to a market and
+  church, rows of houses fill the ground between them, and a capital's castle
+  stands near the edge. Roads leave the gates through suburbs, past farms and
+  ploughed strips. Plans are laid in the view's own frame, so towns are not
+  pulled wide near the poles of the flat map.
+- **Water** (`layout/site`, `layout/waterfront`): a town keeps to the bank with
+  the most room and swells inland to make up its ground. Its wall ends in tall
+  towers at the water, and the side between them is a quay. Narrow water gets a
+  bridge with a gate tower. Wide water gets jetties and boats, and a breakwater
+  where the harbour is long. On Earth the quay follows the edge of the
+  coloured water, which the real coastline drawn over it does not match.
+- **Drawing** (`SPRAWL_MARKS`): houses, towers, walls, roads and bridges are
+  flat pieces in one instanced mesh, sorted from the top of the view down.
+  A near wall shows its outer face, a far one its inner face.
 - **Closer in**, each town spreads into separate houses (`SETTLEMENT_SPRAWL`):
-  more for more people, with churches, streets, outlying hamlets that appear a
-  little later, and a keep in a capital. Houses keep their size on the ground, so
+  more for more people, with suburbs and farms that appear a little later.
+  Houses keep their size on the ground, so
   they grow with the view, and the town's mark fades as they take over
   (`markFadePx`). They stay out of the sea, lakes and rivers. They are built the
   first time the view comes close enough to see them. Settlement names stop

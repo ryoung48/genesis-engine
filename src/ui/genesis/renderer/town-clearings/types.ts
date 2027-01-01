@@ -35,3 +35,10 @@ export interface ClearingUniforms {
 	/** World size of one pixel. */
 	clearPixel: { value: number }
 }
+
+/** Ground that a town's houses take up. */
+export interface SprawlClearing {
+	at: THREE.Vector3
+	/** In radians. */
+	reach: number
+}

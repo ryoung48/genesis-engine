@@ -260,8 +260,10 @@ export const uiParchment = {
 		capitalFrom: 5_000,
 		/** Worlds whose leaders reach this tech level have pulled their walls down. */
 		untilTechLevel: 5.4,
-		/** Width of the wall against that of a house. */
-		width: 0.42,
+		/** Thickness and height of the wall, and height of its battlements, against the width of a house. */
+		width: 0.2,
+		height: 0.36,
+		teeth: 0.12,
 	},
 	/** The separate houses that a town or city spreads into as the view comes closer. */
 	sprawl: {
@@ -277,8 +279,6 @@ export const uiParchment = {
 		markFadePx: [11, 14],
 		tilePx: 128,
 		renderOrder: 4,
-		/** Trees and other marks keep this far from a town, against the radius of its heart. */
-		clearing: 1.4,
 	},
 	migration: {
 		early: "#4f2114",

@@ -1,0 +1,41 @@
+import type { Run } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit/types"
+import type {
+	TownPath,
+	TownPoint,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
+import type { Plan } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+
+export interface FrontParams {
+	plan: Plan
+	run: Run
+}
+
+/** The water's edge along one side of a town. */
+export interface Bank {
+	path: TownPath
+	/** Way out over the water from each place of the path. */
+	out: TownPoint[]
+}
+
+export interface BankParams {
+	plan: Plan
+	bank: Bank
+}
+
+export interface Crossing {
+	from: TownPoint
+	to: TownPoint
+}
+
+/** A place at the end of a jetty for a boat to lie. */
+export interface Berth {
+	end: TownPoint
+	heading: TownPoint
+	side: 1 | -1
+}
+
+export interface MooringParams {
+	plan: Plan
+	foot: TownPoint
+	size: number
+}

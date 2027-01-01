@@ -97,7 +97,7 @@ export function applySettlementMarkerCollisionCulling({
 				id,
 				worldRadius * shown * (height - 1 / iconScale) +
 					(1 - shown) *
-						(marker.userData.sprawlRadius ?? 0) *
+						(marker.userData.sprawlRise ?? marker.userData.sprawlRadius ?? 0) *
 						(isMap ? MAP_UNITS_PER_RADIAN : 1),
 			)
 		const sprite = marker instanceof THREE.Sprite

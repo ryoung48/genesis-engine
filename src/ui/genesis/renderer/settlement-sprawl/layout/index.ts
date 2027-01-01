@@ -1,46 +1,55 @@
+import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
+import { BLOCKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks"
+import type { Yard } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks/types"
+import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
+import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
+import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
+import { SITE } from "@/ui/genesis/renderer/settlement-sprawl/layout/site"
 import type {
-	House,
-	HouseKind,
+	ApproachParams,
 	LayoutParams,
+	Plan,
 	PopulationParams,
+	Spot,
 	TownLayout,
-	TownPoint,
 	WalledParams,
-	WallStretch,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import { WATERFRONT } from "@/ui/genesis/renderer/settlement-sprawl/layout/waterfront"
+import type { FrontParams } from "@/ui/genesis/renderer/settlement-sprawl/layout/waterfront/types"
 
 const { house } = uiParchment.sprawl
 const wallStyle = uiParchment.walls
-const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 const FEWEST = 6
 const MOST = 300
-/** Room each house takes, in house widths. */
-const SPACING = 0.82
-/** Towns are drawn from a little south of overhead, which shortens them from north to south. */
-const FLATTENING = 0.78
-const STREET_HALF_WIDTH = 0.5
-const OUTLYING_SHARE = 0.18
-const CHURCH_EVERY = 28
-const PLAIN: readonly HouseKind[] = ["gable", "gableLeft", "long", "tall"]
 const CHANNEL = 11
-/** Length of wall between towers, in house widths, and the fewest and most sides of a ring. */
-const WALL_SIDE = 2.6
-const FEWEST_SIDES = 7
-const MOST_SIDES = 16
-/** Gap between the outermost houses and the wall, in house widths. */
+/** A wall stands this far outside the plain edge of its town, in house widths. */
 const WALL_MARGIN = 0.9
+/** How far anything drawn for a town reaches from its marker, against its radius and beyond that. */
+const FARTHEST = { times: 2.7, plus: 6.5 }
+/** Towns with less radius than this, in house widths, have no quay or bridge. */
+const QUAY_FROM = 2.4
+const OUTLIER_SPACING = 0.9
 
-function count({ population }: PopulationParams): number {
-	const houses = Math.round(5 * (Math.max(0, population) / 1000) ** 0.55)
-	return Math.min(MOST, Math.max(FEWEST, houses))
+/** Radius of the built-up part of a town, in house widths. */
+function houses({ population }: PopulationParams): number {
+	const count = Math.min(
+		MOST,
+		Math.max(FEWEST, Math.round(5 * (Math.max(0, population) / 1000) ** 0.55)),
+	)
+	return 0.5 * Math.sqrt(count) + 0.4
 }
 
 /** Radius of the built-up part of a town, in radians. */
 function radius({ population }: PopulationParams): number {
-	return house * SPACING * (0.6 * Math.sqrt(count({ population })) + 0.5)
+	return house * houses({ population })
+}
+
+/** Farthest ground that laying out a town may ask about, in radians. */
+function farthest({ population }: PopulationParams): number {
+	return house * (FARTHEST.times * houses({ population }) + FARTHEST.plus)
 }
 
 function isWalled({ isCapital, population, techLevel }: WalledParams): boolean {
@@ -48,157 +57,254 @@ function isWalled({ isCapital, population, techLevel }: WalledParams): boolean {
 	return population >= (isCapital ? wallStyle.capitalFrom : wallStyle.townFrom)
 }
 
-/** Corners of a ring that takes in the built places, following their outline loosely. */
-function ring(built: readonly TownPoint[]): TownPoint[] {
-	// North to south is undone for measuring, so that the ring is flattened like the town.
-	const polar = built.map(([across, up]) => ({
-		angle: Math.atan2(up / FLATTENING, across),
-		reach: Math.hypot(across, up / FLATTENING),
-	}))
-	const mean = polar.reduce((sum, { reach }) => sum + reach, 0) / polar.length
-	const sides = Math.min(
-		MOST_SIDES,
-		Math.max(
-			FEWEST_SIDES,
-			Math.round((2 * Math.PI * mean * 1.5) / (house * WALL_SIDE)),
-		),
-	)
-	const step = (2 * Math.PI) / sides
-	const reaches = Array.from({ length: sides }, (_, side) =>
-		Math.max(
-			mean,
-			...polar
-				.filter(({ angle }) => {
-					const turn = Math.abs(angle - side * step) % (2 * Math.PI)
-					return Math.min(turn, 2 * Math.PI - turn) <= step
-				})
-				.map(({ reach }) => reach),
-		),
-	)
-	return reaches.map((reach, side) => {
-		const smooth =
-			(reaches[(side + sides - 1) % sides] +
-				2 * reach +
-				reaches[(side + 1) % sides]) /
-			4
-		const far = Math.max(reach, smooth) + house * WALL_MARGIN
-		return [
-			far * Math.cos(side * step),
-			far * Math.sin(side * step) * FLATTENING,
-		]
+function addRoad({ plan, from, heading }: ApproachParams): void {
+	const { roll, site } = plan
+	const bow = 0.3 * (roll() - 0.5)
+	const long = PLANE.bend({
+		from,
+		to: PLANE.step({ from, heading, length: 2.6 + plan.radius * 0.6 }),
+		bow,
+	})
+	const wet = long.findIndex((point) => site.probe(point) === null)
+	const path = wet < 0 ? long : long.slice(0, Math.max(0, wet - 1))
+	if (path.length < 2) return
+	plan.roads.push(path)
+	plan.ways.push({ kind: "road", path, outlying: false })
+}
+
+function addStreet({ plan, from, heading }: ApproachParams): void {
+	const path = PLANE.bend({
+		from,
+		to: [from[0] + heading[0], from[1] + heading[1]],
+		bow: 0.3 * (plan.roll() - 0.5),
+	})
+	plan.streets.push(path)
+	plan.ways.push({ kind: "street", path, outlying: false })
+}
+
+/** Opens a way into the town at a place on its edge: a street in to the market, and a road out. */
+function enter({ plan, from, heading }: ApproachParams): void {
+	const [x, y] = plan.site.centre
+	addStreet({ plan, from, heading: [x - from[0], y - from[1]] })
+	addRoad({ plan, from, heading })
+}
+
+/** Raises the land side of a town, or only leaves openings in it where the town has no wall. */
+function enclose({ plan, run }: FrontParams): void {
+	const { outline, town, site, roll } = plan
+	const corners = CIRCUIT.corners({ outline, run, roll })
+	const gates = CIRCUIT.gates({
+		corners,
+		closed: run.closed,
+		radius: plan.radius,
+	})
+	for (let side = 1; side < corners.length; side++) {
+		const [from, to] = [corners[side - 1], corners[side]]
+		const [x, y] = PLANE.heading([from, to])
+		const middle = PLANE.between({ from, to, share: 0.5 })
+		const gate = gates.includes(side - 1)
+		if (town.walled)
+			plan.ways.push({
+				kind: x > 0 ? "wall" : "farWall",
+				path: [from, to],
+				outlying: false,
+			})
+		if (!gate) continue
+		if (town.walled)
+			plan.marks.push({
+				foot: middle,
+				kind: Math.abs(x) > 0.5 ? "gate" : "spire",
+				size: 1.25,
+				outlying: false,
+			})
+		const off = PLANE.heading([site.centre, middle])
+		enter({
+			plan,
+			from: middle,
+			heading: PLANE.heading([
+				[0, 0],
+				[off[0] + y, off[1] - x],
+			]),
+		})
+	}
+	if (!town.walled) return
+	corners.forEach((foot, k) => {
+		if (run.closed && k === corners.length - 1) return
+		// The towers where a wall meets the water stand taller than the rest.
+		const atWater = !run.closed && (k === 0 || k === corners.length - 1)
+		plan.marks.push({
+			foot,
+			kind: atWater ? "spire" : "turret",
+			size: atWater ? 1.3 : 1,
+			outlying: false,
+		})
 	})
 }
 
-/** Lays out the houses of one town: a close heart cut by streets, then small hamlets around it. The same town always gets the same houses. */
+function embank({ plan, run }: FrontParams): void {
+	const bridge = WATERFRONT.build({ plan, run })
+	if (!bridge) {
+		const from = CIRCUIT.edge({
+			outline: plan.outline,
+			ray: run.rays[run.rays.length >> 1],
+		})
+		const [x, y] = plan.site.centre
+		addStreet({ plan, from, heading: [x - from[0], y - from[1]] })
+		return
+	}
+	const { from, to } = bridge
+	const [x, y] = plan.site.centre
+	addStreet({ plan, from, heading: [x - from[0], y - from[1]] })
+	addRoad({ plan, from: to, heading: PLANE.heading([from, to]) })
+	if (plan.town.walled)
+		plan.marks.push({
+			foot: PLANE.step({
+				from,
+				heading: PLANE.heading([from, to]),
+				length: -0.2,
+			}),
+			kind: "spire",
+			size: 1.2,
+			outlying: false,
+		})
+}
+
+/** Puts up the large buildings, and returns the ground to keep clear around them and the market. */
+function landmarks(plan: Plan): Yard[] {
+	const { site, town, radius, roll } = plan
+	const [x, y] = site.centre
+	const room = Math.min(1.25, 0.45 + radius * 0.16)
+	const yards: Yard[] = [{ centre: [x, y], across: room, up: room * 0.72 }]
+	// On the north side of the market, or whichever side is not too near the edge.
+	const church = [0.42, -0.9]
+		.flatMap((up) =>
+			[-0.1, 1.1, -1.3].map(
+				(across): TownPoint => [x + room * across, y + room * up],
+			),
+		)
+		.reduce((best, foot) => {
+			const room = ([across, up]: TownPoint) =>
+				Math.min(
+					1,
+					CIRCUIT.depth({ outline: plan.outline, point: [across, up + 0.7] }),
+				)
+			return room(foot) > room(best) ? foot : best
+		})
+	plan.marks.push({
+		foot: church,
+		kind: "church",
+		size: Math.min(1.5, 1.05 + radius * 0.06),
+		outlying: false,
+	})
+	yards.push({ centre: [church[0], church[1] + 0.35], across: 0.95, up: 0.7 })
+	if (!town.isCapital) return yards
+	// The castle stands at the edge of the town, on whichever side its streets leave most room.
+	let best: TownPoint = [x, y]
+	let most = -1
+	for (let way = 0; way < 12; way++) {
+		const ray = Math.round(((way + roll()) * SITE.rays) / 12) % SITE.rays
+		const edge = CIRCUIT.edge({ outline: plan.outline, ray })
+		const length = PLANE.length([site.centre, edge])
+		const point = PLANE.between({
+			from: site.centre,
+			to: edge,
+			share: Math.max(0.35, 1 - 1.5 / length),
+		})
+		const space = Math.min(
+			...plan.streets.map((path) => PLANE.distance({ point, path })),
+			PLANE.length([site.centre, point]) * 0.7,
+		)
+		if (space <= most) continue
+		most = space
+		best = point
+	}
+	plan.marks.push({
+		foot: [best[0], best[1] - 0.4],
+		kind: "keep",
+		size: 1.6,
+		outlying: false,
+	})
+	yards.push({ centre: best, across: 1.25, up: 0.85 })
+	return yards
+}
+
+/** Picks out enough of the houses beyond the town for circles around them to take in the rest. */
+function outliers(plan: Plan): TownPoint[] {
+	const picked: TownPoint[] = []
+	for (const { foot, outlying } of plan.marks)
+		if (
+			outlying &&
+			picked.every((other) => PLANE.length([other, foot]) > OUTLIER_SPACING)
+		)
+			picked.push(foot)
+	return picked
+}
+
+/** Lays out one town the way old towns grew: streets from its gates to a market and church, rows of houses between them, and a wall or a waterfront around. The same town always gets the same plan. */
 function layout({ town, ground }: LayoutParams): TownLayout {
 	let salt = 0
 	const roll = () =>
 		HASH.unit({ seed: town.seed, channel: CHANNEL, salt: salt++ })
-	const [x, y, z] = town.at
-	const flat = Math.hypot(x, y) || 1
-	const east = [-y / flat, x / flat, 0]
-	const north = [-z * east[1], z * east[0], x * east[1] - y * east[0]]
-	const result: House[] = []
-	const pointAt = (across: number, up: number): Vec3 => {
-		const point = [0, 1, 2].map(
-			(axis) => town.at[axis] + across * east[axis] + up * north[axis],
-		)
-		const length = Math.hypot(...point)
-		return [point[0] / length, point[1] / length, point[2] / length]
+	const east = VEC3.unit(VEC3.cross({ a: town.pole, b: town.at }))
+	const north = VEC3.cross({ a: town.at, b: east })
+	const pointAt = ([across, up]: TownPoint): Vec3 => {
+		const [x, y] = [(across * house) / town.stretch, up * house]
+		return VEC3.unit([
+			town.at[0] + x * east[0] + y * north[0],
+			town.at[1] + x * east[1] + y * north[1],
+			town.at[2] + x * east[2] + y * north[2],
+		])
 	}
-	const core: TownPoint[] = []
-	const place = (across: number, up: number, kind: HouseKind, out: boolean) => {
-		const at = pointAt(across, up)
-		const elevation = ground(at)
-		if (elevation === null) return false
-		result.push({ at, kind, outlying: out, elevation })
-		if (!out) core.push([across, up])
-		return true
+	const probe = (point: TownPoint) => ground.heightAt(pointAt(point))
+	const size = houses(town) + (town.walled ? WALL_MARGIN : 0)
+	const site = SITE.survey({ dry: ground.dry, probe, radius: size })
+	const outline = CIRCUIT.trace({ site, radius: size, roll })
+	const plan: Plan = {
+		town,
+		site,
+		outline,
+		roll,
+		radius: size,
+		streets: [],
+		roads: [],
+		marks: [],
+		ways: [],
 	}
-	const plain = () => PLAIN[Math.floor(roll() * PLAIN.length)]
-	const spacing = house * SPACING
-	const wanted = count(town)
-	const streets = wanted < 8 ? [] : [roll() * Math.PI, roll() * Math.PI]
-	const lobes = [roll() * 2 * Math.PI, roll() * 2 * Math.PI]
-	let built = 0
-	// Spare places make up for those lost to streets and water, so a port grows inland.
-	for (let k = 0; built < wanted && k < wanted * 2; k++) {
-		const angle = k * GOLDEN_ANGLE
-		const shape =
-			1 +
-			0.22 * Math.sin(2 * angle + lobes[0]) +
-			0.14 * Math.sin(3 * angle + lobes[1])
-		const reach = spacing * 0.6 * Math.sqrt(k + 0.5) * shape
-		const across = reach * Math.cos(angle) + spacing * 0.5 * (roll() - 0.5)
-		const up = reach * Math.sin(angle) + spacing * 0.5 * (roll() - 0.5)
-		const onStreet = streets.some(
-			(street) =>
-				Math.abs(across * Math.sin(street) - up * Math.cos(street)) <
-				spacing * STREET_HALF_WIDTH * 0.6,
-		)
-		if (onStreet) continue
-		const kind =
-			built === 0 && town.isCapital
-				? "keep"
-				: built % CHURCH_EVERY === (town.isCapital ? 4 : 0) && wanted > 5
-					? "church"
-					: plain()
-		if (place(across, up * FLATTENING, kind, false)) built++
+	for (const run of outline.runs) {
+		if (!run.wet) enclose({ plan, run })
+		else if (size >= QUAY_FROM) embank({ plan, run })
 	}
-	const walls: WallStretch[] = []
-	let edge = radius(town)
-	if (town.walled && core.length) {
-		const corners = ring(core)
-		const raise = (kind: HouseKind, [across, up]: TownPoint) => {
-			const at = pointAt(across, up)
-			const elevation = ground(at)
-			if (elevation !== null)
-				result.push({ at, kind, outlying: false, elevation })
-		}
-		// A gate faces south, and larger towns have one to the north as well.
-		const south = Math.round((corners.length * 3) / 4) - 1
-		const gates = [south]
-		if (corners.length > 9)
-			gates.push((south + Math.round(corners.length / 2)) % corners.length)
-		corners.forEach((from, side) => {
-			const to = corners[(side + 1) % corners.length]
-			const pointAlong = (share: number): TownPoint => [
-				from[0] + (to[0] - from[0]) * share,
-				from[1] + (to[1] - from[1]) * share,
-			]
-			const middle = pointAlong(0.5)
-			const ends = [0, 0.25, 0.5, 0.75, 1].map((share) =>
-				ground(pointAt(...pointAlong(share))),
-			)
-			raise("turret", from)
-			// The wall stops short of water, which guards that side itself.
-			if (ends.some((elevation) => elevation === null)) return
-			walls.push({
-				from: pointAt(...from),
-				to: pointAt(...to),
-				elevation: ends[2]!,
-			})
-			if (gates.includes(side)) raise("gate", middle)
-		})
-		edge = Math.max(
-			edge,
-			...corners.map(([across, up]) => Math.hypot(across, up / FLATTENING)),
-		)
+	BLOCKS.fill({ plan, yards: landmarks(plan) })
+	for (const path of plan.roads) BLOCKS.ribbon({ plan, path })
+	BLOCKS.farms(plan)
+	const level = probe(site.centre) ?? 0
+	const spot = (point: TownPoint): Spot => ({
+		at: pointAt(point),
+		elevation: probe(point) ?? level,
+	})
+	return {
+		houses: plan.marks.map(({ foot, kind, size, outlying }) => ({
+			...spot(foot),
+			kind,
+			size,
+			outlying,
+		})),
+		ways: plan.ways.flatMap(({ kind, path, outlying }) => {
+			const spots = path.map(spot)
+			return spots
+				.slice(1)
+				.map((to, k) => ({ kind, from: spots[k], to, outlying }))
+		}),
+		heart: spot(site.centre),
+		reach: house * (Math.max(...outline.reaches) + 0.6),
+		rise:
+			house *
+			(Math.max(
+				...outline.reaches.map((_, ray) => CIRCUIT.edge({ outline, ray })[1]),
+			) +
+				0.5),
+		outliers: outliers(plan).map(spot),
 	}
-	const hamlets = Math.ceil((wanted * OUTLYING_SHARE) / 3)
-	for (let hamlet = 0; hamlet < hamlets; hamlet++) {
-		const angle = roll() * 2 * Math.PI
-		const reach = edge * (1.15 + 0.4 * roll())
-		const size = 2 + Math.floor(roll() * 3)
-		for (let k = 0; k < size; k++)
-			place(
-				reach * Math.cos(angle) + spacing * (k - size / 2) * 0.9,
-				(reach * Math.sin(angle) + spacing * 0.8 * (roll() - 0.5)) * FLATTENING,
-				plain(),
-				true,
-			)
-	}
-	return { houses: result, walls }
 }
 
-export const SPRAWL_LAYOUT = { radius, isWalled, layout }
+export const SPRAWL_LAYOUT = { radius, farthest, isWalled, layout }

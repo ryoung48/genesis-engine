@@ -1,18 +1,12 @@
 import type * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
-import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
+import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type {
 	House,
+	Spot,
 	TownLayout,
-	WallStretch,
+	Way,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
-import type { RiverData } from "@/ui/genesis/renderer/types"
-
-export interface SprawlGround {
-	world: SerializedGenesisWorld
-	/** Houses keep out of these; null where no rivers are drawn. */
-	rivers: RiverData | null
-}
 
 export type SprawlView =
 	| { kind: "globe"; raised: boolean }
@@ -31,23 +25,22 @@ export interface AddSprawlParams {
 	ground: () => SprawlGround
 }
 
+export type Place = readonly [number, number, number]
+
 export interface PlacedHouse extends House {
-	position: readonly [number, number, number]
+	position: Place
 }
 
-export interface PlacedWall {
-	from: readonly [number, number, number]
-	to: readonly [number, number, number]
+export interface PlacedWay {
+	kind: Way["kind"]
+	outlying: boolean
+	from: Place
+	to: Place
 }
 
 export interface PlacedSprawl {
 	houses: PlacedHouse[]
-	walls: PlacedWall[]
-}
-
-export interface PlaceParams {
-	at: WallStretch["from"]
-	elevation: number
+	ways: PlacedWay[]
 }
 
 export type KnownLayouts = Map<string, TownLayout>
@@ -58,19 +51,14 @@ export interface SprawlGeometryParams {
 	ground: SprawlGround
 }
 
-export interface WaterStretch {
-	from: Vec3
-	to: Vec3
-	/** Half the water's width, in radians. */
-	half: number
+export interface TakenGround {
+	heart: Spot
+	reach: number
 }
 
-export interface StretchDistanceParams {
+export interface CrowdedParams {
+	taken: readonly TakenGround[]
 	at: Vec3
-	stretch: WaterStretch
-}
-
-export interface HouseGeometryParams {
-	view: SprawlView
-	houses: PlacedHouse[]
+	/** Room wanted around the place, in radians. */
+	reach: number
 }
