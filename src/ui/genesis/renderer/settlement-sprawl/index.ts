@@ -12,6 +12,7 @@ import {
 import { SPRAWL_BARGES } from "@/ui/genesis/renderer/settlement-sprawl/barges"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
 import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
+import { FAMOUS } from "@/ui/genesis/renderer/settlement-sprawl/famous"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
@@ -134,6 +135,7 @@ function townsOf({
 				isCapital: Boolean(userData.isCapital),
 				walled: Boolean(userData.walled),
 				wonder: null as WonderKind | null,
+				famed: null as SprawlTown["famed"],
 				seed: userData.province ?? userData.settlement,
 			}
 		})
@@ -144,7 +146,6 @@ function townsOf({
 function builder(params: SprawlBuilderParams): SprawlBuilder {
 	const { view, ground } = params
 	const era = ERA_GLYPHS.of(params)
-	const unbuilt = ERA_GLYPHS.lacksAqueducts(era)
 	const plain = townsOf(params)
 	const { roads, layouts } = knownGround({ ground, towns: plain })
 	const survey = SPRAWL_GROUND.surveyor(ground)
@@ -156,9 +157,14 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		wet: (town) =>
 			!coast({ at: town.at, reach: SPRAWL_LAYOUT.radius(town) }).dry,
 	})
+	const famed = FAMOUS.find({
+		towns: plain,
+		places: ground.world.isEarthImport ? FAMOUS.shapes : [],
+	})
 	const towns = plain.map((town) => ({
 		...town,
 		wonder: wonders.get(town.id) ?? null,
+		famed: famed.get(town.id) ?? null,
 	}))
 	const projection =
 		view.kind === "map"
@@ -208,6 +214,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				town.population,
 				town.style,
 				town.wonder,
+				town.famed,
 			].join()
 			const layout =
 				layouts.get(key) ??
@@ -312,11 +319,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					})
 				: layout.houses
 		for (const house of built)
-			if (
-				clear(house) &&
-				roomy(house) &&
-				!(unbuilt && house.kind === "cistern")
-			)
+			if (clear(house) && roomy(house))
 				sprawl.houses.push({
 					...house,
 					position: place(house),
@@ -332,11 +335,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				era,
 			})
 		for (const way of layout.ways)
-			if (
-				clear(way.from) &&
-				clear(way.to) &&
-				!(unbuilt && way.kind === "aqueduct")
-			)
+			if (clear(way.from) && clear(way.to))
 				sprawl.ways.push({
 					...way,
 					from: place(way.from),

@@ -1,9 +1,8 @@
-import { VEC3 } from "@/model/shared/math/vec3"
 import { HASH } from "@/model/shared/random/hash"
-import { lonLatToUnitXyz } from "@/ui/genesis/renderer/settlement-overlay"
+import { FAMOUS } from "@/ui/genesis/renderer/settlement-sprawl/famous"
+import type { FamousPlace } from "@/ui/genesis/renderer/settlement-sprawl/famous/types"
 import type { WonderKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type {
-	WonderPlace,
 	WonderRule,
 	WondersParams,
 	WonderTown,
@@ -12,10 +11,6 @@ import type {
 const CHANNEL = 13
 /** Fewest people who could keep up a wonder. */
 const LEAST = 12_000
-/** Earth's own are left out only where hardly anyone lives. */
-const LEAST_ON_EARTH = 1000
-/** The largest town this close to a place on Earth, in radians, has what stands there. */
-const NEAR = 0.015
 
 const RULES: readonly WonderRule[] = [
 	{
@@ -64,7 +59,7 @@ const RULES: readonly WonderRule[] = [
 ]
 
 /** Where Earth has or had them. */
-const EARTH: readonly WonderPlace[] = [
+const EARTH: readonly FamousPlace<WonderKind>[] = [
 	{ kind: "greatPyramid", lonDeg: 31.13, latDeg: 29.98 },
 	{ kind: "greatLight", lonDeg: 29.89, latDeg: 31.21 },
 	{ kind: "colossus", lonDeg: 28.23, latDeg: 36.45 },
@@ -85,24 +80,8 @@ function assign({
 	earth,
 	wet,
 }: WondersParams): ReadonlyMap<number, WonderKind> {
+	if (earth) return FAMOUS.find({ towns, places: EARTH })
 	const given = new Map<number, WonderKind>()
-	if (earth) {
-		for (const place of EARTH) {
-			const spot = lonLatToUnitXyz(place.lonDeg, place.latDeg)
-			const away = ({ at }: WonderTown) =>
-				Math.acos(VEC3.dot({ a: at, b: spot }))
-			const home = towns
-				.filter(
-					(town) =>
-						town.population >= LEAST_ON_EARTH &&
-						!given.has(town.id) &&
-						away(town) < NEAR,
-				)
-				.sort((a, b) => b.population - a.population)[0]
-			if (home) given.set(home.id, place.kind)
-		}
-		return given
-	}
 	const hopefuls = towns
 		.filter(({ population }) => population >= LEAST)
 		.sort((a, b) => lot(b) - lot(a))

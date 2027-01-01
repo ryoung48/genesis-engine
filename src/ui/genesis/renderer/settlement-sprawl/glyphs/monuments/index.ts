@@ -4,7 +4,7 @@ import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types
 import type { MonumentKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
-const { arch, box, cone, dome, hip, taper } = SHAPES
+const { arch, box, cone, hip, taper } = SHAPES
 const { wall, roof, line, fine } = PARTS
 
 const oval = (cx: number, cy: number, rx: number, ry: number): string =>
@@ -90,12 +90,6 @@ const SHARED: Record<Exclude<MonumentKind, "arena">, Glyph> = {
 		wall(oval(50, 72, 30, 9)),
 		roof(hip({ cx: 50, base: 44, r: 38, h: 24, ridge: 10 })),
 		line("M50 44L50 70"),
-	],
-	cistern: [
-		wall(box({ x: 14, top: 58, w: 42, base: 90 })),
-		roof(dome({ cx: 35, base: 59, r: 23, h: 22 })),
-		wall("M56 90L56 76L90 76L90 90Z"),
-		line(`${arch({ cx: 35, base: 90, r: 7, h: 20 })}M62 82L84 82`),
 	],
 	greatPyramid: [
 		wall("M66 62L82 38L98 62Z"),

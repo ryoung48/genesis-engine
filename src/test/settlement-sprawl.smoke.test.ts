@@ -31,6 +31,7 @@ const town: TownSite = {
 	walled: false,
 	style: "gabled",
 	wonder: null,
+	famed: null,
 	seed: 4,
 }
 const land = { dry: true, heightAt: () => 0 }
@@ -221,17 +222,6 @@ function shaped({ form, ground, style }: ShapedParams): TownLayout {
 	throw new Error(`no ${form} town`)
 }
 
-it("lays out planned towns on even streets inside a square wall", () => {
-	const laid = shaped({ form: "grid", ground: land, style: "pagoda" })
-	expect(ways(laid, "lane").length).toBeGreaterThan(3)
-	// Every side runs across or up the view, give or take the turn of the plan.
-	for (const { from, to } of ways(laid, "wall", "farWall")) {
-		const run = [to.at[1] - from.at[1], to.at[2] - from.at[2]].map(Math.abs)
-		expect(Math.min(...run) / Math.max(...run)).toBeLessThan(0.3)
-	}
-	expect(laid.houses.length).toBeGreaterThan(40)
-})
-
 it("builds both banks of a river, with a bridge between them", () => {
 	const laid = shaped({ form: "twin", ground: river, style: "gabled" })
 	expect(ways(laid, "bridge").length).toBeGreaterThan(0)
@@ -267,23 +257,64 @@ it("crowns rough ground with a citadel that no house stands in front of", () => 
 	expect(blocking).toHaveLength(0)
 })
 
-it("brings water to some cities on arches that end outside them", () => {
-	const laid = Array.from({ length: 12 }, (_, seed) =>
+/** Ground that climbs steadily to the north. */
+const slope = {
+	dry: true,
+	heightAt: (at: Vec3) => Math.max(0, 0.3 + (0.03 * at[2]) / HOUSE),
+}
+
+it("digs canals in from the water, with a footbridge wherever a street meets one", () => {
+	const ring = SPRAWL_LAYOUT.layout({
+		town: { ...large, famed: "canal", style: "tibetan" },
+		ground: sea,
+		roads: [],
+	})
+	expect(ring.form).toBe("canal")
+	expect(ways(ring, "footbridge").length).toBeGreaterThan(0)
+	const canal = ways(ring, "canal")
+	expect(canal[0].from.at[1]).toBeGreaterThan(SHORE)
+	// No house stands in the water.
+	for (const { at, kind } of ring.houses) {
+		if (kind !== "gable") continue
+		const nearest = Math.min(
+			...canal.map(({ from, to }) =>
+				Math.hypot(
+					at[1] - (from.at[1] + to.at[1]) / 2,
+					at[2] - (from.at[2] + to.at[2]) / 2,
+				),
+			),
+		)
+		expect(nearest).toBeGreaterThan(0.05 * HOUSE)
+	}
+	expect(
 		SPRAWL_LAYOUT.layout({
-			town: { ...large, seed, style: "mediterranean" },
+			town: { ...large, famed: "canal" },
 			ground: land,
 			roads: [],
-		}),
-	).find((laid) => ways(laid, "aqueduct").length)
-	if (!laid) throw new Error("no aqueduct")
-	expect(laid.houses.filter(({ kind }) => kind === "cistern")).toHaveLength(1)
-	const end = ways(laid, "aqueduct").at(-1)!.to.at
-	expect(laid.covers({ at: end, margin: 0 })).toBe(false)
+		}).form,
+	).not.toBe("canal")
+})
+
+it("builds up a mountainside in terraces, with rock in place of a wall behind", () => {
+	const laid = shaped({ form: "mountain", ground: slope, style: "gabled" })
+	expect(ways(laid, "ridge").length).toBeGreaterThan(5)
+	expect(ways(laid, "steps").length).toBeGreaterThan(1)
+	expect(laid.houses.filter(({ kind }) => kind === "keep")).toHaveLength(1)
+	const top = Math.max(...ways(laid, "ridge").map(({ to }) => to.at[2]))
+	for (const { at, outlying } of laid.houses)
+		if (!outlying) expect(at[2]).toBeLessThan(top)
+	expect(laid.roadEnds.map(({ out }) => out).sort()).toEqual([-1, 1])
+	const north = {
+		...east,
+		points: east.points.map((at): Vec3 => [at[0], at[2], at[1]]),
+	}
 	expect(
-		laid.outliers.some(
-			({ at, reach }) => Math.hypot(at[1] - end[1], at[2] - end[2]) < reach,
-		),
-	).toBe(true)
+		SPRAWL_LAYOUT.layout({
+			town: { ...large, famed: "mountain" },
+			ground: slope,
+			roads: [north],
+		}).form,
+	).not.toBe("mountain")
 })
 
 it("gives each wonder to one town at most, and draws it there", () => {

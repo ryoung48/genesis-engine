@@ -35,13 +35,10 @@ const STAND_INS: Partial<Record<Era, Partial<Record<HouseKind, HouseKind>>>> = {
 const builtAs = ({ era, kind }: BuildingParams): HouseKind =>
 	STAND_INS[era]?.[kind] ?? kind
 
-/** Whether an era is too early to carry water in on arches. */
-const lacksAqueducts = (era: Era): boolean => era === "stone"
-
 function of({ techLevel }: TechLevelParams): Era {
 	let era = STARTS[0][1]
 	for (const [from, next] of STARTS) if (techLevel >= from) era = next
 	return era
 }
 
-export const ERA_GLYPHS = { of, builtAs, lacksAqueducts, drawings: DRAWINGS }
+export const ERA_GLYPHS = { of, builtAs, drawings: DRAWINGS }
