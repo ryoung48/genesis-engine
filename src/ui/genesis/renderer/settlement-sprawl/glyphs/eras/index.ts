@@ -29,7 +29,15 @@ const DRAWINGS: Record<Era, EraDrawings> = {
 
 /** Buildings that an era has not invented yet, and what stands in their place. */
 const STAND_INS: Partial<Record<Era, Partial<Record<HouseKind, HouseKind>>>> = {
-	ancient: { windmill: "gable" },
+	stone: {
+		theatre: "arena",
+		bathhouse: "long",
+		university: "keep",
+		park: "abbey",
+		shipyard: "skiff",
+		greatTemple: "cathedral",
+	},
+	ancient: { windmill: "gable", greatTemple: "cathedral" },
 }
 
 /** All that industry changes far from any town. Its factories and blocks of flats stay in the towns. */

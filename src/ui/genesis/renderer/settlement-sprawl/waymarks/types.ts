@@ -1,4 +1,5 @@
 import type { Vec3 } from "@/model/shared/math/vec3/types"
+import type { WayOfLife } from "@/model/society/farming/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type {
@@ -28,6 +29,25 @@ export type WaymarkTheme =
 	| "fishery"
 	| "loggers"
 	| "village"
+	| "ruins"
+	| "deserted"
+	| "camp"
+
+/** The kind of country a tribal camp is pitched in. */
+export type CampLand =
+	| "desert"
+	| "steppe"
+	| "savanna"
+	| "jungle"
+	| "woods"
+	| "taiga"
+	| "tundra"
+	| "ice"
+	| "highland"
+	| "marsh"
+
+/** How the people of a camp get their food. */
+export type CampWay = Exclude<WayOfLife, "uninhabited">
 
 /** A place in the country that something stands at, give or take a few houses. */
 export interface Waymark {
@@ -36,6 +56,8 @@ export interface Waymark {
 	/** The town whose people built it. */
 	town: number
 	seed: number
+	/** [JUSTIFICATION] Only camps are built after the land they stand on. */
+	land?: CampLand
 }
 
 type WaymarkTown = Pick<TownSite, "at" | "population"> & { id: number }
@@ -56,6 +78,8 @@ export interface SettleParams
 		Omit<LayoutParams, "town"> {
 	waymark: Waymark
 	style: SettlementStyle
+	/** [JUSTIFICATION] Only camps depend on how their people live. */
+	way?: CampWay
 	/** The towns near enough to be in its way. */
 	towns: readonly TownLayout[]
 }
@@ -97,7 +121,7 @@ export interface OutlookParams {
 }
 
 export interface StakeParams {
-	theme: WaymarkTheme
+	theme: Exclude<WaymarkTheme, "camp">
 	region: number
 	at: Vec3
 }

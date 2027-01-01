@@ -3,21 +3,40 @@ import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
+import { WONDER_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders"
+import { FABLED_WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/fabled"
+import { INVENTED_WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/invented"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
+	HouseKind,
 	TownGround,
 	TownLayout,
 	TownSite,
 	WayKind,
+	WonderKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { SPRAWL_ROADS } from "@/ui/genesis/renderer/settlement-sprawl/roads"
 import type { PaveParams } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
 import { WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/wonders"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
+const CIVIC_KINDS: ReadonlySet<HouseKind> = new Set([
+	"theatre",
+	"bathhouse",
+	"university",
+	"park",
+	"shipyard",
+])
+
 interface ShapedParams {
 	form: TownLayout["form"]
 	ground: TownGround
+	style: SettlementStyle
+}
+
+interface CivicTownParams {
+	ground: TownGround
+	population: number
 	style: SettlementStyle
 }
 
@@ -147,7 +166,8 @@ it("leads a passing road in and out through the gates, and keeps the houses clos
 	expect(ways(laid, "wall", "farWall").length).toBeGreaterThan(16)
 	const inside = laid.houses.filter(({ outlying }) => !outlying)
 	const area = Math.PI * 0.78 * (laid.reach / 0.0012) ** 2
-	expect(inside.length / area).toBeGreaterThan(0.9)
+	// A great temple and a second market take the ground of several houses.
+	expect(inside.length / area).toBeGreaterThan(0.8)
 	expect(inside.length / area).toBeLessThan(1.3)
 	expect(laid.covers({ at: laid.heart.at, margin: 0 })).toBe(true)
 	expect(laid.covers({ at: east.points[0], margin: 0 })).toBe(false)
@@ -317,31 +337,73 @@ it("builds up a mountainside in terraces, with rock in place of a wall behind", 
 	).not.toBe("mountain")
 })
 
-it("gives each wonder to one town at most, and draws it there", () => {
-	const towns = Array.from({ length: 60 }, (_, id) => ({
+it("gives each world a few wonders of its own, far apart", () => {
+	const styles = ["domed", "gabled", "pagoda", "norse", "indic"] as const
+	const towns = Array.from({ length: 200 }, (_, id) => ({
 		id,
-		at: east.points[id],
+		at: VEC3.unit([
+			Math.cos(2.4 * id),
+			Math.sin(2.4 * id),
+			Math.tan(Math.asin((id - 99.5) / 100)),
+		]),
 		population: 1000 * id,
-		style: id % 2 ? ("domed" as const) : ("gabled" as const),
+		style: styles[id % styles.length],
 	}))
-	const given = WONDERS.assign({
-		towns,
-		earth: false,
-		wet: ({ id }) => id % 4 < 2,
-	})
-	expect(given).toEqual(
-		WONDERS.assign({ towns, earth: false, wet: ({ id }) => id % 4 < 2 }),
+	const given = (seed: number) =>
+		WONDERS.assign({
+			towns,
+			earth: false,
+			seed,
+			wet: ({ id }) => id % 4 < 2,
+			crowded: ({ id }) => id % 9 === 0,
+		})
+	expect(given(1)).toEqual(given(1))
+	expect([...given(1).values()].sort()).not.toEqual(
+		[...given(2).values()].sort(),
 	)
-	expect(new Set(given.values()).size).toBe(given.size)
-	expect([...given.values()]).toContain("greatLight")
-	for (const wonder of ["greatPyramid", "gardens"] as const)
-		expect(
-			SPRAWL_LAYOUT.layout({
-				town: { ...large, wonder },
-				ground: land,
-				roads: [],
-			}).houses.filter(({ kind }) => kind === wonder),
-		).toHaveLength(1)
+	expect(new Set(given(1).values()).size).toBe(8)
+	expect(given(1).size).toBe(8)
+	const own: readonly string[] = Object.keys({
+		...INVENTED_WONDERS.glyphs,
+		...FABLED_WONDERS.glyphs,
+	})
+	const invented = [...given(1).values()].filter((kind) => own.includes(kind))
+	expect(invented.length).toBeGreaterThanOrEqual(3)
+	expect(invented.length).toBeLessThan(8)
+	const places = towns.filter(({ id }) => given(1).has(id))
+	for (const { id, at, population } of places) {
+		expect(population).toBeGreaterThanOrEqual(12_000)
+		expect(id % 9).not.toBe(0)
+		for (const other of places)
+			if (other.id !== id)
+				expect(Math.acos(VEC3.dot({ a: at, b: other.at }))).toBeGreaterThan(0.1)
+	}
+})
+
+it("finds a place for every wonder, in or outside the town", () => {
+	for (const wonder of Object.keys(WONDER_GLYPHS.glyphs) as WonderKind[])
+		for (const population of [1500, 12_000, 60_000])
+			for (const ground of [land, sea])
+				expect(
+					SPRAWL_LAYOUT.layout({
+						town: { ...town, population, wonder },
+						ground,
+						roads: [],
+					}).houses.filter(({ kind }) => kind === wonder),
+					`${wonder} ${population} ${ground.dry}`,
+				).toHaveLength(1)
+})
+
+it("stands a colossus and a sea gate in the water of a small harbour", () => {
+	for (const wonder of ["colossus", "seaGate", "lotusPalace"] as const) {
+		const { houses } = SPRAWL_LAYOUT.layout({
+			town: { ...town, population: 12_000, wonder },
+			ground: sea,
+			roads: [],
+		})
+		const giant = houses.find(({ kind }) => kind === wonder)
+		expect(giant && sea.heightAt(giant.at)).toBeNull()
+	}
 })
 
 it("builds by the era of the world's tech level", () => {
@@ -379,4 +441,80 @@ it("raises more skyscrapers at the heart of a larger city", () => {
 	expect(towers(10_000)).toBe(0)
 	expect(towers(200_000)).toBeGreaterThan(0)
 	expect(towers(5_000_000)).toBeGreaterThan(towers(200_000))
+})
+
+it("gives cities public buildings of their own, and ports a shipyard on dry ground", () => {
+	const civic = ({ ground, population, style }: CivicTownParams) =>
+		Array.from({ length: 12 }, (_, seed) =>
+			SPRAWL_LAYOUT.layout({
+				town: { ...large, population, style, seed },
+				ground,
+				roads: [],
+			}).houses.filter(({ kind }) => CIVIC_KINDS.has(kind)),
+		).flat()
+	expect(
+		civic({ ground: sea, population: 8_000, style: "gabled" }),
+	).toHaveLength(0)
+	const inland = civic({
+		ground: land,
+		population: 200_000,
+		style: "mediterranean",
+	})
+	expect(new Set(inland.map(({ kind }) => kind))).toEqual(
+		new Set(["theatre", "bathhouse", "university", "park"]),
+	)
+	const yards = civic({
+		ground: sea,
+		population: 400_000,
+		style: "gabled",
+	}).filter(({ kind }) => kind === "shipyard")
+	expect(yards.length).toBeGreaterThan(0)
+	for (const { at } of yards) expect(at[1]).toBeLessThan(SHORE)
+	// The people of the ice build none of them.
+	expect(
+		civic({ ground: sea, population: 200_000, style: "arctic" }),
+	).toHaveLength(0)
+})
+
+it("raises one great temple at most, in a very large city, and opens it a second market", () => {
+	const built = (population: number) =>
+		Array.from({ length: 12 }, (_, seed) => {
+			const { houses } = SPRAWL_LAYOUT.layout({
+				town: { ...large, population, seed },
+				ground: land,
+				roads: [],
+			})
+			return (["greatTemple", "market"] as const).map(
+				(wanted) => houses.filter(({ kind }) => kind === wanted).length,
+			)
+		})
+	expect(built(20_000).every(([temples]) => temples === 0)).toBe(true)
+	const cities = built(300_000)
+	expect(Math.max(...cities.map(([temples]) => temples))).toBe(1)
+	expect(Math.max(...cities.map(([, markets]) => markets))).toBe(2)
+})
+
+it("fills open squares with stalls, which no house stands among", () => {
+	const towns = Array.from({ length: 12 }, (_, seed) =>
+		SPRAWL_LAYOUT.layout({
+			town: { ...large, population: 150_000, style: "pyramid", seed },
+			ground: land,
+			roads: [],
+		}),
+	)
+	const wells = towns.map(({ houses }) =>
+		houses.filter(({ kind }) => kind === "well"),
+	)
+	expect(Math.max(...wells.map(({ length }) => length))).toBe(2)
+	for (const [town, { houses }] of towns.entries()) {
+		expect(
+			houses.filter(({ kind }) => kind === "stall").length,
+		).toBeGreaterThan(3)
+		for (const well of wells[town])
+			for (const { at, kind } of houses)
+				if (kind === "gable")
+					expect(
+						Math.hypot(at[1] - well.at[1], at[2] - well.at[2]) / HOUSE,
+					).toBeGreaterThan(0.5)
+	}
 })

@@ -1,4 +1,5 @@
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
+import { SHIPYARD_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/civic/shipyards"
 import type { EraDrawings } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
@@ -88,6 +89,7 @@ const GLYPHS: EraDrawings = {
 	windmill: TURBINE,
 	watermill: PLANT,
 	lighthouse: LIGHTHOUSE,
+	shipyard: SHIPYARD_GLYPHS.modern,
 	ship: CONTAINER_SHIP,
 	skiff: MOTORBOAT,
 }

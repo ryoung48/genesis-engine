@@ -18,7 +18,31 @@ export interface PopulationParams {
 	population: number
 }
 
-export type HouseKind = LandKind | HarbourKind | WaymarkKind | DowntownKind
+export type HouseKind =
+	| LandKind
+	| WonderKind
+	| HarbourKind
+	| WaymarkKind
+	| DowntownKind
+	| CivicKind
+	| CampKind
+
+/** Public buildings and grounds that only some cities have. */
+export type CivicKind =
+	| "theatre"
+	| "bathhouse"
+	| "university"
+	| "park"
+	| "shipyard"
+
+/** What an army pitches where it waits. */
+export type CampKind =
+	| "tent"
+	| "pavilion"
+	| "campfire"
+	| "standard"
+	/** Spears stacked with a shield against them. */
+	| "arms"
 
 /** The skyscrapers of a modern city centre, in their several shapes. */
 export type DowntownKind = "setback" | "slanted" | "needle"
@@ -55,6 +79,17 @@ export type WaymarkKind =
 	| "ruin"
 	| "donjon"
 	| "fishRack"
+	| "shell"
+	| "colonnade"
+	| "brokenArch"
+	| "rubble"
+	| "stepRuin"
+	| "brokenWall"
+	| "hollow"
+	| "sagged"
+	| "chimney"
+	| "brokenFence"
+	| "snag"
 	| "nets"
 	| "beachedBoat"
 	| "logs"
@@ -90,6 +125,49 @@ export type WaymarkKind =
 	| "chorten"
 	| "shipStones"
 	| "greatStatue"
+	| "rubble"
+	| "scaffold"
+	| TribalCampKind
+
+/** What tribal camps are made of. */
+export type TribalCampKind =
+	| "hideRack"
+	| "blackTent"
+	| "felt"
+	| "tipi"
+	| "wigwam"
+	| "roundHut"
+	| "leafHut"
+	| "palm"
+	| "stoneShelter"
+	| "reedHouse"
+	| "reeds"
+	| "snowHouse"
+	| "sledge"
+	| "horse"
+	| "camel"
+	| "cattle"
+	| "goat"
+	| "reindeer"
+	| "llama"
+	| "aFrame"
+	| "beehiveHut"
+	| "dugout"
+	| "matTent"
+	| "ridgeHut"
+	| "barrelTent"
+	| "palapa"
+	| "booth"
+	| "pitHouse"
+	| "yakTent"
+	| "fale"
+	| "ramada"
+	| "ridgeTent"
+	| "leanTo"
+	| "windbreak"
+	| "brushHut"
+	/** Stands in a camp layout for the home that its people build. */
+	| "campHome"
 
 /** One-of-a-kind sights, of which a world has one each at most. */
 export type WonderKind =
@@ -100,12 +178,50 @@ export type WonderKind =
 	| "giantStatue"
 	| "stoneCircle"
 	| "greatTower"
+	| "sphinx"
+	| "sunPyramid"
+	| "columnTemple"
+	| "giantHeads"
+	| "templeMountain"
+	| "greatStupa"
+	| "marbleTomb"
+	| "greatPagoda"
+	| "seaGate"
+	| "spiralMinaret"
+	| "horseman"
+	| "leaningTower"
+	| "greatDome"
+	| "manyDomes"
+	| "staveChurch"
+	/** Those below never stood on Earth. */
+	| "worldTree"
+	| "giantBones"
+	| "stoneHand"
+	| "buriedGiant"
+	| "armillary"
+	| "greatBell"
+	| "eternalFlame"
+	| "crystalSpires"
+	| "shellPalace"
+	| "skyBridge"
+	| "greatSundial"
+	| "giantSword"
+	| "skyStair"
+	| "greatMask"
+	| "stoneRing"
+	| "greatHourglass"
+	| "dragonPillar"
+	| "hillArk"
+	| "windHarp"
+	| "lotusPalace"
+
+/** What traders set out in a market: a stall, or a heap of goods. */
+export type StallKind = "stall" | "wares"
 
 export type MonumentKind =
-	| WonderKind
 	| "arena"
-	/** A stall and a well stand in the market. */
-	| "stall"
+	| StallKind
+	/** Stands in the market. */
 	| "well"
 
 export type LandKind =
@@ -117,6 +233,8 @@ export type LandKind =
 	| "terrace"
 	| "church"
 	| "cathedral"
+	/** The one grand temple of a very large city. */
+	| "greatTemple"
 	| "market"
 	| "belfry"
 	| "keep"
@@ -160,6 +278,9 @@ export type WayKind =
 	| "wall"
 	/** A wall seen from inside the town, with its battlements on the far edge. */
 	| "farWall"
+	| "greatWall"
+	| "brokenWall"
+	| "risingWall"
 
 export interface TownGround {
 	/** Whether there is no water at all within reach of the town. */

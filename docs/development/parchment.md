@@ -86,20 +86,45 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   town to town. Each keeps its own grounds, with a court in front and no houses
   half hidden behind it. A keep or cathedral in a walled town has a street to
   its door. Large buildings use a finer pen, so their lines match the houses.
-  The market is an open square with stalls around a well. Some larger towns have
-  an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
-  style.
-- **Wonders** (`settlement-sprawl/wonders`): a world has at most one each of a
-  great pyramid, colossus, great lighthouse, hanging gardens, giant statue,
-  stone circle and great tower. They go by lot to towns of a fitting style,
-  with better odds for larger ones. Earth's stand near their real places.
+  Cities of about 70,000 people usually have one great temple in place of the
+  cathedral (`glyphs/great-temples`): a gothic cathedral, imperial mosque, twin
+  pyramid and so on.
+  Some larger towns have an arena, drawn as an amphitheatre, ball court, jousting
+  lists or ring by style.
+- **Markets** (`layout/markets`): the main square has a hall or sheds of the
+  town's own style (`glyphs/markets`), which grow with the town, or is an open
+  market of stalls and heaped goods in rows around a well (`glyphs/stalls`).
+  Mesoamerican, African, steppe and similar towns mostly trade in the open, and
+  so do all hilltop towns. Cities from about 20,000 people may have another open
+  market, and larger ones a second hall, in other quarters.
+- **Public buildings** (`layout/civic`, `glyphs/civic`): cities may have a
+  theatre, bathhouse, university and garden, from about 20,000 people and more of
+  them for a larger city. Each style has its own, such as a half-round
+  amphitheatre, a hammam or a madrasa, and builds only the kinds it has a drawing
+  for. Styles known for one have it more often. Some ports have a shipyard on the
+  quay with a slip into the water, which takes the place of any jetty too close
+  to it. Ancient towns have columned theatres, baths and schools in every style,
+  and industry and the modern age renew only the shipyards.
+- **Wonders** (`settlement-sprawl/wonders`): there are 22 kinds that Earth has
+  too, from a great pyramid to a stave church, and 20 that only generated
+  worlds have, such as a world tree, giant bones and a sea serpent. A generated
+  world has at most eight, one of each, in turn from the two sets. The world's
+  seed sets which kinds come first; each goes by lot to a town of 12,000 or
+  more with a fitting style, with better odds for larger ones, and no two stand
+  close together or beside a larger town that would hide them. Pyramids, the
+  sphinx, the stone circle, the giant heads and what grew or sank in the ground
+  stand outside their town (`layout/monuments`), the colossus, great light, sea
+  gate and sea serpent in the water beside it, and the others inside with open
+  ground before them. One that finds no room inside goes outside, and the farms
+  of neighbouring towns make way for it. Earth's stand in the towns nearest
+  their real places; no town there is near the giant heads.
 - **Country** (`layout/country`): farms with patches of ploughed strips, stubble
   and orchard lie around each town, with windmills, and water mills on the
   river bank. A smaller town leaves out whatever would
   stand on a larger neighbour.
 - **Waymarks** (`waymarks`): between the towns stand castles, monasteries,
-  mines, quarries, watchtowers, inns, burial mounds, standing stones and
-  nameless villages, a few to each stretch of country and only within reach of
+  mines, quarries, watchtowers, inns, burial mounds, standing stones,
+  nameless villages and, rarely, ruined cities and abandoned villages, a few to each stretch of country and only within reach of
   a town. `waymarks/prospects` says
   what land suits each:
   - mines on rich ore. Earth has no deposits, so it uses a list of well-known
@@ -114,6 +139,9 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
     holds a jetty and boats, or left out if there is none;
   - logging camps in forest country;
   - villages on livable land well off the roads, where nothing else stands;
+  - ruined cities on any land but ice, marsh and mountain, and abandoned
+    villages on livable land off the roads. Both are rare, far from towns and
+    choose their places before the rest;
   - inns along the open road between towns, which choose after the mines.
 
   `waymarks/scenes` holds several layouts of drawings for each kind, and a
@@ -124,6 +152,17 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   statues, stelae, deer stones or chortens for standing stones. Each
   looks for room when its tile is drawn, clear of water, roads and all that the
   towns have built, and is left out if there is none.
+- **Tribal camps** (`camps`): stateless land has small camps where it meets the
+  land of a state, at least 14 house widths apart and 7 from any waymark. A camp
+  has the homes that the province's architecture style puts up away from its
+  towns (black tents, felt tents, tipis, turf booths and so on), and the land
+  decides what is around them: animals, plants, boats and gear. Only herding
+  peoples keep beasts; farmers have a garden plot and foragers drying racks
+  instead. Foragers also raise lean-tos, windbreaks or brush huts by the land,
+  except where their own home already travels (tipis). On the ice all
+  build snow houses, and peoples of the Americas and the Pacific have no old
+  world beasts. Camps follow the moment of history on show, and stay on their
+  own side of the border.
 - **Roads** (`SPRAWL_ROADS`): generated worlds use their trade network, whose
   drawn land routes give way to these roads once houses show. The Earth map has
   no network, so each town is linked to its neighbours over the easiest ground,

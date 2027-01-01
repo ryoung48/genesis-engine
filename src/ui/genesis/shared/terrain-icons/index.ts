@@ -873,14 +873,26 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	}
 }
 
-/** How thickly plants grow in a region, or null where none do. */
-function coverAt({ world, region }: CoverAtParams): IconCover | null {
+/** What grows in a region, or null where nothing does. */
+function plantsAt({ world, region }: CoverAtParams): ClimatePlants | null {
 	const pasta = world.realPastaClimate ?? world.pastaClimate
-	return CLIMATE_PLANTS[PASTA.pastaLabels[pasta[region]]]?.cover ?? null
+	return CLIMATE_PLANTS[PASTA.pastaLabels[pasta[region]]] ?? null
+}
+
+/** How thickly plants grow in a region, or null where none do. */
+function coverAt(params: CoverAtParams): IconCover | null {
+	return plantsAt(params)?.cover ?? null
+}
+
+function isSnowy({ world, region }: CoverAtParams): boolean {
+	const pasta = world.realPastaClimate ?? world.pastaClimate
+	return SNOWY_CLIMATES.has(PASTA.pastaLabels[pasta[region]])
 }
 
 export const TERRAIN_ICONS = {
 	coverAt,
+	plantsAt,
+	isSnowy,
 	kinds: KINDS,
 	groups: PLANT_GROUPS,
 	reliefKinds: RELIEF_KINDS,

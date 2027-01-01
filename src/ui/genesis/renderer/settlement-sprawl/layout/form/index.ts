@@ -228,6 +228,8 @@ function choose(params: FormParams): Form {
 		if (centre) return { kind: "loop", centre }
 		if (
 			open("canal") &&
+			// Canals leave no room for a wonder.
+			!town.wonder &&
 			chance(5) < (CANALS[town.style] ?? 0.2) &&
 			isLowPort(params)
 		)
