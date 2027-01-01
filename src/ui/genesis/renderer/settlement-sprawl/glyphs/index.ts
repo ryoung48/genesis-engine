@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { BARGE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/barges"
+import { CAMP_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/camps"
 import { DOWNTOWN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import type {
@@ -53,6 +54,11 @@ const KINDS: readonly HouseKind[] = [
 	"skiff",
 	...WAYMARK_KINDS,
 	"barge",
+	"tent",
+	"pavilion",
+	"campfire",
+	"standard",
+	"arms",
 ]
 /** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
 const FINE_PEN = 0.68
@@ -123,6 +129,7 @@ const waymarks = Object.fromEntries(
 
 const SHARED = {
 	...waymarks,
+	...CAMP_GLYPHS.shared,
 	...harbourOf("gabled"),
 	...MONUMENTS,
 	...(Object.fromEntries(
@@ -184,6 +191,7 @@ function glyphsOf(
 		...(look === "mediterranean" ? {} : { cell: small }),
 		...(TIMBERED.has(look) ? {} : { tavern: tall }),
 		...RAMPART_GLYPHS.ramparts[look],
+		...CAMP_GLYPHS.tents[look],
 		...(WINDMILLS.has(look) ? {} : { windmill: small }),
 		...(WATERMILLS.has(look) ? {} : { watermill: small }),
 	}

@@ -71,6 +71,8 @@ export interface ArmyFrame {
 	warId: number
 	nation: number
 	side: WarSide
+	// Its realm's capital province, or another it holds; -1 when it holds none.
+	home: number
 	state: ArmyState
 	// Its part in the engagement on display: the side that attacked or besieged, or the side that held.
 	role: ArmyRole

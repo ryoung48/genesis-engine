@@ -1,6 +1,6 @@
 import * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
-import { uiParchment, uiTerrainIcons } from "@/ui/components/tokens"
+import { uiParchment } from "@/ui/components/tokens"
 import {
 	addMapSlideClones,
 	MAP_REPEAT_WIDTH,
@@ -26,6 +26,7 @@ import type {
 	WonderKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { SPRAWL_MARKS } from "@/ui/genesis/renderer/settlement-sprawl/marks"
+import { SPRAWL_PLACE } from "@/ui/genesis/renderer/settlement-sprawl/place"
 import { SPRAWL_ROADS } from "@/ui/genesis/renderer/settlement-sprawl/roads"
 import type {
 	Bridge,
@@ -52,7 +53,6 @@ import type {
 } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import { WAYMARKS } from "@/ui/genesis/renderer/settlement-sprawl/waymarks"
 import { WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/wonders"
-import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/terrain-geometry"
 import type { SprawlClearing } from "@/ui/genesis/renderer/town-clearings/types"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
@@ -300,18 +300,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		return barge
 	}
 
-	const place = ({ at, elevation }: Spot) => {
-		if (projection) {
-			const { lon, lat } = projection.projectCartesian(...at)
-			return projection.projectRadians(lon, lat, style.mapDepth)
-		}
-		const relief =
-			view.kind === "globe" && view.raised
-				? Math.max(0, elevation) * TERRAIN_ELEVATION_SCALE
-				: 0
-		const radius = 1 + relief + uiTerrainIcons.globeLift
-		return [at[0] * radius, at[1] * radius, at[2] * radius] as const
-	}
+	const place = SPRAWL_PLACE.of({ view, projection })
 
 	/** Leaves out what would stand on a larger neighbour's ground. */
 	function addTown({ rank, sprawl }: AddTownParams) {
