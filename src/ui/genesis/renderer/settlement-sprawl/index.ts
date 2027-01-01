@@ -9,6 +9,7 @@ import {
 	createMapProjection,
 	MAP_UNITS_PER_RADIAN,
 } from "@/ui/genesis/renderer/map-projection"
+import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
 import { SPRAWL_GROUND } from "@/ui/genesis/renderer/settlement-sprawl/ground"
@@ -98,7 +99,10 @@ function knownGround({ ground, towns }: KnownGroundParams): KnownGround {
 	return fresh
 }
 
-function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
+function townsOf({
+	group,
+	view,
+}: Pick<SprawlBuilderParams, "group" | "view">): SprawlTown[] {
 	const projection =
 		view.kind === "map"
 			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
@@ -134,6 +138,8 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 /** Lays out the towns and roads of a view one tile of ground at a time. */
 function builder(params: SprawlBuilderParams): SprawlBuilder {
 	const { view, ground } = params
+	const era = ERA_GLYPHS.of(params)
+	const unbuilt = ERA_GLYPHS.lacksAqueducts(era)
 	const plain = townsOf(params)
 	const { roads, layouts } = knownGround({ ground, towns: plain })
 	const survey = SPRAWL_GROUND.surveyor(ground)
@@ -250,14 +256,23 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					ELBOW_ROOM * style.house * (size + other.size),
 			)
 		for (const house of layout.houses)
-			if (clear(house) && roomy(house))
+			if (
+				clear(house) &&
+				roomy(house) &&
+				!(unbuilt && house.kind === "cistern")
+			)
 				sprawl.houses.push({
 					...house,
 					position: place(house),
 					style: town.style,
+					era,
 				})
 		for (const way of layout.ways)
-			if (clear(way.from) && clear(way.to))
+			if (
+				clear(way.from) &&
+				clear(way.to) &&
+				!(unbuilt && way.kind === "aqueduct")
+			)
 				sprawl.ways.push({
 					...way,
 					from: place(way.from),
@@ -368,6 +383,7 @@ function add({
 	view,
 	renderer,
 	ground,
+	techLevel,
 	requestRender,
 }: AddSprawlParams): void {
 	const globe = view.kind === "globe"
@@ -383,7 +399,7 @@ function add({
 		material.uniforms.housePx.value = housePx
 		if (!close) return
 		if (!source) {
-			source = builder({ group, view, ground: ground() })
+			source = builder({ group, view, techLevel, ground: ground() })
 			for (const tile of source.tiles)
 				waiting.set(
 					tile,

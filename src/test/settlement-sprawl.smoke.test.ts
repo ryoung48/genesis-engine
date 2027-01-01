@@ -1,6 +1,7 @@
 import { expect, it } from "vitest"
 import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
+import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
 	TownGround,
@@ -309,4 +310,19 @@ it("gives each wonder to one town at most, and draws it there", () => {
 				roads: [],
 			}).houses.filter(({ kind }) => kind === wonder),
 		).toHaveLength(1)
+})
+
+it("builds by the era of the world's tech level", () => {
+	const eras = [0, 1.47, 3.15, 5.4, 7.8].map((techLevel) =>
+		ERA_GLYPHS.of({ techLevel }),
+	)
+	expect(eras).toEqual([
+		"stone",
+		"ancient",
+		"traditional",
+		"industrial",
+		"modern",
+	])
+	expect(ERA_GLYPHS.builtAs({ era: "ancient", kind: "windmill" })).toBe("gable")
+	expect(ERA_GLYPHS.drawings.traditional).toEqual({})
 })

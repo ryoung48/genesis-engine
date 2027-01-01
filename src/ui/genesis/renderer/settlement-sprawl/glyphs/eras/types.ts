@@ -5,3 +5,8 @@ export type Era = "stone" | "ancient" | "traditional" | "industrial" | "modern"
 
 /** What an era builds in place of a style's own drawings; kinds left out keep them. */
 export type EraDrawings = Partial<Record<HouseKind, Glyph>>
+
+export interface BuildingParams {
+	era: Era
+	kind: HouseKind
+}

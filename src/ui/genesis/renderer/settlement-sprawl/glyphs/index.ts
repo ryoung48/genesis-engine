@@ -1,6 +1,11 @@
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
+import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
+import type {
+	Era,
+	EraDrawings,
+} from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import { GABLED_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/gabled"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { HOME_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/homes"
@@ -147,16 +152,32 @@ const OWN = new Map<SettlementStyle, Partial<Record<HouseKind, Glyph>>>(
 	STYLES.map((look) => [look, glyphsOf(look)]),
 )
 
-const glyphOf = ({ style: look, kind }: TileParams): Glyph =>
-	OWN.get(look)?.[kind] ?? SHARED[kind]
+/** The drawings of each era, with large buildings in the same finer pen as elsewhere. */
+const ERAS = Object.fromEntries(
+	Object.entries(ERA_GLYPHS.drawings).map(([era, drawings]) => [
+		era,
+		Object.fromEntries(
+			Object.entries(drawings).map(([kind, glyph]) => [
+				kind,
+				LARGE.has(kind as HouseKind) || kind === "arena" ? finer(glyph) : glyph,
+			]),
+		),
+	]),
+) as Record<Era, EraDrawings>
+
+function glyphOf({ style: look, kind, era }: TileParams): Glyph {
+	const built = ERA_GLYPHS.builtAs({ era, kind })
+	return ERAS[era][built] ?? OWN.get(look)?.[built] ?? SHARED[built]
+}
 
 /** Every drawing once, in the order of the tiles. */
 const DRAWINGS = [
 	...new Set([
 		...Object.values(SHARED),
 		...STYLES.flatMap((look) =>
-			KINDS.map((kind) => glyphOf({ style: look, kind })),
+			KINDS.map((kind) => glyphOf({ style: look, kind, era: "traditional" })),
 		),
+		...Object.values(ERAS).flatMap((drawings) => Object.values(drawings)),
 	]),
 ]
 const TILE_OF = new Map(DRAWINGS.map((glyph, tile) => [glyph, tile]))

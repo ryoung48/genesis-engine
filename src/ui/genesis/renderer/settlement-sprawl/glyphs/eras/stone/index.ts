@@ -93,6 +93,7 @@ const GLYPHS: EraDrawings = {
 	tall: ROUND_HUT,
 	terrace: HUTS,
 	market: DRYING_RACK,
+	arena: STONES,
 	church: STONES,
 	abbey: BARROW,
 	cathedral: STONES,
