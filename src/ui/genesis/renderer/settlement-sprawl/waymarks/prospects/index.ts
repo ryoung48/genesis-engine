@@ -142,6 +142,21 @@ function prospector({
 			if (topography[region] === CLASSIFICATION.topoMarsh) return 0
 			return topography[region] === CLASSIFICATION.topoMountain ? 0.3 : 1
 		},
+		// Groves out of legend grow only on invented worlds.
+		cursed: ({ region }) => {
+			if (world.isEarthImport || isByRoad(region)) return 0
+			if (topography[region] === CLASSIFICATION.topoMountain) return 0
+			const cover = coverAt(region)
+			if (cover === "forest") return 1
+			return cover === "woodland" ? 0.5 : 0
+		},
+		fungal: ({ region }) => {
+			if (world.isEarthImport || isByRoad(region)) return 0
+			if (topography[region] === CLASSIFICATION.topoMountain) return 0
+			if (TERRAIN_ICONS.isSnowy({ world, region })) return 0
+			if (topography[region] === CLASSIFICATION.topoMarsh) return 1
+			return coverAt(region) === "forest" ? 1 : 0
+		},
 		stones: ({ region }) => {
 			if (!coverAt(region)) return 0
 			if (topography[region] === CLASSIFICATION.topoMountain) return 0

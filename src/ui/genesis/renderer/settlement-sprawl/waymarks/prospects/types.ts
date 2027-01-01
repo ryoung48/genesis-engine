@@ -2,7 +2,7 @@ import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/groun
 import type { WaymarkTheme } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
 
 /** What is looked for in the land itself; inns follow the roads, and camps the borders. */
-export type LandTheme = Exclude<WaymarkTheme, "inn" | "camp">
+export type LandTheme = Exclude<WaymarkTheme, "inn" | "camp" | "felled">
 
 export interface ProspectorParams {
 	ground: SprawlGround
