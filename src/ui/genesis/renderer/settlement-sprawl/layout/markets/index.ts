@@ -145,7 +145,7 @@ function hallQuarter({ plan, yards }: BuiltUpParams): Yard[] {
 			}),
 		),
 	)
-	const ground = SEATS.yardOf({ foot, size })
+	const ground = SEATS.yardOf({ foot, size, court: SEATS.court.usual })
 	return [
 		{
 			centre: [ground.centre[0], ground.centre[1] - 0.15],

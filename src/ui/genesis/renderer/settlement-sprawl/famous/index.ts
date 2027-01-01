@@ -7,7 +7,7 @@ import type {
 
 /** Places where hardly anyone lives are left out. */
 const LEAST = 1000
-/** The largest town this close to a place on Earth, in radians, has what it is known for. */
+/** The nearest town to a place on Earth, if within this many radians, has what it is known for. */
 const NEAR = 0.015
 /** Cities of Earth known for their canals, and those known for their steep streets. */
 const SHAPES: FamousParams<"canal" | "mountain">["places"] = [
@@ -41,7 +41,10 @@ function find<Fame extends string>({
 					!found.has(id) &&
 					Math.acos(VEC3.dot({ a: at, b: spot })) < NEAR,
 			)
-			.sort((a, b) => b.population - a.population)[0]
+			.sort(
+				(a, b) =>
+					VEC3.dot({ a: b.at, b: spot }) - VEC3.dot({ a: a.at, b: spot }),
+			)[0]
 		if (home) found.set(home.id, kind)
 	}
 	return found

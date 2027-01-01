@@ -20,6 +20,7 @@ export interface PopulationParams {
 
 export type HouseKind =
 	| LandKind
+	| WonderKind
 	| HarbourKind
 	| WaymarkKind
 	| DowntownKind
@@ -181,12 +182,47 @@ export type WonderKind =
 	| "giantStatue"
 	| "stoneCircle"
 	| "greatTower"
+	| "sphinx"
+	| "sunPyramid"
+	| "columnTemple"
+	| "giantHeads"
+	| "templeMountain"
+	| "greatStupa"
+	| "marbleTomb"
+	| "greatPagoda"
+	| "seaGate"
+	| "spiralMinaret"
+	| "horseman"
+	| "leaningTower"
+	| "greatDome"
+	| "manyDomes"
+	| "staveChurch"
+	/** Those below never stood on Earth. */
+	| "worldTree"
+	| "giantBones"
+	| "stoneHand"
+	| "buriedGiant"
+	| "armillary"
+	| "greatBell"
+	| "eternalFlame"
+	| "crystalSpires"
+	| "shellPalace"
+	| "skyBridge"
+	| "greatSundial"
+	| "giantSword"
+	| "skyStair"
+	| "greatMask"
+	| "stoneRing"
+	| "greatHourglass"
+	| "dragonPillar"
+	| "hillArk"
+	| "windHarp"
+	| "lotusPalace"
 
 /** What traders set out in a market: a stall, or a heap of goods. */
 export type StallKind = "stall" | "wares"
 
 export type MonumentKind =
-	| WonderKind
 	| "arena"
 	| StallKind
 	/** Stands in the market. */
