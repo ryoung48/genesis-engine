@@ -292,7 +292,7 @@ export const uiParchment = {
 		farPx: 32,
 		house: 2.8,
 		/** Least distance on the screen between two ships. */
-		apartPx: 170,
+		apartPx: 420,
 		/** Each ship is drawn again for every size, because shrinking one drawing blurs its lines. */
 		tilesPx: [256, 128, 64, 32],
 		thinnestPx: 1.1,

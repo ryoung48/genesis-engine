@@ -22,8 +22,8 @@ const SEED = 53
 /** Room where no coast is anywhere near, in radians. */
 const OPEN_SEA = 1
 /** Distances between ships, in radians, from those on a view of the whole world to those on the closest. */
-const WIDEST = 1.2
-const CLOSEST = 0.004
+const WIDEST = 2
+const CLOSEST = 0.007
 const STEP = Math.SQRT1_2
 /** Distance between the places along a route where a ship may be, in radians. */
 const BERTH_STEP = 0.006
