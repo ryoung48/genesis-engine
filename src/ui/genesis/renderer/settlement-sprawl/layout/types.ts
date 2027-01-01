@@ -23,7 +23,16 @@ export type HouseKind =
 	| HarbourKind
 	| WaymarkKind
 	| DowntownKind
+	| CivicKind
 	| CampKind
+
+/** Public buildings and grounds that only some cities have. */
+export type CivicKind =
+	| "theatre"
+	| "bathhouse"
+	| "university"
+	| "park"
+	| "shipyard"
 
 /** What an army pitches where it waits. */
 export type CampKind =
@@ -128,11 +137,14 @@ export type WonderKind =
 	| "stoneCircle"
 	| "greatTower"
 
+/** What traders set out in a market: a stall, or a heap of goods. */
+export type StallKind = "stall" | "wares"
+
 export type MonumentKind =
 	| WonderKind
 	| "arena"
-	/** A stall and a well stand in the market. */
-	| "stall"
+	| StallKind
+	/** Stands in the market. */
 	| "well"
 
 export type LandKind =
@@ -144,6 +156,8 @@ export type LandKind =
 	| "terrace"
 	| "church"
 	| "cathedral"
+	/** The one grand temple of a very large city. */
+	| "greatTemple"
 	| "market"
 	| "belfry"
 	| "keep"

@@ -3,6 +3,8 @@ import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { BARGE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/barges"
 import { CAMP_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/camps"
+import { CIVIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/civic"
+
 import { DOWNTOWN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import type {
@@ -10,23 +12,29 @@ import type {
 	EraDrawings,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import { GABLED_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/gabled"
+import { GREAT_TEMPLE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/great-temples"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { HOME_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/homes"
 import { LANDMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/landmarks"
+import { MARKET_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/markets"
 import { MONUMENT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/monuments"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
+import { STALL_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/stalls"
 import type {
 	Glyph,
 	PenParams,
 	Sheet,
+	StallParams,
 	TileParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 import { WAYMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks"
 import type {
+	CivicKind,
 	HarbourKind,
 	HouseKind,
 	MonumentKind,
+	StallKind,
 	WaymarkKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
@@ -46,9 +54,14 @@ const WAYMARK_KINDS = Object.keys(WAYMARK_GLYPHS.shared) as WaymarkKind[]
 const GABLED_KINDS = Object.keys(
 	GABLED_GLYPHS.glyphs,
 ) as (keyof typeof GABLED_GLYPHS.glyphs)[]
+const CIVIC_KINDS = Object.keys(CIVIC_GLYPHS.drawings) as CivicKind[]
 const KINDS: readonly HouseKind[] = [
 	...GABLED_KINDS,
+	...CIVIC_KINDS,
 	"arena",
+	"greatTemple",
+	"stall",
+	"wares",
 	"lighthouse",
 	"ship",
 	"skiff",
@@ -65,6 +78,7 @@ const FINE_PEN = 0.68
 const LARGE: ReadonlySet<HouseKind> = new Set([
 	"church",
 	"cathedral",
+	"market",
 	"keep",
 	"belfry",
 	"abbey",
@@ -83,6 +97,8 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 	"ringMound",
 	"alignment",
 	"shipStones",
+	"arena",
+	...CIVIC_KINDS,
 	"shell",
 	"stepRuin",
 	"colonnade",
@@ -92,7 +108,10 @@ const withPen = ({ glyph, pen }: PenParams): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * pen }))
 const finer = (glyph: Glyph): Glyph => withPen({ glyph, pen: FINE_PEN })
 /** What stands in a market is drawn smaller than a house, and wonders twice as large. */
-const SMALL = { kinds: new Set<HouseKind>(["stall", "well"]), pen: 1.25 }
+const SMALL = {
+	kinds: new Set<HouseKind>(["stall", "wares", "well"]),
+	pen: 1.25,
+}
 const FINEST_PEN = 0.5
 
 const MONUMENTS = Object.fromEntries(
@@ -104,15 +123,40 @@ const MONUMENTS = Object.fromEntries(
 		}),
 	]),
 ) as typeof MONUMENT_GLYPHS.shared
-const ARENAS = new Map<Glyph, Glyph>()
+const FINER = new Map<Glyph, Glyph>()
 
-/** Styles that hold the same games share one drawing. */
-function arenaOf(look: SettlementStyle): Glyph {
-	const glyph = MONUMENT_GLYPHS.arenaOf(look)
-	const known = ARENAS.get(glyph) ?? finer(glyph)
-	ARENAS.set(glyph, known)
+/** Gives a drawing the finer pen once, so that all the styles that share it still do. */
+function finerOnce(glyph: Glyph): Glyph {
+	const known = FINER.get(glyph) ?? finer(glyph)
+	FINER.set(glyph, known)
 	return known
 }
+
+const arenaOf = (look: SettlementStyle): Glyph =>
+	finerOnce(MONUMENT_GLYPHS.arenaOf(look))
+
+const civicOf = (look: SettlementStyle): Partial<Record<CivicKind, Glyph>> =>
+	Object.fromEntries(
+		CIVIC_KINDS.flatMap((kind) => {
+			const glyph = CIVIC_GLYPHS.drawings[kind][look]
+			return glyph ? [[kind, finerOnce(glyph)]] : []
+		}),
+	)
+
+const STALL_PEN = 1.05
+const STALL_PENS = new Map<Glyph, Glyph>()
+/** Styles with the same stalls share one drawing. */
+function stallOf({ look, kind }: StallParams): Glyph {
+	const glyph =
+		STALL_GLYPHS.styles[kind][look] ?? STALL_GLYPHS.styles[kind].gabled
+	const known = STALL_PENS.get(glyph) ?? withPen({ glyph, pen: STALL_PEN })
+	STALL_PENS.set(glyph, known)
+	return known
+}
+const stallsOf = (look: SettlementStyle): Record<StallKind, Glyph> => ({
+	stall: stallOf({ look, kind: "stall" }),
+	wares: stallOf({ look, kind: "wares" }),
+})
 
 function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
 	const { ship, skiff, beacon } = HARBOUR_GLYPHS.harbours[look]
@@ -142,7 +186,13 @@ const SHARED = {
 			finer(glyph),
 		]),
 	) as typeof DOWNTOWN_GLYPHS.glyphs),
+	...(civicOf("gabled") as Record<CivicKind, Glyph>),
+	...stallsOf("gabled"),
 	arena: arenaOf("gabled"),
+	greatTemple: withPen({
+		glyph: GREAT_TEMPLE_GLYPHS.styles.gabled,
+		pen: FINEST_PEN,
+	}),
 	...(Object.fromEntries(
 		GABLED_KINDS.map((kind) => {
 			const glyph = PARTS.stacked(GABLED_GLYPHS.glyphs[kind])
@@ -168,6 +218,13 @@ const WATERMILLS: ReadonlySet<SettlementStyle> = new Set([
 /** Styles whose inns are tall timbered houses like the gabled ones. */
 const TIMBERED: ReadonlySet<SettlementStyle> = new Set(["onion", "norse"])
 
+function greatTempleOf(
+	look: SettlementStyle,
+): Partial<Record<"greatTemple", Glyph>> {
+	const glyph = GREAT_TEMPLE_GLYPHS.styles[look]
+	return glyph ? { greatTemple: withPen({ glyph, pen: FINEST_PEN }) } : {}
+}
+
 /** What a style builds in place of each kind of building in a gabled town. */
 function glyphsOf(
 	look: Exclude<SettlementStyle, "gabled">,
@@ -181,9 +238,12 @@ function glyphsOf(
 		long,
 		tall,
 		terrace: row,
-		market: long,
+		market: finerOnce(MARKET_GLYPHS.styles[look] ?? long),
+		...stallsOf(look),
+		...greatTempleOf(look),
 		church: shrine,
 		arena: arenaOf(look),
+		...civicOf(look),
 		abbey: shrine,
 		cathedral: finer(landmarks.temple),
 		keep: finer(landmarks.palace),
@@ -216,7 +276,7 @@ const ERAS = Object.fromEntries(
 		Object.fromEntries(
 			Object.entries(drawings).map(([kind, glyph]) => [
 				kind,
-				LARGE.has(kind as HouseKind) || kind === "arena" ? finer(glyph) : glyph,
+				LARGE.has(kind as HouseKind) ? finer(glyph) : glyph,
 			]),
 		),
 	]),

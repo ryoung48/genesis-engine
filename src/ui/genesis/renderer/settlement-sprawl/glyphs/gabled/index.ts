@@ -24,7 +24,10 @@ const CROWNS = TREES.map(([x, y]) => `M${x} ${y - 9}a8 8 0 1 1 -0.1 0Z`).join(
 const TRUNKS = TREES.map(([x, y]) => `M${x} ${y + 8}L${x} ${y + 13}`).join("")
 
 /** The drawings of gabled towns, and of all that looks the same everywhere. */
-const GLYPHS: Record<Exclude<LandKind, MonumentKind>, HouseGlyph> = {
+const GLYPHS: Record<
+	Exclude<LandKind, MonumentKind | "greatTemple">,
+	HouseGlyph
+> = {
 	gable: {
 		walls: "M18 90L18 58L36 38L54 58L54 90Z M54 90L54 58L86 58L86 90Z",
 		roof: "M18 58L36 38L72 38L86 58L54 58L36 38Z",
