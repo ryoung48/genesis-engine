@@ -131,4 +131,14 @@ export const ROCKCUT_GLYPHS: StyleGlyphs = {
 			line("M37 44L63 44M45 80L45 62L55 62L55 80"),
 		],
 	},
+	// A stone carrier, with cut blocks and a column drum aboard.
+	barge: [
+		wall(
+			"M20 74L20 60L38 60L38 74ZM38 74L38 60L56 60L56 74ZM29 60L29 47L47 47L47 60Z",
+		),
+		wall("M70 54a10 10 0 1 1 -0.1 0Z"),
+		line("M70 60L70 68M10 40L4 92"),
+		wall("M2 58L14 73L84 73L98 56L92 82Q88 92 74 92L24 92Q10 92 6 80Z"),
+		line("M10 82L90 82"),
+	],
 }

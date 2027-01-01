@@ -122,4 +122,11 @@ export const ARCTIC_GLYPHS: StyleGlyphs = {
 			line("M50 74L50 92M42 57L42 75M58 57L58 75"),
 		],
 	},
+	// A wide skin boat with bundled furs and a sledge.
+	barge: [
+		roof("M20 76Q18 58 32 58Q46 58 44 76Z"),
+		line("M26 66L40 66M52 74L58 52M66 74L72 52M50 62L82 62M48 72L80 72"),
+		wall("M0 58L14 74L86 74L100 56L92 82Q86 92 74 92L26 92Q12 92 8 82Z"),
+		line("M28 74L31 92M50 74L50 92M72 74L69 92"),
+	],
 }

@@ -132,4 +132,12 @@ export const TOWERHOUSE_GLYPHS: StyleGlyphs = {
 			),
 		],
 	},
+	// A low lateen boat with grain sacks.
+	barge: [
+		line("M40 30L44 74"),
+		roof("M14 62L74 16Q76 46 58 66Q36 58 14 62Z"),
+		roof("M62 76Q60 62 70 62Q80 62 78 76Z"),
+		wall("M2 56L16 73L80 73L98 60Q92 92 72 92L26 92Q8 88 2 56Z"),
+		line("M12 82L88 82"),
+	],
 }

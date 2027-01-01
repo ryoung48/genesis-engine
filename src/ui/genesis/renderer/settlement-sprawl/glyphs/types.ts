@@ -74,4 +74,5 @@ export interface StyleGlyphs {
 	landmarks: LandmarkGlyphs
 	ramparts: RampartGlyphs
 	harbour: HarbourGlyphs
+	barge: Glyph
 }

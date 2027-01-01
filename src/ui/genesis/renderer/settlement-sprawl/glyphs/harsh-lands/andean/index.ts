@@ -128,4 +128,15 @@ export const ANDEAN_GLYPHS: StyleGlyphs = {
 			line("M33 48L67 48M34 62L66 62M50 48L50 62"),
 		],
 	},
+	// A reed raft with curled ends and a stack of woven bales.
+	barge: [
+		roof(
+			"M28 76L28 62L46 62L46 76ZM46 76L46 62L64 62L64 76ZM37 62L37 49L55 49L55 62Z",
+		),
+		line("M28 69L64 69M76 44L84 92"),
+		wall(
+			"M8 42Q0 44 2 62Q6 92 30 92L70 92Q94 92 98 62Q100 44 92 42Q90 75 70 76L30 76Q10 75 8 42Z",
+		),
+		line("M24 77L20 90M40 77L40 92M60 77L60 92M76 77L80 90"),
+	],
 }
