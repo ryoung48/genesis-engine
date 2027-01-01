@@ -17,9 +17,16 @@ const DOORWAY = 0.25
 const SIDE = COURT.width / 2
 
 /** Every prop is its drawing, its size and its foot, in house widths. */
-const scene = ({ props, walls = [], width, height }: SceneSketch): Scene => ({
+const scene = ({
+	props,
+	walls = [],
+	wall = "yardWall",
+	width,
+	height,
+}: SceneSketch): Scene => ({
 	props: props.map(([kind, size, x, y]) => ({ kind, size, foot: [x, y] })),
 	walls,
+	wall,
 	width,
 	height,
 })
@@ -216,6 +223,122 @@ const WATCHTOWERS = [
 		],
 	}),
 ]
+const CASTLES = [
+	/** A keep inside a ring of walls. */
+	scene({
+		width: 2.7,
+		height: 1.8,
+		wall: "rampart",
+		walls: [
+			[
+				[0, 0],
+				[0.85, 0.12],
+				[1.15, 0.68],
+				[0.75, 1.2],
+				[-0.1, 1.36],
+				[-0.85, 1.15],
+				[-1.15, 0.6],
+				[-0.8, 0.1],
+				[0, 0],
+			],
+		],
+		props: [
+			["turret", 0.72, 0.85, 0.12],
+			["turret", 0.72, 1.15, 0.68],
+			["turret", 0.72, 0.75, 1.2],
+			["turret", 0.72, -0.1, 1.36],
+			["turret", 0.72, -0.85, 1.15],
+			["turret", 0.72, -1.15, 0.6],
+			["turret", 0.72, -0.8, 0.1],
+			["keep", 1.1, 0.08, 0.62],
+			["gable", 0.5, -0.66, 0.6],
+			["gate", 0.85, 0, -0.02],
+		],
+	}),
+	/** A keep on a rock. */
+	scene({
+		width: 2.2,
+		height: 1.8,
+		props: [
+			["keep", 1.05, -0.05, 0.82],
+			["crag", 1.62, -0.05, 0],
+			["gable", 0.58, 0.85, 0.05],
+		],
+	}),
+	/** A square fort with barracks. */
+	scene({
+		width: 2.5,
+		height: 1.5,
+		wall: "rampart",
+		walls: [
+			[
+				[-1.05, 0],
+				[1.05, 0],
+				[1.05, 1.1],
+				[-1.05, 1.1],
+				[-1.05, 0],
+			],
+		],
+		props: [
+			["turret", 0.78, -1.05, 0],
+			["turret", 0.78, 1.05, 0],
+			["turret", 0.78, 1.05, 1.1],
+			["turret", 0.78, -1.05, 1.1],
+			["long", 0.68, -0.5, 0.62],
+			["tall", 0.68, 0.12, 0.7],
+			["gable", 0.56, 0.62, 0.56],
+			["gate", 0.85, 0, -0.02],
+		],
+	}),
+	/** A tower on a mound, with a yard at its foot. */
+	scene({
+		width: COURT.width,
+		height: COURT.height,
+		walls: [COURT_WALL],
+		props: [
+			["lookout", 0.95, -0.55, 0.78],
+			["knoll", 1.25, -0.55, 0.5],
+			["long", 0.72, 0.6, 0.66],
+			["gable", 0.58, 0.75, 0.28],
+			["gableLeft", 0.55, -0.6, 0.2],
+		],
+	}),
+	/** A tower house and its farm buildings. */
+	scene({
+		width: 2,
+		height: 1.2,
+		props: [
+			["donjon", 1.25, -0.2, 0.25],
+			["long", 0.68, 0.65, 0.3],
+			["gable", 0.55, 0.45, 0],
+		],
+	}),
+	/** What is left of a castle that nobody holds any more. */
+	scene({
+		width: 2.5,
+		height: 1.5,
+		walls: [
+			[
+				[-1, 0.1],
+				[-0.4, 0],
+			],
+			[
+				[0.45, 0],
+				[0.95, 0.15],
+			],
+			[
+				[0.1, 1.2],
+				[-0.65, 1.12],
+				[-1.02, 0.7],
+			],
+		],
+		props: [
+			["turret", 0.75, -1, 0.1],
+			["turret", 0.75, 0.95, 0.15],
+			["ruin", 1.15, 0.05, 0.5],
+		],
+	}),
+]
 const ROADHOUSES = [
 	scene({
 		width: 1.9,
@@ -334,6 +457,100 @@ const MOUNDS = [
 		],
 	}),
 ]
+const VILLAGES = [
+	/** Homes and a place of prayer along a lane, with fields behind. */
+	scene({
+		width: 3.3,
+		height: 1.9,
+		props: [
+			["field", 1.3, 0.55, 1.3],
+			["orchard", 1.3, -0.35, 1.3],
+			["church", 0.85, -0.05, 0.72],
+			["gable", 0.74, -1.2, 0.72],
+			["gableLeft", 0.74, 0.75, 0.66],
+			["long", 0.8, -0.95, 0.12],
+			["gable", 0.74, -0.2, 0],
+			["gableLeft", 0.72, 0.45, 0.1],
+			["gable", 0.72, 1.15, 0.2],
+		],
+	}),
+	/** Homes around a green with a well. */
+	scene({
+		width: 2.6,
+		height: 1.7,
+		props: [
+			["gable", 0.74, -0.35, 1.2],
+			["long", 0.8, 0.4, 1.15],
+			["gableLeft", 0.74, -0.95, 0.75],
+			["gable", 0.74, 0.95, 0.65],
+			["well", 0.46, 0, 0.62],
+			["gable", 0.74, -0.7, 0.12],
+			["gableLeft", 0.74, 0.45, 0],
+		],
+	}),
+	/** A few farms among their fields. */
+	scene({
+		width: 3.2,
+		height: 1.8,
+		props: [
+			["long", 0.8, -1, 1.05],
+			["gable", 0.72, -0.35, 1.2],
+			["fallow", 1.35, 0.75, 1],
+			["field", 1.35, 0.35, 0.4],
+			["gable", 0.74, -0.7, 0.35],
+			["gableLeft", 0.72, -1.2, 0],
+			["orchard", 1.3, 0.95, -0.02],
+		],
+	}),
+	/** Herders' huts beside a fold. */
+	scene({
+		width: 2.7,
+		height: 1.3,
+		walls: [
+			[
+				[0.35, 0.12],
+				[0.9, 0.08],
+				[1.2, 0.32],
+				[1.05, 0.68],
+				[0.5, 0.75],
+				[0.12, 0.5],
+				[0.14, 0.3],
+			],
+		],
+		props: [
+			["gable", 0.72, -0.55, 0.72],
+			["gableLeft", 0.72, -1.05, 0.3],
+			["long", 0.76, -0.35, 0.05],
+		],
+	}),
+	/** A hamlet under old trees. */
+	scene({
+		width: 2.6,
+		height: 1.6,
+		props: [
+			["tree", 0.8, -0.75, 0.92],
+			["gable", 0.74, -0.1, 0.95],
+			["gableLeft", 0.74, 0.6, 0.75],
+			["long", 0.78, -0.75, 0.35],
+			["tree", 0.72, 1.02, 0.28],
+			["gable", 0.74, 0.2, 0.08],
+		],
+	}),
+	/** Homes around a mill, on strips of their own land. */
+	scene({
+		width: 3,
+		height: 1.9,
+		props: [
+			["windmill", 0.95, 0.95, 1.05],
+			["field", 1.3, 0.1, 1.15],
+			["gable", 0.74, -0.85, 0.95],
+			["gableLeft", 0.74, 0.55, 0.45],
+			["long", 0.78, -0.25, 0.4],
+			["gable", 0.74, -1, 0.1],
+			["gable", 0.72, 0.15, 0],
+		],
+	}),
+]
 const ROUGH_STONES = [
 	scene({
 		width: 1.4,
@@ -434,6 +651,8 @@ function choices({ theme, style }: ChoiceParams): readonly Scene[] {
 			return MONASTERIES
 		case "mine":
 			return MINES
+		case "castle":
+			return CASTLES
 		case "quarry":
 			return QUARRIES
 		case "watchtower":
@@ -442,6 +661,8 @@ function choices({ theme, style }: ChoiceParams): readonly Scene[] {
 			return COURTED.has(style) ? CARAVANSERAIS : ROADHOUSES
 		case "mounds":
 			return MOUNDS
+		case "village":
+			return VILLAGES
 		case "stones":
 			return CARVED[style] ?? ROUGH_STONES
 	}
@@ -457,7 +678,7 @@ function of(params: SceneParams): Scene {
 	return {
 		...scene,
 		props: scene.props.map((prop) => ({ ...prop, foot: mirrored(prop.foot) })),
-		walls: scene.walls.map((path) => path.map(mirrored)),
+		walls: scene.walls.map((path) => path.map(mirrored).reverse()),
 	}
 }
 

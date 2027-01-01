@@ -49,6 +49,7 @@ export type WaymarkKind =
 	| "lookout"
 	| "beacon"
 	| "ruin"
+	| "donjon"
 	| "headframe"
 	| "adit"
 	| "pit"

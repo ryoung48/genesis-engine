@@ -172,6 +172,18 @@ const SHARED = {
 		wall("M74 90L76 79L87 77L92 90Z M8 90L11 82L21 81L24 90Z"),
 		fine("M62 48L65 86M34 62L41 62M36 70L42 70M56 66L62 66"),
 	],
+	/** A great square tower that is a castle by itself. */
+	donjon: [
+		line("M31 26L31 8L42 12L31 16"),
+		wall(battlement({ x: 24, top: 24, w: 52, base: 90, teeth: 5, tooth: 6 })),
+		wall(battlement({ x: 18, top: 18, w: 15, base: 90, teeth: 2, tooth: 6 })),
+		wall(battlement({ x: 67, top: 18, w: 15, base: 90, teeth: 2, tooth: 6 })),
+		dark(arch({ cx: 50, base: 90, r: 7, h: 20 })),
+		line(
+			"M43 40L43 48M57 40L57 48M43 57L43 64M57 57L57 64M25 34L25 41M75 34L75 41",
+		),
+		fine("M78 30L78 86M62 34L62 54M64 68L64 86"),
+	],
 } satisfies Record<string, Glyph>
 
 export const TOWER_GLYPHS = {

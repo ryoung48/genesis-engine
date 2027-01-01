@@ -328,7 +328,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				from: place(way.from),
 				to: place(way.to),
 				start: 0,
-				craft: "usual",
+				craft: craftOf({ kind: way.kind, style: look }),
 			})
 		sprawl.clearings.push({
 			at: new THREE.Vector3(...place(settled.clearing)),

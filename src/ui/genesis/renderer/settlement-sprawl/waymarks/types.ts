@@ -19,11 +19,13 @@ import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/type
 export type WaymarkTheme =
 	| "inn"
 	| "mine"
+	| "castle"
 	| "monastery"
 	| "watchtower"
 	| "quarry"
 	| "mounds"
 	| "stones"
+	| "village"
 
 /** A place in the country that something stands at, give or take a few houses. */
 export interface Waymark {
@@ -66,6 +68,12 @@ export interface SettledWaymark {
 export interface RoomParams {
 	foot: TownPoint
 	scene: Scene
+}
+
+export interface WallParams {
+	built: Scene["wall"]
+	from: TownPoint
+	to: TownPoint
 }
 
 export interface StakeParams {

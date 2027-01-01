@@ -74,22 +74,27 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   and orchard lie around each town, with windmills, and water mills on the
   river bank. A smaller town leaves out whatever would
   stand on a larger neighbour.
-- **Waymarks** (`waymarks`): between the towns stand monasteries, mines,
-  quarries, watchtowers, inns, burial mounds and standing stones, a few to each
-  stretch of country and only within reach of a town. `waymarks/prospects` says
+- **Waymarks** (`waymarks`): between the towns stand castles, monasteries,
+  mines, quarries, watchtowers, inns, burial mounds, standing stones and
+  nameless villages, a few to each stretch of country and only within reach of
+  a town. `waymarks/prospects` says
   what land suits each:
   - mines on rich ore. Earth has no deposits, so it uses a list of well-known
     old mining districts, placed from memory (`known-mines`);
   - quarries on high ground or good stone, near towns of 12,000 people;
+  - castles on hills beside roads, on other hills, and where a road passes from
+    the land of one town to that of the next;
   - watchtowers on the coast, and on hills beside roads;
   - monasteries away from towns, most often in hills and forest;
   - mounds in open country, and stones mostly on hills and shores;
+  - villages on livable land well off the roads, where nothing else stands;
   - inns along the open road between towns, which choose after the mines.
 
   `waymarks/scenes` holds several layouts of drawings for each kind, and a
-  waymark's seed picks one and may mirror it. Monasteries, watchtowers and inns
-  are built in the style of the nearest town, and each style has two kinds of
-  watchtower; some styles have walled caravanserais for inns, and runestones,
+  waymark's seed picks one and may mirror it. Castles, villages, monasteries,
+  watchtowers and inns are built in the style of the nearest town. Castles reuse
+  the keeps, towers, gates and walls of the towns, and each style has two kinds
+  of watchtower. Some styles have walled caravanserais for inns, and runestones,
   statues, stelae, deer stones or chortens for standing stones. Each
   looks for room when its tile is drawn, clear of water, roads and all that the
   towns have built, and is left out if there is none.

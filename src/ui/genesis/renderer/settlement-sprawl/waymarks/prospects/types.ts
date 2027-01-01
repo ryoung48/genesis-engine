@@ -8,6 +8,7 @@ export interface ProspectorParams {
 	ground: SprawlGround
 	/** Regions that a road runs through. */
 	roadside: ReadonlySet<number>
+	isMarch: (region: number) => boolean
 }
 
 interface Prospect {

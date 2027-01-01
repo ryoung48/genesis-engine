@@ -28,7 +28,11 @@ const MINED = indexesOf([
 const QUARRIED = indexesOf(["stone", "marble"])
 const RICH = 3
 /** Judges how well each region suits what people build out in the country. */
-function prospector({ ground, roadside }: ProspectorParams): Prospector {
+function prospector({
+	ground,
+	roadside,
+	isMarch,
+}: ProspectorParams): Prospector {
 	const { world } = ground
 	const { topography, isLand, deposits, mesh } = world
 	const { adjOffset, adjList, numRegions } = mesh
@@ -40,6 +44,12 @@ function prospector({ ground, roadside }: ProspectorParams): Prospector {
 		topography[region] === CLASSIFICATION.topoMountain
 	const around = (region: number) =>
 		adjList.subarray(adjOffset[region], adjOffset[region + 1])
+	const byRoad = new Uint8Array(numRegions)
+	for (const region of roadside) {
+		byRoad[region] = 1
+		for (const other of around(region)) byRoad[other] = 1
+	}
+	const isByRoad = (region: number) => byRoad[region] === 1
 	const grade = ({ region, ores }: OreParams) =>
 		deposits
 			? Math.max(
@@ -87,13 +97,30 @@ function prospector({ ground, roadside }: ProspectorParams): Prospector {
 			if (near.some((other) => topography[other] === CLASSIFICATION.topoOcean))
 				return isHigh(region) ? 1 : 0.5
 			if (!isHigh(region)) return 0
-			return roadside.has(region) || near.some((other) => roadside.has(other))
-				? 0.7
-				: 0
+			return isByRoad(region) ? 0.7 : 0
+		},
+		castle: ({ region }) => {
+			if (!coverAt(region)) return 0
+			if (topography[region] === CLASSIFICATION.topoMarsh) return 0
+			if (isByRoad(region)) {
+				if (isHigh(region)) return 1
+				return isMarch(region) ? 0.5 : 0
+			}
+			if (isHigh(region)) return isMarch(region) ? 0.5 : 0.2
+			return 0
 		},
 		mounds: ({ region }) => {
 			if (!isOpen(region)) return coverAt(region) === "forest" ? 0.15 : 0
 			return isHigh(region) ? 0.3 : 1
+		},
+		village: ({ region }) => {
+			const cover = coverAt(region)
+			if (!cover || topography[region] === CLASSIFICATION.topoMarsh) return 0
+			if (isByRoad(region)) return 0
+			const remote = around(region).some(isByRoad) ? 0.3 : 1
+			if (topography[region] === CLASSIFICATION.topoMountain)
+				return 0.3 * remote
+			return (isOpen(region) ? 1 : 0.5) * remote
 		},
 		stones: ({ region }) => {
 			if (!coverAt(region)) return 0

@@ -9,7 +9,10 @@ import type {
 	TownPath,
 	TownPoint,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
-import type { Spot } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type {
+	Spot,
+	WayKind,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { SPRAWL_TILES } from "@/ui/genesis/renderer/settlement-sprawl/tiles"
 import { PROSPECTS } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/prospects"
 import type { LandTheme } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/prospects/types"
@@ -23,6 +26,7 @@ import type {
 	SettleParams,
 	StakeParams,
 	SurroundParams,
+	WallParams,
 	Waymark,
 	WaymarkTheme,
 } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
@@ -31,6 +35,8 @@ const { house } = uiParchment.sprawl
 const CHANNEL = 23
 /** Any two waymarks stand at least this far apart, in house widths. */
 const APART = 11
+/** Villages fill in the country, so they may stand closer to other waymarks. */
+const VILLAGE_APART = 7
 /** Farthest from a town that anything is built, in house widths. */
 const REACH = 90
 /** For each theme, how far apart two of a kind stand, and how far beyond the edge of a town, in house widths. Those that depend most on their own spot choose first. */
@@ -39,11 +45,13 @@ const THEMES: Record<
 	{ apart: number; from: number; to: number; share: number }
 > = {
 	mine: { apart: 30, from: 3, to: REACH, share: 1 },
+	castle: { apart: 44, from: 7, to: 60, share: 0.75 },
 	watchtower: { apart: 34, from: 6, to: 45, share: 0.8 },
 	monastery: { apart: 38, from: 6, to: 40, share: 0.65 },
 	quarry: { apart: 46, from: 5, to: 28, share: 0.9 },
 	mounds: { apart: 48, from: 7, to: 70, share: 0.6 },
 	stones: { apart: 55, from: 7, to: 70, share: 0.6 },
+	village: { apart: 20, from: 6.5, to: REACH, share: 0.75 },
 }
 const LAND_THEMES = Object.keys(THEMES) as LandTheme[]
 const ALL: readonly WaymarkTheme[] = ["inn", ...LAND_THEMES]
@@ -75,6 +83,7 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 	const found = new Map<string, Waymark[]>()
 	const taken = new Map(ALL.map((theme) => [theme, new Uint8Array(numRegions)]))
 	const crowded = new Uint8Array(numRegions)
+	const hemmed = new Uint8Array(numRegions)
 
 	function surround({ region, reach, visit }: SurroundParams): void {
 		const middle = pointOf(region)
@@ -134,6 +143,13 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 				crowded[other] = 1
 			},
 		})
+		surround({
+			region,
+			reach: VILLAGE_APART * house,
+			visit: (other) => {
+				hemmed[other] = 1
+			},
+		})
 		const same = taken.get(theme)!
 		surround({
 			region,
@@ -188,19 +204,29 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 	const chartered = roads.roads
 		.map((road) => ({ ...road, regions: road.points.map(regionAt) }))
 		.sort((a, b) => Number(b.major) - Number(a.major))
+	/** Halfway ground, where the land of one town ends and that of the next begins. */
+	const isMarch = (region: number) =>
+		adjList
+			.subarray(adjOffset[region], adjOffset[region + 1])
+			.some(
+				(other) =>
+					near.town[other] >= 0 && near.town[other] !== near.town[region],
+			)
 	const prospects = PROSPECTS.prospector({
 		ground,
+		isMarch,
 		roadside: new Set(chartered.flatMap(({ regions }) => regions)),
 	})
 	LAND_THEMES.forEach((theme, salt) => {
 		const { from, to, share } = THEMES[theme]
 		const same = taken.get(theme)!
+		const full = theme === "village" ? hemmed : crowded
 		const sites: { region: number; rank: number }[] = []
 		for (let region = 0; region < numRegions; region++) {
 			const town = near.town[region]
 			const away = near.away[region]
 			if (town < 0 || !isLand[region] || away < from || away > to) continue
-			if (crowded[region]) continue
+			if (full[region]) continue
 			const worth = prospects[theme]({
 				region,
 				population: towns[town].population,
@@ -211,7 +237,7 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 		}
 		sites.sort((a, b) => b.rank - a.rank)
 		for (const { region } of sites) {
-			if (crowded[region] || same[region]) continue
+			if (full[region] || same[region]) continue
 			// Leaving some places empty keeps them from falling into an even pattern.
 			if (HASH.unit({ seed: region, channel: CHANNEL + 1, salt }) > share) {
 				surround({
@@ -233,6 +259,11 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 		if (theme === "mine") chartered.forEach(addInns)
 	})
 	return found
+}
+
+/** Ramparts run around the court with the left hand inside, so the far side runs leftward. */
+function wallOf({ built, from, to }: WallParams): WayKind {
+	return built === "rampart" ? (to[0] > from[0] ? "wall" : "farWall") : built
 }
 
 /** Finds room for a waymark at its place or close by, clear of water, roads and all that the towns have built. */
@@ -308,7 +339,7 @@ function settle({
 			})),
 			ways: scene.walls.flatMap((path) =>
 				path.slice(1).map((to, i) => ({
-					kind: "yardWall",
+					kind: wallOf({ built: scene.wall, from: path[i], to }),
 					from: spot(path[i]),
 					to: spot(to),
 					outlying: true,

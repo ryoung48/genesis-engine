@@ -76,7 +76,7 @@ it("spreads waymarks thinly over the country around towns, and nowhere else", ()
 		).toBeLessThan(0.12)
 		for (const other of found)
 			if (other !== waymark)
-				expect(apart(other.at, waymark.at)).toBeGreaterThan(8 * HOUSE)
+				expect(apart(other.at, waymark.at)).toBeGreaterThan(5 * HOUSE)
 	}
 	expect(themed("mine").length).toBeGreaterThan(0)
 })
@@ -88,6 +88,13 @@ it("puts inns on the open road between towns", () => {
 		for (const town of towns)
 			expect(apart(town.at, at)).toBeGreaterThan(3 * HOUSE)
 	}
+})
+
+it("hides villages away from the roads", () => {
+	expect(themed("village").length).toBeGreaterThan(0)
+	for (const { at } of themed("village"))
+		for (const point of road.points)
+			expect(apart(point, at)).toBeGreaterThan(5 * HOUSE)
 })
 
 const at: Vec3 = [1, 0, 0]
@@ -155,11 +162,13 @@ it("lays out each kind of waymark in several ways, all within their room", () =>
 	const themes: WaymarkTheme[] = [
 		"inn",
 		"mine",
+		"castle",
 		"monastery",
 		"watchtower",
 		"quarry",
 		"mounds",
 		"stones",
+		"village",
 	]
 	for (const theme of themes)
 		for (const style of ["gabled", "domed", "tibetan", "norse"] as const) {
