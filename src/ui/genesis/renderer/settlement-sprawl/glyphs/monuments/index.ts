@@ -1,16 +1,14 @@
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
-import type { MonumentKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type {
+	MonumentKind,
+	StallKind,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 const { arch, box, cone, hip, taper } = SHAPES
-const { wall, roof, line, fine } = PARTS
-
-const oval = (cx: number, cy: number, rx: number, ry: number): string =>
-	`M${cx - rx} ${cy}A${rx} ${ry} 0 0 1 ${cx + rx} ${cy}A${rx} ${ry} 0 0 1 ${cx - rx} ${cy}Z`
-const tree = (x: number, y: number, r: number): string =>
-	`M${x - r} ${y}Q${x - 1.3 * r} ${y - 1.1 * r} ${x - 0.4 * r} ${y - 1.4 * r}Q${x + 0.2 * r} ${y - 2.1 * r} ${x + 0.7 * r} ${y - 1.3 * r}Q${x + 1.4 * r} ${y - 0.9 * r} ${x + r} ${y}Z`
+const { wall, roof, line, fine, oval, tree } = PARTS
 
 /** A round of seats seen from above its near side. */
 const AMPHITHEATRE: Glyph = [
@@ -77,13 +75,7 @@ const ARENAS: Partial<Record<SettlementStyle, Glyph>> = {
 }
 
 /** The same in every style. */
-const SHARED: Record<Exclude<MonumentKind, "arena">, Glyph> = {
-	stall: [
-		wall("M20 90L20 74L80 74L80 90Z"),
-		line("M18 58L18 90M82 58L82 90"),
-		roof("M10 60L24 36L76 36L90 60Z"),
-		line("M36 37L29 59M50 37L50 59M64 37L71 59"),
-	],
+const SHARED: Record<Exclude<MonumentKind, "arena" | StallKind>, Glyph> = {
 	well: [
 		line("M28 72L28 40M72 72L72 40"),
 		wall("M20 72L20 84Q50 98 80 84L80 72Z"),

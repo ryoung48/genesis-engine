@@ -3,10 +3,7 @@ import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 
 const { box, cone, dome } = SHAPES
-const { wall, roof, line, fine, dark } = PARTS
-
-const oval = (cx: number, cy: number, rx: number, ry: number): string =>
-	`M${cx - rx} ${cy}A${rx} ${ry} 0 0 1 ${cx + rx} ${cy}A${rx} ${ry} 0 0 1 ${cx - rx} ${cy}Z`
+const { wall, roof, line, fine, dark, oval } = PARTS
 
 /** Rough stones, each given by its foot and its height. */
 const stones = (spots: readonly (readonly [number, number, number])[]): Glyph =>
