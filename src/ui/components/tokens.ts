@@ -226,7 +226,6 @@ export const uiTerrainIcons = {
 	closeSwell: {
 		peak: 3.6,
 		landform: 1.8,
-		wetland: 1.4,
 		hill: 2.2,
 		terraces: 3,
 	},
@@ -240,8 +239,8 @@ export const uiTerrainIcons = {
 	lushTilePx: 304,
 	/** Close-up hills take the line of a drawing this many times their size afar, so it stays fine. */
 	hillDetail: 2.4,
-	/** Plants across a close-up wet drawing; afar the same width holds `patchWidth.marsh`. */
-	wetPlantsAcross: 3.4,
+	/** Plants across a close-up wet drawing, which makes each about the size of a forest tree; afar the same width holds `patchWidth.marsh`. */
+	wetPlantsAcross: 6.5,
 	peakLinePx: 1.5,
 	/** Icons keep their pixel size until the mesh runs out of regions, then grow with the map up to this factor. */
 	maxGrowth: 3,

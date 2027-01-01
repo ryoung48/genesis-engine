@@ -832,7 +832,7 @@ async function atlas(): Promise<GlyphAtlas> {
 	return { far, near, peaks, lush }
 }
 
-/** A few large plants standing in water, the kind's own first. */
+/** Plants standing in water, the kind's own first. */
 function wetJobs() {
 	const { lushTilePx, wetPlantsAcross } = style
 	return WET_KINDS.flatMap((kind, row) =>
@@ -858,7 +858,7 @@ function wetJobs() {
 					lushTilePx,
 				)
 				context.clip()
-				const plants = clump({ count: 5 + (column % 4), roll })
+				const plants = clump({ count: 7 + (column % 4), roll })
 				plants.forEach(([x, y], i) => {
 					const size = plantPx * (0.85 + 0.3 * roll())
 					const scale = size / UNITS

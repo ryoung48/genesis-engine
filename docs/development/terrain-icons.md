@@ -94,7 +94,7 @@ A waterfall is drawn on the river itself, so only where a river line crosses its
 
 Up close, every cave on land is drawn by its type (`glyphs/caves`): solution cave, sinkhole, grotto, lava tube, sea cave, talus cave and glacier cave. They lie over whatever is there.
 
-Wet ground also takes on its type (`glyphs/wetlands`): reeds, bog, fen, salt marsh, floodplain, mangrove, swamp forest and forested peatland. From afar all of it looks like marsh; up close it is drawn with fewer, larger plants in drawings of its own. Regions that show no marsh from afar, but are at least `CLOSE_WETLAND_SHARE` wet, get one patch that appears only up close. Earth has no wetland types or caves, so its wetlands show reeds.
+Wet ground also takes on its type (`glyphs/wetlands`): reeds, bog, fen, salt marsh, floodplain, mangrove, swamp forest and forested peatland. From afar all of it looks like marsh; up close it is drawn with its own plants, about the size of forest trees. Regions that show no marsh from afar, but are at least `CLOSE_WETLAND_SHARE` wet, get one patch that appears only up close. Earth has no wetland types or caves, so its wetlands show reeds.
 
 ## Hills
 
