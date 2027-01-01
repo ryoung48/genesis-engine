@@ -546,7 +546,7 @@ function iconAt({
 		HASH.unit({ seed: 0, channel: HILL_CHANNEL, salt: region }) <
 			FOREST_HILL_SHARE
 	)
-		return { kind: hillAt({ world, region, plants }), cover: "hill" }
+		return { kind: hillAt({ region, plants }), cover: "hill" }
 	if (!plants) return null
 	const mixed =
 		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) <
