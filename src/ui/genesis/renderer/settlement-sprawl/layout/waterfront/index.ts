@@ -21,6 +21,8 @@ const MOST_JETTIES = 6
 /** Length of quay from which a harbour has a breakwater. */
 const MOLE_FROM = 6.5
 const BOAT_ROOM = 0.95
+/** Wonders that stand at the end of a breakwater. */
+const HARBOUR_WONDERS = ["colossus", "greatLight"] as const
 
 function bankOf({ plan, run }: FrontParams): Bank {
 	const { centre, shore } = plan.site
@@ -169,22 +171,28 @@ function mole({ plan, bank }: BankParams): void {
 	]
 	if (path.slice(1).some((point) => plan.site.probe(point) !== null)) return
 	plan.ways.push({ kind: "mole", path, outlying: false })
+	const { wonder } = plan.town
 	plan.marks.push({
 		foot: end,
-		kind: "lighthouse",
-		size: 1.15,
+		kind: HARBOUR_WONDERS.find((kind) => kind === wonder) ?? "lighthouse",
+		size: wonder === "colossus" || wonder === "greatLight" ? 1.9 : 1.15,
 		outlying: false,
 	})
 }
 
-/** Builds the side of a town that faces water. Returns the bridge, if a road comes in over water narrow enough for one. */
-function build({ plan, run, toward }: WaterfrontParams): Crossing | null {
-	const bank = bankOf({ plan, run })
-	plan.ways.push({
+function embank(params: FrontParams): Bank {
+	const bank = bankOf(params)
+	params.plan.ways.push({
 		kind: "quay",
 		path: bank.path.filter((_, k) => k % 2 === 0 || k === bank.path.length - 1),
 		outlying: false,
 	})
+	return bank
+}
+
+/** Builds the side of a town that faces water. Returns the bridge, if a road comes in over water narrow enough for one. */
+function build({ plan, run, toward }: WaterfrontParams): Crossing | null {
+	const bank = embank({ plan, run })
 	const over = toward && crossing({ plan, bank, toward })
 	if (over) {
 		plan.ways.push({
@@ -199,4 +207,9 @@ function build({ plan, run, toward }: WaterfrontParams): Crossing | null {
 	return null
 }
 
-export const WATERFRONT = { build }
+export const WATERFRONT = {
+	build,
+	embank,
+	widestBridge: WIDEST_BRIDGE,
+	wonders: HARBOUR_WONDERS,
+}

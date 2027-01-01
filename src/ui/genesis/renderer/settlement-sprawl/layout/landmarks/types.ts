@@ -1,4 +1,5 @@
 import type { Yard } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks/types"
+import type { Hill } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill/types"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type {
 	HouseKind,
@@ -12,9 +13,16 @@ export interface SeatParams {
 	out: number
 }
 
+export interface CrownParams {
+	plan: Plan
+	hill: Hill
+}
+
 export interface StandParams extends SeatParams {
 	kind: HouseKind
 	size: number
+	/** Smallest size worth drawing, where room is short. */
+	least: number
 }
 
 export interface GroundsParams {

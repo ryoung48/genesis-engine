@@ -1,6 +1,7 @@
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type {
+	LookParams,
 	ShoreParams,
 	Site,
 	SiteParams,
@@ -33,16 +34,31 @@ function shore({ probe, from, heading, farthest, pace }: ShoreParams): number {
 	return farthest
 }
 
-/** Finds the bank with the most room near the town's marker, and how far the water is from there. */
-function survey({ dry, probe, radius }: SiteParams): Site {
+/** Measures how far the water is around a place. */
+function look({ dry, probe, radius, centre }: LookParams): Site {
 	const farthest = FARTHEST * radius
-	if (dry)
-		return {
-			dry,
-			probe,
-			centre: [0, 0],
-			shore: new Array(RAYS).fill(farthest),
-		}
+	return {
+		dry,
+		probe,
+		centre,
+		shore: Array.from({ length: RAYS }, (_, k) =>
+			dry
+				? farthest
+				: shore({
+						probe,
+						from: centre,
+						heading: PLANE.ray((2 * Math.PI * k) / RAYS),
+						farthest,
+						pace: PACE,
+					}),
+		),
+	}
+}
+
+/** Finds the bank with the most room near the town's marker, and how far the water is from there. */
+function survey(params: SiteParams): Site {
+	const { dry, probe, radius } = params
+	if (dry) return look({ ...params, centre: [0, 0] })
 	const room = (from: TownPoint) => {
 		let total = 0
 		for (let look = 0; look < LOOKS; look++)
@@ -69,20 +85,7 @@ function survey({ dry, probe, radius }: SiteParams): Site {
 			best = worth
 			centre = place
 		}
-	return {
-		dry,
-		probe,
-		centre,
-		shore: Array.from({ length: RAYS }, (_, k) =>
-			shore({
-				probe,
-				from: centre,
-				heading: PLANE.ray((2 * Math.PI * k) / RAYS),
-				farthest,
-				pace: PACE,
-			}),
-		),
-	}
+	return look({ ...params, centre })
 }
 
-export const SITE = { survey, shore, rays: RAYS }
+export const SITE = { survey, look, shore, rays: RAYS }

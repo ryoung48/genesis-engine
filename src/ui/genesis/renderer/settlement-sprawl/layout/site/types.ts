@@ -9,6 +9,10 @@ export interface SiteParams {
 	radius: number
 }
 
+export interface LookParams extends SiteParams {
+	centre: TownPoint
+}
+
 export interface Site {
 	dry: boolean
 	probe: Probe
