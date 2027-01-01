@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { PASTA } from "@/model/climate/classification/pasta"
 import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
+import { LANDFORMS } from "@/model/geography/terrain/landforms"
 import { uiTerrainIcons } from "@/ui/components/tokens"
 import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
 import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
@@ -35,6 +36,7 @@ function ring(): TerrainIconWorld {
 		oasis: null,
 		wetland: null,
 		lakeKind: new Uint8Array(COUNT),
+		landforms: null,
 	}
 }
 
@@ -89,5 +91,21 @@ describe("terrain icon kinds", () => {
 		const marsh = [...marshRegions({ ...ring(), eu5Topography })]
 		expect(marsh.length).toBe(100)
 		expect(marsh.every((region) => region >= 100 && region < 200)).toBe(true)
+	})
+
+	it("draws a land region's landform in place of its other icons", () => {
+		const isLand = new Uint8Array(COUNT).fill(1)
+		isLand[20] = 0
+		const landforms = {
+			region: Int32Array.of(10, 20),
+			type: Uint8Array.of(
+				LANDFORMS.typeCode.canyon,
+				LANDFORMS.typeCode.waterfall,
+			),
+		}
+		const icons = build({ ...ring(), isLand, landforms })
+		const drawn = icons.filter(({ kind }) => TERRAIN_ICONS.isLandform(kind))
+		expect(drawn).toEqual([{ region: 10, kind: "canyon" }])
+		expect(icons.filter(({ region }) => region === 10)).toHaveLength(1)
 	})
 })

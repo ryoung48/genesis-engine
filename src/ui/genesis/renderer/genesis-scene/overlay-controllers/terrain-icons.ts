@@ -1,7 +1,7 @@
-import type * as THREE from "three"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { TERRAIN_ICON_OVERLAY } from "@/ui/genesis/renderer/terrain-icon-overlay"
 import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs"
+import type { GlyphAtlas } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
 import type {
 	IconTier,
 	TerrainIconView,
@@ -27,7 +27,7 @@ interface PlaceIconsRequest {
 
 interface ReceivedTier {
 	tier: IconTier
-	texture: THREE.Texture
+	textures: GlyphAtlas
 }
 
 function sameView(a: TerrainIconView, b: TerrainIconView): boolean {
@@ -47,7 +47,7 @@ export function createTerrainIconsController(
 	let visible = false
 	let exporting = false
 	let disposed = false
-	let atlas: Promise<THREE.Texture> | null = null
+	let atlas: Promise<GlyphAtlas> | null = null
 	let worker: ReturnType<typeof TERRAIN_ICON_WORKER.create> | null = null
 	let working: Promise<void> | null = null
 	const built: Record<TerrainIconView["kind"], BuiltIcons | null> = {
@@ -94,7 +94,7 @@ export function createTerrainIconsController(
 	function createReceiver({ source: placedSource, view }: PlaceIconsRequest) {
 		let icons: BuiltIcons | null = null
 		let outdated = false
-		return ({ tier, texture }: ReceivedTier) => {
+		return ({ tier, textures }: ReceivedTier) => {
 			outdated ||=
 				disposed ||
 				source !== placedSource ||
@@ -104,7 +104,7 @@ export function createTerrainIconsController(
 			icons ??= {
 				view,
 				overlay: TERRAIN_ICON_OVERLAY.create({
-					atlas: texture,
+					atlas: textures,
 					renderer: ctx.renderer,
 					globe: view.kind === "globe",
 					clearings: ctx.townClearings.uniforms,
@@ -128,7 +128,7 @@ export function createTerrainIconsController(
 					source,
 					view,
 					onTier: (tier) =>
-						painted.then((texture) => receive({ tier, texture })),
+						painted.then((textures) => receive({ tier, textures })),
 				})
 				await painted
 			}
@@ -170,7 +170,10 @@ export function createTerrainIconsController(
 		drop("globe")
 		drop("map")
 		worker?.terminate()
-		atlas?.then((texture) => texture.dispose())
+		atlas?.then(({ far, near }) => {
+			far.dispose()
+			near.dispose()
+		})
 	}
 
 	return { rebuild, buildMap, setTerrainIcons, dispose }

@@ -142,6 +142,19 @@ export const uiTerrainIcons = {
 		cactus: 7,
 		cracks: 5,
 		marsh: 7,
+		canyon: 24,
+		gorge: 20,
+		waterfall: 18,
+		seaCliffs: 20,
+		towerKarst: 20,
+		stoneForest: 19,
+		sinkholes: 20,
+		cave: 17,
+		badlands: 24,
+		geyser: 17,
+		crater: 20,
+		caldera: 24,
+		lavaLake: 22,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
 	groveWidth: 4,
@@ -186,6 +199,12 @@ export const uiTerrainIcons = {
 	plantScale: [0.9, 1.15],
 	tilePx: 160,
 	tileMargin: 6,
+	/** Width on screen of a rock among the ground cover. */
+	rockPx: 8,
+	/** Tile size of the close-up drawings. */
+	nearTilePx: 192,
+	/** Detail fades in as icons grow from the first to the second of these times their size. */
+	detailGrowth: [1.15, 1.6],
 	/** Icons keep their pixel size until the mesh runs out of regions, then grow with the map up to this factor. */
 	maxGrowth: 3,
 	mapDepth: 0.0025,

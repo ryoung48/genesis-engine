@@ -48,7 +48,7 @@ describe("terrain icon placement", () => {
 		for (const [k, { above, anchor, tile, icon }] of tiers.entries()) {
 			expect(icon.length / 4).toBe(shownAt(all.icon, above * 1.001))
 			expect(anchor.length / 3).toBe(icon.length / 4)
-			expect(tile.length / 2).toBe(icon.length / 4)
+			expect(tile.length / 4).toBe(icon.length / 4)
 			if (k > 0) expect(above).toBeLessThan(tiers[k - 1].above)
 		}
 	})

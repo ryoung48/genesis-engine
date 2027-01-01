@@ -28,6 +28,10 @@ const CLUMP_REACH = 0.35
 const GROVE_PRIORITY = 0.9
 /** Volcanoes settle first, then ranges, then dried lakes and marshes, then everything else. */
 const VOLCANO_PRIORITY = 8
+/** Named landforms are few, and the map around them makes room. */
+const LANDFORM_PRIORITY = 16
+/** Widest the gaps between regions may look before landforms show. */
+const LANDFORM_SPACINGS = 3
 const RANGE_PRIORITY = 4
 const MARSH_PRIORITY = 1
 /** Dried lakes are small places, which the sand around them would fill first. */
@@ -69,7 +73,12 @@ function inkStrength(scale: number): number {
 	)
 }
 
+function isLandform(kind: number): boolean {
+	return TERRAIN_ICONS.isLandform(TERRAIN_ICONS.kinds[kind])
+}
+
 function headStart({ sites, i }: HeadStartParams): number {
+	if (isLandform(sites.kind[i])) return LANDFORM_PRIORITY
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
 	if (isDriedLake(sites.kind[i])) return DRIED_LAKE_PRIORITY
@@ -103,8 +112,12 @@ function* arrange({
 		spacing,
 		order: drawOrder(sites),
 		// Volcanoes stand among the peaks of a range, whichever settled first.
-		rank: sites.kind.map((kind) => (isVolcano(kind) ? 1 : 0)),
+		rank: sites.kind.map((kind) => {
+			if (isLandform(kind)) return 2
+			return isVolcano(kind) ? 1 : 0
+		}),
 		largestConsidered: spacing.map((clear, i) => {
+			if (isLandform(sites.kind[i])) return regionSpacing * LANDFORM_SPACINGS
 			// While icons are wider than regions, one candidate per region is enough.
 			const crowd =
 				sites.copy[i] === 0
@@ -119,12 +132,17 @@ function* arrange({
 		smallest: regionSpacing * SMALLEST_REGION_SPACINGS,
 	})
 	const tier = ({ above, fits }: TierParams): IconTier => {
-		// Nearest first: each icon stencils out the ones behind it.
+		// Landforms, then nearest first: each icon stencils out the ones behind it.
 		const drawn = Int32Array.from(sites.id.keys())
 			.filter((i) => fits[i] > above)
-			.sort((a, b) => positions[3 * a + upAxis] - positions[3 * b + upAxis])
+			.sort(
+				(a, b) =>
+					Number(isLandform(sites.kind[b])) -
+						Number(isLandform(sites.kind[a])) ||
+					positions[3 * a + upAxis] - positions[3 * b + upAxis],
+			)
 		const anchor = new Float32Array(drawn.length * 3)
-		const tile = new Float32Array(drawn.length * 2)
+		const tile = new Float32Array(drawn.length * 4)
 		const icon = new Float32Array(drawn.length * 4)
 		drawn.forEach((i, k) => {
 			const salt = sites.id[i]
@@ -132,12 +150,12 @@ function* arrange({
 			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
 			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
 			const group = sites.group[i]
-			tile.set(TERRAIN_GLYPHS.tile({ kind, group, pick }), 2 * k)
+			tile.set(TERRAIN_GLYPHS.tile({ kind, group, pick }), 4 * k)
 			icon.set(
 				[
 					widthOf(i),
 					fits[i],
-					isRelief(kind) ? inkStrength(sites.scale[i]) : 1,
+					isRelief(kind) && !isLandform(kind) ? inkStrength(sites.scale[i]) : 1,
 					TERRAIN_GLYPHS.reach({ kind, group }),
 				],
 				4 * k,

@@ -3,6 +3,8 @@ import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { OASES } from "@/model/geography/terrain/groundwater/oases"
 import { WETLANDS } from "@/model/geography/terrain/groundwater/wetlands"
 import { LAKES } from "@/model/geography/terrain/lakes"
+import { LANDFORMS } from "@/model/geography/terrain/landforms"
+import type { LandformType } from "@/model/geography/terrain/landforms/types"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons } from "@/ui/components/tokens"
@@ -15,6 +17,8 @@ import type {
 	IconAtParams,
 	IconCover,
 	InClearingParams,
+	LandformIconKind,
+	LandformRegionsParams,
 	PlantGroup,
 	RanksParams,
 	ScatteredPoint,
@@ -52,7 +56,41 @@ const KINDS: readonly TerrainIconKind[] = [
 	"cactus",
 	"cracks",
 	"marsh",
+	"canyon",
+	"gorge",
+	"waterfall",
+	"seaCliffs",
+	"towerKarst",
+	"stoneForest",
+	"sinkholes",
+	"cave",
+	"badlands",
+	"geyser",
+	"crater",
+	"caldera",
+	"lavaLake",
 ]
+
+const LANDFORM_ICONS: Partial<Record<LandformType, LandformIconKind>> = {
+	canyon: "canyon",
+	gorge: "gorge",
+	waterfall: "waterfall",
+	greatWaterfall: "waterfall",
+	seaCliffs: "seaCliffs",
+	towerKarst: "towerKarst",
+	stoneForest: "stoneForest",
+	sinkholeField: "sinkholes",
+	greatCave: "cave",
+	badlands: "badlands",
+	geyserField: "geyser",
+	impactCrater: "crater",
+	caldera: "caldera",
+	lavaLake: "lavaLake",
+}
+const LANDFORM_KINDS: readonly LandformIconKind[] = [
+	...new Set(Object.values(LANDFORM_ICONS)),
+]
+const LANDFORM_SPACING_PX = 16
 
 const JUNGLE: ClimatePlants = {
 	main: "rainforest",
@@ -330,6 +368,7 @@ const RELIEF_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"volcano",
 	"hill",
 	"dune",
+	...LANDFORM_KINDS,
 ])
 const PATCH_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"grass",
@@ -593,8 +632,29 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 				? { share: groundwater.wetlandShare, kind: groundwater.wetlandKind }
 				: null,
 			lakeKind: world.rivers.lakeKind,
+			landforms: world.landformSites
+				? {
+						region: world.landformSites.region,
+						type: world.landformSites.type,
+					}
+				: null,
 		},
 	}
+}
+
+const isLandform = (kind: TerrainIconKind): kind is LandformIconKind =>
+	(LANDFORM_KINDS as readonly TerrainIconKind[]).includes(kind)
+
+/** The land regions that show a landform, and which; the first listed wins a shared region. */
+function landformRegions({
+	world: { landforms, isLand },
+}: LandformRegionsParams): Map<number, LandformIconKind> {
+	const found = new Map<number, LandformIconKind>()
+	landforms?.region.forEach((region, i) => {
+		const kind = LANDFORM_ICONS[LANDFORMS.types[landforms.type[i]]]
+		if (kind && isLand[region] && !found.has(region)) found.set(region, kind)
+	})
+	return found
 }
 
 function build({ world, observed }: TerrainIconSource): TerrainIconSites {
@@ -613,8 +673,21 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 	const scale: number[] = []
 	const xyz: number[] = []
 	const elevation: number[] = []
+	const landforms = landformRegions({ world })
+	for (const [region, name] of landforms) {
+		id.push(region * MOST_PER_REGION)
+		copies.push(0)
+		scale.push(1)
+		group.push(0)
+		seaDistance.push(toSea[region] === FARTHEST ? Infinity : toSea[region])
+		kind.push(KINDS.indexOf(name))
+		spacingPx.push(LANDFORM_SPACING_PX)
+		const point = scatter({ world, region, copy: 0 })
+		xyz.push(...point.xyz)
+		elevation.push(point.elevation)
+	}
 	for (let region = 0; region < world.mesh.numRegions; region++) {
-		if (!world.isLand[region]) continue
+		if (!world.isLand[region] || landforms.has(region)) continue
 		const icon = iconAt({ world, volcanoes, pasta, region })
 		if (!icon) continue
 		for (let copy = 0; copy < uiTerrainIcons.perRegion[icon.cover]; copy++) {
@@ -667,6 +740,8 @@ export const TERRAIN_ICONS = {
 	kinds: KINDS,
 	groups: PLANT_GROUPS,
 	reliefKinds: RELIEF_KINDS,
+	landformKinds: LANDFORM_KINDS,
+	isLandform,
 	source,
 	build,
 }

@@ -1,3 +1,4 @@
+import type { GenesisLandformSites } from "@/model/geography/terrain/landforms/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { uiTerrainIcons } from "@/ui/components/tokens"
 
@@ -25,7 +26,27 @@ type GroundIconKind =
 
 type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
 
-export type TerrainIconKind = TreeIconKind | GroundIconKind | ReliefIconKind
+/** Named landforms of the world that are drawn up close. */
+export type LandformIconKind =
+	| "canyon"
+	| "gorge"
+	| "waterfall"
+	| "seaCliffs"
+	| "towerKarst"
+	| "stoneForest"
+	| "sinkholes"
+	| "cave"
+	| "badlands"
+	| "geyser"
+	| "crater"
+	| "caldera"
+	| "lavaLake"
+
+export type TerrainIconKind =
+	| TreeIconKind
+	| GroundIconKind
+	| ReliefIconKind
+	| LandformIconKind
 
 /** How many plants one icon shows, or how large a patch of ground cover. */
 export type PlantGroup = "single" | "few" | "grove"
@@ -80,6 +101,7 @@ export type TerrainIconWorld = Pick<
 	volcanism: Pick<SerializedGenesisWorld["volcanism"], "volcanoes">
 	oasis: Uint8Array | null
 	lakeKind: Uint8Array
+	landforms: Pick<GenesisLandformSites, "region" | "type"> | null
 	wetland: { share: Float32Array; kind: Uint8Array } | null
 }
 
@@ -102,6 +124,10 @@ export interface ScatterParams {
 export interface ScatteredPoint {
 	xyz: [number, number, number]
 	elevation: number
+}
+
+export interface LandformRegionsParams {
+	world: TerrainIconWorld
 }
 
 export interface IconAtParams {

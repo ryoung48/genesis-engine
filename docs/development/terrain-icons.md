@@ -75,9 +75,21 @@ Marshes are drawn as patches like grass, but closer together, with no clearings 
 
 Volcanoes are laid out ahead of the mountains and may stand among peaks that settled first (`rank` in the layout), so ranges don't crowd them out. Neighbouring volcanoes still keep clear of each other, so more appear as you zoom in.
 
+## Close up
+
+As icons grow past their usual size, fuller drawings fade in over the plain ones (`detailGrowth` in `uiTerrainIcons`). They come from a second, sharper atlas and stand exactly where the plain ones did, so nothing moves.
+
+- Trees (`glyphs/detail`) gain roots, boughs, bark and leaves, and some turn into a related species: elm and birch among the oaks, fir and pine among the spruces, olive among the laurels.
+- Mountains keep their outline and gain spurs, gullies and boulders at the foot.
+- Some patches of scrub, tundra and sand show a few rocks.
+
+## Landforms
+
+Generated worlds also draw their named [landforms](../terrestrial/landforms.md) with this switch: canyons, gorges, waterfalls, sea cliffs, tower karst, stone forests, sinkholes, caves, badlands, geysers, craters, calderas and lava lakes (`glyphs/landforms`). A landform's region gets no other icon, and the drawing shows once the view is close enough (`LANDFORM_SPACINGS`), over whatever stands around it. Earth imports have no landforms. Mesas are left undrawn. Volcanoes, peaks, sand seas and salt flats already have icons of their own, and landforms at sea are not drawn.
+
 ## Drawing
 
-`src/ui/genesis/renderer/terrain-icon-overlay` draws the icons as instanced quads, from a texture atlas painted once on a canvas, in short slices so the app stays responsive. `glyphs/` holds the shapes, one to four per kind, and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
+`src/ui/genesis/renderer/terrain-icon-overlay` draws the icons as instanced quads, from a texture atlas painted once on a canvas, in short slices so the app stays responsive. `glyphs/` holds the shapes and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
 
 Shading copies how old engraved maps do it, in three layers. The lit left side stays empty. The shaded side gets a soft tone that is darkest at the summit and fades out toward the foot, so a mountain has no hard base. Fine slanted lines lie over the tone and thin out the same way. Tree crowns get the tone only, from the lower right. Small relief is also drawn fainter than large (`faintestInk`), so the big peaks lead the eye.
 

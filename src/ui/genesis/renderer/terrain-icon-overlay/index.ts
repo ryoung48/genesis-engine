@@ -14,15 +14,19 @@ const REFERENCE_PX = 24
 const FULL_REGION_SPACINGS = 1.5
 const VERTEX = `
 attribute vec3 anchor;
-attribute vec2 tile;
+attribute vec4 tile;
 attribute vec4 icon;
 uniform float iconSize;
 uniform bool globe;
-uniform vec2 tiles;
+uniform vec2 farGrid;
+uniform vec2 nearGrid;
+uniform float detail;
 uniform mat4 clearProjection;
 uniform float clearPixel;
 ${TOWN_CLEARINGS.glsl}
 varying vec2 vUv;
+varying vec2 vNearUv;
+varying float vDetail;
 varying float vAlpha;
 varying float vInk;
 void main() {
@@ -33,7 +37,10 @@ void main() {
 		? dot(normalize(mat3(modelViewMatrix) * anchor), normalize(-center.xyz))
 		: 1.0;
 	vAlpha = shown * smoothstep(0.05, 0.25, facing);
-	vUv = (tile + vec2(position.x + 0.5, 0.5 - position.y)) / tiles;
+	vec2 inTile = vec2(position.x + 0.5, 0.5 - position.y);
+	vUv = (tile.xy + inTile) / farGrid;
+	vNearUv = (tile.zw + inTile) / nearGrid;
+	vDetail = tile.x < 0.0 ? 1.0 : tile.z < 0.0 ? 0.0 : detail;
 	float size = iconSize * icon.x * mix(0.6, 1.0, shown);
 	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
 	// An icon that would touch a town is left out whole.
@@ -48,13 +55,16 @@ void main() {
 }`
 
 const FRAGMENT = `
-uniform sampler2D atlas;
+uniform sampler2D farAtlas;
+uniform sampler2D nearAtlas;
 uniform float silhouette;
 varying vec2 vUv;
+varying vec2 vNearUv;
+varying float vDetail;
 varying float vAlpha;
 varying float vInk;
 void main() {
-	vec4 texel = texture2D(atlas, vUv);
+	vec4 texel = mix(texture2D(farAtlas, vUv), texture2D(nearAtlas, vNearUv), vDetail);
 	if (texel.a < 0.5 * silhouette) discard;
 	float ink = clamp((texel.a - silhouette) / (1.0 - silhouette), 0.0, 1.0);
 	gl_FragColor = vec4(texel.rgb, ink * vInk * vAlpha);
@@ -84,7 +94,7 @@ function geometryOf({
 	)
 	geometry.setIndex([0, 1, 2, 0, 2, 3])
 	geometry.setAttribute("anchor", new THREE.InstancedBufferAttribute(anchor, 3))
-	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 2))
+	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 4))
 	geometry.setAttribute("icon", new THREE.InstancedBufferAttribute(icon, 4))
 	geometry.instanceCount = anchor.length / 3
 	return geometry
@@ -105,13 +115,14 @@ function create({
 		fragmentShader: FRAGMENT,
 		uniforms: {
 			...clearings,
-			atlas: { value: atlas },
+			farAtlas: { value: atlas.far },
+			nearAtlas: { value: atlas.near },
+			detail: { value: 0 },
 			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
 			iconSize: { value: 0 },
 			globe: { value: globe },
-			tiles: {
-				value: new THREE.Vector2(TERRAIN_GLYPHS.columns, TERRAIN_GLYPHS.rows),
-			},
+			farGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.farGrid) },
+			nearGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.nearGrid) },
 		},
 		transparent: true,
 		depthWrite: false,
@@ -127,6 +138,10 @@ function create({
 	object.update = (camera) => {
 		const size = iconSize({ renderer, camera, regionSpacing })
 		material.uniforms.iconSize.value = size
+		material.uniforms.detail.value = THREE.MathUtils.smoothstep(
+			size / (REFERENCE_PX * worldPerPixel({ renderer, camera })),
+			...style.detailGrowth,
+		)
 		const shown = tiers.find(({ above }) => size >= above) ?? tiers.at(-1)
 		for (const { mesh } of tiers) mesh.visible = mesh === shown?.mesh
 	}
