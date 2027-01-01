@@ -29,6 +29,13 @@ const DRAWINGS: Record<Era, EraDrawings> = {
 
 /** Buildings that an era has not invented yet, and what stands in their place. */
 const STAND_INS: Partial<Record<Era, Partial<Record<HouseKind, HouseKind>>>> = {
+	stone: {
+		theatre: "arena",
+		bathhouse: "long",
+		university: "keep",
+		park: "abbey",
+		shipyard: "skiff",
+	},
 	ancient: { windmill: "gable" },
 }
 

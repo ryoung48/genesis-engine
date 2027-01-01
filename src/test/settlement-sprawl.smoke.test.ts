@@ -5,6 +5,7 @@ import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtow
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
+	HouseKind,
 	TownGround,
 	TownLayout,
 	TownSite,
@@ -15,9 +16,23 @@ import type { PaveParams } from "@/ui/genesis/renderer/settlement-sprawl/roads/t
 import { WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/wonders"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
+const CIVIC_KINDS: ReadonlySet<HouseKind> = new Set([
+	"theatre",
+	"bathhouse",
+	"university",
+	"park",
+	"shipyard",
+])
+
 interface ShapedParams {
 	form: TownLayout["form"]
 	ground: TownGround
+	style: SettlementStyle
+}
+
+interface CivicTownParams {
+	ground: TownGround
+	population: number
 	style: SettlementStyle
 }
 
@@ -379,4 +394,37 @@ it("raises more skyscrapers at the heart of a larger city", () => {
 	expect(towers(10_000)).toBe(0)
 	expect(towers(200_000)).toBeGreaterThan(0)
 	expect(towers(5_000_000)).toBeGreaterThan(towers(200_000))
+})
+
+it("gives cities public buildings of their own, and ports a shipyard on dry ground", () => {
+	const civic = ({ ground, population, style }: CivicTownParams) =>
+		Array.from({ length: 12 }, (_, seed) =>
+			SPRAWL_LAYOUT.layout({
+				town: { ...large, population, style, seed },
+				ground,
+				roads: [],
+			}).houses.filter(({ kind }) => CIVIC_KINDS.has(kind)),
+		).flat()
+	expect(
+		civic({ ground: sea, population: 8_000, style: "gabled" }),
+	).toHaveLength(0)
+	const inland = civic({
+		ground: land,
+		population: 200_000,
+		style: "mediterranean",
+	})
+	expect(new Set(inland.map(({ kind }) => kind))).toEqual(
+		new Set(["theatre", "bathhouse", "university", "park"]),
+	)
+	const yards = civic({
+		ground: sea,
+		population: 400_000,
+		style: "gabled",
+	}).filter(({ kind }) => kind === "shipyard")
+	expect(yards.length).toBeGreaterThan(0)
+	for (const { at } of yards) expect(at[1]).toBeLessThan(SHORE)
+	// The people of the ice build none of them.
+	expect(
+		civic({ ground: sea, population: 200_000, style: "arctic" }),
+	).toHaveLength(0)
 })

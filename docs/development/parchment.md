@@ -89,6 +89,14 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   The market is an open square with stalls around a well. Some larger towns have
   an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
   style.
+- **Public buildings** (`layout/civic`, `glyphs/civic`): cities may have a
+  theatre, bathhouse, university and garden, from about 20,000 people and more of
+  them for a larger city. Each style has its own, such as a half-round
+  amphitheatre, a hammam or a madrasa, and builds only the kinds it has a drawing
+  for. Styles known for one have it more often. Some ports have a shipyard on the
+  quay with a slip into the water, which takes the place of any jetty too close
+  to it. Ancient towns have columned theatres, baths and schools in every style,
+  and industry and the modern age renew only the shipyards.
 - **Wonders** (`settlement-sprawl/wonders`): a world has at most one each of a
   great pyramid, colossus, great lighthouse, hanging gardens, giant statue,
   stone circle and great tower. They go by lot to towns of a fitting style,

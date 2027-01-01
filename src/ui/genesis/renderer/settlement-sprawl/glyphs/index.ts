@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { BARGE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/barges"
+import { CIVIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/civic"
 import { DOWNTOWN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import type {
@@ -23,6 +24,7 @@ import type {
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 import { WAYMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks"
 import type {
+	CivicKind,
 	HarbourKind,
 	HouseKind,
 	MonumentKind,
@@ -45,8 +47,10 @@ const WAYMARK_KINDS = Object.keys(WAYMARK_GLYPHS.shared) as WaymarkKind[]
 const GABLED_KINDS = Object.keys(
 	GABLED_GLYPHS.glyphs,
 ) as (keyof typeof GABLED_GLYPHS.glyphs)[]
+const CIVIC_KINDS = Object.keys(CIVIC_GLYPHS.drawings) as CivicKind[]
 const KINDS: readonly HouseKind[] = [
 	...GABLED_KINDS,
+	...CIVIC_KINDS,
 	"arena",
 	"lighthouse",
 	"ship",
@@ -77,6 +81,8 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 	"ringMound",
 	"alignment",
 	"shipStones",
+	"arena",
+	...CIVIC_KINDS,
 ])
 const withPen = ({ glyph, pen }: PenParams): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * pen }))
@@ -94,15 +100,25 @@ const MONUMENTS = Object.fromEntries(
 		}),
 	]),
 ) as typeof MONUMENT_GLYPHS.shared
-const ARENAS = new Map<Glyph, Glyph>()
+const FINER = new Map<Glyph, Glyph>()
 
-/** Styles that hold the same games share one drawing. */
-function arenaOf(look: SettlementStyle): Glyph {
-	const glyph = MONUMENT_GLYPHS.arenaOf(look)
-	const known = ARENAS.get(glyph) ?? finer(glyph)
-	ARENAS.set(glyph, known)
+/** Gives a drawing the finer pen once, so that all the styles that share it still do. */
+function finerOnce(glyph: Glyph): Glyph {
+	const known = FINER.get(glyph) ?? finer(glyph)
+	FINER.set(glyph, known)
 	return known
 }
+
+const arenaOf = (look: SettlementStyle): Glyph =>
+	finerOnce(MONUMENT_GLYPHS.arenaOf(look))
+
+const civicOf = (look: SettlementStyle): Partial<Record<CivicKind, Glyph>> =>
+	Object.fromEntries(
+		CIVIC_KINDS.flatMap((kind) => {
+			const glyph = CIVIC_GLYPHS.drawings[kind][look]
+			return glyph ? [[kind, finerOnce(glyph)]] : []
+		}),
+	)
 
 function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
 	const { ship, skiff, beacon } = HARBOUR_GLYPHS.harbours[look]
@@ -131,6 +147,7 @@ const SHARED = {
 			finer(glyph),
 		]),
 	) as typeof DOWNTOWN_GLYPHS.glyphs),
+	...(civicOf("gabled") as Record<CivicKind, Glyph>),
 	arena: arenaOf("gabled"),
 	...(Object.fromEntries(
 		GABLED_KINDS.map((kind) => {
@@ -173,6 +190,7 @@ function glyphsOf(
 		market: long,
 		church: shrine,
 		arena: arenaOf(look),
+		...civicOf(look),
 		abbey: shrine,
 		cathedral: finer(landmarks.temple),
 		keep: finer(landmarks.palace),
@@ -204,7 +222,7 @@ const ERAS = Object.fromEntries(
 		Object.fromEntries(
 			Object.entries(drawings).map(([kind, glyph]) => [
 				kind,
-				LARGE.has(kind as HouseKind) || kind === "arena" ? finer(glyph) : glyph,
+				LARGE.has(kind as HouseKind) ? finer(glyph) : glyph,
 			]),
 		),
 	]),

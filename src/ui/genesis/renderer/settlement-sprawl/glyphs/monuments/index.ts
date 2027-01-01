@@ -5,12 +5,7 @@ import type { MonumentKind } from "@/ui/genesis/renderer/settlement-sprawl/layou
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 const { arch, box, cone, hip, taper } = SHAPES
-const { wall, roof, line, fine } = PARTS
-
-const oval = (cx: number, cy: number, rx: number, ry: number): string =>
-	`M${cx - rx} ${cy}A${rx} ${ry} 0 0 1 ${cx + rx} ${cy}A${rx} ${ry} 0 0 1 ${cx - rx} ${cy}Z`
-const tree = (x: number, y: number, r: number): string =>
-	`M${x - r} ${y}Q${x - 1.3 * r} ${y - 1.1 * r} ${x - 0.4 * r} ${y - 1.4 * r}Q${x + 0.2 * r} ${y - 2.1 * r} ${x + 0.7 * r} ${y - 1.3 * r}Q${x + 1.4 * r} ${y - 0.9 * r} ${x + r} ${y}Z`
+const { wall, roof, line, fine, oval, tree } = PARTS
 
 /** A round of seats seen from above its near side. */
 const AMPHITHEATRE: Glyph = [

@@ -1,14 +1,11 @@
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
+import { SHIPYARD_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/civic/shipyards"
 import type { EraDrawings } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 
 const { arch, box, dome, hip, taper } = SHAPES
-const { wall, roof, line, fine } = PARTS
-
-/** Smoke in three puffs, drifting right from a chimney's mouth. */
-const smoke = (x: number, y: number): string =>
-	`M${x} ${y}q-2 -9 7 -8q2 -8 11 -4q9 -1 7 7`
+const { wall, roof, line, fine, smoke } = PARTS
 
 const TERRACED: Glyph = [
 	wall(box({ x: 22, top: 56, w: 56, base: 90 })),
@@ -112,6 +109,7 @@ const GLYPHS: EraDrawings = {
 	windmill: GASHOLDER,
 	watermill: GREAT_WORKS,
 	lighthouse: LIGHTHOUSE,
+	shipyard: SHIPYARD_GLYPHS.industrial,
 	ship: STEAMSHIP,
 	skiff: STEAM_LAUNCH,
 }

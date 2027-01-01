@@ -1,6 +1,7 @@
 import { BLOCKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks"
 import type { Yard } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks/types"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
+import { CIVIC } from "@/ui/genesis/renderer/settlement-sprawl/layout/civic"
 import type {
 	ApproachParams,
 	CrownParams,
@@ -42,6 +43,8 @@ const STALLS: readonly TownPoint[] = [
 ]
 /** Ground between a large building and an inner wall, which would hide its foot. */
 const WALL_ROOM = 0.35
+/** How far up the view the town wall reaches from its foot. */
+const WALL_RISE = 0.35
 const MARKET_EDGE = 0.55
 /** A wonder is never drawn smaller than this. */
 const WONDER_SIZE = { least: 1.7, most: 2.1 }
@@ -71,6 +74,8 @@ function seat({ plan, yards, out }: SeatParams): Seat {
 				CIRCUIT.depth({ outline, point: at }) * 0.9,
 				// Its walls rise up the view, over whatever edge lies beyond.
 				CIRCUIT.depth({ outline, point: [at[0], at[1] + RISE] }) * 0.9,
+				// A wall on the near side stands in front of whatever is close behind it.
+				CIRCUIT.depth({ outline, point: [at[0], at[1] - WALL_RISE] }) * 0.9,
 				PLANE.distance({ point: at, path: plan.innerWall }) - WALL_ROOM,
 				...[...plan.streets, ...plan.barriers].map((path) =>
 					PLANE.distance({ point: at, path }),
@@ -296,6 +301,15 @@ function build(plan: Plan): Yard[] {
 				least: LEAST_SIZE,
 			}),
 		)
+	const shipyard = CIVIC.launch({ plan, yards })
+	if (shipyard) yards.push(yardOf(shipyard))
+	let wanted = CIVIC.allowed(plan)
+	for (const choice of CIVIC.choose(plan)) {
+		if (wanted < 1) break
+		const taken = stand({ plan, yards, least: LEAST_SIZE, ...choice })
+		if (taken.length) wanted--
+		yards.push(...taken)
+	}
 	return yards
 }
 
