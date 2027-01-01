@@ -26,7 +26,6 @@ export type HouseKind =
 	| DowntownKind
 	| CivicKind
 	| CampKind
-	| WarKind
 
 /** Public buildings and grounds that only some cities have. */
 export type CivicKind =
@@ -35,9 +34,6 @@ export type CivicKind =
 	| "university"
 	| "park"
 	| "shipyard"
-
-/** What war leaves over a place, besides ruins. */
-export type WarKind = "plume"
 
 /** What an army pitches where it waits. */
 export type CampKind =

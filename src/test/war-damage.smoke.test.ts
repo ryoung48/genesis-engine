@@ -34,10 +34,10 @@ const gutted = (stage: "burning" | "mending") =>
 		houses,
 		ways: [],
 		seed: 1,
-	}).houses.filter(({ kind }) => kind !== "gable" && kind !== "plume")
+	}).houses.filter(({ kind }) => kind !== "gable")
 
 describe("war damage", () => {
-	it("smokes, is mended and then forgotten", () => {
+	it("burns, is mended and then forgotten", () => {
 		expect(at(9).size).toBe(0)
 		expect(at(10.5).get(3)).toEqual({ harm: 2, stage: "burning" })
 		expect(at(10.5).get(5)).toEqual({ harm: 1, stage: "burning" })

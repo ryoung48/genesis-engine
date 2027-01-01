@@ -177,7 +177,6 @@ export function createSettlementsController(
 	function scarTowns() {
 		for (const group of [ctx.globeSettlements, ctx.mapSettlements]) {
 			if (!group || !ctx.parchmentVisible) continue
-			SETTLEMENT_ICONS.scar({ group, damage: ctx.warDamage })
 			for (const child of group.children) child.userData.scar?.()
 		}
 		deps.requestRender()

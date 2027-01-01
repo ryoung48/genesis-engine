@@ -318,8 +318,7 @@ function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
 		teeth: 0,
 		side,
 		outlying: house.outlying,
-		// Smoke rises over the roofs around it.
-		layer: house.kind === "plume" ? STANDING_LAYER + 1 : STANDING_LAYER,
+		layer: STANDING_LAYER,
 		nearer: TOWERS.has(house.kind) ? 0.3 : 0,
 	}))
 	for (const { kind, from, to, outlying, start, craft } of sprawl.ways)

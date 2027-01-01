@@ -10,7 +10,6 @@ import type {
 	WreckParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/damage/types"
 import type {
-	House,
 	HouseKind,
 	Spot,
 	Way,
@@ -34,8 +33,6 @@ const STUB = 0.7
 /** Room between heaps of fallen stone along a breach, in house widths. */
 const HEAP = 0.6
 const TOWERS: ReadonlySet<HouseKind> = new Set(["turret", "spire"])
-/** Smoke columns over one place, by harm. */
-const PLUMES = { 1: 2, 2: 4, 3: 7 } as const
 
 const HOUSES: readonly HouseKind[] = ["hollow", "sagged", "hollow", "rubble"]
 const GREAT: ReadonlySet<HouseKind> = new Set([
@@ -154,7 +151,6 @@ function wreck({ damage, houses, ways, seed }: WreckParams): Wreckage {
 	const roll = (channel: number, salt: number) =>
 		HASH.unit({ seed: SEED + seed, channel, salt })
 	const burning = damage.stage === "burning"
-	const burnt: House[] = []
 	const standing = houses.map((house, k) => {
 		if (!BURNABLE.has(house.kind)) return house
 		const share = SHARE[damage.harm][house.outlying ? "outskirts" : "town"]
@@ -162,12 +158,10 @@ function wreck({ damage, houses, ways, seed }: WreckParams): Wreckage {
 		if (luck >= share) return house
 		if (!burning && luck >= LEFT * share)
 			return roll(3, k) < 0.12 ? { ...house, kind: "scaffold" as const } : house
-		const ruin = {
+		return {
 			...house,
 			kind: ruinOf({ kind: house.kind, roll: roll(2, k) }),
 		}
-		burnt.push(ruin)
-		return ruin
 	})
 
 	const ramparts = breach({
@@ -185,27 +179,7 @@ function wreck({ damage, houses, ways, seed }: WreckParams): Wreckage {
 			: house,
 	)
 
-	// Spread over the whole of what burnt, rather than in the order it was built.
-	const smoke = burning
-		? burnt
-				.map((house, k) => ({ house, luck: roll(5, k) }))
-				.filter(({ house }) => house.kind !== "fallow" && house.kind !== "snag")
-				.sort((a, b) => a.luck - b.luck)
-				.slice(0, PLUMES[damage.harm])
-				.map(({ house }) => house)
-		: []
-	return {
-		houses: [
-			...upright,
-			...ramparts.rubble,
-			...smoke.map((house, k) => ({
-				...house,
-				kind: "plume" as const,
-				size: 1.6 + 0.9 * roll(6, k),
-			})),
-		],
-		ways: ramparts.ways,
-	}
+	return { houses: [...upright, ...ramparts.rubble], ways: ramparts.ways }
 }
 
 /** Tells one state of damage from another. */

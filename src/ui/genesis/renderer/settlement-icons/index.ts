@@ -11,7 +11,6 @@ import type {
 	IconLook,
 	Layer,
 	RankParams,
-	ScarIconsParams,
 	TownRank,
 } from "@/ui/genesis/renderer/settlement-icons/types"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
@@ -58,10 +57,6 @@ const DETAILS: Record<TownRank, string> = {
 /** A low wall with a tower at each end, in front of the buildings, its gate behind the circle. */
 const WALL =
 	"M6 80L6 56L18 56L18 66L26 66L26 62L32 62L32 66L40 66L40 62L46 62L46 66L54 66L54 62L60 62L60 66L68 66L68 62L74 62L74 66L82 66L82 56L94 56L94 80Z"
-/** Thin smoke trailing up from a place that was lately attacked. */
-const SMOKE =
-	"M66 62C60 50 74 45 68 34C63 23 74 10 95 7C81 13 73 20 76 29C83 41 69 47 73 55C76 59 72 61 70 63Z"
-const SMOKE_CURLS = "M76 55C85 48 79 40 88 34M63 44C56 37 64 30 59 22"
 const CIRCLE = "M50 76a8 8 0 1 1 -0.1 0Z"
 
 /** Size of a style's mark where an era's buildings rise behind it. */
@@ -160,18 +155,11 @@ function draw({ size, ...look }: DrawIconParams): HTMLCanvasElement {
 		context.fillStyle = style.ink
 		PEN.fill({ ...pen, path: "M50 80.5a3.5 3.5 0 1 1 -0.1 0Z" })
 	}
-	if (look.smoking) {
-		context.setTransform(size / UNITS, 0, 0, size / UNITS, 0, 0)
-		context.fillStyle = style.paper
-		context.fill(new Path2D(SMOKE))
-		PEN.stroke({ ...pen, width: width * 0.6, path: SMOKE })
-		PEN.stroke({ ...pen, width: width * 0.45, path: SMOKE_CURLS })
-	}
 	return canvas
 }
 
 function texture(look: IconLook): THREE.CanvasTexture {
-	const id = `${look.style}:${look.rank}:${look.walled}:${look.variant}:${look.era}:${look.smoking}`
+	const id = `${look.style}:${look.rank}:${look.walled}:${look.variant}:${look.era}`
 	const known = textures.get(id)
 	if (known) return known
 	const levels = style.sizesPx.map((size) => draw({ ...look, size }))
@@ -228,16 +216,13 @@ function apply({ group, techLevel, styles }: ApplySettlementIconsParams): void {
 		marker.userData.iconScale = style.scale[rank]
 		marker.userData.iconRise = RISE
 		marker.userData.sprawlRadius = SPRAWL_LAYOUT.radius({ population })
-		const drawnAs: IconLook = {
+		material.map = texture({
 			style: look,
 			rank,
 			walled,
 			variant: index % style.variants,
 			era,
-			smoking: false,
-		}
-		marker.userData.iconLook = drawnAs
-		material.map = texture(drawnAs)
+		})
 		addPaper(material)
 		if (marker instanceof THREE.Mesh) {
 			const size = 2 * marker.userData.baseRadius
@@ -253,20 +238,4 @@ function apply({ group, techLevel, styles }: ApplySettlementIconsParams): void {
 	}
 }
 
-/** Puts smoke over the marks of places that are still burning. */
-function scar({ group, damage }: ScarIconsParams): void {
-	for (const marker of group.children) {
-		const { iconLook, province } = marker.userData
-		if (!iconLook) continue
-		const { material } = marker as THREE.Sprite
-		const map = texture({
-			...iconLook,
-			smoking: damage.get(province)?.stage === "burning",
-		})
-		if (material.map === map) continue
-		material.map = map
-		material.needsUpdate = true
-	}
-}
-
-export const SETTLEMENT_ICONS = { apply, scar }
+export const SETTLEMENT_ICONS = { apply }
