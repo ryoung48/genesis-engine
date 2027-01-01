@@ -2,7 +2,6 @@ import type {
 	ArcParams,
 	DigParams,
 	MouthParams,
-	ReachOutParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/canals/types"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
@@ -24,8 +23,6 @@ const LINKS = [0.22, 0.5, 0.78]
 const LINK_ROOM = 4
 /** A canal runs on into open water by this much, so that its mouth is open. */
 const MOUTH = 0.08
-const FARTHEST_MOUTH = 1.8
-const WALL_ROOM = 0.22
 /** Share of the waterfront, at each end, that a ring may come out on. */
 const FRONT_SHARE = 0.36
 /** Half the length of a footbridge, and the least space between two. */
@@ -47,24 +44,6 @@ function dig({ plan, path }: DigParams): void {
 				PLANE.distance({ point: end, path: plan.ways[k].path }) < MOUTH_ROOM
 			)
 				plan.ways.splice(k, 1)
-}
-
-/** Takes a canal on to the open water ahead of it, or to the town's wall when there is none. */
-function reachOut({ plan, from, heading }: ReachOutParams): TownPoint {
-	for (let length = 0; length < FARTHEST_MOUTH; length += 0.1) {
-		const at = PLANE.step({ from, heading, length })
-		if (plan.site.probe(at) === null)
-			return PLANE.step({ from, heading, length: length + MOUTH })
-	}
-	// Inland it ends under the wall.
-	return PLANE.step({
-		from,
-		heading,
-		length: Math.max(
-			0,
-			CIRCUIT.depth({ outline: plan.outline, point: from }) - WALL_ROOM,
-		),
-	})
 }
 
 /** The way from the end of a ring round to the waterfront, or straight out to it. */
@@ -143,18 +122,6 @@ function ring(plan: Plan): boolean {
 	return true
 }
 
-/** Digs a canal where a planned town would have a lesser street. */
-function straight({ plan, path: [from, to] }: DigParams): void {
-	const heading = PLANE.heading([from, to])
-	dig({
-		plan,
-		path: [
-			reachOut({ plan, from, heading: [-heading[0], -heading[1]] }),
-			reachOut({ plan, from: to, heading }),
-		],
-	})
-}
-
 /** Carries every street over the canals it meets. */
 function span(plan: Plan): void {
 	const canals = plan.ways.filter(({ kind }) => kind === "canal")
@@ -184,4 +151,4 @@ function span(plan: Plan): void {
 		}
 }
 
-export const CANALS = { ring, straight, span }
+export const CANALS = { ring, span }

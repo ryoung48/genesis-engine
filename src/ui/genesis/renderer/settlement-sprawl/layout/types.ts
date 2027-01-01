@@ -6,7 +6,6 @@ import type {
 import type { Entry } from "@/ui/genesis/renderer/settlement-sprawl/layout/entries/types"
 import type { Form } from "@/ui/genesis/renderer/settlement-sprawl/layout/form/types"
 import type { Hill } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill/types"
-import type { Lattice } from "@/ui/genesis/renderer/settlement-sprawl/layout/lanes/types"
 import type {
 	TownPath,
 	TownPoint,
@@ -69,7 +68,7 @@ export type LandKind =
 
 export type WayKind =
 	| "street"
-	/** A lesser street of a planned town. */
+	/** A lesser street, along a terrace. */
 	| "lane"
 	/** Steps up to a citadel. */
 	| "steps"
@@ -216,7 +215,6 @@ export interface Plan {
 	quarters: Outline[]
 	form: Form
 	hill: Hill | null
-	lattice: Lattice | null
 	/** Where the streets meet. */
 	market: TownPoint
 	/** Radius of the town before water reshapes it, in house widths. */

@@ -1,18 +1,9 @@
-import type {
-	TownPath,
-	TownPoint,
-} from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
+import type { TownPath } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type { Plan } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 
 export interface DigParams {
 	plan: Plan
 	path: TownPath
-}
-
-export interface ReachOutParams {
-	plan: Plan
-	from: TownPoint
-	heading: TownPoint
 }
 
 export interface ArcParams {

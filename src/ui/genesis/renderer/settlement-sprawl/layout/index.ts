@@ -11,7 +11,6 @@ import { FORM } from "@/ui/genesis/renderer/settlement-sprawl/layout/form"
 import type { Form } from "@/ui/genesis/renderer/settlement-sprawl/layout/form/types"
 import { HILL } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill"
 import { LANDMARKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/landmarks"
-import { LANES } from "@/ui/genesis/renderer/settlement-sprawl/layout/lanes"
 import { MONUMENTS } from "@/ui/genesis/renderer/settlement-sprawl/layout/monuments"
 import { MOUNTAIN } from "@/ui/genesis/renderer/settlement-sprawl/layout/mountain"
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
@@ -62,8 +61,6 @@ const SOUTH = (SITE.rays * 3) / 4
 const SECOND_GATE_FROM = 3.6
 const INNER_SIDES = 9
 const HALVES_APART = 0.4
-/** Ground that a planned town needs between its inner and outer walls. */
-const INNER_ROOM = 1.1
 /** A gate in a side of wall as steep as this up the view has no towers beside it. */
 const STEEP = 0.35
 const NAME_WIDTH = 5.4
@@ -97,7 +94,7 @@ function addStreet({ plan, from, heading }: ApproachParams): void {
 	const path = PLANE.bend({
 		from,
 		to: [from[0] + heading[0], from[1] + heading[1]],
-		bow: plan.lattice ? 0 : 0.3 * (plan.roll() - 0.5),
+		bow: 0.3 * (plan.roll() - 0.5),
 	})
 	plan.streets.push(path)
 	// Open towns are strung along the road itself.
@@ -134,41 +131,17 @@ function join({ plan, entry, at, skip }: JoinParams): void {
 
 /** Raises the land side of a town, or only leaves openings in it where the town has no wall. */
 function enclose({ plan, run, entries }: RunEntriesParams): void {
-	const { outline, town, roll, radius, form } = plan
+	const { outline, town, roll, radius } = plan
 	const spare = run.closed
 		? SOUTH
 		: run.rays[Math.floor(run.rays.length * (0.35 + 0.3 * roll()))]
-	const turn = FORM.turnOf(form)
-	const sideways =
-		turn === null
-			? []
-			: [0, 1, 2, 3]
-					.map(
-						(side) => (turn + (side * SITE.rays) / 4 + SITE.rays) % SITE.rays,
-					)
-					.filter((ray) => run.rays.includes(ray))
-	const rays = sideways.length
-		? sideways
-		: entries.length
-			? entries.map(({ ray }) => ray)
-			: [spare]
-	if (
-		turn === null &&
-		run.closed &&
-		entries.length === 1 &&
-		radius > SECOND_GATE_FROM
-	)
+	const rays = entries.length ? entries.map(({ ray }) => ray) : [spare]
+	if (run.closed && entries.length === 1 && radius > SECOND_GATE_FROM)
 		rays.push((rays[0] + SITE.rays / 2) % SITE.rays)
 	const sides = CIRCUIT.corners({
 		outline,
 		run: CIRCUIT.unwind({ run, rays }),
 		wanted: rays.map((ray) => CIRCUIT.edge({ outline, ray })),
-		pins:
-			turn === null
-				? []
-				: CIRCUIT.squareCorners(turn)
-						.filter((ray) => run.rays.includes(ray))
-						.map((ray) => CIRCUIT.edge({ outline, ray })),
 		roll,
 	})
 	if (town.walled) CIRCUIT.settle({ outline, sides })
@@ -272,30 +245,9 @@ function embank({ plan, run, entries, toward }: EmbankParams): Crossing | null {
 	return bridge
 }
 
-/** Corners of an older wall at a share of the way out, or none where a planned town has no room for one. */
+/** Corners of an older wall at a share of the way out. */
 function innerCorners({ plan, share }: InnerCornersParams): TownPoint[] {
-	const { site, outline, roll, lattice } = plan
-	if (lattice) {
-		const ring: TownPoint[] = [
-			[-1, -1],
-			[1, -1],
-			[1, 1],
-			[-1, 1],
-		]
-		const corners = ring.flatMap(([a, b], k) => {
-			const [nextA, nextB] = ring[(k + 1) % 4]
-			return [0, 1, 2].map((third) =>
-				lattice.at([
-					a + ((nextA - a) * third) / 3,
-					b + ((nextB - b) * third) / 3,
-				]),
-			)
-		})
-		const roomy = corners.every(
-			(point) => CIRCUIT.depth({ outline, point }) > INNER_ROOM,
-		)
-		return roomy ? corners : []
-	}
+	const { site, outline, roll } = plan
 	const spun = Math.floor(roll() * SITE.rays)
 	return Array.from({ length: INNER_SIDES }, (_, k) => {
 		const ray =
@@ -313,7 +265,6 @@ function innerCorners({ plan, share }: InnerCornersParams): TownPoint[] {
 function addInnerWall(plan: Plan): void {
 	const { streets, roll } = plan
 	const corners = innerCorners({ plan, share: 0.48 + 0.08 * roll() })
-	if (!corners.length) return
 	corners.push(corners[0])
 	plan.innerWall = corners
 	for (let side = 1; side < corners.length; side++) {
@@ -519,7 +470,6 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 			site,
 			radius,
 			pulls,
-			turn: FORM.turnOf(form),
 			roll,
 		})
 		shared.quarters.push(outline)
@@ -533,7 +483,6 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 			streets: [],
 			innerWall: [],
 			hill: null,
-			lattice: null,
 			market: site.centre,
 		}
 	}
@@ -569,12 +518,9 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 		plan.market = plan.hill.foot
 		plan.barriers.push(...HILL.barriers(plan.hill))
 	}
-	const turn = FORM.turnOf(form)
-	if (turn !== null) plan.lattice = LANES.lattice({ plan, turn })
 	const bridge = surround({ plan, toward: far && far.site.centre })
 	// After the jetties, which make way for the mouths of canals.
-	LANES.pave(plan)
-	if (form.kind === "canal" && turn === null && !CANALS.ring(plan)) return null
+	if (form.kind === "canal" && !CANALS.ring(plan)) return null
 	if (far) {
 		if (!bridge) return null
 		settleFar({ plan: far, landing: bridge.to })

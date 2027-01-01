@@ -49,13 +49,10 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   - *Twin:* a river narrow enough to bridge has room on its far bank. Each bank
     has its own outline (`Plan.quarters`), walls, market and roads, and one
     bridge joins them. Six in ten such towns are twins.
-  - *Grid:* planned towns have a square wall, a gate in each side and even
-    blocks (`layout/lanes`). Styles differ in how often they plan, from 85% of
-    pagoda towns to none of five styles.
   - *Canal:* low-lying towns on the water may dig canals, most often in the
     stilted, pagoda and japanese styles (`layout/canals`). They ring the market
-    from one end of the waterfront to the other, or take the place of two
-    streets in a planned town. Footbridges carry the streets over them.
+    from one end of the waterfront to the other, with footbridges for the
+    streets.
   - *Mountainside:* where the ground rises steadily toward the top of the view,
     the town climbs it in terraces joined by stairs, up to a citadel under a
     rock face (`layout/mountain`). The rock guards the back, so the wall stops

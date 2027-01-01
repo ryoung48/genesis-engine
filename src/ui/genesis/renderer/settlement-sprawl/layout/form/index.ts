@@ -44,31 +44,9 @@ const CANALS: Partial<Record<SettlementStyle, number>> = {
 /** Radius from which a town climbs a mountainside, how steadily the ground must rise there, and the share of such towns that do. */
 const MOUNTAIN_FROM = 3.1
 const STEEP = 0.034
-/** Ground too steep for the straight streets of a planned town. */
-const SHEER = 0.09
 const CLIMBS = 0.9
 /** Least that the way uphill must point up the view, so that the mountain stands behind the town. */
 const BEHIND = 0.25
-/** Chance that a town of each style was laid out to a plan. */
-const PLANNED: Record<SettlementStyle, number> = {
-	pagoda: 0.85,
-	japanese: 0.65,
-	pyramid: 0.6,
-	mediterranean: 0.45,
-	indic: 0.4,
-	yurt: 0.3,
-	mudbrick: 0.3,
-	stilted: 0.25,
-	domed: 0.15,
-	gabled: 0.15,
-	onion: 0.1,
-	tibetan: 0,
-	thatched: 0,
-	lodge: 0,
-	norse: 0,
-	polynesian: 0,
-}
-
 /** The place near the town that water closes in the most while leaving room to build. */
 function loopOf({ probe, radius }: FormParams): TownPoint | null {
 	const farthest = LOOP_REACH * radius
@@ -222,20 +200,14 @@ function choose(params: FormParams): Form {
 	const chance = (salt: number) =>
 		HASH.unit({ seed: town.seed, channel: CHANNEL, salt })
 	if (radius < SHAPED_FROM) return { kind: "round" }
-	const planned: Extract<Form, { kind: "grid" }> | null =
-		chance(1) < PLANNED[town.style]
-			? { kind: "grid", turn: Math.round(4 * (chance(2) - 0.5)) }
-			: null
-	const canal: Form = { kind: "canal", turn: planned?.turn ?? null }
+	const canal: Form = { kind: "canal" }
 	if (famed === "canal" && open("canal")) return canal
 	if (radius > MOUNTAIN_FROM && open("mountain")) {
 		const [across, up] = uphill(params)
 		const steep = Math.hypot(across, up)
 		if (
 			famed === "mountain" ||
-			(steep > (planned ? SHEER : STEEP) &&
-				up / steep > BEHIND &&
-				chance(4) < CLIMBS)
+			(steep > STEEP && up / steep > BEHIND && chance(4) < CLIMBS)
 		)
 			return { kind: "mountain", lean: across / (steep || 1) }
 	}
@@ -254,7 +226,6 @@ function choose(params: FormParams): Form {
 				: null
 		if (far) return { kind: "twin", far }
 	}
-	if (planned) return planned
 	if (
 		open("hill") &&
 		radius > HILL_FROM &&
@@ -265,8 +236,4 @@ function choose(params: FormParams): Form {
 	return { kind: "round" }
 }
 
-/** Rays that the square wall of a planned town is turned by, or null for a town that grew. */
-const turnOf = (form: Form): number | null =>
-	form.kind === "grid" || form.kind === "canal" ? form.turn : null
-
-export const FORM = { choose, turnOf, halves: HALVES }
+export const FORM = { choose, halves: HALVES }

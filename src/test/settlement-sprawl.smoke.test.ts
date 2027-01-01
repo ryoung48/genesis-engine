@@ -220,17 +220,6 @@ function shaped({ form, ground, style }: ShapedParams): TownLayout {
 	throw new Error(`no ${form} town`)
 }
 
-it("lays out planned towns on even streets inside a square wall", () => {
-	const laid = shaped({ form: "grid", ground: land, style: "pagoda" })
-	expect(ways(laid, "lane").length).toBeGreaterThan(3)
-	// Every side runs across or up the view, give or take the turn of the plan.
-	for (const { from, to } of ways(laid, "wall", "farWall")) {
-		const run = [to.at[1] - from.at[1], to.at[2] - from.at[2]].map(Math.abs)
-		expect(Math.min(...run) / Math.max(...run)).toBeLessThan(0.3)
-	}
-	expect(laid.houses.length).toBeGreaterThan(40)
-})
-
 it("builds both banks of a river, with a bridge between them", () => {
 	const laid = shaped({ form: "twin", ground: river, style: "gabled" })
 	expect(ways(laid, "bridge").length).toBeGreaterThan(0)
@@ -295,8 +284,6 @@ it("digs canals in from the water, with a footbridge wherever a street meets one
 		)
 		expect(nearest).toBeGreaterThan(0.05 * HOUSE)
 	}
-	const planned = shaped({ form: "canal", ground: sea, style: "pagoda" })
-	expect(ways(planned, "canal").length).toBeGreaterThan(0)
 	expect(
 		SPRAWL_LAYOUT.layout({
 			town: { ...large, famed: "canal" },
