@@ -330,6 +330,7 @@ function sideArmy({
 		warId: war.id,
 		nation,
 		side,
+		home: capital,
 		state: stand.aboard ? "sailing" : "resting",
 		role: "none",
 		position: place(stand),
