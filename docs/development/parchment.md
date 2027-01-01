@@ -36,6 +36,17 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   Four styles (pueblo, desert tower house, Andean and arctic) keep all
   their town drawings together in `glyphs/harsh-lands`.
   Drawings are added to the shared picture when a town first needs them.
+- **Eras** (`glyphs/eras`): the world's tech level picks what towns build: stone
+  (below 1), ancient (1 to 3), the culture's own drawings (3 to 5.4), industrial
+  (5.4 to 6.5) and modern (from 6.5). An era replaces only the kinds it draws, so
+  old churches and castles stand on in later cities. Ancient towns have houses in
+  place of windmills. Seen from far away,
+  ancient towns are temples, and industrial and modern ones keep their style's
+  mark with chimneys or tower blocks behind it (`settlement-icons/eras`). The sea
+  routes carry galleys, steamers or container ships in those eras
+  (`merchant-ships/glyphs/eras`); river barges are the same in every era.
+- **Downtown** (`SPRAWL_DOWNTOWN`): in the modern era the houses nearest the
+  middle of a city give way to skyscrapers, more for a larger city, up to 40.
 - **Walls** (`uiParchment.walls`): towns of 12,000 people and capitals of 5,000
   have them, until the world's leaders reach tech level 5.4. The mark gains a
   low wall, and the houses a ring of wall with towers and gates. A ring that

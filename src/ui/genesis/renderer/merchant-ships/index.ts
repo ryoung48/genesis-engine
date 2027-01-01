@@ -3,9 +3,12 @@ import { uiParchment } from "@/ui/components/tokens"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
 import { SHIP_PLACEMENT } from "@/ui/genesis/renderer/merchant-ships/placement"
-import type { Ship } from "@/ui/genesis/renderer/merchant-ships/placement/types"
 import { MERCHANT_SHEET } from "@/ui/genesis/renderer/merchant-ships/sheet"
-import type { CreateShipsParams } from "@/ui/genesis/renderer/merchant-ships/types"
+import type {
+	CreateShipsParams,
+	ShipGeometryParams,
+} from "@/ui/genesis/renderer/merchant-ships/types"
+import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { TOWN_CLEARINGS } from "@/ui/genesis/renderer/town-clearings"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
@@ -57,7 +60,10 @@ void main() {
 	#include <colorspace_fragment>
 }`
 
-function geometryOf(ships: readonly Ship[]): THREE.InstancedBufferGeometry {
+function geometryOf({
+	ships,
+	era,
+}: ShipGeometryParams): THREE.InstancedBufferGeometry {
 	const geometry = new THREE.InstancedBufferGeometry()
 	geometry.setAttribute(
 		"position",
@@ -79,7 +85,7 @@ function geometryOf(ships: readonly Ship[]): THREE.InstancedBufferGeometry {
 		new THREE.InstancedBufferAttribute(
 			Float32Array.from(
 				ships.flatMap(({ style, back, apart }) => [
-					MERCHANT_SHEET.tileOf(style),
+					MERCHANT_SHEET.tileOf({ style, era }),
 					back ? -1 : 1,
 					apart,
 				]),
@@ -95,6 +101,7 @@ function geometryOf(ships: readonly Ship[]): THREE.InstancedBufferGeometry {
 function create({
 	renderer,
 	clearings,
+	techLevel,
 	...placing
 }: CreateShipsParams): THREE.LOD {
 	const globe = placing.view.kind === "globe"
@@ -119,7 +126,10 @@ function create({
 	/** Waits until the view is on show, since the globe and the map are seldom both needed. */
 	function launch() {
 		const mesh = new THREE.Mesh(
-			geometryOf(SHIP_PLACEMENT.place(placing)),
+			geometryOf({
+				ships: SHIP_PLACEMENT.place(placing),
+				era: ERA_GLYPHS.of({ techLevel }),
+			}),
 			material,
 		)
 		mesh.frustumCulled = false

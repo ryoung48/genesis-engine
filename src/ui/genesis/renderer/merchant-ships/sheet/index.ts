@@ -2,12 +2,16 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { MERCHANT_GLYPHS } from "@/ui/genesis/renderer/merchant-ships/glyphs"
+import { ERA_SHIPS } from "@/ui/genesis/renderer/merchant-ships/glyphs/eras"
 import type {
 	DrawShipParams,
+	ShipName,
+	ShipParams,
 	ShipSheet,
 } from "@/ui/genesis/renderer/merchant-ships/sheet/types"
+import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
+import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
-import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 const style = uiParchment.merchantShips
 const { ink, paper, roof } = uiParchment.sprawl
@@ -21,7 +25,11 @@ const MARGIN = 3
 const FITTED = 0.95
 
 const { ships, sea } = MERCHANT_GLYPHS
-const LOOKS = Object.keys(ships) as SettlementStyle[]
+const DRAWINGS: Record<ShipName, Glyph> = { ...ships, ...ERA_SHIPS.ships }
+const LOOKS = Object.keys(DRAWINGS) as ShipName[]
+const OF_ERA: Partial<Record<Era, ShipName>> = Object.fromEntries(
+	Object.keys(ERA_SHIPS.ships).map((era) => [era, era]),
+)
 const TILE_OF = new Map(LOOKS.map((look, tile) => [look, tile]))
 const ROWS = Math.ceil(LOOKS.length / COLUMNS)
 
@@ -42,7 +50,7 @@ function draw({ context, look, tilePx }: DrawShipParams): void {
 	context.translate(UNITS / 2, UNITS / 2)
 	context.scale(FITTED, FITTED)
 	context.translate(-UNITS / 2, -UNITS / 2)
-	for (const { path, fill, width } of [sea, ...ships[look]]) {
+	for (const { path, fill, width } of [sea, ...DRAWINGS[look]]) {
 		// Small drawings leave out the finest lines, which would only blur.
 		if (fill === "none" && width < style.leastShare * thinnest) continue
 		if (fill !== "none") {
@@ -61,7 +69,7 @@ function draw({ context, look, tilePx }: DrawShipParams): void {
 }
 
 let sheet: ShipSheet | undefined
-const drawn = new Set<SettlementStyle>()
+const drawn = new Set<ShipName>()
 
 /** One picture of every ship, drawn again for each size so that its lines stay crisp. It fills up as ships of new styles set sail. */
 function create(): ShipSheet {
@@ -90,7 +98,8 @@ function picture(): THREE.CanvasTexture {
 }
 
 /** Place of a ship's drawing in the picture, counted along the rows from the top. */
-function tileOf(look: SettlementStyle): number {
+function tileOf({ style: own, era }: ShipParams): number {
+	const look = OF_ERA[era] ?? own
 	sheet ??= create()
 	if (!drawn.has(look)) {
 		drawn.add(look)

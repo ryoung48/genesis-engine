@@ -2,6 +2,7 @@ import type * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
+import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type {
 	House,
@@ -28,6 +29,8 @@ export interface AddSprawlParams {
 	renderer: THREE.WebGLRenderer
 	/** Read when the houses are first built, which is later than this call. */
 	ground: () => SprawlGround
+	/** The world's tech level, which decides what its towns build. */
+	techLevel: number
 	requestRender: () => void
 }
 
@@ -35,6 +38,7 @@ export type Place = readonly [number, number, number]
 
 export interface PlacedHouse extends House {
 	position: Place
+	era: Era
 	style: SettlementStyle
 }
 
@@ -81,6 +85,7 @@ export interface KnownGroundParams {
 export interface SprawlBuilderParams {
 	group: THREE.Group
 	view: SprawlView
+	techLevel: number
 	ground: SprawlGround
 }
 
