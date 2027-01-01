@@ -77,6 +77,10 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 	"ringMound",
 	"alignment",
 	"shipStones",
+	"shell",
+	"stepRuin",
+	"colonnade",
+	"brokenArch",
 ])
 const withPen = ({ glyph, pen }: PenParams): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * pen }))

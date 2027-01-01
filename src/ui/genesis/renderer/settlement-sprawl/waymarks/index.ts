@@ -57,7 +57,11 @@ const THEMES: Record<
 	fishery: { apart: 22, from: 4.5, to: REACH, share: 0.7 },
 	loggers: { apart: 30, from: 7, to: REACH, share: 0.7 },
 	village: { apart: 20, from: 6.5, to: REACH, share: 0.75 },
+	ruins: { apart: 150, from: 14, to: REACH, share: 0.35 },
+	deserted: { apart: 90, from: 10, to: REACH, share: 0.35 },
 }
+/** Rare things choose their places before the rest, or nothing would be left for them. */
+const RARE: ReadonlySet<WaymarkTheme> = new Set(["ruins", "deserted"])
 const FILLING: ReadonlySet<WaymarkTheme> = new Set([
 	"fishery",
 	"loggers",
@@ -233,7 +237,12 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 		isMarch,
 		roadside: new Set(chartered.flatMap(({ regions }) => regions)),
 	})
-	LAND_THEMES.forEach((theme, salt) => {
+	const byTurn = [
+		...LAND_THEMES.filter((theme) => RARE.has(theme)),
+		...LAND_THEMES.filter((theme) => !RARE.has(theme)),
+	]
+	for (const theme of byTurn) {
+		const salt = LAND_THEMES.indexOf(theme)
 		const { from, to, share } = THEMES[theme]
 		const shore = SHORE[theme]
 		const same = taken.get(theme)!
@@ -274,7 +283,7 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 		}
 		// Ore lies where it lies, but everything else gives way to the roads.
 		if (theme === "mine") chartered.forEach(addInns)
-	})
+	}
 	return found
 }
 

@@ -643,6 +643,138 @@ const LOGGERS = [
 		],
 	}),
 ]
+/** Cities that fell long ago. */
+const RUINS = [
+	/** Temples and halls around what was once a square. */
+	scene({
+		width: 4.4,
+		height: 2.6,
+		props: [
+			["shell", 1.35, -0.5, 1.7],
+			["colonnade", 1.2, 0.95, 1.6],
+			["hollow", 0.72, -1.7, 1.35],
+			["brokenArch", 1, -1.35, 0.7],
+			["rubble", 0.55, 0.1, 0.95],
+			["colonnade", 0.95, 1.55, 0.75],
+			["hollow", 0.7, -1.75, 0.1],
+			["drums", 0.62, -0.55, 0.25],
+			["shell", 0.95, 0.5, 0.2],
+			["rubble", 0.5, 1.6, 0.05],
+		],
+	}),
+	/** A city inside what is left of its walls. */
+	scene({
+		width: 4.4,
+		height: 3,
+		props: [
+			["brokenWall", 0.95, -1.35, 2.15],
+			["ruin", 0.8, -0.4, 2.35],
+			["brokenWall", 0.95, 0.6, 2.25],
+			["brokenWall", 0.9, 1.55, 1.75],
+			["ruin", 0.8, -1.85, 1.35],
+			["shell", 1.2, 0.2, 1.35],
+			["hollow", 0.7, -0.9, 1.5],
+			["hollow", 0.7, 1.1, 1.1],
+			["ruin", 0.8, 1.85, 0.9],
+			["brokenWall", 0.9, -1.7, 0.6],
+			["brokenArch", 0.9, -0.75, 0.65],
+			["rubble", 0.6, 0.25, 0.75],
+			["hollow", 0.72, 0.8, 0.4],
+			["brokenWall", 0.9, 1.45, 0.2],
+			["brokenWall", 0.95, -1, 0.05],
+			["rubble", 0.5, 0.15, 0],
+		],
+	}),
+	/** A great temple among the stumps of lesser ones. */
+	scene({
+		width: 4.2,
+		height: 2.5,
+		props: [
+			["stepRuin", 1.9, -0.15, 1.15],
+			["colonnade", 1, -1.5, 1],
+			["stepRuin", 0.95, 1.5, 1.05],
+			["rubble", 0.6, 0.9, 0.6],
+			["hollow", 0.7, -1.6, 0.15],
+			["drums", 0.62, -0.7, 0.35],
+			["brokenArch", 0.9, 0.2, 0.15],
+			["hollow", 0.7, 1.35, 0.1],
+		],
+	}),
+	/** Walls that the woods have taken back. */
+	scene({
+		width: 4,
+		height: 2.5,
+		props: [
+			["tree", 0.85, -1.1, 1.55],
+			["shell", 1.2, 0, 1.45],
+			["tree", 0.75, 1.15, 1.45],
+			["colonnade", 1, 1.35, 0.75],
+			["hollow", 0.72, -1.45, 0.85],
+			["tree", 0.65, -0.3, 0.75],
+			["brokenArch", 0.95, 0.4, 0.4],
+			["hollow", 0.7, -0.95, 0.1],
+			["tree", 0.75, 1.55, 0.05],
+			["rubble", 0.55, -0.1, 0.02],
+		],
+	}),
+]
+/** Villages whose people have gone. */
+const DESERTED = [
+	scene({
+		width: 3,
+		height: 1.8,
+		props: [
+			["hollow", 0.74, -0.35, 1.2],
+			["sagged", 0.76, 0.5, 1.1],
+			["chimney", 0.7, -1.15, 0.8],
+			["hollow", 0.74, 1.05, 0.55],
+			["well", 0.46, 0, 0.6],
+			["sagged", 0.74, -0.8, 0.15],
+			["brokenFence", 0.6, 0.15, 0],
+			["rubble", 0.45, 0.85, 0.05],
+		],
+	}),
+	scene({
+		width: 3.1,
+		height: 1.8,
+		props: [
+			["fallow", 1.35, 0.6, 1.1],
+			["snag", 0.75, -1.1, 1.05],
+			["sagged", 0.76, -0.4, 0.9],
+			["hollow", 0.74, -1.05, 0.2],
+			["chimney", 0.68, 0.35, 0.4],
+			["brokenFence", 0.65, 1.1, 0.35],
+			["hollow", 0.74, -0.15, 0],
+			["snag", 0.6, 1.15, 0],
+		],
+	}),
+	/** The church still stands when the homes are gone. */
+	scene({
+		width: 2.8,
+		height: 1.7,
+		props: [
+			["shell", 0.9, 0, 0.85],
+			["chimney", 0.65, -0.95, 0.75],
+			["rubble", 0.5, 0.85, 0.85],
+			["hollow", 0.72, -0.75, 0.15],
+			["sagged", 0.74, 0.65, 0.25],
+			["brokenFence", 0.55, -0.05, 0],
+		],
+	}),
+	scene({
+		width: 2.8,
+		height: 1.7,
+		props: [
+			["tree", 0.8, -0.8, 0.95],
+			["hollow", 0.74, 0.05, 0.95],
+			["tree", 0.7, 0.95, 0.85],
+			["sagged", 0.76, -0.6, 0.25],
+			["tree", 0.55, 0.15, 0.4],
+			["hollow", 0.72, 0.75, 0.1],
+			["rubble", 0.45, -0.05, 0],
+		],
+	}),
+]
 const ROUGH_STONES = [
 	scene({
 		width: 1.4,
@@ -759,6 +891,10 @@ function layoutsOf({ theme, style }: ChoiceParams): readonly Scene[] {
 			return LOGGERS
 		case "village":
 			return VILLAGES
+		case "ruins":
+			return RUINS
+		case "deserted":
+			return DESERTED
 		case "stones":
 			return CARVED[style] ?? ROUGH_STONES
 	}
