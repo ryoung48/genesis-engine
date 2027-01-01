@@ -29,11 +29,11 @@ import type {
 	TileParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 import { WAYMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks"
+import { WONDER_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders"
 import type {
 	CivicKind,
 	HarbourKind,
 	HouseKind,
-	MonumentKind,
 	StallKind,
 	WaymarkKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
@@ -107,22 +107,22 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 const withPen = ({ glyph, pen }: PenParams): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * pen }))
 const finer = (glyph: Glyph): Glyph => withPen({ glyph, pen: FINE_PEN })
-/** What stands in a market is drawn smaller than a house, and wonders twice as large. */
-const SMALL = {
-	kinds: new Set<HouseKind>(["stall", "wares", "well"]),
-	pen: 1.25,
-}
-const FINEST_PEN = 0.5
+/** What stands in a market is drawn smaller than a house, and wonders more than twice as large. */
+const SMALL_PEN = 1.25
+const FINEST_PEN = 0.46
 
 const MONUMENTS = Object.fromEntries(
 	Object.entries(MONUMENT_GLYPHS.shared).map(([kind, glyph]) => [
 		kind,
-		withPen({
-			glyph,
-			pen: SMALL.kinds.has(kind as MonumentKind) ? SMALL.pen : FINEST_PEN,
-		}),
+		withPen({ glyph, pen: SMALL_PEN }),
 	]),
 ) as typeof MONUMENT_GLYPHS.shared
+const WONDERS = Object.fromEntries(
+	Object.entries(WONDER_GLYPHS.glyphs).map(([kind, glyph]) => [
+		kind,
+		withPen({ glyph, pen: FINEST_PEN }),
+	]),
+) as typeof WONDER_GLYPHS.glyphs
 const FINER = new Map<Glyph, Glyph>()
 
 /** Gives a drawing the finer pen once, so that all the styles that share it still do. */
@@ -180,6 +180,7 @@ const SHARED = {
 	...CAMP_GLYPHS.shared,
 	...harbourOf("gabled"),
 	...MONUMENTS,
+	...WONDERS,
 	...(Object.fromEntries(
 		Object.entries(DOWNTOWN_GLYPHS.glyphs).map(([kind, glyph]) => [
 			kind,

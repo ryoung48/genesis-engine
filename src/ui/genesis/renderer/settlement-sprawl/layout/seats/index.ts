@@ -13,6 +13,8 @@ import { SITE } from "@/ui/genesis/renderer/settlement-sprawl/layout/site"
 const WALL_ROOM = 0.35
 /** How far up the view the town wall reaches from its foot. */
 const WALL_RISE = 0.35
+/** Open ground before a building, in house widths; a wonder's is deep enough that no house hides its foot. */
+const COURT = { usual: 0.5, wonder: 0.95 }
 const WAYS = 20
 const RISE = 0.35
 
@@ -49,8 +51,8 @@ function find({ plan, yards, out }: SeatParams): Seat {
 }
 
 /** Ground a large building keeps for itself: a court in front, and all that it would hide behind. */
-function yardOf({ foot, size }: GroundsParams): Yard {
-	const [front, back] = [0.5, 0.75 * size]
+function yardOf({ foot, size, court }: GroundsParams): Yard {
+	const [front, back] = [court, 0.75 * size]
 	return {
 		centre: [foot[0], foot[1] + BLOCKS.waist + (back - front) / 2],
 		across: 0.5 * size + 0.32,
@@ -58,4 +60,4 @@ function yardOf({ foot, size }: GroundsParams): Yard {
 	}
 }
 
-export const SEATS = { find, yardOf }
+export const SEATS = { find, yardOf, court: COURT }

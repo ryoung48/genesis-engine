@@ -3,6 +3,9 @@ import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
+import { WONDER_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders"
+import { FABLED_WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/fabled"
+import { INVENTED_WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/invented"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
 	HouseKind,
@@ -10,6 +13,7 @@ import type {
 	TownLayout,
 	TownSite,
 	WayKind,
+	WonderKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { SPRAWL_ROADS } from "@/ui/genesis/renderer/settlement-sprawl/roads"
 import type { PaveParams } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
@@ -333,31 +337,73 @@ it("builds up a mountainside in terraces, with rock in place of a wall behind", 
 	).not.toBe("mountain")
 })
 
-it("gives each wonder to one town at most, and draws it there", () => {
-	const towns = Array.from({ length: 60 }, (_, id) => ({
+it("gives each world a few wonders of its own, far apart", () => {
+	const styles = ["domed", "gabled", "pagoda", "norse", "indic"] as const
+	const towns = Array.from({ length: 200 }, (_, id) => ({
 		id,
-		at: east.points[id],
+		at: VEC3.unit([
+			Math.cos(2.4 * id),
+			Math.sin(2.4 * id),
+			Math.tan(Math.asin((id - 99.5) / 100)),
+		]),
 		population: 1000 * id,
-		style: id % 2 ? ("domed" as const) : ("gabled" as const),
+		style: styles[id % styles.length],
 	}))
-	const given = WONDERS.assign({
-		towns,
-		earth: false,
-		wet: ({ id }) => id % 4 < 2,
-	})
-	expect(given).toEqual(
-		WONDERS.assign({ towns, earth: false, wet: ({ id }) => id % 4 < 2 }),
+	const given = (seed: number) =>
+		WONDERS.assign({
+			towns,
+			earth: false,
+			seed,
+			wet: ({ id }) => id % 4 < 2,
+			crowded: ({ id }) => id % 9 === 0,
+		})
+	expect(given(1)).toEqual(given(1))
+	expect([...given(1).values()].sort()).not.toEqual(
+		[...given(2).values()].sort(),
 	)
-	expect(new Set(given.values()).size).toBe(given.size)
-	expect([...given.values()]).toContain("greatLight")
-	for (const wonder of ["greatPyramid", "gardens"] as const)
-		expect(
-			SPRAWL_LAYOUT.layout({
-				town: { ...large, wonder },
-				ground: land,
-				roads: [],
-			}).houses.filter(({ kind }) => kind === wonder),
-		).toHaveLength(1)
+	expect(new Set(given(1).values()).size).toBe(8)
+	expect(given(1).size).toBe(8)
+	const own: readonly string[] = Object.keys({
+		...INVENTED_WONDERS.glyphs,
+		...FABLED_WONDERS.glyphs,
+	})
+	const invented = [...given(1).values()].filter((kind) => own.includes(kind))
+	expect(invented.length).toBeGreaterThanOrEqual(3)
+	expect(invented.length).toBeLessThan(8)
+	const places = towns.filter(({ id }) => given(1).has(id))
+	for (const { id, at, population } of places) {
+		expect(population).toBeGreaterThanOrEqual(12_000)
+		expect(id % 9).not.toBe(0)
+		for (const other of places)
+			if (other.id !== id)
+				expect(Math.acos(VEC3.dot({ a: at, b: other.at }))).toBeGreaterThan(0.1)
+	}
+})
+
+it("finds a place for every wonder, in or outside the town", () => {
+	for (const wonder of Object.keys(WONDER_GLYPHS.glyphs) as WonderKind[])
+		for (const population of [1500, 12_000, 60_000])
+			for (const ground of [land, sea])
+				expect(
+					SPRAWL_LAYOUT.layout({
+						town: { ...town, population, wonder },
+						ground,
+						roads: [],
+					}).houses.filter(({ kind }) => kind === wonder),
+					`${wonder} ${population} ${ground.dry}`,
+				).toHaveLength(1)
+})
+
+it("stands a colossus and a sea gate in the water of a small harbour", () => {
+	for (const wonder of ["colossus", "seaGate", "lotusPalace"] as const) {
+		const { houses } = SPRAWL_LAYOUT.layout({
+			town: { ...town, population: 12_000, wonder },
+			ground: sea,
+			roads: [],
+		})
+		const giant = houses.find(({ kind }) => kind === wonder)
+		expect(giant && sea.heightAt(giant.at)).toBeNull()
+	}
 })
 
 it("builds by the era of the world's tech level", () => {

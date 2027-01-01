@@ -15,6 +15,8 @@ export interface SeatParams extends BuiltUpParams {
 export interface GroundsParams {
 	foot: TownPoint
 	size: number
+	/** Depth of the open ground in front. */
+	court: number
 }
 
 export interface Seat {

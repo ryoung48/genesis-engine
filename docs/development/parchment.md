@@ -105,10 +105,19 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   quay with a slip into the water, which takes the place of any jetty too close
   to it. Ancient towns have columned theatres, baths and schools in every style,
   and industry and the modern age renew only the shipyards.
-- **Wonders** (`settlement-sprawl/wonders`): a world has at most one each of a
-  great pyramid, colossus, great lighthouse, hanging gardens, giant statue,
-  stone circle and great tower. They go by lot to towns of a fitting style,
-  with better odds for larger ones. Earth's stand near their real places.
+- **Wonders** (`settlement-sprawl/wonders`): there are 22 kinds that Earth has
+  too, from a great pyramid to a stave church, and 20 that only generated
+  worlds have, such as a world tree, giant bones and a sea serpent. A generated
+  world has at most eight, one of each, in turn from the two sets. The world's
+  seed sets which kinds come first; each goes by lot to a town of 12,000 or
+  more with a fitting style, with better odds for larger ones, and no two stand
+  close together or beside a larger town that would hide them. Pyramids, the
+  sphinx, the stone circle, the giant heads and what grew or sank in the ground
+  stand outside their town (`layout/monuments`), the colossus, great light, sea
+  gate and sea serpent in the water beside it, and the others inside with open
+  ground before them. One that finds no room inside goes outside, and the farms
+  of neighbouring towns make way for it. Earth's stand in the towns nearest
+  their real places; no town there is near the giant heads.
 - **Country** (`layout/country`): farms with patches of ploughed strips, stubble
   and orchard lie around each town, with windmills, and water mills on the
   river bank. A smaller town leaves out whatever would
