@@ -123,6 +123,10 @@ export const uiTerrainIcons = {
 		snowPeak: 17,
 		volcano: 15,
 		hill: 15,
+		hillWooded: 15,
+		hillPine: 15,
+		hillFarm: 15,
+		hillRocky: 15,
 		dune: 26,
 		stipple: 2.2,
 		rainforest: 8,
@@ -219,7 +223,7 @@ export const uiTerrainIcons = {
 	/** Detail fades in as icons grow from the first to the second of these times their size. */
 	detailGrowth: [1.15, 1.6],
 	/** How much larger relief stands up close, so peaks tower over the trees like real mountains. */
-	closeSwell: { peak: 3.6, landform: 1.8, cave: 2.2, wetland: 1.4 },
+	closeSwell: { peak: 3.6, landform: 1.8, cave: 2.2, wetland: 1.4, hill: 2.2 },
 	/** Share of the peaks still drawn once fully swollen, so a range stays readable. */
 	closePeakShare: 0.28,
 	/** Relief swells as icons grow from the first to the second of these times their size. */
@@ -227,7 +231,9 @@ export const uiTerrainIcons = {
 	/** Tile size and columns of the large peak drawings, and the width of their lines up close. */
 	peakTilePx: 512,
 	peakColumns: 8,
-	wetTilePx: 320,
+	lushTilePx: 304,
+	/** Close-up hills take the line of a drawing this many times their size afar, so it stays fine. */
+	hillDetail: 2.4,
 	/** Plants across a close-up wet drawing; afar the same width holds `patchWidth.marsh`. */
 	wetPlantsAcross: 3.4,
 	peakLinePx: 1.5,

@@ -106,6 +106,7 @@ function traitOf({ sites, i }: HeadStartParams): [number, number, number] {
 	}
 	if (isCave(kind)) return [style.closeSwell.cave, 0, 1]
 	if (isMarsh(kind)) return [style.closeSwell.wetland, 0, 1]
+	if (TERRAIN_ICONS.hillKinds.has(name)) return [style.closeSwell.hill, 0, 1]
 	if (!isLandform(kind)) return [1, 0, 1]
 	return [style.closeSwell.landform, name === "waterfall" ? 1 : 0, 1]
 }

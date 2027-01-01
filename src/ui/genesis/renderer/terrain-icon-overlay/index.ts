@@ -19,7 +19,7 @@ attribute vec4 icon;
 attribute vec3 trait;
 uniform float swell;
 uniform vec2 peakGrid;
-uniform vec2 wetGrid;
+uniform vec2 lushGrid;
 uniform bool rivers;
 uniform float iconSize;
 uniform bool globe;
@@ -45,10 +45,10 @@ void main() {
 	vAlpha = shown * smoothstep(0.05, 0.25, facing);
 	vec2 inTile = vec2(position.x + 0.5, 0.5 - position.y);
 	vUv = (tile.xy + inTile) / farGrid;
-	// Which close-up drawings: 0 the common ones, 1 the peaks, 2 wet ground.
-	vSheet = tile.w > -0.5 ? 0.0 : tile.w > ${TERRAIN_GLYPHS.wetRow}.0 + 0.5 ? 1.0 : 2.0;
+	// Which close-up drawings: 0 the common ones, 1 the peaks, 2 wet ground and hills.
+	vSheet = tile.w > -0.5 ? 0.0 : tile.w > ${TERRAIN_GLYPHS.lushRow}.0 + 0.5 ? 1.0 : 2.0;
 	vNearUv = vSheet > 1.5
-		? (vec2(tile.z, ${TERRAIN_GLYPHS.wetRow}.0 - tile.w) + inTile) / wetGrid
+		? (vec2(tile.z, ${TERRAIN_GLYPHS.lushRow}.0 - tile.w) + inTile) / lushGrid
 		: vSheet > 0.5
 			? (vec2(tile.z, -1.0 - tile.w) + inTile) / peakGrid
 			: (tile.zw + inTile) / nearGrid;
@@ -74,7 +74,7 @@ const FRAGMENT = `
 uniform sampler2D farAtlas;
 uniform sampler2D nearAtlas;
 uniform sampler2D peakAtlas;
-uniform sampler2D wetAtlas;
+uniform sampler2D lushAtlas;
 uniform float silhouette;
 varying vec2 vUv;
 varying vec2 vNearUv;
@@ -84,7 +84,7 @@ varying float vAlpha;
 varying float vInk;
 void main() {
 	vec4 close = vSheet > 1.5
-		? texture2D(wetAtlas, vNearUv)
+		? texture2D(lushAtlas, vNearUv)
 		: vSheet > 0.5 ? texture2D(peakAtlas, vNearUv) : texture2D(nearAtlas, vNearUv);
 	vec4 texel = mix(texture2D(farAtlas, vUv), close, vDetail);
 	if (texel.a < 0.5 * silhouette) discard;
@@ -143,8 +143,8 @@ function create({
 			farAtlas: { value: atlas.far },
 			nearAtlas: { value: atlas.near },
 			peakAtlas: { value: atlas.peaks },
-			wetAtlas: { value: atlas.wet },
-			wetGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.wetGrid) },
+			lushAtlas: { value: atlas.lush },
+			lushGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.lushGrid) },
 			peakGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.peakGrid) },
 			swell: { value: 0 },
 			detail: { value: 0 },

@@ -112,7 +112,7 @@ export interface GlyphAtlas {
 	far: THREE.CanvasTexture
 	near: THREE.CanvasTexture
 	peaks: THREE.CanvasTexture
-	wet: THREE.CanvasTexture
+	lush: THREE.CanvasTexture
 }
 
 export interface TileParams {

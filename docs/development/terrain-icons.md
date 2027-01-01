@@ -96,6 +96,10 @@ Up close, every cave on land is drawn by its type (`glyphs/caves`): solution cav
 
 Wet ground also takes on its type (`glyphs/wetlands`): reeds, bog, fen, salt marsh, floodplain, mangrove, swamp forest and forested peatland. From afar all of it looks like marsh; up close it is drawn with fewer, larger plants in drawings of its own. Regions that show no marsh from afar, but are at least `CLOSE_WETLAND_SHARE` wet, get one patch that appears only up close. Earth has no wetland types or caves, so its wetlands show reeds.
 
+## Hills
+
+All hills look alike from afar. Up close each shows what covers it (`glyphs/hills`): broadleaf woods, pines, terraced farms with a homestead, broken rock, or open turf. Rock goes on bare and tundra ground and on some others; farms on some of the hills in provinces that mostly farm when history starts.
+
 ## Drawing
 
 `src/ui/genesis/renderer/terrain-icon-overlay` draws the icons as instanced quads, from a texture atlas painted once on a canvas, in short slices so the app stays responsive. `glyphs/` holds the shapes and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.
