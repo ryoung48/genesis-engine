@@ -293,7 +293,7 @@ export const uiParchment = {
 		towersFromPx: 16,
 		thinnestPx: 1.1,
 		/** Line width in hundredths of the drawing. */
-		lineWidth: 3.6,
+		lineWidth: 4.5,
 		/** 1 is as unsteady as the terrain. */
 		shake: 0.8,
 		/** Drawings of each mark, so that neighbours are not copies of each other. */
