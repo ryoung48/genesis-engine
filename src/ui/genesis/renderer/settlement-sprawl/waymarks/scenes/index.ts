@@ -61,9 +61,9 @@ const MONASTERIES = [
 		width: 2.2,
 		height: 1.6,
 		props: [
-			["church", 0.95, -0.15, 0.74],
-			["crag", 1.7, -0.15, 0],
-			["gable", 0.62, 0.85, 0.05],
+			["church", 0.9, -0.15, 0.9],
+			["crag", 1.6, -0.15, 0.07],
+			["gable", 0.6, 0.82, 0],
 		],
 	}),
 	/** A bell tower and wings around a garden. */
@@ -181,11 +181,11 @@ const QUARRIES = [
 const WATCHTOWERS = [
 	...(["watchtower", "lookout"] as const).flatMap((tower) => [
 		scene({
-			width: 1.3,
+			width: 1.6,
 			height: 1.2,
 			props: [
-				[tower, 1.1, 0, 0.26],
-				["knoll", 1.3, 0, 0],
+				[tower, 1.02, 0, 0.3],
+				["knoll", 1.5, 0, 0],
 			],
 		}),
 		/** With a hut for the guards. */
@@ -203,7 +203,7 @@ const WATCHTOWERS = [
 		height: 1.6,
 		props: [
 			["watchtower", 0.9, 0, 0.66],
-			["crag", 1.4, 0, 0],
+			["crag", 1.3, 0, 0],
 		],
 	}),
 	scene({
@@ -215,11 +215,11 @@ const WATCHTOWERS = [
 		],
 	}),
 	scene({
-		width: 1.4,
+		width: 1.5,
 		height: 1.1,
 		props: [
-			["ruin", 1, 0, 0.24],
-			["knoll", 1.3, 0, 0],
+			["ruin", 0.95, 0, 0.27],
+			["knoll", 1.4, 0, 0],
 		],
 	}),
 ]
@@ -260,9 +260,9 @@ const CASTLES = [
 		width: 2.2,
 		height: 1.8,
 		props: [
-			["keep", 1.05, -0.05, 0.82],
-			["crag", 1.62, -0.05, 0],
-			["gable", 0.58, 0.85, 0.05],
+			["keep", 0.88, -0.15, 0.9],
+			["crag", 1.6, -0.15, 0.07],
+			["gable", 0.58, 0.82, 0],
 		],
 	}),
 	/** A square fort with barracks. */
@@ -296,8 +296,8 @@ const CASTLES = [
 		height: COURT.height,
 		walls: [COURT_WALL],
 		props: [
-			["lookout", 0.95, -0.55, 0.78],
-			["knoll", 1.25, -0.55, 0.5],
+			["lookout", 0.85, -0.5, 0.74],
+			["knoll", 1.3, -0.5, 0.48],
 			["long", 0.72, 0.6, 0.66],
 			["gable", 0.58, 0.75, 0.28],
 			["gableLeft", 0.55, -0.6, 0.2],
