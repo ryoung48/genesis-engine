@@ -117,11 +117,10 @@ export type WaymarkKind =
 	| "greatStatue"
 	| "rubble"
 	| "scaffold"
-	| CampKind
+	| TribalCampKind
 
 /** What tribal camps are made of. */
-export type CampKind =
-	| "campfire"
+export type TribalCampKind =
 	| "hideRack"
 	| "blackTent"
 	| "felt"

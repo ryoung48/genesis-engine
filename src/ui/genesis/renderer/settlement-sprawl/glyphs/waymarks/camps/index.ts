@@ -10,11 +10,6 @@ const legs = (xs: readonly number[]) =>
 
 /** What tribal camps are made of, each kind of land having its own. */
 const GLYPHS = {
-	campfire: [
-		line("M28 90L70 76M30 76L72 90"),
-		roof("M36 80Q30 64 46 52Q45 64 54 66Q52 56 60 50Q72 68 62 80Z"),
-		fine("M50 44Q40 34 52 26Q64 18 52 6"),
-	],
 	/** Skins stretched on a frame to cure. */
 	hideRack: [
 		line("M14 92L20 24M86 92L80 24M12 30L88 30M16 80L84 80"),
@@ -271,4 +266,4 @@ const GLYPHS = {
 	],
 } satisfies Record<string, Glyph>
 
-export const CAMP_GLYPHS = { glyphs: GLYPHS }
+export const TRIBAL_CAMP_GLYPHS = { glyphs: GLYPHS }
