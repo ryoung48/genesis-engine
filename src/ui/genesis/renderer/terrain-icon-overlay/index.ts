@@ -16,6 +16,8 @@ const VERTEX = `
 attribute vec3 anchor;
 attribute vec4 tile;
 attribute vec4 icon;
+attribute vec2 trait;
+uniform bool rivers;
 uniform float iconSize;
 uniform bool globe;
 uniform vec2 farGrid;
@@ -41,7 +43,8 @@ void main() {
 	vUv = (tile.xy + inTile) / farGrid;
 	vNearUv = (tile.zw + inTile) / nearGrid;
 	vDetail = tile.x < 0.0 ? 1.0 : tile.z < 0.0 ? 0.0 : detail;
-	float size = iconSize * icon.x * mix(0.6, 1.0, shown);
+	float size = iconSize * icon.x * mix(0.6, 1.0, shown) * mix(1.0, trait.x, detail);
+	if (trait.y > 0.5 && !rivers) vAlpha = 0.0;
 	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
 	// An icon that would touch a town is left out whole.
 	if (townDistance(0.5 + 0.5 * middle.xy / middle.w) * clearPixel < size * icon.w) vAlpha = 0.0;
@@ -83,6 +86,7 @@ function geometryOf({
 	anchor,
 	tile,
 	icon,
+	trait,
 }: IconTier): THREE.InstancedBufferGeometry {
 	const geometry = new THREE.InstancedBufferGeometry()
 	geometry.setAttribute(
@@ -96,6 +100,7 @@ function geometryOf({
 	geometry.setAttribute("anchor", new THREE.InstancedBufferAttribute(anchor, 3))
 	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 4))
 	geometry.setAttribute("icon", new THREE.InstancedBufferAttribute(icon, 4))
+	geometry.setAttribute("trait", new THREE.InstancedBufferAttribute(trait, 2))
 	geometry.instanceCount = anchor.length / 3
 	return geometry
 }
@@ -109,6 +114,7 @@ function create({
 	renderer,
 	globe,
 	clearings,
+	riversShown,
 }: CreateIconOverlayParams) {
 	const material = new THREE.ShaderMaterial({
 		vertexShader: VERTEX,
@@ -118,6 +124,7 @@ function create({
 			farAtlas: { value: atlas.far },
 			nearAtlas: { value: atlas.near },
 			detail: { value: 0 },
+			rivers: { value: false },
 			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
 			iconSize: { value: 0 },
 			globe: { value: globe },
@@ -138,6 +145,7 @@ function create({
 	object.update = (camera) => {
 		const size = iconSize({ renderer, camera, regionSpacing })
 		material.uniforms.iconSize.value = size
+		material.uniforms.rivers.value = riversShown()
 		material.uniforms.detail.value = THREE.MathUtils.smoothstep(
 			size / (REFERENCE_PX * worldPerPixel({ renderer, camera })),
 			...style.detailGrowth,

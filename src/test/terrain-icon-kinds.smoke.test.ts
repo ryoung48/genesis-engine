@@ -37,6 +37,7 @@ function ring(): TerrainIconWorld {
 		wetland: null,
 		lakeKind: new Uint8Array(COUNT),
 		landforms: null,
+		falls: new Map(),
 	}
 }
 
@@ -107,5 +108,22 @@ describe("terrain icon kinds", () => {
 		const drawn = icons.filter(({ kind }) => TERRAIN_ICONS.isLandform(kind))
 		expect(drawn).toEqual([{ region: 10, kind: "canyon" }])
 		expect(icons.filter(({ region }) => region === 10)).toHaveLength(1)
+	})
+
+	it("draws a waterfall only where a river is drawn", () => {
+		const landforms = {
+			region: Int32Array.of(10, 20),
+			type: Uint8Array.of(
+				LANDFORMS.typeCode.waterfall,
+				LANDFORMS.typeCode.waterfall,
+			),
+		}
+		const falls = new Map([[20, [1, 0, 0] as [number, number, number]]])
+		const icons = build({ ...ring(), landforms, falls })
+		const drawn = icons.filter(({ kind }) => kind === "waterfall")
+		expect(drawn).toEqual([{ region: 20, kind: "waterfall" }])
+		expect(icons.filter(({ region }) => region === 10).length).toBeGreaterThan(
+			0,
+		)
 	})
 })

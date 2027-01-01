@@ -205,6 +205,8 @@ export const uiTerrainIcons = {
 	nearTilePx: 192,
 	/** Detail fades in as icons grow from the first to the second of these times their size. */
 	detailGrowth: [1.15, 1.6],
+	/** How much taller relief stands once the detail is in, so peaks tower over the trees. */
+	closeSwell: { peak: 1.8, landform: 1.4 },
 	/** Icons keep their pixel size until the mesh runs out of regions, then grow with the map up to this factor. */
 	maxGrowth: 3,
 	mapDepth: 0.0025,

@@ -82,10 +82,13 @@ As icons grow past their usual size, fuller drawings fade in over the plain ones
 - Trees (`glyphs/detail`) gain roots, boughs, bark and leaves, and some turn into a related species: elm and birch among the oaks, fir and pine among the spruces, olive among the laurels.
 - Mountains keep their outline and gain spurs, gullies and boulders at the foot.
 - Some patches of scrub, tundra and sand show a few rocks.
+- Mountains, volcanoes and landforms swell as the detail comes in (`closeSwell`), so peaks stand well above the trees.
 
 ## Landforms
 
 Generated worlds also draw their named [landforms](../terrestrial/landforms.md) with this switch: canyons, gorges, waterfalls, sea cliffs, tower karst, stone forests, sinkholes, caves, badlands, geysers, craters, calderas and lava lakes (`glyphs/landforms`). A landform's region gets no other icon, and the drawing shows once the view is close enough (`LANDFORM_SPACINGS`), over whatever stands around it. Earth imports have no landforms. Mesas are left undrawn. Volcanoes, peaks, sand seas and salt flats already have icons of their own, and landforms at sea are not drawn.
+
+A waterfall is drawn on the river itself, so only where a river line crosses its region and only while Rivers is shown.
 
 ## Drawing
 

@@ -108,6 +108,7 @@ export function createTerrainIconsController(
 					renderer: ctx.renderer,
 					globe: view.kind === "globe",
 					clearings: ctx.townClearings.uniforms,
+					riversShown: () => ctx.riversVisible,
 				}),
 			}
 			icons.overlay.addTier(tier)

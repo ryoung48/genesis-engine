@@ -1,6 +1,7 @@
 import type { GenesisLandformSites } from "@/model/geography/terrain/landforms/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { uiTerrainIcons } from "@/ui/components/tokens"
+import type { OpenStrand } from "@/ui/genesis/renderer/river-mouths/types"
 
 type TreeIconKind =
 	| "rainforest"
@@ -103,6 +104,8 @@ export type TerrainIconWorld = Pick<
 	lakeKind: Uint8Array
 	landforms: Pick<GenesisLandformSites, "region" | "type"> | null
 	wetland: { share: Float32Array; kind: Uint8Array } | null
+	/** Where a drawn river crosses each waterfall region; a waterfall without one is not drawn. */
+	falls: ReadonlyMap<number, ScatteredPoint["xyz"]>
 }
 
 export interface TerrainIconSource {
@@ -113,6 +116,7 @@ export interface TerrainIconSource {
 export interface SourceParams {
 	world: SerializedGenesisWorld
 	observed: boolean
+	riverStrands: readonly Pick<OpenStrand, "points" | "regions" | "opacities">[]
 }
 
 export interface CoverAtParams {
@@ -129,6 +133,11 @@ export interface ScatterParams {
 export interface ScatteredPoint {
 	xyz: [number, number, number]
 	elevation: number
+}
+
+export interface FallsParams {
+	landforms: TerrainIconWorld["landforms"]
+	riverStrands: SourceParams["riverStrands"]
 }
 
 export interface LandformRegionsParams {

@@ -77,6 +77,14 @@ function isLandform(kind: number): boolean {
 	return TERRAIN_ICONS.isLandform(TERRAIN_ICONS.kinds[kind])
 }
 
+/** How much a drawing swells up close, and whether it shows only where rivers do. */
+function traitOf(kind: number): [number, number] {
+	const name = TERRAIN_ICONS.kinds[kind]
+	if (isRange(kind) || isVolcano(kind)) return [style.closeSwell.peak, 0]
+	if (!isLandform(kind)) return [1, 0]
+	return [style.closeSwell.landform, name === "waterfall" ? 1 : 0]
+}
+
 function headStart({ sites, i }: HeadStartParams): number {
 	if (isLandform(sites.kind[i])) return LANDFORM_PRIORITY
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
@@ -144,9 +152,11 @@ function* arrange({
 		const anchor = new Float32Array(drawn.length * 3)
 		const tile = new Float32Array(drawn.length * 4)
 		const icon = new Float32Array(drawn.length * 4)
+		const trait = new Float32Array(drawn.length * 2)
 		drawn.forEach((i, k) => {
 			const salt = sites.id[i]
 			const kind = sites.kind[i]
+			trait.set(traitOf(kind), 2 * k)
 			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
 			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
 			const group = sites.group[i]
@@ -161,7 +171,7 @@ function* arrange({
 				4 * k,
 			)
 		})
-		return { above, regionSpacing, anchor, tile, icon }
+		return { above, regionSpacing, anchor, tile, icon, trait }
 	}
 	let above = LARGEST_SIZE * TIER_RATIO
 	let fits: Float32Array = new Float32Array(sites.id.length)

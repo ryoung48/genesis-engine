@@ -7,6 +7,7 @@ export interface CreateIconOverlayParams {
 	renderer: THREE.WebGLRenderer
 	globe: boolean
 	clearings: ClearingUniforms
+	riversShown: () => boolean
 }
 
 export interface IconSizeParams {

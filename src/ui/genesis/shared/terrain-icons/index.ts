@@ -14,6 +14,7 @@ import type {
 	ClimatePlants,
 	CoverAtParams,
 	DistancesParams,
+	FallsParams,
 	GroupAtParams,
 	IconAtParams,
 	IconCover,
@@ -31,6 +32,7 @@ import type {
 	TerrainIconKind,
 	TerrainIconSites,
 	TerrainIconSource,
+	TerrainIconWorld,
 } from "@/ui/genesis/shared/terrain-icons/types"
 
 const KINDS: readonly TerrainIconKind[] = [
@@ -613,9 +615,43 @@ function distances({
 }
 
 /** Copies out only what the icons need, so the rest of the world is never sent to the worker. */
-function source({ world, observed }: SourceParams): TerrainIconSource {
+/** The middle of each drawn river's stretch across a waterfall region. */
+function fallsOn({
+	landforms,
+	riverStrands,
+}: FallsParams): TerrainIconWorld["falls"] {
+	const wanted = new Set(
+		landforms?.region.filter(
+			(_, i) =>
+				LANDFORM_ICONS[LANDFORMS.types[landforms.type[i]]] === "waterfall",
+		),
+	)
+	const falls = new Map<number, [number, number, number]>()
+	for (const { points, regions, opacities } of riverStrands) {
+		const inside = new Map<number, number[]>()
+		regions.forEach((region, i) => {
+			if (!wanted.has(region) || falls.has(region) || opacities[i] < 0.5) return
+			inside.set(region, [...(inside.get(region) ?? []), i])
+		})
+		for (const [region, at] of inside)
+			falls.set(region, points[at[Math.floor(at.length / 2)]])
+	}
+	return falls
+}
+
+function source({
+	world,
+	observed,
+	riverStrands,
+}: SourceParams): TerrainIconSource {
 	const { numRegions, r_xyz, adjOffset, adjList } = world.mesh
 	const { groundwater } = world
+	const landforms = world.landformSites
+		? {
+				region: world.landformSites.region,
+				type: world.landformSites.type,
+			}
+		: null
 	return {
 		observed,
 		world: {
@@ -633,12 +669,8 @@ function source({ world, observed }: SourceParams): TerrainIconSource {
 				? { share: groundwater.wetlandShare, kind: groundwater.wetlandKind }
 				: null,
 			lakeKind: world.rivers.lakeKind,
-			landforms: world.landformSites
-				? {
-						region: world.landformSites.region,
-						type: world.landformSites.type,
-					}
-				: null,
+			landforms,
+			falls: fallsOn({ landforms, riverStrands }),
 		},
 	}
 }
@@ -648,12 +680,14 @@ const isLandform = (kind: TerrainIconKind): kind is LandformIconKind =>
 
 /** The land regions that show a landform, and which; the first listed wins a shared region. */
 function landformRegions({
-	world: { landforms, isLand },
+	world: { landforms, isLand, falls },
 }: LandformRegionsParams): Map<number, LandformIconKind> {
 	const found = new Map<number, LandformIconKind>()
 	landforms?.region.forEach((region, i) => {
 		const kind = LANDFORM_ICONS[LANDFORMS.types[landforms.type[i]]]
-		if (kind && isLand[region] && !found.has(region)) found.set(region, kind)
+		if (!kind || !isLand[region] || found.has(region)) return
+		if (kind === "waterfall" && !falls.has(region)) return
+		found.set(region, kind)
 	})
 	return found
 }
@@ -684,7 +718,9 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 		kind.push(KINDS.indexOf(name))
 		spacingPx.push(LANDFORM_SPACING_PX)
 		const point = scatter({ world, region, copy: 0 })
-		xyz.push(...point.xyz)
+		xyz.push(
+			...((name === "waterfall" && world.falls.get(region)) || point.xyz),
+		)
 		elevation.push(point.elevation)
 	}
 	for (let region = 0; region < world.mesh.numRegions; region++) {
