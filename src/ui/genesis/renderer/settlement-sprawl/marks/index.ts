@@ -1,5 +1,5 @@
 import * as THREE from "three"
-import { uiParchment } from "@/ui/components/tokens"
+import { uiParchment, uiTerrainIcons } from "@/ui/components/tokens"
 import { HOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs"
 import type {
 	HouseKind,
@@ -147,6 +147,7 @@ varying float vTeeth;
 varying float vSide;
 varying float vLook;
 varying float vAlpha;
+varying float vPx;
 void main() {
 	float look = form.x;
 	float width = form.y;
@@ -163,6 +164,7 @@ void main() {
 	vec2 at = position.xy + 0.5;
 	vec4 corner = a;
 	vec2 run = b.xy - a.xy;
+	vPx = width * 1.15 * housePx;
 	if (look >= 0.0) {
 		// A barge that sails to the left is the same drawing mirrored.
 		float across = trim.y < 0.0 ? 1.0 - at.x : at.x;
@@ -196,6 +198,8 @@ void main() {
 
 const FRAGMENT = `
 uniform sampler2D atlas;
+uniform vec2 tiles;
+uniform float linePx;
 uniform float silhouette;
 uniform vec3 ink;
 uniform vec3 deck;
@@ -210,6 +214,7 @@ varying float vTeeth;
 varying float vSide;
 varying float vLook;
 varying float vAlpha;
+varying float vPx;
 
 const float TOOTH = 0.27;
 const float DASH = 0.95;
@@ -218,6 +223,9 @@ const float FACE_TONE = 0.16;
 const float STREET_TONE = 0.1;
 // Enough to keep what stands behind from being drawn, without showing.
 const float TAKEN = 0.001;
+// Line of a drawing as it was drawn, and the most it is thickened by, against its width.
+const float DRAWN_LINE = 0.057;
+const float MOST_ADDED = 0.06;
 
 float line(float away, float width) {
 	float soft = 0.6 / housePx;
@@ -227,6 +235,24 @@ float line(float away, float width) {
 // What hides the things behind it and lets the ground show through.
 vec4 open_(float marks) {
 	return vec4(ink, max(marks, TAKEN));
+}
+
+float inked(vec2 uv) {
+	float a = texture2D(atlas, uv).a;
+	return clamp((a - silhouette) / (1.0 - silhouette), 0.0, 1.0);
+}
+
+// A drawing small on the screen has its lines spread, to weigh as much as those of the trees.
+vec4 drawing() {
+	float alpha = texture2D(atlas, vUv).a;
+	float most = inked(vUv);
+	float added = clamp(linePx - DRAWN_LINE * vPx, 0.0, MOST_ADDED * vPx);
+	vec2 reach = 0.5 * added / vPx / tiles;
+	for (int i = 0; i < 8; i++) {
+		float turn = 0.7854 * float(i);
+		most = max(most, inked(vUv + reach * vec2(cos(turn), sin(turn))));
+	}
+	return vec4(ink, most > 0.0 || alpha >= 0.5 * silhouette ? max(most, TAKEN) : 0.0);
 }
 
 float chance(vec2 cell) {
@@ -303,18 +329,16 @@ vec4 level(float pen) {
 
 void main() {
 	vec4 color;
+	float pen = clamp(linePx / housePx, 0.05, 0.09);
 	if (vLook < -8.5) {
 		// The floor of a bridge hides the river under it.
-		float rim = line(0.5 * vSpan.y - abs(vAt.y), 0.8 * max(0.05, 0.9 / housePx));
+		float rim = line(0.5 * vSpan.y - abs(vAt.y), 0.8 * pen);
 		color = vec4(mix(deck, ink, rim), 1.0);
 	} else if (vLook < -7.5) {
 		color = vec4(water, 1.0);
 	} else if (vLook >= 0.0) {
-		vec4 texel = texture2D(atlas, vUv);
-		float inked = (texel.a - silhouette) / (1.0 - silhouette);
-		color = vec4(texel.rgb, texel.a < 0.5 * silhouette ? 0.0 : clamp(inked, TAKEN, 1.0));
+		color = drawing();
 	} else {
-		float pen = max(0.05, 0.9 / housePx);
 		color = vLook > -4.5 ? level(pen) : vLook > -5.5 ? upright(pen) : vLook > -6.5 ? arches(pen) : stakes(pen);
 	}
 	if (color.a <= 0.0) discard;
@@ -406,6 +430,9 @@ function material({
 			},
 			ink: { value: new THREE.Color(style.ink) },
 			silhouette: { value: PEN.silhouetteAlpha },
+			linePx: {
+				value: 0.85 * uiTerrainIcons.plant.widthPx * uiTerrainIcons.maxGrowth,
+			},
 			deck: { value: new THREE.Color(style.deck) },
 			road: { value: new THREE.Color(uiParchment.track) },
 			highway: { value: new THREE.Color(uiParchment.road) },
