@@ -184,10 +184,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		wonder: wonders.get(town.id) ?? null,
 		famed: famed.get(town.id) ?? null,
 	}))
-	const projection =
-		view.kind === "map"
-			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
-			: null
+	const { projection, place } = SPRAWL_PLACE.of({ view })
 	const styles = new Map(towns.map(({ id, style }) => [id, style]))
 	const tiles = new Map<string, number[]>()
 	towns.forEach(({ at }, rank) => {
@@ -299,8 +296,6 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		afloat.set(rank, barge)
 		return barge
 	}
-
-	const place = SPRAWL_PLACE.of({ view, projection })
 
 	/** Leaves out what would stand on a larger neighbour's ground. */
 	function addTown({ rank, sprawl }: AddTownParams) {

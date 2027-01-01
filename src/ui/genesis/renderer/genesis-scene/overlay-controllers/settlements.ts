@@ -3,6 +3,7 @@ import { TECH_LEVEL } from "@/model/society/tech-level"
 import { ARMY_CAMPS } from "@/ui/genesis/renderer/army-camps"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
+import { GREAT_WALLS } from "@/ui/genesis/renderer/great-walls"
 import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
 import {
 	buildGlobeRealSettlements,
@@ -13,6 +14,7 @@ import {
 import { SETTLEMENT_SPRAWL } from "@/ui/genesis/renderer/settlement-sprawl"
 import type { SprawlView } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import type { SetSettlementsParams } from "@/ui/genesis/renderer/types"
+import type { FrontierRealms } from "@/ui/genesis/shared/frontier-realms/types"
 import { SETTLEMENT_SITES } from "@/ui/genesis/shared/settlement-sites"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
@@ -26,6 +28,7 @@ interface DrawTownsParams {
 	group: THREE.Group
 	view: SprawlView
 	styles: readonly SettlementStyle[]
+	realms: FrontierRealms | null
 }
 
 export function createSettlementsController(
@@ -35,6 +38,8 @@ export function createSettlementsController(
 	let routeEndpoints: ReadonlySet<number> = new Set()
 	let capitalProvinces: ReadonlySet<number> = new Set()
 	let eu4Styles: readonly SettlementStyle[] = []
+	let realms: FrontierRealms | null = null
+	let eu4Realms: FrontierRealms | null = null
 	let rebuildQueued = false
 	function rebuildSettlementOverlay() {
 		if (rebuildQueued) return
@@ -57,25 +62,36 @@ export function createSettlementsController(
 	})
 
 	/** Draws the markers as towns, with houses to spread into. */
-	function drawTowns({ group, view, styles }: DrawTownsParams) {
+	function drawTowns({ group, view, styles, realms }: DrawTownsParams) {
 		const world = ctx.currentWorld
 		const techLevel = TECH_LEVEL.leaderOrDefault({
 			target: world?.params?.targetTechLevel,
 		})
 		SETTLEMENT_ICONS.apply({ group, styles, techLevel })
 		if (!world) return
+		const ground = () => ({
+			world,
+			rivers: ctx.riversVisible ? ctx.riverData : null,
+			network: ctx.infrastructureVisible ? ctx.infrastructureData : null,
+		})
 		SETTLEMENT_SPRAWL.add({
 			group,
 			view,
 			renderer: ctx.renderer,
-			ground: () => ({
-				world,
-				rivers: ctx.riversVisible ? ctx.riverData : null,
-				network: ctx.infrastructureVisible ? ctx.infrastructureData : null,
-			}),
+			ground,
 			techLevel,
 			requestRender: deps.requestRender,
 		})
+		if (realms)
+			GREAT_WALLS.add({
+				group,
+				view,
+				renderer: ctx.renderer,
+				ground,
+				realms,
+				styles,
+				techLevel,
+			})
 	}
 
 	function buildSettlementOverlay() {
@@ -112,8 +128,19 @@ export function createSettlementsController(
 		})
 		if (ctx.parchmentVisible) {
 			const styles = ctx.settlementStyles
-			drawTowns({ group: ctx.globeSettlements, view: globeView(), styles })
-			drawTowns({ group: ctx.mapSettlements, view: mapView(), styles })
+			const walls = ctx.currentWorld.isEarthImport ? null : realms
+			drawTowns({
+				group: ctx.globeSettlements,
+				view: globeView(),
+				styles,
+				realms: walls,
+			})
+			drawTowns({
+				group: ctx.mapSettlements,
+				view: mapView(),
+				styles,
+				realms: walls,
+			})
 		}
 		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
 		if (ctx.mapSettlements) {
@@ -189,11 +216,13 @@ export function createSettlementsController(
 				group: ctx.globeEu4Settlements,
 				view: globeView(),
 				styles: eu4Styles,
+				realms: eu4Realms,
 			})
 			drawTowns({
 				group: ctx.mapEu4Settlements,
 				view: mapView(),
 				styles: eu4Styles,
+				realms: eu4Realms,
 			})
 		}
 		if (ctx.globeEu4Settlements) ctx.globeGroup.add(ctx.globeEu4Settlements)
@@ -209,6 +238,7 @@ export function createSettlementsController(
 		routeEndpoints = params.routeEndpoints
 		capitalProvinces = params.capitalProvinces
 		const { styles } = params
+		realms = params.realms
 		const restyled =
 			styles.length !== ctx.settlementStyles.length ||
 			styles.some((style, province) => style !== ctx.settlementStyles[province])
@@ -254,6 +284,7 @@ export function createSettlementsController(
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
 		provinceStyles: readonly SettlementStyle[],
+		provinceRealms: FrontierRealms | null,
 	) {
 		ctx.eu4SettlementLats = lats
 		ctx.eu4SettlementLons = lons
@@ -262,6 +293,7 @@ export function createSettlementsController(
 		ctx.eu4CapitalProvinceIds = capitalProvinceIds
 		ctx.eu4SettlementIndices = indices
 		eu4Styles = provinceStyles
+		eu4Realms = provinceRealms
 		rebuildEu4SettlementOverlay()
 	}
 

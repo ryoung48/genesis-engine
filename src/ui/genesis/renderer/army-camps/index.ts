@@ -14,10 +14,7 @@ import type {
 	TownAtParams,
 } from "@/ui/genesis/renderer/army-camps/types"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
-import {
-	createMapProjection,
-	MAP_UNITS_PER_RADIAN,
-} from "@/ui/genesis/renderer/map-projection"
+import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
 import { FRAME } from "@/ui/genesis/renderer/settlement-sprawl/frame"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { SPRAWL_GROUND } from "@/ui/genesis/renderer/settlement-sprawl/ground"
@@ -251,10 +248,7 @@ function pitch({
 	)
 	if (!camping.length) return
 
-	const projection =
-		view.kind === "map"
-			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
-			: null
+	const { projection, place } = SPRAWL_PLACE.of({ view })
 	const north = new THREE.Vector3(0, 0, 1)
 	if (projection) north.applyMatrix3(projection.worldRotation())
 	const pole = north.toArray()
@@ -274,7 +268,6 @@ function pitch({
 		at,
 		radius: OUTSKIRTS * reach,
 	}))
-	const place = SPRAWL_PLACE.of({ view, projection })
 
 	for (const army of camping) {
 		const town = townAt({ army, towns })

@@ -59,6 +59,24 @@ const BANDED_TOWER: Glyph = [
 	fine("M61 38L67 88"),
 ]
 
+const RUBBLE: Glyph = [
+	wall("M8 90L14 76L26 72L34 80L32 90Z"),
+	wall("M30 90L34 66L44 70L46 56L56 62L58 74L66 78L68 90Z"),
+	wall("M64 90L72 80L86 78L94 90Z"),
+	roof("M40 90L48 80L58 90Z"),
+	line("M46 72L58 74M36 82L44 82"),
+	fine("M20 78L24 90M74 82L78 90"),
+]
+const SCAFFOLD: Glyph = [
+	wall(taper({ x: 30, top: 58, w: 40, base: 90, inset: 2 })),
+	wall("M32 58L32 48L44 48L44 54L56 54L56 44L68 44L68 58Z"),
+	line(
+		"M22 90L22 22M78 90L78 22M22 70L78 70M22 38L78 38M22 70L78 38M50 38L50 16L72 22M72 22L72 30",
+	),
+	roof(box({ x: 66, top: 30, w: 12, base: 37 })),
+	fine("M22 38L30 24M78 38L70 26"),
+]
+
 const WATCHTOWERS: Record<SettlementStyle, Glyph> = {
 	gabled: STONE_TOWER,
 	mediterranean: STONE_TOWER,
@@ -165,6 +183,8 @@ const LOOKOUTS: Record<SettlementStyle, Glyph> = {
 }
 
 const SHARED = {
+	rubble: RUBBLE,
+	scaffold: SCAFFOLD,
 	watchtower: STONE_TOWER,
 	lookout: ROUND_TOWER,
 	/** A fire on a frame, lit to pass on a warning. */

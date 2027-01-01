@@ -131,6 +131,17 @@ function prospector({
 				return 0.3 * remote
 			return (isOpen(region) ? 1 : 0.5) * remote
 		},
+		ruins: ({ region }) => {
+			if (TERRAIN_ICONS.isSnowy({ world, region })) return 0
+			if (topography[region] === CLASSIFICATION.topoMarsh) return 0
+			if (topography[region] === CLASSIFICATION.topoMountain) return 0
+			return isByRoad(region) ? 0.2 : 1
+		},
+		deserted: ({ region }) => {
+			if (!coverAt(region) || isByRoad(region)) return 0
+			if (topography[region] === CLASSIFICATION.topoMarsh) return 0
+			return topography[region] === CLASSIFICATION.topoMountain ? 0.3 : 1
+		},
 		stones: ({ region }) => {
 			if (!coverAt(region)) return 0
 			if (topography[region] === CLASSIFICATION.topoMountain) return 0

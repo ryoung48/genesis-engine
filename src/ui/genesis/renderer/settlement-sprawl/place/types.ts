@@ -1,10 +1,15 @@
+import type { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import type { Spot } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type {
-	Projection,
+	Place,
 	SprawlView,
 } from "@/ui/genesis/renderer/settlement-sprawl/types"
 
-export interface PlaceViewParams {
+export interface PlacerParams {
 	view: SprawlView
-	/** The flat map's projection; null on the globe. */
-	projection: Projection | null
+}
+
+export interface Placer {
+	projection: ReturnType<typeof createMapProjection> | null
+	place: (spot: Spot) => Place
 }

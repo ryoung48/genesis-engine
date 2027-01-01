@@ -98,8 +98,8 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   river bank. A smaller town leaves out whatever would
   stand on a larger neighbour.
 - **Waymarks** (`waymarks`): between the towns stand castles, monasteries,
-  mines, quarries, watchtowers, inns, burial mounds, standing stones and
-  nameless villages, a few to each stretch of country and only within reach of
+  mines, quarries, watchtowers, inns, burial mounds, standing stones,
+  nameless villages and, rarely, ruined cities and abandoned villages, a few to each stretch of country and only within reach of
   a town. `waymarks/prospects` says
   what land suits each:
   - mines on rich ore. Earth has no deposits, so it uses a list of well-known
@@ -114,6 +114,9 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
     holds a jetty and boats, or left out if there is none;
   - logging camps in forest country;
   - villages on livable land well off the roads, where nothing else stands;
+  - ruined cities on any land but ice, marsh and mountain, and abandoned
+    villages on livable land off the roads. Both are rare, far from towns and
+    choose their places before the rest;
   - inns along the open road between towns, which choose after the mines.
 
   `waymarks/scenes` holds several layouts of drawings for each kind, and a
