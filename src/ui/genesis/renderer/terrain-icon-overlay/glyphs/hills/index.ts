@@ -80,6 +80,21 @@ const rocky = (lift: number): Glyph => [
 	...boulder(80, 84, 4),
 ]
 
+/** Fields stepped into the slopes, each ledge held up by a wall that follows the hill. */
+const terraced = (lift: number): Glyph => [
+	...back(lift),
+	fine(
+		`M55 ${52 - lift / 2}q10 -5 22 1M50 ${61 - lift / 2}q15 -8 36 0M46 70q20 -8 46 -1`,
+	),
+	...front(lift),
+	line(
+		`M20 ${65 - lift / 2}q12 -6 27 0M13 ${73 - lift / 3}q20 -8 44 0M7 80q27 -9 57 0`,
+	),
+	fine(
+		`M24 ${65 - lift / 2}v4M33 ${63 - lift / 2}v4M42 ${64 - lift / 2}v4M19 ${73 - lift / 3}v4M30 ${71 - lift / 3}v4M41 ${71 - lift / 3}v4M51 ${73 - lift / 3}v4M14 80v4M27 77v4M40 76v4M53 78v4`,
+	),
+]
+
 /** Bare rounded humps. */
 const plain = (lift: number): Glyph => [...back(lift), ...front(lift)]
 
@@ -87,5 +102,6 @@ export const HILL_GLYPHS: Record<HillIconKind, readonly Glyph[]> = {
 	hill: [plain(0), plain(8), plain(-6)],
 	hillWooded: [wooded(leafy, 0), wooded(leafy, 8)],
 	hillPine: [wooded(pine, 0), wooded(pine, 8)],
+	hillTerraced: [terraced(0), terraced(8), terraced(-4)],
 	hillRocky: [rocky(0), rocky(8), rocky(-4)],
 }

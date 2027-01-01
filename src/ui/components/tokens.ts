@@ -126,6 +126,7 @@ export const uiTerrainIcons = {
 		hillWooded: 15,
 		hillPine: 15,
 		hillRocky: 15,
+		hillTerraced: 15,
 		dune: 26,
 		stipple: 2.2,
 		rainforest: 8,
@@ -222,7 +223,14 @@ export const uiTerrainIcons = {
 	/** Detail fades in as icons grow from the first to the second of these times their size. */
 	detailGrowth: [1.15, 1.6],
 	/** How much larger relief stands up close, so peaks tower over the trees like real mountains. */
-	closeSwell: { peak: 3.6, landform: 1.8, cave: 2.2, wetland: 1.4, hill: 2.2 },
+	closeSwell: {
+		peak: 3.6,
+		landform: 1.8,
+		cave: 2.2,
+		wetland: 1.4,
+		hill: 2.2,
+		terraces: 3,
+	},
 	/** Share of the peaks still drawn once fully swollen, so a range stays readable. */
 	closePeakShare: 0.28,
 	/** Relief swells as icons grow from the first to the second of these times their size. */

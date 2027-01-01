@@ -98,7 +98,7 @@ Wet ground also takes on its type (`glyphs/wetlands`): reeds, bog, fen, salt mar
 
 ## Hills
 
-All hills look alike from afar. Up close each shows what covers it (`glyphs/hills`): broadleaf woods, pines, broken rock, or plain humps. Rock goes on bare and tundra ground and on some others.
+All hills look alike from afar. Up close each shows what covers it (`glyphs/hills`): broadleaf woods, pines, terraced fields, broken rock, or plain humps. Terraces go on hills in farming provinces with steep land they can win, once the world is advanced enough to build them; rock on bare and tundra ground and on some others.
 
 ## Drawing
 
