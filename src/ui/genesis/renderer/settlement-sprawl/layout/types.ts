@@ -153,6 +153,9 @@ export type TribalCampKind =
 	| "fale"
 	| "ramada"
 	| "ridgeTent"
+	| "leanTo"
+	| "windbreak"
+	| "brushHut"
 	/** Stands in a camp layout for the home that its people build. */
 	| "campHome"
 

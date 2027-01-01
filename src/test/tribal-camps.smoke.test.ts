@@ -83,6 +83,19 @@ it("keeps herds only in the camps of herders", () => {
 	expect(kinds("farm")).toContain("garden")
 })
 
+it("gives foragers shelters that are quick to raise", () => {
+	const kinds = (style: "yurt" | "lodge") =>
+		WAYMARK_SCENES.choices({
+			theme: "camp",
+			style,
+			land: "steppe",
+			way: "forage",
+		}).flatMap(({ props }) => props.map(({ kind }) => kind))
+	expect(kinds("yurt")).toContain("windbreak")
+	expect(kinds("yurt")).not.toContain("felt")
+	expect(kinds("lodge")).toContain("tipi")
+})
+
 it("has a camp to draw for every kind of land", () => {
 	for (const land of [
 		"desert",

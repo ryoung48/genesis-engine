@@ -133,7 +133,8 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   towns (black tents, felt tents, tipis, turf booths and so on), and the land
   decides what is around them: animals, plants, boats and gear. Only herding
   peoples keep beasts; farmers have a garden plot and foragers drying racks
-  instead. On the ice all
+  instead. Foragers also raise lean-tos, windbreaks or brush huts by the land,
+  except where their own home already travels (tipis). On the ice all
   build snow houses, and peoples of the Americas and the Pacific have no old
   world beasts. Camps follow the moment of history on show, and stay on their
   own side of the border.

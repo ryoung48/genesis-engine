@@ -300,6 +300,27 @@ const LAND_HOMES: Partial<
 	taiga: { lodge: "wigwam" },
 	marsh: { mudbrick: "reedHouse" },
 }
+/** Foragers move on often, so they put up what is quick to raise from what the land gives. */
+const SHELTERS: Record<Exclude<CampLand, "ice">, HouseKind> = {
+	desert: "windbreak",
+	steppe: "windbreak",
+	savanna: "brushHut",
+	jungle: "leanTo",
+	woods: "leanTo",
+	taiga: "leanTo",
+	tundra: "windbreak",
+	highland: "windbreak",
+	marsh: "brushHut",
+}
+/** Peoples whose own home already moves with them. */
+const PORTABLE: ReadonlySet<SettlementStyle> = new Set(["lodge", "arctic"])
+
+function homeOf({ land, style, way }: CampParams): HouseKind {
+	if (land === "ice") return "snowHouse"
+	if (way === "forage" && !PORTABLE.has(style)) return SHELTERS[land]
+	return LAND_HOMES[land]?.[style] ?? HOMES[style]
+}
+
 /** Beasts and gear that only herders keep. */
 const HERDERS_ONLY: ReadonlySet<HouseKind> = new Set([
 	"horse",
@@ -334,8 +355,7 @@ function instead({ land, way }: Pick<CampParams, "land" | "way">): HouseKind {
 }
 
 function of({ land, style, way }: CampParams): readonly Scene[] {
-	const home =
-		land === "ice" ? "snowHouse" : (LAND_HOMES[land]?.[style] ?? HOMES[style])
+	const home = homeOf({ land, style, way })
 	const herding = way === "herd"
 	return CAMPS[land].map((camp) => {
 		const props = camp.props.flatMap((prop) => {

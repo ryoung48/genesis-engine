@@ -10,6 +10,27 @@ const legs = (xs: readonly number[]) =>
 
 /** What tribal camps are made of, each kind of land having its own. */
 const GLYPHS = {
+	/** A slant of boughs on two posts, thrown up for a few nights. */
+	leanTo: [
+		line("M16 90L24 42M62 90L70 36M20 44L74 36"),
+		roof("M22 44L72 36L96 90L46 90Z"),
+		fine("M36 42L62 88M50 40L76 88M62 38L86 82M34 62L60 58M42 76L72 72"),
+	],
+	/** A curved screen of brush against the weather. */
+	windbreak: [
+		roof(
+			"M8 90L10 58Q18 50 24 58Q32 44 42 52Q50 40 60 52Q72 44 78 58Q88 52 92 62L92 90Q50 68 8 90Z",
+		),
+		line("M16 86L14 48M32 78L30 40M50 74L50 36M68 78L72 42M84 86L88 50"),
+		fine("M20 68L28 60M40 64L46 56M58 64L64 54M76 72L84 64"),
+	],
+	/** A small dome of bent branches, left behind when the band moves on. */
+	brushHut: [
+		roof(dome({ cx: 50, base: 90, r: 34, h: 42 })),
+		dark(arch({ cx: 44, base: 90, r: 9, h: 24 })),
+		line("M30 62L20 44M46 49L40 32M60 50L68 32M72 64L86 50"),
+		fine("M24 78L32 64M58 58L68 78M66 60L78 80M38 58L34 66"),
+	],
 	/** Skins stretched on a frame to cure. */
 	hideRack: [
 		line("M14 92L20 24M86 92L80 24M12 30L88 30M16 80L84 80"),
