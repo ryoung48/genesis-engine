@@ -255,6 +255,144 @@ const INVENTED: readonly WonderRule[] = [
 		]),
 		ground: "any",
 	},
+	{
+		kind: "turtleTemple",
+		styles: new Set([
+			"pagoda",
+			"japanese",
+			"stilted",
+			"indic",
+			"polynesian",
+			"lodge",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "giantSword",
+		styles: new Set([
+			"gabled",
+			"norse",
+			"onion",
+			"yurt",
+			"thatched",
+			"japanese",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "skyStair",
+		styles: new Set([
+			"andean",
+			"pyramid",
+			"mudbrick",
+			"tibetan",
+			"pueblo",
+			"towerhouse",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "greatMask",
+		styles: new Set([
+			"pyramid",
+			"thatched",
+			"stilted",
+			"indic",
+			"polynesian",
+			"mudbrick",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "stoneRing",
+		styles: new Set([
+			"arctic",
+			"yurt",
+			"pueblo",
+			"towerhouse",
+			"domed",
+			"norse",
+			"andean",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "greatHourglass",
+		styles: new Set([
+			"domed",
+			"mudbrick",
+			"towerhouse",
+			"mediterranean",
+			"gabled",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "dragonPillar",
+		styles: new Set([
+			"pagoda",
+			"gabled",
+			"onion",
+			"norse",
+			"tibetan",
+			"japanese",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "giantMushrooms",
+		styles: new Set([
+			"lodge",
+			"onion",
+			"thatched",
+			"norse",
+			"gabled",
+			"stilted",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "hillArk",
+		styles: new Set([
+			"norse",
+			"gabled",
+			"mudbrick",
+			"polynesian",
+			"domed",
+			"arctic",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "windHarp",
+		styles: new Set([
+			"tibetan",
+			"yurt",
+			"andean",
+			"arctic",
+			"mediterranean",
+			"lodge",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "lotusPalace",
+		styles: new Set(["indic", "stilted", "pagoda", "domed", "japanese"]),
+		ground: "harbour",
+	},
+	{
+		kind: "krakenArms",
+		styles: new Set([
+			"mediterranean",
+			"norse",
+			"polynesian",
+			"onion",
+			"arctic",
+			"gabled",
+			"mudbrick",
+		]),
+		ground: "harbour",
+	},
 ]
 
 /** Where Earth has or had them, among its cities: the sphinx is the one of Tanis, the tomb that of Humayun in Delhi, the horseman the one that Leonardo planned for Milan and the stave church that of Fantoft. */
@@ -300,10 +438,11 @@ const shuffled = ({ rules, seed, channel }: ShuffleParams): WonderRule[] =>
 function inTurn(seed: number): WonderRule[] {
 	const invented = shuffled({ rules: INVENTED, seed, channel: OWN_CHANNEL })
 	const familiar = shuffled({ rules: FAMILIAR, seed, channel: KIND_CHANNEL })
-	return familiar.flatMap((rule, turn) => [
+	const turns = Math.max(invented.length, familiar.length)
+	return Array.from({ length: turns }, (_, turn) => [
 		...invented.slice(turn, turn + 1),
-		rule,
-	])
+		...familiar.slice(turn, turn + 1),
+	]).flat()
 }
 
 /** Gives a few towns of the world one wonder each, by town id. */

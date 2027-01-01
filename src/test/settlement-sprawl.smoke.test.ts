@@ -4,6 +4,7 @@ import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { WONDER_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders"
+import { FABLED_WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/fabled"
 import { INVENTED_WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/invented"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
@@ -362,7 +363,10 @@ it("gives each world a few wonders of its own, far apart", () => {
 	)
 	expect(new Set(given(1).values()).size).toBe(8)
 	expect(given(1).size).toBe(8)
-	const own: readonly string[] = Object.keys(INVENTED_WONDERS.glyphs)
+	const own: readonly string[] = Object.keys({
+		...INVENTED_WONDERS.glyphs,
+		...FABLED_WONDERS.glyphs,
+	})
 	const invented = [...given(1).values()].filter((kind) => own.includes(kind))
 	expect(invented.length).toBeGreaterThanOrEqual(3)
 	expect(invented.length).toBeLessThan(8)
@@ -391,7 +395,13 @@ it("finds a place for every wonder, in or outside the town", () => {
 })
 
 it("stands a colossus and a sea gate in the water of a small harbour", () => {
-	for (const wonder of ["colossus", "seaGate", "seaSerpent"] as const) {
+	for (const wonder of [
+		"colossus",
+		"seaGate",
+		"seaSerpent",
+		"lotusPalace",
+		"krakenArms",
+	] as const) {
 		const { houses } = SPRAWL_LAYOUT.layout({
 			town: { ...town, population: 12_000, wonder },
 			ground: sea,

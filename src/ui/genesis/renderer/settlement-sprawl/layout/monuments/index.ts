@@ -20,6 +20,12 @@ const OUTLYING: ReadonlyMap<HouseKind, number> = new Map([
 	["stoneHand", 2.3],
 	["buriedGiant", 2.4],
 	["crystalSpires", 2.4],
+	["turtleTemple", 2.6],
+	["giantSword", 2.5],
+	["skyStair", 2.4],
+	["stoneRing", 2.4],
+	["giantMushrooms", 2.4],
+	["hillArk", 2.6],
 ])
 /** Size of one that found no room in its town. */
 const TURNED_OUT = 2
@@ -30,6 +36,8 @@ const AFLOAT: ReadonlySet<HouseKind> = new Set([
 	...ON_MOLES,
 	"seaGate",
 	"seaSerpent",
+	"lotusPalace",
+	"krakenArms",
 ])
 const AFLOAT_SIZE = 2.1
 /** How far off the town one is set in the water, in house widths. */

@@ -206,6 +206,18 @@ export type WonderKind =
 	| "skyBridge"
 	| "seaSerpent"
 	| "greatSundial"
+	| "turtleTemple"
+	| "giantSword"
+	| "skyStair"
+	| "greatMask"
+	| "stoneRing"
+	| "greatHourglass"
+	| "dragonPillar"
+	| "giantMushrooms"
+	| "hillArk"
+	| "windHarp"
+	| "lotusPalace"
+	| "krakenArms"
 
 /** What traders set out in a market: a stall, or a heap of goods. */
 export type StallKind = "stall" | "wares"
