@@ -48,9 +48,26 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   half hidden behind it. A keep or cathedral in a walled town has a street to
   its door. Large buildings use a finer pen, so their lines match the houses.
 - **Country** (`layout/country`): farms with patches of ploughed strips, stubble
-  and orchard lie around each town, with windmills, water mills on the river
-  bank, and now and then an abbey. A smaller town leaves out whatever would
+  and orchard lie around each town, with windmills, and water mills on the
+  river bank. A smaller town leaves out whatever would
   stand on a larger neighbour.
+- **Waymarks** (`waymarks`): between the towns stand monasteries, mines,
+  quarries, watchtowers, inns, burial mounds and standing stones, a few to each
+  stretch of country and only within reach of a town. `waymarks/prospects` says
+  what land suits each:
+  - mines on rich ore. Earth has no deposits, so it uses a list of well-known
+    old mining districts, placed from memory (`known-mines`);
+  - quarries on high ground or good stone, near towns of 12,000 people;
+  - watchtowers on the coast, and on hills beside roads;
+  - monasteries away from towns, most often in hills and forest;
+  - mounds in open country, and stones mostly on hills and shores;
+  - inns along the open road between towns, which choose after the mines.
+
+  `waymarks/scenes` arranges each one's drawings. Monasteries and watchtowers
+  are built in the style of the nearest town; some styles have walled
+  caravanserais for inns, and runestones or statues for standing stones. Each
+  looks for room when its tile is drawn, clear of water, roads and all that the
+  towns have built, and is left out if there is none.
 - **Roads** (`SPRAWL_ROADS`): generated worlds use their trade network, whose
   drawn land routes give way to these roads once houses show. The Earth map has
   no network, so each town is linked to its neighbours over the easiest ground,
@@ -83,7 +100,7 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   the way, and stops growing at `labelMaxPx`.
 
 Trees, mountains and other terrain icons that would touch a visible town are
-left out whole, and so are those among its houses and farms; coast waves stop
+left out whole, and so are those among its houses and farms or at a waymark; coast waves stop
 short of it. `TOWN_CLEARINGS` rebuilds a small texture of distances to the nearest town each frame, which the icon and
 wave shaders read. Exports choose their towns for the whole map first; their
 waves are not cleared, because they are drawn in tiles.

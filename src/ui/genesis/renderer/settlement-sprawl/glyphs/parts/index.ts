@@ -18,6 +18,11 @@ const roof = (path: string): GlyphPart => ({
 	fill: "roof",
 	width: OUTLINE,
 })
+const dark = (path: string): GlyphPart => ({
+	path,
+	fill: "ink",
+	width: DETAIL,
+})
 const line = (path: string): GlyphPart => ({
 	path,
 	fill: "none",
@@ -30,4 +35,4 @@ const stacked = ({ walls, roof: top, details, hatch }: HouseGlyph): Glyph =>
 		({ path }) => path,
 	)
 
-export const PARTS = { wall, roof, line, fine, stacked }
+export const PARTS = { wall, roof, dark, line, fine, stacked }

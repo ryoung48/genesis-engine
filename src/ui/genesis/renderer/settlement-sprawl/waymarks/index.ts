@@ -1,0 +1,329 @@
+import type { Vec3 } from "@/model/shared/math/vec3/types"
+import { HASH } from "@/model/shared/random/hash"
+import { uiParchment } from "@/ui/components/tokens"
+import { FRAME } from "@/ui/genesis/renderer/settlement-sprawl/frame"
+import { SPRAWL_GROUND } from "@/ui/genesis/renderer/settlement-sprawl/ground"
+import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
+import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
+import type {
+	TownPath,
+	TownPoint,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
+import type { Spot } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import { SPRAWL_TILES } from "@/ui/genesis/renderer/settlement-sprawl/tiles"
+import { PROSPECTS } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/prospects"
+import type { LandTheme } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/prospects/types"
+import { WAYMARK_SCENES } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes"
+import type {
+	CharteredRoad,
+	FindParams,
+	Neighbourhood,
+	RoomParams,
+	SettledWaymark,
+	SettleParams,
+	StakeParams,
+	SurroundParams,
+	Waymark,
+	WaymarkTheme,
+} from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
+
+const { house } = uiParchment.sprawl
+const CHANNEL = 23
+/** Any two waymarks stand at least this far apart, in house widths. */
+const APART = 11
+/** Farthest from a town that anything is built, in house widths. */
+const REACH = 90
+/** For each theme, how far apart two of a kind stand, and how far beyond the edge of a town, in house widths. Those that depend most on their own spot choose first. */
+const THEMES: Record<
+	LandTheme,
+	{ apart: number; from: number; to: number; share: number }
+> = {
+	mine: { apart: 30, from: 3, to: REACH, share: 1 },
+	watchtower: { apart: 34, from: 6, to: 45, share: 0.8 },
+	monastery: { apart: 38, from: 6, to: 40, share: 0.65 },
+	quarry: { apart: 46, from: 5, to: 28, share: 0.9 },
+	mounds: { apart: 48, from: 7, to: 70, share: 0.6 },
+	stones: { apart: 55, from: 7, to: 70, share: 0.6 },
+}
+const LAND_THEMES = Object.keys(THEMES) as LandTheme[]
+const ALL: readonly WaymarkTheme[] = ["inn", ...LAND_THEMES]
+/** Lengths of open road between towns that one inn serves, and the least that needs one, in house widths. */
+const INN = { every: 32, least: 8, leastMinor: 11, clear: 3 }
+/** How far from its place a waymark may move to find room, in house widths, and by what steps. */
+const LEEWAY = 3.4
+const STEP = 0.5
+const TURNS = 12
+/** Clear ground beside a road: an inn stands close to it. */
+const VERGE = { inn: 0.28, other: 0.9 }
+const SHORE = 0.3
+const GRAIN = 0.45
+const BERTH = 1
+
+const apart = (a: Vec3, b: Vec3) =>
+	Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+/** Picks the places for inns, mines, monasteries and the like over the whole land, a few to each stretch of country. */
+function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
+	const { mesh, isLand } = ground.world
+	const { r_xyz, adjOffset, adjList, numRegions } = mesh
+	const regionAt = SPRAWL_GROUND.regions(ground)
+	const pointOf = (region: number): Vec3 => [
+		r_xyz[3 * region],
+		r_xyz[3 * region + 1],
+		r_xyz[3 * region + 2],
+	]
+	const found = new Map<string, Waymark[]>()
+	const taken = new Map(ALL.map((theme) => [theme, new Uint8Array(numRegions)]))
+	const crowded = new Uint8Array(numRegions)
+
+	function surround({ region, reach, visit }: SurroundParams): void {
+		const middle = pointOf(region)
+		const seen = new Set([region])
+		for (const next of seen) {
+			visit(next)
+			for (let i = adjOffset[next]; i < adjOffset[next + 1]; i++)
+				if (apart(middle, pointOf(adjList[i])) < reach) seen.add(adjList[i])
+		}
+	}
+
+	const near = neighbourhood()
+
+	/** Spreads out from all the towns at once over the land. */
+	function neighbourhood(): Neighbourhood {
+		const town = new Int32Array(numRegions).fill(-1)
+		const away = new Float64Array(numRegions)
+		const queue: number[] = []
+		towns.forEach(({ at }, k) => {
+			const region = regionAt(at)
+			if (town[region] >= 0) return
+			town[region] = k
+			away[region] = -SPRAWL_LAYOUT.radius(towns[k]) / house
+			queue.push(region)
+		})
+		for (let head = 0; head < queue.length; head++) {
+			const region = queue[head]
+			const home = towns[town[region]]
+			const edge = SPRAWL_LAYOUT.radius(home)
+			for (let i = adjOffset[region]; i < adjOffset[region + 1]; i++) {
+				const next = adjList[i]
+				if (!isLand[next]) continue
+				const far = (apart(home.at, pointOf(next)) - edge) / house
+				if (far > REACH || (town[next] >= 0 && away[next] <= far)) continue
+				town[next] = town[region]
+				away[next] = far
+				queue.push(next)
+			}
+		}
+		return { town, away }
+	}
+
+	function stake({ theme, region, at }: StakeParams): void {
+		const tile = SPRAWL_TILES.keyOf(at)
+		const list = found.get(tile) ?? []
+		list.push({
+			theme,
+			at,
+			town: towns[near.town[region]].id,
+			seed: region,
+		})
+		found.set(tile, list)
+		surround({
+			region,
+			reach: APART * house,
+			visit: (other) => {
+				crowded[other] = 1
+			},
+		})
+		const same = taken.get(theme)!
+		surround({
+			region,
+			reach: (theme === "inn" ? INN.every / 2 : THEMES[theme].apart) * house,
+			visit: (other) => {
+				same[other] = 1
+			},
+		})
+	}
+
+	/** Puts inns along the open road, evenly between one town and the next. */
+	function addInns({ points, major, regions }: CharteredRoad): void {
+		const pace = points.length > 1 ? apart(points[0], points[1]) / house : 1
+		let from = -1
+		for (let k = 0; k <= points.length; k++) {
+			const open =
+				k < points.length &&
+				near.town[regions[k]] >= 0 &&
+				near.away[regions[k]] > INN.clear
+			if (open && from < 0) from = k
+			if (open || from < 0) continue
+			const length = (k - from) * pace
+			if (length > (major ? INN.least : INN.leastMinor)) {
+				const count = Math.max(1, Math.round(length / INN.every))
+				for (let inn = 0; inn < count; inn++) {
+					const at = Math.floor(from + ((inn + 0.5) * (k - from)) / count)
+					const region = regions[at]
+					if (!crowded[region] && !taken.get("inn")![region])
+						stake({ theme: "inn", region, at: points[at] })
+				}
+			}
+			from = -1
+		}
+	}
+
+	/** Coastal towers stand out at the water's edge. */
+	function outlook(region: number): Vec3 {
+		const at = pointOf(region)
+		for (let i = adjOffset[region]; i < adjOffset[region + 1]; i++) {
+			if (isLand[adjList[i]]) continue
+			const sea = pointOf(adjList[i])
+			return [
+				at[0] + SHORE * (sea[0] - at[0]),
+				at[1] + SHORE * (sea[1] - at[1]),
+				at[2] + SHORE * (sea[2] - at[2]),
+			]
+		}
+		return at
+	}
+
+	// Busy roads first, so that an inn at a crossing stands on the better one.
+	const chartered = roads.roads
+		.map((road) => ({ ...road, regions: road.points.map(regionAt) }))
+		.sort((a, b) => Number(b.major) - Number(a.major))
+	const prospects = PROSPECTS.prospector({
+		ground,
+		roadside: new Set(chartered.flatMap(({ regions }) => regions)),
+	})
+	LAND_THEMES.forEach((theme, salt) => {
+		const { from, to, share } = THEMES[theme]
+		const same = taken.get(theme)!
+		const sites: { region: number; rank: number }[] = []
+		for (let region = 0; region < numRegions; region++) {
+			const town = near.town[region]
+			const away = near.away[region]
+			if (town < 0 || !isLand[region] || away < from || away > to) continue
+			if (crowded[region]) continue
+			const worth = prospects[theme]({
+				region,
+				population: towns[town].population,
+			})
+			if (worth <= 0) continue
+			const luck = HASH.unit({ seed: region, channel: CHANNEL, salt })
+			sites.push({ region, rank: luck ** (1 / worth) })
+		}
+		sites.sort((a, b) => b.rank - a.rank)
+		for (const { region } of sites) {
+			if (crowded[region] || same[region]) continue
+			// Leaving some places empty keeps them from falling into an even pattern.
+			if (HASH.unit({ seed: region, channel: CHANNEL + 1, salt }) > share) {
+				surround({
+					region,
+					reach: 0.5 * THEMES[theme].apart * house,
+					visit: (other) => {
+						same[other] = 1
+					},
+				})
+				continue
+			}
+			stake({
+				theme,
+				region,
+				at: theme === "watchtower" ? outlook(region) : pointOf(region),
+			})
+		}
+		// Ore lies where it lies, but everything else gives way to the roads.
+		if (theme === "mine") chartered.forEach(addInns)
+	})
+	return found
+}
+
+/** Finds room for a waymark at its place or close by, clear of water, roads and all that the towns have built. */
+function settle({
+	waymark,
+	pole,
+	stretch,
+	style,
+	ground,
+	roads,
+	towns,
+}: SettleParams): SettledWaymark | null {
+	const { theme, seed } = waymark
+	let salt = 0
+	const roll = () => HASH.unit({ seed, channel: CHANNEL + 2, salt: salt++ })
+	const { pointAt, planeOf } = FRAME.at({ at: waymark.at, pole, stretch })
+	const scene = WAYMARK_SCENES.of({ theme, style, roll })
+	const verge = theme === "inn" ? VERGE.inn : VERGE.other
+	const paths: TownPath[] = [
+		...roads.map(({ points }) => points.map(planeOf)),
+		...towns.flatMap(({ ways }) =>
+			ways.map(({ from, to }) => [planeOf(from.at), planeOf(to.at)]),
+		),
+	]
+	const rooms = towns.flatMap(({ outliers }) =>
+		outliers.map(({ at, reach }) => ({
+			at: planeOf(at),
+			reach: reach / house,
+		})),
+	)
+	const isFree = ({ foot, scene: { width, height } }: RoomParams) => {
+		const across = Math.ceil(width / GRAIN)
+		const up = Math.ceil(height / GRAIN)
+		for (let i = 0; i <= across; i++)
+			for (let j = 0; j <= up; j++) {
+				const point: TownPoint = [
+					foot[0] + width * (i / across - 0.5),
+					foot[1] + (height * j) / up,
+				]
+				if (
+					rooms.some(({ at, reach }) => PLANE.length([at, point]) < reach) ||
+					paths.some((path) => PLANE.distance({ point, path }) < verge)
+				)
+					return false
+				const at = pointAt(point)
+				if (
+					towns.some((town) => town.covers({ at, margin: BERTH })) ||
+					ground.heightAt(at) === null
+				)
+					return false
+			}
+		return true
+	}
+	const spun = roll() * 2 * Math.PI
+	const rings = Math.floor(LEEWAY / STEP)
+	for (let k = 0; k <= rings * TURNS; k++) {
+		const foot = PLANE.step({
+			from: [0, -scene.height / 2],
+			heading: PLANE.ray(spun + (2 * Math.PI * k) / TURNS),
+			length: STEP * Math.ceil(k / TURNS),
+		})
+		if (!isFree({ foot, scene })) continue
+		const spot = ([x, y]: TownPoint): Spot => {
+			const at = pointAt([foot[0] + x, foot[1] + y])
+			return { at, elevation: ground.heightAt(at) ?? 0 }
+		}
+		return {
+			houses: scene.props.map((prop) => ({
+				...spot(prop.foot),
+				kind: prop.kind,
+				size: prop.size,
+				outlying: true,
+			})),
+			ways: scene.walls.flatMap((path) =>
+				path.slice(1).map((to, i) => ({
+					kind: "yardWall",
+					from: spot(path[i]),
+					to: spot(to),
+					outlying: true,
+				})),
+			),
+			clearing: {
+				...spot([0, scene.height / 2]),
+				reach: house * (0.5 * Math.max(scene.width, scene.height) + 0.35),
+			},
+		}
+	}
+	return null
+}
+
+/** Farthest ground that settling a waymark may ask about, in radians. */
+const farthest = house * (LEEWAY + 3)
+
+export const WAYMARKS = { find, settle, farthest }

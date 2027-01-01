@@ -53,6 +53,10 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 		{ ...FLAT, look: "band", width: 0.4, base: 0.16 },
 		{ ...FLAT, look: "arches", width: 0.4, base: -0.08, height: 0.24 },
 	],
+	yardWall: [
+		{ ...FLAT, look: "band", width: 0.08, base: 0.15 },
+		{ ...FLAT, look: "face", width: 0.08, height: 0.15 },
+	],
 	wall: [
 		{ ...FLAT, look: "band", width: WIDTH, base: HEIGHT },
 		{ ...FLAT, look: "face", width: WIDTH, height: HEIGHT, teeth: TEETH },

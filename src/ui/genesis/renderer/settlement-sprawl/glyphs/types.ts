@@ -16,7 +16,7 @@ export interface HouseGlyph {
 /** One piece of a drawing; later pieces stand in front of earlier ones. */
 export interface GlyphPart {
 	path: string
-	fill: "paper" | "roof" | "none"
+	fill: "paper" | "roof" | "ink" | "none"
 	width: number
 }
 

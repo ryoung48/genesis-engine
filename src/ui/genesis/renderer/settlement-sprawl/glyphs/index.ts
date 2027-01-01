@@ -12,10 +12,12 @@ import type {
 	Sheet,
 	TileParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
+import { WAYMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks"
 import type {
 	HarbourKind,
 	HouseKind,
 	LandKind,
+	WaymarkKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
@@ -31,11 +33,13 @@ const MARGIN = 1
 const FITTED = 0.95
 
 const LAND_KINDS = Object.keys(GABLED_GLYPHS.glyphs) as LandKind[]
+const WAYMARK_KINDS = Object.keys(WAYMARK_GLYPHS.shared) as WaymarkKind[]
 const KINDS: readonly HouseKind[] = [
 	...LAND_KINDS,
 	"lighthouse",
 	"ship",
 	"skiff",
+	...WAYMARK_KINDS,
 ]
 /** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
 const FINE_PEN = 0.68
@@ -45,6 +49,11 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 	"keep",
 	"belfry",
 	"abbey",
+	"mine",
+	"quarry",
+	"caravanserai",
+	"knoll",
+	"ringStones",
 ])
 const finer = (glyph: Glyph): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * FINE_PEN }))
@@ -54,7 +63,15 @@ function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
 	return { ship, skiff, lighthouse: beacon }
 }
 
+const waymarks = Object.fromEntries(
+	WAYMARK_KINDS.map((kind) => {
+		const glyph = WAYMARK_GLYPHS.shared[kind]
+		return [kind, LARGE.has(kind) ? finer(glyph) : glyph]
+	}),
+) as Record<WaymarkKind, Glyph>
+
 const SHARED = {
+	...waymarks,
 	...harbourOf("gabled"),
 	...(Object.fromEntries(
 		LAND_KINDS.map((kind) => {
@@ -98,6 +115,7 @@ function glyphsOf(
 		keep: finer(landmarks.palace),
 		belfry: finer(landmarks.tower),
 		...harbourOf(look),
+		watchtower: WAYMARK_GLYPHS.watchtowers[look],
 		...RAMPART_GLYPHS.ramparts[look],
 		...(WINDMILLS.has(look) ? {} : { windmill: small }),
 		...(WATERMILLS.has(look) ? {} : { watermill: small }),

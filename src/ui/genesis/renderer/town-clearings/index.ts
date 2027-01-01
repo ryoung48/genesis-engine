@@ -39,12 +39,28 @@ function discs({ groups, camera, width, height }: TownDiscsParams): TownDisc[] {
 	const eye = camera.position
 	for (const group of groups) {
 		if (!group?.visible) continue
+		const units = flat ? MAP_UNITS_PER_RADIAN : 1
+		const housePx = (uiParchment.sprawl.house * units) / pixel
+		const sprawls = housePx > uiParchment.sprawl.appearPx
+		const addClearings = (clearings: readonly SprawlClearing[]) => {
+			for (const { at, reach, outlying } of clearings) {
+				if (outlying && housePx < uiParchment.sprawl.outskirtsPx) continue
+				spot.copy(at).applyMatrix4(group.matrixWorld)
+				if (!flat && toCamera.copy(eye).sub(spot).dot(spot) <= 0) continue
+				spot.project(camera)
+				if (Math.max(Math.abs(spot.x), Math.abs(spot.y)) > NEARBY) continue
+				result.push({
+					x: (spot.x * 0.5 + 0.5) * width,
+					y: (spot.y * 0.5 + 0.5) * height,
+					radius: (reach * units) / pixel,
+				})
+			}
+		}
 		for (const marker of group.children) {
+			const clearings: SprawlClearing[] = marker.userData.sprawlClearings ?? []
+			if (marker instanceof THREE.LOD && sprawls) addClearings(clearings)
 			if (!marker.userData.iconScale) continue
-			const units = flat ? MAP_UNITS_PER_RADIAN : 1
 			// A town's houses stay on show where its mark was crowded out.
-			const housePx = (uiParchment.sprawl.house * units) / pixel
-			const sprawls = housePx > uiParchment.sprawl.appearPx
 			if (!marker.visible && !sprawls) continue
 			world.setFromMatrixPosition(marker.matrixWorld)
 			if (!flat && toCamera.copy(eye).sub(world).dot(world) <= 0) continue
@@ -54,16 +70,7 @@ function discs({ groups, camera, width, height }: TownDiscsParams): TownDisc[] {
 			const x = (world.x * 0.5 + 0.5) * width
 			const y = (world.y * 0.5 + 0.5) * height
 			if (sprawls && Math.max(Math.abs(world.x), Math.abs(world.y)) < NEARBY)
-				for (const { at, reach, outlying } of (marker.userData
-					.sprawlClearings ?? []) as SprawlClearing[]) {
-					if (outlying && housePx < uiParchment.sprawl.outskirtsPx) continue
-					spot.copy(at).applyMatrix4(group.matrixWorld).project(camera)
-					result.push({
-						x: (spot.x * 0.5 + 0.5) * width,
-						y: (spot.y * 0.5 + 0.5) * height,
-						radius: (reach * units) / pixel,
-					})
-				}
+				addClearings(clearings)
 			if (!marker.visible) continue
 			const radius = (DRAWN * half * marker.scale.x) / pixel
 			const rise = 2 * (marker.userData.iconRise ?? 0) * radius

@@ -14,13 +14,33 @@ export interface PopulationParams {
 	population: number
 }
 
-export type HouseKind = LandKind | HarbourKind
+export type HouseKind = LandKind | HarbourKind | WaymarkKind
 
 export type HarbourKind =
 	| "lighthouse"
 	/** A ship lies out in the harbour, a skiff beside a jetty. */
 	| "ship"
 	| "skiff"
+
+/** What stands alone in the country between the towns. */
+export type WaymarkKind =
+	| "watchtower"
+	| "knoll"
+	| "mine"
+	| "winch"
+	| "quarry"
+	| "blocks"
+	| "crane"
+	| "signpost"
+	| "wagon"
+	| "caravanserai"
+	| "barrow"
+	| "mound"
+	| "menhirs"
+	| "ringStones"
+	| "dolmen"
+	| "runestone"
+	| "statues"
 
 export type LandKind =
 	| "gable"
@@ -53,6 +73,8 @@ export type WayKind =
 	| "mole"
 	| "pier"
 	| "bridge"
+	/** A low wall around the court of a monastery. */
+	| "yardWall"
 	| "wall"
 	/** A wall seen from inside the town, with its battlements on the far edge. */
 	| "farWall"

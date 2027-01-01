@@ -29,19 +29,24 @@ import { SPRAWL_TILES } from "@/ui/genesis/renderer/settlement-sprawl/tiles"
 import type {
 	AddSprawlParams,
 	AddTownParams,
+	AddWaymarkParams,
 	ApartParams,
 	CraftParams,
 	InViewParams,
 	KnownGround,
 	KnownGroundParams,
 	PlacedSprawl,
+	Projection,
 	SprawlBuilder,
 	SprawlBuilderParams,
 	SprawlTown,
+	StretchParams,
 	WayCraft,
 	WithinParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/types"
+import { WAYMARKS } from "@/ui/genesis/renderer/settlement-sprawl/waymarks"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/terrain-geometry"
+import type { SprawlClearing } from "@/ui/genesis/renderer/town-clearings/types"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 const style = uiParchment.sprawl
@@ -86,14 +91,29 @@ function knownGround({ ground, towns }: KnownGroundParams): KnownGround {
 	].join()
 	const known = grounds.get(ground.world.isLand)
 	if (known?.key === key && known.network === ground.network) return known
+	const roads = SPRAWL_ROADS.network({ ground, towns })
 	const fresh: KnownGround = {
 		key,
 		network: ground.network,
-		roads: SPRAWL_ROADS.network({ ground, towns }),
+		roads,
+		waymarks: WAYMARKS.find({ ground, towns, roads }),
 		layouts: new Map(),
 	}
 	grounds.set(ground.world.isLand, fresh)
 	return fresh
+}
+
+/** Unit vector that the view has at its top. */
+function poleOf(projection: Projection | null): Vec3 {
+	const pole = new THREE.Vector3(0, 0, 1)
+	if (projection) pole.applyMatrix3(projection.worldRotation())
+	return pole.toArray()
+}
+
+/** How much wider than it is the view draws the ground at a place. */
+function stretchAt({ projection, at }: StretchParams): number {
+	const lat = projection ? projection.projectCartesian(...at).lat : 0
+	return 1 / Math.max(1 / MOST_STRETCH, Math.cos(lat))
 }
 
 function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
@@ -101,8 +121,7 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 		view.kind === "map"
 			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
 			: null
-	const pole = new THREE.Vector3(0, 0, 1)
-	if (projection) pole.applyMatrix3(projection.worldRotation())
+	const pole = poleOf(projection)
 	return group.children
 		.filter(
 			({ userData }) => userData.sprawlRadius && !userData.settlementWrapOffset,
@@ -111,14 +130,13 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 			const { userData } = marker
 			const at: Vec3 =
 				userData.unit ?? marker.position.clone().normalize().toArray()
-			const lat = projection ? projection.projectCartesian(...at).lat : 0
 			return {
 				marker,
 				id: userData.province ?? userData.settlement,
 				style: userData.style,
 				at,
-				pole: pole.toArray(),
-				stretch: 1 / Math.max(1 / MOST_STRETCH, Math.cos(lat)),
+				pole,
+				stretch: stretchAt({ projection, at }),
 				population: userData.settlementPop ?? 0,
 				isCapital: Boolean(userData.isCapital),
 				walled: Boolean(userData.walled),
@@ -132,12 +150,13 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 function builder(params: SprawlBuilderParams): SprawlBuilder {
 	const { view, ground } = params
 	const towns = townsOf(params)
-	const { roads, layouts } = knownGround({ ground, towns })
+	const { roads, waymarks, layouts } = knownGround({ ground, towns })
 	const survey = SPRAWL_GROUND.surveyor(ground)
 	const projection =
 		view.kind === "map"
 			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
 			: null
+	const styles = new Map(towns.map(({ id, style }) => [id, style]))
 	const tiles = new Map<string, number[]>()
 	towns.forEach(({ at }, rank) => {
 		const tile = SPRAWL_TILES.keyOf(at)
@@ -264,9 +283,49 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		)
 	}
 
+	/** Puts up what stands out in the country, unless the towns have left no room for it. */
+	function addWaymark({ waymark, sprawl }: AddWaymarkParams) {
+		const { at, town } = waymark
+		const around = { at, reach: WAYMARKS.farthest }
+		const look = styles.get(town)!
+		const settled = WAYMARKS.settle({
+			waymark,
+			pole: poleOf(projection),
+			stretch: stretchAt({ projection, at }),
+			style: look,
+			ground: survey(around),
+			roads: roads.near(around),
+			towns: ranksNear({ at, reach: WIDEST_TOWN + WAYMARKS.farthest })
+				.filter(
+					(rank) =>
+						apart({ from: towns[rank].at, to: at }) <
+						SPRAWL_LAYOUT.farthest(towns[rank]) + WAYMARKS.farthest,
+				)
+				.map(lay),
+		})
+		if (!settled) return
+		for (const house of settled.houses)
+			sprawl.houses.push({ ...house, position: place(house), style: look })
+		for (const way of settled.ways)
+			sprawl.ways.push({
+				...way,
+				from: place(way.from),
+				to: place(way.to),
+				start: 0,
+				craft: "usual",
+			})
+		sprawl.clearings.push({
+			at: new THREE.Vector3(...place(settled.clearing)),
+			reach: settled.clearing.reach,
+			outlying: true,
+		})
+	}
+
 	function build(tile: string): PlacedSprawl {
-		const sprawl: PlacedSprawl = { houses: [], ways: [] }
+		const sprawl: PlacedSprawl = { houses: [], ways: [], clearings: [] }
 		for (const rank of tiles.get(tile) ?? []) addTown({ rank, sprawl })
+		for (const waymark of waymarks.get(tile) ?? [])
+			addWaymark({ waymark, sprawl })
 		for (const stretch of roads.stretches.get(tile) ?? []) {
 			const { points, id } = stretch.road
 			const at = points[(stretch.from + stretch.to) >> 1]
@@ -306,7 +365,13 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 	}
 
 	return {
-		tiles: [...new Set([...tiles.keys(), ...roads.stretches.keys()])],
+		tiles: [
+			...new Set([
+				...tiles.keys(),
+				...roads.stretches.keys(),
+				...waymarks.keys(),
+			]),
+		],
 		build,
 		place,
 	}
@@ -357,6 +422,8 @@ function add({
 	const globe = view.kind === "globe"
 	const houseSize = style.house * (globe ? 1 : MAP_UNITS_PER_RADIAN)
 	const object = new THREE.LOD()
+	const clearings: SprawlClearing[] = []
+	object.userData.sprawlClearings = clearings
 	const material = SPRAWL_MARKS.material({ view, houseSize })
 	const waiting = new Map<string, THREE.Vector3>()
 	let source: SprawlBuilder | undefined
@@ -389,8 +456,10 @@ function add({
 			if (performance.now() - began > FRAME_MS) break
 			waiting.delete(tile)
 			built = true
+			const sprawl = source.build(tile)
+			clearings.push(...sprawl.clearings)
 			const mesh = SPRAWL_MARKS.mesh({
-				sprawl: source.build(tile),
+				sprawl,
 				view,
 				houseSize,
 				material,

@@ -1,7 +1,6 @@
-import { VEC3 } from "@/model/shared/math/vec3"
-import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
+import { FRAME } from "@/ui/genesis/renderer/settlement-sprawl/frame"
 import { BLOCKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import { COUNTRY } from "@/ui/genesis/renderer/settlement-sprawl/layout/country"
@@ -294,23 +293,10 @@ function layout({ town, ground, roads }: LayoutParams): TownLayout {
 	let salt = 0
 	const roll = () =>
 		HASH.unit({ seed: town.seed, channel: CHANNEL, salt: salt++ })
-	const east = VEC3.unit(VEC3.cross({ a: town.pole, b: town.at }))
-	const north = VEC3.cross({ a: town.at, b: east })
-	const pointAt = ([across, up]: TownPoint): Vec3 => {
-		const [x, y] = [(across * house) / town.stretch, up * house]
-		return VEC3.unit([
-			town.at[0] + x * east[0] + y * north[0],
-			town.at[1] + x * east[1] + y * north[1],
-			town.at[2] + x * east[2] + y * north[2],
-		])
-	}
+	const { pointAt, planeOf } = FRAME.at(town)
 	const probe = (point: TownPoint) => ground.heightAt(pointAt(point))
 	const size = houses(town) + (town.walled ? WALL_MARGIN : 0)
 	const site = SITE.survey({ dry: ground.dry, probe, radius: size })
-	const planeOf = (at: Vec3): TownPoint => [
-		(VEC3.dot({ a: at, b: east }) * town.stretch) / house,
-		VEC3.dot({ a: at, b: north }) / house,
-	]
 	const passing = roads.map(({ points, ...road }) => ({
 		...road,
 		path: points.map(planeOf),
