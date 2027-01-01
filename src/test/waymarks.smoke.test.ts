@@ -121,6 +121,8 @@ const settle = (waymark: Pick<Waymark, "theme" | "at">, dry = true) =>
 					isCapital: false,
 					walled: true,
 					seed: 4,
+					style: "gabled",
+					wonder: null,
 				},
 				ground: { dry: true, heightAt: () => 0 },
 				roads: [],

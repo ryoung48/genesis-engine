@@ -18,6 +18,7 @@ import type {
 	NamePlace,
 	Spot,
 	TownLayout,
+	WonderKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { SPRAWL_MARKS } from "@/ui/genesis/renderer/settlement-sprawl/marks"
 import { SPRAWL_ROADS } from "@/ui/genesis/renderer/settlement-sprawl/roads"
@@ -45,6 +46,7 @@ import type {
 	WithinParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import { WAYMARKS } from "@/ui/genesis/renderer/settlement-sprawl/waymarks"
+import { WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/wonders"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/terrain-geometry"
 import type { SprawlClearing } from "@/ui/genesis/renderer/town-clearings/types"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
@@ -140,6 +142,7 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 				population: userData.settlementPop ?? 0,
 				isCapital: Boolean(userData.isCapital),
 				walled: Boolean(userData.walled),
+				wonder: null as WonderKind | null,
 				seed: userData.province ?? userData.settlement,
 			}
 		})
@@ -149,9 +152,20 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 /** Lays out the towns and roads of a view one tile of ground at a time. */
 function builder(params: SprawlBuilderParams): SprawlBuilder {
 	const { view, ground } = params
-	const towns = townsOf(params)
-	const { roads, waymarks, layouts } = knownGround({ ground, towns })
+	const plain = townsOf(params)
+	const { roads, waymarks, layouts } = knownGround({ ground, towns: plain })
 	const survey = SPRAWL_GROUND.surveyor(ground)
+	const coast = SPRAWL_GROUND.surveyor({ ...ground, rivers: null })
+	const wonders = WONDERS.assign({
+		towns: plain,
+		earth: Boolean(ground.world.isEarthImport),
+		wet: (town) =>
+			!coast({ at: town.at, reach: SPRAWL_LAYOUT.radius(town) }).dry,
+	})
+	const towns = plain.map((town) => ({
+		...town,
+		wonder: wonders.get(town.id) ?? null,
+	}))
 	const projection =
 		view.kind === "map"
 			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
@@ -199,6 +213,8 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				town.isCapital,
 				walled,
 				town.population,
+				town.style,
+				town.wonder,
 			].join()
 			const layout =
 				layouts.get(key) ??
