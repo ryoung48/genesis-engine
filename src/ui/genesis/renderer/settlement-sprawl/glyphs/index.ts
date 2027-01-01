@@ -117,7 +117,6 @@ const WATERMILLS: ReadonlySet<SettlementStyle> = new Set([
 	"indic",
 	"norse",
 	"tibetan",
-	"rockcut",
 ])
 
 /** What a style builds in place of each kind of building in a gabled town. */

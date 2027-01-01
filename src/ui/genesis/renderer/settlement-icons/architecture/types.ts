@@ -16,5 +16,5 @@ export interface Architecture {
 
 export type HarshStyle = Extract<
 	SettlementStyle,
-	"pueblo" | "rockcut" | "towerhouse" | "andean" | "arctic"
+	"pueblo" | "towerhouse" | "andean" | "arctic"
 >

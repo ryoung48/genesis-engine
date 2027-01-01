@@ -23,17 +23,17 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   centre for a capital, each standing over a small circle that marks the spot.
   Each is drawn again for every size in `sizesPx`, so its lines stay crisp, and
   below `towersFromPx` only the circle is left.
-- **Architecture** (`SETTLEMENT_STYLES`): towns are built in one of 21 styles,
+- **Architecture** (`SETTLEMENT_STYLES`): towns are built in one of 20 styles,
   chosen by the heritage of the province's culture. Earth's heritages are listed
   by style. On generated worlds, neighbouring heritages share a style
-  (`building-regions`), unless the climate rules it out. Rock-cut and Andean
-  building is likelier the more of a homeland is mountain or plateau
+  (`building-regions`), unless the climate rules it out. Andean building
+  is likelier the more of a homeland is mountain or plateau
   (`STYLE_AFFINITY.footing`). Snow houses stand only in polar country, where only
   styles at home on the ice are used. A style has its own
   houses, shrine, temple, palace, tower, wall towers and gates
   (`settlement-sprawl/glyphs`) and its own mark when zoomed out
   (`settlement-icons/architecture`). Five styles wall their towns with logs.
-  Five styles (pueblo, rock-cut, desert tower house, Andean and arctic) keep all
+  Four styles (pueblo, desert tower house, Andean and arctic) keep all
   their town drawings together in `glyphs/harsh-lands`.
   Drawings are added to the shared picture when a town first needs them.
 - **Walls** (`uiParchment.walls`): towns of 12,000 people and capitals of 5,000
@@ -56,7 +56,7 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
     bridge joins them. Six in ten such towns are twins.
   - *Grid:* planned towns have a square wall, a gate in each side and even
     blocks (`layout/lanes`). Styles differ in how often they plan, from 85% of
-    pagoda towns to none of seven styles.
+    pagoda towns to none of six styles.
   - *Hilltop:* on rough ground, a citadel with the castle or temple stands on a
     height shaded with pen strokes, on a lower step in large towns
     (`layout/hill`). Streets go round it to a market at its foot.
@@ -99,7 +99,7 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   dhow, reed boat and so on. Jetties are of planks, of stone, or narrow ones on
   posts, and like walls of logs they are a `WayCraft` of the town's style.
 - **Merchant ships** (`MERCHANT_SHIPS`): large sailing ships travel the sea
-  routes, one drawing for each of the 21 styles (`merchant-ships/glyphs`). A ship
+  routes, one drawing for each of the 20 styles (`merchant-ships/glyphs`). A ship
   has the style of a port at either end of a route that passes there. Ships are
   placed on the routes as drawn, and each keeps the distance at which it has
   room, so more appear as the view comes closer. They keep clear of the coast

@@ -48,7 +48,6 @@ const PLANNED: Record<SettlementStyle, number> = {
 	lodge: 0,
 	norse: 0,
 	polynesian: 0,
-	rockcut: 0,
 	arctic: 0,
 }
 

@@ -32,11 +32,11 @@ const CLIMATE_STYLES: Record<StyleClimate, readonly SettlementStyle[]> = {
 	rainforest: ["stilted", "pyramid", "thatched", "polynesian"],
 	savanna: ["thatched", "mudbrick", "indic"],
 	subtropical: ["pagoda", "indic", "stilted", "japanese", "andean"],
-	mediterranean: ["mediterranean", "domed", "pyramid", "rockcut"],
+	mediterranean: ["mediterranean", "domed", "pyramid"],
 	temperate: ["gabled", "pagoda", "mediterranean", "japanese"],
 	boreal: ["onion", "gabled", "lodge", "norse"],
-	steppe: ["yurt", "domed", "lodge", "tibetan", "pueblo", "rockcut", "andean"],
-	desert: ["domed", "mudbrick", "pueblo", "rockcut", "towerhouse"],
+	steppe: ["yurt", "domed", "lodge", "tibetan", "pueblo", "andean"],
+	desert: ["domed", "mudbrick", "pueblo", "towerhouse"],
 	polar: ["lodge", "yurt", "tibetan", "arctic"],
 }
 
@@ -84,9 +84,6 @@ const RELATED_STYLES: readonly (readonly [SettlementStyle, SettlementStyle])[] =
 		["pueblo", "mudbrick"],
 		["pueblo", "pyramid"],
 		["pueblo", "lodge"],
-		["rockcut", "domed"],
-		["rockcut", "mediterranean"],
-		["rockcut", "towerhouse"],
 		["towerhouse", "domed"],
 		["towerhouse", "mudbrick"],
 		["andean", "pyramid"],
@@ -105,11 +102,7 @@ const relatedStyles = pairKeys(RELATED_STYLES)
 const NEAR_FIT = 0.4
 /** Snow houses were made for the ice alone, and suit it better than what is brought there. */
 const ICE_FIT = 1.6
-/** Styles cut into cliffs or stepped up slopes, and how they fare from level land to highland. */
-const HIGHLAND_STYLES: ReadonlySet<SettlementStyle> = new Set([
-	"rockcut",
-	"andean",
-])
+/** How building on terraces fares from level land to highland. */
 const FOOTING = { level: 0.4, high: 2 }
 
 const climateOfZone = (zone: number): StyleClimate => CLIMATE_OF_ZONE[zone]
@@ -135,7 +128,7 @@ function fit({ style, climate }: FitParams): number {
 
 /** How much better or worse the lie of the land makes a style's fit. */
 const footing = ({ style, highland }: FootingParams): number =>
-	HIGHLAND_STYLES.has(style)
+	style === "andean"
 		? FOOTING.level + (FOOTING.high - FOOTING.level) * highland
 		: 1
 

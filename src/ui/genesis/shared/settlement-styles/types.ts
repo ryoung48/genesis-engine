@@ -19,7 +19,6 @@ export type SettlementStyle =
 	| "tibetan"
 	| "polynesian"
 	| "pueblo"
-	| "rockcut"
 	| "towerhouse"
 	| "andean"
 	| "arctic"

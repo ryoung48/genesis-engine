@@ -68,7 +68,6 @@ const BARGE = { x: 92, top: 30, w: 66, h: 76, belly: 9 }
 const REED = { x: 62, top: 26, w: 76, h: 74, belly: 8 }
 const KNARR = { x: 56, top: 26, w: 82, h: 84, belly: 10 }
 const TOMOL = { x: 62, top: 30, w: 70, h: 76, belly: 8 }
-const DESERT_TRADER = { x: 60, top: 28, w: 84, h: 76, belly: 10 }
 const BALSA = { x: 78, top: 24, w: 80, h: 84, belly: 8 }
 const UMIAK = { x: 60, top: 28, w: 76, h: 78, belly: 7 }
 const FERRY = { x: 62, top: 38, w: 62, h: 62, belly: 8 }
@@ -402,23 +401,6 @@ const SHIPS: Record<SettlementStyle, Glyph> = {
 		line("M20 128Q50 156 100 156Q150 156 180 128M34 128L20 190"),
 		fine(
 			"M40 160L46 168M58 164L64 172M76 166L82 174M94 167L100 175M112 167L118 175M130 165L136 173M148 161L154 169",
-		),
-	],
-	// A trader of the desert coast, with a beast's head at the prow and a pillared cabin.
-	rockcut: [
-		line("M102 12L102 140"),
-		line("M102 20L30 104M102 20L176 124"),
-		square(DESERT_TRADER),
-		seams(DESERT_TRADER),
-		wall("M24 138L24 110L62 110L62 138Z"),
-		roof("M18 112L43 94L68 112Z"),
-		line("M34 112L34 136M43 112L43 136M52 112L52 136"),
-		wall(
-			"M8 84Q2 66 16 62Q18 74 16 86Q18 130 48 138L150 138Q172 132 172 92Q170 70 184 64L190 56L192 66L200 74L196 82L186 82Q194 152 158 178Q100 188 44 178Q6 154 8 84Z",
-		),
-		line("M16 130Q48 156 100 156Q154 156 184 124M34 138L16 190"),
-		fine(
-			"M184 72L186 72M62 156L62 166M84 158L84 168M106 158L106 168M128 156L128 166M150 150L152 160",
 		),
 	],
 	// An ocean dhow, with three slanting sails and a tall carved stern.

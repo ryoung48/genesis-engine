@@ -2,7 +2,6 @@ import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
 import { ANDEAN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/andean"
 import { ARCTIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/arctic"
 import { PUEBLO_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/pueblo"
-import { ROCKCUT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/rockcut"
 import { TOWERHOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/towerhouse"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type {
@@ -373,7 +372,6 @@ const HARBOURS: Record<SettlementStyle, HarbourGlyphs> = {
 		],
 	},
 	pueblo: PUEBLO_GLYPHS.harbour,
-	rockcut: ROCKCUT_GLYPHS.harbour,
 	towerhouse: TOWERHOUSE_GLYPHS.harbour,
 	andean: ANDEAN_GLYPHS.harbour,
 	arctic: ARCTIC_GLYPHS.harbour,
@@ -385,7 +383,6 @@ const STONE_JETTIES: ReadonlySet<SettlementStyle> = new Set([
 	"domed",
 	"indic",
 	"pyramid",
-	"rockcut",
 	"towerhouse",
 	"andean",
 ])

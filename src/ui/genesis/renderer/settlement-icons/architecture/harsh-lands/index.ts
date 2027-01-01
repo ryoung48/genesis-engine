@@ -5,7 +5,7 @@ import type {
 } from "@/ui/genesis/renderer/settlement-icons/architecture/types"
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
 
-const { arch, box, cone, dome, hip, taper } = SHAPES
+const { arch, box, dome, hip, taper } = SHAPES
 const { body, roof, door, line } = ICON_PARTS
 
 /** Marks of the peoples of canyons, deserts, high mountains and ice. */
@@ -37,30 +37,6 @@ const ARCHITECTURE: Record<HarshStyle, Architecture> = {
 			body(box({ x: 16, top: 68, w: 68, base: 84 })),
 			body(taper({ x: 8, top: 54, w: 19, base: 84, inset: 2 })),
 			body(taper({ x: 73, top: 54, w: 19, base: 84, inset: 2 })),
-		],
-	},
-	rockcut: {
-		town: [
-			roof("M8 82 L14 54 L26 36 L42 30 L56 14 L74 22 L84 44 L93 82 Z"),
-			body("M32 82 L32 54 L50 40 L68 54 L68 82 Z"),
-			line("M30 56 L70 56 M40 56 L40 82 M60 56 L60 82"),
-			door(arch({ cx: 50, base: 82, r: 5, h: 15 })),
-			door(arch({ cx: 22, base: 74, r: 3.5, h: 10 })),
-			door(arch({ cx: 78, base: 66, r: 3.5, h: 10 })),
-		],
-		capital: [
-			roof("M5 83 L8 42 L20 22 L36 16 L52 4 L72 10 L88 30 L95 83 Z"),
-			body(box({ x: 22, top: 56, w: 56, base: 83 })),
-			body("M19 57 L50 43 L81 57 Z"),
-			body(box({ x: 40, top: 28, w: 20, base: 46 })),
-			roof(cone({ cx: 50, base: 29, r: 14, h: 14 })),
-			line("M32 57 L32 83 M42 57 L42 83 M58 57 L58 83 M68 57 L68 83"),
-			door(box({ x: 46, top: 66, w: 8, base: 83 })),
-		],
-		wall: [
-			roof("M6 84 L10 66 L22 60 L34 64 L66 64 L80 60 L90 66 L94 84 Z"),
-			body("M38 84 L38 64 L50 55 L62 64 L62 84 Z"),
-			door(arch({ cx: 50, base: 84, r: 5, h: 14 })),
 		],
 	},
 	towerhouse: {

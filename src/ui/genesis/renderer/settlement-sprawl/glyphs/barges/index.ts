@@ -2,7 +2,6 @@ import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
 import { ANDEAN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/andean"
 import { ARCTIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/arctic"
 import { PUEBLO_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/pueblo"
-import { ROCKCUT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/rockcut"
 import { TOWERHOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/towerhouse"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
@@ -152,7 +151,6 @@ const BARGES: Record<SettlementStyle, Glyph> = {
 		line("M6 78Q24 84 50 84Q78 84 94 77M34 77L34 92M66 77L66 92"),
 	],
 	pueblo: PUEBLO_GLYPHS.barge,
-	rockcut: ROCKCUT_GLYPHS.barge,
 	towerhouse: TOWERHOUSE_GLYPHS.barge,
 	andean: ANDEAN_GLYPHS.barge,
 	arctic: ARCTIC_GLYPHS.barge,

@@ -2,7 +2,6 @@ import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
 import { ANDEAN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/andean"
 import { ARCTIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/arctic"
 import { PUEBLO_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/pueblo"
-import { ROCKCUT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/rockcut"
 import { TOWERHOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/towerhouse"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { LandmarkGlyphs } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
@@ -630,7 +629,6 @@ const LANDMARKS: Record<Exclude<SettlementStyle, "gabled">, LandmarkGlyphs> = {
 		],
 	},
 	pueblo: PUEBLO_GLYPHS.landmarks,
-	rockcut: ROCKCUT_GLYPHS.landmarks,
 	towerhouse: TOWERHOUSE_GLYPHS.landmarks,
 	andean: ANDEAN_GLYPHS.landmarks,
 	arctic: ARCTIC_GLYPHS.landmarks,

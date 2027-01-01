@@ -35,7 +35,6 @@ const STYLES: readonly SettlementStyle[] = [
 	"tibetan",
 	"polynesian",
 	"pueblo",
-	"rockcut",
 	"towerhouse",
 	"andean",
 	"arctic",

@@ -47,7 +47,6 @@ const DESERT_STYLES = [
 	"thatched",
 	"indic",
 	"pueblo",
-	"rockcut",
 	"towerhouse",
 ]
 
@@ -113,11 +112,11 @@ it("lets a generated heritage break from its region when its climate rules the s
 	expect(DESERT_STYLES).not.toContain(styles[3])
 })
 
-it("finds cliff and terrace building fitter in highlands than on level land", () => {
-	for (const style of ["rockcut", "andean"] as const) {
-		expect(STYLE_AFFINITY.footing({ style, highland: 1 })).toBeGreaterThan(1)
-		expect(STYLE_AFFINITY.footing({ style, highland: 0 })).toBeLessThan(1)
-	}
+it("finds terrace building fitter in highlands than on level land", () => {
+	const footing = (highland: number) =>
+		STYLE_AFFINITY.footing({ style: "andean", highland })
+	expect(footing(1)).toBeGreaterThan(1)
+	expect(footing(0)).toBeLessThan(1)
 	expect(STYLE_AFFINITY.footing({ style: "domed", highland: 1 })).toBe(1)
 })
 

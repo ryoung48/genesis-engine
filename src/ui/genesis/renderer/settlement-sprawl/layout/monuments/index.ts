@@ -22,7 +22,6 @@ const AQUEDUCTS: Partial<Record<SettlementStyle, number>> = {
 	domed: 0.5,
 	pyramid: 0.5,
 	indic: 0.3,
-	rockcut: 0.3,
 	gabled: 0.2,
 }
 /** Length of a stretch of arches, and how steeply up the view one may run and still show them. */

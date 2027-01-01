@@ -40,14 +40,7 @@ const RULES: readonly WonderRule[] = [
 	},
 	{
 		kind: "giantStatue",
-		styles: new Set([
-			"tibetan",
-			"pagoda",
-			"japanese",
-			"indic",
-			"stilted",
-			"rockcut",
-		]),
+		styles: new Set(["tibetan", "pagoda", "japanese", "indic", "stilted"]),
 		ground: "any",
 	},
 	{

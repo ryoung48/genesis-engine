@@ -2,7 +2,6 @@ import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
 import { ANDEAN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/andean"
 import { ARCTIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/arctic"
 import { PUEBLO_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/pueblo"
-import { ROCKCUT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/rockcut"
 import { TOWERHOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/towerhouse"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type {
@@ -195,7 +194,6 @@ const RAMPARTS: Record<Exclude<SettlementStyle, "gabled">, RampartGlyphs> = {
 	tibetan: BANDED,
 	polynesian: TIMBER,
 	pueblo: PUEBLO_GLYPHS.ramparts,
-	rockcut: ROCKCUT_GLYPHS.ramparts,
 	towerhouse: TOWERHOUSE_GLYPHS.ramparts,
 	andean: ANDEAN_GLYPHS.ramparts,
 	arctic: ARCTIC_GLYPHS.ramparts,
