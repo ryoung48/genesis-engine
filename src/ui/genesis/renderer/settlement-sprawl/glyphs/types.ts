@@ -57,6 +57,12 @@ export interface TileParams {
 	kind: HouseKind
 }
 
+export interface PenParams {
+	glyph: Glyph
+	/** Against the width that the drawing was made with. */
+	pen: number
+}
+
 export interface Sheet {
 	context: CanvasRenderingContext2D
 	texture: THREE.CanvasTexture

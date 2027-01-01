@@ -42,11 +42,34 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   keep the wall of an older, smaller town inside the new one. Plans are laid in
   the view's own frame, so towns are not pulled wide near the poles of the flat
   map.
+- **Town shapes** (`layout/form`): the land is asked first, and then the style
+  of the town. Each town keeps its shape while its site and size allow it.
+  - *River loop:* water closes in at least 62% of the ground around the town,
+    so only the neck is walled.
+  - *Twin:* a river narrow enough to bridge has room on its far bank. Each bank
+    has its own outline (`Plan.quarters`), walls, market and roads, and one
+    bridge joins them. Six in ten such towns are twins.
+  - *Grid:* planned towns have a square wall, a gate in each side and even
+    blocks (`layout/lanes`). Styles differ in how often they plan, from 85% of
+    pagoda towns to none of five styles.
+  - *Hilltop:* on rough ground, a citadel with the castle or temple stands on a
+    height shaded with pen strokes, on a lower step in large towns
+    (`layout/hill`). Streets go round it to a market at its foot.
+  - All others grow round, as do the towns whose special shape finds no room.
 - **Landmarks** (`layout/landmarks`): a capital has a keep and the largest
   cities a cathedral. Market halls, belfries and parish churches differ from
   town to town. Each keeps its own grounds, with a court in front and no houses
   half hidden behind it. A keep or cathedral in a walled town has a street to
   its door. Large buildings use a finer pen, so their lines match the houses.
+  The market is an open square with stalls around a well. Some larger towns have
+  an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
+  style.
+- **Aqueducts** (`layout/monuments`): some larger towns of five styles bring
+  water from the highest ground that a straight run of arches can reach.
+- **Wonders** (`settlement-sprawl/wonders`): a world has at most one each of a
+  great pyramid, colossus, great lighthouse, hanging gardens, giant statue,
+  stone circle and great tower. They go by lot to towns of a fitting style,
+  with better odds for larger ones. Earth's stand near their real places.
 - **Country** (`layout/country`): farms with patches of ploughed strips, stubble
   and orchard lie around each town, with windmills, water mills on the river
   bank, and now and then an abbey. A smaller town leaves out whatever would
