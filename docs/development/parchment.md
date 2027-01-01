@@ -86,21 +86,38 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   town to town. Each keeps its own grounds, with a court in front and no houses
   half hidden behind it. A keep or cathedral in a walled town has a street to
   its door. Large buildings use a finer pen, so their lines match the houses.
-  The market is an open square with stalls around a well. Some larger towns have
-  an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
-  style.
-- **Wonders** (`settlement-sprawl/wonders`): there are 22 kinds that Earth
-  has too, from a great pyramid to a stave church, and 12 that only generated
+  Cities of about 70,000 people usually have one great temple in place of the
+  cathedral (`glyphs/great-temples`): a gothic cathedral, imperial mosque, twin
+  pyramid and so on.
+  Some larger towns have an arena, drawn as an amphitheatre, ball court, jousting
+  lists or ring by style.
+- **Markets** (`layout/markets`): the main square has a hall or sheds of the
+  town's own style (`glyphs/markets`), which grow with the town, or is an open
+  market of stalls and heaped goods in rows around a well (`glyphs/stalls`).
+  Mesoamerican, African, steppe and similar towns mostly trade in the open, and
+  so do all hilltop towns. Cities from about 20,000 people may have another open
+  market, and larger ones a second hall, in other quarters.
+- **Public buildings** (`layout/civic`, `glyphs/civic`): cities may have a
+  theatre, bathhouse, university and garden, from about 20,000 people and more of
+  them for a larger city. Each style has its own, such as a half-round
+  amphitheatre, a hammam or a madrasa, and builds only the kinds it has a drawing
+  for. Styles known for one have it more often. Some ports have a shipyard on the
+  quay with a slip into the water, which takes the place of any jetty too close
+  to it. Ancient towns have columned theatres, baths and schools in every style,
+  and industry and the modern age renew only the shipyards.
+- **Wonders** (`settlement-sprawl/wonders`): there are 22 kinds that Earth has
+  too, from a great pyramid to a stave church, and 12 that only generated
   worlds have, such as a world tree, giant bones and a sea serpent. A generated
   world has at most eight, one of each, in turn from the two sets. The world's
-  seed sets which kinds come first; each goes by lot to a
-  town of 12,000 or more with a fitting style, with better odds for larger
-  ones, and no two stand close together or beside a larger town that would hide them. Pyramids, the sphinx, the stone circle,
-  the giant heads and what grew or sank in the ground stand outside their town (`layout/monuments`), the
-  colossus, great light, sea gate and sea serpent in the water beside it, and the others
-  inside with open ground before them. One that finds no room inside goes
-  outside, and the farms of neighbouring towns make way for it. Earth's stand
-  in the towns nearest their real places; no town there is near the giant heads.
+  seed sets which kinds come first; each goes by lot to a town of 12,000 or
+  more with a fitting style, with better odds for larger ones, and no two stand
+  close together or beside a larger town that would hide them. Pyramids, the
+  sphinx, the stone circle, the giant heads and what grew or sank in the ground
+  stand outside their town (`layout/monuments`), the colossus, great light, sea
+  gate and sea serpent in the water beside it, and the others inside with open
+  ground before them. One that finds no room inside goes outside, and the farms
+  of neighbouring towns make way for it. Earth's stand in the towns nearest
+  their real places; no town there is near the giant heads.
 - **Country** (`layout/country`): farms with patches of ploughed strips, stubble
   and orchard lie around each town, with windmills, and water mills on the
   river bank. A smaller town leaves out whatever would

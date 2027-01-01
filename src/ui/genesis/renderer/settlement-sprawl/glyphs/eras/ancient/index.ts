@@ -1,4 +1,7 @@
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
+import { BATHHOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/civic/bathhouses"
+import { THEATRE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/civic/theatres"
+import { UNIVERSITY_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/civic/universities"
 import type { EraDrawings } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
@@ -76,6 +79,9 @@ const GLYPHS: EraDrawings = {
 	belfry: OBELISK,
 	gate: GATE,
 	lighthouse: BEACON,
+	theatre: THEATRE_GLYPHS.ancient,
+	bathhouse: BATHHOUSE_GLYPHS.ancient,
+	university: UNIVERSITY_GLYPHS.ancient,
 	ship: GALLEY,
 }
 

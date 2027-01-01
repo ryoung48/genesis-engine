@@ -4,8 +4,8 @@ import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types
 import { WONDER_PENS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/pens"
 
 const { arch, box, dome, eaves, onion, spire, taper } = SHAPES
-const { wall, roof, dark, line, fine } = PARTS
-const { oval, tree, rows } = WONDER_PENS
+const { wall, roof, dark, line, fine, oval, tree } = PARTS
+const { rows } = WONDER_PENS
 
 /** Roofs of a tall pagoda from the top down: how high each stands, and how wide. */
 const STOREYS = Array.from({ length: 6 }, (_, k) => ({
@@ -15,12 +15,12 @@ const STOREYS = Array.from({ length: 6 }, (_, k) => ({
 
 const GLYPHS = {
 	giantStatue: [
-		roof(oval({ cx: 50, cy: 27, rx: 21, ry: 23 })),
+		roof(oval(50, 27, 21, 23)),
 		wall(taper({ x: 12, top: 80, w: 76, base: 90, inset: 5 })),
 		wall("M16 80Q12 68 30 66L70 66Q88 68 84 80Z"),
 		wall("M33 69Q28 44 42 39L58 39Q72 44 67 69Z"),
-		wall(oval({ cx: 50, cy: 27, rx: 11, ry: 13 })),
-		wall(oval({ cx: 50, cy: 13, rx: 5, ry: 4 })),
+		wall(oval(50, 27, 11, 13)),
+		wall(oval(50, 13, 5, 4)),
 		line(
 			"M36 69Q50 76 64 69M44 69Q50 63 56 69M39 27L39 33M61 27L61 33M45 28L48 28M52 28L55 28M47 34Q50 36 53 34",
 		),
@@ -85,7 +85,7 @@ const GLYPHS = {
 		wall(box({ x: 1, top: 74, w: 98, base: 79 })),
 		wall("M45 80L55 80L60 92L40 92Z"),
 		roof(
-			`${tree({ x: 31, y: 90, r: 4 })}${tree({ x: 17, y: 90, r: 4 })}${tree({ x: 69, y: 90, r: 4 })}${tree({ x: 83, y: 90, r: 4 })}`,
+			`${tree(31, 90, 4)}${tree(17, 90, 4)}${tree(69, 90, 4)}${tree(83, 90, 4)}`,
 		),
 		fine("M50 3L50 0M47 84L53 84M45 88L55 88M40 38L60 38M39 25Q50 29 61 25"),
 	],
@@ -155,7 +155,7 @@ const GLYPHS = {
 		wall("M46 30L45 40L40 50L46 52L53 41L57 30Z"),
 		wall("M44 14L58 14L60 33L43 33Z"),
 		wall("M45 17L33 25L35 29L47 24Z"),
-		wall(oval({ cx: 51, cy: 8, rx: 5, ry: 5.5 })),
+		wall(oval(51, 8, 5, 5.5)),
 		roof("M45 7Q51 -3 57 7Z"),
 		line("M58 15L70 2M35 27L22 25M46 27L58 27"),
 		fine(

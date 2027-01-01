@@ -4,8 +4,8 @@ import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types
 import { WONDER_PENS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/pens"
 
 const { arch, box, taper } = SHAPES
-const { wall, roof, dark, line, fine } = PARTS
-const { oval, tree, rows } = WONDER_PENS
+const { wall, roof, dark, line, fine, oval, tree } = PARTS
+const { rows } = WONDER_PENS
 
 /** A long-faced stone head with a heavy brow, and a top-knot of darker stone. */
 const head = ({ cx, base, r }: { cx: number; base: number; r: number }) => {
@@ -97,7 +97,7 @@ const GLYPHS = {
 		roof("M41 46L59 46L65 61Q50 66 35 61Z"),
 		wall("M39 28L29 42L36 51L41 47L36 41L43 34Z"),
 		wall("M59 27L70 12L76 15L64 35Z"),
-		wall(oval({ cx: 50, cy: 17, rx: 6.5, ry: 7.5 })),
+		wall(oval(50, 17, 6.5, 7.5)),
 		roof("M69 12Q66 5 73 0Q81 5 77 14Z"),
 		line("M44 11L39 6M47 9L44 2M53 9L55 2M56 11L61 7"),
 		fine(
@@ -106,16 +106,14 @@ const GLYPHS = {
 	],
 	/** Terraces grown over with trees and creepers, with water falling from the top. */
 	gardens: [
-		roof(
-			`${tree({ x: 36, y: 23, r: 6 })}${tree({ x: 50, y: 20, r: 8 })}${tree({ x: 64, y: 23, r: 6 })}`,
-		),
+		roof(`${tree(36, 23, 6)}${tree(50, 20, 8)}${tree(64, 23, 6)}`),
 		wall(taper({ x: 31, top: 22, w: 38, base: 42, inset: 1 })),
 		roof(
-			`${tree({ x: 21, y: 43, r: 6 })}${tree({ x: 31, y: 43, r: 5 })}${tree({ x: 69, y: 43, r: 5 })}${tree({ x: 79, y: 43, r: 6 })}`,
+			`${tree(21, 43, 6)}${tree(31, 43, 5)}${tree(69, 43, 5)}${tree(79, 43, 6)}`,
 		),
 		wall(taper({ x: 16, top: 42, w: 68, base: 65, inset: 1 })),
 		roof(
-			`${tree({ x: 7, y: 66, r: 5 })}${tree({ x: 17, y: 66, r: 6 })}${tree({ x: 83, y: 66, r: 6 })}${tree({ x: 93, y: 66, r: 5 })}`,
+			`${tree(7, 66, 5)}${tree(17, 66, 6)}${tree(83, 66, 6)}${tree(93, 66, 5)}`,
 		),
 		wall(taper({ x: 2, top: 65, w: 96, base: 90, inset: 1 })),
 		...[11, 26, 74, 89].map((cx) => dark(arch({ cx, base: 90, r: 4, h: 13 }))),

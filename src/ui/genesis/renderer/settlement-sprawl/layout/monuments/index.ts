@@ -89,6 +89,11 @@ function launch(plan: Plan): void {
 				size: AFLOAT_SIZE,
 				outlying: false,
 			})
+			plan.grounds.push({
+				foot,
+				width: AFLOAT_SIZE,
+				height: 0.8 * AFLOAT_SIZE,
+			})
 			return
 		}
 }

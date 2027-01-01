@@ -4,8 +4,8 @@ import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types
 import { WONDER_PENS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/pens"
 
 const { arch, box, cone, hip, taper } = SHAPES
-const { wall, roof, dark, line, fine } = PARTS
-const { oval, rows } = WONDER_PENS
+const { wall, roof, dark, line, fine, oval } = PARTS
+const { rows } = WONDER_PENS
 
 const GLYPHS = {
 	/** A tree as tall as a hill, with a shrine among its roots and lamps in its boughs. */
@@ -44,7 +44,7 @@ const GLYPHS = {
 		wall(
 			"M4 76Q6 62 18 56Q20 40 34 38Q48 42 46 58Q44 70 32 74L28 84L22 80L18 86L13 80L8 84Z",
 		),
-		dark(`${oval({ cx: 32, cy: 55, rx: 5, ry: 5.5 })}M12 68L17 65L16 71Z`),
+		dark(`${oval(32, 55, 5, 5.5)}M12 68L17 65L16 71Z`),
 		wall("M10 90Q24 86 38 76L42 82Q30 92 12 94Z"),
 		wall("M36 42L44 24L46 40Z"),
 		fine(
@@ -84,14 +84,10 @@ const GLYPHS = {
 		wall(taper({ x: 12, top: 80, w: 76, base: 90, inset: 4 })),
 		wall(taper({ x: 24, top: 72, w: 52, base: 81, inset: 3 })),
 		wall("M30 72L40 56L45 58L40 72ZM70 72L60 56L55 58L60 72Z"),
-		wall(
-			`${oval({ cx: 50, cy: 36, rx: 34, ry: 33 })}${oval({ cx: 50, cy: 36, rx: 28.5, ry: 27.5 })}`,
-		),
-		line(
-			`${oval({ cx: 50, cy: 36, rx: 12, ry: 28 })}${oval({ cx: 50, cy: 36, rx: 28, ry: 9 })}M28 61L72 11`,
-		),
+		wall(`${oval(50, 36, 34, 33)}${oval(50, 36, 28.5, 27.5)}`),
+		line(`${oval(50, 36, 12, 28)}${oval(50, 36, 28, 9)}M28 61L72 11`),
 		line("M23 24Q50 50 77 50M23 30Q48 56 74 54"),
-		roof(oval({ cx: 50, cy: 36, rx: 7, ry: 7 })),
+		roof(oval(50, 36, 7, 7)),
 		roof("M72 11L79 3L76 15Z"),
 		fine(
 			"M50 3L50 8M50 64L50 69M16 36L21 36M79 36L84 36M26 12L30 16M70 56L74 60M26 60L30 56M20 86L80 86M32 76L68 76",
@@ -107,7 +103,7 @@ const GLYPHS = {
 		wall(
 			"M40 38Q50 34 60 38Q67 42 68 56Q69 68 77 75L23 75Q31 68 32 56Q33 42 40 38Z",
 		),
-		dark(oval({ cx: 50, cy: 75, rx: 26, ry: 3.5 })),
+		dark(oval(50, 75, 26, 3.5)),
 		roof("M31 58L69 58L70.5 65L29.5 65Z"),
 		wall("M80 52L99 48L99 54L80 58Z"),
 		fine(
@@ -223,7 +219,7 @@ const GLYPHS = {
 		roof(
 			"M22 9L26 -1L30 9L38 4L36 14L46 14L39 22L48 27L40 31L45 39L37 42Q46 24 36 12Q30 7 22 9Z",
 		),
-		dark(oval({ cx: 22, cy: 17, rx: 2.2, ry: 2.2 })),
+		dark(oval(22, 17, 2.2, 2.2)),
 		line("M8 32L17 26L24 27M5 26L8 24"),
 		roof("M50 53L53 44L58 52L64 47L65 55L71 54L70 62Q66 51 50 53Z"),
 		line(
@@ -235,8 +231,8 @@ const GLYPHS = {
 	],
 	/** A blade of stone that tells the hour across a whole square. */
 	greatSundial: [
-		wall(oval({ cx: 50, cy: 74, rx: 48, ry: 17 })),
-		roof(oval({ cx: 50, cy: 72, rx: 40, ry: 13 })),
+		wall(oval(50, 74, 48, 17)),
+		roof(oval(50, 72, 40, 13)),
 		dark("M50 78L86 69L84 74Z"),
 		wall("M30 74L56 6L62 8L62 80L54 82Z"),
 		roof("M56 6L62 8L62 80L54 82Z"),
