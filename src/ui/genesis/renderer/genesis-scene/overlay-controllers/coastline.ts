@@ -68,6 +68,10 @@ export function createCoastlineController(
 		)
 		const mapLines = buildCoastlineMapLines(lineData, projection, 0.004, [w, h])
 		ctx.mapCoastlineOverlay = mapLines
+		// Harbour towns stand on the line rather than being crossed out by it.
+		if (ctx.parchmentVisible)
+			for (const lines of [globeLines, mapLines])
+				lines.renderOrder = uiParchment.sprawl.renderOrder - 1
 		addMapSlideClones(mapLines)
 		ctx.scene.add(mapLines)
 

@@ -77,9 +77,14 @@ export function createInfrastructureController(
 			...globeBuild.materials,
 			...mapBuild.materials,
 		]
-		if (ctx.parchmentVisible)
+		if (ctx.parchmentVisible) {
 			for (const material of ctx.infrastructureMaterials)
 				material.color.set(PARCHMENT_COLORS[material.userData.routeKind])
+			// Sea lanes end under the houses of a port.
+			for (const { children } of [globeBuild.group, mapBuild.group])
+				for (const line of children)
+					line.renderOrder = uiParchment.sprawl.renderOrder - 1
+		}
 		ctx.globeGroup.add(ctx.globeInfrastructure)
 		addMapSlideClones(ctx.mapInfrastructure)
 		if (ctx.mapMesh) ctx.mapInfrastructure.position.copy(ctx.mapMesh.position)

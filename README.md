@@ -94,6 +94,8 @@ Run `pnpm typecheck` to check the application and Vite-config projects with the 
 
 - **Microsoft, [TypeScript native compiler](https://github.com/microsoft/typescript-go)**. The compiler provided by `@typescript/native-preview`, used by `pnpm typecheck` and `pnpm build`.
 
+- **Ana Sanfelippo, [Almendra SC](https://fonts.google.com/specimen/Almendra+SC)** ([SIL Open Font License](src/ui/assets/fonts/AlmendraSC-OFL.txt)). The lettering of settlement names on the [parchment map](docs/development/parchment.md).
+
 - **Watabou, [Sigil Generator](https://watabou.itch.io/sigil-generator)**. The original motif inventory, normalized shape geometry, root/extension weights, per-shape assembly and symmetry rules, and seeded random sequence inspected in the shipped [Celestial.js](https://html-classic.itch.zone/html/4401192/bin/Celestial.js); used by the sigil experiment and its source-derived regression fixtures at `/experiments/sigils`. The expanded catalog adds 10 original motifs using the same attachment system. See [sigil generator](docs/development/sigil-generator.md).
 
 Work this project draws on directly. Add an entry here whenever a committed change is built on a clear outside source.

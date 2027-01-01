@@ -1,0 +1,34 @@
+import type { Yard } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks/types"
+import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
+import type {
+	HouseKind,
+	Plan,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+
+export interface SeatParams {
+	plan: Plan
+	yards: readonly Yard[]
+	/** How far out to look first, from 0 at the market to 1 at the edge. */
+	out: number
+}
+
+export interface StandParams extends SeatParams {
+	kind: HouseKind
+	size: number
+}
+
+export interface GroundsParams {
+	foot: TownPoint
+	size: number
+}
+
+export interface ApproachParams {
+	plan: Plan
+	foot: TownPoint
+}
+
+export interface Seat {
+	at: TownPoint
+	/** Distance to the nearest street, yard or edge. */
+	room: number
+}

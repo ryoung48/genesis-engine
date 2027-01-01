@@ -236,19 +236,55 @@ export const uiParchment = {
 		/** Drawn like the terrain icons in brown ink, but filled so that map lines stop at the edge. */
 		ink: "#2f1e14",
 		paper: "#c4b79c",
-		/** Each circle is drawn again for every size, because shrinking one drawing blurs its lines. */
+		/** Each mark is drawn again for every size, because shrinking one drawing blurs its lines. */
 		sizesPx: [128, 64, 32, 16, 8],
-		thinnestPx: 1.2,
+		/** Below this size there is no room for walls and towers, and only the circle is drawn. */
+		towersFromPx: 16,
+		thinnestPx: 1.1,
 		/** Line width in hundredths of the drawing. */
-		lineWidth: 4.5,
+		lineWidth: 3.6,
 		/** 1 is as unsteady as the terrain. */
-		shake: 0.7,
-		/** Smaller circles get one turn of the pen, because a second would blot. */
-		secondLoopFromPx: 16,
+		shake: 0.5,
 		/** Drawings of each mark, so that neighbours are not copies of each other. */
 		variants: 6,
 		/** Size against the plain dots. */
-		scale: 1.2,
+		scale: { town: 2.5, city: 3, capital: 3.5 },
+		/** Townspeople from which a town is drawn as a city. */
+		cityFrom: 40_000,
+		/** Settlement names stop growing with the view at this height. */
+		labelMaxPx: 18,
+		/** Pale edge that keeps a name readable over houses and fields. */
+		halo: "#d9ccb0",
+		haloWidth: "9%",
+	},
+	/** Which settlements have walls, and how the ring of wall around their houses is drawn. */
+	walls: {
+		townFrom: 12_000,
+		capitalFrom: 5_000,
+		/** Cities of this size still have the wall of an earlier, smaller town around their middle. */
+		innerFrom: 70_000,
+		/** Worlds whose leaders reach this tech level have pulled their walls down. */
+		untilTechLevel: 5.4,
+		/** Thickness and height of the wall, and height of its battlements, against the width of a house. */
+		width: 0.2,
+		height: 0.36,
+		teeth: 0.12,
+	},
+	/** The separate houses that a town or city spreads into as the view comes closer. */
+	sprawl: {
+		ink: "#2f1e14",
+		paper: "#cdc1a6",
+		roof: "#9c8a6c",
+		/** Width of a house on the ground, in radians; about 5 km on an Earth-sized world, far larger than life. */
+		house: 0.0012,
+		/** Screen width of a house from which the heart of a town is drawn, and from which its outskirts are. */
+		appearPx: 7.5,
+		outskirtsPx: 10,
+		/** Screen widths of a house over which the town's own mark fades away, leaving the houses. */
+		markFadePx: [8, 10.5],
+		tilePx: 128,
+		mapDepth: 0.005,
+		renderOrder: 4,
 	},
 	migration: {
 		early: "#4f2114",

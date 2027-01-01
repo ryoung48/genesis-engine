@@ -1,0 +1,191 @@
+import * as THREE from "three"
+import { HASH } from "@/model/shared/random/hash"
+import { uiParchment } from "@/ui/components/tokens"
+import { GABLED_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/gabled"
+import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
+import { HOME_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/homes"
+import { LANDMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/landmarks"
+import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
+import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
+import type {
+	Glyph,
+	Sheet,
+	TileParams,
+} from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
+import type {
+	HarbourKind,
+	HouseKind,
+	LandKind,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
+
+const style = uiParchment.sprawl
+const UNITS = 100
+const PEN_SEED = 31
+/** Where the drawings meet the ground, as a share of their height from the top. */
+const FOOT = 0.91
+const COLUMNS = 16
+/** Blank rim that keeps each drawing off its neighbours. */
+const MARGIN = 1
+const FITTED = 0.95
+
+const LAND_KINDS = Object.keys(GABLED_GLYPHS.glyphs) as LandKind[]
+const KINDS: readonly HouseKind[] = [
+	...LAND_KINDS,
+	"lighthouse",
+	"ship",
+	"skiff",
+]
+/** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
+const FINE_PEN = 0.68
+const LARGE: ReadonlySet<HouseKind> = new Set([
+	"church",
+	"cathedral",
+	"keep",
+	"belfry",
+	"abbey",
+])
+const finer = (glyph: Glyph): Glyph =>
+	glyph.map((part) => ({ ...part, width: part.width * FINE_PEN }))
+
+function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
+	const { ship, skiff, beacon } = HARBOUR_GLYPHS.harbours[look]
+	return { ship, skiff, lighthouse: beacon }
+}
+
+const SHARED = {
+	...harbourOf("gabled"),
+	...(Object.fromEntries(
+		LAND_KINDS.map((kind) => {
+			const glyph = PARTS.stacked(GABLED_GLYPHS.glyphs[kind])
+			return [kind, LARGE.has(kind) ? finer(glyph) : glyph]
+		}),
+	) as Record<LandKind, Glyph>),
+}
+
+const WINDMILLS: ReadonlySet<SettlementStyle> = new Set([
+	"mediterranean",
+	"onion",
+	"domed",
+])
+const WATERMILLS: ReadonlySet<SettlementStyle> = new Set([
+	...WINDMILLS,
+	"pagoda",
+	"japanese",
+	"indic",
+	"norse",
+	"tibetan",
+])
+
+/** What a style builds in place of each kind of building in a gabled town. */
+function glyphsOf(
+	look: Exclude<SettlementStyle, "gabled">,
+): Partial<Record<HouseKind, Glyph>> {
+	const { small, long, tall, row } = HOME_GLYPHS.homes[look]
+	const landmarks = LANDMARK_GLYPHS.landmarks[look]
+	const shrine = finer(landmarks.shrine)
+	return {
+		gable: small,
+		gableLeft: small,
+		long,
+		tall,
+		terrace: row,
+		market: long,
+		church: shrine,
+		abbey: shrine,
+		cathedral: finer(landmarks.temple),
+		keep: finer(landmarks.palace),
+		belfry: finer(landmarks.tower),
+		...harbourOf(look),
+		...RAMPART_GLYPHS.ramparts[look],
+		...(WINDMILLS.has(look) ? {} : { windmill: small }),
+		...(WATERMILLS.has(look) ? {} : { watermill: small }),
+	}
+}
+
+const STYLES = Object.keys(HOME_GLYPHS.homes) as Exclude<
+	SettlementStyle,
+	"gabled"
+>[]
+const OWN = new Map<SettlementStyle, Partial<Record<HouseKind, Glyph>>>(
+	STYLES.map((look) => [look, glyphsOf(look)]),
+)
+
+const glyphOf = ({ style: look, kind }: TileParams): Glyph =>
+	OWN.get(look)?.[kind] ?? SHARED[kind]
+
+/** Every drawing once, in the order of the tiles. */
+const DRAWINGS = [
+	...new Set([
+		...Object.values(SHARED),
+		...STYLES.flatMap((look) =>
+			KINDS.map((kind) => glyphOf({ style: look, kind })),
+		),
+	]),
+]
+const TILE_OF = new Map(DRAWINGS.map((glyph, tile) => [glyph, tile]))
+const ROWS = Math.ceil(DRAWINGS.length / COLUMNS)
+
+let sheet: Sheet | undefined
+const drawn = new Set<number>()
+
+/** All the drawings on one picture, which fills up as towns of new styles come into view. */
+function atlas(): Sheet {
+	if (sheet) return sheet
+	const canvas = document.createElement("canvas")
+	canvas.width = style.tilePx * COLUMNS
+	canvas.height = style.tilePx * ROWS
+	const context = canvas.getContext("2d")!
+	context.lineCap = "round"
+	context.lineJoin = "round"
+	context.strokeStyle = style.ink
+	const texture = new THREE.CanvasTexture(canvas)
+	texture.colorSpace = THREE.SRGBColorSpace
+	sheet = { context, texture }
+	return sheet
+}
+
+function drawTile(tile: number): void {
+	const { context, texture } = atlas()
+	const size = style.tilePx
+	let salt = 0
+	const roll = () => HASH.unit({ seed: PEN_SEED, channel: tile, salt: salt++ })
+	context.save()
+	context.translate((tile % COLUMNS) * size, Math.floor(tile / COLUMNS) * size)
+	context.scale(size / UNITS, size / UNITS)
+	context.beginPath()
+	context.rect(MARGIN, MARGIN, UNITS - 2 * MARGIN, UNITS - 2 * MARGIN)
+	context.clip()
+	// Drawn a little small, so that sails and spires keep their tips.
+	context.translate(UNITS / 2, FOOT * UNITS)
+	context.scale(FITTED, FITTED)
+	context.translate(-UNITS / 2, -FOOT * UNITS)
+	for (const { path, fill, width } of DRAWINGS[tile]) {
+		if (fill !== "none") {
+			context.fillStyle = style[fill]
+			context.fill(new Path2D(path))
+		}
+		PEN.stroke({ context, roll, width, shake: 0.4, path })
+	}
+	context.restore()
+	texture.needsUpdate = true
+}
+
+/** Place of a building's drawing in the atlas, counted along the rows from the top. */
+function tileOf(params: TileParams): number {
+	const tile = TILE_OF.get(glyphOf(params)) ?? 0
+	if (!drawn.has(tile)) {
+		drawn.add(tile)
+		drawTile(tile)
+	}
+	return tile
+}
+
+export const HOUSE_GLYPHS = {
+	atlas,
+	tileOf,
+	columns: COLUMNS,
+	rows: ROWS,
+	foot: FOOT,
+}

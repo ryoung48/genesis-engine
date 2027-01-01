@@ -32,6 +32,7 @@ import type {
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
@@ -430,6 +431,7 @@ export interface GenesisScene {
 		provinceIds: Int32Array | null,
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
+		styles: readonly SettlementStyle[],
 	): void
 	setEu4SettlementsVisible(visible: boolean): void
 	setInfrastructure(edges: SerializedNetwork | null): void
@@ -695,6 +697,8 @@ export interface SetTerrainIconsParams {
 	visible: boolean
 }
 export interface SetSettlementsParams {
+	/** Architecture by province. */
+	styles: readonly SettlementStyle[]
 	capitalProvinces: ReadonlySet<number>
 	urbanPop: Float32Array | null
 	routeEndpoints: ReadonlySet<number>
@@ -747,17 +751,36 @@ export interface SettlementMarkerCullingParams {
 	group: THREE.Group | null
 	viewport: SettlementViewport
 	visibility: Map<string, boolean>
-	rises: Map<string, number>
+	rises: Map<string, LabelShift>
+}
+/** How far a name stands from its usual place beside a dot, across and up the view. */
+export interface LabelShift {
+	across: number
+	up: number
+}
+export interface LetterParams {
+	group: THREE.Group | null
+	parchment: boolean
+}
+export interface SyncRouteLinesParams {
+	materials: readonly LineMaterial[]
+	camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
+	/** Height of the view, in pixels. */
+	height: number
+	/** Whether towns spread into houses, which come with roads of their own. */
+	townsSpread: boolean
 }
 export interface RaiseLabelParams {
 	label: THREE.Object3D
-	rise: number
+	shift: LabelShift
 }
 export interface SettlementLabelCullingParams {
 	group: THREE.Group | null
 	isGlobe: boolean
+	/** World size of one pixel of the view. */
+	pixel: number
 	visibility: ReadonlyMap<string, boolean>
-	rises: ReadonlyMap<string, number>
+	rises: ReadonlyMap<string, LabelShift>
 }
 export interface SettlementLabelViewportParams {
 	group: THREE.Group | null

@@ -90,7 +90,7 @@ function riverStyle(regime: number): RiverStyle {
 // The globe and the map are rebuilt far more often than a world's rivers change
 const tracedStrands = new WeakMap<RiverData["lines"], OpenStrand[]>()
 
-function strandsOf({ rivers, world }: StrandsParams): OpenStrand[] {
+export function strandsOf({ rivers, world }: StrandsParams): OpenStrand[] {
 	let strands = tracedStrands.get(rivers.lines)
 	if (!strands) {
 		strands = RIVER_MOUTHS.trace({ rivers, ground: world })

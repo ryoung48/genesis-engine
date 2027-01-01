@@ -18,16 +18,73 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
 - **Heraldry:** shields are painted as usual, then aged (`HERALDRY_AGING` in
   `heraldry-overlay/aging`): muted, tinted by the paper, worn in specks, black
   softened to brown ink, and hatched on the right.
-- **Settlements:** the dots become circles sketched in ink (`SETTLEMENT_RINGS`),
-  filled with opaque paper so coasts and roads stop at their edge, with an inked
-  centre for capitals. Loose, overlapping turns of the pen and a
-  few variants keep them from looking printed. They are larger than the dots, so
-  settlement names are lifted to clear them. Each is drawn again for every size
-  in `sizesPx`, so its lines stay crisp instead of being shrunk.
+- **Settlements:** the dots become towns drawn in ink (`SETTLEMENT_ICONS`): a
+  tower and house for a town, a cluster of spires for a city, and a flag and inked
+  centre for a capital, each standing over a small circle that marks the spot.
+  Each is drawn again for every size in `sizesPx`, so its lines stay crisp, and
+  below `towersFromPx` only the circle is left.
+- **Architecture** (`SETTLEMENT_STYLES`): towns are built in one of 16 styles,
+  chosen by the heritage of the province's culture. Earth's heritages are listed
+  by style. On generated worlds, neighbouring heritages share a style
+  (`building-regions`), unless the climate rules it out. A style has its own
+  houses, shrine, temple, palace, tower, wall towers and gates
+  (`settlement-sprawl/glyphs`) and its own mark when zoomed out
+  (`settlement-icons/architecture`). Five styles wall their towns with logs.
+  Drawings are added to the shared picture when a town first needs them.
+- **Walls** (`uiParchment.walls`): towns of 12,000 people and capitals of 5,000
+  have them, until the world's leaders reach tech level 5.4. The mark gains a
+  low wall, and the houses a ring of wall with towers and gates. A ring that
+  would cross a larger town's is left out.
+- **Town plans** (`SPRAWL_LAYOUT`): each town's edge is an uneven shape of its
+  own, drawn out toward the roads that reach it (`layout/circuit`). Gates stand
+  where roads come in, streets run from them to a market, and close rows of
+  houses fill the ground between (`layout/blocks`). Cities of 70,000 people
+  keep the wall of an older, smaller town inside the new one. Plans are laid in
+  the view's own frame, so towns are not pulled wide near the poles of the flat
+  map.
+- **Landmarks** (`layout/landmarks`): a capital has a keep and the largest
+  cities a cathedral. Market halls, belfries and parish churches differ from
+  town to town. Each keeps its own grounds, with a court in front and no houses
+  half hidden behind it. A keep or cathedral in a walled town has a street to
+  its door. Large buildings use a finer pen, so their lines match the houses.
+- **Country** (`layout/country`): farms with patches of ploughed strips, stubble
+  and orchard lie around each town, with windmills, water mills on the river
+  bank, and now and then an abbey. A smaller town leaves out whatever would
+  stand on a larger neighbour.
+- **Roads** (`SPRAWL_ROADS`): generated worlds use their trade network, whose
+  drawn land routes give way to these roads once houses show. The Earth map has
+  no network, so each town is linked to its neighbours over the easiest ground,
+  and links that save little are dropped. Roads run from gate to gate, and those
+  that cross water close together share a bridge.
+- **Sea routes** (`syncRouteLines`): their dashes halve in length as the view
+  comes closer, down to about those of the roads. Once houses show, the lines
+  are also as thin as roads.
+- **Water** (`layout/site`, `layout/waterfront`): a town keeps to the bank with
+  the most room and swells inland to make up its ground. Its wall ends in tall
+  towers at the water, and the side between them is a quay. Narrow water gets a
+  bridge where a road comes in. Wide water gets jetties and boats, and a
+  breakwater with a lighthouse where the harbour is long. The quay follows the
+  coloured water as it is drawn (`SPRAWL_GROUND`). On Earth the real coastline
+  does not match that colour, so the line passes under the houses.
+- **Ships and docks** (`glyphs/harbours`): each style has its own ship out in
+  the harbour, small boat at the jetties and harbour light: a longship, junk,
+  dhow, reed boat and so on. Jetties are of planks, of stone, or narrow ones on
+  posts, and like walls of logs they are a `WayCraft` of the town's style.
+- **Drawing** (`SPRAWL_MARKS`): houses, towers, walls, roads and bridges are
+  flat pieces in one instanced mesh for each tile of ground, sorted from the top
+  of the view down. A near wall shows its outer face, a far one its inner face.
+- **Closer in**, each town spreads into separate houses (`SETTLEMENT_SPRAWL`):
+  more for more people, with suburbs and farms that appear a little later.
+  Houses keep their size on the ground, so they grow with the view, and the
+  town's mark fades as they take over (`markFadePx`). Tiles are built a few at a
+  time as they come into view.
+- **Names** (`SETTLEMENT_LETTERING`): Almendra SC in brown ink with a pale edge.
+  A name stands over its town's walls, or under them where a larger town is in
+  the way, and stops growing at `labelMaxPx`.
 
 Trees, mountains and other terrain icons that would touch a visible town are
-left out whole, and coast waves stop short of it. `TOWN_CLEARINGS` rebuilds a
-small texture of distances to the nearest town each frame, which the icon and
+left out whole, and so are those among its houses and farms; coast waves stop
+short of it. `TOWN_CLEARINGS` rebuilds a small texture of distances to the nearest town each frame, which the icon and
 wave shaders read. Exports choose their towns for the whole map first; their
 waves are not cleared, because they are drawn in tiles.
 

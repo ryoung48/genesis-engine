@@ -91,7 +91,7 @@ export function buildGenesisSceneSetup(
 	mapControls.screenSpacePanning = true
 	mapControls.enableZoom = true
 	mapControls.minZoom = 0.5
-	mapControls.maxZoom = 60
+	mapControls.maxZoom = 120
 	mapControls.zoomToCursor = true
 	mapControls.enabled = false
 

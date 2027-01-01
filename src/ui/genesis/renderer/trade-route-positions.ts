@@ -267,4 +267,7 @@ function compute({
 	return { globe: toPositionSet(globe), map: toPositionSet(map) }
 }
 
-export const TRADE_ROUTE_POSITIONS = { compute }
+export const TRADE_ROUTE_POSITIONS = {
+	compute,
+	corridors: buildTradeRouteCorridors,
+}

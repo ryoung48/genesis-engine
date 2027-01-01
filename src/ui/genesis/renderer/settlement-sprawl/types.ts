@@ -1,0 +1,117 @@
+import type * as THREE from "three"
+import type { Vec3 } from "@/model/shared/math/vec3/types"
+import type { SerializedNetwork } from "@/model/worker-protocol/types"
+import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
+import type {
+	House,
+	Spot,
+	TownLayout,
+	TownSite,
+	Way,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type { RoadNetwork } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
+
+export type SprawlView =
+	| { kind: "globe"; raised: boolean }
+	| {
+			kind: "map"
+			centerLongitudeDeg: number
+			projectionLatitudeDeg: number
+	  }
+
+export interface AddSprawlParams {
+	/** The settlement markers, already drawn as towns. */
+	group: THREE.Group
+	view: SprawlView
+	renderer: THREE.WebGLRenderer
+	/** Read when the houses are first built, which is later than this call. */
+	ground: () => SprawlGround
+	requestRender: () => void
+}
+
+export type Place = readonly [number, number, number]
+
+export interface PlacedHouse extends House {
+	position: Place
+	style: SettlementStyle
+}
+
+/** What a way is made of, where that differs from a gabled town: a wall of logs, a jetty of stone, or one on posts. */
+export type WayCraft = "usual" | "logs" | "stone" | "posts"
+
+export interface PlacedWay {
+	kind: Way["kind"]
+	outlying: boolean
+	from: Place
+	to: Place
+	/** Distance of `from` along a road, in house widths, which keeps its dashes even. */
+	start: number
+	craft: WayCraft
+}
+
+export interface PlacedSprawl {
+	houses: PlacedHouse[]
+	ways: PlacedWay[]
+}
+
+export interface SprawlTown extends TownSite {
+	marker: THREE.Object3D
+	id: number
+	style: SettlementStyle
+}
+
+/** What has been laid out on one land, for one set of towns and trade routes. */
+export interface KnownGround {
+	key: string
+	network: SerializedNetwork | null
+	roads: RoadNetwork
+	layouts: Map<string, TownLayout>
+}
+
+export interface KnownGroundParams {
+	ground: SprawlGround
+	towns: readonly SprawlTown[]
+}
+
+export interface SprawlBuilderParams {
+	group: THREE.Group
+	view: SprawlView
+	ground: SprawlGround
+}
+
+export interface SprawlBuilder {
+	/** Every tile that has anything on it. */
+	tiles: string[]
+	build: (tile: string) => PlacedSprawl
+	place: (spot: Spot) => Place
+}
+
+export interface AddTownParams {
+	rank: number
+	sprawl: PlacedSprawl
+}
+
+export interface CraftParams {
+	kind: Way["kind"]
+	style: SettlementStyle
+}
+
+export interface ApartParams {
+	from: Vec3
+	to: Vec3
+}
+
+export interface WithinParams {
+	laid: TownLayout
+	at: Vec3
+	/** In radians. */
+	reach: number
+}
+
+export interface InViewParams {
+	centre: THREE.Vector3
+	object: THREE.Object3D
+	camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
+	flat: boolean
+}

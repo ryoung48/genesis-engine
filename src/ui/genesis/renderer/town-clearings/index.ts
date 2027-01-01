@@ -1,7 +1,10 @@
 import * as THREE from "three"
+import { uiParchment } from "@/ui/components/tokens"
+import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
 import type {
 	ClearingField,
 	ClearingUniforms,
+	SprawlClearing,
 	StampParams,
 	TownDisc,
 	TownDiscsParams,
@@ -14,6 +17,8 @@ const MOST_COLUMNS = 512
 const FARTHEST_PX = 96
 /** Share of an icon's half width that its drawing fills. */
 const DRAWN = 0.88
+/** Towns this far out, against half the screen, can still reach into it. */
+const NEARBY = 1.6
 
 const GLSL = `
 uniform sampler2D clearField;
@@ -23,6 +28,7 @@ float townDistance(vec2 screen) {
 `
 
 const world = new THREE.Vector3()
+const spot = new THREE.Vector3()
 const toCamera = new THREE.Vector3()
 
 /** The settlement drawings on show. Plain dots are too small to need room. */
@@ -34,17 +40,34 @@ function discs({ groups, camera, width, height }: TownDiscsParams): TownDisc[] {
 	for (const group of groups) {
 		if (!group?.visible) continue
 		for (const marker of group.children) {
-			if (!marker.visible || !marker.userData.iconScale) continue
+			if (!marker.userData.iconScale) continue
+			const units = flat ? MAP_UNITS_PER_RADIAN : 1
+			// A town's houses stay on show where its mark was crowded out.
+			const housePx = (uiParchment.sprawl.house * units) / pixel
+			const sprawls = housePx > uiParchment.sprawl.appearPx
+			if (!marker.visible && !sprawls) continue
 			world.setFromMatrixPosition(marker.matrixWorld)
 			if (!flat && toCamera.copy(eye).sub(world).dot(world) <= 0) continue
 			const half =
 				marker instanceof THREE.Sprite ? 0.5 : marker.userData.baseRadius
 			world.project(camera)
-			result.push({
-				x: (world.x * 0.5 + 0.5) * width,
-				y: (world.y * 0.5 + 0.5) * height,
-				radius: (DRAWN * half * marker.scale.x) / pixel,
-			})
+			const x = (world.x * 0.5 + 0.5) * width
+			const y = (world.y * 0.5 + 0.5) * height
+			if (sprawls && Math.max(Math.abs(world.x), Math.abs(world.y)) < NEARBY)
+				for (const { at, reach, outlying } of (marker.userData
+					.sprawlClearings ?? []) as SprawlClearing[]) {
+					if (outlying && housePx < uiParchment.sprawl.outskirtsPx) continue
+					spot.copy(at).applyMatrix4(group.matrixWorld).project(camera)
+					result.push({
+						x: (spot.x * 0.5 + 0.5) * width,
+						y: (spot.y * 0.5 + 0.5) * height,
+						radius: (reach * units) / pixel,
+					})
+				}
+			if (!marker.visible) continue
+			const radius = (DRAWN * half * marker.scale.x) / pixel
+			const rise = 2 * (marker.userData.iconRise ?? 0) * radius
+			result.push({ x, y: y + rise, radius })
 		}
 	}
 	return result

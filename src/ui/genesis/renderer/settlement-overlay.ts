@@ -316,6 +316,7 @@ export function buildMapSettlements({
 				settlementId: settlementId(p),
 				settlementWrapOffset: wrapOffset,
 				baseRadius: radius,
+				unit: [r_xyz[3 * r], r_xyz[3 * r + 1], r_xyz[3 * r + 2]],
 			}
 			group.add(circle)
 		}
@@ -427,6 +428,7 @@ export function buildMapRealSettlements({
 				settlementId: ghslSettlementId(i),
 				settlementWrapOffset: wrapOffset,
 				baseRadius: radius,
+				unit: lonLatToUnitXyz(lons[i], lats[i]),
 			}
 			group.add(circle)
 		}

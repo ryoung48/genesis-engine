@@ -1,6 +1,15 @@
 import * as THREE from "three"
-import { CAPITAL_SCALE_MULTIPLIER } from "@/ui/genesis/renderer/settlement-overlay"
+import { uiParchment } from "@/ui/components/tokens"
+import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
+import { SETTLEMENT_LABEL_OFFSET_GLOBE_Y } from "@/ui/genesis/renderer/nation-label-overlay/settlement-labels"
+import {
+	CAPITAL_SCALE_MULTIPLIER,
+	globeScaleForPop,
+	mapRadiusForPop,
+} from "@/ui/genesis/renderer/settlement-overlay"
+import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type {
+	LabelShift,
 	RaiseLabelParams,
 	SettlementLabelCullingParams,
 	SettlementMarkerCullingParams,
@@ -12,6 +21,8 @@ const REFERENCE_GLOBE_DISTANCE = 3
 const REFERENCE_GLOBE_FOV_DEG = 50
 const LABEL_PADDING_PX = 14
 const ICON_CLEARANCE = 0.8
+const [fadeFrom, fadeTo] = uiParchment.sprawl.markFadePx
+const UNMOVED: LabelShift = { across: 0, up: 0 }
 const projected = new THREE.Vector3()
 const worldPosition = new THREE.Vector3()
 const cameraPosition = new THREE.Vector3()
@@ -63,6 +74,7 @@ export function applySettlementMarkerCollisionCulling({
 			(2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.zoom)
 	const candidates: MarkerCandidate[] = []
 	for (const marker of group.children) {
+		if (!markerKey(marker) && marker instanceof THREE.LOD) continue
 		marker.visible = true
 		const isCapital = Boolean(marker.userData.isCapital)
 		const radius = FIXED_PX_RADIUS * (isCapital ? CAPITAL_SCALE_MULTIPLIER : 1)
@@ -76,7 +88,35 @@ export function applySettlementMarkerCollisionCulling({
 		const iconScale: number = marker.userData.iconScale ?? 1
 		const worldRadius = (shownRadius * iconScale) / actual
 		const id = markerKey(marker)
-		if (id !== undefined) rises.set(id, worldRadius * (1 - 1 / iconScale))
+		// The mark gives way to the town's houses as they grow large enough to speak for it.
+		const housePx =
+			uiParchment.sprawl.house * (isMap ? MAP_UNITS_PER_RADIAN : 1) * actual
+		const shown = marker.userData.sprawlRadius
+			? 1 - THREE.MathUtils.smoothstep(housePx, fadeFrom, fadeTo)
+			: 1
+		if (marker.userData.sprawlRadius)
+			(
+				marker as THREE.Mesh<THREE.BufferGeometry, THREE.Material>
+			).material.opacity = shown
+		// A drawing that stands on its spot reaches higher above it than a dot does.
+		const top = 1 + 2 * (marker.userData.iconRise ?? 0)
+		if (id !== undefined) {
+			const [across, up]: TownPoint = marker.userData.sprawlName ?? [
+				0,
+				marker.userData.sprawlRadius ?? 0,
+			]
+			const spread = (1 - shown) * (isMap ? MAP_UNITS_PER_RADIAN : 1)
+			const usual = isMap
+				? mapRadiusForPop()
+				: globeScaleForPop() / 2 + SETTLEMENT_LABEL_OFFSET_GLOBE_Y
+			rises.set(id, {
+				across: across * spread,
+				up:
+					worldRadius * shown * (top - 1 / iconScale) +
+					up * spread -
+					(1 - shown) * usual,
+			})
+		}
 		const sprite = marker instanceof THREE.Sprite
 		const baseRadius = marker.userData.baseRadius ?? 1
 		marker.scale.setScalar(sprite ? worldRadius * 2 : worldRadius / baseRadius)
@@ -97,7 +137,7 @@ export function applySettlementMarkerCollisionCulling({
 			y: (0.5 - projected.y * 0.5) * height,
 			halfSize: Math.max(
 				radius + LABEL_PADDING_PX,
-				shownRadius * iconScale * ICON_CLEARANCE,
+				shownRadius * iconScale * ICON_CLEARANCE * shown,
 			),
 		})
 	}
@@ -120,22 +160,24 @@ export function applySettlementMarkerCollisionCulling({
 	}
 }
 
-/** Lifts a name clear of a marker taller than the plain dot. Whatever places the label again also undoes the lift. */
-function raiseLabel({ label, rise }: RaiseLabelParams): void {
+/** Moves a name clear of a marker taller than the plain dot, or of the town that it has spread into. Whatever places the label again also undoes the lift. */
+function raiseLabel({ label, shift }: RaiseLabelParams): void {
 	const last: { from: THREE.Vector3; to: THREE.Vector3 } | undefined =
 		label.userData.settlementRaise
-	if (!last && rise === 0) return
+	if (!last && !shift.across && !shift.up) return
 	const from = last?.to.equals(label.position)
 		? last.from
 		: label.position.clone()
 	label.position.copy(from)
-	label.translateY(rise)
+	label.translateX(shift.across)
+	label.translateY(shift.up)
 	label.userData.settlementRaise = { from, to: label.position.clone() }
 }
 
 export function applySettlementLabelCulling({
 	group,
 	isGlobe,
+	pixel,
 	visibility,
 	rises,
 }: SettlementLabelCullingParams): void {
@@ -146,6 +188,11 @@ export function applySettlementLabelCulling({
 		label.visible =
 			(!isGlobe || label.userData.globeLabelFacingCamera !== false) &&
 			visibility.get(key) !== false
-		if (label.visible) raiseLabel({ label, rise: rises.get(key) ?? 0 })
+		const { fontSize } = label as THREE.Object3D & { fontSize?: number }
+		if (fontSize)
+			label.scale.setScalar(
+				Math.min(1, (uiParchment.settlement.labelMaxPx * pixel) / fontSize),
+			)
+		if (label.visible) raiseLabel({ label, shift: rises.get(key) ?? UNMOVED })
 	}
 }
