@@ -1,13 +1,18 @@
+import type * as THREE from "three"
 import type {
 	Place,
 	PlacedSprawl,
 	SprawlView,
 } from "@/ui/genesis/renderer/settlement-sprawl/types"
 
-export interface SprawlMeshParams {
-	sprawl: PlacedSprawl
+export interface SprawlMaterialParams {
 	view: SprawlView
 	houseSize: number
+}
+
+export interface SprawlMeshParams extends SprawlMaterialParams {
+	sprawl: PlacedSprawl
+	material: THREE.ShaderMaterial
 }
 
 /** What the shader draws on a mark: a house drawing by its number, or one of `LOOKS` by minus its place from 1. */
@@ -22,9 +27,9 @@ export interface WayPart {
 	base: number
 	/** Height of an upright piece; a level one has none. */
 	height: number
-	/** Battlements on an upright piece, as their height. */
+	/** Battlements on an upright piece, as their height; on a road, the distance already come along it. */
 	teeth: number
-	/** Which edge of the thickness an upright piece stands on: 1 for the one nearer the viewer. */
+	/** Which edge of the thickness an upright piece stands on: 1 for the one nearer the viewer. On a road, 1 marks a busy one. */
 	side: 1 | -1
 }
 

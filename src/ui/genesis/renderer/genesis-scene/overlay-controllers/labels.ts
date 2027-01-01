@@ -24,6 +24,7 @@ import {
 	buildGlobeSettlementLabels,
 	buildMapSettlementLabels,
 } from "@/ui/genesis/renderer/nation-label-overlay/settlement-labels"
+import { SETTLEMENT_LETTERING } from "@/ui/genesis/renderer/nation-label-overlay/settlement-lettering"
 import {
 	buildGlobeNationScripts,
 	buildMapNationScripts,
@@ -353,6 +354,8 @@ export function createLabelsController(
 			labelCullingEnabled,
 			ctx.mapSettlementLabels ?? undefined,
 		)
+		for (const group of [ctx.globeSettlementLabels, ctx.mapSettlementLabels])
+			SETTLEMENT_LETTERING.apply({ group, parchment: ctx.parchmentVisible })
 		if (ctx.globeSettlementLabels.parent !== ctx.globeGroup) {
 			ctx.globeGroup.add(ctx.globeSettlementLabels)
 		}

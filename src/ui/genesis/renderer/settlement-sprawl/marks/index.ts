@@ -8,6 +8,7 @@ import type {
 import type {
 	Look,
 	Mark,
+	SprawlMaterialParams,
 	SprawlMeshParams,
 	WayPart,
 } from "@/ui/genesis/renderer/settlement-sprawl/marks/types"
@@ -26,6 +27,7 @@ const FLAT = { base: 0, height: 0, teeth: 0, side: 1 } as const
 const GROUND_LAYERS: Partial<Record<WayKind, number>> = {
 	street: 0,
 	road: 0,
+	highway: 0,
 	quay: 1,
 	mole: 2,
 	pier: 2,
@@ -39,8 +41,9 @@ const EMBANKMENT: readonly WayPart[] = [
 ]
 /** Each way as the flat pieces that show its top and its near side, from the back forward. */
 const PARTS: Record<WayKind, readonly WayPart[]> = {
-	street: [{ ...FLAT, look: "street", width: 0.5 }],
-	road: [{ ...FLAT, look: "road", width: 0.16 }],
+	street: [{ ...FLAT, look: "street", width: 0.46 }],
+	road: [{ ...FLAT, look: "road", width: 0.3, side: -1 }],
+	highway: [{ ...FLAT, look: "road", width: 0.3 }],
 	pier: [{ ...FLAT, look: "planks", width: 0.24 }],
 	quay: EMBANKMENT,
 	mole: EMBANKMENT,
@@ -81,6 +84,7 @@ varying vec2 vUv;
 varying vec2 vAt;
 varying vec2 vSpan;
 varying float vTeeth;
+varying float vSide;
 varying float vLook;
 varying float vAlpha;
 void main() {
@@ -95,6 +99,7 @@ void main() {
 	vAlpha = smoothstep(appear, appear * 1.35, housePx) * smoothstep(0.05, 0.25, facing);
 	vLook = look;
 	vTeeth = trim.x;
+	vSide = trim.y;
 	vec2 at = position.xy + 0.5;
 	vec4 corner = a;
 	vec2 run = b.xy - a.xy;
@@ -132,15 +137,19 @@ uniform sampler2D atlas;
 uniform vec3 ink;
 uniform vec3 paper;
 uniform vec3 shade;
+uniform vec3 road;
+uniform vec3 highway;
 uniform float housePx;
 varying vec2 vUv;
 varying vec2 vAt;
 varying vec2 vSpan;
 varying float vTeeth;
+varying float vSide;
 varying float vLook;
 varying float vAlpha;
 
 const float TOOTH = 0.27;
+const float DASH = 0.95;
 
 float line(float away, float width) {
 	float soft = 0.6 / housePx;
@@ -191,9 +200,12 @@ vec4 level(float pen) {
 	float rim = line(0.5 * vSpan.y - abs(vAt.y), pen * 0.8);
 	if (vLook > -1.5) return vec4(paper, 0.5 * line(abs(vAt.y), 0.4 * vSpan.y));
 	if (vLook > -2.5) {
-		float share = vAt.x / vSpan.x;
-		float dash = smoothstep(0.08, 0.14, share) * (1.0 - smoothstep(0.64, 0.7, share));
-		return vec4(ink, 0.8 * dash * line(abs(vAt.y), 0.03));
+		// The distance already come along the road travels in the slot for battlements.
+		float at = fract((vAt.x + vTeeth) / DASH) * DASH;
+		bool busy = vSide > 0.0;
+		float half_ = max(busy ? 0.06 : 0.042, 0.55 / housePx);
+		vec2 off = vec2(max(0.0, abs(at - 0.5 * DASH) - (busy ? 0.34 : 0.25)), vAt.y);
+		return vec4(busy ? highway : road, 0.9 * line(length(off), half_));
 	}
 	if (vLook > -3.5) {
 		float board = line(abs(fract(vAt.x / 0.17) - 0.5) * 0.17, 0.016);
@@ -231,10 +243,11 @@ function marksOf({ sprawl }: SprawlMeshParams): Mark[] {
 		layer: STANDING_LAYER,
 		nearer: TOWERS.has(house.kind) ? 0.3 : 0,
 	}))
-	for (const { kind, from, to, outlying } of sprawl.ways)
+	for (const { kind, from, to, outlying, start } of sprawl.ways)
 		for (const { look, ...part } of PARTS[kind])
 			marks.push({
 				...part,
+				teeth: look === "road" ? start : part.teeth,
 				from,
 				to,
 				look: -1 - LOOKS.indexOf(look),
@@ -280,36 +293,43 @@ function geometryOf(params: SprawlMeshParams): THREE.InstancedBufferGeometry {
 	return geometry
 }
 
-/** Draws every house and wall of a view in one go, as flat pieces that face the viewer. */
+/** One material draws all the tiles of a view. */
+function material({
+	view,
+	houseSize,
+}: SprawlMaterialParams): THREE.ShaderMaterial {
+	atlas ??= HOUSE_GLYPHS.atlas()
+	return new THREE.ShaderMaterial({
+		vertexShader: VERTEX,
+		fragmentShader: FRAGMENT,
+		uniforms: {
+			atlas: { value: atlas },
+			tiles: { value: HOUSE_GLYPHS.kinds.length },
+			ink: { value: new THREE.Color(style.ink) },
+			paper: { value: new THREE.Color(style.paper) },
+			shade: { value: new THREE.Color(style.roof) },
+			road: { value: new THREE.Color(uiParchment.track) },
+			highway: { value: new THREE.Color(uiParchment.road) },
+			houseSize: { value: houseSize },
+			housePx: { value: 0 },
+			appearPx: { value: style.appearPx },
+			outskirtsPx: { value: style.outskirtsPx },
+			globe: { value: view.kind === "globe" },
+		},
+		transparent: true,
+		depthWrite: false,
+		side: THREE.DoubleSide,
+	})
+}
+
+/** Draws every house and wall of a tile in one go, as flat pieces that face the viewer. */
 function mesh(
 	params: SprawlMeshParams,
 ): THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> {
-	atlas ??= HOUSE_GLYPHS.atlas()
-	const result = new THREE.Mesh(
-		geometryOf(params),
-		new THREE.ShaderMaterial({
-			vertexShader: VERTEX,
-			fragmentShader: FRAGMENT,
-			uniforms: {
-				atlas: { value: atlas },
-				tiles: { value: HOUSE_GLYPHS.kinds.length },
-				ink: { value: new THREE.Color(style.ink) },
-				paper: { value: new THREE.Color(style.paper) },
-				shade: { value: new THREE.Color(style.roof) },
-				houseSize: { value: params.houseSize },
-				housePx: { value: 0 },
-				appearPx: { value: style.appearPx },
-				outskirtsPx: { value: style.outskirtsPx },
-				globe: { value: params.view.kind === "globe" },
-			},
-			transparent: true,
-			depthWrite: false,
-			side: THREE.DoubleSide,
-		}),
-	)
+	const result = new THREE.Mesh(geometryOf(params), params.material)
 	result.frustumCulled = false
 	result.renderOrder = style.renderOrder
 	return result
 }
 
-export const SPRAWL_MARKS = { mesh }
+export const SPRAWL_MARKS = { material, mesh }

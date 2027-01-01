@@ -1,12 +1,15 @@
 import type * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
+import type { SerializedNetwork } from "@/model/worker-protocol/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type {
 	House,
 	Spot,
 	TownLayout,
+	TownSite,
 	Way,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type { RoadNetwork } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
 
 export type SprawlView =
 	| { kind: "globe"; raised: boolean }
@@ -23,6 +26,7 @@ export interface AddSprawlParams {
 	renderer: THREE.WebGLRenderer
 	/** Read when the houses are first built, which is later than this call. */
 	ground: () => SprawlGround
+	requestRender: () => void
 }
 
 export type Place = readonly [number, number, number]
@@ -36,6 +40,8 @@ export interface PlacedWay {
 	outlying: boolean
 	from: Place
 	to: Place
+	/** Distance of `from` along a road, in house widths, which keeps its dashes even. */
+	start: number
 }
 
 export interface PlacedSprawl {
@@ -43,22 +49,57 @@ export interface PlacedSprawl {
 	ways: PlacedWay[]
 }
 
-export type KnownLayouts = Map<string, TownLayout>
+export interface SprawlTown extends TownSite {
+	marker: THREE.Object3D
+	id: number
+}
 
-export interface SprawlGeometryParams {
+/** What has been laid out on one land, for one set of towns and trade routes. */
+export interface KnownGround {
+	key: string
+	network: SerializedNetwork | null
+	roads: RoadNetwork
+	layouts: Map<string, TownLayout>
+}
+
+export interface KnownGroundParams {
+	ground: SprawlGround
+	towns: readonly SprawlTown[]
+}
+
+export interface SprawlBuilderParams {
 	group: THREE.Group
 	view: SprawlView
 	ground: SprawlGround
 }
 
-export interface TakenGround {
-	heart: Spot
+export interface SprawlBuilder {
+	/** Every tile that has anything on it. */
+	tiles: string[]
+	build: (tile: string) => PlacedSprawl
+	place: (spot: Spot) => Place
+}
+
+export interface AddTownParams {
+	rank: number
+	sprawl: PlacedSprawl
+}
+
+export interface ApartParams {
+	from: Vec3
+	to: Vec3
+}
+
+export interface WithinParams {
+	laid: TownLayout
+	at: Vec3
+	/** In radians. */
 	reach: number
 }
 
-export interface CrowdedParams {
-	taken: readonly TakenGround[]
-	at: Vec3
-	/** Room wanted around the place, in radians. */
-	reach: number
+export interface InViewParams {
+	centre: THREE.Vector3
+	object: THREE.Object3D
+	camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
+	flat: boolean
 }

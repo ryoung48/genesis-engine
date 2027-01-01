@@ -3,13 +3,17 @@ import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js"
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js"
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
+import { uiParchment } from "@/ui/components/tokens"
+import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
 import type {
+	SyncRoadLinesParams,
 	TradeRouteDetailBuildParams,
 	TradeRoutePositionRequest,
 	TradeRoutePositionSet,
 	TradeRoutePositions,
 	TradeRouteWorkerResponse,
 } from "@/ui/genesis/renderer/types"
+import { cameraPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 const SEA_ROUTE_DASH_STYLE = {
 	dashSize: 0.006,
@@ -187,6 +191,23 @@ export function buildTradeRouteLines(
 		appendDetailTiles({ group, positions: segments, material, dashSource })
 	}
 	return { group, materials }
+}
+
+/** Hides the drawn roads once towns spread into houses, whose own roads follow the same way into the gates. */
+export function syncRoadLines({
+	materials,
+	camera,
+	height,
+	townsSpread,
+}: SyncRoadLinesParams): void {
+	const units =
+		camera instanceof THREE.OrthographicCamera ? MAP_UNITS_PER_RADIAN : 1
+	const housePx =
+		(uiParchment.sprawl.house * units) / cameraPixel({ camera, height })
+	const replaced = townsSpread && housePx > uiParchment.sprawl.appearPx
+	for (const material of materials)
+		if (material.userData.routeKind !== TRANSPORT.ROUTE_SEA)
+			material.visible = !replaced
 }
 
 export function syncTradeRouteDetail(

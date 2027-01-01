@@ -171,7 +171,7 @@ export function addMapSlideClones(object: THREE.Object3D) {
 	}
 }
 
-const MAP_REPEAT_WIDTH = 4
+export const MAP_REPEAT_WIDTH = 4
 
 const MAP_EXPORT_TILE_CAP = 2048
 

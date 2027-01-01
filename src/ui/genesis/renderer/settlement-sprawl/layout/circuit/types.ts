@@ -22,6 +22,7 @@ export interface Outline {
 export interface TraceParams {
 	site: Site
 	radius: number
+	pulls: readonly number[]
 	roll: () => number
 }
 
@@ -35,16 +36,56 @@ export interface InsideParams {
 	point: TownPoint
 }
 
-export interface CornersParams {
+export interface RunParams {
 	outline: Outline
 	run: Run
+}
+
+export interface CornersParams extends RunParams {
+	/** Places that want a gate. */
+	wanted: readonly TownPoint[]
 	roll: () => number
 }
 
-export interface GatesParams {
-	corners: TownPath
+/** A straight side of wall between two towers. */
+export interface Side {
+	from: TownPoint
+	to: TownPoint
+	gate: boolean
+}
+
+export interface SettleParams {
+	outline: Outline
+	sides: readonly Side[]
+}
+
+export interface UnwindParams {
+	run: Run
+	/** Rays that the gates stand on. */
+	rays: readonly number[]
+}
+
+export interface AlongParams {
+	path: TownPath
+	point: TownPoint
+}
+
+export interface GatewaysParams {
+	path: TownPath
+	wanted: readonly TownPoint[]
 	closed: boolean
-	radius: number
+}
+
+/** Part of a path, by distance along it. */
+export interface StretchParams {
+	from: number
+	to: number
+}
+
+export interface PullParams {
+	angle: number
+	/** Ways that the town's roads lead, as angles. */
+	pulls: readonly number[]
 }
 
 export interface SmoothRunsParams {

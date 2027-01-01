@@ -1,22 +1,41 @@
 import * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { uiParchment, uiTerrainIcons } from "@/ui/components/tokens"
-import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
+import {
+	addMapSlideClones,
+	MAP_REPEAT_WIDTH,
+} from "@/ui/genesis/renderer/map-export"
 import {
 	createMapProjection,
 	MAP_UNITS_PER_RADIAN,
 } from "@/ui/genesis/renderer/map-projection"
 import { SPRAWL_GROUND } from "@/ui/genesis/renderer/settlement-sprawl/ground"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
-import type { Spot } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type {
+	House,
+	NamePlace,
+	Spot,
+	TownLayout,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { SPRAWL_MARKS } from "@/ui/genesis/renderer/settlement-sprawl/marks"
+import { SPRAWL_ROADS } from "@/ui/genesis/renderer/settlement-sprawl/roads"
+import type {
+	Bridge,
+	RoadNetwork,
+} from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
+import { SPRAWL_TILES } from "@/ui/genesis/renderer/settlement-sprawl/tiles"
 import type {
 	AddSprawlParams,
-	CrowdedParams,
-	KnownLayouts,
+	AddTownParams,
+	ApartParams,
+	InViewParams,
+	KnownGround,
+	KnownGroundParams,
 	PlacedSprawl,
-	SprawlGeometryParams,
-	TakenGround,
+	SprawlBuilder,
+	SprawlBuilderParams,
+	SprawlTown,
+	WithinParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/terrain-geometry"
 import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
@@ -24,62 +43,122 @@ import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 const style = uiParchment.sprawl
 /** The flat map draws ground wider toward its poles; towns there stop widening at this much. */
 const MOST_STRETCH = 4
-/** Ground that trees leave clear around each outlying house, in house widths. */
-const OUTLIER_REACH = 1.5
+/** Farthest that one town's houses and fields can reach toward another's, in radians. */
+const WIDEST_TOWN = 0.05
+/** Tiles this far beyond the edge of the screen, against half of it, are built too. */
+const NEARBY = 1.25
+/** House widths of open ground around a town where smaller neighbours build nothing. */
+const BERTH = 0.9
+/** How far apart drawings of neighbouring towns keep, against their sizes. */
+const ELBOW_ROOM = 0.44
 
-/** Towns already laid out on the current land, so that a new moment of history costs little. */
-const layouts = new WeakMap<Uint8Array, KnownLayouts>()
+/** Roads and towns already laid out on the current land, so that a new moment of history costs little. */
+const grounds = new WeakMap<Uint8Array, KnownGround>()
 
-/** Whether a place is too near a town that is already there. */
-function crowded({ taken, at, reach }: CrowdedParams): boolean {
-	return taken.some(
-		({ heart, reach: theirs }) =>
-			Math.hypot(
-				heart.at[0] - at[0],
-				heart.at[1] - at[1],
-				heart.at[2] - at[2],
-			) <
-			theirs + reach,
-	)
+function apart({ from, to }: ApartParams): number {
+	return Math.hypot(from[0] - to[0], from[1] - to[1], from[2] - to[2])
 }
 
-function placed({ group, view, ground }: SprawlGeometryParams): PlacedSprawl {
-	const land = ground.world.isLand
-	const known: KnownLayouts = layouts.get(land) ?? new Map()
-	layouts.set(land, known)
-	const survey = SPRAWL_GROUND.surveyor(ground)
+/** Whether a place is within some distance of the built ground of a town. */
+function within({ laid, at, reach }: WithinParams): boolean {
+	return apart({ from: laid.heart.at, to: at }) < laid.reach + reach
+}
+
+function knownGround({ ground, towns }: KnownGroundParams): KnownGround {
+	const key = [
+		ground.network ? 1 : 0,
+		ground.rivers ? 1 : 0,
+		...towns.map(({ id, population }) =>
+			population >= uiParchment.settlement.cityFrom ? `${id}c` : id,
+		),
+	].join()
+	const known = grounds.get(ground.world.isLand)
+	if (known?.key === key && known.network === ground.network) return known
+	const fresh: KnownGround = {
+		key,
+		network: ground.network,
+		roads: SPRAWL_ROADS.network({ ground, towns }),
+		layouts: new Map(),
+	}
+	grounds.set(ground.world.isLand, fresh)
+	return fresh
+}
+
+function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 	const projection =
 		view.kind === "map"
 			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
 			: null
 	const pole = new THREE.Vector3(0, 0, 1)
 	if (projection) pole.applyMatrix3(projection.worldRotation())
-	const result: PlacedSprawl = { houses: [], ways: [] }
-	// The largest towns first: a neighbour whose ring would cross theirs goes without one.
-	const markers = group.children
+	return group.children
 		.filter(
 			({ userData }) => userData.sprawlRadius && !userData.settlementWrapOffset,
 		)
-		.sort(
-			(a, b) =>
-				(b.userData.settlementPop ?? 0) - (a.userData.settlementPop ?? 0),
-		)
-	const taken: TakenGround[] = []
-	for (const marker of markers) {
-		const { userData } = marker
-		const at: Vec3 =
-			userData.unit ?? marker.position.clone().normalize().toArray()
-		const lat = projection ? projection.projectCartesian(...at).lat : 0
-		const town = {
-			at,
-			pole: pole.toArray(),
-			stretch: 1 / Math.max(1 / MOST_STRETCH, Math.cos(lat)),
-			population: userData.settlementPop ?? 0,
-			isCapital: Boolean(userData.isCapital),
-			walled: Boolean(userData.walled),
-			seed: userData.province ?? userData.settlement,
-		}
-		const lay = (walled: boolean) => {
+		.map((marker) => {
+			const { userData } = marker
+			const at: Vec3 =
+				userData.unit ?? marker.position.clone().normalize().toArray()
+			const lat = projection ? projection.projectCartesian(...at).lat : 0
+			return {
+				marker,
+				id: userData.province ?? userData.settlement,
+				at,
+				pole: pole.toArray(),
+				stretch: 1 / Math.max(1 / MOST_STRETCH, Math.cos(lat)),
+				population: userData.settlementPop ?? 0,
+				isCapital: Boolean(userData.isCapital),
+				walled: Boolean(userData.walled),
+				seed: userData.province ?? userData.settlement,
+			}
+		})
+		.sort((a, b) => b.population - a.population || a.id - b.id)
+}
+
+/** Lays out the towns and roads of a view one tile of ground at a time. */
+function builder(params: SprawlBuilderParams): SprawlBuilder {
+	const { view, ground } = params
+	const towns = townsOf(params)
+	const { roads, layouts } = knownGround({ ground, towns })
+	const survey = SPRAWL_GROUND.surveyor(ground)
+	const projection =
+		view.kind === "map"
+			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
+			: null
+	const tiles = new Map<string, number[]>()
+	towns.forEach(({ at }, rank) => {
+		const tile = SPRAWL_TILES.keyOf(at)
+		const list = tiles.get(tile) ?? []
+		list.push(rank)
+		tiles.set(tile, list)
+	})
+	const laid = new Map<number, TownLayout>()
+	const bridges: Bridge[] = []
+	const bridged = new Set<number>()
+
+	const ranksNear = ({ at, reach }: Parameters<RoadNetwork["near"]>[0]) =>
+		SPRAWL_TILES.around({ at, reach })
+			.flatMap((tile) => tiles.get(tile) ?? [])
+			.filter((rank) => apart({ from: towns[rank].at, to: at }) < reach)
+
+	/** The larger towns close enough to matter to this one, which are laid out before it. */
+	const biggerNear = (rank: number) =>
+		ranksNear({ at: towns[rank].at, reach: 2 * WIDEST_TOWN })
+			.filter((other) => other < rank)
+			.filter(
+				(other) =>
+					apart({ from: towns[other].at, to: towns[rank].at }) <
+					SPRAWL_LAYOUT.farthest(towns[other]) +
+						SPRAWL_LAYOUT.farthest(towns[rank]),
+			)
+
+	function lay(rank: number): TownLayout {
+		const known = laid.get(rank)
+		if (known) return known
+		const town = towns[rank]
+		const { at } = town
+		const reach = SPRAWL_LAYOUT.farthest(town)
+		const plan = (walled: boolean) => {
 			const key = [
 				...at,
 				...town.pole,
@@ -88,76 +167,222 @@ function placed({ group, view, ground }: SprawlGeometryParams): PlacedSprawl {
 				town.isCapital,
 				walled,
 				town.population,
-				ground.rivers ? 1 : 0,
 			].join()
-			const laid =
-				known.get(key) ??
+			const layout =
+				layouts.get(key) ??
 				SPRAWL_LAYOUT.layout({
 					town: { ...town, walled },
-					ground: survey({ at, reach: SPRAWL_LAYOUT.farthest(town) }),
+					ground: survey({ at, reach }),
+					roads: roads.near({ at, reach }),
 				})
-			known.set(key, laid)
-			return laid
+			layouts.set(key, layout)
+			return layout
 		}
-		const near = taken.filter((other) =>
-			crowded({ taken: [other], at, reach: SPRAWL_LAYOUT.farthest(town) }),
-		)
-		let laid = lay(town.walled)
+		// A town whose ring would cross a larger neighbour's goes without one.
+		let layout = plan(town.walled)
 		if (
 			town.walled &&
-			crowded({ taken: near, at: laid.heart.at, reach: laid.reach })
+			biggerNear(rank).some((other) =>
+				within({ laid: lay(other), at: layout.heart.at, reach: layout.reach }),
+			)
 		)
-			laid = lay(false)
-		const place = ({ at, elevation }: Spot) => {
-			if (projection) {
-				const { lon, lat } = projection.projectCartesian(...at)
-				return projection.projectRadians(lon, lat, marker.position.z)
-			}
-			const relief =
-				view.kind === "globe" && view.raised
-					? Math.max(0, elevation) * TERRAIN_ELEVATION_SCALE
-					: 0
-			const radius = 1 + relief + uiTerrainIcons.globeLift
-			return [at[0] * radius, at[1] * radius, at[2] * radius] as const
-		}
-		const clear = ({ at }: Spot) => !crowded({ taken: near, at, reach: 0 })
-		for (const house of laid.houses)
-			if (clear(house)) result.houses.push({ ...house, position: place(house) })
-		for (const way of laid.ways)
-			if (clear(way.from) && clear(way.to))
-				result.ways.push({ ...way, from: place(way.from), to: place(way.to) })
-		taken.push(laid)
-		userData.sprawlRise = laid.rise
-		userData.sprawlClearings = [
-			{ at: new THREE.Vector3(...place(laid.heart)), reach: laid.reach },
-			...laid.outliers.map((spot) => ({
-				at: new THREE.Vector3(...place(spot)),
-				reach: OUTLIER_REACH * style.house,
-			})),
-		]
+			layout = plan(false)
+		laid.set(rank, layout)
+		return layout
 	}
-	return result
+
+	const place = ({ at, elevation }: Spot) => {
+		if (projection) {
+			const { lon, lat } = projection.projectCartesian(...at)
+			return projection.projectRadians(lon, lat, style.mapDepth)
+		}
+		const relief =
+			view.kind === "globe" && view.raised
+				? Math.max(0, elevation) * TERRAIN_ELEVATION_SCALE
+				: 0
+		const radius = 1 + relief + uiTerrainIcons.globeLift
+		return [at[0] * radius, at[1] * radius, at[2] * radius] as const
+	}
+
+	/** Leaves out what would stand on a larger neighbour's ground. */
+	function addTown({ rank, sprawl }: AddTownParams) {
+		const town = towns[rank]
+		const layout = lay(rank)
+		const bigger = biggerNear(rank).map(lay)
+		const outlying = bigger.flatMap(({ houses }) =>
+			houses.filter(({ outlying }) => outlying),
+		)
+		const clear = ({ at }: Spot) =>
+			!bigger.some((other) => other.covers({ at, margin: BERTH }))
+		const roomy = ({ at, size }: House) =>
+			outlying.every(
+				(other) =>
+					apart({ from: other.at, to: at }) >
+					ELBOW_ROOM * style.house * (size + other.size),
+			)
+		for (const house of layout.houses)
+			if (clear(house) && roomy(house))
+				sprawl.houses.push({ ...house, position: place(house) })
+		for (const way of layout.ways)
+			if (clear(way.from) && clear(way.to))
+				sprawl.ways.push({
+					...way,
+					from: place(way.from),
+					to: place(way.to),
+					start: 0,
+				})
+		const { userData } = town.marker
+		const open = ({ spots }: NamePlace) =>
+			!spots.some((at) =>
+				bigger.some((other) => other.covers({ at, margin: 0 })),
+			)
+		userData.sprawlName = (layout.names.find(open) ?? layout.names[0]).shift
+		userData.sprawlClearings = [layout.heart, ...layout.outliers].map(
+			(spot, k) => ({
+				at: new THREE.Vector3(...place(spot)),
+				reach: k ? layout.outliers[k - 1].reach : layout.reach,
+				outlying: k > 0,
+			}),
+		)
+	}
+
+	function build(tile: string): PlacedSprawl {
+		const sprawl: PlacedSprawl = { houses: [], ways: [] }
+		for (const rank of tiles.get(tile) ?? []) addTown({ rank, sprawl })
+		for (const stretch of roads.stretches.get(tile) ?? []) {
+			const { points, id } = stretch.road
+			const at = points[(stretch.from + stretch.to) >> 1]
+			const reach = Math.max(
+				...[stretch.from, stretch.to].map((k) =>
+					apart({ from: points[k], to: at }),
+				),
+			)
+			const near = ranksNear({ at, reach: reach + WIDEST_TOWN })
+			for (const rank of near) {
+				if (bridged.has(rank)) continue
+				bridged.add(rank)
+				bridges.push(...lay(rank).ways.filter(({ kind }) => kind === "bridge"))
+			}
+			const { heightAt } = survey({ at, reach: reach + 4 * style.house })
+			const paved = SPRAWL_ROADS.pave({
+				stretch,
+				ends: near.flatMap((rank) =>
+					lay(rank).roadEnds.filter((end) => end.id === id),
+				),
+				heightAt,
+				covered: (at) =>
+					near.some((rank) => lay(rank).covers({ at, margin: 0 })),
+				bridges,
+			})
+			for (const { kind, from, to, start } of paved)
+				sprawl.ways.push({
+					kind,
+					from: place(from),
+					to: place(to),
+					outlying: false,
+					start: start / style.house,
+				})
+		}
+		return sprawl
+	}
+
+	return {
+		tiles: [...new Set([...tiles.keys(), ...roads.stretches.keys()])],
+		build,
+		place,
+	}
 }
 
-/** Spreads houses around the towns of a settlement group, once the view is close enough to see them. */
-function add({ group, view, renderer, ground }: AddSprawlParams): void {
+/** Time in one frame for building towns, so that the view stays responsive; the rest wait for the next. */
+const FRAME_MS = 24
+const ONCE = [0]
+const MAP_REPEATS = [0, -MAP_REPEAT_WIDTH, MAP_REPEAT_WIDTH]
+const middle = new THREE.Vector3()
+const toCamera = new THREE.Vector3()
+
+/** Whether any of a tile may be on the screen. */
+function inView({ centre, object, camera, flat }: InViewParams): boolean {
+	const offsets = flat ? MAP_REPEATS : ONCE
+	return offsets.some((offset) => {
+		middle.copy(centre)
+		middle.x += offset
+		middle.applyMatrix4(object.matrixWorld)
+		if (!flat) {
+			toCamera.setFromMatrixPosition(camera.matrixWorld)
+			if (toCamera.sub(middle).dot(middle) <= 0) return false
+		}
+		const { elements } = camera.projectionMatrix
+		const depth = flat
+			? 1
+			: Math.max(
+					camera.position.distanceTo(middle) - SPRAWL_TILES.size,
+					camera.position.length() - 1,
+				)
+		const size = SPRAWL_TILES.size * (flat ? MAP_UNITS_PER_RADIAN : 1)
+		middle.project(camera)
+		return (
+			Math.abs(middle.x) < NEARBY + (size * elements[0]) / depth &&
+			Math.abs(middle.y) < NEARBY + (size * elements[5]) / depth
+		)
+	})
+}
+
+/** Spreads houses, fields and roads around the towns of a settlement group, tile by tile as the view comes close enough to see them. */
+function add({
+	group,
+	view,
+	renderer,
+	ground,
+	requestRender,
+}: AddSprawlParams): void {
 	const globe = view.kind === "globe"
 	const houseSize = style.house * (globe ? 1 : MAP_UNITS_PER_RADIAN)
 	const object = new THREE.LOD()
-	let mesh: ReturnType<typeof SPRAWL_MARKS.mesh> | undefined
+	const material = SPRAWL_MARKS.material({ view, houseSize })
+	const waiting = new Map<string, THREE.Vector3>()
+	let source: SprawlBuilder | undefined
 	object.update = (camera) => {
 		const housePx = houseSize / worldPerPixel({ renderer, camera })
-		if (mesh) {
-			mesh.visible = housePx > style.appearPx
-			mesh.material.uniforms.housePx.value = housePx
+		const close = housePx > style.appearPx
+		for (const tile of object.children) tile.visible = close
+		material.uniforms.housePx.value = housePx
+		if (!close) return
+		if (!source) {
+			source = builder({ group, view, ground: ground() })
+			for (const tile of source.tiles)
+				waiting.set(
+					tile,
+					new THREE.Vector3(...source.place(SPRAWL_TILES.centreOf(tile))),
+				)
 		}
-		if (mesh || housePx <= style.appearPx) return
-		const sprawl = placed({ group, view, ground: ground() })
-		mesh = SPRAWL_MARKS.mesh({ sprawl, view, houseSize })
-		mesh.material.uniforms.housePx.value = housePx
-		if (!globe) addMapSlideClones(mesh)
-		object.add(mesh)
+		let built = false
+		const began = performance.now()
+		for (const [tile, centre] of waiting) {
+			if (
+				!inView({
+					centre,
+					object,
+					camera: camera as THREE.PerspectiveCamera | THREE.OrthographicCamera,
+					flat: !globe,
+				})
+			)
+				continue
+			if (performance.now() - began > FRAME_MS) break
+			waiting.delete(tile)
+			built = true
+			const mesh = SPRAWL_MARKS.mesh({
+				sprawl: source.build(tile),
+				view,
+				houseSize,
+				material,
+			})
+			if (!globe) addMapSlideClones(mesh)
+			object.add(mesh)
+		}
+		if (!built) return
 		object.updateWorldMatrix(false, true)
+		// The next frame draws more, and names and trees make way for what is new.
+		requestRender()
 	}
 	group.add(object)
 }

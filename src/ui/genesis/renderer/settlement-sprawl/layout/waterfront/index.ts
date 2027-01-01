@@ -6,8 +6,10 @@ import type {
 	BankParams,
 	Berth,
 	Crossing,
+	CrossingParams,
 	FrontParams,
 	MooringParams,
+	WaterfrontParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/waterfront/types"
 
 const TURN = (2 * Math.PI) / SITE.rays
@@ -40,21 +42,26 @@ function bankOf({ plan, run }: FrontParams): Bank {
 	return { path, out }
 }
 
-/** The shortest way over narrow water, kept away from the ends of the quay. */
-function crossing({ plan, bank }: BankParams): Crossing | null {
+/** The shortest way over narrow water, near where the road across comes in and away from the ends of the quay. */
+function crossing({ plan, bank, toward }: CrossingParams): Crossing | null {
 	const { probe } = plan.site
 	let best: Crossing | null = null
 	let least = Number.POSITIVE_INFINITY
-	const margin = Math.ceil(bank.path.length * 0.22)
+	const margin = Math.ceil(bank.path.length * 0.15)
 	for (let k = margin; k < bank.path.length - margin; k++) {
 		const heading = bank.out[k]
+		let wet = false
 		for (let length = 0.3; length <= WIDEST_BRIDGE; length += 0.15) {
 			const far = PLANE.step({ from: bank.path[k], heading, length })
-			if (probe(far) === null) continue
+			if (probe(far) === null) {
+				wet = true
+				continue
+			}
+			if (!wet) continue
 			const landing = PLANE.step({ from: far, heading, length: 0.6 })
-			const middle = Math.abs(k / (bank.path.length - 1) - 0.5)
-			if (length + middle < least && probe(landing) !== null) {
-				least = length + middle
+			const aside = PLANE.length([bank.path[k], toward])
+			if (length + aside < least && probe(landing) !== null) {
+				least = length + aside
 				best = {
 					from: PLANE.step({ from: bank.path[k], heading, length: -0.12 }),
 					to: PLANE.step({ from: far, heading, length: 0.18 }),
@@ -162,18 +169,23 @@ function mole({ plan, bank }: BankParams): void {
 	]
 	if (path.slice(1).some((point) => plan.site.probe(point) !== null)) return
 	plan.ways.push({ kind: "mole", path, outlying: false })
-	plan.marks.push({ foot: end, kind: "turret", size: 0.8, outlying: false })
+	plan.marks.push({
+		foot: end,
+		kind: "lighthouse",
+		size: 1.15,
+		outlying: false,
+	})
 }
 
-/** Builds the side of a town that faces water. Returns the bridge, if the water is narrow enough for one. */
-function build({ plan, run }: FrontParams): Crossing | null {
+/** Builds the side of a town that faces water. Returns the bridge, if a road comes in over water narrow enough for one. */
+function build({ plan, run, toward }: WaterfrontParams): Crossing | null {
 	const bank = bankOf({ plan, run })
 	plan.ways.push({
 		kind: "quay",
 		path: bank.path.filter((_, k) => k % 2 === 0 || k === bank.path.length - 1),
 		outlying: false,
 	})
-	const over = crossing({ plan, bank })
+	const over = toward && crossing({ plan, bank, toward })
 	if (over) {
 		plan.ways.push({
 			kind: "bridge",

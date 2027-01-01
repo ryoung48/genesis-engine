@@ -24,7 +24,11 @@ import {
 	processPendingNationScriptTextures,
 } from "@/ui/genesis/renderer/nation-script-overlay"
 import { SETTLEMENT_SCRIPT } from "@/ui/genesis/renderer/settlement-script-overlay"
-import { TRADE_ROUTE_DETAIL_LAYER } from "@/ui/genesis/renderer/trade-route-overlay"
+import {
+	syncRoadLines,
+	TRADE_ROUTE_DETAIL_LAYER,
+} from "@/ui/genesis/renderer/trade-route-overlay"
+import type { LabelShift } from "@/ui/genesis/renderer/types"
 import { cameraPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 export interface ExportControllerDeps {
@@ -172,9 +176,15 @@ export function createExportController(
 			width,
 			height,
 		}
+		syncRoadLines({
+			materials: ctx.mapInfrastructureMaterials,
+			camera,
+			height,
+			townsSpread: ctx.parchmentVisible && ctx.settlementsVisible,
+		})
 		const markers = [ctx.mapSettlements, ctx.mapEu4Settlements]
 		const visibility = new Map<string, boolean>()
-		const rises = new Map<string, number>()
+		const rises = new Map<string, LabelShift>()
 		for (const group of markers)
 			applySettlementMarkerCollisionCulling({
 				group,

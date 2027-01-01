@@ -20,6 +20,12 @@ export interface PathDistanceParams {
 	path: TownPath
 }
 
+export interface CrossingParams {
+	path: TownPath
+	from: TownPoint
+	to: TownPoint
+}
+
 export interface BendParams {
 	from: TownPoint
 	to: TownPoint

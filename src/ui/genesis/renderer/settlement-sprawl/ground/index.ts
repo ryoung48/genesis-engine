@@ -4,6 +4,7 @@ import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { uiParchment } from "@/ui/components/tokens"
 import { strandsOf } from "@/ui/genesis/renderer/overlay-builders/rivers"
 import type {
+	DrawnParams,
 	SprawlGround,
 	StretchDistanceParams,
 	SurroundingsParams,
@@ -57,6 +58,15 @@ function waterOf({ world, rivers }: SprawlGround): Map<string, WaterStretch[]> {
 	return cells
 }
 
+/** Positive where three directions follow one another anticlockwise. */
+function volume([a, b, c]: readonly [Vec3, Vec3, Vec3]): number {
+	return (
+		(a[1] * b[2] - a[2] * b[1]) * c[0] +
+		(a[2] * b[0] - a[0] * b[2]) * c[1] +
+		(a[0] * b[1] - a[1] * b[0]) * c[2]
+	)
+}
+
 /** Runs for every spot a town asks about, so it makes no arrays. */
 function distanceToStretch({ at, stretch }: StretchDistanceParams): number {
 	const { from, to } = stretch
@@ -75,12 +85,34 @@ function distanceToStretch({ at, stretch }: StretchDistanceParams): number {
 	return Math.sqrt(x * x + y * y + z * z)
 }
 
+/** Regions that a river runs through. */
+function riverRegions({ world, rivers }: SprawlGround): ReadonlySet<number> {
+	if (!rivers) return new Set()
+	return new Set(
+		strandsOf({ rivers, world }).flatMap(({ regions }) => [...regions]),
+	)
+}
+
+function indexOf({ mesh }: SprawlGround["world"]) {
+	const index = indexes.get(mesh.r_xyz) ?? MESH.buildRegionSpatialIndex(mesh)
+	indexes.set(mesh.r_xyz, index)
+	return index
+}
+
+/** Looks up the region under any spot. */
+function regions({ world }: SprawlGround): (at: Vec3) => number {
+	const index = indexOf(world)
+	return (at) => {
+		const { lonDeg, latDeg } = VEC3.lonLatDeg(at)
+		return index.nearest(lonDeg, latDeg)
+	}
+}
+
 /** Gathers the land and water around one town at a time, so that asking about each spot in it is quick. */
 function surveyor(ground: SprawlGround): Surveyor {
 	const { mesh, isLand, elevation } = ground.world
 	const { r_xyz, adjOffset, adjList } = mesh
-	const index = indexes.get(r_xyz) ?? MESH.buildRegionSpatialIndex(mesh)
-	indexes.set(r_xyz, index)
+	const regionAt = regions(ground)
 	const water = waterOf(ground)
 	const distance = (region: number, at: Vec3) =>
 		Math.hypot(
@@ -103,6 +135,54 @@ function surveyor(ground: SprawlGround): Surveyor {
 			}
 		}
 		return region
+	}
+
+	/** Corners of a region as the map draws it, which are the middles of the triangles around it. Each lies between a neighbour and the one before. */
+	const outlines = new Map<number, Vec3[]>()
+	function outlineOf(region: number): Vec3[] {
+		const known = outlines.get(region)
+		if (known) return known
+		const around = [
+			...adjList.subarray(adjOffset[region], adjOffset[region + 1]),
+		]
+		const corners = around.map((near, i) => {
+			const last = around.at(i - 1)!
+			return ([0, 1, 2] as const).map(
+				(axis) =>
+					r_xyz[3 * region + axis] +
+					r_xyz[3 * near + axis] +
+					r_xyz[3 * last + axis],
+			) as Vec3
+		})
+		outlines.set(region, corners)
+		return corners
+	}
+
+	/** Whether a spot is on the fan of triangles that the map draws for a region. */
+	function drawnOn({ region, at }: DrawnParams): boolean {
+		const corners = outlineOf(region)
+		const middle: Vec3 = [
+			r_xyz[3 * region],
+			r_xyz[3 * region + 1],
+			r_xyz[3 * region + 2],
+		]
+		return corners.some((from, i) => {
+			const to = corners[(i + 1) % corners.length]
+			const a = volume([middle, from, at])
+			const b = volume([from, to, at])
+			const c = volume([to, middle, at])
+			return (a >= 0 && b >= 0 && c >= 0) || (a <= 0 && b <= 0 && c <= 0)
+		})
+	}
+
+	/** The region drawn under a spot, which is not always the one whose middle is nearest. */
+	function regionDrawn(params: WalkParams): number {
+		const { at } = params
+		const nearest = regionUnder(params)
+		if (drawnOn({ region: nearest, at })) return nearest
+		for (let i = adjOffset[nearest]; i < adjOffset[nearest + 1]; i++)
+			if (drawnOn({ region: adjList[i], at })) return adjList[i]
+		return nearest
 	}
 
 	function allLand({ at, reach, start }: WalkParams & SurroundingsParams) {
@@ -132,13 +212,12 @@ function surveyor(ground: SprawlGround): Surveyor {
 	}
 
 	return (around) => {
-		const { lonDeg, latDeg } = VEC3.lonLatDeg(around.at)
-		let region = index.nearest(lonDeg, latDeg)
+		let region = regionAt(around.at)
 		const rivers = riversNear(around)
 		return {
 			dry: !rivers.length && allLand({ ...around, start: region }),
 			heightAt: (at) => {
-				region = regionUnder({ at, start: region })
+				region = regionDrawn({ at, start: region })
 				if (!isLand[region]) return null
 				for (const stretch of rivers)
 					if (distanceToStretch({ at, stretch }) < stretch.half) return null
@@ -148,4 +227,4 @@ function surveyor(ground: SprawlGround): Surveyor {
 	}
 }
 
-export const SPRAWL_GROUND = { surveyor }
+export const SPRAWL_GROUND = { surveyor, regions, riverRegions }

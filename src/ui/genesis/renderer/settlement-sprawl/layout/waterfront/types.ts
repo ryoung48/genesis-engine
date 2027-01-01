@@ -10,6 +10,11 @@ export interface FrontParams {
 	run: Run
 }
 
+export interface WaterfrontParams extends FrontParams {
+	/** Where a road comes in over the water, if one does. */
+	toward: TownPoint | null
+}
+
 /** The water's edge along one side of a town. */
 export interface Bank {
 	path: TownPath
@@ -20,6 +25,10 @@ export interface Bank {
 export interface BankParams {
 	plan: Plan
 	bank: Bank
+}
+
+export interface CrossingParams extends BankParams {
+	toward: TownPoint
 }
 
 export interface Crossing {

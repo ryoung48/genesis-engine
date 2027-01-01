@@ -63,7 +63,9 @@ export function createSettlementsController(
 			ground: () => ({
 				world,
 				rivers: ctx.riversVisible ? ctx.riverData : null,
+				network: ctx.infrastructureVisible ? ctx.infrastructureData : null,
 			}),
+			requestRender: deps.requestRender,
 		})
 	}
 

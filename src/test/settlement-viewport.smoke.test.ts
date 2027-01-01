@@ -150,6 +150,31 @@ it("filters globe sprites against the perspective camera after it moves", () => 
 	expect(cull()).toEqual(["town0.3:0"])
 })
 
+it("keeps towns apart by their distance up the view as well as across it", () => {
+	const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
+	camera.position.z = 2
+	const markers = new THREE.Group()
+	for (const y of [0, 0.5, 0.52]) {
+		const marker = new THREE.Mesh(new THREE.CircleGeometry(1))
+		marker.position.y = y
+		marker.userData = { settlementId: `town${y}`, settlementPop: 1 - y }
+		markers.add(marker)
+	}
+	const visibility = new Map<string, boolean>()
+	applySettlementMarkerCollisionCulling({
+		group: markers,
+		viewport: {
+			camera,
+			frustum: createSettlementFrustum(camera),
+			width: 400,
+			height: 400,
+		},
+		visibility,
+		rises: new Map(),
+	})
+	expect([...visibility.values()]).toEqual([true, true, false])
+})
+
 it("keeps a name above a tall marker without drifting, and starts over when the name is placed again", () => {
 	const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
 	camera.position.z = 2
@@ -165,7 +190,7 @@ it("keeps a name above a tall marker without drifting, and starts over when the 
 		camera.zoom = zoom
 		camera.updateProjectionMatrix()
 		const visibility = new Map<string, boolean>()
-		const rises = new Map<string, number>()
+		const rises = new Map<string, { across: number; up: number }>()
 		applySettlementMarkerCollisionCulling({
 			group: markers,
 			viewport: {

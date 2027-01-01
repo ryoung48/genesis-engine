@@ -27,31 +27,47 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   have them, until the world's leaders reach tech level 5.4. The mark gains a
   low wall, and the houses a ring of wall with towers and gates. A ring that
   would cross a larger town's is left out.
-- **Town plans** (`SPRAWL_LAYOUT`): streets run from the gates to a market and
-  church, rows of houses fill the ground between them, and a capital's castle
-  stands near the edge. Roads leave the gates through suburbs, past farms and
-  ploughed strips. Plans are laid in the view's own frame, so towns are not
-  pulled wide near the poles of the flat map.
+- **Town plans** (`SPRAWL_LAYOUT`): each town's edge is an uneven shape of its
+  own, drawn out toward the roads that reach it (`layout/circuit`). Gates stand
+  where roads come in, streets run from them to a market, and tight rows of
+  houses fill the ground between (`layout/blocks`). Cities of 70,000 people
+  keep the wall of an older, smaller town inside the new one. Plans are laid in
+  the view's own frame, so towns are not pulled wide near the poles of the flat
+  map.
+- **Landmarks** (`layout/landmarks`): a capital has a keep and the largest
+  cities a cathedral. Market halls, belfries and parish churches differ from
+  town to town.
+- **Country** (`layout/country`): farms with patches of ploughed strips, stubble
+  and orchard lie around each town, with windmills, water mills on the river
+  bank, and now and then an abbey. A smaller town leaves out whatever would
+  stand on a larger neighbour.
+- **Roads** (`SPRAWL_ROADS`): generated worlds use their trade network, whose
+  drawn land routes give way to these roads once houses show. The Earth map has
+  no network, so each town is linked to its neighbours over the easiest ground,
+  and links that save little are dropped. Roads run from gate to gate, and those
+  that cross water close together share a bridge.
 - **Water** (`layout/site`, `layout/waterfront`): a town keeps to the bank with
   the most room and swells inland to make up its ground. Its wall ends in tall
   towers at the water, and the side between them is a quay. Narrow water gets a
-  bridge with a gate tower. Wide water gets jetties and boats, and a breakwater
-  where the harbour is long. On Earth the quay follows the edge of the
-  coloured water, which the real coastline drawn over it does not match.
+  bridge where a road comes in. Wide water gets jetties and boats, and a
+  breakwater with a lighthouse where the harbour is long. The quay follows the
+  coloured water as it is drawn (`SPRAWL_GROUND`). On Earth the real coastline
+  does not match that colour, so the line passes under the houses.
 - **Drawing** (`SPRAWL_MARKS`): houses, towers, walls, roads and bridges are
-  flat pieces in one instanced mesh, sorted from the top of the view down.
-  A near wall shows its outer face, a far one its inner face.
+  flat pieces in one instanced mesh for each tile of ground, sorted from the top
+  of the view down. A near wall shows its outer face, a far one its inner face.
 - **Closer in**, each town spreads into separate houses (`SETTLEMENT_SPRAWL`):
   more for more people, with suburbs and farms that appear a little later.
-  Houses keep their size on the ground, so
-  they grow with the view, and the town's mark fades as they take over
-  (`markFadePx`). They stay out of the sea, lakes and rivers. They are built the
-  first time the view comes close enough to see them. Settlement names stop
-  growing at `labelMaxPx`.
+  Houses keep their size on the ground, so they grow with the view, and the
+  town's mark fades as they take over (`markFadePx`). Tiles are built a few at a
+  time as they come into view.
+- **Names** (`SETTLEMENT_LETTERING`): Almendra SC in brown ink with a pale edge.
+  A name stands over its town's walls, or under them where a larger town is in
+  the way, and stops growing at `labelMaxPx`.
 
 Trees, mountains and other terrain icons that would touch a visible town are
-left out whole, and so are those among its houses; coast waves stop short of it. `TOWN_CLEARINGS` rebuilds a
-small texture of distances to the nearest town each frame, which the icon and
+left out whole, and so are those among its houses and farms; coast waves stop
+short of it. `TOWN_CLEARINGS` rebuilds a small texture of distances to the nearest town each frame, which the icon and
 wave shaders read. Exports choose their towns for the whole map first; their
 waves are not cleared, because they are drawn in tiles.
 

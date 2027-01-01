@@ -23,6 +23,11 @@ export interface FitsParams {
 	verge: number
 }
 
+export interface RoomParams extends FitsParams {
+	width: number
+	height: number
+}
+
 export interface RibbonParams {
 	plan: Plan
 	path: TownPath

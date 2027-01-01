@@ -41,4 +41,6 @@ export interface SprawlClearing {
 	at: THREE.Vector3
 	/** In radians. */
 	reach: number
+	/** Whether it is for the farms around the town, which only show from closer by. */
+	outlying: boolean
 }

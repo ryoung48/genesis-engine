@@ -24,8 +24,14 @@ import {
 	SOLAR_TERMINATOR_RADIUS,
 } from "@/ui/genesis/renderer/solar-terminator"
 import { TRADE_FLOW_OVERLAY } from "@/ui/genesis/renderer/trade-flow-overlay"
-import { syncTradeRouteDetail } from "@/ui/genesis/renderer/trade-route-overlay"
-import type { SettlementOverlayFrameParams } from "@/ui/genesis/renderer/types"
+import {
+	syncRoadLines,
+	syncTradeRouteDetail,
+} from "@/ui/genesis/renderer/trade-route-overlay"
+import type {
+	LabelShift,
+	SettlementOverlayFrameParams,
+} from "@/ui/genesis/renderer/types"
 import { cameraPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 // Past this the river's own width on the ground takes over
@@ -76,7 +82,7 @@ export function createAnimationLoopController(
 			height: ctx.canvas.clientHeight,
 		}
 		const visibility = new Map<string, boolean>()
-		const rises = new Map<string, number>()
+		const rises = new Map<string, LabelShift>()
 		for (const group of markers)
 			applySettlementMarkerCollisionCulling({
 				group,
@@ -234,6 +240,12 @@ export function createAnimationLoopController(
 						labels: ctx.mapSettlementLabels,
 					}) || keepAnimating
 				syncTradeRouteDetail(ctx.mapCamera)
+				syncRoadLines({
+					materials: ctx.mapInfrastructureMaterials,
+					camera: ctx.mapCamera,
+					height: ctx.canvas.clientHeight,
+					townsSpread: ctx.parchmentVisible && ctx.settlementsVisible,
+				})
 				ctx.renderer.render(ctx.scene, ctx.mapCamera)
 				weatherBadges.draw()
 				armyBadges.draw()
@@ -337,6 +349,12 @@ export function createAnimationLoopController(
 					: SOLAR_TERMINATOR_RADIUS,
 			)
 			syncTradeRouteDetail(ctx.camera)
+			syncRoadLines({
+				materials: ctx.globeInfrastructureMaterials,
+				camera: ctx.camera,
+				height: ctx.canvas.clientHeight,
+				townsSpread: ctx.parchmentVisible && ctx.settlementsVisible,
+			})
 			ctx.renderer.render(ctx.scene, ctx.camera)
 			weatherBadges.draw()
 			armyBadges.draw()

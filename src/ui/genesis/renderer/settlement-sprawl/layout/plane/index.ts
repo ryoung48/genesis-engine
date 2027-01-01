@@ -1,6 +1,7 @@
 import type {
 	BendParams,
 	BetweenParams,
+	CrossingParams,
 	PathDistanceParams,
 	PathPointParams,
 	StepParams,
@@ -84,6 +85,23 @@ function distance({ point, path }: PathDistanceParams): number {
 	return least
 }
 
+/** Where a path crosses a straight line, if it does. */
+function crossing({ path, from, to }: CrossingParams): TownPoint | null {
+	const [runX, runY] = [to[0] - from[0], to[1] - from[1]]
+	for (let i = 1; i < path.length; i++) {
+		const [a, b] = [path[i - 1], path[i]]
+		const [alongX, alongY] = [b[0] - a[0], b[1] - a[1]]
+		const turn = runX * alongY - runY * alongX
+		if (!turn) continue
+		const [offX, offY] = [a[0] - from[0], a[1] - from[1]]
+		const share = (offX * alongY - offY * alongX) / turn
+		const along = (offX * runY - offY * runX) / turn
+		if (share >= 0 && share <= 1 && along >= 0 && along <= 1)
+			return between({ from, to, share })
+	}
+	return null
+}
+
 /** A gently curved path between two places. */
 function bend({ from, to, bow }: BendParams): TownPoint[] {
 	const middle: TownPoint = [
@@ -111,5 +129,6 @@ export const PLANE = {
 	length,
 	pointAt,
 	distance,
+	crossing,
 	bend,
 }

@@ -1,5 +1,9 @@
 import type { Vec3 } from "@/model/shared/math/vec3/types"
-import type { Outline } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit/types"
+import type {
+	Outline,
+	Run,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit/types"
+import type { Entry } from "@/ui/genesis/renderer/settlement-sprawl/layout/entries/types"
 import type {
 	TownPath,
 	TownPoint,
@@ -15,17 +19,29 @@ export type HouseKind =
 	| "gableLeft"
 	| "long"
 	| "tall"
+	| "terrace"
 	| "church"
+	| "cathedral"
+	| "market"
+	| "belfry"
 	| "keep"
 	| "turret"
 	| "spire"
 	| "gate"
+	| "lighthouse"
 	| "boat"
 	| "field"
+	| "fallow"
+	| "orchard"
+	| "windmill"
+	| "watermill"
+	| "abbey"
 
 export type WayKind =
 	| "street"
+	/** A road between towns; the better kind joins two large ones. */
 	| "road"
+	| "highway"
 	| "quay"
 	/** A breakwater out into a harbour. */
 	| "mole"
@@ -70,6 +86,31 @@ export interface House extends Spot {
 	outlying: boolean
 }
 
+/** A spot that trees and the like should leave clear. */
+export interface Clearing extends Spot {
+	/** In radians. */
+	reach: number
+}
+
+/** The stretch of a road that passes a town. */
+export interface PassingRoad {
+	/** Number of the road in its network. */
+	id: number
+	/** Place along the road of the first point here. */
+	first: number
+	points: Vec3[]
+}
+
+/** Where the open road stops at a town, and its streets take over. */
+export interface RoadEnd {
+	id: number
+	/** Place along the road, in points. */
+	along: number
+	/** 1 where the open road lies further along, and -1 where it lies before. */
+	out: 1 | -1
+	spot: Spot
+}
+
 /** One straight piece of a wall, street or the like. */
 export interface Way {
 	kind: WayKind
@@ -81,6 +122,19 @@ export interface Way {
 export interface LayoutParams {
 	town: TownSite
 	ground: TownGround
+	roads: readonly PassingRoad[]
+}
+
+export interface CoversParams {
+	at: Vec3
+	margin: number
+}
+
+export interface NamePlace {
+	/** How far it stands from the town's marker, across and up the view, in radians. */
+	shift: TownPoint
+	/** Ground under it. */
+	spots: Vec3[]
 }
 
 export interface TownLayout {
@@ -90,10 +144,13 @@ export interface TownLayout {
 	heart: Spot
 	/** Farthest wall or close-set house from the heart, in radians. */
 	reach: number
-	/** How far the town rises up the view from its marker, in radians. */
-	rise: number
-	/** Ground around the suburbs and farms that trees should leave clear. */
-	outliers: Spot[]
+	/** Places for the town's name, best first. */
+	names: NamePlace[]
+	/** Ground around the name, suburbs and farms that trees should leave clear. */
+	/** Whether a place is inside the town's edge, or within some house widths of it. */
+	covers: (params: CoversParams) => boolean
+	outliers: Clearing[]
+	roadEnds: RoadEnd[]
 }
 
 export interface WalledParams {
@@ -109,8 +166,15 @@ export interface Plan {
 	roll: () => number
 	/** Radius of the town before water reshapes it, in house widths. */
 	radius: number
+	/** Places where roads reach the edge of the town. */
+	entries: Entry[]
 	streets: TownPath[]
 	roads: TownPath[]
+	/** Older wall around the middle of a large city, which nothing is built on. */
+	innerWall: TownPath
+	/** Clear ground above the town for its name. */
+	nameplate: Box
+	roadEnds: PlannedEnd[]
 	marks: PlannedHouse[]
 	ways: PlannedWay[]
 }
@@ -128,9 +192,46 @@ export interface PlannedWay {
 	outlying: boolean
 }
 
+export interface PlannedEnd extends Omit<RoadEnd, "spot"> {
+	at: TownPoint
+}
+
+/** Upright room on the drawing, from the middle of its foot. */
+export interface Box {
+	foot: TownPoint
+	width: number
+	height: number
+}
+
 export interface ApproachParams {
 	plan: Plan
 	from: TownPoint
 	/** Direction to leave in. */
 	heading: TownPoint
+}
+
+export interface EnterParams {
+	plan: Plan
+	from: TownPoint
+}
+
+export interface JoinParams {
+	plan: Plan
+	entry: Entry
+	/** Where the road now ends. */
+	at: TownPoint
+	/** Points of the road to leave out before it. */
+	skip: number
+}
+
+export interface RunEntriesParams {
+	plan: Plan
+	run: Run
+	/** The roads that come in along the run. */
+	entries: readonly Entry[]
+}
+
+export interface PlannedClearing {
+	at: TownPoint
+	reach: number
 }

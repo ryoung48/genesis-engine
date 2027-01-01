@@ -747,11 +747,28 @@ export interface SettlementMarkerCullingParams {
 	group: THREE.Group | null
 	viewport: SettlementViewport
 	visibility: Map<string, boolean>
-	rises: Map<string, number>
+	rises: Map<string, LabelShift>
+}
+/** How far a name stands from its usual place beside a dot, across and up the view. */
+export interface LabelShift {
+	across: number
+	up: number
+}
+export interface LetterParams {
+	group: THREE.Group | null
+	parchment: boolean
+}
+export interface SyncRoadLinesParams {
+	materials: readonly LineMaterial[]
+	camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
+	/** Height of the view, in pixels. */
+	height: number
+	/** Whether towns spread into houses, which come with roads of their own. */
+	townsSpread: boolean
 }
 export interface RaiseLabelParams {
 	label: THREE.Object3D
-	rise: number
+	shift: LabelShift
 }
 export interface SettlementLabelCullingParams {
 	group: THREE.Group | null
@@ -759,7 +776,7 @@ export interface SettlementLabelCullingParams {
 	/** World size of one pixel of the view. */
 	pixel: number
 	visibility: ReadonlyMap<string, boolean>
-	rises: ReadonlyMap<string, number>
+	rises: ReadonlyMap<string, LabelShift>
 }
 export interface SettlementLabelViewportParams {
 	group: THREE.Group | null

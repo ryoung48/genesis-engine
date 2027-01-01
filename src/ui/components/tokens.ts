@@ -253,11 +253,16 @@ export const uiParchment = {
 		cityFrom: 40_000,
 		/** Settlement names stop growing with the view at this height. */
 		labelMaxPx: 18,
+		/** Pale edge that keeps a name readable over houses and fields. */
+		halo: "#d9ccb0",
+		haloWidth: "9%",
 	},
 	/** Which settlements have walls, and how the ring of wall around their houses is drawn. */
 	walls: {
 		townFrom: 12_000,
 		capitalFrom: 5_000,
+		/** Cities of this size still have the wall of an earlier, smaller town around their middle. */
+		innerFrom: 70_000,
 		/** Worlds whose leaders reach this tech level have pulled their walls down. */
 		untilTechLevel: 5.4,
 		/** Thickness and height of the wall, and height of its battlements, against the width of a house. */
@@ -276,8 +281,9 @@ export const uiParchment = {
 		appearPx: 7.5,
 		outskirtsPx: 10,
 		/** Screen widths of a house over which the town's own mark fades away, leaving the houses. */
-		markFadePx: [11, 14],
+		markFadePx: [8, 10.5],
 		tilePx: 128,
+		mapDepth: 0.005,
 		renderOrder: 4,
 	},
 	migration: {

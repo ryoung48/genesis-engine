@@ -43,8 +43,8 @@ function discs({ groups, camera, width, height }: TownDiscsParams): TownDisc[] {
 			if (!marker.userData.iconScale) continue
 			const units = flat ? MAP_UNITS_PER_RADIAN : 1
 			// A town's houses stay on show where its mark was crowded out.
-			const sprawls =
-				(uiParchment.sprawl.house * units) / pixel > uiParchment.sprawl.appearPx
+			const housePx = (uiParchment.sprawl.house * units) / pixel
+			const sprawls = housePx > uiParchment.sprawl.appearPx
 			if (!marker.visible && !sprawls) continue
 			world.setFromMatrixPosition(marker.matrixWorld)
 			if (!flat && toCamera.copy(eye).sub(world).dot(world) <= 0) continue
@@ -54,8 +54,9 @@ function discs({ groups, camera, width, height }: TownDiscsParams): TownDisc[] {
 			const x = (world.x * 0.5 + 0.5) * width
 			const y = (world.y * 0.5 + 0.5) * height
 			if (sprawls && Math.max(Math.abs(world.x), Math.abs(world.y)) < NEARBY)
-				for (const { at, reach } of (marker.userData.sprawlClearings ??
-					[]) as SprawlClearing[]) {
+				for (const { at, reach, outlying } of (marker.userData
+					.sprawlClearings ?? []) as SprawlClearing[]) {
+					if (outlying && housePx < uiParchment.sprawl.outskirtsPx) continue
 					spot.copy(at).applyMatrix4(group.matrixWorld).project(camera)
 					result.push({
 						x: (spot.x * 0.5 + 0.5) * width,
