@@ -1,8 +1,10 @@
 import type {
+	FillBlocksParams,
 	FillParams,
 	FitsParams,
 	RibbonParams,
 	RoomParams,
+	TakenParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks/types"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
@@ -21,6 +23,8 @@ const WAIST = 0.26
 const INNER_LANE = 0.4
 const OUTER_LANE = 0.75
 const STREET_VERGE = 0.33
+const LANE_VERGE = 0.28
+const INNER_WALL_VERGE = 0.62
 const ROAD_VERGE = 0.42
 /** One house in so many is a parish church. */
 const CHURCH_EVERY = 70
@@ -37,14 +41,59 @@ function plain({ roll }: Plan): HouseKind {
 
 function clearOfPaths({ foot, plan, verge }: FitsParams): boolean {
 	const point = waist(foot)
-	return [...plan.streets, ...plan.roads, plan.innerWall].every(
-		(path) => PLANE.distance({ point, path }) > verge,
+	return [
+		...plan.streets,
+		...plan.roads,
+		plan.innerWall,
+		...plan.barriers,
+	].every((path) => PLANE.distance({ point, path }) > verge)
+}
+
+const taken = ({ foot, yards }: TakenParams): boolean =>
+	yards.some(
+		({ centre, across, up }) =>
+			((foot[0] - centre[0]) / across) ** 4 +
+				((foot[1] + WAIST - centre[1]) / up) ** 4 <
+			1,
 	)
+
+/** Fills the even blocks of a planned town, each with a yard between its two rows. */
+function fillBlocks({ plan, yards, lattice }: FillBlocksParams): void {
+	const { outline, roll, site } = plan
+	const { at, blocks } = lattice
+	// From the far side of the view to the near one, block by block.
+	for (let b = blocks - 1; b >= -blocks; b--)
+		for (let a = -blocks; a < blocks; a++)
+			for (const row of [0.66, 0.26])
+				for (const column of [0.22, 0.5, 0.78]) {
+					const middle = at([a + column, b + row])
+					const foot: TownPoint = [
+						middle[0] + 0.05 * (roll() - 0.5),
+						middle[1] - WAIST + 0.04 * (roll() - 0.5),
+					]
+					if (
+						CIRCUIT.depth({ outline, point: waist(foot) }) < INNER_LANE ||
+						taken({ foot, yards }) ||
+						!clearOfPaths({ foot, plan, verge: LANE_VERGE }) ||
+						PLANE.distance({ point: waist(foot), path: plan.innerWall }) <
+							INNER_WALL_VERGE ||
+						roll() < 0.07 ||
+						(!site.dry && site.probe(foot) === null)
+					)
+						continue
+					plan.marks.push({
+						foot,
+						kind: plain(plan),
+						size: 0.9 + 0.1 * roll(),
+						outlying: false,
+					})
+				}
 }
 
 /** Fills the town with rows of houses, broken by its streets, its market and its larger buildings. */
 function fill({ plan, yards }: FillParams): void {
-	const { outline, roll, site, town } = plan
+	const { outline, roll, site, town, lattice } = plan
+	if (lattice) return fillBlocks({ plan, yards, lattice })
 	const [x, y] = site.centre
 	const high = Math.max(...outline.reaches)
 	const phase = roll() * 2 * Math.PI
@@ -59,15 +108,7 @@ function fill({ plan, yards }: FillParams): void {
 			]
 			const depth = CIRCUIT.depth({ outline, point: waist(foot) })
 			if (depth < lane) continue
-			if (
-				yards.some(
-					({ centre, across, up }) =>
-						((foot[0] - centre[0]) / across) ** 4 +
-							((foot[1] + WAIST - centre[1]) / up) ** 4 <
-						1,
-				)
-			)
-				continue
+			if (taken({ foot, yards })) continue
 			if (!clearOfPaths({ foot, plan, verge: STREET_VERGE })) continue
 			// Yards and gardens open up toward the edge.
 			const edge = 1 - Math.min(1, depth / plan.radius)
@@ -98,14 +139,16 @@ function free({ foot, plan, verge, width, height }: RoomParams): boolean {
 			[x, y + height] as const,
 		].every(
 			(point) =>
-				CIRCUIT.depth({ outline: plan.outline, point }) < -OUTER_LANE &&
-				plan.site.probe(point) !== null,
+				plan.quarters.every(
+					(outline) => CIRCUIT.depth({ outline, point }) < -OUTER_LANE,
+				) && plan.site.probe(point) !== null,
 		) &&
-		[...plan.streets, ...plan.roads].every(
+		[...plan.streets, ...plan.roads, ...plan.barriers].every(
 			(path) => PLANE.distance({ point: middle, path }) > clear,
 		) &&
 		[
 			plan.nameplate,
+			...plan.grounds,
 			...plan.marks.map(({ foot, size }) => ({
 				foot,
 				width: 0.8 * size,

@@ -73,8 +73,21 @@ function pull({ angle, pulls }: PullParams): number {
 	}, 0)
 }
 
+/** Rays through the corners of a square wall. */
+const squareCorners = (turn: number): number[] =>
+	[1, 3, 5, 7].map((half) => (turn + (half * RAYS) / 8 + RAYS) % RAYS)
+
+/** Edge of a square with the ground of a circle one wide. */
+function square(angle: number): number {
+	return (
+		Math.sqrt(Math.PI) /
+		2 /
+		Math.max(Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle)))
+	)
+}
+
 /** Draws the edge of the built ground: a ring of its own shape for each town, drawn out along its roads, that stops at the water and swells inland to make up for it. */
-function trace({ site, radius, pulls, roll }: TraceParams): Outline {
+function trace({ site, radius, pulls, turn, roll }: TraceParams): Outline {
 	// Some towns grew evenly, and others are long or many-cornered.
 	const wild = 0.7 + 0.9 * roll()
 	const swings = [
@@ -91,11 +104,13 @@ function trace({ site, radius, pulls, roll }: TraceParams): Outline {
 		{ length: RAYS },
 		(_, k) =>
 			radius *
-			swings.reduce(
-				(sum, { turns, size, phase }) =>
-					sum + size * Math.sin(turns * k * TURN + phase),
-				0.97 + 0.13 * pull({ angle: k * TURN, pulls }),
-			),
+			(turn === null
+				? swings.reduce(
+						(sum, { turns, size, phase }) =>
+							sum + size * Math.sin(turns * k * TURN + phase),
+						0.97 + 0.13 * pull({ angle: k * TURN, pulls }),
+					)
+				: square((k - turn) * TURN)),
 	)
 	const rooms = site.shore.map((shore) => Math.max(0.3, shore - STRAND))
 	const wanted = ring.reduce((sum, reach) => sum + reach ** 2, 0)
@@ -111,12 +126,13 @@ function trace({ site, radius, pulls, roll }: TraceParams): Outline {
 	const reaches = ring.map((reach, k) => Math.min(reach * swell, rooms[k]))
 	const runs = site.dry ? runsOf(wet) : smoothRuns({ wet, reaches })
 	// Eases the town round headlands, where a ray slips past and runs on.
+	const ease = turn === null ? 1.04 : 1.1
 	for (let pass = 0; pass < 3; pass++) {
 		const before = [...reaches]
 		for (let k = 0; k < RAYS; k++)
 			reaches[k] = Math.min(
 				before[k],
-				((before.at(k - 1)! + before[(k + 1) % RAYS]) / 2) * 1.04,
+				((before.at(k - 1)! + before[(k + 1) % RAYS]) / 2) * ease,
 			)
 	}
 	return { site, reaches, runs }
@@ -212,19 +228,33 @@ function gateways({ path, wanted, closed }: GatewaysParams): number[] {
 }
 
 /** Places of the towers along a stretch of wall, with the sides that hold gates. */
-function corners({ outline, run, wanted, roll }: CornersParams): Side[] {
+function corners({ outline, run, wanted, pins, roll }: CornersParams): Side[] {
 	const { dry, probe } = outline.site
 	const path = edgePath({ outline, run })
 	const total = PLANE.length(path)
 	const gates = gateways({ path, wanted, closed: run.closed })
 	const sides: Side[] = []
 	const at = (length: number) => PLANE.pointAt({ path, length })
+	const turns = pins.map((point) => alongOf({ path, point }))
 	const wall = ({ from, to }: StretchParams) => {
+		const stops = [
+			from,
+			...turns
+				.filter((turn) => turn > from + 0.3 && turn < to - 0.3)
+				.sort((a, b) => a - b),
+			to,
+		]
+		for (let k = 1; k < stops.length; k++)
+			straight({ from: stops[k - 1], to: stops[k] })
+	}
+	const straight = ({ from, to }: StretchParams) => {
 		const pieces = Math.max(1, Math.round((to - from) / WALL_SIDE))
 		const stops = Array.from({ length: pieces + 1 }, (_, k) =>
 			k === 0 || k === pieces
 				? from + ((to - from) * k) / pieces
-				: from + ((to - from) * (k + 0.5 * (roll() - 0.5))) / pieces,
+				: from +
+					((to - from) * (k + (pins.length ? 0 : 0.5) * (roll() - 0.5))) /
+						pieces,
 		)
 		for (let k = 1; k < stops.length; k++) {
 			const [start, end] = [at(stops[k - 1]), at(stops[k])]
@@ -288,6 +318,7 @@ function settle({ outline, sides }: SettleParams): void {
 
 export const CIRCUIT = {
 	trace,
+	squareCorners,
 	edge,
 	depth,
 	rayAt,

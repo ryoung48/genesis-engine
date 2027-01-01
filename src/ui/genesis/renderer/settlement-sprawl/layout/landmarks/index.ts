@@ -3,20 +3,40 @@ import type { Yard } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import type {
 	ApproachParams,
+	CrownParams,
 	GroundsParams,
 	Seat,
 	SeatParams,
 	StandParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/landmarks/types"
+import { MONUMENTS } from "@/ui/genesis/renderer/settlement-sprawl/layout/monuments"
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import { SITE } from "@/ui/genesis/renderer/settlement-sprawl/layout/site"
 import type { Plan } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 /** Radii from which towns have each building, in house widths. */
 const HALL_FROM = 2.6
 const BELFRY_FROM = 3.2
 const CATHEDRAL_FROM = 4.1
+const ARENA_FROM = 3.6
+/** Chance that a large town of each style has a ground for games or fights, where it is not the usual one in four. */
+const ARENAS: Partial<Record<SettlementStyle, number>> = {
+	mediterranean: 0.8,
+	pyramid: 0.8,
+	domed: 0.4,
+	yurt: 0.4,
+	tibetan: 0.1,
+}
+/** Stalls around the square, from its middle and against its size. */
+const STALLS: readonly TownPoint[] = [
+	[-0.74, 0.12],
+	[0.74, 0.16],
+	[-0.5, -0.5],
+	[0.56, -0.56],
+	[-0.2, -0.95],
+]
 const WAYS = 20
 const LEAST_ROOM = 0.45
 const LEAST_SIZE = 1.15
@@ -40,7 +60,7 @@ function seat({ plan, yards, out }: SeatParams): Seat {
 			})
 			const room = Math.min(
 				CIRCUIT.depth({ outline, point: at }) * 0.9,
-				...[...plan.streets, plan.innerWall].map((path) =>
+				...[...plan.streets, plan.innerWall, ...plan.barriers].map((path) =>
 					PLANE.distance({ point: at, path }),
 				),
 				...yards.map(
@@ -93,29 +113,125 @@ function stand({ kind, size: wanted, ...params }: StandParams): Yard[] {
 	return [yardOf({ foot, size })]
 }
 
-/** Puts up the large buildings, a different set in each town, and returns the ground to keep clear around them and the market. */
-function build(plan: Plan): Yard[] {
-	const { site, town, radius, roll } = plan
-	const [x, y] = site.centre
-	const room = Math.min(1.05, 0.4 + radius * 0.11)
-	const yards: Yard[] = [{ centre: [x, y], across: room, up: room * 0.6 }]
-	if (radius > HALL_FROM && roll() < 0.8)
-		plan.marks.push({
-			foot: [x, y - 0.3],
-			kind: "market",
-			size: 1.05,
+/** Lays out the market: an open square with a hall at its back, and stalls around a well. */
+function square({ market, radius, roll, marks, hill }: Plan): Yard {
+	const [x, y] = market
+	const across = Math.min(1.45, 0.3 + radius * 0.22)
+	const up = Math.min(0.85, 0.24 + radius * 0.12)
+	if (radius > HALL_FROM) {
+		const hall = !hill && roll() < 0.8
+		if (hall)
+			marks.push({
+				foot: [x, y + up * 0.1],
+				kind: "market",
+				size: 1.05,
+				outlying: false,
+			})
+		marks.push({
+			foot: [x + 0.06, y - up * 0.55],
+			kind: "well",
+			size: 0.5,
 			outlying: false,
 		})
+		for (const [side, rise] of STALLS) {
+			if (roll() < 0.15) continue
+			marks.push({
+				foot: [x + side * across, y + rise * up + 0.06 * (roll() - 0.5)],
+				kind: "stall",
+				size: 0.58 + 0.08 * roll(),
+				outlying: false,
+			})
+		}
+	}
+	return { centre: [x, y + 0.05], across, up }
+}
+
+/** Crowns a hill with the castle of a capital, or the temple of another town, inside a wall of its own. */
+function crown({ plan, hill }: CrownParams): Yard {
+	const { town, radius } = plan
+	const { middle, across, up, rise, rim } =
+		hill.terraces[hill.terraces.length - 1]
+	const [x, y] = middle
+	plan.marks.push({
+		foot: [x, y - 0.3 * up],
+		kind: town.isCapital
+			? "keep"
+			: radius > BELFRY_FROM
+				? "cathedral"
+				: "church",
+		size: Math.min(1.7, 1.05 * across),
+		outlying: false,
+	})
+	if (across > 1.7)
+		for (const side of [-1, 1])
+			plan.marks.push({
+				foot: [x + side * 0.68 * across, y + 0.1 * up],
+				kind: side > 0 ? "tall" : "gable",
+				size: 0.8,
+				outlying: false,
+			})
+	if (town.walled)
+		for (let side = 1; side < rim.length; side++) {
+			const [from, to] = [rim[side - 1], rim[side]]
+			plan.ways.push({
+				kind: to[0] > from[0] ? "wall" : "farWall",
+				path: [from, to],
+				outlying: false,
+			})
+			plan.marks.push({
+				foot: from,
+				kind: "turret",
+				size: 0.85,
+				outlying: false,
+			})
+		}
+	const gate = PLANE.between({ from: rim[0], to: rim[1], share: 0.5 })
+	if (town.walled)
+		plan.marks.push({
+			foot: [gate[0], gate[1] - 0.02],
+			kind: "gate",
+			size: 0.9,
+			outlying: false,
+		})
+	plan.ways.push({
+		kind: "steps",
+		path: [[gate[0], gate[1] - rise - 0.1], gate],
+		outlying: false,
+	})
+	const [top, bottom] = [y + up + 0.3, y - up - rise - 0.1]
+	return {
+		centre: [x, (top + bottom) / 2],
+		across: across + 0.3,
+		up: (top - bottom) / 2,
+	}
+}
+
+/** Whether the town's wonder stands outside it, or has been put at the end of the breakwater. */
+function isOutdoors({ town, marks }: Plan): boolean {
+	const { wonder } = town
+	return (
+		wonder !== null &&
+		(MONUMENTS.outlying.has(wonder) ||
+			marks.some(({ kind }) => kind === wonder))
+	)
+}
+
+/** Puts up the large buildings, a different set in each town, and returns the ground to keep clear around them and the market. */
+function build(plan: Plan): Yard[] {
+	const { town, radius, roll, hill } = plan
+	const yards: Yard[] = [square(plan)]
+	if (hill) yards.push(crown({ plan, hill }))
 	const cathedral =
 		radius > CATHEDRAL_FROM || (radius > BELFRY_FROM && roll() < 0.25)
-	if (town.isCapital)
+	if (town.isCapital && !hill)
 		yards.push(
 			...stand({
 				plan,
 				yards,
 				kind: "keep",
 				size: Math.min(1.75, 1.25 + radius * 0.07),
-				out: 0.68,
+				// A palace stands inside the inner wall of a planned town.
+				out: plan.lattice && plan.innerWall.length ? 0.25 : 0.68,
 			}),
 		)
 	yards.push(
@@ -131,6 +247,11 @@ function build(plan: Plan): Yard[] {
 	)
 	if (radius > BELFRY_FROM && roll() < 0.7)
 		yards.push(...stand({ plan, yards, kind: "belfry", size: 1.35, out: 0.34 }))
+	const { wonder } = town
+	if (wonder && !isOutdoors(plan))
+		yards.push(...stand({ plan, yards, kind: wonder, size: 2, out: 0.5 }))
+	if (radius > ARENA_FROM && roll() < (ARENAS[town.style] ?? 0.25))
+		yards.push(...stand({ plan, yards, kind: "arena", size: 1.7, out: 0.66 }))
 	return yards
 }
 

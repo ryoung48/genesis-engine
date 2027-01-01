@@ -4,18 +4,21 @@ import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
 	TownLayout,
+	TownSite,
 	WayKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { SPRAWL_ROADS } from "@/ui/genesis/renderer/settlement-sprawl/roads"
 import type { PaveParams } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
 
-const town = {
+const town: TownSite = {
 	at: [1, 0, 0] as Vec3,
 	pole: [0, 0, 1] as Vec3,
 	stretch: 1,
 	population: 20_000,
 	isCapital: true,
 	walled: false,
+	style: "gabled",
+	wonder: null,
 	seed: 4,
 }
 const land = { dry: true, heightAt: () => 0 }

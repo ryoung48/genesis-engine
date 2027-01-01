@@ -1,4 +1,5 @@
 import type { Yard } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks/types"
+import type { Hill } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill/types"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type {
 	HouseKind,
@@ -10,6 +11,11 @@ export interface SeatParams {
 	yards: readonly Yard[]
 	/** How far out to look first, from 0 at the market to 1 at the edge. */
 	out: number
+}
+
+export interface CrownParams {
+	plan: Plan
+	hill: Hill
 }
 
 export interface StandParams extends SeatParams {
