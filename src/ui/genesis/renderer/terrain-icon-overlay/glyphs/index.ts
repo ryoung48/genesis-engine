@@ -91,6 +91,7 @@ const CLUMP_REACHES: Record<PlantGroup, number> = {
 	grove: 0.42,
 }
 const COLUMNS = 16
+const CAVE_DETAIL = 2
 const PAINT_SLICE_MS = 8
 /** Columns of the atlas that hold one plant, a few, and a whole grove. Relief uses every column. */
 const GROUP_COLUMNS: Record<PlantGroup, readonly [number, number]> = {
@@ -696,7 +697,9 @@ function drawLandform({
 	)
 	const glyphs = isCave(kind) ? CAVE_GLYPHS[kind] : LANDFORM_GLYPHS[kind]
 	const glyph = glyphs[variant % glyphs.length]
-	draw({ context, kind, glyph, sizePx: style.sizePx[kind], pen })
+	// Caves are shown small, so they take the finer line of a larger drawing.
+	const sizePx = style.sizePx[kind] * (isCave(kind) ? CAVE_DETAIL : 1)
+	draw({ context, kind, glyph, sizePx, pen })
 	context.restore()
 }
 
