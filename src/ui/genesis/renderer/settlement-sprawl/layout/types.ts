@@ -6,7 +6,6 @@ import type {
 import type { Entry } from "@/ui/genesis/renderer/settlement-sprawl/layout/entries/types"
 import type { Form } from "@/ui/genesis/renderer/settlement-sprawl/layout/form/types"
 import type { Hill } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill/types"
-import type { Lattice } from "@/ui/genesis/renderer/settlement-sprawl/layout/lanes/types"
 import type {
 	TownPath,
 	TownPoint,
@@ -41,10 +40,9 @@ export type WonderKind =
 export type MonumentKind =
 	| WonderKind
 	| "arena"
-	/** A stall and a well stand in the market, and a cistern where an aqueduct starts. */
+	/** A stall and a well stand in the market. */
 	| "stall"
 	| "well"
-	| "cistern"
 
 export type LandKind =
 	| MonumentKind
@@ -70,13 +68,19 @@ export type LandKind =
 
 export type WayKind =
 	| "street"
-	/** A lesser street of a planned town. */
+	/** A lesser street, along a terrace. */
 	| "lane"
 	/** Steps up to a citadel. */
 	| "steps"
 	/** A pen stroke that shades a slope or draws its edge. */
 	| "slope"
-	| "aqueduct"
+	/** The skyline of a mountain. */
+	| "ridge"
+	/** The water of a canal, and its banks. */
+	| "canal"
+	| "canalBank"
+	/** A short bridge that takes a street over a canal. */
+	| "footbridge"
 	/** A road between towns; the better kind joins two large ones. */
 	| "road"
 	| "highway"
@@ -108,6 +112,8 @@ export interface TownSite {
 	walled: boolean
 	style: SettlementStyle
 	wonder: WonderKind | null
+	/** The shape it is known for, as some of Earth's cities are. */
+	famed: "canal" | "mountain" | null
 	/** Tells one town's streets from another's. */
 	seed: number
 }
@@ -209,7 +215,6 @@ export interface Plan {
 	quarters: Outline[]
 	form: Form
 	hill: Hill | null
-	lattice: Lattice | null
 	/** Where the streets meet. */
 	market: TownPoint
 	/** Radius of the town before water reshapes it, in house widths. */

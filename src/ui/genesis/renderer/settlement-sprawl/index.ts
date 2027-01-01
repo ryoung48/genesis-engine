@@ -11,6 +11,7 @@ import {
 } from "@/ui/genesis/renderer/map-projection"
 import { SPRAWL_BARGES } from "@/ui/genesis/renderer/settlement-sprawl/barges"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
+import { FAMOUS } from "@/ui/genesis/renderer/settlement-sprawl/famous"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
 import { SPRAWL_GROUND } from "@/ui/genesis/renderer/settlement-sprawl/ground"
@@ -129,6 +130,7 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 				isCapital: Boolean(userData.isCapital),
 				walled: Boolean(userData.walled),
 				wonder: null as WonderKind | null,
+				famed: null as SprawlTown["famed"],
 				seed: userData.province ?? userData.settlement,
 			}
 		})
@@ -149,9 +151,14 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		wet: (town) =>
 			!coast({ at: town.at, reach: SPRAWL_LAYOUT.radius(town) }).dry,
 	})
+	const famed = FAMOUS.find({
+		towns: plain,
+		places: ground.world.isEarthImport ? FAMOUS.shapes : [],
+	})
 	const towns = plain.map((town) => ({
 		...town,
 		wonder: wonders.get(town.id) ?? null,
+		famed: famed.get(town.id) ?? null,
 	}))
 	const projection =
 		view.kind === "map"
@@ -201,6 +208,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				town.population,
 				town.style,
 				town.wonder,
+				town.famed,
 			].join()
 			const layout =
 				layouts.get(key) ??

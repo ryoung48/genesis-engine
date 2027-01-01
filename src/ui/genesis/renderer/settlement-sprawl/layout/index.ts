@@ -2,15 +2,17 @@ import { VEC3 } from "@/model/shared/math/vec3"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { BLOCKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks"
+import { CANALS } from "@/ui/genesis/renderer/settlement-sprawl/layout/canals"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import { COUNTRY } from "@/ui/genesis/renderer/settlement-sprawl/layout/country"
 import { ENTRIES } from "@/ui/genesis/renderer/settlement-sprawl/layout/entries"
 import type { Entry } from "@/ui/genesis/renderer/settlement-sprawl/layout/entries/types"
 import { FORM } from "@/ui/genesis/renderer/settlement-sprawl/layout/form"
+import type { Form } from "@/ui/genesis/renderer/settlement-sprawl/layout/form/types"
 import { HILL } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill"
 import { LANDMARKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/landmarks"
-import { LANES } from "@/ui/genesis/renderer/settlement-sprawl/layout/lanes"
 import { MONUMENTS } from "@/ui/genesis/renderer/settlement-sprawl/layout/monuments"
+import { MOUNTAIN } from "@/ui/genesis/renderer/settlement-sprawl/layout/mountain"
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import { SITE } from "@/ui/genesis/renderer/settlement-sprawl/layout/site"
@@ -53,16 +55,12 @@ const FARTHEST = { times: 2.6, plus: 8 }
 /** Towns with less radius than this, in house widths, have no quay or bridge. */
 const QUAY_FROM = 2.4
 const OUTLIER_SPACING = 0.5
-/** Space between the clearings along an aqueduct. */
-const ARCH_STEP = 0.9
 /** Ray that leads straight down the view. */
 const SOUTH = (SITE.rays * 3) / 4
 /** Radius from which a town with one road has a second gate across from it. */
 const SECOND_GATE_FROM = 3.6
 const INNER_SIDES = 9
 const HALVES_APART = 0.4
-/** Ground that a planned town needs between its inner and outer walls. */
-const INNER_ROOM = 1.1
 /** A gate in a side of wall as steep as this up the view has no towers beside it. */
 const STEEP = 0.35
 const NAME_WIDTH = 5.4
@@ -96,7 +94,7 @@ function addStreet({ plan, from, heading }: ApproachParams): void {
 	const path = PLANE.bend({
 		from,
 		to: [from[0] + heading[0], from[1] + heading[1]],
-		bow: plan.lattice ? 0 : 0.3 * (plan.roll() - 0.5),
+		bow: 0.3 * (plan.roll() - 0.5),
 	})
 	plan.streets.push(path)
 	// Open towns are strung along the road itself.
@@ -133,41 +131,17 @@ function join({ plan, entry, at, skip }: JoinParams): void {
 
 /** Raises the land side of a town, or only leaves openings in it where the town has no wall. */
 function enclose({ plan, run, entries }: RunEntriesParams): void {
-	const { outline, town, roll, radius, form } = plan
+	const { outline, town, roll, radius } = plan
 	const spare = run.closed
 		? SOUTH
 		: run.rays[Math.floor(run.rays.length * (0.35 + 0.3 * roll()))]
-	const turn = form.kind === "grid" ? form.turn : null
-	const sideways =
-		turn === null
-			? []
-			: [0, 1, 2, 3]
-					.map(
-						(side) => (turn + (side * SITE.rays) / 4 + SITE.rays) % SITE.rays,
-					)
-					.filter((ray) => run.rays.includes(ray))
-	const rays = sideways.length
-		? sideways
-		: entries.length
-			? entries.map(({ ray }) => ray)
-			: [spare]
-	if (
-		turn === null &&
-		run.closed &&
-		entries.length === 1 &&
-		radius > SECOND_GATE_FROM
-	)
+	const rays = entries.length ? entries.map(({ ray }) => ray) : [spare]
+	if (run.closed && entries.length === 1 && radius > SECOND_GATE_FROM)
 		rays.push((rays[0] + SITE.rays / 2) % SITE.rays)
 	const sides = CIRCUIT.corners({
 		outline,
 		run: CIRCUIT.unwind({ run, rays }),
 		wanted: rays.map((ray) => CIRCUIT.edge({ outline, ray })),
-		pins:
-			turn === null
-				? []
-				: CIRCUIT.squareCorners(turn)
-						.filter((ray) => run.rays.includes(ray))
-						.map((ray) => CIRCUIT.edge({ outline, ray })),
 		roll,
 	})
 	if (town.walled) CIRCUIT.settle({ outline, sides })
@@ -271,30 +245,9 @@ function embank({ plan, run, entries, toward }: EmbankParams): Crossing | null {
 	return bridge
 }
 
-/** Corners of an older wall at a share of the way out, or none where a planned town has no room for one. */
+/** Corners of an older wall at a share of the way out. */
 function innerCorners({ plan, share }: InnerCornersParams): TownPoint[] {
-	const { site, outline, roll, lattice } = plan
-	if (lattice) {
-		const ring: TownPoint[] = [
-			[-1, -1],
-			[1, -1],
-			[1, 1],
-			[-1, 1],
-		]
-		const corners = ring.flatMap(([a, b], k) => {
-			const [nextA, nextB] = ring[(k + 1) % 4]
-			return [0, 1, 2].map((third) =>
-				lattice.at([
-					a + ((nextA - a) * third) / 3,
-					b + ((nextB - b) * third) / 3,
-				]),
-			)
-		})
-		const roomy = corners.every(
-			(point) => CIRCUIT.depth({ outline, point }) > INNER_ROOM,
-		)
-		return roomy ? corners : []
-	}
+	const { site, outline, roll } = plan
 	const spun = Math.floor(roll() * SITE.rays)
 	return Array.from({ length: INNER_SIDES }, (_, k) => {
 		const ray =
@@ -312,7 +265,6 @@ function innerCorners({ plan, share }: InnerCornersParams): TownPoint[] {
 function addInnerWall(plan: Plan): void {
 	const { streets, roll } = plan
 	const corners = innerCorners({ plan, share: 0.48 + 0.08 * roll() })
-	if (!corners.length) return
 	corners.push(corners[0])
 	plan.innerWall = corners
 	for (let side = 1; side < corners.length; side++) {
@@ -356,18 +308,12 @@ function addNameplate(plan: Plan): void {
 }
 
 /** Picks out enough of the drawings beyond the town for circles around them to take in the rest, and the ground under its name. */
-function outliers({ marks, nameplate, ways }: Plan): PlannedClearing[] {
+function outliers({ marks, nameplate }: Plan): PlannedClearing[] {
 	const { foot, height } = nameplate
 	const picked: PlannedClearing[] = [-1, 0, 1].map((side) => ({
 		at: [foot[0] + side * NAME_WIDTH * 0.3, foot[1] + height / 2],
 		reach: 0.9,
 	}))
-	for (const { kind, path } of ways)
-		if (kind === "aqueduct")
-			for (let length = 0; length < PLANE.length(path); length += ARCH_STEP) {
-				const [x, y] = PLANE.pointAt({ path, length })
-				picked.push({ at: [x, y + 0.3], reach: 0.8 })
-			}
 	for (const { foot, size, outlying } of marks) {
 		const at: TownPoint = [foot[0], foot[1] + 0.25 * size]
 		const reach = 0.62 * size
@@ -524,7 +470,6 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 			site,
 			radius,
 			pulls,
-			turn: form.kind === "grid" ? form.turn : null,
 			roll,
 		})
 		shared.quarters.push(outline)
@@ -538,7 +483,6 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 			streets: [],
 			innerWall: [],
 			hill: null,
-			lattice: null,
 			market: site.centre,
 		}
 	}
@@ -568,20 +512,32 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 		plan.market = plan.hill.foot
 		plan.barriers.push(...HILL.barriers(plan.hill))
 	}
-	if (form.kind === "grid") {
-		plan.lattice = LANES.lattice({ plan, turn: form.turn })
-		LANES.pave(plan)
+	if (form.kind === "mountain") {
+		plan.hill = MOUNTAIN.raise({ plan, lean: form.lean })
+		if (!plan.hill) return null
+		plan.market = plan.hill.foot
+		plan.barriers.push(...HILL.barriers(plan.hill))
 	}
 	const bridge = surround({ plan, toward: far && far.site.centre })
+	// After the jetties, which make way for the mouths of canals.
+	if (form.kind === "canal" && !CANALS.ring(plan)) return null
 	if (far) {
 		if (!bridge) return null
 		settleFar({ plan: far, landing: bridge.to })
 	}
-	if (town.walled && town.population >= wallStyle.innerFrom && !plan.hill)
+	if (
+		town.walled &&
+		town.population >= wallStyle.innerFrom &&
+		!plan.hill &&
+		// Their canals were the older town's moat.
+		form.kind !== "canal"
+	)
 		addInnerWall(plan)
 	HILL.shade(plan)
 	addNameplate(plan)
-	BLOCKS.fill({ plan, yards: LANDMARKS.build(plan) })
+	const yards = LANDMARKS.build(plan)
+	CANALS.span(plan)
+	BLOCKS.fill({ plan, yards })
 	MONUMENTS.build(plan)
 	for (const path of plan.roads) BLOCKS.ribbon({ plan, path })
 	COUNTRY.settle(plan)
@@ -616,18 +572,23 @@ const size = (town: TownSite): number =>
 /** Lays out one town in the shape that its land or its builders gave it: streets from its gates to a market and church, rows of houses between them, and a wall or a waterfront around. The same town always gets the same plan. */
 function layout({ town, ground, roads }: LayoutParams): TownLayout {
 	const { pointAt } = frameOf(town)
-	const form = FORM.choose({
-		town,
-		dry: ground.dry,
-		probe: (point) => ground.heightAt(pointAt(point)),
-		radius: size(town),
-	})
-	const params = { town, ground, roads }
-	const drafted =
-		draft({ ...params, form }) ?? draft({ ...params, form: { kind: "round" } })
-	if (!drafted) throw new Error("A round town can always be planned")
-	return finish({ ...drafted, ground, form: drafted.plan.form.kind })
+	const refused = new Set<Form["kind"]>()
+	for (;;) {
+		const form = FORM.choose({
+			town,
+			dry: ground.dry,
+			probe: (point) => ground.heightAt(pointAt(point)),
+			radius: size(town),
+			refused,
+		})
+		const drafted = draft({ town, ground, roads, form })
+		if (drafted) return finish({ ...drafted, ground, form: form.kind })
+		if (form.kind === "round")
+			throw new Error("A round town can always be planned")
+		refused.add(form.kind)
+	}
 }
+
 /** Sets a plan down on the ground. */
 function finish({
 	plan,

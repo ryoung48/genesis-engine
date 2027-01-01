@@ -23,9 +23,3 @@ export interface WonderRule {
 	/** What it needs: a harbour, open country all round, or neither. */
 	ground: "harbour" | "dry" | "any"
 }
-
-export interface WonderPlace {
-	kind: WonderKind
-	lonDeg: number
-	latDeg: number
-}

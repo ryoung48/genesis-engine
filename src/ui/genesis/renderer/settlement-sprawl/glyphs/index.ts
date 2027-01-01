@@ -56,7 +56,7 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 const withPen = ({ glyph, pen }: PenParams): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * pen }))
 const finer = (glyph: Glyph): Glyph => withPen({ glyph, pen: FINE_PEN })
-/** What stands in a market or at a spring is drawn smaller than a house, and wonders twice as large. */
+/** What stands in a market is drawn smaller than a house, and wonders twice as large. */
 const SMALL = { kinds: new Set<HouseKind>(["stall", "well"]), pen: 1.25 }
 const FINEST_PEN = 0.5
 
@@ -65,11 +65,7 @@ const MONUMENTS = Object.fromEntries(
 		kind,
 		withPen({
 			glyph,
-			pen: SMALL.kinds.has(kind as MonumentKind)
-				? SMALL.pen
-				: kind === "cistern"
-					? 1
-					: FINEST_PEN,
+			pen: SMALL.kinds.has(kind as MonumentKind) ? SMALL.pen : FINEST_PEN,
 		}),
 	]),
 ) as typeof MONUMENT_GLYPHS.shared

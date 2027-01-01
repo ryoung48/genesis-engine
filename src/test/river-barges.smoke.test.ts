@@ -18,6 +18,7 @@ const town: FloatParams["town"] = {
 	walled: false,
 	style: "gabled",
 	wonder: null,
+	famed: null,
 	seed: 4,
 }
 const land = { dry: true, heightAt: () => 0 }

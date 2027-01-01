@@ -247,8 +247,7 @@ function build(plan: Plan): Yard[] {
 				kind: "keep",
 				size: Math.min(1.75, 1.25 + radius * 0.07),
 				least: LEAST_SIZE,
-				// A palace stands inside the inner wall of a planned town.
-				out: plan.lattice && plan.innerWall.length ? 0.25 : 0.68,
+				out: 0.68,
 			}),
 		)
 	const { wonder } = town
