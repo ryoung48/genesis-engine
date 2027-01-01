@@ -1,5 +1,6 @@
 import type * as THREE from "three"
 import { TECH_LEVEL } from "@/model/society/tech-level"
+import { ARMY_CAMPS } from "@/ui/genesis/renderer/army-camps"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { GREAT_WALLS } from "@/ui/genesis/renderer/great-walls"
@@ -159,7 +160,34 @@ export function createSettlementsController(
 			if (ctx.mapMesh) ctx.mapSettlements.position.copy(ctx.mapMesh.position)
 			ctx.scene.add(ctx.mapSettlements)
 		}
+		pitchArmyCamps()
 		deps.updateOverlayVisibility()
+	}
+
+	/** Camps stand among the towns, so they are drawn and hidden along with them. */
+	function pitchArmyCamps() {
+		const world = ctx.currentWorld
+		if (!ctx.parchmentVisible || !world) return
+		for (const [group, view] of [
+			[ctx.globeSettlements, globeView()],
+			[ctx.mapSettlements, mapView()],
+		] as const)
+			if (group)
+				ARMY_CAMPS.pitch({
+					group,
+					view,
+					armies: ctx.armiesData?.armies ?? [],
+					styles: ctx.settlementStyles,
+					renderer: ctx.renderer,
+					ground: {
+						world,
+						rivers: ctx.riversVisible ? ctx.riverData : null,
+						network: null,
+					},
+					techLevel: TECH_LEVEL.leaderOrDefault({
+						target: world.params?.targetTechLevel,
+					}),
+				})
 	}
 
 	function rebuildEu4SettlementOverlay() {
@@ -296,6 +324,7 @@ export function createSettlementsController(
 	return {
 		rebuildSettlementOverlay,
 		rebuildEu4SettlementOverlay,
+		pitchArmyCamps,
 		setSettlements,
 		setSettlementsVisible,
 		setEu4Settlements,
