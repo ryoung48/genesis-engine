@@ -171,7 +171,13 @@ it("lays out each kind of waymark in several ways, all within their room", () =>
 		"village",
 	]
 	for (const theme of themes)
-		for (const style of ["gabled", "domed", "tibetan", "norse"] as const) {
+		for (const style of [
+			"gabled",
+			"domed",
+			"tibetan",
+			"norse",
+			"arctic",
+		] as const) {
 			const scenes = WAYMARK_SCENES.choices({ theme, style })
 			expect(scenes.length).toBeGreaterThan(1)
 			for (const { props, width, height } of scenes)

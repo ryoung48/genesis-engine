@@ -551,8 +551,6 @@ const VILLAGES = [
 		],
 	}),
 ]
-/** Where nothing grows, there are no fields or trees. */
-const BARE_VILLAGES = [VILLAGES[1], VILLAGES[3]]
 const ROUGH_STONES = [
 	scene({
 		width: 1.4,
@@ -647,8 +645,7 @@ const COURTED: ReadonlySet<SettlementStyle> = new Set([
 	"yurt",
 ])
 
-/** All the ways in which a style may lay out a waymark. */
-function choices({ theme, style }: ChoiceParams): readonly Scene[] {
+function layoutsOf({ theme, style }: ChoiceParams): readonly Scene[] {
 	switch (theme) {
 		case "monastery":
 			return MONASTERIES
@@ -665,10 +662,26 @@ function choices({ theme, style }: ChoiceParams): readonly Scene[] {
 		case "mounds":
 			return MOUNDS
 		case "village":
-			return style === "arctic" ? BARE_VILLAGES : VILLAGES
+			return VILLAGES
 		case "stones":
 			return CARVED[style] ?? ROUGH_STONES
 	}
+}
+
+const GROWN: ReadonlySet<HouseKind> = new Set([
+	"tree",
+	"garden",
+	"field",
+	"fallow",
+	"orchard",
+])
+
+/** All the ways in which a style may lay out a waymark. Nothing grows around arctic ones. */
+function choices(params: ChoiceParams): readonly Scene[] {
+	const layouts = layoutsOf(params)
+	return params.style === "arctic"
+		? layouts.filter(({ props }) => !props.some(({ kind }) => GROWN.has(kind)))
+		: layouts
 }
 
 const mirrored = ([x, y]: TownPoint): TownPoint => [-x, y]
