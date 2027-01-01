@@ -30,12 +30,12 @@ const RULES: readonly WonderRule[] = [
 	},
 	{
 		kind: "greatPyramid",
-		styles: new Set(["mudbrick", "domed", "pyramid"]),
+		styles: new Set(["mudbrick", "domed", "pyramid", "andean"]),
 		ground: "dry",
 	},
 	{
 		kind: "gardens",
-		styles: new Set(["mudbrick", "domed", "indic"]),
+		styles: new Set(["mudbrick", "domed", "indic", "towerhouse", "andean"]),
 		ground: "any",
 	},
 	{
@@ -45,7 +45,15 @@ const RULES: readonly WonderRule[] = [
 	},
 	{
 		kind: "stoneCircle",
-		styles: new Set(["yurt", "norse", "thatched", "lodge", "polynesian"]),
+		styles: new Set([
+			"yurt",
+			"norse",
+			"thatched",
+			"lodge",
+			"polynesian",
+			"pueblo",
+			"arctic",
+		]),
 		ground: "dry",
 	},
 	{
