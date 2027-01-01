@@ -88,6 +88,7 @@ import {
 	getAvailableVariants,
 	getBaseMapMode,
 } from "@/ui/genesis/shared/data-variant"
+import { FARMLAND } from "@/ui/genesis/shared/farmland"
 import { HOLY_SITE_DISPLAY } from "@/ui/genesis/shared/holy-site-display"
 import {
 	DEFAULT_MAP_MODE,
@@ -1464,6 +1465,18 @@ export const GenesisView: React.FC<{
 			visible: showTerrainIcons,
 		})
 	}, [terrainIconSource, showTerrainIcons])
+
+	const farmTowns = useMemo(
+		() =>
+			showTerrainIcons && sceneWorld
+				? FARMLAND.towns({ world: sceneWorld })
+				: null,
+		[showTerrainIcons, sceneWorld],
+	)
+
+	useEffect(() => {
+		sceneRef.current?.setFarmTowns(farmTowns)
+	}, [farmTowns])
 
 	useEffect(() => {
 		sceneRef.current?.setParchmentVisible(showParchment)

@@ -34,6 +34,7 @@ function flatDesert(): TerrainIconWorld {
 		youngKind: filled(ROCKS.youngCode.none),
 		volcanism: { volcanoes: new Int32Array(0) },
 		oasis: null,
+		river: filled(0),
 		wetland: null,
 		lakeKind: filled(LAKES.kindCode.none),
 	}

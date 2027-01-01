@@ -33,6 +33,7 @@ function ring(): TerrainIconWorld {
 		pastaClimate: new Uint8Array(COUNT).fill(STEPPE),
 		volcanism: { volcanoes: new Int32Array(0) },
 		oasis: null,
+		river: new Uint8Array(COUNT),
 		wetland: null,
 		lakeKind: new Uint8Array(COUNT),
 	}

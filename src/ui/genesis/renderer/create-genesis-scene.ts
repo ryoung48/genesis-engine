@@ -136,7 +136,7 @@ export function createGenesisScene(
 		setCoastWavesVisible: (visible) => setCoastWavesVisible(visible),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
 	})
-	const { setTerrainIcons } = terrainIconsController
+	const { setTerrainIcons, setFarmTowns } = terrainIconsController
 
 	const orgLabelPools = createNationLabelPools(() => requestRender())
 
@@ -522,6 +522,7 @@ export function createGenesisScene(
 		setWaterSymbols,
 		setSiteSymbols,
 		setTerrainIcons,
+		setFarmTowns,
 		setRivers,
 		setRiversVisible,
 		setRealmBorders,

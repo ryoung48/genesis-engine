@@ -34,7 +34,7 @@ export interface ArrangeParams {
 	regionSpacing: number
 }
 
-export interface HeadStartParams {
+export interface IconParams {
 	sites: TerrainIconSites
 	i: number
 }

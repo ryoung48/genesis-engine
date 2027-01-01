@@ -116,8 +116,11 @@ export const uiTerrainIcons = {
 	plant: { color: "#4a3022", widthPx: 0.55 },
 	/** Grass, shrubs and sand: fainter than trees, so open country stays quiet. */
 	ground: { color: "#523a2b", widthPx: 0.62 },
+	field: { color: "#523a2b", widthPx: 0.3 },
 	/** Ink strength of the smallest relief; the largest is 1. */
 	faintestInk: 0.82,
+	/** Ink strength of fields, which are texture around a town and not a landmark. */
+	fieldInk: 0.7,
 	sizePx: {
 		mountain: 17,
 		snowPeak: 17,
@@ -140,6 +143,7 @@ export const uiTerrainIcons = {
 		tundra: 4.6,
 		scrub: 4.4,
 		cactus: 7,
+		field: 4.6,
 		cracks: 5,
 		marsh: 7,
 	},
@@ -154,6 +158,9 @@ export const uiTerrainIcons = {
 		cracks: 6,
 		marsh: 7,
 	},
+	/** Fields are drawn in tiles this many plots wide. */
+	farmWidth: 6,
+	fieldSpacingPx: { few: 7.5, grove: 11 },
 	spacingPx: {
 		mountain: 5.2,
 		volcano: 9,
@@ -191,6 +198,8 @@ export const uiTerrainIcons = {
 	mapDepth: 0.0025,
 	globeLift: 0.002,
 	renderOrder: 3,
+	/** After the icons, whose drawings then hide the fields behind them. */
+	fieldRenderOrder: 3.5,
 } as const
 
 export const uiCoastWaves = {

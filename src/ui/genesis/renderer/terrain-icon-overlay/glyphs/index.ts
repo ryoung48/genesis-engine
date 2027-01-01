@@ -2,11 +2,13 @@ import { Delaunay } from "d3-delaunay"
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
+import { FARMS } from "@/ui/genesis/renderer/terrain-icon-overlay/farms"
 import type {
 	ClumpParams,
 	ConiferParams,
 	CrownParams,
 	DrawGlyphParams,
+	DrawnKind,
 	DrawTileParams,
 	Glyph,
 	GlyphPart,
@@ -72,6 +74,8 @@ const PATCH_GAP = {
 /** How far a mud plate strays from its even row, in plate widths. */
 const PLATE_JITTER = 0.8
 const PATCH_TRIES = 1200
+/** Height in a tile of the spot that lies on the map position. */
+const GROUND_LINE = 0.7
 const CLIFF: Shading = {
 	tone: 0.6,
 	from: [0.5, 0],
@@ -218,7 +222,7 @@ const LEANING_PEAK: PeakParams = {
 	face: "M46 33Q53 40 57 48L66 55L78 69L68 77L34 75L39 63L43 48Z",
 }
 
-const GLYPHS: Record<TerrainIconKind, readonly Glyph[]> = {
+const GLYPHS: Record<DrawnKind, readonly Glyph[]> = {
 	mountain: [
 		peak(HIGH_PEAK),
 		peak(LOW_PEAK),
@@ -538,11 +542,11 @@ function draw({ context, glyph, kind, pen }: DrawGlyphParams): void {
 
 /** Width of a plant tile, in plants. */
 function plantsAcross(kind: TerrainIconKind): number {
+	if (kind === "field") return style.farmWidth
 	return isPatch(kind) ? style.patchWidth[kind] : style.groveWidth
 }
 
 function drawTile({ context, kind, row, column }: DrawTileParams): void {
-	const glyphs = GLYPHS[kind]
 	let salt = 0
 	const roll = () =>
 		HASH.unit({ seed: PEN_SEED, channel: row * COLUMNS + column, salt: salt++ })
@@ -565,14 +569,28 @@ function drawTile({ context, kind, row, column }: DrawTileParams): void {
 		style.tilePx,
 	)
 	context.clip()
-	if (isRelief(kind)) {
+	const group =
+		GROUPS.find((name) => column < GROUP_COLUMNS[name][1]) ?? "single"
+	if (kind === "field") {
+		const center: PenPoint = [
+			(column + 0.5) * style.tilePx,
+			(row + GROUND_LINE) * style.tilePx,
+		]
+		FARMS.draw({
+			context,
+			center,
+			group,
+			silhouetteAlpha: SILHOUETTE_ALPHA,
+			roll,
+		})
+	} else if (isRelief(kind)) {
+		const glyphs = GLYPHS[kind]
 		const scale = style.tilePx / (UNITS + 2 * style.tileMargin)
 		place(style.tileMargin * scale, style.tileMargin * scale, scale)
 		draw({ context, kind, glyph: glyphs[column % glyphs.length], pen: roll })
 	} else {
+		const glyphs = GLYPHS[kind]
 		const plantPx = style.tilePx / plantsAcross(kind)
-		const group =
-			GROUPS.find((name) => column < GROUP_COLUMNS[name][1]) ?? "single"
 		if (kind === "cracks") {
 			place(style.tilePx * 0.5, style.tilePx * 0.5, plantPx / UNITS)
 			const glyph = cracks({ group, roll }).map(line)
@@ -644,6 +662,7 @@ function tileWidthPx(kind: number): number {
 function reach({ kind, group }: Omit<TileParams, "pick">): number {
 	const name = TERRAIN_ICONS.kinds[kind]
 	if (isRelief(name)) return RELIEF_REACH
+	if (name === "field") return FARMS.reach(GROUPS[group])
 	return (isPatch(name) ? PATCH_REACH : CLUMP_REACHES)[GROUPS[group]]
 }
 
