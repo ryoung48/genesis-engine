@@ -447,3 +447,28 @@ it("raises one great temple at most, in a very large city, and opens it a second
 	expect(Math.max(...cities.map(([temples]) => temples))).toBe(1)
 	expect(Math.max(...cities.map(([, markets]) => markets))).toBe(2)
 })
+
+it("fills open squares with stalls, which no house stands among", () => {
+	const towns = Array.from({ length: 12 }, (_, seed) =>
+		SPRAWL_LAYOUT.layout({
+			town: { ...large, population: 150_000, style: "pyramid", seed },
+			ground: land,
+			roads: [],
+		}),
+	)
+	const wells = towns.map(({ houses }) =>
+		houses.filter(({ kind }) => kind === "well"),
+	)
+	expect(Math.max(...wells.map(({ length }) => length))).toBe(2)
+	for (const [town, { houses }] of towns.entries()) {
+		expect(
+			houses.filter(({ kind }) => kind === "stall").length,
+		).toBeGreaterThan(3)
+		for (const well of wells[town])
+			for (const { at, kind } of houses)
+				if (kind === "gable")
+					expect(
+						Math.hypot(at[1] - well.at[1], at[2] - well.at[2]) / HOUSE,
+					).toBeGreaterThan(0.5)
+	}
+})

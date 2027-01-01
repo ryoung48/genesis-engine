@@ -89,11 +89,14 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   Cities of about 70,000 people usually have one great temple in place of the
   cathedral (`glyphs/great-temples`): a gothic cathedral, imperial mosque, twin
   pyramid and so on.
-  The market is an open square with stalls around a well, and a hall or sheds of
-  the town's own style (`glyphs/markets`) that grow with the town. Large cities
-  have a second market in another quarter. Some larger towns have
-  an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
-  style.
+  Some larger towns have an arena, drawn as an amphitheatre, ball court, jousting
+  lists or ring by style.
+- **Markets** (`layout/markets`): the main square has a hall or sheds of the
+  town's own style (`glyphs/markets`), which grow with the town, or is an open
+  market of stalls and heaped goods in rows around a well (`glyphs/stalls`).
+  Mesoamerican, African, steppe and similar towns mostly trade in the open, and
+  so do all hilltop towns. Cities from about 20,000 people may have another open
+  market, and larger ones a second hall, in other quarters.
 - **Public buildings** (`layout/civic`, `glyphs/civic`): cities may have a
   theatre, bathhouse, university and garden, from about 20,000 people and more of
   them for a larger city. Each style has its own, such as a half-round

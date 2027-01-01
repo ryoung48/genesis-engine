@@ -308,6 +308,7 @@ export function createGenesisScene(
 
 	function setArmies(data: ArmyOverlayData | null) {
 		context.armiesData = data
+		settlementsController.pitchArmyCamps()
 		requestRender()
 	}
 

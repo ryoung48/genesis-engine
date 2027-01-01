@@ -1,6 +1,9 @@
 import type * as THREE from "three"
 import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
-import type { HouseKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type {
+	HouseKind,
+	StallKind,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 export interface HouseGlyph {
@@ -57,6 +60,11 @@ export interface TileParams {
 	era: Era
 	style: SettlementStyle
 	kind: HouseKind
+}
+
+export interface StallParams {
+	look: SettlementStyle
+	kind: StallKind
 }
 
 export interface PenParams {

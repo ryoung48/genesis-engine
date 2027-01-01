@@ -2,7 +2,9 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { BARGE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/barges"
+import { CAMP_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/camps"
 import { CIVIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/civic"
+
 import { DOWNTOWN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import type {
@@ -18,10 +20,12 @@ import { MARKET_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ma
 import { MONUMENT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/monuments"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
+import { STALL_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/stalls"
 import type {
 	Glyph,
 	PenParams,
 	Sheet,
+	StallParams,
 	TileParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 import { WAYMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks"
@@ -30,6 +34,7 @@ import type {
 	HarbourKind,
 	HouseKind,
 	MonumentKind,
+	StallKind,
 	WaymarkKind,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
@@ -55,11 +60,18 @@ const KINDS: readonly HouseKind[] = [
 	...CIVIC_KINDS,
 	"arena",
 	"greatTemple",
+	"stall",
+	"wares",
 	"lighthouse",
 	"ship",
 	"skiff",
 	...WAYMARK_KINDS,
 	"barge",
+	"tent",
+	"pavilion",
+	"campfire",
+	"standard",
+	"arms",
 ]
 /** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
 const FINE_PEN = 0.68
@@ -96,7 +108,10 @@ const withPen = ({ glyph, pen }: PenParams): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * pen }))
 const finer = (glyph: Glyph): Glyph => withPen({ glyph, pen: FINE_PEN })
 /** What stands in a market is drawn smaller than a house, and wonders twice as large. */
-const SMALL = { kinds: new Set<HouseKind>(["stall", "well"]), pen: 1.25 }
+const SMALL = {
+	kinds: new Set<HouseKind>(["stall", "wares", "well"]),
+	pen: 1.25,
+}
 const FINEST_PEN = 0.5
 
 const MONUMENTS = Object.fromEntries(
@@ -128,6 +143,21 @@ const civicOf = (look: SettlementStyle): Partial<Record<CivicKind, Glyph>> =>
 		}),
 	)
 
+const STALL_PEN = 1.05
+const STALL_PENS = new Map<Glyph, Glyph>()
+/** Styles with the same stalls share one drawing. */
+function stallOf({ look, kind }: StallParams): Glyph {
+	const glyph =
+		STALL_GLYPHS.styles[kind][look] ?? STALL_GLYPHS.styles[kind].gabled
+	const known = STALL_PENS.get(glyph) ?? withPen({ glyph, pen: STALL_PEN })
+	STALL_PENS.set(glyph, known)
+	return known
+}
+const stallsOf = (look: SettlementStyle): Record<StallKind, Glyph> => ({
+	stall: stallOf({ look, kind: "stall" }),
+	wares: stallOf({ look, kind: "wares" }),
+})
+
 function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
 	const { ship, skiff, beacon } = HARBOUR_GLYPHS.harbours[look]
 	return {
@@ -147,6 +177,7 @@ const waymarks = Object.fromEntries(
 
 const SHARED = {
 	...waymarks,
+	...CAMP_GLYPHS.shared,
 	...harbourOf("gabled"),
 	...MONUMENTS,
 	...(Object.fromEntries(
@@ -156,6 +187,7 @@ const SHARED = {
 		]),
 	) as typeof DOWNTOWN_GLYPHS.glyphs),
 	...(civicOf("gabled") as Record<CivicKind, Glyph>),
+	...stallsOf("gabled"),
 	arena: arenaOf("gabled"),
 	greatTemple: withPen({
 		glyph: GREAT_TEMPLE_GLYPHS.styles.gabled,
@@ -207,6 +239,7 @@ function glyphsOf(
 		tall,
 		terrace: row,
 		market: finerOnce(MARKET_GLYPHS.styles[look] ?? long),
+		...stallsOf(look),
 		...greatTempleOf(look),
 		church: shrine,
 		arena: arenaOf(look),
@@ -222,6 +255,7 @@ function glyphsOf(
 		...(look === "mediterranean" ? {} : { cell: small }),
 		...(TIMBERED.has(look) ? {} : { tavern: tall }),
 		...RAMPART_GLYPHS.ramparts[look],
+		...CAMP_GLYPHS.tents[look],
 		...(WINDMILLS.has(look) ? {} : { windmill: small }),
 		...(WATERMILLS.has(look) ? {} : { watermill: small }),
 	}
