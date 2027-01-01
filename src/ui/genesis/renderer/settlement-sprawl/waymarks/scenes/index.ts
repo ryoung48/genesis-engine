@@ -3,11 +3,12 @@ import type {
 	TownPoint,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type { HouseKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import { CAMP_SCENES } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes/camps"
+import { SCENE_SKETCH } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes/sketch"
 import type {
 	ChoiceParams,
 	Scene,
 	SceneParams,
-	SceneSketch,
 } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
@@ -15,21 +16,7 @@ const COURT = { width: 2.7, height: 1.5 }
 /** Half the opening in the near wall of a monastery. */
 const DOORWAY = 0.25
 const SIDE = COURT.width / 2
-
-/** Every prop is its drawing, its size and its foot, in house widths. */
-const scene = ({
-	props,
-	walls = [],
-	wall = "yardWall",
-	width,
-	height,
-}: SceneSketch): Scene => ({
-	props: props.map(([kind, size, x, y]) => ({ kind, size, foot: [x, y] })),
-	walls,
-	wall,
-	width,
-	height,
-})
+const { of: scene } = SCENE_SKETCH
 
 const COURT_WALL: TownPath = [
 	[DOORWAY, 0],
@@ -869,7 +856,12 @@ const COURTED: ReadonlySet<SettlementStyle> = new Set([
 	"yurt",
 ])
 
-function layoutsOf({ theme, style }: ChoiceParams): readonly Scene[] {
+function layoutsOf({
+	theme,
+	style,
+	land,
+	way,
+}: ChoiceParams): readonly Scene[] {
 	switch (theme) {
 		case "monastery":
 			return MONASTERIES
@@ -897,6 +889,12 @@ function layoutsOf({ theme, style }: ChoiceParams): readonly Scene[] {
 			return DESERTED
 		case "stones":
 			return CARVED[style] ?? ROUGH_STONES
+		case "camp":
+			return CAMP_SCENES.of({
+				land: land ?? "steppe",
+				style,
+				way: way ?? "forage",
+			})
 	}
 }
 
@@ -911,7 +909,7 @@ const GROWN: ReadonlySet<HouseKind> = new Set([
 /** All the ways in which a style may lay out a waymark. Nothing grows around arctic ones. */
 function choices(params: ChoiceParams): readonly Scene[] {
 	const layouts = layoutsOf(params)
-	return params.style === "arctic"
+	return params.style === "arctic" && params.theme !== "camp"
 		? layouts.filter(({ props }) => !props.some(({ kind }) => GROWN.has(kind)))
 		: layouts
 }

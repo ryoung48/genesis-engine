@@ -127,6 +127,47 @@ export type WaymarkKind =
 	| "greatStatue"
 	| "rubble"
 	| "scaffold"
+	| TribalCampKind
+
+/** What tribal camps are made of. */
+export type TribalCampKind =
+	| "hideRack"
+	| "blackTent"
+	| "felt"
+	| "tipi"
+	| "wigwam"
+	| "roundHut"
+	| "leafHut"
+	| "palm"
+	| "stoneShelter"
+	| "reedHouse"
+	| "reeds"
+	| "snowHouse"
+	| "sledge"
+	| "horse"
+	| "camel"
+	| "cattle"
+	| "goat"
+	| "reindeer"
+	| "llama"
+	| "aFrame"
+	| "beehiveHut"
+	| "dugout"
+	| "matTent"
+	| "ridgeHut"
+	| "barrelTent"
+	| "palapa"
+	| "booth"
+	| "pitHouse"
+	| "yakTent"
+	| "fale"
+	| "ramada"
+	| "ridgeTent"
+	| "leanTo"
+	| "windbreak"
+	| "brushHut"
+	/** Stands in a camp layout for the home that its people build. */
+	| "campHome"
 
 /** One-of-a-kind sights, of which a world has one each at most. */
 export type WonderKind =

@@ -5,6 +5,7 @@ import {
 	buildGhslSettlementPopulationSlice,
 	topSettlementIndices,
 } from "@/ui/genesis/generation/earth-assets"
+import { CAMPS } from "@/ui/genesis/renderer/settlement-sprawl/camps"
 import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
 import { FRONTIER_REALMS } from "@/ui/genesis/shared/frontier-realms"
 import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
@@ -203,6 +204,11 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 						[],
 				),
 				routeEndpoints: RECORD_ROUTES.packedEndpoints(worldForDisplay.routes),
+				country: CAMPS.country({
+					world: worldForDisplay,
+					frame: history.query?.frame ?? null,
+					heritageByCulture: history.heritageByCultureId,
+				}),
 			})
 		} else {
 			scene.setSettlements({
@@ -211,6 +217,7 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 				styles: [],
 				routeEndpoints: new Set(),
 				capitalProvinces: new Set(),
+				country: null,
 			})
 		}
 	}, [
@@ -304,6 +311,13 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 							heritageByCulture: history.heritageByCultureId,
 						})
 					: [],
+				worldForDisplay
+					? CAMPS.country({
+							world: worldForDisplay,
+							frame: history.query?.frame ?? null,
+							heritageByCulture: history.heritageByCultureId,
+						})
+					: null,
 				worldForDisplay && history.query?.frame
 					? FRONTIER_REALMS.of({
 							world: worldForDisplay,
@@ -312,7 +326,17 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 					: null,
 			)
 		} else {
-			scene.setEu4Settlements(null, null, null, null, new Set(), [], [], null)
+			scene.setEu4Settlements(
+				null,
+				null,
+				null,
+				null,
+				new Set(),
+				[],
+				[],
+				null,
+				null,
+			)
 		}
 	}, [
 		showInfrastructure,
