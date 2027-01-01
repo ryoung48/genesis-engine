@@ -93,6 +93,16 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 		{ ...FLAT, look: "band", width: WIDTH, base: HEIGHT },
 		{ ...FLAT, look: "face", width: WIDTH, height: HEIGHT },
 	],
+	greatWall: [
+		{ ...FLAT, look: "band", width: 0.34, base: 0.55 },
+		{ ...FLAT, look: "face", width: 0.34, height: 0.55, teeth: 0.16 },
+	],
+	// Negative battlements leave the top of the face ragged.
+	brokenWall: [{ ...FLAT, look: "face", width: 0.34, height: 0.5, teeth: -1 }],
+	risingWall: [
+		{ ...FLAT, look: "band", width: 0.34, base: 0.26 },
+		{ ...FLAT, look: "face", width: 0.34, height: 0.26 },
+	],
 }
 /** Ways made in another manner than those of gabled towns. */
 const CRAFTS: Record<Exclude<WayCraft, "usual">, readonly WayPart[]> = {
@@ -159,7 +169,7 @@ void main() {
 			vSpan = vec2(span, width);
 		} else {
 			vec2 near = left.y > 0.0 ? -left : left;
-			float tall = form.w + trim.x;
+			float tall = form.w + max(trim.x, 0.0);
 			corner.xy += houseSize * (near * trim.y * 0.5 * width + vec2(0.0, form.z + at.y * tall));
 			vAt = vec2(at.x * span, at.y * tall);
 			vSpan = vec2(span, form.w);
@@ -208,7 +218,12 @@ vec4 upright(float pen) {
 	float y = vAt.y;
 	float tall = vSpan.y;
 	float marks = y < pen ? 1.0 : 0.0;
-	if (vTeeth > 0.0 && y > tall) {
+	if (vTeeth < 0.0) {
+		vec2 stump = vec2(floor(x / 0.24), floor(vSpan.x * 97.0));
+		float top = tall * (chance(stump) < 0.2 ? 0.12 : 0.3 + 0.7 * chance(stump.yx));
+		if (y > top) discard;
+		marks = max(marks, max(line(top - y, pen), line(abs(fract(x / 0.24) - 0.5) * 0.24, pen * 0.3)));
+	} else if (vTeeth > 0.0 && y > tall) {
 		float at = fract(x / TOOTH) * TOOTH;
 		float wide = TOOTH * 0.58;
 		if (at > wide) {
@@ -217,7 +232,7 @@ vec4 upright(float pen) {
 		} else {
 			marks = max(marks, max(line(min(at, wide - at), pen * 0.7), line(tall + vTeeth - y, pen)));
 		}
-	} else if (vTeeth <= 0.0) {
+	} else if (vTeeth == 0.0) {
 		marks = max(marks, line(tall - y, pen * 0.6));
 	}
 	// A few stones, where there is room to see them.
