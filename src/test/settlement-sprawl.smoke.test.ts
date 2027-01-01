@@ -102,7 +102,7 @@ it("opens a port to the sea, and bridges a river", () => {
 	expect(ways(crossing, "pier")).toHaveLength(0)
 })
 
-it("leads a passing road in and out through the gates, and packs the houses close", () => {
+it("leads a passing road in and out through the gates, and keeps the houses close but not packed", () => {
 	const laid = SPRAWL_LAYOUT.layout({
 		town: { ...town, population: 120_000, walled: true },
 		ground: land,
@@ -131,7 +131,8 @@ it("leads a passing road in and out through the gates, and packs the houses clos
 	expect(ways(laid, "wall", "farWall").length).toBeGreaterThan(16)
 	const inside = laid.houses.filter(({ outlying }) => !outlying)
 	const area = Math.PI * 0.78 * (laid.reach / 0.0012) ** 2
-	expect(inside.length / area).toBeGreaterThan(1.5)
+	expect(inside.length / area).toBeGreaterThan(0.9)
+	expect(inside.length / area).toBeLessThan(1.3)
 	expect(laid.covers({ at: laid.heart.at, margin: 0 })).toBe(true)
 	expect(laid.covers({ at: east.points[0], margin: 0 })).toBe(false)
 })
