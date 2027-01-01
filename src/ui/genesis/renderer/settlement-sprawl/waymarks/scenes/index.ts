@@ -551,6 +551,8 @@ const VILLAGES = [
 		],
 	}),
 ]
+/** Where nothing grows, there are no fields or trees. */
+const BARE_VILLAGES = [VILLAGES[1], VILLAGES[3]]
 const ROUGH_STONES = [
 	scene({
 		width: 1.4,
@@ -640,6 +642,7 @@ const CARVED: Partial<Record<SettlementStyle, readonly Scene[]>> = {
 const COURTED: ReadonlySet<SettlementStyle> = new Set([
 	"domed",
 	"mudbrick",
+	"towerhouse",
 	"indic",
 	"yurt",
 ])
@@ -662,7 +665,7 @@ function choices({ theme, style }: ChoiceParams): readonly Scene[] {
 		case "mounds":
 			return MOUNDS
 		case "village":
-			return VILLAGES
+			return style === "arctic" ? BARE_VILLAGES : VILLAGES
 		case "stones":
 			return CARVED[style] ?? ROUGH_STONES
 	}

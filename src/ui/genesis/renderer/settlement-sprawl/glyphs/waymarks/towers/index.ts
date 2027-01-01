@@ -76,6 +76,10 @@ const WATCHTOWERS: Record<SettlementStyle, Glyph> = {
 	japanese: BEACON_TOWER,
 	tibetan: BANDED_TOWER,
 	polynesian: TIMBER_TOWER,
+	pueblo: MUD_TOWER,
+	towerhouse: MUD_TOWER,
+	andean: STONE_TOWER,
+	arctic: TIMBER_TOWER,
 }
 
 const ROUND_TOWER: Glyph = [
@@ -154,6 +158,10 @@ const LOOKOUTS: Record<SettlementStyle, Glyph> = {
 	japanese: TIERED_TOWER,
 	tibetan: TALL_BANDED_TOWER,
 	polynesian: PLATFORM_TOWER,
+	pueblo: SQUARE_TOWER,
+	towerhouse: SQUARE_TOWER,
+	andean: STEPPED_TOWER,
+	arctic: PLATFORM_TOWER,
 }
 
 const SHARED = {
