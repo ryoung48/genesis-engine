@@ -1,3 +1,4 @@
+import { CANALS } from "@/ui/genesis/renderer/settlement-sprawl/layout/canals"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import type {
 	Lattice,
@@ -42,6 +43,10 @@ function pave(plan: Plan): void {
 				.filter(built)
 			if (inside.length < 8) continue
 			const path = [inside[0], inside[inside.length - 1]]
+			if (plan.form.kind === "canal" && lane === (across ? 1 : -1)) {
+				CANALS.straight({ plan, path })
+				continue
+			}
 			plan.streets.push(path)
 			// Open towns have paths too faint to draw.
 			if (plan.town.walled)

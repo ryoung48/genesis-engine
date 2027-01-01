@@ -74,7 +74,14 @@ export type WayKind =
 	| "steps"
 	/** A pen stroke that shades a slope or draws its edge. */
 	| "slope"
+	/** The skyline of a mountain. */
+	| "ridge"
 	| "aqueduct"
+	/** The water of a canal, and its banks. */
+	| "canal"
+	| "canalBank"
+	/** A short bridge that takes a street over a canal. */
+	| "footbridge"
 	/** A road between towns; the better kind joins two large ones. */
 	| "road"
 	| "highway"
@@ -106,6 +113,8 @@ export interface TownSite {
 	walled: boolean
 	style: SettlementStyle
 	wonder: WonderKind | null
+	/** The shape it is known for, as some of Earth's cities are. */
+	famed: "canal" | "mountain" | null
 	/** Tells one town's streets from another's. */
 	seed: number
 }

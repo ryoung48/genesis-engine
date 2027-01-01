@@ -29,6 +29,7 @@ const town: TownSite = {
 	walled: false,
 	style: "gabled",
 	wonder: null,
+	famed: null,
 	seed: 4,
 }
 const land = { dry: true, heightAt: () => 0 }
@@ -263,6 +264,68 @@ it("crowns rough ground with a citadel that no house stands in front of", () => 
 			at[2] < steps.to.at[2],
 	)
 	expect(blocking).toHaveLength(0)
+})
+
+/** Ground that climbs steadily to the north. */
+const slope = {
+	dry: true,
+	heightAt: (at: Vec3) => Math.max(0, 0.3 + (0.03 * at[2]) / HOUSE),
+}
+
+it("digs canals in from the water, with a footbridge wherever a street meets one", () => {
+	const ring = SPRAWL_LAYOUT.layout({
+		town: { ...large, famed: "canal", style: "tibetan" },
+		ground: sea,
+		roads: [],
+	})
+	expect(ring.form).toBe("canal")
+	expect(ways(ring, "footbridge").length).toBeGreaterThan(0)
+	const canal = ways(ring, "canal")
+	expect(canal[0].from.at[1]).toBeGreaterThan(SHORE)
+	// No house stands in the water.
+	for (const { at, kind } of ring.houses) {
+		if (kind !== "gable") continue
+		const nearest = Math.min(
+			...canal.map(({ from, to }) =>
+				Math.hypot(
+					at[1] - (from.at[1] + to.at[1]) / 2,
+					at[2] - (from.at[2] + to.at[2]) / 2,
+				),
+			),
+		)
+		expect(nearest).toBeGreaterThan(0.05 * HOUSE)
+	}
+	const planned = shaped({ form: "canal", ground: sea, style: "pagoda" })
+	expect(ways(planned, "canal").length).toBeGreaterThan(0)
+	expect(
+		SPRAWL_LAYOUT.layout({
+			town: { ...large, famed: "canal" },
+			ground: land,
+			roads: [],
+		}).form,
+	).not.toBe("canal")
+})
+
+it("builds up a mountainside in terraces, with rock in place of a wall behind", () => {
+	const laid = shaped({ form: "mountain", ground: slope, style: "gabled" })
+	expect(ways(laid, "ridge").length).toBeGreaterThan(5)
+	expect(ways(laid, "steps").length).toBeGreaterThan(1)
+	expect(laid.houses.filter(({ kind }) => kind === "keep")).toHaveLength(1)
+	const top = Math.max(...ways(laid, "ridge").map(({ to }) => to.at[2]))
+	for (const { at, outlying } of laid.houses)
+		if (!outlying) expect(at[2]).toBeLessThan(top)
+	expect(laid.roadEnds.map(({ out }) => out).sort()).toEqual([-1, 1])
+	const north = {
+		...east,
+		points: east.points.map((at): Vec3 => [at[0], at[2], at[1]]),
+	}
+	expect(
+		SPRAWL_LAYOUT.layout({
+			town: { ...large, famed: "mountain" },
+			ground: slope,
+			roads: [north],
+		}).form,
+	).not.toBe("mountain")
 })
 
 it("brings water to some cities on arches that end outside them", () => {

@@ -2,15 +2,18 @@ import { VEC3 } from "@/model/shared/math/vec3"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { BLOCKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks"
+import { CANALS } from "@/ui/genesis/renderer/settlement-sprawl/layout/canals"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import { COUNTRY } from "@/ui/genesis/renderer/settlement-sprawl/layout/country"
 import { ENTRIES } from "@/ui/genesis/renderer/settlement-sprawl/layout/entries"
 import type { Entry } from "@/ui/genesis/renderer/settlement-sprawl/layout/entries/types"
 import { FORM } from "@/ui/genesis/renderer/settlement-sprawl/layout/form"
+import type { Form } from "@/ui/genesis/renderer/settlement-sprawl/layout/form/types"
 import { HILL } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill"
 import { LANDMARKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/landmarks"
 import { LANES } from "@/ui/genesis/renderer/settlement-sprawl/layout/lanes"
 import { MONUMENTS } from "@/ui/genesis/renderer/settlement-sprawl/layout/monuments"
+import { MOUNTAIN } from "@/ui/genesis/renderer/settlement-sprawl/layout/mountain"
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import { SITE } from "@/ui/genesis/renderer/settlement-sprawl/layout/site"
@@ -137,7 +140,7 @@ function enclose({ plan, run, entries }: RunEntriesParams): void {
 	const spare = run.closed
 		? SOUTH
 		: run.rays[Math.floor(run.rays.length * (0.35 + 0.3 * roll()))]
-	const turn = form.kind === "grid" ? form.turn : null
+	const turn = FORM.turnOf(form)
 	const sideways =
 		turn === null
 			? []
@@ -524,7 +527,7 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 			site,
 			radius,
 			pulls,
-			turn: form.kind === "grid" ? form.turn : null,
+			turn: FORM.turnOf(form),
 			roll,
 		})
 		shared.quarters.push(outline)
@@ -568,20 +571,35 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 		plan.market = plan.hill.foot
 		plan.barriers.push(...HILL.barriers(plan.hill))
 	}
-	if (form.kind === "grid") {
-		plan.lattice = LANES.lattice({ plan, turn: form.turn })
-		LANES.pave(plan)
+	if (form.kind === "mountain") {
+		plan.hill = MOUNTAIN.raise({ plan, lean: form.lean })
+		if (!plan.hill) return null
+		plan.market = plan.hill.foot
+		plan.barriers.push(...HILL.barriers(plan.hill))
 	}
+	const turn = FORM.turnOf(form)
+	if (turn !== null) plan.lattice = LANES.lattice({ plan, turn })
 	const bridge = surround({ plan, toward: far && far.site.centre })
+	// After the jetties, which make way for the mouths of canals.
+	LANES.pave(plan)
+	if (form.kind === "canal" && turn === null && !CANALS.ring(plan)) return null
 	if (far) {
 		if (!bridge) return null
 		settleFar({ plan: far, landing: bridge.to })
 	}
-	if (town.walled && town.population >= wallStyle.innerFrom && !plan.hill)
+	if (
+		town.walled &&
+		town.population >= wallStyle.innerFrom &&
+		!plan.hill &&
+		// Their canals were the older town's moat.
+		form.kind !== "canal"
+	)
 		addInnerWall(plan)
 	HILL.shade(plan)
 	addNameplate(plan)
-	BLOCKS.fill({ plan, yards: LANDMARKS.build(plan) })
+	const yards = LANDMARKS.build(plan)
+	CANALS.span(plan)
+	BLOCKS.fill({ plan, yards })
 	MONUMENTS.build(plan)
 	for (const path of plan.roads) BLOCKS.ribbon({ plan, path })
 	COUNTRY.settle(plan)
@@ -616,18 +634,23 @@ const size = (town: TownSite): number =>
 /** Lays out one town in the shape that its land or its builders gave it: streets from its gates to a market and church, rows of houses between them, and a wall or a waterfront around. The same town always gets the same plan. */
 function layout({ town, ground, roads }: LayoutParams): TownLayout {
 	const { pointAt } = frameOf(town)
-	const form = FORM.choose({
-		town,
-		dry: ground.dry,
-		probe: (point) => ground.heightAt(pointAt(point)),
-		radius: size(town),
-	})
-	const params = { town, ground, roads }
-	const drafted =
-		draft({ ...params, form }) ?? draft({ ...params, form: { kind: "round" } })
-	if (!drafted) throw new Error("A round town can always be planned")
-	return finish({ ...drafted, ground, form: drafted.plan.form.kind })
+	const refused = new Set<Form["kind"]>()
+	for (;;) {
+		const form = FORM.choose({
+			town,
+			dry: ground.dry,
+			probe: (point) => ground.heightAt(pointAt(point)),
+			radius: size(town),
+			refused,
+		})
+		const drafted = draft({ town, ground, roads, form })
+		if (drafted) return finish({ ...drafted, ground, form: form.kind })
+		if (form.kind === "round")
+			throw new Error("A round town can always be planned")
+		refused.add(form.kind)
+	}
 }
+
 /** Sets a plan down on the ground. */
 function finish({
 	plan,

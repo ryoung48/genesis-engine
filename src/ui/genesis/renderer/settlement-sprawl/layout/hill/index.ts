@@ -1,8 +1,10 @@
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import type {
 	AroundParams,
+	CitadelParams,
 	Hill,
 	ShapeParams,
+	SlopeParams,
 	Terrace,
 	TerraceParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/hill/types"
@@ -51,21 +53,23 @@ function terrace({ roll, sides, ...shape }: TerraceParams): Terrace {
 	return { ...shape, rim: [rim[sides - 1], ...rim] }
 }
 
+function citadel({ plan, middle, across }: CitadelParams): Terrace {
+	return terrace({
+		middle,
+		across,
+		up: 0.6 * across,
+		rise: 0.72,
+		sides: CITADEL_SIDES,
+		roll: plan.roll,
+	})
+}
+
 /** Shapes a hill on one spot: a citadel, on a lower step where the town has room for one. */
 function shape({ plan, middle: [x, y], stepped }: ShapeParams): Hill {
 	const { radius, roll } = plan
 	const across = Math.min(2.4, Math.max(1.3, 0.35 * radius))
-	const citadel = (middle: TownPoint) =>
-		terrace({
-			middle,
-			across,
-			up: 0.6 * across,
-			rise: 0.72,
-			sides: CITADEL_SIDES,
-			roll,
-		})
 	if (!stepped) {
-		const top = citadel([x, y])
+		const top = citadel({ plan, middle: [x, y], across })
 		return {
 			terraces: [top],
 			foot: [x, top.middle[1] - top.up - top.rise - 0.62],
@@ -82,10 +86,14 @@ function shape({ plan, middle: [x, y], stepped }: ShapeParams): Hill {
 	return {
 		terraces: [
 			step,
-			citadel([
-				x + 0.16 * radius * (roll() - 0.5),
-				step.middle[1] + step.up - 0.6 * across - 0.45,
-			]),
+			citadel({
+				plan,
+				middle: [
+					x + 0.16 * radius * (roll() - 0.5),
+					step.middle[1] + step.up - 0.6 * across - 0.45,
+				],
+				across,
+			}),
 		],
 		foot: [x, step.middle[1] - step.up - step.rise - 0.72],
 	}
@@ -121,31 +129,33 @@ function brow({ rim, middle }: Terrace): TownPath {
 		.sort((a, b) => a[0] - b[0])
 }
 
-/** Draws the slopes with strokes that run down them, and the edge where no wall stands on it. */
+/** Shades the drop below an edge with strokes that run down it. */
+function slope({ plan, edge, middle, across, rise }: SlopeParams): void {
+	const { roll } = plan
+	const total = PLANE.length(edge)
+	const strokes = Math.max(1, Math.round(total / STROKE))
+	for (let stroke = 0; stroke <= strokes; stroke++) {
+		const from = PLANE.pointAt({
+			path: edge,
+			length: (total * (stroke + 0.3 * (roll() - 0.5))) / strokes,
+		})
+		const lean = (from[0] - middle[0]) / across
+		// Slopes run out toward the sides.
+		const drop =
+			rise * (0.62 + 0.38 * roll()) * (1 - 0.55 * Math.abs(lean) ** 3)
+		plan.ways.push({
+			kind: "slope",
+			path: [from, [from[0] + lean * SPREAD * across * drop, from[1] - drop]],
+			outlying: false,
+		})
+	}
+}
+
+/** Shades the slopes of a hill, and draws the edge where no wall stands on it. */
 function shade(plan: Plan): void {
-	const { hill, roll, town } = plan
+	const { hill, town } = plan
 	hill?.terraces.forEach((step, k) => {
-		const near = brow(step)
-		const total = PLANE.length(near)
-		const strokes = Math.round(total / STROKE)
-		for (let stroke = 0; stroke <= strokes; stroke++) {
-			const from = PLANE.pointAt({
-				path: near,
-				length: (total * (stroke + 0.3 * (roll() - 0.5))) / strokes,
-			})
-			const lean = (from[0] - step.middle[0]) / step.across
-			// Slopes run out toward the sides.
-			const drop =
-				step.rise * (0.62 + 0.38 * roll()) * (1 - 0.55 * Math.abs(lean) ** 3)
-			plan.ways.push({
-				kind: "slope",
-				path: [
-					from,
-					[from[0] + lean * SPREAD * step.across * drop, from[1] - drop],
-				],
-				outlying: false,
-			})
-		}
+		slope({ plan, edge: brow(step), ...step })
 		if (!town.walled || k < hill.terraces.length - 1)
 			plan.ways.push({ kind: "slope", path: step.rim, outlying: false })
 	})
@@ -186,4 +196,4 @@ function around({ hill, from }: AroundParams): TownPath {
 	return [from, ...corners, hill.foot]
 }
 
-export const HILL = { raise, shade, barriers, around }
+export const HILL = { raise, citadel, shade, slope, barriers, around }
