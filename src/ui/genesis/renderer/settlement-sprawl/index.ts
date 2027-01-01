@@ -11,6 +11,7 @@ import {
 } from "@/ui/genesis/renderer/map-projection"
 import { SPRAWL_BARGES } from "@/ui/genesis/renderer/settlement-sprawl/barges"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
+import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
@@ -302,7 +303,15 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					apart({ from: other.at, to: at }) >
 					ELBOW_ROOM * style.house * (size + other.size),
 			)
-		for (const house of layout.houses)
+		const built =
+			era === "modern"
+				? SPRAWL_DOWNTOWN.raise({
+						houses: layout.houses,
+						heart: layout.heart,
+						population: town.population,
+					})
+				: layout.houses
+		for (const house of built)
 			if (
 				clear(house) &&
 				roomy(house) &&

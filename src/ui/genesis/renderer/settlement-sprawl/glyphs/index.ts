@@ -2,6 +2,7 @@ import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
 import { BARGE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/barges"
+import { DOWNTOWN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import type {
 	Era,
@@ -101,6 +102,12 @@ function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
 const SHARED = {
 	...harbourOf("gabled"),
 	...MONUMENTS,
+	...(Object.fromEntries(
+		Object.entries(DOWNTOWN_GLYPHS.glyphs).map(([kind, glyph]) => [
+			kind,
+			finer(glyph),
+		]),
+	) as typeof DOWNTOWN_GLYPHS.glyphs),
 	arena: arenaOf("gabled"),
 	...(Object.fromEntries(
 		GABLED_KINDS.map((kind) => {

@@ -45,6 +45,8 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   mark with chimneys or tower blocks behind it (`settlement-icons/eras`). The sea
   routes carry galleys, steamers or container ships in those eras
   (`merchant-ships/glyphs/eras`); river barges are the same in every era.
+- **Downtown** (`SPRAWL_DOWNTOWN`): in the modern era the houses nearest the
+  middle of a city give way to skyscrapers, more for a larger city, up to 40.
 - **Walls** (`uiParchment.walls`): towns of 12,000 people and capitals of 5,000
   have them, until the world's leaders reach tech level 5.4. The mark gains a
   low wall, and the houses a ring of wall with towers and gates. A ring that

@@ -1,6 +1,7 @@
 import { expect, it } from "vitest"
 import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
+import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
@@ -325,4 +326,26 @@ it("builds by the era of the world's tech level", () => {
 	])
 	expect(ERA_GLYPHS.builtAs({ era: "ancient", kind: "windmill" })).toBe("gable")
 	expect(ERA_GLYPHS.drawings.traditional).toEqual({})
+})
+
+it("raises more skyscrapers at the heart of a larger city", () => {
+	const towers = (population: number) => {
+		const layout = SPRAWL_LAYOUT.layout({
+			town: { ...town, population },
+			ground: { dry: true, heightAt: () => 0 },
+			roads: [],
+		})
+		const built = SPRAWL_DOWNTOWN.raise({
+			houses: layout.houses,
+			heart: layout.heart,
+			population,
+		})
+		expect(built).toHaveLength(layout.houses.length)
+		return built.filter(({ kind }) =>
+			["setback", "slanted", "needle"].includes(kind),
+		).length
+	}
+	expect(towers(10_000)).toBe(0)
+	expect(towers(200_000)).toBeGreaterThan(0)
+	expect(towers(5_000_000)).toBeGreaterThan(towers(200_000))
 })
