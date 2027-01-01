@@ -25,7 +25,7 @@ import {
 } from "@/ui/genesis/renderer/nation-script-overlay"
 import { SETTLEMENT_SCRIPT } from "@/ui/genesis/renderer/settlement-script-overlay"
 import {
-	syncRoadLines,
+	syncRouteLines,
 	TRADE_ROUTE_DETAIL_LAYER,
 } from "@/ui/genesis/renderer/trade-route-overlay"
 import type { LabelShift } from "@/ui/genesis/renderer/types"
@@ -176,7 +176,7 @@ export function createExportController(
 			width,
 			height,
 		}
-		syncRoadLines({
+		syncRouteLines({
 			materials: ctx.mapInfrastructureMaterials,
 			camera,
 			height,

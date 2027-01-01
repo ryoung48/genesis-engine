@@ -56,6 +56,9 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   no network, so each town is linked to its neighbours over the easiest ground,
   and links that save little are dropped. Roads run from gate to gate, and those
   that cross water close together share a bridge.
+- **Sea routes** (`syncRouteLines`): their dashes halve in length as the view
+  comes closer, down to about those of the roads. Once houses show, the lines
+  are also as thin as roads.
 - **Water** (`layout/site`, `layout/waterfront`): a town keeps to the bank with
   the most room and swells inland to make up its ground. Its wall ends in tall
   towers at the water, and the side between them is a quay. Narrow water gets a

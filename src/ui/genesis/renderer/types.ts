@@ -762,7 +762,7 @@ export interface LetterParams {
 	group: THREE.Group | null
 	parchment: boolean
 }
-export interface SyncRoadLinesParams {
+export interface SyncRouteLinesParams {
 	materials: readonly LineMaterial[]
 	camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
 	/** Height of the view, in pixels. */

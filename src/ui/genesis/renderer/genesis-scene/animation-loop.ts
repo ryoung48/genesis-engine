@@ -25,7 +25,7 @@ import {
 } from "@/ui/genesis/renderer/solar-terminator"
 import { TRADE_FLOW_OVERLAY } from "@/ui/genesis/renderer/trade-flow-overlay"
 import {
-	syncRoadLines,
+	syncRouteLines,
 	syncTradeRouteDetail,
 } from "@/ui/genesis/renderer/trade-route-overlay"
 import type {
@@ -37,9 +37,6 @@ import { cameraPixel } from "@/ui/genesis/renderer/world-per-pixel"
 // Past this the river's own width on the ground takes over
 const MAX_RIVER_PIXEL_SCALE = 2
 const LABEL_CULLING_ENABLED = true
-const MAP_DASH_DENSE_ZOOM = 20
-const GLOBE_DASH_DENSE_DISTANCE = 1.1
-const DENSE_DASH_SCALE = 2
 const SOLAR_SYSTEM_CAMERA_SETTLE_FRACTION = 1e-4
 
 function processSettlementScriptTextures(ctx: GenesisContext): boolean {
@@ -205,8 +202,6 @@ export function createAnimationLoopController(
 					const zoomScale = Math.sqrt(ctx.mapCamera.zoom)
 					for (const mat of ctx.mapInfrastructureMaterials) {
 						mat.linewidth = mat.userData.baseWidth * zoomScale
-						mat.dashScale =
-							ctx.mapCamera.zoom >= MAP_DASH_DENSE_ZOOM ? DENSE_DASH_SCALE : 1
 					}
 				}
 				if (ctx.mapRivers)
@@ -240,7 +235,7 @@ export function createAnimationLoopController(
 						labels: ctx.mapSettlementLabels,
 					}) || keepAnimating
 				syncTradeRouteDetail(ctx.mapCamera)
-				syncRoadLines({
+				syncRouteLines({
 					materials: ctx.mapInfrastructureMaterials,
 					camera: ctx.mapCamera,
 					height: ctx.canvas.clientHeight,
@@ -277,8 +272,6 @@ export function createAnimationLoopController(
 				const zoomScale = 3 / dist
 				for (const mat of ctx.globeInfrastructureMaterials) {
 					mat.linewidth = mat.userData.baseWidth * zoomScale
-					mat.dashScale =
-						dist <= GLOBE_DASH_DENSE_DISTANCE ? DENSE_DASH_SCALE : 1
 				}
 			}
 			if (ctx.globeControlsInteracting || ctx.globeControlActivityFrames > 0) {
@@ -349,7 +342,7 @@ export function createAnimationLoopController(
 					: SOLAR_TERMINATOR_RADIUS,
 			)
 			syncTradeRouteDetail(ctx.camera)
-			syncRoadLines({
+			syncRouteLines({
 				materials: ctx.globeInfrastructureMaterials,
 				camera: ctx.camera,
 				height: ctx.canvas.clientHeight,

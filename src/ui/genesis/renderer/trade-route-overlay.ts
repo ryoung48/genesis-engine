@@ -6,7 +6,7 @@ import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import { uiParchment } from "@/ui/components/tokens"
 import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
 import type {
-	SyncRoadLinesParams,
+	SyncRouteLinesParams,
 	TradeRouteDetailBuildParams,
 	TradeRoutePositionRequest,
 	TradeRoutePositionSet,
@@ -193,21 +193,48 @@ export function buildTradeRouteLines(
 	return { group, materials }
 }
 
-/** Hides the drawn roads once towns spread into houses, whose own roads follow the same way into the gates. */
-export function syncRoadLines({
+const SEA_DASH_PERIOD =
+	SEA_ROUTE_DASH_STYLE.dashSize + SEA_ROUTE_DASH_STYLE.gapSize
+/** Screen length of one dash and gap of a sea route, which it keeps near by halving as the view comes closer. */
+const SEA_DASH_PX = 14
+/** Length of one dash and gap on the roads around towns, and the width of a sea route beside them, in house widths. */
+const ROAD_DASH = 0.95
+const SEA_WIDTH = 0.1
+const SEA_LEAST_PX = 1.6
+
+/** Nearest whole number of halvings, so that dashes split in place and do not slide along the route. */
+const halvings = (times: number): number =>
+	2 ** Math.max(0, Math.round(Math.log2(times)))
+
+/** Shortens the dashes of sea routes as the view comes closer, down to those of roads. Once towns spread into houses, whose own roads follow the same way into the gates, hides the drawn roads and thins the sea routes to match. */
+export function syncRouteLines({
 	materials,
 	camera,
 	height,
 	townsSpread,
-}: SyncRoadLinesParams): void {
+}: SyncRouteLinesParams): void {
 	const units =
 		camera instanceof THREE.OrthographicCamera ? MAP_UNITS_PER_RADIAN : 1
-	const housePx =
-		(uiParchment.sprawl.house * units) / cameraPixel({ camera, height })
-	const replaced = townsSpread && housePx > uiParchment.sprawl.appearPx
-	for (const material of materials)
-		if (material.userData.routeKind !== TRANSPORT.ROUTE_SEA)
-			material.visible = !replaced
+	const pixel = cameraPixel({ camera, height })
+	const house = uiParchment.sprawl.house * units
+	const housePx = house / pixel
+	const spread = townsSpread && housePx > uiParchment.sprawl.appearPx
+	const dashScale = Math.min(
+		halvings(SEA_DASH_PERIOD / (SEA_DASH_PX * pixel)),
+		halvings(SEA_DASH_PERIOD / (ROAD_DASH * house)),
+	)
+	for (const material of materials) {
+		if (material.userData.routeKind !== TRANSPORT.ROUTE_SEA) {
+			material.visible = !spread
+			continue
+		}
+		material.dashScale = dashScale
+		if (spread)
+			material.linewidth = Math.min(
+				material.linewidth,
+				Math.max(SEA_LEAST_PX, SEA_WIDTH * housePx),
+			)
+	}
 }
 
 export function syncTradeRouteDetail(
