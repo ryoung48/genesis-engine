@@ -184,6 +184,7 @@ export function createGenesisScene(
 	const settlementsController = createSettlementsController(context, {
 		requestRender: () => requestRender(),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
+		rebuildMerchantShips: () => infrastructureController.rebuildShips(),
 	})
 	const {
 		rebuildSettlementOverlay,
