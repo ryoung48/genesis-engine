@@ -115,12 +115,16 @@ function* arrange({
 					: (regionSpacing * EXTRA_COPY_SPACINGS) / clear
 			if (sites.group[i] === 0) return crowd
 			const room = sites.infill[i]
-				? Math.min(crowd, regionSpacing * style.infillSizeRegions)
+				? Math.min(
+						crowd,
+						regionSpacing * style.infillSizeRegions[sites.infill[i] - 1],
+					)
 				: crowd
 			// A clump waits until it fits on its side of the coast.
 			const reach = CLUMP_REACH * widthOf(i)
 			return Math.min(room, (sites.seaDistance[i] * regionSpacing) / reach)
 		}),
+		once: sites.infill.map((wave) => (wave ? 1 : 0)),
 		largest: LARGEST_SIZE,
 		smallest: regionSpacing * SMALLEST_REGION_SPACINGS,
 	})

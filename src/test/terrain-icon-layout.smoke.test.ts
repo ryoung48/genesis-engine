@@ -31,6 +31,7 @@ describe("terrain icon layout", () => {
 		spacing,
 		order: Int32Array.from({ length: COUNT }, (_, i) => i),
 		largestConsidered: new Float32Array(COUNT).fill(LARGEST),
+		once: new Uint8Array(COUNT),
 		largest: LARGEST,
 		smallest: SMALLEST,
 		rank: new Uint8Array(COUNT),
@@ -61,6 +62,7 @@ describe("terrain icon layout", () => {
 			spacing: new Float32Array([1, 1]),
 			order: Int32Array.from([0, 1]),
 			largestConsidered: new Float32Array([LARGEST, LARGEST]),
+			once: new Uint8Array(2),
 			largest: LARGEST,
 			smallest: SMALLEST,
 		}

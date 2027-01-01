@@ -731,7 +731,7 @@ function build({ world, observed }: TerrainIconSource): TerrainIconSites {
 			spacingPx.push(spacingFor({ kind: plant, cover, group: plants }) * size)
 			xyz.push(...point.xyz)
 			elevation.push(point.elevation)
-			infill.push(1)
+			infill.push(copy < uiTerrainIcons.infillFirst ? 1 : 2)
 		}
 	}
 	return {

@@ -8,6 +8,8 @@ export interface IconLayoutParams {
 	rank: Uint8Array
 	/** Largest size at which each icon is tried; above it the icon stays hidden. */
 	largestConsidered: Float32Array
+	/** 1 for an icon that is tried at one size only, which is cheaper than trying again at every smaller one. */
+	once: Uint8Array
 	largest: number
 	smallest: number
 }

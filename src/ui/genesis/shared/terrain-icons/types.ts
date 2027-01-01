@@ -48,7 +48,7 @@ export interface TerrainIconSites {
 	id: Int32Array
 	/** Which of its region's icons this is; 0 is the first. */
 	copy: Uint8Array
-	/** 1 for the extra groves that show only up close. */
+	/** 0 for ordinary icons; 1 and 2 for the first and later extra groves, which show only up close. */
 	infill: Uint8Array
 	kind: Uint8Array
 	/** Index into the plant groups; 0 for relief. */
