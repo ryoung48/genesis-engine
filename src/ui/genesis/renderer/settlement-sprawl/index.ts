@@ -11,6 +11,7 @@ import {
 } from "@/ui/genesis/renderer/map-projection"
 import { SPRAWL_BARGES } from "@/ui/genesis/renderer/settlement-sprawl/barges"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
+import { CAMPS } from "@/ui/genesis/renderer/settlement-sprawl/camps"
 import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { FAMOUS } from "@/ui/genesis/renderer/settlement-sprawl/famous"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
@@ -51,6 +52,7 @@ import type {
 	WithinParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import { WAYMARKS } from "@/ui/genesis/renderer/settlement-sprawl/waymarks"
+import type { Waymark } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
 import { WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/wonders"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/terrain-geometry"
 import type { SprawlClearing } from "@/ui/genesis/renderer/town-clearings/types"
@@ -162,10 +164,13 @@ function townsOf({
 
 /** Lays out the towns and roads of a view one tile of ground at a time. */
 function builder(params: SprawlBuilderParams): SprawlBuilder {
-	const { view, ground } = params
+	const { view, ground, status } = params
 	const era = ERA_GLYPHS.of(params)
 	const plain = townsOf(params)
 	const { roads, waymarks, layouts } = knownGround({ ground, towns: plain })
+	const camps = status
+		? CAMPS.find({ ground, status, waymarks })
+		: new Map<string, Waymark[]>()
 	const survey = SPRAWL_GROUND.surveyor(ground)
 	const coast = SPRAWL_GROUND.surveyor({ ...ground, rivers: null })
 	const riversNear = SPRAWL_GROUND.rivers(ground)
@@ -385,13 +390,17 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 	function addWaymark({ waymark, sprawl }: AddWaymarkParams) {
 		const { at, town } = waymark
 		const around = { at, reach: WAYMARKS.farthest }
-		const look = styles.get(town)!
+		// Camps belong to no town, and look the same under every style.
+		const look = styles.get(town) ?? "gabled"
 		const settled = WAYMARKS.settle({
 			waymark,
 			pole: poleOf(projection),
 			stretch: stretchAt({ projection, at }),
 			style: look,
-			ground: survey(around),
+			ground:
+				waymark.theme === "camp" && status
+					? CAMPS.fence({ ground, status, open: survey(around) })
+					: survey(around),
 			roads: roads.near(around),
 			towns: ranksNear({ at, reach: WIDEST_TOWN + WAYMARKS.farthest })
 				.filter(
@@ -432,7 +441,10 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 			clearings: [],
 		}
 		for (const rank of tiles.get(tile) ?? []) addTown({ rank, sprawl })
-		for (const waymark of waymarks.get(tile) ?? [])
+		for (const waymark of [
+			...(waymarks.get(tile) ?? []),
+			...(camps.get(tile) ?? []),
+		])
 			addWaymark({ waymark, sprawl })
 		for (const stretch of roads.stretches.get(tile) ?? []) {
 			const { points, id } = stretch.road
@@ -478,6 +490,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				...tiles.keys(),
 				...roads.stretches.keys(),
 				...waymarks.keys(),
+				...camps.keys(),
 			]),
 		],
 		build,
@@ -523,6 +536,7 @@ function inView({ centre, object, camera, flat }: InViewParams): boolean {
 function add({
 	group,
 	view,
+	status,
 	renderer,
 	ground,
 	techLevel,
@@ -543,7 +557,7 @@ function add({
 		material.uniforms.housePx.value = housePx
 		if (!close) return
 		if (!source) {
-			source = builder({ group, view, techLevel, ground: ground() })
+			source = builder({ group, view, status, techLevel, ground: ground() })
 			for (const tile of source.tiles)
 				waiting.set(
 					tile,

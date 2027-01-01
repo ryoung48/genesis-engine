@@ -29,6 +29,8 @@ export interface AddSprawlParams {
 	/** The settlement markers, already drawn as towns. */
 	group: THREE.Group
 	view: SprawlView
+	/** What holds each province, as `PROVINCE_STATUS` codes, or null where nothing is known. */
+	status: Uint8Array | null
 	renderer: THREE.WebGLRenderer
 	/** Read when the houses are first built, which is later than this call. */
 	ground: () => SprawlGround
@@ -93,6 +95,7 @@ export interface SprawlBuilderParams {
 	view: SprawlView
 	techLevel: number
 	ground: SprawlGround
+	status: Uint8Array | null
 }
 
 export interface SprawlBuilder {

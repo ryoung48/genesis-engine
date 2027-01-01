@@ -432,6 +432,7 @@ export interface GenesisScene {
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
 		styles: readonly SettlementStyle[],
+		status: Uint8Array | null,
 	): void
 	setEu4SettlementsVisible(visible: boolean): void
 	setInfrastructure(edges: SerializedNetwork | null): void
@@ -697,6 +698,8 @@ export interface SetTerrainIconsParams {
 	visible: boolean
 }
 export interface SetSettlementsParams {
+	/** What holds each province, as `PROVINCE_STATUS` codes. */
+	status: Uint8Array | null
 	/** Architecture by province. */
 	styles: readonly SettlementStyle[]
 	capitalProvinces: ReadonlySet<number>

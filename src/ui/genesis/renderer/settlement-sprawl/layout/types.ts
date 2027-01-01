@@ -90,6 +90,29 @@ export type WaymarkKind =
 	| "chorten"
 	| "shipStones"
 	| "greatStatue"
+	| CampKind
+
+/** What tribal camps are made of. */
+export type CampKind =
+	| "campfire"
+	| "hideRack"
+	| "blackTent"
+	| "felt"
+	| "tipi"
+	| "wigwam"
+	| "roundHut"
+	| "leafHut"
+	| "palm"
+	| "stoneShelter"
+	| "reedHouse"
+	| "reeds"
+	| "snowHouse"
+	| "sledge"
+	| "horse"
+	| "camel"
+	| "cattle"
+	| "goat"
+	| "reindeer"
 
 /** One-of-a-kind sights, of which a world has one each at most. */
 export type WonderKind =

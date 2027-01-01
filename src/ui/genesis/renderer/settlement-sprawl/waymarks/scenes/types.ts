@@ -1,6 +1,9 @@
 import type { TownPath } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type { PlannedHouse } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
-import type { WaymarkTheme } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
+import type {
+	CampLand,
+	WaymarkTheme,
+} from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 type Prop = Pick<PlannedHouse, "foot" | "kind" | "size">
@@ -31,6 +34,8 @@ export interface SceneSketch extends Pick<Scene, "width" | "height"> {
 export interface ChoiceParams {
 	theme: WaymarkTheme
 	style: SettlementStyle
+	/** [JUSTIFICATION] Only camps are built after the land they stand on. */
+	land?: CampLand
 }
 
 export interface SceneParams extends ChoiceParams {

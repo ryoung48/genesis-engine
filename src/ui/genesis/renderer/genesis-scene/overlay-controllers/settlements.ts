@@ -25,6 +25,7 @@ interface DrawTownsParams {
 	group: THREE.Group
 	view: SprawlView
 	styles: readonly SettlementStyle[]
+	status: Uint8Array | null
 }
 
 export function createSettlementsController(
@@ -34,6 +35,8 @@ export function createSettlementsController(
 	let routeEndpoints: ReadonlySet<number> = new Set()
 	let capitalProvinces: ReadonlySet<number> = new Set()
 	let eu4Styles: readonly SettlementStyle[] = []
+	let status: Uint8Array | null = null
+	let eu4Status: Uint8Array | null = null
 	let rebuildQueued = false
 	function rebuildSettlementOverlay() {
 		if (rebuildQueued) return
@@ -56,7 +59,7 @@ export function createSettlementsController(
 	})
 
 	/** Draws the markers as towns, with houses to spread into. */
-	function drawTowns({ group, view, styles }: DrawTownsParams) {
+	function drawTowns({ group, view, styles, status }: DrawTownsParams) {
 		const world = ctx.currentWorld
 		const techLevel = TECH_LEVEL.leaderOrDefault({
 			target: world?.params?.targetTechLevel,
@@ -66,6 +69,7 @@ export function createSettlementsController(
 		SETTLEMENT_SPRAWL.add({
 			group,
 			view,
+			status,
 			renderer: ctx.renderer,
 			ground: () => ({
 				world,
@@ -111,8 +115,13 @@ export function createSettlementsController(
 		})
 		if (ctx.parchmentVisible) {
 			const styles = ctx.settlementStyles
-			drawTowns({ group: ctx.globeSettlements, view: globeView(), styles })
-			drawTowns({ group: ctx.mapSettlements, view: mapView(), styles })
+			drawTowns({
+				group: ctx.globeSettlements,
+				view: globeView(),
+				styles,
+				status,
+			})
+			drawTowns({ group: ctx.mapSettlements, view: mapView(), styles, status })
 		}
 		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
 		if (ctx.mapSettlements) {
@@ -161,11 +170,13 @@ export function createSettlementsController(
 				group: ctx.globeEu4Settlements,
 				view: globeView(),
 				styles: eu4Styles,
+				status: eu4Status,
 			})
 			drawTowns({
 				group: ctx.mapEu4Settlements,
 				view: mapView(),
 				styles: eu4Styles,
+				status: eu4Status,
 			})
 		}
 		if (ctx.globeEu4Settlements) ctx.globeGroup.add(ctx.globeEu4Settlements)
@@ -181,6 +192,7 @@ export function createSettlementsController(
 		routeEndpoints = params.routeEndpoints
 		capitalProvinces = params.capitalProvinces
 		const { styles } = params
+		status = params.status
 		const restyled =
 			styles.length !== ctx.settlementStyles.length ||
 			styles.some((style, province) => style !== ctx.settlementStyles[province])
@@ -226,6 +238,7 @@ export function createSettlementsController(
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
 		provinceStyles: readonly SettlementStyle[],
+		provinceStatus: Uint8Array | null,
 	) {
 		ctx.eu4SettlementLats = lats
 		ctx.eu4SettlementLons = lons
@@ -234,6 +247,7 @@ export function createSettlementsController(
 		ctx.eu4CapitalProvinceIds = capitalProvinceIds
 		ctx.eu4SettlementIndices = indices
 		eu4Styles = provinceStyles
+		eu4Status = provinceStatus
 		rebuildEu4SettlementOverlay()
 	}
 
