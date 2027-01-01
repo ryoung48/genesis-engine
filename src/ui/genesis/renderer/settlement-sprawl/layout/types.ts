@@ -26,6 +26,8 @@ export type HarbourKind =
 	/** A ship lies out in the harbour, a skiff beside a jetty. */
 	| "ship"
 	| "skiff"
+	/** Afloat on a river outside the town. */
+	| "barge"
 
 /** What stands alone in the country between the towns. */
 export type WaymarkKind =

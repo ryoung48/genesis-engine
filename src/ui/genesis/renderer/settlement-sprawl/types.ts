@@ -2,6 +2,7 @@ import type * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
 import type { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type {
 	House,
@@ -53,8 +54,11 @@ export interface PlacedWay {
 	craft: WayCraft
 }
 
+type PlacedBarge = PlacedHouse & Barge
+
 export interface PlacedSprawl {
 	houses: PlacedHouse[]
+	barges: PlacedBarge[]
 	ways: PlacedWay[]
 	/** Ground around what stands apart from any town. */
 	clearings: SprawlClearing[]

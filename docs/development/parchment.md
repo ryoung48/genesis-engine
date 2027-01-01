@@ -124,6 +124,11 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   room, so more appear as the view comes closer. They keep clear of the coast
   and are left out where they would touch a town. The imported Earth has no sea
   routes, so it has no ships. They look the same at every tech level.
+- **River barges** (`SPRAWL_BARGES`): each city (`cityFrom`) may have one barge on
+  a river just outside it, drawn in the city's own style (`glyphs/barges`). It
+  goes where the water holds its whole hull, clear of towns, roads, bridges and
+  other barges, and its bow points downstream. A city without such water has
+  none. Sizes and distances are in `uiParchment.sprawl.barges`.
 - **Drawing** (`SPRAWL_MARKS`): houses, towers, walls, roads and bridges are
   flat pieces in one instanced mesh for each tile of ground, sorted from the top
   of the view down. A near wall shows its outer face, a far one its inner face.
