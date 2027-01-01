@@ -136,6 +136,7 @@ export function createGenesisScene(
 	const terrainIconsController = createTerrainIconsController(context, {
 		setCoastWavesVisible: (visible) => setCoastWavesVisible(visible),
 		updateOverlayVisibility: () => updateOverlayVisibility(),
+		requestRender: () => requestRender(),
 	})
 	const { setTerrainIcons } = terrainIconsController
 

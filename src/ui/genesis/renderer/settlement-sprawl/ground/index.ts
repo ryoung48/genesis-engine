@@ -59,15 +59,6 @@ function waterOf({ world, rivers }: SprawlGround): Map<string, WaterStretch[]> {
 	return cells
 }
 
-/** Positive where three directions follow one another anticlockwise. */
-function volume([a, b, c]: readonly [Vec3, Vec3, Vec3]): number {
-	return (
-		(a[1] * b[2] - a[2] * b[1]) * c[0] +
-		(a[2] * b[0] - a[0] * b[2]) * c[1] +
-		(a[0] * b[1] - a[1] * b[0]) * c[2]
-	)
-}
-
 /** Runs for every spot a town asks about, so it makes no arrays. */
 function distanceToStretch({ at, stretch }: StretchDistanceParams): number {
 	const { from, to } = stretch
@@ -158,41 +149,58 @@ function surveyor(ground: SprawlGround): Surveyor {
 	}
 
 	/** Corners of a region as the map draws it, which are the middles of the triangles around it. Each lies between a neighbour and the one before. */
-	const outlines = new Map<number, Vec3[]>()
-	function outlineOf(region: number): Vec3[] {
+	const outlines = new Map<number, Float64Array>()
+	function outlineOf(region: number): Float64Array {
 		const known = outlines.get(region)
 		if (known) return known
-		const around = [
-			...adjList.subarray(adjOffset[region], adjOffset[region + 1]),
-		]
-		const corners = around.map((near, i) => {
-			const last = around.at(i - 1)!
-			return ([0, 1, 2] as const).map(
-				(axis) =>
+		const first = adjOffset[region]
+		const count = adjOffset[region + 1] - first
+		const corners = new Float64Array(3 * count)
+		for (let i = 0; i < count; i++) {
+			const near = adjList[first + i]
+			const last = adjList[first + ((i + count - 1) % count)]
+			for (let axis = 0; axis < 3; axis++)
+				corners[3 * i + axis] =
 					r_xyz[3 * region + axis] +
 					r_xyz[3 * near + axis] +
-					r_xyz[3 * last + axis],
-			) as Vec3
-		})
+					r_xyz[3 * last + axis]
+		}
 		outlines.set(region, corners)
 		return corners
 	}
 
-	/** Whether a spot is on the fan of triangles that the map draws for a region. */
+	/** Whether a spot is on the fan of triangles that the map draws for a region. Runs for every spot a town asks about, so it makes no arrays. */
 	function drawnOn({ region, at }: DrawnParams): boolean {
 		const corners = outlineOf(region)
-		const middle: Vec3 = [
-			r_xyz[3 * region],
-			r_xyz[3 * region + 1],
-			r_xyz[3 * region + 2],
-		]
-		return corners.some((from, i) => {
-			const to = corners[(i + 1) % corners.length]
-			const a = volume([middle, from, at])
-			const b = volume([from, to, at])
-			const c = volume([to, middle, at])
-			return (a >= 0 && b >= 0 && c >= 0) || (a <= 0 && b <= 0 && c <= 0)
-		})
+		const mx = r_xyz[3 * region]
+		const my = r_xyz[3 * region + 1]
+		const mz = r_xyz[3 * region + 2]
+		const [x, y, z] = at
+		for (let i = 0; i < corners.length; i += 3) {
+			const j = (i + 3) % corners.length
+			const fx = corners[i]
+			const fy = corners[i + 1]
+			const fz = corners[i + 2]
+			const tx = corners[j]
+			const ty = corners[j + 1]
+			const tz = corners[j + 2]
+			// Each is positive where its three directions follow one another anticlockwise.
+			const a =
+				(my * fz - mz * fy) * x +
+				(mz * fx - mx * fz) * y +
+				(mx * fy - my * fx) * z
+			const b =
+				(fy * tz - fz * ty) * x +
+				(fz * tx - fx * tz) * y +
+				(fx * ty - fy * tx) * z
+			const c =
+				(ty * mz - tz * my) * x +
+				(tz * mx - tx * mz) * y +
+				(tx * my - ty * mx) * z
+			if ((a >= 0 && b >= 0 && c >= 0) || (a <= 0 && b <= 0 && c <= 0))
+				return true
+		}
+		return false
 	}
 
 	/** The region drawn under a spot, which is not always the one whose middle is nearest. */

@@ -111,14 +111,32 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 	const taken = new Map(ALL.map((theme) => [theme, new Uint8Array(numRegions)]))
 	const crowded = new Uint8Array(numRegions)
 	const hemmed = new Uint8Array(numRegions)
+	const visited = new Int32Array(numRegions)
+	const queued = new Int32Array(numRegions)
+	let visit = 0
 
-	function surround({ region, reach, visit }: SurroundParams): void {
-		const middle = pointOf(region)
-		const seen = new Set([region])
-		for (const next of seen) {
-			visit(next)
-			for (let i = adjOffset[next]; i < adjOffset[next + 1]; i++)
-				if (apart(middle, pointOf(adjList[i])) < reach) seen.add(adjList[i])
+	/** Runs for every place taken, over every region around it, so it makes no arrays. */
+	function surround({ region, reach, visit: mark }: SurroundParams): void {
+		const x = r_xyz[3 * region]
+		const y = r_xyz[3 * region + 1]
+		const z = r_xyz[3 * region + 2]
+		const within = reach * reach
+		visit++
+		visited[region] = visit
+		queued[0] = region
+		for (let head = 0, end = 1; head < end; head++) {
+			const next = queued[head]
+			mark(next)
+			for (let i = adjOffset[next]; i < adjOffset[next + 1]; i++) {
+				const other = adjList[i]
+				if (visited[other] === visit) continue
+				const dx = r_xyz[3 * other] - x
+				const dy = r_xyz[3 * other + 1] - y
+				const dz = r_xyz[3 * other + 2] - z
+				if (dx * dx + dy * dy + dz * dz >= within) continue
+				visited[other] = visit
+				queued[end++] = other
+			}
 		}
 	}
 

@@ -103,10 +103,16 @@ export interface SprawlBuilderParams {
 	damage: AddSprawlParams["damage"]
 }
 
+/** A tile being built: `sprawl` fills up as `steps` are taken. */
+export interface SprawlBuild {
+	sprawl: PlacedSprawl
+	steps: Generator<void, void>
+}
+
 export interface SprawlBuilder {
 	/** Every tile that has anything on it. */
 	tiles: string[]
-	build: (tile: string) => PlacedSprawl
+	build: (tile: string) => SprawlBuild
 	place: (spot: Spot) => Place
 	/** The state of war damage on a tile, which changes when it must be rebuilt. */
 	scars: (tile: string) => string
@@ -151,4 +157,19 @@ export interface InViewParams {
 	object: THREE.Object3D
 	camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
 	flat: boolean
+}
+
+export interface FillParams {
+	tile: string
+	sprawl: PlacedSprawl
+}
+
+export interface SprawlJob extends SprawlBuild {
+	tile: string
+	centre: THREE.Vector3
+	/** The damage it is being built with. */
+	scars: string
+	/** What is on screen of it so far, and how many houses that holds. */
+	part: THREE.Mesh | null
+	houses: number
 }

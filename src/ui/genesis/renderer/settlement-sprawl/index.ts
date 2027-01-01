@@ -41,13 +41,16 @@ import type {
 	AddWaymarkParams,
 	ApartParams,
 	CraftParams,
+	FillParams,
 	InViewParams,
 	KnownGround,
 	KnownGroundParams,
 	PlacedSprawl,
 	Projection,
+	SprawlBuild,
 	SprawlBuilder,
 	SprawlBuilderParams,
+	SprawlJob,
 	SprawlTown,
 	StretchParams,
 	WayCraft,
@@ -339,10 +342,15 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 			)
 
 	/** Leaves out what would stand on a larger neighbour's ground. */
-	function addTown({ rank, sprawl }: AddTownParams) {
+	function* addTown({ rank, sprawl }: AddTownParams): Generator<void> {
 		const town = towns[rank]
 		const layout = lay(rank)
-		const bigger = biggerNear(rank).map(lay)
+		yield
+		const bigger: TownLayout[] = []
+		for (const other of biggerNear(rank)) {
+			bigger.push(lay(other))
+			yield
+		}
 		const outlying = bigger.flatMap(({ houses }) =>
 			houses.filter(({ outlying }) => outlying),
 		)
@@ -381,6 +389,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					style: town.style,
 					era,
 				})
+		yield
 		const barge = bargeOf(rank)
 		if (barge)
 			sprawl.barges.push({
@@ -495,19 +504,19 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 			.join()
 	}
 
-	function build(tile: string): PlacedSprawl {
-		const sprawl: PlacedSprawl = {
-			houses: [],
-			barges: [],
-			ways: [],
-			clearings: [],
+	/** Yields between towns, waymarks and roads, so that a crowded tile can be built over several frames. */
+	function* fill({ tile, sprawl }: FillParams): Generator<void, void> {
+		for (const rank of tiles.get(tile) ?? []) {
+			yield* addTown({ rank, sprawl })
+			yield
 		}
-		for (const rank of tiles.get(tile) ?? []) addTown({ rank, sprawl })
 		for (const waymark of [
 			...(waymarks.get(tile) ?? []),
 			...(camps.get(tile) ?? []),
-		])
+		]) {
 			addWaymark({ waymark, sprawl })
+			yield
+		}
 		for (const stretch of roads.stretches.get(tile) ?? []) {
 			const { points, id } = stretch.road
 			const at = points[(stretch.from + stretch.to) >> 1]
@@ -521,6 +530,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				if (bridged.has(rank)) continue
 				bridged.add(rank)
 				bridges.push(...lay(rank).ways.filter(({ kind }) => kind === "bridge"))
+				yield
 			}
 			const { heightAt } = survey({ at, reach: reach + 4 * style.house })
 			const paved = SPRAWL_ROADS.pave({
@@ -542,8 +552,18 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					start: start / style.house,
 					craft: "usual",
 				})
+			yield
 		}
-		return sprawl
+	}
+
+	function build(tile: string): SprawlBuild {
+		const sprawl: PlacedSprawl = {
+			houses: [],
+			barges: [],
+			ways: [],
+			clearings: [],
+		}
+		return { sprawl, steps: fill({ tile, sprawl }) }
 	}
 
 	return {
@@ -561,23 +581,26 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 	}
 }
 
-/** Time in one frame for building towns, so that the view stays responsive; the rest wait for the next. */
-const FRAME_MS = 24
+/**
+ * Time in one frame for building towns, so that the view stays responsive; the rest wait for the next. Where drawing a frame
+ * takes long, building takes as long in turn, up to the most, or it would hardly move on.
+ */
+const FRAME_MS = { least: 24, most: 100 }
 const ONCE = [0]
 const MAP_REPEATS = [0, -MAP_REPEAT_WIDTH, MAP_REPEAT_WIDTH]
 const middle = new THREE.Vector3()
 const toCamera = new THREE.Vector3()
 
-/** Whether any of a tile may be on the screen. */
-function inView({ centre, object, camera, flat }: InViewParams): boolean {
-	const offsets = flat ? MAP_REPEATS : ONCE
-	return offsets.some((offset) => {
+/** How far a tile is from the middle of the screen, or infinity if none of it may be on the screen. */
+function fromMiddle({ centre, object, camera, flat }: InViewParams): number {
+	let nearest = Number.POSITIVE_INFINITY
+	for (const offset of flat ? MAP_REPEATS : ONCE) {
 		middle.copy(centre)
 		middle.x += offset
 		middle.applyMatrix4(object.matrixWorld)
 		if (!flat) {
 			toCamera.setFromMatrixPosition(camera.matrixWorld)
-			if (toCamera.sub(middle).dot(middle) <= 0) return false
+			if (toCamera.sub(middle).dot(middle) <= 0) continue
 		}
 		const { elements } = camera.projectionMatrix
 		const depth = flat
@@ -588,11 +611,13 @@ function inView({ centre, object, camera, flat }: InViewParams): boolean {
 				)
 		const size = SPRAWL_TILES.size * (flat ? MAP_UNITS_PER_RADIAN : 1)
 		middle.project(camera)
-		return (
+		if (
 			Math.abs(middle.x) < NEARBY + (size * elements[0]) / depth &&
 			Math.abs(middle.y) < NEARBY + (size * elements[5]) / depth
 		)
-	})
+			nearest = Math.min(nearest, Math.hypot(middle.x, middle.y))
+	}
+	return nearest
 }
 
 /** Spreads houses, fields and roads around the towns of a settlement group, tile by tile as the view comes close enough to see them. */
@@ -620,6 +645,32 @@ function add({
 		{ mesh: THREE.Mesh; scars: string; centre: THREE.Vector3 }
 	>()
 	const cleared = new Set<string>()
+	let job: SprawlJob | undefined
+	let rested = performance.now()
+	/** Takes down a tile's drawing. */
+	const remove = (mesh: THREE.Mesh) => {
+		object.remove(mesh)
+		mesh.traverse((child) => {
+			if (child instanceof THREE.Mesh) child.geometry.dispose()
+		})
+	}
+	const draw = (sprawl: PlacedSprawl) => {
+		const mesh = SPRAWL_MARKS.mesh({ sprawl, view, houseSize, material })
+		if (!globe) addMapSlideClones(mesh)
+		object.add(mesh)
+		return mesh
+	}
+	const nextTile = (camera: InViewParams["camera"]) => {
+		let next: [string, THREE.Vector3] | undefined
+		let least = Number.POSITIVE_INFINITY
+		for (const [tile, centre] of waiting) {
+			const away = fromMiddle({ centre, object, camera, flat: !globe })
+			if (away >= least) continue
+			least = away
+			next = [tile, centre]
+		}
+		return next
+	}
 	/** Queues again whatever the wars have changed since it was drawn. */
 	const scar = () => {
 		if (!source) return
@@ -652,43 +703,51 @@ function add({
 					new THREE.Vector3(...source.place(SPRAWL_TILES.centreOf(tile))),
 				)
 		}
-		let built = false
+		let changed = false
 		const began = performance.now()
-		for (const [tile, centre] of waiting) {
-			if (
-				!inView({
+		const budget = THREE.MathUtils.clamp(
+			began - rested,
+			FRAME_MS.least,
+			FRAME_MS.most,
+		)
+		while (performance.now() - began < budget) {
+			if (!job) {
+				const next = nextTile(camera as InViewParams["camera"])
+				if (!next) break
+				const [tile, centre] = next
+				waiting.delete(tile)
+				job = {
+					tile,
 					centre,
-					object,
-					camera: camera as THREE.PerspectiveCamera | THREE.OrthographicCamera,
-					flat: !globe,
-				})
-			)
-				continue
-			if (performance.now() - began > FRAME_MS) break
-			waiting.delete(tile)
-			built = true
-			const sprawl = source.build(tile)
+					scars: source.scars(tile),
+					...source.build(tile),
+					part: null,
+					houses: 0,
+				}
+			}
+			if (!job.steps.next().done) continue
+			const { tile, centre, scars, sprawl, part } = job
+			job = undefined
+			changed = true
 			// Damage leaves the ground that trees keep off as it was.
 			if (!cleared.has(tile)) clearings.push(...sprawl.clearings)
 			cleared.add(tile)
-			const mesh = SPRAWL_MARKS.mesh({
-				sprawl,
-				view,
-				houseSize,
-				material,
-			})
-			if (!globe) addMapSlideClones(mesh)
+			if (part) remove(part)
 			const old = drawn.get(tile)?.mesh
-			if (old) {
-				object.remove(old)
-				old.traverse((child) => {
-					if (child instanceof THREE.Mesh) child.geometry.dispose()
-				})
-			}
-			drawn.set(tile, { mesh, scars: source.scars(tile), centre })
-			object.add(mesh)
+			if (old) remove(old)
+			drawn.set(tile, { mesh: draw(sprawl), scars, centre })
 		}
-		if (!built) return
+		// An unfinished tile shows what it has so far, unless its old drawing is still up.
+		if (job && !drawn.has(job.tile) && job.sprawl.houses.length > job.houses) {
+			if (job.part) remove(job.part)
+			job.part = draw(job.sprawl)
+			job.houses = job.sprawl.houses.length
+			changed = true
+		}
+		rested = performance.now()
+		// The next frame takes an unfinished tile up again.
+		if (job) requestRender()
+		if (!changed) return
 		object.updateWorldMatrix(false, true)
 		// The next frame draws more, and names and trees make way for what is new.
 		requestRender()

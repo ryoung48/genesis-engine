@@ -1,4 +1,3 @@
-import type * as THREE from "three"
 import type { uiTerrainIcons } from "@/ui/components/tokens"
 import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 import type {
@@ -95,11 +94,11 @@ export interface LandformTileParams extends LandformSlotParams {
 	top: number
 }
 
-export interface PaintParams {
+export interface SheetLayout {
 	rows: number
 	columns: number
 	tilePx: number
-	jobs: readonly ((context: CanvasRenderingContext2D) => void)[]
+	jobs: () => readonly ((context: CanvasRenderingContext2D) => void)[]
 }
 
 export interface TileJobsParams {
@@ -108,12 +107,7 @@ export interface TileJobsParams {
 	detail: boolean
 }
 
-export interface GlyphAtlas {
-	far: THREE.CanvasTexture
-	near: THREE.CanvasTexture
-	peaks: THREE.CanvasTexture
-	lush: THREE.CanvasTexture
-}
+export type GlyphSheet = "far" | "near" | "peaks" | "lush"
 
 export interface TileParams {
 	kind: number

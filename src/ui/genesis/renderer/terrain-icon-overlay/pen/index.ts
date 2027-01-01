@@ -1,3 +1,4 @@
+import { svgPathProperties } from "svg-path-properties"
 import type {
 	PenBodyParams,
 	PenLineParams,
@@ -17,7 +18,6 @@ const ROOF_SHADING: Shading = {
 	to: [0.2, 0.2],
 	lines: null,
 }
-const SVG = "http://www.w3.org/2000/svg"
 
 const traced = new Map<string, PenPoint[][]>()
 
@@ -28,8 +28,7 @@ function trace(path: string): PenPoint[][] {
 		.split("M")
 		.filter(Boolean)
 		.map((part) => {
-			const element = document.createElementNS(SVG, "path")
-			element.setAttribute("d", `M${part}`)
+			const element = new svgPathProperties(`M${part}`)
 			const length = element.getTotalLength()
 			const steps = Math.max(2, Math.ceil(length / STEP))
 			return Array.from({ length: steps + 1 }, (_, k): PenPoint => {

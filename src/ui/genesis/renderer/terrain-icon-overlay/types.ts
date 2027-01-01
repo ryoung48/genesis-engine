@@ -1,5 +1,5 @@
 import type * as THREE from "three"
-import type { GlyphAtlas } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
+import type { GlyphAtlas } from "@/ui/genesis/renderer/terrain-icon-overlay/sheets/types"
 import type { ClearingUniforms } from "@/ui/genesis/renderer/town-clearings/types"
 
 export interface CreateIconOverlayParams {
