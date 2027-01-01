@@ -37,7 +37,7 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   would cross a larger town's is left out.
 - **Town plans** (`SPRAWL_LAYOUT`): each town's edge is an uneven shape of its
   own, drawn out toward the roads that reach it (`layout/circuit`). Gates stand
-  where roads come in, streets run from them to a market, and tight rows of
+  where roads come in, streets run from them to a market, and close rows of
   houses fill the ground between (`layout/blocks`). Cities of 70,000 people
   keep the wall of an older, smaller town inside the new one. Plans are laid in
   the view's own frame, so towns are not pulled wide near the poles of the flat

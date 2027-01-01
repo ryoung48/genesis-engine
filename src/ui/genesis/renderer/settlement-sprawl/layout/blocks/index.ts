@@ -12,9 +12,9 @@ import type {
 	Plan,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 
-/** Houses stand in rows, wall to wall: room for each along its row, and between rows. */
-const PLOT = 0.6
-const ROW = 0.36
+/** Houses stand in close rows with a little ground between: room for each along its row, and between rows. */
+const PLOT = 0.72
+const ROW = 0.46
 /** Height of a house's middle over its foot. */
 const WAIST = 0.26
 /** Clear ground inside a town wall, and outside it. */
@@ -72,7 +72,7 @@ function fill({ plan, yards }: FillParams): void {
 			if (!clearOfPaths({ foot, plan, verge: STREET_VERGE })) continue
 			// Yards and gardens open up toward the edge.
 			const edge = 1 - Math.min(1, depth / plan.radius)
-			if (roll() < 0.02 + (town.walled ? 0.06 : 0.45) * edge ** 3) continue
+			if (roll() < 0.06 + (town.walled ? 0.06 : 0.45) * edge ** 3) continue
 			if (!site.dry && site.probe(foot) === null) continue
 			built++
 			const church = built % CHURCH_EVERY === 0
