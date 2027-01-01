@@ -36,16 +36,16 @@ const GLYPHS = {
 		wall("M3 92Q8 74 24 70Q50 67 76 70Q92 74 97 92Z"),
 		fine("M74 75L84 89M82 77L91 90M66 74L75 88M14 84L20 79M28 78L35 75"),
 	],
-	/** A broad hill with a flat top, wide enough for a village. */
+	/** A broad hill with a flat top, wide enough for a village; left open, so that the ground shows as it does on the map's own hills. */
 	brow: [
-		wall("M1 92Q13 87 19 74Q23 62 33 61Q50 58 67 61Q77 62 81 74Q87 87 99 92Z"),
+		line("M1 92Q13 87 19 74Q23 62 33 61Q50 58 67 61Q77 62 81 74Q87 87 99 92"),
 		fine(
-			"M72 68L82 84M68 72L79 89M76 66L86 82M84 82L90 90M22 76l5-6M16 86l4-4M34 72h8M56 80h10M40 86h6",
+			"M66 63L78 70M68 69L81 77M70 75L85 84M72 81L90 90M74 87L84 92M76 66L80 68",
 		),
 	],
 	/** The same hill with its slopes cut into terraces. */
 	terracedBrow: [
-		wall("M1 92Q13 87 19 74Q23 62 33 61Q50 58 67 61Q77 62 81 74Q87 87 99 92Z"),
+		line("M1 92Q13 87 19 74Q23 62 33 61Q50 58 67 61Q77 62 81 74Q87 87 99 92"),
 		line("M22 69Q50 74 78 69M16 78Q50 85 84 78M8 86Q50 95 92 86"),
 		fine(
 			"M30 71v4M42 72v4M54 72v4M66 71v4M24 80v4M37 82v4M50 82v4M63 82v4M76 80v4M18 88v3M32 90v3M46 91v3M60 90v3M74 89v3",
