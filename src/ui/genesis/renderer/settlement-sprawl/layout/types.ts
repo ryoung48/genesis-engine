@@ -25,6 +25,8 @@ export type HarbourKind =
 	/** A ship lies out in the harbour, a skiff beside a jetty. */
 	| "ship"
 	| "skiff"
+	/** Afloat on a river outside the town. */
+	| "barge"
 
 /** One-of-a-kind sights, of which a world has one each at most. */
 export type WonderKind =

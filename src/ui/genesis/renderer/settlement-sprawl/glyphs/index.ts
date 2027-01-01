@@ -1,6 +1,7 @@
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiParchment } from "@/ui/components/tokens"
+import { BARGE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/barges"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import type {
 	Era,
@@ -46,6 +47,7 @@ const KINDS: readonly HouseKind[] = [
 	"lighthouse",
 	"ship",
 	"skiff",
+	"barge",
 ]
 /** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
 const FINE_PEN = 0.68
@@ -88,7 +90,12 @@ function arenaOf(look: SettlementStyle): Glyph {
 
 function harbourOf(look: SettlementStyle): Record<HarbourKind, Glyph> {
 	const { ship, skiff, beacon } = HARBOUR_GLYPHS.harbours[look]
-	return { ship, skiff, lighthouse: beacon }
+	return {
+		ship,
+		skiff,
+		lighthouse: beacon,
+		barge: BARGE_GLYPHS.barges[look],
+	}
 }
 
 const SHARED = {

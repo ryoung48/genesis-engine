@@ -697,4 +697,4 @@ function finish({
 	}
 }
 
-export const SPRAWL_LAYOUT = { radius, farthest, isWalled, layout }
+export const SPRAWL_LAYOUT = { radius, farthest, isWalled, frameOf, layout }

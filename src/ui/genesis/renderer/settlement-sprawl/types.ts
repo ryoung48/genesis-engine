@@ -1,6 +1,7 @@
 import type * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
+import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
 import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type {
@@ -54,8 +55,11 @@ export interface PlacedWay {
 	craft: WayCraft
 }
 
+type PlacedBarge = PlacedHouse & Barge
+
 export interface PlacedSprawl {
 	houses: PlacedHouse[]
+	barges: PlacedBarge[]
 	ways: PlacedWay[]
 }
 
