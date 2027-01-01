@@ -1,6 +1,6 @@
 import { VEC3 } from "@/model/shared/math/vec3"
-import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { HASH } from "@/model/shared/random/hash"
+import { lonLatToUnitXyz } from "@/ui/genesis/renderer/settlement-overlay"
 import type { WonderKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type {
 	WonderPlace,
@@ -12,44 +12,46 @@ import type {
 const CHANNEL = 13
 /** Fewest people who could keep up a wonder. */
 const LEAST = 12_000
-/** A town this close to a place on Earth, in radians, has what stands there. */
-const NEAR = 0.03
+/** Earth's own are left out only where hardly anyone lives. */
+const LEAST_ON_EARTH = 1000
+/** The largest town this close to a place on Earth, in radians, has what stands there. */
+const NEAR = 0.015
 
 const RULES: readonly WonderRule[] = [
 	{
 		kind: "greatLight",
 		styles: new Set(["mediterranean", "domed", "indic", "gabled", "mudbrick"]),
-		harbour: true,
+		ground: "harbour",
 	},
 	{
 		kind: "colossus",
 		styles: new Set(["mediterranean", "domed", "mudbrick", "polynesian"]),
-		harbour: true,
+		ground: "harbour",
 	},
 	{
 		kind: "greatPyramid",
 		styles: new Set(["mudbrick", "domed", "pyramid"]),
-		harbour: false,
+		ground: "dry",
 	},
 	{
 		kind: "gardens",
 		styles: new Set(["mudbrick", "domed", "indic"]),
-		harbour: false,
+		ground: "any",
 	},
 	{
 		kind: "giantStatue",
 		styles: new Set(["tibetan", "pagoda", "japanese", "indic", "stilted"]),
-		harbour: false,
+		ground: "any",
 	},
 	{
 		kind: "stoneCircle",
 		styles: new Set(["yurt", "norse", "thatched", "lodge", "polynesian"]),
-		harbour: false,
+		ground: "dry",
 	},
 	{
 		kind: "greatTower",
 		styles: new Set(["gabled", "onion"]),
-		harbour: false,
+		ground: "any",
 	},
 ]
 
@@ -63,15 +65,6 @@ const EARTH: readonly WonderPlace[] = [
 	{ kind: "stoneCircle", lonDeg: -1.83, latDeg: 51.18 },
 	{ kind: "greatTower", lonDeg: 7.75, latDeg: 48.58 },
 ]
-
-const fromDegrees = ({ lonDeg, latDeg }: WonderPlace): Vec3 => {
-	const [lon, lat] = [(lonDeg * Math.PI) / 180, (latDeg * Math.PI) / 180]
-	return [
-		Math.cos(lat) * Math.cos(lon),
-		Math.cos(lat) * Math.sin(lon),
-		Math.sin(lat),
-	]
-}
 
 /** Draws lots that large towns are likely to win and that seldom change hands as towns grow. */
 const lot = ({ id, population }: WonderTown): number =>
@@ -87,25 +80,30 @@ function assign({
 	const given = new Map<number, WonderKind>()
 	if (earth) {
 		for (const place of EARTH) {
-			const spot = fromDegrees(place)
+			const spot = lonLatToUnitXyz(place.lonDeg, place.latDeg)
 			const away = ({ at }: WonderTown) =>
 				Math.acos(VEC3.dot({ a: at, b: spot }))
-			const nearest = towns
-				.filter((town) => !given.has(town.id) && away(town) < NEAR)
-				.sort((a, b) => away(a) - away(b))[0]
-			if (nearest) given.set(nearest.id, place.kind)
+			const home = towns
+				.filter(
+					(town) =>
+						town.population >= LEAST_ON_EARTH &&
+						!given.has(town.id) &&
+						away(town) < NEAR,
+				)
+				.sort((a, b) => b.population - a.population)[0]
+			if (home) given.set(home.id, place.kind)
 		}
 		return given
 	}
 	const hopefuls = towns
 		.filter(({ population }) => population >= LEAST)
 		.sort((a, b) => lot(b) - lot(a))
-	for (const { kind, styles, harbour } of RULES) {
+	for (const { kind, styles, ground } of RULES) {
 		const winner = hopefuls.find(
 			(town) =>
 				!given.has(town.id) &&
 				styles.has(town.style) &&
-				(!harbour || wet(town)),
+				(ground === "any" || wet(town) === (ground === "harbour")),
 		)
 		if (winner) given.set(winner.id, kind)
 	}

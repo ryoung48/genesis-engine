@@ -21,6 +21,8 @@ export interface CrownParams {
 export interface StandParams extends SeatParams {
 	kind: HouseKind
 	size: number
+	/** Smallest size worth drawing, where room is short. */
+	least: number
 }
 
 export interface GroundsParams {

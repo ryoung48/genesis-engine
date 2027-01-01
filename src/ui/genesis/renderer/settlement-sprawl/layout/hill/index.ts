@@ -14,7 +14,7 @@ import type {
 import type { Plan } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 
 /** Radius from which a hill has a lower step with houses on it. */
-const STEPPED_FROM = 3.7
+const STEPPED_FROM = 4.6
 const CITADEL_SIDES = 9
 const STEP_SIDES = 15
 /** Space between the strokes that shade a slope, and how far it spreads toward its foot. */

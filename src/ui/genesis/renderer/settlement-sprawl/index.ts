@@ -137,11 +137,12 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 	const plain = townsOf(params)
 	const { roads, layouts } = knownGround({ ground, towns: plain })
 	const survey = SPRAWL_GROUND.surveyor(ground)
+	const coast = SPRAWL_GROUND.surveyor({ ...ground, rivers: null })
 	const wonders = WONDERS.assign({
 		towns: plain,
 		earth: Boolean(ground.world.isEarthImport),
 		wet: (town) =>
-			!survey({ at: town.at, reach: SPRAWL_LAYOUT.radius(town) }).dry,
+			!coast({ at: town.at, reach: SPRAWL_LAYOUT.radius(town) }).dry,
 	})
 	const towns = plain.map((town) => ({
 		...town,

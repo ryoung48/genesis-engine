@@ -54,7 +54,9 @@ function aqueduct(plan: Plan): void {
 		})
 		const beyond = path.slice(1)
 		if (
-			path.some((point) => site.probe(point) === null) ||
+			Array.from({ length: 4 * pieces + 1 }, (_, k) =>
+				PLANE.pointAt({ path, length: (k * SPAN) / 4 }),
+			).some((point) => site.probe(point) === null) ||
 			beyond.some((point) =>
 				plan.quarters.some(
 					(quarter) => CIRCUIT.depth({ outline: quarter, point }) > -0.6,
@@ -79,14 +81,19 @@ function aqueduct(plan: Plan): void {
 	}
 	if (!best.length) return
 	plan.ways.push({ kind: "aqueduct", path: best, outlying: true })
-	plan.barriers.push(best)
-	const [x, y] = best[pieces]
-	plan.marks.push({
-		foot: [x, y - 0.08],
-		kind: "cistern",
-		size: 0.95,
-		outlying: true,
-	})
+	// Nothing stands half hidden behind the arches either.
+	plan.barriers.push(
+		best,
+		best.map(([x, y]): TownPoint => [x, y + 0.4]),
+	)
+	// Without a wall to end at, the water runs into a tank.
+	for (const [x, y] of town.walled ? [best[pieces]] : [best[pieces], best[0]])
+		plan.marks.push({
+			foot: [x, y - 0.08],
+			kind: "cistern",
+			size: 0.95,
+			outlying: true,
+		})
 }
 
 /** Puts up what stands alone outside a town, before farms take the ground. */
@@ -102,8 +109,8 @@ function build(plan: Plan): void {
 		})
 	if (wonder && OUTLYING.has(wonder))
 		for (let look = 0; look < 40; look++) {
-			const foot = spot(radius * 1.15 + 1.6 + 0.06 * look)
-			const size = wonder === "greatPyramid" ? 2.6 : 2
+			const foot = spot(radius * 1.15 + 1.6 + 0.12 * look)
+			const size = wonder === "greatPyramid" ? 2.6 : 2.4
 			if (
 				!BLOCKS.free({
 					plan,
@@ -114,7 +121,7 @@ function build(plan: Plan): void {
 				})
 			)
 				continue
-			plan.marks.push({ foot, kind: wonder, size, outlying: false })
+			plan.marks.push({ foot, kind: wonder, size, outlying: true })
 			plan.grounds.push({ foot, width: size + 0.3, height: 0.8 * size })
 			break
 		}

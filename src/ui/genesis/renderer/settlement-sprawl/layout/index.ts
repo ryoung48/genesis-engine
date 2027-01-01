@@ -53,13 +53,16 @@ const FARTHEST = { times: 2.6, plus: 8 }
 /** Towns with less radius than this, in house widths, have no quay or bridge. */
 const QUAY_FROM = 2.4
 const OUTLIER_SPACING = 0.5
+/** Space between the clearings along an aqueduct. */
+const ARCH_STEP = 0.9
 /** Ray that leads straight down the view. */
 const SOUTH = (SITE.rays * 3) / 4
 /** Radius from which a town with one road has a second gate across from it. */
 const SECOND_GATE_FROM = 3.6
 const INNER_SIDES = 9
+const HALVES_APART = 0.4
 /** Ground that a planned town needs between its inner and outer walls. */
-const INNER_ROOM = 1.3
+const INNER_ROOM = 1.1
 /** A gate in a side of wall as steep as this up the view has no towers beside it. */
 const STEEP = 0.35
 const NAME_WIDTH = 5.4
@@ -278,14 +281,7 @@ function innerCorners({ plan, share }: InnerCornersParams): TownPoint[] {
 			[1, 1],
 			[-1, 1],
 		]
-		if (
-			ring.some(
-				(corner) =>
-					CIRCUIT.depth({ outline, point: lattice.at(corner) }) < INNER_ROOM,
-			)
-		)
-			return []
-		return ring.flatMap(([a, b], k) => {
+		const corners = ring.flatMap(([a, b], k) => {
 			const [nextA, nextB] = ring[(k + 1) % 4]
 			return [0, 1, 2].map((third) =>
 				lattice.at([
@@ -294,6 +290,10 @@ function innerCorners({ plan, share }: InnerCornersParams): TownPoint[] {
 				]),
 			)
 		})
+		const roomy = corners.every(
+			(point) => CIRCUIT.depth({ outline, point }) > INNER_ROOM,
+		)
+		return roomy ? corners : []
 	}
 	const spun = Math.floor(roll() * SITE.rays)
 	return Array.from({ length: INNER_SIDES }, (_, k) => {
@@ -356,12 +356,18 @@ function addNameplate(plan: Plan): void {
 }
 
 /** Picks out enough of the drawings beyond the town for circles around them to take in the rest, and the ground under its name. */
-function outliers({ marks, nameplate }: Plan): PlannedClearing[] {
+function outliers({ marks, nameplate, ways }: Plan): PlannedClearing[] {
 	const { foot, height } = nameplate
 	const picked: PlannedClearing[] = [-1, 0, 1].map((side) => ({
 		at: [foot[0] + side * NAME_WIDTH * 0.3, foot[1] + height / 2],
 		reach: 0.9,
 	}))
+	for (const { kind, path } of ways)
+		if (kind === "aqueduct")
+			for (let length = 0; length < PLANE.length(path); length += ARCH_STEP) {
+				const [x, y] = PLANE.pointAt({ path, length })
+				picked.push({ at: [x, y + 0.3], reach: 0.8 })
+			}
 	for (const { foot, size, outlying } of marks) {
 		const at: TownPoint = [foot[0], foot[1] + 0.25 * size]
 		const reach = 0.62 * size
@@ -420,6 +426,14 @@ function shareOut({ near, far }: ShareOutParams): void {
 	})
 	near.entries = [...sorted[0].kept, ...sorted[1].given]
 	far.entries = [...sorted[1].kept, ...sorted[0].given]
+}
+
+/** Whether the halves of a twin town run into each other, as they would round the end of a bay. */
+function overlap({ near, far }: ShareOutParams): boolean {
+	return far.outline.reaches.some((_, ray) => {
+		const point = CIRCUIT.edge({ outline: far.outline, ray })
+		return CIRCUIT.depth({ outline: near.outline, point }) > -HALVES_APART
+	})
 }
 
 /** Raises the walls and waterfronts of one half of a town, or of a whole one, and returns the bridge to the other half. */
@@ -544,6 +558,7 @@ function draft({ town, ground, roads, form }: DraftParams): Draft | null {
 			site: SITE.look({ dry: false, probe, radius, centre: form.far }),
 			radius,
 		})
+		if (overlap({ near: plan, far })) return null
 		far.town = { ...town, isCapital: false, wonder: null }
 		shareOut({ near: plan, far })
 	}
