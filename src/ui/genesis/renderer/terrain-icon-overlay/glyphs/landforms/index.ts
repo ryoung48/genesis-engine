@@ -1,7 +1,10 @@
 import { GLYPH_PART } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/parts"
 import type { Glyph } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
 import type { Shading } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
-import type { LandformIconKind } from "@/ui/genesis/shared/terrain-icons/types"
+import type {
+	CaveIconKind,
+	LandformIconKind,
+} from "@/ui/genesis/shared/terrain-icons/types"
 
 const { outlined, shaded, line, fine, silhouette, shadow, crown } = GLYPH_PART
 
@@ -116,17 +119,6 @@ const sinkholes = (shift: number): Glyph => {
 	]
 }
 
-const cave = (rise: number): Glyph => [
-	silhouette(`M8 78Q14 ${34 - rise} 46 ${28 - rise}Q80 ${32 - rise} 94 78Z`),
-	shadow(`M58 ${30 - rise}Q82 ${38 - rise} 94 78L70 78Z`, GLYPH_PART.cliff),
-	line(`M8 78Q14 ${34 - rise} 46 ${28 - rise}Q80 ${32 - rise} 94 78`),
-	{
-		...outlined("M34 78Q34 52 48 50Q62 52 64 78Z"),
-		shading: { ...DEPTH, tone: 1, to: [0.5, 2] },
-	},
-	fine("M40 54l2 7l3-8M52 52l2 8l3-6M22 56l8-6M20 66l8-4M72 54l-6-4M30 84h40"),
-]
-
 /** Gullies fanning down soft rock. */
 const badlands = (shift: number): Glyph => {
 	const mound = (x: number, y: number, w: number) => {
@@ -205,7 +197,10 @@ const lavaLake = (swell: number): Glyph => [
 	outlined(crown({ x: 70, y: 56, rx: 5, ry: 3, bumps: 4 })),
 ]
 
-export const LANDFORM_GLYPHS: Record<LandformIconKind, readonly Glyph[]> = {
+export const LANDFORM_GLYPHS: Record<
+	Exclude<LandformIconKind, CaveIconKind>,
+	readonly Glyph[]
+> = {
 	canyon: [canyon(0), canyon(6)],
 	gorge: [gorge(0), gorge(-3)],
 	waterfall: [waterfall(10), waterfall(15)],
@@ -213,7 +208,6 @@ export const LANDFORM_GLYPHS: Record<LandformIconKind, readonly Glyph[]> = {
 	towerKarst: [towerKarst(0), towerKarst(8)],
 	stoneForest: [stoneForest(2), stoneForest(-2)],
 	sinkholes: [sinkholes(0), sinkholes(7)],
-	cave: [cave(0), cave(8)],
 	badlands: [badlands(0), badlands(5)],
 	geyser: [geyser(0), geyser(6)],
 	crater: [crater(0), crater(6)],

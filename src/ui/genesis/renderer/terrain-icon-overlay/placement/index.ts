@@ -30,8 +30,12 @@ const GROVE_PRIORITY = 0.9
 const VOLCANO_PRIORITY = 8
 /** Named landforms are few, and the map around them makes room. */
 const LANDFORM_PRIORITY = 16
+/** Caves settle after the named landforms. */
+const CAVE_PRIORITY = 12
 /** Widest the gaps between regions may look before landforms show. */
 const LANDFORM_SPACINGS = 3
+/** Caves and the quieter wet ground wait for a closer view. */
+const CLOSE_SPACINGS = 2
 const RANGE_PRIORITY = 4
 const MARSH_PRIORITY = 1
 /** Dried lakes are small places, which the sand around them would fill first. */
@@ -57,7 +61,11 @@ function isDriedLake(kind: number): boolean {
 }
 
 function isMarsh(kind: number): boolean {
-	return TERRAIN_ICONS.kinds[kind] === "marsh"
+	return TERRAIN_ICONS.wetlandKinds.has(TERRAIN_ICONS.kinds[kind])
+}
+
+function isCave(kind: number): boolean {
+	return TERRAIN_ICONS.caveKinds.has(TERRAIN_ICONS.kinds[kind])
 }
 
 function isRelief(kind: number): boolean {
@@ -96,11 +104,14 @@ function traitOf({ sites, i }: HeadStartParams): [number, number, number] {
 		const stays = sites.copy[i] === 0 && keep < style.closePeakShare * 3
 		return [style.closeSwell.peak, 0, stays ? 1 : keep * 0.8]
 	}
+	if (isCave(kind)) return [style.closeSwell.cave, 0, 1]
+	if (isMarsh(kind)) return [style.closeSwell.wetland, 0, 1]
 	if (!isLandform(kind)) return [1, 0, 1]
 	return [style.closeSwell.landform, name === "waterfall" ? 1 : 0, 1]
 }
 
 function headStart({ sites, i }: HeadStartParams): number {
+	if (isCave(sites.kind[i])) return CAVE_PRIORITY
 	if (isLandform(sites.kind[i])) return LANDFORM_PRIORITY
 	if (isVolcano(sites.kind[i])) return VOLCANO_PRIORITY
 	if (isRange(sites.kind[i])) return RANGE_PRIORITY + sites.scale[i]
@@ -135,12 +146,16 @@ function* arrange({
 		spacing,
 		order: drawOrder(sites),
 		// Volcanoes stand among the peaks of a range, whichever settled first.
-		rank: sites.kind.map((kind) => {
-			if (isLandform(kind)) return 2
-			return isVolcano(kind) ? 1 : 0
-		}),
+		rank: sites.kind
+			.map((kind) => {
+				if (isLandform(kind)) return 2
+				return isVolcano(kind) ? 1 : 0
+			})
+			.map((rank, i) => (sites.closeOnly[i] && rank === 0 ? 1 : rank)),
 		largestConsidered: spacing.map((clear, i) => {
+			if (isCave(sites.kind[i])) return regionSpacing * CLOSE_SPACINGS
 			if (isLandform(sites.kind[i])) return regionSpacing * LANDFORM_SPACINGS
+			if (sites.closeOnly[i]) return regionSpacing * CLOSE_SPACINGS
 			// While icons are wider than regions, one candidate per region is enough.
 			const crowd =
 				sites.copy[i] === 0
@@ -175,7 +190,15 @@ function* arrange({
 			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
 			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
 			const group = sites.group[i]
-			tile.set(TERRAIN_GLYPHS.tile({ kind, group, pick }), 4 * k)
+			tile.set(
+				TERRAIN_GLYPHS.tile({
+					kind,
+					group,
+					pick,
+					closeOnly: sites.closeOnly[i] === 1,
+				}),
+				4 * k,
+			)
 			icon.set(
 				[
 					widthOf(i),

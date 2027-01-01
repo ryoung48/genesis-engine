@@ -38,6 +38,7 @@ function ring(): TerrainIconWorld {
 		lakeKind: new Uint8Array(COUNT),
 		landforms: null,
 		falls: new Map(),
+		caves: null,
 	}
 }
 
@@ -46,13 +47,17 @@ function build(world: TerrainIconWorld) {
 	return [...sites.id].map((id, i) => ({
 		region: Math.floor(id / ICONS_PER_REGION),
 		kind: TERRAIN_ICONS.kinds[sites.kind[i]],
+		closeOnly: sites.closeOnly[i] === 1,
 	}))
 }
 
 const marshRegions = (world: TerrainIconWorld) =>
 	new Set(
 		build(world)
-			.filter(({ kind }) => kind === "marsh")
+			.filter(
+				({ kind, closeOnly }) =>
+					!closeOnly && TERRAIN_ICONS.wetlandKinds.has(kind),
+			)
 			.map(({ region }) => region),
 	)
 
@@ -84,6 +89,18 @@ describe("terrain icon kinds", () => {
 		expect(marshOf("peatBog")).toBe(0)
 	})
 
+	it("shows sparser wet ground up close only, by its type", () => {
+		const wet = build({
+			...ring(),
+			wetland: {
+				share: new Float32Array(COUNT).fill(0.2),
+				kind: new Uint8Array(COUNT).fill(WETLANDS.code.peatBog),
+			},
+		}).filter(({ kind }) => kind === "bog")
+		expect(wet.length).toBe(COUNT)
+		expect(wet.every(({ closeOnly }) => closeOnly)).toBe(true)
+	})
+
 	it("reads Earth's wetlands from the observed topography", () => {
 		const eu5Topography = new Int16Array(COUNT).fill(
 			EU5_TOPOGRAPHY_CATEGORIES.indexOf("flatland"),
@@ -106,7 +123,7 @@ describe("terrain icon kinds", () => {
 		}
 		const icons = build({ ...ring(), isLand, landforms })
 		const drawn = icons.filter(({ kind }) => TERRAIN_ICONS.isLandform(kind))
-		expect(drawn).toEqual([{ region: 10, kind: "canyon" }])
+		expect(drawn).toEqual([{ region: 10, kind: "canyon", closeOnly: true }])
 		expect(icons.filter(({ region }) => region === 10)).toHaveLength(1)
 	})
 
@@ -121,7 +138,7 @@ describe("terrain icon kinds", () => {
 		const falls = new Map([[20, [1, 0, 0] as [number, number, number]]])
 		const icons = build({ ...ring(), landforms, falls })
 		const drawn = icons.filter(({ kind }) => kind === "waterfall")
-		expect(drawn).toEqual([{ region: 20, kind: "waterfall" }])
+		expect(drawn).toEqual([{ region: 20, kind: "waterfall", closeOnly: true }])
 		expect(icons.filter(({ region }) => region === 10).length).toBeGreaterThan(
 			0,
 		)

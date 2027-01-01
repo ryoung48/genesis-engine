@@ -149,12 +149,25 @@ export const uiTerrainIcons = {
 		towerKarst: 20,
 		stoneForest: 19,
 		sinkholes: 20,
-		cave: 17,
 		badlands: 24,
 		geyser: 17,
 		crater: 20,
 		caldera: 24,
 		lavaLake: 22,
+		bog: 7,
+		fen: 7,
+		saltMarsh: 7,
+		floodplain: 7,
+		mangrove: 7,
+		swamp: 7,
+		peatForest: 7,
+		caveSolution: 13,
+		caveSinkhole: 12,
+		caveGrotto: 13,
+		caveLava: 13,
+		caveSea: 13,
+		caveTalus: 12,
+		caveGlacier: 13,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
 	groveWidth: 4,
@@ -202,11 +215,11 @@ export const uiTerrainIcons = {
 	/** Width on screen of a rock among the ground cover. */
 	rockPx: 8,
 	/** Tile size of the close-up drawings. */
-	nearTilePx: 192,
+	nearTilePx: 156,
 	/** Detail fades in as icons grow from the first to the second of these times their size. */
 	detailGrowth: [1.15, 1.6],
 	/** How much larger relief stands up close, so peaks tower over the trees like real mountains. */
-	closeSwell: { peak: 3.6, landform: 1.8 },
+	closeSwell: { peak: 3.6, landform: 1.8, cave: 2.2, wetland: 1.4 },
 	/** Share of the peaks still drawn once fully swollen, so a range stays readable. */
 	closePeakShare: 0.28,
 	/** Relief swells as icons grow from the first to the second of these times their size. */
@@ -214,6 +227,9 @@ export const uiTerrainIcons = {
 	/** Tile size and columns of the large peak drawings, and the width of their lines up close. */
 	peakTilePx: 512,
 	peakColumns: 8,
+	wetTilePx: 320,
+	/** Plants across a close-up wet drawing; afar the same width holds `patchWidth.marsh`. */
+	wetPlantsAcross: 3.4,
 	peakLinePx: 1.5,
 	/** Icons keep their pixel size until the mesh runs out of regions, then grow with the map up to this factor. */
 	maxGrowth: 3,

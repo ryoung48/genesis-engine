@@ -2,6 +2,7 @@ import { Delaunay } from "d3-delaunay"
 import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
+import { CAVE_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/caves"
 import { DETAIL_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/detail"
 import { LANDFORM_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/landforms"
 import { GLYPH_PART } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/parts"
@@ -23,6 +24,7 @@ import type {
 	TileJobsParams,
 	TileParams,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
+import { WETLAND_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/wetlands"
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 import type {
 	PenPoint,
@@ -30,9 +32,11 @@ import type {
 } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
 import type {
+	CaveIconKind,
 	LandformIconKind,
 	PlantGroup,
 	TerrainIconKind,
+	WetlandIconKind,
 } from "@/ui/genesis/shared/terrain-icons/types"
 
 const UNITS = 100
@@ -45,8 +49,13 @@ const LANDFORM_VARIANTS = 2
 const CLUMP_SPACING = 0.66
 const CLUMP_REACH = 1.45
 const GROUPS = TERRAIN_ICONS.groups
+const isWetland = (kind: TerrainIconKind): kind is WetlandIconKind =>
+	TERRAIN_ICONS.wetlandKinds.has(kind)
+/** The kind whose drawing, layout and pen a kind takes from afar: all wet ground looks like marsh. */
+const afar = (kind: TerrainIconKind): TerrainIconKind =>
+	isWetland(kind) ? "marsh" : kind
 const FAR_KINDS = TERRAIN_ICONS.kinds.filter(
-	(kind) => !TERRAIN_ICONS.isLandform(kind),
+	(kind) => !TERRAIN_ICONS.isLandform(kind) && afar(kind) === kind,
 )
 const PEAK_KINDS: readonly TerrainIconKind[] = [
 	"mountain",
@@ -54,11 +63,18 @@ const PEAK_KINDS: readonly TerrainIconKind[] = [
 	"volcano",
 	"caldera",
 ]
-const NEAR_KINDS = FAR_KINDS.filter(
+const NEAR_KINDS = TERRAIN_ICONS.kinds.filter(
 	(kind) =>
 		!PEAK_KINDS.includes(kind) &&
+		!TERRAIN_ICONS.isLandform(kind) &&
+		!isWetland(kind) &&
 		(DETAIL_GLYPHS.of(kind) || DETAIL_GLYPHS.rocksOn(kind)),
 )
+/** Wet ground is drawn up close with fewer, larger plants, in drawings of its own. */
+const WET_KINDS = TERRAIN_ICONS.kinds.filter(isWetland)
+const WET_COLUMNS = 8
+/** A peak row below zero reads the peak drawings; one this far below reads the wet ones. */
+const WET_ROW = -16
 const RELIEF_REACH = 0.42
 const CLUMP_REACHES: Record<PlantGroup, number> = {
 	single: 0.14,
@@ -161,10 +177,12 @@ function palm({ lean, height }: PalmParams): Glyph {
 	]
 }
 
-const GLYPHS: Record<
-	Exclude<TerrainIconKind, LandformIconKind>,
-	readonly Glyph[]
-> = {
+type FarKind = Exclude<
+	TerrainIconKind,
+	LandformIconKind | Exclude<WetlandIconKind, "marsh">
+>
+
+const GLYPHS: Record<FarKind, readonly Glyph[]> = {
 	mountain: [
 		peak(PEAKS.high),
 		peak(PEAKS.low),
@@ -443,7 +461,9 @@ const GLYPHS: Record<
 }
 
 const isPatch = (kind: TerrainIconKind): kind is PatchKind =>
-	kind in style.patchWidth
+	afar(kind) in style.patchWidth
+const isCave = (kind: LandformIconKind): kind is CaveIconKind =>
+	TERRAIN_ICONS.caveKinds.has(kind)
 const isRelief = (kind: TerrainIconKind) => TERRAIN_ICONS.reliefKinds.has(kind)
 
 /** Grows a loose clump from one plant outward, back to front; positions are in plant widths. */
@@ -528,7 +548,7 @@ function cracks({ group, roll }: Omit<PatchParams, "kind">): string[] {
 
 function inkFor(kind: TerrainIconKind) {
 	if (isRelief(kind)) return style.relief
-	if (kind === "marsh") return style.plant
+	if (isWetland(kind)) return style.plant
 	return isPatch(kind) ? style.ground : style.plant
 }
 
@@ -561,7 +581,9 @@ function draw({ context, glyph, kind, sizePx, pen }: DrawGlyphParams): void {
 
 /** Width of a plant tile, in plants. */
 function plantsAcross(kind: TerrainIconKind): number {
-	return isPatch(kind) ? style.patchWidth[kind] : style.groveWidth
+	return isPatch(kind)
+		? style.patchWidth[afar(kind) as PatchKind]
+		: style.groveWidth
 }
 
 function drawTile({
@@ -575,8 +597,8 @@ function drawTile({
 }: DrawTileParams): void {
 	const near = detail ? DETAIL_GLYPHS.of(kind) : null
 	if (TERRAIN_ICONS.isLandform(kind)) return
-	const glyphs = near ?? GLYPHS[kind]
-	const channel = TERRAIN_ICONS.kinds.indexOf(kind) * COLUMNS + column
+	const glyphs = near ?? GLYPHS[afar(kind) as FarKind]
+	const channel = TERRAIN_ICONS.kinds.indexOf(afar(kind)) * COLUMNS + column
 	const rolls = (seed: number) => {
 		let salt = 0
 		return () => HASH.unit({ seed, channel, salt: salt++ })
@@ -610,10 +632,11 @@ function drawTile({
 		const [fewest, most] = GROUP_PLANTS[group]
 		const count = Math.round(fewest + (most - fewest) * roll())
 		const plants = isPatch(kind)
-			? patch({ kind, group, roll }).map(([x, y]) => [
-					x * plantsAcross(kind),
-					y * plantsAcross(kind),
-				])
+			? patch({
+					kind: afar(kind) as Exclude<PatchKind, "cracks">,
+					group,
+					roll,
+				}).map(([x, y]) => [x * plantsAcross(kind), y * plantsAcross(kind)])
 			: clump({ count, roll })
 		for (const [x, y] of plants) {
 			const size = plantPx * (0.85 + 0.3 * roll())
@@ -660,7 +683,7 @@ function drawLandform({
 		left + style.tileMargin * scale,
 		top + style.tileMargin * scale,
 	)
-	const glyphs = LANDFORM_GLYPHS[kind]
+	const glyphs = isCave(kind) ? CAVE_GLYPHS[kind] : LANDFORM_GLYPHS[kind]
 	const glyph = glyphs[variant % glyphs.length]
 	draw({ context, kind, glyph, sizePx: style.sizePx[kind], pen })
 	context.restore()
@@ -722,8 +745,8 @@ function peakJobs() {
 			{ length: peakColumns },
 			(_, column) => (context: CanvasRenderingContext2D) => {
 				const glyphs = TERRAIN_ICONS.isLandform(kind)
-					? LANDFORM_GLYPHS[kind]
-					: (DETAIL_GLYPHS.of(kind) ?? GLYPHS[kind])
+					? LANDFORM_GLYPHS[kind as Exclude<LandformIconKind, CaveIconKind>]
+					: (DETAIL_GLYPHS.of(kind) ?? GLYPHS[kind as FarKind])
 				const channel = TERRAIN_ICONS.kinds.indexOf(kind) * COLUMNS + column
 				let salt = 0
 				const pen = () => HASH.unit({ seed: PEN_SEED, channel, salt: salt++ })
@@ -795,7 +818,57 @@ async function atlas(): Promise<GlyphAtlas> {
 		tilePx: style.peakTilePx,
 		jobs: peakJobs(),
 	})
-	return { far, near, peaks }
+	const wet = await paint({
+		rows: WET_KINDS.length,
+		columns: WET_COLUMNS,
+		tilePx: style.wetTilePx,
+		jobs: wetJobs(),
+	})
+	return { far, near, peaks, wet }
+}
+
+/** A few large plants standing in water, the kind's own first. */
+function wetJobs() {
+	const { wetTilePx, wetPlantsAcross } = style
+	return WET_KINDS.flatMap((kind, row) =>
+		Array.from(
+			{ length: WET_COLUMNS },
+			(_, column) => (context: CanvasRenderingContext2D) => {
+				const glyphs = WETLAND_GLYPHS[kind]
+				const channel = TERRAIN_ICONS.kinds.indexOf(kind) * COLUMNS + column
+				const rolls = (seed: number) => {
+					let salt = 0
+					return () => HASH.unit({ seed, channel, salt: salt++ })
+				}
+				const roll = rolls(LAYOUT_SEED)
+				const pen = rolls(PEN_SEED)
+				const plantPx = wetTilePx / wetPlantsAcross
+				context.save()
+				context.setTransform(1, 0, 0, 1, 0, 0)
+				context.beginPath()
+				context.rect(column * wetTilePx, row * wetTilePx, wetTilePx, wetTilePx)
+				context.clip()
+				const plants = clump({ count: 5 + (column % 4), roll })
+				plants.forEach(([x, y], i) => {
+					const size = plantPx * (0.85 + 0.3 * roll())
+					const scale = size / UNITS
+					context.setTransform(
+						scale,
+						0,
+						0,
+						scale,
+						(column + 0.5) * wetTilePx + x * plantPx - size / 2,
+						(row + 0.66) * wetTilePx + y * plantPx - size * 0.7,
+					)
+					const pick = (column + i) % glyphs.length
+					const sizePx =
+						(style.sizePx[kind] * style.patchWidth.marsh) / wetPlantsAcross
+					draw({ context, kind, glyph: glyphs[pick], sizePx, pen })
+				})
+				context.restore()
+			},
+		),
+	)
 }
 
 /** Where one icon's drawings sit: column and row far away, then up close. A column of -1 means there is none. */
@@ -803,6 +876,7 @@ function tile({
 	kind,
 	group,
 	pick,
+	closeOnly,
 }: TileParams): [number, number, number, number] {
 	const name = TERRAIN_ICONS.kinds[kind]
 	if (TERRAIN_ICONS.isLandform(name)) {
@@ -815,12 +889,19 @@ function tile({
 		? [0, COLUMNS]
 		: GROUP_COLUMNS[GROUPS[group]]
 	const column = from + Math.floor(pick * (to - from))
-	const row = FAR_KINDS.indexOf(name)
+	const row = FAR_KINDS.indexOf(afar(name))
 	// A row below zero reads from the peak drawings.
 	const peak = PEAK_KINDS.indexOf(name)
 	if (peak >= 0) return [column, row, column % style.peakColumns, -1 - peak]
+	if (isWetland(name))
+		return [
+			closeOnly ? -1 : column,
+			row,
+			column % WET_COLUMNS,
+			WET_ROW - WET_KINDS.indexOf(name),
+		]
 	const near = NEAR_KINDS.indexOf(name)
-	return [column, row, near < 0 ? -1 : column, near]
+	return [closeOnly ? -1 : column, row, near < 0 ? -1 : column, near]
 }
 
 /** Width of a drawing's tile on screen. */
@@ -830,7 +911,7 @@ function tileWidthPx(kind: number): number {
 }
 
 /** How far a drawing spreads from the middle of its tile, as a share of the tile's width. */
-function reach({ kind, group }: Omit<TileParams, "pick">): number {
+function reach({ kind, group }: Pick<TileParams, "kind" | "group">): number {
 	const name = TERRAIN_ICONS.kinds[kind]
 	if (isRelief(name)) return RELIEF_REACH
 	return (isPatch(name) ? PATCH_REACH : CLUMP_REACHES)[GROUPS[group]]
@@ -842,6 +923,8 @@ export const TERRAIN_GLYPHS = {
 	farGrid: [COLUMNS, FAR_KINDS.length],
 	nearGrid: [COLUMNS, NEAR_ROWS],
 	peakGrid: [style.peakColumns, PEAK_KINDS.length],
+	wetGrid: [WET_COLUMNS, WET_KINDS.length],
+	wetRow: WET_ROW,
 	tile,
 	tileWidthPx,
 	atlas,

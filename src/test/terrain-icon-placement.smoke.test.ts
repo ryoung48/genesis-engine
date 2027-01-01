@@ -25,6 +25,7 @@ function sites() {
 		scale: new Float32Array(COUNT).fill(1),
 		xyz,
 		elevation: new Float32Array(COUNT),
+		closeOnly: new Uint8Array(COUNT),
 		numRegions: COUNT,
 	}
 }

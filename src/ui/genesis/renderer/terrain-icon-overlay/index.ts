@@ -19,6 +19,7 @@ attribute vec4 icon;
 attribute vec3 trait;
 uniform float swell;
 uniform vec2 peakGrid;
+uniform vec2 wetGrid;
 uniform bool rivers;
 uniform float iconSize;
 uniform bool globe;
@@ -30,7 +31,7 @@ uniform float clearPixel;
 ${TOWN_CLEARINGS.glsl}
 varying vec2 vUv;
 varying vec2 vNearUv;
-varying float vPeak;
+varying float vSheet;
 varying float vDetail;
 varying float vAlpha;
 varying float vInk;
@@ -44,10 +45,13 @@ void main() {
 	vAlpha = shown * smoothstep(0.05, 0.25, facing);
 	vec2 inTile = vec2(position.x + 0.5, 0.5 - position.y);
 	vUv = (tile.xy + inTile) / farGrid;
-	vPeak = tile.w < 0.0 ? 1.0 : 0.0;
-	vNearUv = vPeak > 0.5
-		? (vec2(tile.z, -1.0 - tile.w) + inTile) / peakGrid
-		: (tile.zw + inTile) / nearGrid;
+	// Which close-up drawings: 0 the common ones, 1 the peaks, 2 wet ground.
+	vSheet = tile.w > -0.5 ? 0.0 : tile.w > ${TERRAIN_GLYPHS.wetRow}.0 + 0.5 ? 1.0 : 2.0;
+	vNearUv = vSheet > 1.5
+		? (vec2(tile.z, ${TERRAIN_GLYPHS.wetRow}.0 - tile.w) + inTile) / wetGrid
+		: vSheet > 0.5
+			? (vec2(tile.z, -1.0 - tile.w) + inTile) / peakGrid
+			: (tile.zw + inTile) / nearGrid;
 	vDetail = tile.x < 0.0 ? 1.0 : tile.z < 0.0 ? 0.0 : detail;
 	float size = iconSize * icon.x * mix(0.6, 1.0, shown) * mix(1.0, trait.x, swell);
 	vAlpha *= 1.0 - smoothstep(trait.z - 0.1, trait.z, swell * 0.9);
@@ -55,7 +59,7 @@ void main() {
 	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
 	// An icon that would touch a town is left out whole.
 	// Volcanoes and calderas, peak rows 2 and 3, are landmarks: a hamlet at their foot must not take them off the map.
-	float footprint = tile.w < -2.5 ? size / mix(1.0, trait.x, swell) : size;
+	float footprint = vSheet > 0.5 && vSheet < 1.5 && tile.w < -2.5 ? size / mix(1.0, trait.x, swell) : size;
 	if (townDistance(0.5 + 0.5 * middle.xy / middle.w) * clearPixel < footprint * icon.w) vAlpha = 0.0;
 	vec4 corner = center + vec4(position.x * size, (position.y + 0.2) * size, 0.0, 0.0);
 	gl_Position = projectionMatrix * corner;
@@ -70,15 +74,18 @@ const FRAGMENT = `
 uniform sampler2D farAtlas;
 uniform sampler2D nearAtlas;
 uniform sampler2D peakAtlas;
+uniform sampler2D wetAtlas;
 uniform float silhouette;
 varying vec2 vUv;
 varying vec2 vNearUv;
-varying float vPeak;
+varying float vSheet;
 varying float vDetail;
 varying float vAlpha;
 varying float vInk;
 void main() {
-	vec4 close = vPeak > 0.5 ? texture2D(peakAtlas, vNearUv) : texture2D(nearAtlas, vNearUv);
+	vec4 close = vSheet > 1.5
+		? texture2D(wetAtlas, vNearUv)
+		: vSheet > 0.5 ? texture2D(peakAtlas, vNearUv) : texture2D(nearAtlas, vNearUv);
 	vec4 texel = mix(texture2D(farAtlas, vUv), close, vDetail);
 	if (texel.a < 0.5 * silhouette) discard;
 	float ink = clamp((texel.a - silhouette) / (1.0 - silhouette), 0.0, 1.0);
@@ -136,6 +143,8 @@ function create({
 			farAtlas: { value: atlas.far },
 			nearAtlas: { value: atlas.near },
 			peakAtlas: { value: atlas.peaks },
+			wetAtlas: { value: atlas.wet },
+			wetGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.wetGrid) },
 			peakGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.peakGrid) },
 			swell: { value: 0 },
 			detail: { value: 0 },

@@ -1,3 +1,4 @@
+import type { GenesisCaveSites } from "@/model/geography/terrain/caves/types"
 import type { GenesisLandformSites } from "@/model/geography/terrain/landforms/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import type { uiTerrainIcons } from "@/ui/components/tokens"
@@ -23,9 +24,29 @@ type GroundIconKind =
 	| "cactus"
 	| "stipple"
 	| "cracks"
-	| "marsh"
+	| WetlandIconKind
 
 type ReliefIconKind = "mountain" | "snowPeak" | "volcano" | "hill" | "dune"
+
+export type CaveIconKind =
+	| "caveSolution"
+	| "caveSinkhole"
+	| "caveGrotto"
+	| "caveLava"
+	| "caveSea"
+	| "caveTalus"
+	| "caveGlacier"
+
+/** Kinds of wet ground; all but plain marsh look like it from afar. */
+export type WetlandIconKind =
+	| "marsh"
+	| "bog"
+	| "fen"
+	| "saltMarsh"
+	| "floodplain"
+	| "mangrove"
+	| "swamp"
+	| "peatForest"
 
 /** Named landforms of the world that are drawn up close. */
 export type LandformIconKind =
@@ -36,7 +57,7 @@ export type LandformIconKind =
 	| "towerKarst"
 	| "stoneForest"
 	| "sinkholes"
-	| "cave"
+	| CaveIconKind
 	| "badlands"
 	| "geyser"
 	| "crater"
@@ -81,6 +102,8 @@ export interface TerrainIconSites {
 	/** Unit vector of each icon. */
 	xyz: Float32Array
 	elevation: Float32Array
+	/** 1 for an icon that has no drawing from afar. */
+	closeOnly: Uint8Array
 	numRegions: number
 }
 
@@ -106,6 +129,7 @@ export type TerrainIconWorld = Pick<
 	wetland: { share: Float32Array; kind: Uint8Array } | null
 	/** Where a drawn river crosses each waterfall region; a waterfall without one is not drawn. */
 	falls: ReadonlyMap<number, ScatteredPoint["xyz"]>
+	caves: Pick<GenesisCaveSites, "region" | "type" | "xyz"> | null
 }
 
 export interface TerrainIconSource {
@@ -133,6 +157,11 @@ export interface ScatterParams {
 export interface ScatteredPoint {
 	xyz: [number, number, number]
 	elevation: number
+}
+
+export interface WetlandAtParams {
+	world: TerrainIconWorld
+	region: number
 }
 
 export interface FallsParams {

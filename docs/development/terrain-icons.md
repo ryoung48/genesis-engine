@@ -90,6 +90,12 @@ Generated worlds also draw their named [landforms](../terrestrial/landforms.md) 
 
 A waterfall is drawn on the river itself, so only where a river line crosses its region and only while Rivers is shown.
 
+## Caves and wet ground
+
+Up close, every cave on land is drawn by its type (`glyphs/caves`): solution cave, sinkhole, grotto, lava tube, sea cave, talus cave and glacier cave. They lie over whatever is there.
+
+Wet ground also takes on its type (`glyphs/wetlands`): reeds, bog, fen, salt marsh, floodplain, mangrove, swamp forest and forested peatland. From afar all of it looks like marsh; up close it is drawn with fewer, larger plants in drawings of its own. Regions that show no marsh from afar, but are at least `CLOSE_WETLAND_SHARE` wet, get one patch that appears only up close. Earth has no wetland types or caves, so its wetlands show reeds.
+
 ## Drawing
 
 `src/ui/genesis/renderer/terrain-icon-overlay` draws the icons as instanced quads, from a texture atlas painted once on a canvas, in short slices so the app stays responsive. `glyphs/` holds the shapes and paints sixteen tiles per kind. Relief tiles hold one drawing each; plant tiles hold one plant, a clump, a grove or a patch of ground cover. `pen/` draws the lines, with a different wobble and weight each time. Shading always falls on the right. Ink, sizes and spacings are the `uiTerrainIcons` tokens.

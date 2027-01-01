@@ -112,10 +112,12 @@ export interface GlyphAtlas {
 	far: THREE.CanvasTexture
 	near: THREE.CanvasTexture
 	peaks: THREE.CanvasTexture
+	wet: THREE.CanvasTexture
 }
 
 export interface TileParams {
 	kind: number
 	group: number
 	pick: number
+	closeOnly: boolean
 }
