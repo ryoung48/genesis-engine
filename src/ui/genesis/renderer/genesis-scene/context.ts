@@ -41,6 +41,7 @@ import type {
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
 	OrbitAddress,
@@ -145,6 +146,8 @@ export interface GenesisContext {
 	mapSettlements: THREE.Group | null
 	settlementLocations: Int32Array | null
 	settlementUrbanPop: Float32Array | null
+	/** Building style of each province of a generated world. */
+	settlementStyles: readonly SettlementStyle[]
 	settlementsVisible: boolean
 	settlementsDirty: boolean
 	globeEu4Settlements: THREE.Group | null
