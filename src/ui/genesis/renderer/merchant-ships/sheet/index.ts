@@ -14,8 +14,7 @@ import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types
 import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 
 const style = uiParchment.merchantShips
-const { ink, paper, roof } = uiParchment.sprawl
-const TONES = { ink, paper, roof }
+const { ink } = uiParchment.sprawl
 const UNITS = 200
 const COLUMNS = 4
 const PEN_SEED = 47
@@ -53,17 +52,16 @@ function draw({ context, look, tilePx }: DrawShipParams): void {
 	for (const { path, fill, width } of [sea, ...DRAWINGS[look]]) {
 		// Small drawings leave out the finest lines, which would only blur.
 		if (fill === "none" && width < style.leastShare * thinnest) continue
-		if (fill !== "none") {
-			context.fillStyle = TONES[fill]
-			context.fill(new Path2D(path))
-		}
-		PEN.stroke({
+		const pen = {
 			context,
 			roll,
 			width: Math.max(style.line * width, thinnest),
 			shake: style.shake,
 			path,
-		})
+		}
+		context.fillStyle = ink
+		PEN.body({ ...pen, ink, part: fill === "ink" ? "door" : fill })
+		PEN.stroke(pen)
 	}
 	context.restore()
 }
