@@ -26,11 +26,6 @@ const RISE = (FOOT - UNITS / 2) / UNITS
 /** Size of a mark in the units of the paper noise. */
 const PAPER_SPAN = 0.6
 const PEN_SEED = 23
-const FILLS = {
-	paper: style.paper,
-	roof: uiParchment.sprawl.roof,
-	door: style.ink,
-}
 
 /** Walls and roofs of each rank, standing on the ground line at 78, from back to front. */
 const BUILDINGS: Record<TownRank, readonly string[]> = {
@@ -132,10 +127,8 @@ function draw({ size, ...look }: DrawIconParams): HTMLCanvasElement {
 			context.scale(scale, scale)
 			context.translate(-UNITS / 2, -FOOT)
 			for (const { path, fill } of parts) {
-				if (fill !== "none") {
-					context.fillStyle = FILLS[fill]
-					context.fill(new Path2D(path))
-				}
+				context.fillStyle = style.ink
+				PEN.body({ ...pen, ink: style.ink, part: fill, path })
 				const detail = fill === "none" ? 0.8 : 1
 				PEN.stroke({ ...pen, width: (width * detail) / scale, path })
 			}
@@ -148,8 +141,8 @@ function draw({ size, ...look }: DrawIconParams): HTMLCanvasElement {
 		context.scale(1.9, 1.9)
 		context.translate(-UNITS / 2, -FOOT)
 	}
-	context.fillStyle = style.paper
-	context.fill(new Path2D(CIRCLE))
+	context.fillStyle = style.ink
+	PEN.clear({ ...pen, path: CIRCLE })
 	PEN.stroke({ ...pen, path: CIRCLE })
 	if (look.rank === "capital") {
 		context.fillStyle = style.ink

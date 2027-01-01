@@ -33,3 +33,8 @@ export interface ShadeParams extends PenPathParams {
 	/** Six-digit hex colour of the tone. */
 	ink: string
 }
+
+export interface PenBodyParams extends PenPathParams {
+	part: "paper" | "roof" | "door" | "none"
+	ink: string
+}

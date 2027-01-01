@@ -42,8 +42,6 @@ import type {
 } from "@/ui/genesis/shared/terrain-icons/types"
 
 const UNITS = 100
-/** Marks the inside of a drawing, which hides icons behind it without showing. */
-const SILHOUETTE_ALPHA = 0.15
 const PEN_SEED = 7
 const LAYOUT_SEED = 11
 const LANDFORM_VARIANTS = 2
@@ -576,14 +574,7 @@ function draw({ context, glyph, kind, sizePx, pen }: DrawGlyphParams): void {
 			shake: weight,
 			path,
 		}
-		if (solid) {
-			context.globalCompositeOperation = "destination-out"
-			PEN.fill(params)
-			context.globalCompositeOperation = "source-over"
-			context.globalAlpha = SILHOUETTE_ALPHA
-			PEN.fill(params)
-			context.globalAlpha = 1
-		}
+		if (solid) PEN.clear(params)
 		if (shading) PEN.shade({ ...params, shading, ink: ink.color })
 		context.fillStyle = ink.color
 		if (inked) PEN.stroke(params)
@@ -965,7 +956,7 @@ function reach({ kind, group }: Pick<TileParams, "kind" | "group">): number {
 
 export const TERRAIN_GLYPHS = {
 	reach,
-	silhouetteAlpha: SILHOUETTE_ALPHA,
+	silhouetteAlpha: PEN.silhouetteAlpha,
 	farGrid: [COLUMNS, FAR_KINDS.length],
 	nearGrid: [COLUMNS, NEAR_ROWS],
 	peakGrid: [style.peakColumns, PEAK_KINDS.length],
