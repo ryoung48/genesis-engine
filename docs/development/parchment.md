@@ -23,6 +23,10 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   centre for a capital, each standing over a small circle that marks the spot.
   Each is drawn again for every size in `sizesPx`, so its lines stay crisp, and
   below `towersFromPx` only the circle is left.
+- **Walls** (`uiParchment.walls`): towns of 12,000 people and capitals of 5,000
+  have them, until the world's leaders reach tech level 5.4. The mark gains a
+  low wall, and the houses gain a ring of wall with towers and gates, left open
+  where it would stand in water. Hamlets stay outside it.
 - **Closer in**, each town spreads into separate houses (`SETTLEMENT_SPRAWL`):
   more for more people, with churches, streets, outlying hamlets that appear a
   little later, and a keep in a capital. Houses keep their size on the ground, so

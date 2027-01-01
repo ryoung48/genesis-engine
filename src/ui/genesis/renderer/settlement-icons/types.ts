@@ -4,6 +4,7 @@ export type TownRank = "town" | "city" | "capital"
 
 export interface IconLook {
 	rank: TownRank
+	walled: boolean
 	/** Which of the drawings of the same mark to use. */
 	variant: number
 }
@@ -20,4 +21,6 @@ export interface RankParams {
 
 export interface ApplySettlementIconsParams {
 	group: THREE.Group
+	/** Tech level of the world's leaders. */
+	techLevel: number
 }

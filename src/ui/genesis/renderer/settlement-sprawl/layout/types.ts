@@ -11,12 +11,15 @@ export type HouseKind =
 	| "tall"
 	| "church"
 	| "keep"
+	| "turret"
+	| "gate"
 
 export interface TownSite {
 	/** Unit vector of the town. */
 	at: Vec3
 	population: number
 	isCapital: boolean
+	walled: boolean
 	/** Tells one town's streets from another's. */
 	seed: number
 }
@@ -35,3 +38,24 @@ export interface LayoutParams {
 	/** Height of the ground a house would stand on, or null where none can stand. */
 	ground: (at: Vec3) => number | null
 }
+
+export interface WallStretch {
+	/** Unit vectors of the two ends. */
+	from: Vec3
+	to: Vec3
+	elevation: number
+}
+
+export interface TownLayout {
+	houses: House[]
+	walls: WallStretch[]
+}
+
+export interface WalledParams {
+	isCapital: boolean
+	population: number
+	techLevel: number
+}
+
+/** A place in the town's own flat frame, in radians east and north of its middle. */
+export type TownPoint = readonly [number, number]

@@ -44,11 +44,19 @@ const DETAILS: Record<TownRank, string> = {
 	capital:
 		"M39 32L61 32M8 46L30 46M70 46L92 46M50 64L50 78M19 56L19 66M81 56L81 66M50 8L50 2L64 4L50 7",
 }
+/** A low wall with a tower at each end, in front of the buildings, its gate behind the circle. */
+const WALL =
+	"M6 80L6 56L18 56L18 66L26 66L26 62L32 62L32 66L40 66L40 62L46 62L46 66L54 66L54 62L60 62L60 66L68 66L68 62L74 62L74 66L82 66L82 56L94 56L94 80Z"
 const CIRCLE = "M50 76a8 8 0 1 1 -0.1 0Z"
 
 const textures = new Map<string, THREE.CanvasTexture>()
 
-function draw({ rank, variant, size }: DrawIconParams): HTMLCanvasElement {
+function draw({
+	rank,
+	walled,
+	variant,
+	size,
+}: DrawIconParams): HTMLCanvasElement {
 	const canvas = document.createElement("canvas")
 	canvas.width = size
 	canvas.height = size
@@ -70,6 +78,11 @@ function draw({ rank, variant, size }: DrawIconParams): HTMLCanvasElement {
 			PEN.stroke({ ...pen, path })
 		}
 		PEN.stroke({ ...pen, width: width * 0.8, path: DETAILS[rank] })
+		if (walled) {
+			context.fillStyle = style.paper
+			context.fill(new Path2D(WALL))
+			PEN.stroke({ ...pen, path: WALL })
+		}
 	}
 	// Without towers the circle is the whole mark, and fills the drawing around the spot.
 	if (!towers) {
@@ -88,7 +101,7 @@ function draw({ rank, variant, size }: DrawIconParams): HTMLCanvasElement {
 }
 
 function texture(look: IconLook): THREE.CanvasTexture {
-	const id = `${look.rank}:${look.variant}`
+	const id = `${look.rank}:${look.walled}:${look.variant}`
 	const known = textures.get(id)
 	if (known) return known
 	const levels = style.sizesPx.map((size) => draw({ ...look, size }))
@@ -121,7 +134,7 @@ function rankOf({ isCapital, population }: RankParams): TownRank {
 }
 
 /** Swaps the printed dots of a settlement overlay for towns and cities drawn in ink. */
-function apply({ group }: ApplySettlementIconsParams): void {
+function apply({ group, techLevel }: ApplySettlementIconsParams): void {
 	for (const marker of group.children) {
 		const { material } = marker as THREE.Mesh<
 			THREE.CircleGeometry,
@@ -133,10 +146,16 @@ function apply({ group }: ApplySettlementIconsParams): void {
 			isCapital: Boolean(marker.userData.isCapital),
 			population,
 		})
+		const walled = SPRAWL_LAYOUT.isWalled({
+			isCapital: rank === "capital",
+			population,
+			techLevel,
+		})
+		marker.userData.walled = walled
 		marker.userData.iconScale = style.scale[rank]
 		marker.userData.iconRise = RISE
 		marker.userData.sprawlRadius = SPRAWL_LAYOUT.radius({ population })
-		material.map = texture({ rank, variant: index % style.variants })
+		material.map = texture({ rank, walled, variant: index % style.variants })
 		addPaper(material)
 		if (marker instanceof THREE.Mesh) {
 			const size = 2 * marker.userData.baseRadius

@@ -254,6 +254,15 @@ export const uiParchment = {
 		/** Settlement names stop growing with the view at this height. */
 		labelMaxPx: 18,
 	},
+	/** Which settlements have walls, and how the ring of wall around their houses is drawn. */
+	walls: {
+		townFrom: 12_000,
+		capitalFrom: 5_000,
+		/** Worlds whose leaders reach this tech level have pulled their walls down. */
+		untilTechLevel: 5.4,
+		/** Width of the wall against that of a house. */
+		width: 0.42,
+	},
 	/** The separate houses that a town or city spreads into as the view comes closer. */
 	sprawl: {
 		ink: "#2f1e14",

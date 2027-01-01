@@ -11,10 +11,13 @@ import {
 import { strandsOf } from "@/ui/genesis/renderer/overlay-builders/rivers"
 import { HOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
-import type { House } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type {
 	AddSprawlParams,
-	PlacedHouse,
+	HouseGeometryParams,
+	KnownLayouts,
+	PlacedSprawl,
+	PlacedWall,
+	PlaceParams,
 	SprawlGeometryParams,
 	SprawlGround,
 	StretchDistanceParams,
@@ -26,6 +29,8 @@ import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 const style = uiParchment.sprawl
 /** Cell of the grid that finds river water near a house, in radians. */
 const RIVER_CELL = 0.01
+/** How far a wall stands from the middle of a town, against the radius of its heart. */
+const RING_REACH = 1.3
 
 const VERTEX = `
 attribute vec3 anchor;
@@ -66,6 +71,52 @@ void main() {
 	#include <colorspace_fragment>
 }`
 
+const WALL_VERTEX = `
+attribute vec3 from;
+attribute vec3 to;
+uniform float houseSize;
+uniform float housePx;
+uniform float appearPx;
+uniform float width;
+uniform bool globe;
+varying vec2 vAt;
+varying float vAlpha;
+void main() {
+	vec4 a = modelViewMatrix * vec4(from, 1.0);
+	vec4 b = modelViewMatrix * vec4(to, 1.0);
+	float facing = globe
+		? dot(normalize(mat3(modelViewMatrix) * from), normalize(-a.xyz))
+		: 1.0;
+	vAlpha = smoothstep(appearPx, appearPx * 1.35, housePx) * smoothstep(0.05, 0.25, facing);
+	vec2 run = b.xy - a.xy;
+	float span = length(run);
+	vec2 along = span > 0.0 ? run / span : vec2(1.0, 0.0);
+	float half_ = 0.5 * width * houseSize;
+	float reach = position.x + 0.5;
+	vec4 corner = mix(a, b, reach);
+	corner.xy += along * position.x * 2.0 * half_ + vec2(-along.y, along.x) * position.y * 2.0 * half_;
+	// Along the wall in wall widths, and across it from one face to the other.
+	vAt = vec2((reach * span + position.x * 2.0 * half_) / (2.0 * half_), position.y * 2.0);
+	gl_Position = projectionMatrix * corner;
+	if (globe) {
+		vec4 nearer = projectionMatrix * (corner + vec4(0.0, 0.0, houseSize * 2.0, 0.0));
+		gl_Position.z = nearer.z / nearer.w * gl_Position.w;
+	}
+	if (vAlpha <= 0.0 || (!globe && abs(run.x) > 2.0)) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+}`
+
+const WALL_FRAGMENT = `
+uniform vec3 ink;
+uniform vec3 paper;
+varying vec2 vAt;
+varying float vAlpha;
+void main() {
+	float edge = step(0.55, abs(vAt.y));
+	float merlon = step(0.6, fract(vAt.x * 1.2)) * step(0.0, vAt.y);
+	gl_FragColor = vec4(mix(paper, ink, max(edge, merlon)), vAlpha);
+	#include <colorspace_fragment>
+}`
+
 let atlas: THREE.CanvasTexture | undefined
 const indexes = new WeakMap<
 	Float32Array,
@@ -73,7 +124,7 @@ const indexes = new WeakMap<
 >()
 const waters = new WeakMap<object, Map<string, WaterStretch[]>>()
 /** Houses of each town already laid out on the current land, so that a new moment of history costs little. */
-const layouts = new WeakMap<Uint8Array, Map<string, House[]>>()
+const layouts = new WeakMap<Uint8Array, KnownLayouts>()
 
 function cellOf(at: Vec3): [number, number, number] {
 	return [
@@ -151,73 +202,84 @@ function groundAt(ground: SprawlGround): (at: Vec3) => number | null {
 	}
 }
 
-function placed({ group, view, ground }: SprawlGeometryParams): PlacedHouse[] {
+function placed({ group, view, ground }: SprawlGeometryParams): PlacedSprawl {
 	const land = ground.world.isLand
-	const known = layouts.get(land) ?? new Map<string, House[]>()
+	const known: KnownLayouts = layouts.get(land) ?? new Map()
 	layouts.set(land, known)
 	const test = groundAt(ground)
 	const projection =
 		view.kind === "map"
 			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
 			: null
-	const result: PlacedHouse[] = []
-	for (const marker of group.children) {
+	const result: PlacedSprawl = { houses: [], walls: [] }
+	// The largest towns first: a neighbour whose ring would cross theirs goes without one.
+	const markers = group.children
+		.filter(
+			({ userData }) => userData.sprawlRadius && !userData.settlementWrapOffset,
+		)
+		.sort(
+			(a, b) =>
+				(b.userData.settlementPop ?? 0) - (a.userData.settlementPop ?? 0),
+		)
+	const ringed: { at: Vec3; reach: number }[] = []
+	for (const marker of markers) {
 		const { userData } = marker
-		if (!userData.sprawlRadius || userData.settlementWrapOffset) continue
 		const at: Vec3 =
 			userData.unit ?? marker.position.clone().normalize().toArray()
 		const town = {
 			at,
 			population: userData.settlementPop ?? 0,
 			isCapital: Boolean(userData.isCapital),
+			walled:
+				Boolean(userData.walled) &&
+				ringed.every(
+					(other) =>
+						Math.hypot(
+							other.at[0] - at[0],
+							other.at[1] - at[1],
+							other.at[2] - at[2],
+						) >
+						other.reach + userData.sprawlRadius * RING_REACH,
+				),
 			seed: userData.province ?? userData.settlement,
 		}
+		if (town.walled)
+			ringed.push({ at, reach: userData.sprawlRadius * RING_REACH })
 		const key = [
 			...at,
 			town.seed,
 			town.isCapital,
+			town.walled,
 			town.population,
 			ground.rivers ? 1 : 0,
 		].join()
-		const houses =
-			known.get(key) ?? SPRAWL_LAYOUT.houses({ town, ground: test })
-		known.set(key, houses)
-		for (const house of houses) {
-			if (!projection) {
-				const relief =
-					view.kind === "globe" && view.raised
-						? Math.max(0, house.elevation) * TERRAIN_ELEVATION_SCALE
-						: 0
-				const radius = 1 + relief + uiTerrainIcons.globeLift
-				const [x, y, z] = house.at
-				result.push({
-					...house,
-					position: [x * radius, y * radius, z * radius],
-				})
-				continue
+		const laid = known.get(key) ?? SPRAWL_LAYOUT.layout({ town, ground: test })
+		known.set(key, laid)
+		const place = ({ at, elevation }: PlaceParams) => {
+			if (projection) {
+				const { lon, lat } = projection.projectCartesian(...at)
+				return projection.projectRadians(lon, lat, marker.position.z)
 			}
-			const { lon, lat } = projection.projectCartesian(...house.at)
-			result.push({
-				...house,
-				position: projection.projectRadians(lon, lat, marker.position.z),
-			})
+			const relief =
+				view.kind === "globe" && view.raised
+					? Math.max(0, elevation) * TERRAIN_ELEVATION_SCALE
+					: 0
+			const radius = 1 + relief + uiTerrainIcons.globeLift
+			return [at[0] * radius, at[1] * radius, at[2] * radius] as const
 		}
+		for (const house of laid.houses)
+			result.houses.push({ ...house, position: place(house) })
+		for (const { from, to, elevation } of laid.walls)
+			result.walls.push({
+				from: place({ at: from, elevation }),
+				to: place({ at: to, elevation }),
+			})
 	}
 	return result
 }
 
-function geometryOf(
-	params: SprawlGeometryParams,
-): THREE.InstancedBufferGeometry {
-	// Northern houses first, so that each stands behind those below it.
-	const up = params.view.kind === "globe" ? 2 : 1
-	const houses = placed(params).sort((a, b) => b.position[up] - a.position[up])
-	const anchor = new Float32Array(3 * houses.length)
-	const house = new Float32Array(2 * houses.length)
-	houses.forEach(({ position, kind, outlying }, i) => {
-		anchor.set(position, 3 * i)
-		house.set([HOUSE_GLYPHS.kinds.indexOf(kind), outlying ? 1 : 0], 2 * i)
-	})
+/** One flat square, drawn once for each instance. */
+function square(instances: number): THREE.InstancedBufferGeometry {
 	const geometry = new THREE.InstancedBufferGeometry()
 	geometry.setAttribute(
 		"position",
@@ -227,9 +289,39 @@ function geometryOf(
 		),
 	)
 	geometry.setIndex([0, 1, 2, 0, 2, 3])
+	geometry.instanceCount = instances
+	return geometry
+}
+
+function houseGeometry({
+	view,
+	houses,
+}: HouseGeometryParams): THREE.InstancedBufferGeometry {
+	// Northern houses first, so that each stands behind those below it.
+	const up = view.kind === "globe" ? 2 : 1
+	houses.sort((a, b) => b.position[up] - a.position[up])
+	const anchor = new Float32Array(3 * houses.length)
+	const house = new Float32Array(2 * houses.length)
+	houses.forEach(({ position, kind, outlying }, i) => {
+		anchor.set(position, 3 * i)
+		house.set([HOUSE_GLYPHS.kinds.indexOf(kind), outlying ? 1 : 0], 2 * i)
+	})
+	const geometry = square(houses.length)
 	geometry.setAttribute("anchor", new THREE.InstancedBufferAttribute(anchor, 3))
 	geometry.setAttribute("house", new THREE.InstancedBufferAttribute(house, 2))
-	geometry.instanceCount = houses.length
+	return geometry
+}
+
+function wallGeometry(walls: PlacedWall[]): THREE.InstancedBufferGeometry {
+	const from = new Float32Array(3 * walls.length)
+	const to = new Float32Array(3 * walls.length)
+	walls.forEach((wall, i) => {
+		from.set(wall.from, 3 * i)
+		to.set(wall.to, 3 * i)
+	})
+	const geometry = square(walls.length)
+	geometry.setAttribute("from", new THREE.InstancedBufferAttribute(from, 3))
+	geometry.setAttribute("to", new THREE.InstancedBufferAttribute(to, 3))
 	return geometry
 }
 
@@ -238,38 +330,60 @@ function add({ group, view, renderer, ground }: AddSprawlParams): void {
 	const globe = view.kind === "globe"
 	const houseSize = style.house * (globe ? 1 : MAP_UNITS_PER_RADIAN)
 	const object = new THREE.LOD()
-	let mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> | null = null
+	let meshes: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[] = []
 	object.update = (camera) => {
 		const housePx = houseSize / worldPerPixel({ renderer, camera })
-		if (mesh) {
+		for (const mesh of meshes) {
 			mesh.visible = housePx > style.appearPx
 			mesh.material.uniforms.housePx.value = housePx
 		}
-		if (mesh || housePx <= style.appearPx) return
+		if (meshes.length || housePx <= style.appearPx) return
 		atlas ??= HOUSE_GLYPHS.atlas()
-		const material = new THREE.ShaderMaterial({
-			vertexShader: VERTEX,
-			fragmentShader: FRAGMENT,
-			uniforms: {
-				atlas: { value: atlas },
-				houseSize: { value: houseSize },
-				housePx: { value: housePx },
-				appearPx: { value: style.appearPx },
-				outskirtsPx: { value: style.outskirtsPx },
-				tiles: { value: HOUSE_GLYPHS.kinds.length },
-				globe: { value: globe },
-			},
-			transparent: true,
-			depthWrite: false,
+		const shared = {
+			houseSize: { value: houseSize },
+			housePx: { value: housePx },
+			appearPx: { value: style.appearPx },
+			globe: { value: globe },
+		}
+		const material = (
+			vertexShader: string,
+			fragmentShader: string,
+			uniforms: Record<string, THREE.IUniform>,
+		) =>
+			new THREE.ShaderMaterial({
+				vertexShader,
+				fragmentShader,
+				uniforms: { ...shared, ...uniforms },
+				transparent: true,
+				depthWrite: false,
+				side: THREE.DoubleSide,
+			})
+		const { houses, walls } = placed({ group, view, ground: ground() })
+		meshes = [
+			new THREE.Mesh(
+				wallGeometry(walls),
+				material(WALL_VERTEX, WALL_FRAGMENT, {
+					width: { value: uiParchment.walls.width },
+					ink: { value: new THREE.Color(style.ink) },
+					paper: { value: new THREE.Color(style.paper) },
+				}),
+			),
+			new THREE.Mesh(
+				houseGeometry({ view, houses }),
+				material(VERTEX, FRAGMENT, {
+					atlas: { value: atlas },
+					outskirtsPx: { value: style.outskirtsPx },
+					tiles: { value: HOUSE_GLYPHS.kinds.length },
+				}),
+			),
+		]
+		meshes.forEach((mesh, order) => {
+			mesh.frustumCulled = false
+			// Walls go down first, and the houses behind them stand over their northern side.
+			mesh.renderOrder = style.renderOrder + order / 10
+			if (!globe) addMapSlideClones(mesh)
+			object.add(mesh)
 		})
-		mesh = new THREE.Mesh(
-			geometryOf({ group, view, ground: ground() }),
-			material,
-		)
-		mesh.frustumCulled = false
-		mesh.renderOrder = style.renderOrder
-		if (!globe) addMapSlideClones(mesh)
-		object.add(mesh)
 		object.updateWorldMatrix(false, true)
 	}
 	group.add(object)

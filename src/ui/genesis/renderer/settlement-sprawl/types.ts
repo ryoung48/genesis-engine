@@ -1,7 +1,11 @@
 import type * as THREE from "three"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
-import type { House } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type {
+	House,
+	TownLayout,
+	WallStretch,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { RiverData } from "@/ui/genesis/renderer/types"
 
 export interface SprawlGround {
@@ -31,6 +35,23 @@ export interface PlacedHouse extends House {
 	position: readonly [number, number, number]
 }
 
+export interface PlacedWall {
+	from: readonly [number, number, number]
+	to: readonly [number, number, number]
+}
+
+export interface PlacedSprawl {
+	houses: PlacedHouse[]
+	walls: PlacedWall[]
+}
+
+export interface PlaceParams {
+	at: WallStretch["from"]
+	elevation: number
+}
+
+export type KnownLayouts = Map<string, TownLayout>
+
 export interface SprawlGeometryParams {
 	group: THREE.Group
 	view: SprawlView
@@ -47,4 +68,9 @@ export interface WaterStretch {
 export interface StretchDistanceParams {
 	at: Vec3
 	stretch: WaterStretch
+}
+
+export interface HouseGeometryParams {
+	view: SprawlView
+	houses: PlacedHouse[]
 }

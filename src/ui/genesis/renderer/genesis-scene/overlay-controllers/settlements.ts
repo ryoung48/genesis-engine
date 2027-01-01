@@ -1,4 +1,5 @@
 import type * as THREE from "three"
+import { TECH_LEVEL } from "@/model/society/tech-level"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
@@ -47,8 +48,13 @@ export function createSettlementsController(
 
 	/** Draws the markers as towns, with houses to spread into. */
 	function drawTowns(group: THREE.Group, view: SprawlView) {
-		SETTLEMENT_ICONS.apply({ group })
 		const world = ctx.currentWorld
+		SETTLEMENT_ICONS.apply({
+			group,
+			techLevel: TECH_LEVEL.leaderOrDefault({
+				target: world?.params?.targetTechLevel,
+			}),
+		})
 		if (!world) return
 		SETTLEMENT_SPRAWL.add({
 			group,
