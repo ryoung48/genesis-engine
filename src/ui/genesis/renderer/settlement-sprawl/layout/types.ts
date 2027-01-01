@@ -18,7 +18,10 @@ export interface PopulationParams {
 	population: number
 }
 
-export type HouseKind = LandKind | HarbourKind | WaymarkKind
+export type HouseKind = LandKind | HarbourKind | WaymarkKind | DowntownKind
+
+/** The skyscrapers of a modern city centre, in their several shapes. */
+export type DowntownKind = "setback" | "slanted" | "needle"
 
 export type HarbourKind =
 	| "lighthouse"

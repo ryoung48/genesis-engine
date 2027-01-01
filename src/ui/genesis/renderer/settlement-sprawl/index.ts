@@ -11,7 +11,9 @@ import {
 } from "@/ui/genesis/renderer/map-projection"
 import { SPRAWL_BARGES } from "@/ui/genesis/renderer/settlement-sprawl/barges"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
+import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { FAMOUS } from "@/ui/genesis/renderer/settlement-sprawl/famous"
+import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
 import { SPRAWL_GROUND } from "@/ui/genesis/renderer/settlement-sprawl/ground"
@@ -123,7 +125,10 @@ function stretchAt({ projection, at }: StretchParams): number {
 	return 1 / Math.max(1 / MOST_STRETCH, Math.cos(lat))
 }
 
-function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
+function townsOf({
+	group,
+	view,
+}: Pick<SprawlBuilderParams, "group" | "view">): SprawlTown[] {
 	const projection =
 		view.kind === "map"
 			? createMapProjection(view.centerLongitudeDeg, view.projectionLatitudeDeg)
@@ -158,6 +163,7 @@ function townsOf({ group, view }: SprawlBuilderParams): SprawlTown[] {
 /** Lays out the towns and roads of a view one tile of ground at a time. */
 function builder(params: SprawlBuilderParams): SprawlBuilder {
 	const { view, ground } = params
+	const era = ERA_GLYPHS.of(params)
 	const plain = townsOf(params)
 	const { roads, waymarks, layouts } = knownGround({ ground, towns: plain })
 	const survey = SPRAWL_GROUND.surveyor(ground)
@@ -323,12 +329,21 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 					apart({ from: other.at, to: at }) >
 					ELBOW_ROOM * style.house * (size + other.size),
 			)
-		for (const house of layout.houses)
+		const built =
+			era === "modern"
+				? SPRAWL_DOWNTOWN.raise({
+						houses: layout.houses,
+						heart: layout.heart,
+						population: town.population,
+					})
+				: layout.houses
+		for (const house of built)
 			if (clear(house) && roomy(house))
 				sprawl.houses.push({
 					...house,
 					position: place(house),
 					style: town.style,
+					era,
 				})
 		const barge = bargeOf(rank)
 		if (barge)
@@ -336,6 +351,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				...barge,
 				position: place(barge),
 				style: town.style,
+				era,
 			})
 		for (const way of layout.ways)
 			if (clear(way.from) && clear(way.to))
@@ -387,7 +403,12 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		})
 		if (!settled) return
 		for (const house of settled.houses)
-			sprawl.houses.push({ ...house, position: place(house), style: look })
+			sprawl.houses.push({
+				...house,
+				position: place(house),
+				style: look,
+				era: ERA_GLYPHS.inCountry({ era, kind: house.kind }),
+			})
 		for (const way of settled.ways)
 			sprawl.ways.push({
 				...way,
@@ -504,6 +525,7 @@ function add({
 	view,
 	renderer,
 	ground,
+	techLevel,
 	requestRender,
 }: AddSprawlParams): void {
 	const globe = view.kind === "globe"
@@ -521,7 +543,7 @@ function add({
 		material.uniforms.housePx.value = housePx
 		if (!close) return
 		if (!source) {
-			source = builder({ group, view, ground: ground() })
+			source = builder({ group, view, techLevel, ground: ground() })
 			for (const tile of source.tiles)
 				waiting.set(
 					tile,
