@@ -20,7 +20,10 @@ import { WAYMARK_SCENES } from "@/ui/genesis/renderer/settlement-sprawl/waymarks
 import type {
 	CharteredRoad,
 	FindParams,
+	Landing,
+	LandingParams,
 	Neighbourhood,
+	OutlookParams,
 	RoomParams,
 	SettledWaymark,
 	SettleParams,
@@ -35,7 +38,7 @@ const { house } = uiParchment.sprawl
 const CHANNEL = 23
 /** Any two waymarks stand at least this far apart, in house widths. */
 const APART = 11
-/** Villages fill in the country, so they may stand closer to other waymarks. */
+/** Villages and camps fill in the country, so they may stand closer to other waymarks. */
 const VILLAGE_APART = 7
 /** Farthest from a town that anything is built, in house widths. */
 const REACH = 90
@@ -51,8 +54,15 @@ const THEMES: Record<
 	quarry: { apart: 46, from: 5, to: 28, share: 0.9 },
 	mounds: { apart: 48, from: 7, to: 70, share: 0.6 },
 	stones: { apart: 55, from: 7, to: 70, share: 0.6 },
+	fishery: { apart: 22, from: 4.5, to: REACH, share: 0.7 },
+	loggers: { apart: 30, from: 7, to: REACH, share: 0.7 },
 	village: { apart: 20, from: 6.5, to: REACH, share: 0.75 },
 }
+const FILLING: ReadonlySet<WaymarkTheme> = new Set([
+	"fishery",
+	"loggers",
+	"village",
+])
 const LAND_THEMES = Object.keys(THEMES) as LandTheme[]
 const ALL: readonly WaymarkTheme[] = ["inn", ...LAND_THEMES]
 /** Lengths of open road between towns that one inn serves, and the least that needs one, in house widths. */
@@ -63,7 +73,13 @@ const STEP = 0.5
 const TURNS = 12
 /** Clear ground beside a road: an inn stands close to it. */
 const VERGE = { inn: 0.28, other: 0.9 }
-const SHORE = 0.3
+/** How far toward the sea things on the coast stand. */
+const SHORE: Partial<Record<WaymarkTheme, number>> = {
+	watchtower: 0.3,
+	fishery: 0.5,
+}
+/** Farthest that a fishing village may lie from its boats, in house widths, and how long its jetty and boats are. */
+const LANDING = { reach: 2.9, step: 0.15, headings: 24, pier: 0.75, hull: 0.42 }
 const GRAIN = 0.45
 const BERTH = 1
 
@@ -186,15 +202,15 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 	}
 
 	/** Coastal towers stand out at the water's edge. */
-	function outlook(region: number): Vec3 {
+	function outlook({ region, share }: OutlookParams): Vec3 {
 		const at = pointOf(region)
 		for (let i = adjOffset[region]; i < adjOffset[region + 1]; i++) {
 			if (isLand[adjList[i]]) continue
 			const sea = pointOf(adjList[i])
 			return [
-				at[0] + SHORE * (sea[0] - at[0]),
-				at[1] + SHORE * (sea[1] - at[1]),
-				at[2] + SHORE * (sea[2] - at[2]),
+				at[0] + share * (sea[0] - at[0]),
+				at[1] + share * (sea[1] - at[1]),
+				at[2] + share * (sea[2] - at[2]),
 			]
 		}
 		return at
@@ -219,8 +235,9 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 	})
 	LAND_THEMES.forEach((theme, salt) => {
 		const { from, to, share } = THEMES[theme]
+		const shore = SHORE[theme]
 		const same = taken.get(theme)!
-		const full = theme === "village" ? hemmed : crowded
+		const full = FILLING.has(theme) ? hemmed : crowded
 		const sites: { region: number; rank: number }[] = []
 		for (let region = 0; region < numRegions; region++) {
 			const town = near.town[region]
@@ -252,7 +269,7 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 			stake({
 				theme,
 				region,
-				at: theme === "watchtower" ? outlook(region) : pointOf(region),
+				at: shore ? outlook({ region, share: shore }) : pointOf(region),
 			})
 		}
 		// Ore lies where it lies, but everything else gives way to the roads.
@@ -264,6 +281,31 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 /** Ramparts run around the court with the left hand inside, so the far side runs leftward. */
 function wallOf({ built, from, to }: WallParams): WayKind {
 	return built === "rampart" ? (to[0] > from[0] ? "wall" : "farWall") : built
+}
+
+/** Finds the nearest water with room for a jetty and a boat or two beside it. */
+function landing({ middle, isWater }: LandingParams): Landing | null {
+	const { reach, step, headings, pier, hull } = LANDING
+	const holds = ([x, y]: TownPoint) =>
+		[-hull, 0, hull].every(
+			(across) => isWater([x + across, y]) && isWater([x + across, y + 0.2]),
+		)
+	for (let length = step; length < reach; length += step)
+		for (let k = 0; k < headings; k++) {
+			const heading = PLANE.ray((2 * Math.PI * k) / headings)
+			const along = (far: number, aside = 0): TownPoint => [
+				middle[0] + far * heading[0] - aside * heading[1],
+				middle[1] + far * heading[1] + aside * heading[0],
+			]
+			if (!isWater(along(length)) || !isWater(along(length + pier))) continue
+			const boats = [
+				along(length + pier, 0.6),
+				along(length + pier + 0.2, -0.75),
+			].filter(holds)
+			if (boats.length)
+				return { pier: [along(length - step), along(length + pier)], boats }
+		}
+	return null
 }
 
 /** Finds room for a waymark at its place or close by, clear of water, roads and all that the towns have built. */
@@ -326,25 +368,60 @@ function settle({
 			length: STEP * Math.ceil(k / TURNS),
 		})
 		if (!isFree({ foot, scene })) continue
+		const mooring =
+			theme === "fishery"
+				? landing({
+						middle: [foot[0], foot[1] + scene.height / 2],
+						isWater: (point) => {
+							const at = pointAt(point)
+							return (
+								ground.heightAt(at) === null &&
+								!towns.some((town) => town.covers({ at, margin: BERTH }))
+							)
+						},
+					})
+				: null
+		if (theme === "fishery" && !mooring) continue
+		const afloat = (point: TownPoint) => ({ at: pointAt(point), elevation: 0 })
 		const spot = ([x, y]: TownPoint): Spot => {
 			const at = pointAt([foot[0] + x, foot[1] + y])
 			return { at, elevation: ground.heightAt(at) ?? 0 }
 		}
 		return {
-			houses: scene.props.map((prop) => ({
-				...spot(prop.foot),
-				kind: prop.kind,
-				size: prop.size,
-				outlying: true,
-			})),
-			ways: scene.walls.flatMap((path) =>
-				path.slice(1).map((to, i) => ({
-					kind: wallOf({ built: scene.wall, from: path[i], to }),
-					from: spot(path[i]),
-					to: spot(to),
+			houses: [
+				...scene.props.map((prop) => ({
+					...spot(prop.foot),
+					kind: prop.kind,
+					size: prop.size,
 					outlying: true,
 				})),
-			),
+				...(mooring?.boats ?? []).map((point) => ({
+					...afloat(point),
+					kind: "skiff" as const,
+					size: 0.8,
+					outlying: true,
+				})),
+			],
+			ways: [
+				...scene.walls.flatMap((path) =>
+					path.slice(1).map((to, i) => ({
+						kind: wallOf({ built: scene.wall, from: path[i], to }),
+						from: spot(path[i]),
+						to: spot(to),
+						outlying: true,
+					})),
+				),
+				...(mooring
+					? [
+							{
+								kind: "pier" as const,
+								from: afloat(mooring.pier[0]),
+								to: afloat(mooring.pier[1]),
+								outlying: true,
+							},
+						]
+					: []),
+			],
 			clearing: {
 				...spot([0, scene.height / 2]),
 				reach: house * (0.5 * Math.max(scene.width, scene.height) + 0.35),
@@ -355,6 +432,6 @@ function settle({
 }
 
 /** Farthest ground that settling a waymark may ask about, in radians. */
-const farthest = house * (LEEWAY + 3)
+const farthest = house * (LEEWAY + 4)
 
 export const WAYMARKS = { find, settle, farthest }

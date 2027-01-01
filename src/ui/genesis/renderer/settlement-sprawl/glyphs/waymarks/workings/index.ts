@@ -116,6 +116,49 @@ const GLYPHS = {
 		wall(oval(76, 50, 14, 5)),
 		line("M62 64Q76 70 90 64M62 77Q76 83 90 77M22 70L22 90M35 70L35 90"),
 	],
+	/** Trunks piled up with their cut ends to the front. */
+	logs: [
+		roof("M33 42L54 32L92 72L92 82L80 90L68 42Z"),
+		...[
+			[20, 80],
+			[40, 80],
+			[60, 80],
+			[30, 63],
+			[50, 63],
+			[40, 46],
+		].flatMap(([x, y]) => [wall(oval(x, y, 10, 10)), fine(oval(x, y, 4, 4))]),
+		fine("M56 48L74 42M66 62L84 58M74 76L90 72"),
+	],
+	stumps: [
+		...[
+			[30, 88, 1],
+			[74, 76, 0.75],
+		].flatMap(([x, y, scale]) => [
+			wall(
+				`M${x - 20 * scale} ${y}L${x - 14 * scale} ${y - 26 * scale}L${x + 14 * scale} ${y - 26 * scale}L${x + 20 * scale} ${y}Z`,
+			),
+			roof(oval(x, y - 26 * scale, 14 * scale, 6 * scale)),
+		]),
+		line("M34 62L62 32"),
+		dark("M50 32L60 22L74 36L64 46Q62 36 50 32Z"),
+	],
+	/** A roof over a trunk that is being sawn into planks. */
+	sawmill: [
+		line("M14 90L14 52M86 90L86 52M30 90L36 74L42 90M62 90L68 74L74 90"),
+		wall("M4 76L4 64L94 62L94 74Z"),
+		wall(oval(5, 70, 4, 6)),
+		line("M52 50L52 90M46 50L58 50M46 90L58 90"),
+		roof("M4 52L20 28L80 28L96 52Z"),
+		fine("M28 32L20 48M42 32L38 48M58 32L62 48M72 32L80 48M62 68L88 67"),
+	],
+	timberCart: [
+		wall("M18 50L90 50L90 62L18 62Z"),
+		wall(oval(18, 56, 5, 7)),
+		wall("M8 62L84 62L84 75L8 75Z"),
+		wall(oval(8, 68.5, 5, 7)),
+		wall("M30 71a10 10 0 1 1 -0.1 0ZM68 71a10 10 0 1 1 -0.1 0Z"),
+		line("M84 70L99 78"),
+	],
 } satisfies Record<string, Glyph>
 
 export const WORKING_GLYPHS = { glyphs: GLYPHS }

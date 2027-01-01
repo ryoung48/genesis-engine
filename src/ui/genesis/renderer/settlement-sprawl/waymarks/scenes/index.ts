@@ -551,6 +551,98 @@ const VILLAGES = [
 		],
 	}),
 ]
+/** Homes at the water, whose boats and jetty are found with the place. */
+const FISHERIES = [
+	scene({
+		width: 2.3,
+		height: 1.3,
+		props: [
+			["gable", 0.74, -0.75, 0.75],
+			["long", 0.78, 0, 0.82],
+			["gableLeft", 0.74, 0.7, 0.65],
+			["fishRack", 0.62, -0.5, 0.05],
+			["beachedBoat", 0.66, 0.4, 0],
+		],
+	}),
+	scene({
+		width: 2.2,
+		height: 1.3,
+		props: [
+			["gable", 0.74, -0.3, 0.8],
+			["gableLeft", 0.74, 0.45, 0.72],
+			["gable", 0.72, -0.75, 0.3],
+			["nets", 0.66, 0.05, 0.1],
+			["gable", 0.72, 0.75, 0.15],
+		],
+	}),
+	scene({
+		width: 2.6,
+		height: 1.3,
+		props: [
+			["gable", 0.72, -0.95, 0.6],
+			["gableLeft", 0.72, -0.3, 0.78],
+			["church", 0.75, 0.45, 0.66],
+			["beachedBoat", 0.6, -0.6, 0.08],
+			["fishRack", 0.58, 0.15, 0],
+			["gable", 0.72, 0.9, 0.12],
+		],
+	}),
+	scene({
+		width: 2,
+		height: 1,
+		props: [
+			["long", 0.78, -0.3, 0.5],
+			["gable", 0.72, 0.5, 0.45],
+			["beachedBoat", 0.6, -0.55, 0],
+			["nets", 0.56, 0.3, 0],
+		],
+	}),
+]
+/** Camps of woodcutters, in the clearings that they made. */
+const LOGGERS = [
+	scene({
+		width: 2.3,
+		height: 1.2,
+		props: [
+			["gable", 0.74, -0.7, 0.66],
+			["long", 0.78, 0.05, 0.72],
+			["logs", 0.72, 0.75, 0.35],
+			["stumps", 0.52, -0.55, 0.02],
+			["timberCart", 0.62, 0.2, 0],
+		],
+	}),
+	scene({
+		width: 2.3,
+		height: 1.3,
+		props: [
+			["gable", 0.72, 0.75, 0.75],
+			["sawmill", 1, -0.3, 0.42],
+			["logs", 0.66, 0.7, 0.15],
+			["stumps", 0.5, -0.7, 0],
+		],
+	}),
+	scene({
+		width: 2.1,
+		height: 1.2,
+		props: [
+			["stumps", 0.5, -0.65, 0.7],
+			["gable", 0.74, 0.05, 0.68],
+			["gableLeft", 0.72, 0.65, 0.4],
+			["logs", 0.74, -0.45, 0.08],
+			["stumps", 0.46, 0.4, 0],
+		],
+	}),
+	scene({
+		width: 2.3,
+		height: 1.2,
+		props: [
+			["tent", 0.62, -0.75, 0.6],
+			["tent", 0.56, -0.2, 0.72],
+			["sawmill", 0.95, 0.45, 0.35],
+			["timberCart", 0.66, -0.45, 0.05],
+		],
+	}),
+]
 const ROUGH_STONES = [
 	scene({
 		width: 1.4,
@@ -661,6 +753,10 @@ function layoutsOf({ theme, style }: ChoiceParams): readonly Scene[] {
 			return COURTED.has(style) ? CARAVANSERAIS : ROADHOUSES
 		case "mounds":
 			return MOUNDS
+		case "fishery":
+			return FISHERIES
+		case "loggers":
+			return LOGGERS
 		case "village":
 			return VILLAGES
 		case "stones":

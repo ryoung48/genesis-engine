@@ -25,6 +25,8 @@ export type WaymarkTheme =
 	| "quarry"
 	| "mounds"
 	| "stones"
+	| "fishery"
+	| "loggers"
 	| "village"
 
 /** A place in the country that something stands at, give or take a few houses. */
@@ -74,6 +76,24 @@ export interface WallParams {
 	built: Scene["wall"]
 	from: TownPoint
 	to: TownPoint
+}
+
+export interface LandingParams {
+	/** Middle of the village. */
+	middle: TownPoint
+	isWater: (point: TownPoint) => boolean
+}
+
+/** Where the boats of a village lie. */
+export interface Landing {
+	pier: readonly [from: TownPoint, to: TownPoint]
+	boats: readonly TownPoint[]
+}
+
+export interface OutlookParams {
+	region: number
+	/** How far toward the next region at sea. */
+	share: number
 }
 
 export interface StakeParams {

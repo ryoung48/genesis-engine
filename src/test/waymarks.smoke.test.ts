@@ -152,6 +152,12 @@ it("keeps waymarks off water, roads and towns, or leaves them out", () => {
 	// One of the layouts stands within walls.
 	expect(monasteries.some((built) => (built?.ways.length ?? 0) > 4)).toBe(true)
 	expect(monasteries.some((built) => built?.ways.length === 0)).toBe(true)
+	expect(settle({ theme: "fishery", at: far })).toBeNull()
+	const fishery = settle({ theme: "fishery", at: far }, false)
+	const boats = fishery?.houses.filter(({ kind }) => kind === "skiff") ?? []
+	expect(boats.length).toBeGreaterThan(0)
+	for (const boat of boats) expect(boat.at[1]).toBeLessThan(0.001)
+	expect(fishery?.ways.some(({ kind }) => kind === "pier")).toBe(true)
 	const shore = settle({ theme: "watchtower", at: far }, false)
 	expect(shore).not.toBeNull()
 	for (const house of shore?.houses ?? [])
@@ -168,6 +174,8 @@ it("lays out each kind of waymark in several ways, all within their room", () =>
 		"quarry",
 		"mounds",
 		"stones",
+		"fishery",
+		"loggers",
 		"village",
 	]
 	for (const theme of themes)

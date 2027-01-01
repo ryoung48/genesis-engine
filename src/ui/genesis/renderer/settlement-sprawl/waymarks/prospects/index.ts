@@ -113,6 +113,15 @@ function prospector({
 			if (!isOpen(region)) return coverAt(region) === "forest" ? 0.15 : 0
 			return isHigh(region) ? 0.3 : 1
 		},
+		fishery: ({ region }) => {
+			if (!around(region).some((other) => !isLand[other])) return 0
+			return isHigh(region) ? 0.5 : 1
+		},
+		loggers: ({ region }) => {
+			if (coverAt(region) !== "forest") return 0
+			if (topography[region] === CLASSIFICATION.topoMarsh) return 0
+			return topography[region] === CLASSIFICATION.topoMountain ? 0.3 : 1
+		},
 		village: ({ region }) => {
 			const cover = coverAt(region)
 			if (!cover || topography[region] === CLASSIFICATION.topoMarsh) return 0

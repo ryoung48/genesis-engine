@@ -67,6 +67,7 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 	"crag",
 	"donjon",
 	"khan",
+	"sawmill",
 	"ringMound",
 	"alignment",
 	"shipStones",

@@ -92,11 +92,14 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   - watchtowers on the coast, and on hills beside roads;
   - monasteries away from towns, most often in hills and forest;
   - mounds in open country, and stones mostly on hills and shores;
+  - fishing villages on coasts and lake shores, each with the nearest water that
+    holds a jetty and boats, or left out if there is none;
+  - logging camps in forest country;
   - villages on livable land well off the roads, where nothing else stands;
   - inns along the open road between towns, which choose after the mines.
 
   `waymarks/scenes` holds several layouts of drawings for each kind, and a
-  waymark's seed picks one and may mirror it. Castles, villages, monasteries,
+  waymark's seed picks one and may mirror it. Castles, villages, camps, monasteries,
   watchtowers and inns are built in the style of the nearest town. Castles reuse
   the keeps, towers, gates and walls of the towns, and each style has two kinds
   of watchtower. Some styles have walled caravanserais for inns, and runestones,
