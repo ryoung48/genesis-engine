@@ -36,15 +36,13 @@ const GLYPHS = {
 		line("M42 44L26 48L18 58M70 30L84 40L94 38"),
 		fine("M26 48L22 40M84 40L86 50"),
 	],
-	/** A broad dead trunk with a face in its hollows. */
+	/** A broad dead trunk, split open and hollow. */
 	hollowOak: [
 		wall(
 			"M20 91Q32 82 30 62L22 40L8 30L26 34L24 14L36 32L46 36L50 8L56 34L68 30L80 10L76 34L94 28L76 44L70 62Q68 82 82 91L62 87L52 92L42 87Z",
 		),
-		dark(
-			"M38 50Q44 44 48 54Q42 58 38 50ZM54 54Q58 44 64 50Q60 58 54 54ZM42 68Q52 60 60 68L56 78L52 72L48 78Z",
-		),
-		fine("M34 58L36 80M68 56L66 80M30 44L38 44"),
+		dark("M47 90Q41 70 47 54L52 46L55 58Q62 72 56 90L52 86Z"),
+		fine("M34 58L36 80M68 56L66 80M30 44L40 46M62 46L72 42M38 64L40 76"),
 	],
 	/** A bird that waits on a bare branch. */
 	crow: [
