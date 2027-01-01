@@ -14,8 +14,22 @@ export interface Scene {
 	height: number
 }
 
-export interface SceneParams {
+export interface SceneSketch extends Pick<Scene, "width" | "height"> {
+	props: readonly (readonly [
+		kind: Prop["kind"],
+		size: number,
+		x: number,
+		y: number,
+	])[]
+	/** [JUSTIFICATION] Most scenes have no walls. */
+	walls?: readonly TownPath[]
+}
+
+export interface ChoiceParams {
 	theme: WaymarkTheme
 	style: SettlementStyle
+}
+
+export interface SceneParams extends ChoiceParams {
 	roll: () => number
 }

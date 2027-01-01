@@ -10,6 +10,7 @@ import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/groun
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type { RoadNetwork } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
 import { WAYMARKS } from "@/ui/genesis/renderer/settlement-sprawl/waymarks"
+import { WAYMARK_SCENES } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes"
 import type {
 	Waymark,
 	WaymarkTheme,
@@ -91,9 +92,12 @@ it("puts inns on the open road between towns", () => {
 
 const at: Vec3 = [1, 0, 0]
 const pole: Vec3 = [0, 0, 1]
-const settle = (waymark: Pick<Waymark, "theme" | "at">, dry = true) =>
+const settle = (
+	waymark: Pick<Waymark, "theme" | "at"> & Partial<Waymark>,
+	dry = true,
+) =>
 	WAYMARKS.settle({
-		waymark: { ...waymark, town: 0, seed: 5 },
+		waymark: { town: 0, seed: 5, ...waymark },
 		pole,
 		stretch: 1,
 		style: "gabled",
@@ -133,11 +137,48 @@ const settle = (waymark: Pick<Waymark, "theme" | "at">, dry = true) =>
 it("keeps waymarks off water, roads and towns, or leaves them out", () => {
 	expect(settle({ theme: "monastery", at })).toBeNull()
 	const far = VEC3.unit([1, 0, 40 * HOUSE])
-	expect(settle({ theme: "monastery", at: far })?.ways.length).toBeGreaterThan(
-		4,
+	const monasteries = Array.from({ length: 20 }, (_, seed) =>
+		settle({ theme: "monastery", at: far, seed }),
 	)
+	for (const monastery of monasteries)
+		expect(monastery?.houses.length).toBeGreaterThan(2)
+	// One of the layouts stands within walls.
+	expect(monasteries.some((built) => (built?.ways.length ?? 0) > 4)).toBe(true)
+	expect(monasteries.some((built) => built?.ways.length === 0)).toBe(true)
 	const shore = settle({ theme: "watchtower", at: far }, false)
 	expect(shore).not.toBeNull()
 	for (const house of shore?.houses ?? [])
 		expect(house.at[1]).toBeGreaterThan(0.001)
+})
+
+it("lays out each kind of waymark in several ways, all within their room", () => {
+	const themes: WaymarkTheme[] = [
+		"inn",
+		"mine",
+		"monastery",
+		"watchtower",
+		"quarry",
+		"mounds",
+		"stones",
+	]
+	for (const theme of themes)
+		for (const style of ["gabled", "domed", "tibetan", "norse"] as const) {
+			const scenes = WAYMARK_SCENES.choices({ theme, style })
+			expect(scenes.length).toBeGreaterThan(1)
+			for (const { props, width, height } of scenes)
+				for (const { foot } of props) {
+					expect(Math.abs(foot[0])).toBeLessThan(width / 2)
+					expect(foot[1]).toBeLessThan(height)
+				}
+			const picked = Array.from({ length: scenes.length }, (_, k) => {
+				let turn = 0
+				const share = (k + 0.5) / scenes.length
+				return WAYMARK_SCENES.of({
+					theme,
+					style,
+					roll: () => (turn++ ? 0 : share),
+				})
+			})
+			expect(picked).toEqual(scenes)
+		}
 })

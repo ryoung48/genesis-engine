@@ -1,7 +1,13 @@
-import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type {
+	TownPath,
+	TownPoint,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
+import type { HouseKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type {
+	ChoiceParams,
 	Scene,
 	SceneParams,
+	SceneSketch,
 } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
@@ -10,132 +16,408 @@ const COURT = { width: 2.7, height: 1.5 }
 const DOORWAY = 0.25
 const SIDE = COURT.width / 2
 
-/** Walls around a church or temple and the homes of its monks. */
-const MONASTERY: Scene = {
-	props: [
-		{ foot: [-0.1, 0.48], kind: "abbey", size: 1.3 },
-		{ foot: [0.8, 0.74], kind: "long", size: 0.72 },
-		{ foot: [0.78, 0.24], kind: "gable", size: 0.7 },
-		{ foot: [-0.87, 0.32], kind: "gableLeft", size: 0.7 },
-	],
-	walls: [
-		[
-			[DOORWAY, 0],
-			[SIDE - 0.25, 0.06],
-			[SIDE, 0.5],
-			[SIDE - 0.12, COURT.height - 0.2],
-			[0.2, COURT.height],
-			[0.1 - SIDE, COURT.height - 0.12],
-			[-SIDE, 0.35],
-			[0.3 - SIDE, 0.04],
-			[-DOORWAY, 0],
+/** Every prop is its drawing, its size and its foot, in house widths. */
+const scene = ({ props, walls = [], width, height }: SceneSketch): Scene => ({
+	props: props.map(([kind, size, x, y]) => ({ kind, size, foot: [x, y] })),
+	walls,
+	width,
+	height,
+})
+
+const COURT_WALL: TownPath = [
+	[DOORWAY, 0],
+	[SIDE - 0.25, 0.06],
+	[SIDE, 0.5],
+	[SIDE - 0.12, COURT.height - 0.2],
+	[0.2, COURT.height],
+	[0.1 - SIDE, COURT.height - 0.12],
+	[-SIDE, 0.35],
+	[0.3 - SIDE, 0.04],
+	[-DOORWAY, 0],
+]
+
+const MONASTERIES = [
+	/** Walls around a church or temple and the homes of its monks. */
+	scene({
+		width: COURT.width,
+		height: COURT.height,
+		walls: [COURT_WALL],
+		props: [
+			["abbey", 1.3, -0.1, 0.48],
+			["long", 0.72, 0.8, 0.74],
+			["gable", 0.7, 0.78, 0.24],
+			["gableLeft", 0.7, -0.87, 0.32],
 		],
-	],
-	...COURT,
-}
-const MINE: Scene = {
-	props: [
-		{ foot: [0, 0.3], kind: "mine", size: 1.6 },
-		{ foot: [1.05, 0.05], kind: "winch", size: 0.95 },
-		{ foot: [-1, 0], kind: "gable", size: 0.72 },
-	],
-	walls: [],
-	width: 2.8,
-	height: 1.5,
-}
-const QUARRY: Scene = {
-	props: [
-		{ foot: [0, 0.3], kind: "quarry", size: 1.65 },
-		{ foot: [1.05, 0.1], kind: "crane", size: 0.95 },
-		{ foot: [-0.75, 0], kind: "blocks", size: 0.62 },
-	],
-	walls: [],
-	width: 2.8,
-	height: 1.4,
-}
-const WATCHTOWER: Scene = {
-	props: [
-		{ foot: [0, 0.26], kind: "watchtower", size: 1.1 },
-		{ foot: [0, 0], kind: "knoll", size: 1.3 },
-	],
-	walls: [],
-	width: 1.3,
-	height: 1.2,
-}
-const ROADHOUSE: Scene = {
-	props: [
-		{ foot: [-0.55, 0.42], kind: "tall", size: 0.85 },
-		{ foot: [0.05, 0.25], kind: "long", size: 1 },
-		{ foot: [0.78, 0.25], kind: "signpost", size: 0.72 },
-		{ foot: [-0.3, 0], kind: "wagon", size: 0.55 },
-	],
-	walls: [],
-	width: 1.9,
-	height: 1.1,
-}
-const CARAVANSERAI: Scene = {
-	props: [
-		{ foot: [0, 0.25], kind: "caravanserai", size: 1.4 },
-		{ foot: [0.55, 0], kind: "wagon", size: 0.55 },
-	],
-	walls: [],
-	width: 1.5,
-	height: 0.9,
-}
-const MOUNDS: Scene = {
-	props: [
-		{ foot: [-0.85, 0.45], kind: "mound", size: 0.9 },
-		{ foot: [0.8, 0.5], kind: "mound", size: 0.75 },
-		{ foot: [0, 0], kind: "barrow", size: 1.15 },
-	],
-	walls: [],
-	width: 2.4,
-	height: 1,
-}
-const RING: Scene = {
-	props: [{ foot: [0, 0], kind: "ringStones", size: 1.45 }],
-	walls: [],
-	width: 1.4,
-	height: 0.8,
-}
-const DOLMEN: Scene = {
-	props: [
-		{ foot: [0, 0], kind: "dolmen", size: 0.95 },
-		{ foot: [0.75, 0.3], kind: "menhirs", size: 0.6 },
-	],
-	walls: [],
-	width: 1.6,
-	height: 0.8,
-}
-const MENHIRS: Scene = {
-	props: [
-		{ foot: [-0.5, 0.3], kind: "menhirs", size: 0.7 },
-		{ foot: [0.32, 0], kind: "menhirs", size: 0.95 },
-	],
-	walls: [],
-	width: 1.5,
-	height: 1,
-}
-const STATUES: Scene = {
-	props: [{ foot: [0, 0], kind: "statues", size: 1.15 }],
-	walls: [],
-	width: 1.2,
-	height: 0.8,
-}
-const RUNESTONES: Scene = {
-	props: [
-		{ foot: [-0.4, 0.2], kind: "runestone", size: 0.65 },
-		{ foot: [0.25, 0], kind: "runestone", size: 0.9 },
-	],
-	walls: [],
-	width: 1.3,
-	height: 0.9,
-}
-const STONES = [RING, DOLMEN, MENHIRS]
+	}),
+	/** Alone on a rock, with the homes at its foot. */
+	scene({
+		width: 2.2,
+		height: 1.6,
+		props: [
+			["church", 0.95, -0.15, 0.74],
+			["crag", 1.7, -0.15, 0],
+			["gable", 0.62, 0.85, 0.05],
+		],
+	}),
+	/** A bell tower and wings around a garden. */
+	scene({
+		width: 2.5,
+		height: 1.5,
+		props: [
+			["abbey", 1.15, -0.3, 0.72],
+			["belfry", 0.95, 0.62, 0.66],
+			["long", 0.8, 0.85, 0.3],
+			["garden", 0.72, -0.05, 0.14],
+			["gable", 0.68, -0.9, 0.2],
+		],
+	}),
+	/** Hermits in huts around a chapel. */
+	scene({
+		width: 2.3,
+		height: 1.2,
+		props: [
+			["church", 0.85, 0, 0.5],
+			["cell", 0.52, -0.78, 0.45],
+			["cell", 0.52, 0.78, 0.5],
+			["cell", 0.58, -0.45, 0.02],
+			["cell", 0.55, 0.52, 0.04],
+		],
+	}),
+	/** A small house of prayer under old trees. */
+	scene({
+		width: 2.1,
+		height: 1.2,
+		props: [
+			["tree", 0.75, -0.75, 0.42],
+			["abbey", 1.1, 0.05, 0.3],
+			["tree", 0.65, 0.85, 0.3],
+			["well", 0.42, -0.55, 0],
+		],
+	}),
+]
+const MINES = [
+	scene({
+		width: 2.8,
+		height: 1.5,
+		props: [
+			["mine", 1.6, 0, 0.3],
+			["winch", 0.95, 1.05, 0.05],
+			["gable", 0.72, -1, 0],
+		],
+	}),
+	scene({
+		width: 2.5,
+		height: 1.3,
+		props: [
+			["headframe", 1.3, -0.15, 0.3],
+			["spoil", 0.95, 0.8, 0.12],
+			["cart", 0.5, -0.8, 0],
+		],
+	}),
+	scene({
+		width: 2.5,
+		height: 1.2,
+		props: [
+			["adit", 1.5, -0.25, 0.32],
+			["furnace", 0.8, 0.85, 0.15],
+			["cart", 0.45, 0.3, 0],
+		],
+	}),
+	scene({
+		width: 2.5,
+		height: 1.3,
+		props: [
+			["gable", 0.68, -0.8, 0.72],
+			["pit", 1.6, 0, 0.1],
+			["winch", 0.85, 0.95, 0.35],
+		],
+	}),
+]
+const QUARRIES = [
+	scene({
+		width: 2.8,
+		height: 1.4,
+		props: [
+			["quarry", 1.65, 0, 0.3],
+			["crane", 0.95, 1.05, 0.1],
+			["blocks", 0.62, -0.75, 0],
+		],
+	}),
+	scene({
+		width: 2.6,
+		height: 1.4,
+		props: [
+			["cliff", 1.6, -0.2, 0.32],
+			["drums", 0.68, 0.85, 0.1],
+			["blocks", 0.55, -0.15, 0],
+		],
+	}),
+	scene({
+		width: 2.7,
+		height: 1.2,
+		props: [
+			["gable", 0.66, -0.95, 0.65],
+			["cutting", 1.6, -0.05, 0.1],
+			["crane", 0.95, 0.95, 0.35],
+		],
+	}),
+	scene({
+		width: 2.4,
+		height: 1.1,
+		props: [
+			["cliff", 1.25, 0.35, 0.3],
+			["stable", 0.72, -0.7, 0.2],
+			["wagon", 0.52, 0.05, 0],
+		],
+	}),
+]
+const WATCHTOWERS = [
+	...(["watchtower", "lookout"] as const).flatMap((tower) => [
+		scene({
+			width: 1.3,
+			height: 1.2,
+			props: [
+				[tower, 1.1, 0, 0.26],
+				["knoll", 1.3, 0, 0],
+			],
+		}),
+		/** With a hut for the guards. */
+		scene({
+			width: 1.5,
+			height: 1.1,
+			props: [
+				[tower, 1.1, -0.2, 0.1],
+				["gable", 0.58, 0.5, 0],
+			],
+		}),
+	]),
+	scene({
+		width: 1.5,
+		height: 1.6,
+		props: [
+			["watchtower", 0.9, 0, 0.66],
+			["crag", 1.4, 0, 0],
+		],
+	}),
+	scene({
+		width: 1.6,
+		height: 1.2,
+		props: [
+			["lookout", 1.05, -0.3, 0.2],
+			["beacon", 0.66, 0.5, 0.05],
+		],
+	}),
+	scene({
+		width: 1.4,
+		height: 1.1,
+		props: [
+			["ruin", 1, 0, 0.24],
+			["knoll", 1.3, 0, 0],
+		],
+	}),
+]
+const ROADHOUSES = [
+	scene({
+		width: 1.9,
+		height: 1.1,
+		props: [
+			["tall", 0.85, -0.55, 0.42],
+			["long", 1, 0.05, 0.25],
+			["signpost", 0.72, 0.78, 0.25],
+			["wagon", 0.55, -0.3, 0],
+		],
+	}),
+	scene({
+		width: 2,
+		height: 1.1,
+		props: [
+			["tavern", 1.1, -0.4, 0.2],
+			["stable", 0.78, 0.68, 0.3],
+			["signpost", 0.6, 0.18, 0],
+		],
+	}),
+	scene({
+		width: 1.8,
+		height: 1,
+		props: [
+			["tree", 0.85, -0.65, 0.3],
+			["long", 1, 0.1, 0.22],
+			["well", 0.42, -0.35, 0],
+			["signpost", 0.6, 0.72, 0.05],
+		],
+	}),
+	scene({
+		width: 2,
+		height: 1.1,
+		props: [
+			["stable", 0.8, 0.55, 0.52],
+			["tavern", 1.05, -0.45, 0.25],
+			["wagon", 0.55, 0.45, 0],
+		],
+	}),
+]
+const CARAVANSERAIS = [
+	scene({
+		width: 1.5,
+		height: 0.9,
+		props: [
+			["caravanserai", 1.4, 0, 0.25],
+			["wagon", 0.55, 0.55, 0],
+		],
+	}),
+	scene({
+		width: 1.9,
+		height: 1,
+		props: [
+			["khan", 1.4, -0.2, 0.22],
+			["tent", 0.5, 0.75, 0.15],
+			["tent", 0.45, 0.5, 0],
+		],
+	}),
+	scene({
+		width: 1.9,
+		height: 1,
+		props: [
+			["khan", 1.35, 0.1, 0.25],
+			["well", 0.42, -0.72, 0.1],
+			["wagon", 0.5, -0.3, 0],
+		],
+	}),
+	scene({
+		width: 2,
+		height: 0.9,
+		props: [
+			["caravanserai", 1.3, 0.25, 0.2],
+			["stable", 0.68, -0.7, 0.1],
+		],
+	}),
+]
+const MOUNDS = [
+	scene({
+		width: 2.4,
+		height: 1,
+		props: [
+			["mound", 0.9, -0.85, 0.45],
+			["mound", 0.75, 0.8, 0.5],
+			["barrow", 1.15, 0, 0],
+		],
+	}),
+	scene({
+		width: 2.2,
+		height: 0.9,
+		props: [
+			["longBarrow", 1.5, -0.15, 0.1],
+			["mound", 0.62, 0.8, 0.45],
+		],
+	}),
+	scene({
+		width: 2,
+		height: 1,
+		props: [
+			["cairn", 0.7, -0.65, 0.42],
+			["cairn", 1.1, 0.15, 0],
+		],
+	}),
+	scene({
+		width: 1.9,
+		height: 1,
+		props: [["ringMound", 1.5, 0, 0.05]],
+	}),
+	scene({
+		width: 2.5,
+		height: 1,
+		props: [
+			["mound", 0.65, 0.75, 0.6],
+			["mound", 0.85, 0.2, 0.32],
+			["mound", 1.05, -0.5, 0],
+			["menhirs", 0.45, 0.7, 0.05],
+		],
+	}),
+]
+const ROUGH_STONES = [
+	scene({
+		width: 1.4,
+		height: 0.8,
+		props: [["ringStones", 1.45, 0, 0]],
+	}),
+	scene({
+		width: 1.6,
+		height: 0.8,
+		props: [
+			["dolmen", 0.95, 0, 0],
+			["menhirs", 0.6, 0.75, 0.3],
+		],
+	}),
+	scene({
+		width: 1.5,
+		height: 1,
+		props: [
+			["menhirs", 0.7, -0.5, 0.3],
+			["menhirs", 0.95, 0.32, 0],
+		],
+	}),
+	scene({
+		width: 1.6,
+		height: 1,
+		props: [
+			["trilithon", 0.8, -0.35, 0.3],
+			["trilithon", 0.95, 0.3, 0],
+		],
+	}),
+	scene({
+		width: 1.6,
+		height: 0.8,
+		props: [["alignment", 1.5, 0, 0]],
+	}),
+	scene({
+		width: 1.3,
+		height: 1,
+		props: [
+			["monolith", 1, -0.1, 0.05],
+			["fallen", 0.55, 0.5, 0],
+		],
+	}),
+	scene({
+		width: 1.5,
+		height: 0.9,
+		props: [
+			["fallen", 0.8, -0.35, 0],
+			["menhirs", 0.75, 0.4, 0.2],
+		],
+	}),
+]
+const pair = (kind: HouseKind): Scene =>
+	scene({
+		width: 1.3,
+		height: 0.9,
+		props: [
+			[kind, 0.65, -0.4, 0.2],
+			[kind, 0.9, 0.25, 0],
+		],
+	})
+const single = (kind: HouseKind): Scene =>
+	scene({ width: 1.3, height: 1, props: [[kind, 1.05, 0, 0]] })
+const STELAE = [pair("stela"), single("stela")]
 /** Stones that a people carved instead of leaving them rough. */
-const CARVED: Partial<Record<SettlementStyle, Scene>> = {
-	norse: RUNESTONES,
-	polynesian: STATUES,
+const CARVED: Partial<Record<SettlementStyle, readonly Scene[]>> = {
+	norse: [
+		pair("runestone"),
+		single("runestone"),
+		scene({
+			width: 1.7,
+			height: 0.8,
+			props: [["shipStones", 1.6, 0, 0]],
+		}),
+	],
+	polynesian: [
+		scene({ width: 1.2, height: 0.8, props: [["statues", 1.15, 0, 0]] }),
+		single("greatStatue"),
+		pair("greatStatue"),
+	],
+	pyramid: STELAE,
+	mudbrick: STELAE,
+	yurt: [pair("deerStone"), single("deerStone"), ROUGH_STONES[2]],
+	tibetan: [pair("chorten"), single("chorten")],
 }
 /** Styles whose travellers put up in a walled court. */
 const COURTED: ReadonlySet<SettlementStyle> = new Set([
@@ -145,22 +427,23 @@ const COURTED: ReadonlySet<SettlementStyle> = new Set([
 	"yurt",
 ])
 
-function planOf({ theme, style, roll }: SceneParams): Scene {
+/** All the ways in which a style may lay out a waymark. */
+function choices({ theme, style }: ChoiceParams): readonly Scene[] {
 	switch (theme) {
 		case "monastery":
-			return MONASTERY
+			return MONASTERIES
 		case "mine":
-			return MINE
+			return MINES
 		case "quarry":
-			return QUARRY
+			return QUARRIES
 		case "watchtower":
-			return WATCHTOWER
+			return WATCHTOWERS
 		case "inn":
-			return COURTED.has(style) ? CARAVANSERAI : ROADHOUSE
+			return COURTED.has(style) ? CARAVANSERAIS : ROADHOUSES
 		case "mounds":
 			return MOUNDS
 		case "stones":
-			return CARVED[style] ?? STONES[Math.floor(roll() * STONES.length)]
+			return CARVED[style] ?? ROUGH_STONES
 	}
 }
 
@@ -168,7 +451,8 @@ const mirrored = ([x, y]: TownPoint): TownPoint => [-x, y]
 
 /** What stands at a waymark; half of them are laid out the other way round. */
 function of(params: SceneParams): Scene {
-	const scene = planOf(params)
+	const scenes = choices(params)
+	const scene = scenes[Math.floor(params.roll() * scenes.length)]
 	if (params.roll() < 0.5) return scene
 	return {
 		...scene,
@@ -177,4 +461,4 @@ function of(params: SceneParams): Scene {
 	}
 }
 
-export const WAYMARK_SCENES = { of }
+export const WAYMARK_SCENES = { choices, of }

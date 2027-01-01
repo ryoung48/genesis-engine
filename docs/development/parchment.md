@@ -86,9 +86,11 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   - mounds in open country, and stones mostly on hills and shores;
   - inns along the open road between towns, which choose after the mines.
 
-  `waymarks/scenes` arranges each one's drawings. Monasteries and watchtowers
-  are built in the style of the nearest town; some styles have walled
-  caravanserais for inns, and runestones or statues for standing stones. Each
+  `waymarks/scenes` holds several layouts of drawings for each kind, and a
+  waymark's seed picks one and may mirror it. Monasteries, watchtowers and inns
+  are built in the style of the nearest town, and each style has two kinds of
+  watchtower; some styles have walled caravanserais for inns, and runestones,
+  statues, stelae, deer stones or chortens for standing stones. Each
   looks for room when its tile is drawn, clear of water, roads and all that the
   towns have built, and is left out if there is none.
 - **Roads** (`SPRAWL_ROADS`): generated worlds use their trade network, whose

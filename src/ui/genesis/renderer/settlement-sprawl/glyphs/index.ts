@@ -59,6 +59,14 @@ const LARGE: ReadonlySet<HouseKind> = new Set([
 	"caravanserai",
 	"knoll",
 	"ringStones",
+	"pit",
+	"cliff",
+	"cutting",
+	"crag",
+	"khan",
+	"ringMound",
+	"alignment",
+	"shipStones",
 ])
 const withPen = ({ glyph, pen }: PenParams): Glyph =>
 	glyph.map((part) => ({ ...part, width: part.width * pen }))
@@ -129,6 +137,9 @@ const WATERMILLS: ReadonlySet<SettlementStyle> = new Set([
 	"tibetan",
 ])
 
+/** Styles whose inns are tall timbered houses like the gabled ones. */
+const TIMBERED: ReadonlySet<SettlementStyle> = new Set(["onion", "norse"])
+
 /** What a style builds in place of each kind of building in a gabled town. */
 function glyphsOf(
 	look: Exclude<SettlementStyle, "gabled">,
@@ -151,6 +162,9 @@ function glyphsOf(
 		belfry: finer(landmarks.tower),
 		...harbourOf(look),
 		watchtower: WAYMARK_GLYPHS.watchtowers[look],
+		lookout: WAYMARK_GLYPHS.lookouts[look],
+		...(look === "mediterranean" ? {} : { cell: small }),
+		...(TIMBERED.has(look) ? {} : { tavern: tall }),
 		...RAMPART_GLYPHS.ramparts[look],
 		...(WINDMILLS.has(look) ? {} : { windmill: small }),
 		...(WATERMILLS.has(look) ? {} : { watermill: small }),
