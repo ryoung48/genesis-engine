@@ -28,6 +28,8 @@ export type WaymarkTheme =
 	| "fishery"
 	| "loggers"
 	| "village"
+	| "ruins"
+	| "deserted"
 	| "camp"
 
 /** The kind of country a tribal camp is pitched in. */

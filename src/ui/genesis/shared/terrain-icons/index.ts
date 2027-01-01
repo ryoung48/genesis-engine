@@ -675,9 +675,15 @@ function coverAt(params: CoverAtParams): IconCover | null {
 	return plantsAt(params)?.cover ?? null
 }
 
+function isSnowy({ world, region }: CoverAtParams): boolean {
+	const pasta = world.realPastaClimate ?? world.pastaClimate
+	return SNOWY_CLIMATES.has(PASTA.pastaLabels[pasta[region]])
+}
+
 export const TERRAIN_ICONS = {
 	coverAt,
 	plantsAt,
+	isSnowy,
 	kinds: KINDS,
 	groups: PLANT_GROUPS,
 	reliefKinds: RELIEF_KINDS,

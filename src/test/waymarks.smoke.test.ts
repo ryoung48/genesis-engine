@@ -178,6 +178,8 @@ it("lays out each kind of waymark in several ways, all within their room", () =>
 		"fishery",
 		"loggers",
 		"village",
+		"ruins",
+		"deserted",
 	]
 	for (const theme of themes)
 		for (const style of [
