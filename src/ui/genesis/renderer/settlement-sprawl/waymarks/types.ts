@@ -86,7 +86,7 @@ export interface LandingParams {
 
 /** Where the boats of a village lie. */
 export interface Landing {
-	pier: readonly [from: TownPoint, to: TownPoint]
+	jetty: readonly [from: TownPoint, to: TownPoint]
 	boats: readonly TownPoint[]
 }
 

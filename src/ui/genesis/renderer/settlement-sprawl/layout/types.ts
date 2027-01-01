@@ -149,6 +149,8 @@ export type WayKind =
 	/** A breakwater out into a harbour. */
 	| "mole"
 	| "pier"
+	/** The narrow plank landing of a fishing village. */
+	| "jetty"
 	| "bridge"
 	/** A low wall around the court of a monastery. */
 	| "yardWall"

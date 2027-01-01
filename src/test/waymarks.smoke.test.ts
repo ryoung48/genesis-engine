@@ -158,7 +158,7 @@ it("keeps waymarks off water, roads and towns, or leaves them out", () => {
 	const boats = fishery?.houses.filter(({ kind }) => kind === "skiff") ?? []
 	expect(boats.length).toBeGreaterThan(0)
 	for (const boat of boats) expect(boat.at[1]).toBeLessThan(0.001)
-	expect(fishery?.ways.some(({ kind }) => kind === "pier")).toBe(true)
+	expect(fishery?.ways.some(({ kind }) => kind === "jetty")).toBe(true)
 	const shore = settle({ theme: "watchtower", at: far }, false)
 	expect(shore).not.toBeNull()
 	for (const house of shore?.houses ?? [])

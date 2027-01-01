@@ -303,7 +303,7 @@ function landing({ middle, isWater }: LandingParams): Landing | null {
 				along(length + pier + 0.2, -0.75),
 			].filter(holds)
 			if (boats.length)
-				return { pier: [along(length - step), along(length + pier)], boats }
+				return { jetty: [along(length - step), along(length + pier)], boats }
 		}
 	return null
 }
@@ -414,9 +414,9 @@ function settle({
 				...(mooring
 					? [
 							{
-								kind: "pier" as const,
-								from: afloat(mooring.pier[0]),
-								to: afloat(mooring.pier[1]),
+								kind: "jetty" as const,
+								from: afloat(mooring.jetty[0]),
+								to: afloat(mooring.jetty[1]),
 								outlying: true,
 							},
 						]

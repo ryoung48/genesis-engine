@@ -41,6 +41,7 @@ const GROUND_LAYERS: Partial<Record<WayKind, number>> = {
 	footbridge: 2,
 	mole: 2,
 	pier: 2,
+	jetty: 2,
 	bridge: 2,
 }
 const STANDING_LAYER = 3
@@ -65,6 +66,7 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 		{ ...FLAT, look: "arches", width: 0.34, base: -0.06, height: 0.18 },
 	],
 	pier: [{ ...FLAT, look: "planks", width: 0.24 }],
+	jetty: [{ ...FLAT, look: "planks", width: 0.12 }],
 	quay: EMBANKMENT,
 	mole: EMBANKMENT,
 	bridge: [
