@@ -15,6 +15,7 @@ export interface SprawlGround {
 }
 
 export interface WaterStretch {
+	/** The water runs from here. */
 	from: Vec3
 	to: Vec3
 	/** Half the water's width, in radians. */
@@ -37,6 +38,8 @@ export interface WalkParams {
 	/** Region to walk from. */
 	start: number
 }
+
+export type RiverFinder = (params: SurroundingsParams) => WaterStretch[]
 
 export type Surveyor = (params: SurroundingsParams) => TownGround
 
