@@ -8,6 +8,8 @@ export interface HeritageGraph extends TravelEdges {
 	count: number
 	/** Main climate of each homeland; null for a heritage without provinces. */
 	climates: (StyleClimate | null)[]
+	/** Share of each homeland that is high or broken ground, from 0 to 1. */
+	highland: number[]
 }
 
 export type PeopledWorld = SerializedGenesisWorld &

@@ -71,6 +71,8 @@ const ARENAS: Partial<Record<SettlementStyle, Glyph>> = {
 	domed: AMPHITHEATRE,
 	pyramid: BALL_COURT,
 	lodge: BALL_COURT,
+	pueblo: BALL_COURT,
+	rockcut: AMPHITHEATRE,
 	gabled: LISTS,
 	onion: LISTS,
 }

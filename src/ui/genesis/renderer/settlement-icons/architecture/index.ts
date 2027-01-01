@@ -1,6 +1,7 @@
+import { HARSH_LANDS } from "@/ui/genesis/renderer/settlement-icons/architecture/harsh-lands"
+import { ICON_PARTS } from "@/ui/genesis/renderer/settlement-icons/architecture/parts"
 import type {
 	Architecture,
-	IconPart,
 	Parts,
 } from "@/ui/genesis/renderer/settlement-icons/architecture/types"
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
@@ -24,22 +25,7 @@ const {
 	uprights,
 } = SHAPES
 
-const body = (path: string): IconPart => ({
-	path,
-	fill: "paper",
-})
-const roof = (path: string): IconPart => ({
-	path,
-	fill: "roof",
-})
-const door = (path: string): IconPart => ({
-	path,
-	fill: "door",
-})
-const line = (path: string): IconPart => ({
-	path,
-	fill: "none",
-})
+const { body, roof, door, line } = ICON_PARTS
 
 const GATEHOUSE_WALL: Parts = [
 	body(battlement({ x: 10, top: 66, w: 80, base: 84, teeth: 9, tooth: 4 })),
@@ -489,6 +475,7 @@ const ARCHITECTURE: Record<Exclude<SettlementStyle, "gabled">, Architecture> = {
 		],
 		wall: POST_FENCE,
 	},
+	...HARSH_LANDS.architecture,
 }
 
 export const SETTLEMENT_ARCHITECTURE = { architecture: ARCHITECTURE }

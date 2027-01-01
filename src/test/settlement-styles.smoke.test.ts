@@ -3,16 +3,18 @@ import { PASTA } from "@/model/climate/classification/pasta"
 import type { WorldFrame } from "@/model/history/world-frame/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
+import { STYLE_AFFINITY } from "@/ui/genesis/shared/settlement-styles/style-affinity"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 it("gives Earth settlements the style of their culture's heritage", () => {
-	const keys = ["tuscan", "japanese", "ainu", "unknown"]
+	const keys = ["tuscan", "japanese", "ainu", "unknown", "inca", "inuit"]
 	const styles = SETTLEMENT_STYLES.byProvince({
 		world: {
 			isEarthImport: true,
-			provinces: { count: 5 },
+			provinces: { count: 7 },
 		} as SerializedGenesisWorld,
 		frame: {
-			provinceCulture: Int32Array.of(0, 1, 2, 3, -1),
+			provinceCulture: Int32Array.of(0, 1, 2, 3, -1, 4, 5),
 			cultures: keys.map((key, id) => ({
 				id,
 				key,
@@ -24,6 +26,8 @@ it("gives Earth settlements the style of their culture's heritage", () => {
 			["tuscan", "latin"],
 			["japanese", "japanese_g"],
 			["ainu", "japanese_g"],
+			["inca", "andean_group"],
+			["inuit", "eskaleut"],
 		]),
 	})
 	expect(styles).toEqual([
@@ -32,8 +36,20 @@ it("gives Earth settlements the style of their culture's heritage", () => {
 		"japanese",
 		"gabled",
 		"gabled",
+		"andean",
+		"arctic",
 	])
 })
+
+const DESERT_STYLES = [
+	"domed",
+	"mudbrick",
+	"thatched",
+	"indic",
+	"pueblo",
+	"rockcut",
+	"towerhouse",
+]
 
 /** A straight strip of heritages with one culture of one province each. */
 function strip(labels: (typeof PASTA.pastaLabels)[number][]) {
@@ -83,7 +99,7 @@ function generatedStyles(world: SerializedGenesisWorld) {
 
 it("shares one style across a region of neighbouring generated heritages", () => {
 	const styles = generatedStyles(strip(new Array(8).fill("Aha")))
-	expect(["domed", "mudbrick", "thatched", "indic"]).toContain(styles[0])
+	expect(DESERT_STYLES).toContain(styles[0])
 	expect(new Set(styles).size).toBe(1)
 	expect(generatedStyles(strip(new Array(8).fill("Aha")))).toEqual(styles)
 })
@@ -94,5 +110,20 @@ it("lets a generated heritage break from its region when its climate rules the s
 	)
 	const [region] = styles
 	expect(styles.filter((style) => style === region)).toHaveLength(6)
-	expect(["domed", "mudbrick", "thatched", "indic"]).not.toContain(styles[3])
+	expect(DESERT_STYLES).not.toContain(styles[3])
+})
+
+it("finds cliff and terrace building fitter in highlands than on level land", () => {
+	for (const style of ["rockcut", "andean"] as const) {
+		expect(STYLE_AFFINITY.footing({ style, highland: 1 })).toBeGreaterThan(1)
+		expect(STYLE_AFFINITY.footing({ style, highland: 0 })).toBeLessThan(1)
+	}
+	expect(STYLE_AFFINITY.footing({ style: "domed", highland: 1 })).toBe(1)
+})
+
+it("lets only styles at home on the ice stand there, snow houses first", () => {
+	const fit = (style: SettlementStyle) =>
+		STYLE_AFFINITY.fit({ style, climate: "polar" })
+	expect(fit("gabled")).toBe(0)
+	expect(fit("arctic")).toBeGreaterThan(fit("lodge"))
 })

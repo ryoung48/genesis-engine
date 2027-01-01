@@ -1,4 +1,9 @@
 import { SHAPES } from "@/ui/genesis/renderer/settlement-icons/shapes"
+import { ANDEAN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/andean"
+import { ARCTIC_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/arctic"
+import { PUEBLO_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/pueblo"
+import { ROCKCUT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/rockcut"
+import { TOWERHOUSE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harsh-lands/towerhouse"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import type { HomeGlyphs } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
@@ -451,6 +456,11 @@ const HOMES: Record<Exclude<SettlementStyle, "gabled">, HomeGlyphs> = {
 			fine("M28 42L20 70M30 42L38 70M71 34L64 60M73 34L80 60"),
 		],
 	},
+	pueblo: PUEBLO_GLYPHS.homes,
+	rockcut: ROCKCUT_GLYPHS.homes,
+	towerhouse: TOWERHOUSE_GLYPHS.homes,
+	andean: ANDEAN_GLYPHS.homes,
+	arctic: ARCTIC_GLYPHS.homes,
 }
 
 export const HOME_GLYPHS = { homes: HOMES }

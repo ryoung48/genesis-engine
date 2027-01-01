@@ -67,3 +67,11 @@ export interface Sheet {
 	context: CanvasRenderingContext2D
 	texture: THREE.CanvasTexture
 }
+
+/** All that a style builds and sails, for styles kept in a file of their own. */
+export interface StyleGlyphs {
+	homes: HomeGlyphs
+	landmarks: LandmarkGlyphs
+	ramparts: RampartGlyphs
+	harbour: HarbourGlyphs
+}
