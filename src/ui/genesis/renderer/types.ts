@@ -10,6 +10,7 @@ import type {
 	Eu4ProvinceFillGeometry,
 } from "@/model/history/earth/data-source/types"
 import type { CampaignFrame } from "@/model/history/record/campaign/types"
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedRouteKind } from "@/model/society/infrastructure/transport/types"
 import type { MigrationRoutes } from "@/model/society/migration/types"
@@ -29,8 +30,10 @@ import type {
 	OpenStrand,
 	RiverGround,
 } from "@/ui/genesis/renderer/river-mouths/types"
+import type { Country } from "@/ui/genesis/renderer/settlement-sprawl/camps/types"
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
+import type { FrontierRealms } from "@/ui/genesis/shared/frontier-realms/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
@@ -432,12 +435,15 @@ export interface GenesisScene {
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
 		styles: readonly SettlementStyle[],
+		country: Country | null,
+		realms: FrontierRealms | null,
 	): void
 	setEu4SettlementsVisible(visible: boolean): void
 	setInfrastructure(edges: SerializedNetwork | null): void
 	setInfrastructureVisible(visible: boolean): void
 	setMigrationRoutes(routes: MigrationRoutes | null): void
 	setArmies(data: ArmyOverlayData | null): void
+	setWarDamage(damage: ReadonlyMap<number, WarDamage>): void
 	setTradeFlows(layer: TradeFlowLayer | null): void
 	setLabelMode(mode: LabelMode): void
 	setNationNames(names: string[] | null): void
@@ -697,11 +703,14 @@ export interface SetTerrainIconsParams {
 	visible: boolean
 }
 export interface SetSettlementsParams {
+	country: Country | null
 	/** Architecture by province. */
 	styles: readonly SettlementStyle[]
 	capitalProvinces: ReadonlySet<number>
 	urbanPop: Float32Array | null
 	routeEndpoints: ReadonlySet<number>
+	/** Null where no one holds the land yet. */
+	realms: FrontierRealms | null
 }
 
 export interface SettlementLabelData {

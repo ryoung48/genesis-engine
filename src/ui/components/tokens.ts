@@ -123,6 +123,10 @@ export const uiTerrainIcons = {
 		snowPeak: 17,
 		volcano: 15,
 		hill: 15,
+		hillWooded: 15,
+		hillPine: 15,
+		hillRocky: 15,
+		hillTerraced: 15,
 		dune: 26,
 		stipple: 2.2,
 		rainforest: 8,
@@ -142,6 +146,32 @@ export const uiTerrainIcons = {
 		cactus: 7,
 		cracks: 5,
 		marsh: 7,
+		canyon: 24,
+		gorge: 20,
+		waterfall: 18,
+		seaCliffs: 20,
+		towerKarst: 20,
+		stoneForest: 19,
+		sinkholes: 20,
+		badlands: 24,
+		geyser: 17,
+		crater: 20,
+		caldera: 24,
+		lavaLake: 22,
+		bog: 7,
+		fen: 7,
+		saltMarsh: 7,
+		floodplain: 7,
+		mangrove: 7,
+		swamp: 7,
+		peatForest: 7,
+		caveSolution: 13,
+		caveSinkhole: 12,
+		caveGrotto: 13,
+		caveLava: 13,
+		caveSea: 13,
+		caveTalus: 12,
+		caveGlacier: 13,
 	},
 	/** Plants are drawn in tiles this many plants wide, so one icon can hold a whole grove. */
 	groveWidth: 4,
@@ -193,6 +223,34 @@ export const uiTerrainIcons = {
 	plantScale: [0.9, 1.15],
 	tilePx: 160,
 	tileMargin: 6,
+	/** Width on screen of a rock among the ground cover. */
+	rockPx: 8,
+	/** Tile size of the close-up drawings. */
+	nearTilePx: 156,
+	/** Detail fades in as icons grow from the first to the second of these times their size. */
+	detailGrowth: [1.15, 1.6],
+	/** How much larger relief stands up close, so peaks tower over the trees like real mountains. */
+	closeSwell: {
+		peak: 3.6,
+		landform: 1.8,
+		cave: 2.2,
+		wetland: 1.4,
+		hill: 2.2,
+		terraces: 3,
+	},
+	/** Share of the peaks still drawn once fully swollen, so a range stays readable. */
+	closePeakShare: 0.28,
+	/** Relief swells as icons grow from the first to the second of these times their size. */
+	swellGrowth: [1.15, 2.8],
+	/** Tile size and columns of the large peak drawings, and the width of their lines up close. */
+	peakTilePx: 512,
+	peakColumns: 8,
+	lushTilePx: 304,
+	/** Close-up hills take the line of a drawing this many times their size afar, so it stays fine. */
+	hillDetail: 2.4,
+	/** Plants across a close-up wet drawing; afar the same width holds `patchWidth.marsh`. */
+	wetPlantsAcross: 3.4,
+	peakLinePx: 1.5,
 	/** Icons keep their pixel size until the mesh runs out of regions, then grow with the map up to this factor. */
 	maxGrowth: 3,
 	mapDepth: 0.0025,
@@ -292,6 +350,33 @@ export const uiParchment = {
 		tilePx: 128,
 		mapDepth: 0.005,
 		renderOrder: 4,
+		/** The few boats on rivers near cities. */
+		barges: {
+			/** How far beyond the edge of the city they sail, in house widths. */
+			reach: 14,
+			/** Least distance between two of them, in house widths. */
+			apart: 20,
+			/** Lengths in house widths, largest first. */
+			sizes: [1.25, 1, 0.8],
+			/** Half the width of the narrowest water for them, in house widths. */
+			narrowest: 0.28,
+		},
+	},
+	/** The large ships that sail the sea routes. */
+	merchantShips: {
+		/** Width on the screen far out, and against a house of a town close in, where a ship in harbour is about 1.2. */
+		farPx: 32,
+		house: 2.8,
+		/** Least distance on the screen between two ships. */
+		apartPx: 420,
+		/** Each ship is drawn again for every size, because shrinking one drawing blurs its lines. */
+		tilesPx: [256, 128, 64, 32],
+		thinnestPx: 1.1,
+		/** Finest line, against the thinnest that a size can show, that is still drawn. */
+		leastShare: 0.8,
+		/** Line width against the harbour drawings, whose units are twice as large. */
+		line: 0.85,
+		shake: 0.4,
 	},
 	migration: {
 		early: "#4f2114",

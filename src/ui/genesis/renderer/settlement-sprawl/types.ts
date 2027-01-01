@@ -1,6 +1,11 @@
 import type * as THREE from "three"
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
+import type { createMapProjection } from "@/ui/genesis/renderer/map-projection"
+import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
+import type { Country } from "@/ui/genesis/renderer/settlement-sprawl/camps/types"
+import type { Era } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type {
 	House,
@@ -10,6 +15,8 @@ import type {
 	Way,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type { RoadNetwork } from "@/ui/genesis/renderer/settlement-sprawl/roads/types"
+import type { Waymark } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
+import type { SprawlClearing } from "@/ui/genesis/renderer/town-clearings/types"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 export type SprawlView =
@@ -24,9 +31,15 @@ export interface AddSprawlParams {
 	/** The settlement markers, already drawn as towns. */
 	group: THREE.Group
 	view: SprawlView
+	/** Null where nothing is known of who holds the land. */
+	country: Country | null
 	renderer: THREE.WebGLRenderer
 	/** Read when the houses are first built, which is later than this call. */
 	ground: () => SprawlGround
+	/** The world's tech level, which decides what its towns build. */
+	techLevel: number
+	/** By province; read afresh whenever a tile is built. */
+	damage: () => ReadonlyMap<number, WarDamage>
 	requestRender: () => void
 }
 
@@ -34,11 +47,12 @@ export type Place = readonly [number, number, number]
 
 export interface PlacedHouse extends House {
 	position: Place
+	era: Era
 	style: SettlementStyle
 }
 
 /** What a way is made of, where that differs from a gabled town: a wall of logs, a jetty of stone, or one on posts. */
-export type WayCraft = "usual" | "logs" | "stone" | "posts"
+export type WayCraft = "usual" | "logs" | "stumps" | "stone" | "posts"
 
 export interface PlacedWay {
 	kind: Way["kind"]
@@ -50,9 +64,14 @@ export interface PlacedWay {
 	craft: WayCraft
 }
 
+type PlacedBarge = PlacedHouse & Barge
+
 export interface PlacedSprawl {
 	houses: PlacedHouse[]
+	barges: PlacedBarge[]
 	ways: PlacedWay[]
+	/** Ground around what stands apart from any town. */
+	clearings: SprawlClearing[]
 }
 
 export interface SprawlTown extends TownSite {
@@ -66,6 +85,7 @@ export interface KnownGround {
 	key: string
 	network: SerializedNetwork | null
 	roads: RoadNetwork
+	waymarks: ReadonlyMap<string, Waymark[]>
 	layouts: Map<string, TownLayout>
 }
 
@@ -77,7 +97,10 @@ export interface KnownGroundParams {
 export interface SprawlBuilderParams {
 	group: THREE.Group
 	view: SprawlView
+	techLevel: number
 	ground: SprawlGround
+	country: Country | null
+	damage: AddSprawlParams["damage"]
 }
 
 export interface SprawlBuilder {
@@ -85,6 +108,8 @@ export interface SprawlBuilder {
 	tiles: string[]
 	build: (tile: string) => PlacedSprawl
 	place: (spot: Spot) => Place
+	/** The state of war damage on a tile, which changes when it must be rebuilt. */
+	scars: (tile: string) => string
 }
 
 export interface AddTownParams {
@@ -92,9 +117,21 @@ export interface AddTownParams {
 	sprawl: PlacedSprawl
 }
 
+export interface AddWaymarkParams {
+	waymark: Waymark
+	sprawl: PlacedSprawl
+}
+
 export interface CraftParams {
 	kind: Way["kind"]
 	style: SettlementStyle
+}
+
+export type Projection = ReturnType<typeof createMapProjection>
+
+export interface StretchParams {
+	projection: Projection | null
+	at: Vec3
 }
 
 export interface ApartParams {

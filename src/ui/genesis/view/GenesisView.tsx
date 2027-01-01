@@ -11,6 +11,7 @@ import { DATA_SOURCE } from "@/model/history/earth/data-source"
 import type { Eu4ProvinceFillGeometry } from "@/model/history/earth/data-source/types"
 import { DATE } from "@/model/history/earth/date"
 import { CAMPAIGN } from "@/model/history/record/campaign"
+import { WAR_DAMAGE } from "@/model/history/record/war-damage"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { FRAME } from "@/model/history/world-frame"
 import type { StageTiming } from "@/model/shared/timing/types"
@@ -80,6 +81,7 @@ import { projectMapMeasurementLabel } from "@/ui/genesis/renderer/measurement-ov
 import { buildCaveSymbolData } from "@/ui/genesis/renderer/overlay-builders/cave-symbols"
 import { buildLandformBadges } from "@/ui/genesis/renderer/overlay-builders/landform-symbols"
 import { buildQuakeBadges } from "@/ui/genesis/renderer/overlay-builders/quake-symbols"
+import { strandsOf } from "@/ui/genesis/renderer/overlay-builders/rivers"
 import { buildVolcanoBadges } from "@/ui/genesis/renderer/overlay-builders/volcano-symbols"
 import { buildWaterSymbolData } from "@/ui/genesis/renderer/overlay-builders/water-symbols"
 import { buildWindArrowData } from "@/ui/genesis/renderer/overlay-builders/wind-arrows"
@@ -1454,7 +1456,18 @@ export const GenesisView: React.FC<{
 		!getAvailableVariants(colorMode).includes("observed")
 	const terrainIconSource = useMemo(
 		() =>
-			world ? TERRAIN_ICONS.source({ world, observed: observedTerrain }) : null,
+			world
+				? TERRAIN_ICONS.source({
+						world,
+						observed: observedTerrain,
+						riverStrands: world.landformSites
+							? strandsOf({
+									rivers: { ...world.rivers, byRegime: false },
+									world,
+								})
+							: [],
+					})
+				: null,
 		[world, observedTerrain],
 	)
 
@@ -1500,6 +1513,22 @@ export const GenesisView: React.FC<{
 	useEffect(() => {
 		sceneRef.current?.setArmies(armyOverlayData)
 	}, [armyOverlayData])
+	// Towns are drawn only on parchment, and Earth's real ones take no history.
+	const warDamage = useMemo(() => {
+		if (!showParchment || world?.isEarthImport || !history.state)
+			return new Map()
+		const { wars, raids } = history.state.record.events
+		return WAR_DAMAGE.at({ wars, raids, timeMs: history.selectedTimeMs })
+	}, [
+		showParchment,
+		world?.isEarthImport,
+		history.state,
+		history.selectedTimeMs,
+	])
+
+	useEffect(() => {
+		sceneRef.current?.setWarDamage(warDamage)
+	}, [warDamage])
 	const historyStepMs = armiesShown
 		? uiArmyMarkers.stepDays * STATE_CLOCK.dayMs
 		: STATE_CLOCK.yearMs

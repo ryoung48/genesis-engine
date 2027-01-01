@@ -5,7 +5,9 @@ import {
 	buildGhslSettlementPopulationSlice,
 	topSettlementIndices,
 } from "@/ui/genesis/generation/earth-assets"
+import { CAMPS } from "@/ui/genesis/renderer/settlement-sprawl/camps"
 import { DISEASE_DISPLAY } from "@/ui/genesis/shared/disease-display"
+import { FRONTIER_REALMS } from "@/ui/genesis/shared/frontier-realms"
 import { MARKET_DISPLAY } from "@/ui/genesis/shared/market-display"
 import { getMigrationRoutes } from "@/ui/genesis/shared/migration-arrival"
 import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
@@ -186,6 +188,10 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 			worldForDisplay?.urbanPopulation
 		) {
 			scene.setSettlements({
+				realms: FRONTIER_REALMS.of({
+					world: worldForDisplay,
+					frame: history.query?.frame ?? null,
+				}),
 				urbanPop: worldForDisplay.urbanPopulation,
 				styles: SETTLEMENT_STYLES.byProvince({
 					world: worldForDisplay,
@@ -198,13 +204,20 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 						[],
 				),
 				routeEndpoints: RECORD_ROUTES.packedEndpoints(worldForDisplay.routes),
+				country: CAMPS.country({
+					world: worldForDisplay,
+					frame: history.query?.frame ?? null,
+					heritageByCulture: history.heritageByCultureId,
+				}),
 			})
 		} else {
 			scene.setSettlements({
 				urbanPop: null,
+				realms: null,
 				styles: [],
 				routeEndpoints: new Set(),
 				capitalProvinces: new Set(),
+				country: null,
 			})
 		}
 	}, [
@@ -298,9 +311,32 @@ export function useGenesisSceneSync(input: GenesisSceneSyncInput) {
 							heritageByCulture: history.heritageByCultureId,
 						})
 					: [],
+				worldForDisplay
+					? CAMPS.country({
+							world: worldForDisplay,
+							frame: history.query?.frame ?? null,
+							heritageByCulture: history.heritageByCultureId,
+						})
+					: null,
+				worldForDisplay && history.query?.frame
+					? FRONTIER_REALMS.of({
+							world: worldForDisplay,
+							frame: history.query.frame,
+						})
+					: null,
 			)
 		} else {
-			scene.setEu4Settlements(null, null, null, null, new Set(), [], [])
+			scene.setEu4Settlements(
+				null,
+				null,
+				null,
+				null,
+				new Set(),
+				[],
+				[],
+				null,
+				null,
+			)
 		}
 	}, [
 		showInfrastructure,

@@ -7,6 +7,7 @@ import type {
 	Eu4ProvinceBorderGeometry,
 	Eu4ProvinceFillGeometry,
 } from "@/model/history/earth/data-source/types"
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import type { MigrationRoutes } from "@/model/society/migration/types"
 import type { HeritageScript } from "@/model/society/script"
 import type {
@@ -41,6 +42,7 @@ import type {
 import type { ColorMode } from "@/ui/genesis/shared/colors"
 import type { DiseaseOverlay } from "@/ui/genesis/shared/disease-display/types"
 import type { MapBadge } from "@/ui/genesis/shared/map-badges/types"
+import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 import type { TradeFlowLayer } from "@/ui/genesis/shared/trade-flows/types"
 import type {
 	OrbitAddress,
@@ -145,6 +147,8 @@ export interface GenesisContext {
 	mapSettlements: THREE.Group | null
 	settlementLocations: Int32Array | null
 	settlementUrbanPop: Float32Array | null
+	/** Building style of each province of a generated world. */
+	settlementStyles: readonly SettlementStyle[]
 	settlementsVisible: boolean
 	settlementsDirty: boolean
 	globeEu4Settlements: THREE.Group | null
@@ -173,6 +177,8 @@ export interface GenesisContext {
 	mapMigrationRoutes: THREE.Group | null
 	migrationRoutesData: MigrationRoutes | null
 	armiesData: ArmyOverlayData | null
+	/** By province; what war has left on settlements at the moment shown. */
+	warDamage: ReadonlyMap<number, WarDamage>
 
 	tradeFlowLayer: TradeFlowLayer | null
 

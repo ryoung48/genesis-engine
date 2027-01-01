@@ -1,3 +1,4 @@
+import { MONUMENTS } from "@/ui/genesis/renderer/settlement-sprawl/layout/monuments"
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import { SITE } from "@/ui/genesis/renderer/settlement-sprawl/layout/site"
@@ -21,6 +22,8 @@ const MOST_JETTIES = 6
 /** Length of quay from which a harbour has a breakwater. */
 const MOLE_FROM = 6.5
 const BOAT_ROOM = 0.95
+/** How far jetties keep from a wonder in the water. */
+const WONDER_ROOM = 1.5
 
 function bankOf({ plan, run }: FrontParams): Bank {
 	const { centre, shore } = plan.site
@@ -85,7 +88,8 @@ function moor({ plan, kind, foot, size }: MooringParams): void {
 				PLANE.distance({ point: [x, y + 0.2], path }) > 0.42,
 		) &&
 		plan.marks.every(
-			({ foot: other }) => PLANE.length([foot, other]) > BOAT_ROOM,
+			({ foot: other, size: room }) =>
+				PLANE.length([foot, other]) > Math.max(BOAT_ROOM, 0.5 * room + 0.7),
 		)
 	if (afloat && clear) plan.marks.push({ foot, kind, size, outlying: false })
 }
@@ -103,6 +107,14 @@ function jetties({ plan, bank }: BankParams): void {
 		const length = 1 + 0.7 * roll()
 		const end = PLANE.step({ from, heading, length })
 		if (!afloat(end) || !afloat(PLANE.step({ from, heading, length: 0.5 })))
+			continue
+		if (
+			plan.marks.some(
+				({ foot, kind }) =>
+					kind === plan.town.wonder &&
+					PLANE.distance({ point: foot, path: [from, end] }) < WONDER_ROOM,
+			)
+		)
 			continue
 		const moles = plan.ways.filter(({ kind }) => kind === "mole")
 		if (
@@ -169,22 +181,30 @@ function mole({ plan, bank }: BankParams): void {
 	]
 	if (path.slice(1).some((point) => plan.site.probe(point) !== null)) return
 	plan.ways.push({ kind: "mole", path, outlying: false })
+	const { wonder } = plan.town
+	const onMole =
+		wonder && MONUMENTS.onMoles.has(wonder) && !MONUMENTS.isBuilt(plan)
 	plan.marks.push({
 		foot: end,
-		kind: "lighthouse",
-		size: 1.15,
+		kind: onMole ? wonder : "lighthouse",
+		size: onMole ? MONUMENTS.afloat : 1.15,
 		outlying: false,
 	})
 }
 
-/** Builds the side of a town that faces water. Returns the bridge, if a road comes in over water narrow enough for one. */
-function build({ plan, run, toward }: WaterfrontParams): Crossing | null {
-	const bank = bankOf({ plan, run })
-	plan.ways.push({
+function embank(params: FrontParams): Bank {
+	const bank = bankOf(params)
+	params.plan.ways.push({
 		kind: "quay",
 		path: bank.path.filter((_, k) => k % 2 === 0 || k === bank.path.length - 1),
 		outlying: false,
 	})
+	return bank
+}
+
+/** Builds the side of a town that faces water. Returns the bridge, if a road comes in over water narrow enough for one. */
+function build({ plan, run, toward }: WaterfrontParams): Crossing | null {
+	const bank = embank({ plan, run })
 	const over = toward && crossing({ plan, bank, toward })
 	if (over) {
 		plan.ways.push({
@@ -195,8 +215,13 @@ function build({ plan, run, toward }: WaterfrontParams): Crossing | null {
 		return over
 	}
 	mole({ plan, bank })
+	MONUMENTS.launch(plan)
 	jetties({ plan, bank })
 	return null
 }
 
-export const WATERFRONT = { build }
+export const WATERFRONT = {
+	build,
+	embank,
+	widestBridge: WIDEST_BRIDGE,
+}

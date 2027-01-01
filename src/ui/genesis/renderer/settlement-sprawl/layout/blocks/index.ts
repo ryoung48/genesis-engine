@@ -3,6 +3,7 @@ import type {
 	FitsParams,
 	RibbonParams,
 	RoomParams,
+	TakenParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks/types"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
@@ -37,10 +38,21 @@ function plain({ roll }: Plan): HouseKind {
 
 function clearOfPaths({ foot, plan, verge }: FitsParams): boolean {
 	const point = waist(foot)
-	return [...plan.streets, ...plan.roads, plan.innerWall].every(
-		(path) => PLANE.distance({ point, path }) > verge,
-	)
+	return [
+		...plan.streets,
+		...plan.roads,
+		plan.innerWall,
+		...plan.barriers,
+	].every((path) => PLANE.distance({ point, path }) > verge)
 }
+
+const taken = ({ foot, yards }: TakenParams): boolean =>
+	yards.some(
+		({ centre, across, up }) =>
+			((foot[0] - centre[0]) / across) ** 4 +
+				((foot[1] + WAIST - centre[1]) / up) ** 4 <
+			1,
+	)
 
 /** Fills the town with rows of houses, broken by its streets, its market and its larger buildings. */
 function fill({ plan, yards }: FillParams): void {
@@ -59,15 +71,7 @@ function fill({ plan, yards }: FillParams): void {
 			]
 			const depth = CIRCUIT.depth({ outline, point: waist(foot) })
 			if (depth < lane) continue
-			if (
-				yards.some(
-					({ centre, across, up }) =>
-						((foot[0] - centre[0]) / across) ** 4 +
-							((foot[1] + WAIST - centre[1]) / up) ** 4 <
-						1,
-				)
-			)
-				continue
+			if (taken({ foot, yards })) continue
 			if (!clearOfPaths({ foot, plan, verge: STREET_VERGE })) continue
 			// Yards and gardens open up toward the edge.
 			const edge = 1 - Math.min(1, depth / plan.radius)
@@ -98,14 +102,16 @@ function free({ foot, plan, verge, width, height }: RoomParams): boolean {
 			[x, y + height] as const,
 		].every(
 			(point) =>
-				CIRCUIT.depth({ outline: plan.outline, point }) < -OUTER_LANE &&
-				plan.site.probe(point) !== null,
+				plan.quarters.every(
+					(outline) => CIRCUIT.depth({ outline, point }) < -OUTER_LANE,
+				) && plan.site.probe(point) !== null,
 		) &&
-		[...plan.streets, ...plan.roads].every(
+		[...plan.streets, ...plan.roads, ...plan.barriers].every(
 			(path) => PLANE.distance({ point: middle, path }) > clear,
 		) &&
 		[
 			plan.nameplate,
+			...plan.grounds,
 			...plan.marks.map(({ foot, size }) => ({
 				foot,
 				width: 0.8 * size,

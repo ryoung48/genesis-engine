@@ -24,6 +24,7 @@ export type Look =
 	| "face"
 	| "arches"
 	| "stakes"
+	| "water"
 
 /** One flat piece of a way, in house widths. */
 export interface WayPart {

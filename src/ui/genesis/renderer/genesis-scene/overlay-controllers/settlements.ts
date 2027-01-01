@@ -1,7 +1,10 @@
 import type * as THREE from "three"
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import { TECH_LEVEL } from "@/model/society/tech-level"
+import { ARMY_CAMPS } from "@/ui/genesis/renderer/army-camps"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
+import { GREAT_WALLS } from "@/ui/genesis/renderer/great-walls"
 import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
 import {
 	buildGlobeRealSettlements,
@@ -10,21 +13,29 @@ import {
 	buildMapSettlements,
 } from "@/ui/genesis/renderer/settlement-overlay"
 import { SETTLEMENT_SPRAWL } from "@/ui/genesis/renderer/settlement-sprawl"
+import type { Country } from "@/ui/genesis/renderer/settlement-sprawl/camps/types"
 import type { SprawlView } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import type { SetSettlementsParams } from "@/ui/genesis/renderer/types"
+import type { FrontierRealms } from "@/ui/genesis/shared/frontier-realms/types"
 import { SETTLEMENT_SITES } from "@/ui/genesis/shared/settlement-sites"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
 export interface SettlementsControllerDeps {
 	requestRender: () => void
 	updateOverlayVisibility: () => void
+	rebuildMerchantShips: () => void
 }
 
 interface DrawTownsParams {
 	group: THREE.Group
 	view: SprawlView
 	styles: readonly SettlementStyle[]
+	country: Country | null
+	realms: FrontierRealms | null
+	damage: () => ReadonlyMap<number, WarDamage>
 }
+
+const NO_DAMAGE: ReadonlyMap<number, WarDamage> = new Map()
 
 export function createSettlementsController(
 	ctx: GenesisContext,
@@ -32,8 +43,11 @@ export function createSettlementsController(
 ) {
 	let routeEndpoints: ReadonlySet<number> = new Set()
 	let capitalProvinces: ReadonlySet<number> = new Set()
-	let styles: readonly SettlementStyle[] = []
 	let eu4Styles: readonly SettlementStyle[] = []
+	let country: Country | null = null
+	let eu4Country: Country | null = null
+	let realms: FrontierRealms | null = null
+	let eu4Realms: FrontierRealms | null = null
 	let rebuildQueued = false
 	function rebuildSettlementOverlay() {
 		if (rebuildQueued) return
@@ -56,27 +70,45 @@ export function createSettlementsController(
 	})
 
 	/** Draws the markers as towns, with houses to spread into. */
-	function drawTowns({ group, view, styles }: DrawTownsParams) {
+	function drawTowns({
+		group,
+		view,
+		styles,
+		country,
+		realms,
+		damage,
+	}: DrawTownsParams) {
 		const world = ctx.currentWorld
-		SETTLEMENT_ICONS.apply({
-			group,
-			styles,
-			techLevel: TECH_LEVEL.leaderOrDefault({
-				target: world?.params?.targetTechLevel,
-			}),
+		const techLevel = TECH_LEVEL.leaderOrDefault({
+			target: world?.params?.targetTechLevel,
 		})
+		SETTLEMENT_ICONS.apply({ group, styles, techLevel })
 		if (!world) return
+		const ground = () => ({
+			world,
+			rivers: ctx.riversVisible ? ctx.riverData : null,
+			network: ctx.infrastructureVisible ? ctx.infrastructureData : null,
+		})
 		SETTLEMENT_SPRAWL.add({
 			group,
 			view,
+			country,
 			renderer: ctx.renderer,
-			ground: () => ({
-				world,
-				rivers: ctx.riversVisible ? ctx.riverData : null,
-				network: ctx.infrastructureVisible ? ctx.infrastructureData : null,
-			}),
+			ground,
+			techLevel,
+			damage,
 			requestRender: deps.requestRender,
 		})
+		if (realms)
+			GREAT_WALLS.add({
+				group,
+				view,
+				renderer: ctx.renderer,
+				ground,
+				realms,
+				styles,
+				techLevel,
+			})
 	}
 
 	function buildSettlementOverlay() {
@@ -112,15 +144,68 @@ export function createSettlementsController(
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
 		if (ctx.parchmentVisible) {
-			drawTowns({ group: ctx.globeSettlements, view: globeView(), styles })
-			drawTowns({ group: ctx.mapSettlements, view: mapView(), styles })
+			const styles = ctx.settlementStyles
+			const walls = ctx.currentWorld.isEarthImport ? null : realms
+			drawTowns({
+				group: ctx.globeSettlements,
+				view: globeView(),
+				styles,
+				country,
+				realms: walls,
+				damage: () => ctx.warDamage,
+			})
+			drawTowns({
+				group: ctx.mapSettlements,
+				view: mapView(),
+				styles,
+				country,
+				realms: walls,
+				damage: () => ctx.warDamage,
+			})
 		}
 		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
 		if (ctx.mapSettlements) {
 			if (ctx.mapMesh) ctx.mapSettlements.position.copy(ctx.mapMesh.position)
 			ctx.scene.add(ctx.mapSettlements)
 		}
+		scarTowns()
+		pitchArmyCamps()
 		deps.updateOverlayVisibility()
+	}
+
+	/** Shows what the wars have done to the towns, without laying them out again. */
+	function scarTowns() {
+		for (const group of [ctx.globeSettlements, ctx.mapSettlements]) {
+			if (!group || !ctx.parchmentVisible) continue
+			for (const child of group.children) child.userData.scar?.()
+		}
+		deps.requestRender()
+	}
+
+	/** Camps stand among the towns, so they are drawn and hidden along with them. */
+	function pitchArmyCamps() {
+		const world = ctx.currentWorld
+		if (!ctx.parchmentVisible || !world) return
+		for (const [group, view] of [
+			[ctx.globeSettlements, globeView()],
+			[ctx.mapSettlements, mapView()],
+		] as const)
+			if (group)
+				ARMY_CAMPS.pitch({
+					group,
+					view,
+					armies: ctx.armiesData?.armies ?? [],
+					styles: ctx.settlementStyles,
+					renderer: ctx.renderer,
+					ground: {
+						world,
+						rivers: ctx.riversVisible ? ctx.riverData : null,
+						network: null,
+					},
+					techLevel: TECH_LEVEL.leaderOrDefault({
+						target: world.params?.targetTechLevel,
+					}),
+				})
 	}
 
 	function rebuildEu4SettlementOverlay() {
@@ -162,11 +247,17 @@ export function createSettlementsController(
 				group: ctx.globeEu4Settlements,
 				view: globeView(),
 				styles: eu4Styles,
+				country: eu4Country,
+				realms: eu4Realms,
+				damage: () => NO_DAMAGE,
 			})
 			drawTowns({
 				group: ctx.mapEu4Settlements,
 				view: mapView(),
 				styles: eu4Styles,
+				country: eu4Country,
+				realms: eu4Realms,
+				damage: () => NO_DAMAGE,
 			})
 		}
 		if (ctx.globeEu4Settlements) ctx.globeGroup.add(ctx.globeEu4Settlements)
@@ -181,7 +272,14 @@ export function createSettlementsController(
 		const { urbanPop } = params
 		routeEndpoints = params.routeEndpoints
 		capitalProvinces = params.capitalProvinces
-		styles = params.styles
+		const { styles } = params
+		country = params.country
+		realms = params.realms
+		const restyled =
+			styles.length !== ctx.settlementStyles.length ||
+			styles.some((style, province) => style !== ctx.settlementStyles[province])
+		ctx.settlementStyles = styles
+		if (restyled) deps.rebuildMerchantShips()
 		if (
 			!urbanPop ||
 			!ctx.currentWorld?.provinces ||
@@ -222,6 +320,8 @@ export function createSettlementsController(
 		capitalProvinceIds: ReadonlySet<number>,
 		indices: number[],
 		provinceStyles: readonly SettlementStyle[],
+		provinceCountry: Country | null,
+		provinceRealms: FrontierRealms | null,
 	) {
 		ctx.eu4SettlementLats = lats
 		ctx.eu4SettlementLons = lons
@@ -230,6 +330,8 @@ export function createSettlementsController(
 		ctx.eu4CapitalProvinceIds = capitalProvinceIds
 		ctx.eu4SettlementIndices = indices
 		eu4Styles = provinceStyles
+		eu4Country = provinceCountry
+		eu4Realms = provinceRealms
 		rebuildEu4SettlementOverlay()
 	}
 
@@ -242,6 +344,8 @@ export function createSettlementsController(
 	return {
 		rebuildSettlementOverlay,
 		rebuildEu4SettlementOverlay,
+		pitchArmyCamps,
+		scarTowns,
 		setSettlements,
 		setSettlementsVisible,
 		setEu4Settlements,

@@ -1,3 +1,4 @@
+import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { TRAVEL_COST } from "@/model/history/sim/travel-cost"
 import { VEC3 } from "@/model/shared/math/vec3"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
@@ -22,6 +23,11 @@ const GAP_NEIGHBOURS = 12
 const GAP_FACTOR = 2
 const NEAR_CLIMATE_FACTOR = 1.5
 const FAR_CLIMATE_FACTOR = 4
+const HIGH_GROUND: ReadonlySet<number> = new Set(
+	(["mountains", "plateau"] as const).map((label) =>
+		CLASSIFICATION.genesisTopographyLabels.indexOf(label),
+	),
+)
 
 function homelandsOf(world: PeopledWorld): Homelands {
 	const { provinces, cultures, heritages } = world
@@ -67,6 +73,17 @@ function mainClimates({
 		}
 		return [...tally].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null
 	})
+}
+
+function highlandOf({
+	world,
+	homelands,
+}: HomelandsParams): HeritageGraph["highland"] {
+	const isHigh = (p: number) =>
+		HIGH_GROUND.has(world.topography[world.provinces.seeds[p]])
+	return homelands.provinces.map(
+		(home) => home.filter(isHigh).length / Math.max(1, home.length),
+	)
 }
 
 const provinceVec = ({ world, province }: ProvinceVecParams): Vec3 =>
@@ -212,6 +229,7 @@ function build(world: PeopledWorld): HeritageGraph {
 	return {
 		count,
 		climates,
+		highland: highlandOf({ world, homelands }),
 		adjOffset,
 		adjList: Int32Array.from(flat, ({ to }) => to),
 		cost: Float64Array.from(flat, ({ cost }) => cost),

@@ -36,6 +36,10 @@ function flatDesert(): TerrainIconWorld {
 		oasis: null,
 		wetland: null,
 		lakeKind: filled(LAKES.kindCode.none),
+		landforms: null,
+		falls: new Map(),
+		terraced: null,
+		caves: null,
 	}
 }
 

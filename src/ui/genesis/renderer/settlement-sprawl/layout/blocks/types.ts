@@ -16,6 +16,11 @@ export interface FillParams {
 	yards: readonly Yard[]
 }
 
+export interface TakenParams {
+	foot: TownPoint
+	yards: readonly Yard[]
+}
+
 export interface FitsParams {
 	foot: TownPoint
 	plan: Plan

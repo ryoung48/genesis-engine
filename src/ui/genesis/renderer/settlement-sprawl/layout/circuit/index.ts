@@ -34,6 +34,8 @@ const WALL_SIDE = 2.2
 const GATE_HALF = 0.85
 /** Roads that come in closer together than this share a gate. */
 const GATE_APART = 2.6
+/** How much farther each ray may reach than those beside it. */
+const EASE = 1.04
 
 function runsOf(wet: readonly boolean[]): Run[] {
 	const first = wet.findIndex((is, k) => is !== wet.at(k - 1))
@@ -116,7 +118,7 @@ function trace({ site, radius, pulls, roll }: TraceParams): Outline {
 		for (let k = 0; k < RAYS; k++)
 			reaches[k] = Math.min(
 				before[k],
-				((before.at(k - 1)! + before[(k + 1) % RAYS]) / 2) * 1.04,
+				((before.at(k - 1)! + before[(k + 1) % RAYS]) / 2) * EASE,
 			)
 	}
 	return { site, reaches, runs }
