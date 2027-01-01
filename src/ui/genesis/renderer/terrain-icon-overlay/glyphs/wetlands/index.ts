@@ -58,12 +58,6 @@ const glasswort: Glyph = [
 	fine("M16 84H90M30 92H70"),
 ]
 
-/** An old bend of the river left as a crescent of water, willows beside it. */
-const oxbow: Glyph = [
-	line("M14 60Q10 90 50 90Q90 90 86 60M28 62Q28 76 50 76Q72 76 72 62"),
-	fine("M22 74q6 6 12 8M66 82q8-4 12-10M40 83H62"),
-	line("M14 60q7-5 14 2M72 62q7-8 14-2"),
-]
 const willow: Glyph = [
 	line("M47 88Q50 70 46 54M55 88Q52 70 56 54M28 90H76"),
 	shaded(crown({ x: 50, y: 38, rx: 30, ry: 22, bumps: 9 })),
@@ -122,7 +116,7 @@ export const WETLAND_GLYPHS: Record<WetlandIconKind, readonly Glyph[]> = {
 	bog: [hummocks, hummocks, pool, pool, water],
 	fen: [flowers, flowers, sward, sward, water],
 	saltMarsh: [creek, creek, glasswort, glasswort, ripple],
-	floodplain: [oxbow, willow, rushes, cattails, ripple],
+	floodplain: [willow, willow, rushes, cattails, ripple],
 	mangrove: [mangrove, mangrove, roots, ripple],
 	swamp: [drowned, drowned, deadwood, water, ripple],
 	peatForest: [bogSpruce, bogSpruce, bogSnag, hummocks, water],
