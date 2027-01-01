@@ -56,8 +56,6 @@ const FARTHEST = { times: 2.6, plus: 8 }
 /** Towns with less radius than this, in house widths, have no quay or bridge. */
 const QUAY_FROM = 2.4
 const OUTLIER_SPACING = 0.5
-/** Space between the clearings along an aqueduct. */
-const ARCH_STEP = 0.9
 /** Ray that leads straight down the view. */
 const SOUTH = (SITE.rays * 3) / 4
 /** Radius from which a town with one road has a second gate across from it. */
@@ -359,18 +357,12 @@ function addNameplate(plan: Plan): void {
 }
 
 /** Picks out enough of the drawings beyond the town for circles around them to take in the rest, and the ground under its name. */
-function outliers({ marks, nameplate, ways }: Plan): PlannedClearing[] {
+function outliers({ marks, nameplate }: Plan): PlannedClearing[] {
 	const { foot, height } = nameplate
 	const picked: PlannedClearing[] = [-1, 0, 1].map((side) => ({
 		at: [foot[0] + side * NAME_WIDTH * 0.3, foot[1] + height / 2],
 		reach: 0.9,
 	}))
-	for (const { kind, path } of ways)
-		if (kind === "aqueduct")
-			for (let length = 0; length < PLANE.length(path); length += ARCH_STEP) {
-				const [x, y] = PLANE.pointAt({ path, length })
-				picked.push({ at: [x, y + 0.3], reach: 0.8 })
-			}
 	for (const { foot, size, outlying } of marks) {
 		const at: TownPoint = [foot[0], foot[1] + 0.25 * size]
 		const reach = 0.62 * size

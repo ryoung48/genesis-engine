@@ -39,10 +39,9 @@ export type WonderKind =
 export type MonumentKind =
 	| WonderKind
 	| "arena"
-	/** A stall and a well stand in the market, and a cistern where an aqueduct starts. */
+	/** A stall and a well stand in the market. */
 	| "stall"
 	| "well"
-	| "cistern"
 
 export type LandKind =
 	| MonumentKind
@@ -76,7 +75,6 @@ export type WayKind =
 	| "slope"
 	/** The skyline of a mountain. */
 	| "ridge"
-	| "aqueduct"
 	/** The water of a canal, and its banks. */
 	| "canal"
 	| "canalBank"

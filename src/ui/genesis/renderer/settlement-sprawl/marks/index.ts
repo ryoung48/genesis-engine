@@ -58,10 +58,6 @@ const PARTS: Record<WayKind, readonly WayPart[]> = {
 	steps: [{ ...FLAT, look: "planks", width: 0.34 }],
 	slope: [{ ...FLAT, look: "band", width: 0.045 }],
 	ridge: [{ ...FLAT, look: "band", width: 0.072 }],
-	aqueduct: [
-		{ ...FLAT, look: "band", width: 0.13, base: 0.66 },
-		{ ...FLAT, look: "arches", width: 0.13, height: 0.66 },
-	],
 	canalBank: [{ ...FLAT, look: "band", width: 0.42 }],
 	canal: [{ ...FLAT, look: "water", width: 0.32 }],
 	footbridge: [

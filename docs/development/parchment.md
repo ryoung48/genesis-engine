@@ -74,8 +74,6 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   The market is an open square with stalls around a well. Some larger towns have
   an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
   style.
-- **Aqueducts** (`layout/monuments`): some larger towns of five styles bring
-  water from the highest ground that a straight run of arches can reach.
 - **Wonders** (`settlement-sprawl/wonders`): a world has at most one each of a
   great pyramid, colossus, great lighthouse, hanging gardens, giant statue,
   stone circle and great tower. They go by lot to towns of a fitting style,

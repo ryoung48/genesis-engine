@@ -328,25 +328,6 @@ it("builds up a mountainside in terraces, with rock in place of a wall behind", 
 	).not.toBe("mountain")
 })
 
-it("brings water to some cities on arches that end outside them", () => {
-	const laid = Array.from({ length: 12 }, (_, seed) =>
-		SPRAWL_LAYOUT.layout({
-			town: { ...large, seed, style: "mediterranean" },
-			ground: land,
-			roads: [],
-		}),
-	).find((laid) => ways(laid, "aqueduct").length)
-	if (!laid) throw new Error("no aqueduct")
-	expect(laid.houses.filter(({ kind }) => kind === "cistern")).toHaveLength(1)
-	const end = ways(laid, "aqueduct").at(-1)!.to.at
-	expect(laid.covers({ at: end, margin: 0 })).toBe(false)
-	expect(
-		laid.outliers.some(
-			({ at, reach }) => Math.hypot(at[1] - end[1], at[2] - end[2]) < reach,
-		),
-	).toBe(true)
-})
-
 it("gives each wonder to one town at most, and draws it there", () => {
 	const towns = Array.from({ length: 60 }, (_, id) => ({
 		id,
