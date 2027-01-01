@@ -17,7 +17,9 @@ attribute vec3 anchor;
 attribute vec4 tile;
 attribute vec4 icon;
 attribute vec3 trait;
+attribute vec2 cover;
 uniform float swell;
+uniform float peakSwell;
 uniform vec2 peakGrid;
 uniform vec2 lushGrid;
 uniform bool rivers;
@@ -56,6 +58,9 @@ void main() {
 	float size = iconSize * icon.x * mix(0.6, 1.0, shown) * mix(1.0, trait.x, swell);
 	vAlpha *= 1.0 - smoothstep(trait.z - 0.1, trait.z, swell * 0.9);
 	if (trait.y > 0.5 && !rivers) vAlpha = 0.0;
+	// A mountain that has grown over an icon hides it.
+	float grown = iconSize * mix(1.0, peakSwell, swell);
+	if (swell > 0.0 && iconSize < cover.y) vAlpha *= 1.0 - smoothstep(cover.x * 0.96, cover.x, grown);
 	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
 	// An icon that would touch a town is left out whole.
 	// Volcanoes and calderas, peak rows 2 and 3, are landmarks: a hamlet at their foot must not take them off the map.
@@ -106,6 +111,7 @@ function geometryOf({
 	tile,
 	icon,
 	trait,
+	cover,
 }: IconTier): THREE.InstancedBufferGeometry {
 	const geometry = new THREE.InstancedBufferGeometry()
 	geometry.setAttribute(
@@ -120,6 +126,7 @@ function geometryOf({
 	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 4))
 	geometry.setAttribute("icon", new THREE.InstancedBufferAttribute(icon, 4))
 	geometry.setAttribute("trait", new THREE.InstancedBufferAttribute(trait, 3))
+	geometry.setAttribute("cover", new THREE.InstancedBufferAttribute(cover, 2))
 	geometry.instanceCount = anchor.length / 3
 	return geometry
 }
@@ -147,6 +154,7 @@ function create({
 			lushGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.lushGrid) },
 			peakGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.peakGrid) },
 			swell: { value: 0 },
+			peakSwell: { value: style.closeSwell.peak },
 			detail: { value: 0 },
 			rivers: { value: false },
 			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },

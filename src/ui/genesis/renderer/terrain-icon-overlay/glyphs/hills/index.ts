@@ -1,8 +1,12 @@
 import { GLYPH_PART } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/parts"
-import type { Glyph } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
+import type {
+	Glyph,
+	HillLayer,
+	Stand,
+} from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
 import type { HillIconKind } from "@/ui/genesis/shared/terrain-icons/types"
 
-const { shaded, line, fine, silhouette, shadow, crown } = GLYPH_PART
+const { shaded, line, fine, silhouette, shadow } = GLYPH_PART
 
 /** A far hump with a nearer one lapping over it; `lift` raises the crests. */
 const back = (lift: number): Glyph => [
@@ -15,34 +19,23 @@ const front = (lift: number): Glyph => [
 	line(`M2 82Q32 ${34 - lift} 70 82`),
 ]
 
-const leafy = (x: number, y: number, r: number): Glyph => [
-	line(`M${x} ${y}V${y - r}`),
-	shaded(crown({ x, y: y - r * 1.8, rx: r, ry: r * 1.05, bumps: 6 })),
+/** Where trees stand on each hump: up the far one, then over the near one. */
+const farStands = (lift: number): readonly Stand[] => [
+	[58, 54 - lift / 2],
+	[76, 55 - lift / 2],
+	[87, 71],
 ]
-const pine = (x: number, y: number, r: number): Glyph => [
-	line(`M${x} ${y}V${y - r * 0.6}`),
-	shaded(
-		`M${x} ${y - r * 3.2}L${x + r * 0.7} ${y - r * 1.9}L${x + r * 0.35} ${y - r * 2}L${x + r} ${y - r * 0.5}L${x - r} ${y - r * 0.5}L${x - r * 0.35} ${y - r * 2}L${x - r * 0.7} ${y - r * 1.9}Z`,
-	),
+const nearStands = (lift: number): readonly Stand[] => [
+	[32, 68 - lift / 2],
+	[49, 74],
+	[16, 82],
+	[34, 87],
+	[63, 85],
 ]
-type Stand = (x: number, y: number, r: number) => Glyph
 
-/** Trees over both slopes, those higher up drawn first. */
-const wooded = (tree: Stand, lift: number): Glyph => [
-	...back(lift),
-	...tree(56, 48 - lift / 2, 5),
-	...tree(68, 45 - lift / 2, 6),
-	...tree(80, 55, 5),
-	...tree(74, 66, 5.5),
-	...tree(89, 70, 4.5),
-	...front(lift),
-	...tree(29, 57 - lift / 2, 5.5),
-	...tree(40, 61 - lift / 2, 6),
-	...tree(18, 69, 5),
-	...tree(30, 74, 6),
-	...tree(50, 72, 5),
-	...tree(10, 82, 4.5),
-	...tree(60, 82, 5),
+const wooded = (tree: "oak" | "spruce", lift: number): readonly HillLayer[] => [
+	{ ground: back(lift), tree, stands: farStands(lift) },
+	{ ground: front(lift), tree, stands: nearStands(lift) },
 ]
 
 const boulder = (x: number, y: number, r: number): Glyph => [
@@ -98,10 +91,17 @@ const terraced = (lift: number): Glyph => [
 /** Bare rounded humps. */
 const plain = (lift: number): Glyph => [...back(lift), ...front(lift)]
 
-export const HILL_GLYPHS: Record<HillIconKind, readonly Glyph[]> = {
-	hill: [plain(0), plain(8), plain(-6)],
-	hillWooded: [wooded(leafy, 0), wooded(leafy, 8)],
-	hillPine: [wooded(pine, 0), wooded(pine, 8)],
-	hillTerraced: [terraced(0), terraced(8), terraced(-4)],
-	hillRocky: [rocky(0), rocky(8), rocky(-4)],
+const bare = (ground: Glyph): readonly HillLayer[] => [
+	{ ground, tree: null, stands: [] },
+]
+
+export const HILL_GLYPHS: Record<
+	HillIconKind,
+	readonly (readonly HillLayer[])[]
+> = {
+	hill: [plain(0), plain(8), plain(-6)].map(bare),
+	hillWooded: [wooded("oak", 0), wooded("oak", 8)],
+	hillPine: [wooded("spruce", 0), wooded("spruce", 8)],
+	hillTerraced: [terraced(0), terraced(8), terraced(-4)].map(bare),
+	hillRocky: [rocky(0), rocky(8), rocky(-4)].map(bare),
 }

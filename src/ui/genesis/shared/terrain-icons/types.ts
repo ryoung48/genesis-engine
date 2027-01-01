@@ -24,7 +24,7 @@ type GroundIconKind =
 	| "cactus"
 	| "stipple"
 	| "cracks"
-	| WetlandIconKind
+	| "marsh"
 
 type ReliefIconKind =
 	| "mountain"
@@ -49,17 +49,6 @@ export type CaveIconKind =
 	| "caveSea"
 	| "caveTalus"
 	| "caveGlacier"
-
-/** Kinds of wet ground; all but plain marsh look like it from afar. */
-export type WetlandIconKind =
-	| "marsh"
-	| "bog"
-	| "fen"
-	| "saltMarsh"
-	| "floodplain"
-	| "mangrove"
-	| "swamp"
-	| "peatForest"
 
 /** Named landforms of the world that are drawn up close. */
 export type LandformIconKind =
@@ -172,11 +161,6 @@ export interface ScatterParams {
 export interface ScatteredPoint {
 	xyz: [number, number, number]
 	elevation: number
-}
-
-export interface WetlandAtParams {
-	world: TerrainIconWorld
-	region: number
 }
 
 export interface HillParams {

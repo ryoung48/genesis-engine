@@ -77,12 +77,12 @@ Volcanoes are laid out ahead of the mountains and may stand among peaks that set
 
 ## Close up
 
-As icons grow past their usual size, fuller drawings fade in over the plain ones (`detailGrowth` in `uiTerrainIcons`). They come from a second, sharper atlas and stand exactly where the plain ones did, so nothing moves.
+Plants, ground cover and marshes look the same at every distance. Mountains, hills and landforms change as icons grow past their usual size (`detailGrowth` and `swellGrowth` in `uiTerrainIcons`). The close-up drawings come from separate, sharper atlases.
 
-- Trees (`glyphs/detail`) gain roots, boughs, bark and leaves, and some turn into a related species: elm and birch among the oaks, fir and pine among the spruces, olive among the laurels.
-- Mountains keep their outline and gain spurs, gullies and boulders at the foot.
-- Some patches of scrub, tundra and sand show a few rocks.
-- Mountains, volcanoes, calderas and other landforms swell as you zoom in (`closeSwell`), until peaks tower over the trees. Most mountain icons drop out as the rest grow (`closePeakShare`), so a range stays readable. The large peaks are drawn from a third atlas.
+- Mountains keep their outline and gain spurs, gullies and boulders at the foot (`glyphs/detail`).
+- Mountains, volcanoes, calderas and other landforms swell as you zoom in (`closeSwell`), until peaks tower over the trees. Most mountain icons drop out as the rest grow (`closePeakShare`), so a range stays readable.
+- A swollen mountain hides whatever its body would cover or collide with (`peakCover`). Zooming further shrinks mountains against the ground, and what they hid comes back beside them.
+- Every hill is drawn smaller than every mountain (`hillScale` and `mountainScale`).
 
 ## Landforms
 
@@ -90,15 +90,13 @@ Generated worlds also draw their named [landforms](../terrestrial/landforms.md) 
 
 A waterfall is drawn on the river itself, so only where a river line crosses its region and only while Rivers is shown.
 
-## Caves and wet ground
+## Caves
 
-Up close, every cave on land is drawn by its type (`glyphs/caves`): solution cave, sinkhole, grotto, lava tube, sea cave, talus cave and glacier cave. They lie over whatever is there.
-
-Wet ground also takes on its type (`glyphs/wetlands`): reeds, bog, fen, salt marsh, floodplain, mangrove, swamp forest and forested peatland. From afar all of it looks like marsh; up close it is drawn with its own plants, about the size of forest trees. Regions that show no marsh from afar, but are at least `CLOSE_WETLAND_SHARE` wet, get one patch that appears only up close. Earth has no wetland types or caves, so its wetlands show reeds.
+Up close, every cave on land is drawn by its type (`glyphs/caves`): solution cave, sinkhole, grotto, lava tube, sea cave, talus cave and glacier cave. Earth has no caves.
 
 ## Hills
 
-All hills look alike from afar. Up close each shows what covers it (`glyphs/hills`): broadleaf woods, pines, terraced fields, broken rock, or plain humps. Terraces go on hills in farming provinces with steep land they can win, once the world is advanced enough to build them; rock on bare and tundra ground and on some others.
+All hills look alike from afar. Up close each shows what covers it (`glyphs/hills`): oaks or spruces, drawn as in the forests, terraced fields, broken rock, or plain humps. Terraces go on hills in farming provinces with steep land they can win, once the world is advanced enough to build them; rock on bare and tundra ground and on some others.
 
 ## Drawing
 

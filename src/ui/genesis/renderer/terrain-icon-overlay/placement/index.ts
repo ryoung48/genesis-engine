@@ -10,6 +10,7 @@ import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyph
 import { ICON_LAYOUT } from "@/ui/genesis/renderer/terrain-icon-overlay/layout"
 import type {
 	ArrangeParams,
+	CoverSizesParams,
 	HeadStartParams,
 	IconTier,
 	PlaceIconsParams,
@@ -19,6 +20,8 @@ import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
 import type { TerrainIconSites } from "@/ui/genesis/shared/terrain-icons/types"
 
 const REFERENCE_PX = 24
+/** Widest an icon grows with the map before it swells, in region widths. */
+const LARGEST_GROWN = 1.5 * style.closeSwell.peak
 const LARGEST_SIZE = 0.4
 const SMALLEST_REGION_SPACINGS = 0.6
 const EXTRA_COPY_SPACINGS = 1.6
@@ -34,12 +37,14 @@ const LANDFORM_PRIORITY = 16
 const CAVE_PRIORITY = 12
 /** Widest the gaps between regions may look before landforms show. */
 const LANDFORM_SPACINGS = 3
-/** Caves and the quieter wet ground wait for a closer view. */
+/** Caves wait for a closer view. */
 const CLOSE_SPACINGS = 2
 const RANGE_PRIORITY = 4
 const MARSH_PRIORITY = 1
 /** Dried lakes are small places, which the sand around them would fill first. */
 const DRIED_LAKE_PRIORITY = 2
+/** A size no icon reaches. */
+const NEVER = 1e9
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
 const THIN_CHANNEL = 10
@@ -61,11 +66,15 @@ function isDriedLake(kind: number): boolean {
 }
 
 function isMarsh(kind: number): boolean {
-	return TERRAIN_ICONS.wetlandKinds.has(TERRAIN_ICONS.kinds[kind])
+	return TERRAIN_ICONS.kinds[kind] === "marsh"
 }
 
 function isCave(kind: number): boolean {
 	return TERRAIN_ICONS.caveKinds.has(TERRAIN_ICONS.kinds[kind])
+}
+
+function isHill(kind: number): boolean {
+	return TERRAIN_ICONS.hillKinds.has(TERRAIN_ICONS.kinds[kind])
 }
 
 function isRelief(kind: number): boolean {
@@ -78,7 +87,7 @@ function inkStrength(scale: number): number {
 	return THREE.MathUtils.lerp(
 		style.faintestInk,
 		1,
-		(scale - least) / (most - least),
+		THREE.MathUtils.clamp((scale - least) / (most - least), 0, 1),
 	)
 }
 
@@ -108,6 +117,75 @@ function traitOf({ sites, i }: HeadStartParams): [number, number, number] {
 	if (TERRAIN_ICONS.hillKinds.has(name)) return [style.closeSwell.hill, 0, 1]
 	if (!isLandform(kind)) return [1, 0, 1]
 	return [style.closeSwell.landform, name === "waterfall" ? 1 : 0, 1]
+}
+
+function isPeak(kind: number): boolean {
+	return (
+		isRange(kind) || isVolcano(kind) || TERRAIN_ICONS.kinds[kind] === "caldera"
+	)
+}
+
+/**
+ * For each icon, the icon size at which the nearest mountain that stays up close grows over it; `NEVER` for mountains
+ * themselves and for what stands clear. The size is the one before swelling, times the mountain's swell.
+ */
+function coverSizes({
+	sites,
+	positions,
+	upAxis,
+	fits,
+	above,
+	widthOf,
+}: CoverSizesParams): Float32Array {
+	const { side, above: over, below } = style.peakCover
+	// Pairs of the size a mountain grows over the icon at, and the size it stops being drawn at.
+	const covers = new Float32Array(sites.id.length * 2).fill(NEVER)
+	const peaks = Array.from(sites.id.keys()).filter(
+		(i) =>
+			fits[i] > above &&
+			isPeak(sites.kind[i]) &&
+			traitOf({ sites, i })[2] === 1,
+	)
+	if (!peaks.length) return covers
+	const cell = peaks.reduce((most, i) => Math.max(most, widthOf(i)), 0) * side
+	// Cells of the largest reach at the largest size an icon swells from.
+	const span = cell * sites.regionReach
+	const key = (x: number, y: number, z: number) => `${x},${y},${z}`
+	const at = (i: number, axis: number) =>
+		Math.floor(positions[3 * i + axis] / span)
+	const grid = new Map<string, number[]>()
+	for (const i of peaks) {
+		const id = key(at(i, 0), at(i, 1), at(i, 2))
+		const held = grid.get(id)
+		if (held) held.push(i)
+		else grid.set(id, [i])
+	}
+	for (let i = 0; i < sites.id.length; i++) {
+		if (fits[i] <= above || isPeak(sites.kind[i])) continue
+		const [x, y, z] = [at(i, 0), at(i, 1), at(i, 2)]
+		for (let dx = -1; dx <= 1; dx++)
+			for (let dy = -1; dy <= 1; dy++)
+				for (let dz = -1; dz <= 1; dz++)
+					for (const peak of grid.get(key(x + dx, y + dy, z + dz)) ?? []) {
+						const up = positions[3 * i + upAxis] - positions[3 * peak + upAxis]
+						const whole = Math.hypot(
+							positions[3 * i] - positions[3 * peak],
+							positions[3 * i + 1] - positions[3 * peak + 1],
+							positions[3 * i + 2] - positions[3 * peak + 2],
+						)
+						const across = Math.sqrt(Math.max(0, whole ** 2 - up ** 2))
+						const size =
+							Math.hypot(across / side, up / (up > 0 ? over : below)) /
+							widthOf(peak)
+						// A mountain hides nothing while it is not drawn itself.
+						const drawnAt = size < fits[peak] * style.closeSwell.peak
+						if (drawnAt && size < covers[2 * i]) {
+							covers[2 * i] = size
+							covers[2 * i + 1] = fits[peak]
+						}
+					}
+	}
+	return covers
 }
 
 function headStart({ sites, i }: HeadStartParams): number {
@@ -146,16 +224,13 @@ function* arrange({
 		spacing,
 		order: drawOrder(sites),
 		// Volcanoes stand among the peaks of a range, whichever settled first.
-		rank: sites.kind
-			.map((kind) => {
-				if (isLandform(kind)) return 2
-				return isVolcano(kind) ? 1 : 0
-			})
-			.map((rank, i) => (sites.closeOnly[i] && rank === 0 ? 1 : rank)),
+		rank: sites.kind.map((kind) => {
+			if (isLandform(kind)) return 2
+			return isVolcano(kind) ? 1 : 0
+		}),
 		largestConsidered: spacing.map((clear, i) => {
 			if (isCave(sites.kind[i])) return regionSpacing * CLOSE_SPACINGS
 			if (isLandform(sites.kind[i])) return regionSpacing * LANDFORM_SPACINGS
-			if (sites.closeOnly[i]) return regionSpacing * CLOSE_SPACINGS
 			// While icons are wider than regions, one candidate per region is enough.
 			const crowd =
 				sites.copy[i] === 0
@@ -183,33 +258,37 @@ function* arrange({
 		const tile = new Float32Array(drawn.length * 4)
 		const icon = new Float32Array(drawn.length * 4)
 		const trait = new Float32Array(drawn.length * 3)
+		const cover = new Float32Array(drawn.length * 2)
+		const covers = coverSizes({
+			sites: { ...sites, regionReach: regionSpacing * LARGEST_GROWN },
+			positions,
+			upAxis,
+			fits,
+			above,
+			widthOf,
+		})
 		drawn.forEach((i, k) => {
 			const salt = sites.id[i]
 			const kind = sites.kind[i]
 			trait.set(traitOf({ sites, i }), 3 * k)
+			cover.set(covers.subarray(2 * i, 2 * i + 2), 2 * k)
 			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
 			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
 			const group = sites.group[i]
-			tile.set(
-				TERRAIN_GLYPHS.tile({
-					kind,
-					group,
-					pick,
-					closeOnly: sites.closeOnly[i] === 1,
-				}),
-				4 * k,
-			)
+			tile.set(TERRAIN_GLYPHS.tile({ kind, group, pick }), 4 * k)
 			icon.set(
 				[
 					widthOf(i),
 					fits[i],
-					isRelief(kind) && !isLandform(kind) ? inkStrength(sites.scale[i]) : 1,
+					isRelief(kind) && !isLandform(kind) && !isHill(kind)
+						? inkStrength(sites.scale[i])
+						: 1,
 					TERRAIN_GLYPHS.reach({ kind, group }),
 				],
 				4 * k,
 			)
 		})
-		return { above, regionSpacing, anchor, tile, icon, trait }
+		return { above, regionSpacing, anchor, tile, icon, trait, cover }
 	}
 	let above = LARGEST_SIZE * TIER_RATIO
 	let fits: Float32Array = new Float32Array(sites.id.length)

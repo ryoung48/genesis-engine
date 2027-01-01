@@ -1,5 +1,18 @@
 import type { TerrainIconSites } from "@/ui/genesis/shared/terrain-icons/types"
 
+export interface CoverSizesParams {
+	sites: TerrainIconSites & {
+		/** Largest size, in world units, at which a mountain is drawn swollen. */
+		regionReach: number
+	}
+	positions: Float32Array
+	upAxis: number
+	/** Largest size each icon shows at, and the smallest size of the tier. */
+	fits: Float32Array
+	above: number
+	widthOf: (i: number) => number
+}
+
 export type TerrainIconView =
 	| { kind: "globe"; raised: boolean }
 	| { kind: "map"; projectionLatitudeDeg: number }
@@ -15,6 +28,8 @@ export interface IconTier {
 	icon: Float32Array
 	/** Swell up close, 1 for a drawing that needs the rivers shown, and how far into the swelling it lasts. */
 	trait: Float32Array
+	/** Per icon, the sizes between which a swollen mountain hides it. */
+	cover: Float32Array
 }
 
 export interface TierParams {
