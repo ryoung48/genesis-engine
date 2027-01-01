@@ -101,6 +101,8 @@ export type WaymarkKind =
 	| "chorten"
 	| "shipStones"
 	| "greatStatue"
+	| "rubble"
+	| "scaffold"
 	| CampKind
 
 /** What tribal camps are made of. */
@@ -210,6 +212,9 @@ export type WayKind =
 	| "wall"
 	/** A wall seen from inside the town, with its battlements on the far edge. */
 	| "farWall"
+	| "greatWall"
+	| "brokenWall"
+	| "risingWall"
 
 export interface TownGround {
 	/** Whether there is no water at all within reach of the town. */
