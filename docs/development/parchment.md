@@ -44,7 +44,9 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   map.
 - **Landmarks** (`layout/landmarks`): a capital has a keep and the largest
   cities a cathedral. Market halls, belfries and parish churches differ from
-  town to town.
+  town to town. Each keeps its own grounds, with a court in front and no houses
+  half hidden behind it. A keep or cathedral in a walled town has a street to
+  its door. Large buildings use a finer pen, so their lines match the houses.
 - **Country** (`layout/country`): farms with patches of ploughed strips, stubble
   and orchard lie around each town, with windmills, water mills on the river
   bank, and now and then an abbey. A smaller town leaves out whatever would

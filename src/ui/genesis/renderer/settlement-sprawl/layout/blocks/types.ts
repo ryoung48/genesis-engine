@@ -4,7 +4,7 @@ import type {
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type { Plan } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 
-/** An oval kept free of ordinary houses. */
+/** A rounded square kept free of ordinary houses. */
 export interface Yard {
 	centre: TownPoint
 	across: number

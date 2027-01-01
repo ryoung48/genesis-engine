@@ -62,10 +62,9 @@ function fill({ plan, yards }: FillParams): void {
 			if (
 				yards.some(
 					({ centre, across, up }) =>
-						Math.hypot(
-							(foot[0] - centre[0]) / across,
-							(foot[1] + WAIST - centre[1]) / up,
-						) < 1,
+						((foot[0] - centre[0]) / across) ** 4 +
+							((foot[1] + WAIST - centre[1]) / up) ** 4 <
+						1,
 				)
 			)
 				continue
@@ -148,4 +147,4 @@ function ribbon({ plan, path }: RibbonParams): void {
 		}
 }
 
-export const BLOCKS = { fill, ribbon, free, plain }
+export const BLOCKS = { fill, ribbon, free, plain, waist: WAIST }

@@ -17,6 +17,16 @@ export interface StandParams extends SeatParams {
 	size: number
 }
 
+export interface GroundsParams {
+	foot: TownPoint
+	size: number
+}
+
+export interface ApproachParams {
+	plan: Plan
+	foot: TownPoint
+}
+
 export interface Seat {
 	at: TownPoint
 	/** Distance to the nearest street, yard or edge. */

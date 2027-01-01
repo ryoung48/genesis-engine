@@ -25,8 +25,23 @@ const COLUMNS = 16
 const MARGIN = 1
 
 const KINDS = Object.keys(GABLED_GLYPHS.glyphs) as HouseKind[]
+/** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
+const FINE_PEN = 0.68
+const LARGE: ReadonlySet<HouseKind> = new Set([
+	"church",
+	"cathedral",
+	"keep",
+	"belfry",
+	"abbey",
+])
+const finer = (glyph: Glyph): Glyph =>
+	glyph.map((part) => ({ ...part, width: part.width * FINE_PEN }))
+
 const SHARED = Object.fromEntries(
-	KINDS.map((kind) => [kind, PARTS.stacked(GABLED_GLYPHS.glyphs[kind])]),
+	KINDS.map((kind) => {
+		const glyph = PARTS.stacked(GABLED_GLYPHS.glyphs[kind])
+		return [kind, LARGE.has(kind) ? finer(glyph) : glyph]
+	}),
 ) as Record<HouseKind, Glyph>
 
 const WINDMILLS: ReadonlySet<SettlementStyle> = new Set([
@@ -48,7 +63,8 @@ function glyphsOf(
 	look: Exclude<SettlementStyle, "gabled">,
 ): Partial<Record<HouseKind, Glyph>> {
 	const { small, long, tall, row } = HOME_GLYPHS.homes[look]
-	const { shrine, temple, palace, tower } = LANDMARK_GLYPHS.landmarks[look]
+	const landmarks = LANDMARK_GLYPHS.landmarks[look]
+	const shrine = finer(landmarks.shrine)
 	return {
 		gable: small,
 		gableLeft: small,
@@ -58,9 +74,9 @@ function glyphsOf(
 		market: long,
 		church: shrine,
 		abbey: shrine,
-		cathedral: temple,
-		keep: palace,
-		belfry: tower,
+		cathedral: finer(landmarks.temple),
+		keep: finer(landmarks.palace),
+		belfry: finer(landmarks.tower),
 		...RAMPART_GLYPHS.ramparts[look],
 		...(WINDMILLS.has(look) ? {} : { windmill: small }),
 		...(WATERMILLS.has(look) ? {} : { watermill: small }),

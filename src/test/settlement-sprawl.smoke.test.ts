@@ -137,6 +137,25 @@ it("leads a passing road in and out through the gates, and keeps the houses clos
 	expect(laid.covers({ at: east.points[0], margin: 0 })).toBe(false)
 })
 
+it("keeps houses from being hidden behind a castle", () => {
+	const { houses } = SPRAWL_LAYOUT.layout({
+		town: { ...town, population: 120_000, isCapital: true, walled: true },
+		ground: land,
+		roads: [east],
+	})
+	const keep = houses.find(({ kind }) => kind === "keep")
+	if (!keep) throw new Error("no keep")
+	const homes = houses.filter(({ kind }) =>
+		["gable", "gableLeft", "long", "tall", "terrace"].includes(kind),
+	)
+	const hidden = homes.filter(({ at }) => {
+		const across = Math.abs(at[1] - keep.at[1]) / 0.0012
+		const up = (at[2] - keep.at[2]) / 0.0012
+		return across < 0.5 * keep.size && up > -0.3 && up < 0.5 * keep.size
+	})
+	expect(hidden).toHaveLength(0)
+})
+
 it("paves a road up to the towns on it, and shares bridges", () => {
 	const wet = new Set([20, 21].map((k) => east.points[k]))
 	const params: PaveParams = {
