@@ -54,13 +54,33 @@ it("pitches camps in stateless land along the border of a state", () => {
 
 it("builds camps as the local people do, on land that the style decides", () => {
 	const kinds = (style: "yurt" | "norse" | "lodge") =>
-		WAYMARK_SCENES.choices({ theme: "camp", style, land: "steppe" }).flatMap(
-			({ props }) => props.map(({ kind }) => kind),
-		)
+		WAYMARK_SCENES.choices({
+			theme: "camp",
+			style,
+			land: "steppe",
+			way: "herd",
+		}).flatMap(({ props }) => props.map(({ kind }) => kind))
 	expect(kinds("yurt")).toContain("felt")
 	expect(kinds("norse")).toContain("booth")
 	expect(kinds("lodge")).toContain("tipi")
 	expect(kinds("lodge")).not.toContain("horse")
+})
+
+it("keeps herds only in the camps of herders", () => {
+	const kinds = (way: "forage" | "farm" | "herd") =>
+		WAYMARK_SCENES.choices({
+			theme: "camp",
+			style: "yurt",
+			land: "steppe",
+			way,
+		}).flatMap(({ props }) => props.map(({ kind }) => kind))
+	expect(kinds("herd")).toContain("horse")
+	for (const kind of ["horse", "cattle", "wagon"]) {
+		expect(kinds("forage")).not.toContain(kind)
+		expect(kinds("farm")).not.toContain(kind)
+	}
+	expect(kinds("forage")).toContain("hideRack")
+	expect(kinds("farm")).toContain("garden")
 })
 
 it("has a camp to draw for every kind of land", () => {

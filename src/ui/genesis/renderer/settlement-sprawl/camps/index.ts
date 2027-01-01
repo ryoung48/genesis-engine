@@ -2,6 +2,7 @@ import { CLASSIFICATION } from "@/model/geography/terrain/classification"
 import { PROVINCE_STATUS } from "@/model/history/record/status"
 import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { HASH } from "@/model/shared/random/hash"
+import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
 import { uiParchment } from "@/ui/components/tokens"
 import type {
 	CampLandParams,
@@ -16,8 +17,10 @@ import type { TownGround } from "@/ui/genesis/renderer/settlement-sprawl/layout/
 import { SPRAWL_TILES } from "@/ui/genesis/renderer/settlement-sprawl/tiles"
 import type {
 	CampLand,
+	CampWay,
 	Waymark,
 } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/types"
+import { displayYear, getWayOfLife } from "@/ui/genesis/shared/farming-display"
 import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
 import type { SettlementStylesParams } from "@/ui/genesis/shared/settlement-styles/types"
 import { TERRAIN_ICONS } from "@/ui/genesis/shared/terrain-icons"
@@ -58,7 +61,16 @@ function country({
 		frame,
 		heritageByCulture,
 	})
-	return { status, styles }
+	const field = getWayOfLife({
+		world,
+		year: displayYear({ world, timeMs: frame?.timeMs ?? null }),
+	})
+	const ways = Array.from(status, (_, province): CampWay => {
+		if (!field) return "forage"
+		const way = FARMING_WAY_OF_LIFE.modeOf({ field, province })
+		return way === "uninhabited" ? "forage" : way
+	})
+	return { status, styles, ways }
 }
 
 /** The kind of country a camp is pitched in, which decides how it is built. */

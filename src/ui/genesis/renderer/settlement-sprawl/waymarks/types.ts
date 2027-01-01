@@ -1,4 +1,5 @@
 import type { Vec3 } from "@/model/shared/math/vec3/types"
+import type { WayOfLife } from "@/model/society/farming/types"
 import type { SprawlGround } from "@/ui/genesis/renderer/settlement-sprawl/ground/types"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type {
@@ -45,6 +46,9 @@ export type CampLand =
 	| "highland"
 	| "marsh"
 
+/** How the people of a camp get their food. */
+export type CampWay = Exclude<WayOfLife, "uninhabited">
+
 /** A place in the country that something stands at, give or take a few houses. */
 export interface Waymark {
 	theme: WaymarkTheme
@@ -74,6 +78,8 @@ export interface SettleParams
 		Omit<LayoutParams, "town"> {
 	waymark: Waymark
 	style: SettlementStyle
+	/** [JUSTIFICATION] Only camps depend on how their people live. */
+	way?: CampWay
 	/** The towns near enough to be in its way. */
 	towns: readonly TownLayout[]
 }

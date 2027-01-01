@@ -856,7 +856,12 @@ const COURTED: ReadonlySet<SettlementStyle> = new Set([
 	"yurt",
 ])
 
-function layoutsOf({ theme, style, land }: ChoiceParams): readonly Scene[] {
+function layoutsOf({
+	theme,
+	style,
+	land,
+	way,
+}: ChoiceParams): readonly Scene[] {
 	switch (theme) {
 		case "monastery":
 			return MONASTERIES
@@ -885,7 +890,11 @@ function layoutsOf({ theme, style, land }: ChoiceParams): readonly Scene[] {
 		case "stones":
 			return CARVED[style] ?? ROUGH_STONES
 		case "camp":
-			return CAMP_SCENES.of({ land: land ?? "steppe", style })
+			return CAMP_SCENES.of({
+				land: land ?? "steppe",
+				style,
+				way: way ?? "forage",
+			})
 	}
 }
 

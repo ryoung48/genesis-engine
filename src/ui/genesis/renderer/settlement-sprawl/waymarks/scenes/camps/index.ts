@@ -300,6 +300,17 @@ const LAND_HOMES: Partial<
 	taiga: { lodge: "wigwam" },
 	marsh: { mudbrick: "reedHouse" },
 }
+/** Beasts and gear that only herders keep. */
+const HERDERS_ONLY: ReadonlySet<HouseKind> = new Set([
+	"horse",
+	"camel",
+	"cattle",
+	"goat",
+	"llama",
+	"reindeer",
+	"wagon",
+	"well",
+])
 /** Peoples who had no riding or herding beasts from the old world. */
 const UNHERDED: ReadonlySet<SettlementStyle> = new Set([
 	"lodge",
@@ -316,18 +327,34 @@ const BEASTS: ReadonlySet<HouseKind> = new Set([
 	"goat",
 ])
 
-function of({ land, style }: CampParams): readonly Scene[] {
+/** What stands where herders would keep their first beast. */
+function instead({ land, way }: Pick<CampParams, "land" | "way">): HouseKind {
+	if (way === "farm") return "garden"
+	return land === "marsh" || land === "ice" ? "fishRack" : "hideRack"
+}
+
+function of({ land, style, way }: CampParams): readonly Scene[] {
 	const home =
 		land === "ice" ? "snowHouse" : (LAND_HOMES[land]?.[style] ?? HOMES[style])
-	return CAMPS[land].map((camp) => ({
-		...camp,
-		walls: UNHERDED.has(style) ? [] : camp.walls,
-		props: camp.props.flatMap((prop) => {
+	const herding = way === "herd"
+	return CAMPS[land].map((camp) => {
+		const props = camp.props.flatMap((prop) => {
 			if (prop.kind === "campHome") return [{ ...prop, kind: home }]
 			if (!UNHERDED.has(style) || !BEASTS.has(prop.kind)) return [prop]
 			return style === "andean" ? [{ ...prop, kind: "llama" as const }] : []
-		}),
-	}))
+		})
+		if (herding)
+			return { ...camp, walls: UNHERDED.has(style) ? [] : camp.walls, props }
+		const first = camp.props.find(({ kind }) => HERDERS_ONLY.has(kind))
+		const kept = props.filter(({ kind }) => !HERDERS_ONLY.has(kind))
+		return {
+			...camp,
+			walls: [],
+			props: first
+				? [...kept, { ...first, kind: instead({ land, way }), size: 0.5 }]
+				: kept,
+		}
+	})
 }
 
 export const CAMP_SCENES = { of }

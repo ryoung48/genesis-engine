@@ -131,7 +131,9 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   land of a state, at least 14 house widths apart and 7 from any waymark. A camp
   has the homes that the province's architecture style puts up away from its
   towns (black tents, felt tents, tipis, turf booths and so on), and the land
-  decides what is around them: animals, plants, boats and gear. On the ice all
+  decides what is around them: animals, plants, boats and gear. Only herding
+  peoples keep beasts; farmers have a garden plot and foragers drying racks
+  instead. On the ice all
   build snow houses, and peoples of the Americas and the Pacific have no old
   world beasts. Camps follow the moment of history on show, and stay on their
   own side of the border.

@@ -385,6 +385,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 			pole: poleOf(projection),
 			stretch: stretchAt({ projection, at }),
 			style: look,
+			way: country?.ways[province],
 			ground:
 				waymark.theme === "camp" && country
 					? CAMPS.fence({
