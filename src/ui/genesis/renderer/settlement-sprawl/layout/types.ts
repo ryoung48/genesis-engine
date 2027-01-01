@@ -143,6 +143,19 @@ export type WonderKind =
 	| "greatDome"
 	| "manyDomes"
 	| "staveChurch"
+	/** Those below never stood on Earth. */
+	| "worldTree"
+	| "giantBones"
+	| "stoneHand"
+	| "buriedGiant"
+	| "armillary"
+	| "greatBell"
+	| "eternalFlame"
+	| "crystalSpires"
+	| "shellPalace"
+	| "skyBridge"
+	| "seaSerpent"
+	| "greatSundial"
 
 export type MonumentKind =
 	| "arena"

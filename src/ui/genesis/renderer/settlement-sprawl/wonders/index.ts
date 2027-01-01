@@ -4,6 +4,7 @@ import { FAMOUS } from "@/ui/genesis/renderer/settlement-sprawl/famous"
 import type { FamousPlace } from "@/ui/genesis/renderer/settlement-sprawl/famous/types"
 import type { WonderKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import type {
+	ShuffleParams,
 	WonderRule,
 	WondersParams,
 	WonderTown,
@@ -17,8 +18,10 @@ const MOST = 8
 /** Wonders stand at least this far apart, in radians. */
 const APART = 0.1
 const KIND_CHANNEL = 14
+const OWN_CHANNEL = 15
 
-const RULES: readonly WonderRule[] = [
+/** What Earth has too. */
+const FAMILIAR: readonly WonderRule[] = [
 	{
 		kind: "greatLight",
 		styles: new Set(["mediterranean", "domed", "indic", "gabled", "mudbrick"]),
@@ -123,6 +126,137 @@ const RULES: readonly WonderRule[] = [
 	},
 ]
 
+/** What only worlds other than Earth have. */
+const INVENTED: readonly WonderRule[] = [
+	{
+		kind: "worldTree",
+		styles: new Set([
+			"lodge",
+			"thatched",
+			"norse",
+			"polynesian",
+			"stilted",
+			"gabled",
+			"onion",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "giantBones",
+		styles: new Set([
+			"yurt",
+			"arctic",
+			"norse",
+			"towerhouse",
+			"pueblo",
+			"mudbrick",
+			"andean",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "stoneHand",
+		styles: new Set([
+			"andean",
+			"pyramid",
+			"pueblo",
+			"domed",
+			"mediterranean",
+			"tibetan",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "buriedGiant",
+		styles: new Set([
+			"mudbrick",
+			"mediterranean",
+			"gabled",
+			"indic",
+			"pyramid",
+			"yurt",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "crystalSpires",
+		styles: new Set([
+			"arctic",
+			"tibetan",
+			"lodge",
+			"japanese",
+			"onion",
+			"pueblo",
+			"andean",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "armillary",
+		styles: new Set(["domed", "pagoda", "gabled", "mediterranean", "indic"]),
+		ground: "any",
+	},
+	{
+		kind: "greatBell",
+		styles: new Set([
+			"japanese",
+			"pagoda",
+			"onion",
+			"tibetan",
+			"stilted",
+			"norse",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "eternalFlame",
+		styles: new Set([
+			"towerhouse",
+			"domed",
+			"mudbrick",
+			"indic",
+			"mediterranean",
+			"yurt",
+		]),
+		ground: "any",
+	},
+	{
+		kind: "shellPalace",
+		styles: new Set(["polynesian", "stilted", "mediterranean", "thatched"]),
+		ground: "any",
+	},
+	{
+		kind: "skyBridge",
+		styles: new Set(["gabled", "towerhouse", "onion", "mudbrick", "pagoda"]),
+		ground: "any",
+	},
+	{
+		kind: "seaSerpent",
+		styles: new Set([
+			"norse",
+			"polynesian",
+			"gabled",
+			"thatched",
+			"arctic",
+			"pagoda",
+			"stilted",
+		]),
+		ground: "harbour",
+	},
+	{
+		kind: "greatSundial",
+		styles: new Set([
+			"pyramid",
+			"andean",
+			"domed",
+			"indic",
+			"pueblo",
+			"pagoda",
+		]),
+		ground: "any",
+	},
+]
+
 /** Where Earth has or had them, among its cities: the sphinx is the one of Tanis, the tomb that of Humayun in Delhi, the horseman the one that Leonardo planned for Milan and the stave church that of Fantoft. */
 const EARTH: readonly FamousPlace<WonderKind>[] = [
 	{ kind: "greatPyramid", lonDeg: 31.13, latDeg: 29.98 },
@@ -153,14 +287,24 @@ const lot = ({ id, population }: WonderTown): number =>
 	Math.log(HASH.unit({ seed: id, channel: CHANNEL, salt: 0 }) || 1e-9) /
 	population
 
-/** The kinds of wonder in the order in which a world builds them. */
-const inTurn = (seed: number): WonderRule[] =>
-	RULES.map((rule, salt) => ({
-		rule,
-		turn: HASH.unit({ seed, channel: KIND_CHANNEL, salt }),
-	}))
+const shuffled = ({ rules, seed, channel }: ShuffleParams): WonderRule[] =>
+	rules
+		.map((rule, salt) => ({
+			rule,
+			turn: HASH.unit({ seed, channel, salt }),
+		}))
 		.sort((a, b) => a.turn - b.turn)
 		.map(({ rule }) => rule)
+
+/** The kinds of wonder in the order in which a world builds them: one of its own, then one like Earth's, and so on. */
+function inTurn(seed: number): WonderRule[] {
+	const invented = shuffled({ rules: INVENTED, seed, channel: OWN_CHANNEL })
+	const familiar = shuffled({ rules: FAMILIAR, seed, channel: KIND_CHANNEL })
+	return familiar.flatMap((rule, turn) => [
+		...invented.slice(turn, turn + 1),
+		rule,
+	])
+}
 
 /** Gives a few towns of the world one wonder each, by town id. */
 function assign({
@@ -168,6 +312,7 @@ function assign({
 	earth,
 	seed,
 	wet,
+	crowded,
 }: WondersParams): ReadonlyMap<number, WonderKind> {
 	if (earth) return FAMOUS.find({ towns, places: EARTH })
 	const given = new Map<WonderTown, WonderKind>()
@@ -182,7 +327,8 @@ function assign({
 				[...given.keys()].every(
 					({ at }) => VEC3.dot({ a: at, b: town.at }) < Math.cos(APART),
 				) &&
-				(ground === "any" || wet(town) === (ground === "harbour")),
+				(ground === "any" || wet(town) === (ground === "harbour")) &&
+				!crowded(town),
 		)
 		if (winner) given.set(winner, kind)
 	}

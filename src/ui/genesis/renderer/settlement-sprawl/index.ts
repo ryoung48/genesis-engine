@@ -175,6 +175,15 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		seed: ground.world.params.seed,
 		wet: (town) =>
 			!coast({ at: town.at, reach: SPRAWL_LAYOUT.radius(town) }).dry,
+		crowded: ({ id, at, population }) =>
+			plain.some(
+				(other) =>
+					other.population > population &&
+					other.id !== id &&
+					apart({ from: other.at, to: at }) <
+						SPRAWL_LAYOUT.radius(other) +
+							2 * SPRAWL_LAYOUT.radius({ population }),
+			),
 	})
 	const famed = FAMOUS.find({
 		towns: plain,

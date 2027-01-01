@@ -15,13 +15,22 @@ const OUTLYING: ReadonlyMap<HouseKind, number> = new Map([
 	["sphinx", 2.4],
 	["stoneCircle", 2.4],
 	["giantHeads", 2.3],
+	["worldTree", 2.6],
+	["giantBones", 2.5],
+	["stoneHand", 2.3],
+	["buriedGiant", 2.4],
+	["crystalSpires", 2.4],
 ])
 /** Size of one that found no room in its town. */
 const TURNED_OUT = 2
 
 /** Wonders that stand in the water, and those of them that a breakwater can carry. */
 const ON_MOLES: ReadonlySet<HouseKind> = new Set(["colossus", "greatLight"])
-const AFLOAT: ReadonlySet<HouseKind> = new Set([...ON_MOLES, "seaGate"])
+const AFLOAT: ReadonlySet<HouseKind> = new Set([
+	...ON_MOLES,
+	"seaGate",
+	"seaSerpent",
+])
 const AFLOAT_SIZE = 2.1
 /** How far off the town one is set in the water, in house widths. */
 const REACHES = [0.9, 1.3, 1.7, 2.1, 2.5, 3, 3.5]

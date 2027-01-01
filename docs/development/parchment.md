@@ -89,13 +89,15 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   The market is an open square with stalls around a well. Some larger towns have
   an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
   style.
-- **Wonders** (`settlement-sprawl/wonders`): there are 22 kinds, from a great
-  pyramid to a stave church, and a generated world has at most eight, one of
-  each. The world's seed sets which kinds come first; each goes by lot to a
+- **Wonders** (`settlement-sprawl/wonders`): there are 22 kinds that Earth
+  has too, from a great pyramid to a stave church, and 12 that only generated
+  worlds have, such as a world tree, giant bones and a sea serpent. A generated
+  world has at most eight, one of each, in turn from the two sets. The world's
+  seed sets which kinds come first; each goes by lot to a
   town of 12,000 or more with a fitting style, with better odds for larger
-  ones, and no two stand close together. Pyramids, the sphinx, the stone circle
-  and the giant heads stand outside their town (`layout/monuments`), the
-  colossus, great light and sea gate in the water beside it, and the others
+  ones, and no two stand close together or beside a larger town that would hide them. Pyramids, the sphinx, the stone circle,
+  the giant heads and what grew or sank in the ground stand outside their town (`layout/monuments`), the
+  colossus, great light, sea gate and sea serpent in the water beside it, and the others
   inside with open ground before them. One that finds no room inside goes
   outside, and the farms of neighbouring towns make way for it. Earth's stand
   in the towns nearest their real places; no town there is near the giant heads.

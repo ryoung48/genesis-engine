@@ -4,6 +4,7 @@ import type { Vec3 } from "@/model/shared/math/vec3/types"
 import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
 import { WONDER_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders"
+import { INVENTED_WONDERS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/wonders/invented"
 import { SPRAWL_LAYOUT } from "@/ui/genesis/renderer/settlement-sprawl/layout"
 import type {
 	TownGround,
@@ -337,6 +338,7 @@ it("gives each world a few wonders of its own, far apart", () => {
 			earth: false,
 			seed,
 			wet: ({ id }) => id % 4 < 2,
+			crowded: ({ id }) => id % 9 === 0,
 		})
 	expect(given(1)).toEqual(given(1))
 	expect([...given(1).values()].sort()).not.toEqual(
@@ -344,9 +346,14 @@ it("gives each world a few wonders of its own, far apart", () => {
 	)
 	expect(new Set(given(1).values()).size).toBe(8)
 	expect(given(1).size).toBe(8)
+	const own: readonly string[] = Object.keys(INVENTED_WONDERS.glyphs)
+	const invented = [...given(1).values()].filter((kind) => own.includes(kind))
+	expect(invented.length).toBeGreaterThanOrEqual(3)
+	expect(invented.length).toBeLessThan(8)
 	const places = towns.filter(({ id }) => given(1).has(id))
 	for (const { id, at, population } of places) {
 		expect(population).toBeGreaterThanOrEqual(12_000)
+		expect(id % 9).not.toBe(0)
 		for (const other of places)
 			if (other.id !== id)
 				expect(Math.acos(VEC3.dot({ a: at, b: other.at }))).toBeGreaterThan(0.1)
@@ -368,7 +375,7 @@ it("finds a place for every wonder, in or outside the town", () => {
 })
 
 it("stands a colossus and a sea gate in the water of a small harbour", () => {
-	for (const wonder of ["colossus", "seaGate"] as const) {
+	for (const wonder of ["colossus", "seaGate", "seaSerpent"] as const) {
 		const { houses } = SPRAWL_LAYOUT.layout({
 			town: { ...town, population: 12_000, wonder },
 			ground: sea,
