@@ -1,3 +1,4 @@
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import { createAnimationLoopController } from "@/ui/genesis/renderer/genesis-scene/animation-loop"
@@ -312,6 +313,11 @@ export function createGenesisScene(
 		requestRender()
 	}
 
+	function setWarDamage(damage: ReadonlyMap<number, WarDamage>) {
+		context.warDamage = damage
+		settlementsController.scarTowns()
+	}
+
 	function setTradeFlows(layer: TradeFlowLayer | null) {
 		context.tradeFlowLayer = layer
 		requestRender()
@@ -536,6 +542,7 @@ export function createGenesisScene(
 		setInfrastructureVisible,
 		setMigrationRoutes,
 		setArmies,
+		setWarDamage,
 		setTradeFlows,
 		setLabelMode,
 		setNationNames,

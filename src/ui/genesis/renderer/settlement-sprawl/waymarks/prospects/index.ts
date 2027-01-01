@@ -142,6 +142,14 @@ function prospector({
 			if (topography[region] === CLASSIFICATION.topoMarsh) return 0
 			return topography[region] === CLASSIFICATION.topoMountain ? 0.3 : 1
 		},
+		// Headlands and islets, with the sea on many sides, claim the most ships.
+		shipwreck: ({ region }) => {
+			const near = around(region)
+			const sea = near.filter(
+				(other) => topography[other] === CLASSIFICATION.topoOcean,
+			).length
+			return sea / near.length
+		},
 		stones: ({ region }) => {
 			if (!coverAt(region)) return 0
 			if (topography[region] === CLASSIFICATION.topoMountain) return 0

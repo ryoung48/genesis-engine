@@ -12,6 +12,7 @@ import {
 import { SPRAWL_BARGES } from "@/ui/genesis/renderer/settlement-sprawl/barges"
 import type { Barge } from "@/ui/genesis/renderer/settlement-sprawl/barges/types"
 import { CAMPS } from "@/ui/genesis/renderer/settlement-sprawl/camps"
+import { SPRAWL_DAMAGE } from "@/ui/genesis/renderer/settlement-sprawl/damage"
 import { SPRAWL_DOWNTOWN } from "@/ui/genesis/renderer/settlement-sprawl/downtown"
 import { FAMOUS } from "@/ui/genesis/renderer/settlement-sprawl/famous"
 import { ERA_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras"
@@ -71,11 +72,22 @@ const BERTH = 0.9
 const ELBOW_ROOM = 0.44
 /** Ground around a barge that trees leave clear, against its length. */
 const BARGE_CLEARING = 0.5
+/** What stands in the country that raiders and armies would put to the torch. */
+const PLUNDERED: ReadonlySet<Waymark["theme"]> = new Set([
+	"village",
+	"fishery",
+	"loggers",
+	"inn",
+	"monastery",
+	"camp",
+])
 
 /** Roads and towns already laid out on the current land, so that a new moment of history costs little. */
 const grounds = new WeakMap<Uint8Array, KnownGround>()
 
 function craftOf({ kind, style: look }: CraftParams): WayCraft {
+	if (kind === "slightedWall")
+		return RAMPART_GLYPHS.timbered.has(look) ? "stumps" : "usual"
 	if (kind === "wall" || kind === "farWall")
 		return RAMPART_GLYPHS.timbered.has(look) ? "logs" : "usual"
 	if (kind !== "pier") return "usual"
@@ -164,7 +176,7 @@ function townsOf({
 
 /** Lays out the towns and roads of a view one tile of ground at a time. */
 function builder(params: SprawlBuilderParams): SprawlBuilder {
-	const { view, ground, country } = params
+	const { view, ground, country, damage } = params
 	const era = ERA_GLYPHS.of(params)
 	const plain = townsOf(params)
 	const { roads, waymarks, layouts } = knownGround({ ground, towns: plain })
@@ -312,6 +324,12 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		return barge
 	}
 
+	/** The province whose wars a waymark shares in. */
+	const shires = (waymark: Waymark) =>
+		PLUNDERED.has(waymark.theme)
+			? (ground.world.provinces?.regionProvince[waymark.seed] ?? -1)
+			: -1
+
 	/** The wonders that other towns near this one have, which its farms make way for. */
 	const sightsNear = (rank: number): House[] =>
 		ranksNear({ at: towns[rank].at, reach: 2 * WIDEST_TOWN })
@@ -346,7 +364,16 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 						population: town.population,
 					})
 				: layout.houses
-		for (const house of built)
+		const harm = damage().get(town.id)
+		const { houses, ways } = harm
+			? SPRAWL_DAMAGE.wreck({
+					damage: harm,
+					houses: built,
+					ways: layout.ways,
+					seed: town.seed,
+				})
+			: { houses: built, ways: layout.ways }
+		for (const house of houses)
 			if (clear(house) && roomy(house))
 				sprawl.houses.push({
 					...house,
@@ -362,7 +389,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				style: town.style,
 				era,
 			})
-		for (const way of layout.ways)
+		for (const way of ways)
 			if (clear(way.from) && clear(way.to))
 				sprawl.ways.push({
 					...way,
@@ -424,14 +451,24 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 				.map(lay),
 		})
 		if (!settled) return
-		for (const house of settled.houses)
+		const harm =
+			waymark.theme === "shipwreck" ? undefined : damage().get(shires(waymark))
+		const { houses, ways } = harm
+			? SPRAWL_DAMAGE.wreck({
+					damage: harm,
+					houses: settled.houses,
+					ways: settled.ways,
+					seed: waymark.seed,
+				})
+			: settled
+		for (const house of houses)
 			sprawl.houses.push({
 				...house,
 				position: place(house),
 				style: look,
 				era: ERA_GLYPHS.inCountry({ era, kind: house.kind }),
 			})
-		for (const way of settled.ways)
+		for (const way of ways)
 			sprawl.ways.push({
 				...way,
 				from: place(way.from),
@@ -444,6 +481,18 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 			reach: settled.clearing.reach,
 			outlying: true,
 		})
+	}
+
+	function scars(tile: string): string {
+		const harm = damage()
+		return [
+			...(tiles.get(tile) ?? []).map((rank) => towns[rank].id),
+			...[...(waymarks.get(tile) ?? []), ...(camps.get(tile) ?? [])].map(
+				shires,
+			),
+		]
+			.map((province) => SPRAWL_DAMAGE.keyOf(harm.get(province)))
+			.join()
 	}
 
 	function build(tile: string): PlacedSprawl {
@@ -508,6 +557,7 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 		],
 		build,
 		place,
+		scars,
 	}
 }
 
@@ -553,6 +603,7 @@ function add({
 	renderer,
 	ground,
 	techLevel,
+	damage,
 	requestRender,
 }: AddSprawlParams): void {
 	const globe = view.kind === "globe"
@@ -563,6 +614,23 @@ function add({
 	const material = SPRAWL_MARKS.material({ view, houseSize })
 	const waiting = new Map<string, THREE.Vector3>()
 	let source: SprawlBuilder | undefined
+	/** The tiles drawn, with the damage they were drawn with. */
+	const drawn = new Map<
+		string,
+		{ mesh: THREE.Mesh; scars: string; centre: THREE.Vector3 }
+	>()
+	const cleared = new Set<string>()
+	/** Queues again whatever the wars have changed since it was drawn. */
+	const scar = () => {
+		if (!source) return
+		for (const [tile, { mesh, scars, centre }] of drawn) {
+			if (source.scars(tile) === scars) continue
+			// The old drawing stays up until the new one is ready.
+			waiting.set(tile, centre)
+			drawn.set(tile, { mesh, scars: source.scars(tile), centre })
+		}
+	}
+	object.userData.scar = scar
 	object.update = (camera) => {
 		const housePx = houseSize / worldPerPixel({ renderer, camera })
 		const close = housePx > style.appearPx
@@ -570,7 +638,14 @@ function add({
 		material.uniforms.housePx.value = housePx
 		if (!close) return
 		if (!source) {
-			source = builder({ group, view, country, techLevel, ground: ground() })
+			source = builder({
+				group,
+				view,
+				country,
+				techLevel,
+				ground: ground(),
+				damage,
+			})
 			for (const tile of source.tiles)
 				waiting.set(
 					tile,
@@ -593,7 +668,9 @@ function add({
 			waiting.delete(tile)
 			built = true
 			const sprawl = source.build(tile)
-			clearings.push(...sprawl.clearings)
+			// Damage leaves the ground that trees keep off as it was.
+			if (!cleared.has(tile)) clearings.push(...sprawl.clearings)
+			cleared.add(tile)
 			const mesh = SPRAWL_MARKS.mesh({
 				sprawl,
 				view,
@@ -601,6 +678,14 @@ function add({
 				material,
 			})
 			if (!globe) addMapSlideClones(mesh)
+			const old = drawn.get(tile)?.mesh
+			if (old) {
+				object.remove(old)
+				old.traverse((child) => {
+					if (child instanceof THREE.Mesh) child.geometry.dispose()
+				})
+			}
+			drawn.set(tile, { mesh, scars: source.scars(tile), centre })
 			object.add(mesh)
 		}
 		if (!built) return

@@ -19,6 +19,7 @@ import { PROSPECTS } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/pros
 import type { LandTheme } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/prospects/types"
 import { WAYMARK_SCENES } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes"
 import type {
+	AdriftParams,
 	CharteredRoad,
 	FindParams,
 	Landing,
@@ -60,6 +61,8 @@ const THEMES: Record<
 	village: { apart: 20, from: 6.5, to: REACH, share: 0.75 },
 	ruins: { apart: 150, from: 14, to: REACH, share: 0.35 },
 	deserted: { apart: 90, from: 10, to: REACH, share: 0.35 },
+	// Ships are lost off any coast, however far from a town, and take no room on land.
+	shipwreck: { apart: 150, from: -Infinity, to: Infinity, share: 0.5 },
 }
 /** Rare things choose their places before the rest, or nothing would be left for them. */
 const RARE: ReadonlySet<WaymarkTheme> = new Set(["ruins", "deserted"])
@@ -82,10 +85,13 @@ const VERGE = { inn: 0.28, other: 0.9 }
 const SHORE: Partial<Record<WaymarkTheme, number>> = {
 	watchtower: 0.3,
 	fishery: 0.5,
+	shipwreck: 0.5,
 }
 /** Farthest that a fishing village may lie from its boats, in house widths, and how long its jetty and boats are. */
 const LANDING = { reach: 2.9, step: 0.15, headings: 24, pier: 0.75, hull: 0.42 }
 const GRAIN = 0.45
+/** How far from the coast a wreck may lie, by what steps it is looked for, and the water kept clear around it, in house widths. */
+const ADRIFT = { reach: 6, step: 0.4, headings: 16, clear: 0.2 }
 const BERTH = 1
 
 const apart = (a: Vec3, b: Vec3) =>
@@ -153,7 +159,7 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 		list.push({
 			theme,
 			at,
-			town: towns[near.town[region]].id,
+			town: towns[near.town[region]]?.id ?? -1,
 			seed: region,
 			...(theme === "village" &&
 				ground.world.topography[region] === CLASSIFICATION.topoHill && {
@@ -161,6 +167,15 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 				}),
 		})
 		found.set(tile, list)
+		const same = taken.get(theme)!
+		surround({
+			region,
+			reach: (theme === "inn" ? INN.every / 2 : THEMES[theme].apart) * house,
+			visit: (other) => {
+				same[other] = 1
+			},
+		})
+		if (theme === "shipwreck") return
 		surround({
 			region,
 			reach: APART * house,
@@ -173,14 +188,6 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 			reach: VILLAGE_APART * house,
 			visit: (other) => {
 				hemmed[other] = 1
-			},
-		})
-		const same = taken.get(theme)!
-		surround({
-			region,
-			reach: (theme === "inn" ? INN.every / 2 : THEMES[theme].apart) * house,
-			visit: (other) => {
-				same[other] = 1
 			},
 		})
 	}
@@ -251,16 +258,17 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 		const { from, to, share } = THEMES[theme]
 		const shore = SHORE[theme]
 		const same = taken.get(theme)!
-		const full = FILLING.has(theme) ? hemmed : crowded
+		const atSea = theme === "shipwreck"
+		const full = atSea ? null : FILLING.has(theme) ? hemmed : crowded
 		const sites: { region: number; rank: number }[] = []
 		for (let region = 0; region < numRegions; region++) {
 			const town = near.town[region]
 			const away = near.away[region]
-			if (town < 0 || !isLand[region] || away < from || away > to) continue
-			if (full[region]) continue
+			if (!isLand[region] || full?.[region]) continue
+			if (!atSea && (town < 0 || away < from || away > to)) continue
 			const worth = prospects[theme]({
 				region,
-				population: towns[town].population,
+				population: towns[town]?.population ?? 0,
 			})
 			if (worth <= 0) continue
 			const luck = HASH.unit({ seed: region, channel: CHANNEL, salt })
@@ -268,7 +276,7 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 		}
 		sites.sort((a, b) => b.rank - a.rank)
 		for (const { region } of sites) {
-			if (full[region] || same[region]) continue
+			if (full?.[region] || same[region]) continue
 			// Leaving some places empty keeps them from falling into an even pattern.
 			if (HASH.unit({ seed: region, channel: CHANNEL + 1, salt }) > share) {
 				surround({
@@ -319,6 +327,36 @@ function landing({ middle, isWater }: LandingParams): Landing | null {
 			if (boats.length)
 				return { jetty: [along(length - step), along(length + pier)], boats }
 		}
+	return null
+}
+
+/** Finds the water nearest a place with room for all of a wreck. */
+function adrift({ scene, isWater, spun }: AdriftParams): TownPoint | null {
+	const { reach, step, headings, clear } = ADRIFT
+	const width = scene.width + 2 * clear
+	const height = scene.height + 2 * clear
+	const across = Math.ceil(width / GRAIN)
+	const up = Math.ceil(height / GRAIN)
+	const holds = ([x, y]: TownPoint) => {
+		for (let i = 0; i <= across; i++)
+			for (let j = 0; j <= up; j++)
+				if (
+					!isWater([
+						x + width * (i / across - 0.5),
+						y - clear + (height * j) / up,
+					])
+				)
+					return false
+		return true
+	}
+	for (let k = 0; k <= Math.floor(reach / step) * headings; k++) {
+		const foot = PLANE.step({
+			from: [0, -scene.height / 2],
+			heading: PLANE.ray(spun + (2 * Math.PI * k) / headings),
+			length: step * Math.ceil(k / headings),
+		})
+		if (holds(foot)) return foot
+	}
 	return null
 }
 
@@ -375,6 +413,32 @@ function settle({
 		return true
 	}
 	const spun = roll() * 2 * Math.PI
+	const isWater = (point: TownPoint) => {
+		const at = pointAt(point)
+		return (
+			ground.heightAt(at) === null &&
+			!towns.some((town) => town.covers({ at, margin: BERTH }))
+		)
+	}
+	const afloat = (point: TownPoint) => ({ at: pointAt(point), elevation: 0 })
+	if (theme === "shipwreck") {
+		const foot = adrift({ scene, isWater, spun })
+		if (!foot) return null
+		const spot = ([x, y]: TownPoint) => afloat([foot[0] + x, foot[1] + y])
+		return {
+			houses: scene.props.map((prop) => ({
+				...spot(prop.foot),
+				kind: prop.kind,
+				size: prop.size,
+				outlying: true,
+			})),
+			ways: [],
+			clearing: {
+				...spot([0, scene.height / 2]),
+				reach: house * (0.5 * Math.max(scene.width, scene.height) + 0.35),
+			},
+		}
+	}
 	const rings = Math.floor(LEEWAY / STEP)
 	for (let k = 0; k <= rings * TURNS; k++) {
 		const foot = PLANE.step({
@@ -387,17 +451,10 @@ function settle({
 			theme === "fishery"
 				? landing({
 						middle: [foot[0], foot[1] + scene.height / 2],
-						isWater: (point) => {
-							const at = pointAt(point)
-							return (
-								ground.heightAt(at) === null &&
-								!towns.some((town) => town.covers({ at, margin: BERTH }))
-							)
-						},
+						isWater,
 					})
 				: null
 		if (theme === "fishery" && !mooring) continue
-		const afloat = (point: TownPoint) => ({ at: pointAt(point), elevation: 0 })
 		const spot = ([x, y]: TownPoint): Spot => {
 			const at = pointAt([foot[0] + x, foot[1] + y])
 			return { at, elevation: ground.heightAt(at) ?? 0 }

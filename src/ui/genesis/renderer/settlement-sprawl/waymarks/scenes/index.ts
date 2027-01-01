@@ -804,6 +804,43 @@ const DESERTED = [
 		],
 	}),
 ]
+/** Ships that came to grief off the shore. */
+const SHIPWRECKS = [
+	scene({
+		width: 2,
+		height: 1,
+		props: [
+			["hulk", 1.25, -0.25, 0.15],
+			["flotsam", 0.5, 0.68, 0.05],
+		],
+	}),
+	scene({
+		width: 2,
+		height: 1,
+		props: [
+			["ribs", 1.15, -0.25, 0.1],
+			["reef", 0.65, 0.65, 0.25],
+		],
+	}),
+	scene({
+		width: 2,
+		height: 1.1,
+		props: [
+			["sunkMast", 0.7, 0.55, 0.35],
+			["sunkBow", 1.05, -0.3, 0.1],
+			["flotsam", 0.45, 0.5, 0],
+		],
+	}),
+	scene({
+		width: 2.2,
+		height: 1.1,
+		props: [
+			["reef", 0.7, 0.05, 0.4],
+			["hulk", 1, -0.6, 0.1],
+			["sunkBow", 0.75, 0.65, 0.05],
+		],
+	}),
+]
 const ROUGH_STONES = [
 	scene({
 		width: 1.4,
@@ -930,6 +967,8 @@ function layoutsOf({
 			return RUINS
 		case "deserted":
 			return DESERTED
+		case "shipwreck":
+			return SHIPWRECKS
 		case "stones":
 			return CARVED[style] ?? ROUGH_STONES
 		case "camp":
