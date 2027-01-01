@@ -23,8 +23,6 @@ export interface TraceParams {
 	site: Site
 	radius: number
 	pulls: readonly number[]
-	/** Rays that a square wall is turned by, or null for a town that grew. */
-	turn: number | null
 	roll: () => number
 }
 
@@ -46,8 +44,6 @@ export interface RunParams {
 export interface CornersParams extends RunParams {
 	/** Places that want a gate. */
 	wanted: readonly TownPoint[]
-	/** Places where the wall turns a square corner. */
-	pins: readonly TownPoint[]
 	roll: () => number
 }
 

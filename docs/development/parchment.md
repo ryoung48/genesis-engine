@@ -54,9 +54,17 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   - *Twin:* a river narrow enough to bridge has room on its far bank. Each bank
     has its own outline (`Plan.quarters`), walls, market and roads, and one
     bridge joins them. Six in ten such towns are twins.
-  - *Grid:* planned towns have a square wall, a gate in each side and even
-    blocks (`layout/lanes`). Styles differ in how often they plan, from 85% of
-    pagoda towns to none of six styles.
+  - *Canal:* low-lying towns on the water may dig canals, most often in the
+    stilted, pagoda and japanese styles (`layout/canals`). They ring the market
+    from one end of the waterfront to the other, with footbridges for the
+    streets.
+  - *Mountainside:* where the ground rises steadily toward the top of the view,
+    the town climbs it in terraces joined by stairs, up to a citadel under a
+    rock face (`layout/mountain`). The rock guards the back, so the wall stops
+    at it. Roads that would come in through the rock rule this shape out.
+    Andean, tibetan and pueblo towns climb gentler slopes than the others.
+  - Some of Earth's cities are known for their canals or their steep streets,
+    and have that shape wherever it fits (`settlement-sprawl/famous`).
   - *Hilltop:* on rough ground, a citadel with the castle or temple stands on a
     height shaded with pen strokes, on a lower step in large towns
     (`layout/hill`). Streets go round it to a market at its foot.
@@ -69,8 +77,6 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   The market is an open square with stalls around a well. Some larger towns have
   an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
   style.
-- **Aqueducts** (`layout/monuments`): some larger towns of five styles bring
-  water from the highest ground that a straight run of arches can reach.
 - **Wonders** (`settlement-sprawl/wonders`): a world has at most one each of a
   great pyramid, colossus, great lighthouse, hanging gardens, giant statue,
   stone circle and great tower. They go by lot to towns of a fitting style,

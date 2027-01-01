@@ -43,3 +43,18 @@ export interface AroundParams {
 	hill: Hill
 	from: TownPoint
 }
+
+export interface CitadelParams {
+	plan: Plan
+	middle: TownPoint
+	across: number
+}
+
+export interface SlopeParams {
+	plan: Plan
+	/** From left to right. */
+	edge: TownPath
+	middle: TownPoint
+	across: number
+	rise: number
+}

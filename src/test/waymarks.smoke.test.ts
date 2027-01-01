@@ -134,6 +134,7 @@ const settle = (
 					seed: 4,
 					style: "gabled",
 					wonder: null,
+					famed: null,
 				},
 				ground: { dry: true, heightAt: () => 0 },
 				roads: [],
