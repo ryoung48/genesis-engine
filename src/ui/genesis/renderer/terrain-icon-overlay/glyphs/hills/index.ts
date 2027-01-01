@@ -2,7 +2,7 @@ import { GLYPH_PART } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/pa
 import type { Glyph } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
 import type { HillIconKind } from "@/ui/genesis/shared/terrain-icons/types"
 
-const { outlined, shaded, line, fine, silhouette, shadow, crown } = GLYPH_PART
+const { shaded, line, fine, silhouette, shadow, crown } = GLYPH_PART
 
 /** A far hump with a nearer one lapping over it; `lift` raises the crests. */
 const back = (lift: number): Glyph => [
@@ -45,26 +45,6 @@ const wooded = (tree: Stand, lift: number): Glyph => [
 	...tree(60, 82, 5),
 ]
 
-const cottage = (x: number, y: number): Glyph => [
-	outlined(`M${x - 7} ${y}V${y - 7}H${x + 7}V${y}Z`),
-	shaded(`M${x - 10} ${y - 6}L${x - 3} ${y - 15}H${x + 5}L${x + 10} ${y - 6}Z`),
-	fine(`M${x - 2} ${y}v-4h4v4`),
-]
-/** Terraced fields following the slopes, with a homestead and a hedge. */
-const farmed = (lift: number, house: number): Glyph => [
-	...back(lift),
-	fine(
-		`M50 ${52 - lift / 2}Q64 ${44 - lift / 2} 80 ${52 - lift / 2}M46 62Q64 52 88 62M62 ${46 - lift / 2}l-6 20M74 ${48 - lift / 2}l2 18`,
-	),
-	...front(lift),
-	fine(
-		`M21 ${64 - lift / 2}Q32 ${56 - lift / 2} 45 ${64 - lift / 2}M13 72Q32 61 54 72M7 78Q32 67 63 79M24 ${62 - lift / 2}l-5 14M34 ${60 - lift / 2}l1 16M44 ${64 - lift / 2}l7 13`,
-	),
-	...cottage(house, 88),
-	line("M4 90q4-6 8 0q4-6 8 0M62 88q4-6 8 0q4-6 8 0"),
-	fine("M74 80h18M76 84h18"),
-]
-
 const boulder = (x: number, y: number, r: number): Glyph => [
 	shaded(
 		`M${x - r} ${y}L${x - r * 0.7} ${y - r}L${x + r * 0.2} ${y - r * 1.3}L${x + r} ${y - r * 0.5}L${x + r * 0.9} ${y}Z`,
@@ -100,21 +80,12 @@ const rocky = (lift: number): Glyph => [
 	...boulder(80, 84, 4),
 ]
 
-/** Open turf with tufts and a stone or two. */
-const grassy = (lift: number, stone: number): Glyph => [
-	...back(lift),
-	fine(`M60 ${56 - lift / 2}l2-5l2 5M76 60l2-5l2 5M68 68l2-5l2 5`),
-	...front(lift),
-	fine(
-		`M24 ${66 - lift / 2}l2-5l2 5M40 70l2-5l2 5M18 76l2-5l2 5M52 78l2-5l2 5M34 80l2-5l2 5M10 89l2-5l2 5M74 86l2-5l2 5`,
-	),
-	...boulder(stone, 89, 5),
-]
+/** Bare rounded humps. */
+const plain = (lift: number): Glyph => [...back(lift), ...front(lift)]
 
 export const HILL_GLYPHS: Record<HillIconKind, readonly Glyph[]> = {
-	hill: [grassy(0, 60), grassy(8, 26), grassy(-6, 84)],
+	hill: [plain(0), plain(8), plain(-6)],
 	hillWooded: [wooded(leafy, 0), wooded(leafy, 8)],
 	hillPine: [wooded(pine, 0), wooded(pine, 8)],
-	hillFarm: [farmed(0, 46), farmed(8, 30), farmed(-4, 52)],
 	hillRocky: [rocky(0), rocky(8), rocky(-4)],
 }

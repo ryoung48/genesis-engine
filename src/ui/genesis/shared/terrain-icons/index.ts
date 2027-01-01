@@ -10,11 +10,8 @@ import { LANDFORMS } from "@/model/geography/terrain/landforms"
 import type { LandformType } from "@/model/geography/terrain/landforms/types"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { HASH } from "@/model/shared/random/hash"
-import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
-import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { uiTerrainIcons } from "@/ui/components/tokens"
 import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
-import { getWayOfLife } from "@/ui/genesis/shared/farming-display"
 import type {
 	CaveIconKind,
 	ClearingPattern,
@@ -98,7 +95,6 @@ const KINDS: readonly TerrainIconKind[] = [
 	"caveGlacier",
 	"hillWooded",
 	"hillPine",
-	"hillFarm",
 	"hillRocky",
 ]
 
@@ -106,7 +102,6 @@ const HILL_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"hill",
 	"hillWooded",
 	"hillPine",
-	"hillFarm",
 	"hillRocky",
 ])
 const CONIFERS: ReadonlySet<TerrainIconKind> = new Set([
@@ -114,8 +109,6 @@ const CONIFERS: ReadonlySet<TerrainIconKind> = new Set([
 	"larch",
 	"redwood",
 ])
-/** Of the hills in farming country, this many are under the plough. */
-const FARMED_HILL_SHARE = 0.6
 const ROCKY_HILL_SHARE = { open: 0.4, wooded: 0.15 }
 
 const CAVE_ICONS: Record<CaveType, CaveIconKind> = {
@@ -509,11 +502,10 @@ function wetlandAt({
 	return WETLAND_ICONS[WETLANDS.kinds[wetland.kind[region]]] ?? null
 }
 
-function hillAt({ world, region, plants }: HillParams): HillIconKind {
+function hillAt({ region, plants }: HillParams): HillIconKind {
 	if (!plants || plants.cover === "bare" || plants.main === "tundra")
 		return "hillRocky"
 	const draw = HASH.unit({ seed: 0, channel: HILL_LOOK_CHANNEL, salt: region })
-	if (world.farmed?.[region] && draw < FARMED_HILL_SHARE) return "hillFarm"
 	const wooded = WOODED_COVERS.has(plants.cover)
 	if (draw > 1 - ROCKY_HILL_SHARE[wooded ? "wooded" : "open"])
 		return "hillRocky"
@@ -733,18 +725,6 @@ function fallsOn({
 	return falls
 }
 
-/** Regions of the provinces that mostly farm when the world's history starts. */
-function farmedRegions(world: SerializedGenesisWorld): Uint8Array | null {
-	const field = getWayOfLife({ world, year: world.population?.startYear ?? 0 })
-	const regionProvince = world.provinces?.regionProvince
-	if (!field || !regionProvince) return null
-	return Uint8Array.from(regionProvince, (province) =>
-		province >= 0 && FARMING_WAY_OF_LIFE.modeOf({ field, province }) === "farm"
-			? 1
-			: 0,
-	)
-}
-
 function source({
 	world,
 	observed,
@@ -776,7 +756,6 @@ function source({
 				: null,
 			lakeKind: world.rivers.lakeKind,
 			landforms,
-			farmed: farmedRegions(world),
 			falls: fallsOn({ landforms, riverStrands }),
 			caves: world.caveSites
 				? {

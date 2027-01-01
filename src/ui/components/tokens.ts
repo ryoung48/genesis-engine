@@ -125,7 +125,6 @@ export const uiTerrainIcons = {
 		hill: 15,
 		hillWooded: 15,
 		hillPine: 15,
-		hillFarm: 15,
 		hillRocky: 15,
 		dune: 26,
 		stipple: 2.2,
