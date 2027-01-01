@@ -28,7 +28,9 @@ const ARENAS: Partial<Record<SettlementStyle, number>> = {
 	pyramid: 0.8,
 	domed: 0.4,
 	yurt: 0.4,
+	pueblo: 0.4,
 	tibetan: 0.1,
+	arctic: 0,
 }
 /** Stalls around the square, from its middle and against its size. */
 const STALLS: readonly TownPoint[] = [
