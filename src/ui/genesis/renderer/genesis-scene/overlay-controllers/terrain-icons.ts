@@ -171,9 +171,10 @@ export function createTerrainIconsController(
 		drop("globe")
 		drop("map")
 		worker?.terminate()
-		atlas?.then(({ far, near }) => {
+		atlas?.then(({ far, near, peaks }) => {
 			far.dispose()
 			near.dispose()
+			peaks.dispose()
 		})
 	}
 

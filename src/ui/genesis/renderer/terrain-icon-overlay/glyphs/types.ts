@@ -97,6 +97,7 @@ export interface LandformTileParams extends LandformSlotParams {
 
 export interface PaintParams {
 	rows: number
+	columns: number
 	tilePx: number
 	jobs: readonly ((context: CanvasRenderingContext2D) => void)[]
 }
@@ -110,6 +111,7 @@ export interface TileJobsParams {
 export interface GlyphAtlas {
 	far: THREE.CanvasTexture
 	near: THREE.CanvasTexture
+	peaks: THREE.CanvasTexture
 }
 
 export interface TileParams {

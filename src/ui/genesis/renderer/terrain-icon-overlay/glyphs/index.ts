@@ -48,8 +48,15 @@ const GROUPS = TERRAIN_ICONS.groups
 const FAR_KINDS = TERRAIN_ICONS.kinds.filter(
 	(kind) => !TERRAIN_ICONS.isLandform(kind),
 )
+const PEAK_KINDS: readonly TerrainIconKind[] = [
+	"mountain",
+	"snowPeak",
+	"volcano",
+]
 const NEAR_KINDS = FAR_KINDS.filter(
-	(kind) => DETAIL_GLYPHS.of(kind) || DETAIL_GLYPHS.rocksOn(kind),
+	(kind) =>
+		!PEAK_KINDS.includes(kind) &&
+		(DETAIL_GLYPHS.of(kind) || DETAIL_GLYPHS.rocksOn(kind)),
 )
 const RELIEF_REACH = 0.42
 const CLUMP_REACHES: Record<PlantGroup, number> = {
@@ -666,9 +673,9 @@ function landformSlot({ kind, variant }: LandformSlotParams): [number, number] {
 }
 
 /** Paints in short slices, so the app stays responsive meanwhile. */
-async function paint({ rows, tilePx, jobs }: PaintParams) {
+async function paint({ rows, columns, tilePx, jobs }: PaintParams) {
 	const canvas = document.createElement("canvas")
-	canvas.width = COLUMNS * tilePx
+	canvas.width = columns * tilePx
 	canvas.height = rows * tilePx
 	const context = canvas.getContext("2d")
 	if (context) {
@@ -706,10 +713,50 @@ function tileJobs({ kinds, tilePx, detail }: TileJobsParams) {
 	)
 }
 
+/** Peaks stand far larger up close, so they are drawn again at that size, with lines to suit. */
+function peakJobs() {
+	const { peakTilePx, peakColumns, peakLinePx, closeSwell } = style
+	return PEAK_KINDS.flatMap((kind, row) =>
+		Array.from(
+			{ length: peakColumns },
+			(_, column) => (context: CanvasRenderingContext2D) => {
+				const glyphs =
+					DETAIL_GLYPHS.of(kind) ??
+					GLYPHS[kind as Exclude<TerrainIconKind, LandformIconKind>]
+				const channel = TERRAIN_ICONS.kinds.indexOf(kind) * COLUMNS + column
+				let salt = 0
+				const pen = () => HASH.unit({ seed: PEN_SEED, channel, salt: salt++ })
+				const scale = peakTilePx / (UNITS + 2 * style.tileMargin)
+				const margin = style.tileMargin * scale
+				context.save()
+				context.setTransform(
+					scale,
+					0,
+					0,
+					scale,
+					column * peakTilePx + margin,
+					row * peakTilePx + margin,
+				)
+				const sizePx =
+					(style.sizePx[kind] *
+						closeSwell.peak *
+						style.maxGrowth *
+						0.6 *
+						inkFor(kind).widthPx) /
+					peakLinePx
+				const glyph = glyphs[column % glyphs.length]
+				draw({ context, kind, glyph, sizePx, pen })
+				context.restore()
+			},
+		),
+	)
+}
+
 /** The drawings seen from afar, and the fuller ones and landforms that show up close. */
 async function atlas(): Promise<GlyphAtlas> {
 	const far = await paint({
 		rows: FAR_KINDS.length,
+		columns: COLUMNS,
 		tilePx: style.tilePx,
 		jobs: tileJobs({ kinds: FAR_KINDS, tilePx: style.tilePx, detail: false }),
 	})
@@ -730,6 +777,7 @@ async function atlas(): Promise<GlyphAtlas> {
 	)
 	const near = await paint({
 		rows: NEAR_ROWS,
+		columns: COLUMNS,
 		tilePx: style.nearTilePx,
 		jobs: [
 			...tileJobs({
@@ -740,7 +788,13 @@ async function atlas(): Promise<GlyphAtlas> {
 			...landforms,
 		],
 	})
-	return { far, near }
+	const peaks = await paint({
+		rows: PEAK_KINDS.length,
+		columns: style.peakColumns,
+		tilePx: style.peakTilePx,
+		jobs: peakJobs(),
+	})
+	return { far, near, peaks }
 }
 
 /** Where one icon's drawings sit: column and row far away, then up close. A column of -1 means there is none. */
@@ -758,8 +812,12 @@ function tile({
 		? [0, COLUMNS]
 		: GROUP_COLUMNS[GROUPS[group]]
 	const column = from + Math.floor(pick * (to - from))
+	const row = FAR_KINDS.indexOf(name)
+	// A row below zero reads from the peak drawings.
+	const peak = PEAK_KINDS.indexOf(name)
+	if (peak >= 0) return [column, row, column % style.peakColumns, -1 - peak]
 	const near = NEAR_KINDS.indexOf(name)
-	return [column, FAR_KINDS.indexOf(name), near < 0 ? -1 : column, near]
+	return [column, row, near < 0 ? -1 : column, near]
 }
 
 /** Width of a drawing's tile on screen. */
@@ -780,6 +838,7 @@ export const TERRAIN_GLYPHS = {
 	silhouetteAlpha: SILHOUETTE_ALPHA,
 	farGrid: [COLUMNS, FAR_KINDS.length],
 	nearGrid: [COLUMNS, NEAR_ROWS],
+	peakGrid: [style.peakColumns, PEAK_KINDS.length],
 	tile,
 	tileWidthPx,
 	atlas,

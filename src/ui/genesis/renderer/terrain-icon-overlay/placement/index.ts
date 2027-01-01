@@ -38,6 +38,7 @@ const MARSH_PRIORITY = 1
 const DRIED_LAKE_PRIORITY = 2
 const ORDER_CHANNEL = 3
 const VARIANT_CHANNEL = 4
+const THIN_CHANNEL = 10
 /** Each tier holds the icons still shown at its size, so a zoomed-out view never draws the ones that are hidden. */
 const TIER_RATIO = 0.64
 const ROUNDING = 1.001
@@ -77,12 +78,25 @@ function isLandform(kind: number): boolean {
 	return TERRAIN_ICONS.isLandform(TERRAIN_ICONS.kinds[kind])
 }
 
-/** How much a drawing swells up close, and whether it shows only where rivers do. */
-function traitOf(kind: number): [number, number] {
+/**
+ * How much a drawing swells up close, whether it shows only where rivers do, and the share of its swelling at which a peak
+ * makes way for its neighbours.
+ */
+function traitOf({ sites, i }: HeadStartParams): [number, number, number] {
+	const kind = sites.kind[i]
 	const name = TERRAIN_ICONS.kinds[kind]
-	if (isRange(kind) || isVolcano(kind)) return [style.closeSwell.peak, 0]
-	if (!isLandform(kind)) return [1, 0]
-	return [style.closeSwell.landform, name === "waterfall" ? 1 : 0]
+	if (isVolcano(kind)) return [style.closeSwell.peak, 0, 1]
+	if (isRange(kind)) {
+		const keep = HASH.unit({
+			seed: 0,
+			channel: THIN_CHANNEL,
+			salt: sites.id[i],
+		})
+		const stays = sites.copy[i] === 0 && keep < style.closePeakShare * 3
+		return [style.closeSwell.peak, 0, stays ? 1 : keep * 0.8]
+	}
+	if (!isLandform(kind)) return [1, 0, 1]
+	return [style.closeSwell.landform, name === "waterfall" ? 1 : 0, 1]
 }
 
 function headStart({ sites, i }: HeadStartParams): number {
@@ -152,11 +166,11 @@ function* arrange({
 		const anchor = new Float32Array(drawn.length * 3)
 		const tile = new Float32Array(drawn.length * 4)
 		const icon = new Float32Array(drawn.length * 4)
-		const trait = new Float32Array(drawn.length * 2)
+		const trait = new Float32Array(drawn.length * 3)
 		drawn.forEach((i, k) => {
 			const salt = sites.id[i]
 			const kind = sites.kind[i]
-			trait.set(traitOf(kind), 2 * k)
+			trait.set(traitOf({ sites, i }), 3 * k)
 			const pick = HASH.unit({ seed: 0, channel: VARIANT_CHANNEL, salt })
 			anchor.set(positions.subarray(3 * i, 3 * i + 3), 3 * k)
 			const group = sites.group[i]

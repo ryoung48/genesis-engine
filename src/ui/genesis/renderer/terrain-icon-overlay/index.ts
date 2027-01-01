@@ -16,7 +16,9 @@ const VERTEX = `
 attribute vec3 anchor;
 attribute vec4 tile;
 attribute vec4 icon;
-attribute vec2 trait;
+attribute vec3 trait;
+uniform float swell;
+uniform vec2 peakGrid;
 uniform bool rivers;
 uniform float iconSize;
 uniform bool globe;
@@ -28,6 +30,7 @@ uniform float clearPixel;
 ${TOWN_CLEARINGS.glsl}
 varying vec2 vUv;
 varying vec2 vNearUv;
+varying float vPeak;
 varying float vDetail;
 varying float vAlpha;
 varying float vInk;
@@ -41,9 +44,13 @@ void main() {
 	vAlpha = shown * smoothstep(0.05, 0.25, facing);
 	vec2 inTile = vec2(position.x + 0.5, 0.5 - position.y);
 	vUv = (tile.xy + inTile) / farGrid;
-	vNearUv = (tile.zw + inTile) / nearGrid;
+	vPeak = tile.w < 0.0 ? 1.0 : 0.0;
+	vNearUv = vPeak > 0.5
+		? (vec2(tile.z, -1.0 - tile.w) + inTile) / peakGrid
+		: (tile.zw + inTile) / nearGrid;
 	vDetail = tile.x < 0.0 ? 1.0 : tile.z < 0.0 ? 0.0 : detail;
-	float size = iconSize * icon.x * mix(0.6, 1.0, shown) * mix(1.0, trait.x, detail);
+	float size = iconSize * icon.x * mix(0.6, 1.0, shown) * mix(1.0, trait.x, swell);
+	vAlpha *= 1.0 - smoothstep(trait.z - 0.1, trait.z, swell * 0.9);
 	if (trait.y > 0.5 && !rivers) vAlpha = 0.0;
 	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
 	// An icon that would touch a town is left out whole.
@@ -60,14 +67,17 @@ void main() {
 const FRAGMENT = `
 uniform sampler2D farAtlas;
 uniform sampler2D nearAtlas;
+uniform sampler2D peakAtlas;
 uniform float silhouette;
 varying vec2 vUv;
 varying vec2 vNearUv;
+varying float vPeak;
 varying float vDetail;
 varying float vAlpha;
 varying float vInk;
 void main() {
-	vec4 texel = mix(texture2D(farAtlas, vUv), texture2D(nearAtlas, vNearUv), vDetail);
+	vec4 close = vPeak > 0.5 ? texture2D(peakAtlas, vNearUv) : texture2D(nearAtlas, vNearUv);
+	vec4 texel = mix(texture2D(farAtlas, vUv), close, vDetail);
 	if (texel.a < 0.5 * silhouette) discard;
 	float ink = clamp((texel.a - silhouette) / (1.0 - silhouette), 0.0, 1.0);
 	gl_FragColor = vec4(texel.rgb, ink * vInk * vAlpha);
@@ -100,7 +110,7 @@ function geometryOf({
 	geometry.setAttribute("anchor", new THREE.InstancedBufferAttribute(anchor, 3))
 	geometry.setAttribute("tile", new THREE.InstancedBufferAttribute(tile, 4))
 	geometry.setAttribute("icon", new THREE.InstancedBufferAttribute(icon, 4))
-	geometry.setAttribute("trait", new THREE.InstancedBufferAttribute(trait, 2))
+	geometry.setAttribute("trait", new THREE.InstancedBufferAttribute(trait, 3))
 	geometry.instanceCount = anchor.length / 3
 	return geometry
 }
@@ -123,6 +133,9 @@ function create({
 			...clearings,
 			farAtlas: { value: atlas.far },
 			nearAtlas: { value: atlas.near },
+			peakAtlas: { value: atlas.peaks },
+			peakGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.peakGrid) },
+			swell: { value: 0 },
 			detail: { value: 0 },
 			rivers: { value: false },
 			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
@@ -146,9 +159,14 @@ function create({
 		const size = iconSize({ renderer, camera, regionSpacing })
 		material.uniforms.iconSize.value = size
 		material.uniforms.rivers.value = riversShown()
+		const growth = size / (REFERENCE_PX * worldPerPixel({ renderer, camera }))
 		material.uniforms.detail.value = THREE.MathUtils.smoothstep(
-			size / (REFERENCE_PX * worldPerPixel({ renderer, camera })),
+			growth,
 			...style.detailGrowth,
+		)
+		material.uniforms.swell.value = THREE.MathUtils.smoothstep(
+			growth,
+			...style.swellGrowth,
 		)
 		const shown = tiers.find(({ above }) => size >= above) ?? tiers.at(-1)
 		for (const { mesh } of tiers) mesh.visible = mesh === shown?.mesh

@@ -205,8 +205,16 @@ export const uiTerrainIcons = {
 	nearTilePx: 192,
 	/** Detail fades in as icons grow from the first to the second of these times their size. */
 	detailGrowth: [1.15, 1.6],
-	/** How much taller relief stands once the detail is in, so peaks tower over the trees. */
-	closeSwell: { peak: 1.8, landform: 1.4 },
+	/** How much larger relief stands up close, so peaks tower over the trees like real mountains. */
+	closeSwell: { peak: 3.6, landform: 1.8 },
+	/** Share of the peaks still drawn once fully swollen, so a range stays readable. */
+	closePeakShare: 0.28,
+	/** Relief swells as icons grow from the first to the second of these times their size. */
+	swellGrowth: [1.15, 2.8],
+	/** Tile size and columns of the large peak drawings, and the width of their lines up close. */
+	peakTilePx: 512,
+	peakColumns: 8,
+	peakLinePx: 1.5,
 	/** Icons keep their pixel size until the mesh runs out of regions, then grow with the map up to this factor. */
 	maxGrowth: 3,
 	mapDepth: 0.0025,
