@@ -1,4 +1,5 @@
 import type * as THREE from "three"
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import { TECH_LEVEL } from "@/model/society/tech-level"
 import { ARMY_CAMPS } from "@/ui/genesis/renderer/army-camps"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
@@ -31,7 +32,10 @@ interface DrawTownsParams {
 	styles: readonly SettlementStyle[]
 	country: Country | null
 	realms: FrontierRealms | null
+	damage: () => ReadonlyMap<number, WarDamage>
 }
+
+const NO_DAMAGE: ReadonlyMap<number, WarDamage> = new Map()
 
 export function createSettlementsController(
 	ctx: GenesisContext,
@@ -72,6 +76,7 @@ export function createSettlementsController(
 		styles,
 		country,
 		realms,
+		damage,
 	}: DrawTownsParams) {
 		const world = ctx.currentWorld
 		const techLevel = TECH_LEVEL.leaderOrDefault({
@@ -91,6 +96,7 @@ export function createSettlementsController(
 			renderer: ctx.renderer,
 			ground,
 			techLevel,
+			damage,
 			requestRender: deps.requestRender,
 		})
 		if (realms)
@@ -146,6 +152,7 @@ export function createSettlementsController(
 				styles,
 				country,
 				realms: walls,
+				damage: () => ctx.warDamage,
 			})
 			drawTowns({
 				group: ctx.mapSettlements,
@@ -153,6 +160,7 @@ export function createSettlementsController(
 				styles,
 				country,
 				realms: walls,
+				damage: () => ctx.warDamage,
 			})
 		}
 		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
@@ -160,8 +168,19 @@ export function createSettlementsController(
 			if (ctx.mapMesh) ctx.mapSettlements.position.copy(ctx.mapMesh.position)
 			ctx.scene.add(ctx.mapSettlements)
 		}
+		scarTowns()
 		pitchArmyCamps()
 		deps.updateOverlayVisibility()
+	}
+
+	/** Shows what the wars have done to the towns, without laying them out again. */
+	function scarTowns() {
+		for (const group of [ctx.globeSettlements, ctx.mapSettlements]) {
+			if (!group || !ctx.parchmentVisible) continue
+			SETTLEMENT_ICONS.scar({ group, damage: ctx.warDamage })
+			for (const child of group.children) child.userData.scar?.()
+		}
+		deps.requestRender()
 	}
 
 	/** Camps stand among the towns, so they are drawn and hidden along with them. */
@@ -231,6 +250,7 @@ export function createSettlementsController(
 				styles: eu4Styles,
 				country: eu4Country,
 				realms: eu4Realms,
+				damage: () => NO_DAMAGE,
 			})
 			drawTowns({
 				group: ctx.mapEu4Settlements,
@@ -238,6 +258,7 @@ export function createSettlementsController(
 				styles: eu4Styles,
 				country: eu4Country,
 				realms: eu4Realms,
+				damage: () => NO_DAMAGE,
 			})
 		}
 		if (ctx.globeEu4Settlements) ctx.globeGroup.add(ctx.globeEu4Settlements)
@@ -325,6 +346,7 @@ export function createSettlementsController(
 		rebuildSettlementOverlay,
 		rebuildEu4SettlementOverlay,
 		pitchArmyCamps,
+		scarTowns,
 		setSettlements,
 		setSettlementsVisible,
 		setEu4Settlements,

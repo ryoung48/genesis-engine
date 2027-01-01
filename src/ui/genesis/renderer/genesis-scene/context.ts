@@ -7,6 +7,7 @@ import type {
 	Eu4ProvinceBorderGeometry,
 	Eu4ProvinceFillGeometry,
 } from "@/model/history/earth/data-source/types"
+import type { WarDamage } from "@/model/history/record/war-damage/types"
 import type { MigrationRoutes } from "@/model/society/migration/types"
 import type { HeritageScript } from "@/model/society/script"
 import type {
@@ -176,6 +177,8 @@ export interface GenesisContext {
 	mapMigrationRoutes: THREE.Group | null
 	migrationRoutesData: MigrationRoutes | null
 	armiesData: ArmyOverlayData | null
+	/** By province; what war has left on settlements at the moment shown. */
+	warDamage: ReadonlyMap<number, WarDamage>
 
 	tradeFlowLayer: TradeFlowLayer | null
 

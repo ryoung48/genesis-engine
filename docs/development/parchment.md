@@ -154,6 +154,15 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   build snow houses, and peoples of the Americas and the Pacific have no old
   world beasts. Camps follow the moment of history on show, and stay on their
   own side of the border.
+- **War damage** (`WAR_DAMAGE`, `damage`): places that were lately besieged or
+  raided show it, in the province's town and in its villages, fishing hamlets,
+  logging camps, inns, monasteries and tribal camps. The harm is light (fields
+  and outskirts burnt), heavy (about a third of the town) for a breach or a
+  successful raid, and a sack (two thirds and gaps in the walls) for a town
+  taken by storm. Smoke rises at first, over the houses and over the town's mark
+  when zoomed out. Later the smoke clears and rebuilding restores most of it,
+  with a few scaffolds. A stormed town smokes for 2 years and is whole after 8;
+  the others mend within 1 to 3. Earth's real towns are never damaged.
 - **Roads** (`SPRAWL_ROADS`): generated worlds use their trade network, whose
   drawn land routes give way to these roads once houses show. The Earth map has
   no network, so each town is linked to its neighbours over the easiest ground,

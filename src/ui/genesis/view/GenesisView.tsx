@@ -11,6 +11,7 @@ import { DATA_SOURCE } from "@/model/history/earth/data-source"
 import type { Eu4ProvinceFillGeometry } from "@/model/history/earth/data-source/types"
 import { DATE } from "@/model/history/earth/date"
 import { CAMPAIGN } from "@/model/history/record/campaign"
+import { WAR_DAMAGE } from "@/model/history/record/war-damage"
 import { STATE_CLOCK } from "@/model/history/sim/engine/state/clock"
 import { FRAME } from "@/model/history/world-frame"
 import type { StageTiming } from "@/model/shared/timing/types"
@@ -1500,6 +1501,22 @@ export const GenesisView: React.FC<{
 	useEffect(() => {
 		sceneRef.current?.setArmies(armyOverlayData)
 	}, [armyOverlayData])
+	// Towns are drawn only on parchment, and Earth's real ones take no history.
+	const warDamage = useMemo(() => {
+		if (!showParchment || world?.isEarthImport || !history.state)
+			return new Map()
+		const { wars, raids } = history.state.record.events
+		return WAR_DAMAGE.at({ wars, raids, timeMs: history.selectedTimeMs })
+	}, [
+		showParchment,
+		world?.isEarthImport,
+		history.state,
+		history.selectedTimeMs,
+	])
+
+	useEffect(() => {
+		sceneRef.current?.setWarDamage(warDamage)
+	}, [warDamage])
 	const historyStepMs = armiesShown
 		? uiArmyMarkers.stepDays * STATE_CLOCK.dayMs
 		: STATE_CLOCK.yearMs

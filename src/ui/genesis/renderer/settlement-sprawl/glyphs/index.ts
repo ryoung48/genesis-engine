@@ -28,6 +28,7 @@ import type {
 	StallParams,
 	TileParams,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
+import { WAR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/war"
 import { WAYMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks"
 import type {
 	CivicKind,
@@ -72,6 +73,7 @@ const KINDS: readonly HouseKind[] = [
 	"campfire",
 	"standard",
 	"arms",
+	"plume",
 ]
 /** Large buildings are drawn bigger, so a finer pen gives them the same line as the houses. */
 const FINE_PEN = 0.68
@@ -178,6 +180,7 @@ const waymarks = Object.fromEntries(
 const SHARED = {
 	...waymarks,
 	...CAMP_GLYPHS.shared,
+	plume: finer(WAR_GLYPHS.shared.plume),
 	...harbourOf("gabled"),
 	...MONUMENTS,
 	...(Object.fromEntries(
