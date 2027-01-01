@@ -82,7 +82,7 @@ As icons grow past their usual size, fuller drawings fade in over the plain ones
 - Trees (`glyphs/detail`) gain roots, boughs, bark and leaves, and some turn into a related species: elm and birch among the oaks, fir and pine among the spruces, olive among the laurels.
 - Mountains keep their outline and gain spurs, gullies and boulders at the foot.
 - Some patches of scrub, tundra and sand show a few rocks.
-- Mountains, volcanoes and landforms swell as you zoom in (`closeSwell`), until peaks tower over the trees. Most mountain icons drop out as the rest grow (`closePeakShare`), so a range stays readable. The large peaks are drawn from a third atlas.
+- Mountains, volcanoes, calderas and other landforms swell as you zoom in (`closeSwell`), until peaks tower over the trees. Most mountain icons drop out as the rest grow (`closePeakShare`), so a range stays readable. The large peaks are drawn from a third atlas.
 
 ## Landforms
 

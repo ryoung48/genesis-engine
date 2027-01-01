@@ -52,6 +52,7 @@ const PEAK_KINDS: readonly TerrainIconKind[] = [
 	"mountain",
 	"snowPeak",
 	"volcano",
+	"caldera",
 ]
 const NEAR_KINDS = FAR_KINDS.filter(
 	(kind) =>
@@ -720,9 +721,9 @@ function peakJobs() {
 		Array.from(
 			{ length: peakColumns },
 			(_, column) => (context: CanvasRenderingContext2D) => {
-				const glyphs =
-					DETAIL_GLYPHS.of(kind) ??
-					GLYPHS[kind as Exclude<TerrainIconKind, LandformIconKind>]
+				const glyphs = TERRAIN_ICONS.isLandform(kind)
+					? LANDFORM_GLYPHS[kind]
+					: (DETAIL_GLYPHS.of(kind) ?? GLYPHS[kind])
 				const channel = TERRAIN_ICONS.kinds.indexOf(kind) * COLUMNS + column
 				let salt = 0
 				const pen = () => HASH.unit({ seed: PEN_SEED, channel, salt: salt++ })
@@ -806,6 +807,8 @@ function tile({
 	const name = TERRAIN_ICONS.kinds[kind]
 	if (TERRAIN_ICONS.isLandform(name)) {
 		const variant = Math.floor(pick * LANDFORM_VARIANTS)
+		const peak = PEAK_KINDS.indexOf(name)
+		if (peak >= 0) return [-1, 0, variant, -1 - peak]
 		return [-1, 0, ...landformSlot({ kind: name, variant })]
 	}
 	const [from, to] = isRelief(name)

@@ -85,7 +85,8 @@ function isLandform(kind: number): boolean {
 function traitOf({ sites, i }: HeadStartParams): [number, number, number] {
 	const kind = sites.kind[i]
 	const name = TERRAIN_ICONS.kinds[kind]
-	if (isVolcano(kind)) return [style.closeSwell.peak, 0, 1]
+	if (isVolcano(kind) || name === "caldera")
+		return [style.closeSwell.peak, 0, 1]
 	if (isRange(kind)) {
 		const keep = HASH.unit({
 			seed: 0,

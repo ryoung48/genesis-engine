@@ -54,7 +54,9 @@ void main() {
 	if (trait.y > 0.5 && !rivers) vAlpha = 0.0;
 	vec4 middle = clearProjection * (center + vec4(0.0, 0.15 * size, 0.0, 0.0));
 	// An icon that would touch a town is left out whole.
-	if (townDistance(0.5 + 0.5 * middle.xy / middle.w) * clearPixel < size * icon.w) vAlpha = 0.0;
+	// Volcanoes and calderas, peak rows 2 and 3, are landmarks: a hamlet at their foot must not take them off the map.
+	float footprint = tile.w < -2.5 ? size / mix(1.0, trait.x, swell) : size;
+	if (townDistance(0.5 + 0.5 * middle.xy / middle.w) * clearPixel < footprint * icon.w) vAlpha = 0.0;
 	vec4 corner = center + vec4(position.x * size, (position.y + 0.2) * size, 0.0, 0.0);
 	gl_Position = projectionMatrix * corner;
 	if (globe) {
