@@ -6,9 +6,12 @@ import type {
 	Plan,
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 
-export interface SeatParams {
+export interface QuarterMarketParams {
 	plan: Plan
 	yards: readonly Yard[]
+}
+
+export interface SeatParams extends QuarterMarketParams {
 	/** How far out to look first, from 0 at the market to 1 at the edge. */
 	out: number
 }

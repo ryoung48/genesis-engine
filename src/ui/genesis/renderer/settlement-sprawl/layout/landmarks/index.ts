@@ -1,3 +1,4 @@
+import { GREAT_TEMPLE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/great-temples"
 import { BLOCKS } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks"
 import type { Yard } from "@/ui/genesis/renderer/settlement-sprawl/layout/blocks/types"
 import { CIRCUIT } from "@/ui/genesis/renderer/settlement-sprawl/layout/circuit"
@@ -6,6 +7,7 @@ import type {
 	ApproachParams,
 	CrownParams,
 	GroundsParams,
+	QuarterMarketParams,
 	Seat,
 	SeatParams,
 	StandParams,
@@ -14,7 +16,10 @@ import { MONUMENTS } from "@/ui/genesis/renderer/settlement-sprawl/layout/monume
 import { PLANE } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import { SITE } from "@/ui/genesis/renderer/settlement-sprawl/layout/site"
-import type { Plan } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
+import type {
+	Plan,
+	PlannedHouse,
+} from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { WATERFRONT } from "@/ui/genesis/renderer/settlement-sprawl/layout/waterfront"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
@@ -23,6 +28,11 @@ const HALL_FROM = 2.6
 const BELFRY_FROM = 3.2
 const CATHEDRAL_FROM = 4.1
 const ARENA_FROM = 3.6
+/** Radius from which a city has one great temple, in most such cities, and a second market. */
+const GREAT_TEMPLE_FROM = 4.9
+const GREAT_TEMPLE_CHANCE = 0.8
+const SECOND_MARKET_FROM = 4.6
+const GREAT_TEMPLE_SIZE = { least: 1.75, most: 2.4 }
 /** Chance that a large town of each style has a ground for games or fights, where it is not the usual one in four. */
 const ARENAS: Partial<Record<SettlementStyle, number>> = {
 	mediterranean: 0.8,
@@ -33,6 +43,17 @@ const ARENAS: Partial<Record<SettlementStyle, number>> = {
 	tibetan: 0.1,
 	arctic: 0,
 }
+/** The great hall or sheds of a market grow with the town. */
+const marketSize = (radius: number): number =>
+	Math.min(1.45, 0.8 + radius * 0.13)
+/** Ground that a second market wants on each side of its middle. */
+const MARKET_ROOM = 0.8
+/** Stalls before a second market, from the foot of its hall. */
+const ROW_OF_STALLS: readonly TownPoint[] = [
+	[-0.62, -0.34],
+	[0, -0.44],
+	[0.62, -0.34],
+]
 /** Stalls around the square, from its middle and against its size. */
 const STALLS: readonly TownPoint[] = [
 	[-0.74, 0.12],
@@ -125,7 +146,7 @@ function stand({ kind, size: wanted, least, ...params }: StandParams): Yard[] {
 	const size = Math.min(wanted, Math.max(least, room / ROOM_FOR_SIZE))
 	const foot: TownPoint = [at[0], at[1] - 0.3 * size]
 	params.plan.marks.push({ foot, kind, size, outlying: false })
-	if (kind === "keep" || kind === "cathedral")
+	if (kind === "keep" || kind === "cathedral" || kind === "greatTemple")
 		approach({ plan: params.plan, foot })
 	return [yardOf({ foot, size })]
 }
@@ -137,10 +158,11 @@ function square({ market, outline, radius, roll, marks, hill }: Plan): Yard {
 	const up = Math.min(0.85, 0.24 + radius * 0.12)
 	const yard = { centre: [x, y + 0.05], across, up } as const
 	if (radius < HALL_FROM) return yard
+	const size = marketSize(radius)
 	const hall = {
 		foot: [x, y + up * 0.1],
 		kind: "market",
-		size: 1.05,
+		size,
 		outlying: false,
 	} as const
 	const well = {
@@ -164,7 +186,40 @@ function square({ market, outline, radius, roll, marks, hill }: Plan): Yard {
 			({ foot }) => CIRCUIT.depth({ outline, point: foot }) > MARKET_EDGE,
 		),
 	)
-	return yard
+	// The hall rises behind the square, and would hide whatever stood there.
+	const raised = 0.3 * (size - 1)
+	return {
+		centre: [x, yard.centre[1] + raised],
+		across,
+		up: up + raised,
+	}
+}
+
+/** Opens a lesser market in a quarter of a large city, with a row of stalls before its hall. */
+function quarterMarket({ plan, yards }: QuarterMarketParams): Yard[] {
+	const { at, room } = seat({ plan, yards, out: 0.62 })
+	if (room < MARKET_ROOM) return []
+	const size = Math.min(marketSize(plan.radius), room / ROOM_FOR_SIZE)
+	const foot: TownPoint = [at[0], at[1] - 0.1]
+	plan.marks.push(
+		{ foot, kind: "market", size, outlying: false },
+		...ROW_OF_STALLS.map(
+			([side, rise]): PlannedHouse => ({
+				foot: [foot[0] + side, foot[1] + rise],
+				kind: "stall",
+				size: 0.58 + 0.08 * plan.roll(),
+				outlying: false,
+			}),
+		),
+	)
+	const ground = yardOf({ foot, size })
+	return [
+		{
+			centre: [ground.centre[0], ground.centre[1] - 0.15],
+			across: Math.max(ground.across, 1),
+			up: ground.up + 0.15,
+		},
+	]
 }
 
 /** Crowns a hill with the castle of a capital, or the temple of another town, inside a wall of its own. */
@@ -267,14 +322,29 @@ function build(plan: Plan): Yard[] {
 				out: WATERFRONT.wonders.some((kind) => kind === wonder) ? 0.75 : 0.5,
 			}),
 		)
+	const great =
+		radius > GREAT_TEMPLE_FROM &&
+		town.style in GREAT_TEMPLE_GLYPHS.styles &&
+		roll() < GREAT_TEMPLE_CHANCE
+			? stand({
+					plan,
+					yards,
+					kind: "greatTemple",
+					size: GREAT_TEMPLE_SIZE.most,
+					least: GREAT_TEMPLE_SIZE.least,
+					out: 0.5,
+				})
+			: []
 	yards.push(
+		...great,
 		...stand({
 			plan,
 			yards,
-			kind: cathedral ? "cathedral" : "church",
-			size: cathedral
-				? Math.min(1.7, 1.2 + radius * 0.07)
-				: Math.min(1.4, 1.05 + radius * 0.06),
+			kind: cathedral && !great.length ? "cathedral" : "church",
+			size:
+				cathedral && !great.length
+					? Math.min(1.7, 1.2 + radius * 0.07)
+					: Math.min(1.4, 1.05 + radius * 0.06),
 			least: LEAST_SIZE,
 			out: 0.36,
 		}),
@@ -301,6 +371,7 @@ function build(plan: Plan): Yard[] {
 				least: LEAST_SIZE,
 			}),
 		)
+	if (radius > SECOND_MARKET_FROM) yards.push(...quarterMarket({ plan, yards }))
 	const shipyard = CIVIC.launch({ plan, yards })
 	if (shipyard) yards.push(yardOf(shipyard))
 	let wanted = CIVIC.allowed(plan)

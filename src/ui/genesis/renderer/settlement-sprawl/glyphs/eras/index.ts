@@ -35,8 +35,9 @@ const STAND_INS: Partial<Record<Era, Partial<Record<HouseKind, HouseKind>>>> = {
 		university: "keep",
 		park: "abbey",
 		shipyard: "skiff",
+		greatTemple: "cathedral",
 	},
-	ancient: { windmill: "gable" },
+	ancient: { windmill: "gable", greatTemple: "cathedral" },
 }
 
 /** All that industry changes far from any town. Its factories and blocks of flats stay in the towns. */

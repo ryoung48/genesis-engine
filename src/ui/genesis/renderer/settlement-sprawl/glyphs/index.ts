@@ -10,9 +10,11 @@ import type {
 	EraDrawings,
 } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/eras/types"
 import { GABLED_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/gabled"
+import { GREAT_TEMPLE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/great-temples"
 import { HARBOUR_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/harbours"
 import { HOME_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/homes"
 import { LANDMARK_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/landmarks"
+import { MARKET_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/markets"
 import { MONUMENT_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/monuments"
 import { PARTS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/parts"
 import { RAMPART_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/ramparts"
@@ -52,6 +54,7 @@ const KINDS: readonly HouseKind[] = [
 	...GABLED_KINDS,
 	...CIVIC_KINDS,
 	"arena",
+	"greatTemple",
 	"lighthouse",
 	"ship",
 	"skiff",
@@ -63,6 +66,7 @@ const FINE_PEN = 0.68
 const LARGE: ReadonlySet<HouseKind> = new Set([
 	"church",
 	"cathedral",
+	"market",
 	"keep",
 	"belfry",
 	"abbey",
@@ -153,6 +157,10 @@ const SHARED = {
 	) as typeof DOWNTOWN_GLYPHS.glyphs),
 	...(civicOf("gabled") as Record<CivicKind, Glyph>),
 	arena: arenaOf("gabled"),
+	greatTemple: withPen({
+		glyph: GREAT_TEMPLE_GLYPHS.styles.gabled,
+		pen: FINEST_PEN,
+	}),
 	...(Object.fromEntries(
 		GABLED_KINDS.map((kind) => {
 			const glyph = PARTS.stacked(GABLED_GLYPHS.glyphs[kind])
@@ -178,6 +186,13 @@ const WATERMILLS: ReadonlySet<SettlementStyle> = new Set([
 /** Styles whose inns are tall timbered houses like the gabled ones. */
 const TIMBERED: ReadonlySet<SettlementStyle> = new Set(["onion", "norse"])
 
+function greatTempleOf(
+	look: SettlementStyle,
+): Partial<Record<"greatTemple", Glyph>> {
+	const glyph = GREAT_TEMPLE_GLYPHS.styles[look]
+	return glyph ? { greatTemple: withPen({ glyph, pen: FINEST_PEN }) } : {}
+}
+
 /** What a style builds in place of each kind of building in a gabled town. */
 function glyphsOf(
 	look: Exclude<SettlementStyle, "gabled">,
@@ -191,7 +206,8 @@ function glyphsOf(
 		long,
 		tall,
 		terrace: row,
-		market: long,
+		market: finerOnce(MARKET_GLYPHS.styles[look] ?? long),
+		...greatTempleOf(look),
 		church: shrine,
 		arena: arenaOf(look),
 		...civicOf(look),

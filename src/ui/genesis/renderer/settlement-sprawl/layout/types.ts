@@ -141,6 +141,8 @@ export type LandKind =
 	| "terrace"
 	| "church"
 	| "cathedral"
+	/** The one grand temple of a very large city. */
+	| "greatTemple"
 	| "market"
 	| "belfry"
 	| "keep"

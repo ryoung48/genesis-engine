@@ -86,7 +86,12 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   town to town. Each keeps its own grounds, with a court in front and no houses
   half hidden behind it. A keep or cathedral in a walled town has a street to
   its door. Large buildings use a finer pen, so their lines match the houses.
-  The market is an open square with stalls around a well. Some larger towns have
+  Cities of about 70,000 people usually have one great temple in place of the
+  cathedral (`glyphs/great-temples`): a gothic cathedral, imperial mosque, twin
+  pyramid and so on.
+  The market is an open square with stalls around a well, and a hall or sheds of
+  the town's own style (`glyphs/markets`) that grow with the town. Large cities
+  have a second market in another quarter. Some larger towns have
   an arena, drawn as an amphitheatre, ball court, jousting lists or ring by
   style.
 - **Public buildings** (`layout/civic`, `glyphs/civic`): cities may have a
