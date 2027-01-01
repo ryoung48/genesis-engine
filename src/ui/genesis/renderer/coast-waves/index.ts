@@ -147,7 +147,7 @@ function shoreDistances(world: SerializedGenesisWorld): ShoreDistances {
 			arc({ a: t_xyz, i: triangle, b: t_xyz, j: coast }),
 		)
 	}
-	const result = { regions, triangles }
+	const result = { regions, triangles, nearest }
 	known.set(world, result)
 	return result
 }
@@ -244,4 +244,5 @@ export const COAST_WAVES = {
 	fragmentDeclarations: FRAGMENT_DECLARATIONS,
 	uniforms,
 	setVisible,
+	shoreDistances,
 }

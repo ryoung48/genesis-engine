@@ -248,6 +248,7 @@ export function buildGenesisSceneSetup(
 		mapSettlements: null,
 		settlementLocations: null,
 		settlementUrbanPop: null,
+		settlementStyles: [],
 		settlementsVisible: false,
 		settlementsDirty: false,
 		globeEu4Settlements: null,
