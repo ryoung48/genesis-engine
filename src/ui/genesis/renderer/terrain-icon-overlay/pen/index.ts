@@ -1,3 +1,4 @@
+import { svgPathProperties } from "svg-path-properties"
 import type {
 	PenLineParams,
 	PenPathParams,
@@ -7,7 +8,6 @@ import type {
 } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 
 const STEP = 2.5
-const SVG = "http://www.w3.org/2000/svg"
 
 const traced = new Map<string, PenPoint[][]>()
 
@@ -18,8 +18,7 @@ function trace(path: string): PenPoint[][] {
 		.split("M")
 		.filter(Boolean)
 		.map((part) => {
-			const element = document.createElementNS(SVG, "path")
-			element.setAttribute("d", `M${part}`)
+			const element = new svgPathProperties(`M${part}`)
 			const length = element.getTotalLength()
 			const steps = Math.max(2, Math.ceil(length / STEP))
 			return Array.from({ length: steps + 1 }, (_, k): PenPoint => {

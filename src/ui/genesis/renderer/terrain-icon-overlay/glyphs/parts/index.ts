@@ -55,8 +55,11 @@ function crown({ x, y, rx, ry, bumps }: CrownParams): string {
 	}
 	const chord = Math.hypot(point(1)[0] - point(0)[0], point(1)[1] - point(0)[1])
 	const arcs = Array.from({ length: bumps }, (_, k) => {
+		const [fx, fy] = point(k)
 		const [px, py] = point(k + 1)
-		return `A${chord * 0.58} ${chord * 0.58} 0 0 1 ${px} ${py}`
+		// An arc too tight for its ends is drawn as a half circle, which the path library cannot work out for itself.
+		const radius = Math.max(chord * 0.58, 0.5001 * Math.hypot(px - fx, py - fy))
+		return `A${radius} ${radius} 0 0 1 ${px} ${py}`
 	})
 	return `M${point(0).join(" ")}${arcs.join("")}Z`
 }

@@ -1,5 +1,4 @@
 import { Delaunay } from "d3-delaunay"
-import * as THREE from "three"
 import { HASH } from "@/model/shared/random/hash"
 import { uiTerrainIcons as style } from "@/ui/components/tokens"
 import { CAVE_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/caves"
@@ -13,14 +12,14 @@ import type {
 	DrawGlyphParams,
 	DrawTileParams,
 	Glyph,
-	GlyphAtlas,
+	GlyphSheet,
 	LandformSlotParams,
 	LandformTileParams,
-	PaintParams,
 	PalmParams,
 	PatchKind,
 	PatchParams,
 	PeakParams,
+	SheetLayout,
 	SnowPeakParams,
 	TileJobsParams,
 	TileParams,
@@ -91,7 +90,6 @@ const CLUMP_REACHES: Record<PlantGroup, number> = {
 	grove: 0.42,
 }
 const COLUMNS = 16
-const PAINT_SLICE_MS = 8
 /** Columns of the atlas that hold one plant, a few, and a whole grove. Relief uses every column. */
 const GROUP_COLUMNS: Record<PlantGroup, readonly [number, number]> = {
 	single: [0, 2],
@@ -707,29 +705,6 @@ function landformSlot({ kind, variant }: LandformSlotParams): [number, number] {
 	return [slot % COLUMNS, NEAR_KINDS.length + Math.floor(slot / COLUMNS)]
 }
 
-/** Paints in short slices, so the app stays responsive meanwhile. */
-async function paint({ rows, columns, tilePx, jobs }: PaintParams) {
-	const canvas = document.createElement("canvas")
-	canvas.width = columns * tilePx
-	canvas.height = rows * tilePx
-	const context = canvas.getContext("2d")
-	if (context) {
-		context.lineJoin = "round"
-		context.lineCap = "round"
-		let pause = performance.now() + PAINT_SLICE_MS
-		for (const job of jobs) {
-			job(context)
-			if (performance.now() < pause) continue
-			await new Promise((resolve) => setTimeout(resolve))
-			pause = performance.now() + PAINT_SLICE_MS
-		}
-	}
-	const texture = new THREE.CanvasTexture(canvas)
-	texture.colorSpace = THREE.SRGBColorSpace
-	texture.flipY = false
-	return texture
-}
-
 function tileJobs({ kinds, tilePx, detail }: TileJobsParams) {
 	return kinds.flatMap((kind, row) =>
 		Array.from(
@@ -787,15 +762,8 @@ function peakJobs() {
 	)
 }
 
-/** The drawings seen from afar, and the fuller ones and landforms that show up close. */
-async function atlas(): Promise<GlyphAtlas> {
-	const far = await paint({
-		rows: FAR_KINDS.length,
-		columns: COLUMNS,
-		tilePx: style.tilePx,
-		jobs: tileJobs({ kinds: FAR_KINDS, tilePx: style.tilePx, detail: false }),
-	})
-	const landforms = TERRAIN_ICONS.landformKinds.flatMap((kind) =>
+function landformJobs() {
+	return TERRAIN_ICONS.landformKinds.flatMap((kind) =>
 		Array.from(
 			{ length: LANDFORM_VARIANTS },
 			(_, variant) => (context: CanvasRenderingContext2D) => {
@@ -810,32 +778,53 @@ async function atlas(): Promise<GlyphAtlas> {
 			},
 		),
 	)
-	const near = await paint({
+}
+
+/** The drawings seen from afar, and the fuller ones and landforms that show up close. */
+const SHEETS: Record<GlyphSheet, SheetLayout> = {
+	far: {
+		rows: FAR_KINDS.length,
+		columns: COLUMNS,
+		tilePx: style.tilePx,
+		jobs: () =>
+			tileJobs({ kinds: FAR_KINDS, tilePx: style.tilePx, detail: false }),
+	},
+	near: {
 		rows: NEAR_ROWS,
 		columns: COLUMNS,
 		tilePx: style.nearTilePx,
-		jobs: [
+		jobs: () => [
 			...tileJobs({
 				kinds: NEAR_KINDS,
 				tilePx: style.nearTilePx,
 				detail: true,
 			}),
-			...landforms,
+			...landformJobs(),
 		],
-	})
-	const peaks = await paint({
+	},
+	peaks: {
 		rows: PEAK_KINDS.length,
 		columns: style.peakColumns,
 		tilePx: style.peakTilePx,
-		jobs: peakJobs(),
-	})
-	const lush = await paint({
+		jobs: peakJobs,
+	},
+	lush: {
 		rows: LUSH_KINDS.length,
 		columns: LUSH_COLUMNS,
 		tilePx: style.lushTilePx,
-		jobs: [...wetJobs(), ...hillJobs()],
-	})
-	return { far, near, peaks, lush }
+		jobs: () => [...wetJobs(), ...hillJobs()],
+	},
+}
+
+/** Paints one sheet of drawings. Needs no page, so it can run in a worker. */
+function paint(sheet: GlyphSheet): OffscreenCanvas {
+	const { rows, columns, tilePx, jobs } = SHEETS[sheet]
+	const canvas = new OffscreenCanvas(columns * tilePx, rows * tilePx)
+	const context = canvas.getContext("2d") as unknown as CanvasRenderingContext2D
+	context.lineJoin = "round"
+	context.lineCap = "round"
+	for (const job of jobs()) job(context)
+	return canvas
 }
 
 /** A few large plants standing in water, the kind's own first. */
@@ -973,5 +962,5 @@ export const TERRAIN_GLYPHS = {
 	lushRow: LUSH_ROW,
 	tile,
 	tileWidthPx,
-	atlas,
+	paint,
 }

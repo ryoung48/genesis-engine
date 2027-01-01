@@ -1,17 +1,18 @@
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { TERRAIN_ICON_OVERLAY } from "@/ui/genesis/renderer/terrain-icon-overlay"
-import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs"
-import type { GlyphAtlas } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/types"
 import type {
 	IconTier,
 	TerrainIconView,
 } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
+import { TERRAIN_SHEETS } from "@/ui/genesis/renderer/terrain-icon-overlay/sheets"
+import type { GlyphAtlas } from "@/ui/genesis/renderer/terrain-icon-overlay/sheets/types"
 import { TERRAIN_ICON_WORKER } from "@/ui/genesis/renderer/terrain-icon-overlay/worker"
 import type { SetTerrainIconsParams } from "@/ui/genesis/renderer/types"
 import type { TerrainIconSource } from "@/ui/genesis/shared/terrain-icons/types"
 
 interface TerrainIconsControllerDeps {
 	updateOverlayVisibility: () => void
+	requestRender: () => void
 	setCoastWavesVisible: (visible: boolean) => void
 }
 
@@ -47,7 +48,7 @@ export function createTerrainIconsController(
 	let visible = false
 	let exporting = false
 	let disposed = false
-	let atlas: Promise<GlyphAtlas> | null = null
+	let atlas: GlyphAtlas | null = null
 	let worker: ReturnType<typeof TERRAIN_ICON_WORKER.create> | null = null
 	let working: Promise<void> | null = null
 	const built: Record<TerrainIconView["kind"], BuiltIcons | null> = {
@@ -122,16 +123,16 @@ export function createTerrainIconsController(
 		try {
 			for (let view = missingView(); view && source; view = missingView()) {
 				worker ??= TERRAIN_ICON_WORKER.create()
-				atlas ??= TERRAIN_GLYPHS.atlas()
-				const painted = atlas
+				atlas ??= TERRAIN_SHEETS.create(deps.requestRender)
+				const textures = atlas
 				const receive = createReceiver({ source, view })
 				await worker.place({
 					source,
 					view,
 					onTier: (tier) =>
-						painted.then((textures) => receive({ tier, textures })),
+						textures.farPainted.then(() => receive({ tier, textures })),
 				})
-				await painted
+				await textures.farPainted
 			}
 		} finally {
 			working = null
@@ -148,6 +149,8 @@ export function createTerrainIconsController(
 		exporting = true
 		try {
 			await rebuild()
+			// An export may zoom in, so it waits for every drawing.
+			await atlas?.painted
 		} finally {
 			exporting = false
 		}
@@ -171,11 +174,7 @@ export function createTerrainIconsController(
 		drop("globe")
 		drop("map")
 		worker?.terminate()
-		atlas?.then(({ far, near, peaks }) => {
-			far.dispose()
-			near.dispose()
-			peaks.dispose()
-		})
+		atlas?.dispose()
 	}
 
 	return { rebuild, buildMap, setTerrainIcons, dispose }

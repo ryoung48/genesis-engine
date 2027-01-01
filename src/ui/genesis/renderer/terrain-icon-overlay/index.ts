@@ -171,10 +171,10 @@ function create({
 		material.uniforms.iconSize.value = size
 		material.uniforms.rivers.value = riversShown()
 		const growth = size / (REFERENCE_PX * worldPerPixel({ renderer, camera }))
-		material.uniforms.detail.value = THREE.MathUtils.smoothstep(
-			growth,
-			...style.detailGrowth,
-		)
+		// Until the close-up drawings are painted, the ones seen from afar stand in.
+		material.uniforms.detail.value = atlas.closeUpPainted()
+			? THREE.MathUtils.smoothstep(growth, ...style.detailGrowth)
+			: 0
 		material.uniforms.swell.value = THREE.MathUtils.smoothstep(
 			growth,
 			...style.swellGrowth,
