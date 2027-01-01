@@ -104,6 +104,8 @@ export interface TerrainIconSites {
 	id: Int32Array
 	/** Which of its region's icons this is; 0 is the first. */
 	copy: Uint8Array
+	/** 0 for ordinary icons; 1 and 2 for the first and later extra groves, which show only up close. */
+	infill: Uint8Array
 	kind: Uint8Array
 	/** Index into the plant groups; 0 for relief. */
 	group: Uint8Array
@@ -169,9 +171,19 @@ export interface ScatterParams {
 	copy: number
 }
 
+export interface BetweenParams extends Pick<ScatterParams, "world" | "region"> {
+	neighbor: number
+	/** Share of the way to the neighbour. */
+	reach: number
+}
+
 export interface ScatteredPoint {
 	xyz: [number, number, number]
 	elevation: number
+}
+
+export interface InfillCountParams extends SiteIcon {
+	climate: ClimatePlants | null
 }
 
 export interface WetlandAtParams {

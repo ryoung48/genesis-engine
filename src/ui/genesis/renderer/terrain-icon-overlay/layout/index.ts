@@ -23,6 +23,7 @@ function* steps({
 	order,
 	rank,
 	largestConsidered,
+	once,
 	largest,
 	smallest,
 }: IconLayoutParams): Generator<IconLayoutStep> {
@@ -90,7 +91,8 @@ function* steps({
 		head.fill(-1)
 		for (const i of placed) insert(i)
 		waiting = waiting.filter((i) => {
-			if (size > largestConsidered[i] || blocked(i)) return true
+			if (size > largestConsidered[i]) return true
+			if (blocked(i)) return !once[i]
 			fits[i] = size
 			placed.push(i)
 			insert(i)

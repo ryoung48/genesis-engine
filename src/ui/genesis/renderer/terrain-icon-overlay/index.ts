@@ -22,6 +22,7 @@ uniform vec2 peakGrid;
 uniform vec2 lushGrid;
 uniform bool rivers;
 uniform float iconSize;
+uniform float infill;
 uniform bool globe;
 uniform vec2 farGrid;
 uniform vec2 nearGrid;
@@ -36,7 +37,8 @@ varying float vDetail;
 varying float vAlpha;
 varying float vInk;
 void main() {
-	vInk = icon.z;
+	// A negative ink marks an extra grove, which shows only up close.
+	vInk = abs(icon.z);
 	float shown = 1.0 - smoothstep(icon.y * 0.98, icon.y, iconSize);
 	vec4 center = modelViewMatrix * vec4(anchor, 1.0);
 	float facing = globe
@@ -53,6 +55,7 @@ void main() {
 			? (vec2(tile.z, -1.0 - tile.w) + inTile) / peakGrid
 			: (tile.zw + inTile) / nearGrid;
 	vDetail = tile.x < 0.0 ? 1.0 : tile.z < 0.0 ? 0.0 : detail;
+	if (icon.z < 0.0) vAlpha *= infill;
 	float size = iconSize * icon.x * mix(0.6, 1.0, shown) * mix(1.0, trait.x, swell);
 	vAlpha *= 1.0 - smoothstep(trait.z - 0.1, trait.z, swell * 0.9);
 	if (trait.y > 0.5 && !rivers) vAlpha = 0.0;
@@ -151,6 +154,7 @@ function create({
 			rivers: { value: false },
 			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
 			iconSize: { value: 0 },
+			infill: { value: 0 },
 			globe: { value: globe },
 			farGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.farGrid) },
 			nearGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.nearGrid) },
@@ -169,6 +173,12 @@ function create({
 	object.update = (camera) => {
 		const size = iconSize({ renderer, camera, regionSpacing })
 		material.uniforms.iconSize.value = size
+		const [from, to] = style.infillFadePx
+		material.uniforms.infill.value = THREE.MathUtils.smoothstep(
+			regionSpacing / worldPerPixel({ renderer, camera }),
+			from,
+			to,
+		)
 		material.uniforms.rivers.value = riversShown()
 		const growth = size / (REFERENCE_PX * worldPerPixel({ renderer, camera }))
 		material.uniforms.detail.value = THREE.MathUtils.smoothstep(
