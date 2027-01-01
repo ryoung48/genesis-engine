@@ -1,14 +1,17 @@
+import * as THREE from "three"
 import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import type { SerializedNetwork } from "@/model/worker-protocol/types"
 import { uiParchment } from "@/ui/components/tokens"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
+import { MERCHANT_SHIPS } from "@/ui/genesis/renderer/merchant-ships"
 import { PORT_ROUTES } from "@/ui/genesis/renderer/port-routes"
 import {
 	buildTradeRouteLines,
 	computeTradeRoutePositions,
 } from "@/ui/genesis/renderer/trade-route-overlay"
+import type { TradeRoutePositions } from "@/ui/genesis/renderer/types"
 
 const PARCHMENT_COLORS: Record<number, string> = {
 	[TRANSPORT.ROUTE_LAND_MAJOR]: uiParchment.road,
@@ -31,8 +34,12 @@ export function createInfrastructureController(
 	deps: InfrastructureControllerDeps,
 ) {
 	let latestRebuild = 0
+	let drawn: TradeRoutePositions | null = null
+	let ships: THREE.LOD[] = []
 
 	function clear() {
+		drawn = null
+		ships = []
 		disposeGroup(ctx.globeGroup, ctx.globeInfrastructure)
 		disposeGroup(ctx.scene, ctx.mapInfrastructure)
 		ctx.globeInfrastructure = null
@@ -40,6 +47,55 @@ export function createInfrastructureController(
 		ctx.globeInfrastructureMaterials = []
 		ctx.mapInfrastructureMaterials = []
 		ctx.infrastructureMaterials = []
+	}
+
+	function clearShips() {
+		for (const object of ships) {
+			object.removeFromParent()
+			object.traverse((child) => {
+				if (!(child instanceof THREE.Mesh)) return
+				child.geometry.dispose()
+				child.material.dispose()
+			})
+		}
+		ships = []
+	}
+
+	/** Sends merchant ships out on the sea routes of the parchment map. */
+	function rebuildShips() {
+		clearShips()
+		const {
+			currentWorld: world,
+			globeInfrastructure,
+			mapInfrastructure,
+			settlementStyles: styles,
+		} = ctx
+		if (!world || !drawn || !globeInfrastructure || !mapInfrastructure) return
+		if (!ctx.parchmentVisible || !styles.length) return
+		const shared = {
+			world,
+			styles,
+			renderer: ctx.renderer,
+			clearings: ctx.townClearings.uniforms,
+		}
+		const globe = MERCHANT_SHIPS.create({
+			...shared,
+			view: { kind: "globe", raised: ctx.elevationVisible },
+			lanes: drawn.globe[TRANSPORT.ROUTE_SEA],
+		})
+		const map = MERCHANT_SHIPS.create({
+			...shared,
+			view: {
+				kind: "map",
+				centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
+				projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
+			},
+			lanes: drawn.map[TRANSPORT.ROUTE_SEA],
+		})
+		ships = [globe, map]
+		globeInfrastructure.add(globe)
+		mapInfrastructure.add(map)
+		deps.requestRender()
 	}
 
 	async function rebuild() {
@@ -89,6 +145,8 @@ export function createInfrastructureController(
 		addMapSlideClones(ctx.mapInfrastructure)
 		if (ctx.mapMesh) ctx.mapInfrastructure.position.copy(ctx.mapMesh.position)
 		ctx.scene.add(ctx.mapInfrastructure)
+		drawn = positions
+		rebuildShips()
 		deps.updateOverlayVisibility()
 	}
 
@@ -108,6 +166,7 @@ export function createInfrastructureController(
 		rebuild: () => {
 			void rebuild()
 		},
+		rebuildShips,
 		setInfrastructure,
 		setInfrastructureVisible,
 	}

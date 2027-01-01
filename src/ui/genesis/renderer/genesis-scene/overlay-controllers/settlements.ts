@@ -18,6 +18,7 @@ import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/type
 export interface SettlementsControllerDeps {
 	requestRender: () => void
 	updateOverlayVisibility: () => void
+	rebuildMerchantShips: () => void
 }
 
 interface DrawTownsParams {
@@ -32,7 +33,6 @@ export function createSettlementsController(
 ) {
 	let routeEndpoints: ReadonlySet<number> = new Set()
 	let capitalProvinces: ReadonlySet<number> = new Set()
-	let styles: readonly SettlementStyle[] = []
 	let eu4Styles: readonly SettlementStyle[] = []
 	let rebuildQueued = false
 	function rebuildSettlementOverlay() {
@@ -112,6 +112,7 @@ export function createSettlementsController(
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
 		if (ctx.parchmentVisible) {
+			const styles = ctx.settlementStyles
 			drawTowns({ group: ctx.globeSettlements, view: globeView(), styles })
 			drawTowns({ group: ctx.mapSettlements, view: mapView(), styles })
 		}
@@ -181,7 +182,12 @@ export function createSettlementsController(
 		const { urbanPop } = params
 		routeEndpoints = params.routeEndpoints
 		capitalProvinces = params.capitalProvinces
-		styles = params.styles
+		const { styles } = params
+		const restyled =
+			styles.length !== ctx.settlementStyles.length ||
+			styles.some((style, province) => style !== ctx.settlementStyles[province])
+		ctx.settlementStyles = styles
+		if (restyled) deps.rebuildMerchantShips()
 		if (
 			!urbanPop ||
 			!ctx.currentWorld?.provinces ||
