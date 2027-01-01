@@ -74,19 +74,11 @@ it("spreads waymarks thinly over the country around towns, and nowhere else", ()
 		expect(
 			Math.min(...towns.map(({ at }) => apart(at, waymark.at))),
 		).toBeLessThan(0.12)
-		// Cleared ground lies right by its loggers.
 		for (const other of found)
-			if (other !== waymark && ![waymark.theme, other.theme].includes("felled"))
+			if (other !== waymark)
 				expect(apart(other.at, waymark.at)).toBeGreaterThan(5 * HOUSE)
 	}
 	expect(themed("mine").length).toBeGreaterThan(0)
-})
-
-it("clears ground beside a logging camp", () => {
-	for (const camp of themed("loggers"))
-		expect(
-			themed("felled").some(({ at }) => apart(at, camp.at) < 6 * HOUSE),
-		).toBe(true)
 })
 
 it("puts inns on the open road between towns", () => {
@@ -188,9 +180,6 @@ it("lays out each kind of waymark in several ways, all within their room", () =>
 		"village",
 		"ruins",
 		"deserted",
-		"felled",
-		"cursed",
-		"fungal",
 	]
 	for (const theme of themes)
 		for (const style of [

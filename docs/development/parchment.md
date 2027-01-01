@@ -137,9 +137,7 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   - mounds in open country, and stones mostly on hills and shores;
   - fishing villages on coasts and lake shores, each with the nearest water that
     holds a jetty and boats, or left out if there is none;
-  - logging camps in forest country, each with ground cleared to stumps beside it;
-  - on generated worlds only, a few cursed groves of dead and twisted trees and
-    groves of giant mushrooms, far from towns and roads;
+  - logging camps in forest country;
   - villages on livable land well off the roads, where nothing else stands;
   - ruined cities on any land but ice, marsh and mountain, and abandoned
     villages on livable land off the roads. Both are rare, far from towns and

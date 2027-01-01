@@ -59,25 +59,16 @@ const THEMES: Record<
 	village: { apart: 20, from: 6.5, to: REACH, share: 0.75 },
 	ruins: { apart: 150, from: 14, to: REACH, share: 0.35 },
 	deserted: { apart: 90, from: 10, to: REACH, share: 0.35 },
-	cursed: { apart: 190, from: 14, to: REACH, share: 0.25 },
-	fungal: { apart: 190, from: 14, to: REACH, share: 0.25 },
 }
 /** Rare things choose their places before the rest, or nothing would be left for them. */
-const RARE: ReadonlySet<WaymarkTheme> = new Set([
-	"ruins",
-	"deserted",
-	"cursed",
-	"fungal",
-])
+const RARE: ReadonlySet<WaymarkTheme> = new Set(["ruins", "deserted"])
 const FILLING: ReadonlySet<WaymarkTheme> = new Set([
 	"fishery",
 	"loggers",
 	"village",
 ])
 const LAND_THEMES = Object.keys(THEMES) as LandTheme[]
-const ALL: readonly WaymarkTheme[] = ["inn", "felled", ...LAND_THEMES]
-/** How far from their camp the loggers' cleared ground lies, in house widths, and how many ways are tried. */
-const FELLING = { away: 5, headings: 8 }
+const ALL: readonly WaymarkTheme[] = ["inn", ...LAND_THEMES]
 /** Lengths of open road between towns that one inn serves, and the least that needs one, in house widths. */
 const INN = { every: 32, least: 8, leastMinor: 11, clear: 3 }
 /** How far from its place a waymark may move to find room, in house widths, and by what steps. */
@@ -155,11 +146,7 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 		return { town, away }
 	}
 
-	function place({
-		theme,
-		region,
-		at,
-	}: Omit<StakeParams, "theme"> & Pick<Waymark, "theme">): void {
+	function stake({ theme, region, at }: StakeParams): void {
 		const tile = SPRAWL_TILES.keyOf(at)
 		const list = found.get(tile) ?? []
 		list.push({
@@ -169,39 +156,6 @@ function find({ ground, towns, roads }: FindParams): Map<string, Waymark[]> {
 			seed: region,
 		})
 		found.set(tile, list)
-	}
-
-	/** Loggers clear the ground to one side of their camp, away from the water. */
-	function fell(region: number): void {
-		const at = pointOf(region)
-		const { pointAt } = FRAME.at({ at, pole: [0, 0, 1], stretch: 1 })
-		const first = HASH.unit({ seed: region, channel: CHANNEL + 3, salt: 0 })
-		for (let k = 0; k < FELLING.headings; k++) {
-			const beside = pointAt(
-				PLANE.step({
-					from: [0, 0],
-					heading: PLANE.ray(2 * Math.PI * (first + k / FELLING.headings)),
-					length: FELLING.away,
-				}),
-			)
-			const under = regionAt(beside)
-			if (!isLand[under] || near.town[under] < 0) continue
-			place({ theme: "felled", region, at: beside })
-			surround({
-				region: under,
-				reach: VILLAGE_APART * house,
-				visit: (other) => {
-					crowded[other] = 1
-					hemmed[other] = 1
-				},
-			})
-			return
-		}
-	}
-
-	function stake({ theme, region, at }: StakeParams): void {
-		place({ theme, region, at })
-		if (theme === "loggers") fell(region)
 		surround({
 			region,
 			reach: APART * house,

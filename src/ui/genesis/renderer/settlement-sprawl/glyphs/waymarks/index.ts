@@ -1,6 +1,5 @@
 import type { Glyph } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/types"
 import { TRIBAL_CAMP_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks/camps"
-import { GROVE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks/groves"
 import { ROADSIDE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks/roadside"
 import { RUIN_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks/ruins"
 import { STONE_GLYPHS } from "@/ui/genesis/renderer/settlement-sprawl/glyphs/waymarks/stones"
@@ -16,7 +15,6 @@ const SHARED: Record<WaymarkKind, Glyph> = {
 	...TOWER_GLYPHS.glyphs,
 	...TRIBAL_CAMP_GLYPHS.glyphs,
 	...RUIN_GLYPHS.glyphs,
-	...GROVE_GLYPHS.glyphs,
 }
 
 export const WAYMARK_GLYPHS = {

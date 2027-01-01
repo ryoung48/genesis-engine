@@ -4,7 +4,6 @@ import type {
 } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type { HouseKind } from "@/ui/genesis/renderer/settlement-sprawl/layout/types"
 import { CAMP_SCENES } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes/camps"
-import { GROVE_SCENES } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes/groves"
 import { SCENE_SKETCH } from "@/ui/genesis/renderer/settlement-sprawl/waymarks/scenes/sketch"
 import type {
 	ChoiceParams,
@@ -886,12 +885,6 @@ function layoutsOf({
 			return VILLAGES
 		case "ruins":
 			return RUINS
-		case "felled":
-			return GROVE_SCENES.felled
-		case "cursed":
-			return GROVE_SCENES.cursed
-		case "fungal":
-			return GROVE_SCENES.fungal
 		case "deserted":
 			return DESERTED
 		case "stones":

@@ -31,9 +31,6 @@ export type WaymarkTheme =
 	| "village"
 	| "ruins"
 	| "deserted"
-	| "felled"
-	| "cursed"
-	| "fungal"
 	| "camp"
 
 /** The kind of country a tribal camp is pitched in. */
@@ -124,7 +121,7 @@ export interface OutlookParams {
 }
 
 export interface StakeParams {
-	theme: Exclude<WaymarkTheme, "camp" | "felled">
+	theme: Exclude<WaymarkTheme, "camp">
 	region: number
 	at: Vec3
 }
