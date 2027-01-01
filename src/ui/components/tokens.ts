@@ -290,9 +290,8 @@ export const uiParchment = {
 	track: "#8f5a30",
 	seaRoute: "#35444d",
 	settlement: {
-		/** Drawn like the terrain icons in brown ink, but filled so that map lines stop at the edge. */
-		ink: "#2f1e14",
-		paper: "#c4b79c",
+		/** Drawn like the terrain icons in brown ink, open to the ground. */
+		ink: "#4a3022",
 		/** Each mark is drawn again for every size, because shrinking one drawing blurs its lines. */
 		sizesPx: [128, 64, 32, 16, 8],
 		/** Below this size there is no room for walls and towers, and only the circle is drawn. */
@@ -301,7 +300,7 @@ export const uiParchment = {
 		/** Line width in hundredths of the drawing. */
 		lineWidth: 3.6,
 		/** 1 is as unsteady as the terrain. */
-		shake: 0.5,
+		shake: 0.8,
 		/** Drawings of each mark, so that neighbours are not copies of each other. */
 		variants: 6,
 		/** Size against the plain dots. */
@@ -329,9 +328,11 @@ export const uiParchment = {
 	},
 	/** The separate houses that a town or city spreads into as the view comes closer. */
 	sprawl: {
-		ink: "#2f1e14",
-		paper: "#cdc1a6",
-		roof: "#9c8a6c",
+		/** The ink of the trees, and how far their pen strays. */
+		ink: "#4a3022",
+		shake: 0.8,
+		/** Floor of a bridge, which hides the river under it. */
+		deck: "#9c8a6c",
 		/** Width of a house on the ground, in radians; about 5 km on an Earth-sized world, far larger than life. */
 		house: 0.0012,
 		/** Screen width of a house from which the heart of a town is drawn, and from which its outskirts are. */
