@@ -18,15 +18,21 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
 - **Heraldry:** shields are painted as usual, then aged (`HERALDRY_AGING` in
   `heraldry-overlay/aging`): muted, tinted by the paper, worn in specks, black
   softened to brown ink, and hatched on the right.
-- **Settlements:** the dots become circles sketched in ink (`SETTLEMENT_RINGS`),
-  filled with opaque paper so coasts and roads stop at their edge, with an inked
-  centre for capitals. Loose, overlapping turns of the pen and a
-  few variants keep them from looking printed. They are larger than the dots, so
-  settlement names are lifted to clear them. Each is drawn again for every size
-  in `sizesPx`, so its lines stay crisp instead of being shrunk.
+- **Settlements:** the dots become towns drawn in ink (`SETTLEMENT_ICONS`): a
+  tower and house for a town, a cluster of spires for a city, and a flag and inked
+  centre for a capital, each standing over a small circle that marks the spot.
+  Each is drawn again for every size in `sizesPx`, so its lines stay crisp, and
+  below `towersFromPx` only the circle is left.
+- **Closer in**, each town spreads into separate houses (`SETTLEMENT_SPRAWL`):
+  more for more people, with churches, streets, outlying hamlets that appear a
+  little later, and a keep in a capital. Houses keep their size on the ground, so
+  they grow with the view, and the town's mark fades as they take over
+  (`markFadePx`). They stay out of the sea, lakes and rivers. They are built the
+  first time the view comes close enough to see them. Settlement names stop
+  growing at `labelMaxPx`.
 
 Trees, mountains and other terrain icons that would touch a visible town are
-left out whole, and coast waves stop short of it. `TOWN_CLEARINGS` rebuilds a
+left out whole, and so are those among its houses; coast waves stop short of it. `TOWN_CLEARINGS` rebuilds a
 small texture of distances to the nearest town each frame, which the icon and
 wave shaders read. Exports choose their towns for the whole map first; their
 waves are not cleared, because they are drawn in tiles.

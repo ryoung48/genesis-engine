@@ -756,6 +756,8 @@ export interface RaiseLabelParams {
 export interface SettlementLabelCullingParams {
 	group: THREE.Group | null
 	isGlobe: boolean
+	/** World size of one pixel of the view. */
+	pixel: number
 	visibility: ReadonlyMap<string, boolean>
 	rises: ReadonlyMap<string, number>
 }

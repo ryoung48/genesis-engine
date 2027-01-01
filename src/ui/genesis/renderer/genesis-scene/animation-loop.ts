@@ -26,6 +26,7 @@ import {
 import { TRADE_FLOW_OVERLAY } from "@/ui/genesis/renderer/trade-flow-overlay"
 import { syncTradeRouteDetail } from "@/ui/genesis/renderer/trade-route-overlay"
 import type { SettlementOverlayFrameParams } from "@/ui/genesis/renderer/types"
+import { cameraPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 // Past this the river's own width on the ground takes over
 const MAX_RIVER_PIXEL_SCALE = 2
@@ -92,6 +93,7 @@ export function createAnimationLoopController(
 		applySettlementLabelCulling({
 			group: labels,
 			isGlobe: camera === ctx.camera,
+			pixel: cameraPixel({ camera, height: viewport.height }),
 			visibility,
 			rises,
 		})

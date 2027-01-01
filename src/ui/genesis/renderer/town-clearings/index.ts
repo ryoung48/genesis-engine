@@ -1,4 +1,6 @@
 import * as THREE from "three"
+import { uiParchment } from "@/ui/components/tokens"
+import { MAP_UNITS_PER_RADIAN } from "@/ui/genesis/renderer/map-projection"
 import type {
 	ClearingField,
 	ClearingUniforms,
@@ -34,17 +36,29 @@ function discs({ groups, camera, width, height }: TownDiscsParams): TownDisc[] {
 	for (const group of groups) {
 		if (!group?.visible) continue
 		for (const marker of group.children) {
-			if (!marker.visible || !marker.userData.iconScale) continue
+			if (!marker.userData.iconScale) continue
+			const units = flat ? MAP_UNITS_PER_RADIAN : 1
+			// A town's houses stay on show where its mark was crowded out.
+			const sprawl =
+				(uiParchment.sprawl.house * units) / pixel > uiParchment.sprawl.appearPx
+					? (uiParchment.sprawl.clearing *
+							(marker.userData.sprawlRadius ?? 0) *
+							units) /
+						pixel
+					: 0
+			if (!marker.visible && !sprawl) continue
 			world.setFromMatrixPosition(marker.matrixWorld)
 			if (!flat && toCamera.copy(eye).sub(world).dot(world) <= 0) continue
 			const half =
 				marker instanceof THREE.Sprite ? 0.5 : marker.userData.baseRadius
 			world.project(camera)
-			result.push({
-				x: (world.x * 0.5 + 0.5) * width,
-				y: (world.y * 0.5 + 0.5) * height,
-				radius: (DRAWN * half * marker.scale.x) / pixel,
-			})
+			const x = (world.x * 0.5 + 0.5) * width
+			const y = (world.y * 0.5 + 0.5) * height
+			if (sprawl) result.push({ x, y, radius: sprawl })
+			if (!marker.visible) continue
+			const radius = (DRAWN * half * marker.scale.x) / pixel
+			const rise = 2 * (marker.userData.iconRise ?? 0) * radius
+			result.push({ x, y: y + rise, radius })
 		}
 	}
 	return result

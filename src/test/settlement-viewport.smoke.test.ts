@@ -57,6 +57,7 @@ it("keeps partially visible circles, skips off-screen collisions and separates m
 	applySettlementLabelCulling({
 		group: labels,
 		isGlobe: false,
+		pixel: 1,
 		visibility,
 		rises: new Map(),
 	})
@@ -179,6 +180,7 @@ it("keeps a name above a tall marker without drifting, and starts over when the 
 		applySettlementLabelCulling({
 			group: labels,
 			isGlobe: false,
+			pixel: 1,
 			visibility,
 			rises,
 		})

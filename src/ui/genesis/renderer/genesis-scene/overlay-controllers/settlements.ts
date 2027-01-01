@@ -1,12 +1,15 @@
+import type * as THREE from "three"
 import { disposeGroup } from "@/ui/genesis/renderer/disposal"
 import type { GenesisContext } from "@/ui/genesis/renderer/genesis-scene/context"
+import { SETTLEMENT_ICONS } from "@/ui/genesis/renderer/settlement-icons"
 import {
 	buildGlobeRealSettlements,
 	buildGlobeSettlements,
 	buildMapRealSettlements,
 	buildMapSettlements,
 } from "@/ui/genesis/renderer/settlement-overlay"
-import { SETTLEMENT_RINGS } from "@/ui/genesis/renderer/settlement-rings"
+import { SETTLEMENT_SPRAWL } from "@/ui/genesis/renderer/settlement-sprawl"
+import type { SprawlView } from "@/ui/genesis/renderer/settlement-sprawl/types"
 import type { SetSettlementsParams } from "@/ui/genesis/renderer/types"
 import { SETTLEMENT_SITES } from "@/ui/genesis/shared/settlement-sites"
 
@@ -28,6 +31,33 @@ export function createSettlementsController(
 		queueMicrotask(() => {
 			rebuildQueued = false
 			buildSettlementOverlay()
+		})
+	}
+
+	const globeView = (): SprawlView => ({
+		kind: "globe",
+		raised: ctx.elevationVisible,
+	})
+
+	const mapView = (): SprawlView => ({
+		kind: "map",
+		centerLongitudeDeg: ctx.currentMapCenterLongitudeDeg,
+		projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
+	})
+
+	/** Draws the markers as towns, with houses to spread into. */
+	function drawTowns(group: THREE.Group, view: SprawlView) {
+		SETTLEMENT_ICONS.apply({ group })
+		const world = ctx.currentWorld
+		if (!world) return
+		SETTLEMENT_SPRAWL.add({
+			group,
+			view,
+			renderer: ctx.renderer,
+			ground: () => ({
+				world,
+				rivers: ctx.riversVisible ? ctx.riverData : null,
+			}),
 		})
 	}
 
@@ -64,8 +94,8 @@ export function createSettlementsController(
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
 		if (ctx.parchmentVisible) {
-			SETTLEMENT_RINGS.apply({ group: ctx.globeSettlements })
-			SETTLEMENT_RINGS.apply({ group: ctx.mapSettlements })
+			drawTowns(ctx.globeSettlements, globeView())
+			drawTowns(ctx.mapSettlements, mapView())
 		}
 		if (ctx.globeSettlements) ctx.globeGroup.add(ctx.globeSettlements)
 		if (ctx.mapSettlements) {
@@ -110,8 +140,8 @@ export function createSettlementsController(
 			projectionLatitudeDeg: ctx.currentMapProjectionLatitudeDeg,
 		})
 		if (ctx.parchmentVisible) {
-			SETTLEMENT_RINGS.apply({ group: ctx.globeEu4Settlements })
-			SETTLEMENT_RINGS.apply({ group: ctx.mapEu4Settlements })
+			drawTowns(ctx.globeEu4Settlements, globeView())
+			drawTowns(ctx.mapEu4Settlements, mapView())
 		}
 		if (ctx.globeEu4Settlements) ctx.globeGroup.add(ctx.globeEu4Settlements)
 		if (ctx.mapEu4Settlements) {

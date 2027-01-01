@@ -25,6 +25,7 @@ import {
 } from "@/ui/genesis/renderer/nation-script-overlay"
 import { SETTLEMENT_SCRIPT } from "@/ui/genesis/renderer/settlement-script-overlay"
 import { TRADE_ROUTE_DETAIL_LAYER } from "@/ui/genesis/renderer/trade-route-overlay"
+import { cameraPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 export interface ExportControllerDeps {
 	requestRender: () => void
@@ -184,6 +185,7 @@ export function createExportController(
 		applySettlementLabelCulling({
 			group: ctx.mapSettlementLabels,
 			isGlobe: false,
+			pixel: cameraPixel({ camera, height }),
 			visibility,
 			rises,
 		})
