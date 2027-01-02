@@ -1,6 +1,6 @@
 import { Delaunay } from "d3-delaunay"
 import { HASH } from "@/model/shared/random/hash"
-import { uiTerrainIcons as style } from "@/ui/components/tokens"
+import { uiTerrainIcons as style, uiParchment } from "@/ui/components/tokens"
 import { CAVE_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/caves"
 import { DETAIL_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/detail"
 import { HILL_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/hills"
@@ -552,7 +552,10 @@ function draw({ context, glyph, kind, sizePx, pen }: DrawGlyphParams): void {
 			shake: weight,
 			path,
 		}
-		if (solid) PEN.clear(params)
+		if (solid) {
+			context.fillStyle = uiParchment.backing
+			PEN.fill(params)
+		}
 		if (shading) PEN.shade({ ...params, shading, ink: ink.color })
 		context.fillStyle = ink.color
 		if (inked) PEN.stroke(params)
@@ -874,7 +877,6 @@ function reach({ kind, group }: Pick<TileParams, "kind" | "group">): number {
 
 export const TERRAIN_GLYPHS = {
 	reach,
-	silhouetteAlpha: PEN.silhouetteAlpha,
 	farGrid: [COLUMNS, FAR_KINDS.length],
 	nearGrid: [COLUMNS, NEAR_ROWS],
 	peakGrid: [style.peakColumns, PEAK_KINDS.length],

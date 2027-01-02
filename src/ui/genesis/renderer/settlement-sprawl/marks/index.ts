@@ -13,7 +13,6 @@ import type {
 	WayPart,
 } from "@/ui/genesis/renderer/settlement-sprawl/marks/types"
 import type { WayCraft } from "@/ui/genesis/renderer/settlement-sprawl/types"
-import { PEN } from "@/ui/genesis/renderer/terrain-icon-overlay/pen"
 
 const style = uiParchment.sprawl
 const STENCIL_BIT = 2
@@ -200,8 +199,8 @@ const FRAGMENT = `
 uniform sampler2D atlas;
 uniform vec2 tiles;
 uniform float linePx;
-uniform float silhouette;
 uniform vec3 ink;
+uniform vec3 backing;
 uniform vec3 deck;
 uniform vec3 road;
 uniform vec3 highway;
@@ -221,8 +220,6 @@ const float DASH = 0.95;
 const float STAKE = 0.19;
 const float FACE_TONE = 0.16;
 const float STREET_TONE = 0.1;
-// Enough to keep what stands behind from being drawn, without showing.
-const float TAKEN = 0.001;
 // Line of a drawing as it was drawn, and the most it is thickened by, against its width.
 const float DRAWN_LINE = 0.057;
 const float MOST_ADDED = 0.06;
@@ -232,27 +229,29 @@ float line(float away, float width) {
 	return 1.0 - smoothstep(width - soft, width + soft, away);
 }
 
-// What hides the things behind it and lets the ground show through.
-vec4 open_(float marks) {
-	return vec4(ink, max(marks, TAKEN));
+// A solid piece, which hides the rivers and all else behind it.
+vec4 solid(float marks) {
+	return vec4(mix(backing, ink, marks), 1.0);
 }
 
-float inked(vec2 uv) {
-	float a = texture2D(atlas, uv).a;
-	return clamp((a - silhouette) / (1.0 - silhouette), 0.0, 1.0);
+// How much of a spot of a drawing is ink, rather than its solid inside.
+float inked(vec4 texel) {
+	return texel.a * clamp((backing.r - texel.r) / (backing.r - ink.r), 0.0, 1.0);
 }
 
 // A drawing small on the screen has its lines spread, to weigh as much as those of the trees.
 vec4 drawing() {
-	float alpha = texture2D(atlas, vUv).a;
-	float most = inked(vUv);
+	vec4 texel = texture2D(atlas, vUv);
+	float most = inked(texel);
 	float added = clamp(linePx - DRAWN_LINE * vPx, 0.0, MOST_ADDED * vPx);
 	vec2 reach = 0.5 * added / vPx / tiles;
 	for (int i = 0; i < 8; i++) {
 		float turn = 0.7854 * float(i);
-		most = max(most, inked(vUv + reach * vec2(cos(turn), sin(turn))));
+		vec2 away = reach * vec2(cos(turn), sin(turn));
+		most = max(most, inked(texture2D(atlas, vUv + away)));
 	}
-	return vec4(ink, most > 0.0 || alpha >= 0.5 * silhouette ? max(most, TAKEN) : 0.0);
+	float cover = max(texel.a, most);
+	return vec4(mix(backing, ink, most / max(cover, 0.001)), cover);
 }
 
 float chance(vec2 cell) {
@@ -287,7 +286,7 @@ vec4 upright(float pen) {
 	float laid = step(0.62, chance(vec2(floor(stone), course))) * step(abs(fract(stone) - 0.5), 0.36)
 		* line(abs(fract(y / 0.12) - 0.5) * 0.12, 0.016) * step(y, tall - 0.04);
 	marks = max(marks, 0.7 * laid * smoothstep(18.0, 26.0, housePx) * step(0.2, tall));
-	return open_(max(marks, FACE_TONE));
+	return solid(max(marks, FACE_TONE));
 }
 
 vec4 stakes(float pen) {
@@ -296,7 +295,7 @@ vec4 stakes(float pen) {
 	if (vAt.y > tip + pen * 0.5) discard;
 	float marks = max(line(tip - vAt.y, pen), 0.8 * line((1.0 - at) * 0.5 * STAKE, pen * 0.4));
 	if (vAt.y < pen) marks = 1.0;
-	return open_(max(marks, FACE_TONE));
+	return solid(max(marks, FACE_TONE));
 }
 
 vec4 arches(float pen) {
@@ -306,7 +305,7 @@ vec4 arches(float pen) {
 	float opening = length(vec2(at.x / (0.34 * bay), at.y / (0.62 * vSpan.y)));
 	if (opening < 0.8) discard;
 	float marks = max(1.0 - step(1.1, opening), line(vSpan.y - vAt.y, pen * 0.8));
-	return open_(max(marks, FACE_TONE));
+	return solid(max(marks, FACE_TONE));
 }
 
 vec4 level(float pen) {
@@ -322,9 +321,9 @@ vec4 level(float pen) {
 	}
 	if (vLook > -3.5) {
 		float board = line(abs(fract(vAt.x / 0.17) - 0.5) * 0.17, 0.016);
-		return open_(max(rim, 0.8 * board));
+		return solid(max(rim, 0.8 * board));
 	}
-	return open_(rim);
+	return solid(rim);
 }
 
 void main() {
@@ -341,7 +340,7 @@ void main() {
 	} else {
 		color = vLook > -4.5 ? level(pen) : vLook > -5.5 ? upright(pen) : vLook > -6.5 ? arches(pen) : stakes(pen);
 	}
-	if (color.a <= 0.0) discard;
+	if (color.a < 0.05) discard;
 	gl_FragColor = vec4(color.rgb, color.a * vAlpha);
 	#include <colorspace_fragment>
 }`
@@ -429,7 +428,7 @@ function material({
 				value: new THREE.Vector2(HOUSE_GLYPHS.columns, HOUSE_GLYPHS.rows),
 			},
 			ink: { value: new THREE.Color(style.ink) },
-			silhouette: { value: PEN.silhouetteAlpha },
+			backing: { value: new THREE.Color(uiParchment.backing) },
 			linePx: {
 				value: 0.85 * uiTerrainIcons.plant.widthPx * uiTerrainIcons.maxGrowth,
 			},
