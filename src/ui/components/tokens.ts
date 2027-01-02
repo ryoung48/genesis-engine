@@ -265,8 +265,8 @@ export const uiCoastWaves = {
 } as const
 
 export const uiParchment = {
-	/** Inside of a drawing, near the tone of the land, so that rivers do not show through it. */
-	backing: "#a89c83",
+	/** Inside of a drawing of something built, paler than the land; solid so that rivers do not show through it. */
+	backing: "#d4c9ae",
 	land: "#bcb098",
 	highland: "#8d7b61",
 	shallows: "#9da092",
@@ -327,7 +327,7 @@ export const uiParchment = {
 		ink: "#4a3022",
 		shake: 0.8,
 		/** Floor of a bridge, which hides the river under it. */
-		deck: "#9c8a6c",
+		deck: "#c2b59a",
 		/** Width of a house on the ground, in radians; about 5 km on an Earth-sized world, far larger than life. */
 		house: 0.0012,
 		/** Screen width of a house from which the heart of a town is drawn, and from which its outskirts are. */
