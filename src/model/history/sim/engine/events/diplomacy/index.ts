@@ -16,6 +16,7 @@ import type {
 import { VASSALAGE } from "@/model/history/sim/engine/events/diplomacy/vassalage"
 import { WAR } from "@/model/history/sim/engine/events/war"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { PLAYER } from "@/model/history/sim/engine/player"
 import { STATE } from "@/model/history/sim/engine/state"
 
 const PACT_CHANCE = DIPLOMATIC_FORMATION.chance({ base: 0.03 }) * 0.5
@@ -73,6 +74,7 @@ function processVassalDiplomacy({
 	rng,
 }: ProcessVassalDiplomacyParams): void {
 	syncVassalRelations({ state, vassal, overlord })
+	if (PLAYER.rules({ state, p: vassal })) return
 
 	const threat = MILITARY.threat({
 		state,
@@ -86,7 +88,10 @@ function processVassalDiplomacy({
 
 	// Probabilistic counter-war
 	const counterWarChance = 0.7 * (1 - threat)
-	if (rng.random() < counterWarChance) {
+	if (
+		!PLAYER.rules({ state, p: overlord }) &&
+		rng.random() < counterWarChance
+	) {
 		WAR.start({
 			state,
 			attacker: overlord,
@@ -248,8 +253,11 @@ function runDiplomacy({ state, nation, rng }: RunDiplomacyParams): void {
 		const bound =
 			tie === STATE.rel.ALLY &&
 			ROYAL_MARRIAGE.bound({ state, a: nation, b: other })
+		const played =
+			PLAYER.rules({ state, p: nation }) || PLAYER.rules({ state, p: other })
 		let formedVassal = false
 		if (
+			!played &&
 			tie === STATE.rel.NONE &&
 			neighborSet.has(other) &&
 			current === STATE.disp.TRUSTED &&
@@ -266,6 +274,7 @@ function runDiplomacy({ state, nation, rng }: RunDiplomacyParams): void {
 				STATE.setRelation({ state, a: nation, b: other, rel: STATE.rel.ALLY })
 		}
 		if (
+			!played &&
 			tie === STATE.rel.ALLY &&
 			!bound &&
 			rng.random() < DISSOLVE_CHANCE[current]

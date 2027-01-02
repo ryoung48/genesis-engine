@@ -12,6 +12,7 @@ import { WAR } from "@/model/history/sim/engine/events/war"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { PASSAGE } from "@/model/history/sim/engine/military/passage"
+import { PLAYER } from "@/model/history/sim/engine/player"
 import { STATE } from "@/model/history/sim/engine/state"
 import type { Relation } from "@/model/history/sim/engine/state/types"
 import { GOVERNMENT_CATALOG } from "@/model/society/government"
@@ -108,6 +109,7 @@ function bestTarget({ state, nation }: RaidNationParams): RaidTarget | null {
 function runRaid({ state, nation, rng }: RunRaidParams): void {
 	scheduleRaid({ state, nation, years: 1 })
 	if (!STATE.isSovereign({ state, p: nation })) return
+	if (PLAYER.rules({ state, p: nation })) return
 	if (
 		GOVERNMENT_CATALOG.familyOfIndex(state.governmentType[nation]) !== "tribal"
 	)

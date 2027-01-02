@@ -16,6 +16,7 @@ import { BACKING } from "@/model/history/sim/engine/events/war/backing"
 import { WAR_SCORE } from "@/model/history/sim/engine/events/war/score"
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
+import { PLAYER } from "@/model/history/sim/engine/player"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 
@@ -85,8 +86,16 @@ function buyoff({ state, war }: BuyoffParams): number {
 // defender pay. In a conquest war the terms follow the score: a losing defender
 // also pays the indemnity, and an attacker with little to show pays it for the
 // land.
+function played({ state, war }: BuyoffParams): boolean {
+	return (
+		PLAYER.rules({ state, p: war.attacker }) ||
+		PLAYER.rules({ state, p: war.defender })
+	)
+}
+
 function negotiate({ state, war, rng, stalled }: NegotiateParams): boolean {
 	if (
+		played({ state, war }) ||
 		war.goal === "claim" ||
 		war.dealConsidered ||
 		capitalHeld({ state, war }) ||
@@ -108,6 +117,7 @@ function negotiate({ state, war, rng, stalled }: NegotiateParams): boolean {
 }
 
 function acceptBuyoff({ state, war, rng }: AcceptBuyoffParams): boolean {
+	if (played({ state, war })) return false
 	return buyoff({ state, war }) > 0 && rng.random() < BUYOFF_ACCEPTANCE
 }
 

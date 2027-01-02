@@ -18,6 +18,7 @@ import type { StageTiming } from "@/model/shared/timing/types"
 import { TIMEZONE } from "@/model/society/timezone"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { FloatingPanel } from "@/ui/components/composites/FloatingPanel"
+import { Button } from "@/ui/components/primitives/Button"
 import { uiArmyMarkers } from "@/ui/components/tokens"
 import { ChildModeBar } from "@/ui/genesis/controls/ChildModeBar"
 import { HISTORY_SCALE } from "@/ui/genesis/controls/history-scale"
@@ -74,6 +75,8 @@ import { InfoPanel } from "@/ui/genesis/hover/InfoPanel"
 import type { TerrainPlace } from "@/ui/genesis/local-terrain/view/types"
 import { OceanCurrentParticleCanvas } from "@/ui/genesis/particles/OceanCurrentParticleCanvas"
 import { WindParticleCanvas } from "@/ui/genesis/particles/WindParticleCanvas"
+import { PlayPanel } from "@/ui/genesis/play/PlayPanel"
+import { usePlay } from "@/ui/genesis/play/usePlay"
 import { createGenesisScene, type GenesisScene } from "@/ui/genesis/renderer"
 import type { ContourDisplay } from "@/ui/genesis/renderer/contours/types"
 import { SINGLE_PROVINCE_FOCUS_DISTANCE_SCALE } from "@/ui/genesis/renderer/focus"
@@ -435,6 +438,15 @@ export const GenesisView: React.FC<{
 		setProceduralHistoryPlaying,
 	} = useProceduralHistory({ workerRef })
 	const [earthHistoryPlaying, setEarthHistoryPlaying] = useState(false)
+	const play = usePlay({
+		workerRef,
+		world,
+		playing: proceduralHistoryPlaying,
+		setPlaying: setProceduralHistoryPlaying,
+	})
+	// The map click handler outlives renders, so it reads the reign through a ref.
+	const playRef = useRef(play)
+	playRef.current = play
 	const simStartTimeMs = historyYearToTime(world?.population?.startYear ?? 0)
 	const [selectedTimeMs, setSelectedTimeMs] = useState(simStartTimeMs)
 	useEffect(() => {
@@ -1720,6 +1732,10 @@ export const GenesisView: React.FC<{
 					compact === null || !worldForDisplay?.cultureTraditions
 						? null
 						: (history.query?.frame.provinceCulture[compact] ?? null)
+				if (playRef.current.open) {
+					if (province !== null) playRef.current.select(province)
+					return
+				}
 				const target = PROVINCE_SELECTION.clickTarget({
 					province,
 					owner,
@@ -2957,7 +2973,40 @@ export const GenesisView: React.FC<{
 							</FloatingPanel>
 						)}
 
-						{worldForDisplay && history.state ? (
+						{worldForDisplay &&
+						!worldForDisplay.isEarthImport &&
+						history.state &&
+						history.query &&
+						!solarSystemViewActive ? (
+							play.open ? (
+								<PlayPanel
+									session={play}
+									world={worldForDisplay}
+									state={history.state}
+									dateLabel={historyFormatLabel(play.timeMs)}
+									familyTimeMs={history.maxTimeMs}
+									onOpenPerson={(key) => {
+										setSelectedWikiPerson(key)
+										setGenerationPanelOpen(true)
+									}}
+								/>
+							) : (
+								<Button
+									tone="overlay"
+									size="md"
+									className="absolute top-3 left-3 z-20"
+									onClick={() => {
+										history.setSelectedTimeMs(history.maxTimeMs)
+										// Realms must be visible to be picked.
+										setColorMode("nations")
+										play.enter()
+									}}
+								>
+									Play a ruler
+								</Button>
+							)
+						) : null}
+						{worldForDisplay && history.state && !play.open ? (
 							<div className="pointer-events-none absolute left-1/2 top-3 z-20 -translate-x-1/2">
 								<div className="pointer-events-auto">
 									<SimulationControls
