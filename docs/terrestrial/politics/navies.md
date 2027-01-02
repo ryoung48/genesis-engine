@@ -113,7 +113,7 @@ At the start of each phase a blockaded siege whose besiegers no longer hold a re
 
 ## Record and reports
 
-Census snapshots carry each realm's whole ships; naval upkeep is the `navalExpenses` budget row. The nation page shows a "Ships" figure and the "Navy maintenance" row. `pnpm report:history` adds a per-window `navy` section: naval share of military spending (mean and p10/p50/p90 over realms with an ocean town), the share of realms with ships, ships per realm, naval upkeep over revenue, engagements (count, share of battles, outcome mix), ships lost and crew deaths, port sieges split by start state and defender fleet, decommissions, reach violations, blockade beats, and crossings with those intercepted, turned back and the men drowned.
+Census snapshots carry each realm's whole ships; naval upkeep is the `navalExpenses` budget row. The nation page shows a "Ships" figure, with the kinds of ships worked out from the finished count (see [fleet makeup](fleet-makeup.md)), and the "Navy maintenance" row. `pnpm report:history` adds a per-window `navy` section: naval share of military spending (mean and p10/p50/p90 over realms with an ocean town), the share of realms with ships, ships per realm, naval upkeep over revenue, engagements (count, share of battles, outcome mix), ships lost and crew deaths, port sieges split by start state and defender fleet, decommissions, reach violations, blockade beats, and crossings with those intercepted, turned back and the men drowned.
 
 The map draws fleets beside armies; see [campaigns on the map](armies-and-wars.md#campaigns-on-the-map).
 

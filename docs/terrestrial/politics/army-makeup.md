@@ -8,7 +8,7 @@ It uses no random numbers: the same realm at the same date always gives the same
 
 Imported Earth has no simulated army, so its nation pages have no Military line and no breakdown.
 
-Code: `ARMY.makeup` in `src/model/history/army`; what is read from a realm in `army/conditions`; groups, arms and units in `army/catalog`; the page's side in `src/ui/genesis/wiki-bridge/nation-army` and `src/ui/wiki/stats/nation/NationArmyTooltip.tsx`.
+Code: `ARMY.makeup` in `src/model/history/army`; the rules shared with the [fleet makeup](fleet-makeup.md) in `src/model/history/force`; what is read from a realm in `army/conditions`; groups, arms and units in `army/catalog`; the page's side in `src/ui/genesis/wiki-bridge/nation-forces` and `src/ui/wiki/stats/nation/NationForceTooltip.tsx`.
 
 ## Causes
 
@@ -136,7 +136,6 @@ No unit is named after a people or place on Earth. `army-makeup.smoke.test.ts` c
 
 - Slave soldiers are left out, as slaves are left out of [trade goods](../trade-goods.md).
 - Order knights and party guards depend on governments that few worlds have.
-- The kinds of ships are not broken down.
 - The gains are design values, set so that the shares match the anchors above and so that special troops stay special.
 
 ## How common each kind is

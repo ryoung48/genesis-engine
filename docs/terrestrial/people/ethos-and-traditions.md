@@ -1,6 +1,6 @@
 # Ethos and traditions
 
-Scope: `:history`. Every procedural culture with people gets one ethos and up to five traditions at world generation (`CULTURE_TRADITIONS.assign` in `src/model/history/sim/culture/traditions`, stage `traditions`, right after `tenets`). They are descriptive: nothing in the simulation reads them. The nation page reads them for its [army makeup](../politics/army-makeup.md). Earth imports have none. The catalog is `TRADITION_CATALOG` in `traditions/catalog`.
+Scope: `:history`. Every procedural culture with people gets one ethos and up to five traditions at world generation (`CULTURE_TRADITIONS.assign` in `src/model/history/sim/culture/traditions`, stage `traditions`, right after `tenets`). They are descriptive: nothing in the simulation reads them. The nation page reads them for its [army](../politics/army-makeup.md) and [fleet makeup](../politics/fleet-makeup.md). Earth imports have none. The catalog is `TRADITION_CATALOG` in `traditions/catalog`.
 
 ## Sources
 

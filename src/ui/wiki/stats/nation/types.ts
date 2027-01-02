@@ -1,15 +1,20 @@
 import type { NationEconomy } from "@/model/history/world-frame/types"
 
-export interface NationArmyService {
+export interface NationForceGroup {
 	key: string
 	name: string
-	share: string
+	size: string
 	color: string
-	units: Array<{ name: string; share: string }>
+	units: Array<{ name: string; size: string }>
 }
 
-export interface NationArmyTooltipProps {
-	army: readonly NationArmyService[]
+export interface NationForces {
+	army: readonly NationForceGroup[] | null
+	fleet: readonly NationForceGroup[] | null
+}
+
+export interface NationForceTooltipProps {
+	groups: readonly NationForceGroup[]
 }
 
 export interface BuildNationWikiStatsParams {
@@ -26,7 +31,7 @@ export interface BuildNationWikiStatsParams {
 	governmentLine: string | null
 	governmentColor: string | null
 	economy: NationEconomy | null
-	army: readonly NationArmyService[] | null
+	forces: NationForces
 	yearLabel: string
 }
 

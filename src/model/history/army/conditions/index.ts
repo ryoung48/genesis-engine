@@ -1,6 +1,5 @@
 import { VEGETATION } from "@/model/climate/classification/vegetation"
 import type {
-	ArmyConditions,
 	ArmyRealmParams,
 	GoodsParams,
 	LandParams,
@@ -9,6 +8,7 @@ import type {
 	TraitSharesParams,
 	WealthParams,
 } from "@/model/history/army/conditions/types"
+import type { ForceConditions } from "@/model/history/force/types"
 import { CULTURE_TRADITIONS } from "@/model/history/sim/culture/traditions"
 import { TRADITION_CATALOG } from "@/model/history/sim/culture/traditions/catalog"
 import { TERRAIN } from "@/model/history/sim/engine/terrain"
@@ -240,7 +240,7 @@ function goodsMade({ realm: { world, provinces } }: GoodsParams): Set<string> {
 	return made
 }
 
-function of(realm: ArmyRealmParams): ArmyConditions {
+function of(realm: ArmyRealmParams): ForceConditions {
 	const { world, frame, nation, economy, provinces } = realm
 	const land = landShares({ realm, provinces })
 	const abroad = landShares({ realm, provinces: neighbors(realm) })

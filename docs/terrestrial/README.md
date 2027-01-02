@@ -26,6 +26,7 @@ History comes from [stored Earth data or detailed simulation](mechanics/history-
 - [Armies, battles and war settlement](politics/armies-and-wars.md)
 - [Army makeup on the nation page](politics/army-makeup.md)
 - [Navies and naval warfare](politics/navies.md)
+- [Fleet makeup on the nation page](politics/fleet-makeup.md)
 - [Diplomatic attitudes, alliances and vassalage](politics/diplomacy-and-subjects.md)
 - [Rebellions, independence and throne wars](politics/rebellions-and-throne-wars.md)
 - [Land status and realm-size targets](politics/land-status-and-targets.md)
