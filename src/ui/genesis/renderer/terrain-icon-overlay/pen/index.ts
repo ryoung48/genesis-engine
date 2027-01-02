@@ -13,7 +13,7 @@ const STEP = 2.5
 /** Marks the inside of a drawing, which hides what is behind it without showing. */
 const SILHOUETTE_ALPHA = 0.15
 const ROOF_SHADING: Shading = {
-	tone: 0.55,
+	tone: 0.4,
 	from: [0.9, 1],
 	to: [0.2, 0.2],
 	lines: null,
