@@ -79,6 +79,7 @@ import {
 import { DEPOSITS_VIEW } from "@/ui/genesis/shared/deposits-view"
 import { getFarming, getWayOfLife } from "@/ui/genesis/shared/farming-display"
 import { computeLakeSeasonShores } from "@/ui/genesis/shared/lake-season-overlay"
+import { LAND_STATUS } from "@/ui/genesis/shared/land-status"
 import type { SocietyMapMode } from "@/ui/genesis/shared/map-modes"
 import {
 	isHazardColorMode,
@@ -119,6 +120,8 @@ import type {
 	RegionColorsInput,
 } from "@/ui/genesis/shared/region-colors/types"
 import { TRADE_GOODS_VIEW } from "@/ui/genesis/shared/trade-goods-view"
+
+const DESOLATE_GRAY = LAND_STATUS.color({ status: "desolate" })
 
 const CULTURE_ELEVATION_BUMP_SCALE = 1.6
 
@@ -245,9 +248,9 @@ export function computeRegionColors({
 				continue
 			}
 			if (provinces?.desolate[p]) {
-				rgb[3 * r] = 0.35
-				rgb[3 * r + 1] = 0.33
-				rgb[3 * r + 2] = 0.32
+				rgb[3 * r] = DESOLATE_GRAY[0]
+				rgb[3 * r + 1] = DESOLATE_GRAY[1]
+				rgb[3 * r + 2] = DESOLATE_GRAY[2]
 				continue
 			}
 			const base = TIMEZONE.regionColor({ world, region: r })
@@ -1004,7 +1007,6 @@ export function computeRegionColors({
 			: farming && populationMode === "farming"
 				? getArrivalScale({ years: farming.farmingYear, desolate })
 				: { min: 0, span: 0 }
-		const neutralArrival = [0.35, 0.33, 0.32]
 		for (let r = 0; r < N; r++) {
 			const p = regionProvince[r]
 			if (p < 0) {
@@ -1014,11 +1016,8 @@ export function computeRegionColors({
 				rgb[3 * r + 2] = cb
 			} else if (desolate[p]) {
 				const [cr, cg, cb] = hasPartitionElevationBump(populationMode)
-					? darkenPartitionAtElevation(
-							[0.35, 0.33, 0.32],
-							world.elevation_km[r],
-						)
-					: [0.35, 0.33, 0.32]
+					? darkenPartitionAtElevation(DESOLATE_GRAY, world.elevation_km[r])
+					: DESOLATE_GRAY
 				rgb[3 * r] = cr
 				rgb[3 * r + 1] = cg
 				rgb[3 * r + 2] = cb
@@ -1026,7 +1025,7 @@ export function computeRegionColors({
 				if (headcounts) {
 					const value = headcounts.values[p]
 					const [cr, cg, cb] = !Number.isFinite(value)
-						? [0.35, 0.33, 0.32]
+						? DESOLATE_GRAY
 						: populationVariant === "diff"
 							? populationDifferenceColor(value * headcounts.scale)
 							: populationMode === "density"
@@ -1039,16 +1038,16 @@ export function computeRegionColors({
 					const level = techLevels[p]
 					const [cr, cg, cb] = Number.isFinite(level)
 						? techLevelColor(level)
-						: [0.35, 0.33, 0.32]
+						: DESOLATE_GRAY
 					rgb[3 * r] = cr
 					rgb[3 * r + 1] = cg
 					rgb[3 * r + 2] = cb
 				} else if (populationMode === "migration" && arrivalYears) {
 					const arrival = arrivalYears[p]
 					if (desolate[p] || arrival === MIGRATION.sentinel) {
-						rgb[3 * r] = neutralArrival[0]
-						rgb[3 * r + 1] = neutralArrival[1]
-						rgb[3 * r + 2] = neutralArrival[2]
+						rgb[3 * r] = DESOLATE_GRAY[0]
+						rgb[3 * r + 1] = DESOLATE_GRAY[1]
+						rgb[3 * r + 2] = DESOLATE_GRAY[2]
 					} else {
 						const [cr, cg, cb] = migrationColor(
 							arrivalScale.span > 0
@@ -1062,9 +1061,9 @@ export function computeRegionColors({
 				} else if (populationMode === "farming" && farming) {
 					const arrival = farming.farmingYear[p]
 					if (arrival === MIGRATION.sentinel) {
-						rgb[3 * r] = neutralArrival[0]
-						rgb[3 * r + 1] = neutralArrival[1]
-						rgb[3 * r + 2] = neutralArrival[2]
+						rgb[3 * r] = DESOLATE_GRAY[0]
+						rgb[3 * r + 1] = DESOLATE_GRAY[1]
+						rgb[3 * r + 2] = DESOLATE_GRAY[2]
 					} else {
 						const [cr, cg, cb] = migrationColor(
 							arrivalScale.span > 0
@@ -1084,7 +1083,7 @@ export function computeRegionColors({
 					const [cr, cg, cb] =
 						shares.forage + shares.farm + shares.herd > 0
 							? wayOfLifeBlend(shares)
-							: neutralArrival
+							: DESOLATE_GRAY
 					rgb[3 * r] = cr
 					rgb[3 * r + 1] = cg
 					rgb[3 * r + 2] = cb
@@ -1092,7 +1091,7 @@ export function computeRegionColors({
 					const cultureIdx = world.cultures?.assignment[p] ?? -1
 					if (cultureIdx < 0 || !world.cultures) {
 						const [cr, cg, cb] = darkenPartitionAtElevation(
-							[0.35, 0.33, 0.32],
+							DESOLATE_GRAY,
 							world.elevation_km[r],
 						)
 						rgb[3 * r] = cr
@@ -1121,7 +1120,7 @@ export function computeRegionColors({
 							: religionColor
 					if (!color) {
 						const [cr, cg, cb] = darkenPartitionAtElevation(
-							[0.35, 0.33, 0.32],
+							DESOLATE_GRAY,
 							world.elevation_km[r],
 						)
 						rgb[3 * r] = cr
@@ -1138,9 +1137,9 @@ export function computeRegionColors({
 					}
 				} else {
 					// density/development/migration handled above; fallback neutral
-					rgb[3 * r] = 0.35
-					rgb[3 * r + 1] = 0.33
-					rgb[3 * r + 2] = 0.32
+					rgb[3 * r] = DESOLATE_GRAY[0]
+					rgb[3 * r + 1] = DESOLATE_GRAY[1]
+					rgb[3 * r + 2] = DESOLATE_GRAY[2]
 				}
 			}
 		}
