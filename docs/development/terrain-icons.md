@@ -79,7 +79,7 @@ Volcanoes are laid out ahead of the mountains and may stand among peaks that set
 
 Plants, ground cover and marshes look the same at every distance. Mountains, hills and landforms change as icons grow past their usual size (`detailGrowth` and `swellGrowth` in `uiTerrainIcons`). The close-up drawings come from separate, sharper atlases.
 
-- Mountains keep their outline and gain spurs, gullies and boulders at the foot (`glyphs/detail`).
+- Mountains and volcanoes are the same drawings at every distance.
 - Mountains, volcanoes, calderas and other landforms swell as you zoom in (`closeSwell`), until peaks tower over the trees. Most mountain icons drop out as the rest grow (`closePeakShare`), so a range stays readable.
 - A swollen mountain hides whatever its body would cover or collide with (`peakCover`). Zooming further shrinks mountains against the ground, and what they hid comes back beside them.
 - Every hill is drawn smaller than every mountain (`hillScale` and `mountainScale`).
@@ -104,7 +104,7 @@ All hills look alike from afar. Up close each shows what covers it (`glyphs/hill
 
 Shading copies how old engraved maps do it, in three layers. The lit left side stays empty. The shaded side gets a soft tone that is darkest at the summit and fades out toward the foot, so a mountain has no hard base. Fine slanted lines lie over the tone and thin out the same way. Tree crowns get the tone only, from the lower right. Small relief is also drawn fainter than large (`faintestInk`), so the big peaks lead the eye.
 
-Icons overlap without any fill colour. Each drawing's silhouette is stored in the atlas as faint ink, which the shader leaves invisible but writes to the stencil buffer. Icons draw nearest first, so each one hides the lines of those behind it. The renderer and the PNG export target both need a stencil buffer for this.
+Icons overlap without any fill colour, so the ground shows through them; only built things, such as towns and ships, are filled. Each drawing's silhouette is stored in the atlas as faint ink, which the shader leaves invisible but writes to the stencil buffer. Icons draw nearest first, so each one hides the lines of those behind it. Their silhouettes are also marked before the rivers are drawn, so rivers pass behind them. The renderer and the PNG export target both need a stencil buffer for this.
 
 Icons keep a constant size on screen. `layout/` places them once per world: it steps the icon size down from the whole-planet view to the mesh spacing, and at each step adds the icons that fit without crowding those already placed, mountains first and the biggest peaks before smaller ones. Each icon stores the largest size at which it fits, and the shader hides it above that, so zooming in only ever adds icons and needs no new layout. Once every icon is shown, icons grow with the map, up to `maxGrowth` times.
 

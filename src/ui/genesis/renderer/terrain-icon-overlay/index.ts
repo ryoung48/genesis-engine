@@ -3,6 +3,7 @@ import { uiTerrainIcons as style } from "@/ui/components/tokens"
 import { addMapSlideClones } from "@/ui/genesis/renderer/map-export"
 import { TERRAIN_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs"
 import type { IconTier } from "@/ui/genesis/renderer/terrain-icon-overlay/placement/types"
+import { ICON_STENCIL_BIT } from "@/ui/genesis/renderer/terrain-icon-overlay/stencil"
 import type {
 	CreateIconOverlayParams,
 	IconSizeParams,
@@ -12,6 +13,8 @@ import { worldPerPixel } from "@/ui/genesis/renderer/world-per-pixel"
 
 const REFERENCE_PX = 24
 const FULL_REGION_SPACINGS = 1.5
+/** Before the rivers. */
+const MASK_RENDER_ORDER = -1
 const VERTEX = `
 attribute vec3 anchor;
 attribute vec4 tile;
@@ -80,6 +83,7 @@ uniform sampler2D farAtlas;
 uniform sampler2D nearAtlas;
 uniform sampler2D peakAtlas;
 uniform sampler2D lushAtlas;
+uniform float silhouette;
 varying vec2 vUv;
 varying vec2 vNearUv;
 varying float vSheet;
@@ -91,8 +95,9 @@ void main() {
 		? texture2D(lushAtlas, vNearUv)
 		: vSheet > 0.5 ? texture2D(peakAtlas, vNearUv) : texture2D(nearAtlas, vNearUv);
 	vec4 texel = mix(texture2D(farAtlas, vUv), close, vDetail);
-	if (texel.a < 0.08) discard;
-	gl_FragColor = vec4(texel.rgb, texel.a * vInk * vAlpha);
+	if (texel.a < 0.5 * silhouette) discard;
+	float ink = clamp((texel.a - silhouette) / (1.0 - silhouette), 0.0, 1.0);
+	gl_FragColor = vec4(texel.rgb, ink * vInk * vAlpha);
 	#include <colorspace_fragment>
 }`
 
@@ -155,6 +160,7 @@ function create({
 			peakSwell: { value: style.closeSwell.peak },
 			detail: { value: 0 },
 			rivers: { value: false },
+			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
 			iconSize: { value: 0 },
 			globe: { value: globe },
 			farGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.farGrid) },
@@ -165,6 +171,19 @@ function create({
 		stencilWrite: true,
 		stencilRef: 1,
 		stencilFunc: THREE.NotEqualStencilFunc,
+		stencilZPass: THREE.ReplaceStencilOp,
+	})
+	// Marks what the drawings cover before the rivers are drawn, so that they stay behind the see-through ones too.
+	const mask = new THREE.ShaderMaterial({
+		vertexShader: VERTEX,
+		fragmentShader: FRAGMENT,
+		uniforms: material.uniforms,
+		transparent: true,
+		depthWrite: false,
+		colorWrite: false,
+		stencilWrite: true,
+		stencilRef: ICON_STENCIL_BIT,
+		stencilWriteMask: ICON_STENCIL_BIT,
 		stencilZPass: THREE.ReplaceStencilOp,
 	})
 	const object = new THREE.LOD()
@@ -192,6 +211,10 @@ function create({
 		const mesh = new THREE.Mesh(geometryOf(tier), material)
 		mesh.frustumCulled = false
 		mesh.renderOrder = style.renderOrder
+		const masking = new THREE.Mesh(mesh.geometry, mask)
+		masking.frustumCulled = false
+		masking.renderOrder = MASK_RENDER_ORDER
+		mesh.add(masking)
 		if (!globe) addMapSlideClones(mesh)
 		object.add(mesh)
 		tiers.push({ above: tier.above, mesh })
@@ -202,6 +225,7 @@ function create({
 		object.removeFromParent()
 		for (const { mesh } of tiers) mesh.geometry.dispose()
 		material.dispose()
+		mask.dispose()
 	}
 
 	return { object, addTier, dispose }
