@@ -66,7 +66,7 @@ exports. The code is `src/ui/genesis/renderer/paper`, and the colours are
   - *Twin:* a river narrow enough to bridge has room on its far bank. Each bank
     has its own outline (`Plan.quarters`), walls, market and roads, and one
     bridge joins them. Six in ten such towns are twins.
-  - *Canal:* low-lying towns on the water may dig canals, most often in the
+  - *Canal:* a few low-lying towns on the water dig canals, most often in the
     stilted, pagoda and japanese styles (`layout/canals`). They ring the market
     from one end of the waterfront to the other, with footbridges for the
     streets.
