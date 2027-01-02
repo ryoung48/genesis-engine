@@ -30,21 +30,22 @@ const ROUGH = 0.11
 /** Share of the land close by that water takes up around towns with canals, and the most their ground may rise. */
 const CANAL_WET = { least: 0.1, most: 0.62 }
 const LEVEL = 0.085
-/** Chance that a low-lying town on the water dug canals, where it is not the usual one in five. */
+/** Chance that a low-lying town on the water dug canals, where it is not the usual one in thirty. */
 const CANALS: Partial<Record<SettlementStyle, number>> = {
-	stilted: 0.7,
-	pagoda: 0.6,
-	japanese: 0.6,
-	gabled: 0.45,
-	mediterranean: 0.3,
-	yurt: 0.06,
-	norse: 0.06,
+	stilted: 0.14,
+	pagoda: 0.12,
+	japanese: 0.12,
+	gabled: 0.08,
+	mediterranean: 0.06,
+	yurt: 0.01,
+	norse: 0.01,
 	tibetan: 0,
 	pueblo: 0,
 	towerhouse: 0,
 	andean: 0,
 	arctic: 0,
 }
+const USUAL_CANALS = 0.03
 /** Radius from which a town climbs a mountainside, how steadily the ground must rise there, and the share of such towns that do. */
 const MOUNTAIN_FROM = 3.1
 const STEEP = 0.034
@@ -230,7 +231,7 @@ function choose(params: FormParams): Form {
 			open("canal") &&
 			// Canals leave no room for a wonder.
 			!town.wonder &&
-			chance(5) < (CANALS[town.style] ?? 0.2) &&
+			chance(5) < (CANALS[town.style] ?? USUAL_CANALS) &&
 			isLowPort(params)
 		)
 			return canal
