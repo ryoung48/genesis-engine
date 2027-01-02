@@ -1,8 +1,7 @@
 import { Delaunay } from "d3-delaunay"
 import { HASH } from "@/model/shared/random/hash"
-import { uiTerrainIcons as style, uiParchment } from "@/ui/components/tokens"
+import { uiTerrainIcons as style } from "@/ui/components/tokens"
 import { CAVE_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/caves"
-import { DETAIL_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/detail"
 import { HILL_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/hills"
 import { LANDFORM_GLYPHS } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/landforms"
 import { GLYPH_PART } from "@/ui/genesis/renderer/terrain-icon-overlay/glyphs/parts"
@@ -552,10 +551,7 @@ function draw({ context, glyph, kind, sizePx, pen }: DrawGlyphParams): void {
 			shake: weight,
 			path,
 		}
-		if (solid) {
-			context.fillStyle = uiParchment.backing
-			PEN.fill(params)
-		}
+		if (solid) PEN.clear(params)
 		if (shading) PEN.shade({ ...params, shading, ink: ink.color })
 		context.fillStyle = ink.color
 		if (inked) PEN.stroke(params)
@@ -693,7 +689,7 @@ function peakJobs() {
 			(_, column) => (context: CanvasRenderingContext2D) => {
 				const glyphs = TERRAIN_ICONS.isLandform(kind)
 					? LANDFORM_GLYPHS[kind as Exclude<LandformIconKind, CaveIconKind>]
-					: (DETAIL_GLYPHS.of(kind) ?? GLYPHS[kind as FarKind])
+					: GLYPHS[kind as FarKind]
 				const channel = TERRAIN_ICONS.kinds.indexOf(kind) * COLUMNS + column
 				let salt = 0
 				const pen = () => HASH.unit({ seed: PEN_SEED, channel, salt: salt++ })
@@ -877,6 +873,7 @@ function reach({ kind, group }: Pick<TileParams, "kind" | "group">): number {
 
 export const TERRAIN_GLYPHS = {
 	reach,
+	silhouetteAlpha: PEN.silhouetteAlpha,
 	farGrid: [COLUMNS, FAR_KINDS.length],
 	nearGrid: [COLUMNS, NEAR_ROWS],
 	peakGrid: [style.peakColumns, PEAK_KINDS.length],

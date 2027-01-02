@@ -10,6 +10,8 @@ import type {
 } from "@/ui/genesis/renderer/terrain-icon-overlay/pen/types"
 
 const STEP = 2.5
+/** Marks the inside of a drawing, which hides what is behind it without showing. */
+const SILHOUETTE_ALPHA = 0.15
 const ROOF_SHADING: Shading = {
 	tone: 0.55,
 	from: [0.9, 1],
@@ -92,6 +94,18 @@ function fill(params: PenPathParams): void {
 	params.context.fill()
 }
 
+/** Empties the inside of a drawing, so that the ground shows through it, and marks it as taken. */
+function clear(params: PenPathParams): void {
+	const { context } = params
+	const { globalAlpha } = context
+	context.globalCompositeOperation = "destination-out"
+	fill(params)
+	context.globalCompositeOperation = "source-over"
+	context.globalAlpha = SILHOUETTE_ALPHA
+	fill(params)
+	context.globalAlpha = globalAlpha
+}
+
 /** A soft tone, densest at `from` and gone at `to`, under slanted lines that thin out the same way. */
 function shade({ path, shading, ...style }: ShadeParams): void {
 	const { context, roll, width } = style
@@ -165,5 +179,7 @@ export const PEN = {
 	body,
 	stroke,
 	fill,
+	clear,
 	shade,
+	silhouetteAlpha: SILHOUETTE_ALPHA,
 }

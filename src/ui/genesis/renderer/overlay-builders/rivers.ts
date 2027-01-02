@@ -5,6 +5,7 @@ import { createMapProjection } from "@/ui/genesis/renderer/map-projection"
 import { TERRAIN_ELEVATION_SCALE } from "@/ui/genesis/renderer/overlay-builders/shared"
 import { RIVER_MOUTHS } from "@/ui/genesis/renderer/river-mouths"
 import type { OpenStrand } from "@/ui/genesis/renderer/river-mouths/types"
+import { ICON_STENCIL_BIT } from "@/ui/genesis/renderer/terrain-icon-overlay/stencil"
 import type {
 	BuildGlobeRiversParams,
 	BuildMapRiversParams,
@@ -233,6 +234,12 @@ function buildRiverMesh({
 		transparent: true,
 		depthWrite: false,
 		side: THREE.DoubleSide,
+		// Rivers pass behind the terrain icons, which have marked the stencil by now.
+		stencilWrite: true,
+		stencilWriteMask: 0,
+		stencilRef: ICON_STENCIL_BIT,
+		stencilFuncMask: ICON_STENCIL_BIT,
+		stencilFunc: THREE.NotEqualStencilFunc,
 	})
 	return new THREE.Mesh(geometry, material)
 }
