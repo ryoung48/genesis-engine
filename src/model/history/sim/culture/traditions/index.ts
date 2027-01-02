@@ -22,7 +22,6 @@ const SLOTS = 5
 const CHANNEL = 4113
 const CULTURE_STRIDE = 8191
 const MAJORITY = 0.5
-const PASTORAL = 0.4
 const MIXED_FAITH = 0.2
 const OCEAN_ACCESS = 2
 const NONE = 255
@@ -128,7 +127,7 @@ function cultureTerms({
 	add("coast", coastal > 0)
 	add("coast_majority", coastal >= members.length * MAJORITY)
 	const share = LAND_SHARE.of({ population, wayOfLife, provinces: members })
-	add("pastoral", share.herd >= share.people * PASTORAL)
+	add("pastoral", share.herd >= share.people * LAND_SHARE.pastoralFrom)
 	add("settled", share.forage + share.herd < share.people * MAJORITY)
 	add("food_producing", share.forage < share.people * MAJORITY)
 	const tech = members.reduce(

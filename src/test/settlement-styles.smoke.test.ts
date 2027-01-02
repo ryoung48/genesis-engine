@@ -1,8 +1,15 @@
 import { expect, it } from "vitest"
 import { PASTA } from "@/model/climate/classification/pasta"
 import type { WorldFrame } from "@/model/history/world-frame/types"
+import { GOVERNMENT_CATALOG } from "@/model/society/government"
+import type { GovernmentType } from "@/model/society/types"
 import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { SETTLEMENT_STYLES } from "@/ui/genesis/shared/settlement-styles"
+import { GOVERNMENT_LEAN } from "@/ui/genesis/shared/settlement-styles/government-lean"
+import type {
+	HeritageGraph,
+	PeopledWorld,
+} from "@/ui/genesis/shared/settlement-styles/heritage-graph/types"
 import { STYLE_AFFINITY } from "@/ui/genesis/shared/settlement-styles/style-affinity"
 import type { SettlementStyle } from "@/ui/genesis/shared/settlement-styles/types"
 
@@ -125,4 +132,75 @@ it("lets only styles at home on the ice stand there, snow houses first", () => {
 		STYLE_AFFINITY.fit({ style, climate: "polar" })
 	expect(fit("gabled")).toBe(0)
 	expect(fit("arctic")).toBeGreaterThan(fit("lodge"))
+})
+
+/** Styles of twenty one-heritage regions whose people all live under one kind of rule, or none. */
+function ruled({
+	climate,
+	government,
+	base = "gabled",
+}: {
+	climate: "boreal" | "temperate" | "polar" | "desert"
+	government: GovernmentType | null
+	// [JUSTIFICATION] Most cases start from gabled building.
+	base?: SettlementStyle
+}) {
+	const count = 20
+	const each = Int32Array.from({ length: count }, (_, k) => k)
+	const world = {
+		params: { seed: 5 },
+		provinces: { count },
+		cultures: { assignment: each },
+		heritages: { count, assignment: each },
+		population: { population: new Float32Array(count).fill(1) },
+		nations: {
+			assignment: government ? each : new Int32Array(count).fill(-1),
+			governmentType: new Uint8Array(count).fill(
+				government ? GOVERNMENT_CATALOG.indexOf(government) : 0,
+			),
+		},
+	} as unknown as PeopledWorld
+	return GOVERNMENT_LEAN.apply({
+		world,
+		graph: { climates: new Array(count).fill(climate) } as HeritageGraph,
+		regions: [...each],
+		styles: new Array(count).fill(base),
+	})
+}
+
+it("turns many stateless and tribal peoples of cold country to lodges", () => {
+	for (const government of [null, "chiefdom"] as const) {
+		const styles = ruled({ climate: "boreal", government })
+		expect(new Set(styles)).toEqual(new Set(["gabled", "lodge"]))
+	}
+})
+
+it("leaves snow houses and pueblos standing among tribal peoples", () => {
+	for (const [climate, style] of [
+		["polar", "arctic"],
+		["desert", "pueblo"],
+	] as const) {
+		const styles = ruled({ climate, government: "chiefdom", base: style })
+		expect(styles.filter((other) => other === style).length).toBeGreaterThan(0)
+		expect(styles).not.toContain("gabled")
+	}
+	expect(
+		ruled({ climate: "polar", government: null, base: "arctic" }),
+	).toContain("arctic")
+})
+
+it("keeps a style where the climate or the government gives no reason to change", () => {
+	const unchanged = new Array(20).fill("gabled")
+	expect(ruled({ climate: "temperate", government: null })).toEqual(unchanged)
+	expect(ruled({ climate: "boreal", government: "feudal_monarchy" })).toEqual(
+		unchanged,
+	)
+})
+
+it("turns many republics in temperate country to mediterranean building", () => {
+	const styles = ruled({
+		climate: "temperate",
+		government: "oligarchic_republic",
+	})
+	expect(styles).toContain("mediterranean")
 })

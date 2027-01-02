@@ -8,6 +8,7 @@ import type {
 	NeighbourStylesParams,
 	PickStyleParams,
 } from "@/ui/genesis/shared/settlement-styles/building-regions/types"
+import { GOVERNMENT_LEAN } from "@/ui/genesis/shared/settlement-styles/government-lean"
 import { HERITAGE_GRAPH } from "@/ui/genesis/shared/settlement-styles/heritage-graph"
 import type { PeopledWorld } from "@/ui/genesis/shared/settlement-styles/heritage-graph/types"
 import { STYLE_AFFINITY } from "@/ui/genesis/shared/settlement-styles/style-affinity"
@@ -140,13 +141,16 @@ function pickStyle({
 	return DEFAULT_STYLE
 }
 
-/** Gives each region of neighbouring heritages one style, then lets peoples whose climate rules it out break away. */
+/** Gives each region of neighbouring heritages one style, lets peoples whose climate rules it out break away, then sways some by how they live and are ruled. */
 function assign(world: PeopledWorld): SettlementStyle[] {
 	const graph = HERITAGE_GRAPH.build(world)
 	const seed = world.params.seed
 	const styles: (SettlementStyle | null)[] = new Array(graph.count).fill(null)
 	const uses = new Map<SettlementStyle, number>()
 	const waiting = growRegions({ graph, seed })
+	const regions: number[] = new Array(graph.count).fill(0)
+	for (const members of waiting)
+		for (const h of members) regions[h] = members[0]
 	while (waiting.length) {
 		const ranked = waiting.map((members) => ({
 			members,
@@ -178,7 +182,12 @@ function assign(world: PeopledWorld): SettlementStyle[] {
 		const style = pickStyle({ ...params, pull: EXCEPTION_PULL })
 		for (const h of members) styles[h] = style
 	}
-	return styles.map((style) => style ?? DEFAULT_STYLE)
+	return GOVERNMENT_LEAN.apply({
+		world,
+		graph,
+		regions,
+		styles: styles.map((style) => style ?? DEFAULT_STYLE),
+	})
 }
 
 const known = new WeakMap<object, SettlementStyle[]>()

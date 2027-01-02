@@ -16,4 +16,7 @@ function of({ population, wayOfLife, provinces }: LandShareParams): LandShare {
 	return share
 }
 
-export const LAND_SHARE = { of }
+/** Herders this large a part of a people make it pastoral. */
+const pastoralFrom = 0.4
+
+export const LAND_SHARE = { of, pastoralFrom }
