@@ -38,7 +38,6 @@ function ring(): TerrainIconWorld {
 		lakeKind: new Uint8Array(COUNT),
 		landforms: null,
 		falls: new Map(),
-		terraced: null,
 		caves: null,
 	}
 }

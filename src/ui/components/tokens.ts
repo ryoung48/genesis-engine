@@ -126,7 +126,6 @@ export const uiTerrainIcons = {
 		hillWooded: 15,
 		hillPine: 15,
 		hillRocky: 15,
-		hillTerraced: 15,
 		dune: 26,
 		stipple: 2.2,
 		rainforest: 8,
@@ -221,7 +220,6 @@ export const uiTerrainIcons = {
 		peak: 3.6,
 		landform: 1.8,
 		hill: 2.2,
-		terraces: 2.6,
 	},
 	/** What a mountain hides up close, as shares of its width: to the side, above its foot and below it. */
 	peakCover: { side: 0.52, above: 0.55, below: 0.22 },

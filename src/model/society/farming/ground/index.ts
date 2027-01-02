@@ -95,7 +95,6 @@ function terraceShare({ leaderLevel }: TerraceShareParams): number {
 }
 
 export const FARMING_GROUND = {
-	terraceTech: TERRACE_TECH,
 	provinceGround,
 	fits,
 	terraceShare,

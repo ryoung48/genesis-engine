@@ -113,7 +113,6 @@ function traitOf({ sites, i }: HeadStartParams): [number, number, number] {
 		const stays = sites.copy[i] === 0 && keep < style.closePeakShare * 3
 		return [style.closeSwell.peak, 0, stays ? 1 : keep * 0.8]
 	}
-	if (name === "hillTerraced") return [style.closeSwell.terraces, 0, 1]
 	if (TERRAIN_ICONS.hillKinds.has(name)) return [style.closeSwell.hill, 0, 1]
 	if (!isLandform(kind)) return [1, 0, 1]
 	return [style.closeSwell.landform, name === "waterfall" ? 1 : 0, 1]

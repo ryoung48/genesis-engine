@@ -96,7 +96,7 @@ Up close, every cave on land is drawn by its type (`glyphs/caves`): solution cav
 
 ## Hills
 
-All hills look alike from afar. Up close each shows what covers it (`glyphs/hills`): oaks or spruces, drawn as in the forests, terraced fields, broken rock, or plain humps. Terraces go on hills in farming provinces with steep land they can win, once the world is advanced enough to build them; rock on bare and tundra ground and on some others.
+All hills look alike from afar. Up close each shows what covers it (`glyphs/hills`): oaks or spruces, drawn as in the forests, broken rock, or plain humps. Rock goes on bare and tundra ground and on some others.
 
 ## Drawing
 

@@ -34,12 +34,7 @@ type ReliefIconKind =
 	| HillIconKind
 
 /** Hills look alike from afar; up close each shows what covers it. */
-export type HillIconKind =
-	| "hill"
-	| "hillWooded"
-	| "hillPine"
-	| "hillRocky"
-	| "hillTerraced"
+export type HillIconKind = "hill" | "hillWooded" | "hillPine" | "hillRocky"
 
 export type CaveIconKind =
 	| "caveSolution"
@@ -130,8 +125,6 @@ export type TerrainIconWorld = Pick<
 	landforms: Pick<GenesisLandformSites, "region" | "type"> | null
 	wetland: { share: Float32Array; kind: Uint8Array } | null
 	/** Where a drawn river crosses each waterfall region; a waterfall without one is not drawn. */
-	/** 1 for regions whose people farm their slopes in terraces. */
-	terraced: Uint8Array | null
 	falls: ReadonlyMap<number, ScatteredPoint["xyz"]>
 	caves: Pick<GenesisCaveSites, "region" | "type" | "xyz"> | null
 }
@@ -164,7 +157,6 @@ export interface ScatteredPoint {
 }
 
 export interface HillParams {
-	world: TerrainIconWorld
 	region: number
 	plants: ClimatePlants | null
 }

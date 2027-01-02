@@ -60,7 +60,6 @@ export type WaymarkKind =
 	| "watchtower"
 	| "knoll"
 	| "brow"
-	| "terracedBrow"
 	| "mine"
 	| "winch"
 	| "quarry"

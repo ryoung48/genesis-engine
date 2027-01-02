@@ -43,14 +43,6 @@ const GLYPHS = {
 			"M66 63L78 70M68 69L81 77M70 75L85 84M72 81L90 90M74 87L84 92M76 66L80 68",
 		),
 	],
-	/** The same hill with its slopes cut into terraces. */
-	terracedBrow: [
-		line("M1 92Q13 87 19 74Q23 62 33 61Q50 58 67 61Q77 62 81 74Q87 87 99 92"),
-		line("M22 69Q50 74 78 69M16 78Q50 85 84 78M8 86Q50 95 92 86"),
-		fine(
-			"M30 71v4M42 72v4M54 72v4M66 71v4M24 80v4M37 82v4M50 82v4M63 82v4M76 80v4M18 88v3M32 90v3M46 91v3M60 90v3M74 89v3",
-		),
-	],
 	/** Steep rock with a flat top and a path up to it. */
 	crag: [
 		wall(
