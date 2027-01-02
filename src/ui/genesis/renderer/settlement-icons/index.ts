@@ -128,7 +128,13 @@ function draw({ size, ...look }: DrawIconParams): HTMLCanvasElement {
 			context.translate(-UNITS / 2, -FOOT)
 			for (const { path, fill } of parts) {
 				context.fillStyle = style.ink
-				PEN.body({ ...pen, ink: style.ink, part: fill, path })
+				PEN.body({
+					...pen,
+					ink: style.ink,
+					backing: uiParchment.backing,
+					part: fill,
+					path,
+				})
 				const detail = fill === "none" ? 0.8 : 1
 				PEN.stroke({ ...pen, width: (width * detail) / scale, path })
 			}
@@ -141,8 +147,8 @@ function draw({ size, ...look }: DrawIconParams): HTMLCanvasElement {
 		context.scale(1.9, 1.9)
 		context.translate(-UNITS / 2, -FOOT)
 	}
-	context.fillStyle = style.ink
-	PEN.clear({ ...pen, path: CIRCLE })
+	context.fillStyle = uiParchment.backing
+	PEN.fill({ ...pen, path: CIRCLE })
 	PEN.stroke({ ...pen, path: CIRCLE })
 	if (look.rank === "capital") {
 		context.fillStyle = style.ink

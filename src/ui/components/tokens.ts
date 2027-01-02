@@ -265,6 +265,8 @@ export const uiCoastWaves = {
 } as const
 
 export const uiParchment = {
+	/** Inside of a drawing, near the tone of the land, so that rivers do not show through it. */
+	backing: "#a89c83",
 	land: "#bcb098",
 	highland: "#8d7b61",
 	shallows: "#9da092",

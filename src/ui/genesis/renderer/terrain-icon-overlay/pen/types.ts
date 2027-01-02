@@ -37,4 +37,6 @@ export interface ShadeParams extends PenPathParams {
 export interface PenBodyParams extends PenPathParams {
 	part: "paper" | "roof" | "door" | "none"
 	ink: string
+	/** Colour of a solid inside. */
+	backing: string
 }

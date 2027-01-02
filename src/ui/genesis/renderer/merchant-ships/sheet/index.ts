@@ -60,7 +60,12 @@ function draw({ context, look, tilePx }: DrawShipParams): void {
 			path,
 		}
 		context.fillStyle = ink
-		PEN.body({ ...pen, ink, part: fill === "ink" ? "door" : fill })
+		PEN.body({
+			...pen,
+			ink,
+			backing: uiParchment.backing,
+			part: fill === "ink" ? "door" : fill,
+		})
 		PEN.stroke(pen)
 	}
 	context.restore()

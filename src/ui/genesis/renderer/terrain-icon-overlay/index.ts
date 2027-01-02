@@ -80,7 +80,6 @@ uniform sampler2D farAtlas;
 uniform sampler2D nearAtlas;
 uniform sampler2D peakAtlas;
 uniform sampler2D lushAtlas;
-uniform float silhouette;
 varying vec2 vUv;
 varying vec2 vNearUv;
 varying float vSheet;
@@ -92,9 +91,8 @@ void main() {
 		? texture2D(lushAtlas, vNearUv)
 		: vSheet > 0.5 ? texture2D(peakAtlas, vNearUv) : texture2D(nearAtlas, vNearUv);
 	vec4 texel = mix(texture2D(farAtlas, vUv), close, vDetail);
-	if (texel.a < 0.5 * silhouette) discard;
-	float ink = clamp((texel.a - silhouette) / (1.0 - silhouette), 0.0, 1.0);
-	gl_FragColor = vec4(texel.rgb, ink * vInk * vAlpha);
+	if (texel.a < 0.08) discard;
+	gl_FragColor = vec4(texel.rgb, texel.a * vInk * vAlpha);
 	#include <colorspace_fragment>
 }`
 
@@ -157,7 +155,6 @@ function create({
 			peakSwell: { value: style.closeSwell.peak },
 			detail: { value: 0 },
 			rivers: { value: false },
-			silhouette: { value: TERRAIN_GLYPHS.silhouetteAlpha },
 			iconSize: { value: 0 },
 			globe: { value: globe },
 			farGrid: { value: new THREE.Vector2(...TERRAIN_GLYPHS.farGrid) },

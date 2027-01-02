@@ -340,7 +340,12 @@ function drawTile(tile: number): void {
 	context.fillStyle = style.ink
 	for (const { path, fill, width } of DRAWINGS[tile]) {
 		const pen = { context, roll, width, shake: style.shake, path }
-		PEN.body({ ...pen, ink: style.ink, part: fill === "ink" ? "door" : fill })
+		PEN.body({
+			...pen,
+			ink: style.ink,
+			backing: uiParchment.backing,
+			part: fill === "ink" ? "door" : fill,
+		})
 		PEN.stroke(pen)
 	}
 	context.restore()
