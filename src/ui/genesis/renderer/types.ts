@@ -785,11 +785,16 @@ export interface RaiseLabelParams {
 }
 export interface SettlementLabelCullingParams {
 	group: THREE.Group | null
-	isGlobe: boolean
+	camera: THREE.PerspectiveCamera | THREE.OrthographicCamera
 	/** World size of one pixel of the view. */
 	pixel: number
 	visibility: ReadonlyMap<string, boolean>
 	rises: ReadonlyMap<string, LabelShift>
+}
+export interface FarParams {
+	/** In world space. */
+	position: THREE.Vector3
+	camera: THREE.Camera
 }
 export interface SettlementLabelViewportParams {
 	group: THREE.Group | null

@@ -31,7 +31,8 @@ function create(ctx: GenesisContext) {
 		if (ctx.solarSystemActive || !width || !height) return null
 		ctx.camera.updateMatrixWorld()
 		ctx.mapCamera.updateMatrixWorld()
-		ctx.globeGroup.updateMatrixWorld()
+		// The globe holds thousands of towns, which the flat map has no use for.
+		if (ctx.currentViewMode !== "map") ctx.globeGroup.updateMatrixWorld()
 		const projection = createMapProjection(
 			ctx.currentMapCenterLongitudeDeg,
 			ctx.currentMapProjectionLatitudeDeg,

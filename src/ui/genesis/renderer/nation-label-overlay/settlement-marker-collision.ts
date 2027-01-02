@@ -9,6 +9,7 @@ import {
 } from "@/ui/genesis/renderer/settlement-overlay"
 import type { TownPoint } from "@/ui/genesis/renderer/settlement-sprawl/layout/plane/types"
 import type {
+	FarParams,
 	LabelShift,
 	RaiseLabelParams,
 	SettlementLabelCullingParams,
@@ -22,6 +23,11 @@ const REFERENCE_GLOBE_FOV_DEG = 50
 const LABEL_PADDING_PX = 14
 const ICON_CLEARANCE = 0.8
 const [fadeFrom, fadeTo] = uiParchment.sprawl.markFadePx
+/**
+ * How far out, against half the screen, towns and names are still worked on. Wider than the reach of the town clearings, so
+ * that every mark they read is up to date.
+ */
+const NEARBY = 2
 const UNMOVED: LabelShift = { across: 0, up: 0 }
 const projected = new THREE.Vector3()
 const worldPosition = new THREE.Vector3()
@@ -44,6 +50,12 @@ export function createSettlementFrustum(camera: THREE.Camera): THREE.Frustum {
 			camera.matrixWorldInverse,
 		),
 	)
+}
+
+/** A world with high technology has far more towns than a close view holds, and the rest cost nothing while hidden. */
+function isFar({ position, camera }: FarParams): boolean {
+	projected.copy(position).project(camera)
+	return Math.abs(projected.x) > NEARBY || Math.abs(projected.y) > NEARBY
 }
 
 function markerKey(object: THREE.Object3D): string | undefined {
@@ -74,11 +86,12 @@ export function applySettlementMarkerCollisionCulling({
 			(2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.zoom)
 	const candidates: MarkerCandidate[] = []
 	for (const marker of group.children) {
-		if (!markerKey(marker) && marker instanceof THREE.LOD) continue
-		marker.visible = true
+		if (marker instanceof THREE.LOD && !markerKey(marker)) continue
+		worldPosition.copy(marker.position).applyMatrix4(group.matrixWorld)
+		marker.visible = !isFar({ position: worldPosition, camera })
+		if (!marker.visible) continue
 		const isCapital = Boolean(marker.userData.isCapital)
 		const radius = FIXED_PX_RADIUS * (isCapital ? CAPITAL_SCALE_MULTIPLIER : 1)
-		worldPosition.copy(marker.position).applyMatrix4(group.matrixWorld)
 		const actual = isMap
 			? reference * camera.zoom
 			: perspectiveFactor / worldPosition.distanceTo(cameraPosition)
@@ -176,15 +189,22 @@ function raiseLabel({ label, shift }: RaiseLabelParams): void {
 
 export function applySettlementLabelCulling({
 	group,
-	isGlobe,
+	camera,
 	pixel,
 	visibility,
 	rises,
 }: SettlementLabelCullingParams): void {
 	if (!group?.visible) return
+	group.updateWorldMatrix(true, false)
+	const isGlobe = camera instanceof THREE.PerspectiveCamera
 	for (const label of group.children) {
-		const key = markerKey(label)
-		if (key === undefined) continue
+		if (label.userData.settlementId === undefined) continue
+		worldPosition.copy(label.position).applyMatrix4(group.matrixWorld)
+		if (isFar({ position: worldPosition, camera })) {
+			label.visible = false
+			continue
+		}
+		const key = markerKey(label)!
 		label.visible =
 			(!isGlobe || label.userData.globeLabelFacingCamera !== false) &&
 			visibility.get(key) !== false

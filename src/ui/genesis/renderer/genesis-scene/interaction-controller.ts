@@ -51,7 +51,8 @@ export function createInteractionController(
 	}
 
 	function updateHover(event: PointerEvent) {
-		if (!ctx.currentWorld || ctx.solarSystemActive) {
+		// A held button means a drag, and finding what is under the pointer is too slow to do while the view moves.
+		if (!ctx.currentWorld || ctx.solarSystemActive || event.buttons) {
 			clearHover()
 			return
 		}

@@ -194,7 +194,7 @@ export function createExportController(
 			})
 		applySettlementLabelCulling({
 			group: ctx.mapSettlementLabels,
-			isGlobe: false,
+			camera,
 			pixel: cameraPixel({ camera, height }),
 			visibility,
 			rises,
