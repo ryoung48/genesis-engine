@@ -95,7 +95,7 @@ export function createAnimationLoopController(
 		})
 		applySettlementLabelCulling({
 			group: labels,
-			isGlobe: camera === ctx.camera,
+			camera,
 			pixel: cameraPixel({ camera, height: viewport.height }),
 			visibility,
 			rises,

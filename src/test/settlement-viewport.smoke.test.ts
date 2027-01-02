@@ -56,7 +56,7 @@ it("keeps partially visible circles, skips off-screen collisions and separates m
 	})
 	applySettlementLabelCulling({
 		group: labels,
-		isGlobe: false,
+		camera,
 		pixel: 1,
 		visibility,
 		rises: new Map(),
@@ -68,7 +68,7 @@ it("keeps partially visible circles, skips off-screen collisions and separates m
 		true,
 		true,
 	])
-	expect(frustum.intersectsObject(markers.children[1])).toBe(false)
+	expect(markers.children[1].visible).toBe(false)
 	expect(frustum.intersectsObject(markers.children[3])).toBe(true)
 	camera.position.x = 4
 	applySettlementMarkerCollisionCulling({
@@ -204,7 +204,7 @@ it("keeps a name above a tall marker without drifting, and starts over when the 
 		})
 		applySettlementLabelCulling({
 			group: labels,
-			isGlobe: false,
+			camera,
 			pixel: 1,
 			visibility,
 			rises,

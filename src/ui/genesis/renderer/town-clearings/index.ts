@@ -91,10 +91,13 @@ function stamp({ town, field }: StampParams): void {
 		const dy = (row + 0.5) * cell - town.y
 		for (let column = left; column <= right; column++) {
 			const dx = (column + 0.5) * cell - town.x
-			const distance = Math.max(0, Math.hypot(dx, dy) - town.radius)
-			const value = (255 * distance) / FARTHEST_PX
 			const at = row * columns + column
-			if (value < values[at]) values[at] = value
+			// Most cells are already nearer to some town, which squares can tell without a root.
+			const limit = town.radius + (values[at] * FARTHEST_PX) / 255
+			const square = dx * dx + dy * dy
+			if (square >= limit * limit) continue
+			const distance = Math.max(0, Math.sqrt(square) - town.radius)
+			values[at] = (255 * distance) / FARTHEST_PX
 		}
 	}
 }

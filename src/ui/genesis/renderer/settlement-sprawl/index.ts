@@ -583,9 +583,10 @@ function builder(params: SprawlBuilderParams): SprawlBuilder {
 
 /**
  * Time in one frame for building towns, so that the view stays responsive; the rest wait for the next. Where drawing a frame
- * takes long, building takes as long in turn, up to the most, or it would hardly move on.
+ * takes long, building takes as long in turn, up to the most, or it would hardly move on. While the view moves, building takes
+ * little, so that the movement stays smooth.
  */
-const FRAME_MS = { least: 24, most: 100 }
+const FRAME_MS = { moving: 8, least: 24, most: 100 }
 const ONCE = [0]
 const MAP_REPEATS = [0, -MAP_REPEAT_WIDTH, MAP_REPEAT_WIDTH]
 const middle = new THREE.Vector3()
@@ -647,6 +648,11 @@ function add({
 	const cleared = new Set<string>()
 	let job: SprawlJob | undefined
 	let rested = performance.now()
+	/** Where the camera was and how close, when towns were last built. */
+	const seen = {
+		position: new THREE.Vector3(),
+		projection: new THREE.Matrix4(),
+	}
 	/** Takes down a tile's drawing. */
 	const remove = (mesh: THREE.Mesh) => {
 		object.remove(mesh)
@@ -705,11 +711,16 @@ function add({
 		}
 		let changed = false
 		const began = performance.now()
-		const budget = THREE.MathUtils.clamp(
-			began - rested,
-			FRAME_MS.least,
-			FRAME_MS.most,
-		)
+		const moving =
+			!seen.position.equals(camera.position) ||
+			!seen.projection.equals(
+				(camera as InViewParams["camera"]).projectionMatrix,
+			)
+		seen.position.copy(camera.position)
+		seen.projection.copy((camera as InViewParams["camera"]).projectionMatrix)
+		const budget = moving
+			? FRAME_MS.moving
+			: THREE.MathUtils.clamp(began - rested, FRAME_MS.least, FRAME_MS.most)
 		while (performance.now() - began < budget) {
 			if (!job) {
 				const next = nextTile(camera as InViewParams["camera"])
