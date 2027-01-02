@@ -631,7 +631,7 @@ const LOGGERS = [
 	}),
 ]
 /** Villages on a flat hilltop, with the homes kept well inside its edges. */
-const hilltops = (hill: "brow" | "terracedBrow") => [
+const HILL_VILLAGES = [
 	scene({
 		width: 3.4,
 		height: 2.3,
@@ -641,7 +641,7 @@ const hilltops = (hill: "brow" | "terracedBrow") => [
 			["gableLeft", 0.61, 0.62, 1.3],
 			["gable", 0.61, -0.36, 1.14],
 			["long", 0.66, 0.3, 1.14],
-			[hill, 3.4, 0, 0],
+			["brow", 3.4, 0, 0],
 		],
 	}),
 	scene({
@@ -653,7 +653,7 @@ const hilltops = (hill: "brow" | "terracedBrow") => [
 			["gableLeft", 0.61, -0.6, 1.04],
 			["well", 0.4, 0, 1.04],
 			["gable", 0.61, 0.55, 1.04],
-			[hill, 3.2, 0, 0],
+			["brow", 3.2, 0, 0],
 		],
 	}),
 	scene({
@@ -665,12 +665,10 @@ const hilltops = (hill: "brow" | "terracedBrow") => [
 			["gableLeft", 0.57, -0.55, 0.96],
 			["gable", 0.59, 0.05, 0.96],
 			["gable", 0.57, 0.55, 0.98],
-			[hill, 3, 0, 0],
+			["brow", 3, 0, 0],
 		],
 	}),
 ]
-const HILL_VILLAGES = hilltops("brow")
-const TERRACED_VILLAGES = hilltops("terracedBrow")
 
 /** Cities that fell long ago. */
 const RUINS = [
@@ -961,8 +959,7 @@ function layoutsOf({
 		case "loggers":
 			return LOGGERS
 		case "village":
-			if (land !== "highland") return VILLAGES
-			return way === "farm" ? TERRACED_VILLAGES : HILL_VILLAGES
+			return land === "highland" ? HILL_VILLAGES : VILLAGES
 		case "ruins":
 			return RUINS
 		case "deserted":

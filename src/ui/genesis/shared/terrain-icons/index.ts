@@ -9,12 +9,8 @@ import { LANDFORMS } from "@/model/geography/terrain/landforms"
 import type { LandformType } from "@/model/geography/terrain/landforms/types"
 import { ROCKS } from "@/model/geography/terrain/rocks"
 import { HASH } from "@/model/shared/random/hash"
-import { FARMING_GROUND } from "@/model/society/farming/ground"
-import { FARMING_WAY_OF_LIFE } from "@/model/society/farming/way-of-life"
-import type { SerializedGenesisWorld } from "@/model/worker-protocol/types"
 import { uiTerrainIcons } from "@/ui/components/tokens"
 import { EU5_TOPOGRAPHY_CATEGORIES } from "@/ui/genesis/shared/colors"
-import { getWayOfLife } from "@/ui/genesis/shared/farming-display"
 import type {
 	CaveIconKind,
 	ClearingPattern,
@@ -90,7 +86,6 @@ const KINDS: readonly TerrainIconKind[] = [
 	"hillWooded",
 	"hillPine",
 	"hillRocky",
-	"hillTerraced",
 ]
 
 const HILL_KINDS: ReadonlySet<TerrainIconKind> = new Set([
@@ -98,7 +93,6 @@ const HILL_KINDS: ReadonlySet<TerrainIconKind> = new Set([
 	"hillWooded",
 	"hillPine",
 	"hillRocky",
-	"hillTerraced",
 ])
 const CONIFERS: ReadonlySet<TerrainIconKind> = new Set([
 	"spruce",
@@ -472,8 +466,7 @@ function isMarsh({
 	return eu5Topography ? WETLAND_TOPOGRAPHY.has(eu5Topography[region]) : false
 }
 
-function hillAt({ world, region, plants }: HillParams): HillIconKind {
-	if (world.terraced?.[region]) return "hillTerraced"
+function hillAt({ region, plants }: HillParams): HillIconKind {
 	if (!plants || plants.cover === "bare" || plants.main === "tundra")
 		return "hillRocky"
 	const draw = HASH.unit({ seed: 0, channel: HILL_LOOK_CHANNEL, salt: region })
@@ -517,7 +510,7 @@ function iconAt({
 		HASH.unit({ seed: 0, channel: HILL_CHANNEL, salt: region }) <
 			FOREST_HILL_SHARE
 	)
-		return { kind: hillAt({ world, region, plants }), cover: "hill" }
+		return { kind: hillAt({ region, plants }), cover: "hill" }
 	if (!plants) return null
 	const mixed =
 		HASH.unit({ seed: 0, channel: PLANT_CHANNEL, salt: region }) <
@@ -703,22 +696,6 @@ function fallsOn({
 	return falls
 }
 
-/** Regions of the farming provinces whose steep land terraces can win, once the world knows how to build them. */
-function terracedRegions(world: SerializedGenesisWorld): Uint8Array | null {
-	const { farming, provinces } = world
-	const field = getWayOfLife({ world, year: world.population?.startYear ?? 0 })
-	if (!farming || !provinces || !field) return null
-	if (world.params.targetTechLevel < FARMING_GROUND.terraceTech.edge0)
-		return null
-	return Uint8Array.from(provinces.regionProvince, (province) =>
-		province >= 0 &&
-		farming.terraceFit[province] > 0 &&
-		FARMING_WAY_OF_LIFE.modeOf({ field, province }) === "farm"
-			? 1
-			: 0,
-	)
-}
-
 function source({
 	world,
 	observed,
@@ -750,7 +727,6 @@ function source({
 				: null,
 			lakeKind: world.rivers.lakeKind,
 			landforms,
-			terraced: terracedRegions(world),
 			falls: fallsOn({ landforms, riverStrands }),
 			caves: world.caveSites
 				? {
