@@ -2,8 +2,11 @@
 
 import { HISTORY_RNG } from "@/model/history/sim/engine/history-rng"
 import { JOURNAL } from "@/model/history/sim/engine/journal"
+import { PLAY } from "@/model/history/sim/engine/play"
+import type { PlayAction } from "@/model/history/sim/engine/play/types"
 import { SIM_ENGINE } from "@/model/history/sim/engine/simulation"
 import { STATE } from "@/model/history/sim/engine/state"
+import { HEIR_PLAN } from "@/model/history/sim/engine/state/rulers/heirs"
 import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import { GENERATE_WORLD } from "@/model/pipelines/generate-world"
 import { IMPORT_HEIGHTMAP } from "@/model/pipelines/import-heightmap"
@@ -16,6 +19,8 @@ import { TRANSPORT } from "@/model/society/infrastructure/transport"
 import type {
 	GenesisWorkerRequest,
 	GenesisWorkerResponse,
+	PostPlayViewParams,
+	RunSimulationParams,
 	SerializedGenesisWorld,
 } from "@/model/worker-protocol/types"
 import { GEOMETRY_DATA } from "@/ui/genesis/renderer/geometry-preparation/data"
@@ -109,7 +114,48 @@ function getProgressLabel(label: string): string {
 	return `${shortLabel[0].toUpperCase()}${shortLabel.slice(1)}`
 }
 
-async function runSimulation(tickMs = STATE.yearMs): Promise<void> {
+// The province the player last clicked.
+let playProvince = -1
+
+function postJournal(state: HistoryState): void {
+	const journal = state.journal
+	self.postMessage(
+		{
+			type: "sim-progress",
+			timeMs: historyTime,
+			journal,
+		} satisfies GenesisWorkerResponse,
+		JOURNAL.transferList(journal),
+	)
+	JOURNAL.releaseSent(state)
+}
+
+function postPlayView(params: PostPlayViewParams): void {
+	self.postMessage({
+		type: "play-view",
+		timeMs: historyTime,
+		view: PLAY.view({ ...params, province: playProvince }),
+	} satisfies GenesisWorkerResponse)
+}
+
+function runPlayAction(action: PlayAction | null): void {
+	const state = historyState
+	if (!state || !historyRng) return
+	let message = ""
+	if (action) {
+		const noteCursor = state.events.length
+		message = PLAY.act({ state, action, rng: historyRng })
+		HEIR_PLAN.reconcile(state)
+		JOURNAL.flush({ state, noteCursor, census: false, initial: false })
+		postJournal(state)
+	}
+	postPlayView({ state, alerts: [], message })
+}
+
+async function runSimulation({
+	tickMs,
+	delayMs,
+}: RunSimulationParams): Promise<void> {
 	if (!historyState || !historyRng || simulationRunning) return
 	const session = historySession,
 		run = ++simulationRun
@@ -128,14 +174,25 @@ async function runSimulation(tickMs = STATE.yearMs): Promise<void> {
 				rng: historyRng,
 				validate: false,
 			})
-			const journal = historyState.journal
-			const progress: GenesisWorkerResponse = {
-				type: "sim-progress",
-				timeMs: historyTime,
-				journal,
+			postJournal(historyState)
+			if (historyState.player) {
+				const alerts = PLAY.follow({
+					state: historyState,
+					rng: historyRng,
+				})
+				postPlayView({ state: historyState, alerts, message: "" })
+				// Anything that happens to the player stops the clock.
+				if (alerts.length > 0) {
+					simulationRunning = false
+					self.postMessage({
+						type: "history-stopped",
+						session,
+						timeMs: historyTime,
+						complete: false,
+					} satisfies GenesisWorkerResponse)
+					return
+				}
 			}
-			self.postMessage(progress, JOURNAL.transferList(journal))
-			JOURNAL.releaseSent(historyState)
 		} catch (error) {
 			const err = error instanceof Error ? error : new Error(String(error))
 			self.postMessage({
@@ -146,7 +203,7 @@ async function runSimulation(tickMs = STATE.yearMs): Promise<void> {
 			simulationRunning = false
 			return
 		}
-		await new Promise((resolve) => setTimeout(resolve, 0))
+		await new Promise((resolve) => setTimeout(resolve, delayMs))
 	}
 }
 
@@ -742,6 +799,11 @@ function buildTransferList(world: SerializedGenesisWorld): Transferable[] {
 self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 	const message = event.data
 
+	if (message.type === "play") {
+		playProvince = message.province
+		runPlayAction(message.action)
+		return
+	}
 	if (message.type === "pause") {
 		simulationRun++
 		simulationRunning = false
@@ -756,7 +818,10 @@ self.onmessage = async (event: MessageEvent<GenesisWorkerRequest>) => {
 			} satisfies GenesisWorkerResponse)
 			return
 		}
-		void runSimulation(message.tickMs ?? STATE.yearMs)
+		void runSimulation({
+			tickMs: message.tickMs ?? STATE.yearMs,
+			delayMs: message.delayMs ?? 0,
+		})
 		return
 	}
 

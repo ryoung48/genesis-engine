@@ -7,6 +7,7 @@ import type {
 	RunYearParams,
 	StateParams,
 } from "@/model/history/sim/engine/events/diplomacy/marriage/types"
+import { PLAYER } from "@/model/history/sim/engine/player"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_RULERS } from "@/model/history/sim/engine/state/rulers"
 import type {
@@ -133,11 +134,13 @@ function review({ state }: StateParams): void {
 function formYear({ state, rng, formationScale }: FormYearParams): void {
 	for (let realm = 0; realm < state.P; realm++) {
 		if (state.desolate[realm] || !marries({ state, realm })) continue
+		if (PLAYER.rules({ state, p: realm })) continue
 		const partners = [
 			...new Set(STATE.getNationNeighbors({ state, nation: realm })),
 		]
 			.filter(
 				(other) =>
+					!PLAYER.rules({ state, p: other }) &&
 					eligible({ state, a: realm, b: other }) &&
 					!bound({ state, a: realm, b: other }),
 			)

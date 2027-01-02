@@ -1039,6 +1039,7 @@ function createHistoryState({
 		habitability: population.habitability.slice(),
 		culture: cultures.assignment.slice(),
 		cultureCount: cultures.count,
+		player: null,
 		marriageTies: new Map(),
 		unionGenerations: new Map(),
 		dynastyOrigin: new Map(),

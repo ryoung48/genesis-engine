@@ -10,6 +10,7 @@ import type {
 import type { WarSide } from "@/model/history/sim/engine/military/coalition/types"
 import type { NavalTotals } from "@/model/history/sim/engine/military/navy/types"
 import type { MilitaryTotals } from "@/model/history/sim/engine/military/recruitment/types"
+import type { Player } from "@/model/history/sim/engine/player/types"
 import type {
 	HeirPlan,
 	HeirPlanStats,
@@ -200,6 +201,8 @@ export interface LandRuntime {
 }
 
 export interface HistoryState {
+	// The realm a person is playing; null while the simulation runs itself.
+	player: Player | null
 	marriageTies: Map<number, MarriageTie>
 	unionGenerations: Map<number, number>
 	dynastyOrigin: Map<number, number>

@@ -28,6 +28,7 @@ import type {
 import { FIELDS } from "@/model/history/sim/engine/fields"
 import { MILITARY } from "@/model/history/sim/engine/military"
 import { COALITION } from "@/model/history/sim/engine/military/coalition"
+import { PLAYER } from "@/model/history/sim/engine/player"
 import { STATE } from "@/model/history/sim/engine/state"
 import { STATE_TITLES } from "@/model/history/sim/engine/state/titles"
 import type {
@@ -546,6 +547,7 @@ function pressClaim({
 	defender,
 	rng,
 }: PressClaimParams): void {
+	if (PLAYER.rules({ state, p: attacker })) return
 	if (!canDeclare({ state, nation: attacker })) return
 	const candidate = listWarCandidates({ state, nation: attacker }).find(
 		(c) => c.n === defender && !c.hasWar,
@@ -571,7 +573,9 @@ function runWar({ state, nation, rng }: RunWarParams): void {
 	const sovereignNation = STATE.getSovereign({ state, p: nation })
 
 	// Only independent nations with a strong crown start wars
-	if (canDeclare({ state, nation })) {
+	if (PLAYER.rules({ state, p: nation })) {
+		// The player decides their own wars.
+	} else if (canDeclare({ state, nation })) {
 		const viable = viableTargets({ state, nation })
 
 		if (viable.length > 0) {

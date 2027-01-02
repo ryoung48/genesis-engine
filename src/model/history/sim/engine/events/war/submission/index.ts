@@ -1,4 +1,5 @@
 import type { OfferParams } from "@/model/history/sim/engine/events/war/submission/types"
+import { PLAYER } from "@/model/history/sim/engine/player"
 import { STATE } from "@/model/history/sim/engine/state"
 
 const SUBMISSION_THREAT = 0.05
@@ -12,6 +13,7 @@ function offer({
 	threat,
 	rng,
 }: OfferParams): boolean {
+	if (PLAYER.rules({ state, p: defender })) return false
 	if (threat >= SUBMISSION_THREAT || rng.random() >= SUBMISSION_CHANCE)
 		return false
 	const provinces = STATE.getNationProvinces({ state, root: defender })

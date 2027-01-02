@@ -38,6 +38,12 @@ import type {
 } from "@/model/geography/terrain/shore/types"
 import type { CultureTraditions } from "@/model/history/sim/culture/traditions/types"
 import type { JournalTransaction } from "@/model/history/sim/engine/journal/types"
+import type {
+	PlayAction,
+	PlayAlert,
+	PlayView,
+} from "@/model/history/sim/engine/play/types"
+import type { HistoryState } from "@/model/history/sim/engine/state/types"
 import type { HolySites } from "@/model/history/sim/religion/holy-sites/types"
 import type { ReligionTenets } from "@/model/history/sim/religion/tenets/types"
 import type { GenesisParams, TerrainSnapshot } from "@/model/pipelines/types"
@@ -554,6 +560,14 @@ export type GenesisWorkerRequest =
 	| {
 			type: "simulate"
 			tickMs?: number
+			// [JUSTIFICATION] The timeline runs flat out; a reign waits between months.
+			delayMs?: number
+	  }
+	| {
+			type: "play"
+			// Null only asks for a fresh view.
+			action: PlayAction | null
+			province: number
 	  }
 	| {
 			type: "pause"
@@ -564,6 +578,11 @@ export type ProceduralHistoryInitial =
 	| { pipeline: "earth" }
 
 export type GenesisWorkerResponse =
+	| {
+			type: "play-view"
+			timeMs: number
+			view: PlayView
+	  }
 	| {
 			type: "history-stopped"
 			session: number
@@ -604,3 +623,14 @@ export type GenesisWorkerResponse =
 			timeMs: number
 			journal: JournalTransaction[]
 	  }
+
+export interface RunSimulationParams {
+	tickMs: number
+	delayMs: number
+}
+
+export interface PostPlayViewParams {
+	state: HistoryState
+	alerts: PlayAlert[]
+	message: string
+}
